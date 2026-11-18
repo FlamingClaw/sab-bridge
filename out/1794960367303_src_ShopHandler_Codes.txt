@@ -1,0 +1,106 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v_u_2 = v_u_1:WaitForChild("Remotes"):WaitForChild("RedeemCode")
+local v_u_3 = require(script.Parent:WaitForChild("Util"))
+return {
+	["init"] = function(p4, p5) -- name: init
+		-- upvalues: (copy) v_u_1, (copy) v_u_3, (copy) v_u_2
+		local v_u_6 = p4:WaitForChild("CodesCard")
+		local v_u_7 = p4:WaitForChild("CodesHeading")
+		local v8 = v_u_6:WaitForChild("TitleLabel")
+		local v_u_9 = v_u_7:WaitForChild("LineLeft")
+		local v_u_10 = v_u_7:WaitForChild("LineRight")
+		local v_u_11 = v_u_6:WaitForChild("CodeBoxFrame"):WaitForChild("CodeBox")
+		local v_u_12 = v_u_11.PlaceholderText
+		local v_u_13 = false
+		local v_u_14 = 0
+		local function v19() -- name: fitLines
+			-- upvalues: (copy) v_u_7, (copy) v_u_9, (copy) v_u_10
+			local v15 = v_u_7.AbsoluteSize
+			if v15.X > 0 then
+				local v16 = (v15.X - v_u_7.TextBounds.X) / 2 - v15.Y * 0.6
+				local v17 = math.max(0, v16) / v15.X - 0.01
+				for _, v18 in { v_u_9, v_u_10 } do
+					v18.Size = UDim2.fromScale(math.max(v17, 0), v18.Size.Y.Scale)
+				end
+			end
+		end
+		local function v21() -- name: showCard
+			-- upvalues: (ref) v_u_1, (copy) v_u_6, (copy) v_u_7
+			local v20 = v_u_1:GetAttribute("CodesActive") == true
+			v_u_6.Visible = v20
+			v_u_7.Visible = v20
+		end
+		local function v_u_32() -- name: redeem
+			-- upvalues: (ref) v_u_13, (copy) v_u_11, (ref) v_u_3, (ref) v_u_14, (copy) v_u_12, (ref) v_u_2
+			if v_u_13 then
+				return
+			else
+				local v22 = v_u_11.Text
+				if string.match(v22, "^%s*$") then
+					v_u_3.alert("Type a code first!")
+					v_u_14 = v_u_14 + 1
+					local v_u_23 = v_u_14
+					v_u_11.Text = ""
+					v_u_11.PlaceholderText = "Type a code first!"
+					task.delay(3, function()
+						-- upvalues: (ref) v_u_14, (copy) v_u_23, (ref) v_u_11, (ref) v_u_12
+						if v_u_14 == v_u_23 then
+							v_u_11.PlaceholderText = v_u_12
+						end
+					end)
+					return
+				else
+					v_u_13 = true
+					local v24 = v_u_2.InvokeServer
+					local v25 = v_u_2
+					local v26, v27, v28 = pcall(v24, v25, v22)
+					v_u_13 = false
+					if v26 then
+						local v29 = typeof(v28) ~= "string" and (v27 and "Code redeemed!" or "That didn\'t work.") or v28
+						v_u_3.alert(v29)
+						v_u_14 = v_u_14 + 1
+						local v_u_30 = v_u_14
+						v_u_11.Text = ""
+						v_u_11.PlaceholderText = v29
+						task.delay(3, function()
+							-- upvalues: (ref) v_u_14, (copy) v_u_30, (ref) v_u_11, (ref) v_u_12
+							if v_u_14 == v_u_30 then
+								v_u_11.PlaceholderText = v_u_12
+							end
+						end)
+					else
+						warn((("Codes: redeem failed: %*"):format(v27)))
+						v_u_3.alert("Couldn\'t reach the server. Try again!")
+						v_u_14 = v_u_14 + 1
+						local v_u_31 = v_u_14
+						v_u_11.Text = ""
+						v_u_11.PlaceholderText = "Couldn\'t reach the server. Try again!"
+						task.delay(3, function()
+							-- upvalues: (ref) v_u_14, (copy) v_u_31, (ref) v_u_11, (ref) v_u_12
+							if v_u_14 == v_u_31 then
+								v_u_11.PlaceholderText = v_u_12
+							end
+						end)
+					end
+				end
+			end
+		end
+		p5(v_u_6, v_u_32, "RedeemButton")
+		v_u_11.FocusLost:Connect(function(p33)
+			-- upvalues: (copy) v_u_32
+			if p33 then
+				v_u_32()
+			end
+		end)
+		require(script.Parent:WaitForChild("WaxBoostLine")).start()
+		v_u_1:GetAttributeChangedSignal("CodesActive"):Connect(v21)
+		v_u_7:GetPropertyChangedSignal("TextBounds"):Connect(v19)
+		v_u_7:GetPropertyChangedSignal("AbsoluteSize"):Connect(v19)
+		v8.Text = "Join our Community Server for codes!"
+		v_u_7.Text = "Community Rewards"
+		v19()
+		local v34 = v_u_1:GetAttribute("CodesActive") == true
+		v_u_6.Visible = v34
+		v_u_7.Visible = v34
+	end
+}
