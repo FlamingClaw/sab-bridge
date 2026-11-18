@@ -1,0 +1,905 @@
+-- DATA
+{
+  ApplePieButter = {
+    displayName = "Apple Pie Butter",
+    income = 312500000000000,
+    name = "ApplePieButter",
+    price = 3125000000000000000,
+    rarity = "Picnic",
+    waxDuration = 19800,
+  },
+  BlackKittenButter = {
+    displayName = "Black Kitten Butter",
+    hiddenAfter = 1794787200,
+    income = 0.9,
+    incomeType = "MultBest",
+    name = "BlackKittenButter",
+    price = 700000000000,
+    rarity = "Limited",
+    waxDuration = 15,
+  },
+  BlossomButter = {
+    displayName = "Blossom Butter",
+    income = 40000,
+    name = "BlossomButter",
+    price = 25000000,
+    rarity = "Legendary",
+    waxDuration = 1875,
+  },
+  BlueberryButter = {
+    displayName = "Blueberry Butter",
+    income = 25,
+    name = "BlueberryButter",
+    price = 2500,
+    rarity = "Rare",
+    waxDuration = 75,
+  },
+  BobaButter = {
+    displayName = "Boba Butter",
+    income = 100000,
+    name = "BobaButter",
+    price = 625000000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  BreakfastButter = {
+    displayName = "Breakfast Butter",
+    income = 156250000000000,
+    name = "BreakfastButter",
+    price = 1562500000000000000,
+    rarity = "Picnic",
+    waxDuration = 19800,
+  },
+  CakeButter = {
+    displayName = "Cake Butter",
+    income = 2500,
+    name = "CakeButter",
+    price = 500000,
+    rarity = "Epic",
+    waxDuration = 375,
+  },
+  CakePopButter = {
+    displayName = "Cake Pop Butter",
+    income = 400,
+    name = "CakePopButter",
+    price = 40000,
+    rarity = "Rare",
+    waxDuration = 75,
+  },
+  CantaloupeButter = {
+    displayName = "Cantaloupe Butter",
+    income = 19531250000000,
+    name = "CantaloupeButter",
+    price = 195312500000000000,
+    rarity = "Picnic",
+    waxDuration = 19800,
+  },
+  CheesecakeButter = {
+    displayName = "Cheesecake Butter",
+    income = 3125000000000,
+    name = "CheesecakeButter",
+    price = 31250000000000000,
+    rarity = "Sugar Rush",
+    waxDuration = 16200,
+  },
+  CherryButter = {
+    displayName = "Cherry Butter",
+    income = 390625000000,
+    name = "CherryButter",
+    price = 3906250000000000,
+    rarity = "Sugar Rush",
+    waxDuration = 16200,
+  },
+  ChocolateButter = {
+    displayName = "Chocolate Butter",
+    income = 20,
+    name = "ChocolateButter",
+    price = 200,
+    rarity = "Common",
+    waxDuration = 15,
+  },
+  ChocolateFountainButter = {
+    displayName = "Chocolate Fountain Butter",
+    income = 62500000000,
+    name = "ChocolateFountainButter",
+    price = 625000000000000,
+    rarity = "Dream",
+    waxDuration = 12600,
+  },
+  ChurroButter = {
+    displayName = "Churro Butter",
+    income = 7812500000,
+    name = "ChurroButter",
+    price = 78125000000000,
+    rarity = "Dream",
+    waxDuration = 12600,
+  },
+  CinnamonRollButter = {
+    displayName = "Cinnamon Roll Butter",
+    income = 39062500000000,
+    name = "CinnamonRollButter",
+    price = 390625000000000000,
+    rarity = "Picnic",
+    waxDuration = 19800,
+  },
+  CookieButter = {
+    displayName = "Cookie Butter",
+    income = 80000,
+    name = "CookieButter",
+    price = 50000000,
+    rarity = "Legendary",
+    waxDuration = 1875,
+  },
+  CottonCandyButter = {
+    displayName = "Cotton Candy Butter",
+    income = 50000,
+    name = "CottonCandyButter",
+    price = 312500000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  CreamPuffButter = {
+    displayName = "Cream Puff Butter",
+    income = 1562500000000,
+    name = "CreamPuffButter",
+    price = 15625000000000000,
+    rarity = "Sugar Rush",
+    waxDuration = 16200,
+  },
+  CremeBruleeButter = {
+    displayName = "Crème Brûlée Butter",
+    income = 125000000000,
+    name = "CremeBruleeButter",
+    price = 1250000000000000,
+    rarity = "Dream",
+    waxDuration = 12600,
+  },
+  DragonfruitButter = {
+    displayName = "Dragonfruit Butter",
+    income = 20000000,
+    name = "DragonfruitButter",
+    price = 125000000000,
+    rarity = "Celestial",
+    waxDuration = 5400,
+  },
+  DubaiButter = {
+    displayName = "Dubai Butter",
+    income = 10000,
+    name = "DubaiButter",
+    price = 6250000,
+    rarity = "Legendary",
+    waxDuration = 1875,
+  },
+  GrapeButter = {
+    displayName = "Grape Butter",
+    income = 1250,
+    name = "GrapeButter",
+    price = 250000,
+    rarity = "Epic",
+    waxDuration = 375,
+  },
+  GummyButter = {
+    displayName = "Gummy Butter",
+    income = 20000,
+    name = "GummyButter",
+    price = 12500000,
+    rarity = "Legendary",
+    waxDuration = 1875,
+  },
+  HoneyToastButter = {
+    displayName = "Honey Toast Butter",
+    income = 31250000000,
+    name = "HoneyToastButter",
+    price = 312500000000000,
+    rarity = "Dream",
+    waxDuration = 12600,
+  },
+  IcecreamButter = {
+    displayName = "Icecream Butter",
+    income = 200000,
+    name = "IcecreamButter",
+    price = 1250000000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  KeyboardButter = {
+    displayName = "Keyboard Butter",
+    income = 5,
+    incomeType = "MultBest",
+    name = "KeyboardButter",
+    price = 1000000000000,
+    rarity = "Limited",
+    squishStyle = "Keycap",
+    waxDuration = 15,
+  },
+  MacaronButter = {
+    displayName = "Macaron Butter",
+    income = 3750,
+    name = "MacaronButter",
+    price = 750000,
+    rarity = "Epic",
+    waxDuration = 375,
+  },
+  MarshmellowButter = {
+    displayName = "Marshmellow Butter",
+    income = 100,
+    name = "MarshmellowButter",
+    price = 10000,
+    rarity = "Rare",
+    waxDuration = 75,
+  },
+  MatchaButter = {
+    displayName = "Matcha Butter",
+    income = 1600000,
+    name = "MatchaButter",
+    price = 10000000000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  MintChocoButter = {
+    displayName = "Mint Choco Butter",
+    income = 1250000000,
+    name = "MintChocoButter",
+    price = 12500000000000,
+    rarity = "Divine",
+    waxDuration = 9000,
+  },
+  MochiButter = {
+    displayName = "Mochi Butter",
+    income = 300000,
+    name = "MochiButter",
+    price = 1875000000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  MozzarellaButter = {
+    displayName = "Mozzarella Butter",
+    income = 800000,
+    name = "MozzarellaButter",
+    price = 5000000000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  MuffinButter = {
+    displayName = "Muffin Butter",
+    income = 10000,
+    name = "MuffinButter",
+    price = 2000000,
+    rarity = "Epic",
+    waxDuration = 375,
+  },
+  NeedohButter = {
+    displayName = "Needoh Butter",
+    income = 200,
+    name = "NeedohButter",
+    price = 20000,
+    rarity = "Rare",
+    waxDuration = 75,
+  },
+  OrangeButter = {
+    displayName = "Orange Butter",
+    income = 625,
+    name = "OrangeButter",
+    price = 125000,
+    rarity = "Epic",
+    waxDuration = 375,
+  },
+  PeachButter = {
+    displayName = "Peach Butter",
+    income = 156250000,
+    name = "PeachButter",
+    price = 1562500000000,
+    rarity = "Divine",
+    waxDuration = 9000,
+  },
+  PeanutButter = {
+    displayName = "Peanut Butter",
+    income = 40,
+    name = "PeanutButter",
+    price = 400,
+    rarity = "Common",
+    waxDuration = 15,
+  },
+  PistachioButter = {
+    displayName = "Pistachio Butter",
+    income = 312500000,
+    name = "PistachioButter",
+    price = 3125000000000,
+    rarity = "Divine",
+    waxDuration = 9000,
+  },
+  PopItButter = {
+    displayName = "Pop It Butter",
+    income = 1,
+    incomeType = "MultBest",
+    name = "PopItButter",
+    price = 900000000000,
+    rarity = "Limited",
+    squishStyle = "Pop",
+    waxDuration = 15,
+  },
+  PopcornButter = {
+    displayName = "Popcorn Butter",
+    income = 5000,
+    name = "PopcornButter",
+    price = 1000000,
+    rarity = "Epic",
+    waxDuration = 375,
+  },
+  PurinButter = {
+    displayName = "Purin Butter",
+    income = 40000000,
+    name = "PurinButter",
+    price = 250000000000,
+    rarity = "Celestial",
+    waxDuration = 5400,
+  },
+  RoyalButter = {
+    displayName = "Royal Butter",
+    income = 400000,
+    name = "RoyalButter",
+    price = 2500000000,
+    rarity = "Mythic",
+    waxDuration = 3200,
+  },
+  SaltedButter = {
+    displayName = "Salted Butter",
+    income = 5,
+    name = "SaltedButter",
+    price = 50,
+    rarity = "Common",
+    waxDuration = 15,
+  },
+  SoufflePancakeButter = {
+    displayName = "Souffle Pancake Butter",
+    income = 625000000,
+    name = "SoufflePancakeButter",
+    price = 6250000000000,
+    rarity = "Divine",
+    waxDuration = 9000,
+  },
+  SpicyButter = {
+    displayName = "Spicy Butter",
+    income = 160000,
+    name = "SpicyButter",
+    price = 100000000,
+    rarity = "Legendary",
+    waxDuration = 1875,
+  },
+  StrawberryButter = {
+    displayName = "Strawberry Butter",
+    income = 50,
+    name = "StrawberryButter",
+    price = 5000,
+    rarity = "Rare",
+    waxDuration = 75,
+  },
+  StrawberryCrepeButter = {
+    displayName = "Strawberry Crepe Butter",
+    income = 781250000000,
+    name = "StrawberryCrepeButter",
+    price = 7812500000000000,
+    rarity = "Sugar Rush",
+    waxDuration = 16200,
+  },
+  StrawberryDaifukuButter = {
+    displayName = "Strawberry Daifuku Butter",
+    income = 2500000000,
+    name = "StrawberryDaifukuButter",
+    price = 25000000000000,
+    rarity = "Divine",
+    waxDuration = 9000,
+  },
+  StrawberryDonutButter = {
+    displayName = "Strawberry Donut Butter",
+    income = 15625000000,
+    name = "StrawberryDonutButter",
+    price = 156250000000000,
+    rarity = "Dream",
+    waxDuration = 12600,
+  },
+  StrawberryMatchaButter = {
+    displayName = "Strawberry Matcha Butter",
+    income = 10000000,
+    name = "StrawberryMatchaButter",
+    price = 62500000000,
+    rarity = "Celestial",
+    waxDuration = 5400,
+  },
+  StrawberryShortcakeButter = {
+    displayName = "Strawberry Shortcake Butter",
+    income = 78125000000000,
+    name = "StrawberryShortcakeButter",
+    price = 781250000000000000,
+    rarity = "Picnic",
+    waxDuration = 19800,
+  },
+  SugarButter = {
+    displayName = "Sugar Butter",
+    income = 10,
+    name = "SugarButter",
+    price = 100,
+    rarity = "Common",
+    waxDuration = 15,
+  },
+  TanghuluButter = {
+    displayName = "Tanghulu Butter",
+    income = 60000,
+    name = "TanghuluButter",
+    price = 37500000,
+    rarity = "Legendary",
+    waxDuration = 1875,
+  },
+  TiramisuButter = {
+    displayName = "Tiramisu Butter",
+    income = 6250000000000,
+    name = "TiramisuButter",
+    price = 62500000000000000,
+    rarity = "Sugar Rush",
+    waxDuration = 16200,
+  },
+  UbeButter = {
+    displayName = "Ube Butter",
+    income = 80000000,
+    name = "UbeButter",
+    price = 500000000000,
+    rarity = "Celestial",
+    waxDuration = 5400,
+  },
+  WatermelonButter = {
+    displayName = "Watermelon Butter",
+    income = 5000000,
+    name = "WatermelonButter",
+    price = 31250000000,
+    rarity = "Celestial",
+    waxDuration = 5400,
+  },
+  WitchyPumpkinButter = {
+    displayName = "Witchy Pumpkin Butter",
+    hiddenAfter = 1794787200,
+    income = 2,
+    incomeType = "MultBest",
+    name = "WitchyPumpkinButter",
+    price = 800000000000,
+    rarity = "Limited",
+    waxDuration = 15,
+  },
+}
+
+-- DECOMPILED
+local v1 = require(script.Parent:WaitForChild("HalloweenConfig"))
+local v2 = {
+	["SaltedButter"] = {
+		["price"] = 50,
+		["waxDuration"] = 15,
+		["rarity"] = "Common",
+		["displayName"] = "Salted Butter",
+		["name"] = "SaltedButter"
+	},
+	["SugarButter"] = {
+		["price"] = 100,
+		["waxDuration"] = 15,
+		["rarity"] = "Common",
+		["displayName"] = "Sugar Butter",
+		["name"] = "SugarButter"
+	},
+	["ChocolateButter"] = {
+		["price"] = 200,
+		["waxDuration"] = 15,
+		["rarity"] = "Common",
+		["displayName"] = "Chocolate Butter",
+		["name"] = "ChocolateButter"
+	},
+	["PeanutButter"] = {
+		["price"] = 400,
+		["waxDuration"] = 15,
+		["rarity"] = "Common",
+		["displayName"] = "Peanut Butter",
+		["name"] = "PeanutButter"
+	},
+	["BlueberryButter"] = {
+		["price"] = 2500,
+		["waxDuration"] = 75,
+		["rarity"] = "Rare",
+		["displayName"] = "Blueberry Butter",
+		["name"] = "BlueberryButter"
+	},
+	["StrawberryButter"] = {
+		["price"] = 5000,
+		["waxDuration"] = 75,
+		["rarity"] = "Rare",
+		["displayName"] = "Strawberry Butter",
+		["name"] = "StrawberryButter"
+	},
+	["MarshmellowButter"] = {
+		["price"] = 10000,
+		["waxDuration"] = 75,
+		["rarity"] = "Rare",
+		["displayName"] = "Marshmellow Butter",
+		["name"] = "MarshmellowButter"
+	},
+	["NeedohButter"] = {
+		["price"] = 20000,
+		["waxDuration"] = 75,
+		["rarity"] = "Rare",
+		["displayName"] = "Needoh Butter",
+		["name"] = "NeedohButter"
+	},
+	["CakePopButter"] = {
+		["price"] = 40000,
+		["waxDuration"] = 75,
+		["rarity"] = "Rare",
+		["displayName"] = "Cake Pop Butter",
+		["name"] = "CakePopButter"
+	},
+	["OrangeButter"] = {
+		["price"] = 125000,
+		["waxDuration"] = 375,
+		["rarity"] = "Epic",
+		["displayName"] = "Orange Butter",
+		["name"] = "OrangeButter"
+	},
+	["GrapeButter"] = {
+		["price"] = 250000,
+		["waxDuration"] = 375,
+		["rarity"] = "Epic",
+		["displayName"] = "Grape Butter",
+		["name"] = "GrapeButter"
+	},
+	["CakeButter"] = {
+		["price"] = 500000,
+		["waxDuration"] = 375,
+		["rarity"] = "Epic",
+		["displayName"] = "Cake Butter",
+		["name"] = "CakeButter"
+	},
+	["MacaronButter"] = {
+		["price"] = 750000,
+		["waxDuration"] = 375,
+		["rarity"] = "Epic",
+		["displayName"] = "Macaron Butter",
+		["name"] = "MacaronButter"
+	},
+	["PopcornButter"] = {
+		["price"] = 1000000,
+		["waxDuration"] = 375,
+		["rarity"] = "Epic",
+		["displayName"] = "Popcorn Butter",
+		["name"] = "PopcornButter"
+	},
+	["MuffinButter"] = {
+		["price"] = 2000000,
+		["waxDuration"] = 375,
+		["rarity"] = "Epic",
+		["displayName"] = "Muffin Butter",
+		["name"] = "MuffinButter"
+	},
+	["DubaiButter"] = {
+		["price"] = 6250000,
+		["waxDuration"] = 1875,
+		["rarity"] = "Legendary",
+		["displayName"] = "Dubai Butter",
+		["name"] = "DubaiButter"
+	},
+	["GummyButter"] = {
+		["price"] = 12500000,
+		["waxDuration"] = 1875,
+		["rarity"] = "Legendary",
+		["displayName"] = "Gummy Butter",
+		["name"] = "GummyButter"
+	},
+	["BlossomButter"] = {
+		["price"] = 25000000,
+		["waxDuration"] = 1875,
+		["rarity"] = "Legendary",
+		["displayName"] = "Blossom Butter",
+		["name"] = "BlossomButter"
+	},
+	["TanghuluButter"] = {
+		["price"] = 37500000,
+		["waxDuration"] = 1875,
+		["rarity"] = "Legendary",
+		["displayName"] = "Tanghulu Butter",
+		["name"] = "TanghuluButter"
+	},
+	["CookieButter"] = {
+		["price"] = 50000000,
+		["waxDuration"] = 1875,
+		["rarity"] = "Legendary",
+		["displayName"] = "Cookie Butter",
+		["name"] = "CookieButter"
+	},
+	["SpicyButter"] = {
+		["price"] = 100000000,
+		["waxDuration"] = 1875,
+		["rarity"] = "Legendary",
+		["displayName"] = "Spicy Butter",
+		["name"] = "SpicyButter"
+	},
+	["CottonCandyButter"] = {
+		["price"] = 312500000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Cotton Candy Butter",
+		["name"] = "CottonCandyButter"
+	},
+	["BobaButter"] = {
+		["price"] = 625000000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Boba Butter",
+		["name"] = "BobaButter"
+	},
+	["IcecreamButter"] = {
+		["price"] = 1250000000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Icecream Butter",
+		["name"] = "IcecreamButter"
+	},
+	["MochiButter"] = {
+		["price"] = 1875000000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Mochi Butter",
+		["name"] = "MochiButter"
+	},
+	["RoyalButter"] = {
+		["price"] = 2500000000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Royal Butter",
+		["name"] = "RoyalButter"
+	},
+	["MozzarellaButter"] = {
+		["price"] = 5000000000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Mozzarella Butter",
+		["name"] = "MozzarellaButter"
+	},
+	["MatchaButter"] = {
+		["price"] = 10000000000,
+		["waxDuration"] = 3200,
+		["rarity"] = "Mythic",
+		["displayName"] = "Matcha Butter",
+		["name"] = "MatchaButter"
+	},
+	["WatermelonButter"] = {
+		["price"] = 31250000000,
+		["waxDuration"] = 5400,
+		["rarity"] = "Celestial",
+		["displayName"] = "Watermelon Butter",
+		["name"] = "WatermelonButter"
+	},
+	["StrawberryMatchaButter"] = {
+		["price"] = 62500000000,
+		["waxDuration"] = 5400,
+		["rarity"] = "Celestial",
+		["displayName"] = "Strawberry Matcha Butter",
+		["name"] = "StrawberryMatchaButter"
+	},
+	["DragonfruitButter"] = {
+		["price"] = 125000000000,
+		["waxDuration"] = 5400,
+		["rarity"] = "Celestial",
+		["displayName"] = "Dragonfruit Butter",
+		["name"] = "DragonfruitButter"
+	},
+	["PurinButter"] = {
+		["price"] = 250000000000,
+		["waxDuration"] = 5400,
+		["rarity"] = "Celestial",
+		["displayName"] = "Purin Butter",
+		["name"] = "PurinButter"
+	},
+	["UbeButter"] = {
+		["price"] = 500000000000,
+		["waxDuration"] = 5400,
+		["rarity"] = "Celestial",
+		["displayName"] = "Ube Butter",
+		["name"] = "UbeButter"
+	},
+	["PeachButter"] = {
+		["price"] = 1562500000000,
+		["waxDuration"] = 9000,
+		["rarity"] = "Divine",
+		["displayName"] = "Peach Butter",
+		["name"] = "PeachButter"
+	},
+	["MintChocoButter"] = {
+		["price"] = 12500000000000,
+		["waxDuration"] = 9000,
+		["rarity"] = "Divine",
+		["displayName"] = "Mint Choco Butter",
+		["name"] = "MintChocoButter"
+	},
+	["SoufflePancakeButter"] = {
+		["price"] = 6250000000000,
+		["waxDuration"] = 9000,
+		["rarity"] = "Divine",
+		["displayName"] = "Souffle Pancake Butter",
+		["name"] = "SoufflePancakeButter"
+	},
+	["PistachioButter"] = {
+		["price"] = 3125000000000,
+		["waxDuration"] = 9000,
+		["rarity"] = "Divine",
+		["displayName"] = "Pistachio Butter",
+		["name"] = "PistachioButter"
+	},
+	["StrawberryDaifukuButter"] = {
+		["price"] = 25000000000000,
+		["waxDuration"] = 9000,
+		["rarity"] = "Divine",
+		["displayName"] = "Strawberry Daifuku Butter",
+		["name"] = "StrawberryDaifukuButter"
+	},
+	["ChurroButter"] = {
+		["price"] = 78125000000000,
+		["waxDuration"] = 12600,
+		["rarity"] = "Dream",
+		["displayName"] = "Churro Butter",
+		["name"] = "ChurroButter"
+	},
+	["StrawberryDonutButter"] = {
+		["price"] = 156250000000000,
+		["waxDuration"] = 12600,
+		["rarity"] = "Dream",
+		["displayName"] = "Strawberry Donut Butter",
+		["name"] = "StrawberryDonutButter"
+	},
+	["HoneyToastButter"] = {
+		["price"] = 312500000000000,
+		["waxDuration"] = 12600,
+		["rarity"] = "Dream",
+		["displayName"] = "Honey Toast Butter",
+		["name"] = "HoneyToastButter"
+	},
+	["ChocolateFountainButter"] = {
+		["price"] = 625000000000000,
+		["waxDuration"] = 12600,
+		["rarity"] = "Dream",
+		["displayName"] = "Chocolate Fountain Butter",
+		["name"] = "ChocolateFountainButter"
+	},
+	["CremeBruleeButter"] = {
+		["price"] = 1250000000000000,
+		["waxDuration"] = 12600,
+		["rarity"] = "Dream",
+		["displayName"] = "Cr\195\168me Br\195\187l\195\169e Butter",
+		["name"] = "CremeBruleeButter"
+	},
+	["CherryButter"] = {
+		["price"] = 3906250000000000,
+		["waxDuration"] = 16200,
+		["rarity"] = "Sugar Rush",
+		["displayName"] = "Cherry Butter",
+		["name"] = "CherryButter"
+	},
+	["StrawberryCrepeButter"] = {
+		["price"] = 7812500000000000,
+		["waxDuration"] = 16200,
+		["rarity"] = "Sugar Rush",
+		["displayName"] = "Strawberry Crepe Butter",
+		["name"] = "StrawberryCrepeButter"
+	},
+	["CreamPuffButter"] = {
+		["price"] = 1.5625e16,
+		["waxDuration"] = 16200,
+		["rarity"] = "Sugar Rush",
+		["displayName"] = "Cream Puff Butter",
+		["name"] = "CreamPuffButter"
+	},
+	["CheesecakeButter"] = {
+		["price"] = 3.125e16,
+		["waxDuration"] = 16200,
+		["rarity"] = "Sugar Rush",
+		["displayName"] = "Cheesecake Butter",
+		["name"] = "CheesecakeButter"
+	},
+	["TiramisuButter"] = {
+		["price"] = 6.25e16,
+		["waxDuration"] = 16200,
+		["rarity"] = "Sugar Rush",
+		["displayName"] = "Tiramisu Butter",
+		["name"] = "TiramisuButter"
+	},
+	["CantaloupeButter"] = {
+		["price"] = 1.953125e17,
+		["waxDuration"] = 19800,
+		["rarity"] = "Picnic",
+		["displayName"] = "Cantaloupe Butter",
+		["name"] = "CantaloupeButter"
+	},
+	["CinnamonRollButter"] = {
+		["price"] = 3.90625e17,
+		["waxDuration"] = 19800,
+		["rarity"] = "Picnic",
+		["displayName"] = "Cinnamon Roll Butter",
+		["name"] = "CinnamonRollButter"
+	},
+	["StrawberryShortcakeButter"] = {
+		["price"] = 7.8125e17,
+		["waxDuration"] = 19800,
+		["rarity"] = "Picnic",
+		["displayName"] = "Strawberry Shortcake Butter",
+		["name"] = "StrawberryShortcakeButter"
+	},
+	["BreakfastButter"] = {
+		["price"] = 1.5625e18,
+		["waxDuration"] = 19800,
+		["rarity"] = "Picnic",
+		["displayName"] = "Breakfast Butter",
+		["name"] = "BreakfastButter"
+	},
+	["ApplePieButter"] = {
+		["price"] = 3.125e18,
+		["waxDuration"] = 19800,
+		["rarity"] = "Picnic",
+		["displayName"] = "Apple Pie Butter",
+		["name"] = "ApplePieButter"
+	},
+	["KeyboardButter"] = {
+		["price"] = 1000000000000,
+		["waxDuration"] = 15,
+		["rarity"] = "Limited",
+		["displayName"] = "Keyboard Butter",
+		["name"] = "KeyboardButter",
+		["income"] = 5,
+		["incomeType"] = "MultBest",
+		["squishStyle"] = "Keycap"
+	},
+	["PopItButter"] = {
+		["price"] = 900000000000,
+		["waxDuration"] = 15,
+		["rarity"] = "Limited",
+		["displayName"] = "Pop It Butter",
+		["name"] = "PopItButter",
+		["income"] = 1,
+		["incomeType"] = "MultBest",
+		["squishStyle"] = "Pop"
+	},
+	["WitchyPumpkinButter"] = {
+		["price"] = 800000000000,
+		["waxDuration"] = 15,
+		["rarity"] = "Limited",
+		["displayName"] = "Witchy Pumpkin Butter",
+		["name"] = "WitchyPumpkinButter",
+		["income"] = 2,
+		["incomeType"] = "MultBest",
+		["hiddenAfter"] = nil,
+		["hiddenAfter"] = v1.endsAt
+	},
+	["BlackKittenButter"] = {
+		["price"] = 700000000000,
+		["waxDuration"] = 15,
+		["rarity"] = "Limited",
+		["displayName"] = "Black Kitten Butter",
+		["name"] = "BlackKittenButter",
+		["income"] = 0.9,
+		["incomeType"] = "MultBest",
+		["hiddenAfter"] = nil,
+		["hiddenAfter"] = v1.endsAt
+	}
+}
+local v3 = {
+	["Common"] = 1,
+	["Rare"] = 0.1,
+	["Epic"] = 0.05,
+	["Legendary"] = 0.016,
+	["Mythic"] = 0.0016,
+	["Celestial"] = 0.0016,
+	["Divine"] = 0.001,
+	["Dream"] = 0.001,
+	["Sugar Rush"] = 0.001,
+	["Picnic"] = 0.001
+}
+for _, v4 in v2 do
+	if v4.income then
+		continue
+	end
+	local v5 = v4.price / 10 * v3[v4.rarity]
+	v4.income = math.floor(v5)
+end
+return v2
