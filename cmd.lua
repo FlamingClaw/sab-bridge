@@ -1,26 +1,25 @@
---id:1794965913949
+--id:1794966415727
 local B = ...
 local LP = game.Players.LocalPlayer
 local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
-local st = plot.WaxStations["1"]
-local ph = st.SquishyPlaceHolder
-local tl = ph.TimerGui:FindFirstChildWhichIsA("TextLabel", true)
-local fw = ph.FinishWaxAttachment.FinishWaxPrompt
-local last = ""
-local t0 = os.clock()
-local changes = {}
-st.AttributeChanged:Connect(function(a) changes[#changes+1] = string.format("%.0fs attr %s=%s", os.clock() - t0, a, tostring(st:GetAttribute(a))) end)
-ph.ChildRemoved:Connect(function(c) changes[#changes+1] = string.format("%.0fs removed %s", os.clock() - t0, c.Name) end)
-ph.ChildAdded:Connect(function(c) changes[#changes+1] = string.format("%.0fs added %s", os.clock() - t0, c.Name) end)
-local samples = {}
-while os.clock() - t0 < 400 do
-  local s = string.format("timer=%s has=%s finishPrompt=%s timerGuiOn=%s", tl.Text, tostring(st:GetAttribute("HasSquishy")), tostring(fw.Enabled), tostring(ph.TimerGui.Enabled))
-  if s ~= last then samples[#samples+1] = string.format("%.0fs %s (srv %.0f)", os.clock() - t0, s, workspace:GetServerTimeNow() - (st:GetAttribute("PourEnd") or 0)) last = s end
-  if not st:GetAttribute("HasSquishy") then task.wait(3) break end
-  task.wait(2)
+local now = workspace:GetServerTimeNow()
+local function parse(s)
+  if type(s) ~= "string" or s:find("-") then return nil end
+  local p = {}
+  for n in s:gmatch("%d+") do p[#p+1] = tonumber(n) end
+  if #p == 2 then return p[1]*60+p[2] elseif #p == 3 then return p[1]*3600+p[2]*60+p[3] end
 end
-print(table.concat(samples, "\n"))
-print("-- events") print(table.concat(changes, "\n"))
-local ok, s2 = pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State", nil) end)
-local g = 0 if ok then for _, e in ipairs(s2.state.entries) do if e.glaze ~= "" then g = g + 1 end end end
-print("stack", ok and #s2.state.entries, "glazed", g)
+for _, s in ipairs(plot.WaxStations:GetChildren()) do
+  if s:GetAttribute("HasSquishy") then
+    local ph = s:FindFirstChild("SquishyPlaceHolder")
+    local tg = ph and ph:FindFirstChild("TimerGui")
+    local tl = tg and tg:FindFirstChildWhichIsA("TextLabel", true)
+    local e = s:GetAttribute("PourEnd")
+    local lab = tl and parse(tl.Text)
+    print(("st %-3s label %-9s =%6s  PourEnd-now %6s  gap %5s  helps %s full %s long %s tgOn %s"):format(s.Name, tl and tl.Text or "?", tostring(lab),
+      e and math.floor(e-now) or "-", (lab and e) and math.floor(lab-(e-now)) or "-", tostring(s:GetAttribute("Helpers")), tostring(s:GetAttribute("PourFull")), tostring(s:GetAttribute("PourLong")), tostring(tg and tg.Enabled)))
+  end
+end
+print("Teams", getgenv().SAB.CFG.Teams, "Lite", getgenv().SAB.CFG.Lite)
+local tags = game:GetService("CollectionService"):GetTags(plot.WaxStations["1"])
+print("tags st1", table.concat(tags, ","))
