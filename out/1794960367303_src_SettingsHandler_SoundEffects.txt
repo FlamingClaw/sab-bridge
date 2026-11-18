@@ -1,0 +1,42 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("SoundService")
+local v_u_3 = v_u_2:WaitForChild("SFX")
+local v4 = {}
+local function v_u_6(p5) -- name: route
+	-- upvalues: (copy) v_u_3
+	if p5:IsA("Sound") and p5.SoundGroup == nil then
+		p5.SoundGroup = v_u_3
+	end
+end
+function v4.setOn(p7) -- name: setOn
+	-- upvalues: (copy) v_u_3
+	v_u_3.Volume = p7 and 1 or 0
+end
+function v4.init() -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_6, (copy) v_u_2, (copy) v_u_1
+	local v8 = workspace
+	for _, v9 in v8:GetDescendants() do
+		if not v9:IsA("Sound") or v9.SoundGroup ~= nil then
+			continue
+		end
+		v9.SoundGroup = v_u_3
+	end
+	v8.DescendantAdded:Connect(v_u_6)
+	local v10 = v_u_2
+	for _, v11 in v10:GetDescendants() do
+		if not v11:IsA("Sound") or v11.SoundGroup ~= nil then
+			continue
+		end
+		v11.SoundGroup = v_u_3
+	end
+	v10.DescendantAdded:Connect(v_u_6)
+	local v12 = v_u_1.LocalPlayer:WaitForChild("PlayerGui")
+	for _, v13 in v12:GetDescendants() do
+		if not v13:IsA("Sound") or v13.SoundGroup ~= nil then
+			continue
+		end
+		v13.SoundGroup = v_u_3
+	end
+	v12.DescendantAdded:Connect(v_u_6)
+end
+return v4
