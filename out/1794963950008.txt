@@ -1,0 +1,4 @@
+#1794963950008 OK in 41.66s
+trial 1: social wax 0 -> 0.2 after 0.9 s (server time 6.00)
+trial 2: social wax 0 -> 0.2 after 1.7 s (server time 20.10)
+trial 3: social wax 0 -> 0.2 after 1.8 s (server time 34.26)
