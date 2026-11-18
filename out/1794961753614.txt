@@ -1,0 +1,17 @@
+#1794961753614 OK in 0.00s
+loaded:	true	rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+running:	true	config:	apple pie
+PetInfo:	true	pets:	31
+wishes now:	Chicken 460s, Kitsune 622s, Unicorn 618s, Hamster 459s, Pony 710s, Parrot 623s, Triceratops 618s, Snail 624s
+owned:	30	/	60	team on:	money
+ wax st	1	ApplePieButter	1:27:20	helps	3
+ wax st	2	ApplePieButter	3:22:14	helps	2
+ wax st	3	ApplePieButter	3:24:22	helps	2
+ wax st	8	ApplePieButter	4:18:17	helps	0
+log:
+18:29:09 started by itself
+18:29:09 START
+18:29:08 catalog: 57 butters in 11 rarities
+18:29:08 remembered how to open crates directly
+18:29:08 v25 loaded
+18:29:08 loaded config apple pie
