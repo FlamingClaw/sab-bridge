@@ -1,0 +1,38 @@
+#1794964649048 OK in 0.05s
+owned	27	/	60
+19	Big Pony	pony	
+37	Snail		wax
+45	Parrot		glaze
+46	BobaAxolotl		
+48	MoonRabbit		
+52	Kitsune		farm,money,full
+54	Big PolarBear		wax
+57	Eagle		farm,money
+59	BobaAxolotl		money,full
+73	Big Capybara		farm,wax,glaze,money,full
+75	Big Capybara		farm,wax,glaze,money,full
+79	Parrot		glaze
+84	Parrot		
+88	Big Seal		full
+92	Parrot		
+93	Big Goat		wax
+94	Unicorn		glaze
+99	Big Jellyfish		glaze
+106	Kitsune		
+107	Goldfish		farm,money,full
+108	Kitsune		
+110	Elephant		
+111	Kitsune		
+112	Elephant		wax
+113	Goldfish		
+116	Eagle		farm
+117	Parrot		
+farm:	true	apple pie	AutoRoll	true	Rejoin	true	AutoStart	true	Crates	true	Collect	false	SellJunk	true
+autoexec installed:	true
+-- SAB autoloader: finds the saved SAB farm script and runs it on join.
+task.spawn(function()
+    task.wait(8)
+    if type(listfiles) ~= "function" or type(readfile) ~= "function" then return end
+    for _, d in ipairs({ "", "scripts", "Scripts", "Delta", "Delta/Scripts", "SAB" }) do
+        local o
+autoload:	apple pie
