@@ -1,0 +1,85 @@
+#1794960588377 OK in 0.01s
+plot	1
+CrateStand [Model]
+  Holder [Folder]
+  Spot [Part]
+    InfoGui [BillboardGui]
+      TitleLabel [TextLabel]
+        UIStroke [UIStroke]
+      PriceLabel [TextLabel]
+        UIStroke [UIStroke]
+    PromptAttachment [Attachment]
+      CratePrompt [ProximityPrompt]
+PROMPT	Workspace.Plots.1.CrateStand.Spot.PromptAttachment.CratePrompt	Enabled	false	Dist	14	LOS	false	Hold	0.20000000298023224	Action	Open	Obj	Crate
+SeeCrates	true
+== player attributes
+AutoRoll=true
+AutoRollOn=false
+AutoRollRules=adv:;butters:ApplePieButter
+AutoRollStop=Picnic
+BaseSkin=Celestial
+BestRarity=Picnic
+BoardHideAt=0
+BoardHideEver=false
+BoardHideOn=false
+BoardPlaceMoney=204
+BoardPlaceStackIncome=167
+BoardValueMoney=1.9379303480101245e+22
+BoardValueStackIncome=315625000000000000
+CmdrAdmin=false
+DailyBoostEndsAt=1794793440
+DailyBoostMult=2
+DailyButter=ApplePieButter
+DailyClaimable=true
+DailyDay=4
+DailyWeeks=0
+EditStackUnlockAt=5
+EditStackUnlocked=true
+FinishAllCredits=0
+FinishAllProduct=3729573529
+FinishCredits=0
+FriendBoost=0
+GoldenPulls=0
+GraphicsLow=true
+GuildUpGlaze=0.01
+GuildUpLuck=10
+HalloweenRank=12
+HalloweenReady=0
+IncomePerSecond=647331093750000000
+IndexRows=Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic
+Loaded=true
+LuckPercent=100
+LuckRange=9|10
+MoneyMult=20
+MoneyMultLevel=5
+MusicOn=false
+NightMode=false
+OfflineBoosts=+50% VIP · +25% guild
+OfflineEarnings=0
+OfflineSeconds=2739
+PaidRandomRestricted=false
+PerfPromptDeclinedAt=0
+PetCratePulls=9
+PetEquipBought=2
+PetExtraRolls=0
+PetGlazeBonus=0
+PetGlazeUp=0
+PetIncomeMult=1.5
+PetLongWax=0
+PetOfflineMult=1
+PetPriceMult=1
+PetPullCount=26279
+PetSocialWax=0.2
+PetWaxSpeed=0
+PetWishCredits=0
+PetsData={"pets":[{"nickname":"pony","ageSeconds":47790,"name":"Pony","variant":"Big","id":"19","gender":"M","named":true},{"ageSeconds":52800,"name":"Snail","variant":"","id":"37","gender":"F"},{"ageSeconds":1590,"name":"Parrot","variant":"","id":"45","gender":"F"},{"ageSeconds":990,"name":"BobaAxolotl","variant":"","id":"46","gender":"M"},{"ageSeconds":2490,"name":"MoonRabbit","variant":"","id":"48","gender":"M"},{"ageSeconds":70110,"name":"Kitsune","variant":"","id":"52","gender":"M"},{"ageSeconds":62820,"name":"PolarBear","variant":"Big","id":"54","gender":"F"},{"ageSeconds":87660,"name":"Eagle","variant":"","id":"57","gender":"M"},{"ageSeconds":20580,"name":"BobaAxolotl","variant":"","id":"59","gender":"F"},{"ageSeconds":24900,"name":"Capybara","variant":"Big","id":"73","gender":"F"},{"ageSeconds":24900,"name":"Capybara","variant":"Big","id":"75","gender":"F"},{"ageSeconds":810,"name":"Parrot","variant":"","id":"79","gender":"M"},{"ageSeconds":30,"name":"Parrot","variant":"","id":"84","gender":"F"},{"ageSeconds":210,"name":"GoldenRetriever","variant":"Big","id":"86","gender":"M"},{"ageSeconds":3480,"name":"Seal","variant":"Big","id":"88","gender":"F"},{"ageSeconds":0,"name":"Parrot","variant":"","id":"92","gender":"M"},{"ageSeconds":12900,"name":"Goat","variant":"Big","id":"93","gender":"F"},{"ageSeconds":5730,"name":"Unicorn","variant":"","id":"94","gender":"F"},{"ageSeconds":4470,"name":"Jellyfish","variant":"Big","id":"99","gender":"M"},{"ageSeconds":270,"name":"Giraffe","variant":"Big","id":"100","gender":"M"},{"ageSeconds":0,"name":"Kitsune","variant":"","id":"106","gender":"F"},{"ageSeconds":3870,"name":"Goldfish","variant":"","id":"107","gender":"M"},{"ageSeconds":600,"name":"Kitsune","variant":"","id":"108","gender":"F"},{"ageSeconds":2370,"name":"Elephant","variant":"","id":"110","gender":"F"},{"ageSeconds":0,"name":"Kitsune","variant":"","id":"111","gender":"M"},{"ageSeconds":20430,"name":"Elephant","variant":"","id":"112","gender":"F"},{"ageSeconds":19890,"name":"Goldfish","variant":"","id":"113","gender":"M"},{"ageSeconds":0,"name":"Llama","variant":"Big","id":"115","gender":"M"},{"ageSeconds":0,"name":"Eagle","variant":"","id":"116","gender":"M"},{"ageSeconds":0,"name":"Parrot","variant":"","id":"117","gender":"M"}],"teamsMax":6,"teams":[{"name":"money","pets":["75","73","59","112","113"]},{"name":"Luck","pets":["52","57","107","108","112"]},{"name":"time","pets":["54","37","93","112","88"]},{"name":"glaze","pets":["94","99","73","75","45"]}],"discovered":["Unicorn","Parrot","Bat","Owl","Frog","Snail","Pony","BobaAxolotl","Cat","Capybara","PolarBear","Eagle","Kitsune","MoonRabbit","Hamster","Goldfish","Chicken","Elephant","Goat","Cow","Seal","Jellyfish","Turtle","Bunny","Kangaroo","Giraffe","GuineaPig","Koala","GoldenRetriever","Llama"],"maxOwned":60,"arriving":[],"equipped":["75","73","59","112","113"],"slots":5}
+PlotNumber=1
+SavedSettings={"RollConfirmMode":"NewBest","SoundEffects":false,"PerformanceMode":true,"Music":false,"Vibrations":false}
+SeeCrates=true
+StarterPackBought=false
+SteadyIncomePerSecond=647331093750000000
+TradeRequestsOff=false
+VIP=true
+WaxHelpOff=false
+WaxStations=18
+WaxingCount=1
