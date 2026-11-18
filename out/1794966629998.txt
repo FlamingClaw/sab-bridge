@@ -1,0 +1,6 @@
+#1794966629998 OK in 0.00s
+bought	1	placed	1	sold	5	started	?	clock	2997.1436474509974
+2	wax/buy lines
+19:39:31 BOUGHT Apple Pie Butter for $0 via hold
+19:39:31 WAXED Apple Pie Butter #1 at 16 via hold
+stations children	18	free unlocked	5	attr	18
