@@ -1,0 +1,43 @@
+#1794961959901 OK in 7.16s
+IncomePerSecond=647331093750000000
+SteadyIncomePerSecond=647331093750000000
+MoneyMult=20
+MoneyMultLevel=5
+VIP=true
+PetIncomeMult=1.5
+FriendBoost=0
+DailyBoostMult=2
+DailyBoostEndsAt=1794793440
+GuildUpMoney=nil
+GuildPerkIncome=nil
+LuckPercent=100
+LuckRange=9|10
+OfflineBoosts=+50% VIP · +25% guild
+GuildPetGifts=nil
+CurrentWeather=nil
+WaxBoostEnds=nil
+FastWax=nil
+SuperFastWax=nil
+GuildPerkWax=nil
+GuildUpWax=nil
+GuildPerkGlaze=nil
+GuildUpGlaze=0.01
+GuildUpLuck=10
+GuildPerkLuck=nil
+ServerLuck=nil
+PetSocialWax=0.2
+PetWaxSpeed=0
+PetLongWax=0
+server now	1794961964.231704
+attr	Workspace	PlaytestLock	QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
+attr	ReplicatedStorage	AdminShowWeather	
+attr	ReplicatedStorage	AdminShowWeatherAt	1794960000
+attr	ReplicatedStorage	GuildPresetsEnabled	true
+attr	ReplicatedStorage	WeatherCycle	[]
+attr	ReplicatedStorage	CodesActive	true
+attr	Lighting	RBX_LightingTechnologyUnifiedMigration	true
+money team	stack income	647331093750000000	plain/base	20.509500000000003	golden/base	30.764250000000008	attr IPS	647331093750000000
+time team (no money pets)	stack income	392321875000000000	plain/base	12.43	golden/base	18.645	attr IPS	392321875000000000
+PetIncomeMult now	1
+money team again	stack income	647331093750000000	plain/base	20.509500000000003	golden/base	30.764250000000008	attr IPS	647331093750000000
+PetIncomeMult now	1.5
