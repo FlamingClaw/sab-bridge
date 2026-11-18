@@ -1,0 +1,184 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("TweenService")
+local v_u_3 = v1.LocalPlayer
+local v_u_4 = require(script.Parent.Parent.Parent:WaitForChild("Data"))
+local v_u_5 = require(script.Parent:WaitForChild("Burst"))
+local v_u_6 = Color3.new(1, 0.54902, 0.627451)
+local v_u_7 = TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+local v_u_8 = TweenInfo.new(2.25, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+local v_u_9 = { 1, 0.8 }
+local v_u_10 = { 0.85, 0.4 }
+local v11 = {}
+local v_u_12 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_23(p13, p14) -- name: add
+	-- upvalues: (copy) v_u_6, (copy) v_u_9, (copy) v_u_10, (copy) v_u_5, (copy) v_u_2, (copy) v_u_8, (copy) v_u_7
+	local v15 = Instance.new("PointLight")
+	v15.Name = "LoveGlow"
+	v15.Color = v_u_6
+	v15.Range = 7
+	v15.Brightness = 0.6
+	v15.Shadows = false
+	v15.Parent = p14
+	local v16 = Instance.new("Highlight")
+	v16.Name = "LoveHighlight"
+	v16.FillColor = v_u_6
+	v16.OutlineColor = v_u_6
+	v16.FillTransparency = v_u_9[1]
+	v16.OutlineTransparency = v_u_10[1]
+	v16.DepthMode = Enum.HighlightDepthMode.Occluded
+	v16.Adornee = p13.model
+	v16.Parent = p13.model
+	local v17 = v_u_5.height(p13)
+	local v18 = v_u_5.heartAt
+	local v19 = v17 + 0.9
+	local v20 = v18(p14, Vector3.new(0, v19, 0), 1)
+	v20.Name = "LoveHeart"
+	local v21 = { v_u_2:Create(v15, v_u_8, {
+			["Brightness"] = 1.4
+		}), v_u_2:Create(v16, v_u_8, {
+			["FillTransparency"] = v_u_9[2],
+			["OutlineTransparency"] = v_u_10[2]
+		}), v_u_2:Create(v20, v_u_7, {
+			["Size"] = UDim2.fromScale(1.3, 1.3)
+		}) }
+	for _, v22 in v21 do
+		v22:Play()
+	end
+	return {
+		["light"] = nil,
+		["highlight"] = nil,
+		["heart"] = nil,
+		["tweens"] = nil,
+		["nextFollow"] = 0,
+		["nextBounce"] = 0,
+		["looked"] = false,
+		["light"] = v15,
+		["highlight"] = v16,
+		["heart"] = v20,
+		["tweens"] = v21
+	}
+end
+local function v_u_27(p24) -- name: remove
+	-- upvalues: (copy) v_u_12
+	local v25 = v_u_12[p24]
+	if v25 then
+		v_u_12[p24] = nil
+		for _, v26 in v25.tweens do
+			v26:Cancel()
+		end
+		v25.light:Destroy()
+		v25.highlight:Destroy()
+		v25.heart:Destroy()
+	end
+end
+local function v_u_36(p28, p29, p30, p31, p32) -- name: follow
+	if p31 and (not p28.busy and (not p28:isPaused() and p32 >= p29.nextFollow)) then
+		local v33 = (p28.position - p30.Position) * Vector3.new(1, 0, 1)
+		local v34 = v33.Magnitude
+		if v34 <= 10 or v34 > 24 then
+			return
+		else
+			p29.nextFollow = p32 + 1.5
+			local v35 = p30.Position + v33.Unit * 5
+			if ((v35 - p31.Position) * Vector3.new(1, 0, 1)).Magnitude >= p31.Size.X / 2 + 3 then
+				p28:walkTo(v35, 4)
+			end
+		end
+	else
+		return
+	end
+end
+local function v_u_45(p37, p38, p39, p40, p41) -- name: lookBounce
+	local v42 = p39.Position - p40.CFrame.Position
+	local v43 = v42.Magnitude
+	if v43 < 0.1 or v43 > 45 then
+		p38.looked = false
+		return
+	else
+		local v44 = p40.CFrame.LookVector:Dot(v42.Unit)
+		if v44 < 0.95 then
+			p38.looked = false
+		elseif v44 >= 0.985 and (not p38.looked and p38.nextBounce <= p41) then
+			p38.looked = true
+			p38.nextBounce = p41 + 2.5
+			if not (p37.busy or p37.spinning) then
+				p37:jump(0.9, 0.4)
+			end
+		end
+	end
+end
+local function v_u_58(p46) -- name: tick
+	-- upvalues: (copy) v_u_3, (copy) v_u_4, (copy) v_u_12, (copy) v_u_27, (copy) v_u_23, (copy) v_u_36, (copy) v_u_45
+	local v47 = os.clock()
+	local v48 = v_u_3.Character
+	if v48 then
+		v48 = v48:FindFirstChild("HumanoidRootPart")
+	end
+	local v49 = workspace.CurrentCamera
+	local v50 = v_u_4.plot(v_u_3)
+	if v50 then
+		v50 = v50:FindFirstChild("Plate")
+	end
+	local v51
+	if v48 == nil or v50 == nil then
+		v51 = false
+	else
+		v51 = ((v48.Position - v50.Position) * Vector3.new(1, 0, 1)).Magnitude <= 45
+	end
+	if not v51 then
+		v50 = nil
+	end
+	for v52 in v_u_12 do
+		if not v52.destroyed and v52.model.Parent then
+			continue
+		end
+		v_u_27(v52)
+	end
+	for v53 in p46.walkers do
+		if v53.destroyed or not v53.model.Parent then
+			continue
+		end
+		local v54 = p46.ownId(v53)
+		local v55 = v53.model:FindFirstChild("Body")
+		local v56
+		if v54 == nil or v55 == nil then
+			v56 = false
+		else
+			v56 = p46.get(v54) >= 100
+		end
+		if v56 and v55 then
+			local v57 = v_u_12[v53]
+			if not v57 then
+				v57 = v_u_23(v53, v55)
+				v_u_12[v53] = v57
+			end
+			if v48 then
+				v_u_36(v53, v57, v48, v50, v47)
+			end
+			if not v49 then
+				continue
+			end
+			v_u_45(v53, v57, v55, v49, v47)
+		else
+			v_u_27(v53)
+		end
+	end
+end
+function v11.init(p_u_59) -- name: init
+	-- upvalues: (copy) v_u_58
+	task.spawn(function()
+		-- upvalues: (ref) v_u_58, (copy) p_u_59
+		while true do
+			repeat
+				task.wait(0.2)
+				local v60 = v_u_58
+				local v61 = p_u_59
+				local v62, v63 = pcall(v60, v61)
+			until not v62
+			warn((("[PetHandler.Petting.Love.Glow] %*"):format(v63)))
+		end
+	end)
+end
+return v11
