@@ -1,0 +1,8 @@
+#1794963693374 OK in 0.00s
+slots	6	equipBought	3	owned	30	/	60
+Big Capybara x2, Big Giraffe x1, Big Goat x1, Big GoldenRetriever x1, Big Jellyfish x1, Big Llama x1, Big PolarBear x1, Big Pony x1, Big Seal x1, BobaAxolotl x2, Eagle x2, Elephant x2, Goldfish x2, Kitsune x4, MoonRabbit x1, Parrot x5, Snail x1, Unicorn x1
+team	1	money	Big Capybara, Big Capybara, BobaAxolotl, Elephant, Goldfish
+team	2	Luck	Kitsune, Eagle, Goldfish, Kitsune, Elephant
+team	3	time	Big PolarBear, Snail, Big Goat, Elephant, Big Seal
+team	4	glaze	Unicorn, Big Jellyfish, Big Capybara, Big Capybara, Parrot
+equipped	75,73,59,112,113	FusePass	nil	BestRarity	Picnic
