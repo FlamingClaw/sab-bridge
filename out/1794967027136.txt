@@ -1,0 +1,3 @@
+#1794967027136 OK in 0.62s
+before	true	Name your Goat <font color="#f082aa">♀</font>
+after close()	false	focused	false
