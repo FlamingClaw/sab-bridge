@@ -1,0 +1,19 @@
+#1794964800993 OK in 26.08s
+sold	MoonRabbit	48	true	+$12B
+sold	Parrot	92	true	+$14B
+sold	Parrot	117	true	+$14B
+sold	Parrot	84	true	+$14B
+team 1 farm saved=true ok=true: Big Capybara, Big Capybara, Eagle, Eagle, Goldfish, Big Pony
+team 5 full saved=true ok=true: Big Capybara, Big Capybara, Goldfish, Big Pony, BobaAxolotl, Big Seal
+team 4 money saved=true ok=true: Big Capybara, Big Capybara, Goldfish, Big Pony, BobaAxolotl, Eagle
+config saved:	509	bytes | autoload:	apple pie	| autoexec v2:	true
+adopt:	watching the pen (23/60 pets)
+wish:	running: Unicorn 20m, Kitsune 20m, Snail 20m, Triceratops 20m, Elephant 20m, Goldfish 20m
+teams:	on: farm | next wax done in 16:17 (st 1)
+owned now:	23
+19:20:22 WISHED for Goldfish ($720T)
+19:20:22 WISHED for Elephant ($560T)
+19:20:21 WISHED for Triceratops ($520T)
+19:20:21 WISHED for Snail ($440T)
+19:20:21 WISHED for Kitsune ($320B)
+19:20:21 team: farm
