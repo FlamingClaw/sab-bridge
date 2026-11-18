@@ -1,0 +1,9 @@
+#1794962234676 OK in 5.32s
+running	true	config	apple pie	has DUMP button:	true	size check	115697
+rolled Strawberry Shortcake Butter [Picnic] - not ticked (sold out)
+18:37:17 started by itself
+18:37:17 START
+18:37:17 catalog: 57 butters in 11 rarities
+18:37:17 remembered how to open crates directly
+18:37:17 v25 loaded
+18:37:17 loaded config apple pie
