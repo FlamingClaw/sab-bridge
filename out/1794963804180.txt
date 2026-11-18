@@ -1,0 +1,6 @@
+#1794963804180 ERROR in 4.30s
+ERROR: cmd1794963804180:34: attempt to index nil with 'name'
+[string "hjqJERXuSJuknTAScJDr"]:366
+cmd1794963804180:34
+[string "hjqJERXuSJuknTAScJDr"]:366
+[string "hjqJERXuSJuknTAScJDr"]:366 function runCmd
