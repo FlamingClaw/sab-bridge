@@ -1,0 +1,8 @@
+#1794962661950 OK in 25.83s
+baseline: 21.7 fps
+billboards off (157): 26.6 fps
+my toppings hidden (8345 parts): 21.9 fps
+other plots hidden (2860 parts): 20.5 fps
+3D rendering off: 17.1 fps
+restored: 16.7 fps
+fps cap now:	true	60
