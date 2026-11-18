@@ -1,12 +1,14 @@
---id:1794963835000
+--id:1794963862971
 local B = ...
 local LP = game.Players.LocalPlayer
-local raw = LP:GetAttribute("PetsData")
-local d = game:GetService("HttpService"):JSONDecode(raw)
-local keys = {} for k, v in pairs(d) do keys[#keys+1] = k .. "(" .. typeof(v) .. (typeof(v) == "table" and ("#" .. #v) or "") .. ")" end
-print(table.concat(keys, " "))
-print("raw teams part:", raw:match('"teams":%b[]') or raw:match('"teams":[^,]*'))
-local ok, Data = pcall(function() return require(LP.PlayerScripts.LocalScript.PetHandler.Data) end)
-if ok then local okg, st = pcall(Data.get, LP) print("Data.get teams:", okg and st and st.teams and #st.teams) end
-local logs = getgenv().SAB and getgenv().SAB.U.log.Text
-print("farm log:\n" .. tostring(logs))
+local R = game.ReplicatedStorage.Remotes.PetRequest
+local HS = game:GetService("HttpService")
+local function data() return HS:JSONDecode(LP:GetAttribute("PetsData")) end
+local d0 = data()
+print("before: teams", #d0.teams, "equipped", table.concat(d0.equipped, ","))
+local r = R:InvokeServer("teamNew")
+task.wait(0.6)
+local d1 = data()
+print("teamNew ->", B.ser(r, 2))
+print("after: teams", #d1.teams)
+for i, tm in ipairs(d1.teams) do print("  team", i, tm.name, table.concat(tm.pets or {}, ",")) end
