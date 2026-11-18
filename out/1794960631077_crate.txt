@@ -1,2 +1,6 @@
 478.59 watcher up; farm running: false plot 1
 536.80 CrateUpdate PicnicCrate Picnic Crate opened false price 97656250000000000 win false prize nil dist 19
+537.22 TEST1 direct open -> true {
+  ok = true,
+  prize = "CinnamonRollButter",
+} dist 4
