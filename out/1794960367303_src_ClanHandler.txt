@@ -1,0 +1,92 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v_u_2 = v_u_1:WaitForChild("Remotes"):WaitForChild("ClanEvent")
+local v_u_3 = require(script:WaitForChild("Data"))
+local v_u_4 = require(script:WaitForChild("Panel"))
+local v_u_5 = require(script:WaitForChild("Guild"))
+local v_u_6 = require(script:WaitForChild("Join"))
+local v_u_7 = require(script:WaitForChild("Make"))
+local v_u_8 = require(script:WaitForChild("Best"))
+local v_u_9 = require(script:WaitForChild("Cards"))
+local v_u_10 = require(script:WaitForChild("Prompts"))
+local v_u_11 = require(script:WaitForChild("Tasks"))
+local v_u_12 = require(script:WaitForChild("Shop"))
+local v_u_13 = require(script:WaitForChild("Bank"))
+local v_u_14 = require(script:WaitForChild("Calls"))
+local v_u_15 = require(script:WaitForChild("ThisWeek"))
+local v_u_16 = require(script:WaitForChild("GuildCard"))
+local v_u_17 = require(script:WaitForChild("Goal"))
+local v18 = {}
+local function v_u_20(p19, ...) -- name: route
+	-- upvalues: (copy) v_u_3, (copy) v_u_9, (copy) v_u_10, (copy) v_u_13, (copy) v_u_14, (copy) v_u_17
+	if p19 == "state" then
+		v_u_3.set(...)
+		return
+	elseif p19 == "note" then
+		v_u_9.note(...)
+		return
+	elseif p19 == "helpFx" then
+		v_u_10.helpFx(...)
+		return
+	elseif p19 == "bank" then
+		v_u_13.onEvent(...)
+		return
+	elseif p19 == "call" then
+		v_u_14.onEvent(...)
+	elseif p19 == "goal" then
+		v_u_17.onEvent()
+	end
+end
+function v18.init(_) -- name: init
+	-- upvalues: (copy) v_u_2, (copy) v_u_20, (copy) v_u_4, (copy) v_u_16, (copy) v_u_5, (copy) v_u_15, (copy) v_u_6, (copy) v_u_7, (copy) v_u_8, (copy) v_u_9, (copy) v_u_10, (copy) v_u_11, (copy) v_u_12, (copy) v_u_13, (copy) v_u_14, (copy) v_u_17, (copy) v_u_1, (copy) v_u_3
+	local v_u_21 = {}
+	v_u_2.OnClientEvent:Connect(function(...)
+		-- upvalues: (ref) v_u_21, (ref) v_u_20
+		if v_u_21 then
+			local v22 = v_u_21
+			local v23 = table.pack
+			table.insert(v22, v23(...))
+		else
+			v_u_20(...)
+		end
+	end)
+	v_u_4.init()
+	v_u_16.init()
+	v_u_5.init()
+	v_u_15.init()
+	v_u_6.init()
+	v_u_7.init()
+	v_u_8.init()
+	v_u_9.init()
+	v_u_10.init()
+	v_u_11.init()
+	v_u_12.init()
+	v_u_13.init()
+	v_u_14.init()
+	v_u_17.init()
+	local v24 = v_u_21 or {}
+	v_u_21 = nil
+	for _, v25 in v24 do
+		local v26 = v_u_20
+		local v27 = v25.n
+		v26(table.unpack(v25, 1, v27))
+	end
+	task.spawn(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_3
+		local function v28()
+			-- upvalues: (ref) v_u_1
+			return v_u_1.Remotes.ClanRequest:InvokeServer("state")
+		end
+		local v29, v30 = pcall(v28)
+		if v29 then
+			if typeof(v30) == "table" and v30.ok then
+				local v31 = v30.data
+				if typeof(v31) == "table" and v30.data.loaded then
+					v_u_3.set(v30.data)
+				end
+			end
+		else
+			warn((("Clans: first state request failed: %*"):format(v30)))
+		end
+	end)
+end
+return v18
