@@ -1,0 +1,964 @@
+-- DATA
+{
+  bonusQuests = 4,
+  claimEndsAt = 1794816000,
+  dailyBonus = 100,
+  day = function(function: 0xf33f1f04bbb9dd26),
+  endsAt = 1794787200,
+  freeButter = "BlackKittenButter",
+  giftPassProductId = 3729397125,
+  giftWitchyProductId = 3729397118,
+  isLive = function(function: 0x029b63338d463db3),
+  paidButter = "WitchyPumpkinButter",
+  passProductId = 3724379270,
+  passTreatBonus = 0.5,
+  perkText = {
+    glaze = {
+      desc = "+5% chance of a Golden butter",
+      name = "Golden Glaze",
+    },
+    luck = {
+      desc = "An extra roll every 2nd pull",
+      name = "Lucky Pulls",
+    },
+    wax = {
+      desc = "Wax dries 20% faster",
+      name = "Speedy Wax",
+    },
+  },
+  pickQuests = function(function: 0xba5865d086240eb3),
+  questById = {
+    buy8 = {
+      goal = 8,
+      how = "Pull the lever, then buy the butter it rolls with your cash.",
+      id = "buy8",
+      kind = "buy",
+      slot = "any",
+      text = "Buy 8 butters",
+      treats = 70,
+    },
+    collect10 = {
+      goal = 10,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect10",
+      kind = "collect",
+      slot = "collect",
+      text = "Collect your cash 10 times",
+      treats = 70,
+    },
+    collect25 = {
+      goal = 25,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect25",
+      kind = "collect",
+      slot = "collect",
+      text = "Collect your cash 25 times",
+      treats = 110,
+    },
+    epic2 = {
+      goal = 2,
+      how = "Roll and buy Epic (or rarer) butters, then wax them on wax stations.",
+      id = "epic2",
+      kind = "rare",
+      minRank = 3,
+      slot = "any",
+      text = "Wax 2 Epic or better butters",
+      treats = 130,
+    },
+    help1 = {
+      goal = 1,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help1",
+      kind = "help",
+      slot = "help",
+      text = "Help someone's wax",
+      treats = 80,
+    },
+    help3 = {
+      goal = 3,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help3",
+      kind = "help",
+      slot = "help",
+      text = "Help 3 players' wax",
+      treats = 130,
+    },
+    legend1 = {
+      goal = 1,
+      how = "Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.",
+      id = "legend1",
+      kind = "rare",
+      minRank = 4,
+      slot = "any",
+      text = "Wax a Legendary or better butter",
+      treats = 150,
+    },
+    pull25 = {
+      goal = 25,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull25",
+      kind = "pull",
+      slot = "any",
+      text = "Pull the lever 25 times",
+      treats = 70,
+    },
+    pull60 = {
+      goal = 60,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull60",
+      kind = "pull",
+      slot = "any",
+      text = "Pull the lever 60 times",
+      treats = 110,
+    },
+    rare1 = {
+      goal = 1,
+      how = "Roll and buy a Rare (or rarer) butter, then wax it on a wax station.",
+      id = "rare1",
+      kind = "rare",
+      minRank = 2,
+      slot = "any",
+      text = "Wax a Rare or better butter",
+      treats = 90,
+    },
+    stack3 = {
+      goal = 3,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack3",
+      kind = "stack",
+      slot = "stack",
+      text = "Wax 3 butters",
+      treats = 70,
+    },
+    stack6 = {
+      goal = 6,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack6",
+      kind = "stack",
+      slot = "stack",
+      text = "Wax 6 butters",
+      treats = 110,
+    },
+  },
+  quests = {
+    [1] = {
+      goal = 10,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect10",
+      kind = "collect",
+      slot = "collect",
+      text = "Collect your cash 10 times",
+      treats = 70,
+    },
+    [2] = {
+      goal = 25,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect25",
+      kind = "collect",
+      slot = "collect",
+      text = "Collect your cash 25 times",
+      treats = 110,
+    },
+    [3] = {
+      goal = 3,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack3",
+      kind = "stack",
+      slot = "stack",
+      text = "Wax 3 butters",
+      treats = 70,
+    },
+    [4] = {
+      goal = 6,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack6",
+      kind = "stack",
+      slot = "stack",
+      text = "Wax 6 butters",
+      treats = 110,
+    },
+    [5] = {
+      goal = 1,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help1",
+      kind = "help",
+      slot = "help",
+      text = "Help someone's wax",
+      treats = 80,
+    },
+    [6] = {
+      goal = 3,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help3",
+      kind = "help",
+      slot = "help",
+      text = "Help 3 players' wax",
+      treats = 130,
+    },
+    [7] = {
+      goal = 25,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull25",
+      kind = "pull",
+      slot = "any",
+      text = "Pull the lever 25 times",
+      treats = 70,
+    },
+    [8] = {
+      goal = 60,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull60",
+      kind = "pull",
+      slot = "any",
+      text = "Pull the lever 60 times",
+      treats = 110,
+    },
+    [9] = {
+      goal = 8,
+      how = "Pull the lever, then buy the butter it rolls with your cash.",
+      id = "buy8",
+      kind = "buy",
+      slot = "any",
+      text = "Buy 8 butters",
+      treats = 70,
+    },
+    [10] = {
+      goal = 1,
+      how = "Roll and buy a Rare (or rarer) butter, then wax it on a wax station.",
+      id = "rare1",
+      kind = "rare",
+      minRank = 2,
+      slot = "any",
+      text = "Wax a Rare or better butter",
+      treats = 90,
+    },
+    [11] = {
+      goal = 2,
+      how = "Roll and buy Epic (or rarer) butters, then wax them on wax stations.",
+      id = "epic2",
+      kind = "rare",
+      minRank = 3,
+      slot = "any",
+      text = "Wax 2 Epic or better butters",
+      treats = 130,
+    },
+    [12] = {
+      goal = 1,
+      how = "Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.",
+      id = "legend1",
+      kind = "rare",
+      minRank = 4,
+      slot = "any",
+      text = "Wax a Legendary or better butter",
+      treats = 150,
+    },
+  },
+  questsPerDay = 5,
+  rankCosts = {
+    [1] = 120,
+    [2] = 130,
+    [3] = 140,
+    [4] = 150,
+    [5] = 160,
+    [6] = 170,
+    [7] = 180,
+    [8] = 190,
+    [9] = 200,
+    [10] = 210,
+    [11] = 220,
+    [12] = 230,
+    [13] = 240,
+    [14] = 250,
+    [15] = 260,
+    [16] = 270,
+    [17] = 280,
+    [18] = 290,
+    [19] = 300,
+    [20] = 310,
+  },
+  rankOf = function(function: 0xacdce2e4395f7d0b),
+  ranks = {
+    [1] = {
+      free = {
+        kind = "income",
+        seconds = 300,
+      },
+      premium = {
+        count = 2,
+        kind = "goldenpull",
+      },
+    },
+    [2] = {
+      free = {
+        kind = "perk",
+        minutes = 15,
+        perk = "wax",
+      },
+      premium = {
+        kind = "income",
+        seconds = 900,
+      },
+    },
+    [3] = {
+      free = {
+        count = 1,
+        kind = "goldenpull",
+      },
+      premium = {
+        kind = "perk",
+        minutes = 30,
+        perk = "luck",
+      },
+    },
+    [4] = {
+      free = {
+        kind = "perk",
+        minutes = 15,
+        perk = "luck",
+      },
+      premium = {
+        kind = "potion",
+        minutes = 30,
+        mult = 2,
+      },
+    },
+    [5] = {
+      free = {
+        kind = "income",
+        seconds = 600,
+      },
+      premium = {
+        count = 3,
+        kind = "goldenpull",
+      },
+    },
+    [6] = {
+      free = {
+        kind = "perk",
+        minutes = 15,
+        perk = "glaze",
+      },
+      premium = {
+        kind = "perk",
+        minutes = 30,
+        perk = "wax",
+      },
+    },
+    [7] = {
+      free = {
+        kind = "potion",
+        minutes = 15,
+        mult = 2,
+      },
+      premium = {
+        kind = "income",
+        seconds = 1800,
+      },
+    },
+    [8] = {
+      free = {
+        kind = "income",
+        seconds = 900,
+      },
+      premium = {
+        kind = "perk",
+        minutes = 30,
+        perk = "glaze",
+      },
+    },
+    [9] = {
+      free = {
+        kind = "perk",
+        minutes = 30,
+        perk = "wax",
+      },
+      premium = {
+        count = 3,
+        kind = "goldenpull",
+      },
+    },
+    [10] = {
+      free = {
+        count = 2,
+        kind = "goldenpull",
+      },
+      premium = {
+        kind = "potion",
+        minutes = 60,
+        mult = 2,
+      },
+    },
+    [11] = {
+      free = {
+        kind = "perk",
+        minutes = 30,
+        perk = "luck",
+      },
+      premium = {
+        kind = "income",
+        seconds = 2700,
+      },
+    },
+    [12] = {
+      free = {
+        kind = "income",
+        seconds = 1200,
+      },
+      premium = {
+        kind = "perk",
+        minutes = 60,
+        perk = "luck",
+      },
+    },
+    [13] = {
+      free = {
+        kind = "perk",
+        minutes = 30,
+        perk = "glaze",
+      },
+      premium = {
+        count = 4,
+        kind = "goldenpull",
+      },
+    },
+    [14] = {
+      free = {
+        kind = "potion",
+        minutes = 30,
+        mult = 2,
+      },
+      premium = {
+        kind = "perk",
+        minutes = 60,
+        perk = "wax",
+      },
+    },
+    [15] = {
+      free = {
+        count = 3,
+        kind = "goldenpull",
+      },
+      premium = {
+        kind = "income",
+        seconds = 3600,
+      },
+    },
+    [16] = {
+      free = {
+        kind = "income",
+        seconds = 1800,
+      },
+      premium = {
+        kind = "perk",
+        minutes = 60,
+        perk = "glaze",
+      },
+    },
+    [17] = {
+      free = {
+        kind = "perk",
+        minutes = 60,
+        perk = "wax",
+      },
+      premium = {
+        count = 5,
+        kind = "goldenpull",
+      },
+    },
+    [18] = {
+      free = {
+        kind = "perk",
+        minutes = 60,
+        perk = "luck",
+      },
+      premium = {
+        kind = "potion",
+        minutes = 120,
+        mult = 2,
+      },
+    },
+    [19] = {
+      free = {
+        kind = "income",
+        seconds = 3600,
+      },
+      premium = {
+        kind = "income",
+        seconds = 7200,
+      },
+    },
+    [20] = {
+      free = {
+        butter = "BlackKittenButter",
+        kind = "butter",
+      },
+      premium = {
+        butter = "WitchyPumpkinButter",
+        kind = "butter",
+      },
+    },
+  },
+  skip5ProductId = 3724379366,
+  skipProductId = 3724379330,
+  startsAt = 1793318400,
+  treatsFor = function(function: 0xea77b9481f8dc8d6),
+  witchyProductId = 3724379401,
+}
+
+-- DECOMPILED
+local v_u_1 = {
+	["startsAt"] = 1793318400,
+	["endsAt"] = 1794787200,
+	["claimEndsAt"] = 1794816000,
+	["freeButter"] = "BlackKittenButter",
+	["paidButter"] = "WitchyPumpkinButter",
+	["passProductId"] = 3724379270,
+	["skipProductId"] = 3724379330,
+	["skip5ProductId"] = 3724379366,
+	["witchyProductId"] = 3724379401,
+	["giftWitchyProductId"] = 3729397118,
+	["giftPassProductId"] = 3729397125,
+	["passTreatBonus"] = 0.5,
+	["rankCosts"] = {}
+}
+v_u_1.rankCosts[1] = 120
+v_u_1.rankCosts[2] = 130
+v_u_1.rankCosts[3] = 140
+v_u_1.rankCosts[4] = 150
+v_u_1.rankCosts[5] = 160
+v_u_1.rankCosts[6] = 170
+v_u_1.rankCosts[7] = 180
+v_u_1.rankCosts[8] = 190
+v_u_1.rankCosts[9] = 200
+v_u_1.rankCosts[10] = 210
+v_u_1.rankCosts[11] = 220
+v_u_1.rankCosts[12] = 230
+v_u_1.rankCosts[13] = 240
+v_u_1.rankCosts[14] = 250
+v_u_1.rankCosts[15] = 260
+v_u_1.rankCosts[16] = 270
+v_u_1.rankCosts[17] = 280
+v_u_1.rankCosts[18] = 290
+v_u_1.rankCosts[19] = 300
+v_u_1.rankCosts[20] = 310
+v_u_1.ranks = {
+	{
+		["free"] = {
+			["kind"] = "income",
+			["seconds"] = 300
+		},
+		["premium"] = {
+			["kind"] = "goldenpull",
+			["count"] = 2
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "wax",
+			["minutes"] = 15
+		},
+		["premium"] = {
+			["kind"] = "income",
+			["seconds"] = 900
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "goldenpull",
+			["count"] = 1
+		},
+		["premium"] = {
+			["kind"] = "perk",
+			["perk"] = "luck",
+			["minutes"] = 30
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "luck",
+			["minutes"] = 15
+		},
+		["premium"] = {
+			["kind"] = "potion",
+			["minutes"] = 30,
+			["mult"] = 2
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "income",
+			["seconds"] = 600
+		},
+		["premium"] = {
+			["kind"] = "goldenpull",
+			["count"] = 3
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "glaze",
+			["minutes"] = 15
+		},
+		["premium"] = {
+			["kind"] = "perk",
+			["perk"] = "wax",
+			["minutes"] = 30
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "potion",
+			["minutes"] = 15,
+			["mult"] = 2
+		},
+		["premium"] = {
+			["kind"] = "income",
+			["seconds"] = 1800
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "income",
+			["seconds"] = 900
+		},
+		["premium"] = {
+			["kind"] = "perk",
+			["perk"] = "glaze",
+			["minutes"] = 30
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "wax",
+			["minutes"] = 30
+		},
+		["premium"] = {
+			["kind"] = "goldenpull",
+			["count"] = 3
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "goldenpull",
+			["count"] = 2
+		},
+		["premium"] = {
+			["kind"] = "potion",
+			["minutes"] = 60,
+			["mult"] = 2
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "luck",
+			["minutes"] = 30
+		},
+		["premium"] = {
+			["kind"] = "income",
+			["seconds"] = 2700
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "income",
+			["seconds"] = 1200
+		},
+		["premium"] = {
+			["kind"] = "perk",
+			["perk"] = "luck",
+			["minutes"] = 60
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "glaze",
+			["minutes"] = 30
+		},
+		["premium"] = {
+			["kind"] = "goldenpull",
+			["count"] = 4
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "potion",
+			["minutes"] = 30,
+			["mult"] = 2
+		},
+		["premium"] = {
+			["kind"] = "perk",
+			["perk"] = "wax",
+			["minutes"] = 60
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "goldenpull",
+			["count"] = 3
+		},
+		["premium"] = {
+			["kind"] = "income",
+			["seconds"] = 3600
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "income",
+			["seconds"] = 1800
+		},
+		["premium"] = {
+			["kind"] = "perk",
+			["perk"] = "glaze",
+			["minutes"] = 60
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "wax",
+			["minutes"] = 60
+		},
+		["premium"] = {
+			["kind"] = "goldenpull",
+			["count"] = 5
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "perk",
+			["perk"] = "luck",
+			["minutes"] = 60
+		},
+		["premium"] = {
+			["kind"] = "potion",
+			["minutes"] = 120,
+			["mult"] = 2
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "income",
+			["seconds"] = 3600
+		},
+		["premium"] = {
+			["kind"] = "income",
+			["seconds"] = 7200
+		}
+	},
+	{
+		["free"] = {
+			["kind"] = "butter",
+			["butter"] = "BlackKittenButter"
+		},
+		["premium"] = {
+			["kind"] = "butter",
+			["butter"] = "WitchyPumpkinButter"
+		}
+	}
+}
+v_u_1.perkText = {
+	["luck"] = {
+		["name"] = "Lucky Pulls",
+		["desc"] = "An extra roll every 2nd pull"
+	},
+	["wax"] = {
+		["name"] = "Speedy Wax",
+		["desc"] = "Wax dries 20% faster"
+	},
+	["glaze"] = {
+		["name"] = "Golden Glaze",
+		["desc"] = "+5% chance of a Golden butter"
+	}
+}
+v_u_1.questsPerDay = 5
+v_u_1.dailyBonus = 100
+v_u_1.bonusQuests = 4
+v_u_1.quests = {
+	{
+		["id"] = "collect10",
+		["slot"] = "collect",
+		["kind"] = "collect",
+		["goal"] = 10,
+		["treats"] = 70,
+		["text"] = "Collect your cash 10 times",
+		["how"] = "Your plot\'s collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it."
+	},
+	{
+		["id"] = "collect25",
+		["slot"] = "collect",
+		["kind"] = "collect",
+		["goal"] = 25,
+		["treats"] = 110,
+		["text"] = "Collect your cash 25 times",
+		["how"] = "Your plot\'s collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it."
+	},
+	{
+		["id"] = "stack3",
+		["slot"] = "stack",
+		["kind"] = "stack",
+		["goal"] = 3,
+		["treats"] = 70,
+		["text"] = "Wax 3 butters",
+		["how"] = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here."
+	},
+	{
+		["id"] = "stack6",
+		["slot"] = "stack",
+		["kind"] = "stack",
+		["goal"] = 6,
+		["treats"] = 110,
+		["text"] = "Wax 6 butters",
+		["how"] = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here."
+	},
+	{
+		["id"] = "help1",
+		["slot"] = "help",
+		["kind"] = "help",
+		["goal"] = 1,
+		["treats"] = 80,
+		["text"] = "Help someone\'s wax",
+		["how"] = "Walk up to another player\'s wax station while their butter is waxing and press Help. It speeds up their wax and counts here."
+	},
+	{
+		["id"] = "help3",
+		["slot"] = "help",
+		["kind"] = "help",
+		["goal"] = 3,
+		["treats"] = 130,
+		["text"] = "Help 3 players\' wax",
+		["how"] = "Walk up to another player\'s wax station while their butter is waxing and press Help. It speeds up their wax and counts here."
+	},
+	{
+		["id"] = "pull25",
+		["slot"] = "any",
+		["kind"] = "pull",
+		["goal"] = 25,
+		["treats"] = 70,
+		["text"] = "Pull the lever 25 times",
+		["how"] = "Pull the lever on your plot to roll a new butter."
+	},
+	{
+		["id"] = "pull60",
+		["slot"] = "any",
+		["kind"] = "pull",
+		["goal"] = 60,
+		["treats"] = 110,
+		["text"] = "Pull the lever 60 times",
+		["how"] = "Pull the lever on your plot to roll a new butter."
+	},
+	{
+		["id"] = "buy8",
+		["slot"] = "any",
+		["kind"] = "buy",
+		["goal"] = 8,
+		["treats"] = 70,
+		["text"] = "Buy 8 butters",
+		["how"] = "Pull the lever, then buy the butter it rolls with your cash."
+	},
+	{
+		["id"] = "rare1",
+		["slot"] = "any",
+		["kind"] = "rare",
+		["minRank"] = 2,
+		["goal"] = 1,
+		["treats"] = 90,
+		["text"] = "Wax a Rare or better butter",
+		["how"] = "Roll and buy a Rare (or rarer) butter, then wax it on a wax station."
+	},
+	{
+		["id"] = "epic2",
+		["slot"] = "any",
+		["kind"] = "rare",
+		["minRank"] = 3,
+		["goal"] = 2,
+		["treats"] = 130,
+		["text"] = "Wax 2 Epic or better butters",
+		["how"] = "Roll and buy Epic (or rarer) butters, then wax them on wax stations."
+	},
+	{
+		["id"] = "legend1",
+		["slot"] = "any",
+		["kind"] = "rare",
+		["minRank"] = 4,
+		["goal"] = 1,
+		["treats"] = 150,
+		["text"] = "Wax a Legendary or better butter",
+		["how"] = "Roll and buy a Legendary (or rarer) butter, then wax it on a wax station."
+	}
+}
+v_u_1.questById = {}
+for _, v2 in v_u_1.quests do
+	v_u_1.questById[v2.id] = v2
+end
+local v_u_3 = { "collect", "stack", "help" }
+function v_u_1.day(p4) -- name: day
+	return p4 // 86400
+end
+function v_u_1.isLive(p5) -- name: isLive
+	-- upvalues: (copy) v_u_1
+	local v6
+	if v_u_1.startsAt <= p5 then
+		v6 = p5 < v_u_1.endsAt
+	else
+		v6 = false
+	end
+	return v6
+end
+function v_u_1.pickQuests(p7) -- name: pickQuests
+	-- upvalues: (copy) v_u_1, (copy) v_u_3
+	local v_u_8 = Random.new(p7)
+	local v_u_9 = {}
+	local v_u_10 = {}
+	local function v17(p11) -- name: pickFrom
+		-- upvalues: (ref) v_u_1, (copy) v_u_10, (copy) v_u_8, (copy) v_u_9
+		local v12 = {}
+		for _, v13 in v_u_1.quests do
+			if v_u_10[v13.id] or p11 ~= nil and v13.slot ~= p11 then
+				continue
+			end
+			local v14 = v13.id
+			table.insert(v12, v14)
+		end
+		if #v12 ~= 0 then
+			local v15 = v12[v_u_8:NextInteger(1, #v12)]
+			v_u_10[v15] = true
+			local v16 = v_u_9
+			table.insert(v16, v15)
+		end
+	end
+	for _, v18 in v_u_3 do
+		v17(v18)
+	end
+	if #v_u_9 < v_u_1.questsPerDay then
+		local v19 = #v_u_9
+		v17("any")
+		if #v_u_9 ~= v19 then
+			continue
+		end
+	end
+	return v_u_9
+end
+function v_u_1.treatsFor(p20) -- name: treatsFor
+	-- upvalues: (copy) v_u_1
+	local v21 = #v_u_1.rankCosts
+	local v22 = 0
+	for v23 = 1, math.min(p20, v21) do
+		v22 = v22 + v_u_1.rankCosts[v23]
+	end
+	return v22
+end
+function v_u_1.rankOf(p24) -- name: rankOf
+	-- upvalues: (copy) v_u_1
+	local v25 = 0
+	while v25 < #v_u_1.rankCosts and v_u_1.treatsFor(v25 + 1) <= p24 do
+		v25 = v25 + 1
+	end
+	return v25
+end
+return v_u_1
