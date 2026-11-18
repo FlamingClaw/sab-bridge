@@ -1,0 +1,170 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = v1.LocalPlayer.PlayerGui:WaitForChild("MainGui"):WaitForChild("LuckRollRevealGui")
+local v_u_6 = v_u_5:WaitForChild("Stage")
+local v_u_7 = v_u_6:WaitForChild("Rays")
+local v_u_8 = v_u_6:WaitForChild("Banner")
+local v_u_9 = v_u_6:WaitForChild("ItemView")
+local v_u_10 = v_u_8.Text
+local v_u_11 = v_u_6:WaitForChild("ItemLabel")
+local v_u_12 = v_u_6:WaitForChild("RarityLabel")
+local v_u_13 = v2:WaitForChild("Remotes")
+local v_u_14 = v2:WaitForChild("Assets")
+local v15 = v2:WaitForChild("SFX")
+local v_u_16 = require(v2:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v_u_17 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_18 = {
+	Color3.fromRGB(255, 214, 92),
+	Color3.fromRGB(255, 240, 170),
+	Color3.fromRGB(255, 176, 60),
+	Color3.fromRGB(255, 255, 255)
+}
+local v_u_19 = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_20 = TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_21 = TweenInfo.new(0.35, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local v_u_22 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_23 = v15:WaitForChild("DoneSound"):Clone()
+v_u_23.Volume = 0.7
+v_u_23.Parent = workspace
+local v_u_24 = v15:WaitForChild("ConfettiSound"):Clone()
+v_u_24.Volume = 0.5
+v_u_24.Parent = workspace
+local v_u_25 = game:GetService("ContextActionService")
+local v26 = {}
+local v_u_27 = 0
+local v_u_28 = false
+local function v_u_32(p29) -- name: close
+	-- upvalues: (ref) v_u_27, (copy) v_u_5, (ref) v_u_28, (copy) v_u_25, (copy) v_u_4, (copy) v_u_6, (copy) v_u_22, (copy) v_u_21
+	if v_u_27 == p29 and v_u_5.Visible then
+		v_u_27 = v_u_27 + 1
+		v_u_28 = false
+		v_u_25:UnbindAction("CloseLuckRollReveal")
+		local v_u_30 = v_u_27
+		v_u_4:Create(v_u_6.UIScale, v_u_22, {
+			["Scale"] = 0.7
+		}):Play()
+		local v31 = v_u_4:Create(v_u_5, v_u_21, {
+			["BackgroundTransparency"] = 1
+		})
+		v31.Completed:Once(function()
+			-- upvalues: (ref) v_u_27, (copy) v_u_30, (ref) v_u_5
+			if v_u_27 == v_u_30 then
+				v_u_5.Visible = false
+			end
+		end)
+		v31:Play()
+	end
+end
+local function v_u_42(p33) -- name: showButter
+	-- upvalues: (copy) v_u_9, (copy) v_u_17, (copy) v_u_11, (copy) v_u_12, (copy) v_u_4, (copy) v_u_20, (copy) v_u_24, (copy) v_u_16, (copy) v_u_5, (copy) v_u_18
+	local v34 = {}
+	for _, v35 in v_u_9:GetChildren() do
+		if not v35:IsA("UIComponent") then
+			continue
+		end
+		v35.Parent = nil
+		table.insert(v34, v35)
+	end
+	v_u_17.showModel(v_u_9, p33)
+	for _, v36 in v34 do
+		v36.Parent = v_u_9
+	end
+	local v37 = p33.Hitbox.InfoGui
+	local v38 = v37.RarityText
+	local v39 = v38:FindFirstChildWhichIsA("UIGradient")
+	v_u_11.Text = v37.NameText.Text
+	v_u_12.Text = v38.Text
+	v_u_12.TextColor3 = v38.TextColor3
+	v_u_12.UIGradient.Enabled = v39 ~= nil
+	if v39 then
+		v_u_12.UIGradient.Color = v39.Color
+	end
+	for _, v40 in { v_u_9, v_u_11, v_u_12 } do
+		v40.UIScale.Scale = 0
+		v40.Visible = true
+		v_u_4:Create(v40.UIScale, v_u_20, {
+			["Scale"] = 1
+		}):Play()
+	end
+	v_u_24:Play()
+	local v41 = {
+		["Root"] = nil,
+		["Count"] = 70,
+		["Colors"] = nil,
+		["Root"] = v_u_5,
+		["Colors"] = v_u_18
+	}
+	v_u_16.Confetti.Play(v41)
+end
+local function v_u_47(p43) -- name: play
+	-- upvalues: (copy) v_u_14, (ref) v_u_27, (ref) v_u_28, (copy) v_u_25, (copy) v_u_9, (copy) v_u_11, (copy) v_u_12, (copy) v_u_6, (copy) v_u_8, (copy) v_u_5, (copy) v_u_4, (copy) v_u_21, (copy) v_u_19, (copy) v_u_23, (copy) v_u_42, (copy) v_u_32
+	local v_u_44 = v_u_14.Squishies:FindFirstChild(p43)
+	if v_u_44 then
+		v_u_27 = v_u_27 + 1
+		v_u_28 = false
+		v_u_25:UnbindAction("CloseLuckRollReveal")
+		local v_u_45 = v_u_27
+		v_u_9.Visible = false
+		v_u_11.Visible = false
+		v_u_12.Visible = false
+		v_u_6.UIScale.Scale = 1
+		v_u_8.UIScale.Scale = 0
+		v_u_5.BackgroundTransparency = 1
+		v_u_5.Visible = true
+		v_u_4:Create(v_u_5, v_u_21, {
+			["BackgroundTransparency"] = 0.45
+		}):Play()
+		v_u_4:Create(v_u_8.UIScale, v_u_19, {
+			["Scale"] = 1
+		}):Play()
+		v_u_23:Play()
+		task.delay(2, function()
+			-- upvalues: (ref) v_u_27, (copy) v_u_45, (ref) v_u_42, (copy) v_u_44, (ref) v_u_28, (ref) v_u_25, (ref) v_u_32
+			if v_u_27 == v_u_45 then
+				v_u_42(v_u_44)
+				v_u_28 = true
+				v_u_25:BindActionAtPriority("CloseLuckRollReveal", function(_, p46)
+					-- upvalues: (ref) v_u_32, (ref) v_u_45
+					if p46 ~= Enum.UserInputState.Begin then
+						return Enum.ContextActionResult.Pass
+					end
+					v_u_32(v_u_45)
+					return Enum.ContextActionResult.Sink
+				end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB)
+				task.delay(3.5, v_u_32, v_u_45)
+			end
+		end)
+	end
+end
+function v26.init() -- name: init
+	-- upvalues: (copy) v_u_5, (copy) v_u_13, (copy) v_u_8, (copy) v_u_10, (copy) v_u_47, (ref) v_u_28, (copy) v_u_32, (ref) v_u_27, (copy) v_u_3, (copy) v_u_7
+	v_u_5.Visible = false
+	v_u_13:WaitForChild("SquishyRollAnimation").OnClientEvent:Connect(function(p48, _, p49)
+		-- upvalues: (ref) v_u_8, (ref) v_u_10, (ref) v_u_47
+		if (p49 == true or typeof(p49) == "string") and typeof(p48) == "string" then
+			local v50 = v_u_8
+			if typeof(p49) ~= "string" then
+				p49 = v_u_10
+			end
+			v50.Text = p49
+			v_u_47(p48)
+		end
+	end)
+	v_u_5.InputBegan:Connect(function(p51)
+		-- upvalues: (ref) v_u_28, (ref) v_u_32, (ref) v_u_27
+		if v_u_28 then
+			if p51.UserInputType == Enum.UserInputType.MouseButton1 or p51.UserInputType == Enum.UserInputType.Touch then
+				v_u_32(v_u_27)
+			end
+		end
+	end)
+	v_u_3.RenderStepped:Connect(function(p52)
+		-- upvalues: (ref) v_u_5, (ref) v_u_7
+		if v_u_5.Visible then
+			v_u_7.Rotation = (v_u_7.Rotation + p52 * 25) % 360
+		end
+	end)
+end
+return v26
