@@ -1,22 +1,13 @@
---id:1794964187442
+--id:1794964649048
 local B = ...
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 113622 then break end task.wait(15) until os.clock() - t0 > 400
-print("served", #src, "after", math.floor(os.clock() - t0), "s")
-if #src ~= 113622 then return end
-loadstring(src)()
-task.wait(6)
+local LP = game.Players.LocalPlayer
+local d = game:GetService("HttpService"):JSONDecode(LP:GetAttribute("PetsData"))
+print("owned", #d.pets, "/", d.maxOwned)
+local inTeam = {}
+for _, t in ipairs(d.teams) do for _, id in ipairs(t.pets) do inTeam[id] = (inTeam[id] and inTeam[id] .. "," or "") .. t.name end end
+for _, p in ipairs(d.pets) do print(p.id, (p.variant ~= "" and "Big " or "") .. p.name, p.nickname or "", inTeam[p.id] or "") end
 local SAB = getgenv().SAB
-local C = SAB.CFG
-C.Teams, C.TeamNormal, C.TeamFull, C.TeamGlaze, C.TeamWax, C.GlazeLead = true, "farm", "full", "glaze", "wax", 45
-pcall(SAB.TM.paint)
-local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
-SAB.U.cfgName.Text = SAB.S.config ~= "" and SAB.S.config or "apple pie"
-tap(SAB.U.cfgSave)
-task.wait(1)
-local raw = readfile("SAB/configs/" .. SAB.U.cfgName.Text .. ".txt")
-print("saved config:", SAB.U.cfgName.Text, "| has teams:", raw:find("S|TeamFull|full", 1, true) ~= nil, "| autoload:", readfile("SAB/autoload.txt"))
-task.wait(4)
-print("running", SAB.S.running, "| teams:", SAB.TM.msg)
-print(SAB.U.log.Text)
+print("farm:", SAB ~= nil, SAB and SAB.S.config, "AutoRoll", SAB and SAB.CFG.AutoRoll, "Rejoin", SAB and SAB.CFG.Rejoin, "AutoStart", SAB and SAB.CFG.AutoStart, "Crates", SAB and SAB.CFG.Crates, "Collect", SAB and SAB.CFG.Collect, "SellJunk", SAB and SAB.CFG.SellJunk)
+print("autoexec installed:", pcall(readfile, "autoexec/SAB_autoload.lua") and isfile("autoexec/SAB_autoload.lua"))
+local ok, ae = pcall(readfile, "autoexec/SAB_autoload.lua") print(ok and ae:sub(1, 300) or "none")
+print("autoload:", pcall(readfile, "SAB/autoload.txt") and readfile("SAB/autoload.txt"))
