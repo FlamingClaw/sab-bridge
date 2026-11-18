@@ -1,0 +1,130 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("ProximityPromptService")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = v1.LocalPlayer:WaitForChild("PlayerGui")
+local v_u_5 = v_u_4:WaitForChild("MainGui")
+local v_u_6 = require(script.Parent.Parent:WaitForChild("SettingsHandler"))
+local v_u_7 = {
+	["GiftRevealGui"] = true,
+	["GiftThanksGui"] = true,
+	["AlertGui"] = true,
+	["LoadingScreen"] = true,
+	["DataLoading"] = true
+}
+local v_u_8 = {
+	["MainGui"] = true,
+	["ServerGui"] = true,
+	["TouchGui"] = true,
+	["Freecam"] = true,
+	["Cmdr"] = true
+}
+local v_u_9 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_10 = TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v11 = {}
+local v_u_12 = false
+local v_u_13 = false
+local v_u_14 = true
+local v_u_15 = {}
+local v_u_16 = {}
+local v_u_17 = {}
+local function v_u_28(p18) -- name: awayOffset
+	-- upvalues: (copy) v_u_5
+	local v19 = v_u_5.AbsoluteSize
+	local v20 = p18.AbsolutePosition - v_u_5.AbsolutePosition
+	local v21 = p18.AbsoluteSize
+	local v22 = v20 + v21 / 2
+	local v23 = v22.X
+	local v24 = v19.X - v22.X
+	local v25 = v22.Y
+	local v26 = v19.Y - v22.Y
+	local v27 = math.min(v23, v24, v25, v26)
+	if v27 == v22.X then
+		return UDim2.fromOffset(-(v20.X + v21.X + 24), 0)
+	elseif v27 == v19.X - v22.X then
+		return UDim2.fromOffset(v19.X - v20.X + 24, 0)
+	elseif v27 == v22.Y then
+		return UDim2.fromOffset(0, -(v20.Y + v21.Y + 24))
+	else
+		return UDim2.fromOffset(0, v19.Y - v20.Y + 24)
+	end
+end
+function v11.hide() -- name: hide
+	-- upvalues: (ref) v_u_12, (ref) v_u_13, (copy) v_u_5, (copy) v_u_7, (copy) v_u_16, (copy) v_u_28, (copy) v_u_3, (copy) v_u_9, (copy) v_u_15, (copy) v_u_4, (copy) v_u_8, (copy) v_u_17, (ref) v_u_14, (copy) v_u_2
+	if not v_u_12 then
+		v_u_12 = true
+		v_u_13 = not v_u_5.Enabled
+		v_u_5.Enabled = true
+		for _, v29 in v_u_5:GetChildren() do
+			if not v29:IsA("GuiObject") or (not v29.Visible or v_u_7[v29.Name]) then
+				continue
+			end
+			local v30 = v_u_16[v29] or v29.Position
+			local v31 = v30 + v_u_28(v29)
+			local v32 = v_u_3:Create(v29, v_u_9, {
+				["Position"] = v31
+			})
+			v_u_16[v29] = nil
+			v_u_15[v29] = {
+				["home"] = v30,
+				["away"] = v31,
+				["tween"] = v32
+			}
+			v32:Play()
+		end
+		for _, v33 in v_u_4:GetChildren() do
+			if not v33:IsA("ScreenGui") or (not v33.Enabled or v_u_8[v33.Name]) then
+				continue
+			end
+			v33.Enabled = false
+			local v34 = v_u_17
+			table.insert(v34, v33)
+		end
+		v_u_14 = v_u_2.Enabled
+		v_u_2.Enabled = false
+	end
+end
+function v11.show() -- name: show
+	-- upvalues: (ref) v_u_12, (copy) v_u_15, (copy) v_u_16, (copy) v_u_3, (copy) v_u_10, (copy) v_u_17, (copy) v_u_2, (ref) v_u_14, (ref) v_u_13, (copy) v_u_5, (copy) v_u_6
+	if v_u_12 then
+		v_u_12 = false
+		local v35 = 0
+		for v_u_36, v_u_37 in v_u_15 do
+			local v38 = v_u_37.tween.PlaybackState == Enum.PlaybackState.Playing and true or v_u_36.Position == v_u_37.away
+			v_u_37.tween:Cancel()
+			if not (v38 and v_u_36.Parent) then
+				continue
+			end
+			v_u_16[v_u_36] = v_u_37.home
+			task.delay(v35 * 0.04, function()
+				-- upvalues: (ref) v_u_12, (ref) v_u_16, (copy) v_u_36, (copy) v_u_37, (ref) v_u_3, (ref) v_u_10
+				if not v_u_12 and v_u_16[v_u_36] == v_u_37.home then
+					local v39 = v_u_3:Create(v_u_36, v_u_10, {
+						["Position"] = v_u_37.home
+					})
+					v39.Completed:Once(function()
+						-- upvalues: (ref) v_u_16, (ref) v_u_36, (ref) v_u_37
+						if v_u_16[v_u_36] == v_u_37.home then
+							v_u_16[v_u_36] = nil
+						end
+					end)
+					v39:Play()
+				end
+			end)
+			v35 = v35 + 1
+		end
+		table.clear(v_u_15)
+		for _, v40 in v_u_17 do
+			if not v40.Parent then
+				continue
+			end
+			v40.Enabled = true
+		end
+		table.clear(v_u_17)
+		v_u_2.Enabled = v_u_14
+		if v_u_13 then
+			v_u_13 = false
+			v_u_5.Enabled = v_u_6.get("UI")
+		end
+	end
+end
+return v11
