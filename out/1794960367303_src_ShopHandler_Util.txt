@@ -1,0 +1,584 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v3 = game:GetService("ReplicatedStorage")
+local v4 = v3:WaitForChild("SFX")
+local v_u_5 = v3:WaitForChild("Assets")
+local v_u_6 = require(v3:WaitForChild("Modules"):WaitForChild("AdminMessageTime"))
+local v_u_7 = game:GetService("MarketplaceService")
+local v_u_8 = game:GetService("GuiService")
+local v_u_9 = game:GetService("UserInputService")
+local v_u_10 = game:GetService("PolicyService")
+local v_u_11 = game:GetService("TweenService")
+game:GetService("Lighting")
+local v_u_12 = require(script.Parent:WaitForChild("GamepadFocus"))
+local v_u_13 = utf8.char(57346)
+local v_u_14 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_15 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_16 = v4:WaitForChild("UIClickSound"):Clone()
+v_u_16.Parent = workspace
+local v_u_17 = { "OfflineEarningsGui", "CrateGui", "TutorialGui" }
+local v_u_18 = {}
+local v_u_19 = {}
+local v_u_20 = {}
+local v_u_21 = nil
+function v_u_18.click() -- name: click
+	-- upvalues: (copy) v_u_16
+	v_u_16:Play()
+end
+task.spawn(function()
+	-- upvalues: (copy) v_u_2
+	local v22 = v_u_2:WaitForChild("AlertGui")
+	local v_u_23 = {}
+	v22.ChildAdded:Connect(function(p24)
+		-- upvalues: (copy) v_u_23
+		if p24:IsA("TextLabel") then
+			local v25 = v_u_23
+			table.insert(v25, p24)
+			while #v_u_23 > 4 do
+				local v26 = table.remove(v_u_23, 1)
+				if not v26 then
+					continue
+				end
+				v26:Destroy()
+			end
+		end
+	end)
+	v22.ChildRemoved:Connect(function(p27)
+		-- upvalues: (copy) v_u_23
+		local v28 = table.find(v_u_23, p27)
+		if v28 then
+			table.remove(v_u_23, v28)
+		end
+	end)
+end)
+function v_u_18.alert(p29) -- name: alert
+	-- upvalues: (copy) v_u_2, (copy) v_u_5, (copy) v_u_6
+	local v30 = v_u_2:FindFirstChild("AlertGui")
+	if v30 then
+		for _, v31 in v30:GetChildren() do
+			if not v31:IsA("TextLabel") or v31.Text ~= p29 then
+				continue
+			end
+			v31:Destroy()
+		end
+		local v32 = v_u_5:WaitForChild("AlertLabel"):Clone()
+		v32.Text = p29
+		v32.Parent = v30
+		task.delay(v_u_6.holdFor("", p29), v32.Destroy, v32)
+	end
+end
+function v_u_18.pending(p_u_33) -- name: pending
+	local v_u_34
+	if p_u_33:IsA("TextButton") and p_u_33.Text ~= "" then
+		v_u_34 = p_u_33
+	else
+		v_u_34 = p_u_33:FindFirstChildWhichIsA("TextLabel", true)
+	end
+	local v_u_35
+	if v_u_34 then
+		v_u_35 = v_u_34.Text
+	else
+		v_u_35 = v_u_34
+	end
+	local v_u_36
+	if p_u_33:IsA("ImageButton") or p_u_33:IsA("ImageLabel") then
+		v_u_36 = p_u_33
+	else
+		v_u_36 = nil
+	end
+	local v_u_37
+	if v_u_36 then
+		v_u_37 = v_u_36.ImageTransparency
+	else
+		v_u_37 = v_u_36
+	end
+	local v_u_38 = p_u_33.BackgroundTransparency
+	local v_u_39
+	if v_u_37 then
+		local v40 = v_u_37 + 0.4
+		v_u_39 = math.min(v40, 0.9)
+	else
+		v_u_39 = v_u_37
+	end
+	local v_u_41
+	if v_u_38 < 1 then
+		local v42 = v_u_38 + 0.4
+		v_u_41 = math.min(v42, 0.9)
+	else
+		v_u_41 = v_u_38
+	end
+	if v_u_34 then
+		v_u_34.Text = "\226\128\166"
+	end
+	if v_u_36 then
+		v_u_36.ImageTransparency = v_u_39
+	end
+	p_u_33.BackgroundTransparency = v_u_41
+	local v_u_43 = false
+	return function()
+		-- upvalues: (ref) v_u_43, (copy) v_u_34, (copy) v_u_35, (copy) v_u_36, (copy) v_u_39, (copy) v_u_37, (copy) p_u_33, (copy) v_u_41, (copy) v_u_38
+		if not v_u_43 then
+			v_u_43 = true
+			if v_u_34 and v_u_34.Text == "\226\128\166" then
+				v_u_34.Text = v_u_35
+			end
+			if v_u_36 and v_u_36.ImageTransparency == v_u_39 then
+				v_u_36.ImageTransparency = v_u_37
+			end
+			if p_u_33.BackgroundTransparency == v_u_41 then
+				p_u_33.BackgroundTransparency = v_u_38
+			end
+		end
+	end
+end
+function v_u_18.pressTracker(p_u_44) -- name: pressTracker
+	-- upvalues: (copy) v_u_8
+	local v_u_45 = nil
+	local v_u_46 = 0
+	local function v51(p_u_47) -- name: watch
+		-- upvalues: (ref) v_u_45, (ref) v_u_46
+		if p_u_47:IsA("GuiButton") then
+			p_u_47.InputBegan:Connect(function(p48)
+				-- upvalues: (ref) v_u_45, (ref) v_u_46, (copy) p_u_47
+				if p48.UserInputType == Enum.UserInputType.MouseButton1 or p48.UserInputType == Enum.UserInputType.Touch then
+					local v49 = p_u_47
+					local v50 = os.clock()
+					v_u_45 = v49
+					v_u_46 = v50
+				end
+			end)
+		end
+	end
+	p_u_44.DescendantAdded:Connect(v51)
+	local v_u_52 = v_u_46
+	local v_u_53 = v_u_45
+	for _, v_u_54 in p_u_44:GetDescendants() do
+		if not v_u_54:IsA("GuiButton") then
+			continue
+		end
+		v_u_54.InputBegan:Connect(function(p55)
+			-- upvalues: (ref) v_u_53, (ref) v_u_52, (copy) v_u_54
+			if p55.UserInputType == Enum.UserInputType.MouseButton1 or p55.UserInputType == Enum.UserInputType.Touch then
+				local v56 = v_u_54
+				local v57 = os.clock()
+				v_u_53 = v56
+				v_u_52 = v57
+			end
+		end)
+	end
+	return function()
+		-- upvalues: (ref) v_u_8, (copy) p_u_44, (ref) v_u_53, (ref) v_u_52
+		local v58 = v_u_8.SelectedObject
+		if v58 and (v58:IsA("GuiButton") and v58:IsDescendantOf(p_u_44)) then
+			return v58
+		elseif v_u_53 and (os.clock() - v_u_52 < 1 and v_u_53:IsDescendantOf(p_u_44)) then
+			return v_u_53
+		else
+			return nil
+		end
+	end
+end
+local v_u_59 = TweenInfo.new(0.25, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local v_u_60 = TweenInfo.new(0.5, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
+local v_u_61 = TweenInfo.new(0.2, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
+local v_u_62 = nil
+local v_u_63 = 0
+local function v_u_70(p64, p65, p66) -- name: fade
+	-- upvalues: (copy) v_u_5, (copy) v_u_11
+	local v67 = v_u_5:WaitForChild("AlertLabel")
+	local v68 = v_u_11:Create(p64, p65, {
+		["TextTransparency"] = not p66 and 1 or v67.TextTransparency,
+		["TextStrokeTransparency"] = not p66 and 1 or v67.TextStrokeTransparency
+	})
+	local v69 = p64:FindFirstChildOfClass("UIStroke")
+	if v69 then
+		v_u_11:Create(v69, p65, {
+			["Transparency"] = not p66 and 1 or v67.UIStroke.Transparency
+		}):Play()
+	end
+	v68:Play()
+	return v68
+end
+function v_u_18.softAlert(p_u_71) -- name: softAlert
+	-- upvalues: (copy) v_u_2, (ref) v_u_63, (copy) v_u_70, (copy) v_u_59, (copy) v_u_60, (ref) v_u_62, (copy) v_u_61, (copy) v_u_5
+	local v72 = v_u_2:FindFirstChild("AlertGui")
+	if v72 then
+		v_u_63 = v_u_63 + 1
+		local v_u_73 = v_u_63
+		local v74 = 1.5 + (utf8.len(p_u_71) or #p_u_71) / 16
+		local v_u_75 = math.clamp(v74, 3, 5.5)
+		local v_u_76 = v_u_62
+		if v_u_76 and v_u_76.Parent then
+			v_u_70(v_u_76, v_u_61, false).Completed:Once(function()
+				-- upvalues: (ref) v_u_63, (copy) v_u_73, (copy) v_u_76, (copy) p_u_71, (ref) v_u_70, (ref) v_u_59, (copy) v_u_75, (ref) v_u_60, (ref) v_u_62
+				if v_u_63 == v_u_73 then
+					local v_u_77 = v_u_76
+					v_u_77.Text = p_u_71
+					v_u_70(v_u_77, v_u_59, true)
+					task.delay(v_u_59.Time + v_u_75, function()
+						-- upvalues: (ref) v_u_63, (ref) v_u_73, (ref) v_u_70, (copy) v_u_77, (ref) v_u_60, (ref) v_u_62
+						if v_u_63 == v_u_73 then
+							v_u_70(v_u_77, v_u_60, false).Completed:Once(function()
+								-- upvalues: (ref) v_u_63, (ref) v_u_73, (ref) v_u_62, (ref) v_u_77
+								if v_u_63 == v_u_73 then
+									v_u_62 = nil
+									v_u_77:Destroy()
+								end
+							end)
+						end
+					end)
+				end
+			end)
+		else
+			local v_u_78 = v_u_5:WaitForChild("AlertLabel"):Clone()
+			v_u_78.TextTransparency = 1
+			v_u_78.TextStrokeTransparency = 1
+			v_u_78.UIStroke.Transparency = 1
+			v_u_78.Parent = v72
+			v_u_62 = v_u_78
+			v_u_78.Text = p_u_71
+			v_u_70(v_u_78, v_u_59, true)
+			task.delay(v_u_59.Time + v_u_75, function()
+				-- upvalues: (ref) v_u_63, (copy) v_u_73, (ref) v_u_70, (copy) v_u_78, (ref) v_u_60, (ref) v_u_62
+				if v_u_63 == v_u_73 then
+					v_u_70(v_u_78, v_u_60, false).Completed:Once(function()
+						-- upvalues: (ref) v_u_63, (ref) v_u_73, (ref) v_u_62, (ref) v_u_78
+						if v_u_63 == v_u_73 then
+							v_u_62 = nil
+							v_u_78:Destroy()
+						end
+					end)
+				end
+			end)
+		end
+	else
+		return
+	end
+end
+function v_u_18.blocked() -- name: blocked
+	-- upvalues: (copy) v_u_1, (copy) v_u_17, (copy) v_u_2
+	if v_u_1:GetAttribute("InTutorial") then
+		return true
+	end
+	for _, v79 in v_u_17 do
+		if not v_u_2[v79].Visible then
+			continue
+		end
+		return true
+	end
+	return false
+end
+function v_u_18.anyPanelOpen(p80) -- name: anyPanelOpen
+	-- upvalues: (copy) v_u_2, (copy) v_u_19
+	if v_u_2.SquishyIndexGui.Visible then
+		return true
+	end
+	for v81, v82 in v_u_19 do
+		if v81 == p80 or not v82.isOpen() then
+			continue
+		end
+		return true
+	end
+	return false
+end
+local v_u_83 = {}
+function v_u_18.registerExclusive(p_u_84, p85) -- name: registerExclusive
+	-- upvalues: (copy) v_u_12, (copy) v_u_83
+	v_u_12.watch(p_u_84, p85)
+	local v86 = v_u_83
+	table.insert(v86, {
+		["gui"] = p_u_84,
+		["close"] = p85
+	})
+	p_u_84:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (copy) p_u_84, (ref) v_u_83
+		if p_u_84.Visible then
+			for _, v87 in v_u_83 do
+				if v87.gui == p_u_84 or not v87.gui.Visible then
+					continue
+				end
+				v87.close()
+			end
+		end
+	end)
+end
+local function v_u_94(p88) -- name: fitAspect
+	local v89 = p88:FindFirstChildOfClass("UIAspectRatioConstraint")
+	if v89 then
+		local v90 = v89:GetAttribute("BaseRatio")
+		if typeof(v90) ~= "number" then
+			v90 = v89.AspectRatio
+			v89:SetAttribute("BaseRatio", v90)
+		end
+		local v91 = workspace.CurrentCamera
+		if v91 then
+			local v92 = v91.ViewportSize
+			if v92.Y > 0 then
+				if v92.X < v92.Y then
+					local v93 = v92.X / v92.Y * 0.93
+					v90 = math.clamp(v93, 0.9, v90)
+				end
+				v89.AspectRatio = v90
+			end
+		else
+			return
+		end
+	else
+		return
+	end
+end
+function v_u_18.newPanel(p95, p_u_96) -- name: newPanel
+	-- upvalues: (copy) v_u_94, (copy) v_u_11, (copy) v_u_14, (copy) v_u_15, (copy) v_u_18, (copy) v_u_19
+	local v_u_97 = p_u_96.UIScale
+	local v_u_98 = false
+	local v_u_99 = {}
+	p_u_96.Active = true
+	function v_u_99.isOpen() -- name: isOpen
+		-- upvalues: (ref) v_u_98
+		return v_u_98
+	end
+	function v_u_99.open() -- name: open
+		-- upvalues: (ref) v_u_98, (ref) v_u_94, (copy) p_u_96, (copy) v_u_97, (ref) v_u_11, (ref) v_u_14
+		if not v_u_98 then
+			v_u_98 = true
+			v_u_94(p_u_96)
+			local v100 = p_u_96
+			local v101 = workspace.CurrentCamera
+			local v102 = v101 and (v101.ViewportSize.Y > 0 and v101.ViewportSize.Y < 500) and (v100:GetAttribute("PhoneScale") or 0.8) or 1
+			v_u_97.Scale = v102 * 0.6
+			p_u_96.Visible = true
+			v_u_11:Create(v_u_97, v_u_14, {
+				["Scale"] = v102
+			}):Play()
+		end
+	end
+	function v_u_99.close() -- name: close
+		-- upvalues: (ref) v_u_98, (ref) v_u_11, (copy) v_u_97, (ref) v_u_15, (copy) p_u_96
+		if v_u_98 then
+			v_u_98 = false
+			local v103 = v_u_11
+			local v104 = v_u_97
+			local v105 = v_u_15
+			local v106 = {}
+			local v107 = p_u_96
+			local v108 = workspace.CurrentCamera
+			v106.Scale = (v108 and (v108.ViewportSize.Y > 0 and v108.ViewportSize.Y < 500) and (v107:GetAttribute("PhoneScale") or 0.8) or 1) * 0.6
+			local v109 = v103:Create(v104, v105, v106)
+			v109.Completed:Once(function(p110)
+				-- upvalues: (ref) v_u_98, (ref) p_u_96
+				if p110 == Enum.PlaybackState.Completed and not v_u_98 then
+					p_u_96.Visible = false
+				end
+			end)
+			v109:Play()
+		end
+	end
+	function v_u_99.toggle() -- name: toggle
+		-- upvalues: (ref) v_u_98, (copy) v_u_99, (ref) v_u_18
+		if v_u_98 then
+			v_u_99.close()
+		elseif not v_u_18.blocked() then
+			v_u_99.open()
+		end
+	end
+	p_u_96:WaitForChild("ExitButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_18, (copy) v_u_99
+		v_u_18.click()
+		v_u_99.close()
+	end)
+	v_u_19[p95] = v_u_99
+	v_u_18.registerExclusive(p_u_96, v_u_99.close)
+	return v_u_99
+end
+function v_u_18.bindTap(p_u_111, p_u_112) -- name: bindTap
+	-- upvalues: (copy) v_u_8, (copy) v_u_9
+	local v_u_113 = nil
+	local v_u_114 = Vector3.new(0, 0, 0)
+	local v_u_115 = 0
+	p_u_111.Selectable = true
+	local function v117(p116) -- name: gamepadPress
+		-- upvalues: (ref) v_u_8, (copy) p_u_111, (ref) v_u_115, (copy) p_u_112
+		if p116.KeyCode == Enum.KeyCode.ButtonA and v_u_8.SelectedObject == p_u_111 then
+			if os.clock() - v_u_115 >= 0.15 then
+				v_u_115 = os.clock()
+				p_u_112()
+			end
+		else
+			return
+		end
+	end
+	p_u_111.InputBegan:Connect(v117)
+	local v_u_118 = v_u_9.InputBegan:Connect(v117)
+	p_u_111.Destroying:Once(function()
+		-- upvalues: (copy) v_u_118
+		v_u_118:Disconnect()
+	end)
+	p_u_111.InputBegan:Connect(function(p119)
+		-- upvalues: (ref) v_u_113, (ref) v_u_114
+		if p119.UserInputType == Enum.UserInputType.MouseButton1 or p119.UserInputType == Enum.UserInputType.Touch then
+			v_u_113 = p119
+			v_u_114 = p119.Position
+		end
+	end)
+	p_u_111.InputEnded:Connect(function(p120)
+		-- upvalues: (ref) v_u_113, (ref) v_u_114, (copy) p_u_112
+		if p120 == v_u_113 then
+			v_u_113 = nil
+			if (p120.Position - v_u_114).Magnitude <= 12 then
+				p_u_112()
+			end
+		end
+	end)
+end
+function v_u_18.fitCanvas(p_u_121) -- name: fitCanvas
+	local v_u_122 = p_u_121:FindFirstChildWhichIsA("UIGridStyleLayout")
+	local v_u_123 = p_u_121:FindFirstChildOfClass("UIPadding")
+	local v_u_124 = false
+	p_u_121.AutomaticCanvasSize = Enum.AutomaticSize.None
+	p_u_121.ScrollingEnabled = true
+	local function v_u_128() -- name: scaleOf
+		-- upvalues: (copy) p_u_121
+		local v125 = p_u_121
+		local v126 = 1
+		while v125 and not v125:IsA("LayerCollector") do
+			local v127 = v125:FindFirstChildOfClass("UIScale")
+			if v127 then
+				v126 = v126 * v127.Scale
+			end
+			v125 = v125.Parent
+		end
+		return v126 <= 0 and 1 or v126
+	end
+	local function v_u_132() -- name: fit
+		-- upvalues: (ref) v_u_124, (copy) v_u_128, (copy) v_u_122, (copy) v_u_123, (copy) p_u_121
+		v_u_124 = false
+		local v129 = v_u_128()
+		local v130 = v_u_122.AbsoluteContentSize.Y / v129
+		if v_u_123 then
+			v130 = v130 + (v_u_123.PaddingTop.Offset + v_u_123.PaddingBottom.Offset + (v_u_123.PaddingTop.Scale + v_u_123.PaddingBottom.Scale) * p_u_121.AbsoluteSize.Y / v129)
+		end
+		local v131 = UDim2.new(0, 0, 0, (math.ceil(v130)))
+		if p_u_121.CanvasSize ~= v131 then
+			p_u_121.CanvasSize = v131
+		end
+	end
+	local function v133() -- name: queue
+		-- upvalues: (ref) v_u_124, (copy) v_u_132
+		if not v_u_124 then
+			v_u_124 = true
+			task.defer(v_u_132)
+		end
+	end
+	v_u_122:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(v133)
+	p_u_121:GetPropertyChangedSignal("AbsoluteSize"):Connect(v133)
+	p_u_121.ChildAdded:Connect(v133)
+	p_u_121.ChildRemoved:Connect(v133)
+	while p_u_121 and not p_u_121:IsA("LayerCollector") do
+		if p_u_121:IsA("GuiObject") then
+			p_u_121:GetPropertyChangedSignal("Visible"):Connect(v133)
+		end
+		p_u_121 = p_u_121.Parent
+	end
+	v_u_132()
+	return v133
+end
+function v_u_18.usingGamepad() -- name: usingGamepad
+	-- upvalues: (copy) v_u_9
+	return v_u_9:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+end
+function v_u_18.focusGamepad(p134) -- name: focusGamepad
+	-- upvalues: (copy) v_u_18, (copy) v_u_8
+	if p134 and v_u_18.usingGamepad() then
+		v_u_8.SelectedObject = p134
+	end
+end
+function v_u_18.releaseGamepad(p135) -- name: releaseGamepad
+	-- upvalues: (copy) v_u_8
+	local v136 = v_u_8.SelectedObject
+	if v136 and v136:IsDescendantOf(p135) then
+		v_u_8.SelectedObject = nil
+	end
+end
+function v_u_18.getPrice(p_u_137) -- name: getPrice
+	-- upvalues: (copy) v_u_20, (copy) v_u_7, (copy) v_u_13
+	if v_u_20[p_u_137] then
+		return v_u_20[p_u_137]
+	end
+	local function v138()
+		-- upvalues: (ref) v_u_7, (copy) p_u_137
+		return v_u_7:GetProductInfoAsync(p_u_137, Enum.InfoType.Product)
+	end
+	local v139, v140 = pcall(v138)
+	if not v139 then
+		print((("failed to get the price of product %*: %*"):format(p_u_137, v140)))
+		return nil
+	end
+	if v140.IsForSale == false or v140.PriceInRobux == nil then
+		return nil
+	end
+	v_u_20[p_u_137] = ("%* %*"):format(v_u_13, v140.PriceInRobux)
+	return v_u_20[p_u_137]
+end
+function v_u_18.paidRandomRestricted() -- name: paidRandomRestricted
+	-- upvalues: (ref) v_u_21, (copy) v_u_10, (copy) v_u_1
+	if v_u_21 == nil then
+		local function v141()
+			-- upvalues: (ref) v_u_10, (ref) v_u_1
+			return v_u_10:GetPolicyInfoForPlayerAsync(v_u_1)
+		end
+		local v142, v143 = pcall(v141)
+		if v142 then
+			v_u_21 = v143.ArePaidRandomItemsRestricted == true
+			return v_u_21
+		else
+			print((("failed to get policy info: %*"):format(v143)))
+			return true
+		end
+	else
+		return v_u_21
+	end
+end
+function v_u_18.findModel(p144) -- name: findModel
+	-- upvalues: (copy) v_u_5
+	return v_u_5.Squishies:FindFirstChild(p144) or v_u_5.LimitedSquishy:FindFirstChild(p144)
+end
+function v_u_18.showModel(p145, p146, p147) -- name: showModel
+	for _, v148 in p145:GetChildren() do
+		v148:Destroy()
+	end
+	local v149 = p146:Clone()
+	for _, v150 in v149:GetDescendants() do
+		if v150:IsA("BaseScript") or (v150:IsA("ProximityPrompt") or (v150:IsA("BillboardGui") or v150:IsA("Sound"))) then
+			v150:Destroy()
+		else
+			if not (p147 and v150:IsA("BasePart")) then
+				continue
+			end
+			v150.Color = p147
+			v150.Material = Enum.Material.Metal
+		end
+	end
+	local v151 = v149:FindFirstChild("SolidWax")
+	if not p147 and (v151 and v151:FindFirstChild("Mesh")) then
+		v151.Mesh.Transparency = v151:GetAttribute("Transparency") or 0.3
+	end
+	v149:PivotTo(CFrame.new())
+	v149.Parent = p145
+	local v152, v153 = v149:GetBoundingBox()
+	local v154 = Instance.new("Camera")
+	v154.FieldOfView = 30
+	local v155 = v153.Magnitude / 2
+	local v156 = v154.FieldOfView / 2
+	local v157 = math.rad(v156)
+	local v158 = v155 / math.tan(v157) * 1.05
+	v154.CFrame = CFrame.lookAt(v152.Position + (Vector3.new(0.55, 0.45, 1)).Unit * v158, v152.Position)
+	v154.Parent = p145
+	p145.CurrentCamera = v154
+	p145.Ambient = Color3.new(0.85, 0.85, 0.85)
+	p145.LightColor = Color3.new(1, 1, 1)
+end
+function v_u_18.showGoldLever(p159) -- name: showGoldLever
+	-- upvalues: (copy) v_u_18, (copy) v_u_5
+	v_u_18.showModel(p159, v_u_5.Plot:WaitForChild("Lever"), Color3.new(1, 0.78, 0.25))
+end
+return v_u_18
