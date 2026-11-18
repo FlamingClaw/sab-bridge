@@ -1,0 +1,1139 @@
+local v_u_1 = {
+	["High"] = {
+		["mine"] = {
+			["near"] = 8
+		},
+		["others"] = {
+			["near"] = 3
+		}
+	},
+	["Low"] = {
+		["mine"] = {
+			["near"] = 3
+		},
+		["others"] = {
+			["near"] = -1
+		}
+	}
+}
+local v_u_2 = game:GetService("Players")
+local v_u_3 = game:GetService("ReplicatedStorage")
+local v_u_4 = require(v_u_3:WaitForChild("Modules"):WaitForChild("SquishyInfo"))
+local v_u_5 = require(v_u_3:WaitForChild("Modules"):WaitForChild("PlotInfo"))
+local v_u_6 = v_u_3:WaitForChild("Assets"):WaitForChild("Squishies")
+local v_u_7 = v_u_2.LocalPlayer
+local v_u_8 = {
+	"Toppings",
+	"Wax",
+	"SolidWax",
+	"Mesh"
+}
+local v_u_9 = {
+	["Toppings"] = true,
+	["Wax"] = true,
+	["SolidWax"] = true,
+	["Mesh"] = true
+}
+local v10 = {}
+local v_u_11 = false
+local v_u_12 = {}
+local v_u_13 = {}
+local v_u_14 = {}
+local v_u_15 = nil
+local v_u_16 = nil
+local v_u_17 = nil
+local v_u_18 = 0
+local v_u_19 = {}
+local v_u_20 = 1
+local v_u_21 = false
+local function v_u_28(p22) -- name: targetFor
+	-- upvalues: (ref) v_u_17, (ref) v_u_11, (ref) v_u_12, (ref) v_u_16, (copy) v_u_1
+	local v23 = v_u_17
+	if not v23 then
+		return 2
+	end
+	local v24 = (v_u_11 or not v_u_12[p22.plot]) and "Low" or "High"
+	local v25 = p22.plot == v_u_16
+	local v26 = p22.band - v23
+	local v27 = math.abs(v26) <= v_u_1[v24][v25 and "mine" or "others"].near and 2 or 1
+	return v25 and (v27 < 2 and (p22.band >= v23 - 2 and p22.band <= v23 + 1)) and 2 or v27
+end
+local v_u_29 = {}
+local function v_u_38(p30) -- name: restOf
+	-- upvalues: (copy) v_u_29, (copy) v_u_6
+	local v31 = p30.model.Name
+	local v32 = v_u_29[v31]
+	if v32 then
+		return v32
+	end
+	local v33 = {}
+	local v34 = v_u_6:FindFirstChild(v31)
+	if v34 and v34:IsA("Model") then
+		local v35 = v34:GetPivot()
+		for _, v36 in { "Mesh", "Wax", "SolidWax" } do
+			local v37 = v34:FindFirstChild(v36)
+			if v37 then
+				if not v37:IsA("BasePart") then
+					v37 = v37:FindFirstChild("Mesh")
+					if not (v37 and v37:IsA("BasePart")) then
+						v37 = nil
+					end
+				end
+			else
+				v37 = nil
+			end
+			if not v37 then
+				continue
+			end
+			v33[v36] = v35:ToObjectSpace(v37.CFrame)
+		end
+	end
+	v_u_29[v31] = v33
+	return v33
+end
+local function v_u_46(p39, p40, p41) -- name: snapToRest
+	-- upvalues: (copy) v_u_38
+	local v42 = v_u_38(p39)[p40]
+	local v43
+	if p41 then
+		if p41:IsA("BasePart") then
+			v43 = p41
+		else
+			v43 = p41:FindFirstChild("Mesh")
+			if not (v43 and v43:IsA("BasePart")) then
+				v43 = nil
+			end
+		end
+	else
+		v43 = nil
+	end
+	if not (v42 and v43) then
+		return false
+	end
+	local v44 = p39.model:GetPivot() * v42 * v43.CFrame:Inverse()
+	local _, v45 = v44:ToAxisAngle()
+	if v44.Position.Magnitude >= 0.001 or math.abs(v45) >= 0.0001 then
+		p41:PivotTo(v44 * p41:GetPivot())
+	end
+	return true
+end
+local function v_u_59(p47) -- name: placeHeld
+	-- upvalues: (copy) v_u_38, (copy) v_u_46
+	local v48 = p47.held.Mesh
+	if v48 then
+		if not v48:IsA("BasePart") then
+			v48 = v48:FindFirstChild("Mesh")
+			if not (v48 and v48:IsA("BasePart")) then
+				v48 = nil
+			end
+		end
+	else
+		v48 = nil
+	end
+	local v49 = v_u_38(p47).Mesh
+	local v50
+	if v48 and v49 then
+		v50 = p47.model:GetPivot() * v49 * v48.CFrame:Inverse()
+	else
+		v50 = nil
+	end
+	for v51, v52 in p47.held do
+		if v51 == "Toppings" then
+			if v50 then
+				local _, v53 = v50:ToAxisAngle()
+				if v50.Position.Magnitude >= 0.001 or math.abs(v53) >= 0.0001 then
+					v52:PivotTo(v50 * v52:GetPivot())
+				end
+			else
+				local v54 = p47.held[v51]
+				local v55 = p47.heldOffsets[v51]
+				if v54 and v55 then
+					v54:PivotTo(p47.model:GetPivot() * v55)
+				end
+			end
+		elseif not v_u_46(p47, v51, v52) then
+			local v56 = p47.held[v51]
+			local v57 = p47.heldOffsets[v51]
+			if v56 and v57 then
+				v56:PivotTo(p47.model:GetPivot() * v57)
+			end
+		end
+		local v58 = p47.held[v51]
+		if not v58 then
+			continue
+		end
+		p47.heldOffsets[v51] = p47.model:GetPivot():ToObjectSpace(v58:GetPivot())
+	end
+end
+local v_u_60 = {}
+local v_u_61 = false
+local function v_u_67(p62) -- name: refreshWax
+	local v63 = p62.proxy
+	local v64 = p62.proxyWax
+	local v65 = p62.refs.Mesh
+	if v63 and (v64 and v65) then
+		local v66 = p62.refs.Wax
+		if v66 then
+			v66 = v66:FindFirstChild("Mesh")
+		end
+		if p62.proxyBody then
+			p62.proxyBody.Color = v65.Color
+		end
+		if p62.model:GetAttribute("HasWax") == true and (v66 and v66.Transparency < 0.95) then
+			v64.Color = v65.Color:Lerp(v66.Color, 1 - v66.Transparency)
+			v64.Transparency = 0
+			if p62.waxRelative then
+				v64.CFrame = p62.model:GetPivot() * p62.waxRelative
+			end
+			v64.Parent = v63
+		else
+			v64.Parent = nil
+		end
+	else
+		return
+	end
+end
+local function v_u_81(p_u_68) -- name: watchWax
+	-- upvalues: (copy) v_u_13, (copy) v_u_67, (copy) v_u_81
+	for _, v69 in p_u_68.waxConnections do
+		v69:Disconnect()
+	end
+	table.clear(p_u_68.waxConnections)
+	local v70 = p_u_68.refs.Wax
+	local v71
+	if v70 then
+		v71 = v70:FindFirstChild("Mesh")
+	else
+		v71 = v70
+	end
+	if v71 then
+		for _, v72 in { "Transparency", "Color" } do
+			local v73 = p_u_68.waxConnections
+			local v74 = v71:GetPropertyChangedSignal(v72)
+			local function v76()
+				-- upvalues: (copy) p_u_68, (ref) v_u_13, (ref) v_u_67
+				local v_u_75 = p_u_68
+				if not v_u_75.waxPending then
+					v_u_75.waxPending = true
+					task.delay(0.25, function()
+						-- upvalues: (copy) v_u_75, (ref) v_u_13, (ref) v_u_67
+						v_u_75.waxPending = false
+						if v_u_13[v_u_75.model] == v_u_75 then
+							v_u_67(v_u_75)
+						end
+					end)
+				end
+			end
+			table.insert(v73, v74:Connect(v76))
+		end
+	elseif v70 then
+		local v77 = p_u_68.waxConnections
+		local v78 = v70.ChildAdded
+		local function v80()
+			-- upvalues: (ref) v_u_81, (copy) p_u_68, (ref) v_u_13, (ref) v_u_67
+			v_u_81(p_u_68)
+			local v_u_79 = p_u_68
+			if not v_u_79.waxPending then
+				v_u_79.waxPending = true
+				task.delay(0.25, function()
+					-- upvalues: (copy) v_u_79, (ref) v_u_13, (ref) v_u_67
+					v_u_79.waxPending = false
+					if v_u_13[v_u_79.model] == v_u_79 then
+						v_u_67(v_u_79)
+					end
+				end)
+			end
+		end
+		table.insert(v77, v78:Connect(v80))
+	end
+end
+local function v_u_90(p82, p83) -- name: setPressed
+	p82.pressed = p83
+	if p82.proxy then
+		local v84 = p82.model:GetPivot()
+		if p82.press then
+			for _, v85 in p82.press do
+				local v86 = v85.part
+				local v87
+				if p83 then
+					v87 = v85.down
+				else
+					v87 = v85.rest
+				end
+				v86.CFrame = v84 * v87
+			end
+		end
+		if p82.proxyBody and p82.restSize then
+			local v88 = p82.proxyBody
+			local v89
+			if p83 then
+				v89 = p82.restSize * Vector3.new(1, 0.9, 1)
+			else
+				v89 = p82.restSize
+			end
+			v88.Size = v89
+		end
+	end
+end
+local function v_u_106(p91) -- name: attachProxy
+	-- upvalues: (copy) v_u_60, (copy) v_u_67, (copy) v_u_90
+	if p91.proxy and p91.proxy.Parent == p91.model then
+		return
+	else
+		if p91.proxy then
+			p91.proxy:Destroy()
+			p91.proxy = nil
+		end
+		if p91.proxyWax then
+			p91.proxyWax:Destroy()
+			p91.proxyWax = nil
+		end
+		p91.proxyBody = nil
+		p91.bodyRelative = nil
+		p91.press = nil
+		local v92 = v_u_60[p91.model.Name]
+		if v92 and p91.model.Parent ~= nil then
+			local v93 = v92:Clone()
+			local v94 = p91.model:GetPivot()
+			v93.Name = "Proxy"
+			v93:PivotTo(v94)
+			local v95 = v93:FindFirstChild("Wax")
+			local v96 = v93:FindFirstChild("Body")
+			local v97
+			if v95 then
+				v97 = v94:ToObjectSpace(v95.CFrame)
+			else
+				v97 = nil
+			end
+			p91.waxRelative = v97
+			local v98
+			if v96 then
+				v98 = v94:ToObjectSpace(v96.CFrame)
+			else
+				v98 = nil
+			end
+			p91.bodyRelative = v98
+			p91.proxyWax = v95
+			p91.proxyBody = v96
+			local v99
+			if v96 then
+				v99 = v96.Size
+			else
+				v99 = nil
+			end
+			p91.restSize = v99
+			local v100 = {}
+			for _, v101 in v93:GetDescendants() do
+				if not v101:IsA("BasePart") or (v101 == v95 or v101 == v96) then
+					continue
+				end
+				local v102 = v94:ToObjectSpace(v101.CFrame)
+				local v103 = (v102.Position - Vector3.new(0, 3, 0)).Magnitude / 8
+				local v104 = {
+					["part"] = v101,
+					["rest"] = v102
+				}
+				local v105 = (1 - math.clamp(v103, 0, 1)) * -5
+				v104.down = v102 + Vector3.new(0, v105, 0)
+				table.insert(v100, v104)
+			end
+			p91.press = v100
+			if v95 then
+				v95.Parent = nil
+			end
+			v93.Parent = p91.model
+			p91.proxy = v93
+			v_u_67(p91)
+			if p91.pressed then
+				v_u_90(p91, true)
+			end
+		end
+	end
+end
+local function v_u_113(p107) -- name: moveProxy
+	local v108 = p107.proxy
+	local v109 = p107.proxyBody
+	local v110 = p107.bodyRelative
+	if v108 then
+		if v109 and v110 then
+			local v111 = p107.model:GetPivot() * v110 * v109.CFrame:Inverse()
+			local _, v112 = v111:ToAxisAngle()
+			if v111.Position.Magnitude >= 0.01 or math.abs(v112) >= 0.001 then
+				v108:PivotTo(v111 * v108:GetPivot())
+			end
+		else
+			v108:PivotTo(p107.model:GetPivot())
+			return
+		end
+	else
+		return
+	end
+end
+local function v_u_122(p114, p115) -- name: applyState
+	-- upvalues: (ref) v_u_61, (copy) v_u_60, (copy) v_u_106, (copy) v_u_59, (copy) v_u_8
+	if p115 == 2 then
+		local v116 = p114.refs.Mesh
+		local v117
+		if v116 == nil then
+			v117 = false
+		else
+			v117 = v116.Parent == p114.model and true or p114.held.Mesh == v116
+		end
+		p115 = not v117 and 1 or p115
+	end
+	if p115 == 1 then
+		if v_u_61 and v_u_60[p114.model.Name] then
+			v_u_106(p114)
+			if not p114.proxy then
+				p114.wantProxy = true
+				p115 = 2
+			end
+		else
+			p115 = 2
+		end
+	end
+	if p114.applied ~= p115 then
+		p114.applied = p115
+		if p115 == 2 then
+			v_u_59(p114)
+		end
+		for _, v118 in v_u_8 do
+			if p115 == 2 then
+				local v119 = p114.held[v118]
+				if not v119 then
+					continue
+				end
+				p114.held[v118] = nil
+				p114.heldOffsets[v118] = nil
+				if p114.model.Parent == nil then
+					v119:Destroy()
+				else
+					v119.Parent = p114.model
+				end
+			else
+				local v120 = p114.refs[v118]
+				if not v120 or p114.held[v118] then
+					continue
+				end
+				if v120.Parent ~= p114.model then
+					continue
+				end
+				p114.held[v118] = v120
+				v120.Parent = nil
+				local v121 = p114.held[v118]
+				if not v121 then
+					continue
+				end
+				p114.heldOffsets[v118] = p114.model:GetPivot():ToObjectSpace(v121:GetPivot())
+			end
+		end
+		if p115 ~= 1 then
+			if p114.proxy then
+				p114.proxy:Destroy()
+				p114.proxy = nil
+			end
+			if p114.proxyWax then
+				p114.proxyWax:Destroy()
+				p114.proxyWax = nil
+			end
+			p114.proxyBody = nil
+			p114.bodyRelative = nil
+			p114.press = nil
+		end
+	end
+end
+local function v_u_127(p123, p124) -- name: processCell
+	-- upvalues: (copy) v_u_122
+	local v125 = p123.target
+	for _, v126 in p123.butters do
+		if v126.applied == v125 then
+			continue
+		end
+		v_u_122(v126, v125)
+		if p124 > os.clock() then
+			continue
+		end
+		return false
+	end
+	p123.settled = v125
+	return true
+end
+local function v_u_129() -- name: drain
+	-- upvalues: (ref) v_u_21, (ref) v_u_20, (ref) v_u_19, (copy) v_u_127
+	v_u_21 = true
+	while v_u_20 <= #v_u_19 do
+		local v128 = os.clock() + 0.004
+		while v_u_20 <= #v_u_19 and v_u_127(v_u_19[v_u_20], v128) do
+			v_u_20 = v_u_20 + 1
+		end
+		if v_u_20 > #v_u_19 then
+			break
+		end
+		task.wait()
+	end
+	table.clear(v_u_19)
+	v_u_20 = 1
+	v_u_21 = false
+end
+local function v_u_141() -- name: retarget
+	-- upvalues: (ref) v_u_17, (copy) v_u_14, (copy) v_u_28, (ref) v_u_16, (ref) v_u_19, (ref) v_u_20, (ref) v_u_21, (copy) v_u_129
+	local v_u_130 = v_u_17 or 0
+	local v131 = {}
+	for _, v132 in v_u_14 do
+		for _, v133 in v132 do
+			v133.target = v_u_28(v133)
+			if v133.settled == v133.target then
+				continue
+			end
+			table.insert(v131, v133)
+		end
+	end
+	table.sort(v131, function(p134, p135)
+		-- upvalues: (ref) v_u_16, (copy) v_u_130
+		local v136 = p134.plot == v_u_16 and 0 or 1000
+		local v137 = p134.band - v_u_130
+		local v138 = v136 + math.abs(v137)
+		local v139 = p135.plot == v_u_16 and 0 or 1000
+		local v140 = p135.band - v_u_130
+		return v138 < v139 + math.abs(v140)
+	end)
+	v_u_19 = v131
+	v_u_20 = 1
+	if #v131 > 0 and not v_u_21 then
+		task.spawn(v_u_129)
+	end
+end
+local function v_u_152() -- name: refreshHighPlots
+	-- upvalues: (copy) v_u_7, (copy) v_u_5, (ref) v_u_12, (copy) v_u_141
+	local v142 = workspace:FindFirstChild("Plots")
+	local v143 = v_u_7
+	local v144 = tonumber(v143:GetAttribute("PlotNumber"))
+	local v145 = v_u_5.plotCount
+	local v146 = {}
+	if v142 and v144 then
+		for _, v147 in { v144, (v144 - 2) % v145 + 1, v144 % v145 + 1 } do
+			local v148 = v142:FindFirstChild((tostring(v147)))
+			if not v148 then
+				continue
+			end
+			v146[v148] = true
+		end
+	end
+	local v149 = false
+	for v150 in v146 do
+		if v_u_12[v150] then
+			continue
+		end
+		v149 = true
+	end
+	for v151 in v_u_12 do
+		if v146[v151] then
+			continue
+		end
+		v149 = true
+	end
+	if v149 then
+		v_u_12 = v146
+		v_u_141()
+	end
+end
+local function v_u_161(p153) -- name: place
+	-- upvalues: (ref) v_u_15, (copy) v_u_14, (copy) v_u_28, (ref) v_u_19, (ref) v_u_21, (copy) v_u_129
+	if v_u_15 then
+		local v154 = (p153.model:GetPivot().Position.Y - v_u_15) / 24
+		local v155 = math.floor(v154)
+		if not p153.cell or p153.cell.band ~= v155 then
+			local v156 = p153.cell
+			if v156 then
+				p153.cell = nil
+				v156.butters[p153.model] = nil
+				if next(v156.butters) == nil then
+					local v157 = v_u_14[v156.plot]
+					if v157 and v157[v156.band] == v156 then
+						v157[v156.band] = nil
+					end
+				end
+			end
+			local v158 = v_u_14[p153.plot]
+			if not v158 then
+				v158 = {}
+				v_u_14[p153.plot] = v158
+			end
+			local v159 = v158[v155]
+			if not v159 then
+				v159 = {
+					["plot"] = nil,
+					["band"] = nil,
+					["butters"] = nil,
+					["target"] = 2,
+					["settled"] = nil,
+					["plot"] = p153.plot,
+					["band"] = v155,
+					["butters"] = {}
+				}
+				v159.target = v_u_28(v159)
+				v158[v155] = v159
+			end
+			v159.butters[p153.model] = p153
+			p153.cell = v159
+			if p153.applied ~= v159.target then
+				v159.settled = nil
+				local v160 = v_u_19
+				table.insert(v160, v159)
+				if not v_u_21 then
+					task.spawn(v_u_129)
+				end
+			end
+		end
+	else
+		return
+	end
+end
+local function v_u_171(p_u_162, p163) -- name: onPart
+	-- upvalues: (copy) v_u_9, (copy) v_u_46, (copy) v_u_13, (copy) v_u_81, (copy) v_u_67, (copy) v_u_122
+	if p163 == p_u_162.hitbox then
+		return
+	elseif p163.Name == "Hitbox" and p163:IsA("BasePart") then
+		local v164 = p_u_162.held.Hitbox
+		if v164 then
+			v164:Destroy()
+			p_u_162.held.Hitbox = nil
+		end
+		p_u_162.hitbox = p163
+		p_u_162.refs.Hitbox = p163
+		return
+	elseif v_u_9[p163.Name] then
+		local v_u_165 = p163.Name
+		local v166 = p_u_162.held[v_u_165]
+		if v166 and v166 ~= p163 then
+			v166:Destroy()
+			p_u_162.held[v_u_165] = nil
+		end
+		p_u_162.refs[v_u_165] = p163
+		if v_u_165 ~= "Toppings" and p163.Parent == p_u_162.model then
+			v_u_46(p_u_162, v_u_165, p163)
+		end
+		if p_u_162.applied ~= 2 then
+			task.defer(function()
+				-- upvalues: (ref) v_u_13, (copy) p_u_162, (copy) v_u_165
+				if v_u_13[p_u_162.model] == p_u_162 and p_u_162.applied ~= 2 then
+					local v167 = p_u_162
+					local v168 = v_u_165
+					local v169 = v167.refs[v168]
+					if v169 and not v167.held[v168] then
+						if v169.Parent ~= v167.model then
+							return
+						end
+						v167.held[v168] = v169
+						v169.Parent = nil
+						local v170 = v167.held[v168]
+						if v170 then
+							v167.heldOffsets[v168] = v167.model:GetPivot():ToObjectSpace(v170:GetPivot())
+						end
+					end
+				end
+			end)
+		end
+		if v_u_165 == "Wax" then
+			v_u_81(p_u_162)
+			if not p_u_162.waxPending then
+				p_u_162.waxPending = true
+				task.delay(0.25, function()
+					-- upvalues: (copy) p_u_162, (ref) v_u_13, (ref) v_u_67
+					p_u_162.waxPending = false
+					if v_u_13[p_u_162.model] == p_u_162 then
+						v_u_67(p_u_162)
+					end
+				end)
+			end
+		end
+		if v_u_165 == "Mesh" then
+			task.defer(function()
+				-- upvalues: (ref) v_u_13, (copy) p_u_162, (ref) v_u_122
+				if v_u_13[p_u_162.model] == p_u_162 and p_u_162.cell then
+					p_u_162.wantProxy = false
+					v_u_122(p_u_162, p_u_162.cell.target)
+				end
+			end)
+		end
+	end
+end
+local function v_u_188(p172, p173) -- name: addButter
+	-- upvalues: (copy) v_u_13, (copy) v_u_4, (copy) v_u_9, (copy) v_u_81, (copy) v_u_67, (copy) v_u_171, (copy) v_u_122, (copy) v_u_113, (copy) v_u_161, (copy) v_u_59
+	if p173:IsA("Model") and not v_u_13[p173] then
+		local v174 = v_u_4[p173.Name]
+		if not (v174 and v174.squishStyle) then
+			local v_u_175 = {
+				["model"] = nil,
+				["plot"] = nil,
+				["cell"] = nil,
+				["applied"] = 2,
+				["refs"] = nil,
+				["held"] = nil,
+				["heldOffsets"] = nil,
+				["hitbox"] = nil,
+				["proxy"] = nil,
+				["proxyWax"] = nil,
+				["proxyBody"] = nil,
+				["waxRelative"] = nil,
+				["bodyRelative"] = nil,
+				["restSize"] = nil,
+				["press"] = nil,
+				["pressed"] = false,
+				["wantProxy"] = false,
+				["waxPending"] = false,
+				["waxConnections"] = nil,
+				["attributeConnection"] = nil,
+				["moveConnection"] = nil,
+				["partConnection"] = nil,
+				["partRemovedConnection"] = nil,
+				["movePending"] = false,
+				["model"] = p173,
+				["plot"] = p172,
+				["refs"] = {},
+				["held"] = {},
+				["heldOffsets"] = {},
+				["waxConnections"] = {}
+			}
+			for v176 in v_u_9 do
+				local v177 = p173:FindFirstChild(v176)
+				if not v177 then
+					continue
+				end
+				v_u_175.refs[v176] = v177
+			end
+			v_u_13[p173] = v_u_175
+			v_u_81(v_u_175)
+			v_u_175.attributeConnection = p173:GetAttributeChangedSignal("HasWax"):Connect(function()
+				-- upvalues: (copy) v_u_175, (ref) v_u_13, (ref) v_u_67
+				local v_u_178 = v_u_175
+				if not v_u_178.waxPending then
+					v_u_178.waxPending = true
+					task.delay(0.25, function()
+						-- upvalues: (copy) v_u_178, (ref) v_u_13, (ref) v_u_67
+						v_u_178.waxPending = false
+						if v_u_13[v_u_178.model] == v_u_178 then
+							v_u_67(v_u_178)
+						end
+					end)
+				end
+			end)
+			v_u_175.partConnection = p173.ChildAdded:Connect(function(p179)
+				-- upvalues: (ref) v_u_171, (copy) v_u_175
+				v_u_171(v_u_175, p179)
+			end)
+			v_u_175.partRemovedConnection = p173.ChildRemoved:Connect(function(p180)
+				-- upvalues: (copy) v_u_175, (ref) v_u_13, (ref) v_u_122
+				local v_u_181 = v_u_175
+				if p180 == v_u_181.refs.Mesh then
+					if v_u_181.held.Mesh == p180 then
+						return
+					end
+					task.defer(function()
+						-- upvalues: (ref) v_u_13, (copy) v_u_181, (ref) v_u_122
+						if v_u_13[v_u_181.model] == v_u_181 and v_u_181.cell then
+							local v182 = v_u_181
+							local v183 = v182.refs.Mesh
+							local v184
+							if v183 == nil then
+								v184 = false
+							else
+								v184 = v183.Parent == v182.model and true or v182.held.Mesh == v183
+							end
+							if not v184 then
+								v_u_122(v_u_181, v_u_181.cell.target)
+							end
+						end
+					end)
+				end
+			end)
+			v_u_175.moveConnection = p173:GetPropertyChangedSignal("WorldPivot"):Connect(function()
+				-- upvalues: (copy) v_u_175, (ref) v_u_113, (ref) v_u_13, (ref) v_u_161, (ref) v_u_59, (ref) v_u_67
+				local v_u_185 = v_u_175
+				v_u_113(v_u_185)
+				if not v_u_185.movePending then
+					v_u_185.movePending = true
+					task.delay(0.2, function()
+						-- upvalues: (copy) v_u_185, (ref) v_u_13, (ref) v_u_161, (ref) v_u_59, (ref) v_u_113, (ref) v_u_67
+						v_u_185.movePending = false
+						if v_u_13[v_u_185.model] == v_u_185 then
+							v_u_161(v_u_185)
+							local v186 = v_u_185
+							v_u_59(v186)
+							if v186.proxy then
+								v_u_113(v186)
+								if v186.proxyWax and v186.proxyWax.Parent == nil then
+									v_u_67(v186)
+								end
+							end
+						end
+					end)
+				end
+			end)
+			local v187 = p173:FindFirstChild("Hitbox")
+			if v187 and v187:IsA("BasePart") then
+				v_u_175.hitbox = v187
+				v_u_175.refs.Hitbox = v187
+			end
+			v_u_161(v_u_175)
+		end
+	else
+		return
+	end
+end
+local function v_u_196(p189) -- name: removeButter
+	-- upvalues: (copy) v_u_13, (copy) v_u_14, (copy) v_u_59
+	local v190 = v_u_13[p189]
+	if v190 then
+		v_u_13[p189] = nil
+		if v190.partConnection then
+			v190.partConnection:Disconnect()
+		end
+		if v190.partRemovedConnection then
+			v190.partRemovedConnection:Disconnect()
+		end
+		if v190.moveConnection then
+			v190.moveConnection:Disconnect()
+		end
+		local v191 = v190.cell
+		if v191 then
+			v190.cell = nil
+			v191.butters[v190.model] = nil
+			if next(v191.butters) == nil then
+				local v192 = v_u_14[v191.plot]
+				if v192 and v192[v191.band] == v191 then
+					v192[v191.band] = nil
+				end
+			end
+		end
+		if v190.proxy then
+			v190.proxy:Destroy()
+			v190.proxy = nil
+		end
+		if v190.proxyWax then
+			v190.proxyWax:Destroy()
+			v190.proxyWax = nil
+		end
+		v190.proxyBody = nil
+		v190.bodyRelative = nil
+		v190.press = nil
+		for _, v193 in v190.waxConnections do
+			v193:Disconnect()
+		end
+		if v190.attributeConnection then
+			v190.attributeConnection:Disconnect()
+		end
+		v_u_59(v190)
+		for v194 in v190.held do
+			local v195 = v190.held[v194]
+			if not v195 then
+				continue
+			end
+			v190.held[v194] = nil
+			v190.heldOffsets[v194] = nil
+			if v190.model.Parent == nil then
+				v195:Destroy()
+			else
+				v195.Parent = v190.model
+			end
+		end
+	end
+end
+local function v_u_206(p_u_197) -- name: watchWaxStations
+	-- upvalues: (copy) v_u_4, (copy) v_u_188, (copy) v_u_13, (copy) v_u_196
+	local v198 = p_u_197:WaitForChild("WaxStations")
+	v198.DescendantAdded:Connect(function(p199)
+		-- upvalues: (ref) v_u_4, (ref) v_u_188, (copy) p_u_197
+		local v200 = p199.Parent
+		local v201 = p199:IsA("Model")
+		if v201 then
+			if v200 == nil or v200.Name ~= "SquishyPlaceHolder" then
+				v201 = false
+			else
+				v201 = v_u_4[p199.Name] ~= nil
+			end
+		end
+		if v201 then
+			v_u_188(p_u_197, p199)
+		end
+	end)
+	v198.DescendantRemoving:Connect(function(p202)
+		-- upvalues: (ref) v_u_13, (ref) v_u_196
+		if v_u_13[p202] then
+			v_u_196(p202)
+		end
+	end)
+	for _, v203 in v198:GetDescendants() do
+		local v204 = v203.Parent
+		local v205 = v203:IsA("Model")
+		if v205 then
+			if v204 == nil or v204.Name ~= "SquishyPlaceHolder" then
+				v205 = false
+			else
+				v205 = v_u_4[v203.Name] ~= nil
+			end
+		end
+		if not v205 then
+			continue
+		end
+		v_u_188(p_u_197, v203)
+	end
+end
+local function v_u_212(p_u_207) -- name: watchPlot
+	-- upvalues: (copy) v_u_206, (copy) v_u_188, (copy) v_u_13, (copy) v_u_122, (copy) v_u_196
+	task.spawn(v_u_206, p_u_207)
+	local v208 = p_u_207:WaitForChild("SquishyStack")
+	v208.ChildAdded:Connect(function(p209)
+		-- upvalues: (ref) v_u_188, (copy) p_u_207, (ref) v_u_13, (ref) v_u_122
+		v_u_188(p_u_207, p209)
+		local v210 = v_u_13[p209]
+		if v210 and v210.cell then
+			v_u_122(v210, v210.cell.target)
+		end
+	end)
+	v208.ChildRemoved:Connect(v_u_196)
+	for _, v211 in v208:GetChildren() do
+		v_u_188(p_u_207, v211)
+	end
+end
+local function v_u_215(p213) -- name: guardHeld
+	-- upvalues: (copy) v_u_4, (copy) v_u_196
+	if p213:IsA("Model") and v_u_4[p213.Name] then
+		v_u_196(p213)
+		local v214 = p213:FindFirstChild("Proxy")
+		if v214 then
+			v214:Destroy()
+		end
+	end
+end
+local function v_u_219(p216) -- name: watchCharacter
+	-- upvalues: (copy) v_u_215, (copy) v_u_4, (copy) v_u_196
+	p216.ChildAdded:Connect(v_u_215)
+	for _, v217 in p216:GetChildren() do
+		if not v217:IsA("Model") then
+			continue
+		end
+		if not v_u_4[v217.Name] then
+			continue
+		end
+		v_u_196(v217)
+		local v218 = v217:FindFirstChild("Proxy")
+		if not v218 then
+			continue
+		end
+		v218:Destroy()
+	end
+end
+local function v_u_224(p220) -- name: watchPlayer
+	-- upvalues: (copy) v_u_219, (copy) v_u_215, (copy) v_u_4, (copy) v_u_196
+	p220.CharacterAdded:Connect(v_u_219)
+	if p220.Character then
+		local v221 = p220.Character
+		v221.ChildAdded:Connect(v_u_215)
+		for _, v222 in v221:GetChildren() do
+			if not v222:IsA("Model") then
+				continue
+			end
+			if not v_u_4[v222.Name] then
+				continue
+			end
+			v_u_196(v222)
+			local v223 = v222:FindFirstChild("Proxy")
+			if not v223 then
+				continue
+			end
+			v223:Destroy()
+		end
+	end
+end
+local function v_u_232(p225) -- name: plotUnderFoot
+	local v226 = workspace:FindFirstChild("Plots")
+	if not v226 then
+		return nil
+	end
+	for _, v227 in v226:GetChildren() do
+		local v228 = v227:FindFirstChild("Base")
+		if not v228 then
+			continue
+		end
+		local v229 = v228.CFrame:PointToObjectSpace(p225.Position)
+		local v230 = v229.Y
+		if math.abs(v230) > v228.Size.Y / 2 then
+			continue
+		end
+		local v231 = v229.Z
+		if math.abs(v231) > v228.Size.Z / 2 then
+			continue
+		end
+		return v227
+	end
+	return nil
+end
+local function v_u_236() -- name: findOrigin
+	local v233 = workspace:FindFirstChild("Plots")
+	if not v233 then
+		return nil
+	end
+	for _, v234 in v233:GetChildren() do
+		local v235 = v234:FindFirstChild("Plate")
+		if not v235 then
+			continue
+		end
+		return v235.Position.Y
+	end
+	return nil
+end
+local function v_u_243() -- name: poll
+	-- upvalues: (copy) v_u_7, (ref) v_u_15, (copy) v_u_236, (copy) v_u_13, (copy) v_u_161, (copy) v_u_232, (ref) v_u_16, (ref) v_u_18, (ref) v_u_17, (copy) v_u_141
+	local v237 = v_u_7.Character
+	if v237 then
+		v237 = v237:FindFirstChild("HumanoidRootPart")
+	end
+	if v237 then
+		if not v_u_15 then
+			v_u_15 = v_u_236()
+			if not v_u_15 then
+				return
+			end
+			for _, v238 in v_u_13 do
+				v_u_161(v238)
+			end
+		end
+		local v239 = v_u_232(v237)
+		if v239 == nil and v_u_16 ~= nil then
+			v_u_18 = v_u_18 + 1
+			if v_u_18 < 3 then
+				v239 = v_u_16
+			end
+		else
+			v_u_18 = 0
+		end
+		local v240 = v237.Position.Y - v_u_15
+		local v241 = v_u_17
+		if not v241 or (v240 < v241 * 24 - 6 or (v241 + 1) * 24 + 6 <= v240) then
+			local v242 = v240 / 24
+			v241 = math.floor(v242)
+		end
+		if v239 ~= v_u_16 or v241 ~= v_u_17 then
+			v_u_16 = v239
+			v_u_17 = v241
+			v_u_141()
+		end
+	end
+end
+function v10.toppingsOf(p244) -- name: toppingsOf
+	-- upvalues: (copy) v_u_13
+	local v245 = v_u_13[p244]
+	return v245 and v245.held.Toppings or p244:FindFirstChild("Toppings")
+end
+function v10.getPart(p246, p247, p248) -- name: getPart
+	-- upvalues: (copy) v_u_13
+	local v249 = v_u_13[p246]
+	if v249 then
+		v249 = v249.held[p247]
+	end
+	if v249 then
+		return v249
+	elseif p248 then
+		return p246:WaitForChild(p247, p248)
+	else
+		return p246:WaitForChild(p247)
+	end
+end
+function v10.isCulled(p250) -- name: isCulled
+	-- upvalues: (copy) v_u_13
+	local v251 = v_u_13[p250]
+	local v252
+	if v251 == nil then
+		v252 = false
+	else
+		v252 = v251.applied ~= 2
+	end
+	return v252
+end
+function v10.pulse(p253, p254) -- name: pulse
+	-- upvalues: (copy) v_u_13, (copy) v_u_90
+	local v255 = v_u_13[p253]
+	if v255 then
+		v_u_90(v255, p254)
+	end
+end
+function v10.setEnabled(p256) -- name: setEnabled
+	-- upvalues: (ref) v_u_11, (copy) v_u_141
+	if p256 ~= v_u_11 then
+		v_u_11 = p256
+		v_u_141()
+	end
+end
+local function v_u_259() -- name: loadProxies
+	-- upvalues: (copy) v_u_3, (copy) v_u_60, (ref) v_u_61, (copy) v_u_13, (copy) v_u_122
+	for _, v257 in v_u_3:WaitForChild("Assets"):WaitForChild("ButterProxies"):GetChildren() do
+		if not v257:IsA("Model") then
+			continue
+		end
+		v_u_60[v257.Name] = v257
+	end
+	v_u_61 = true
+	for _, v258 in v_u_13 do
+		if not v258.cell or (v258.cell.target ~= 1 or v258.applied == 1) then
+			continue
+		end
+		v_u_122(v258, 1)
+	end
+end
+local function v268() -- name: start
+	-- upvalues: (copy) v_u_259, (copy) v_u_2, (copy) v_u_224, (copy) v_u_219, (copy) v_u_215, (copy) v_u_4, (copy) v_u_196, (copy) v_u_212, (copy) v_u_152, (copy) v_u_7, (ref) v_u_18, (copy) v_u_243
+	task.spawn(v_u_259)
+	v_u_2.PlayerAdded:Connect(v_u_224)
+	for _, v260 in v_u_2:GetPlayers() do
+		v260.CharacterAdded:Connect(v_u_219)
+		if not v260.Character then
+			continue
+		end
+		local v261 = v260.Character
+		v261.ChildAdded:Connect(v_u_215)
+		for _, v262 in v261:GetChildren() do
+			if not v262:IsA("Model") then
+				continue
+			end
+			if not v_u_4[v262.Name] then
+				continue
+			end
+			v_u_196(v262)
+			local v263 = v262:FindFirstChild("Proxy")
+			if not v263 then
+				continue
+			end
+			v263:Destroy()
+		end
+	end
+	local v264 = workspace:WaitForChild("Plots")
+	for _, v265 in v264:GetChildren() do
+		task.spawn(v_u_212, v265)
+	end
+	v264.ChildAdded:Connect(function(p266)
+		-- upvalues: (ref) v_u_212, (ref) v_u_152
+		task.spawn(v_u_212, p266)
+		v_u_152()
+	end)
+	v264.ChildRemoved:Connect(v_u_152)
+	v_u_7:GetAttributeChangedSignal("PlotNumber"):Connect(v_u_152)
+	v_u_2.PlayerAdded:Connect(v_u_152)
+	v_u_2.PlayerRemoving:Connect(function()
+		-- upvalues: (ref) v_u_152
+		task.defer(v_u_152)
+	end)
+	v_u_152()
+	v_u_7.CharacterAdded:Connect(function(p267)
+		-- upvalues: (ref) v_u_18, (ref) v_u_243
+		p267:WaitForChild("HumanoidRootPart")
+		v_u_18 = 3
+		v_u_243()
+	end)
+	while true do
+		v_u_243()
+		task.wait(0.25)
+	end
+end
+task.spawn(v268)
+return v10
