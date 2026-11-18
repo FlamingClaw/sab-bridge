@@ -1,0 +1,64 @@
+local v1 = game:GetService("ReplicatedStorage"):WaitForChild("Modules")
+local v_u_2 = require(v1:WaitForChild("PetInfo"))
+return {
+	["greeting"] = function(p3) -- name: greeting
+		-- upvalues: (copy) v_u_2
+		if #p3.equipped > 0 and math.random() < 0.4 then
+			local v4 = p3.equipped[math.random(#p3.equipped)]
+			for _, v5 in p3.pets do
+				if v5.id ~= v4 or not v_u_2.Pets[v5.name] then
+					continue
+				end
+				return ("Hi hi! How\'s your %*?"):format(v_u_2.Pets[v5.name].displayName)
+			end
+		end
+		local v6 = { "Hi hi! Need a pet?", "Welcome to the Pet Keeper!", "Oh! A visitor! Hiii!" }
+		return v6[math.random(#v6)]
+	end,
+	["CHOICE_WISH"] = "Wish for a pet",
+	["CHOICE_RESTOCK"] = "Restock pen",
+	["CHOICE_BYE"] = "Bye bye!",
+	["CHOICE_RESTOCK_BUY"] = "Restock the pen",
+	["CHOICE_BACK"] = "Back",
+	["wishAlert"] = function(p7, p8) -- name: wishAlert
+		-- upvalues: (copy) v_u_2
+		return ("%* made a wish: more %* in the Pet Keeper\'s pen for %* min!"):format(p7, p8, v_u_2.Wish.duration // 60)
+	end,
+	["wishesAlert"] = function(p9, p10) -- name: wishesAlert
+		return ("%* made %* wishes at the Pet Keeper!"):format(p9, p10)
+	end,
+	["wished"] = function(p11, p12) -- name: wished
+		return ("%* wished for a %*! \240\159\140\159"):format(p11, p12)
+	end,
+	["RESTOCK_LINE"] = "A new pet for everyone here!",
+	["restocked"] = function(p13, p14) -- name: restocked
+		return ("%* restocked! A %*! \240\159\165\185"):format(p13, p14)
+	end,
+	["farewell"] = function() -- name: farewell
+		local v15 = { "Bye bye! \240\159\145\139", "See you soon!", "Squish your pets for me!" }
+		return v15[math.random(#v15)]
+	end,
+	["adopted"] = function(p16, p17, p18) -- name: adopted
+		if not p18 then
+			return ("%* got a %*! \240\159\165\185"):format(p16, p17)
+		end
+		local v19 = { ("Bye, little %*! \240\159\165\185"):format(p17), (("Take care of my %*!"):format(p17)) }
+		return v19[math.random(#v19)]
+	end,
+	["shout"] = function(p20) -- name: shout
+		local v21 = { ("WOW! A %*!!"):format(p20), (("Quick! A %*!!"):format(p20)) }
+		return v21[math.random(#v21)]
+	end,
+	["ambient"] = function(p22) -- name: ambient
+		if p22 and math.random() < 0.5 then
+			return ("A %* just hopped in!"):format(p22)
+		end
+		local v23 = {
+			"Pets need homes!",
+			"*hums happily*",
+			"Pets help your butters!",
+			"Nibbles, stop chewing my hat."
+		}
+		return v23[math.random(#v23)]
+	end
+}
