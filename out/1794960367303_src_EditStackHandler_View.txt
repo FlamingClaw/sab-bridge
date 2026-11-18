@@ -1,0 +1,157 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v2 = v1:WaitForChild("Modules")
+local v_u_3 = require(v2:WaitForChild("SquishyInfo"))
+local v_u_4 = require(v2:WaitForChild("Abbreviate"))
+local v_u_5 = v1:WaitForChild("Assets"):WaitForChild("Squishies")
+local v_u_6 = v1:WaitForChild("SFX")
+return {
+	["playSound"] = function(p7) -- name: playSound
+		-- upvalues: (copy) v_u_6
+		local v8 = v_u_6:FindFirstChild(p7)
+		if v8 and v8:IsA("Sound") then
+			local v9 = v8:Clone()
+			v9.PlayOnRemove = true
+			v9.Parent = workspace
+			v9:Destroy()
+		end
+	end,
+	["money"] = function(p10) -- name: money
+		-- upvalues: (copy) v_u_4
+		return ("$%*"):format((v_u_4((math.floor(p10)))))
+	end,
+	["perSecond"] = function(p11) -- name: perSecond
+		-- upvalues: (copy) v_u_4
+		if p11 < 100 and p11 % 1 ~= 0 then
+			return ("$%*/s"):format((string.format("%.1f", p11)))
+		else
+			return ("$%*/s"):format((v_u_4((math.floor(p11)))))
+		end
+	end,
+	["displayName"] = function(p12) -- name: displayName
+		-- upvalues: (copy) v_u_3
+		local v13 = v_u_3[p12]
+		if v13 then
+			return v13.displayName
+		else
+			return p12
+		end
+	end,
+	["showModel"] = function(p14, p15) -- name: showModel
+		-- upvalues: (copy) v_u_5
+		if p14:GetAttribute("Showing") == p15 then
+			return
+		else
+			p14:ClearAllChildren()
+			p14:SetAttribute("Showing", p15)
+			local v16 = v_u_5:FindFirstChild(p15)
+			if v16 then
+				local v17 = v16:Clone()
+				for _, v18 in v17:GetDescendants() do
+					if not (v18:IsA("BaseScript") or (v18:IsA("ProximityPrompt") or (v18:IsA("BillboardGui") or v18:IsA("Sound")))) then
+						continue
+					end
+					v18:Destroy()
+				end
+				for _, v19 in { "Wax", "SolidWax" } do
+					local v20 = v17:FindFirstChild(v19)
+					local v21
+					if v20 then
+						v21 = v20:FindFirstChild("Mesh")
+					else
+						v21 = v20
+					end
+					if not (v20 and (v21 and v21:IsA("BasePart"))) then
+						continue
+					end
+					v21.Transparency = v20:GetAttribute("Transparency") or 0.3
+				end
+				local v22
+				if p15 == "MozzarellaButter" then
+					v22 = v17:FindFirstChild("Toppings")
+				else
+					v22 = false
+				end
+				if v22 then
+					for _, v23 in { "Left", "Right" } do
+						local v24 = v22:FindFirstChild(v23)
+						if v24 then
+							v24 = v22[v23]:FindFirstChild("Mesh")
+						end
+						if not (v24 and v24:IsA("BasePart")) then
+							continue
+						end
+						v24.Transparency = 0
+					end
+				end
+				v17:PivotTo(CFrame.new())
+				v17.Parent = p14
+				local v25, v26 = v17:GetBoundingBox()
+				local v27 = Instance.new("Camera")
+				v27.FieldOfView = 30
+				local v28 = v26.X / 2
+				local v29 = v27.FieldOfView / 2
+				local v30 = math.rad(v29)
+				local v31 = v28 / math.tan(v30)
+				local v32 = p14.AbsoluteSize.X
+				local v33 = p14.AbsoluteSize.Y
+				local v34 = v32 / math.max(v33, 1)
+				local v35 = v31 / math.max(v34, 1) * 1.15
+				local v36 = CFrame.lookAt
+				local v37 = v25.Position
+				local v38 = (Vector3.new(0.25, 0.4, 1)).Unit
+				local v39 = v26.Magnitude * 0.9
+				v27.CFrame = v36(v37 + v38 * math.max(v35, v39), v25.Position)
+				v27.Parent = p14
+				p14.CurrentCamera = v27
+				p14.Ambient = Color3.new(0.9, 0.9, 0.9)
+				p14.LightColor = Color3.new(1, 1, 1)
+			end
+		end
+	end,
+	["adoptModel"] = function(p40, p41, p42) -- name: adoptModel
+		p40:ClearAllChildren()
+		p40:SetAttribute("Showing", p41)
+		for _, v43 in p42 do
+			v43.Parent = p40
+			if not v43:IsA("Camera") then
+				continue
+			end
+			p40.CurrentCamera = v43
+		end
+		p40.Ambient = Color3.new(0.9, 0.9, 0.9)
+		p40.LightColor = Color3.new(1, 1, 1)
+	end,
+	["setEnabled"] = function(p44, p45) -- name: setEnabled
+		local v46 = p44:FindFirstChild("TextLabel")
+		p44:SetAttribute("Disabled", not p45)
+		p44.BackgroundTransparency = p45 and 0 or 0.45
+		if p44:IsA("ImageButton") then
+			p44.ImageTransparency = not p45 and 0.9 or (p44:GetAttribute("BaseImageTransparency") or 0)
+		end
+		if v46 then
+			v46.TextTransparency = p45 and 0 or 0.5
+		end
+	end,
+	["isEnabled"] = function(p47) -- name: isEnabled
+		return p47:GetAttribute("Disabled") ~= true
+	end,
+	["squareStuds"] = function(p48, p49) -- name: squareStuds
+		local v50 = p49.AbsoluteSize.Y * 0.4
+		for _, v51 in p48:GetDescendants() do
+			if not (v51:IsA("ImageLabel") or v51:IsA("ImageButton")) or v51.ScaleType ~= Enum.ScaleType.Tile then
+				continue
+			end
+			local v52 = v51.AbsoluteSize
+			if v52.X <= 0 or v52.Y <= 0 then
+				continue
+			end
+			local v53
+			if v51.Name == "Background" then
+				v53 = UDim2.fromScale(v50 / v52.X, v50 / v52.Y)
+			else
+				v53 = UDim2.fromScale(2 * v52.Y / v52.X, 2)
+			end
+			v51.TileSize = v53
+		end
+	end
+}
