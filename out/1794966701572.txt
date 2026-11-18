@@ -1,0 +1,21 @@
+#1794966701572 OK in 0.21s
+watch	true	1123	bb	642	Lite	true	version?	nil
+st	1	Enabled	false	inBB	false	watched	true
+st	6	Enabled	false	inBB	true	watched	true
+st	4	Enabled	false	inBB	true	watched	true
+st	5	Enabled	false	inBB	true	watched	true
+st	3	Enabled	false	inBB	true	watched	true
+st	2	Enabled	false	inBB	true	watched	true
+st	7	Enabled	false	inBB	true	watched	true
+st	8	Enabled	false	inBB	true	watched	true
+st	9	Enabled	false	inBB	true	watched	true
+st	10	Enabled	false	inBB	true	watched	true
+st	11	Enabled	false	inBB	true	watched	true
+st	12	Enabled	false	inBB	true	watched	true
+st	13	Enabled	false	inBB	false	watched	true
+st	14	Enabled	false	inBB	true	watched	true
+st	15	Enabled	false	inBB	false	watched	true
+st	16	Enabled	false	inBB	true	watched	true
+st	17	Enabled	false	inBB	false	watched	true
+st	18	Enabled	false	inBB	false	watched	true
+after forcing st16 on:	false
