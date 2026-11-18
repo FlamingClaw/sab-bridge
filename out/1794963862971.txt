@@ -1,0 +1,9 @@
+#1794963862971 OK in 0.71s
+before: teams	0	equipped	75,73,52,57,116,107
+teamNew ->	{
+  index = 1,
+  ok = true,
+  text = "Saved Team 1!",
+}
+after: teams	1
+  team	1	Team 1	75,73,52,57,116,107
