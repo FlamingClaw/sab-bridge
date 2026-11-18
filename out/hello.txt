@@ -1,7 +1,7 @@
-bridge v1 online
+bridge v2 online
 executor: Delta
 player: o_oFlame3 (471277440)
-place: 80959592833753  job: 5af34729-a335-4bbc-9ed6-c8abeaf4d7fa
+place: 80959592833753  job: 610a193c-826e-46d2-a76d-b0c5e522549f
 farm loaded: false
 b64: executor
-time: 1794960227
+time: 1794963681
