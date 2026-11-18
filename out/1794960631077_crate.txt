@@ -10,3 +10,4 @@
   ok = false,
 } dist 25
 659.12 prompt enabled true maxdist 14
+659.12 TEST2 fireproximityprompt from afar -> true nil
