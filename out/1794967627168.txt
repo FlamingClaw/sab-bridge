@@ -1,0 +1,37 @@
+#1794967627168 OK in 146.49s
+running	true	| Teams	true	AutoBuild	true	Lite	true	| normal/full/glaze/wax:	farm	full	glaze	wax
+TM:	on: farm | next wax done in 44:33 (st 2)
+  st 2   44:33  sure=true long=true
+  st 3   46:15  sure=true long=true
+  st 11  1:11:18  sure=true long=true
+  st 4   1:24:52  sure=true long=true
+  st 8   1:29:22  sure=true long=true
+  st 10  2:11:39  sure=true long=true
+  st 7   2:24:51  sure=true long=true
+  st 14  2:40:36  sure=true long=true
+  st 5   2:41:44  sure=true long=true
+  st 6   2:44:34  sure=true long=true
+  st 9   2:59:51  sure=true long=true
+  st 12  3:00:51  sure=true long=true
+  st 16  3:10:24  sure=true long=true
+  st 1   3:12:47  sure=true long=true
+speed now	1/1	glaze ratio	1	1	full team speed	1.47/1.47
+changes the optimizer would make:	0
+build msg:	teams are already the best your pets allow
+after 45 s - build msg:	teams are already the best your pets allow	| builds	0	| TM:	on: farm | next wax done in 43:48 (st 2)
+now farm: Big Capybara, Big Capybara, Eagle, Eagle, Goldfish, Big Pony
+now wax: Big Capybara, Big Polar Bear, Big Goat, Goat, Goat, Elephant
+now glaze: Big Capybara, Big Capybara, Unicorn, Big Jellyfish, Rainbow Parrot, Rainbow Parrot
+now money: Big Capybara, Big Capybara, Goldfish, Big Pony, Boba Axolotl, Eagle
+now full: Big Capybara, Big Capybara, Boba Axolotl, Big Kangaroo, Big Polar Bear, Elephant
+full team speed	1.47/1.47
+20:08:42 loaded config apple pie
+20:08:42 v25 loaded
+20:08:42 remembered how to open crates directly
+20:08:42 catalog: 57 butters in 11 rarities
+20:08:42 START
+20:08:42 started by itself
+20:08:45 Picnic Crate is waiting on your stand
+20:08:49 Picnic Crate found waiting on your stand
+20:08:49 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+20:08:53 SOLD Cantaloupe Butter
