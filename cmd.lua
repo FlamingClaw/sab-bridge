@@ -1,18 +1,8 @@
---id:1794962121809
+--id:1794962234676
 local B = ...
+loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick()))()
+task.wait(5)
 local SAB = getgenv().SAB
-local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
-tap(SAB.U.tabPet)
-task.wait(1)
-local n = 0 for _ in pairs(SAB.PX.rows or {}) do n = n + 1 end
-print("PETS tab rows:", n, "built", SAB.PX.built)
-task.wait(1.2)
-print("pets info:", SAB.U.pInfo and SAB.U.pInfo.Text)
-print("snail row:", SAB.PX.rows.Snail and SAB.PX.rows.Snail.name.Text)
-tap(SAB.U.tabTeam)
-task.wait(1.5)
-print("TEAMS built:", SAB.TM.built)
-print("teams info:", SAB.U.tmInfo.Text)
-print("waxes:\n" .. SAB.U.tmList.Text)
-tap(SAB.U.tabFarm)
-print("log:\n" .. SAB.U.log.Text)
+print("running", SAB.S.running, "config", SAB.S.config, "has DUMP button:", SAB.U.dumpB ~= nil, "size check", #game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick()))
+print(SAB.U.reason.Text)
+print(SAB.U.log.Text)
