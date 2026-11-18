@@ -1,0 +1,31 @@
+#1794960959317 OK in 6.35s
+money:	1=1794966996.7 2=1794977190.0 3=1794980662.0 8=1794977253.0	wax	0	0	0.2
+equip time team	true
+time :	1=1794966996.7 2=1794977190.0 3=1794980662.0 8=1794977253.0	wax	0.22499999999999998	0.2	0.2
+back to money	true
+money:	1=1794966996.7 2=1794977190.0 3=1794980662.0 8=1794977253.0
+== meadow
+pen attrs:	{
+  NextSpawnAt = 1794960991.4449747,
+  Wishes = "{\"BobaAxolotl\":1794961572.399802,\"Koala\":1794961465.454087,\"Frog\":1794961464.170795}",
+}
+211	Configuration	{
+  ExpiresAt = 1794960991.984912,
+  Pet = "Frog",
+  Variant = "",
+}
+212	Configuration	{
+  ExpiresAt = 1794961080.564598,
+  Pet = "Frog",
+  Variant = "",
+}
+213	Configuration	{
+  A_183604051 = true,
+  ExpiresAt = 1794961145.44535,
+  Pet = "Koala",
+  Variant = "",
+}
+money value:	1.936992848010125e+22
+weather:	nil	nil	{
+  PlaytestLock = "QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.",
+}
