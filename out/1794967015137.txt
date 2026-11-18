@@ -1,0 +1,5 @@
+#1794967015137 OK in 0.01s
+path	true	true	ModuleScript	ModuleScript
+require	true	table	function	function
+PetNameGui	Frame	true	box ok
+recursive find	Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Naming
