@@ -1,14 +1,12 @@
---id:1794960870282
+--id:1794960888893
 local B = ...
-local LP = game.Players.LocalPlayer
 local R = game.ReplicatedStorage.Remotes
+local function eq(i) local ok, r = pcall(function() return R.PetRequest:InvokeServer("teamEquip", i) end) return ok and type(r)=="table" and r.ok, r end
+local ok = eq(4) print("glaze", ok)
 local t0 = os.clock()
-for i = 1, 40 do
-  local ok, r = pcall(function() return R.PetRequest:InvokeServer("teamEquip", 1) end)
-  print(string.format("%.1fs", os.clock() - t0), ok, B.ser(r, 2))
-  if ok and type(r) == "table" and r.ok then break end
-  task.wait(1)
+for i = 1, 60 do
+  task.wait(0.5)
+  local ok2, r = eq(1)
+  if ok2 then print(string.format("money again after %.1fs", os.clock() - t0)) break end
+  if i == 1 then print("first refusal:", B.ser(r, 2)) end
 end
-task.wait(0.5)
-local d = game:GetService("HttpService"):JSONDecode(LP:GetAttribute("PetsData"))
-print("equipped", table.concat(d.equipped, ","), "income", LP:GetAttribute("PetIncomeMult"), "social", LP:GetAttribute("PetSocialWax"), "glaze", LP:GetAttribute("PetGlazeBonus"))
