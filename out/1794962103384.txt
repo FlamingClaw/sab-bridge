@@ -1,0 +1,7 @@
+#1794962103384 ERROR in 4.56s
+version line:	v25 loaded	running	true	config	apple pie
+ERROR: Fire is not a valid member of RBXScriptSignal
+[string "wFWmAloioEIgstBdcFoH"]:363
+cmd1794962103384:7
+[string "wFWmAloioEIgstBdcFoH"]:363
+[string "wFWmAloioEIgstBdcFoH"]:363 function runCmd
