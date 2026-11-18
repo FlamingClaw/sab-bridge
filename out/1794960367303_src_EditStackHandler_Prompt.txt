@@ -1,0 +1,61 @@
+local v1 = game:GetService("Players")
+local v_u_2 = require(script.Parent.Parent:WaitForChild("PlotHandler"))
+local v_u_3 = v1.LocalPlayer
+local v4 = {}
+local function v_u_11(p5, p_u_6, p_u_7) -- name: addPrompt
+	-- upvalues: (copy) v_u_3
+	local v8 = p5:FindFirstChild("SquishyPosition")
+	local v9 = Instance.new("Attachment")
+	v9.Name = "EditStackAttachment"
+	v9.Position = (not v8 and Vector3.new(0, 0, 0) or v8.Position) + Vector3.new(0, 3, 0)
+	local v_u_10 = Instance.new("ProximityPrompt")
+	v_u_10.Name = "EditStackPrompt"
+	v_u_10.ActionText = "Edit Stack"
+	v_u_10.ObjectText = v_u_3:GetAttribute("EditStackUnlocked") == true and "Your Stack" or ("Unlocks at %* butters"):format(v_u_3:GetAttribute("EditStackUnlockAt") or 5)
+	v_u_10.KeyboardKeyCode = Enum.KeyCode.E
+	v_u_10.HoldDuration = 0
+	v_u_10.RequiresLineOfSight = false
+	v_u_10.MaxActivationDistance = 22
+	v_u_10.Parent = v9
+	v_u_10.Triggered:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) p_u_6, (copy) p_u_7
+		if v_u_3:GetAttribute("EditStackUnlocked") == true then
+			p_u_6()
+		else
+			p_u_7()
+		end
+	end)
+	v_u_3:GetAttributeChangedSignal("EditStackUnlocked"):Connect(function()
+		-- upvalues: (copy) v_u_10, (ref) v_u_3
+		v_u_10.ObjectText = v_u_3:GetAttribute("EditStackUnlocked") == true and "Your Stack" or ("Unlocks at %* butters"):format(v_u_3:GetAttribute("EditStackUnlockAt") or 5)
+	end)
+	v_u_3:GetAttributeChangedSignal("EditStackUnlockAt"):Connect(function()
+		-- upvalues: (copy) v_u_10, (ref) v_u_3
+		v_u_10.ObjectText = v_u_3:GetAttribute("EditStackUnlocked") == true and "Your Stack" or ("Unlocks at %* butters"):format(v_u_3:GetAttribute("EditStackUnlockAt") or 5)
+	end)
+	v9.Parent = p5
+end
+function v4.start(p_u_12, p_u_13, p_u_14) -- name: start
+	-- upvalues: (copy) v_u_2, (copy) v_u_11, (copy) v_u_3
+	task.spawn(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_11, (copy) p_u_12, (copy) p_u_14, (ref) v_u_3, (copy) p_u_13
+		while true do
+			local v15 = v_u_2.PlotModel
+			if v15 then
+				v15 = v15:FindFirstChild("Plate")
+			end
+			if v15 and not v15:FindFirstChild("EditStackAttachment") then
+				v_u_11(v15, p_u_12, p_u_14)
+			end
+			local v16 = v_u_3.Character
+			if v16 then
+				v16 = v16:FindFirstChild("HumanoidRootPart")
+			end
+			if v15 and (v16 and (v16.Position - v15.Position).Magnitude > 40) then
+				p_u_13()
+			end
+			task.wait(0.5)
+		end
+	end)
+end
+return v4
