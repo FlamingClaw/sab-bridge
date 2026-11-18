@@ -1,20 +1,33 @@
---id:1794965743529
+--id:1794965781299
 local B = ...
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 127365 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 127365 then print("GitHub still serves the old build", #src) return end
-loadstring(src)()
-task.wait(8)
 local SAB = getgenv().SAB
-local FU, PX = SAB.FU, SAB.PX
-print("running", SAB.S.running, "| AutoFuse", SAB.CFG.AutoFuse, "AutoBuild", SAB.CFG.AutoBuild)
--- dry run: what the optimizer would do with your real pets
-print("Big Kitsune value:", select(2, FU.value("Kitsune", "Big")), "| Big Kangaroo:", select(2, FU.value("Kangaroo", "Big")), "| need", FU.need())
-local d = PX.data()
-local function nm(id) for _, p in ipairs(d.pets) do if tostring(p.id) == id then return PX.nice(p.name, p.variant) end end return "?" end
-local plan = FU.plan()
-print("changes the optimizer would make:", #plan)
-for _, ch in ipairs(plan) do local n = {} for _, id in ipairs(ch.ids) do n[#n+1] = nm(id) end print("  " .. ch.team .. " (" .. ch.role .. ", +" .. string.format("%.4f", ch.gain) .. "): " .. table.concat(n, ", ")) end
-for _, t in ipairs(d.teams) do local n = {} for _, id in ipairs(t.pets) do n[#n+1] = nm(tostring(id)) end print("now " .. t.name .. ": " .. table.concat(n, ", ")) end
-print("lite watching:", (function() local c = 0 for _ in pairs(SAB.PF.watch) do c = c + 1 end return c end)(), "labels")
+local C = SAB.CFG
+C.Pets = {
+  Kitsune = { b = true, w = true, f = 1 },      -- 3 more -> Big Kitsune (luck 3 = cap on its own)
+  Unicorn = { b = true, w = true, f = 3 },      -- 3 Big Unicorns + Big Jellyfish = glaze cap
+  Goldfish = { b = true, w = true, f = 1 },     -- Big Goldfish: social luck 3
+  Snail = { b = true, w = true, f = 1 },        -- Big Snail: long wax 0.3 = cap
+  Elephant = { b = true, w = true, f = 1 },     -- Big Elephant: social wax 0.3
+  Triceratops = { b = true, w = true, f = 1 },  -- Big Triceratops: 30% of waxes start half done
+  Kangaroo = { b = true, w = true, f = 2 },     -- 2 Big Kangaroos: cash gift cap (+15% money)
+  Goat = { b = true, w = true, f = 2 },         -- a 2nd Big Goat: head start cap
+  BobaAxolotl = { b = true, w = true, f = 1 },  -- Big Boba: +15% money (social)
+}
+C.PetBuy, C.PetWish, C.AutoFuse, C.AutoBuild, C.Teams = true, true, true, true, true
+pcall(SAB.PX.paintAll) pcall(SAB.TM.paint)
+local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
+SAB.U.cfgName.Text = "apple pie"
+tap(SAB.U.cfgSave)
+task.wait(1)
+local raw = readfile("SAB/configs/apple pie.txt")
+for _, k in ipairs({ "B|AutoFuse|1", "B|AutoBuild|1", "B|PetBuy|1", "B|PetWish|1", "B|Teams|1", "B|Lite|1", "P|Kitsune|bw1", "P|Unicorn|bw3", "P|Kangaroo|bw2", "P|Goat|bw2", "S|TeamFull|full" }) do
+  if not raw:find(k, 1, true) then print("MISSING", k) end
+end
+print("saved; autoload =", readfile("SAB/autoload.txt"))
+task.wait(45)
+print("wish:", SAB.PX.wishMsg)
+print("adopt:", SAB.PX.buyMsg)
+print("build:", SAB.FU.buildMsg, "| teams:", SAB.TM.msg)
+local d = SAB.PX.data()
+for _, n in ipairs({ "Kitsune", "Unicorn", "Kangaroo", "Goat", "BobaAxolotl" }) do print(n, SAB.FU.status(n, d)) end
+print(SAB.U.log.Text)
