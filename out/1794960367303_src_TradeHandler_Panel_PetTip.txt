@@ -1,0 +1,211 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("UserInputService")
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = require(v2:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v6 = script.Parent.Parent.Parent
+local v_u_7 = require(v6:WaitForChild("PetHandler"):WaitForChild("Fx"))
+local v_u_8 = require(v6:WaitForChild("PetHandler"):WaitForChild("Data"))
+local v_u_9 = {}
+local v_u_10 = nil
+local v_u_11 = nil
+local v_u_12 = nil
+local v_u_13 = nil
+local v_u_14 = false
+local function v_u_35(p15, p16) -- name: fill
+	-- upvalues: (copy) v_u_5, (copy) v_u_8, (copy) v_u_4, (ref) v_u_11, (copy) v_u_7
+	local v17 = v_u_5.Pets[p15.name]
+	if not v17 then
+		return false
+	end
+	local v18 = p15.variant
+	local v19 = typeof(v18) ~= "string" and "" or p15.variant
+	local v20 = v_u_5.Genders[p15.gender]
+	local v21 = not v20 and "" or (" <font color=\"#%*\">%*</font>"):format(v20.color:ToHex(), v20.symbol)
+	local v22 = p15.nickname
+	local v23
+	if typeof(v22) == "string" and p15.nickname ~= "" then
+		v23 = p15.nickname:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+	else
+		v23 = v17.displayName
+	end
+	local v24 = v_u_8.get(v_u_4)
+	local v25 = v_u_5.isMaxedFor
+	local v26 = v_u_5.maxedGroups(v24)
+	local v27 = p15.name
+	local v28
+	if p16 then
+		v28 = p15.id
+	else
+		v28 = nil
+	end
+	local v29 = v25(v24, v26, v27, v28)
+	v_u_11:FindFirstChild("NameLabel").Text = v23 .. v21
+	v_u_11:FindFirstChild("AgeLabel").Text = ("Age %*"):format((v_u_5.age(p15.ageSeconds)))
+	local v30 = v_u_11:FindFirstChild("RarityLabel")
+	local v31
+	if v19 == "" then
+		v31 = v17.rarity
+	else
+		v31 = ("%* %*"):format(v19, v17.rarity)
+	end
+	v30.Text = v31
+	v_u_7.applyRarity(v30, v17.rarity)
+	local v32 = v_u_11:FindFirstChild("BoostLabel")
+	local v33 = v_u_5.describe
+	local v34 = p15.name
+	if v19 == "" then
+		v19 = nil
+	end
+	v32.Text = v33(v34, v19):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;") .. (v29 and " <font color=\"#FF9A2E\">MAX</font>" or "")
+	return true
+end
+local function v_u_48(p36) -- name: place
+	-- upvalues: (ref) v_u_10, (ref) v_u_11
+	local v37 = v_u_10:FindFirstChildOfClass("UIScale").Scale
+	local v38 = (p36.AbsolutePosition - v_u_10.AbsolutePosition) / v37
+	local v39 = p36.AbsoluteSize / v37
+	local v40 = v_u_11.AbsoluteSize / v37
+	local v41 = v_u_10.AbsoluteSize.X / v37
+	local v42 = v38.X + v39.X / 2
+	local v43 = v40.X / 2
+	local v44 = v40.X / 2
+	local v45 = v41 - v40.X / 2
+	local v46 = math.max(v44, v45)
+	local v47 = math.clamp(v42, v43, v46)
+	if v38.Y - v40.Y - 4 >= 0 then
+		v_u_11.AnchorPoint = Vector2.new(0.5, 1)
+		v_u_11.Position = UDim2.fromOffset(v47, v38.Y - 4)
+	else
+		v_u_11.AnchorPoint = Vector2.new(0.5, 0)
+		v_u_11.Position = UDim2.fromOffset(v47, v38.Y + v39.Y + 4)
+	end
+end
+function v_u_9.show(p49, p50, p51) -- name: show
+	-- upvalues: (copy) v_u_35, (copy) v_u_9, (ref) v_u_12, (ref) v_u_11, (copy) v_u_48
+	if p50 and v_u_35(p50, p51) then
+		v_u_12 = p49
+		v_u_11.Visible = true
+		v_u_48(p49)
+	else
+		v_u_9.hide()
+	end
+end
+function v_u_9.refresh() -- name: refresh
+	-- upvalues: (ref) v_u_12, (ref) v_u_13, (copy) v_u_9
+	local v52 = v_u_12
+	local v53 = v_u_13
+	if v52 and v53 then
+		if v52.Parent and v52.Visible then
+			local v54, v55 = v53()
+			v_u_9.show(v52, v54, v55)
+			v_u_13 = v53
+		else
+			v_u_9.hide()
+		end
+	else
+		return
+	end
+end
+function v_u_9.hide(p56) -- name: hide
+	-- upvalues: (ref) v_u_12, (ref) v_u_13, (ref) v_u_11
+	if not p56 or v_u_12 == p56 then
+		v_u_12 = nil
+		v_u_13 = nil
+		v_u_11.Visible = false
+	end
+end
+function v_u_9.heldNow() -- name: heldNow
+	-- upvalues: (ref) v_u_14
+	return v_u_14
+end
+function v_u_9.bind(p_u_57, p_u_58) -- name: bind
+	-- upvalues: (copy) v_u_9, (ref) v_u_12, (ref) v_u_13, (copy) v_u_3, (ref) v_u_14
+	local function v61() -- name: open
+		-- upvalues: (copy) p_u_58, (ref) v_u_9, (copy) p_u_57, (ref) v_u_12, (ref) v_u_13
+		local v59, v60 = p_u_58()
+		v_u_9.show(p_u_57, v59, v60)
+		if v_u_12 == p_u_57 then
+			v_u_13 = p_u_58
+		end
+	end
+	p_u_57.MouseEnter:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) p_u_58, (ref) v_u_9, (copy) p_u_57, (ref) v_u_12, (ref) v_u_13
+		local v62 = v_u_3:GetLastInputType()
+		if (v62 == Enum.UserInputType.MouseMovement or (v62 == Enum.UserInputType.MouseButton1 or v62 == Enum.UserInputType.MouseButton2)) and true or v62 == Enum.UserInputType.MouseWheel then
+			local v63, v64 = p_u_58()
+			v_u_9.show(p_u_57, v63, v64)
+			if v_u_12 == p_u_57 then
+				v_u_13 = p_u_58
+			end
+		end
+	end)
+	p_u_57.MouseLeave:Connect(function()
+		-- upvalues: (ref) v_u_9, (copy) p_u_57
+		v_u_9.hide(p_u_57)
+	end)
+	p_u_57.SelectionGained:Connect(v61)
+	p_u_57.SelectionLost:Connect(function()
+		-- upvalues: (ref) v_u_9, (copy) p_u_57
+		v_u_9.hide(p_u_57)
+	end)
+	local v_u_65 = nil
+	local v_u_66 = Vector3.new(0, 0, 0)
+	p_u_57.InputBegan:Connect(function(p_u_67)
+		-- upvalues: (ref) v_u_65, (ref) v_u_66, (ref) v_u_14, (copy) p_u_58, (ref) v_u_9, (copy) p_u_57, (ref) v_u_12, (ref) v_u_13
+		if p_u_67.UserInputType == Enum.UserInputType.Touch then
+			v_u_65 = p_u_67
+			v_u_66 = p_u_67.Position
+			task.delay(0.4, function()
+				-- upvalues: (ref) v_u_65, (copy) p_u_67, (ref) v_u_66, (ref) v_u_14, (ref) p_u_58, (ref) v_u_9, (ref) p_u_57, (ref) v_u_12, (ref) v_u_13
+				if v_u_65 == p_u_67 and (p_u_67.Position - v_u_66).Magnitude <= 12 then
+					v_u_14 = true
+					local v68, v69 = p_u_58()
+					v_u_9.show(p_u_57, v68, v69)
+					if v_u_12 == p_u_57 then
+						v_u_13 = p_u_58
+					end
+				end
+			end)
+		end
+	end)
+	p_u_57.InputChanged:Connect(function(p70)
+		-- upvalues: (ref) v_u_65, (ref) v_u_66, (ref) v_u_14, (ref) v_u_9, (copy) p_u_57
+		if p70 == v_u_65 and (p70.Position - v_u_66).Magnitude > 12 then
+			v_u_65 = nil
+			if v_u_14 then
+				v_u_9.hide(p_u_57)
+			end
+		end
+	end)
+	p_u_57.InputEnded:Connect(function(p71)
+		-- upvalues: (ref) v_u_65, (ref) v_u_14, (ref) v_u_9, (copy) p_u_57
+		if p71 == v_u_65 then
+			v_u_65 = nil
+			if v_u_14 then
+				v_u_9.hide(p_u_57)
+				task.defer(function()
+					-- upvalues: (ref) v_u_14
+					v_u_14 = false
+				end)
+			end
+		end
+	end)
+end
+function v_u_9.init(p72) -- name: init
+	-- upvalues: (ref) v_u_10, (ref) v_u_11, (copy) v_u_3, (ref) v_u_14, (copy) v_u_9
+	v_u_10 = p72
+	v_u_11 = v_u_10:WaitForChild("PetTip")
+	v_u_11.Visible = false
+	v_u_3.TouchEnded:Connect(function()
+		-- upvalues: (ref) v_u_14, (ref) v_u_9
+		if v_u_14 then
+			v_u_9.hide()
+			task.defer(function()
+				-- upvalues: (ref) v_u_14
+				v_u_14 = false
+			end)
+		end
+	end)
+end
+return v_u_9
