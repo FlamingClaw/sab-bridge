@@ -1,0 +1,16 @@
+#1794962608355 OK in 5.26s
+fps 21.6  memory 578 MB  physicsFPS 60.0
+mem tags:	Instances=77 Script=16 LuaHeap=162 Graphics=? GraphicsTexture=37 GraphicsMeshParts=48 PhysicsCollision=0 Animation=14 Gui=74 Sounds=47 Navigation=0 GeometryCSG=0 TerrainVoxels=0
+workspace instances:	27157	Part=12992 TextLabel=2189 Model=2141 UIStroke=1525 WedgePart=1099 MeshPart=802 UIGradient=732 UICorner=645 Attachment=572 Frame=471 BillboardGui=467 Vector3Value=401 ImageLabel=324 Bone=321 SurfaceAppearance=294 UIListLayout=275 SpecialMesh=272 ParticleEmitter=192 Sound=172 StringValue=140 ProximityPrompt=130 Animation=111
+plot	1	desc	12768	parts	9555	particles	161
+plot	6	desc	3307	parts	2284	particles	4
+plot	5	desc	205	parts	48	particles	1
+plot	2	desc	3706	parts	2606	particles	12
+plot	4	desc	205	parts	48	particles	1
+plot	3	desc	313	parts	107	particles	1
+players:	4
+lighting:	false	Enum.Technology.ShadowMap	100000	children:	BlurEffect:Blur en=false, Sky:DefaultSky
+quality:	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1
+executor perf fns:	function	function	function
+saved settings:	{"RollConfirmMode":"NewBest","SoundEffects":false,"PerformanceMode":true,"Music":false,"Vibrations":false}	GraphicsLow	true
+terrain:	true	0.15000000596046448	streaming	true
