@@ -1,0 +1,88 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v5 = game:GetService("UserInputService")
+local v6 = v1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_7 = require(v2:WaitForChild("Modules"):WaitForChild("PetInfo"))
+v2:WaitForChild("Assets"):WaitForChild("Pets")
+require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_8 = require(script.Parent:WaitForChild("Fx"))
+local v_u_9 = require(script.Parent:WaitForChild("Naming"))
+local v10 = {}
+local v_u_11 = v6:WaitForChild("PetAdoptGui")
+local v12 = v_u_11:WaitForChild("Center")
+local v_u_13 = v12:WaitForChild("UIScale")
+local v_u_14 = v12:WaitForChild("Viewport")
+local v_u_15 = v12:WaitForChild("Title")
+local v_u_16 = v12:WaitForChild("NameLabel")
+local v_u_17 = v12:WaitForChild("BoostLabel")
+local v_u_18 = 0
+local v_u_19 = nil
+local v_u_20 = nil
+local function v_u_24(p_u_21) -- name: hide
+	-- upvalues: (ref) v_u_18, (copy) v_u_11, (ref) v_u_20, (copy) v_u_9, (copy) v_u_4, (copy) v_u_13, (ref) v_u_19
+	if v_u_18 == p_u_21 and v_u_11.Visible then
+		local v22 = v_u_20
+		v_u_20 = nil
+		if v22 then
+			task.delay(0.25, v_u_9.open, v22)
+		end
+		local v23 = v_u_4:Create(v_u_13, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			["Scale"] = 0
+		})
+		v23.Completed:Once(function()
+			-- upvalues: (ref) v_u_18, (copy) p_u_21, (ref) v_u_11, (ref) v_u_19
+			if v_u_18 == p_u_21 then
+				v_u_11.Visible = false
+				if v_u_19 then
+					v_u_19:Disconnect()
+					v_u_19 = nil
+				end
+			end
+		end)
+		v23:Play()
+	end
+end
+function v10.show(p25, p26, p27) -- name: show
+	-- upvalues: (copy) v_u_7, (ref) v_u_18, (ref) v_u_20, (copy) v_u_8, (copy) v_u_14, (copy) v_u_15, (copy) v_u_16, (copy) v_u_17, (copy) v_u_13, (copy) v_u_11, (copy) v_u_4, (ref) v_u_19, (copy) v_u_3, (copy) v_u_24
+	local v28 = v_u_7.Pets[p25]
+	if v28 then
+		v_u_18 = v_u_18 + 1
+		local v29 = v_u_18
+		v_u_20 = p27
+		v_u_8.showPet(v_u_14, p25)
+		v_u_15.Text = p26 == "" and "New friend!" or ("New %* friend!"):format(p26)
+		v_u_16.Text = v28.displayName
+		v_u_8.applyRarity(v_u_16, v28.rarity)
+		v_u_17.Text = v_u_7.describe(p25, p26)
+		v_u_13.Scale = 0
+		v_u_11.Visible = true
+		v_u_4:Create(v_u_13, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			["Scale"] = 1
+		}):Play()
+		if v_u_19 then
+			v_u_19:Disconnect()
+		end
+		v_u_19 = v_u_3.RenderStepped:Connect(function(p30)
+			-- upvalues: (ref) v_u_14
+			local v31 = v_u_14.CurrentCamera
+			local v32 = v_u_14:FindFirstChildWhichIsA("Model")
+			if v31 and v32 then
+				v32:PivotTo(v32:GetPivot() * CFrame.Angles(0, p30 * 0.6, 0))
+			end
+		end)
+		v_u_8.play("PetPurr", 1, 0.3)
+		v_u_8.play("SquishyPopSound", 1.2, 0.25)
+		task.delay(2.6, v_u_24, v29)
+	end
+end
+v5.InputBegan:Connect(function(p33)
+	-- upvalues: (copy) v_u_11, (copy) v_u_24, (ref) v_u_18
+	if v_u_11.Visible then
+		if p33.UserInputType == Enum.UserInputType.MouseButton1 or (p33.UserInputType == Enum.UserInputType.Touch or p33.KeyCode == Enum.KeyCode.ButtonB) then
+			v_u_24(v_u_18)
+		end
+	end
+end)
+return v10
