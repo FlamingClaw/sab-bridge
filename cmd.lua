@@ -1,28 +1,26 @@
---id:1794960298659
+--id:1794960367303
 local B = ...
-local RS = game:GetService("ReplicatedStorage")
-local names = {}
-for _, m in ipairs(RS.Modules:GetChildren()) do
-  if m:IsA("ModuleScript") then
-    local ok, v = pcall(require, m)
-    local s = ok and B.ser(v, 10, 2000) or ("REQUIRE ERROR: " .. tostring(v))
-    local okd, src = pcall(decompile, m)
-    B.post("mod_" .. m.Name, "-- DATA\n" .. s .. "\n\n-- DECOMPILED\n" .. (okd and tostring(src) or ("decompile failed: " .. tostring(src))))
-    names[#names+1] = m.Name .. " " .. (ok and "ok" or "ERR") .. " " .. #s
-  end
+local root = game.Players.LocalPlayer.PlayerScripts.LocalScript
+local skip = {TopbarIcon=1, AdminShowHandler=1, GlobalVoteHandler=1, IntroCutsceneHandler=1, BaseSkinHandler=1, MusicHandler=1, CmdrHandler=1, UpdateLogHandler=1, TutorialHandler=1, PumpkinNightHandler=1, HalloweenHandler=1}
+local n, fails = 0, {}
+local function dec(s, label)
+  local ok, src = pcall(decompile, s)
+  if ok and type(src) == "string" then
+    B.post("src_" .. label, src); n = n + 1
+  else fails[#fails+1] = label .. ": " .. tostring(src) end
 end
--- local scripts of the game
-local LP = game.Players.LocalPlayer
-local ls = {}
-for _, root in ipairs({LP:FindFirstChild("PlayerScripts"), LP:FindFirstChild("PlayerGui"), LP.Character, game:GetService("StarterPlayer"), RS}) do
-  if root then
-    for _, d in ipairs(root:GetDescendants()) do
-      if (d:IsA("LocalScript") or (d:IsA("ModuleScript") and not d:IsDescendantOf(RS.Modules))) and not d:IsDescendantOf(RS.Packages) then
-        ls[#ls+1] = d:GetFullName() .. " [" .. d.ClassName .. "]"
+dec(root, "LocalScript")
+for _, top in ipairs(root:GetChildren()) do
+  if top:IsA("ModuleScript") and not skip[top.Name] then
+    dec(top, top.Name)
+    for _, d in ipairs(top:GetDescendants()) do
+      if d:IsA("ModuleScript") then
+        local rel = d:GetFullName():sub(#root:GetFullName() + 2):gsub("%.", "_")
+        dec(d, rel)
       end
     end
   end
+  if n % 10 == 0 then task.wait() end
 end
-print(table.concat(names, "\n"))
-print("== client scripts (" .. #ls .. ")")
-print(table.concat(ls, "\n"))
+print("decompiled", n, "failed", #fails)
+print(table.concat(fails, "\n"))
