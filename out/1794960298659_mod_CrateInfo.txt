@@ -1,0 +1,629 @@
+-- DATA
+{
+  crates = {
+    BakeryCrate = {
+      contents = {
+        [1] = {
+          butter = "GrapeButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "CakeButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "MacaronButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "PopcornButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "MuffinButter",
+          chance = 5,
+        },
+      },
+      price = 89000,
+      rarity = "Epic",
+      title = "Bakery Crate",
+    },
+    BerryCrate = {
+      contents = {
+        [1] = {
+          butter = "StrawberryButter",
+          chance = 55,
+        },
+        [2] = {
+          butter = "MarshmellowButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "NeedohButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "CakePopButter",
+          chance = 8,
+        },
+      },
+      price = 1900,
+      rarity = "Rare",
+      title = "Berry Crate",
+    },
+    CelestialCrate = {
+      contents = {
+        [1] = {
+          butter = "WatermelonButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "StrawberryMatchaButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "DragonfruitButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "PurinButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "UbeButter",
+          chance = 5,
+        },
+      },
+      price = 15625000000,
+      rarity = "Celestial",
+      title = "Celestial Crate",
+    },
+    DivineCrate = {
+      contents = {
+        [1] = {
+          butter = "PeachButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "PistachioButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "SoufflePancakeButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "MintChocoButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "StrawberryDaifukuButter",
+          chance = 5,
+        },
+      },
+      price = 781250000000,
+      rarity = "Divine",
+      title = "Divine Crate",
+    },
+    DreamCrate = {
+      contents = {
+        [1] = {
+          butter = "ChurroButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "StrawberryDonutButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "HoneyToastButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "ChocolateFountainButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "CremeBruleeButter",
+          chance = 5,
+        },
+      },
+      price = 39062500000000,
+      rarity = "Dream",
+      title = "Dream Crate",
+    },
+    GourmetCrate = {
+      contents = {
+        [1] = {
+          butter = "GummyButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "BlossomButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "TanghuluButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "CookieButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "SpicyButter",
+          chance = 5,
+        },
+      },
+      price = 4500000,
+      rarity = "Legendary",
+      title = "Gourmet Crate",
+    },
+    PicnicCrate = {
+      contents = {
+        [1] = {
+          butter = "CantaloupeButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "CinnamonRollButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "StrawberryShortcakeButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "BreakfastButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "ApplePieButter",
+          chance = 5,
+        },
+      },
+      price = 97656250000000000,
+      rarity = "Picnic",
+      title = "Picnic Crate",
+    },
+    RoyalCrate = {
+      contents = {
+        [1] = {
+          butter = "IcecreamButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "MochiButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "RoyalButter",
+          chance = 13,
+        },
+        [4] = {
+          butter = "MozzarellaButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "MatchaButter",
+          chance = 4,
+        },
+      },
+      price = 380000000,
+      rarity = "Mythic",
+      title = "Royal Crate",
+    },
+    StarterCrate = {
+      contents = {
+        [1] = {
+          butter = "PeanutButter",
+          chance = 60,
+        },
+        [2] = {
+          butter = "BlueberryButter",
+          chance = 30,
+        },
+        [3] = {
+          butter = "StrawberryButter",
+          chance = 10,
+        },
+      },
+      price = 250,
+      rarity = "Common",
+      title = "Snack Crate",
+    },
+    SugarRushCrate = {
+      contents = {
+        [1] = {
+          butter = "CherryButter",
+          chance = 50,
+        },
+        [2] = {
+          butter = "StrawberryCrepeButter",
+          chance = 25,
+        },
+        [3] = {
+          butter = "CreamPuffButter",
+          chance = 12,
+        },
+        [4] = {
+          butter = "CheesecakeButter",
+          chance = 8,
+        },
+        [5] = {
+          butter = "TiramisuButter",
+          chance = 5,
+        },
+      },
+      price = 1953125000000000,
+      rarity = "Sugar Rush",
+      title = "Sugar Rush Crate",
+    },
+  },
+  dropWeights = {
+    Celestial = {
+      CelestialCrate = 70,
+      RoyalCrate = 30,
+    },
+    Common = {
+      StarterCrate = 100,
+    },
+    Divine = {
+      CelestialCrate = 30,
+      DivineCrate = 70,
+    },
+    Dream = {
+      DivineCrate = 30,
+      DreamCrate = 70,
+    },
+    Epic = {
+      BakeryCrate = 70,
+      BerryCrate = 30,
+    },
+    Legendary = {
+      BakeryCrate = 30,
+      GourmetCrate = 70,
+    },
+    Mythic = {
+      GourmetCrate = 30,
+      RoyalCrate = 70,
+    },
+    Picnic = {
+      PicnicCrate = 70,
+      SugarRushCrate = 30,
+    },
+    Rare = {
+      BerryCrate = 70,
+      StarterCrate = 30,
+    },
+    ["Sugar Rush"] = {
+      DreamCrate = 30,
+      SugarRushCrate = 70,
+    },
+  },
+  minGapSeconds = 120,
+  openProductId = 3717664119,
+  pullsPerCrate = 9,
+  testEveryOtherPull = false,
+}
+
+-- DECOMPILED
+local v1 = {
+	["pullsPerCrate"] = 9,
+	["minGapSeconds"] = 120,
+	["testEveryOtherPull"] = false,
+	["openProductId"] = 3717664119
+}
+local v2 = {
+	["StarterCrate"] = {
+		["title"] = "Snack Crate",
+		["rarity"] = "Common",
+		["price"] = 250,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "PeanutButter",
+				["chance"] = 60
+			},
+			{
+				["butter"] = "BlueberryButter",
+				["chance"] = 30
+			},
+			{
+				["butter"] = "StrawberryButter",
+				["chance"] = 10
+			}
+		}
+	},
+	["BerryCrate"] = {
+		["title"] = "Berry Crate",
+		["rarity"] = "Rare",
+		["price"] = 1900,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "StrawberryButter",
+				["chance"] = 55
+			},
+			{
+				["butter"] = "MarshmellowButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "NeedohButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "CakePopButter",
+				["chance"] = 8
+			}
+		}
+	},
+	["BakeryCrate"] = {
+		["title"] = "Bakery Crate",
+		["rarity"] = "Epic",
+		["price"] = 89000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "GrapeButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "CakeButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "MacaronButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "PopcornButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "MuffinButter",
+				["chance"] = 5
+			}
+		}
+	},
+	["GourmetCrate"] = {
+		["title"] = "Gourmet Crate",
+		["rarity"] = "Legendary",
+		["price"] = 4500000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "GummyButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "BlossomButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "TanghuluButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "CookieButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "SpicyButter",
+				["chance"] = 5
+			}
+		}
+	},
+	["RoyalCrate"] = {
+		["title"] = "Royal Crate",
+		["rarity"] = "Mythic",
+		["price"] = 380000000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "IcecreamButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "MochiButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "RoyalButter",
+				["chance"] = 13
+			},
+			{
+				["butter"] = "MozzarellaButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "MatchaButter",
+				["chance"] = 4
+			}
+		}
+	},
+	["CelestialCrate"] = {
+		["title"] = "Celestial Crate",
+		["rarity"] = "Celestial",
+		["price"] = 15625000000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "WatermelonButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "StrawberryMatchaButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "DragonfruitButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "PurinButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "UbeButter",
+				["chance"] = 5
+			}
+		}
+	},
+	["DivineCrate"] = {
+		["title"] = "Divine Crate",
+		["rarity"] = "Divine",
+		["price"] = 781250000000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "PeachButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "PistachioButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "SoufflePancakeButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "MintChocoButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "StrawberryDaifukuButter",
+				["chance"] = 5
+			}
+		}
+	},
+	["DreamCrate"] = {
+		["title"] = "Dream Crate",
+		["rarity"] = "Dream",
+		["price"] = 39062500000000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "ChurroButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "StrawberryDonutButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "HoneyToastButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "ChocolateFountainButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "CremeBruleeButter",
+				["chance"] = 5
+			}
+		}
+	},
+	["SugarRushCrate"] = {
+		["title"] = "Sugar Rush Crate",
+		["rarity"] = "Sugar Rush",
+		["price"] = 1953125000000000,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "CherryButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "StrawberryCrepeButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "CreamPuffButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "CheesecakeButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "TiramisuButter",
+				["chance"] = 5
+			}
+		}
+	},
+	["PicnicCrate"] = {
+		["title"] = "Picnic Crate",
+		["rarity"] = "Picnic",
+		["price"] = 9.765625e16,
+		["contents"] = nil,
+		["contents"] = {
+			{
+				["butter"] = "CantaloupeButter",
+				["chance"] = 50
+			},
+			{
+				["butter"] = "CinnamonRollButter",
+				["chance"] = 25
+			},
+			{
+				["butter"] = "StrawberryShortcakeButter",
+				["chance"] = 12
+			},
+			{
+				["butter"] = "BreakfastButter",
+				["chance"] = 8
+			},
+			{
+				["butter"] = "ApplePieButter",
+				["chance"] = 5
+			}
+		}
+	}
+}
+v1.crates = v2
+v1.dropWeights = {
+	["Common"] = {
+		["StarterCrate"] = 100
+	},
+	["Rare"] = {
+		["StarterCrate"] = 30,
+		["BerryCrate"] = 70
+	},
+	["Epic"] = {
+		["BerryCrate"] = 30,
+		["BakeryCrate"] = 70
+	},
+	["Legendary"] = {
+		["BakeryCrate"] = 30,
+		["GourmetCrate"] = 70
+	},
+	["Mythic"] = {
+		["GourmetCrate"] = 30,
+		["RoyalCrate"] = 70
+	},
+	["Celestial"] = {
+		["RoyalCrate"] = 30,
+		["CelestialCrate"] = 70
+	},
+	["Divine"] = {
+		["CelestialCrate"] = 30,
+		["DivineCrate"] = 70
+	},
+	["Dream"] = {
+		["DivineCrate"] = 30,
+		["DreamCrate"] = 70
+	},
+	["Sugar Rush"] = {
+		["DreamCrate"] = 30,
+		["SugarRushCrate"] = 70
+	},
+	["Picnic"] = {
+		["SugarRushCrate"] = 30,
+		["PicnicCrate"] = 70
+	}
+}
+return v1
