@@ -1,0 +1,100 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("GuildBank"))
+local v_u_3 = require(script.Parent.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent.Parent:WaitForChild("Panel"))
+local v_u_5 = v_u_4.pages:WaitForChild("Guild")
+local v_u_6 = v_u_5:WaitForChild("GoalStrip")
+local v_u_7 = {
+	["title"] = 0.475,
+	["columns"] = 0.55,
+	["list"] = 0.625,
+	["height"] = 0.375
+}
+local v_u_8 = {
+	["title"] = 0.4,
+	["columns"] = 0.475,
+	["list"] = 0.545,
+	["height"] = 0.455
+}
+local v_u_9 = {}
+local function v_u_20(p10) -- name: place
+	-- upvalues: (copy) v_u_5
+	local v11 = v_u_5.MembersTitle
+	local v12 = p10.title
+	v11.Position = UDim2.new(v11.Position.X, UDim.new(v12, 0))
+	local v13 = v_u_5.MembersCount
+	local v14 = p10.title
+	v13.Position = UDim2.new(v13.Position.X, UDim.new(v14, 0))
+	local v15 = v_u_5.Columns
+	local v16 = p10.columns
+	v15.Position = UDim2.new(v15.Position.X, UDim.new(v16, 0));
+	(function(p17, p18, p19) -- name: moveY
+		p17.Position = UDim2.new(p17.Position.X, UDim.new(p18, 0))
+		if p19 then
+			p17.Size = UDim2.new(p17.Size.X, UDim.new(p19, 0))
+		end
+	end)(v_u_5.List, p10.list, p10.height)
+end
+function v_u_9.render(p21) -- name: render
+	-- upvalues: (copy) v_u_2, (copy) v_u_6, (copy) v_u_3, (copy) v_u_20, (copy) v_u_7, (copy) v_u_8
+	local v22 = p21.bank
+	if v22 then
+		local v23 = {
+			["up"] = v22.up
+		}
+		local v24 = v_u_2.parse(v22.goal)
+		if v24 then
+			v24 = v_u_2.nextBuy(v22.goal, v23)
+		end
+		if v24 and (not v24.maxed and v24.cost > 0) then
+			local v25 = v22.bank or 0
+			local v26 = math.max(0, v25)
+			v_u_6.Title.Text = ("\240\159\142\175 %*"):format((v_u_2.buyName(v22.goal, v23)))
+			local v27 = v_u_6.Bar.Label
+			local v28 = v_u_3.short
+			local v29 = v24.cost
+			v27.Text = ("\226\173\144 %* / %*"):format(v28((math.min(v26, v29))), (v_u_3.short(v24.cost)))
+			v_u_3.fill(v_u_6.Bar, v26 / v24.cost)
+			v_u_6.ClearButton.Visible = v22.captain == true
+			v_u_6.Bar.Size = UDim2.fromScale(v22.captain and 0.53 or 0.605, v_u_6.Bar.Size.Y.Scale)
+			v_u_6.Visible = true
+			v_u_20(v_u_7)
+		else
+			v_u_6.Visible = false
+			v_u_20(v_u_8)
+		end
+	else
+		return
+	end
+end
+local function v_u_33() -- name: clearGoal
+	-- upvalues: (copy) v_u_3, (copy) v_u_9
+	local v30 = v_u_3.state.bank
+	if v30 and v30.goal then
+		local v31 = v30.goal
+		v30.goal = nil
+		v_u_9.render(v_u_3.state)
+		local v32 = v_u_3.request("bankPin", "")
+		if not v32.ok and v_u_3.state.bank == v30 then
+			v30.goal = v31
+			v_u_9.render(v_u_3.state)
+			if not v32.reason then
+				v_u_3.alert("Couldn\'t clear the goal. Try again in a moment.")
+			end
+		end
+	end
+end
+function v_u_9.init() -- name: init
+	-- upvalues: (copy) v_u_6, (copy) v_u_3, (copy) v_u_4, (copy) v_u_33
+	v_u_6:WaitForChild("Hit").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4
+		v_u_3.click()
+		v_u_4.show("Bank")
+	end)
+	v_u_6:WaitForChild("ClearButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4, (ref) v_u_33
+		v_u_3.click()
+		v_u_4.confirm("Clear the guild goal?", v_u_33)
+	end)
+end
+return v_u_9
