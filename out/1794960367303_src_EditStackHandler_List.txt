@@ -1,0 +1,921 @@
+local v_u_1 = game:GetService("RunService")
+local v_u_2 = game:GetService("UserInputService")
+local v_u_3 = require(script.Parent:WaitForChild("View"))
+local v_u_4 = ColorSequence.new(Color3.fromRGB(255, 252, 244), Color3.fromRGB(250, 236, 210))
+local v_u_5 = Color3.fromRGB(214, 186, 152)
+local v_u_6 = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 242, 130)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 205, 40)), ColorSequenceKeypoint.new(1, Color3.fromRGB(228, 150, 12)) })
+local v_u_7 = Color3.fromRGB(120, 66, 10)
+local v_u_8 = ColorSequence.new(Color3.fromRGB(230, 220, 210), Color3.fromRGB(190, 175, 160))
+local v_u_9 = Color3.fromRGB(236, 220, 192)
+local v_u_10 = Color3.fromRGB(240, 96, 90)
+local v_u_11 = {}
+local v_u_12 = nil
+local v_u_13 = nil
+local v_u_14 = nil
+local v_u_15 = nil
+local v_u_16 = {}
+local v_u_17 = {}
+local v_u_18 = {}
+local v_u_19 = 0
+local v_u_20 = 0
+local v_u_21 = nil
+local v_u_22 = nil
+local v_u_23 = nil
+local v_u_24 = nil
+local v_u_25 = {}
+local v_u_26 = nil
+function v_u_11.updateIcons() -- name: updateIcons
+	-- upvalues: (ref) v_u_12, (copy) v_u_16, (copy) v_u_17, (copy) v_u_25, (copy) v_u_3
+	local v27 = v_u_12.AbsolutePosition.Y
+	local v28 = v_u_12.AbsoluteSize.X / 8
+	local v29 = math.floor(v28)
+	local v30 = v27 - math.max(v29, 34)
+	local v31 = v_u_12.AbsolutePosition.Y + v_u_12.AbsoluteSize.Y
+	local v32 = v_u_12.AbsoluteSize.X / 8
+	local v33 = math.floor(v32)
+	local v34 = v31 + math.max(v33, 34)
+	for _, v35 in v_u_16 do
+		local v36 = v_u_17[v35]
+		if not v35.Visible or (not v36 or (v35.AbsolutePosition.Y >= v34 or v30 >= v35.AbsolutePosition.Y + v35.AbsoluteSize.Y)) then
+			continue
+		end
+		local v37 = v_u_25[v36.name]
+		if v35.Icon:GetAttribute("Showing") == v36.name or (not v37 or #v37 <= 0) then
+			v_u_3.showModel(v35.Icon, v36.name)
+		else
+			v_u_3.adoptModel(v35.Icon, v36.name, (table.remove(v37)))
+		end
+	end
+	for v38, v39 in v_u_25 do
+		for _, v40 in v39 do
+			for _, v41 in v40 do
+				v41:Destroy()
+			end
+		end
+		v_u_25[v38] = nil
+	end
+end
+local function v_u_47(p42, p43) -- name: newSlot
+	local v44 = Instance.new("Frame")
+	v44.Name = p42
+	v44.Size = UDim2.fromScale(1, 1)
+	v44.ZIndex = p43
+	local v45 = Instance.new("UICorner")
+	v45.CornerRadius = UDim.new(0, 10)
+	v45.Parent = v44
+	local v46 = Instance.new("UIStroke")
+	v46.Name = "Lining"
+	v46.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	v46.StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize
+	v46.Parent = v44
+	return v44
+end
+local function v_u_54(p48) -- name: makeGhost
+	-- upvalues: (copy) v_u_6, (copy) v_u_7, (ref) v_u_15
+	local v49 = p48:Clone()
+	v49.Name = "DragGhost"
+	v49.AnchorPoint = Vector2.zero
+	v49.Size = UDim2.fromOffset(p48.AbsoluteSize.X, p48.AbsoluteSize.Y)
+	v49.Rotation = 1.5
+	v49.ZIndex = 50
+	v49.UIGradient.Color = v_u_6
+	v49.UIStroke.Color = v_u_7
+	v49.UIStroke.Thickness = 0.06
+	v49.Active = false
+	local v50 = v49:FindFirstChild("Placeholder")
+	if v50 then
+		v50:Destroy()
+	end
+	local v51 = v49:FindFirstChild("PressScale")
+	if v51 then
+		v51:Destroy()
+	end
+	local v52 = Instance.new("UIScale")
+	v52.Scale = 1.04
+	v52.Parent = v49
+	local v53 = Instance.new("UIShadow")
+	v53.Transparency = 0.6
+	v53.Parent = v49
+	v49.Parent = v_u_15
+	return v49
+end
+local function v_u_140(p55) -- name: place
+	-- upvalues: (ref) v_u_26, (ref) v_u_12, (copy) v_u_18, (ref) v_u_19, (copy) v_u_16, (ref) v_u_23, (ref) v_u_24, (ref) v_u_21
+	local v56 = not v_u_26 and 0 or v_u_26.reserve
+	local v57 = v_u_12.AbsoluteSize.X / 8
+	local v58 = math.floor(v57)
+	local v59 = math.max(v58, 34) * 0.32
+	local v60 = math.floor(v59) + 6 + v56
+	local v61 = p55 and 1 or 0.35
+	for v62 = 1, v_u_19 do
+		local v63 = v_u_16[v62]
+		if not v63 then
+			continue
+		end
+		local v64 = v62 - 1
+		local v65 = v_u_12.AbsoluteSize.X / 8
+		local v66 = math.floor(v65)
+		local v67 = v60 + v64 * (math.max(v66, 34) + 6)
+		local v68 = v_u_26
+		local v69
+		if v68 and v68.target ~= nil then
+			if v68.gap < v68.slot - 1 and v62 <= v68.gap then
+				local v70 = v_u_12.AbsoluteSize.X / 8
+				local v71 = math.floor(v70)
+				v69 = -(math.max(v71, 34) + 6)
+			elseif v68.gap > v68.slot and v68.gap < v62 then
+				local v72 = v_u_12.AbsoluteSize.X / 8
+				local v73 = math.floor(v72)
+				v69 = math.max(v73, 34) + 6
+			else
+				v69 = 0
+			end
+		else
+			v69 = 0
+		end
+		local v74 = v67 + v69
+		local v75 = v_u_18[v63]
+		local v76
+		if v75 == nil or p55 then
+			v76 = v74
+		else
+			v76 = v75 + (v74 - v75) * v61
+		end
+		local v77 = v76 - v74
+		if math.abs(v77) >= 0.5 then
+			v74 = v76
+		end
+		v_u_18[v63] = v74
+		local v78 = UDim2.fromOffset
+		local v79 = v74 + 0.5
+		v63.Position = v78(0, (math.floor(v79)))
+	end
+	local v80 = v_u_23
+	local v81 = v_u_26
+	local v82
+	if v81 and v81.target ~= nil then
+		if v81.gap < v81.slot - 1 and v81.gap >= 0 then
+			local v83 = v_u_12.AbsoluteSize.X / 8
+			local v84 = math.floor(v83)
+			v82 = -(math.max(v84, 34) + 6)
+		elseif v81.gap > v81.slot and v81.gap < 0 then
+			local v85 = v_u_12.AbsoluteSize.X / 8
+			local v86 = math.floor(v85)
+			v82 = math.max(v86, 34) + 6
+		else
+			v82 = 0
+		end
+	else
+		v82 = 0
+	end
+	local v87 = v56 + v82
+	local v88 = v_u_18[v80]
+	local v89
+	if v88 == nil or p55 then
+		v89 = v87
+	else
+		v89 = v88 + (v87 - v88) * v61
+	end
+	local v90 = v89 - v87
+	if math.abs(v90) >= 0.5 then
+		v87 = v89
+	end
+	v_u_18[v80] = v87
+	local v91 = UDim2.fromOffset
+	local v92 = v87 + 0.5
+	v80.Position = v91(0, (math.floor(v92)))
+	local v93 = v_u_24
+	local v94 = v_u_19
+	local v95 = v_u_12.AbsoluteSize.X / 8
+	local v96 = math.floor(v95)
+	local v97 = v60 + v94 * (math.max(v96, 34) + 6)
+	local v98 = v_u_19 + 1
+	local v99 = v_u_26
+	local v100
+	if v99 and v99.target ~= nil then
+		if v99.gap < v99.slot - 1 and v98 <= v99.gap then
+			local v101 = v_u_12.AbsoluteSize.X / 8
+			local v102 = math.floor(v101)
+			v100 = -(math.max(v102, 34) + 6)
+		elseif v99.gap > v99.slot and v99.gap < v98 then
+			local v103 = v_u_12.AbsoluteSize.X / 8
+			local v104 = math.floor(v103)
+			v100 = math.max(v104, 34) + 6
+		else
+			v100 = 0
+		end
+	else
+		v100 = 0
+	end
+	local v105 = v97 + v100
+	local v106 = v_u_18[v93]
+	local v107
+	if v106 == nil or p55 then
+		v107 = v105
+	else
+		v107 = v106 + (v105 - v106) * v61
+	end
+	local v108 = v107 - v105
+	if math.abs(v108) >= 0.5 then
+		v105 = v107
+	end
+	v_u_18[v93] = v105
+	local v109 = UDim2.fromOffset
+	local v110 = v105 + 0.5
+	v93.Position = v109(0, (math.floor(v110)))
+	local v111 = v_u_26
+	if v111 and v111.target then
+		local v112
+		if v111.gap < v111.slot - 1 then
+			v112 = v111.gap
+		else
+			v112 = v111.gap + 1
+		end
+		local v113 = v112 - 1
+		local v114 = v_u_12.AbsoluteSize.X / 8
+		local v115 = math.floor(v114)
+		local v116 = v60 + v113 * (math.max(v115, 34) + 6)
+		v_u_21.Visible = true
+		if v_u_18[v_u_21] == nil then
+			v_u_18[v_u_21] = v116
+		end
+		local v117 = v_u_21
+		local v118 = v_u_18[v117]
+		local v119
+		if v118 == nil or p55 then
+			v119 = v116
+		else
+			v119 = v118 + (v116 - v118) * v61
+		end
+		local v120 = v119 - v116
+		if math.abs(v120) >= 0.5 then
+			v116 = v119
+		end
+		v_u_18[v117] = v116
+		local v121 = UDim2.fromOffset
+		local v122 = v116 + 0.5
+		v117.Position = v121(0, (math.floor(v122)))
+	else
+		v_u_21.Visible = false
+		v_u_18[v_u_21] = nil
+	end
+	local v123 = v_u_12
+	local v124 = UDim2.fromOffset
+	local v125 = 0
+	local v126
+	if v_u_26 then
+		local v127 = v_u_12.AbsoluteSize.X / 8
+		local v128 = math.floor(v127)
+		v126 = (math.max(v128, 34) + 6) * 2
+	else
+		v126 = 0
+	end
+	local v129 = v_u_12.AbsoluteSize.X / 8
+	local v130 = math.floor(v129)
+	local v131 = math.max(v130, 34) * 0.32
+	local v132 = math.floor(v131) + 6
+	local v133 = v_u_19
+	local v134 = v_u_12.AbsoluteSize.X / 8
+	local v135 = math.floor(v134)
+	local v136 = v132 + v133 * (math.max(v135, 34) + 6)
+	local v137 = v_u_12.AbsoluteSize.X / 8
+	local v138 = math.floor(v137)
+	local v139 = math.max(v138, 34) * 0.32
+	v123.CanvasSize = v124(v125, v136 + math.floor(v139) + v126 + 8)
+end
+local function v_u_147() -- name: stopDrag
+	-- upvalues: (ref) v_u_26, (ref) v_u_12, (ref) v_u_20, (copy) v_u_16, (copy) v_u_140, (ref) v_u_14
+	local v141 = v_u_26
+	if v141 then
+		v_u_26 = nil
+		v_u_12.ScrollingEnabled = true
+		v_u_20 = os.clock()
+		v141.ghost:Destroy()
+		local v142 = v_u_16[v141.slot]
+		local v143 = v142 and v142:FindFirstChild("Placeholder")
+		if v143 then
+			v143.Visible = false
+		end
+		if v141.reserve > 0 then
+			local v144 = v_u_12
+			local v145 = Vector2.new
+			local v146 = v_u_12.CanvasPosition.Y - v141.reserve
+			v144.CanvasPosition = v145(0, (math.max(v146, 0)))
+		end
+		v_u_140(true)
+		if v141.target then
+			v_u_14.drop(v141.target)
+		end
+	end
+end
+local function v_u_164(p148, p149, p150, p151) -- name: startDrag
+	-- upvalues: (ref) v_u_26, (ref) v_u_22, (ref) v_u_14, (copy) v_u_54, (ref) v_u_12, (ref) v_u_19, (copy) v_u_16, (copy) v_u_47, (copy) v_u_9, (copy) v_u_10, (copy) v_u_5, (copy) v_u_140
+	local v152 = p148:GetAttribute("Index")
+	if v152 and (p148.Handle.Visible and not v_u_26) then
+		if v_u_22 then
+			local v153 = v_u_22.row
+			local v154 = v153:FindFirstChild("PressScale")
+			if not v154 then
+				v154 = Instance.new("UIScale")
+				v154.Name = "PressScale"
+				v154.Parent = v153
+			end
+			v154.Scale = 1
+			v_u_22 = nil
+		end
+		v_u_14.dragStart(v152)
+		v_u_26 = {
+			["slot"] = nil,
+			["startRawY"] = nil,
+			["rawY"] = nil,
+			["anchorY"] = nil,
+			["input"] = nil,
+			["ghost"] = nil,
+			["gap"] = nil,
+			["target"] = nil,
+			["reserve"] = 0,
+			["slot"] = p149,
+			["startRawY"] = p150,
+			["rawY"] = p150,
+			["anchorY"] = p148.AbsolutePosition.Y + p148.AbsoluteSize.Y / 2,
+			["input"] = p151,
+			["ghost"] = v_u_54(p148),
+			["gap"] = p149
+		}
+		v_u_12.ScrollingEnabled = false
+		local v155 = v_u_26
+		local v156 = p149 == v155.slot - 1 and true or p149 == v155.slot
+		v155.gap = p149
+		local v157
+		if v156 then
+			v157 = nil
+		else
+			local v158 = v_u_19
+			if v155.slot > p149 then
+				p149 = p149 + 1
+			end
+			v157 = v158 - p149 + 1
+		end
+		v155.target = v157
+		local v159 = v_u_16[v155.slot]
+		local v160 = v159:FindFirstChild("Placeholder")
+		if not v160 then
+			v160 = v_u_47("Placeholder", 20)
+			v160.Parent = v159
+		end
+		if v160 then
+			v160.Visible = true
+			local v161 = v156 == true
+			v160.BackgroundColor3 = v_u_9
+			v160.BackgroundTransparency = 0.45
+			local v162 = v160:FindFirstChild("Lining")
+			local v163
+			if v161 then
+				v163 = v_u_10
+			else
+				v163 = v_u_5
+			end
+			v162.Color = v163
+			v162.Thickness = v161 and 0.07 or 0.03
+		end
+		v_u_140(true)
+	end
+end
+local function v_u_178(p_u_165) -- name: getRow
+	-- upvalues: (copy) v_u_16, (ref) v_u_13, (ref) v_u_12, (ref) v_u_26, (ref) v_u_20, (ref) v_u_14, (copy) v_u_164, (ref) v_u_22
+	local v166 = v_u_16[p_u_165]
+	if not v166 then
+		local v_u_167 = v_u_13:Clone()
+		v_u_167.Name = ("Row%*"):format(p_u_165)
+		v_u_167.AnchorPoint = Vector2.zero
+		v_u_167.Parent = v_u_12
+		v_u_16[p_u_165] = v_u_167
+		v_u_167.Activated:Connect(function()
+			-- upvalues: (ref) v_u_167, (ref) v_u_26, (ref) v_u_20, (ref) v_u_14
+			local v168 = v_u_167:GetAttribute("Index")
+			if v168 and (not v_u_26 and os.clock() - v_u_20 > 0.25) then
+				v_u_14.tap(v168)
+			end
+		end)
+		v_u_167.Handle.InputBegan:Connect(function(p169)
+			-- upvalues: (ref) v_u_164, (ref) v_u_167, (copy) p_u_165
+			if p169.UserInputType == Enum.UserInputType.MouseButton1 and true or p169.UserInputType == Enum.UserInputType.Touch then
+				local v170 = v_u_164
+				local v171 = v_u_167
+				local v172 = p_u_165
+				local v173 = p169.Position.Y
+				if p169.UserInputType ~= Enum.UserInputType.Touch then
+					p169 = nil
+				end
+				v170(v171, v172, v173, p169)
+			end
+		end)
+		v_u_167.InputBegan:Connect(function(p174)
+			-- upvalues: (ref) v_u_26, (ref) v_u_22, (ref) v_u_167, (copy) p_u_165, (ref) v_u_164
+			if (p174.UserInputType == Enum.UserInputType.MouseButton1 and true or p174.UserInputType == Enum.UserInputType.Touch) and (not v_u_26 and (not v_u_22 and v_u_167.Handle.Visible)) then
+				local v_u_175 = {
+					["row"] = v_u_167,
+					["slot"] = p_u_165,
+					["x"] = p174.Position.X,
+					["y"] = p174.Position.Y
+				}
+				if p174.UserInputType ~= Enum.UserInputType.Touch then
+					p174 = nil
+				end
+				v_u_175.input = p174
+				v_u_22 = v_u_175
+				local v176 = v_u_167
+				local v177 = v176:FindFirstChild("PressScale")
+				if not v177 then
+					v177 = Instance.new("UIScale")
+					v177.Name = "PressScale"
+					v177.Parent = v176
+				end
+				v177.Scale = 0.97
+				task.delay(0.25, function()
+					-- upvalues: (ref) v_u_22, (copy) v_u_175, (ref) v_u_26, (ref) v_u_164, (ref) v_u_167, (ref) p_u_165
+					if v_u_22 == v_u_175 and not v_u_26 then
+						v_u_164(v_u_167, p_u_165, v_u_175.y, v_u_175.input)
+					end
+				end)
+			end
+		end)
+		v166 = v_u_167
+	end
+	return v166
+end
+function v_u_11.setup(p179, p180, p181, p182) -- name: setup
+	-- upvalues: (ref) v_u_12, (ref) v_u_13, (ref) v_u_15, (ref) v_u_14, (ref) v_u_23, (ref) v_u_24, (ref) v_u_21, (copy) v_u_47, (copy) v_u_9, (copy) v_u_10, (copy) v_u_16, (copy) v_u_140, (copy) v_u_11, (copy) v_u_2, (ref) v_u_26, (ref) v_u_19, (ref) v_u_22, (copy) v_u_164, (copy) v_u_147, (copy) v_u_1, (copy) v_u_5
+	v_u_12 = p179
+	v_u_13 = p180
+	v_u_15 = p181
+	v_u_14 = p182
+	local v183 = v_u_12:FindFirstChildOfClass("UIListLayout")
+	if v183 then
+		v183:Destroy()
+	end
+	v_u_12.AutomaticCanvasSize = Enum.AutomaticSize.None
+	local v184 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+	local v185 = Instance.new("TextLabel")
+	v185.Name = "TopCap"
+	v185.Text = "Top of tower"
+	v185.BackgroundTransparency = 1
+	v185.FontFace = v184
+	v185.TextColor3 = Color3.fromRGB(196, 100, 92)
+	v185.TextScaled = true
+	v185.Parent = v_u_12
+	v_u_23 = v185
+	local v186 = Instance.new("TextLabel")
+	v186.Name = "BottomCap"
+	v186.Text = "Bottom (on your plate)"
+	v186.BackgroundTransparency = 1
+	v186.FontFace = v184
+	v186.TextColor3 = Color3.fromRGB(196, 100, 92)
+	v186.TextScaled = true
+	v186.Parent = v_u_12
+	v_u_24 = v186
+	v_u_21 = v_u_47("LandingSlot", 1)
+	v_u_21.Visible = false
+	local v187 = v_u_21
+	v187.BackgroundColor3 = v_u_9
+	v187.BackgroundTransparency = 0.55
+	local v188 = v187:FindFirstChild("Lining")
+	v188.Color = v_u_10
+	v188.Thickness = 0.07
+	v_u_21.Parent = v_u_12
+	local function v207() -- name: resize
+		-- upvalues: (ref) v_u_16, (ref) v_u_12, (ref) v_u_21, (ref) v_u_23, (ref) v_u_24, (ref) v_u_140, (ref) v_u_11
+		for _, v189 in v_u_16 do
+			local v190 = UDim2.new
+			local v191 = v_u_12.AbsoluteSize.X / 8
+			local v192 = math.floor(v191)
+			v189.Size = v190(1, 0, 0, (math.max(v192, 34)))
+		end
+		local v193 = v_u_21
+		local v194 = UDim2.new
+		local v195 = v_u_12.AbsoluteSize.X / 8
+		local v196 = math.floor(v195)
+		v193.Size = v194(1, 0, 0, (math.max(v196, 34)))
+		local v197 = v_u_23
+		local v198 = UDim2.new
+		local v199 = v_u_12.AbsoluteSize.X / 8
+		local v200 = math.floor(v199)
+		local v201 = math.max(v200, 34) * 0.32
+		v197.Size = v198(1, 0, 0, (math.floor(v201)))
+		local v202 = v_u_24
+		local v203 = UDim2.new
+		local v204 = v_u_12.AbsoluteSize.X / 8
+		local v205 = math.floor(v204)
+		local v206 = math.max(v205, 34) * 0.32
+		v202.Size = v203(1, 0, 0, (math.floor(v206)))
+		v_u_140(true)
+		v_u_11.updateIcons()
+	end
+	v_u_12:GetPropertyChangedSignal("CanvasPosition"):Connect(v_u_11.updateIcons)
+	v_u_12:GetPropertyChangedSignal("AbsoluteSize"):Connect(v207)
+	v207()
+	v_u_2.InputChanged:Connect(function(p208)
+		-- upvalues: (ref) v_u_26, (ref) v_u_12, (ref) v_u_19, (ref) v_u_22, (ref) v_u_164
+		local v209 = v_u_26
+		if v209 and (not v209.input and p208.UserInputType == Enum.UserInputType.MouseWheel) then
+			local v210
+			if v_u_26 then
+				local v211 = v_u_12.AbsoluteSize.X / 8
+				local v212 = math.floor(v211)
+				v210 = (math.max(v212, 34) + 6) * 2
+			else
+				v210 = 0
+			end
+			local v213 = v_u_12.AbsoluteSize.X / 8
+			local v214 = math.floor(v213)
+			local v215 = math.max(v214, 34) * 0.32
+			local v216 = math.floor(v215) + 6
+			local v217 = v_u_19
+			local v218 = v_u_12.AbsoluteSize.X / 8
+			local v219 = math.floor(v218)
+			local v220 = v216 + v217 * (math.max(v219, 34) + 6)
+			local v221 = v_u_12.AbsoluteSize.X / 8
+			local v222 = math.floor(v221)
+			local v223 = math.max(v222, 34) * 0.32
+			local v224 = v220 + math.floor(v223) + v210 + 8 - v_u_12.AbsoluteSize.Y
+			local v225 = math.max(v224, 0)
+			local v226 = v_u_12
+			local v227 = Vector2.new
+			local v228 = v_u_12.CanvasPosition.Y
+			local v229 = p208.Position.Z
+			local v230 = v_u_12.AbsoluteSize.X / 8
+			local v231 = math.floor(v230)
+			local v232 = v228 - v229 * (math.max(v231, 34) + 6)
+			v226.CanvasPosition = v227(0, (math.clamp(v232, 0, v225)))
+			return
+		else
+			local v233 = v_u_22
+			if v233 and not v_u_26 then
+				local v234
+				if p208.UserInputType == Enum.UserInputType.MouseMovement then
+					v234 = not v233.input
+				else
+					v234 = false
+				end
+				if (v234 or p208 == v233.input) and (Vector2.new(p208.Position.X, p208.Position.Y) - Vector2.new(v233.x, v233.y)).Magnitude > 8 then
+					if v234 then
+						v_u_164(v233.row, v233.slot, v233.y, nil)
+						local v235 = v_u_26
+						if v235 then
+							v235.rawY = p208.Position.Y
+							return
+						end
+					else
+						local v236 = v233.row
+						local v237 = v236:FindFirstChild("PressScale")
+						if not v237 then
+							v237 = Instance.new("UIScale")
+							v237.Name = "PressScale"
+							v237.Parent = v236
+						end
+						v237.Scale = 1
+						v_u_22 = nil
+					end
+				end
+				return
+			elseif v_u_26 then
+				local v238
+				if p208.UserInputType == Enum.UserInputType.MouseMovement then
+					v238 = not v_u_26.input
+				else
+					v238 = false
+				end
+				if v238 or p208 == v_u_26.input then
+					v_u_26.rawY = p208.Position.Y
+				end
+			end
+		end
+	end)
+	v_u_2.InputEnded:Connect(function(p239)
+		-- upvalues: (ref) v_u_22, (ref) v_u_26, (ref) v_u_147
+		local v240 = v_u_22
+		if v240 and (p239.UserInputType == Enum.UserInputType.MouseButton1 or p239 == v240.input) then
+			local v241 = v240.row
+			local v242 = v241:FindFirstChild("PressScale")
+			if not v242 then
+				v242 = Instance.new("UIScale")
+				v242.Name = "PressScale"
+				v242.Parent = v241
+			end
+			v242.Scale = 1
+			v_u_22 = nil
+		end
+		if v_u_26 and (p239.UserInputType == Enum.UserInputType.MouseButton1 or p239 == v_u_26.input) then
+			v_u_147()
+		end
+	end)
+	v_u_1.RenderStepped:Connect(function()
+		-- upvalues: (ref) v_u_26, (ref) v_u_12, (ref) v_u_15, (ref) v_u_147, (ref) v_u_140, (ref) v_u_19, (ref) v_u_16, (ref) v_u_47, (ref) v_u_9, (ref) v_u_10, (ref) v_u_5
+		local v243 = v_u_26
+		if v243 then
+			if v_u_12:IsDescendantOf(game) and (v_u_12.Visible and v_u_15.Visible) then
+				if v243.reserve == 0 then
+					local v244 = v_u_12.AbsoluteSize.X / 8
+					local v245 = math.floor(v244)
+					v243.reserve = math.max(v245, 34) + 6
+					local v246 = v_u_12
+					v246.CanvasPosition = v246.CanvasPosition + Vector2.new(0, v243.reserve)
+					v_u_140(true)
+				end
+				local v247 = v243.anchorY + (v243.rawY - v243.startRawY)
+				local v248 = v_u_12.AbsoluteSize.X / 8
+				local v249 = math.floor(v248)
+				local v250 = math.max(v249, 34) * 0.8
+				local v251 = v_u_12.AbsolutePosition.Y
+				local v252 = v251 + v_u_12.AbsoluteSize.Y
+				local v253
+				if v_u_26 then
+					local v254 = v_u_12.AbsoluteSize.X / 8
+					local v255 = math.floor(v254)
+					v253 = (math.max(v255, 34) + 6) * 2
+				else
+					v253 = 0
+				end
+				local v256 = v_u_12.AbsoluteSize.X / 8
+				local v257 = math.floor(v256)
+				local v258 = math.max(v257, 34) * 0.32
+				local v259 = math.floor(v258) + 6
+				local v260 = v_u_19
+				local v261 = v_u_12.AbsoluteSize.X / 8
+				local v262 = math.floor(v261)
+				local v263 = v259 + v260 * (math.max(v262, 34) + 6)
+				local v264 = v_u_12.AbsoluteSize.X / 8
+				local v265 = math.floor(v264)
+				local v266 = math.max(v265, 34) * 0.32
+				local v267 = v263 + math.floor(v266) + v253 + 8 - v_u_12.AbsoluteSize.Y
+				local v268 = math.max(v267, 0)
+				if v247 < v251 + v250 then
+					local v269 = v_u_12
+					local v270 = Vector2.new
+					local v271 = v_u_12.CanvasPosition.Y - 8
+					v269.CanvasPosition = v270(0, (math.max(v271, 0)))
+				elseif v252 - v250 < v247 then
+					local v272 = v_u_12
+					local v273 = Vector2.new
+					local v274 = v_u_12.CanvasPosition.Y + 8
+					v272.CanvasPosition = v273(0, (math.min(v274, v268)))
+				end
+				local v275 = v247 - v243.ghost.AbsoluteSize.Y / 2
+				local v276 = v251 - v243.ghost.AbsoluteSize.Y / 2
+				local v277 = v252 - v243.ghost.AbsoluteSize.Y / 2
+				local v278 = math.clamp(v275, v276, v277)
+				v243.ghost.Position = UDim2.fromOffset(v_u_12.AbsolutePosition.X - v_u_15.AbsolutePosition.X, v278 - v_u_15.AbsolutePosition.Y)
+				local v279 = v_u_26
+				local v280 = math.clamp(v247, v251, v252) - v_u_12.AbsolutePosition.Y + v_u_12.CanvasPosition.Y - v279.reserve
+				local v281 = v_u_12.AbsoluteSize.X / 8
+				local v282 = math.floor(v281)
+				local v283 = math.max(v282, 34) * 0.32
+				local v284 = v280 - (math.floor(v283) + 6) - 4
+				local v285 = v_u_12.AbsoluteSize.X / 8
+				local v286 = math.floor(v285)
+				local v287 = v284 / (math.max(v286, 34) + 6) + 0.5
+				local v288 = math.floor(v287)
+				local v289 = v_u_19
+				local v290 = math.clamp(v288, 0, v289)
+				if v290 ~= v243.gap then
+					local v291 = v_u_26
+					local v292 = v290 == v291.slot - 1 and true or v290 == v291.slot
+					v291.gap = v290
+					local v293
+					if v292 then
+						v293 = nil
+					else
+						local v294 = v_u_19
+						if v291.slot > v290 then
+							v290 = v290 + 1
+						end
+						v293 = v294 - v290 + 1
+					end
+					v291.target = v293
+					local v295 = v_u_16[v291.slot]
+					local v296 = v295:FindFirstChild("Placeholder")
+					if not v296 then
+						v296 = v_u_47("Placeholder", 20)
+						v296.Parent = v295
+					end
+					if v296 then
+						v296.Visible = true
+						local v297 = v292 == true
+						v296.BackgroundColor3 = v_u_9
+						v296.BackgroundTransparency = 0.45
+						local v298 = v296:FindFirstChild("Lining")
+						local v299
+						if v297 then
+							v299 = v_u_10
+						else
+							v299 = v_u_5
+						end
+						v298.Color = v299
+						v298.Thickness = v297 and 0.07 or 0.03
+					end
+				end
+				v_u_140(false)
+			else
+				v243.target = nil
+				v_u_147()
+			end
+		else
+			return
+		end
+	end)
+end
+function v_u_11.isDragging() -- name: isDragging
+	-- upvalues: (ref) v_u_26
+	return v_u_26 ~= nil
+end
+function v_u_11.rowOf(p300) -- name: rowOf
+	-- upvalues: (copy) v_u_16, (ref) v_u_19
+	local v301 = v_u_16[v_u_19 - p300 + 1]
+	if v301 and (v301.Visible and v301:GetAttribute("Index") == p300) then
+		return v301
+	else
+		return nil
+	end
+end
+function v_u_11.render(p302, p303, p304, p305) -- name: render
+	-- upvalues: (ref) v_u_12, (ref) v_u_19, (copy) v_u_16, (copy) v_u_178, (copy) v_u_17, (copy) v_u_3, (copy) v_u_6, (copy) v_u_4, (copy) v_u_7, (copy) v_u_5, (copy) v_u_8, (copy) v_u_25, (ref) v_u_26, (copy) v_u_47, (copy) v_u_9, (copy) v_u_10, (copy) v_u_140, (copy) v_u_11
+	local v306 = v_u_12.AbsoluteSize.X / 8
+	local v307 = math.floor(v306)
+	local v308 = math.max(v307, 34)
+	v_u_19 = #p302
+	local v309 = v_u_19
+	local v310 = #v_u_16
+	for v311 = 1, math.max(v309, v310) do
+		local v312 = v_u_19 - v311 + 1
+		local v313 = p302[v312]
+		local v314
+		if v313 then
+			v314 = v_u_178(v311)
+		else
+			v314 = v_u_16[v311]
+		end
+		if not v314 then
+			continue
+		end
+		v314.Visible = v313 ~= nil
+		v_u_17[v314] = v313
+		if not v313 then
+			continue
+		end
+		local v315 = p305[v312] == true
+		local v316
+		if p303 == "move" and p304 == v312 then
+			v316 = true
+		elseif p303 == "select" then
+			v316 = v315
+		else
+			v316 = false
+		end
+		v314:SetAttribute("Index", v312)
+		v314.Size = UDim2.new(1, 0, 0, v308)
+		v314.PlaceLabel.Text = ("#%*"):format(v312)
+		v314.NameLabel.Text = v_u_3.displayName(v313.name)
+		v314.IncomeLabel.Text = v_u_3.perSecond(v313.perSecond)
+		local v317 = v314.UIGradient
+		local v318
+		if v316 then
+			v318 = v_u_6
+		else
+			v318 = v_u_4
+		end
+		v317.Color = v318
+		local v319 = v314.UIStroke
+		local v320
+		if v316 then
+			v320 = v_u_7
+		else
+			v320 = v_u_5
+		end
+		v319.Color = v320
+		v314.UIStroke.Thickness = v316 and 0.045 or 0.03
+		v314.Tag.Visible = v313.limited or v313.glaze ~= ""
+		v314.Tag.Text.Text = v313.limited and "Limited" or v313.glaze
+		local v321 = v314.Tag.UIGradient
+		local v322
+		if v313.limited then
+			v322 = v_u_8
+		else
+			v322 = v_u_6
+		end
+		v321.Color = v322
+		v314.Handle.Visible = p303 == "move"
+		local v323 = v314.Check
+		local v324
+		if p303 == "select" then
+			v324 = not v313.limited
+		else
+			v324 = false
+		end
+		v323.Visible = v324
+		local v325 = v314.Check
+		local v326
+		if v315 then
+			v326 = Color3.fromRGB(240, 96, 90)
+		else
+			v326 = Color3.fromRGB(255, 252, 244)
+		end
+		v325.BackgroundColor3 = v326
+		v314.Check.Tick.Visible = v315
+		local v327 = v314.Icon:GetAttribute("Showing")
+		if v327 == v313.name then
+			continue
+		end
+		local v328 = v314.Icon:GetChildren()
+		if v327 and #v328 > 0 then
+			for _, v329 in v328 do
+				v329.Parent = nil
+			end
+			v_u_25[v327] = v_u_25[v327] or {}
+			local v330 = v_u_25[v327]
+			table.insert(v330, v328)
+		end
+		v314.Icon:SetAttribute("Showing", nil)
+	end
+	if v_u_26 and v_u_16[v_u_26.slot] then
+		local v331 = v_u_16[v_u_26.slot]
+		local v332 = v_u_26.target == nil
+		local v333 = v331:FindFirstChild("Placeholder")
+		if not v333 then
+			v333 = v_u_47("Placeholder", 20)
+			v333.Parent = v331
+		end
+		if v333 then
+			v333.Visible = true
+			local v334 = v332 == true
+			v333.BackgroundColor3 = v_u_9
+			v333.BackgroundTransparency = 0.45
+			local v335 = v333:FindFirstChild("Lining")
+			local v336
+			if v334 then
+				v336 = v_u_10
+			else
+				v336 = v_u_5
+			end
+			v335.Color = v336
+			v335.Thickness = v334 and 0.07 or 0.03
+		end
+	end
+	v_u_140(not v_u_26)
+	task.defer(v_u_11.updateIcons)
+end
+function v_u_11.scrollToBottom() -- name: scrollToBottom
+	-- upvalues: (ref) v_u_12, (ref) v_u_26, (ref) v_u_19
+	task.defer(function()
+		-- upvalues: (ref) v_u_12, (ref) v_u_26, (ref) v_u_19
+		local v337 = v_u_12
+		local v338 = Vector2.new
+		local v339 = 0
+		local v340
+		if v_u_26 then
+			local v341 = v_u_12.AbsoluteSize.X / 8
+			local v342 = math.floor(v341)
+			v340 = (math.max(v342, 34) + 6) * 2
+		else
+			v340 = 0
+		end
+		local v343 = v_u_12.AbsoluteSize.X / 8
+		local v344 = math.floor(v343)
+		local v345 = math.max(v344, 34) * 0.32
+		local v346 = math.floor(v345) + 6
+		local v347 = v_u_19
+		local v348 = v_u_12.AbsoluteSize.X / 8
+		local v349 = math.floor(v348)
+		local v350 = v346 + v347 * (math.max(v349, 34) + 6)
+		local v351 = v_u_12.AbsoluteSize.X / 8
+		local v352 = math.floor(v351)
+		local v353 = math.max(v352, 34) * 0.32
+		local v354 = v350 + math.floor(v353) + v340 + 8 - v_u_12.AbsoluteSize.Y
+		v337.CanvasPosition = v338(v339, (math.max(v354, 0)))
+	end)
+end
+function v_u_11.scrollTo(p355) -- name: scrollTo
+	-- upvalues: (ref) v_u_26, (ref) v_u_12, (ref) v_u_19
+	if v_u_26 then
+		return
+	else
+		local v356 = v_u_12.AbsoluteSize.X / 8
+		local v357 = math.floor(v356)
+		local v358 = math.max(v357, 34) * 0.32
+		local v359 = math.floor(v358) + 6
+		local v360 = v_u_19 - p355
+		local v361 = v_u_12.AbsoluteSize.X / 8
+		local v362 = math.floor(v361)
+		local v363 = v359 + v360 * (math.max(v362, 34) + 6)
+		local v364 = v_u_12.AbsoluteSize.X / 8
+		local v365 = math.floor(v364)
+		local v366 = v363 + math.max(v365, 34)
+		local v367 = v_u_12.AbsoluteSize.Y
+		local v368 = v_u_12.CanvasPosition.Y
+		if v363 < v368 then
+			v_u_12.CanvasPosition = Vector2.new(0, v363 - 4)
+		elseif v368 + v367 < v366 then
+			v_u_12.CanvasPosition = Vector2.new(0, v366 - v367 + 4)
+		end
+	end
+end
+return v_u_11
