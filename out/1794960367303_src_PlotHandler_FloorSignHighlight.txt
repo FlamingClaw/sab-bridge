@@ -1,0 +1,47 @@
+local v_u_1 = game:GetService("RunService")
+local v_u_2 = game:GetService("ReplicatedStorage"):WaitForChild("Assets")
+return {
+	["attach"] = function(p3) -- name: attach
+		-- upvalues: (copy) v_u_2, (copy) v_u_1
+		local v_u_4 = v_u_2:WaitForChild("TutorialHighlight"):Clone()
+		v_u_4.Name = "FloorSignHighlight"
+		v_u_4.Adornee = p3
+		v_u_4.Enabled = false
+		v_u_4.Parent = workspace
+		local v_u_5 = nil
+		local function v10(p6) -- name: setShown
+			-- upvalues: (copy) v_u_4, (ref) v_u_5, (ref) v_u_1
+			if p6 == v_u_4.Enabled then
+				return
+			else
+				v_u_4.Enabled = p6
+				if v_u_5 then
+					v_u_5:Disconnect()
+					v_u_5 = nil
+				end
+				if p6 then
+					local v_u_7 = os.clock()
+					v_u_5 = v_u_1.RenderStepped:Connect(function()
+						-- upvalues: (copy) v_u_7, (ref) v_u_4
+						local v8 = (os.clock() - v_u_7) * 2 * 3.141592653589793 / 3
+						local v9 = (1 - math.cos(v8)) / 2
+						v_u_4.FillTransparency = v9 * -0.35 + 1
+						v_u_4.OutlineTransparency = v9 * -0.5 + 0.5
+					end)
+				end
+			end
+		end
+		p3.Destroying:Connect(function()
+			-- upvalues: (copy) v_u_4, (ref) v_u_5
+			if v_u_4.Enabled ~= false then
+				v_u_4.Enabled = false
+				if v_u_5 then
+					v_u_5:Disconnect()
+					v_u_5 = nil
+				end
+			end
+			v_u_4:Destroy()
+		end)
+		return v10
+	end
+}
