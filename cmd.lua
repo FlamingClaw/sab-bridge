@@ -1,15 +1,13 @@
---id:1794961753614
+--id:1794961766108
 local B = ...
 local SAB = getgenv().SAB
-print("loaded:", SAB ~= nil, SAB and SAB.U and SAB.U.reason.Text)
-print("running:", SAB.S.running, "config:", SAB.S.config)
-local PX, TM = SAB.PX, SAB.TM
-local I = PX.info()
-print("PetInfo:", I ~= nil, "pets:", #PX.order())
-local w = PX.wishes() local t = {} for k, v in pairs(w) do t[#t+1] = k .. " " .. math.floor(v) .. "s" end
-print("wishes now:", table.concat(t, ", "))
-local d = PX.data()
-print("owned:", #d.pets, "/", d.maxOwned, "team on:", TM.current())
-local ws = TM.waxes()
-for _, x in ipairs(ws) do print(" wax st", x.st.Name, x.name, TM.clock(x.ends - PX.srv()), "helps", x.helps) end
-print("log:\n" .. SAB.U.log.Text)
+local t0 = os.clock()
+local c0 = SAB.S.crates
+while os.clock() - t0 < 420 do
+  local lg = SAB.U.log.Text
+  if SAB.S.crates > c0 or lg:find("crate:", 1, true) or lg:find("OPENED", 1, true) then break end
+  task.wait(2)
+end
+task.wait(3)
+print(string.format("waited %.0fs, crates %d -> %d, nearFails %s", os.clock() - t0, c0, SAB.S.crates, tostring(SAB.CRATE.nearFails)))
+print(SAB.U.log.Text)
