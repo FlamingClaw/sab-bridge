@@ -1,0 +1,283 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_5 = require(v2:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v6 = script.Parent.Parent
+local v_u_7 = require(v6:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_8 = require(v6:WaitForChild("PetHandler"):WaitForChild("Fx"))
+local v_u_9 = require(script:WaitForChild("MyPets"))
+local v_u_10 = require(script:WaitForChild("PetTip"))
+local v_u_11 = require(script:WaitForChild("ReadyLook"))
+local v_u_12 = v4:WaitForChild("TradeGui")
+local v_u_13 = v_u_12:WaitForChild("YouHead")
+local v_u_14 = v_u_12:WaitForChild("ThemHead")
+local v_u_15 = v_u_12:WaitForChild("YouRow")
+local v_u_16 = v_u_12:WaitForChild("ThemRow")
+local v_u_17 = v_u_12:WaitForChild("StateLabel")
+local v_u_18 = v_u_12:WaitForChild("Grid")
+local v_u_19 = v_u_12:WaitForChild("EmptyLabel")
+local v_u_20 = v_u_12:WaitForChild("ReadyButton")
+local v_u_21 = {}
+local v_u_22 = nil
+local v_u_23 = nil
+local v_u_24 = nil
+local v_u_25 = false
+local v_u_26 = false
+local v_u_27 = 0
+local v_u_28 = {
+	[v_u_15] = {},
+	[v_u_16] = {}
+}
+local v_u_29 = v_u_9.title
+local function v_u_43(p30, p31) -- name: renderRow
+	-- upvalues: (copy) v_u_28, (copy) v_u_5, (copy) v_u_8, (copy) v_u_29
+	local v32 = v_u_28[p30]
+	for v33 = 1, 6 do
+		local v34 = p30:FindFirstChild((("Slot%*"):format(v33)))
+		local v35 = v34:FindFirstChild("Viewport")
+		local v36 = v34:FindFirstChild("Tag")
+		local v37 = v34:FindFirstChild("Variant")
+		local v38 = p31[v33]
+		local v39
+		if v38 then
+			v39 = v_u_5.Pets[v38.name]
+		else
+			v39 = v38
+		end
+		local v40
+		if v38 then
+			local v41 = v38.variant
+			v40 = typeof(v41) ~= "string" and "" or v38.variant
+		else
+			v40 = ""
+		end
+		v35.Visible = v39 ~= nil
+		v36.Visible = v39 ~= nil
+		local v42
+		if v39 == nil then
+			v42 = false
+		else
+			v42 = v40 ~= ""
+		end
+		v37.Visible = v42
+		v37.Text = string.upper(v40)
+		if v38 and v39 then
+			if v32[v33] ~= v38.name then
+				v32[v33] = v38.name
+				v_u_8.showPet(v35, v38.name)
+				v_u_8.applyRarity(v36, v39.rarity)
+			end
+			v36.Text = v_u_29(v38)
+		else
+			v32[v33] = nil
+		end
+	end
+end
+local function v_u_46(p44) -- name: inOffer
+	-- upvalues: (ref) v_u_23
+	if not v_u_23 then
+		return false
+	end
+	for _, v45 in v_u_23.mine do
+		if v45.id ~= p44 then
+			continue
+		end
+		return true
+	end
+	return false
+end
+local function v_u_48() -- name: stateText
+	-- upvalues: (ref) v_u_23, (copy) v_u_11
+	local v47 = v_u_23.partnerName
+	if v_u_23.problem then
+		return v_u_23.problem
+	elseif v_u_23.myReady or not v_u_11.locked(v_u_23) then
+		if v_u_23.myReady and not v_u_23.theirReady then
+			return ("Waiting for %* to press Ready"):format(v47)
+		else
+			return (not v_u_23.theirReady or v_u_23.myReady) and "Both press Ready to trade" or ("%* is ready!"):format(v47)
+		end
+	else
+		return "The trade changed! Check it before you press Ready"
+	end
+end
+function v_u_21.render() -- name: render
+	-- upvalues: (ref) v_u_23, (copy) v_u_13, (copy) v_u_3, (copy) v_u_14, (copy) v_u_43, (copy) v_u_15, (copy) v_u_16, (copy) v_u_9, (copy) v_u_10, (copy) v_u_11, (ref) v_u_27, (copy) v_u_17, (copy) v_u_48
+	if v_u_23 then
+		local v49 = v_u_13
+		local v50 = v_u_3.UserId
+		local v51 = v_u_3.DisplayName
+		local v52 = v_u_23.myReady
+		local v53 = v49:FindFirstChild("Avatar")
+		local v54 = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v50)
+		if v53.Image ~= v54 then
+			v53.Image = v54
+		end
+		v53:FindFirstChild("ReadyCheck").Visible = v52
+		v49:FindFirstChild("NameLabel").Text = v51
+		local v55 = v_u_14
+		local v56 = v_u_23.partnerId
+		local v57 = v_u_23.partnerName
+		local v58 = v_u_23.theirReady
+		local v59 = v55:FindFirstChild("Avatar")
+		local v60 = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v56)
+		if v59.Image ~= v60 then
+			v59.Image = v60
+		end
+		v59:FindFirstChild("ReadyCheck").Visible = v58
+		v55:FindFirstChild("NameLabel").Text = v57
+		v_u_43(v_u_15, v_u_23.mine)
+		v_u_43(v_u_16, v_u_23.theirs)
+		v_u_9.render()
+		v_u_10.refresh()
+		v_u_11.render(v_u_23)
+		if v_u_23.phase == "countdown" then
+			local v61 = v_u_23.countdown
+			v_u_27 = v_u_27 + 1
+			local v_u_62 = v_u_27
+			local v_u_63 = os.clock() + v61
+			task.spawn(function()
+				-- upvalues: (copy) v_u_62, (ref) v_u_27, (copy) v_u_63, (ref) v_u_17
+				while v_u_62 == v_u_27 and os.clock() < v_u_63 do
+					local v64 = v_u_17
+					local v65 = v_u_63 - os.clock()
+					v64.Text = ("Trading in %*... any change stops it"):format((math.ceil(v65)))
+					task.wait(0.1)
+				end
+			end)
+		else
+			v_u_27 = v_u_27 + 1
+			v_u_17.Text = v_u_48()
+		end
+	else
+		return
+	end
+end
+function v_u_21.show(p66) -- name: show
+	-- upvalues: (ref) v_u_26, (ref) v_u_23, (ref) v_u_22, (copy) v_u_21
+	if not v_u_26 then
+		v_u_23 = p66
+		if not v_u_22.isOpen() then
+			v_u_22.open()
+		end
+		v_u_21.render()
+	end
+end
+function v_u_21.hide() -- name: hide
+	-- upvalues: (copy) v_u_10, (copy) v_u_11, (ref) v_u_23, (ref) v_u_26, (ref) v_u_27, (ref) v_u_25, (ref) v_u_22
+	v_u_10.hide()
+	v_u_11.clear()
+	v_u_23 = nil
+	v_u_26 = false
+	v_u_27 = v_u_27 + 1
+	v_u_25 = true
+	v_u_22.close()
+	v_u_25 = false
+end
+function v_u_21.init(p67) -- name: init
+	-- upvalues: (ref) v_u_24, (ref) v_u_22, (copy) v_u_7, (copy) v_u_12, (copy) v_u_10, (copy) v_u_11, (ref) v_u_23, (copy) v_u_17, (copy) v_u_48, (copy) v_u_9, (copy) v_u_18, (copy) v_u_19, (copy) v_u_46, (copy) v_u_15, (copy) v_u_16, (copy) v_u_20, (ref) v_u_25, (ref) v_u_26, (ref) v_u_27, (copy) v_u_3
+	v_u_24 = p67
+	v_u_22 = v_u_7.newPanel("Trade", v_u_12)
+	v_u_10.init(v_u_12)
+	v_u_11.init(v_u_12, function()
+		-- upvalues: (ref) v_u_23, (ref) v_u_17, (ref) v_u_48
+		if v_u_23 and v_u_23.phase ~= "countdown" then
+			v_u_17.Text = v_u_48()
+		end
+	end)
+	v_u_9.init(v_u_18, v_u_19, v_u_46, function(p68)
+		-- upvalues: (ref) v_u_24, (ref) v_u_23
+		local v69 = v_u_24
+		local v70
+		if v_u_23 then
+			for _, v71 in v_u_23.mine do
+				if v71.id ~= p68 then
+					continue
+				end
+				v70 = true
+			end
+			v70 = false
+		else
+			v70 = false
+		end
+		v69(v70 and "remove" or "add", p68)
+	end)
+	for _, v_u_72 in { v_u_15, v_u_16 } do
+		for v_u_73 = 1, 6 do
+			local v74 = v_u_72:WaitForChild((("Slot%*"):format(v_u_73)))
+			v74.Activated:Connect(function()
+				-- upvalues: (ref) v_u_23, (copy) v_u_72, (ref) v_u_15, (copy) v_u_73, (ref) v_u_10, (ref) v_u_7, (ref) v_u_24
+				local v75 = v_u_23
+				if v75 then
+					if v_u_72 == v_u_15 then
+						v75 = v_u_23.mine[v_u_73]
+					else
+						v75 = false
+					end
+				end
+				if v75 and not v_u_10.heldNow() then
+					v_u_7.click()
+					v_u_24("remove", v75.id)
+				end
+			end)
+			v_u_10.bind(v74, function()
+				-- upvalues: (ref) v_u_23, (copy) v_u_72, (ref) v_u_15, (copy) v_u_73
+				if not v_u_23 then
+					return nil, false
+				end
+				local v76
+				if v_u_72 == v_u_15 then
+					v76 = v_u_23.mine
+				else
+					v76 = v_u_23.theirs
+				end
+				return v76[v_u_73], v_u_72 == v_u_15
+			end)
+		end
+	end
+	v_u_20.Activated:Connect(function()
+		-- upvalues: (ref) v_u_23, (ref) v_u_11, (ref) v_u_7, (ref) v_u_24
+		if v_u_23 then
+			if v_u_23.myReady or not v_u_11.locked(v_u_23) then
+				v_u_7.click()
+				v_u_24("ready", not v_u_23.myReady, v_u_23.revision)
+			end
+		else
+			return
+		end
+	end)
+	local function v77() -- name: cancel
+		-- upvalues: (ref) v_u_23, (ref) v_u_25, (ref) v_u_26, (ref) v_u_27, (ref) v_u_11, (ref) v_u_24
+		if v_u_23 and not v_u_25 then
+			v_u_23 = nil
+			v_u_26 = true
+			v_u_27 = v_u_27 + 1
+			v_u_11.clear()
+			v_u_24("cancel")
+			v_u_26 = false
+		end
+	end
+	v_u_12:WaitForChild("ExitButton").Activated:Connect(v77)
+	v_u_12:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (ref) v_u_12, (ref) v_u_23, (ref) v_u_25, (ref) v_u_26, (ref) v_u_27, (ref) v_u_11, (ref) v_u_24
+		if not v_u_12.Visible and v_u_23 then
+			if v_u_25 then
+				return
+			end
+			v_u_23 = nil
+			v_u_26 = true
+			v_u_27 = v_u_27 + 1
+			v_u_11.clear()
+			v_u_24("cancel")
+			v_u_26 = false
+		end
+	end)
+	v_u_3:GetAttributeChangedSignal("PetsData"):Connect(function()
+		-- upvalues: (ref) v_u_23, (ref) v_u_9
+		if v_u_23 then
+			v_u_9.render()
+		end
+	end)
+end
+return v_u_21
