@@ -1,0 +1,452 @@
+#1794960769071 OK in 0.01s
+server now	1794960772.658139
+18	OnDeck=true Unlocked=true	| ph:	PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,TimerGui:BillboardGui,FinishWaxAttachment:Attachment,PitcherDefault:Attachment	| timer:	0:59	| phattrs:	{}
+17	OnDeck=true Unlocked=true	| ph:	TimerGui:BillboardGui,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt	| timer:	0:59	| phattrs:	{}
+16	OnDeck=true Unlocked=true	| ph:	FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,TimerGui:BillboardGui,PitcherDefault:Attachment	| timer:	0:59	| phattrs:	{}
+15	OnDeck=true Unlocked=true	| ph:	TimerGui:BillboardGui,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherDefault:Attachment	| timer:	0:59	| phattrs:	{}
+14	OnDeck=true Unlocked=true	| ph:	FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,TimerGui:BillboardGui,PitcherPouring:Attachment	| timer:	0:59	| phattrs:	{}
+13	OnDeck=true Unlocked=true	| ph:	FinishWaxAttachment:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment	| timer:	0:59	| phattrs:	{}
+12	OnDeck=true Unlocked=true	| ph:	PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,TimerGui:BillboardGui,PitcherPouring:Attachment	| timer:	0:59	| phattrs:	{}
+11	OnDeck=true Unlocked=true	| ph:	TimerGui:BillboardGui,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment	| timer:	0:59	| phattrs:	{}
+10	OnDeck=true Unlocked=true	| ph:	PitcherDefault:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment	| timer:	0:59	| phattrs:	{}
+9	OnDeck=true Unlocked=true	| ph:	TimerGui:BillboardGui,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,PitcherDefault:Attachment,FinishWaxAttachment:Attachment	| timer:	0:59	| phattrs:	{}
+8	HasSquishy=true Helpers= OnDeck=true PourEnd=1794977253 PourFull=false PourId=5e535e579033 PourLong=true PourOwner=471277440 Unlocked=true	| ph:	FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui,ApplePieButter:Model	| timer:	274:41	| phattrs:	{}
+7	OnDeck=true Unlocked=true	| ph:	TimerGui:BillboardGui,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,FinishWaxAttachment:Attachment	| timer:	0:59	| phattrs:	{}
+2	HasSquishy=true Helpers= PourEnd=1794977190 PourFull=false PourId=4c58e1db8e15 PourLong=true PourOwner=471277440 Unlocked=true	| ph:	PitcherDefault:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui,PitcherPouring:Attachment,ApplePieButter:Model	| timer:	273:38	| phattrs:	{}
+3	Unlocked=true	| ph:	PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,FinishWaxAttachment:Attachment,TimerGui:BillboardGui,PitcherPouring:Attachment	| timer:	0:59	| phattrs:	{}
+5	Unlocked=true	| ph:	PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui,PitcherPouring:Attachment,FinishWaxAttachment:Attachment	| timer:	0:59	| phattrs:	{}
+4	Unlocked=true	| ph:	FinishWaxAttachment:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment	| timer:	0:59	| phattrs:	{}
+6	Unlocked=true	| ph:	PitcherDefault:Attachment,TimerGui:BillboardGui,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment	| timer:	0:59	| phattrs:	{}
+1	HasSquishy=true Helpers=140166657,2268103538,7695880915 PourEnd=1794966996.6666667 PourFull=true PourId=f4c9292d4646 PourLong=true PourOwner=471277440 Unlocked=true	| ph:	PitcherPouring:Attachment,ApplePieButter:Model,FinishWaxAttachment:Attachment,TimerGui:BillboardGui,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt	| timer:	103:44	| phattrs:	{}
+== busy station	8
+8 [Model]  {HasSquishy=true, Helpers=, OnDeck=true, PourEnd=1794977253, PourFull=false, PourId=5e535e579033, PourLong=true, PourOwner=471277440, Unlocked=true}
+  Pitcher [Model]  {RBX_ReimportId=7a9d8c55-b6dc-4dce-b9b1-6745ccf5e7b3}
+    Mesh [MeshPart]  {SkinColor=1, 1, 1, SkinMaterial=SmoothPlastic, SkinPart=Pitcher}
+      BuyWaxPrompt [ProximityPrompt]
+    Liquid [Part]
+    PouringLiquid [Part]
+      SizzleSound [Sound]
+      FX [Attachment]
+        Steam [Smoke]
+      GlugSound [Sound]
+  SquishyPlaceHolder [Part]
+    FinishWaxAttachment [Attachment]
+      FinishWaxPrompt [ProximityPrompt]
+    PitcherPouring [Attachment]
+    PitcherDefault [Attachment]
+    PlacePrompt [ProximityPrompt]
+    TimerGui [BillboardGui]
+      Label [TextLabel]
+        OnTopStroke [UIStroke]
+    ApplePieButter [Model]  {HasEditableMesh=true, HasWax=true, LocalToppings=true, RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}
+      Wax [Model]  {RBX_ReimportId=f6ddab91-0d4d-4475-9bdc-db4a91f8f889}
+        Mesh [MeshPart]
+      SolidWax [Model]  {RBX_ReimportId=05f18576-1daf-4cce-aed6-869424a7884b}
+        Mesh [MeshPart]
+      Hitbox [Part]
+        InfoGui [BillboardGui]
+          NameText [TextLabel]
+            UIGradient [UIGradient]
+          UIListLayout [UIListLayout]
+          PriceText [TextLabel]
+          RarityText [TextLabel]
+            UIGradient [UIGradient]
+        PicnicSparkle [Attachment]
+          ParticleEmitter [ParticleEmitter]
+        IncomeGui [BillboardGui]
+          TextLabel [TextLabel]
+      Mesh [MeshPart]
+        ButterLabel [SurfaceAppearance]
+        Sparkles [ParticleEmitter]
+        Twinkle [ParticleEmitter]
+      Toppings [Model]
+        Gingham [Model]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+          Check [Part]
+        BodyApples [Model]
+          Apple [Part]
+          Apple [Part]
+          Apple [Part]
+          Stem [Part]
+          Leaf [Part]
+          Apple [Part]
+          Apple [Part]
+          Apple [Part]
+          Stem [Part]
+          Leaf [Part]
+        KawaiiFace [Model]
+          Eye [Part]
+            Mesh [SpecialMesh]
+          Shine [Part]
+          Blush [Part]
+          Mouth [Part]
+          Eye [Part]
+            Mesh [SpecialMesh]
+          Shine [Part]
+          Blush [Part]
+          Mouth [Part]
+        TopApple [Model]
+          Apple [Part]
+          Stem [Part]
+          Shine [Part]
+          Leaf [Part]
+        Scoop [Model]
+          Ball [Part]
+            Mesh [SpecialMesh]
+          Ruffle [Part]
+            Mesh [SpecialMesh]
+          Caramel [Part]
+            Mesh [SpecialMesh]
+          Shine [Part]
+          CaramelDrip [Part]
+          CaramelDrip [Part]
+        Scoop [Model]
+          Ball [Part]
+            Mesh [SpecialMesh]
+          Ruffle [Part]
+            Mesh [SpecialMesh]
+          Caramel [Part]
+            Mesh [SpecialMesh]
+          Shine [Part]
+          CaramelDrip [Part]
+          CaramelDrip [Part]
+        PicnicMark [Model]
+          CrittersL [Model]
+            Butterfly [Model]
+            Butterfly [Model]
+            Bee [Model]
+          CrittersR [Model]
+            Butterfly [Model]
+            Butterfly [Model]
+            Ladybug [Model]
+          Sprinkles [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+            Heart [Model]
+        ArtistCredit [Part]
+          Decal [Decal]
+        PieCream [MeshPart]  {PreOptFidelity=Precise}
+        Gen_W_ApplePie [MeshPart]
+        Gen_W_StarCookie [MeshPart]
+        Gen_W_StarCookie [MeshPart]
+        Gen_W_StarCookie [MeshPart]
+        Gen_W_StarCookie [MeshPart]
+  Highlight [Highlight]
+Pouring tagged:	21
+ 	Workspace.Plots.2.WaxStations.4	{
+  HasSquishy = true,
+  Helpers = "471277440,3236079872",
+  PourEnd = 1794972310.7692308,
+  PourFull = false,
+  PourId = "ba8adf7b3535",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
+ 	Workspace.Plots.2.WaxStations.1	{
+  HasSquishy = true,
+  Helpers = "2579973872,471277440,3236079872",
+  PourEnd = 1794970305.3846154,
+  PourFull = true,
+  PourId = "e6736760a317",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.11	{
+  HasSquishy = true,
+  Helpers = "",
+  OnDeck = true,
+  PourEnd = 1794963887,
+  PourFull = false,
+  PourId = "9cf1213ca2d8",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.5	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794962474,
+  PourFull = false,
+  PourId = "e7aee2e744fb",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.1.WaxStations.2	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794977190,
+  PourFull = false,
+  PourId = "4c58e1db8e15",
+  PourLong = true,
+  PourOwner = 471277440,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.1	{
+  HasSquishy = true,
+  Helpers = "3236079872",
+  PourEnd = 1794962263,
+  PourFull = false,
+  PourId = "3f2a1bbf6e9a",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.1.WaxStations.8	{
+  HasSquishy = true,
+  Helpers = "",
+  OnDeck = true,
+  PourEnd = 1794977253,
+  PourFull = false,
+  PourId = "5e535e579033",
+  PourLong = true,
+  PourOwner = 471277440,
+  Unlocked = true,
+}
+ 	Workspace.Plots.2.WaxStations.8	{
+  HasSquishy = true,
+  Helpers = "",
+  OnDeck = true,
+  PourEnd = 1794975542.7692308,
+  PourFull = false,
+  PourId = "1e60449bfd1e",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.3	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794963787,
+  PourFull = false,
+  PourId = "6642c42d4ff7",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.1.WaxStations.1	{
+  HasSquishy = true,
+  Helpers = "140166657,2268103538,7695880915",
+  PourEnd = 1794966996.6666667,
+  PourFull = true,
+  PourId = "f4c9292d4646",
+  PourLong = true,
+  PourOwner = 471277440,
+  Unlocked = true,
+}
+ 	Workspace.Plots.2.WaxStations.3	{
+  HasSquishy = true,
+  Helpers = "2579973872,471277440",
+  PourEnd = 1794972105.3076923,
+  PourFull = false,
+  PourId = "7c6d34779301",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.9	{
+  HasSquishy = true,
+  Helpers = "",
+  OnDeck = true,
+  PourEnd = 1794962580,
+  PourFull = false,
+  PourId = "ecdfa22ec715",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.4	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794963841,
+  PourFull = false,
+  PourId = "c6af9a93f64a",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.3.WaxStations.1	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794977771.3913043,
+  PourFull = false,
+  PourId = "f9739bdc0dbf",
+  PourLong = true,
+  PourOwner = 3236079872,
+  Unlocked = true,
+}
+ 	Workspace.Plots.2.WaxStations.2	{
+  HasSquishy = true,
+  Helpers = "471277440,3236079872",
+  PourEnd = 1794972296.7692308,
+  PourFull = false,
+  PourId = "14a34f07a8b6",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.2	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794962529,
+  PourFull = false,
+  PourId = "21991a32f50c",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.2.WaxStations.5	{
+  HasSquishy = true,
+  Helpers = "471277440",
+  PourEnd = 1794973799.7692308,
+  PourFull = false,
+  PourId = "eb60e9855e96",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
+ 	Workspace.Plots.3.WaxStations.3	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794977842.3913043,
+  PourFull = false,
+  PourId = "683b48b472f6",
+  PourLong = true,
+  PourOwner = 3236079872,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.6	{
+  HasSquishy = true,
+  Helpers = "",
+  PourEnd = 1794963816,
+  PourFull = false,
+  PourId = "d4e90dbf7bfc",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.4.WaxStations.7	{
+  HasSquishy = true,
+  Helpers = "",
+  OnDeck = true,
+  PourEnd = 1794962597,
+  PourFull = false,
+  PourId = "30bdba8c0c5f",
+  PourLong = true,
+  PourOwner = 183604051,
+  Unlocked = true,
+}
+ 	Workspace.Plots.2.WaxStations.6	{
+  HasSquishy = true,
+  Helpers = "471277440,3236079872",
+  PourEnd = 1794972349.7692308,
+  PourFull = false,
+  PourId = "ae9ce1316511",
+  PourLong = true,
+  PourOwner = 1051853969,
+  Unlocked = true,
+}
