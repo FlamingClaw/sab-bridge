@@ -1,0 +1,42 @@
+#1794960728514 OK in 0.24s
+ok	true
+keys:	{
+  [1] = "ok",
+  [2] = "state",
+}
+capacity	100	entries	100	stored	0
+first 3 entries:	{
+  [1] = {
+    glaze = "Golden",
+    limited = false,
+    name = "ApplePieButter",
+    perSecond = 9613828125000002,
+    refund = 312500000000000000,
+  },
+  [2] = {
+    glaze = "Golden",
+    limited = false,
+    name = "ApplePieButter",
+    perSecond = 9613828125000002,
+    refund = 312500000000000000,
+  },
+  [3] = {
+    glaze = "",
+    limited = false,
+    name = "ApplePieButter",
+    perSecond = 6409218750000001,
+    refund = 312500000000000000,
+  },
+}
+last entry:	{
+  glaze = "",
+  limited = false,
+  name = "ApplePieButter",
+  perSecond = 6409218750000001,
+  refund = 312500000000000000,
+}
+stored:	{}
+other fields:	{
+  capacity = 100,
+  incomePerSecond = 647331093750000000,
+}
