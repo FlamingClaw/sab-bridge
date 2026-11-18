@@ -1,0 +1,28 @@
+#1795033718238 OK in 8.54s
+cash now	5.721923925707871e+22
+help:	true	{   ok = true,   text = "You helped! 💛", }	3
+2921.76 sending help
+2921.93 ClanEvent helpFx {
+  [1] = <Model Workspace.Plots.1.WaxStations.6>,
+  [2] = 471277440,
+}
+2922.61 ClanEvent state {
+  [1] = {
+    bank = {...},
+    bar = 0.9900990099009901,
+    clan = {...},
+    createCash = 5000000,
+    createCredits = 0,
+    createRobux = true,
+    goal = {...},
+    help = {...},
+    helpedOnce = true,
+    history = {...},
+    inClan = true,
+    invites = {...},
+    invitesOff = false,
+    l
+2924.38 attr PetPullCount=38843
+2927.72 attr PetPullCount=38844
+cash after	5.721923925707871e+22
+clan state keys:	stats={} loaded=true weekly={} invites={} help={} clan={} points=60 bank={} createCash=5000000 helpedOnce=true inClan=true members={} invitesOff=false tasks={} history={} createCredits=0 week={} createRobux=true shop={} goal={} bar=0.9900990099009901
