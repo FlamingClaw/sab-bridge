@@ -1,33 +1,24 @@
---id:1795033718238
+--id:1795034031883
 local B = ...
-local SAB = getgenv().SAB
-local LP = game.Players.LocalPlayer
-local PX = SAB.PX
-local R = game.ReplicatedStorage.Remotes.ClanRequest
-local hrp = LP.Character.HumanoidRootPart
-local home = hrp.CFrame
-local ev = {}
-local conns = {}
-conns[#conns+1] = LP.AttributeChanged:Connect(function(a) ev[#ev+1] = ("%.2f attr %s=%s"):format(os.clock(), a, tostring(LP:GetAttribute(a)):sub(1, 80)) end)
-local ls = LP:FindFirstChild("leaderstats")
-for _, v in ipairs(ls and ls:GetChildren() or {}) do conns[#conns+1] = v.Changed:Connect(function(x) ev[#ev+1] = ("%.2f leaderstat %s=%s"):format(os.clock(), v.Name, tostring(x)) end) end
-conns[#conns+1] = game.ReplicatedStorage.Remotes.ClanEvent.OnClientEvent:Connect(function(k, ...) ev[#ev+1] = ("%.2f ClanEvent %s %s"):format(os.clock(), tostring(k), B.ser({...}, 2):sub(1, 300)) end)
-print("cash now", PX.money())
-while SAB.S.busy do task.wait(0.1) end
-SAB.S.busy = true
-local s = workspace.Plots["1"].WaxStations["6"]
-local pos = s.SquishyPlaceHolder.Position
-hrp.CFrame = CFrame.new(pos + Vector3.new(0, 3, 6), pos)
-task.wait(0.3)
-local t0 = os.clock()
-ev[#ev+1] = ("%.2f sending help"):format(t0)
-local ok, r = pcall(function() return R:InvokeServer("help", s:GetAttribute("PourOwner"), 6) end)
-print("help:", ok, B.ser(r, 1):gsub("\n", " "))
-hrp.CFrame = home
-SAB.S.busy = false
+local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
+local src, t0 = "", os.clock()
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 134992 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 134992 then print("GitHub still serves the old build", #src) return end
+loadstring(src)()
 task.wait(8)
-for _, c in ipairs(conns) do c:Disconnect() end
-print(table.concat(ev, "\n"))
-print("cash after", PX.money())
-local st = require(LP.PlayerScripts:FindFirstChild("ClanHandler", true).Data).state
-print("clan state keys:", (function() local t = {} for k, v in pairs(st or {}) do t[#t+1] = k .. "=" .. (type(v) == "table" and "{}" or tostring(v)) end return table.concat(t, " ") end)())
+local SAB = getgenv().SAB
+local HX, CFG = SAB.HX, SAB.CFG
+print("running", SAB.S.running, "Teams", CFG.Teams, "Lite", CFG.Lite)
+local list = HX.list()
+print("helpable now:", #list)
+for _, w in ipairs(list) do print("  ", w.p.Name, "station", w.st.Name, "left", SAB.TM.left(w.st)) end
+local LP = game.Players.LocalPlayer
+local p0 = LP.Character.HumanoidRootPart.Position
+CFG.Help, CFG.HelpGuild = true, true
+local n0 = #SAB.logAll
+task.wait(45)
+print("after 45 s:", HX.msg, "| helped", HX.n, "| distance from start", math.floor((LP.Character.HumanoidRootPart.Position - p0).Magnitude), "| home set", HX.home ~= nil)
+for i = n0 + 1, #SAB.logAll do print(SAB.logAll[i]) end
+local left = HX.list()
+print("still helpable:", #left)
+for id, why in pairs(HX.skip) do if why ~= "helped" then print("  skipped", id, why) end end
