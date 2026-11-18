@@ -1,0 +1,39 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent.Parent:WaitForChild("Panel"))
+local v_u_5 = { "head", "baker", "sprinkle" }
+return {
+	["init"] = function() -- name: init
+		-- upvalues: (copy) v_u_4, (copy) v_u_5, (copy) v_u_2, (copy) v_u_3
+		local v6 = v_u_4.overlay:WaitForChild("Roles")
+		local v7 = v_u_4.pages:WaitForChild("Guild"):WaitForChild("Columns"):WaitForChild("RoleInfoHit")
+		for v8, v9 in v_u_5 do
+			v6:WaitForChild((("Line%*"):format(v8))).Text = ("%*: %*"):format(v_u_2.roleNames[v9], v_u_2.roleInfo[v9])
+			v6:WaitForChild((("Icon%*"):format(v8))).Image = v_u_2.roleImages[v9]
+		end
+		v6:WaitForChild("Line4").Text = v_u_2.leaveInfo
+		v7.Activated:Connect(function()
+			-- upvalues: (ref) v_u_3, (ref) v_u_4
+			v_u_3.click()
+			v_u_4.showOverlay("Roles")
+		end)
+		v6:WaitForChild("GotItButton").Activated:Connect(function()
+			-- upvalues: (ref) v_u_3, (ref) v_u_4
+			v_u_3.click()
+			v_u_4.hideOverlay()
+		end)
+		local v10 = v_u_4.overlay:WaitForChild("Contrib")
+		v10:WaitForChild("Line1").Text = "Money your stack earns while you\'re in this guild."
+		v_u_4.pages:WaitForChild("Guild"):WaitForChild("Columns"):WaitForChild("ContribInfoHit").Activated:Connect(function()
+			-- upvalues: (ref) v_u_3, (ref) v_u_4
+			v_u_3.click()
+			v_u_4.showOverlay("Contrib")
+		end)
+		v10:WaitForChild("GotItButton").Activated:Connect(function()
+			-- upvalues: (ref) v_u_3, (ref) v_u_4
+			v_u_3.click()
+			v_u_4.hideOverlay()
+		end)
+	end
+}
