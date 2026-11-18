@@ -1,0 +1,44 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+return {
+	["start"] = function() -- name: start
+		-- upvalues: (copy) v_u_2, (copy) v_u_1
+		local v_u_3 = v_u_2:WaitForChild("WaxBoostLabel")
+		local v_u_4 = v_u_3:WaitForChild("Label")
+		local v_u_5 = v_u_2:WaitForChild("CashBoostLabel")
+		local v_u_6 = v_u_3.Position
+		local v_u_7 = v_u_5.Size.Y.Scale + 0.005
+		task.spawn(function()
+			-- upvalues: (ref) v_u_1, (copy) v_u_4, (copy) v_u_3, (copy) v_u_5, (copy) v_u_6, (copy) v_u_7
+			while true do
+				local v8 = v_u_1:GetAttribute("WaxBoostEnds")
+				local v9 = typeof(v8) ~= "number" and 0 or v8 - workspace:GetServerTimeNow()
+				if v9 > 0 then
+					local v10 = v_u_4
+					local v11 = "2x Wax %*"
+					local v12 = math.ceil(v9)
+					local v13 = math.max(0, v12)
+					local v14
+					if v13 >= 3600 then
+						v14 = string.format("%d:%02d:%02d", v13 // 3600, v13 % 3600 // 60, v13 % 60)
+					else
+						v14 = string.format("%d:%02d", v13 // 60, v13 % 60)
+					end
+					v10.Text = v11:format(v14)
+					local v15 = v_u_3
+					local v16
+					if v_u_5.Visible then
+						v16 = v_u_6 - UDim2.fromScale(0, v_u_7)
+					else
+						v16 = v_u_6
+					end
+					v15.Position = v16
+					v_u_3.Visible = true
+				else
+					v_u_3.Visible = false
+				end
+				task.wait(0.25)
+			end
+		end)
+	end
+}
