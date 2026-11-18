@@ -1,0 +1,429 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = v1.LocalPlayer
+local v6 = v_u_5.PlayerGui:WaitForChild("MainGui")
+local v_u_7 = v6:WaitForChild("CrateGui")
+local v8 = v_u_7:WaitForChild("Panel")
+local v_u_9 = v8:WaitForChild("Header"):WaitForChild("TitleLabel")
+local v_u_10 = v8:WaitForChild("CrateView")
+local v_u_11 = v8:WaitForChild("SubtitleLabel")
+local v_u_12 = v8:WaitForChild("Rewards")
+local v_u_13 = v_u_12:WaitForChild("RowTemplate")
+local v_u_14 = v8:WaitForChild("CostLabel")
+local v_u_15 = v8:WaitForChild("ResultLabel")
+local v_u_16 = v8:WaitForChild("OpenButton")
+local v_u_17 = v8:WaitForChild("DiscardButton")
+local v_u_18 = v8:WaitForChild("CloseButton")
+local v_u_19 = v8:WaitForChild("UIScale")
+local v_u_20 = v6:WaitForChild("CrateAccessLabel")
+local v_u_21 = v6:WaitForChild("TeleportGui")
+local v22 = v2:WaitForChild("Modules")
+local v_u_23 = require(v22:WaitForChild("PrettyNumber"))
+local v_u_24 = require(v22:WaitForChild("Abbreviate"))
+local v_u_25 = require(v22:WaitForChild("SquishyInfo"))
+local v_u_26 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v27 = v2:WaitForChild("Assets")
+local v_u_28 = v27:WaitForChild("Squishies")
+local v_u_29 = v27:WaitForChild("Crates")
+local v30 = v2:WaitForChild("Remotes")
+local v_u_31 = v30:WaitForChild("CrateUpdate")
+local v_u_32 = v30:WaitForChild("CrateAction")
+local v33 = v2:WaitForChild("SFX")
+local v_u_34 = v33:WaitForChild("UIClickSound"):Clone()
+v_u_34.Parent = workspace
+local v_u_35 = v33:WaitForChild("TickSound"):Clone()
+v_u_35.Parent = workspace
+local v_u_36 = v33:WaitForChild("BuySound"):Clone()
+v_u_36.Parent = workspace
+local v_u_37 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_38 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_39 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_40 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_41 = {
+	["Common"] = Color3.fromRGB(43, 255, 39),
+	["Rare"] = Color3.fromRGB(56, 162, 255),
+	["Epic"] = Color3.fromRGB(191, 41, 255),
+	["Legendary"] = Color3.fromRGB(255, 230, 0),
+	["Mythic"] = Color3.fromRGB(255, 60, 130),
+	["Celestial"] = Color3.fromRGB(150, 165, 255),
+	["Divine"] = Color3.fromRGB(255, 190, 120),
+	["Dream"] = Color3.fromRGB(255, 232, 185),
+	["Sugar Rush"] = Color3.fromRGB(255, 190, 222),
+	["Picnic"] = Color3.fromRGB(150, 236, 222)
+}
+local v_u_42 = {
+	["Common"] = Color3.fromRGB(16, 90, 14),
+	["Rare"] = Color3.fromRGB(14, 60, 120),
+	["Epic"] = Color3.fromRGB(70, 12, 110),
+	["Legendary"] = Color3.fromRGB(120, 84, 0),
+	["Mythic"] = Color3.fromRGB(110, 10, 50),
+	["Celestial"] = Color3.fromRGB(34, 26, 92),
+	["Divine"] = Color3.fromRGB(110, 42, 28),
+	["Dream"] = Color3.fromRGB(96, 56, 24),
+	["Sugar Rush"] = Color3.fromRGB(110, 30, 90),
+	["Picnic"] = Color3.fromRGB(18, 78, 92)
+}
+local v_u_43 = Color3.fromRGB(214, 186, 152)
+local v_u_44 = Color3.fromRGB(245, 175, 30)
+local v_u_45 = Color3.fromRGB(80, 215, 80)
+local v_u_46 = nil
+local v_u_47 = false
+local v_u_48 = false
+local v_u_49 = {}
+local v_u_50 = nil
+local v_u_51 = {}
+local function v_u_68(p52, p53) -- name: showModel
+	p52:ClearAllChildren()
+	local v54 = Instance.new("Camera")
+	v54.FieldOfView = 30
+	v54.Parent = p52
+	p52.CurrentCamera = v54
+	p53.Parent = p52
+	local v55, v56 = p53:GetBoundingBox()
+	local v57 = p52.AbsoluteSize
+	local v58 = v57.Y <= 0 and 2 or v57.X / v57.Y
+	local v59 = v54.FieldOfView / 2
+	local v60 = math.rad(v59)
+	local v61 = math.tan(v60)
+	local v62 = v56.X
+	local v63 = v56.Z
+	local v64 = math.max(v62, v63)
+	local v65 = v56.Y / 2 / v61
+	local v66 = v64 / 2 / (v61 * v58)
+	local v67 = math.max(v65, v66) * 1.1 + v64 / 2
+	v54.CFrame = CFrame.lookAt(v55.Position + (Vector3.new(0, 0.35, 1)).Unit * v67, v55.Position)
+end
+local function v_u_73(p69) -- name: butterModel
+	-- upvalues: (copy) v_u_28
+	local v70 = v_u_28[p69]:Clone()
+	for _, v71 in { "Hitbox", "Wax", "SolidWax" } do
+		local v72 = v70:FindFirstChild(v71)
+		if not v72 then
+			continue
+		end
+		v72:Destroy()
+	end
+	return v70
+end
+local function v_u_79(p74) -- name: highlight
+	-- upvalues: (ref) v_u_49, (copy) v_u_44, (copy) v_u_43
+	for _, v75 in v_u_49 do
+		local v76 = v75:FindFirstChildOfClass("UIStroke")
+		local v77 = v75:FindFirstChildOfClass("UIScale")
+		local v78
+		if v75 == p74 then
+			v78 = v_u_44
+		else
+			v78 = v_u_43
+		end
+		v76.Color = v78
+		v76.Thickness = v75 == p74 and 0.07 or 0.035
+		v77.Scale = v75 == p74 and 1.05 or 1
+	end
+end
+local function v_u_94() -- name: fill
+	-- upvalues: (ref) v_u_46, (copy) v_u_9, (ref) v_u_50, (copy) v_u_29, (copy) v_u_68, (copy) v_u_10, (ref) v_u_49, (copy) v_u_12, (copy) v_u_13, (copy) v_u_25, (copy) v_u_24, (copy) v_u_41, (copy) v_u_42, (copy) v_u_73, (copy) v_u_79, (copy) v_u_11, (copy) v_u_16, (copy) v_u_17, (copy) v_u_14, (copy) v_u_15, (copy) v_u_23, (copy) v_u_45
+	local v80 = v_u_46
+	if v80 then
+		v_u_9.Text = v80.title
+		if not v_u_50 or v_u_50.Name ~= v80.name then
+			v_u_50 = v_u_29[v80.name]:Clone()
+			v_u_68(v_u_10, v_u_50)
+		end
+		for _, v81 in v_u_49 do
+			v81:Destroy()
+		end
+		v_u_49 = {}
+		local v82 = v_u_12:FindFirstChildOfClass("UIListLayout").Padding.Scale
+		local v83 = v_u_13.Size.Y.Scale
+		local v84 = (1 - v82 * (#v80.contents - 1)) / #v80.contents
+		local v85 = math.min(v83, v84)
+		for v86, v87 in v80.contents do
+			local v88 = v_u_25[v87.butter]
+			local v89 = v_u_13:Clone()
+			v89.Name = v87.butter
+			v89.LayoutOrder = v86
+			v89.Size = UDim2.fromScale(1, v85)
+			v89.Visible = true
+			local v90 = v89:WaitForChild("IncomeLabel")
+			local v91
+			if v88.incomeType == "MultBest" then
+				v91 = ("%%%*/squish"):format(v88.income * 100)
+			else
+				v91 = ("$%*/squish"):format((v_u_24(v88.income)))
+			end
+			v90.Text = v91
+			v90.TextColor3 = v_u_41[v88.rarity] or Color3.new(1, 1, 1)
+			v90:FindFirstChildOfClass("UIStroke").Color = v_u_42[v88.rarity] or Color3.fromRGB(88, 54, 40)
+			v89:WaitForChild("ChanceLabel").Text = ("%*%%"):format(v87.chance)
+			v89.Parent = v_u_12
+			v_u_68(v89:WaitForChild("Icon"), (v_u_73(v87.butter)))
+			local v92 = v_u_49
+			table.insert(v92, v89)
+		end
+		v_u_79(nil)
+		v_u_11.Text = #v80.contents == 1 and "Inside:" or "Can contain:"
+		local v93 = not v80.opened
+		v_u_16.Visible = v93
+		v_u_17.Visible = v93
+		v_u_14.Visible = v93
+		v_u_15.Visible = false
+		if v_u_46 then
+			if v_u_46.price <= 0 then
+				v_u_14.Text = "Cost: FREE!"
+				v_u_14.TextColor3 = Color3.fromRGB(40, 255, 29)
+			else
+				v_u_14.Text = ("Cost: $%*"):format((v_u_23(v_u_46.price)))
+				v_u_14.TextColor3 = v_u_45
+			end
+		else
+			return
+		end
+	else
+		return
+	end
+end
+function v_u_51.open(_) -- name: open
+	-- upvalues: (ref) v_u_48, (ref) v_u_46, (copy) v_u_94, (ref) v_u_47, (copy) v_u_7, (copy) v_u_19, (copy) v_u_21, (copy) v_u_4, (copy) v_u_39, (copy) v_u_37
+	if v_u_48 or not v_u_46 then
+		return
+	else
+		v_u_94()
+		if not v_u_47 then
+			v_u_47 = true
+			v_u_7.BackgroundTransparency = 1
+			v_u_19.Scale = 0
+			v_u_7.Visible = true
+			v_u_21.Visible = false
+			v_u_4:Create(v_u_7, v_u_39, {
+				["BackgroundTransparency"] = 0.45
+			}):Play()
+			v_u_4:Create(v_u_19, v_u_37, {
+				["Scale"] = 1
+			}):Play()
+		end
+	end
+end
+function v_u_51.close(_) -- name: close
+	-- upvalues: (ref) v_u_47, (copy) v_u_21, (copy) v_u_4, (copy) v_u_19, (copy) v_u_38, (copy) v_u_7, (copy) v_u_39
+	if v_u_47 then
+		v_u_47 = false
+		v_u_21.Visible = true
+		v_u_4:Create(v_u_19, v_u_38, {
+			["Scale"] = 0
+		}):Play()
+		local v95 = v_u_4:Create(v_u_7, v_u_39, {
+			["BackgroundTransparency"] = 1
+		})
+		v95.Completed:Once(function(p96)
+			-- upvalues: (ref) v_u_47, (ref) v_u_7
+			if p96 == Enum.PlaybackState.Completed and not v_u_47 then
+				v_u_7.Visible = false
+			end
+		end)
+		v95:Play()
+	end
+end
+local function v_u_103(p97) -- name: spin
+	-- upvalues: (ref) v_u_49, (copy) v_u_79, (copy) v_u_35
+	local v98 = 1
+	for v99, v100 in v_u_49 do
+		if v100.Name ~= p97 then
+			continue
+		end
+		v98 = v99
+	end
+	local v101 = #v_u_49 * 3 + v98
+	for v102 = 1, v101 do
+		v_u_79(v_u_49[(v102 - 1) % #v_u_49 + 1])
+		v_u_35.PlaybackSpeed = v102 / v101 * 0.4 + 1
+		v_u_35:Play()
+		task.wait((v102 / v101) ^ 3 * 0.32 + 0.05)
+	end
+end
+local function v_u_106(p104) -- name: reveal
+	-- upvalues: (ref) v_u_48, (copy) v_u_16, (copy) v_u_17, (copy) v_u_14, (copy) v_u_18, (copy) v_u_103, (copy) v_u_25, (copy) v_u_15, (copy) v_u_41, (copy) v_u_36, (copy) v_u_51
+	v_u_48 = true
+	v_u_16.Visible = false
+	v_u_17.Visible = false
+	v_u_14.Visible = false
+	v_u_18.Visible = false
+	v_u_103(p104)
+	local v105 = v_u_25[p104]
+	v_u_15.Text = ("You got %*!"):format(v105.displayName)
+	v_u_15.TextColor3 = v_u_41[v105.rarity] or Color3.new(1, 1, 1)
+	v_u_15.Visible = true
+	v_u_36:Play()
+	task.wait(1.6)
+	v_u_48 = false
+	v_u_18.Visible = true
+	v_u_51:close()
+end
+local function v_u_113() -- name: onOpenClicked
+	-- upvalues: (ref) v_u_46, (ref) v_u_48, (copy) v_u_34, (copy) v_u_26, (copy) v_u_16, (copy) v_u_32, (copy) v_u_15, (copy) v_u_14, (copy) v_u_106
+	local v107 = v_u_46
+	if v_u_48 or (not v107 or v107.opened) then
+		return
+	else
+		v_u_34:Play()
+		v_u_48 = true
+		local v108 = v_u_26.pending(v_u_16)
+		local v109 = v_u_32.InvokeServer
+		local v110 = v_u_32
+		local v111, v112 = pcall(v109, v110, "open")
+		v108()
+		if v111 and typeof(v112) == "table" then
+			if v112.ok then
+				v_u_106(v112.prize)
+			else
+				v_u_48 = false
+				if v112.reason then
+					v_u_15.Text = v112.reason
+					v_u_15.TextColor3 = Color3.fromRGB(240, 96, 90)
+					v_u_15.Visible = true
+					v_u_14.Visible = false
+					task.delay(1.5, function()
+						-- upvalues: (ref) v_u_48, (ref) v_u_46, (ref) v_u_15, (ref) v_u_14
+						if not v_u_48 and (v_u_46 and not v_u_46.opened) then
+							v_u_15.Visible = false
+							v_u_14.Visible = true
+						end
+					end)
+				end
+			end
+		else
+			warn((("Crate open failed: %*"):format(v112)))
+			v_u_48 = false
+			v_u_26.alert("Couldn\'t open the crate, try again!")
+			return
+		end
+	end
+end
+local function v_u_118() -- name: onDiscardClicked
+	-- upvalues: (ref) v_u_48, (ref) v_u_46, (copy) v_u_34, (copy) v_u_32, (copy) v_u_51
+	if not v_u_48 and (v_u_46 and not v_u_46.opened) then
+		v_u_34:Play()
+		local v114 = v_u_32.InvokeServer
+		local v115 = v_u_32
+		local v116, v117 = pcall(v114, v115, "discard")
+		if not v116 then
+			warn((("Crate discard failed: %*"):format(v117)))
+		end
+		v_u_51:close()
+	end
+end
+local function v_u_123(p119) -- name: waitForWholeCrate
+	-- upvalues: (copy) v_u_29
+	local v120 = v_u_29:FindFirstChild(p119.Name)
+	if not v120 then
+		return false
+	end
+	local v121 = #v120:GetDescendants()
+	local v122 = os.clock() + 5
+	while p119.Parent and #p119:GetDescendants() < v121 do
+		if v122 < os.clock() then
+			print((("crate %* never fully streamed in; skipping its pop-in"):format(p119.Name)))
+			return false
+		end
+		task.wait(0.1)
+	end
+	return p119.Parent ~= nil
+end
+local function v_u_132() -- name: watchStand
+	-- upvalues: (copy) v_u_5, (copy) v_u_123, (copy) v_u_3, (copy) v_u_4
+	local v124 = v_u_5:GetAttribute("PlotNumber")
+	if v124 then
+		workspace:WaitForChild("Plots"):WaitForChild((tostring(v124))):WaitForChild("CrateStand"):WaitForChild("Holder").ChildAdded:Connect(function(p_u_125)
+			-- upvalues: (ref) v_u_123, (ref) v_u_3, (ref) v_u_4
+			if p_u_125:IsA("Model") then
+				if v_u_123(p_u_125) then
+					local v_u_126 = os.clock()
+					local v_u_127 = nil
+					p_u_125:ScaleTo(0.05)
+					v_u_127 = v_u_3.RenderStepped:Connect(function()
+						-- upvalues: (copy) v_u_126, (copy) p_u_125, (ref) v_u_127, (ref) v_u_4
+						local v128 = (os.clock() - v_u_126) / 0.5
+						local v129 = math.min(v128, 1)
+						if p_u_125.Parent then
+							local v130 = p_u_125
+							local v131 = v_u_4:GetValue(v129, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+							v130:ScaleTo((math.max(v131, 0.05)))
+							if v129 >= 1 then
+								v_u_127:Disconnect()
+							end
+						else
+							v_u_127:Disconnect()
+						end
+					end)
+				end
+			else
+				return
+			end
+		end)
+	end
+end
+function v_u_51.init(_) -- name: init
+	-- upvalues: (copy) v_u_16, (copy) v_u_17, (copy) v_u_18, (copy) v_u_4, (copy) v_u_40, (copy) v_u_113, (copy) v_u_118, (ref) v_u_48, (copy) v_u_34, (copy) v_u_51, (copy) v_u_31, (ref) v_u_46, (copy) v_u_106, (ref) v_u_47, (copy) v_u_94, (copy) v_u_3, (ref) v_u_50, (copy) v_u_132, (copy) v_u_5, (copy) v_u_20
+	for _, v133 in { v_u_16, v_u_17, v_u_18 } do
+		local v_u_134 = v133:FindFirstChildOfClass("UIScale")
+		v133.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_4, (copy) v_u_134, (ref) v_u_40
+			v_u_4:Create(v_u_134, v_u_40, {
+				["Scale"] = 1.06
+			}):Play()
+		end)
+		v133.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_4, (copy) v_u_134, (ref) v_u_40
+			v_u_4:Create(v_u_134, v_u_40, {
+				["Scale"] = 1
+			}):Play()
+		end)
+	end
+	v_u_16.Activated:Connect(v_u_113)
+	v_u_17.Activated:Connect(v_u_118)
+	v_u_18.Activated:Connect(function()
+		-- upvalues: (ref) v_u_48, (ref) v_u_34, (ref) v_u_51
+		if not v_u_48 then
+			v_u_34:Play()
+			v_u_51:close()
+		end
+	end)
+	v_u_31.OnClientEvent:Connect(function(p135, p136, p137)
+		-- upvalues: (ref) v_u_46, (ref) v_u_48, (ref) v_u_51, (ref) v_u_106, (ref) v_u_47, (ref) v_u_94
+		v_u_46 = p135
+		if v_u_48 then
+			return
+		elseif p137 then
+			v_u_51:open()
+			task.spawn(v_u_106, p137)
+			return
+		elseif v_u_46 then
+			if p136 then
+				v_u_51:open()
+			elseif v_u_47 then
+				v_u_94()
+			end
+		else
+			v_u_51:close()
+			return
+		end
+	end)
+	v_u_3.RenderStepped:Connect(function(p138)
+		-- upvalues: (ref) v_u_47, (ref) v_u_50
+		if v_u_47 and (v_u_50 and v_u_50.Parent) then
+			v_u_50:PivotTo(v_u_50:GetPivot() * CFrame.Angles(0, p138 * 0.6, 0))
+		end
+	end)
+	task.spawn(v_u_132)
+	local function v140() -- name: updateAccessLabel
+		-- upvalues: (ref) v_u_5, (ref) v_u_20
+		local v139 = v_u_5:GetAttribute("SeeCrates")
+		v_u_20.Text = v139 == nil and "" or (v139 and "Yes" or "No")
+	end
+	v_u_5:GetAttributeChangedSignal("SeeCrates"):Connect(v140)
+	local v141 = v_u_5:GetAttribute("SeeCrates")
+	v_u_20.Text = v141 == nil and "" or (v141 and "Yes" or "No")
+end
+return v_u_51
