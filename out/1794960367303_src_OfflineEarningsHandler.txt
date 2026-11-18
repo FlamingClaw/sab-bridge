@@ -1,0 +1,310 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1.PlayerGui:WaitForChild("MainGui"):WaitForChild("OfflineEarningsGui")
+local v_u_3 = v_u_2:WaitForChild("Panel")
+local v_u_4 = v_u_3:WaitForChild("EarningsWell")
+local v_u_5 = v_u_3:WaitForChild("ClaimButton")
+local v_u_6 = v_u_3:WaitForChild("DoubleButton")
+local v_u_7 = v_u_3:WaitForChild("CloseButton")
+local v8 = game:GetService("ReplicatedStorage")
+local v9 = v8:WaitForChild("SFX")
+local v_u_10 = v8:WaitForChild("Remotes")
+local v_u_11 = v9:WaitForChild("UIClickSound"):Clone()
+v_u_11.Parent = workspace
+local v_u_12 = v9:WaitForChild("TickSound"):Clone()
+v_u_12.Parent = workspace
+local v_u_13 = v9:WaitForChild("BuySound"):Clone()
+v_u_13.Parent = workspace
+local v14 = v8:WaitForChild("Modules")
+require(v14:WaitForChild("PrettyNumber"))
+local v_u_15 = require(v14:WaitForChild("Abbreviate"))
+local v_u_16 = require(v14:WaitForChild("OfflineEarnings"))
+local v_u_17 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_18 = game:GetService("MarketplaceService")
+local v_u_19 = game:GetService("TweenService")
+local v_u_20 = game:GetService("RunService")
+local v_u_21 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_22 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_23 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_24 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_25 = TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_26 = v_u_19:Create(v_u_6.MultLabel, TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+	["Rotation"] = 6
+})
+local v_u_27 = false
+local v_u_28 = false
+local v_u_29 = v_u_5.Position
+local v_u_30 = v_u_5.Size
+local v_u_31 = v_u_4.CurrentLabel.Position
+local v_u_32 = v_u_4.CurrentAmount.Position
+local function v_u_42(p33) -- name: setIntroLayout
+	-- upvalues: (copy) v_u_6, (copy) v_u_4, (copy) v_u_31, (copy) v_u_32, (copy) v_u_5, (copy) v_u_29, (copy) v_u_30
+	v_u_6.Visible = not p33
+	v_u_4.DoubleLabel.Visible = not p33
+	v_u_4.DoubleAmount.Visible = not p33
+	v_u_4.Divider.Visible = not p33
+	local v34 = v_u_4.CurrentLabel
+	local v35
+	if p33 then
+		v35 = UDim2.fromScale(0.5, v_u_31.Y.Scale)
+	else
+		v35 = v_u_31
+	end
+	v34.Position = v35
+	local v36 = v_u_4.CurrentAmount
+	local v37
+	if p33 then
+		v37 = UDim2.fromScale(0.5, v_u_32.Y.Scale)
+	else
+		v37 = v_u_32
+	end
+	v36.Position = v37
+	local v38 = v_u_5
+	local v39
+	if p33 then
+		v39 = UDim2.fromScale(0.5, v_u_29.Y.Scale)
+	else
+		v39 = v_u_29
+	end
+	v38.Position = v39
+	local v40 = v_u_5
+	local v41
+	if p33 then
+		v41 = v_u_6.Size
+	else
+		v41 = v_u_30
+	end
+	v40.Size = v41
+	v_u_5.TextLabel.Text = p33 and "Got it!" or "Claim"
+end
+local v_u_43 = {}
+local v_u_44 = Instance.new("BindableEvent")
+v_u_43.closed = v_u_44.Event
+v_u_43.hasClosed = false
+local v_u_45 = 0
+local v_u_46 = false
+local function v_u_57(p47) -- name: countUp
+	-- upvalues: (ref) v_u_45, (ref) v_u_46, (copy) v_u_4, (copy) v_u_15, (copy) v_u_12, (copy) v_u_20
+	local v48 = os.clock()
+	local v49 = 0
+	local v50 = v_u_45
+	v_u_45 = math.max(v50, p47)
+	v_u_46 = true
+	while true do
+		local v51 = (os.clock() - v48) / 0.9
+		local v52 = math.min(v51, 1)
+		local v53 = v_u_45 * (1 - (1 - v52) ^ 3)
+		v_u_4.CurrentAmount.Text = ("$%*"):format((v_u_15((math.floor(v53)))))
+		local v54 = v_u_4.DoubleAmount
+		local v55 = v_u_15
+		local v56 = v53 * 2
+		v54.Text = ("$%*"):format((v55((math.floor(v56)))))
+		if v52 >= 1 then
+			break
+		end
+		if os.clock() - v49 > 0.07 then
+			v49 = os.clock()
+			v_u_12.PlaybackSpeed = v52 * 0.5 + 1
+			v_u_12:Play()
+		end
+		v_u_20.RenderStepped:Wait()
+	end
+	v_u_46 = false
+end
+local function v_u_60() -- name: playShine
+	-- upvalues: (copy) v_u_6, (ref) v_u_27, (copy) v_u_19, (copy) v_u_25
+	local v58 = v_u_6.Shine.UIGradient
+	while v_u_27 do
+		v58.Offset = Vector2.new(-1, 0)
+		local v59 = v_u_19:Create(v58, v_u_25, {
+			["Offset"] = Vector2.new(1, 0)
+		})
+		v59:Play()
+		v59.Completed:Wait()
+		task.wait(1.6)
+	end
+end
+local function v_u_64() -- name: updatePrice
+	-- upvalues: (copy) v_u_6, (copy) v_u_18, (copy) v_u_16
+	v_u_6.PriceLabel.Text = ""
+	local function v61()
+		-- upvalues: (ref) v_u_18, (ref) v_u_16
+		return v_u_18:GetProductInfoAsync(v_u_16.doubleProductId, Enum.InfoType.Product)
+	end
+	local v62, v63 = pcall(v61)
+	if v62 then
+		v_u_6.PriceLabel.Text = ("%* %*"):format(utf8.char(57346), v63.PriceInRobux)
+	else
+		print((("failed to get Double Offline Earnings price: %*"):format(v63)))
+	end
+end
+function v_u_43.open(_, p65, p66, p67) -- name: open
+	-- upvalues: (ref) v_u_27, (ref) v_u_28, (copy) v_u_42, (copy) v_u_1, (copy) v_u_3, (copy) v_u_4, (copy) v_u_15, (copy) v_u_2, (copy) v_u_19, (copy) v_u_23, (copy) v_u_21, (copy) v_u_26, (copy) v_u_57, (copy) v_u_60
+	v_u_27 = true
+	v_u_28 = p67 == true
+	v_u_42(v_u_28)
+	local v68 = v_u_1:GetAttribute("OfflineBoosts")
+	local v69 = (typeof(v68) ~= "string" or v68 == "") and "" or (" (%*)"):format(v68)
+	local v70 = v_u_3.SubtitleLabel
+	local v71
+	if v_u_28 then
+		v71 = "You earn money offline!"
+	else
+		local v72 = "You were away for %* and earned...%*"
+		local v73 = p66 / 3600
+		local v74 = math.floor(v73)
+		local v75 = p66 % 3600 / 60
+		local v76 = math.floor(v75)
+		local v77
+		if v74 > 0 then
+			v77 = ("%*h %*m"):format(v74, v76)
+		else
+			local v78 = p66 % 60
+			v77 = ("%*m %*s"):format(v76, (math.floor(v78)))
+		end
+		v71 = v72:format(v77, v69)
+	end
+	v70.Text = v71
+	v_u_4.CurrentAmount.Text = ("$%*"):format((v_u_15(0)))
+	v_u_4.DoubleAmount.Text = ("$%*"):format((v_u_15(0)))
+	v_u_2.BackgroundTransparency = 1
+	v_u_3.UIScale.Scale = 0
+	v_u_2.Visible = true
+	v_u_19:Create(v_u_2, v_u_23, {
+		["BackgroundTransparency"] = 0.45
+	}):Play()
+	v_u_19:Create(v_u_3.UIScale, v_u_21, {
+		["Scale"] = 1
+	}):Play()
+	if not v_u_28 then
+		v_u_26:Play()
+		task.delay(0.3, v_u_57, p65)
+		task.delay(1.3, v_u_60)
+	end
+end
+function v_u_43.openIntro(_) -- name: openIntro
+	-- upvalues: (ref) v_u_27, (copy) v_u_17, (copy) v_u_43, (copy) v_u_2
+	if v_u_27 then
+		v_u_17.skip("OfflineEarnings")
+	else
+		local v79 = {
+			["open"] = function() -- name: open
+				-- upvalues: (ref) v_u_27, (ref) v_u_43
+				if not v_u_27 then
+					v_u_43:open(0, 0, true)
+				end
+			end,
+			["shown"] = function() -- name: shown
+				-- upvalues: (ref) v_u_2
+				return v_u_2.Visible
+			end
+		}
+		v_u_17.request("OfflineEarnings", v79)
+	end
+end
+function v_u_43.close(_, p80) -- name: close
+	-- upvalues: (ref) v_u_27, (copy) v_u_43, (copy) v_u_44, (copy) v_u_17, (copy) v_u_26, (copy) v_u_19, (copy) v_u_3, (copy) v_u_22, (copy) v_u_2, (copy) v_u_23
+	v_u_27 = false
+	v_u_43.hasClosed = true
+	v_u_44:Fire()
+	v_u_17.done("OfflineEarnings")
+	v_u_26:Cancel()
+	v_u_19:Create(v_u_3.UIScale, v_u_22, {
+		["Scale"] = 0
+	}):Play()
+	task.delay(p80, function()
+		-- upvalues: (ref) v_u_19, (ref) v_u_2, (ref) v_u_23
+		local v81 = v_u_19:Create(v_u_2, v_u_23, {
+			["BackgroundTransparency"] = 1
+		})
+		v81.Completed:Once(function(p82)
+			-- upvalues: (ref) v_u_2
+			if p82 == Enum.PlaybackState.Completed then
+				v_u_2.Visible = false
+			end
+		end)
+		v81:Play()
+	end)
+end
+function v_u_43.init(_) -- name: init
+	-- upvalues: (copy) v_u_5, (copy) v_u_6, (copy) v_u_7, (copy) v_u_19, (copy) v_u_24, (ref) v_u_27, (copy) v_u_11, (ref) v_u_28, (copy) v_u_13, (copy) v_u_10, (copy) v_u_43, (copy) v_u_1, (ref) v_u_45, (ref) v_u_46, (copy) v_u_4, (copy) v_u_15, (copy) v_u_64, (copy) v_u_17, (copy) v_u_2
+	for _, v_u_83 in { v_u_5, v_u_6, v_u_7 } do
+		v_u_83.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_19, (copy) v_u_83, (ref) v_u_24
+			v_u_19:Create(v_u_83.UIScale, v_u_24, {
+				["Scale"] = 1.06
+			}):Play()
+		end)
+		v_u_83.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_19, (copy) v_u_83, (ref) v_u_24
+			v_u_19:Create(v_u_83.UIScale, v_u_24, {
+				["Scale"] = 1
+			}):Play()
+		end)
+	end
+	local function v84() -- name: claim
+		-- upvalues: (ref) v_u_27, (ref) v_u_11, (ref) v_u_28, (ref) v_u_13, (ref) v_u_10, (ref) v_u_43
+		if v_u_27 then
+			v_u_11:Play()
+			if not v_u_28 then
+				v_u_13:Play()
+				v_u_10.ClaimOfflineEarnings:FireServer()
+			end
+			v_u_43:close(0.3)
+		end
+	end
+	v_u_5.Activated:Connect(v84)
+	v_u_7.Activated:Connect(v84)
+	local v_u_85 = false
+	v_u_6.Activated:Connect(function()
+		-- upvalues: (ref) v_u_27, (ref) v_u_85, (ref) v_u_10, (ref) v_u_11
+		if v_u_27 and not v_u_85 then
+			v_u_85 = true
+			v_u_10.PromptDoubleOfflineEarnings:FireServer()
+			v_u_11:Play()
+			task.wait(0.5)
+			v_u_85 = false
+		end
+	end)
+	v_u_1:GetAttributeChangedSignal("OfflineEarnings"):Connect(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_45, (ref) v_u_27, (ref) v_u_28, (ref) v_u_46, (ref) v_u_4, (ref) v_u_15, (ref) v_u_43
+		local v86 = v_u_1:GetAttribute("OfflineEarnings") or 0
+		if v86 > 0 then
+			v_u_45 = v86
+			if v_u_27 and not (v_u_28 or v_u_46) then
+				v_u_4.CurrentAmount.Text = ("$%*"):format((v_u_15((math.floor(v86)))))
+				local v87 = v_u_4.DoubleAmount
+				local v88 = v_u_15
+				local v89 = v86 * 2
+				v87.Text = ("$%*"):format((v88((math.floor(v89)))))
+			end
+			return
+		elseif v_u_27 then
+			v_u_43:close(0.3)
+		end
+	end)
+	local v_u_90 = v_u_1:GetAttribute("OfflineEarnings") or 0
+	if math.floor(v_u_90) >= 1 then
+		task.spawn(v_u_64)
+		local v94 = {
+			["open"] = function() -- name: open
+				-- upvalues: (ref) v_u_1, (ref) v_u_17, (ref) v_u_43, (copy) v_u_90, (ref) v_u_45
+				local v91 = v_u_1:GetAttribute("OfflineEarnings") or 0
+				if math.floor(v91) < 1 then
+					v_u_17.done("OfflineEarnings")
+				else
+					local v92 = v_u_90
+					local v93 = v_u_45
+					v_u_43:open(math.max(v92, v93), v_u_1:GetAttribute("OfflineSeconds") or 0)
+				end
+			end,
+			["shown"] = function() -- name: shown
+				-- upvalues: (ref) v_u_2
+				return v_u_2.Visible
+			end
+		}
+		v_u_17.request("OfflineEarnings", v94)
+	else
+		v_u_17.skip("OfflineEarnings")
+	end
+end
+return v_u_43
