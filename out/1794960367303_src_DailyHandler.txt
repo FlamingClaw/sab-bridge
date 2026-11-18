@@ -1,0 +1,278 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui"):WaitForChild("DailyGui")
+local v_u_3 = v_u_2:WaitForChild("Well"):WaitForChild("Tiles")
+local v4 = game:GetService("ReplicatedStorage")
+local v5 = v4:WaitForChild("SFX")
+local v_u_6 = v4:WaitForChild("Remotes")
+local v7 = v4:WaitForChild("Modules")
+local v_u_8 = require(v7:WaitForChild("DailyRewards"))
+local v_u_9 = require(v7:WaitForChild("PrettyNumber"))
+local v_u_10 = require(v7:WaitForChild("Abbreviate"))
+local v_u_11 = require(v7:WaitForChild("SquishyInfo"))
+local v_u_12 = v4:WaitForChild("Assets")
+local v_u_13 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_14 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_15 = require(script:WaitForChild("PotionBanner"))
+local v_u_16 = v5:WaitForChild("BuySound"):Clone()
+v_u_16.Parent = workspace
+local v_u_17 = Color3.new(0.478431, 0.329412, 0.243137)
+local v_u_18 = Color3.new(0.839216, 0.729412, 0.596078)
+local v_u_19 = Color3.new(0.92, 0.7, 0.2)
+local v_u_20 = Color3.new(1, 0.984314, 0.941176)
+local v_u_21 = Color3.new(0.988235, 0.917647, 0.8)
+local v_u_22 = Color3.new(0.93, 0.9, 0.84)
+local v_u_23 = Color3.new(0.86, 0.8, 0.7)
+local v_u_24 = Color3.new(1, 0.98, 0.84)
+local v_u_25 = Color3.new(0.99, 0.9, 0.6)
+local v_u_26 = v_u_13.newPanel("DailyGui", v_u_2)
+local v_u_27 = Instance.new("BindableEvent")
+local v_u_28 = {
+	["changed"] = v_u_27.Event
+}
+local v_u_29 = false
+local v_u_30 = nil
+function v_u_28.isReady(_) -- name: isReady
+	-- upvalues: (copy) v_u_1
+	local v31
+	if v_u_1:GetAttribute("DailyClaimable") == true then
+		v31 = (v_u_1:GetAttribute("SteadyIncomePerSecond") or 0) > 0
+	else
+		v31 = false
+	end
+	return v31
+end
+local function v_u_64() -- name: refresh
+	-- upvalues: (copy) v_u_1, (copy) v_u_8, (copy) v_u_3, (copy) v_u_9, (copy) v_u_10, (copy) v_u_11, (ref) v_u_30, (copy) v_u_13, (copy) v_u_22, (copy) v_u_23, (copy) v_u_18, (copy) v_u_24, (copy) v_u_25, (copy) v_u_19, (copy) v_u_20, (copy) v_u_21, (copy) v_u_17, (copy) v_u_27
+	local v32 = v_u_1:GetAttribute("DailyDay") or 0
+	local v33 = v_u_1:GetAttribute("DailyClaimable") == true
+	local v34 = #v_u_8 * (v_u_1:GetAttribute("DailyWeeks") or 0)
+	local v35 = v_u_1:GetAttribute("SteadyIncomePerSecond") or 0
+	for v36, v37 in v_u_8 do
+		local v38 = v_u_3[tostring(v36)]
+		v38.DayLabel.Text = ("Day %*"):format((v_u_9(v34 + v36)))
+		if v37.kind == "income" then
+			local v39 = v38.Big
+			local v40
+			if v35 > 0 then
+				local v41 = v_u_10
+				local v42 = v35 * v37.seconds
+				v40 = ("$%*"):format((v41((math.floor(v42)))))
+			else
+				v40 = "Cash"
+			end
+			v39.Text = v40
+			v38.DescLabel.Visible = false
+		elseif v37.kind == "boost" then
+			v38.Big.Text = ("%*x Cash"):format(v37.mult)
+			v38.DescLabel.Text = ("%* min"):format(v37.minutes)
+			v38.DescLabel.Visible = true
+		elseif v37.kind == "butter" then
+			local v43 = v_u_1:GetAttribute("DailyButter")
+			if typeof(v43) ~= "string" or v43 == "" then
+				v43 = nil
+			end
+			local v44
+			if v43 then
+				v44 = v_u_11[v43]
+			else
+				v44 = v43
+			end
+			v38.Big.Text = not v44 and "+1 Butter" or v44.displayName
+			v38.DescLabel.Text = "FREE"
+			v38.DescLabel.Visible = v44 ~= nil
+			if v43 ~= v_u_30 then
+				v_u_30 = v43
+				if v43 then
+					v43 = v_u_13.findModel(v43)
+				end
+				if v43 then
+					v_u_13.showModel(v38.ButterView, v43)
+					local v45 = v38.ButterView.CurrentCamera
+					if v45 then
+						v45.FieldOfView = 16
+					end
+				else
+					v38.ButterView:ClearAllChildren()
+				end
+			end
+		else
+			v38.Big.Text = v37.big
+			v38.DescLabel.Text = v37.desc
+			v38.DescLabel.Visible = true
+		end
+		local v46 = v38:FindFirstChild("RewardIcon")
+		if v46 and v37.icon then
+			v46.Image = v37.icon
+		end
+		local v47 = v36 == v32 + 1
+		local v48
+		if v47 then
+			if v33 then
+				v48 = (v_u_1:GetAttribute("SteadyIncomePerSecond") or 0) > 0
+			else
+				v48 = v33
+			end
+		else
+			v48 = v47
+		end
+		v38.ClaimButton.Visible = v48
+		v38.Hit.Visible = v48
+		v38.StateLabel.Visible = not v48
+		if v36 <= v32 then
+			v38.StateLabel.Text = "Claimed!"
+			local v49 = v_u_22
+			local v50 = v_u_23
+			local v51 = v_u_18
+			v38.UIGradient.Color = ColorSequence.new(v49, v50)
+			v38.UIStroke.Color = v51
+			v38.UIStroke.Thickness = 0.02
+		elseif v48 then
+			local v52 = v_u_24
+			local v53 = v_u_25
+			local v54 = v_u_19
+			v38.UIGradient.Color = ColorSequence.new(v52, v53)
+			v38.UIStroke.Color = v54
+			v38.UIStroke.Thickness = 0.04
+		elseif v47 and v33 then
+			v38.StateLabel.Text = "Stack a butter!"
+			local v55 = v_u_20
+			local v56 = v_u_21
+			local v57 = v_u_19
+			v38.UIGradient.Color = ColorSequence.new(v55, v56)
+			v38.UIStroke.Color = v57
+			v38.UIStroke.Thickness = 0.04
+		elseif v47 then
+			v38.StateLabel.Text = "Tomorrow"
+			local v58 = v_u_20
+			local v59 = v_u_21
+			local v60 = v_u_18
+			v38.UIGradient.Color = ColorSequence.new(v58, v59)
+			v38.UIStroke.Color = v60
+			v38.UIStroke.Thickness = 0.02
+		else
+			v38.StateLabel.Text = "Soon"
+			local v61 = v_u_20
+			local v62 = v_u_21
+			local v63 = v_u_18
+			v38.UIGradient.Color = ColorSequence.new(v61, v62)
+			v38.UIStroke.Color = v63
+			v38.UIStroke.Thickness = 0.02
+		end
+		v38.StateLabel.TextColor3 = v_u_17
+	end
+	v_u_27:Fire()
+end
+local function v_u_70(p65) -- name: claim
+	-- upvalues: (ref) v_u_29, (copy) v_u_13, (copy) v_u_6, (copy) v_u_16, (copy) v_u_8, (copy) v_u_15
+	if not v_u_29 then
+		v_u_29 = true
+		local v66 = v_u_13.pending(p65.ClaimButton)
+		local function v67()
+			-- upvalues: (ref) v_u_6
+			return v_u_6.ClaimDaily:InvokeServer()
+		end
+		local v68, v69 = pcall(v67)
+		v66()
+		if v68 and typeof(v69) == "table" then
+			if v69.ok then
+				v_u_16:Play()
+				v_u_13.alert((("Daily reward claimed! %*"):format(v69.text)))
+				if v_u_8[v69.day] and v_u_8[v69.day].kind == "boost" then
+					v_u_15.announce()
+				end
+			elseif v69.reason then
+				v_u_13.alert(v69.reason)
+			end
+		else
+			warn((("daily claim failed: %*"):format(v69)))
+			v_u_13.alert("Couldn\'t claim that, try again!")
+		end
+		task.wait(0.4)
+		v_u_29 = false
+	end
+end
+function v_u_28.open(_) -- name: open
+	-- upvalues: (copy) v_u_13, (copy) v_u_26, (copy) v_u_64, (copy) v_u_14
+	if not v_u_13.blocked() then
+		v_u_26.open()
+		v_u_64()
+		if not v_u_14.isTurn("Daily") then
+			v_u_14.done("Daily")
+		end
+	end
+end
+function v_u_28.toggle(_) -- name: toggle
+	-- upvalues: (copy) v_u_26, (copy) v_u_28
+	if v_u_26.isOpen() then
+		v_u_26.close()
+	else
+		v_u_28:open()
+	end
+end
+local function v_u_73() -- name: autoOpen
+	-- upvalues: (copy) v_u_1, (copy) v_u_14, (copy) v_u_28, (copy) v_u_2
+	while not v_u_1:GetAttribute("Loaded") do
+		task.wait(0.2)
+	end
+	if v_u_1:GetAttribute("InTutorial") then
+		v_u_14.skip("Daily")
+	else
+		local v71 = 0
+		while not v_u_28:isReady() do
+			if v71 >= 15 then
+				v_u_14.skip("Daily")
+				return
+			end
+			task.wait(0.5)
+			v71 = v71 + 0.5
+		end
+		local v72 = {
+			["open"] = nil,
+			["shown"] = nil,
+			["doneOnHide"] = true,
+			["open"] = function() -- name: open
+				-- upvalues: (ref) v_u_28, (ref) v_u_14
+				if v_u_28:isReady() then
+					v_u_28:open()
+				else
+					v_u_14.done("Daily")
+				end
+			end,
+			["shown"] = function() -- name: shown
+				-- upvalues: (ref) v_u_2
+				return v_u_2.Visible
+			end
+		}
+		v_u_14.request("Daily", v72)
+	end
+end
+function v_u_28.init(_) -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_3, (copy) v_u_13, (copy) v_u_70, (copy) v_u_12, (copy) v_u_1, (copy) v_u_64, (copy) v_u_15, (copy) v_u_73
+	for v74 in v_u_8 do
+		local v_u_75 = v_u_3[tostring(v74)]
+		v_u_75.Hit.Activated:Connect(function()
+			-- upvalues: (ref) v_u_13, (ref) v_u_70, (copy) v_u_75
+			v_u_13.click()
+			v_u_70(v_u_75)
+		end)
+		v_u_75.ClaimButton.Activated:Connect(function()
+			-- upvalues: (ref) v_u_13, (ref) v_u_70, (copy) v_u_75
+			v_u_13.click()
+			v_u_70(v_u_75)
+		end)
+	end
+	v_u_13.showModel(v_u_3["7"].Icon.Viewport, v_u_12:WaitForChild("Plot"):WaitForChild("Lever"))
+	for _, v76 in {
+		"DailyDay",
+		"DailyWeeks",
+		"DailyClaimable",
+		"SteadyIncomePerSecond",
+		"DailyButter"
+	} do
+		v_u_1:GetAttributeChangedSignal(v76):Connect(v_u_64)
+	end
+	v_u_64()
+	v_u_15.start()
+	task.spawn(v_u_73)
+end
+return v_u_28
