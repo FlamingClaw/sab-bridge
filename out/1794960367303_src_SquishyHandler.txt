@@ -1,0 +1,2835 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = v_u_1.LocalPlayer
+local v_u_3 = v_u_2.PlayerGui
+local v_u_4 = game:GetService("AssetService")
+game:GetService("CollectionService")
+local v_u_5 = game:GetService("RunService")
+local v6 = game:GetService("ReplicatedStorage")
+local v_u_7 = Instance.new("HapticEffect")
+v_u_7.Type = Enum.HapticEffectType.UIHover
+v_u_7.Looped = false
+v_u_7.Position = Vector3.new(0, 0, 0)
+v_u_7.Radius = 1
+v_u_7.Parent = workspace
+local v_u_8 = v6:WaitForChild("Remotes")
+local v_u_9 = v6:WaitForChild("Assets")
+local v_u_10 = v6:WaitForChild("SFX")
+local v11 = v6:WaitForChild("Modules")
+local v_u_12 = require(v11:WaitForChild("SquishyInfo"))
+local v_u_13 = require(v11:WaitForChild("StackIncome"))
+local v_u_14 = require(v11:WaitForChild("GiveRules"))
+local v_u_15 = require(v11:WaitForChild("LocalToppings"))
+local v_u_16 = game:GetService("TweenService")
+local v_u_17 = require(script.Parent:WaitForChild("PlotHandler"))
+require(v11:WaitForChild("PrettyNumber"))
+local v_u_18 = require(v11:WaitForChild("Abbreviate"))
+local v_u_19 = require(v6:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v_u_20 = require(script.Parent:WaitForChild("SettingsHandler"))
+local v_u_21 = require(script.Parent:WaitForChild("ToppingCullHandler"))
+local v_u_22 = require(script:WaitForChild("SquishStatus"))
+local v_u_23 = nil
+local v_u_24 = nil
+local v_u_25 = Random.new()
+local v_u_26 = OverlapParams.new()
+v_u_26.FilterType = Enum.RaycastFilterType.Include
+game:GetService("MarketplaceService");
+({})["2xMoney"] = 1947693118
+local v_u_27 = {}
+local v_u_28 = {
+	["SquishyStack"] = {},
+	["InPlateBounds"] = false,
+	["Climbing"] = false,
+	["Configs"] = {
+		["PUFF_STRENGTH"] = Vector3.new(1.7, 2, 1),
+		["SQUISH_STRENGTH"] = 5,
+		["SQUISH_RADIUS"] = 8,
+		["SQUISH_INTERPOLATION"] = 0.1,
+		["RISE_INTERPOLATION"] = 0.03
+	}
+}
+local v29 = {
+	["ButterSquishy"] = {
+		["meshContent"] = Content.fromAssetId(73903411555951),
+		["waxMeshContent"] = Content.fromAssetId(97506734056168),
+		["originalWaxMeshContent"] = Content.fromAssetId(86004428772179)
+	}
+}
+v_u_28.PreloadedMeshes = v29
+local function v_u_123(p_u_30) -- name: preloadMesh
+	-- upvalues: (copy) v_u_4, (copy) v_u_28
+	p_u_30.originalMesh = v_u_4:CreateMeshPartAsync(p_u_30.meshContent, {})
+	p_u_30.originalWaxMesh = v_u_4:CreateMeshPartAsync(p_u_30.originalWaxMeshContent, {})
+	local v31 = v_u_4:CreateEditableMeshAsync(p_u_30.meshContent, {})
+	local function v32()
+		-- upvalues: (ref) v_u_4, (copy) p_u_30
+		return v_u_4:CreateEditableMeshAsync(p_u_30.waxMeshContent, {})
+	end
+	local v33, v34 = pcall(v32)
+	if not v33 then
+		v31:Destroy()
+		error(v34)
+	end
+	p_u_30.squishedMesh = v_u_4:CreateMeshPartAsync(Content.fromObject(v31), {})
+	p_u_30.squishedWaxMesh = v_u_4:CreateMeshPartAsync(Content.fromObject(v34), {})
+	local v35 = v31:GetSize()
+	v34:GetSize()
+	p_u_30.meshSize = v31:GetSize()
+	p_u_30.waxMeshSize = v34:GetSize()
+	v34:MergeVertices(0.0001)
+	for _, v36 in v31:GetVertices() do
+		local v37 = v31:GetPosition(v36)
+		local v38 = v_u_28.Configs.SQUISH_STRENGTH
+		local v39 = v_u_28.Configs.SQUISH_RADIUS
+		local v40 = v_u_28.Configs.PUFF_STRENGTH
+		local v41 = v37.Y
+		local v42 = 90 - math.abs(v41) / (v35.Y / 2) * 90
+		local v43 = math.rad(v42)
+		local v44 = math.sin(v43)
+		local v45 = v37.X
+		local v46 = v44 * math.sign(v45) * (v40.X * 0.5)
+		local v47
+		if v37.Y < 0 then
+			local v48 = v37.Z
+			local v49 = 90 - math.abs(v48) / (v35.Z / 2) * 90
+			local v50 = math.rad(v49)
+			v47 = math.sin(v50) * -1 * v40.Y
+		else
+			v47 = 0
+		end
+		local v51 = v37.Y
+		local v52 = 90 - math.abs(v51) / (v35.Y / 2) * 90
+		local v53 = math.rad(v52)
+		local v54 = math.sin(v53)
+		local v55 = v37.Z
+		local v56 = v54 * math.sign(v55) * v40.Z
+		local v57 = v37 + Vector3.new(v46, v47, v56) * 0.5
+		local v58 = v57.Magnitude / v39
+		local v59 = v38 * (1 - math.clamp(v58, 0, 1))
+		v31:SetPosition(v36, v57 - Vector3.new(0, v59, 0))
+	end
+	local v60 = v34:GetFaces()
+	local v61 = {}
+	for _, v62 in v60 do
+		local v63 = v34:GetFaceVertices(v62)
+		local v64 = Vector3.new(0, 0, 0)
+		for _, v65 in v63 do
+			v64 = v64 + v34:GetPosition(v65)
+		end
+		if #v63 > 0 then
+			v64 = v64 / #v63
+		end
+		v61[tostring(v62)] = v64
+	end
+	local v66 = {}
+	for _, v67 in v60 do
+		local v68 = v34:GetAdjacentFaces(v67)
+		local v69 = Vector3.new(0, 0, 0)
+		local v70 = false
+		for _, v71 in v68 do
+			if v66[tostring(v71)] then
+				v66[tostring(v67)] = v66[tostring(v71)]
+				v70 = true
+				break
+			end
+			v69 = v69 + v61[tostring(v71)]
+		end
+		if v70 then
+			break
+		end
+		local v72
+		if #v68 > 0 then
+			v72 = v69 / #v68
+		else
+			v72 = v61[tostring(v67)]
+		end
+		v66[tostring(v67)] = v72
+	end
+	local v73 = {}
+	local v74 = {}
+	for v75, v76 in v66 do
+		local v77 = tonumber(v75)
+		if not v77 then
+			continue
+		end
+		local v78 = v_u_28.Configs.PUFF_STRENGTH
+		local _ = v_u_28.Configs.SQUISH_STRENGTH
+		local _ = v_u_28.Configs.SQUISH_RADIUS
+		local v79 = v76.Y
+		local v80 = 90 - math.abs(v79) / (v35.Y / 2) * 90
+		local v81 = math.rad(v80)
+		local v82 = math.sin(v81)
+		local v83 = v76.X
+		local v84 = v82 * math.sign(v83) * v78.X
+		local v85
+		if v76.Y < 0 then
+			local v86 = v76.Z
+			local v87 = 90 - math.abs(v86) / (v35.Z / 2) * 90
+			local v88 = math.rad(v87)
+			v85 = math.sin(v88) * -1 * v78.Y
+		else
+			v85 = 0
+		end
+		local v89 = v76.Y
+		local v90 = 90 - math.abs(v89) / (v35.Y / 2) * 90
+		local v91 = math.rad(v90)
+		local v92 = math.sin(v91)
+		local v93 = v76.Z
+		local v94 = v92 * math.sign(v93) * v78.Z
+		local v95 = Vector3.new(v84, v85, v94)
+		v73[tostring(v77)] = v95
+		for _, v96 in v34:GetFaceVertices(v77) do
+			local v97 = v34:GetPosition(v96)
+			local v98 = v97.Y
+			local v99 = 90 - math.abs(v98) / (v35.Y / 2) * 90
+			local v100 = math.rad(v99)
+			local v101 = math.sin(v100)
+			local v102 = v97.X
+			local v103 = v101 * math.sign(v102) * (v78.X * 0.5)
+			local v104
+			if v97.Y < 0 then
+				local v105 = v97.Z
+				local v106 = 90 - math.abs(v105) / (v35.Z / 2) * 90
+				local v107 = math.rad(v106)
+				v104 = math.sin(v107) * -1 * v78.Y
+			else
+				v104 = 0
+			end
+			local v108 = v97.Y
+			local v109 = 90 - math.abs(v108) / (v35.Y / 2) * 90
+			local v110 = math.rad(v109)
+			local v111 = math.sin(v110)
+			local v112 = v97.Z
+			local v113 = v111 * math.sign(v112) * (v78.Z * 2)
+			v74[tostring(v96)] = Vector3.new(v103, v104, v113)
+		end
+	end
+	local _ = v_u_28.Configs.RISE_INTERPOLATION
+	local _ = v_u_28.Configs.SQUISH_INTERPOLATION
+	local _ = v_u_28.Configs.SQUISH_RADIUS
+	local v114 = {}
+	for _, v115 in v60 do
+		local _ = v66[tostring(v115)]
+		local v116 = Vector3.new(0, 0, 0) + v73[tostring(v115)] * 0.5
+		local v117 = v_u_28.Configs.SQUISH_STRENGTH * 0.75
+		local v118 = v_u_28.Configs.SQUISH_RADIUS
+		for _, v119 in v34:GetFaceVertices(v115) do
+			if v114[v119] then
+				continue
+			end
+			v114[v119] = true
+			local v120 = v34:GetPosition(v119) + v116 + v74[tostring(v119)] * 0.5 * 0.5
+			local v121 = v120.Magnitude / v118
+			local v122 = v117 * (1 - math.clamp(v121, 0, 1))
+			v34:SetPosition(v119, v120 - Vector3.new(0, v122, 0))
+		end
+	end
+end
+local v_u_124 = { 5, 15, 45 }
+local function v_u_129() -- name: preloadAll
+	-- upvalues: (copy) v_u_28, (copy) v_u_123
+	for _, v125 in v_u_28.PreloadedMeshes do
+		local v126 = v_u_123
+		local v127, v128 = pcall(v126, v125)
+		if v127 then
+			continue
+		end
+		print((("failed to preload squishy meshes, squishing is off for now: %*"):format(v128)))
+		return false
+	end
+	return true
+end
+v_u_28.EditableMeshesAvailable = false
+task.spawn(function()
+	-- upvalues: (copy) v_u_129, (copy) v_u_28, (copy) v_u_22, (copy) v_u_124
+	if v_u_129() then
+		v_u_28.EditableMeshesAvailable = true
+		v_u_22.hide()
+	else
+		v_u_28.EditableMeshesAvailable = false
+		v_u_22.show()
+		local v130 = 0
+		while not v_u_28.EditableMeshesAvailable do
+			v130 = v130 + 1
+			task.wait(v_u_124[v130] or 60)
+			if not v_u_129() then
+				continue
+			end
+			v_u_28.EditableMeshesAvailable = true
+			v_u_22.hide()
+		end
+	end
+end)
+local v_u_131 = RaycastParams.new()
+v_u_131.FilterType = Enum.RaycastFilterType.Include
+v_u_131.FilterDescendantsInstances = {}
+local v_u_132 = os.clock()
+local v_u_133 = 0
+local v_u_134 = 10
+local v_u_135 = 0
+local v_u_136 = false
+local v_u_137 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_144(p138, p139) -- name: isUnderFoot
+	local v140 = p138.CFrame:PointToObjectSpace(p139.Position)
+	local v141 = v140.X
+	local v142
+	if math.abs(v141) <= p138.Size.X / 2 then
+		local v143 = v140.Z
+		if math.abs(v143) <= p138.Size.Z / 2 and v140.Y >= 0 then
+			v142 = v140.Y <= p138.Size.Y / 2 + 6
+		else
+			v142 = false
+		end
+	else
+		v142 = false
+	end
+	return v142
+end
+local v_u_145 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_146 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_147 = setmetatable({}, {
+	["__mode"] = "k"
+})
+function v_u_28.initSquishyMesh(_, p_u_148, p_u_149, p_u_150) -- name: initSquishyMesh
+	-- upvalues: (copy) v_u_27, (copy) v_u_131, (copy) v_u_147, (copy) v_u_28, (copy) v_u_21, (copy) v_u_145, (copy) v_u_146, (ref) v_u_135, (ref) v_u_133, (copy) v_u_4, (ref) v_u_134, (ref) v_u_136, (copy) v_u_15, (copy) v_u_9, (copy) v_u_18, (copy) v_u_12, (copy) v_u_16
+	if not p_u_148:HasTag("Squishy") then
+		p_u_148:AddTag("Squishy")
+	end
+	local v_u_151 = v_u_27[p_u_148]
+	if not v_u_151 then
+		local v152 = v_u_131.FilterDescendantsInstances
+		if not table.find(v152, p_u_148) then
+			v152[#v_u_131.FilterDescendantsInstances + 1] = p_u_148
+			v_u_131.FilterDescendantsInstances = v152
+		end
+	end
+	task.spawn(function()
+		-- upvalues: (copy) v_u_151, (copy) p_u_148, (copy) p_u_149, (copy) p_u_150, (ref) v_u_147, (ref) v_u_28, (ref) v_u_21, (ref) v_u_145, (ref) v_u_146, (ref) v_u_27, (ref) v_u_131, (ref) v_u_135, (ref) v_u_133, (ref) v_u_4, (ref) v_u_134, (ref) v_u_136, (ref) v_u_15, (ref) v_u_9, (ref) v_u_18, (ref) v_u_12, (ref) v_u_16
+		if not (v_u_151 or p_u_148:FindFirstChild("Hitbox")) then
+			local v_u_153 = p_u_148
+			local v_u_154 = p_u_149
+			local v_u_155 = p_u_150
+			if not v_u_147[v_u_153] then
+				v_u_147[v_u_153] = true
+				local v_u_156 = nil
+				v_u_156 = v_u_153.ChildAdded:Connect(function(p157)
+					-- upvalues: (ref) v_u_156, (ref) v_u_147, (copy) v_u_153, (ref) v_u_28, (copy) v_u_154, (copy) v_u_155
+					if p157.Name == "Hitbox" and p157:IsA("BasePart") then
+						v_u_156:Disconnect()
+						v_u_147[v_u_153] = nil
+						v_u_28:initSquishyMesh(v_u_153, v_u_154, v_u_155)
+					end
+				end)
+			end
+		end
+		local v158 = v_u_21.getPart(p_u_148, "Mesh")
+		local v_u_159 = v_u_21.getPart(p_u_148, "Wax")
+		if v_u_159 then
+			v_u_159 = v_u_159:WaitForChild("Mesh")
+		end
+		local v160 = v_u_21.getPart(p_u_148, "SolidWax")
+		local v161 = v160
+		if v161 then
+			v161 = v160:WaitForChild("Mesh")
+		end
+		local v162 = {
+			["mesh"] = nil,
+			["solidify"] = true,
+			["updateStartTime"] = nil,
+			["canSquish"] = true,
+			["isStacked"] = false,
+			["wantsEditableMesh"] = nil,
+			["waxData"] = nil,
+			["mesh"] = v158,
+			["updateStartTime"] = os.clock(),
+			["wantsEditableMesh"] = not p_u_149,
+			["waxData"] = {
+				["mesh"] = v_u_159,
+				["solidMesh"] = v161
+			}
+		}
+		local v_u_163 = p_u_148
+		if not v_u_145[v_u_163] then
+			v_u_145[v_u_163] = true
+			v_u_163.Destroying:Connect(function()
+				-- upvalues: (ref) v_u_146, (copy) v_u_163, (ref) v_u_27, (ref) v_u_28, (ref) v_u_131
+				v_u_146[v_u_163] = true
+				local v164 = v_u_27[v_u_163]
+				if v164 then
+					if v164.editableMesh then
+						v164.editableMesh:Destroy()
+						v164.editableMesh = nil
+					end
+					if v164.waxData and v164.waxData.editableMesh then
+						v164.waxData.editableMesh:Destroy()
+						v164.waxData.editableMesh = nil
+					end
+					local v165 = v164.isStacked
+					if v165 then
+						v165 = table.find(v_u_28.SquishyStack, v_u_163)
+					end
+					if v165 then
+						table.remove(v_u_28.SquishyStack, v165)
+					end
+				end
+				v_u_27[v_u_163] = nil
+				local v166 = v_u_163
+				local v167 = v_u_131.FilterDescendantsInstances
+				local v168 = table.find(v167, v166)
+				if v168 then
+					table.remove(v167, v168)
+					v_u_131.FilterDescendantsInstances = v167
+				end
+			end)
+		end
+		local v_u_169 = nil
+		local v_u_170 = nil
+		if not p_u_149 and (v_u_28.EditableMeshesAvailable and (v_u_135 <= os.clock() and (p_u_150 or v_u_133 <= os.clock()))) and (v_u_151 ~= nil or p_u_150) then
+			local function v171()
+				-- upvalues: (ref) v_u_169, (ref) v_u_4, (ref) v_u_28, (copy) v_u_159, (ref) v_u_170
+				v_u_169 = v_u_4:CreateEditableMeshAsync(v_u_28.PreloadedMeshes.ButterSquishy.meshContent, {})
+				if v_u_159 then
+					v_u_170 = v_u_4:CreateEditableMeshAsync(v_u_28.PreloadedMeshes.ButterSquishy.waxMeshContent, {})
+				end
+			end
+			local v172, v173 = pcall(v171)
+			if v172 and (not v_u_169 or v_u_159 and not v_u_170) then
+				v172 = false
+				v173 = "EditableMesh memory budget"
+			end
+			if v172 then
+				v_u_134 = 10
+			elseif v173 == "EditableMesh memory budget" then
+				if v_u_135 <= os.clock() then
+					v_u_135 = os.clock() + v_u_134
+					local v174 = v_u_134 * 2
+					v_u_134 = math.min(v174, 120)
+				end
+				if not v_u_136 then
+					v_u_136 = true
+					warn((("squish meshes hit this device\'s EditableMesh memory budget (%*): butters without one keep their plain mesh"):format(p_u_148.Name)))
+				end
+			else
+				print((("failed to build %*\'s squish mesh: %*"):format(p_u_148.Name, v173)))
+				v_u_133 = os.clock() + 10
+			end
+			if not v172 then
+				if v_u_169 then
+					v_u_169:Destroy()
+					local v175 = nil
+					v_u_169 = v175
+				end
+				if v_u_170 then
+					v_u_170:Destroy()
+					local v176 = nil
+					v_u_170 = v176
+				end
+			end
+		end
+		if v_u_169 then
+			v162.editableMesh = v_u_169
+			local v177 = v_u_169:GetVertices()
+			v162.vertices = v177
+			v162.originalVertices = {}
+			v162.puffOffsets = {}
+			for _, v178 in v177 do
+				local v179 = v_u_169:GetPosition(v178)
+				v162.originalVertices[tostring(v178)] = v179
+				local v180 = v_u_28.Configs.PUFF_STRENGTH
+				local v181 = v179.Y
+				local v182 = 90 - math.abs(v181) / (v158.Size.Y / 2) * 90
+				local v183 = math.rad(v182)
+				local v184 = math.sin(v183)
+				local v185 = v179.X
+				local v186 = v184 * math.sign(v185) * (v180.X * 0.5)
+				local v187
+				if v179.Y < 0 then
+					local v188 = v179.Z
+					local v189 = 90 - math.abs(v188) / (v158.Size.Z / 2) * 90
+					local v190 = math.rad(v189)
+					v187 = math.sin(v190) * -1 * v180.Y
+				else
+					v187 = 0
+				end
+				local v191 = v179.Y
+				local v192 = 90 - math.abs(v191) / (v158.Size.Y / 2) * 90
+				local v193 = math.rad(v192)
+				local v194 = math.sin(v193)
+				local v195 = v179.Z
+				local v196 = v194 * math.sign(v195) * v180.Z
+				v162.puffOffsets[tostring(v178)] = Vector3.new(v186, v187, v196)
+			end
+			local v197 = v_u_4:CreateMeshPartAsync(Content.fromObject(v_u_169), {
+				["CollisionFidelity"] = Enum.CollisionFidelity.Default,
+				["RenderFidelity"] = Enum.RenderFidelity.Precise
+			})
+			v162.mesh.Size = v197.Size
+			v162.mesh:ApplyMesh(v197)
+			if v_u_159 and v_u_170 then
+				v162.waxData.editableMesh = v_u_170
+				v_u_170:MergeVertices(0.0001)
+				local v198 = v_u_170:GetVertices()
+				v162.waxData.vertices = v198
+				v162.waxData.originalVertices = {}
+				for _, v199 in v198 do
+					v162.waxData.originalVertices[tostring(v199)] = v_u_170:GetPosition(v199)
+				end
+				local v200 = v_u_170:GetFaces()
+				v162.waxData.faces = v200
+				v162.waxData.facePositions = {}
+				for _, v201 in v200 do
+					local v202 = v_u_170:GetFaceVertices(v201)
+					local v203 = Vector3.new(0, 0, 0)
+					for _, v204 in v202 do
+						v203 = v203 + v_u_170:GetPosition(v204)
+					end
+					if #v202 > 0 then
+						v203 = v203 / #v202
+					end
+					v162.waxData.facePositions[tostring(v201)] = v203
+				end
+				v162.waxData.fragmentPuffOffsets = {}
+				v162.waxData.puffOffsets = {}
+				v162.waxData.fragmentPositions = {}
+				for _, v205 in v162.waxData.faces do
+					local v206 = v_u_170:GetAdjacentFaces(v205)
+					local v207 = Vector3.new(0, 0, 0)
+					local v208 = false
+					for _, v209 in v206 do
+						if v162.waxData.fragmentPositions[tostring(v209)] then
+							v162.waxData.fragmentPositions[tostring(v205)] = v162.waxData.fragmentPositions[tostring(v209)]
+							v208 = true
+							break
+						end
+						v207 = v207 + v162.waxData.facePositions[tostring(v209)]
+					end
+					if v208 then
+						break
+					end
+					local v210
+					if #v206 > 0 then
+						v210 = v207 / #v206
+					else
+						v210 = v162.waxData.facePositions[tostring(v205)]
+					end
+					v162.waxData.fragmentPositions[tostring(v205)] = v210
+				end
+				for v211, v212 in v162.waxData.fragmentPositions do
+					local v213 = tonumber(v211)
+					if not v213 then
+						return
+					end
+					local v214 = v_u_28.Configs.PUFF_STRENGTH
+					local v215 = v212.Y
+					local v216 = 90 - math.abs(v215) / (v158.Size.Y / 2) * 90
+					local v217 = math.rad(v216)
+					local v218 = math.sin(v217)
+					local v219 = v212.X
+					local v220 = v218 * math.sign(v219) * v214.X
+					local v221
+					if v212.Y < 0 then
+						local v222 = v212.Z
+						local v223 = 90 - math.abs(v222) / (v158.Size.Z / 2) * 90
+						local v224 = math.rad(v223)
+						v221 = math.sin(v224) * -1 * v214.Y
+					else
+						v221 = 0
+					end
+					local v225 = v212.Y
+					local v226 = 90 - math.abs(v225) / (v158.Size.Y / 2) * 90
+					local v227 = math.rad(v226)
+					local v228 = math.sin(v227)
+					local v229 = v212.Z
+					local v230 = v228 * math.sign(v229) * v214.Z
+					local v231 = Vector3.new(v220, v221, v230)
+					v162.waxData.fragmentPuffOffsets[tostring(v213)] = v231
+					for _, v232 in v_u_170:GetFaceVertices(v213) do
+						local v233 = v162.waxData.originalVertices[tostring(v232)]
+						local v234 = v_u_28.Configs.PUFF_STRENGTH
+						local v235 = v233.Y
+						local v236 = 90 - math.abs(v235) / (v158.Size.Y / 2) * 90
+						local v237 = math.rad(v236)
+						local v238 = math.sin(v237)
+						local v239 = v233.X
+						local v240 = v238 * math.sign(v239) * (v234.X * 0.5)
+						local v241
+						if v233.Y < 0 then
+							local v242 = v233.Z
+							local v243 = 90 - math.abs(v242) / (v158.Size.Z / 2) * 90
+							local v244 = math.rad(v243)
+							v241 = math.sin(v244) * -1 * v234.Y
+						else
+							v241 = 0
+						end
+						local v245 = v233.Y
+						local v246 = 90 - math.abs(v245) / (v158.Size.Y / 2) * 90
+						local v247 = math.rad(v246)
+						local v248 = math.sin(v247)
+						local v249 = v233.Z
+						local v250 = v248 * math.sign(v249) * (v234.Z * 2)
+						v162.waxData.puffOffsets[tostring(v232)] = Vector3.new(v240, v241, v250)
+					end
+				end
+				v162.waxData.finalMesh = v_u_4:CreateMeshPartAsync(Content.fromObject(v_u_170), {
+					["CollisionFidelity"] = Enum.CollisionFidelity.Default,
+					["RenderFidelity"] = Enum.RenderFidelity.Precise
+				})
+				v_u_159.Size = Vector3.new(0, 0, 0)
+				v161.Size = v162.waxData.finalMesh.Size
+				v162.waxData.mesh:ApplyMesh(v162.waxData.finalMesh)
+			end
+		end
+		if v_u_151 then
+			v162.canSquish = v_u_151.canSquish
+			v162.isStacked = v_u_151.isStacked
+		end
+		local v251 = v_u_21.toppingsOf(p_u_148)
+		local v252, v253, v254, v255, v256, v257, v258, v259, v260, v261, v262, v263, v264, v265, v266, v267, v268, v269, v270, v271, v272
+		if v_u_151 then
+			local v273 = v_u_151.toppingData
+			if v273 then
+				v273 = v_u_151.toppingData.model
+			end
+			if v273 == v251 then
+				if v_u_151 then
+					v162.toppingData = v_u_151.toppingData
+				end
+			elseif v251 then
+				v162.toppingData = {
+					["model"] = v251,
+					["originalCF"] = {},
+					["puffOffsets"] = {}
+				}
+				v252 = v_u_15.offsetsOf(p_u_148.Name, v251, true)
+				for v276, v277 in v251:GetChildren() do
+					v253 = v277:IsA("Model") and v277:GetPivot() or v277.CFrame
+					v254 = v252 and v252[v277] or v162.mesh.CFrame:ToObjectSpace(v253)
+					v255 = v254.Position
+					v162.toppingData.originalCF[v277] = v254
+					v256 = v_u_28.Configs.PUFF_STRENGTH
+					v257 = v255.Y
+					v258 = 90 - math.abs(v257) / (v162.mesh.Size.Y / 2) * 90
+					v259 = math.rad(v258)
+					v260 = math.sin(v259)
+					v261 = v255.X
+					v262 = v260 * math.sign(v261) * (v256.X * (p_u_148.Name == "MozzarellaButter" and 7 or 1))
+					if v255.Y < 0 then
+						v263 = v255.Z
+						v264 = 90 - math.abs(v263) / (v162.mesh.Size.Z / 2) * 90
+						v265 = math.rad(v264)
+						v266 = math.sin(v265) * -1 * v256.Y
+					else
+						v266 = 0
+					end
+					v267 = v255.Y
+					v268 = 90 - math.abs(v267) / (v162.mesh.Size.Y / 2) * 90
+					v269 = math.rad(v268)
+					v270 = math.sin(v269)
+					v271 = v255.Z
+					v272 = v270 * math.sign(v271) * v256.Z
+					v162.toppingData.puffOffsets[v277] = Vector3.new(v262, v266, v272)
+				end
+			end
+		elseif v251 then
+			v162.toppingData = {
+				["model"] = v251,
+				["originalCF"] = {},
+				["puffOffsets"] = {}
+			}
+			v252 = v_u_15.offsetsOf(p_u_148.Name, v251, true)
+			for v276, v277 in v251:GetChildren() do
+				v253 = v277:IsA("Model") and v277:GetPivot() or v277.CFrame
+				v254 = v252 and v252[v277] or v162.mesh.CFrame:ToObjectSpace(v253)
+				v255 = v254.Position
+				v162.toppingData.originalCF[v277] = v254
+				v256 = v_u_28.Configs.PUFF_STRENGTH
+				v257 = v255.Y
+				v258 = 90 - math.abs(v257) / (v162.mesh.Size.Y / 2) * 90
+				v259 = math.rad(v258)
+				v260 = math.sin(v259)
+				v261 = v255.X
+				v262 = v260 * math.sign(v261) * (v256.X * (p_u_148.Name == "MozzarellaButter" and 7 or 1))
+				if v255.Y < 0 then
+					v263 = v255.Z
+					v264 = 90 - math.abs(v263) / (v162.mesh.Size.Z / 2) * 90
+					v265 = math.rad(v264)
+					v266 = math.sin(v265) * -1 * v256.Y
+				else
+					v266 = 0
+				end
+				v267 = v255.Y
+				v268 = 90 - math.abs(v267) / (v162.mesh.Size.Y / 2) * 90
+				v269 = math.rad(v268)
+				v270 = math.sin(v269)
+				v271 = v255.Z
+				v272 = v270 * math.sign(v271) * v256.Z
+				v162.toppingData.puffOffsets[v277] = Vector3.new(v262, v266, v272)
+			end
+		end
+		if v_u_151 then
+			v162.hitbox = v_u_151.hitbox
+			v162.incomeGui = v_u_151.incomeGui
+			v162.incomeTweenIn = v_u_151.incomeTweenIn
+			v162.incomeTweenOut = v_u_151.incomeTweenOut
+		else
+			local v278 = p_u_148:FindFirstChild("Hitbox")
+			if not v278 then
+				if v_u_169 then
+					v_u_169:Destroy()
+				end
+				if v_u_170 then
+					v_u_170:Destroy()
+				end
+				local v_u_279 = p_u_148
+				local v_u_280 = p_u_149
+				local v_u_281 = p_u_150
+				if not v_u_147[v_u_279] then
+					v_u_147[v_u_279] = true
+					local v_u_282 = nil
+					v_u_282 = v_u_279.ChildAdded:Connect(function(p283)
+						-- upvalues: (ref) v_u_282, (ref) v_u_147, (copy) v_u_279, (ref) v_u_28, (copy) v_u_280, (copy) v_u_281
+						if p283.Name == "Hitbox" and p283:IsA("BasePart") then
+							v_u_282:Disconnect()
+							v_u_147[v_u_279] = nil
+							v_u_28:initSquishyMesh(v_u_279, v_u_280, v_u_281)
+						end
+					end)
+				end
+				return
+			end
+			v162.hitbox = v278
+			local v284 = v_u_9:WaitForChild("IncomeGui"):Clone()
+			v284.TextLabel.Text = ("+$%*"):format((v_u_18(v_u_12[p_u_148.Name].income)))
+			v284.Parent = v278
+			v162.incomeGui = v284
+			v162.incomeTweenIn = v_u_16:Create(v284.TextLabel, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, 0, false), {
+				["TextTransparency"] = 0
+			})
+			v162.incomeTweenOut = v_u_16:Create(v284.TextLabel, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, 0, false), {
+				["TextTransparency"] = 1
+			})
+		end
+		if v_u_146[p_u_148] then
+			if v_u_169 then
+				v_u_169:Destroy()
+			end
+			if v_u_170 then
+				v_u_170:Destroy()
+			end
+		else
+			local v285 = v_u_27[p_u_148]
+			if v285 and (v285 ~= v162 and (v285.editableMesh and v285.editableMesh ~= v_u_169)) then
+				if v285.editableMesh then
+					v285.editableMesh:Destroy()
+					v285.editableMesh = nil
+				end
+				if v285.waxData and v285.waxData.editableMesh then
+					v285.waxData.editableMesh:Destroy()
+					v285.waxData.editableMesh = nil
+				end
+			end
+			v_u_27[p_u_148] = v162
+		end
+	end)
+end
+local v_u_286 = os.clock()
+local v_u_287 = {
+	["Keycap"] = 0.1,
+	["Pop"] = 0.15
+}
+local function v_u_292(p288, p289) -- name: setBubblePopped
+	if p288:GetAttribute("Popped") == true ~= p289 then
+		local v290 = p288.Parent
+		local v291 = p288:GetAttribute("BaseColor")
+		p288:SetAttribute("Popped", p289)
+		p288.CFrame = p288.CFrame + v290:GetPivot().UpVector * (p289 and -0.55 or 0.55)
+		if typeof(v291) == "Color3" then
+			if p289 then
+				v291 = v291:Lerp(Color3.new(0, 0, 0), 0.3)
+			end
+			p288.Color = v291
+		end
+	end
+end
+local function v_u_306(p_u_293) -- name: popBubblesNearPlayer
+	-- upvalues: (copy) v_u_2, (copy) v_u_292, (copy) v_u_10
+	local v_u_294 = p_u_293:FindFirstChild("Toppings")
+	local v295 = v_u_2.Character
+	if v295 then
+		v295 = v295:FindFirstChild("HumanoidRootPart")
+	end
+	if not v_u_294 or (not v295 or v_u_294:GetAttribute("Resetting")) then
+		return 0
+	end
+	local v_u_296 = {}
+	local v297 = 0
+	local v298 = true
+	for _, v299 in v_u_294:GetDescendants() do
+		if v299.Name ~= "Bubble" or not v299:IsA("BasePart") then
+			continue
+		end
+		table.insert(v_u_296, v299)
+		if v299:GetAttribute("Popped") then
+			continue
+		end
+		local v300 = v299.Position - v295.Position
+		if Vector2.new(v300.X, v300.Z).Magnitude < 3.5 then
+			v_u_292(v299, true)
+			v297 = v297 + 1
+		else
+			v298 = false
+		end
+	end
+	if v298 and #v_u_296 > 0 then
+		v_u_294:SetAttribute("Resetting", true)
+		table.sort(v_u_296, function(p301, p302)
+			-- upvalues: (copy) p_u_293
+			return p_u_293.Mesh.CFrame:PointToObjectSpace(p301.Position).X < p_u_293.Mesh.CFrame:PointToObjectSpace(p302.Position).X
+		end)
+		task.spawn(function()
+			-- upvalues: (copy) v_u_296, (ref) v_u_292, (ref) v_u_10, (copy) p_u_293, (copy) v_u_294
+			task.wait(0.25)
+			for v303, v304 in v_u_296 do
+				if not v304.Parent then
+					break
+				end
+				v_u_292(v304, false)
+				if v303 % 4 == 0 then
+					local v305 = v_u_10.SquishyPopSound:Clone()
+					v305.PlaybackSpeed = 1.2 + v303 / #v_u_296 * 0.8
+					v305.Volume = v305.Volume * 0.6
+					v305.Parent = p_u_293.Mesh
+					v305.PlayOnRemove = true
+					v305:Destroy()
+				end
+				task.wait(0.03)
+			end
+			v_u_294:SetAttribute("Resetting", nil)
+		end)
+	end
+	return v297
+end
+local function v_u_311(p307) -- name: playLimitedClick
+	-- upvalues: (copy) v_u_12, (copy) v_u_10, (copy) v_u_306, (copy) v_u_25
+	local v308 = v_u_12[p307.Name]
+	if v308 then
+		v308 = v308.squishStyle
+	end
+	local v309 = p307:FindFirstChild("Mesh")
+	if v308 and v309 then
+		local v310
+		if v308 == "Pop" then
+			v310 = v_u_10.SquishyPopSound:Clone()
+		else
+			v310 = v_u_10.SatisfyingClick:Clone()
+		end
+		if v308 == "Pop" then
+			if v_u_306(p307) > 0 then
+				v310.PlaybackSpeed = v_u_25:NextNumber() * 0.3 + 1.1
+			else
+				v310.PlaybackSpeed = v_u_25:NextNumber() * 0.2 + 0.8
+				v310.Volume = v310.Volume * 0.4
+			end
+		else
+			v310.PlaybackSpeed = v_u_25:NextNumber() * 0.2 + 0.8
+		end
+		v310.Parent = v309
+		v310.PlayOnRemove = true
+		v310:Destroy()
+	end
+end
+function v_u_28.hasSquishyData(_, p312) -- name: hasSquishyData
+	-- upvalues: (copy) v_u_27
+	return v_u_27[p312] ~= nil
+end
+function v_u_28.releaseSquishyMesh(_, p313) -- name: releaseSquishyMesh
+	-- upvalues: (copy) v_u_27, (copy) v_u_28, (copy) v_u_131
+	local v314 = v_u_27[p313]
+	if v314 and not v314.isStacked then
+		v_u_27[p313] = nil
+		if v314.editableMesh then
+			v314.editableMesh:Destroy()
+			v314.editableMesh = nil
+			v314.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalMesh)
+			v314.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+		end
+		if v314.waxData and v314.waxData.editableMesh then
+			v314.waxData.editableMesh:Destroy()
+			v314.waxData.editableMesh = nil
+			v314.waxData.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+			v314.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+			v314.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+		end
+		if v314.toppingData then
+			for _, v315 in v314.toppingData.model:GetChildren() do
+				local v316 = v314.toppingData.originalCF[v315]
+				if not v316 then
+					continue
+				end
+				local v317 = v314.mesh.CFrame * (v316.Rotation + v316.Position)
+				if v315:IsA("Model") then
+					v315:PivotTo(v317)
+				else
+					v315.CFrame = v317
+				end
+			end
+		end
+		if v314.incomeGui then
+			v314.incomeGui:Destroy()
+		end
+		local v318 = v_u_131.FilterDescendantsInstances
+		local v319 = table.find(v318, p313)
+		if v319 then
+			table.remove(v318, v319)
+			v_u_131.FilterDescendantsInstances = v318
+		end
+	end
+end
+local function v_u_326(p320, p321) -- name: releaseLiveMesh
+	-- upvalues: (copy) v_u_28, (copy) v_u_12
+	if p321.editableMesh then
+		p321.editableMesh:Destroy()
+		p321.editableMesh = nil
+		p321.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalMesh)
+		p321.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+	end
+	if p321.waxData and p321.waxData.editableMesh then
+		p321.waxData.editableMesh:Destroy()
+		p321.waxData.editableMesh = nil
+		p321.waxData.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+		p321.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+		p321.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+	end
+	if p321.toppingData then
+		for _, v322 in p321.toppingData.model:GetChildren() do
+			local v323 = p321.toppingData.originalCF[v322]
+			if not v323 then
+				continue
+			end
+			local v324 = p321.mesh.CFrame * (v323.Rotation + v323.Position)
+			if v322:IsA("Model") then
+				v322:PivotTo(v324)
+			else
+				v322.CFrame = v324
+			end
+			local v325 = v_u_12[p320.Name]
+			if v325 then
+				v325 = v325.squishStyle
+			end
+			if v325 ~= "Keycap" then
+				continue
+			end
+			v322.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+		end
+	end
+end
+local v_u_327 = {}
+local v_u_328 = nil
+local v_u_329 = 0
+local v_u_330 = 0
+local v_u_331 = nil
+local function v_u_336(p332) -- name: towerPlateUnder
+	local v333 = workspace:FindFirstChild("Plots")
+	if not v333 then
+		return nil
+	end
+	for _, v334 in v333:GetChildren() do
+		local v335 = v334:FindFirstChild("Plate")
+		if not v335 or (Vector2.new(p332.Position.X, p332.Position.Z) - Vector2.new(v335.Position.X, v335.Position.Z)).Magnitude >= v335.Size.X * 0.6 then
+			continue
+		end
+		return v335
+	end
+	return nil
+end
+local function v_u_491(_) -- name: onRenderStepped
+	-- upvalues: (copy) v_u_20, (ref) v_u_286, (copy) v_u_28, (copy) v_u_2, (copy) v_u_17, (ref) v_u_328, (ref) v_u_329, (ref) v_u_330, (copy) v_u_336, (ref) v_u_331, (ref) v_u_327, (copy) v_u_27, (copy) v_u_131, (ref) v_u_133, (ref) v_u_135, (copy) v_u_12, (copy) v_u_326, (copy) v_u_137, (copy) v_u_144, (copy) v_u_26, (copy) v_u_4, (ref) v_u_132, (copy) v_u_287, (copy) v_u_7, (ref) v_u_23, (ref) v_u_24, (copy) v_u_21, (copy) v_u_25, (copy) v_u_311
+	local v337 = v_u_20.get("PerformanceMode")
+	if os.clock() - v_u_286 < 0.015 then
+		return
+	end
+	v_u_286 = os.clock()
+	local v338 = v_u_28.Configs.SQUISH_INTERPOLATION
+	local v339 = v_u_28.Configs.RISE_INTERPOLATION
+	local v340 = v_u_2.Character
+	if not v340 then
+		return
+	end
+	local v341 = v340:FindFirstChild("HumanoidRootPart")
+	if not v341 then
+		return
+	end
+	local v342 = v340:FindFirstChildWhichIsA("Humanoid")
+	if not v342 then
+		return
+	end
+	v_u_28.InPlateBounds = false
+	local v343 = v_u_17.PlotModel
+	if v343 then
+		v343 = v_u_17.PlotModel:FindFirstChild("Plate")
+	end
+	if v343 and (Vector2.new(v341.Position.X, v341.Position.Z) - Vector2.new(v343.Position.X, v343.Position.Z)).Magnitude < v343.Size.X * 0.6 then
+		v_u_28.InPlateBounds = true
+	end
+	local v344 = os.clock()
+	local v345 = v341.Position.Y
+	if v_u_328 and v_u_329 < v344 then
+		local v346 = v_u_330 * 0.8
+		local v347 = v345 - v_u_328
+		v_u_330 = v346 + math.abs(v347) / (v344 - v_u_329) * 0.19999999999999996
+	end
+	v_u_328 = v345
+	v_u_329 = v344
+	local v348 = v_u_336(v341)
+	if v348 and (v348.Position.Y + 8 < v345 and v_u_330 > 2) then
+		v_u_331 = v_u_331 or v344
+	else
+		v_u_331 = nil
+	end
+	local v349
+	if v_u_331 == nil then
+		v349 = false
+	else
+		v349 = v344 - v_u_331 >= 1.2
+	end
+	v_u_28.Climbing = v349
+	local v350 = nil
+	if v349 then
+		v_u_327 = {}
+	elseif v337 then
+		v_u_327 = {}
+		local v351 = {}
+		for v352, v353 in v_u_27 do
+			if not v353.isStacked then
+				continue
+			end
+			local v354 = {
+				["model"] = v352,
+				["distance"] = (v353.hitbox.Position - v341.Position).Magnitude
+			}
+			table.insert(v351, v354)
+		end
+		table.sort(v351, function(p355, p356)
+			return p355.distance < p356.distance
+		end)
+		local v357 = #v351
+		for v358 = 1, math.min(2, v357) do
+			v_u_327[v351[v358].model] = true
+		end
+	end
+	if v337 then
+		v350 = v_u_327
+	end
+	local v359 = (1 / 0)
+	local v360 = false
+	local v361 = nil
+	for v362, v363 in v_u_27 do
+		if v363.editableMesh then
+			continue
+		end
+		local v364
+		if v363.meshRequestedAt == nil then
+			v364 = false
+		else
+			v364 = os.clock() - v363.meshRequestedAt < 10
+		end
+		if v364 then
+			v360 = true
+		else
+			local v365 = v363.isStacked and not v349
+			if v365 then
+				local v366 = v363.hitbox.Position.Y - v341.Position.Y
+				if math.abs(v366) < 10 and v_u_28.InPlateBounds == true then
+					v365 = not v350 or v350[v362] == true
+				else
+					v365 = false
+				end
+			end
+			if not v365 then
+				local v367 = not v363.isStacked and (v363.wantsEditableMesh == true and not v349)
+				if v367 then
+					v367 = (v363.hitbox.Position - v341.Position).Magnitude < 30
+				end
+				if not v367 then
+					continue
+				end
+			end
+			local v368 = (v363.hitbox.Position - v341.Position).Magnitude
+			if v368 >= v359 then
+				continue
+			end
+			v361 = v362
+			v359 = v368
+		end
+	end
+	if v360 then
+		v361 = nil
+	end
+	for v369, v370 in v_u_27 do
+		if v369.Parent then
+			local _ = v370.mesh
+			local v371 = (v370.hitbox.Position - v341.Position).Magnitude
+			local v372 = v370.isStacked and not v349
+			if v372 then
+				local v373 = v370.hitbox.Position.Y - v341.Position.Y
+				if math.abs(v373) < 10 and v_u_28.InPlateBounds == true then
+					v372 = not v350 or v350[v369] == true
+				else
+					v372 = false
+				end
+			end
+			if v370.isStacked and (os.clock() - v370.updateStartTime > 1 or v372 and not v370.editableMesh) then
+				v370.updateStartTime = os.clock()
+				if v372 then
+					if v369 == v361 and not v370.editableMesh then
+						local v374
+						if v370.meshRequestedAt == nil then
+							v374 = false
+						else
+							v374 = os.clock() - v370.meshRequestedAt < 10
+						end
+						if not v374 and (v_u_28.EditableMeshesAvailable and (v_u_133 <= os.clock() and v_u_135 <= os.clock())) then
+							v370.meshRequestedAt = os.clock()
+							v_u_28:initSquishyMesh(v369)
+							if v369:FindFirstChild("Toppings") and v370.toppingData then
+								for _, v375 in v370.toppingData.model:GetChildren() do
+									local v376 = v370.toppingData.originalCF[v375]
+									if not v376 then
+										continue
+									end
+									local v377 = v370.mesh.CFrame * (v376.Rotation + v376.Position)
+									if v375:IsA("Model") then
+										v375:PivotTo(v377)
+									else
+										v375.CFrame = v377
+									end
+									local v378 = v_u_12[v369.Name]
+									if v378 then
+										v378 = v378.squishStyle
+									end
+									if v378 ~= "Keycap" then
+										continue
+									end
+									v375.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+								end
+							end
+						end
+					end
+				elseif v370.editableMesh then
+					v370.editableMesh:Destroy()
+					v370.editableMesh = nil
+					v370.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalMesh)
+					v370.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+					if v370.waxData and v370.waxData.editableMesh then
+						v370.waxData.editableMesh:Destroy()
+						v370.waxData.editableMesh = nil
+						v370.waxData.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+						v370.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+						v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+					end
+					if v369:FindFirstChild("Toppings") and v370.toppingData then
+						for _, v379 in v370.toppingData.model:GetChildren() do
+							local v380 = v370.toppingData.originalCF[v379]
+							if not v380 then
+								continue
+							end
+							local v381 = v370.mesh.CFrame * (v380.Rotation + v380.Position)
+							if v379:IsA("Model") then
+								v379:PivotTo(v381)
+							else
+								v379.CFrame = v381
+							end
+							local v382 = v_u_12[v369.Name]
+							if v382 then
+								v382 = v382.squishStyle
+							end
+							if v382 ~= "Keycap" then
+								continue
+							end
+							v379.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+						end
+					end
+				end
+			end
+			local v383, v384, v385, v386, v387, v388, v389, v390, v391, v392, v393, v394, v395, v396, v397, v398, v399, v400, v401, v402, v403, v404, v405, v406, v407, v408, v409, v410, v411, v412, v413, v414, v415, v416, v417, v418, v419, v420, v421, v422, v423, v424, v425, v426, v427, v428, v429, v430, v431, v432, v433, v434, v435, v436, v437, v438, v439, v440, v441, v442, v443, v444, v445, v446, v447, v448, v449, v450
+			if v370.isStacked then
+				if v370.editableMesh and (v370.vertices and v370.waxData.finalMesh) then
+					v383 = (Vector2.new(v370.hitbox.Position.X, v370.hitbox.Position.Z) - Vector2.new(v341.Position.X, v341.Position.Z)).Magnitude
+					v_u_26.FilterDescendantsInstances = { v340 }
+					v384 = workspace:GetPartBoundsInBox(v370.hitbox.CFrame, v370.hitbox.Size, v_u_26)
+					v385 = v370.hitbox.CFrame:ToObjectSpace(v341.CFrame).Position
+					v386 = v384[1] and (v385.Y >= 0 and (v370.canSquish and not v349)) and true or false
+					v387 = v370.editableMesh:GetPosition(v370.vertices[1])
+					v388 = v370.originalVertices
+					v389 = v370.vertices[1]
+					v390 = (v387 - v388[tostring(v389)]).Magnitude < 0.001
+					if v390 then
+						if v370.solidify and v370.waxData.solidMesh then
+							v370.waxData.solidMesh.Size = v370.waxData.finalMesh.Size
+							v370.waxData.mesh.Size = Vector3.new(0, 0, 0)
+						else
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+					end
+					v391 = v385.X
+					v392 = v370.hitbox.Size.Y / 2
+					v393 = v385.Z
+					v394 = Vector3.new(v391, v392, v393)
+					if v370.incomeSquish and not (v386 or v337) then
+						v395 = v370.hitbox.Size.Y / 2
+						v394 = Vector3.new(0, v395, 0)
+						v396 = true
+					else
+						v396 = v386
+					end
+					if v390 and not v396 then
+						continue
+					end
+					for v476, v477 in v370.vertices do
+						v397 = v370.originalVertices[tostring(v477)]
+						v398 = v370.editableMesh:GetPosition(v477)
+						if v396 then
+							v399 = v_u_28.Configs.SQUISH_STRENGTH
+							v400 = v_u_28.Configs.SQUISH_RADIUS
+							v401 = v370.puffOffsets[tostring(v477)]
+							v402 = (Vector2.new(v397.X, v397.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v400
+							v403 = v397 + v401 * ((1 - math.clamp(v402, 0, 1)) * 0.5 + 0.5)
+							v404 = (v403 - v394).Magnitude / v400
+							v405 = v399 * (1 - math.clamp(v404, 0, 1))
+							v406 = v398:Lerp(v403 - Vector3.new(0, v405, 0), v338)
+						else
+							v406 = v398:Lerp(v397, v339)
+						end
+						v370.editableMesh:SetPosition(v477, v406)
+					end
+					if v370.waxData and v370.waxData.editableMesh then
+						v407 = {}
+						v408 = true
+						for v478, v479 in v370.waxData.faces do
+							v409 = v370.waxData.fragmentPositions[tostring(v479)]
+							v410 = Vector3.new(0, 0, 0)
+							v411 = v_u_28.Configs.SQUISH_STRENGTH
+							v412 = v_u_28.Configs.SQUISH_RADIUS
+							if v396 then
+								v413 = (Vector2.new(v409.X, v409.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v412
+								v414 = 1 - math.clamp(v413, 0, 1)
+								v410 = v410 + v370.waxData.fragmentPuffOffsets[tostring(v479)] * v414
+								v408 = false
+							end
+							for v480, v481 in v370.waxData.editableMesh:GetFaceVertices(v479) do
+								if v407[v481] then
+									continue
+								end
+								v407[v481] = true
+								v415 = v370.waxData.originalVertices[tostring(v481)] + v410
+								if v396 then
+									v416 = (Vector2.new(v415.X, v415.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v412
+									v417 = 1 - math.clamp(v416, 0, 1)
+									v418 = v415 + v370.waxData.puffOffsets[tostring(v481)] * (v417 * 0.5 + 0.5)
+									v419 = (v418 - v394).Magnitude / v412
+									v420 = v411 * (1 - math.clamp(v419, 0, 1))
+									v421 = v418 - Vector3.new(0, v420, 0)
+									v422 = v370.waxData.editableMesh:GetPosition(v481):Lerp(v421, v338)
+									v370.waxData.editableMesh:SetPosition(v481, v422)
+								else
+									if v370.solidify then
+										continue
+									end
+									if (v370.waxData.originalVertices[tostring(v481)] - v370.waxData.editableMesh:GetPosition(v481)).Magnitude > 0.1 then
+										v408 = false
+									end
+									v423 = v370.waxData.editableMesh:GetPosition(v481):Lerp(v415, v339)
+									v370.waxData.editableMesh:SetPosition(v481, v423)
+								end
+							end
+						end
+						if v408 then
+							v370.solidify = true
+						elseif v370.solidify then
+							v370.solidify = false
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+							v370.waxData.mesh:ApplyMesh(v370.waxData.finalMesh)
+							if v370.waxData.solidMesh then
+								v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+							end
+						end
+						if v370.solidify and v370.waxData.solidMesh then
+							v370.waxData.solidMesh.Size = v370.waxData.solidMesh.Size:Lerp(v370.waxData.finalMesh.Size, v339 * 10)
+							v370.waxData.mesh.Size = v370.waxData.mesh.Size:Lerp(Vector3.new(0, 0, 0), v339 * 0.01)
+						else
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+						if v396 then
+							v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+					end
+					if v370.toppingData then
+						for v482, v483 in v370.toppingData.model:GetChildren() do
+							v424 = v370.toppingData.originalCF[v483]
+							if not v424 then
+								continue
+							end
+							v425 = v424.Position
+							if v396 then
+								v426 = v_u_28.Configs.SQUISH_STRENGTH
+								v427 = v_u_12[v369.Name]
+								if v427 then
+									v427 = v427.squishStyle
+								end
+								if v427 then
+									v426 = v426 * 1.25
+								end
+								v428 = v_u_28.Configs.SQUISH_RADIUS
+								v429 = v370.toppingData.puffOffsets[v483]
+								v430 = (Vector2.new(v425.X, v425.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v428
+								v431 = 1 - math.clamp(v430, 0, 1)
+								v432 = v425 + (v429 * 0.5 + v429 * 0.5 * v431)
+								v433 = (v432 - v394).Magnitude / v428
+								v434 = v426 * (1 - math.clamp(v433, 0, 1))
+								v435 = v432 - Vector3.new(0, v434, 0)
+								v436 = v370.mesh.CFrame * (v424.Rotation + v435)
+								v437 = (v483:IsA("Model") and v483:GetPivot() or v483.CFrame):Lerp(v436, v338)
+							else
+								v438 = v370.mesh.CFrame * (v424.Rotation + v425)
+								v437 = (v483:IsA("Model") and v483:GetPivot() or v483.CFrame):Lerp(v438, v339)
+							end
+							v439 = v_u_12[v369.Name]
+							if v439 then
+								v439 = v439.squishStyle
+							end
+							if v439 == "Keycap" then
+								v440 = v369.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+								v441 = v369.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.00025)
+								v369.Mesh.ButterLabel.Color = v440
+								v369.Wax.Mesh.Color = v441
+								v369.SolidWax.Mesh.Color = v441
+								for v484, v485 in v369.Toppings:GetChildren() do
+									v485.SurfaceGui.Frame.TextLabel.TextColor3 = v485.SurfaceGui.Frame.TextLabel.TextColor3:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+								end
+							end
+							if v483:IsA("Model") then
+								v483:PivotTo(v437)
+							else
+								v483.CFrame = v437
+							end
+						end
+					end
+					if not v396 then
+						break
+					end
+					if not v337 or os.clock() - (v370.lastMeshBuild or 0) >= 0.1 then
+						v370.lastMeshBuild = os.clock()
+						v442 = v_u_4:CreateMeshPartAsync(Content.fromObject(v370.editableMesh), {
+							["CollisionFidelity"] = Enum.CollisionFidelity.Default,
+							["RenderFidelity"] = Enum.RenderFidelity.Precise
+						})
+						v370.mesh.Size = v442.Size
+						v370.mesh:ApplyMesh(v442)
+					end
+					v443 = os.clock() - v_u_132
+					v444 = v_u_287
+					v445 = v_u_12[v369.Name]
+					if v445 then
+						v445 = v445.squishStyle
+					end
+					if (v444[v445 or ""] or 0.2) >= v443 or (v342.MoveDirection.Magnitude <= 0 or not v386) then
+						break
+					end
+					v_u_132 = os.clock()
+					if v_u_20.get("Vibrations") then
+						v_u_7:Play()
+					end
+					if v_u_23 and v_u_24 then
+						v446 = v_u_21.getPart(v369, "Wax", 1)
+						if v446 then
+							v446 = v446:WaitForChild("Mesh", 1)
+						end
+						if v369:GetAttribute("HasWax") and (not v446 or v446.Transparency <= 0.7) then
+							v447 = v_u_23[math.random(#v_u_23)]
+						else
+							v447 = v_u_24[math.random(#v_u_24)]
+						end
+						v447.PlaybackSpeed = v_u_25:NextNumber() * 0.8 + 1.2
+						v447:Play()
+						v_u_311(v369)
+					end
+					v448 = v_u_12[v369.Name]
+					if v448 then
+						v448 = v448.squishStyle
+					end
+					if v448 ~= "Keycap" then
+						break
+					end
+					v449 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+					v369.Mesh.ButterLabel.Color = v449
+					v369.Wax.Mesh.Color = v449
+					v369.SolidWax.Mesh.Color = v449
+					if not v369:FindFirstChild("Toppings") then
+						break
+					end
+					for v486, v487 in v369.Toppings:GetChildren() do
+						if (Vector2.new(v341.Position.X, v341.Position.Z) - Vector2.new(v487.Position.X, v487.Position.Z)).Magnitude >= v487.Size.Magnitude / 2 then
+							continue
+						end
+						v487.SurfaceGui.Frame.TextLabel.TextColor3 = v449
+					end
+				else
+					if not v370.isStacked then
+						v372 = v370.wantsEditableMesh
+					end
+					if not v372 or (v370.editableMesh or v349) then
+						continue
+					end
+					if v370.meshRequestedAt == nil then
+						v450 = false
+					else
+						v450 = os.clock() - v370.meshRequestedAt < 10
+					end
+					if v450 or (not v_u_28.EditableMeshesAvailable or (v_u_135 > os.clock() or (os.clock() - (v_u_137[v369] or 0) < 2 or not v_u_144(v370.hitbox, v341)))) then
+						continue
+					end
+					v_u_137[v369] = os.clock()
+					v370.meshRequestedAt = os.clock()
+					v_u_28:initSquishyMesh(v369, nil, true)
+				end
+			elseif v369 == v361 and not v370.editableMesh then
+				local v463
+				if v370.meshRequestedAt == nil then
+					v463 = false
+				else
+					v463 = os.clock() - v370.meshRequestedAt < 10
+				end
+				if v463 or (not v_u_28.EditableMeshesAvailable or (v_u_133 > os.clock() or v_u_135 > os.clock())) then
+					if v370.editableMesh and os.clock() - v370.updateStartTime > 1 then
+						v370.updateStartTime = os.clock()
+						if v371 > 45 then
+							v_u_326(v369, v370)
+						end
+					end
+					goto l2
+				end
+				v370.meshRequestedAt = os.clock()
+				v_u_28:initSquishyMesh(v369)
+				if v370.editableMesh and (v370.vertices and v370.waxData.finalMesh) then
+					v383 = (Vector2.new(v370.hitbox.Position.X, v370.hitbox.Position.Z) - Vector2.new(v341.Position.X, v341.Position.Z)).Magnitude
+					v_u_26.FilterDescendantsInstances = { v340 }
+					v384 = workspace:GetPartBoundsInBox(v370.hitbox.CFrame, v370.hitbox.Size, v_u_26)
+					v385 = v370.hitbox.CFrame:ToObjectSpace(v341.CFrame).Position
+					v386 = v384[1] and (v385.Y >= 0 and (v370.canSquish and not v349)) and true or false
+					v387 = v370.editableMesh:GetPosition(v370.vertices[1])
+					v388 = v370.originalVertices
+					v389 = v370.vertices[1]
+					v390 = (v387 - v388[tostring(v389)]).Magnitude < 0.001
+					if v390 then
+						if v370.solidify and v370.waxData.solidMesh then
+							v370.waxData.solidMesh.Size = v370.waxData.finalMesh.Size
+							v370.waxData.mesh.Size = Vector3.new(0, 0, 0)
+						else
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+					end
+					v391 = v385.X
+					v392 = v370.hitbox.Size.Y / 2
+					v393 = v385.Z
+					v394 = Vector3.new(v391, v392, v393)
+					if v370.incomeSquish and not (v386 or v337) then
+						v395 = v370.hitbox.Size.Y / 2
+						v394 = Vector3.new(0, v395, 0)
+						v396 = true
+					else
+						v396 = v386
+					end
+					if v390 and not v396 then
+						continue
+					end
+					for v476, v477 in v370.vertices do
+						v397 = v370.originalVertices[tostring(v477)]
+						v398 = v370.editableMesh:GetPosition(v477)
+						if v396 then
+							v399 = v_u_28.Configs.SQUISH_STRENGTH
+							v400 = v_u_28.Configs.SQUISH_RADIUS
+							v401 = v370.puffOffsets[tostring(v477)]
+							v402 = (Vector2.new(v397.X, v397.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v400
+							v403 = v397 + v401 * ((1 - math.clamp(v402, 0, 1)) * 0.5 + 0.5)
+							v404 = (v403 - v394).Magnitude / v400
+							v405 = v399 * (1 - math.clamp(v404, 0, 1))
+							v406 = v398:Lerp(v403 - Vector3.new(0, v405, 0), v338)
+						else
+							v406 = v398:Lerp(v397, v339)
+						end
+						v370.editableMesh:SetPosition(v477, v406)
+					end
+					if v370.waxData and v370.waxData.editableMesh then
+						v407 = {}
+						v408 = true
+						for v478, v479 in v370.waxData.faces do
+							v409 = v370.waxData.fragmentPositions[tostring(v479)]
+							v410 = Vector3.new(0, 0, 0)
+							v411 = v_u_28.Configs.SQUISH_STRENGTH
+							v412 = v_u_28.Configs.SQUISH_RADIUS
+							if v396 then
+								v413 = (Vector2.new(v409.X, v409.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v412
+								v414 = 1 - math.clamp(v413, 0, 1)
+								v410 = v410 + v370.waxData.fragmentPuffOffsets[tostring(v479)] * v414
+								v408 = false
+							end
+							for v480, v481 in v370.waxData.editableMesh:GetFaceVertices(v479) do
+								if v407[v481] then
+									continue
+								end
+								v407[v481] = true
+								v415 = v370.waxData.originalVertices[tostring(v481)] + v410
+								if v396 then
+									v416 = (Vector2.new(v415.X, v415.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v412
+									v417 = 1 - math.clamp(v416, 0, 1)
+									v418 = v415 + v370.waxData.puffOffsets[tostring(v481)] * (v417 * 0.5 + 0.5)
+									v419 = (v418 - v394).Magnitude / v412
+									v420 = v411 * (1 - math.clamp(v419, 0, 1))
+									v421 = v418 - Vector3.new(0, v420, 0)
+									v422 = v370.waxData.editableMesh:GetPosition(v481):Lerp(v421, v338)
+									v370.waxData.editableMesh:SetPosition(v481, v422)
+								else
+									if v370.solidify then
+										continue
+									end
+									if (v370.waxData.originalVertices[tostring(v481)] - v370.waxData.editableMesh:GetPosition(v481)).Magnitude > 0.1 then
+										v408 = false
+									end
+									v423 = v370.waxData.editableMesh:GetPosition(v481):Lerp(v415, v339)
+									v370.waxData.editableMesh:SetPosition(v481, v423)
+								end
+							end
+						end
+						if v408 then
+							v370.solidify = true
+						elseif v370.solidify then
+							v370.solidify = false
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+							v370.waxData.mesh:ApplyMesh(v370.waxData.finalMesh)
+							if v370.waxData.solidMesh then
+								v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+							end
+						end
+						if v370.solidify and v370.waxData.solidMesh then
+							v370.waxData.solidMesh.Size = v370.waxData.solidMesh.Size:Lerp(v370.waxData.finalMesh.Size, v339 * 10)
+							v370.waxData.mesh.Size = v370.waxData.mesh.Size:Lerp(Vector3.new(0, 0, 0), v339 * 0.01)
+						else
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+						if v396 then
+							v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+					end
+					if v370.toppingData then
+						for v482, v483 in v370.toppingData.model:GetChildren() do
+							v424 = v370.toppingData.originalCF[v483]
+							if not v424 then
+								continue
+							end
+							v425 = v424.Position
+							if v396 then
+								v426 = v_u_28.Configs.SQUISH_STRENGTH
+								v427 = v_u_12[v369.Name]
+								if v427 then
+									v427 = v427.squishStyle
+								end
+								if v427 then
+									v426 = v426 * 1.25
+								end
+								v428 = v_u_28.Configs.SQUISH_RADIUS
+								v429 = v370.toppingData.puffOffsets[v483]
+								v430 = (Vector2.new(v425.X, v425.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v428
+								v431 = 1 - math.clamp(v430, 0, 1)
+								v432 = v425 + (v429 * 0.5 + v429 * 0.5 * v431)
+								v433 = (v432 - v394).Magnitude / v428
+								v434 = v426 * (1 - math.clamp(v433, 0, 1))
+								v435 = v432 - Vector3.new(0, v434, 0)
+								v436 = v370.mesh.CFrame * (v424.Rotation + v435)
+								v437 = (v483:IsA("Model") and v483:GetPivot() or v483.CFrame):Lerp(v436, v338)
+							else
+								v438 = v370.mesh.CFrame * (v424.Rotation + v425)
+								v437 = (v483:IsA("Model") and v483:GetPivot() or v483.CFrame):Lerp(v438, v339)
+							end
+							v439 = v_u_12[v369.Name]
+							if v439 then
+								v439 = v439.squishStyle
+							end
+							if v439 == "Keycap" then
+								v440 = v369.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+								v441 = v369.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.00025)
+								v369.Mesh.ButterLabel.Color = v440
+								v369.Wax.Mesh.Color = v441
+								v369.SolidWax.Mesh.Color = v441
+								for v484, v485 in v369.Toppings:GetChildren() do
+									v485.SurfaceGui.Frame.TextLabel.TextColor3 = v485.SurfaceGui.Frame.TextLabel.TextColor3:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+								end
+							end
+							if v483:IsA("Model") then
+								v483:PivotTo(v437)
+							else
+								v483.CFrame = v437
+							end
+						end
+					end
+					if not v396 then
+						break
+					end
+					if not v337 or os.clock() - (v370.lastMeshBuild or 0) >= 0.1 then
+						v370.lastMeshBuild = os.clock()
+						v442 = v_u_4:CreateMeshPartAsync(Content.fromObject(v370.editableMesh), {
+							["CollisionFidelity"] = Enum.CollisionFidelity.Default,
+							["RenderFidelity"] = Enum.RenderFidelity.Precise
+						})
+						v370.mesh.Size = v442.Size
+						v370.mesh:ApplyMesh(v442)
+					end
+					v443 = os.clock() - v_u_132
+					v444 = v_u_287
+					v445 = v_u_12[v369.Name]
+					if v445 then
+						v445 = v445.squishStyle
+					end
+					if (v444[v445 or ""] or 0.2) >= v443 or (v342.MoveDirection.Magnitude <= 0 or not v386) then
+						break
+					end
+					v_u_132 = os.clock()
+					if v_u_20.get("Vibrations") then
+						v_u_7:Play()
+					end
+					if v_u_23 and v_u_24 then
+						v446 = v_u_21.getPart(v369, "Wax", 1)
+						if v446 then
+							v446 = v446:WaitForChild("Mesh", 1)
+						end
+						if v369:GetAttribute("HasWax") and (not v446 or v446.Transparency <= 0.7) then
+							v447 = v_u_23[math.random(#v_u_23)]
+						else
+							v447 = v_u_24[math.random(#v_u_24)]
+						end
+						v447.PlaybackSpeed = v_u_25:NextNumber() * 0.8 + 1.2
+						v447:Play()
+						v_u_311(v369)
+					end
+					v448 = v_u_12[v369.Name]
+					if v448 then
+						v448 = v448.squishStyle
+					end
+					if v448 ~= "Keycap" then
+						break
+					end
+					v449 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+					v369.Mesh.ButterLabel.Color = v449
+					v369.Wax.Mesh.Color = v449
+					v369.SolidWax.Mesh.Color = v449
+					if not v369:FindFirstChild("Toppings") then
+						break
+					end
+					for v486, v487 in v369.Toppings:GetChildren() do
+						if (Vector2.new(v341.Position.X, v341.Position.Z) - Vector2.new(v487.Position.X, v487.Position.Z)).Magnitude >= v487.Size.Magnitude / 2 then
+							continue
+						end
+						v487.SurfaceGui.Frame.TextLabel.TextColor3 = v449
+					end
+				else
+					if not v370.isStacked then
+						v372 = v370.wantsEditableMesh
+					end
+					if not v372 or (v370.editableMesh or v349) then
+						continue
+					end
+					if v370.meshRequestedAt == nil then
+						v450 = false
+					else
+						v450 = os.clock() - v370.meshRequestedAt < 10
+					end
+					if v450 or (not v_u_28.EditableMeshesAvailable or (v_u_135 > os.clock() or (os.clock() - (v_u_137[v369] or 0) < 2 or not v_u_144(v370.hitbox, v341)))) then
+						continue
+					end
+					v_u_137[v369] = os.clock()
+					v370.meshRequestedAt = os.clock()
+					v_u_28:initSquishyMesh(v369, nil, true)
+				end
+			else
+				if v370.editableMesh and os.clock() - v370.updateStartTime > 1 then
+					v370.updateStartTime = os.clock()
+					if v371 > 45 then
+						v_u_326(v369, v370)
+					end
+				end
+				::l2::
+				if v370.editableMesh and (v370.vertices and v370.waxData.finalMesh) then
+					v383 = (Vector2.new(v370.hitbox.Position.X, v370.hitbox.Position.Z) - Vector2.new(v341.Position.X, v341.Position.Z)).Magnitude
+					v_u_26.FilterDescendantsInstances = { v340 }
+					v384 = workspace:GetPartBoundsInBox(v370.hitbox.CFrame, v370.hitbox.Size, v_u_26)
+					v385 = v370.hitbox.CFrame:ToObjectSpace(v341.CFrame).Position
+					v386 = v384[1] and (v385.Y >= 0 and (v370.canSquish and not v349)) and true or false
+					v387 = v370.editableMesh:GetPosition(v370.vertices[1])
+					v388 = v370.originalVertices
+					v389 = v370.vertices[1]
+					v390 = (v387 - v388[tostring(v389)]).Magnitude < 0.001
+					if v390 then
+						if v370.solidify and v370.waxData.solidMesh then
+							v370.waxData.solidMesh.Size = v370.waxData.finalMesh.Size
+							v370.waxData.mesh.Size = Vector3.new(0, 0, 0)
+						else
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+					end
+					v391 = v385.X
+					v392 = v370.hitbox.Size.Y / 2
+					v393 = v385.Z
+					v394 = Vector3.new(v391, v392, v393)
+					if v370.incomeSquish and not (v386 or v337) then
+						v395 = v370.hitbox.Size.Y / 2
+						v394 = Vector3.new(0, v395, 0)
+						v396 = true
+					else
+						v396 = v386
+					end
+					if v390 and not v396 then
+						continue
+					end
+					for v476, v477 in v370.vertices do
+						v397 = v370.originalVertices[tostring(v477)]
+						v398 = v370.editableMesh:GetPosition(v477)
+						if v396 then
+							v399 = v_u_28.Configs.SQUISH_STRENGTH
+							v400 = v_u_28.Configs.SQUISH_RADIUS
+							v401 = v370.puffOffsets[tostring(v477)]
+							v402 = (Vector2.new(v397.X, v397.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v400
+							v403 = v397 + v401 * ((1 - math.clamp(v402, 0, 1)) * 0.5 + 0.5)
+							v404 = (v403 - v394).Magnitude / v400
+							v405 = v399 * (1 - math.clamp(v404, 0, 1))
+							v406 = v398:Lerp(v403 - Vector3.new(0, v405, 0), v338)
+						else
+							v406 = v398:Lerp(v397, v339)
+						end
+						v370.editableMesh:SetPosition(v477, v406)
+					end
+					if v370.waxData and v370.waxData.editableMesh then
+						v407 = {}
+						v408 = true
+						for v478, v479 in v370.waxData.faces do
+							v409 = v370.waxData.fragmentPositions[tostring(v479)]
+							v410 = Vector3.new(0, 0, 0)
+							v411 = v_u_28.Configs.SQUISH_STRENGTH
+							v412 = v_u_28.Configs.SQUISH_RADIUS
+							if v396 then
+								v413 = (Vector2.new(v409.X, v409.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v412
+								v414 = 1 - math.clamp(v413, 0, 1)
+								v410 = v410 + v370.waxData.fragmentPuffOffsets[tostring(v479)] * v414
+								v408 = false
+							end
+							for v480, v481 in v370.waxData.editableMesh:GetFaceVertices(v479) do
+								if v407[v481] then
+									continue
+								end
+								v407[v481] = true
+								v415 = v370.waxData.originalVertices[tostring(v481)] + v410
+								if v396 then
+									v416 = (Vector2.new(v415.X, v415.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v412
+									v417 = 1 - math.clamp(v416, 0, 1)
+									v418 = v415 + v370.waxData.puffOffsets[tostring(v481)] * (v417 * 0.5 + 0.5)
+									v419 = (v418 - v394).Magnitude / v412
+									v420 = v411 * (1 - math.clamp(v419, 0, 1))
+									v421 = v418 - Vector3.new(0, v420, 0)
+									v422 = v370.waxData.editableMesh:GetPosition(v481):Lerp(v421, v338)
+									v370.waxData.editableMesh:SetPosition(v481, v422)
+								else
+									if v370.solidify then
+										continue
+									end
+									if (v370.waxData.originalVertices[tostring(v481)] - v370.waxData.editableMesh:GetPosition(v481)).Magnitude > 0.1 then
+										v408 = false
+									end
+									v423 = v370.waxData.editableMesh:GetPosition(v481):Lerp(v415, v339)
+									v370.waxData.editableMesh:SetPosition(v481, v423)
+								end
+							end
+						end
+						if v408 then
+							v370.solidify = true
+						elseif v370.solidify then
+							v370.solidify = false
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+							v370.waxData.mesh:ApplyMesh(v370.waxData.finalMesh)
+							if v370.waxData.solidMesh then
+								v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+							end
+						end
+						if v370.solidify and v370.waxData.solidMesh then
+							v370.waxData.solidMesh.Size = v370.waxData.solidMesh.Size:Lerp(v370.waxData.finalMesh.Size, v339 * 10)
+							v370.waxData.mesh.Size = v370.waxData.mesh.Size:Lerp(Vector3.new(0, 0, 0), v339 * 0.01)
+						else
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+						if v396 then
+							v370.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+							v370.waxData.mesh.Size = v370.waxData.finalMesh.Size
+						end
+					end
+					if v370.toppingData then
+						for v482, v483 in v370.toppingData.model:GetChildren() do
+							v424 = v370.toppingData.originalCF[v483]
+							if not v424 then
+								continue
+							end
+							v425 = v424.Position
+							if v396 then
+								v426 = v_u_28.Configs.SQUISH_STRENGTH
+								v427 = v_u_12[v369.Name]
+								if v427 then
+									v427 = v427.squishStyle
+								end
+								if v427 then
+									v426 = v426 * 1.25
+								end
+								v428 = v_u_28.Configs.SQUISH_RADIUS
+								v429 = v370.toppingData.puffOffsets[v483]
+								v430 = (Vector2.new(v425.X, v425.Z) - Vector2.new(v394.X, v394.Z)).Magnitude / v428
+								v431 = 1 - math.clamp(v430, 0, 1)
+								v432 = v425 + (v429 * 0.5 + v429 * 0.5 * v431)
+								v433 = (v432 - v394).Magnitude / v428
+								v434 = v426 * (1 - math.clamp(v433, 0, 1))
+								v435 = v432 - Vector3.new(0, v434, 0)
+								v436 = v370.mesh.CFrame * (v424.Rotation + v435)
+								v437 = (v483:IsA("Model") and v483:GetPivot() or v483.CFrame):Lerp(v436, v338)
+							else
+								v438 = v370.mesh.CFrame * (v424.Rotation + v425)
+								v437 = (v483:IsA("Model") and v483:GetPivot() or v483.CFrame):Lerp(v438, v339)
+							end
+							v439 = v_u_12[v369.Name]
+							if v439 then
+								v439 = v439.squishStyle
+							end
+							if v439 == "Keycap" then
+								v440 = v369.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+								v441 = v369.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.00025)
+								v369.Mesh.ButterLabel.Color = v440
+								v369.Wax.Mesh.Color = v441
+								v369.SolidWax.Mesh.Color = v441
+								for v484, v485 in v369.Toppings:GetChildren() do
+									v485.SurfaceGui.Frame.TextLabel.TextColor3 = v485.SurfaceGui.Frame.TextLabel.TextColor3:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+								end
+							end
+							if v483:IsA("Model") then
+								v483:PivotTo(v437)
+							else
+								v483.CFrame = v437
+							end
+						end
+					end
+					if not v396 then
+						break
+					end
+					if not v337 or os.clock() - (v370.lastMeshBuild or 0) >= 0.1 then
+						v370.lastMeshBuild = os.clock()
+						v442 = v_u_4:CreateMeshPartAsync(Content.fromObject(v370.editableMesh), {
+							["CollisionFidelity"] = Enum.CollisionFidelity.Default,
+							["RenderFidelity"] = Enum.RenderFidelity.Precise
+						})
+						v370.mesh.Size = v442.Size
+						v370.mesh:ApplyMesh(v442)
+					end
+					v443 = os.clock() - v_u_132
+					v444 = v_u_287
+					v445 = v_u_12[v369.Name]
+					if v445 then
+						v445 = v445.squishStyle
+					end
+					if (v444[v445 or ""] or 0.2) >= v443 or (v342.MoveDirection.Magnitude <= 0 or not v386) then
+						break
+					end
+					v_u_132 = os.clock()
+					if v_u_20.get("Vibrations") then
+						v_u_7:Play()
+					end
+					if v_u_23 and v_u_24 then
+						v446 = v_u_21.getPart(v369, "Wax", 1)
+						if v446 then
+							v446 = v446:WaitForChild("Mesh", 1)
+						end
+						if v369:GetAttribute("HasWax") and (not v446 or v446.Transparency <= 0.7) then
+							v447 = v_u_23[math.random(#v_u_23)]
+						else
+							v447 = v_u_24[math.random(#v_u_24)]
+						end
+						v447.PlaybackSpeed = v_u_25:NextNumber() * 0.8 + 1.2
+						v447:Play()
+						v_u_311(v369)
+					end
+					v448 = v_u_12[v369.Name]
+					if v448 then
+						v448 = v448.squishStyle
+					end
+					if v448 ~= "Keycap" then
+						break
+					end
+					v449 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+					v369.Mesh.ButterLabel.Color = v449
+					v369.Wax.Mesh.Color = v449
+					v369.SolidWax.Mesh.Color = v449
+					if not v369:FindFirstChild("Toppings") then
+						break
+					end
+					for v486, v487 in v369.Toppings:GetChildren() do
+						if (Vector2.new(v341.Position.X, v341.Position.Z) - Vector2.new(v487.Position.X, v487.Position.Z)).Magnitude >= v487.Size.Magnitude / 2 then
+							continue
+						end
+						v487.SurfaceGui.Frame.TextLabel.TextColor3 = v449
+					end
+				else
+					if not v370.isStacked then
+						v372 = v370.wantsEditableMesh
+					end
+					if not v372 or (v370.editableMesh or v349) then
+						continue
+					end
+					if v370.meshRequestedAt == nil then
+						v450 = false
+					else
+						v450 = os.clock() - v370.meshRequestedAt < 10
+					end
+					if v450 or (not v_u_28.EditableMeshesAvailable or (v_u_135 > os.clock() or (os.clock() - (v_u_137[v369] or 0) < 2 or not v_u_144(v370.hitbox, v341)))) then
+						continue
+					end
+					v_u_137[v369] = os.clock()
+					v370.meshRequestedAt = os.clock()
+					v_u_28:initSquishyMesh(v369, nil, true)
+				end
+			end
+		else
+			if v370.editableMesh then
+				v370.editableMesh:Destroy()
+				v370.editableMesh = nil
+			end
+			if v370.waxData and v370.waxData.editableMesh then
+				v370.waxData.editableMesh:Destroy()
+				v370.waxData.editableMesh = nil
+			end
+			local v488 = v370.isStacked
+			if v488 then
+				v488 = table.find(v_u_28.SquishyStack, v369)
+			end
+			if v488 then
+				table.remove(v_u_28.SquishyStack, v488)
+			end
+			v_u_27[v369] = nil
+			local v489 = v_u_131.FilterDescendantsInstances
+			local v490 = table.find(v489, v369)
+			if not v490 then
+				continue
+			end
+			table.remove(v489, v490)
+			v_u_131.FilterDescendantsInstances = v489
+		end
+	end
+end
+local function v_u_516(p_u_492) -- name: onCharacterAdded
+	-- upvalues: (copy) v_u_131, (copy) v_u_10, (copy) v_u_21, (copy) v_u_311, (copy) v_u_12, (ref) v_u_23, (ref) v_u_24
+	local v493 = p_u_492:WaitForChild("Humanoid")
+	local v_u_494 = p_u_492:WaitForChild("HumanoidRootPart")
+	v493.Jumping:Connect(function(p495)
+		-- upvalues: (copy) p_u_492, (copy) v_u_494, (ref) v_u_131, (ref) v_u_10
+		if p495 and p_u_492:FindFirstChild("HumanoidRootPart") then
+			if workspace:Raycast(v_u_494.Position, -v_u_494.CFrame.UpVector * 10, v_u_131) then
+				local v496 = v_u_10.UnstickSound:Clone()
+				v496.PlayOnRemove = true
+				v496.Looped = false
+				v496.Parent = v_u_494
+				v496:Destroy()
+				local v497 = v_u_10.SquishyPopSound:Clone()
+				v497.PlayOnRemove = true
+				v497.Looped = false
+				v497.Parent = v_u_494
+				v497:Destroy()
+			end
+		end
+	end)
+	v493.StateChanged:Connect(function(_, p498)
+		-- upvalues: (copy) p_u_492, (copy) v_u_494, (ref) v_u_131, (ref) v_u_10, (ref) v_u_21, (ref) v_u_311, (ref) v_u_12
+		if p498 == Enum.HumanoidStateType.Landed or not p_u_492:FindFirstChild("HumanoidRootPart") then
+			local v499 = workspace:Raycast(v_u_494.Position, -v_u_494.CFrame.UpVector * 10, v_u_131)
+			if v499 and (v499.Instance.Parent and v499.Instance.Parent:HasTag("Squishy")) then
+				local v500 = v_u_10.CrackLandingSound
+				local v501 = v_u_10.SquishLandingSound
+				local v502 = v_u_21.getPart(v499.Instance.Parent, "Wax"):WaitForChild("Mesh")
+				if v499.Instance.Parent:GetAttribute("HasWax") and v502.Transparency < 0.7 then
+					local v503 = v500:Clone()
+					v503.PlayOnRemove = true
+					v503.Looped = false
+					v503.Parent = v_u_494
+					v503:Destroy()
+				end
+				local v504 = v499.Instance.Parent
+				v_u_311(v504)
+				local v505 = v_u_12[v504.Name]
+				if v505 then
+					v505 = v505.squishStyle
+				end
+				if v505 == "Keycap" then
+					local v506 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+					v504.Mesh.ButterLabel.Color = v506
+					v504.Wax.Mesh.Color = v506
+					v504.SolidWax.Mesh.Color = v506
+					if v504:FindFirstChild("Toppings") then
+						for _, v507 in v504.Toppings:GetChildren() do
+							if (Vector2.new(v_u_494.Position.X, v_u_494.Position.Z) - Vector2.new(v507.Position.X, v507.Position.Z)).Magnitude >= v507.Size.Magnitude / 2 then
+								continue
+							end
+							v507.SurfaceGui.Frame.TextLabel.TextColor3 = v506
+						end
+					end
+				end
+				local v508 = v501:Clone()
+				v508.PlayOnRemove = true
+				v508.Looped = false
+				v508.Parent = v_u_494
+				v508:Destroy()
+			end
+		end
+	end)
+	task.wait(2)
+	local v509 = v_u_494:FindFirstChild("Running")
+	if v509 then
+		v509.Volume = 0
+	end
+	v_u_23 = {}
+	for _, v510 in v_u_10:WaitForChild("CrackSounds"):GetChildren() do
+		local v511 = v510:Clone()
+		v510.Looped = false
+		v510.PlayOnRemove = false
+		local v512 = v_u_23
+		table.insert(v512, v511)
+		v511.Parent = v_u_494
+	end
+	v_u_24 = {}
+	for _, v513 in v_u_10:WaitForChild("SquishySounds"):GetChildren() do
+		local v514 = v513:Clone()
+		v513.Looped = false
+		v513.PlayOnRemove = false
+		local v515 = v_u_24
+		table.insert(v515, v514)
+		v514.Parent = v_u_494
+	end
+end
+local v_u_517 = {}
+local v_u_518 = 0
+local function v_u_524(p519) -- name: takeIncomeSoundSlot
+	-- upvalues: (copy) v_u_517, (ref) v_u_518
+	local v520 = os.clock()
+	for v521 = #v_u_517, 1, -1 do
+		if v_u_517[v521] > v520 then
+			continue
+		end
+		table.remove(v_u_517, v521)
+	end
+	if v520 < v_u_518 or #v_u_517 >= 12 then
+		return false
+	end
+	local v522 = v_u_517
+	local v523 = v520 + p519
+	table.insert(v522, v523)
+	v_u_518 = v520 + p519 / 12
+	return true
+end
+local function v_u_568(p_u_525) -- name: countSquishyStack
+	-- upvalues: (copy) v_u_28, (copy) v_u_2, (copy) v_u_13, (copy) v_u_27, (copy) v_u_18, (copy) v_u_26, (copy) v_u_21, (copy) v_u_12, (copy) v_u_524, (copy) v_u_10, (copy) v_u_311, (copy) v_u_17
+	if #v_u_28.SquishyStack > 0 then
+		task.spawn(function()
+			-- upvalues: (ref) v_u_2, (ref) v_u_13, (ref) v_u_28, (ref) v_u_27, (ref) v_u_18, (ref) v_u_26, (ref) v_u_21, (ref) v_u_12, (ref) v_u_524, (ref) v_u_10, (ref) v_u_311, (ref) v_u_17, (copy) p_u_525
+			local v_u_526 = v_u_2.Character
+			local v_u_527
+			if v_u_526 then
+				v_u_527 = v_u_526:FindFirstChild("HumanoidRootPart")
+			else
+				v_u_527 = v_u_526
+			end
+			if v_u_526 and v_u_527 then
+				local v528 = v_u_13.getBest(v_u_28.SquishyStack)
+				for v_u_529 = #v_u_28.SquishyStack, 1, -1 do
+					local v_u_530 = v_u_28.SquishyStack[v_u_529]
+					local v_u_531 = v_u_27[v_u_530]
+					if not (v_u_531 and v_u_530) then
+						continue
+					end
+					local v532 = (v_u_529 % 2 - 0.5) * 2
+					v_u_531.incomeGui.StudsOffset = Vector3.new(v532, 0, 0)
+					local v533 = v_u_13.getButterBase(v_u_530, v528)
+					local v534 = v_u_531.incomeGui:FindFirstChild("TextLabel")
+					if v534 then
+						v534.Text = ("+$%*"):format((v_u_18(v533)))
+					end
+					task.spawn(function()
+						-- upvalues: (ref) v_u_26, (copy) v_u_526, (copy) v_u_531, (copy) v_u_527, (ref) v_u_21, (copy) v_u_530, (ref) v_u_28, (ref) v_u_12, (copy) v_u_529, (ref) v_u_524, (ref) v_u_10, (ref) v_u_311
+						v_u_26.FilterDescendantsInstances = { v_u_526 }
+						local v535 = workspace:GetPartBoundsInBox(v_u_531.hitbox.CFrame, v_u_531.hitbox.Size, v_u_26)
+						local v536 = v_u_531.hitbox.CFrame:ToObjectSpace(v_u_527.CFrame).Position
+						local _ = v535[1] and (v536.Y >= 0 and v_u_531.canSquish) and true or false
+						if v_u_527 then
+							local _ = (Vector2.new(v_u_531.hitbox.Position.X, v_u_531.hitbox.Position.Z) - Vector2.new(v_u_527.Position.X, v_u_527.Position.Z)).Magnitude
+						end
+						v_u_531.incomeSquish = true
+						v_u_21.pulse(v_u_530, true)
+						if not v_u_531.editableMesh then
+							local v537 = v_u_21.getPart(v_u_530, "Mesh", 1)
+							if v537 and (v_u_28.EditableMeshesAvailable and v_u_28.PreloadedMeshes.ButterSquishy.squishedMesh) then
+								v537:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.squishedMesh)
+								v_u_531.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+							end
+							local v538 = v_u_21.getPart(v_u_530, "Wax", 1)
+							if v538 then
+								v538 = v538:WaitForChild("Mesh", 1)
+							end
+							local v539 = v_u_12[v_u_530.Name]
+							if v539 then
+								v539 = v539.squishStyle
+							end
+							if v539 == "Keycap" then
+								local v540 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+								v_u_530.Mesh.ButterLabel.Color = v540
+								v_u_530.Wax.Mesh.Color = v540
+								v_u_530.SolidWax.Mesh.Color = v540
+							end
+							if v_u_531.waxData and v_u_28.EditableMeshesAvailable then
+								v_u_531.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+								if v538 and (v_u_28.EditableMeshesAvailable and v_u_28.PreloadedMeshes.ButterSquishy.squishedWaxMesh) then
+									v538:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.squishedWaxMesh)
+								end
+							end
+							if v_u_531.toppingData then
+								for _, v541 in v_u_531.toppingData.model:GetChildren() do
+									local v542 = v_u_531.toppingData.originalCF[v541]
+									if not v542 then
+										continue
+									end
+									local v543 = v542.Position
+									local v544 = v_u_28.Configs.SQUISH_STRENGTH
+									local v545 = v_u_28.Configs.SQUISH_RADIUS
+									local v546 = v543 + v_u_531.toppingData.puffOffsets[v541] * 0.5
+									local v547 = v546.Magnitude / v545
+									local v548 = v544 * (1 - math.clamp(v547, 0, 1))
+									local v549 = v546 - Vector3.new(0, v548, 0)
+									local v550 = v_u_531.mesh.CFrame * (v542.Rotation + v549)
+									if v541:IsA("Model") then
+										v541:PivotTo(v550)
+									else
+										v541.CFrame = v550
+									end
+									local v551 = v_u_12[v_u_530.Name]
+									if v551 then
+										v551 = v551.squishStyle
+									end
+									if v551 ~= "Keycap" then
+										continue
+									end
+									v541.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+								end
+							end
+						end
+						local v552 = v_u_529 / 25 + 1
+						if v_u_524(v_u_10.SquishLandingSound.TimeLength / v552) then
+							local v553 = v_u_10.SquishLandingSound:Clone()
+							v553.PlayOnRemove = true
+							v553.Looped = false
+							v553.PlaybackSpeed = v552
+							v553.Parent = v_u_531.mesh
+							v553:Destroy()
+						end
+						v_u_311(v_u_530)
+						v_u_531.incomeTweenIn:Play()
+					end)
+					task.wait(1 / #v_u_28.SquishyStack)
+				end
+				v_u_17:playCollectorIncomeAnimation(p_u_525)
+				task.wait(0.5)
+				for v554 = #v_u_28.SquishyStack, 1, -1 do
+					local v_u_555 = v_u_28.SquishyStack[v554]
+					local v_u_556 = v_u_27[v_u_555]
+					if not v_u_556 then
+						continue
+					end
+					local v557 = (v554 % 2 - 0.5) * 2
+					v_u_556.incomeGui.StudsOffset = Vector3.new(v557, 0, 0)
+					task.spawn(function()
+						-- upvalues: (ref) v_u_26, (copy) v_u_526, (copy) v_u_556, (copy) v_u_527, (ref) v_u_21, (copy) v_u_555, (ref) v_u_28, (ref) v_u_12
+						v_u_26.FilterDescendantsInstances = { v_u_526 }
+						local v558 = workspace:GetPartBoundsInBox(v_u_556.hitbox.CFrame, v_u_556.hitbox.Size, v_u_26)
+						local v559 = v_u_556.hitbox.CFrame:ToObjectSpace(v_u_527.CFrame).Position
+						local _ = v558[1] and (v559.Y >= 0 and v_u_556.canSquish) and true or false
+						if v_u_527 then
+							local _ = (Vector2.new(v_u_556.hitbox.Position.X, v_u_556.hitbox.Position.Z) - Vector2.new(v_u_527.Position.X, v_u_527.Position.Z)).Magnitude
+						end
+						v_u_556.incomeTweenOut:Play()
+						if v_u_527 then
+							local _ = (Vector2.new(v_u_556.hitbox.Position.X, v_u_556.hitbox.Position.Z) - Vector2.new(v_u_527.Position.X, v_u_527.Position.Z)).Magnitude
+						end
+						v_u_556.incomeSquish = false
+						v_u_21.pulse(v_u_555, false)
+						if not v_u_556.editableMesh then
+							local v560 = v_u_21.getPart(v_u_555, "Mesh", 1)
+							if v560 and (v_u_28.PreloadedMeshes.ButterSquishy.originalMesh and v_u_28.EditableMeshesAvailable) then
+								v560:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalMesh)
+								v_u_556.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+							end
+							local v561 = v_u_21.getPart(v_u_555, "Wax", 1)
+							if v561 then
+								v561 = v561:WaitForChild("Mesh", 1)
+							end
+							local v562 = v_u_12[v_u_555.Name]
+							if v562 then
+								v562 = v562.squishStyle
+							end
+							if v562 == "Keycap" then
+								local v563 = Color3.fromRGB(90, 90, 90)
+								v_u_555.Mesh.ButterLabel.Color = v563
+								v_u_555.Wax.Mesh.Color = v563
+								v_u_555.SolidWax.Mesh.Color = v563
+							end
+							if v561 and (v_u_556.waxData and (v_u_556.mesh and (v_u_556.mesh.Parent and v_u_28.EditableMeshesAvailable))) then
+								v561:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+								v_u_556.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+							end
+							if v_u_556.toppingData then
+								for _, v564 in v_u_556.toppingData.model:GetChildren() do
+									local v565 = v_u_556.toppingData.originalCF[v564]
+									if not v565 then
+										continue
+									end
+									local v566 = v_u_556.mesh.CFrame * (v565.Rotation + v565.Position)
+									if v564:IsA("Model") then
+										v564:PivotTo(v566)
+									else
+										v564.CFrame = v566
+									end
+									local v567 = v_u_12[v_u_555.Name]
+									if v567 then
+										v567 = v567.squishStyle
+									end
+									if v567 ~= "Keycap" then
+										continue
+									end
+									v564.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+								end
+							end
+						end
+					end)
+					task.wait()
+				end
+			end
+		end)
+	end
+end
+local function v_u_583(p569, p570, p571, p572) -- name: revealCrate
+	-- upvalues: (copy) v_u_9, (copy) v_u_19
+	local v573 = v_u_9:WaitForChild("Crates")[p569]:Clone()
+	local v574 = p572.CFrame * CFrame.Angles(0, 3.141592653589793, 0)
+	v_u_9.ShadowHighlight:Clone().Parent = v573
+	v573:ScaleTo(0.8)
+	v573.Parent = p571
+	local v575 = os.clock()
+	while os.clock() - v575 < 1 do
+		local v576 = os.clock() - v575
+		local v577 = v573:GetScale()
+		local v578 = v576 < 0.1 and 1 or (v576 < 0.6 and 1.3 or 0.001)
+		local v579 = v576 < 0.1 and 0.1 or (v576 < 0.6 and 0.05 or 0.4)
+		v573:ScaleTo(v577 + (v578 - v577) * v579)
+		local v580 = os.clock() * 5
+		local v581 = math.sin(v580) * 1 + 2
+		v573:PivotTo(v574 + Vector3.new(0, v581, 0))
+		task.wait()
+	end
+	p571:ClearAllChildren()
+	local v582 = p572:FindFirstChild((("%*Sound"):format(p570)))
+	if v582 then
+		v582:Play()
+	end
+	if p570 == "Mythic" then
+		v_u_19.Fireworks.Play({
+			["Origin"] = nil,
+			["CameraShakeIntensity"] = 0,
+			["SoundVolume"] = 0.3,
+			["Origin"] = p572
+		})
+	end
+end
+local function v_u_590(p584) -- name: playCelestialReveal
+	-- upvalues: (copy) v_u_19, (copy) v_u_9
+	local v585 = p584:WaitForChild("MythicSound")
+	local v586 = p584:WaitForChild("CelestialSound")
+	v585:Play()
+	v586:Play()
+	v_u_19.Fireworks.Play({
+		["Origin"] = nil,
+		["CameraShakeIntensity"] = 0,
+		["SoundVolume"] = 0.3,
+		["Origin"] = p584
+	})
+	local v587 = v_u_9:WaitForChild("CelestialStarfall")
+	local v588 = Instance.new("Part")
+	v588.Name = "CelestialStarfall"
+	v588.Anchored = true
+	v588.CanCollide = false
+	v588.CanTouch = false
+	v588.CanQuery = false
+	v588.Transparency = 1
+	v588.Size = Vector3.new(30, 1, 14)
+	v588.CFrame = p584.CFrame + Vector3.new(0, 16, 0)
+	v588.Parent = workspace
+	local v589 = v587:Clone()
+	v589.Parent = v588
+	v589:Emit(v587:GetAttribute("EmitCount") or 45)
+	game:GetService("Debris"):AddItem(v588, 5)
+end
+local function v_u_596(p_u_591) -- name: playDivineReveal
+	-- upvalues: (copy) v_u_590, (copy) v_u_9, (copy) v_u_19
+	v_u_590(p_u_591)
+	p_u_591:WaitForChild("DivineSound"):Play()
+	local v592 = v_u_9:WaitForChild("DivineStarfall")
+	local v593 = Instance.new("Part")
+	v593.Name = "DivineStarfall"
+	v593.Anchored = true
+	v593.CanCollide = false
+	v593.CanTouch = false
+	v593.CanQuery = false
+	v593.Transparency = 1
+	v593.Size = Vector3.new(36, 1, 18)
+	v593.CFrame = p_u_591.CFrame + Vector3.new(0, 18, 0)
+	v593.Parent = workspace
+	local v594 = v592:Clone()
+	v594.Parent = v593
+	v594:Emit(v592:GetAttribute("EmitCount") or 60)
+	game:GetService("Debris"):AddItem(v593, 6)
+	task.delay(0.6, function()
+		-- upvalues: (ref) v_u_19, (copy) p_u_591
+		local v595 = {
+			["Origin"] = nil,
+			["CameraShakeIntensity"] = 0,
+			["SoundVolume"] = 0.3,
+			["Origin"] = p_u_591
+		}
+		v_u_19.Fireworks.Play(v595)
+	end)
+end
+local function v_u_603(p597) -- name: playDreamReveal
+	-- upvalues: (copy) v_u_19, (copy) v_u_9
+	local v598 = p597:WaitForChild("MythicSound")
+	local v599 = p597:WaitForChild("DreamSound")
+	v598:Play()
+	v599:Play()
+	v_u_19.Fireworks.Play({
+		["Origin"] = nil,
+		["CameraShakeIntensity"] = 0,
+		["SoundVolume"] = 0.3,
+		["Origin"] = p597
+	})
+	local v600 = v_u_9:WaitForChild("DreamStarfall")
+	local v601 = Instance.new("Part")
+	v601.Name = "DreamStarfall"
+	v601.Anchored = true
+	v601.CanCollide = false
+	v601.CanTouch = false
+	v601.CanQuery = false
+	v601.Transparency = 1
+	v601.Size = Vector3.new(36, 1, 18)
+	v601.CFrame = p597.CFrame + Vector3.new(0, 18, 0)
+	v601.Parent = workspace
+	local v602 = v600:Clone()
+	v602.Parent = v601
+	v602:Emit(v600:GetAttribute("EmitCount") or 60)
+	game:GetService("Debris"):AddItem(v601, 6)
+end
+local function v_u_611(p_u_604) -- name: playSugarRushReveal
+	-- upvalues: (copy) v_u_19, (copy) v_u_9
+	local v605 = p_u_604:WaitForChild("MythicSound")
+	local v606 = p_u_604:WaitForChild("Sugar RushSound")
+	v605:Play()
+	v606:Play()
+	v_u_19.Fireworks.Play({
+		["Origin"] = nil,
+		["CameraShakeIntensity"] = 0,
+		["SoundVolume"] = 0.3,
+		["Origin"] = p_u_604
+	})
+	local v607 = v_u_9:WaitForChild("Sugar RushStarfall")
+	local v608 = Instance.new("Part")
+	v608.Name = "SugarRushStarfall"
+	v608.Anchored = true
+	v608.CanCollide = false
+	v608.CanTouch = false
+	v608.CanQuery = false
+	v608.Transparency = 1
+	v608.Size = Vector3.new(36, 1, 18)
+	v608.CFrame = p_u_604.CFrame + Vector3.new(0, 16, 0)
+	v608.Parent = workspace
+	local v609 = v607:Clone()
+	v609.Parent = v608
+	v609:Emit(v607:GetAttribute("EmitCount") or 70)
+	game:GetService("Debris"):AddItem(v608, 6)
+	task.delay(0.7, function()
+		-- upvalues: (ref) v_u_19, (copy) p_u_604
+		local v610 = {
+			["Origin"] = nil,
+			["CameraShakeIntensity"] = 0,
+			["SoundVolume"] = 0.3,
+			["Origin"] = p_u_604
+		}
+		v_u_19.Fireworks.Play(v610)
+	end)
+end
+local function v_u_619(p_u_612) -- name: playPicnicReveal
+	-- upvalues: (copy) v_u_19, (copy) v_u_9
+	local v613 = p_u_612:WaitForChild("MythicSound")
+	local v614 = p_u_612:WaitForChild("PicnicSound")
+	v613:Play()
+	v614:Play()
+	v_u_19.Fireworks.Play({
+		["Origin"] = nil,
+		["CameraShakeIntensity"] = 0,
+		["SoundVolume"] = 0.3,
+		["Origin"] = p_u_612
+	})
+	local v615 = v_u_9:WaitForChild("PicnicStarfall")
+	local v616 = Instance.new("Part")
+	v616.Name = "PicnicStarfall"
+	v616.Anchored = true
+	v616.CanCollide = false
+	v616.CanTouch = false
+	v616.CanQuery = false
+	v616.Transparency = 1
+	v616.Size = Vector3.new(36, 1, 18)
+	v616.CFrame = p_u_612.CFrame + Vector3.new(0, 16, 0)
+	v616.Parent = workspace
+	local v617 = v615:Clone()
+	v617.Parent = v616
+	v617:Emit(v615:GetAttribute("EmitCount") or 80)
+	game:GetService("Debris"):AddItem(v616, 6)
+	task.delay(0.6, function()
+		-- upvalues: (ref) v_u_19, (copy) p_u_612
+		local v618 = {
+			["Origin"] = nil,
+			["CameraShakeIntensity"] = 0,
+			["SoundVolume"] = 0.3,
+			["Origin"] = p_u_612
+		}
+		v_u_19.Fireworks.Play(v618)
+	end)
+end
+local function v_u_662(p620, p621) -- name: squishyRollAnimation
+	-- upvalues: (copy) v_u_17, (copy) v_u_9, (copy) v_u_25, (copy) v_u_12, (copy) v_u_583, (copy) v_u_19, (copy) v_u_590, (copy) v_u_596, (copy) v_u_603, (copy) v_u_611, (copy) v_u_619
+	local v622 = v_u_17.PlotModel
+	if v622 then
+		local v623 = v_u_9:WaitForChild("Squishies"):GetChildren()
+		local v624 = v622:WaitForChild("SquishyShadows")
+		local v625 = v622:WaitForChild("RolledSquishyPlaceHolder")
+		local v626 = os.clock()
+		local v627 = 0
+		local v628 = nil
+		while os.clock() - v626 < 1 do
+			v627 = v627 + 1
+			v628 = v625:WaitForChild("TickSound", 1)
+			if v628 then
+				v628 = v628:Clone()
+				v628.Parent = v625
+				v628:Destroy()
+			end
+			v624:ClearAllChildren()
+			local v629 = v623[v_u_25:NextInteger(1, #v623)]:Clone()
+			if v_u_12[v629.Name].rarity == "Limited" then
+				repeat
+					v629 = v623[v_u_25:NextInteger(1, #v623)]:Clone()
+					task.wait()
+				until v_u_12[v629.Name].rarity ~= "Limited"
+			end
+			local v630 = v629:WaitForChild("Hitbox"):WaitForChild("InfoGui")
+			local v631 = v630:WaitForChild("PriceText")
+			local v632 = v630:WaitForChild("NameText")
+			local v633 = v630:WaitForChild("RarityText")
+			v631.Visible = false
+			v632.Visible = false
+			v633.Visible = true
+			v629:WaitForChild("Mesh").Transparency = 0
+			if v629:FindFirstChild("Toppings") and v629.Name ~= "MozzarellaButter" then
+				for _, v634 in v629:WaitForChild("Toppings"):GetChildren() do
+					if v634:IsA("Model") then
+						for _, v635 in v634:GetDescendants() do
+							if not v635:IsA("BasePart") or v635:GetAttribute("SeeThrough") then
+								continue
+							end
+							v635.Transparency = 0
+						end
+					else
+						v634.Transparency = 0
+					end
+				end
+			end
+			v_u_9.ShadowHighlight:Clone().Parent = v629
+			v629:ScaleTo(0.8)
+			v629.Parent = v624
+			local v636 = os.clock()
+			while os.clock() - v636 < v627 * 0.01 + 0.03 do
+				local v637 = v629:GetScale()
+				v629:ScaleTo(v637 + (1 - v637) * 0.1)
+				local v638 = v625.CFrame
+				local v639 = os.clock() * 5
+				local v640 = math.sin(v639) * 1 + 2
+				v629:PivotTo(v638 + Vector3.new(0, v640, 0))
+				task.wait()
+			end
+		end
+		if v628 then
+			local v641 = v628:Clone()
+			v641.Parent = v625
+			v641:Destroy()
+		end
+		v624:ClearAllChildren()
+		if v_u_9:WaitForChild("Crates"):FindFirstChild(p620) then
+			v_u_583(p620, p621, v624, v625)
+			return
+		else
+			local v642 = v_u_9.Squishies[p620]:Clone()
+			local v643 = v642:WaitForChild("Hitbox"):WaitForChild("InfoGui")
+			local v644 = v643:WaitForChild("PriceText")
+			local v645 = v643:WaitForChild("NameText")
+			local v646 = v643:WaitForChild("RarityText")
+			v644.Visible = false
+			v645.Visible = false
+			v646.Visible = true
+			v642:WaitForChild("Mesh").Transparency = 0
+			if v642:FindFirstChild("Toppings") and v642.Name ~= "MozzarellaButter" then
+				for _, v647 in v642:WaitForChild("Toppings"):GetChildren() do
+					if v647:IsA("Model") then
+						for _, v648 in v647:GetDescendants() do
+							if not v648:IsA("BasePart") or v648:GetAttribute("SeeThrough") then
+								continue
+							end
+							v648.Transparency = 0
+						end
+					else
+						v647.Transparency = 0
+					end
+				end
+			end
+			v_u_9.ShadowHighlight:Clone().Parent = v642
+			v642:ScaleTo(0.8)
+			v642.Parent = v624
+			local v649 = os.clock()
+			while os.clock() - v649 < 0.1 do
+				local v650 = v642:GetScale()
+				v642:ScaleTo(v650 + (1 - v650) * 0.1)
+				local v651 = v625.CFrame
+				local v652 = os.clock() * 5
+				local v653 = math.sin(v652) * 1 + 2
+				v642:PivotTo(v651 + Vector3.new(0, v653, 0))
+				task.wait()
+			end
+			while os.clock() - v649 < 0.6 do
+				local v654 = v642:GetScale()
+				v642:ScaleTo(v654 + (1.3 - v654) * 0.05)
+				local v655 = v625.CFrame
+				local v656 = os.clock() * 5
+				local v657 = math.sin(v656) * 1 + 2
+				v642:PivotTo(v655 + Vector3.new(0, v657, 0))
+				task.wait()
+			end
+			while os.clock() - v649 < 1 do
+				local v658 = v642:GetScale()
+				v642:ScaleTo(v658 + (0.001 - v658) * 0.4)
+				local v659 = v625.CFrame
+				local v660 = os.clock() * 5
+				local v661 = math.sin(v660) * 1 + 2
+				v642:PivotTo(v659 + Vector3.new(0, v661, 0))
+				task.wait()
+			end
+			v624:ClearAllChildren()
+			if p621 == "Common" then
+				v625:WaitForChild("CommonSound"):Play()
+				return
+			elseif p621 == "Rare" then
+				v625:WaitForChild("RareSound"):Play()
+				return
+			elseif p621 == "Epic" then
+				v625:WaitForChild("EpicSound"):Play()
+				return
+			elseif p621 == "Legendary" then
+				v625:WaitForChild("LegendarySound"):Play()
+				return
+			elseif p621 == "Mythic" then
+				v625:WaitForChild("MythicSound"):Play()
+				v_u_19.Fireworks.Play({
+					["Origin"] = nil,
+					["CameraShakeIntensity"] = 0,
+					["SoundVolume"] = 0.3,
+					["Origin"] = v625
+				})
+				return
+			elseif p621 == "Celestial" then
+				v_u_590(v625)
+				return
+			elseif p621 == "Divine" then
+				v_u_596(v625)
+				return
+			elseif p621 == "Dream" then
+				v_u_603(v625)
+				return
+			elseif p621 == "Sugar Rush" then
+				v_u_611(v625)
+			elseif p621 == "Picnic" then
+				v_u_619(v625)
+			end
+		end
+	else
+		return
+	end
+end
+local function v_u_666(p663) -- name: checkRolledSquishyPrice
+	-- upvalues: (copy) v_u_2, (copy) v_u_12
+	if p663 and p663:IsA("Model") then
+		local v664 = p663:WaitForChild("Hitbox"):WaitForChild("InfoGui"):WaitForChild("PriceText")
+		local v665 = v_u_2:WaitForChild("MoneyValue")
+		if v_u_12[p663.Name].price > v665.Value then
+			v664.TextColor3 = Color3.fromRGB(255, 19, 19)
+		else
+			v664.TextColor3 = Color3.new(1, 1, 1)
+		end
+	else
+		return
+	end
+end
+local function v_u_673() -- name: updateGivePrompts
+	-- upvalues: (copy) v_u_2, (copy) v_u_14, (copy) v_u_1
+	local v667 = v_u_2:GetAttribute("SquishyEquipped")
+	local v668 = v667 ~= nil
+	local v669 = typeof(v667) ~= "string" and 1 or v_u_14.stationsNeeded(v667)
+	for _, v670 in v_u_1:GetPlayers() do
+		local v671 = v670.Character
+		if v671 then
+			v671 = v671:FindFirstChild("HumanoidRootPart")
+		end
+		if v671 then
+			v671 = v671:FindFirstChild("GivePrompt")
+		end
+		if not v671 then
+			continue
+		end
+		local v672 = v670:GetAttribute("WaxStations")
+		v671.Enabled = v668
+		v671.ObjectText = (typeof(v672) ~= "number" or v672 >= v669) and "" or ("Needs %* wax stations"):format(v669)
+	end
+end
+local function v_u_678(p_u_674, p675) -- name: attachGivePrompt
+	-- upvalues: (copy) v_u_9, (copy) v_u_2, (copy) v_u_673, (copy) v_u_1, (copy) v_u_8
+	if not p675:FindFirstChild("GivePrompt") then
+		local v676 = v_u_9.GivePrompt:Clone()
+		v676.Enabled = v_u_2:GetAttribute("SquishyEquipped") ~= nil
+		v676.Parent = p675
+		v_u_673()
+		v676.Triggered:Connect(function(p677)
+			-- upvalues: (ref) v_u_2, (copy) p_u_674, (ref) v_u_1, (ref) v_u_8
+			if p677 == v_u_2 and (p_u_674 and (p_u_674.Parent and p_u_674.Parent == v_u_1)) then
+				v_u_8.GiveSquishy:FireServer(p_u_674)
+			end
+		end)
+	end
+end
+local v_u_679 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_684(p_u_680, p681) -- name: onOtherCharacterAdded
+	-- upvalues: (copy) v_u_679, (copy) v_u_678
+	if not v_u_679[p681] then
+		v_u_679[p681] = true
+		local v682 = p681:FindFirstChild("HumanoidRootPart")
+		if v682 and v682:IsA("BasePart") then
+			v_u_678(p_u_680, v682)
+		end
+		p681.ChildAdded:Connect(function(p683)
+			-- upvalues: (ref) v_u_678, (copy) p_u_680
+			if p683.Name == "HumanoidRootPart" and p683:IsA("BasePart") then
+				v_u_678(p_u_680, p683)
+			end
+		end)
+	end
+end
+local function v_u_686(p_u_685) -- name: onOtherPlayerAdded
+	-- upvalues: (copy) v_u_2, (copy) v_u_684, (copy) v_u_673
+	if p_u_685 ~= v_u_2 then
+		if p_u_685.Character then
+			v_u_684(p_u_685, p_u_685.Character)
+		end
+		p_u_685:GetPropertyChangedSignal("Character"):Connect(function()
+			-- upvalues: (copy) p_u_685, (ref) v_u_684
+			if p_u_685.Character then
+				v_u_684(p_u_685, p_u_685.Character)
+			end
+		end)
+		p_u_685:GetAttributeChangedSignal("WaxStations"):Connect(v_u_673)
+	end
+end
+local function v_u_688(_, p687) -- name: markStacked
+	-- upvalues: (copy) v_u_28
+	p687.isStacked = true
+	if p687.editableMesh then
+		p687.editableMesh:Destroy()
+		p687.editableMesh = nil
+		if p687.waxData and p687.waxData.editableMesh then
+			p687.waxData.editableMesh:Destroy()
+			p687.waxData.editableMesh = nil
+		end
+	end
+	if p687.mesh and (p687.mesh.Parent and v_u_28.EditableMeshesAvailable) then
+		p687.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalMesh)
+		p687.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+	end
+	if p687.waxData.mesh and (p687.waxData.mesh.Parent and v_u_28.EditableMeshesAvailable) then
+		p687.waxData.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+		p687.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+		p687.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+	end
+end
+local function v_u_691(p689) -- name: revealIndexEntry
+	-- upvalues: (copy) v_u_3, (copy) v_u_12
+	local v690 = v_u_3:WaitForChild("MainGui"):WaitForChild("SquishyIndexGui"):WaitForChild("ScrollingFrame"):WaitForChild(p689)
+	v690:WaitForChild("ViewportFrame").ImageColor3 = Color3.new(1, 1, 1)
+	v690:WaitForChild("NameLabel").Text = v_u_12[p689].displayName
+	v690:WaitForChild("IncomeLabel").Visible = true
+end
+local function v_u_700(p692)
+	-- upvalues: (copy) v_u_12, (copy) v_u_691, (copy) v_u_27, (copy) v_u_688
+	local v693 = table.clone(p692)
+	local v694 = os.clock()
+	local v695 = {}
+	for _, v696 in p692 do
+		if v695[v696.Name] or not v_u_12[v696.Name] then
+			continue
+		end
+		v695[v696.Name] = true
+		task.spawn(v_u_691, v696.Name)
+	end
+	while #v693 > 0 and os.clock() - v694 < 60 do
+		for v697 = #v693, 1, -1 do
+			local v698 = v693[v697]
+			local v699 = v_u_27[v698]
+			if not v699 and v698.Parent then
+				continue
+			end
+			table.remove(v693, v697)
+			if not v699 then
+				continue
+			end
+			v_u_688(v698, v699)
+		end
+		if #v693 <= 0 then
+			break
+		end
+		task.wait(0.5)
+	end
+end
+function v_u_28.init(_) -- name: init
+	-- upvalues: (copy) v_u_5, (copy) v_u_491, (copy) v_u_28, (copy) v_u_17, (copy) v_u_2, (copy) v_u_516, (copy) v_u_8, (copy) v_u_568, (copy) v_u_662, (ref) v_u_700, (copy) v_u_3, (copy) v_u_27, (copy) v_u_12, (copy) v_u_666, (copy) v_u_9, (copy) v_u_1, (copy) v_u_686, (copy) v_u_673
+	v_u_5.RenderStepped:Connect(v_u_491)
+	require(script:WaitForChild("Visiting")).start(v_u_28, function()
+		-- upvalues: (ref) v_u_17
+		return v_u_17.PlotModel
+	end)
+	if v_u_2.Character then
+		task.spawn(v_u_516, v_u_2.Character)
+	end
+	v_u_2.CharacterAdded:Connect(v_u_516)
+	v_u_8:WaitForChild("CountSquishyStack").OnClientEvent:Connect(v_u_568)
+	v_u_8:WaitForChild("SquishyRollAnimation").OnClientEvent:Connect(v_u_662)
+	v_u_8:WaitForChild("InitSquishy").OnClientEvent:Connect(function(p701, p702)
+		-- upvalues: (ref) v_u_28
+		v_u_28:initSquishyMesh(p701, p702)
+	end)
+	v_u_8:WaitForChild("UpdateSquishyStack").OnClientEvent:Connect(function(p703, p_u_704, p705)
+		-- upvalues: (ref) v_u_28, (ref) v_u_700, (ref) v_u_3, (ref) v_u_27, (ref) v_u_12
+		v_u_28.SquishyStack = p703
+		if p705 then
+			task.spawn(v_u_700, p703)
+		end
+		local v706 = v_u_3:FindFirstChild("MainGui")
+		if v706 then
+			v706 = v706:FindFirstChild("TeleportGui")
+		end
+		if v706 then
+			v706 = v706:FindFirstChild("StackButton")
+		end
+		if v706 then
+			if #v_u_28.SquishyStack >= 3 then
+				v706.Visible = true
+			else
+				v706.Visible = false
+			end
+		end
+		if p_u_704 then
+			repeat
+				task.wait(0.5)
+				local v707 = v_u_27[p_u_704]
+			until v707
+			v707.isStacked = true
+			if v707.editableMesh then
+				v707.editableMesh:Destroy()
+				v707.editableMesh = nil
+				if v707.waxData and v707.waxData.editableMesh then
+					v707.waxData.editableMesh:Destroy()
+					v707.waxData.editableMesh = nil
+				end
+			end
+			if v707.mesh and (v707.mesh.Parent and v_u_28.EditableMeshesAvailable) then
+				v707.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalMesh)
+				v707.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.meshSize
+			end
+			if v707.waxData.mesh and (v707.waxData.mesh.Parent and v_u_28.EditableMeshesAvailable) then
+				v707.waxData.mesh:ApplyMesh(v_u_28.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+				v707.waxData.mesh.Size = v_u_28.PreloadedMeshes.ButterSquishy.waxMeshSize
+				v707.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+			end
+			task.spawn(function()
+				-- upvalues: (ref) v_u_3, (copy) p_u_704, (ref) v_u_12
+				local v708 = v_u_3:WaitForChild("MainGui"):WaitForChild("SquishyIndexGui"):WaitForChild("ScrollingFrame"):WaitForChild(p_u_704.Name)
+				v708:WaitForChild("ViewportFrame").ImageColor3 = Color3.new(1, 1, 1)
+				v708:WaitForChild("NameLabel").Text = v_u_12[p_u_704.Name].displayName
+				v708:WaitForChild("IncomeLabel").Visible = true
+			end)
+		end
+	end)
+	v_u_2:WaitForChild("MoneyValue").Changed:Connect(function(_)
+		-- upvalues: (ref) v_u_17, (ref) v_u_666
+		local v709 = v_u_17.PlotModel:WaitForChild("RolledSquishy"):FindFirstChildWhichIsA("Model")
+		if v709 then
+			v_u_666(v709)
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_666, (ref) v_u_9, (ref) v_u_28
+		while not v_u_17.PlotModel do
+			task.wait()
+		end
+		v_u_17.PlotModel:WaitForChild("RolledSquishy").ChildAdded:Connect(v_u_666)
+		for _, v710 in { "LimitedSquishyPlaceHolder" } do
+			local v711 = v_u_17.PlotModel:WaitForChild(v710)
+			local v712 = v_u_9.LimitedSquishy[v711:GetAttribute("LimitedSquishy")]:Clone()
+			v712:PivotTo(v711.CFrame)
+			v712.Mesh.CanCollide = true
+			v712.Parent = v711
+			v_u_28:initSquishyMesh(v712)
+		end
+	end)
+	for _, v_u_713 in v_u_1:GetChildren() do
+		task.spawn(function()
+			-- upvalues: (ref) v_u_686, (copy) v_u_713
+			v_u_686(v_u_713)
+		end)
+	end
+	v_u_1.PlayerAdded:Connect(v_u_686)
+	v_u_2:GetAttributeChangedSignal("SquishyEquipped"):Connect(v_u_673)
+end
+return v_u_28
