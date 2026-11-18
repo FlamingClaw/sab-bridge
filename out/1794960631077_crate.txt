@@ -11,3 +11,4 @@
 } dist 25
 659.12 prompt enabled true maxdist 14
 659.12 TEST2 fireproximityprompt from afar -> true nil
+659.42 CrateUpdate nil nil opened nil price nil win false prize nil dist 25
