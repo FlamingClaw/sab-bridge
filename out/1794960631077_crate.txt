@@ -9,3 +9,4 @@
 659.12 TEST1 direct open -> true {
   ok = false,
 } dist 25
+659.12 prompt enabled true maxdist 14
