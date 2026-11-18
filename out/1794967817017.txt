@@ -1,0 +1,78 @@
+#1794967817017 OK in 2474.72s
+watching station	2	id	4c58e1db8e15	left	43:06
+20:10:19 left=2587 team=farm want=farm glazeFor=- tgOn=false
+20:46:12 left=291 team=full want=full glazeFor=- tgOn=false
+20:50:32 left=30 team=full want=glaze glazeFor=2 tgOn=false
+20:50:32 left=37 team=glaze want=glaze glazeFor=2 tgOn=false
+20:51:26 left=8976 team=full want=full glazeFor=- tgOn=false
+20:51:26 station cleared
+finished	1	glazed	0	switches	14
+20:25:04 SOLD Cantaloupe Butter
+20:26:01 ADOPTED Kangaroo
+20:26:43 ROLL ApplePieButter [Picnic] = TARGET
+20:26:46 BOUGHT Apple Pie Butter for $0 via zap
+20:26:46 team: wax - placing a butter
+20:26:47 WAXED Apple Pie Butter #2 at 18 via zap
+20:26:48 team: farm
+20:27:01 Picnic Crate is waiting on your stand
+20:27:03 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+20:27:06 SOLD Cantaloupe Butter
+20:27:15 ADOPTED Kangaroo
+20:28:34 ADOPTED Kangaroo
+20:28:46 FUSED 7 Kangaroo -> Big Kangaroo
+20:29:03 Picnic Crate is waiting on your stand
+20:29:03 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+20:29:07 SOLD Cantaloupe Butter
+20:31:05 Sugar Rush Crate is waiting on your stand
+20:31:05 Sugar Rush Crate is not ticked - leaving it to the game
+20:33:07 Picnic Crate is waiting on your stand
+20:33:07 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+20:33:11 SOLD Cantaloupe Butter
+20:35:08 Sugar Rush Crate is waiting on your stand
+20:35:08 Sugar Rush Crate is not ticked - leaving it to the game
+20:36:26 WISHED for Boba Axolotl ($14B)
+20:37:10 Picnic Crate is waiting on your stand
+20:37:11 OPENED Picnic Crate -> Strawberry Shortcake Butter (no window)
+20:37:14 SOLD Strawberry Shortcake Butter
+20:38:43 health: 15 fps, 731 MB (peak 800)
+20:39:12 Sugar Rush Crate is waiting on your stand
+20:39:12 Sugar Rush Crate is not ticked - leaving it to the game
+20:40:23 WISHED for Unicorn ($160B)
+20:40:23 WISHED for Kitsune ($320B)
+20:40:25 WISHED for Snail ($440T)
+20:40:25 WISHED for Triceratops ($520T)
+20:40:26 WISHED for Elephant ($560T)
+20:40:26 WISHED for Goldfish ($720T)
+20:41:14 Sugar Rush Crate is waiting on your stand
+20:41:14 Sugar Rush Crate is not ticked - leaving it to the game
+20:42:31 ROLL ApplePieButter [Picnic] = TARGET
+20:42:34 BOUGHT Apple Pie Butter for $0 via zap
+20:42:34 team: wax - placing a butter
+20:42:36 WAXED Apple Pie Butter #3 at 15 via hold
+20:42:37 team: farm
+20:43:15 Sugar Rush Crate is waiting on your stand
+20:43:16 Sugar Rush Crate is not ticked - leaving it to the game
+20:45:17 ADOPTED Kitsune
+20:45:17 Sugar Rush Crate is waiting on your stand
+20:45:17 Sugar Rush Crate is not ticked - leaving it to the game
+20:46:05 ROLL ApplePieButter [Picnic] = TARGET
+20:46:08 BOUGHT Apple Pie Butter for $0 via hold
+20:46:08 team: wax - placing a butter
+20:46:09 WAXED Apple Pie Butter #4 at 17 via hold
+20:46:10 team: full - every station is busy
+20:47:19 Picnic Crate is waiting on your stand
+20:47:23 Picnic Crate found waiting on your stand
+20:47:24 OPENED Picnic Crate -> Cinnamon Roll Butter (no window)
+20:47:27 SOLD Cinnamon Roll Butter
+20:47:54 ROLL ApplePieButter [Picnic] = TARGET
+20:50:32 team: glaze - station 2 finishes soon
+20:51:19 team: full - every station is busy
+20:51:19 wax done on station 2: Apple Pie Butter, no glaze (stack 100/100)
+20:51:20 team: farm
+20:51:20 BOUGHT Apple Pie Butter for $0 via hold
+20:51:21 team: wax - placing a butter
+20:51:23 Picnic Crate is waiting on your stand
+20:51:24 WAXED Apple Pie Butter #5 at 2 via zap
+20:51:24 team: full - every station is busy
+20:51:24 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+20:51:28 SOLD Cantaloupe Butter
