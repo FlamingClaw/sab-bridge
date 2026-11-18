@@ -1,0 +1,9 @@
+#1794963058311 OK in 42.63s
+v25+perf loaded, running=true
+normal: 22.5
+LITE (149 labels, 0 effects off): 19.1
+LITE + HUD hidden: 21.9
+LITE + HUD + 3D off: 25.7
+LITE only again: 27.4
+all off: 20.5
+mem	656.42578125	peak	656.98046875	fps counter	18.200394923095967
