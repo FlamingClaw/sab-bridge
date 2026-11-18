@@ -1,0 +1,127 @@
+local v_u_1 = game:GetService("TweenService")
+local v_u_2 = {}
+local v_u_3 = {
+	["go"] = {
+		["gradient"] = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.new(0.803333, 0.95, 0.683333)),
+			ColorSequenceKeypoint.new(0.47, Color3.new(0.621961, 0.867843, 0.523922)),
+			ColorSequenceKeypoint.new(0.5, Color3.new(0.501961, 0.807843, 0.439216)),
+			ColorSequenceKeypoint.new(1, Color3.new(0.366667, 0.696078, 0.35098))
+		}),
+		["stroke"] = Color3.fromRGB(36, 96, 40)
+	},
+	["ready"] = {
+		["gradient"] = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.new(1, 0.683333, 0.65)),
+			ColorSequenceKeypoint.new(0.47, Color3.new(0.967647, 0.489412, 0.458824)),
+			ColorSequenceKeypoint.new(0.5, Color3.new(0.941176, 0.376471, 0.352941)),
+			ColorSequenceKeypoint.new(1, Color3.new(0.838235, 0.276471, 0.276471))
+		}),
+		["stroke"] = Color3.fromRGB(122, 44, 44)
+	},
+	["grey"] = {
+		["gradient"] = ColorSequence.new(Color3.fromRGB(205, 200, 195), Color3.fromRGB(150, 145, 140)),
+		["stroke"] = Color3.fromRGB(95, 90, 85)
+	}
+}
+local v_u_4 = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_5 = nil
+local v_u_6 = nil
+local v_u_7 = nil
+local v_u_8 = nil
+local v_u_9 = {}
+local v_u_10 = nil
+local function v_u_11() end
+local v_u_12 = false
+function v_u_2.left(p13) -- name: left
+	-- upvalues: (ref) v_u_10
+	local v14 = p13 or v_u_10
+	if not v14 then
+		return 0
+	end
+	local v15 = (v14.lockedUntil or 0) - workspace:GetServerTimeNow()
+	return math.max(0, v15)
+end
+function v_u_2.locked(p16) -- name: locked
+	-- upvalues: (copy) v_u_2
+	return v_u_2.left(p16) > 0
+end
+local function v_u_20() -- name: paint
+	-- upvalues: (ref) v_u_10, (copy) v_u_2, (ref) v_u_6, (ref) v_u_7, (copy) v_u_3, (ref) v_u_8, (ref) v_u_5, (ref) v_u_12, (ref) v_u_11
+	if v_u_10 then
+		local v17 = v_u_2.left()
+		local v18
+		if v_u_10.myReady then
+			v_u_6.Text = "Unready"
+			v18 = "ready"
+		elseif v17 > 0 then
+			v_u_6.Text = ("Ready (%*)"):format((math.ceil(v17)))
+			v18 = "grey"
+		else
+			v18 = v_u_10.problem and "grey" or "go"
+			v_u_6.Text = "Ready"
+		end
+		v_u_7.Color = v_u_3[v18].gradient
+		v_u_8.Color = v_u_3[v18].stroke
+		v_u_5.AutoButtonColor = v18 ~= "grey"
+		local v19 = v17 > 0
+		if v_u_12 and not v19 then
+			v_u_11()
+		end
+		v_u_12 = v19
+	end
+end
+local function v_u_25(p21, p22) -- name: stamp
+	-- upvalues: (copy) v_u_9, (copy) v_u_1, (copy) v_u_4
+	local v23 = v_u_9[p21]
+	if v23.Visible ~= p22 then
+		v23.Visible = p22
+		if p22 then
+			local v24 = v23:FindFirstChild("Stamp"):FindFirstChildOfClass("UIScale")
+			v24.Scale = 1.4
+			v_u_1:Create(v24, v_u_4, {
+				["Scale"] = 1
+			}):Play()
+		end
+	end
+end
+function v_u_2.render(p26) -- name: render
+	-- upvalues: (ref) v_u_10, (copy) v_u_25, (copy) v_u_20
+	v_u_10 = p26
+	v_u_25("You", v_u_10.myReady == true)
+	v_u_25("Them", v_u_10.theirReady == true)
+	v_u_20()
+end
+function v_u_2.clear() -- name: clear
+	-- upvalues: (ref) v_u_10, (ref) v_u_12, (copy) v_u_9
+	v_u_10 = nil
+	v_u_12 = false
+	local v27 = v_u_9.You
+	if v27.Visible ~= false then
+		v27.Visible = false
+	end
+	local v28 = v_u_9.Them
+	if v28.Visible ~= false then
+		v28.Visible = false
+	end
+end
+function v_u_2.init(p29, p30) -- name: init
+	-- upvalues: (ref) v_u_5, (ref) v_u_6, (ref) v_u_7, (ref) v_u_8, (copy) v_u_9, (ref) v_u_11, (ref) v_u_10, (copy) v_u_20
+	v_u_5 = p29:WaitForChild("ReadyButton")
+	v_u_6 = v_u_5:WaitForChild("TextLabel")
+	v_u_7 = v_u_5:WaitForChild("UIGradient")
+	v_u_8 = v_u_5:WaitForChild("UIStroke")
+	v_u_9.You = p29:WaitForChild("YouReady")
+	v_u_9.Them = p29:WaitForChild("ThemReady")
+	v_u_11 = p30
+	task.spawn(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_20
+		while true do
+			repeat
+				task.wait(0.1)
+			until v_u_10
+			v_u_20()
+		end
+	end)
+end
+return v_u_2
