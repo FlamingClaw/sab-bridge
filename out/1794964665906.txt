@@ -1,0 +1,24 @@
+#1794964665906 OK in 0.22s
+-- SAB autoloader: finds the saved SAB farm script and runs it on join.
+task.spawn(function()
+    task.wait(8)
+    if type(listfiles) ~= "function" or type(readfile) ~= "function" then return end
+    for _, d in ipairs({ "", "scripts", "Scripts", "Delta", "Delta/Scripts", "SAB" }) do
+        local ok, fs = pcall(listfiles, d)
+        if ok and type(fs) == "table" then
+            for _, f in ipairs(fs) do
+                local s, low = tostring(f), tostring(f):lower()
+                if low:sub(-4) == ".lua" and low:find("sab_farm", 1, true) and not low:find("autoload", 1, true) then
+                    local okr, src = pcall(readfile, s)
+                    if okr and type(src) == "string" and #src > 1000 then
+                        local fn = loadstring(src)
+                        if fn then pcall(fn) return end
+                    end
+                end
+            end
+        end
+    end
+end)
+
+== candidate files
+selfPath seen by farm:	nil
