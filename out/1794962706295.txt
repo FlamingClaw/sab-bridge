@@ -1,0 +1,6 @@
+#1794962706295 OK in 25.68s
+farm running: 21.2 fps (worst frame 208 ms)
+farm killed: 22.5 fps (worst 175 ms)
+farm killed + game screens hidden (14): 25.5 fps (worst 155 ms)
+farm back: 21.1 fps (worst 170 ms)  running=true
+mem	558.76171875	lua heap KB	47341
