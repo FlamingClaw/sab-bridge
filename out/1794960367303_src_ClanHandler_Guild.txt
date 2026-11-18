@@ -1,0 +1,361 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent:WaitForChild("Panel"))
+local v_u_5 = require(script.Parent:WaitForChild("Make"))
+local v_u_6 = require(script:WaitForChild("Roles"))
+local v_u_7 = require(script:WaitForChild("MenuFit"))
+local v_u_8 = require(script:WaitForChild("Invite"))
+local v_u_9 = require(script:WaitForChild("Stats"))
+local v_u_10 = require(script:WaitForChild("GoalStrip"))
+local v_u_11 = v_u_4.pages:WaitForChild("Guild")
+local v_u_12 = v_u_11:WaitForChild("Head")
+local v_u_13 = v_u_11:WaitForChild("List")
+local v_u_14 = v_u_13:WaitForChild("Template")
+local v_u_15 = v_u_4.overlay:WaitForChild("Menu")
+local v_u_16 = { v_u_11:WaitForChild("InviteButton"), v_u_11:WaitForChild("CallButton") }
+local v_u_17 = { v_u_11:WaitForChild("SettingsButton"), v_u_11:WaitForChild("LeaveButton") }
+local v18 = {}
+local function v_u_35() -- name: placeActions
+	-- upvalues: (copy) v_u_17, (copy) v_u_16, (copy) v_u_11
+	local v19 = 0
+	local v20 = {}
+	for _, v21 in v_u_17 do
+		if not v21.Visible then
+			continue
+		end
+		table.insert(v20, v21)
+	end
+	local v22 = {}
+	for _, v23 in v_u_16 do
+		if not v23.Visible then
+			continue
+		end
+		table.insert(v22, v23)
+	end
+	local v24 = v_u_11.AbsoluteSize
+	local v25 = v24.X <= 0 and 0.06 or v_u_17[1].Size.Y.Scale * v24.Y / v24.X
+	local v26 = 1 - #v20 * (v25 + 0.015) - (#v22 - 1) * 0.015
+	local v27 = #v22
+	local v28 = v26 / math.max(v27, 1)
+	local v29 = math.min(v28, 0.36)
+	local v30 = #v22 * v29 + #v20 * v25
+	local v31 = #v22 + #v20 - 1
+	v19 = (1 - (v30 + math.max(v31, 0) * 0.015)) / 2
+	local v32 = v19
+	for _, v33 in v22 do
+		v33.Position = UDim2.fromScale(v32, v33.Position.Y.Scale)
+		v33.Size = UDim2.fromScale(v29, v33.Size.Y.Scale)
+		v19 = v32 + (v29 + 0.015)
+		v32 = v19
+	end
+	for _, v34 in v20 do
+		v34.Position = UDim2.fromScale(v32, v34.Position.Y.Scale)
+		v34.Size = UDim2.fromScale(v25, v34.Size.Y.Scale)
+		v19 = v32 + (v25 + 0.015)
+		v32 = v19
+	end
+end
+local v_u_36 = {}
+local v_u_37 = nil
+local v_u_38 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local v_u_39 = Color3.fromRGB(122, 114, 106)
+local v_u_40 = {}
+local function v_u_55(p_u_41, p42, p43, p44) -- name: paintJoin
+	-- upvalues: (copy) v_u_40, (copy) v_u_38, (copy) v_u_39, (copy) v_u_3
+	local v45 = v_u_40[p_u_41]
+	if not v45 then
+		v45 = {
+			["face"] = p_u_41.Face.UIGradient.Color,
+			["stroke"] = p_u_41.UIStroke.Color,
+			["text"] = p_u_41.TextLabel.UIStroke.Color,
+			["back"] = p_u_41.BackgroundColor3
+		}
+		v_u_40[p_u_41] = v45
+		p_u_41.Destroying:Connect(function()
+			-- upvalues: (ref) v_u_40, (copy) p_u_41
+			v_u_40[p_u_41] = nil
+		end)
+	end
+	local v46 = p42.away == true
+	p_u_41.Active = v46
+	p_u_41.AutoButtonColor = v46
+	local v47 = p_u_41.Face.UIGradient
+	local v48
+	if v46 then
+		v48 = v45.face
+	else
+		v48 = v_u_38
+	end
+	v47.Color = v48
+	local v49 = p_u_41.UIStroke
+	local v50
+	if v46 then
+		v50 = v45.stroke
+	else
+		v50 = v_u_39
+	end
+	v49.Color = v50
+	local v51 = p_u_41.TextLabel.UIStroke
+	local v52
+	if v46 then
+		v52 = v45.text
+	else
+		v52 = v_u_39
+	end
+	v51.Color = v52
+	local v53
+	if v46 then
+		v53 = v45.back
+	else
+		v53 = v_u_39
+	end
+	p_u_41.BackgroundColor3 = v53
+	local v54 = v_u_3.setText
+	if not v46 then
+		p43 = not p42.here and "Offline" or p44
+	end
+	v54(p_u_41, p43)
+end
+local function v_u_64(p56) -- name: openMenu
+	-- upvalues: (copy) v_u_3, (ref) v_u_37, (copy) v_u_4, (copy) v_u_15, (copy) v_u_55, (copy) v_u_7
+	local v57 = v_u_3.state.clan
+	if v57 then
+		v57 = v_u_3.state.clan.myRole
+	end
+	v_u_37 = p56
+	v_u_4.showOverlay("Menu")
+	v_u_15.Title.Text = v_u_3.withUser(p56.n, p56.un)
+	local v58 = v_u_15.BakerButton
+	local v59
+	if v57 == "head" then
+		v59 = p56.r == "sprinkle"
+	else
+		v59 = false
+	end
+	v58.Visible = v59
+	local v60 = v_u_15.SprinkleButton
+	local v61
+	if v57 == "head" then
+		v61 = p56.r == "baker"
+	else
+		v61 = false
+	end
+	v60.Visible = v61
+	v_u_15.HeadButton.Visible = v57 == "head"
+	local v62 = v_u_15.RemoveButton
+	local v63
+	if p56.me then
+		v63 = false
+	elseif v57 == "head" then
+		v63 = true
+	elseif v57 == "baker" then
+		v63 = p56.r == "sprinkle"
+	else
+		v63 = false
+	end
+	v62.Visible = v63
+	v_u_15.JoinButton.Visible = not p56.me
+	v_u_55(v_u_15.JoinButton, p56, "Join their server", "In your server")
+	v_u_7.fit(v_u_15)
+end
+local function v_u_94(p65) -- name: render
+	-- upvalues: (copy) v_u_3, (copy) v_u_12, (copy) v_u_11, (copy) v_u_8, (copy) v_u_10, (copy) v_u_35, (copy) v_u_36, (copy) v_u_14, (copy) v_u_64, (copy) v_u_9, (copy) v_u_13, (copy) v_u_2, (copy) v_u_55
+	if p65.inClan then
+		local v66 = p65.clan
+		local v67 = p65.stats or {}
+		local v68 = v66.myRole
+		v_u_3.paint(v_u_12.Badge, v66.emblem, v66.color, v66.level)
+		v_u_12:FindFirstChild("Name").Text = v_u_3.fullName(v66.name, v66.tag)
+		v_u_12.Level.Text = ("Level %*"):format(v66.level)
+		local v69 = v_u_3.fill
+		local v70 = v_u_12.LevelBar
+		local v71
+		if v66.xpTo then
+			local v72 = v66.xp - v66.xpFrom
+			local v73 = v66.xpTo - v66.xpFrom
+			v71 = v72 / math.max(v73, 1)
+		else
+			v71 = 1
+		end
+		v69(v70, v71)
+		v_u_12.LevelBar.Label.Text = not v66.xpTo and "Max level!" or ("%*/%* XP"):format(v_u_3.short(v66.xp), (v_u_3.short(v66.xpTo)))
+		v_u_12.Stats.Week.Value.Text = v_u_3.cash(v67.week or 0)
+		v_u_12.Stats.Total.Value.Text = v_u_3.cash(v67.total or 0)
+		v_u_12.Stats.Members.Value.Text = ("%*/%*"):format(v66.count, v66.max)
+		v_u_12.Stats.Rank.Value.Text = not v67.bestRank and "\226\128\148" or ("#%*"):format(v67.bestRank)
+		v_u_11.SettingsButton.Visible = v68 == "head"
+		v_u_8.render(v66)
+		v_u_10.render(p65)
+		v_u_35()
+		v_u_11.MembersCount.Text = ("%*/%*"):format(v66.count, v66.max)
+		local v74 = {}
+		local v75 = {}
+		for _, v76 in v_u_12.Stats:GetChildren() do
+			if not v76:IsA("Frame") then
+				continue
+			end
+			local v77 = v76.Title
+			table.insert(v74, v77)
+			local v78 = v76.Value
+			table.insert(v75, v78)
+		end
+		v_u_3.evenText(v74)
+		v_u_3.evenText(v75)
+		local v79 = {}
+		for v80, v81 in p65.members or {} do
+			v79[v81.u] = true
+			local v82 = v_u_36[v81.u]
+			if not v82 then
+				local v_u_83 = v81.u
+				local v_u_84 = v_u_14:Clone()
+				v_u_84.Name = ("Member%*"):format(v_u_83)
+				v_u_84.Visible = true
+				v_u_84.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v_u_83)
+				v_u_84.ManageButton.Activated:Connect(function()
+					-- upvalues: (ref) v_u_3, (copy) v_u_83, (ref) v_u_64
+					local v85 = v_u_3.member(v_u_83)
+					if v85 then
+						v_u_3.click()
+						v_u_64(v85)
+					end
+				end)
+				v_u_84.JoinButton.Activated:Connect(function()
+					-- upvalues: (ref) v_u_84, (ref) v_u_3, (copy) v_u_83
+					if v_u_84.JoinButton.Active then
+						v_u_3.click()
+						v_u_3.request("joinFriend", v_u_83)
+					end
+				end)
+				v_u_84.StatsHit.Activated:Connect(function()
+					-- upvalues: (ref) v_u_3, (ref) v_u_9, (copy) v_u_83
+					v_u_3.click()
+					v_u_9.openMember(v_u_83)
+				end)
+				v_u_84.Parent = v_u_13
+				v_u_36[v_u_83] = v_u_84
+				v82 = v_u_84
+			end
+			v82.LayoutOrder = v80
+			local v86 = v82:FindFirstChild("Name")
+			local v87
+			if v81.me then
+				v87 = ("%* (you)"):format(v81.n)
+			else
+				v87 = v81.n
+			end
+			v86.Text = v87
+			v82.Role.Text = v_u_2.roleNames[v81.r] or v81.r
+			v82.RoleIcon.Image = v_u_2.roleImages[v81.r] or ""
+			v82.Cash.Text = v_u_3.cash(v81.cash or 0)
+			v82.Week.Text = v_u_3.cash(v81.week or 0)
+			v82.Avatar.Online.Visible = v81.online == true
+			local v88 = v82.ManageButton
+			local v89
+			if v81.me then
+				v89 = false
+			elseif v68 == "head" then
+				v89 = true
+			elseif v68 == "baker" then
+				v89 = v81.r == "sprinkle"
+			else
+				v89 = false
+			end
+			if not v89 then
+				if v68 == "head" then
+					v89 = not v81.me
+				else
+					v89 = false
+				end
+			end
+			v88.Visible = v89
+			local v90 = v82.JoinButton
+			local v91 = not v81.me
+			if v91 then
+				v91 = not v82.ManageButton.Visible
+			end
+			v90.Visible = v91
+			v_u_55(v82.JoinButton, v81, "Join", "Here")
+		end
+		for v92, v93 in v_u_36 do
+			if v79[v92] then
+				continue
+			end
+			v93:Destroy()
+			v_u_36[v92] = nil
+		end
+	end
+end
+function v18.init() -- name: init
+	-- upvalues: (copy) v_u_6, (copy) v_u_9, (copy) v_u_10, (copy) v_u_8, (copy) v_u_4, (copy) v_u_94, (copy) v_u_11, (copy) v_u_35, (copy) v_u_3, (copy) v_u_5, (copy) v_u_15, (ref) v_u_37
+	v_u_6.init()
+	v_u_9.init()
+	v_u_10.init()
+	v_u_8.init()
+	v_u_4.register("Guild", v_u_94)
+	v_u_11:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_35)
+	v_u_11:WaitForChild("CallButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4
+		v_u_3.click()
+		v_u_4.show("Calls")
+	end)
+	v_u_11:WaitForChild("SettingsButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_5
+		v_u_3.click()
+		v_u_5.open("edit")
+	end)
+	v_u_11:WaitForChild("LeaveButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4
+		v_u_3.click()
+		local v95 = v_u_3.state.clan
+		v_u_4.confirm(("Leave %*?"):format(v95 and v95.name or "your guild"), function()
+			-- upvalues: (ref) v_u_3
+			v_u_3.request("leave")
+		end)
+	end)
+	v_u_15:WaitForChild("BakerButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4, (ref) v_u_37
+		v_u_3.click()
+		v_u_4.hideOverlay()
+		v_u_3.request("role", v_u_37.u, "baker")
+	end)
+	v_u_15:WaitForChild("SprinkleButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4, (ref) v_u_37
+		v_u_3.click()
+		v_u_4.hideOverlay()
+		v_u_3.request("role", v_u_37.u, "sprinkle")
+	end)
+	v_u_15:WaitForChild("HeadButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_37, (ref) v_u_3, (ref) v_u_4
+		local v_u_96 = v_u_37
+		v_u_3.click()
+		v_u_4.confirm(("Make %* the Captain? You\'ll be a Vice Captain."):format((v_u_3.withUser(v_u_96.n, v_u_96.un))), function()
+			-- upvalues: (ref) v_u_4, (ref) v_u_3, (copy) v_u_96
+			task.defer(function()
+				-- upvalues: (ref) v_u_4, (ref) v_u_3, (ref) v_u_96
+				v_u_4.confirm("Are you really sure?", function()
+					-- upvalues: (ref) v_u_3, (ref) v_u_96
+					v_u_3.request("role", v_u_96.u, "head")
+				end)
+			end)
+		end)
+	end)
+	v_u_15:WaitForChild("JoinButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_15, (ref) v_u_3, (ref) v_u_4, (ref) v_u_37
+		if v_u_15.JoinButton.Active then
+			v_u_3.click()
+			v_u_4.hideOverlay()
+			v_u_3.request("joinFriend", v_u_37.u)
+		end
+	end)
+	v_u_15:WaitForChild("RemoveButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_37, (ref) v_u_3, (ref) v_u_4
+		local v_u_97 = v_u_37
+		v_u_3.click()
+		v_u_4.confirm(("Kick %* from the guild?"):format((v_u_3.withUser(v_u_97.n, v_u_97.un))), function()
+			-- upvalues: (ref) v_u_3, (copy) v_u_97
+			v_u_3.request("remove", v_u_97.u)
+		end)
+	end)
+end
+return v18
