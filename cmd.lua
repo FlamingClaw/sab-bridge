@@ -1,22 +1,31 @@
---id:1794967817017
+--id:1795033603100
 local B = ...
-local SAB = getgenv().SAB
-local TM, PX, CFG = SAB.TM, SAB.PX, SAB.CFG
-local t0 = os.clock()
-local first = TM.list and TM.list[1]
-if not first then print("no waxes") return end
-local st, id = first.st, first.id
-print("watching station", st.Name, "id", id, "left", TM.clock(first.ends - PX.srv()))
-local nLog0 = #SAB.logAll
-local events, last = {}, ""
-while os.clock() - t0 < 3400 do
-  local l = TM.left(st)
-  local cur = TM.current()
-  local s = ("team=%s want=%s glazeFor=%s"):format(cur, tostring(TM.want), TM.glazeFor and TM.glazeFor.st.Name or "-")
-  if s ~= last then events[#events+1] = ("%s left=%s %s tgOn=%s"):format(os.date("%H:%M:%S"), tostring(l), s, tostring(st.SquishyPlaceHolder.TimerGui.Enabled)) last = s end
-  if st:GetAttribute("PourId") ~= id then events[#events+1] = os.date("%H:%M:%S") .. " station cleared" task.wait(8) break end
-  task.wait((l and l < 120) and 0.5 or 10)
+local LP = game.Players.LocalPlayer
+local now = workspace:GetServerTimeNow()
+local cfg = require(game.ReplicatedStorage.Modules.ClanConfig).help
+print("help cfg", B.ser(cfg, 1))
+local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
+local n, el = 0, {}
+for _, plot in ipairs(workspace.Plots:GetChildren()) do
+  local ws = plot:FindFirstChild("WaxStations")
+  local ownerName = "?"
+  for _, s in ipairs(ws and ws:GetChildren() or {}) do
+    local o = s:GetAttribute("PourOwner")
+    if typeof(o) == "number" and o ~= LP.UserId then
+      n = n + 1
+      local hs = s:GetAttribute("Helpers")
+      local helpers = (typeof(hs) == "string" and hs ~= "") and string.split(hs, ",") or {}
+      local pe = s:GetAttribute("PourEnd")
+      local ok = s:GetAttribute("PourLong") == true and s:GetAttribute("PourFull") ~= true and typeof(pe) == "number" and pe - now > cfg.leftSeconds
+        and not table.find(helpers, tostring(LP.UserId)) and #helpers < cfg.maxHelps
+      local ph = s:FindFirstChild("SquishyPlaceHolder")
+      local d = (hrp and ph) and math.floor((ph:GetPivot().Position - hrp.Position).Magnitude) or -1
+      local p = game.Players:GetPlayerByUserId(o)
+      if ok then el[#el+1] = { s = s, o = o } end
+      if n <= 60 then print(("plot %s st %s owner %s long=%s full=%s left=%s helpers=%d eligible=%s dist=%d"):format(plot.Name, s.Name, p and p.Name or tostring(o),
+        tostring(s:GetAttribute("PourLong")), tostring(s:GetAttribute("PourFull")), typeof(pe) == "number" and math.floor(pe - now) or "-", #helpers, tostring(ok), d)) end
+    end
+  end
 end
-print(table.concat(events, "\n"))
-print("finished", TM.finished, "glazed", TM.glazed, "switches", TM.switches)
-for i = nLog0 + 1, #SAB.logAll do print(SAB.logAll[i]) end
+print("other waxes", n, "eligible", #el, "players", #game.Players:GetPlayers())
+print("my plot", LP:GetAttribute("PlotNumber"), "guild?", LP:GetAttribute("ClanId"), LP:GetAttribute("GuildId"))
