@@ -1,0 +1,130 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v_u_4 = require(v2:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_5 = v2:WaitForChild("Assets"):WaitForChild("PetTemplates"):WaitForChild("PetCard")
+local v6 = script.Parent.Parent.Parent
+local v_u_7 = require(v6:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_8 = require(v6:WaitForChild("PetHandler"):WaitForChild("Fx"))
+local v_u_9 = require(v6:WaitForChild("PetHandler"):WaitForChild("Data"))
+local v_u_10 = require(script.Parent:WaitForChild("PetTip"))
+local v_u_11 = Color3.fromRGB(255, 190, 60)
+local v_u_12 = Color3.fromRGB(214, 186, 152)
+local v_u_13 = {}
+local v_u_14 = nil
+local v_u_15 = nil
+local v_u_16 = nil
+local v_u_17 = nil
+local v_u_18 = {}
+function v_u_13.title(p19) -- name: title
+	-- upvalues: (copy) v_u_4
+	local v20 = p19.nickname
+	if typeof(v20) == "string" and p19.nickname ~= "" then
+		return p19.nickname
+	end
+	local v21 = v_u_4.Pets[p19.name]
+	local v22 = p19.variant
+	local v23 = (typeof(v22) ~= "string" or p19.variant == "") and "" or ("%* "):format(p19.variant)
+	local v24
+	if v21 then
+		v24 = v21.displayName
+	else
+		local v25 = p19.name
+		v24 = tostring(v25)
+	end
+	return v23 .. v24
+end
+local function v_u_32(p_u_26) -- name: newCard
+	-- upvalues: (copy) v_u_4, (copy) v_u_5, (copy) v_u_8, (ref) v_u_14, (copy) v_u_7, (copy) v_u_10, (ref) v_u_17, (copy) v_u_9, (copy) v_u_3
+	local v27 = v_u_4.Pets[p_u_26.name]
+	local v28 = v_u_5:Clone()
+	local v29 = Color3.new(1, 1, 1):Lerp(v_u_8.rarityColor(v27.rarity), 0.22)
+	v28.Name = ("Pet%*"):format(p_u_26.id)
+	v28:FindFirstChild("RarityGradient").Color = ColorSequence.new(Color3.new(1, 1, 1), v29)
+	v_u_8.applyRarity(v28:FindFirstChild("NameLabel"), v27.rarity)
+	local v30 = v28:FindFirstChild("Variant")
+	v30.Visible = p_u_26.variant ~= ""
+	v30.Text = string.upper(p_u_26.variant)
+	v28.Active = false
+	v28.Parent = v_u_14
+	v_u_8.showPet(v28:FindFirstChild("Viewport"), p_u_26.name)
+	v_u_7.bindTap(v28, function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_7, (ref) v_u_17, (copy) p_u_26
+		if not v_u_10.heldNow() then
+			v_u_7.click()
+			v_u_17(p_u_26.id)
+		end
+	end)
+	v_u_10.bind(v28, function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_3, (copy) p_u_26
+		for _, v31 in v_u_9.get(v_u_3).pets do
+			if v31.id ~= p_u_26.id then
+				continue
+			end
+			return v31, true
+		end
+		return nil, true
+	end)
+	return v28
+end
+function v_u_13.render() -- name: render
+	-- upvalues: (copy) v_u_9, (copy) v_u_3, (copy) v_u_4, (copy) v_u_18, (copy) v_u_10, (ref) v_u_15, (copy) v_u_32, (ref) v_u_16, (copy) v_u_13, (copy) v_u_11, (copy) v_u_12
+	local v33 = v_u_9.get(v_u_3)
+	local v34 = {}
+	local v35 = {}
+	for _, v36 in v33.pets do
+		if not v_u_4.Pets[v36.name] then
+			continue
+		end
+		v34[v36.id] = true
+		table.insert(v35, v36)
+	end
+	for v37, v38 in v_u_18 do
+		if v34[v37] then
+			continue
+		end
+		v_u_10.hide(v38)
+		v38:Destroy()
+		v_u_18[v37] = nil
+	end
+	table.sort(v35, function(p39, p40)
+		-- upvalues: (ref) v_u_4
+		local v41 = v_u_4.rarityRank(v_u_4.Pets[p39.name].rarity)
+		local v42 = v_u_4.rarityRank(v_u_4.Pets[p40.name].rarity)
+		if v41 == v42 then
+			return p39.id < p40.id
+		else
+			return v42 < v41
+		end
+	end)
+	v_u_15.Visible = #v35 == 0
+	for v43, v44 in v35 do
+		local v45 = v_u_18[v44.id] or v_u_32(v44)
+		v_u_18[v44.id] = v45
+		local v46 = v_u_16(v44.id)
+		local v47 = table.find(v33.arriving, v44.id) ~= nil
+		local v48 = v45:FindFirstChild("Walking")
+		local v49 = v45:FindFirstChild("Border")
+		v45.LayoutOrder = v43
+		v45:FindFirstChild("NameLabel").Text = v_u_13.title(v44)
+		v45:FindFirstChild("Check").Visible = v46
+		v48.Visible = v47 or table.find(v33.equipped, v44.id) ~= nil
+		v48.Text = v47 and "on the way!" or "Equipped"
+		local v50
+		if v46 then
+			v50 = v_u_11
+		else
+			v50 = v_u_12
+		end
+		v49.Color = v50
+		v49.Thickness = v46 and 0.02 or 0.012
+	end
+end
+function v_u_13.init(p51, p52, p53, p54) -- name: init
+	-- upvalues: (ref) v_u_14, (ref) v_u_15, (ref) v_u_16, (ref) v_u_17
+	v_u_14 = p51
+	v_u_15 = p52
+	v_u_16 = p53
+	v_u_17 = p54
+end
+return v_u_13
