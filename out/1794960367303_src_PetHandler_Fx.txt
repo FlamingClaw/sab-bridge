@@ -1,0 +1,251 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = game:GetService("Debris")
+local v_u_5 = v1.LocalPlayer
+local v6 = v_u_2:WaitForChild("Assets")
+local v_u_7 = v_u_2:WaitForChild("SFX")
+local v_u_8 = v6:WaitForChild("RarityTextLabels")
+local v_u_9 = v6:WaitForChild("Plot"):WaitForChild("RolledSquishyPlaceHolder")
+local v_u_10 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_11 = require(script.Parent:WaitForChild("Data"))
+local v_u_12 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+local v_u_13 = {
+	["Common"] = Color3.fromRGB(43, 255, 39),
+	["Rare"] = Color3.fromRGB(56, 162, 255),
+	["Epic"] = Color3.fromRGB(191, 41, 255),
+	["Legendary"] = Color3.fromRGB(255, 236, 60),
+	["Mythic"] = Color3.fromRGB(255, 96, 150),
+	["Exotic"] = Color3.fromRGB(70, 210, 220)
+}
+local v_u_14 = {}
+local v_u_15 = nil
+function v_u_14.init() -- name: init
+	-- upvalues: (ref) v_u_15
+	v_u_15 = Instance.new("Folder")
+	v_u_15.Name = "PetFx"
+	v_u_15.Parent = workspace
+end
+function v_u_14.rarityColor(p16) -- name: rarityColor
+	-- upvalues: (copy) v_u_13
+	return v_u_13[p16] or Color3.new(1, 1, 1)
+end
+function v_u_14.applyRarity(p17, p18) -- name: applyRarity
+	-- upvalues: (copy) v_u_8, (copy) v_u_14
+	local v19 = p17:FindFirstChild("RarityGradient")
+	if v19 then
+		v19:Destroy()
+	end
+	local v20 = v_u_8:FindFirstChild(p18)
+	if v20 then
+		v20 = v20:FindFirstChild("RarityText")
+	end
+	if v20 then
+		p17.TextColor3 = v20.TextColor3
+		local v21 = v20:FindFirstChildOfClass("UIGradient")
+		if v21 then
+			local v22 = v21:Clone()
+			v22.Name = "RarityGradient"
+			v22.Parent = p17
+		end
+	else
+		p17.TextColor3 = v_u_14.rarityColor(p18)
+	end
+end
+function v_u_14.play(p23, p24, p25, p26) -- name: play
+	-- upvalues: (copy) v_u_7, (ref) v_u_15, (copy) v_u_4
+	local v27 = v_u_7:FindFirstChild(p23)
+	if v27 then
+		local v28 = v27:Clone()
+		v28.PlaybackSpeed = p24 or 1
+		if p25 then
+			v28.Volume = p25
+		end
+		v28.Parent = p26 or v_u_15
+		v28:Play()
+		v_u_4:AddItem(v28, 6)
+	end
+end
+function v_u_14.raritySound(p29) -- name: raritySound
+	-- upvalues: (copy) v_u_9, (ref) v_u_15, (copy) v_u_4
+	local v30 = v_u_9:FindFirstChild((("%*Sound"):format(p29)))
+	if v30 then
+		local v31 = v30:Clone()
+		v31.Parent = v_u_15
+		v31:Play()
+		v_u_4:AddItem(v31, 8)
+	end
+end
+function v_u_14.sparkle(p32, p33, p34) -- name: sparkle
+	-- upvalues: (ref) v_u_15, (copy) v_u_4
+	local v35 = math.min(p34 or 8, 10)
+	local v36 = Instance.new("Part")
+	v36.Anchored = true
+	v36.CanCollide = false
+	v36.CanQuery = false
+	v36.CanTouch = false
+	v36.Transparency = 1
+	v36.Size = Vector3.new(1, 1, 1)
+	v36.Position = p32
+	v36.Parent = v_u_15
+	local v37 = Instance.new("ParticleEmitter")
+	v37.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	v37.Color = ColorSequence.new(p33 or Color3.fromRGB(255, 240, 160))
+	v37.LightEmission = 0.4
+	v37.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 0) })
+	v37.Lifetime = NumberRange.new(0.5, 0.9)
+	v37.Speed = NumberRange.new(2.5, 5)
+	v37.SpreadAngle = Vector2.new(180, 180)
+	v37.Drag = 4
+	v37.Rate = 0
+	v37.Parent = v36
+	v37:Emit(v35)
+	v_u_4:AddItem(v36, 2)
+end
+function v_u_14.floatText(p38, p39, p40, p41) -- name: floatText
+	-- upvalues: (ref) v_u_15, (copy) v_u_12, (copy) v_u_3, (copy) v_u_4
+	local v42 = Instance.new("Part")
+	v42.Anchored = true
+	v42.CanCollide = false
+	v42.CanQuery = false
+	v42.CanTouch = false
+	v42.Transparency = 1
+	v42.Size = Vector3.new(1, 1, 1)
+	v42.Position = p38
+	v42.Parent = v_u_15
+	local v43 = Instance.new("BillboardGui")
+	v43.Size = UDim2.fromScale(p41 or 7, (p41 or 7) * 0.25)
+	v43.LightInfluence = 0
+	v43.AlwaysOnTop = true
+	v43.MaxDistance = 120
+	v43.Parent = v42
+	local v_u_44 = Instance.new("TextLabel")
+	v_u_44.BackgroundTransparency = 1
+	v_u_44.Size = UDim2.fromScale(1, 1)
+	v_u_44.FontFace = v_u_12
+	v_u_44.TextScaled = true
+	v_u_44.Text = p39
+	v_u_44.TextColor3 = p40 or Color3.new(1, 1, 1)
+	v_u_44.Parent = v43
+	local v_u_45 = Instance.new("UIStroke")
+	v_u_45.StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize
+	v_u_45.Thickness = 0.09
+	v_u_45.Color = Color3.fromRGB(88, 54, 40)
+	v_u_45.Parent = v_u_44
+	local v46 = Instance.new("UIScale")
+	v46.Scale = 0.3
+	v46.Parent = v_u_44
+	v_u_3:Create(v46, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		["Scale"] = 1
+	}):Play()
+	v_u_3:Create(v42, TweenInfo.new(1.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		["Position"] = p38 + Vector3.new(0, 4, 0)
+	}):Play()
+	task.delay(1.2, function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_44, (copy) v_u_45
+		v_u_3:Create(v_u_44, TweenInfo.new(0.6), {
+			["TextTransparency"] = 1
+		}):Play()
+		v_u_3:Create(v_u_45, TweenInfo.new(0.6), {
+			["Transparency"] = 1
+		}):Play()
+	end)
+	v_u_4:AddItem(v42, 2)
+end
+local v_u_47 = {}
+function v_u_14.bubble(p_u_48, p49, p50) -- name: bubble
+	-- upvalues: (copy) v_u_47, (ref) v_u_15, (copy) v_u_12, (copy) v_u_3, (copy) v_u_14
+	local v51 = v_u_47[p_u_48]
+	if v51 then
+		v51:Destroy()
+	end
+	local v_u_52 = Instance.new("BillboardGui")
+	v_u_52.Adornee = p_u_48
+	v_u_52.Size = UDim2.fromScale(7, 1.9)
+	v_u_52.StudsOffsetWorldSpace = Vector3.new(0, 8.2, 0)
+	v_u_52.LightInfluence = 0
+	v_u_52.MaxDistance = 80
+	v_u_52.Parent = v_u_15
+	local v53 = Instance.new("Frame")
+	v53.AnchorPoint = Vector2.new(0.5, 1)
+	v53.Position = UDim2.fromScale(0.5, 1)
+	v53.Size = UDim2.fromScale(1, 1)
+	v53.BackgroundColor3 = Color3.fromRGB(255, 251, 240)
+	v53.Parent = v_u_52
+	local v54 = Instance.new("UICorner")
+	v54.CornerRadius = UDim.new(0.3, 0)
+	v54.Parent = v53
+	local v55 = Instance.new("UIStroke")
+	v55.Color = Color3.fromRGB(88, 54, 40)
+	v55.Thickness = 2
+	v55.Parent = v53
+	local v56 = Instance.new("TextLabel")
+	v56.BackgroundTransparency = 1
+	v56.AnchorPoint = Vector2.new(0.5, 0.5)
+	v56.Position = UDim2.fromScale(0.5, 0.5)
+	v56.Size = UDim2.fromScale(0.92, 0.78)
+	v56.FontFace = v_u_12
+	v56.TextScaled = true
+	v56.TextWrapped = true
+	v56.Text = p49
+	v56.TextColor3 = Color3.fromRGB(92, 60, 44)
+	v56.Parent = v53
+	local v_u_57 = Instance.new("UIScale")
+	v_u_57.Scale = 0.2
+	v_u_57.Parent = v53
+	v_u_47[p_u_48] = v_u_52
+	v_u_3:Create(v_u_57, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		["Scale"] = 1
+	}):Play()
+	v_u_14.play("SquishyPopSound", 1.7, 0.35, p_u_48)
+	task.delay(p50 or 4, function()
+		-- upvalues: (ref) v_u_47, (copy) p_u_48, (copy) v_u_52, (ref) v_u_3, (copy) v_u_57
+		if v_u_47[p_u_48] == v_u_52 then
+			v_u_47[p_u_48] = nil
+			local v58 = v_u_3:Create(v_u_57, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				["Scale"] = 0
+			})
+			v58.Completed:Once(function()
+				-- upvalues: (ref) v_u_52
+				v_u_52:Destroy()
+			end)
+			v58:Play()
+		end
+	end)
+end
+function v_u_14.alert(p59) -- name: alert
+	-- upvalues: (copy) v_u_10
+	v_u_10.alert(p59)
+end
+function v_u_14.showPet(p60, p61) -- name: showPet
+	-- upvalues: (copy) v_u_10, (copy) v_u_2
+	v_u_10.showModel(p60, v_u_2:WaitForChild("Assets"):WaitForChild("Pets")[p61])
+	local v62 = p60:FindFirstChildWhichIsA("Model")
+	if v62 then
+		local v63 = v62:GetBoundingBox().Position
+		v62:PivotTo(CFrame.new(v63) * CFrame.Angles(0, 3.141592653589793, 0) * CFrame.new(-v63) * v62:GetPivot())
+		local v64 = p60.CurrentCamera
+		if v64 then
+			local v65 = v64.CFrame.Position
+			v64.CFrame = CFrame.lookAt(v63 + (v65 - v63) * 0.77, v63)
+		end
+	end
+end
+function v_u_14.bestOf(p66, _, p67, p68) -- name: bestOf
+	-- upvalues: (copy) v_u_11, (copy) v_u_5, (copy) v_u_14
+	local v69 = v_u_11.plot(v_u_5)
+	if v69 then
+		v69 = v69:FindFirstChild("Lever")
+	end
+	if v69 then
+		local v70 = v69:GetPivot().Position + Vector3.new(0, 5, 0)
+		if p67 then
+			v_u_14.floatText(v70, "Guild luck! +1 roll", p68 or Color3.fromRGB(200, 240, 180), 5)
+		else
+			v_u_14.floatText(v70, ("Best of %* chances"):format(p66), Color3.fromRGB(200, 240, 180), 5)
+		end
+	else
+		return
+	end
+end
+return v_u_14
