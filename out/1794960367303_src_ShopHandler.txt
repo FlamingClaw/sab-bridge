@@ -1,0 +1,451 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1.PlayerGui:WaitForChild("MainGui")
+local v_u_3 = v_u_2:WaitForChild("ShopGui")
+local v_u_4 = v_u_3:WaitForChild("List")
+local v5 = game:GetService("ReplicatedStorage")
+local v_u_6 = v5:WaitForChild("Remotes")
+local v7 = v5:WaitForChild("Modules")
+local v_u_8 = v5:WaitForChild("Assets")
+local v_u_9 = game:GetService("MarketplaceService")
+local v_u_10 = game:GetService("TweenService")
+local v_u_11 = game:GetService("RunService")
+require(v7:WaitForChild("PrettyNumber"))
+local v_u_12 = require(v7:WaitForChild("Abbreviate"))
+local v_u_13 = require(v7:WaitForChild("ShopProducts"))
+local v_u_14 = require(v7:WaitForChild("TimeSkipProducts"))
+local v_u_15 = require(v7:WaitForChild("SquishyInfo"))
+local v_u_16 = require(v7:WaitForChild("StarterPack"))
+local v_u_17 = require(script:WaitForChild("Util"))
+local v_u_18 = require(script:WaitForChild("Gift"))
+local v_u_19 = require(script:WaitForChild("MoneyMult"))
+local v_u_20 = require(script:WaitForChild("FastWax"))
+local v_u_21 = require(script:WaitForChild("Crates"))
+local v_u_22 = require(script:WaitForChild("Featured"))
+local v_u_23 = require(script:WaitForChild("Codes"))
+local v_u_24 = v_u_4:WaitForChild("LuckRollCard")
+local v_u_25 = v_u_4:WaitForChild("PopItCard")
+local v_u_26 = v_u_4:WaitForChild("StarterPackCard")
+local v_u_27 = v_u_4:WaitForChild("KeyboardCard")
+local v_u_28 = v_u_4:WaitForChild("VipCard")
+local v_u_29 = v_u_4:WaitForChild("UpgradesRow2")
+local v_u_30 = v_u_4:WaitForChild("BoostRow")
+local v_u_31 = utf8.char(57346)
+local v_u_32 = v5:WaitForChild("SFX"):WaitForChild("ShopBellSound"):Clone()
+v_u_32.Parent = workspace
+local v_u_33 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_34 = TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_35 = {}
+local v_u_36 = v_u_17.newPanel("Shop", v_u_3)
+function v_u_35.open(_) -- name: open
+	-- upvalues: (copy) v_u_17, (copy) v_u_36
+	if not v_u_17.blocked() then
+		v_u_36.open()
+	end
+end
+function v_u_35.close(_) -- name: close
+	-- upvalues: (copy) v_u_36
+	v_u_36.close()
+end
+function v_u_35.toggle(_) -- name: toggle
+	-- upvalues: (copy) v_u_36
+	v_u_36.toggle()
+end
+local function v_u_42(p37, p_u_38, p39) -- name: bindBuy
+	-- upvalues: (copy) v_u_17, (copy) v_u_10, (copy) v_u_33
+	local v_u_40 = p37[p39 or "BuyButton"]
+	local v_u_41 = false
+	v_u_17.bindTap(v_u_40, function()
+		-- upvalues: (ref) v_u_41, (ref) v_u_17, (copy) p_u_38
+		if not v_u_41 then
+			v_u_41 = true
+			v_u_17.click()
+			p_u_38()
+			task.delay(0.5, function()
+				-- upvalues: (ref) v_u_41
+				v_u_41 = false
+			end)
+		end
+	end)
+	v_u_40.MouseEnter:Connect(function()
+		-- upvalues: (ref) v_u_10, (copy) v_u_40, (ref) v_u_33
+		v_u_10:Create(v_u_40.UIScale, v_u_33, {
+			["Scale"] = 1.06
+		}):Play()
+	end)
+	v_u_40.MouseLeave:Connect(function()
+		-- upvalues: (ref) v_u_10, (copy) v_u_40, (ref) v_u_33
+		v_u_10:Create(v_u_40.UIScale, v_u_33, {
+			["Scale"] = 1
+		}):Play()
+	end)
+	v_u_40.SelectionGained:Connect(function()
+		-- upvalues: (ref) v_u_10, (copy) v_u_40, (ref) v_u_33
+		v_u_10:Create(v_u_40.UIScale, v_u_33, {
+			["Scale"] = 1.06
+		}):Play()
+	end)
+	v_u_40.SelectionLost:Connect(function()
+		-- upvalues: (ref) v_u_10, (copy) v_u_40, (ref) v_u_33
+		v_u_10:Create(v_u_40.UIScale, v_u_33, {
+			["Scale"] = 1
+		}):Play()
+	end)
+end
+local function v_u_46() -- name: firstBuyButton
+	-- upvalues: (copy) v_u_4
+	for _, v43 in v_u_4:GetDescendants() do
+		if v43.Name ~= "BuyButton" or not (v43:IsA("GuiObject") and v43.Selectable) then
+			continue
+		end
+		local v44 = v43.Parent
+		local v45 = true
+		while v44 and v44 ~= v_u_4 do
+			if v44:IsA("GuiObject") and not v44.Visible then
+				v45 = false
+				break
+			end
+			v44 = v44.Parent
+		end
+		if not v45 then
+			break
+		end
+		return v43
+	end
+	return nil
+end
+local function v_u_66(p_u_47, p_u_48, p_u_49) -- name: bindPass
+	-- upvalues: (copy) v_u_1, (copy) v_u_9, (copy) v_u_31, (copy) v_u_42, (copy) v_u_17
+	local v_u_50 = "soon"
+	local function v62() -- name: refresh
+		-- upvalues: (ref) v_u_1, (copy) p_u_49, (ref) v_u_50, (copy) p_u_47, (copy) p_u_48, (ref) v_u_9, (ref) v_u_31
+		if v_u_1:GetAttribute(p_u_49) == true then
+			v_u_50 = "owned"
+			p_u_47.BuyButton.Face.PriceLabel.Text = "Owned"
+			return
+		elseif p_u_48 == 0 then
+			return
+		else
+			local v51 = v_u_9.UserOwnsGamePassAsync
+			local v52 = v_u_9
+			local v53 = v_u_1.UserId
+			local v54 = p_u_48
+			local v55, v56 = pcall(v51, v52, v53, v54)
+			if v55 then
+				if v56 then
+					v_u_50 = "owned"
+					p_u_47.BuyButton.Face.PriceLabel.Text = "Owned"
+					return
+				end
+			else
+				print((("failed to check gamepass %*: %*"):format(p_u_48, v56)))
+			end
+			local function v57()
+				-- upvalues: (ref) v_u_9, (ref) p_u_48
+				return v_u_9:GetProductInfoAsync(p_u_48, Enum.InfoType.GamePass)
+			end
+			local v58, v59 = pcall(v57)
+			if v58 then
+				if v_u_50 ~= "owned" then
+					if v59.IsForSale and v59.PriceInRobux then
+						v_u_50 = "forSale"
+						local v60 = p_u_47
+						local v61 = ("%* %*"):format(v_u_31, v59.PriceInRobux)
+						v60.BuyButton.Face.PriceLabel.Text = v61
+					end
+				end
+			else
+				print((("failed to get the price of gamepass %*: %*"):format(p_u_48, v59)))
+				return
+			end
+		end
+	end
+	p_u_47.BuyButton.Face.PriceLabel.Text = "Soon"
+	task.spawn(v62)
+	v_u_42(p_u_47, function()
+		-- upvalues: (ref) v_u_50, (ref) v_u_17, (ref) v_u_9, (ref) v_u_1, (copy) p_u_48
+		if v_u_50 == "owned" then
+			v_u_17.alert("You already own this!")
+			return
+		elseif v_u_50 == "forSale" then
+			v_u_9:PromptGamePassPurchase(v_u_1, p_u_48)
+		else
+			v_u_17.alert("Coming soon!")
+		end
+	end)
+	v_u_9.PromptGamePassPurchaseFinished:Connect(function(p63, p64, p65)
+		-- upvalues: (ref) v_u_1, (copy) p_u_48, (ref) v_u_50, (copy) p_u_47
+		if p63 == v_u_1 and (p64 == p_u_48 and p65) then
+			v_u_50 = "owned"
+			p_u_47.BuyButton.Face.PriceLabel.Text = "Owned"
+		end
+	end)
+	v_u_1:GetAttributeChangedSignal(p_u_49):Connect(function()
+		-- upvalues: (ref) v_u_1, (copy) p_u_49, (ref) v_u_50, (copy) p_u_47
+		if v_u_1:GetAttribute(p_u_49) == true then
+			v_u_50 = "owned"
+			p_u_47.BuyButton.Face.PriceLabel.Text = "Owned"
+		end
+	end)
+end
+local function v_u_73() -- name: updateMoneyBoosts
+	-- upvalues: (copy) v_u_1, (copy) v_u_14, (copy) v_u_30, (copy) v_u_12
+	local v67 = v_u_1:GetAttribute("SteadyIncomePerSecond") or 0
+	for v68, v69 in v_u_14 do
+		local v70 = v_u_30[("BoostCard%*"):format(v68)].AmountLabel
+		local v71 = v_u_12
+		local v72 = v67 * v69.seconds
+		v70.Text = ("+$%*"):format((v71((math.floor(v72)))))
+	end
+end
+local function v_u_83() -- name: updateStarterPack
+	-- upvalues: (copy) v_u_1, (copy) v_u_26, (copy) v_u_4, (copy) v_u_15, (copy) v_u_16, (copy) v_u_12
+	local _ = v_u_1:GetAttribute("StarterPackBought") == true
+	v_u_26.Visible = false
+	v_u_4.StarterHeading.Visible = false
+	local v74 = v_u_26.Items
+	local v75 = v74.Butter.AmountLabel
+	local v76 = "+$%*/s"
+	local v77 = v_u_15[v_u_16.butter].income / 3
+	local v78
+	if v77 < 100 and v77 % 1 ~= 0 then
+		v78 = string.format("%.1f", v77)
+	else
+		v78 = v_u_12((math.floor(v77)))
+	end
+	v75.Text = v76:format(v78)
+	local v79 = v74.Cash.AmountLabel
+	local v80 = "+$%*"
+	local v81 = v_u_16.cash
+	local v82
+	if v81 < 100 and v81 % 1 ~= 0 then
+		v82 = string.format("%.1f", v81)
+	else
+		v82 = v_u_12((math.floor(v81)))
+	end
+	v79.Text = v80:format(v82)
+end
+local function v_u_94() -- name: fitCanvas
+	-- upvalues: (copy) v_u_3, (copy) v_u_4
+	local v84 = v_u_3.UIScale.Scale
+	if v84 > 0 then
+		local v85 = v_u_4.AbsoluteSize.X / v84
+		local v86 = v_u_4.UIPadding
+		local v87 = v_u_4.UIListLayout
+		local v88 = UDim.new
+		local v89 = v85 * 0.018
+		v87.Padding = v88(0, (math.floor(v89)))
+		local v90 = UDim.new
+		local v91 = v85 * 0.015
+		v86.PaddingTop = v90(0, (math.floor(v91)))
+		local v92 = UDim.new
+		local v93 = v85 * 0.025
+		v86.PaddingBottom = v92(0, (math.floor(v93)))
+		v_u_4.CanvasSize = UDim2.fromOffset(0, v_u_4.UIListLayout.AbsoluteContentSize.Y / v84 + v86.PaddingTop.Offset + v86.PaddingBottom.Offset)
+	end
+end
+local function v_u_97() -- name: playShine
+	-- upvalues: (copy) v_u_24, (copy) v_u_36, (copy) v_u_10, (copy) v_u_34
+	local v95 = v_u_24.Shine.UIGradient
+	while v_u_36.isOpen() do
+		v95.Offset = Vector2.new(-1, 0)
+		local v96 = v_u_10:Create(v95, v_u_34, {
+			["Offset"] = Vector2.new(1, 0)
+		})
+		v96:Play()
+		v96.Completed:Wait()
+		task.wait(1.6)
+	end
+end
+local function v_u_116() -- name: showPictures
+	-- upvalues: (copy) v_u_24, (copy) v_u_8, (copy) v_u_17, (copy) v_u_25, (copy) v_u_26, (copy) v_u_16, (copy) v_u_27, (copy) v_u_29
+	local v98 = v_u_24
+	local v99 = v_u_8.Plot.Lever
+	local v100 = v98:FindFirstChild("Icon")
+	if v100 and v100:IsA("ViewportFrame") then
+		v_u_17.showModel(v100, v99)
+	end
+	local v101 = v_u_25
+	local v102 = v_u_8.LimitedSquishy.PopItButter
+	local v103 = v101:FindFirstChild("Icon")
+	if v103 and v103:IsA("ViewportFrame") then
+		v_u_17.showModel(v103, v102)
+	end
+	local v104 = v_u_26.Items.Butter
+	local v105 = v_u_8.Squishies[v_u_16.butter]
+	local v106 = v104:FindFirstChild("Icon")
+	if v106 and v106:IsA("ViewportFrame") then
+		v_u_17.showModel(v106, v105)
+	end
+	local v107 = v_u_27
+	local v108 = v_u_8.LimitedSquishy.KeyboardButter
+	local v109 = v107:FindFirstChild("Icon")
+	if v109 and v109:IsA("ViewportFrame") then
+		v_u_17.showModel(v109, v108)
+	end
+	local v110 = v_u_29.AutoRollCard
+	local v111 = v_u_8.Plot.Lever
+	local v112 = v110:FindFirstChild("Icon")
+	if v112 and v112:IsA("ViewportFrame") then
+		v_u_17.showModel(v112, v111)
+	end
+	local v113 = v_u_29.FastWaxCard
+	local v114 = v_u_8.Plot.WaxStations["1"].Pitcher
+	local v115 = v113:FindFirstChild("Icon")
+	if v115 and v115:IsA("ViewportFrame") then
+		v_u_17.showModel(v115, v114)
+	end
+end
+local function v_u_134() -- name: loadPrices
+	-- upvalues: (copy) v_u_24, (copy) v_u_13, (copy) v_u_17, (copy) v_u_25, (copy) v_u_27, (copy) v_u_26, (copy) v_u_14, (copy) v_u_30
+	local v117 = v_u_24
+	local v118 = v_u_13.GoldenPull
+	if v118 == 0 then
+		v117.BuyButton.Face.PriceLabel.Text = "Soon"
+	else
+		local v119 = v_u_17.getPrice(v118) or "..."
+		v117.BuyButton.Face.PriceLabel.Text = v119
+	end
+	local v120 = v_u_25
+	local v121 = v_u_13.CheaperLimited
+	if v121 == 0 then
+		v120.BuyButton.Face.PriceLabel.Text = "Soon"
+	else
+		local v122 = v_u_17.getPrice(v121) or "..."
+		v120.BuyButton.Face.PriceLabel.Text = v122
+	end
+	local v123 = v_u_27
+	local v124 = v_u_13.AdminKeyboard
+	if v124 == 0 then
+		v123.BuyButton.Face.PriceLabel.Text = "Soon"
+	else
+		local v125 = v_u_17.getPrice(v124) or "..."
+		v123.BuyButton.Face.PriceLabel.Text = v125
+	end
+	local v126 = v_u_26
+	local v127 = v_u_13.StarterPack
+	if v127 == 0 then
+		v126.BuyButton.Face.PriceLabel.Text = "Soon"
+	else
+		local v128 = v_u_17.getPrice(v127) or "..."
+		v126.BuyButton.Face.PriceLabel.Text = v128
+	end
+	for v129, v130 in v_u_14 do
+		local v131 = v_u_30[("BoostCard%*"):format(v129)]
+		local v132 = v130.productId
+		if v132 == 0 then
+			v131.BuyButton.Face.PriceLabel.Text = "Soon"
+		else
+			local v133 = v_u_17.getPrice(v132) or "..."
+			v131.BuyButton.Face.PriceLabel.Text = v133
+		end
+	end
+	v_u_24.Visible = not v_u_17.paidRandomRestricted()
+end
+function v_u_35.init(_) -- name: init
+	-- upvalues: (copy) v_u_2, (copy) v_u_17, (copy) v_u_35, (copy) v_u_11, (copy) v_u_4, (copy) v_u_3, (copy) v_u_46, (copy) v_u_32, (copy) v_u_97, (copy) v_u_42, (copy) v_u_24, (copy) v_u_13, (copy) v_u_9, (copy) v_u_1, (copy) v_u_25, (copy) v_u_6, (copy) v_u_27, (copy) v_u_26, (copy) v_u_66, (copy) v_u_28, (copy) v_u_29, (copy) v_u_20, (copy) v_u_19, (copy) v_u_18, (copy) v_u_30, (copy) v_u_14, (copy) v_u_73, (copy) v_u_83, (copy) v_u_94, (copy) v_u_116, (copy) v_u_134, (copy) v_u_21, (copy) v_u_36, (copy) v_u_22, (copy) v_u_23
+	local v_u_135 = v_u_2:WaitForChild("ShopButton")
+	local v_u_136 = v_u_135:WaitForChild("Spin")
+	v_u_135.Activated:Connect(function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_35
+		v_u_17.click()
+		v_u_35:toggle()
+	end)
+	local v_u_137 = v_u_135.Size
+	v_u_135.MouseEnter:Connect(function()
+		-- upvalues: (copy) v_u_135, (copy) v_u_137
+		v_u_135:TweenSize(UDim2.fromScale(v_u_137.X.Scale * 1.18, v_u_137.Y.Scale * 1.18), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+	end)
+	v_u_135.MouseLeave:Connect(function()
+		-- upvalues: (copy) v_u_135, (copy) v_u_137
+		v_u_135:TweenSize(v_u_137, Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+	end)
+	v_u_11.RenderStepped:Connect(function(p138)
+		-- upvalues: (copy) v_u_135, (copy) v_u_136
+		if v_u_135.Visible then
+			v_u_136.Rotation = (v_u_136.Rotation + p138 * 30) % 360
+		end
+	end)
+	v_u_4.Selectable = false
+	v_u_3:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_17, (ref) v_u_46, (ref) v_u_32, (ref) v_u_97
+		if v_u_3.Visible then
+			v_u_17.focusGamepad((v_u_46()))
+			v_u_32:Play()
+			task.spawn(v_u_97)
+		else
+			v_u_17.releaseGamepad(v_u_3)
+		end
+	end)
+	v_u_42(v_u_24, function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_17, (ref) v_u_9, (ref) v_u_1
+		local v139 = v_u_13.GoldenPull
+		if v139 == 0 then
+			v_u_17.alert("Coming soon!")
+		else
+			v_u_9:PromptProductPurchase(v_u_1, v139)
+		end
+	end)
+	v_u_42(v_u_25, function()
+		-- upvalues: (ref) v_u_6
+		v_u_6.PromptLimitedSquishy:FireServer("PopItButter")
+	end)
+	v_u_42(v_u_27, function()
+		-- upvalues: (ref) v_u_6
+		v_u_6.PromptLimitedSquishy:FireServer("KeyboardButter")
+	end)
+	v_u_42(v_u_26, function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_17, (ref) v_u_9, (ref) v_u_1
+		local v140 = v_u_13.StarterPack
+		if v140 == 0 then
+			v_u_17.alert("Coming soon!")
+		else
+			v_u_9:PromptProductPurchase(v_u_1, v140)
+		end
+	end)
+	v_u_66(v_u_28, v_u_13.VipPass, "VIP")
+	v_u_66(v_u_29.AutoRollCard, v_u_13.AutoRollPass, "AutoRoll")
+	v_u_20.init(v_u_29.FastWaxCard, v_u_42)
+	v_u_19.init(v_u_4)
+	v_u_42(v_u_4.MoneyMultCard, function()
+		-- upvalues: (ref) v_u_6
+		v_u_6.PromptMultMoneyGamepass:FireServer()
+	end)
+	v_u_18.init(v_u_3)
+	for v141, v_u_142 in {
+		[v_u_24] = "LuckRoll",
+		[v_u_25] = "PopIt",
+		[v_u_26] = "StarterPack",
+		[v_u_27] = "Keyboard",
+		[v_u_28] = "VIP",
+		[v_u_29.AutoRollCard] = "AutoRoll",
+		[v_u_29.FastWaxCard] = "FastWax",
+		[v_u_4.MoneyMultCard] = "MoneyMult",
+		[v_u_30.BoostCard1] = "MoneyPack1",
+		[v_u_30.BoostCard2] = "MoneyPack2",
+		[v_u_30.BoostCard3] = "MoneyPack3"
+	} do
+		v_u_42(v141, function()
+			-- upvalues: (ref) v_u_18, (copy) v_u_142
+			v_u_18.open(v_u_142)
+		end, "GiftButton")
+	end
+	for v_u_143 in v_u_14 do
+		v_u_42(v_u_30[("BoostCard%*"):format(v_u_143)], function()
+			-- upvalues: (ref) v_u_6, (copy) v_u_143
+			v_u_6.PromptTimeSkip:FireServer(v_u_143)
+		end)
+	end
+	v_u_1:GetAttributeChangedSignal("SteadyIncomePerSecond"):Connect(v_u_73)
+	v_u_1:GetAttributeChangedSignal("StarterPackBought"):Connect(v_u_83)
+	v_u_4.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(v_u_94)
+	v_u_4:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_94)
+	v_u_94()
+	v_u_73()
+	v_u_83()
+	v_u_116()
+	task.spawn(v_u_134)
+	task.spawn(v_u_21.init, v_u_4, v_u_42, v_u_36.close)
+	task.spawn(v_u_22.init, v_u_4, v_u_42)
+	v_u_23.init(v_u_4, v_u_42)
+end
+return v_u_35
