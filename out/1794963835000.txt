@@ -1,0 +1,6 @@
+#1794963835000 OK in 0.00s
+pets(table#30) slots(number) teams(table#0) arriving(table#0) maxOwned(number) teamsMax(number) equipped(table#6) discovered(table#30)
+raw teams part:	"teams":[]
+Data.get teams:	0
+farm log:
+nil
