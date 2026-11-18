@@ -1,0 +1,47 @@
+#1794966471450 OK in 20.68s
+team now:	glaze	|	PetWaxSpeed=0 PetLongWax=0 PetSocialWax=0 GuildPerkWax=nil GuildUpWax=nil WaxBoostEnds=nil FastWax=true SuperFastWax=nil PetWaxStirPerMinute=nil PetWaxStir=nil
+6s on same team: dt=6.0
+  st	3	label drop	6	PourEnd moved	0
+  st	2	label drop	6	PourEnd moved	0
+  st	5	label drop	6	PourEnd moved	0
+  st	4	label drop	6	PourEnd moved	0
+  st	7	label drop	6	PourEnd moved	0
+  st	6	label drop	6	PourEnd moved	0
+  st	9	label drop	6	PourEnd moved	0
+  st	8	label drop	6	PourEnd moved	0
+  st	16	label drop	6	PourEnd moved	0
+  st	14	label drop	6	PourEnd moved	0
+  st	12	label drop	6	PourEnd moved	0
+  st	11	label drop	6	PourEnd moved	0
+  st	10	label drop	6	PourEnd moved	0
+equip wax:	true
+team now:	wax	|	PetWaxSpeed=0.22499999999999998 PetLongWax=0.2 PetSocialWax=0.2 GuildPerkWax=nil GuildUpWax=nil WaxBoostEnds=nil FastWax=true SuperFastWax=nil PetWaxStirPerMinute=nil PetWaxStir=nil
+switch window dt=3.4, then 8s on wax dt=8.0
+  st	3	label b->c	1683	 c->d	8	 PourEnd moved	0	 label now	2352
+  st	2	label b->c	1640	 c->d	8	 PourEnd moved	0	 label now	2292
+  st	5	label b->c	4559	 c->d	8	 PourEnd moved	0	 label now	6404
+  st	4	label b->c	2644	 c->d	8	 PourEnd moved	0	 label now	3707
+  st	7	label b->c	4138	 c->d	8	 PourEnd moved	0	 label now	5812
+  st	6	label b->c	4629	 c->d	8	 PourEnd moved	0	 label now	6504
+  st	9	label b->c	5010	 c->d	8	 PourEnd moved	0	 label now	7040
+  st	8	label b->c	2757	 c->d	8	 PourEnd moved	0	 label now	3865
+  st	16	label b->c	5274	 c->d	8	 PourEnd moved	0	 label now	7410
+  st	14	label b->c	4532	 c->d	8	 PourEnd moved	0	 label now	6364
+  st	12	label b->c	5035	 c->d	8	 PourEnd moved	0	 label now	7075
+  st	11	label b->c	2307	 c->d	8	 PourEnd moved	0	 label now	3231
+  st	10	label b->c	3810	 c->d	8	 PourEnd moved	0	 label now	5349
+equip glaze back:	true
+  st	3	label after back	-1667
+  st	2	label after back	-1625
+  st	5	label after back	-4544
+  st	4	label after back	-2629
+  st	7	label after back	-4123
+  st	6	label after back	-4614
+  st	9	label after back	-4995
+  st	8	label after back	-2741
+  st	16	label after back	-5258
+  st	14	label after back	-4516
+  st	12	label after back	-5019
+  st	11	label after back	-2291
+  st	10	label after back	-3794
+team now:	glaze	|	PetWaxSpeed=0 PetLongWax=0 PetSocialWax=0 GuildPerkWax=nil GuildUpWax=nil WaxBoostEnds=nil FastWax=true SuperFastWax=nil PetWaxStirPerMinute=nil PetWaxStir=nil
