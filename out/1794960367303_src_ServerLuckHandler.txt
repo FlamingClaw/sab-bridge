@@ -1,0 +1,90 @@
+local v_u_1 = game:GetService("HttpService")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v3 = v_u_2:WaitForChild("Modules")
+local v_u_4 = require(v3:WaitForChild("ServerLuckConfig"))
+local v_u_5 = require(v3:WaitForChild("BannerSlot"))
+local v6 = {}
+local v_u_7 = {}
+local function v_u_13() -- name: readState
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_1
+	local v8 = v_u_2:GetAttribute(v_u_4.StateAttribute)
+	if typeof(v8) ~= "string" then
+		return {}
+	end
+	local v9 = v_u_1.JSONDecode
+	local v10 = v_u_1
+	local v11, v12 = pcall(v9, v10, v8)
+	if v11 then
+		return v12
+	end
+	warn((("[ServerLuckHandler] Couldn\'t read the Server Luck state: %*"):format(v12)))
+	return {}
+end
+local function v_u_16() -- name: refresh
+	-- upvalues: (ref) v_u_7, (copy) v_u_5, (copy) v_u_4
+	local v14 = workspace:GetServerTimeNow()
+	local v15 = v_u_7.endsAt
+	if v15 and v14 < v15 then
+		v_u_5.Set(v_u_4.Owner, {
+			["Icon"] = nil,
+			["Title"] = nil,
+			["Effect"] = nil,
+			["Color"] = nil,
+			["Left"] = nil,
+			["Total"] = nil,
+			["Running"] = true,
+			["Icon"] = v_u_4.Icon,
+			["Title"] = v_u_4.Name,
+			["Effect"] = ("x%* Roll Luck \194\183 from %*"):format(v_u_7.value or v_u_4.Value, v_u_7.name or "?"),
+			["Color"] = v_u_4.Color,
+			["Left"] = v15 - v14,
+			["Total"] = v15 - (v_u_7.startsAt or v14)
+		})
+	else
+		v_u_5.Clear(v_u_4.Owner)
+	end
+end
+local function v_u_20(p17) -- name: announce
+	-- upvalues: (copy) v_u_4, (copy) v_u_5
+	local v18 = p17.name or "Someone"
+	local v19
+	if p17.event == "buy" then
+		v19 = ("%* %* gave everyone x%* luck!"):format(v_u_4.Icon, v18, p17.value or v_u_4.Value)
+	elseif p17.event == "extend" then
+		v19 = ("%* %* added more time to %*!"):format(v_u_4.Icon, v18, v_u_4.Name)
+	else
+		if p17.event ~= "resume" then
+			return
+		end
+		v19 = ("%* %*\'s %* is back!"):format(v_u_4.Icon, v18, v_u_4.Name)
+	end
+	v_u_5.Note(v19, v_u_4.Color)
+	v_u_5.Flash(v_u_4.Owner, 6)
+end
+function v6.init(_) -- name: init
+	-- upvalues: (ref) v_u_7, (copy) v_u_13, (copy) v_u_2, (copy) v_u_4, (copy) v_u_16, (copy) v_u_20
+	v_u_7 = v_u_13()
+	v_u_2:GetAttributeChangedSignal(v_u_4.StateAttribute):Connect(function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_7, (ref) v_u_16, (ref) v_u_20
+		local v21 = v_u_13()
+		local v22
+		if v21.seq == nil then
+			v22 = false
+		else
+			v22 = v21.seq ~= v_u_7.seq
+		end
+		v_u_7 = v21
+		v_u_16()
+		if v22 then
+			v_u_20(v21)
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_16
+		while true do
+			v_u_16()
+			task.wait(0.25)
+		end
+	end)
+end
+return v6
