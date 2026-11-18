@@ -1,0 +1,71 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = v1.LocalPlayer
+local v5 = v2:WaitForChild("Modules")
+local v6 = v2:WaitForChild("SFX")
+local v_u_7 = require(v5:WaitForChild("MoneyMultTiers"))
+local v_u_8 = require(script.Parent:WaitForChild("Util"))
+local v_u_9 = TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local v_u_10 = v6:WaitForChild("DoneSound"):Clone()
+v_u_10.Volume = 0.25
+v_u_10.Parent = workspace
+local v11 = {}
+local v_u_12 = nil
+local v_u_13 = nil
+local v_u_14 = 0
+local function v_u_18(p_u_15) -- name: show
+	-- upvalues: (copy) v_u_7, (ref) v_u_13, (ref) v_u_12, (copy) v_u_8, (copy) v_u_4
+	local v_u_16 = v_u_7[p_u_15 + 1]
+	v_u_13.CurrentLabel.Text = ("%*x"):format(p_u_15 <= 0 and 1 or v_u_7[p_u_15].mult)
+	if v_u_16 then
+		v_u_13.NextLabel.Text = ("%*x"):format(v_u_16.mult)
+		v_u_12.BuyButton.Face.PriceLabel.Text = "..."
+		task.spawn(function()
+			-- upvalues: (ref) v_u_8, (copy) v_u_16, (ref) v_u_4, (copy) p_u_15, (ref) v_u_12
+			local v17 = v_u_8.getPrice(v_u_16.productId)
+			if (v_u_4:GetAttribute("MoneyMultLevel") or 0) == p_u_15 then
+				v_u_12.BuyButton.Face.PriceLabel.Text = v17 or "..."
+			end
+		end)
+	else
+		v_u_13.NextLabel.Text = "MAX"
+		v_u_12.BuyButton.Face.PriceLabel.Text = "Maxed"
+	end
+end
+local function v_u_21(p19, p20) -- name: fade
+	-- upvalues: (copy) v_u_3, (copy) v_u_9
+	v_u_3:Create(p19, v_u_9, {
+		["TextTransparency"] = p20
+	}):Play()
+	v_u_3:Create(p19.UIStroke, v_u_9, {
+		["Transparency"] = p20
+	}):Play()
+end
+local function v_u_23(_) -- name: reveal
+	-- upvalues: (ref) v_u_13, (copy) v_u_21, (copy) v_u_18, (copy) v_u_4, (copy) v_u_10
+	local v22 = v_u_13.NextLabel
+	v_u_21(v22, 1)
+	task.wait(0.6)
+	v_u_18(v_u_4:GetAttribute("MoneyMultLevel") or 0)
+	v_u_21(v22, 0)
+	v_u_10:Play()
+end
+function v11.init(p24) -- name: init
+	-- upvalues: (ref) v_u_12, (ref) v_u_13, (ref) v_u_14, (copy) v_u_4, (copy) v_u_18, (copy) v_u_23
+	v_u_12 = p24:WaitForChild("MoneyMultCard")
+	v_u_13 = v_u_12:WaitForChild("Tiers")
+	v_u_14 = v_u_4:GetAttribute("MoneyMultLevel") or 0
+	v_u_18(v_u_14)
+	v_u_4:GetAttributeChangedSignal("MoneyMultLevel"):Connect(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_14, (ref) v_u_23, (ref) v_u_18
+		local v25 = v_u_4:GetAttribute("MoneyMultLevel") or 0
+		if v_u_14 < v25 then
+			task.spawn(v_u_23, v25)
+		else
+			v_u_18(v25)
+		end
+		v_u_14 = v25
+	end)
+end
+return v11
