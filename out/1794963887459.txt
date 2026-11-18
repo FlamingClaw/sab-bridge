@@ -1,0 +1,11 @@
+#1794963887459 OK in 17.49s
+team 1 -> farm	true
+made	wax	at	2	rename	true
+made	glaze	at	3	rename	true
+made	money	at	4	rename	true
+team 1 farm   Big Capybara, Big Capybara, Kitsune, Eagle, Eagle, Goldfish
+team 2 wax    Big Capybara, Big Capybara, Big PolarBear, Snail, Big Goat, Elephant
+team 3 glaze  Big Capybara, Big Capybara, Unicorn, Big Jellyfish, Parrot, Parrot
+team 4 money  Big Capybara, Big Capybara, BobaAxolotl, Kitsune, Eagle, Goldfish
+wearing:	Big Capybara, Big Capybara, Kitsune, Eagle, Eagle, Goldfish	| equip farm	true
+PetIncomeMult=1.5 PetExtraRolls=2 PetGlazeBonus=0 PetGlazeUp=0 PetWaxSpeed=0 PetLongWax=0 PetSocialWax=0
