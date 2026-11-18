@@ -1,13 +1,28 @@
---id:1794960271153
+--id:1794960298659
 local B = ...
-print("executor fns:", type(getgc), type(getconnections), type(hookmetamethod), type(decompile), type(getscriptbytecode), type(require), type(getsenv), type(getloadedmodules), type(getnilinstances), type(saveinstance), type(fireproximityprompt))
 local RS = game:GetService("ReplicatedStorage")
-print("== ReplicatedStorage tree (depth 2)")
-print(B.tree(RS, 2))
-local mods = {}
-for _, d in ipairs(game:GetDescendants()) do
-  if d:IsA("ModuleScript") then mods[#mods+1] = d:GetFullName() end
+local names = {}
+for _, m in ipairs(RS.Modules:GetChildren()) do
+  if m:IsA("ModuleScript") then
+    local ok, v = pcall(require, m)
+    local s = ok and B.ser(v, 10, 2000) or ("REQUIRE ERROR: " .. tostring(v))
+    local okd, src = pcall(decompile, m)
+    B.post("mod_" .. m.Name, "-- DATA\n" .. s .. "\n\n-- DECOMPILED\n" .. (okd and tostring(src) or ("decompile failed: " .. tostring(src))))
+    names[#names+1] = m.Name .. " " .. (ok and "ok" or "ERR") .. " " .. #s
+  end
 end
-table.sort(mods)
-print("== ModuleScripts (" .. #mods .. ")")
-print(table.concat(mods, "\n"))
+-- local scripts of the game
+local LP = game.Players.LocalPlayer
+local ls = {}
+for _, root in ipairs({LP:FindFirstChild("PlayerScripts"), LP:FindFirstChild("PlayerGui"), LP.Character, game:GetService("StarterPlayer"), RS}) do
+  if root then
+    for _, d in ipairs(root:GetDescendants()) do
+      if (d:IsA("LocalScript") or (d:IsA("ModuleScript") and not d:IsDescendantOf(RS.Modules))) and not d:IsDescendantOf(RS.Packages) then
+        ls[#ls+1] = d:GetFullName() .. " [" .. d.ClassName .. "]"
+      end
+    end
+  end
+end
+print(table.concat(names, "\n"))
+print("== client scripts (" .. #ls .. ")")
+print(table.concat(ls, "\n"))
