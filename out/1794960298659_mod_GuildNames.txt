@@ -1,0 +1,523 @@
+-- DATA
+{
+  check = function(function: 0xab7eaee8181ff590),
+  clean = function(function: 0x736677f40d61c325),
+  idea = function(function: 0x64fb3b1a0363fa29),
+  ideaMax = 20,
+  patterns = {
+    [1] = "{treat} {team}",
+    [2] = "{treat} {team}",
+    [3] = "The {adj} {crew}",
+    [4] = "{adj} {crew}",
+    [5] = "{treat} {place}",
+    [6] = "Team {treat}",
+    [7] = "{title} of {flavor}",
+    [8] = "{adj} {treat} {team}",
+  },
+  problem = function(function: 0x05a65bfa8c255bc4),
+  special = {
+    [1] = "Butter Together",
+    [2] = "Whisk Takers",
+    [3] = "Smart Cookies",
+    [4] = "Tough Cookies",
+    [5] = "Donut Worry",
+    [6] = "Stack Attack",
+    [7] = "Sugar Rush",
+    [8] = "Batter Up",
+    [9] = "Melt Masters",
+    [10] = "Spread the Love",
+    [11] = "Cream of the Crop",
+    [12] = "Toast of the Town",
+    [13] = "Milk & Cookies",
+    [14] = "Honey & Toast",
+    [15] = "Berries & Cream",
+    [16] = "Jam & Toast",
+    [17] = "Sweet Dreams Club",
+    [18] = "Sweet Tooth Society",
+    [19] = "Golden Stackers",
+    [20] = "The Butterflies",
+    [21] = "Oh Crumbs!",
+    [22] = "Rolling Pins",
+    [23] = "Sprinkle Squad",
+    [24] = "Waffle Wizards",
+    [25] = "Pancake Patrol",
+    [26] = "Butter Brigade",
+    [27] = "Cupcake Crew",
+    [28] = "Muffin Mates",
+    [29] = "Melty Mob",
+    [30] = "Toastally Awesome",
+  },
+  suggest = function(function: 0x1a2ca7fb9f1bf6aa),
+  words = {
+    adj = {
+      [1] = "Golden",
+      [2] = "Cozy",
+      [3] = "Mighty",
+      [4] = "Sparkly",
+      [5] = "Melty",
+      [6] = "Fluffy",
+      [7] = "Royal",
+      [8] = "Lucky",
+      [9] = "Sunny",
+      [10] = "Velvet",
+      [11] = "Starry",
+      [12] = "Brave",
+      [13] = "Jolly",
+      [14] = "Toasty",
+      [15] = "Dreamy",
+      [16] = "Cosmic",
+      [17] = "Swirly",
+      [18] = "Super",
+      [19] = "Epic",
+      [20] = "Magic",
+      [21] = "Happy",
+      [22] = "Bouncy",
+      [23] = "Shiny",
+      [24] = "Sweet",
+    },
+    crew = {
+      [1] = "Bakers",
+      [2] = "Knights",
+      [3] = "Unicorns",
+      [4] = "Dragons",
+      [5] = "Pandas",
+      [6] = "Bunnies",
+      [7] = "Bears",
+      [8] = "Kittens",
+      [9] = "Puppies",
+      [10] = "Foxes",
+      [11] = "Owls",
+      [12] = "Penguins",
+      [13] = "Wizards",
+      [14] = "Pirates",
+      [15] = "Heroes",
+      [16] = "Chefs",
+      [17] = "Stackers",
+      [18] = "Dreamers",
+      [19] = "Champions",
+      [20] = "Royals",
+      [21] = "Ducklings",
+      [22] = "Koalas",
+      [23] = "Llamas",
+      [24] = "Otters",
+    },
+    flavor = {
+      [1] = "Honey",
+      [2] = "Caramel",
+      [3] = "Butter",
+      [4] = "Sugar",
+      [5] = "Maple",
+      [6] = "Cinnamon",
+      [7] = "Vanilla",
+      [8] = "Cocoa",
+      [9] = "Toffee",
+      [10] = "Custard",
+      [11] = "Sprinkles",
+      [12] = "Waffles",
+      [13] = "Pancakes",
+      [14] = "Cupcakes",
+      [15] = "Toast",
+      [16] = "Marshmallow",
+    },
+    place = {
+      [1] = "Palace",
+      [2] = "Castle",
+      [3] = "Kingdom",
+      [4] = "Island",
+      [5] = "Meadow",
+      [6] = "Bakery",
+      [7] = "Village",
+      [8] = "Galaxy",
+      [9] = "Kitchen",
+      [10] = "Cottage",
+      [11] = "Garden",
+      [12] = "Valley",
+      [13] = "Harbor",
+      [14] = "Hollow",
+    },
+    team = {
+      [1] = "Squad",
+      [2] = "Crew",
+      [3] = "Club",
+      [4] = "Patrol",
+      [5] = "Brigade",
+      [6] = "Bunch",
+      [7] = "Party",
+      [8] = "Alliance",
+      [9] = "Legends",
+      [10] = "Kingdom",
+      [11] = "Society",
+      [12] = "Family",
+      [13] = "Knights",
+      [14] = "Heroes",
+      [15] = "Rangers",
+      [16] = "Stars",
+      [17] = "Champions",
+      [18] = "Express",
+      [19] = "Mates",
+      [20] = "Masters",
+      [21] = "Wizards",
+      [22] = "Pals",
+      [23] = "Buddies",
+      [24] = "Bakers",
+    },
+    title = {
+      [1] = "Knights",
+      [2] = "Keepers",
+      [3] = "Guardians",
+      [4] = "Heroes",
+      [5] = "House",
+      [6] = "Kingdom",
+      [7] = "Legends",
+      [8] = "Wizards",
+      [9] = "Friends",
+      [10] = "Masters",
+    },
+    treat = {
+      [1] = "Butter",
+      [2] = "Honey",
+      [3] = "Pancake",
+      [4] = "Waffle",
+      [5] = "Cupcake",
+      [6] = "Caramel",
+      [7] = "Muffin",
+      [8] = "Cookie",
+      [9] = "Pudding",
+      [10] = "Toast",
+      [11] = "Biscuit",
+      [12] = "Sprinkle",
+      [13] = "Marshmallow",
+      [14] = "Cinnamon",
+      [15] = "Maple",
+      [16] = "Custard",
+      [17] = "Brownie",
+      [18] = "Strawberry",
+      [19] = "Vanilla",
+      [20] = "Cocoa",
+      [21] = "Jelly",
+      [22] = "Donut",
+      [23] = "Mochi",
+      [24] = "Macaron",
+      [25] = "Toffee",
+      [26] = "Blueberry",
+      [27] = "Sugar",
+      [28] = "Crumble",
+      [29] = "Gingerbread",
+      [30] = "Lollipop",
+    },
+  },
+}
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("ClanConfig"))
+local v_u_13 = {
+	["ideaMax"] = 20,
+	["special"] = {
+		"Butter Together",
+		"Whisk Takers",
+		"Smart Cookies",
+		"Tough Cookies",
+		"Donut Worry",
+		"Stack Attack",
+		"Sugar Rush",
+		"Batter Up",
+		"Melt Masters",
+		"Spread the Love",
+		"Cream of the Crop",
+		"Toast of the Town",
+		"Milk & Cookies",
+		"Honey & Toast",
+		"Berries & Cream",
+		"Jam & Toast",
+		"Sweet Dreams Club",
+		"Sweet Tooth Society",
+		"Golden Stackers",
+		"The Butterflies",
+		"Oh Crumbs!",
+		"Rolling Pins",
+		"Sprinkle Squad",
+		"Waffle Wizards",
+		"Pancake Patrol",
+		"Butter Brigade",
+		"Cupcake Crew",
+		"Muffin Mates",
+		"Melty Mob",
+		"Toastally Awesome"
+	},
+	["patterns"] = {
+		"{treat} {team}",
+		"{treat} {team}",
+		"The {adj} {crew}",
+		"{adj} {crew}",
+		"{treat} {place}",
+		"Team {treat}",
+		"{title} of {flavor}",
+		"{adj} {treat} {team}"
+	},
+	["words"] = {
+		["treat"] = {
+			"Butter",
+			"Honey",
+			"Pancake",
+			"Waffle",
+			"Cupcake",
+			"Caramel",
+			"Muffin",
+			"Cookie",
+			"Pudding",
+			"Toast",
+			"Biscuit",
+			"Sprinkle",
+			"Marshmallow",
+			"Cinnamon",
+			"Maple",
+			"Custard",
+			"Brownie",
+			"Strawberry",
+			"Vanilla",
+			"Cocoa",
+			"Jelly",
+			"Donut",
+			"Mochi",
+			"Macaron",
+			"Toffee",
+			"Blueberry",
+			"Sugar",
+			"Crumble",
+			"Gingerbread",
+			"Lollipop"
+		},
+		["team"] = {
+			"Squad",
+			"Crew",
+			"Club",
+			"Patrol",
+			"Brigade",
+			"Bunch",
+			"Party",
+			"Alliance",
+			"Legends",
+			"Kingdom",
+			"Society",
+			"Family",
+			"Knights",
+			"Heroes",
+			"Rangers",
+			"Stars",
+			"Champions",
+			"Express",
+			"Mates",
+			"Masters",
+			"Wizards",
+			"Pals",
+			"Buddies",
+			"Bakers"
+		},
+		["adj"] = {
+			"Golden",
+			"Cozy",
+			"Mighty",
+			"Sparkly",
+			"Melty",
+			"Fluffy",
+			"Royal",
+			"Lucky",
+			"Sunny",
+			"Velvet",
+			"Starry",
+			"Brave",
+			"Jolly",
+			"Toasty",
+			"Dreamy",
+			"Cosmic",
+			"Swirly",
+			"Super",
+			"Epic",
+			"Magic",
+			"Happy",
+			"Bouncy",
+			"Shiny",
+			"Sweet"
+		},
+		["crew"] = {
+			"Bakers",
+			"Knights",
+			"Unicorns",
+			"Dragons",
+			"Pandas",
+			"Bunnies",
+			"Bears",
+			"Kittens",
+			"Puppies",
+			"Foxes",
+			"Owls",
+			"Penguins",
+			"Wizards",
+			"Pirates",
+			"Heroes",
+			"Chefs",
+			"Stackers",
+			"Dreamers",
+			"Champions",
+			"Royals",
+			"Ducklings",
+			"Koalas",
+			"Llamas",
+			"Otters"
+		},
+		["place"] = {
+			"Palace",
+			"Castle",
+			"Kingdom",
+			"Island",
+			"Meadow",
+			"Bakery",
+			"Village",
+			"Galaxy",
+			"Kitchen",
+			"Cottage",
+			"Garden",
+			"Valley",
+			"Harbor",
+			"Hollow"
+		},
+		["title"] = {
+			"Knights",
+			"Keepers",
+			"Guardians",
+			"Heroes",
+			"House",
+			"Kingdom",
+			"Legends",
+			"Wizards",
+			"Friends",
+			"Masters"
+		},
+		["flavor"] = {
+			"Honey",
+			"Caramel",
+			"Butter",
+			"Sugar",
+			"Maple",
+			"Cinnamon",
+			"Vanilla",
+			"Cocoa",
+			"Toffee",
+			"Custard",
+			"Sprinkles",
+			"Waffles",
+			"Pancakes",
+			"Cupcakes",
+			"Toast",
+			"Marshmallow"
+		}
+	},
+	["clean"] = function(p2) -- name: clean
+		local v3 = string.gsub(string.gsub(p2, "^%s+", ""), "%s+$", "")
+		return string.gsub(v3, "%s+", " ")
+	end,
+	["problem"] = function(p4) -- name: problem
+		-- upvalues: (copy) v_u_1
+		if p4 == "" then
+			return "Type a name for your guild!"
+		else
+			local v5 = utf8.len(p4)
+			if v5 then
+				local v6 = string.find(p4, "%w") ~= nil
+				for _, v7 in utf8.codes(p4) do
+					local v8 = utf8.char(v7)
+					if v7 == 60 or v7 == 62 then
+						return ("Guild names can\'t use \"%*\". Remove it and try again!"):format(v8)
+					end
+					local v9
+					if v7 >= 192 and (v7 <= 767 and (v7 ~= 215 and v7 ~= 247)) or (v7 >= 880 and v7 <= 8191 or (v7 >= 12352 and v7 <= 12543 or v7 >= 13312 and v7 <= 40959)) then
+						v9 = true
+					elseif v7 >= 44032 then
+						v9 = v7 <= 55203
+					else
+						v9 = false
+					end
+					if not v9 then
+						if v7 >= 32 and v7 <= 126 and true or (v7 >= 161 and (v7 <= 191 and v7 ~= 173) and true or (v7 == 215 and true or v7 == 247)) then
+							continue
+						end
+						return "Guild names can\'t use emoji or special characters. Remove them and try again!"
+					end
+					v6 = true
+				end
+				if v5 < v_u_1.nameMin then
+					return ("Guild names need at least %* characters. Add %* more!"):format(v_u_1.nameMin, v_u_1.nameMin - v5)
+				elseif v_u_1.nameMax < v5 then
+					return ("Guild names can be up to %* characters. Remove %*!"):format(v_u_1.nameMax, v5 - v_u_1.nameMax)
+				else
+					return not v6 and "Guild names need at least one letter or number." or nil
+				end
+			else
+				return "That name has a character that can\'t be used. Try typing it again!"
+			end
+		end
+	end,
+	["check"] = function(p10) -- name: check
+		-- upvalues: (copy) v_u_13
+		if type(p10) == "string" then
+			local v11 = v_u_13.clean(p10)
+			local v12 = v_u_13.problem(v11)
+			if v12 then
+				return nil, v12
+			else
+				return v11, nil
+			end
+		else
+			return nil, "Type a name for your guild!"
+		end
+	end
+}
+local function v_u_20(p14, p15, p16, p17) -- name: pick
+	if p15 and p17:NextNumber() < 0.5 then
+		local v18 = {}
+		for _, v19 in p14 do
+			if string.sub(v19, 1, 1) ~= p15 or p16[v19] then
+				continue
+			end
+			table.insert(v18, v19)
+		end
+		if #v18 > 0 then
+			return v18[p17:NextInteger(1, #v18)]
+		end
+	end
+	return p14[p17:NextInteger(1, #p14)]
+end
+function v_u_13.idea(p_u_21) -- name: idea
+	-- upvalues: (copy) v_u_13, (copy) v_u_20
+	if p_u_21:NextInteger(1, 3) == 1 then
+		return v_u_13.special[p_u_21:NextInteger(1, #v_u_13.special)]
+	end
+	local v22 = v_u_13.patterns[p_u_21:NextInteger(1, #v_u_13.patterns)]
+	local v_u_23 = {}
+	local v_u_24 = nil
+	local v_u_25 = false
+	return v_u_25 and "" or string.gsub(v22, "{(%a+)}", function(p26)
+		-- upvalues: (ref) v_u_20, (ref) v_u_13, (ref) v_u_24, (copy) v_u_23, (copy) p_u_21, (ref) v_u_25
+		local v27 = v_u_20(v_u_13.words[p26], v_u_24, v_u_23, p_u_21)
+		v_u_25 = v_u_25 or v_u_23[v27] == true
+		v_u_23[v27] = true
+		v_u_24 = v_u_24 or string.sub(v27, 1, 1)
+		return v27
+	end)
+end
+function v_u_13.suggest(p28, p29) -- name: suggest
+	-- upvalues: (copy) v_u_13
+	local v30 = p29 or Random.new()
+	local v31 = {}
+	local v32 = 0
+	while #v31 < (p28 or 3) and v32 < 60 do
+		v32 = v32 + 1
+		local v33 = v_u_13.idea(v30)
+		if v33 == "" or (#v33 > v_u_13.ideaMax or (v_u_13.problem(v33) or table.find(v31, v33))) then
+			continue
+		end
+		table.insert(v31, v33)
+	end
+	return v31
+end
+return v_u_13
