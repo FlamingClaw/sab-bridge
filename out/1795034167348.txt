@@ -1,0 +1,10 @@
+#1795034167348 OK in 234.04s
+config:	saved as apple pie	| Help	true	HelpGuild	true	| autoload	apple pie
+after 60 s:	helped 6 waxes here | none to help right now	| paced waits	0
+14:39:05 HELPED cason's wax (station 14)
+14:39:07 HELPED cason's wax (station 10)
+14:39:09 HELPED cason's wax (station 17)
+14:39:11 HELPED cason's wax (station 13)
+14:39:12 HELPED cason's wax (station 5)
+14:39:29 HELPED cason's wax (station 5)
+saved file has Help:	true	HelpGuild:	true
