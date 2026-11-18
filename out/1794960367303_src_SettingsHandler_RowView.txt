@@ -1,0 +1,124 @@
+local v_u_1 = game:GetService("TweenService")
+local v_u_2 = Color3.fromRGB(95, 200, 105)
+local v_u_3 = Color3.fromRGB(40, 110, 50)
+local v_u_4 = Color3.fromRGB(190, 175, 160)
+local v_u_5 = Color3.fromRGB(120, 100, 85)
+local v_u_6 = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_7 = ColorSequence.new(Color3.fromRGB(150, 230, 140), Color3.fromRGB(70, 175, 80))
+local v_u_8 = Color3.fromRGB(40, 110, 50)
+local v_u_9 = ColorSequence.new(Color3.fromRGB(255, 205, 120), Color3.fromRGB(235, 145, 55))
+local v_u_10 = Color3.fromRGB(135, 75, 20)
+local v_u_11 = {
+	{
+		["color"] = ColorSequence.new(Color3.fromRGB(215, 205, 195), Color3.fromRGB(170, 155, 140)),
+		["outline"] = Color3.fromRGB(120, 100, 85)
+	},
+	{
+		["color"] = v_u_7,
+		["outline"] = v_u_8
+	},
+	{
+		["color"] = v_u_9,
+		["outline"] = v_u_10
+	},
+	{
+		["color"] = ColorSequence.new(Color3.fromRGB(255, 150, 130), Color3.fromRGB(225, 85, 75)),
+		["outline"] = Color3.fromRGB(125, 40, 35)
+	}
+}
+local v_u_12 = TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v13 = {}
+local function v_u_26(p14, p15, p16) -- name: drawSwitch
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_1, (copy) v_u_6, (copy) v_u_3, (copy) v_u_5
+	local v17 = p14:FindFirstChild("Toggle")
+	local v18 = v17:FindFirstChild("Knob")
+	local v19 = v17:FindFirstChild("State")
+	local v20 = v17:FindFirstChild("Outline")
+	local v21 = v19:FindFirstChildOfClass("UIStroke")
+	local v22 = {}
+	local v23
+	if p15 then
+		v23 = v_u_2
+	else
+		v23 = v_u_4
+	end
+	v22.BackgroundColor3 = v23
+	local v24 = {
+		["Position"] = UDim2.fromScale(p15 and 0.75 or 0.25, 0.5)
+	}
+	if p16 then
+		v17.BackgroundColor3 = v22.BackgroundColor3
+		v18.Position = v24.Position
+	else
+		v_u_1:Create(v17, v_u_6, v22):Play()
+		v_u_1:Create(v18, v_u_6, v24):Play()
+	end
+	local v25
+	if p15 then
+		v25 = v_u_3
+	else
+		v25 = v_u_5
+	end
+	v20.Color = v25
+	v21.Color = v20.Color
+	v19.Text = p15 and "ON" or "OFF"
+	v19.Position = UDim2.fromScale(p15 and 0.33 or 0.67, 0.5)
+end
+local function v_u_38(p27, p28, p29, p30, p31) -- name: paintChoice
+	-- upvalues: (copy) v_u_1, (copy) v_u_12
+	local v32 = p27:FindFirstChild("Choice")
+	local v33 = v32:FindFirstChildOfClass("UIGradient")
+	local v34 = v32:FindFirstChildOfClass("UIStroke")
+	local v35 = v32:FindFirstChildOfClass("UIScale")
+	local v36 = v32:FindFirstChild("Value")
+	local v37 = v36:FindFirstChildOfClass("UIStroke")
+	v33.Color = p29
+	v34.Color = p30
+	v37.Color = p30
+	v36.Text = p28
+	if not p31 then
+		v35.Scale = 0.88
+		v_u_1:Create(v35, v_u_12, {
+			["Scale"] = 1
+		}):Play()
+	end
+end
+function v13.drawCycle(p39, p40, p41, p42) -- name: drawCycle
+	-- upvalues: (copy) v_u_11, (copy) v_u_38
+	local v43 = v_u_11
+	local v44 = #v_u_11
+	local v45 = v43[math.min(p41, v44)]
+	v_u_38(p39, p40[p41], v45.color, v45.outline, p42)
+end
+function v13.setup(p46, p47) -- name: setup
+	p46:FindFirstChild("Toggle").Visible = p47 == nil
+	p46:FindFirstChild("Choice").Visible = p47 ~= nil
+end
+function v13.draw(p48, p49, p50, p51) -- name: draw
+	-- upvalues: (copy) v_u_38, (copy) v_u_9, (copy) v_u_7, (copy) v_u_10, (copy) v_u_8, (copy) v_u_26
+	if p49 then
+		local v52 = v_u_38
+		local v53
+		if p50 then
+			v53 = p49[2]
+		else
+			v53 = p49[1]
+		end
+		local v54
+		if p50 then
+			v54 = v_u_9
+		else
+			v54 = v_u_7
+		end
+		local v55
+		if p50 then
+			v55 = v_u_10
+		else
+			v55 = v_u_8
+		end
+		v52(p48, v53, v54, v55, p51)
+	else
+		v_u_26(p48, p50, p51)
+	end
+end
+return v13
