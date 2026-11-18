@@ -1,0 +1,7 @@
+#1794963034640 ERROR in 6.05s
+v25+perf loaded, running=true
+ERROR: cmd1794963034640:16: attempt to index nil with 'lite'
+[string "wFWmAloioEIgstBdcFoH"]:363
+cmd1794963034640:16
+[string "wFWmAloioEIgstBdcFoH"]:363
+[string "wFWmAloioEIgstBdcFoH"]:363 function runCmd
