@@ -1,0 +1,129 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v_u_1.LocalPlayer
+local v_u_4 = v2:WaitForChild("Remotes")
+local v_u_5 = require(script.Parent:WaitForChild("Util"))
+local v_u_6 = require(script.Parent:WaitForChild("GiftText"))
+local v7 = {}
+local function v_u_30(p_u_8) -- name: makePicker
+	-- upvalues: (copy) v_u_5, (copy) v_u_1, (copy) v_u_4, (copy) v_u_3, (copy) v_u_6
+	local v_u_9 = p_u_8:WaitForChild("GiftPicker")
+	local v_u_10 = v_u_9:WaitForChild("EntryTemplate")
+	local v_u_11 = v_u_9:WaitForChild("Panel")
+	local v_u_12 = v_u_11:WaitForChild("Players")
+	local v_u_13 = v_u_11:WaitForChild("EmptyLabel")
+	local v_u_14 = v_u_11:WaitForChild("InfoLabel")
+	v_u_5.fitCanvas(v_u_12)
+	local v_u_15 = nil
+	local function v_u_17() -- name: clear
+		-- upvalues: (copy) v_u_12
+		for _, v16 in v_u_12:GetChildren() do
+			if not v16:IsA("GuiObject") then
+				continue
+			end
+			v16:Destroy()
+		end
+	end
+	local function v_u_23(p_u_18) -- name: addEntry
+		-- upvalues: (copy) v_u_10, (copy) v_u_12, (ref) v_u_1, (ref) v_u_5, (ref) v_u_15, (ref) v_u_4, (copy) v_u_9, (copy) v_u_14, (copy) v_u_17
+		local v_u_19 = v_u_10:Clone()
+		v_u_19.Name = p_u_18.DisplayName
+		v_u_19.NameLabel.Text = p_u_18.DisplayName
+		v_u_19.Visible = true
+		v_u_19.Parent = v_u_12
+		task.spawn(function()
+			-- upvalues: (ref) v_u_1, (copy) p_u_18, (copy) v_u_19
+			local function v20()
+				-- upvalues: (ref) v_u_1, (ref) p_u_18
+				return v_u_1:GetUserThumbnailAsync(p_u_18.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+			end
+			local v21, v22 = pcall(v20)
+			if v21 then
+				v_u_19.Avatar.Image = v22
+			else
+				print((("failed to get the headshot of %*: %*"):format(p_u_18.Name, v22)))
+			end
+		end)
+		v_u_5.bindTap(v_u_19, function()
+			-- upvalues: (ref) v_u_15, (ref) v_u_5, (ref) v_u_4, (copy) p_u_18, (ref) v_u_9, (ref) v_u_14, (ref) v_u_17
+			if v_u_15 then
+				v_u_5.click()
+				v_u_4:WaitForChild("PromptGift"):FireServer(v_u_15, p_u_18.UserId)
+				v_u_5.releaseGamepad(v_u_9)
+				v_u_9.Visible = false
+				v_u_15 = nil
+				v_u_14.Visible = false
+				v_u_17()
+			end
+		end)
+	end
+	v_u_11:WaitForChild("CloseButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_5, (copy) v_u_9, (ref) v_u_15, (copy) v_u_14, (copy) v_u_17
+		v_u_5.click()
+		v_u_5.releaseGamepad(v_u_9)
+		v_u_9.Visible = false
+		v_u_15 = nil
+		v_u_14.Visible = false
+		v_u_17()
+	end)
+	p_u_8:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (copy) p_u_8, (ref) v_u_5, (copy) v_u_9, (ref) v_u_15, (copy) v_u_14, (copy) v_u_17
+		if not p_u_8.Visible then
+			v_u_5.releaseGamepad(v_u_9)
+			v_u_9.Visible = false
+			v_u_15 = nil
+			v_u_14.Visible = false
+			v_u_17()
+		end
+	end)
+	local function v_u_26() -- name: populate
+		-- upvalues: (copy) v_u_17, (ref) v_u_1, (ref) v_u_3, (copy) v_u_23, (copy) v_u_13
+		v_u_17()
+		local v24 = 0
+		for _, v25 in v_u_1:GetPlayers() do
+			if v25 == v_u_3 then
+				continue
+			end
+			v_u_23(v25)
+			v24 = v24 + 1
+		end
+		v_u_13.Visible = v24 == 0
+	end
+	local function v_u_27() -- name: refresh
+		-- upvalues: (ref) v_u_15, (copy) v_u_26, (ref) v_u_5, (copy) v_u_12, (copy) v_u_11
+		if v_u_15 then
+			v_u_26()
+			v_u_5.focusGamepad(v_u_12:FindFirstChildWhichIsA("Frame") or v_u_11.CloseButton)
+		end
+	end
+	v_u_1.PlayerAdded:Connect(v_u_27)
+	v_u_1.PlayerRemoving:Connect(function()
+		-- upvalues: (copy) v_u_27
+		task.defer(v_u_27)
+	end)
+	return function(p28)
+		-- upvalues: (ref) v_u_15, (copy) v_u_26, (ref) v_u_6, (copy) v_u_14, (copy) v_u_9, (ref) v_u_5, (copy) v_u_12, (copy) v_u_11
+		v_u_15 = p28
+		v_u_26()
+		local v29 = v_u_6.forSender(p28)
+		v_u_14.Text = v29 or ""
+		v_u_14.Visible = v29 ~= nil
+		v_u_9.Visible = true
+		v_u_5.focusGamepad(v_u_12:FindFirstChildWhichIsA("Frame") or v_u_11.CloseButton)
+	end
+end
+local v_u_31 = nil
+function v7.open(p32) -- name: open
+	-- upvalues: (ref) v_u_31
+	local v33 = v_u_31
+	assert(v33, "Gift.init wasn\'t called")(p32)
+end
+function v7.init(p34) -- name: init
+	-- upvalues: (ref) v_u_31, (copy) v_u_30
+	v_u_31 = v_u_30(p34)
+end
+function v7.attach(p35) -- name: attach
+	-- upvalues: (copy) v_u_30
+	return v_u_30(p35)
+end
+return v7
