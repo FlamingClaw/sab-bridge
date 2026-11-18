@@ -1,0 +1,145 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = v_u_4:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_6 = v_u_5:WaitForChild("FinishWaxOfferGui")
+v_u_6:WaitForChild("Info")
+local v_u_7 = v_u_6:WaitForChild("Finish")
+local v_u_8 = v_u_6:WaitForChild("All")
+local v_u_9 = v_u_6:WaitForChild("Close")
+local v_u_10 = v_u_7:WaitForChild("TextLabel")
+local v_u_11 = v_u_8:WaitForChild("TextLabel")
+local v_u_12 = v2:WaitForChild("Remotes"):WaitForChild("FinishWaxOffer")
+local v_u_13 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_14 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_15 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_16 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_17 = v_u_6.Position
+local v_u_18 = UDim2.new(v_u_17.X.Scale, v_u_17.X.Offset, 0, -80)
+local v19 = {}
+local v_u_20 = nil
+local v_u_21 = false
+local v_u_22 = false
+local v_u_23 = 0
+local function v_u_26() -- name: closeCard
+	-- upvalues: (ref) v_u_21, (copy) v_u_3, (copy) v_u_6, (copy) v_u_16, (copy) v_u_18
+	if v_u_21 then
+		v_u_21 = false
+		local v24 = v_u_3:Create(v_u_6, v_u_16, {
+			["Position"] = v_u_18
+		})
+		v24.Completed:Once(function(p25)
+			-- upvalues: (ref) v_u_21, (ref) v_u_6
+			if p25 == Enum.PlaybackState.Completed and not v_u_21 then
+				v_u_6.Visible = false
+			end
+		end)
+		v24:Play()
+	end
+end
+local function v_u_29(p27) -- name: setOffer
+	-- upvalues: (ref) v_u_20, (ref) v_u_22, (ref) v_u_23, (copy) v_u_10, (copy) v_u_13, (copy) v_u_11
+	v_u_20 = p27
+	v_u_22 = false
+	v_u_23 = 0
+	if p27 then
+		v_u_10.Text = p27.free and "Finish 1 FREE" or ("Finish 1 %*"):format(v_u_13.getPrice(3708335310) or "")
+		local v28 = p27.allProduct or 0
+		v_u_11.Text = v28 <= 0 and "Finish all" or ("Finish all %*"):format(v_u_13.getPrice(v28) or "")
+	end
+end
+local function v_u_33() -- name: tick
+	-- upvalues: (ref) v_u_20, (copy) v_u_5, (copy) v_u_4, (copy) v_u_14, (ref) v_u_21, (ref) v_u_23, (ref) v_u_22, (copy) v_u_26, (copy) v_u_12, (copy) v_u_6, (copy) v_u_18, (copy) v_u_3, (copy) v_u_15, (copy) v_u_17, (copy) v_u_13, (copy) v_u_7
+	local v30 = v_u_20
+	local v31 = v30 ~= nil and (v_u_5.Enabled and not v_u_4:GetAttribute("InTutorial"))
+	if v31 then
+		local v32 = v_u_14.busy() or v_u_14.screenBusy()
+		v31 = not v32
+	end
+	if v30 and v31 then
+		if v_u_21 then
+			v_u_23 = v_u_23 + 0.5
+			if v_u_23 >= 30 then
+				v_u_20 = nil
+				v_u_22 = false
+				v_u_23 = 0
+				v_u_26()
+				v_u_12:FireServer("TimedOut")
+				return
+			end
+		end
+		if not v_u_21 then
+			v_u_21 = true
+			v_u_6.Position = v_u_18
+			v_u_6.Visible = true
+			v_u_3:Create(v_u_6, v_u_15, {
+				["Position"] = v_u_17
+			}):Play()
+			v_u_13.focusGamepad(v_u_7)
+		end
+		if not v_u_22 then
+			v_u_22 = true
+			v_u_12:FireServer("Shown")
+			return
+		end
+	elseif v_u_21 then
+		v_u_26()
+	end
+end
+function v19.init(_) -- name: init
+	-- upvalues: (copy) v_u_6, (copy) v_u_7, (ref) v_u_20, (copy) v_u_13, (ref) v_u_22, (ref) v_u_23, (copy) v_u_26, (copy) v_u_12, (copy) v_u_8, (copy) v_u_9, (copy) v_u_29, (copy) v_u_33
+	v_u_6.Visible = false
+	v_u_7.Activated:Connect(function()
+		-- upvalues: (ref) v_u_20, (ref) v_u_13, (ref) v_u_22, (ref) v_u_23, (ref) v_u_26, (ref) v_u_12
+		local v34 = v_u_20
+		local v35 = v34 and v34.free and "Free" or "FinishNow"
+		v_u_13.click()
+		v_u_20 = nil
+		v_u_22 = false
+		v_u_23 = 0
+		v_u_26()
+		v_u_12:FireServer(v35)
+	end)
+	v_u_8.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_20, (ref) v_u_22, (ref) v_u_23, (ref) v_u_26, (ref) v_u_12
+		v_u_13.click()
+		v_u_20 = nil
+		v_u_22 = false
+		v_u_23 = 0
+		v_u_26()
+		v_u_12:FireServer("FinishAll")
+	end)
+	v_u_9.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_20, (ref) v_u_22, (ref) v_u_23, (ref) v_u_26, (ref) v_u_12
+		v_u_13.click()
+		v_u_20 = nil
+		v_u_22 = false
+		v_u_23 = 0
+		v_u_26()
+		v_u_12:FireServer("Closed")
+	end)
+	v_u_12.OnClientEvent:Connect(function(p36, p_u_37)
+		-- upvalues: (ref) v_u_29, (ref) v_u_33, (ref) v_u_20, (ref) v_u_22, (ref) v_u_23, (ref) v_u_26
+		if p36 == "Offer" and type(p_u_37) == "table" then
+			task.spawn(function()
+				-- upvalues: (ref) v_u_29, (copy) p_u_37, (ref) v_u_33
+				v_u_29(p_u_37)
+				v_u_33()
+			end)
+		elseif p36 == "Hide" then
+			v_u_20 = nil
+			v_u_22 = false
+			v_u_23 = 0
+			v_u_26()
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_33
+		while true do
+			v_u_33()
+			task.wait(0.5)
+		end
+	end)
+end
+return v19
