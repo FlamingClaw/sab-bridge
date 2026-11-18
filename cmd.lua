@@ -1,18 +1,19 @@
---id:1794966629998
+--id:1794966701572
 local B = ...
 local SAB = getgenv().SAB
-local S = SAB.S
-print("bought", S.bought, "placed", S.placed, "sold", S.sold, "started", S.startedAt or S.t0 or "?", "clock", os.clock())
-local n = 0
-local lines = {}
-for _, l in ipairs(SAB.logAll or {}) do
-  local s = type(l) == "table" and (l.t or l[1] or "") or tostring(l)
-  if tostring(s):find("WAXED") or tostring(s):find("BOUGHT") or tostring(s):find("bought") then lines[#lines+1] = tostring(s) end
-end
-print(#lines, "wax/buy lines")
-for i = math.max(1, #lines - 40), #lines do print(lines[i]) end
-local free, total = 0, 0
+local PF = SAB.PF
 local LP = game.Players.LocalPlayer
 local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
-for _, s in ipairs(plot.WaxStations:GetChildren()) do total = total + 1 if s:GetAttribute("Unlocked") and not s:GetAttribute("HasSquishy") then free = free + 1 end end
-print("stations children", total, "free unlocked", free, "attr", LP:GetAttribute("WaxStations"))
+local n = 0 for _ in pairs(PF.watch or {}) do n = n + 1 end
+local nb = 0 for _ in pairs(PF.bb or {}) do nb = nb + 1 end
+print("watch", PF.watch ~= nil, n, "bb", nb, "Lite", SAB.CFG.Lite, "version?", SAB.VERSION or SAB.S.version)
+for _, s in ipairs(plot.WaxStations:GetChildren()) do
+  local tg = s:FindFirstChild("SquishyPlaceHolder") and s.SquishyPlaceHolder:FindFirstChild("TimerGui")
+  if tg then
+    print("st", s.Name, "Enabled", tg.Enabled, "inBB", tostring(PF.bb[tg]), "watched", PF.watch and PF.watch[tg] ~= nil)
+  end
+end
+local tg = plot.WaxStations["16"].SquishyPlaceHolder.TimerGui
+tg.Enabled = true
+task.wait(0.2)
+print("after forcing st16 on:", tg.Enabled)
