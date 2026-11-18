@@ -1,0 +1,266 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = require(script.Parent:WaitForChild("Data"))
+local v_u_3 = require(script.Parent:WaitForChild("Panel"))
+local v_u_4 = require(script.Parent:WaitForChild("GuildCard"))
+local v_u_5 = v_u_3.pages:WaitForChild("Join")
+local v_u_6 = v_u_5:WaitForChild("List")
+local v_u_7 = v_u_6:WaitForChild("Row")
+local v_u_8 = v_u_3.pages:WaitForChild("Invites"):WaitForChild("List")
+local v_u_9 = v_u_8:WaitForChild("InviteRow")
+local v_u_10 = v_u_6:WaitForChild("Empty")
+local v_u_11 = v_u_5:WaitForChild("Title")
+local v_u_12 = v_u_5:WaitForChild("SearchBox")
+local v_u_13 = v_u_11.Text
+local v_u_14 = v_u_10.Text
+local v_u_15 = {
+	["invite"] = "Invite only",
+	["friends"] = "Friends only"
+}
+local v_u_16 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local v_u_17 = Color3.fromRGB(122, 114, 106)
+local v18 = {}
+local v_u_19 = {}
+local v_u_20 = (-1 / 0)
+local v_u_21 = nil
+local v_u_22 = ""
+local function v_u_35(p_u_23, p24) -- name: resultRow
+	-- upvalues: (copy) v_u_7, (copy) v_u_15, (copy) v_u_2, (copy) v_u_16, (copy) v_u_17, (copy) v_u_4, (copy) v_u_6
+	local v_u_25 = v_u_7:Clone()
+	local v26
+	if p_u_23.count == nil then
+		v26 = false
+	else
+		v26 = p_u_23.count >= p_u_23.max
+	end
+	local v27 = v_u_15[p_u_23.setting]
+	local v28 = {}
+	if p_u_23.count then
+		local v29 = ("%*/%* members"):format(p_u_23.count, p_u_23.max)
+		table.insert(v28, v29)
+	end
+	if p_u_23.level then
+		local v30 = ("Level %*"):format(p_u_23.level)
+		table.insert(v28, v30)
+	end
+	v_u_25.Name = ("Result%*"):format(p24)
+	v_u_25.LayoutOrder = p24
+	v_u_25.Visible = true
+	v_u_2.paint(v_u_25.Badge, p_u_23.emblem, p_u_23.color, p_u_23.level or 1, false)
+	local v31 = v_u_25:FindFirstChild("Name")
+	v31.Text = v_u_2.fullName(p_u_23.name, p_u_23.tag)
+	v_u_25.Sub.Text = table.concat(v28, " \194\183 ")
+	if #v28 == 0 then
+		v31.Position = UDim2.fromScale(v31.Position.X.Scale, 0.275)
+	end
+	local v32 = p_u_23.setting == nil
+	local v_u_33
+	if v32 then
+		v_u_33 = v32
+	elseif p_u_23.setting == "friends" then
+		v_u_33 = not v26
+	else
+		v_u_33 = false
+	end
+	v_u_2.setText(v_u_25.JoinButton, v32 and "View" or (v26 and "Full" or (v27 or "Join")))
+	if not v_u_33 and (v27 or v26) then
+		local v34 = v_u_25.JoinButton
+		v34.Active = false
+		v34.AutoButtonColor = false
+		v34.Face.UIGradient.Color = v_u_16
+		v34.UIStroke.Color = v_u_17
+		v34.TextLabel.UIStroke.Color = v_u_17
+		v34.BackgroundColor3 = v_u_17
+	end
+	v_u_25.JoinButton.Activated:Connect(function()
+		-- upvalues: (copy) v_u_25, (ref) v_u_2, (copy) v_u_33, (ref) v_u_4, (copy) p_u_23
+		if v_u_25.JoinButton.Active then
+			v_u_2.click()
+			if v_u_33 then
+				v_u_4.open(p_u_23.id)
+			else
+				v_u_2.request("join", p_u_23.id)
+			end
+		else
+			return
+		end
+	end)
+	v_u_25.Open.Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_4, (copy) p_u_23
+		v_u_2.click()
+		v_u_4.open(p_u_23.id)
+	end)
+	v_u_25.Parent = v_u_6
+end
+local function v_u_46(_) -- name: render
+	-- upvalues: (copy) v_u_6, (copy) v_u_7, (ref) v_u_21, (copy) v_u_11, (ref) v_u_22, (copy) v_u_10, (copy) v_u_35, (copy) v_u_13, (copy) v_u_14, (ref) v_u_19, (copy) v_u_2, (copy) v_u_16, (copy) v_u_17, (copy) v_u_4
+	for _, v36 in v_u_6:GetChildren() do
+		if not v36:IsA("Frame") or v36 == v_u_7 then
+			continue
+		end
+		v36:Destroy()
+	end
+	if v_u_21 then
+		v_u_11.Text = ("Results for \"%*\""):format(v_u_22)
+		v_u_10.Text = "No guilds found. Check the tag or name!"
+		for v37, v38 in v_u_21 do
+			v_u_35(v38, v37)
+		end
+		v_u_10.Visible = #v_u_21 == 0
+		v_u_6.CanvasPosition = Vector2.zero
+	else
+		v_u_11.Text = v_u_13
+		v_u_10.Text = v_u_14
+		local v39 = 0
+		for _, v_u_40 in v_u_19 do
+			v39 = v39 + 1
+			local v_u_41 = v_u_7:Clone()
+			local v42 = v_u_40.count >= v_u_40.max
+			v_u_41.Name = ("Guild%*"):format(v39)
+			v_u_41.LayoutOrder = v39
+			v_u_41.Visible = true
+			v_u_2.paint(v_u_41.Badge, v_u_40.emblem, v_u_40.color, v_u_40.level, false)
+			v_u_41:FindFirstChild("Name").Text = v_u_2.fullName(v_u_40.name, v_u_40.tag)
+			local v43 = v_u_41.Sub
+			local v44
+			if v_u_40.friend then
+				v44 = ("%*\'s guild \194\183 %*/%* \194\183 Level %*"):format(v_u_40.friend, v_u_40.count, v_u_40.max, v_u_40.level)
+			else
+				v44 = ("%*/%* members \194\183 Level %*"):format(v_u_40.count, v_u_40.max, v_u_40.level)
+			end
+			v43.Text = v44
+			v_u_2.setText(v_u_41.JoinButton, v42 and "Full" or (v_u_40.setting == "invite" and "Invite only" or "Join"))
+			if v42 or v_u_40.setting == "invite" then
+				local v45 = v_u_41.JoinButton
+				v45.Active = false
+				v45.AutoButtonColor = false
+				v45.Face.UIGradient.Color = v_u_16
+				v45.UIStroke.Color = v_u_17
+				v45.TextLabel.UIStroke.Color = v_u_17
+				v45.BackgroundColor3 = v_u_17
+			end
+			v_u_41.JoinButton.Activated:Connect(function()
+				-- upvalues: (copy) v_u_41, (ref) v_u_2, (copy) v_u_40
+				if v_u_41.JoinButton.Active then
+					v_u_2.click()
+					v_u_2.request("join", v_u_40.id)
+				end
+			end)
+			v_u_41.Open.Activated:Connect(function()
+				-- upvalues: (ref) v_u_2, (ref) v_u_4, (copy) v_u_40
+				v_u_2.click()
+				v_u_4.open(v_u_40.id)
+			end)
+			v_u_41.Parent = v_u_6
+		end
+		v_u_10.Visible = v39 == 0
+	end
+end
+local function v_u_52(p47) -- name: renderInvites
+	-- upvalues: (copy) v_u_8, (copy) v_u_9, (copy) v_u_2
+	for _, v48 in v_u_8:GetChildren() do
+		if not v48:IsA("Frame") or v48 == v_u_9 then
+			continue
+		end
+		v48:Destroy()
+	end
+	local v49 = 0
+	for _, v_u_50 in p47.invites or {} do
+		v49 = v49 + 1
+		local v51 = v_u_9:Clone()
+		v51.Name = ("Invite%*"):format(v49)
+		v51.LayoutOrder = v49
+		v51.Visible = true
+		v_u_2.paint(v51.Badge, v_u_50.emblem, v_u_50.color, 1, false)
+		v51:FindFirstChild("Name").Text = v_u_50.name or ""
+		v51.Sub.Text = ("%* invited you!"):format(v_u_50.from)
+		v51.JoinButton.Activated:Connect(function()
+			-- upvalues: (ref) v_u_2, (copy) v_u_50
+			v_u_2.click()
+			v_u_2.request("respond", v_u_50.id, true)
+		end)
+		v51.NoButton.Activated:Connect(function()
+			-- upvalues: (ref) v_u_2, (copy) v_u_50
+			v_u_2.click()
+			v_u_2.request("respond", v_u_50.id, false)
+		end)
+		v51.Parent = v_u_8
+	end
+	v_u_8.Empty.Visible = v49 == 0
+end
+local function v_u_62() -- name: fetch
+	-- upvalues: (ref) v_u_20, (copy) v_u_1, (copy) v_u_2, (ref) v_u_19, (copy) v_u_46
+	v_u_20 = os.clock()
+	local v53 = {}
+	local function v54()
+		-- upvalues: (ref) v_u_1
+		return v_u_1:GetFriendsOnline(50)
+	end
+	local v55, v56 = pcall(v54)
+	if v55 then
+		for _, v57 in v56 do
+			local v58 = {
+				["id"] = v57.VisitorId,
+				["name"] = v57.DisplayName or v57.UserName
+			}
+			table.insert(v53, v58)
+		end
+	else
+		print((("Clans: couldn\'t read online friends: %*"):format(v56)))
+	end
+	local v59 = v_u_2.request("joinable", v53)
+	local v60
+	if v59.ok then
+		local v61 = v59.data
+		v60 = typeof(v61) ~= "table" and {} or v59.data
+	else
+		v60 = {}
+	end
+	v_u_19 = v60
+	v_u_46(v_u_2.state)
+end
+function v18.init() -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_52, (copy) v_u_46, (ref) v_u_20, (copy) v_u_62, (copy) v_u_5, (copy) v_u_2, (copy) v_u_12, (ref) v_u_21, (ref) v_u_22
+	v_u_3.register("Invites", v_u_52)
+	v_u_3.register("Join", v_u_46, function()
+		-- upvalues: (ref) v_u_20, (ref) v_u_62
+		if os.clock() - v_u_20 > 30 then
+			v_u_62()
+		end
+	end)
+	v_u_5:WaitForChild("JoinButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2
+		v_u_2.click()
+		v_u_2.request("cozy")
+	end)
+	local function v_u_66() -- name: find
+		-- upvalues: (ref) v_u_12, (ref) v_u_2, (ref) v_u_21, (ref) v_u_22, (ref) v_u_46
+		local v63 = string.gsub(string.gsub(v_u_12.Text, "^%s+", ""), "%s+$", "")
+		if v63 ~= "" then
+			v_u_2.click()
+			local v64 = v_u_2.request("search", v63)
+			if v64.ok then
+				local v65 = v64.data
+				if typeof(v65) == "table" then
+					v_u_21 = v64.data
+					v_u_22 = v63
+					v_u_46(v_u_2.state)
+				end
+			end
+		end
+	end
+	v_u_12:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (ref) v_u_21, (ref) v_u_12, (ref) v_u_46, (ref) v_u_2
+		if v_u_21 and string.match(v_u_12.Text, "^%s*$") then
+			v_u_21 = nil
+			v_u_46(v_u_2.state)
+		end
+	end)
+	v_u_5:WaitForChild("SearchButton").Activated:Connect(v_u_66)
+	v_u_12.FocusLost:Connect(function(p67)
+		-- upvalues: (copy) v_u_66
+		if p67 then
+			v_u_66()
+		end
+	end)
+end
+return v18
