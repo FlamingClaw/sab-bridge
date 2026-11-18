@@ -1,0 +1,228 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v2 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent:WaitForChild("Panel"))
+local v_u_5 = require(script.Parent:WaitForChild("GuildCard"))
+local v_u_6 = v_u_4.pages:WaitForChild("Best")
+local v_u_7 = v_u_6:WaitForChild("List")
+local v_u_8 = v_u_7:WaitForChild("Template")
+local v_u_9 = v_u_7:WaitForChild("Empty")
+local v_u_10 = v_u_6:WaitForChild("Columns")
+local v_u_11 = v_u_6:WaitForChild("YourRow")
+local v_u_12 = v_u_6:WaitForChild("Mine")
+local v_u_13 = v2.podiumColors
+local v_u_14 = ColorSequence.new(Color3.fromRGB(255, 244, 149), Color3.fromRGB(235, 164, 19))
+local v_u_15 = ColorSequence.new(Color3.fromRGB(255, 250, 238), Color3.fromRGB(240, 224, 198))
+local v_u_16 = Color3.fromRGB(146, 102, 12)
+local v_u_17 = Color3.fromRGB(214, 186, 150)
+local v_u_18 = {
+	["cash"] = {
+		["button"] = "ModeCash",
+		["action"] = "best",
+		["column"] = "Weekly Cash",
+		["empty"] = "No guilds yet this week. Be the first!"
+	},
+	["level"] = {
+		["button"] = "ModeLevel",
+		["action"] = "levels",
+		["column"] = "Level",
+		["empty"] = "No guilds yet!"
+	}
+}
+local v19 = {}
+local v_u_20 = "cash"
+local v_u_21 = false
+local v_u_22 = {}
+local v_u_23 = false
+local v_u_24 = {}
+local v_u_25 = {}
+local v_u_26 = {}
+local function v_u_34() -- name: paintModes
+	-- upvalues: (copy) v_u_18, (copy) v_u_6, (ref) v_u_20, (copy) v_u_14, (copy) v_u_15, (copy) v_u_16, (copy) v_u_17, (copy) v_u_10
+	for v27, v28 in v_u_18 do
+		local v29 = v_u_6[v28.button]
+		local v30 = v27 == v_u_20
+		local v31 = v29.Face.UIGradient
+		local v32
+		if v30 then
+			v32 = v_u_14
+		else
+			v32 = v_u_15
+		end
+		v31.Color = v32
+		local v33
+		if v30 then
+			v33 = v_u_16
+		else
+			v33 = v_u_17
+		end
+		v29.BackgroundColor3 = v33
+	end
+	v_u_10.Value.Text = v_u_18[v_u_20].column
+end
+local function v_u_41() -- name: paintYourRow
+	-- upvalues: (copy) v_u_3, (copy) v_u_11, (copy) v_u_25, (ref) v_u_20, (copy) v_u_13
+	local v35 = v_u_3.state.clan
+	local v36 = v_u_11
+	local v37
+	if v_u_3.state.inClan == true then
+		v37 = v35 ~= nil
+	else
+		v37 = false
+	end
+	v36.Visible = v37
+	if v_u_11.Visible then
+		local v38 = v_u_25[v_u_20]
+		v_u_11.Rank.Text = not v38 and "\226\128\148" or ("#%*"):format(v38)
+		v_u_11.Rank.TextColor3 = v_u_13[v38 or 0] or Color3.new(1, 1, 1)
+		v_u_3.paint(v_u_11.Badge, v35.emblem, v35.color, v35.level)
+		v_u_11:FindFirstChild("Name").Text = v_u_3.fullName(v35.name, v35.tag)
+		v_u_11.Members.Text = ("%*/%*"):format(v35.count, v35.max)
+		local v39 = v_u_11.Level
+		local v40
+		if v_u_20 == "cash" then
+			v40 = v_u_3.cash(v_u_3.state.stats and v_u_3.state.stats.week or 0)
+		else
+			v40 = ("Lv %* \194\183 %* XP"):format(v35.level, (v_u_3.short(v35.xp or 0)))
+		end
+		v39.Text = v40
+	end
+end
+local function v_u_62(p42, p43) -- name: show
+	-- upvalues: (copy) v_u_7, (copy) v_u_8, (copy) v_u_3, (copy) v_u_13, (copy) v_u_5, (copy) v_u_9, (copy) v_u_18, (copy) v_u_25, (copy) v_u_26, (copy) v_u_41
+	for _, v44 in v_u_7:GetChildren() do
+		if not v44:IsA("Frame") or v44 == v_u_8 then
+			continue
+		end
+		v44:Destroy()
+	end
+	local v45 = v_u_3.state.clan
+	if v45 then
+		v45 = v_u_3.state.clan.id
+	end
+	local v46 = nil
+	for _, v_u_47 in p43 do
+		local v48 = v_u_8:Clone()
+		v48.Name = ("Rank%*"):format(v_u_47.rank)
+		v48.LayoutOrder = v_u_47.rank
+		v48.Visible = true
+		v48.Rank.Text = ("#%*"):format(v_u_47.rank)
+		v48.Rank.TextColor3 = v_u_13[v_u_47.rank] or Color3.new(1, 1, 1)
+		local v49 = v_u_3.paint
+		local v50 = v48.Badge
+		local v51 = v_u_47.em
+		local v52 = v_u_47.co
+		local v53 = v_u_47.lv
+		local v54
+		if p42 == "cash" then
+			v54 = v_u_47.rank == 1
+		else
+			v54 = false
+		end
+		v49(v50, v51, v52, v53, v54)
+		v48:FindFirstChild("Name").Text = v_u_3.fullName(v_u_47.nm, v_u_47.tg)
+		local v55 = v48.Members
+		local v56 = "%*/%*"
+		local v57 = v_u_47.c or 1
+		local v58 = v_u_47.x
+		if not v58 then
+			local v59 = v_u_47.c or 1
+			v58 = math.max(20, v59)
+		end
+		v55.Text = v56:format(v57, v58)
+		local v60 = v48.Level
+		local v61
+		if p42 == "cash" then
+			v61 = v_u_3.cash(v_u_47.b or 0)
+		else
+			v61 = ("Lv %* \194\183 %* XP"):format(v_u_47.lv or 1, (v_u_3.short(v_u_47.xp or 0)))
+		end
+		v60.Text = v61
+		v48.Open.Activated:Connect(function()
+			-- upvalues: (ref) v_u_3, (ref) v_u_5, (copy) v_u_47
+			v_u_3.click()
+			v_u_5.open(v_u_47.id)
+		end)
+		v48.Parent = v_u_7
+		if v_u_47.id ~= v45 then
+			continue
+		end
+		v46 = v_u_47.rank
+	end
+	v_u_9.Visible = #p43 == 0
+	v_u_9.Text = v_u_18[p42].empty
+	v_u_25[p42] = v46 or v_u_26[p42]
+	v_u_41()
+end
+local function v_u_65() -- name: load
+	-- upvalues: (copy) v_u_22, (ref) v_u_20, (copy) v_u_62, (copy) v_u_9, (ref) v_u_21, (ref) v_u_23, (copy) v_u_3, (copy) v_u_18, (copy) v_u_26, (copy) v_u_24, (ref) v_u_65
+	if v_u_22[v_u_20] then
+		v_u_62(v_u_20, v_u_22[v_u_20])
+	else
+		v_u_62(v_u_20, {})
+		v_u_9.Text = "Loading..."
+	end
+	if v_u_21 then
+		v_u_23 = true
+	else
+		v_u_21 = true
+		local v63 = v_u_20
+		local v64 = v_u_3.request(v_u_18[v63].action)
+		v_u_21 = false
+		if v64.ok and v64.data then
+			v_u_22[v63] = v64.data.rows or v64.data
+			v_u_26[v63] = v64.data.mine
+			v_u_24[v63] = v64.data.nextAt or os.time() + 60
+		end
+		if v63 == v_u_20 and v_u_22[v63] then
+			v_u_62(v63, v_u_22[v63])
+		end
+		if v_u_23 or v63 ~= v_u_20 then
+			v_u_23 = false
+			v_u_65()
+		end
+	end
+end
+function v19.init() -- name: init
+	-- upvalues: (copy) v_u_4, (copy) v_u_41, (copy) v_u_34, (ref) v_u_65, (copy) v_u_6, (copy) v_u_24, (ref) v_u_20, (copy) v_u_12, (copy) v_u_18, (copy) v_u_3
+	v_u_4.register("Best", function()
+		-- upvalues: (ref) v_u_41
+		v_u_41()
+	end, function()
+		-- upvalues: (ref) v_u_34, (ref) v_u_65
+		v_u_34()
+		v_u_65()
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_6, (ref) v_u_4, (ref) v_u_24, (ref) v_u_20, (ref) v_u_12, (ref) v_u_65
+		while true do
+			repeat
+				task.wait(1)
+			until v_u_6.Visible and v_u_4.isOpen()
+			local v66 = (v_u_24[v_u_20] or 0) - workspace:GetServerTimeNow()
+			local v67 = math.ceil(v66)
+			if v_u_24[v_u_20] and v67 <= 0 then
+				v_u_12.Text = "Updating..."
+				v_u_24[v_u_20] = nil
+				task.delay(2, v_u_65)
+			else
+				if not v_u_24[v_u_20] then
+					continue
+				end
+				v_u_12.Text = string.format("Updates in %d:%02d", v67 // 60, v67 % 60)
+			end
+		end
+	end)
+	for v_u_68, v69 in v_u_18 do
+		v_u_6:WaitForChild(v69.button).Activated:Connect(function()
+			-- upvalues: (ref) v_u_20, (copy) v_u_68, (ref) v_u_3, (ref) v_u_34, (ref) v_u_65
+			if v_u_20 ~= v_u_68 then
+				v_u_3.click()
+				v_u_20 = v_u_68
+				v_u_34()
+				v_u_65()
+			end
+		end)
+	end
+end
+return v19
