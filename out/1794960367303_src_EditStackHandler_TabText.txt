@@ -1,0 +1,76 @@
+local v_u_1 = game:GetService("TextService")
+local v2 = {}
+local function v_u_7(p3) -- name: scaleAbove
+	local v4 = p3.Parent
+	local v5 = 1
+	while v4 and v4:IsA("GuiObject") do
+		local v6 = v4:FindFirstChildOfClass("UIScale")
+		if v6 then
+			v5 = v5 * v6.Scale
+		end
+		v4 = v4.Parent
+	end
+	return math.max(v5, 0.05)
+end
+function v2.setup(p_u_8, p_u_9) -- name: setup
+	-- upvalues: (copy) v_u_7, (copy) v_u_1
+	local v_u_10 = nil
+	local v_u_11 = ""
+	local function v_u_19() -- name: apply
+		-- upvalues: (ref) v_u_10, (copy) p_u_8, (ref) v_u_7
+		if v_u_10 then
+			local v12 = (1 / 0)
+			for _, v13 in p_u_8 do
+				local v14 = v13.AbsoluteSize / v_u_7(v13)
+				if v14.X <= 0 or v14.Y <= 0 then
+					return
+				end
+				local v15 = 100 * v14.X / v_u_10 * 0.95
+				local v16 = v14.Y * 0.95
+				v12 = math.min(v12, v15, v16)
+			end
+			for _, v17 in p_u_8 do
+				v17.TextScaled = false
+				local v18 = math.floor(v12)
+				v17.TextSize = math.max(v18, 8)
+			end
+		end
+	end
+	local function v_u_27() -- name: measure
+		-- upvalues: (copy) p_u_9, (ref) v_u_11, (ref) v_u_1, (ref) v_u_10, (copy) v_u_19
+		local v20 = p_u_9.Text
+		if v20 == v_u_11 then
+			return
+		else
+			v_u_11 = v20
+			local v21 = Instance.new("GetTextBoundsParams")
+			v21.Text = v20
+			v21.Font = p_u_9.FontFace
+			v21.Size = 100
+			v21.Width = 10000
+			local v22 = v_u_1.GetTextBoundsAsync
+			local v23 = v_u_1
+			local v24, v25 = pcall(v22, v23, v21)
+			if v24 then
+				if p_u_9.Text == v20 then
+					local v26 = v25.X
+					v_u_10 = math.max(v26, 1)
+					v_u_19()
+				end
+			else
+				v_u_11 = ""
+				warn((("[TabText] couldn\'t measure the tab text: %*"):format(v25)))
+				return
+			end
+		end
+	end
+	p_u_9:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (copy) v_u_27
+		task.spawn(v_u_27)
+	end)
+	for _, v28 in p_u_8 do
+		v28:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_19)
+	end
+	task.spawn(v_u_27)
+end
+return v2
