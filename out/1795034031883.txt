@@ -1,0 +1,36 @@
+#1795034031883 OK in 53.47s
+running	true	Teams	true	Lite	true
+helpable now:	13
+  	casinkdinko	station	4	left	10037
+  	casinkdinko	station	5	left	862
+  	casinkdinko	station	12	left	3931
+  	casinkdinko	station	10	left	3252
+  	casinkdinko	station	8	left	3202
+  	casinkdinko	station	13	left	4746
+  	casinkdinko	station	15	left	5067
+  	casinkdinko	station	17	left	5306
+  	casinkdinko	station	18	left	7017
+  	casinkdinko	station	16	left	7763
+  	casinkdinko	station	14	left	8222
+  	casinkdinko	station	2	left	9012
+  	casinkdinko	station	1	left	2396
+after 45 s:	helped 8 waxes here | none to help right now	| helped	8	| distance from start	0	| home set	false
+14:34:04 HELPED cason's wax (station 2)
+14:34:05 HELPED cason's wax (station 8)
+14:34:06 help refused for cason's wax: One moment!
+14:34:07 HELPED cason's wax (station 16)
+14:34:08 help refused for cason's wax: One moment!
+14:34:09 HELPED cason's wax (station 4)
+14:34:10 HELPED cason's wax (station 12)
+14:34:11 HELPED cason's wax (station 18)
+14:34:12 help refused for cason's wax: One moment!
+14:34:13 HELPED cason's wax (station 15)
+14:34:14 help refused for cason's wax: One moment!
+14:34:15 HELPED cason's wax (station 1)
+14:34:15 help refused for cason's wax: One moment!
+still helpable:	0
+  skipped	e5a7434dffa7	One moment!
+  skipped	5db832f3cf03	One moment!
+  skipped	d1fcf7ad4e51	One moment!
+  skipped	fef0f123d6db	One moment!
+  skipped	d68cd7e2fdf0	One moment!
