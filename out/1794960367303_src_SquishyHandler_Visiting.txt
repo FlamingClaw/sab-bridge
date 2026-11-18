@@ -1,0 +1,179 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v_u_4 = v2:WaitForChild("Assets"):WaitForChild("Squishies")
+local v_u_5 = require(script.Parent.Parent:WaitForChild("SettingsHandler"))
+local v6 = {}
+local v_u_7 = nil
+local v_u_8 = nil
+local v_u_9 = {}
+local v_u_10 = {}
+local v_u_11 = OverlapParams.new()
+v_u_11.FilterType = Enum.RaycastFilterType.Include
+local function v_u_16() -- name: otherPlots
+	-- upvalues: (ref) v_u_8
+	local v12 = {}
+	local v13 = workspace:FindFirstChild("Plots")
+	local v14 = v_u_8()
+	if not v13 then
+		return v12
+	end
+	for _, v15 in v13:GetChildren() do
+		if v15 == v14 then
+			continue
+		end
+		table.insert(v12, v15)
+	end
+	return v12
+end
+local function v_u_22(p17) -- name: buttersUnderFoot
+	-- upvalues: (copy) v_u_11, (copy) v_u_16, (copy) v_u_4
+	v_u_11.FilterDescendantsInstances = v_u_16()
+	local v18 = {}
+	for _, v21 in workspace:GetPartBoundsInBox(p17.CFrame - Vector3.new(0, 3, 0), Vector3.new(3, 7, 3), v_u_11) do
+		if not v21 or (not v21.Parent or v21.Parent == workspace) then
+			continue
+		end
+		local v20 = v21:IsA("Model")
+		if v20 then
+			if v_u_4:FindFirstChild(v21.Name) == nil or v21:FindFirstChild("Hitbox") == nil then
+				v20 = false
+			else
+				v20 = v21:FindFirstAncestor("SquishyShadows") == nil
+			end
+		end
+		if v20 then
+			if table.find(v18, v21) then
+				break
+			end
+			table.insert(v18, v21)
+			break
+		end
+		local v21 = v21.Parent
+		continue
+	end
+	return v18
+end
+local function v_u_35(p_u_23, p24) -- name: towerButtersNear
+	-- upvalues: (copy) v_u_16, (copy) v_u_4
+	local v25 = {}
+	for _, v26 in v_u_16() do
+		local v27 = v26:FindFirstChild("Plate")
+		local v28 = v26:FindFirstChild("SquishyStack")
+		if not v27 or (not v28 or Vector2.new(p_u_23.Position.X - v27.Position.X, p_u_23.Position.Z - v27.Position.Z).Magnitude >= v27.Size.X * 0.6) then
+			continue
+		end
+		for _, v29 in v28:GetChildren() do
+			local v30 = v29:IsA("Model")
+			if v30 then
+				if v_u_4:FindFirstChild(v29.Name) == nil or v29:FindFirstChild("Hitbox") == nil then
+					v30 = false
+				else
+					v30 = v29:FindFirstAncestor("SquishyShadows") == nil
+				end
+			end
+			if v30 then
+				v30 = v29:FindFirstChild("Hitbox")
+			end
+			if not v30 then
+				continue
+			end
+			local v31 = v30.Position.Y - p_u_23.Position.Y
+			if math.abs(v31) >= 10 then
+				continue
+			end
+			table.insert(v25, v29)
+		end
+	end
+	if p24 then
+		table.sort(v25, function(p32, p33)
+			-- upvalues: (copy) p_u_23
+			return (p32.Hitbox.Position - p_u_23.Position).Magnitude < (p33.Hitbox.Position - p_u_23.Position).Magnitude
+		end)
+		for v34 = #v25, p24 + 1, -1 do
+			v25[v34] = nil
+		end
+	end
+	return v25
+end
+local function v_u_54() -- name: step
+	-- upvalues: (copy) v_u_3, (copy) v_u_5, (ref) v_u_7, (copy) v_u_22, (copy) v_u_35, (copy) v_u_9, (copy) v_u_10
+	local v36 = v_u_3.Character
+	if v36 then
+		v36 = v36:FindFirstChild("HumanoidRootPart")
+	end
+	local v37 = os.clock()
+	local v38 = v_u_5.get("PerformanceMode")
+	local v39 = v38 and 2 or 6
+	if v36 and not v_u_7.Climbing then
+		local v40 = v_u_22(v36)
+		for _, v41 in v_u_35(v36, v38 and 2 or nil) do
+			if table.find(v40, v41) then
+				continue
+			end
+			table.insert(v40, v41)
+		end
+		local v42 = #v40
+		local v43 = math.max(v39, v42)
+		for _, v44 in v40 do
+			if not v_u_9[v44] then
+				local v45 = 0
+				local v46 = (1 / 0)
+				local v47 = nil
+				for v48, v49 in v_u_9 do
+					v45 = v45 + 1
+					if v49 >= v46 then
+						continue
+					end
+					v47 = v48
+					v46 = v49
+				end
+				if v43 <= v45 and v47 then
+					v_u_9[v47] = nil
+					v_u_10[v47] = os.clock()
+					v_u_7:releaseSquishyMesh(v47)
+				end
+				if not v_u_7:hasSquishyData(v44) then
+					v_u_7:initSquishyMesh(v44)
+				end
+			end
+			v_u_9[v44] = v37
+		end
+	end
+	for v50, v51 in v_u_9 do
+		if v50.Parent and v37 - v51 <= 2 then
+			continue
+		end
+		v_u_9[v50] = nil
+		v_u_10[v50] = os.clock()
+		v_u_7:releaseSquishyMesh(v50)
+	end
+	for v52, v53 in v_u_10 do
+		if v_u_9[v52] or (not v52.Parent or v37 - v53 > 12) then
+			v_u_10[v52] = nil
+		else
+			if not v_u_7:hasSquishyData(v52) then
+				continue
+			end
+			v_u_10[v52] = nil
+			v_u_7:releaseSquishyMesh(v52)
+		end
+	end
+end
+function v6.start(p55, p56) -- name: start
+	-- upvalues: (ref) v_u_7, (ref) v_u_8, (copy) v_u_54
+	v_u_7 = p55
+	v_u_8 = p56
+	task.spawn(function()
+		-- upvalues: (ref) v_u_54
+		while true do
+			repeat
+				task.wait(0.15)
+				local v57 = v_u_54
+				local v58, v59 = pcall(v57)
+			until not v58
+			warn((("SquishyHandler.Visiting: %*"):format(v59)))
+		end
+	end)
+end
+return v6
