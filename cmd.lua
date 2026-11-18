@@ -1,28 +1,32 @@
---id:1794960769071
+--id:1794960853474
 local B = ...
 local LP = game.Players.LocalPlayer
-local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
-local ws = plot.WaxStations
-local now = workspace:GetServerTimeNow()
-print("server now", now)
-for _, st in ipairs(ws:GetChildren()) do
-  local a = B.attrs(st)
-  local bits = {}
-  for k, v in pairs(a) do bits[#bits+1] = k .. "=" .. tostring(v) end
-  table.sort(bits)
-  local ph = st:FindFirstChild("SquishyPlaceHolder")
-  local kids = {}
-  if ph then for _, c in ipairs(ph:GetChildren()) do kids[#kids+1] = c.Name .. ":" .. c.ClassName end end
-  local tg = ph and ph:FindFirstChild("TimerGui")
-  local tl = tg and tg:FindFirstChildWhichIsA("TextLabel", true)
-  print(st.Name, table.concat(bits, " "), "| ph:", table.concat(kids, ","), "| timer:", tl and tl.Text or "-", "| phattrs:", ph and B.ser(B.attrs(ph), 2) or "")
+local R = game.ReplicatedStorage.Remotes
+local keys = {"PetIncomeMult","PetPriceMult","PetOfflineMult","PetWaxSpeed","PetSocialWax","PetLongWax","PetGlazeBonus","PetGlazeUp","PetExtraRolls","PetCratePulls","PetWishCredits"}
+local function snap(label)
+  local t = {}
+  for _, k in ipairs(keys) do t[#t+1] = k .. "=" .. tostring(LP:GetAttribute(k)) end
+  local d = game:GetService("HttpService"):JSONDecode(LP:GetAttribute("PetsData"))
+  print(label, "equipped=" .. table.concat(d.equipped, ","), table.concat(t, " "))
+  return d
 end
--- one busy station in full detail
-for _, st in ipairs(ws:GetChildren()) do
-  local ph = st:FindFirstChild("SquishyPlaceHolder")
-  if ph and ph:FindFirstChild("TimerGui") and ph.TimerGui.Enabled then
-    print("== busy station", st.Name) print(B.tree(st, 6, true)) break
-  end
+local d = snap("before")
+local cur
+for i, tm in ipairs(d.teams) do
+  local same = #tm.pets == #d.equipped
+  if same then local s = {} for _, id in ipairs(d.equipped) do s[id] = true end for _, id in ipairs(tm.pets) do if not s[id] then same = false end end end
+  print("team", i, tm.name, table.concat(tm.pets, ","), same and "<- current" or "")
+  if same then cur = i end
 end
-print("Pouring tagged:", #game:GetService("CollectionService"):GetTagged("Pouring"))
-for _, p in ipairs(game:GetService("CollectionService"):GetTagged("Pouring")) do print(" ", p:GetFullName(), B.ser(B.attrs(p), 2)) end
+local glaze
+for i, tm in ipairs(d.teams) do if tm.name:lower():find("glaze") then glaze = i end end
+local t0 = os.clock()
+local ok, r = pcall(function() return R.PetRequest:InvokeServer("teamEquip", glaze) end)
+print("teamEquip glaze ->", ok, B.ser(r, 3), string.format("%.2fs", os.clock() - t0))
+task.wait(0.5)
+snap("glaze on")
+t0 = os.clock()
+ok, r = pcall(function() return R.PetRequest:InvokeServer("teamEquip", cur or 1) end)
+print("teamEquip back ->", ok, B.ser(r, 3), string.format("%.2fs", os.clock() - t0))
+task.wait(0.5)
+snap("after")
