@@ -1,0 +1,77 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("HttpService")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = require(v3:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_5 = v1.LocalPlayer
+local v_u_6 = {}
+local v_u_7 = {
+	["raw"] = nil,
+	["map"] = nil,
+	["map"] = {}
+}
+local function v_u_14(p8) -- name: timers
+	-- upvalues: (copy) v_u_5, (copy) v_u_7, (copy) v_u_2
+	local v9 = v_u_5:GetAttribute("PetLoveTimers")
+	if typeof(v9) ~= "string" then
+		return nil
+	end
+	if v9 ~= v_u_7.raw then
+		local v10 = v_u_2.JSONDecode
+		local v11 = v_u_2
+		local v12, v13 = pcall(v10, v11, v9)
+		if not v12 or typeof(v13) ~= "table" then
+			warn((("[PetHandler.Petting.Love.Status] couldn\'t read PetLoveTimers: %*"):format(v13)))
+			v13 = {}
+		end
+		v_u_7.raw = v9
+		v_u_7.map = v13
+	end
+	return v_u_7.map[p8]
+end
+function v_u_6.get(p15) -- name: get
+	-- upvalues: (copy) v_u_4, (copy) v_u_14
+	if not v_u_4.LoveEnabled or typeof(p15) ~= "string" then
+		return nil, 0, 0
+	end
+	local v16 = v_u_14(p15)
+	if typeof(v16) == "table" then
+		local v17 = v16.r
+		if typeof(v17) == "number" then
+			local v18 = workspace:GetServerTimeNow()
+			local v19 = v16.l
+			local v20
+			if typeof(v19) == "number" then
+				v20 = v16.l
+			else
+				v20 = v16.r
+			end
+			if v18 < v20 then
+				return "loved", v20 - v18, 1
+			end
+			if v18 >= v16.r then
+				return nil, 0, 0
+			end
+			local v21 = v16.r - v18
+			local v22 = (v18 - v20) / (v16.r - v20)
+			return "resting", v21, math.clamp(v22, 0, 1)
+		end
+	end
+	return nil, 0, 0
+end
+function v_u_6.clock(p23) -- name: clock
+	local v24 = math.ceil(p23)
+	local v25 = math.max(0, v24)
+	return string.format("%d:%02d", v25 // 60, v25 % 60)
+end
+function v_u_6.text(p26) -- name: text
+	-- upvalues: (copy) v_u_6
+	local v27, v28 = v_u_6.get(p26)
+	if v27 == "loved" then
+		return ("Loved +10%% %*"):format((v_u_6.clock(v28)))
+	elseif v27 == "resting" then
+		return ("Resting %*"):format((v_u_6.clock(v28)))
+	else
+		return nil
+	end
+end
+return v_u_6
