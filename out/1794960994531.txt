@@ -1,0 +1,24 @@
+#1794960994531 OK in 1.76s
+dist to meadow:	180
+trying remote adopt of	212	Frog
+adopt ->	true	{
+  ok = true,
+  pet = {
+    ageSeconds = 0,
+    gender = "F",
+    id = "118",
+    name = "Frog",
+    variant = "",
+  },
+}
+new pet:	{
+  ageSeconds = 0,
+  gender = "F",
+  id = "118",
+  name = "Frog",
+  variant = "",
+}
+sold it back ->	true	{
+  ok = true,
+  text = "+$25k",
+}
