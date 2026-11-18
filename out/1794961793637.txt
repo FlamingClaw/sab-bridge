@@ -1,0 +1,8 @@
+#1794961793637 OK in 0.00s
+nearFails	1	waiting	false	crates	2	sold	1
+18:29:47 SOLD Cantaloupe Butter
+18:29:47 OPENED Picnic Crate (direct, no window)
+18:29:46 crate: the server would not open Picnic Crate next to the stand (refused, no reason given)
+18:29:44 Picnic Crate found waiting on your stand
+18:29:43 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+18:29:42 Picnic Crate is waiting on your stand
