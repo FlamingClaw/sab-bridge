@@ -1,0 +1,553 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v4 = v2:WaitForChild("Modules")
+local v_u_5 = require(v4:WaitForChild("AutoRollRules"))
+local v_u_6 = require(v4:WaitForChild("CrateInfo"))
+local v_u_7 = require(v4:WaitForChild("SquishyInfo"))
+local v_u_8 = require(script.Parent.Parent:WaitForChild("EditStackHandler"):WaitForChild("View"))
+local v_u_9 = require(script:WaitForChild("Lock"))
+local v_u_10 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_11 = v2:WaitForChild("Remotes"):WaitForChild("GetSquishiesDiscovered")
+local v_u_12 = v2:WaitForChild("Remotes"):WaitForChild("IndexRefresh")
+local v_u_13 = {
+	["Rare"] = Color3.fromRGB(56, 162, 255),
+	["Epic"] = Color3.fromRGB(191, 41, 255),
+	["Legendary"] = Color3.fromRGB(255, 230, 0),
+	["Mythic"] = Color3.fromRGB(255, 60, 130),
+	["Celestial"] = Color3.fromRGB(150, 165, 255),
+	["Divine"] = Color3.fromRGB(255, 190, 120),
+	["Dream"] = Color3.fromRGB(255, 232, 185),
+	["Sugar Rush"] = Color3.fromRGB(255, 190, 222),
+	["Picnic"] = Color3.fromRGB(150, 236, 222)
+}
+local v_u_14 = {
+	["Rare"] = Color3.fromRGB(14, 60, 120),
+	["Epic"] = Color3.fromRGB(70, 12, 110),
+	["Legendary"] = Color3.fromRGB(120, 84, 0),
+	["Mythic"] = Color3.fromRGB(110, 10, 50),
+	["Celestial"] = Color3.fromRGB(34, 26, 92),
+	["Divine"] = Color3.fromRGB(110, 42, 28),
+	["Dream"] = Color3.fromRGB(96, 56, 24),
+	["Sugar Rush"] = Color3.fromRGB(110, 30, 90),
+	["Picnic"] = Color3.fromRGB(18, 78, 92)
+}
+local v_u_15 = Color3.fromRGB(240, 96, 90)
+local v_u_16 = Color3.fromRGB(255, 252, 244)
+local v_u_17 = Color3.fromRGB(245, 175, 30)
+local v_u_18 = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v19 = {}
+local function v_u_22(p20) -- name: hoverScale
+	-- upvalues: (copy) v_u_3, (copy) v_u_18
+	local v_u_21 = p20:FindFirstChildOfClass("UIScale")
+	if v_u_21 then
+		p20.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_3, (copy) v_u_21, (ref) v_u_18
+			v_u_3:Create(v_u_21, v_u_18, {
+				["Scale"] = 1.04
+			}):Play()
+		end)
+		p20.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_3, (copy) v_u_21, (ref) v_u_18
+			v_u_3:Create(v_u_21, v_u_18, {
+				["Scale"] = 1
+			}):Play()
+		end)
+	end
+end
+local function v_u_28(p23, p24) -- name: grow
+	local v25 = UDim.new
+	local v26 = p23.Scale
+	local v27 = p23.Offset * p24 + 0.5
+	return v25(v26, (math.floor(v27)))
+end
+function v19.new(p29, p30, p_u_31) -- name: new
+	-- upvalues: (copy) v_u_10, (copy) v_u_9, (copy) v_u_28, (copy) v_u_5, (copy) v_u_13, (copy) v_u_14, (copy) v_u_22, (copy) v_u_6, (copy) v_u_7, (copy) v_u_8, (copy) v_u_17, (copy) v_u_15, (copy) v_u_16, (copy) v_u_1, (copy) v_u_11, (copy) v_u_12
+	local v_u_32 = p30:WaitForChild("AutoRollSheet")
+	local v_u_33 = v_u_32:WaitForChild("Templates")
+	local v_u_34 = v_u_32:WaitForChild("Rows")
+	local v35 = v_u_34:WaitForChild("BackSlot"):WaitForChild("BackToSimple")
+	local v_u_36 = p29:WaitForChild("PickStopsChip")
+	local v_u_37 = v_u_10.newPanel("AutoRollSheet", v_u_32)
+	local v_u_38 = {
+		["AnchorPoint"] = v_u_36.AnchorPoint,
+		["Position"] = v_u_36.Position
+	}
+	local v_u_39 = v_u_9.new(v_u_32, v_u_34, p_u_31)
+	local v_u_40 = {}
+	local v_u_41 = nil
+	local v_u_42 = setmetatable({}, {
+		["__mode"] = "k"
+	})
+	local v_u_43 = 1
+	local v_u_44 = 2
+	local function v_u_68(p45) -- name: fit
+		-- upvalues: (copy) v_u_42, (ref) v_u_43, (ref) v_u_28, (copy) v_u_34, (ref) v_u_44
+		for _, v46 in { p45, table.unpack(p45:GetDescendants()) } do
+			local v47 = v_u_42[v46]
+			if not v47 then
+				v47 = {}
+				if v46:IsA("GuiObject") then
+					v47.Size = v46.Size
+					v47.Position = v46.Position
+				elseif v46:IsA("UIGridLayout") then
+					v47.CellSize = v46.CellSize
+					v47.CellPadding = v46.CellPadding
+				elseif v46:IsA("UIListLayout") then
+					v47.Padding = v46.Padding
+				elseif v46:IsA("UIPadding") then
+					v47.PaddingTop = v46.PaddingTop
+					v47.PaddingBottom = v46.PaddingBottom
+					v47.PaddingLeft = v46.PaddingLeft
+					v47.PaddingRight = v46.PaddingRight
+				elseif v46:IsA("UITextSizeConstraint") then
+					v47.MaxTextSize = v46.MaxTextSize
+				elseif v46:IsA("UICorner") then
+					v47.CornerRadius = v46.CornerRadius
+				end
+				v_u_42[v46] = v47
+			end
+			for v48, v49 in v47 do
+				if typeof(v49) == "UDim2" then
+					local v50 = v_u_43
+					local v51 = UDim2.new
+					local v52 = v49.X
+					local v53 = UDim.new
+					local v54 = v52.Scale
+					local v55 = v52.Offset * v50 + 0.5
+					v46[v48] = v51(v53(v54, (math.floor(v55))), v_u_28(v49.Y, v50))
+				elseif typeof(v49) == "UDim" then
+					local v56 = v_u_43
+					local v57 = UDim.new
+					local v58 = v49.Scale
+					local v59 = v49.Offset * v56 + 0.5
+					v46[v48] = v57(v58, (math.floor(v59)))
+				else
+					local v60 = v49 * v_u_43 + 0.5
+					v46[v48] = math.floor(v60)
+				end
+			end
+		end
+		for _, v61 in { v_u_34.Tiers, v_u_34.Crates, v_u_34.More } do
+			local v62 = v61:FindFirstChildOfClass("UIGridLayout")
+			if not v62 then
+				continue
+			end
+			local v63 = v62.CellSize.Y.Offset
+			local v64 = v_u_34.Tiers.UIGridLayout.CellPadding.X.Offset
+			local v65 = UDim2.new
+			local v66 = 1 / v_u_44
+			local v67 = v64 * (v_u_44 - 1) / v_u_44
+			v62.CellSize = v65(v66, -math.ceil(v67), 0, v63)
+		end
+	end
+	local function v_u_76() -- name: fitAll
+		-- upvalues: (copy) v_u_32, (copy) v_u_34, (ref) v_u_43, (ref) v_u_44, (copy) v_u_42, (copy) v_u_68
+		local v69 = v_u_32.UIScale.Scale
+		local v70 = math.max(v69, 0.01)
+		local v71 = v_u_34.AbsoluteSize.X / v70
+		if v71 <= 0 then
+			return
+		else
+			local v72 = v71 / 500
+			local v73 = math.clamp(v72, 1, 1.4)
+			local v74 = v71 >= 700 and 3 or 2
+			local v75 = v73 - v_u_43
+			if math.abs(v75) >= 0.02 or (v74 ~= v_u_44 or not next(v_u_42)) then
+				v_u_43 = v73
+				v_u_44 = v74
+				v_u_68(v_u_34)
+			end
+		end
+	end
+	local function v_u_80(p77) -- name: change
+		-- upvalues: (copy) p_u_31, (ref) v_u_5
+		local v78
+		if p_u_31.locked() then
+			p_u_31.click()
+			p_u_31.promptPass()
+			v78 = true
+		else
+			v78 = false
+		end
+		if v78 then
+			return
+		else
+			local v79 = v_u_5.parse(p_u_31.value()) or v_u_5.fromStop(p_u_31.stop())
+			p77(v79)
+			if not v_u_5.isEmpty(v79) then
+				p_u_31.click()
+				p_u_31.send("Rules", v_u_5.encode(v79))
+			end
+		end
+	end
+	local v_u_81 = v_u_34.Picker
+	local v_u_82 = {}
+	local v_u_83 = nil
+	local function v_u_86() -- name: showPicker
+		-- upvalues: (copy) v_u_81, (ref) v_u_83, (copy) v_u_82
+		v_u_81.Visible = v_u_83 ~= nil
+		v_u_81.Title.Text = not v_u_83 and "" or ("%* butters"):format(v_u_83)
+		for v84, v85 in v_u_82 do
+			v85.row.Arrow.Rotation = v84 == v_u_83 and 90 or 0
+			if not v85.grid then
+				continue
+			end
+			v85.grid.Visible = v84 == v_u_83
+		end
+	end
+	local v_u_87 = v_u_83
+	for v88, v_u_89 in v_u_5.tiers do
+		local v90 = v_u_33.TierRow:Clone()
+		local v_u_91 = {
+			["row"] = nil,
+			["grid"] = nil,
+			["tiles"] = nil,
+			["row"] = v90,
+			["tiles"] = {}
+		}
+		v90.Name = v_u_89
+		v90.LayoutOrder = v88
+		v90.Visible = true
+		v90.TierName.Text = v_u_89
+		local v92 = v90.TierName
+		local v93 = v92:FindFirstChildOfClass("UIStroke")
+		if v_u_13[v_u_89] then
+			v92.TextColor3 = v_u_13[v_u_89]
+			v93.Color = v_u_14[v_u_89]
+			v93.Enabled = true
+		end
+		v90.Parent = v_u_34.Tiers
+		local function v_u_99() -- name: buildTiles
+			-- upvalues: (copy) v_u_91, (copy) v_u_33, (copy) v_u_89, (copy) v_u_81, (ref) v_u_5, (ref) v_u_22, (copy) v_u_80, (copy) v_u_68
+			if not v_u_91.grid then
+				local v94 = v_u_33.TileGrid:Clone()
+				v94.Name = v_u_89
+				v94.LayoutOrder = 2
+				v94.Parent = v_u_81
+				v_u_91.grid = v94
+				for v95, v_u_96 in v_u_5.buttersOf[v_u_89] do
+					local v97 = v_u_33.ButterTile:Clone()
+					v97.Name = v_u_96
+					v97.LayoutOrder = v95
+					v97.Visible = true
+					v97.Parent = v94
+					v_u_22(v97)
+					v_u_91.tiles[v_u_96] = v97
+					v97.Activated:Connect(function()
+						-- upvalues: (ref) v_u_80, (ref) v_u_5, (copy) v_u_96
+						v_u_80(function(p98)
+							-- upvalues: (ref) v_u_5, (ref) v_u_96
+							v_u_5.toggleButter(p98, v_u_96)
+						end)
+					end)
+				end
+				v_u_68(v94)
+			end
+		end
+		v90.Activated:Connect(function()
+			-- upvalues: (copy) p_u_31, (ref) v_u_87, (copy) v_u_89, (copy) v_u_99, (copy) v_u_86, (ref) v_u_41
+			local v100
+			if p_u_31.locked() then
+				p_u_31.click()
+				p_u_31.promptPass()
+				v100 = true
+			else
+				v100 = false
+			end
+			if not v100 then
+				p_u_31.click()
+				local v101
+				if v_u_87 == v_u_89 then
+					v101 = nil
+				else
+					v101 = v_u_89
+				end
+				v_u_87 = v101
+				if v_u_87 then
+					v_u_99()
+				end
+				v_u_86()
+				task.defer(v_u_41)
+			end
+		end)
+		v90.CheckHit.Activated:Connect(function()
+			-- upvalues: (copy) v_u_80, (ref) v_u_5, (copy) v_u_89
+			v_u_80(function(p102)
+				-- upvalues: (ref) v_u_5, (ref) v_u_89
+				v_u_5.setTier(p102, v_u_89, v_u_5.tierState(p102, v_u_89) ~= "all")
+			end)
+		end)
+		v_u_82[v_u_89] = v_u_91
+	end
+	local v_u_103 = {}
+	for v104, v_u_105 in v_u_5.crates do
+		local v106 = v_u_6.crates[v_u_105]
+		local v107 = v_u_33.TickRow:Clone()
+		v107.Name = v_u_105
+		v107.LayoutOrder = v104
+		v107.Label.Text = v106.title
+		v107.Visible = true
+		local v108 = v107.Label
+		local v109 = v106.rarity
+		local v110 = v108:FindFirstChildOfClass("UIStroke")
+		if v_u_13[v109] then
+			v108.TextColor3 = v_u_13[v109]
+			v110.Color = v_u_14[v109]
+			v110.Enabled = true
+		end
+		v107.Parent = v_u_34.Crates
+		v_u_22(v107)
+		v_u_103[v_u_105] = v107
+		v107.Activated:Connect(function()
+			-- upvalues: (copy) v_u_80, (copy) v_u_105
+			v_u_80(function(p111)
+				-- upvalues: (ref) v_u_105
+				p111.crates[v_u_105] = not p111.crates[v_u_105] and true or nil
+			end)
+		end)
+	end
+	local v_u_112 = v_u_34.More.IndexRow
+	v_u_112.Activated:Connect(function()
+		-- upvalues: (copy) v_u_80
+		v_u_80(function(p113)
+			p113.index = not p113.index
+		end)
+	end)
+	v_u_22(v_u_112)
+	v_u_22(v35)
+	v_u_22(v_u_36)
+	local function v_u_127(p114, p115, p116) -- name: drawTile
+		-- upvalues: (ref) v_u_40, (ref) v_u_7, (ref) v_u_8, (ref) v_u_17, (ref) v_u_15, (ref) v_u_16
+		local v117 = p114.IndexCard
+		local v118 = v_u_40[p115] ~= nil
+		local v119 = v_u_7[p115]
+		v_u_8.showModel(v117.ViewportFrame, p115)
+		local v120 = v117.ViewportFrame
+		local v121
+		if v118 then
+			v121 = Color3.new(1, 1, 1)
+		else
+			v121 = Color3.new(0, 0, 0)
+		end
+		v120.ImageColor3 = v121
+		v117.NameLabel.Text = not (v118 and v119) and "???" or v119.displayName
+		local v122 = v117.Card.Outer
+		local v123
+		if p116 then
+			v123 = v_u_17
+		else
+			v123 = Color3.fromRGB(88, 54, 40)
+		end
+		v122.Color = v123
+		v117.Card.Outer.Thickness = p116 and 0.022 or 0.016
+		local v124 = p114.Corner.Check
+		local v125 = (p116 == true or p116 == "all") and true or p116 == "some"
+		local v126
+		if v125 then
+			v126 = v_u_15
+		else
+			v126 = v_u_16
+		end
+		v124.BackgroundColor3 = v126
+		v124.Tick.Text = p116 == "some" and "-" or "\226\156\147"
+		v124.Tick.Visible = v125
+	end
+	local function v_u_155() -- name: refresh
+		-- upvalues: (ref) v_u_5, (copy) p_u_31, (copy) v_u_82, (ref) v_u_15, (ref) v_u_16, (ref) v_u_87, (copy) v_u_127, (copy) v_u_103, (copy) v_u_112
+		local v128 = v_u_5.parse(p_u_31.value()) or v_u_5.fromStop(p_u_31.stop())
+		local v129 = p_u_31.locked()
+		for v130, v131 in v_u_82 do
+			local v132 = v129 and "none" or v_u_5.tierState(v128, v130)
+			local v133 = v_u_5.buttersOf[v130]
+			local v134 = 0
+			for _, v135 in v133 do
+				if not v_u_5.picksButter(v128, v135) then
+					continue
+				end
+				v134 = v134 + 1
+			end
+			local v136 = v131.row.CheckHit.Check
+			local v137 = (v132 == true or v132 == "all") and true or v132 == "some"
+			local v138
+			if v137 then
+				v138 = v_u_15
+			else
+				v138 = v_u_16
+			end
+			v136.BackgroundColor3 = v138
+			v136.Tick.Text = v132 == "some" and "-" or "\226\156\147"
+			v136.Tick.Visible = v137
+			local v139 = v131.row.Summary
+			local v140
+			if v132 == "all" then
+				v140 = ("All %*"):format(#v133)
+			else
+				v140 = v132 ~= "some" and "Off" or ("%* of %*"):format(v134, #v133)
+			end
+			v139.Text = v140
+			if v130 ~= v_u_87 then
+				break
+			end
+			for v141, v142 in v131.tiles do
+				local v143 = v_u_127
+				local v144 = not v129
+				if v144 then
+					v144 = v_u_5.picksButter(v128, v141)
+				end
+				v143(v142, v141, v144)
+			end
+		end
+		for v145, v146 in v_u_103 do
+			local v147 = v146.Check
+			local v148 = not v129
+			if v148 then
+				v148 = v128.crates[v145] == true
+			end
+			local v149 = (v148 == true or v148 == "all") and true or v148 == "some"
+			local v150
+			if v149 then
+				v150 = v_u_15
+			else
+				v150 = v_u_16
+			end
+			v147.BackgroundColor3 = v150
+			v147.Tick.Text = v148 == "some" and "-" or "\226\156\147"
+			v147.Tick.Visible = v149
+		end
+		local v151 = v_u_112.Check
+		local v152 = not v129
+		if v152 then
+			v152 = v128.index
+		end
+		local v153 = (v152 == true or v152 == "all") and true or v152 == "some"
+		local v154
+		if v153 then
+			v154 = v_u_15
+		else
+			v154 = v_u_16
+		end
+		v151.BackgroundColor3 = v154
+		v151.Tick.Text = v152 == "some" and "-" or "\226\156\147"
+		v151.Tick.Visible = v153
+	end
+	v_u_1.LocalPlayer:GetAttributeChangedSignal("AutoRoll"):Connect(function()
+		-- upvalues: (copy) v_u_37, (ref) v_u_155
+		if v_u_37.isOpen() then
+			v_u_155()
+		end
+	end)
+	local function v_u_159() -- name: loadDiscovered
+		-- upvalues: (ref) v_u_11, (ref) v_u_40, (ref) v_u_155
+		local function v156()
+			-- upvalues: (ref) v_u_11
+			return v_u_11:InvokeServer()
+		end
+		local v157, v158 = pcall(v156)
+		if v157 then
+			if type(v158) == "table" then
+				v_u_40 = v158
+				v_u_155()
+			end
+		else
+			warn((("AutoRollHandler.Sheet: GetSquishiesDiscovered failed: %*"):format(v158)))
+		end
+	end
+	v_u_12.OnClientEvent:Connect(function(p160)
+		-- upvalues: (ref) v_u_40, (copy) v_u_37, (ref) v_u_155
+		if type(p160) == "table" then
+			v_u_40 = p160
+			if v_u_37.isOpen() then
+				v_u_155()
+			end
+		end
+	end)
+	local function v_u_161() -- name: open
+		-- upvalues: (copy) v_u_37, (ref) v_u_10, (copy) v_u_76, (ref) v_u_155, (copy) v_u_39, (copy) v_u_34, (copy) v_u_159, (copy) v_u_82, (ref) v_u_5
+		if not (v_u_37.isOpen() or v_u_10.blocked()) then
+			v_u_76()
+			v_u_155()
+			v_u_39.refresh()
+			v_u_34.CanvasPosition = Vector2.zero
+			task.spawn(v_u_159)
+			v_u_37.open()
+			v_u_10.focusGamepad(v_u_82[v_u_5.tiers[1]].row)
+		end
+	end
+	v_u_34:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		-- upvalues: (copy) v_u_37, (copy) v_u_76
+		if v_u_37.isOpen() then
+			v_u_76()
+		end
+	end)
+	local function v_u_165() -- name: toSimple
+		-- upvalues: (ref) v_u_5, (copy) p_u_31
+		local v162 = v_u_5.parse(p_u_31.value()) or v_u_5.fromStop(p_u_31.stop())
+		local v163 = p_u_31.stop()
+		for _, v164 in v_u_5.tiers do
+			if not v162.rarities[v164] then
+				continue
+			end
+			v163 = v164
+		end
+		p_u_31.send("Stop", v163)
+	end
+	v35.Activated:Connect(function()
+		-- upvalues: (copy) p_u_31, (copy) v_u_165, (copy) v_u_37
+		local v166
+		if p_u_31.locked() then
+			p_u_31.click()
+			p_u_31.promptPass()
+			v166 = true
+		else
+			v166 = false
+		end
+		if not v166 then
+			p_u_31.click()
+			v_u_165()
+			v_u_37.close()
+		end
+	end)
+	v_u_36.Activated:Connect(function()
+		-- upvalues: (copy) p_u_31, (copy) v_u_37, (copy) v_u_161
+		p_u_31.click()
+		if v_u_37.isOpen() then
+			v_u_37.close()
+		else
+			v_u_161()
+		end
+	end)
+	return {
+		["open"] = v_u_161,
+		["isOpen"] = v_u_37.isOpen,
+		["toSimple"] = v_u_165,
+		["refresh"] = function() -- name: refresh
+			-- upvalues: (copy) v_u_37, (ref) v_u_155
+			if v_u_37.isOpen() then
+				v_u_155()
+			end
+		end,
+		["setChip"] = function(p167, _, p168) -- name: setChip
+			-- upvalues: (copy) v_u_36, (copy) v_u_38, (copy) v_u_39
+			v_u_36.Visible = p167 or p168
+			local v169 = v_u_36
+			local v170
+			if p167 then
+				v170 = v_u_38.AnchorPoint
+			else
+				v170 = Vector2.new(0, 0.5)
+			end
+			v169.AnchorPoint = v170
+			local v171 = v_u_36
+			local v172
+			if p167 then
+				v172 = v_u_38.Position
+			else
+				v172 = UDim2.fromScale(0.75, 0.5)
+			end
+			v171.Position = v172
+			v_u_39.refresh()
+		end
+	}
+end
+return v19
