@@ -1,0 +1,6 @@
+#1794963919205 OK in 8.72s
+farm   money x1.5 | extra rolls 2 | glaze +0 rarer 0 | wax speed 0 long 0 social 0 | Apple Pie wax 3h40m
+wax    money x1.5 | extra rolls 0 | glaze +0 rarer 0 | wax speed 0.22499999999999998 long 0.2 social 0 | Apple Pie wax 2h34m
+glaze  money x1.5 | extra rolls 0 | glaze +0.095 rarer 0.5 | wax speed 0 long 0 social 0.2 | Apple Pie wax 3h03m
+money  money x1.5 | extra rolls 2 | glaze +0 rarer 0 | wax speed 0 long 0 social 0 | Apple Pie wax 3h40m
+back on farm
