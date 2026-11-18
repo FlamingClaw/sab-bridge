@@ -1,0 +1,11 @@
+#1794965743529 OK in 8.75s
+running	true	| AutoFuse	false	AutoBuild	false
+Big Kitsune value:	3	| Big Kangaroo:	23	| need	7
+changes the optimizer would make:	1
+  full (full, +0.0419): Big Capybara, Big Capybara, Big Pony, Boba Axolotl, Eagle, Goldfish
+now farm: Big Capybara, Big Capybara, Eagle, Eagle, Goldfish, Big Pony
+now wax: Big Capybara, Big Capybara, Big Polar Bear, Snail, Big Goat, Elephant
+now glaze: Big Capybara, Big Capybara, Unicorn, Big Jellyfish, Rainbow Parrot, Rainbow Parrot
+now money: Big Capybara, Big Capybara, Goldfish, Big Pony, Boba Axolotl, Eagle
+now full: Big Capybara, Big Capybara, Goldfish, Big Pony, Boba Axolotl, Big Seal
+lite watching:	744	labels
