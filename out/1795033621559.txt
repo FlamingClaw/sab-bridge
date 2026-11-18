@@ -1,0 +1,10 @@
+#1795033621559 OK in 1.70s
+remote help from far away:	true	{
+  ok = false,
+  reason = "Walk up to the wax station to help!",
+}
+PourEnd moved	0	helpers		->		label	76:18	->	76:17
+money	nil	->	nil
+attrs	GuildUpMoney=0.06 GuildPetGifts=socialIncome|0.15000000000000002|Zay|BobaAxolotl
+socialLuck|3|Jay|Goldfish
+socialHeadStart|0.30000000000000004|cason|Triceratops GuildUpGlaze=0.02 WaxHelpOff=false
