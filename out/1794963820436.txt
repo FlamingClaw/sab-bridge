@@ -1,0 +1,6 @@
+#1794963820436 OK in 0.11s
+equipped:	Big Capybara, Big Capybara, Kitsune, Eagle, Eagle, Goldfish
+teams type:	table	count	0
+teamSave 2 again ->	{
+  ok = false,
+}
