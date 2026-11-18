@@ -1,0 +1,128 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("UserInputService")
+local v_u_5 = v1.LocalPlayer
+local v_u_6 = v_u_5:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_7 = v_u_6:WaitForChild("PerformancePromptGui")
+local v_u_8 = v_u_7:WaitForChild("Well")
+local v_u_9 = v2:WaitForChild("Remotes"):WaitForChild("SaveSetting")
+local v_u_10 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_11 = require(script.Parent.Parent:WaitForChild("JoinQueue"))
+local v_u_12 = v_u_3:IsStudio()
+if v_u_12 then
+	v_u_12 = workspace:GetAttribute("PerfPromptStudioTest") == true
+end
+local v_u_13 = v_u_12 and 5 or 45
+local v_u_14 = v_u_12 and 5 or 20
+local v15 = {}
+local function v_u_21() -- name: measureWindow
+	-- upvalues: (copy) v_u_3, (copy) v_u_4, (copy) v_u_14, (copy) v_u_12
+	local v_u_16 = 0
+	local v_u_17 = false
+	local v18 = os.clock()
+	local v19 = v_u_3.RenderStepped:Connect(function()
+		-- upvalues: (ref) v_u_16
+		v_u_16 = v_u_16 + 1
+	end)
+	local v20 = v_u_4.WindowFocusReleased:Connect(function()
+		-- upvalues: (ref) v_u_17
+		v_u_17 = true
+	end)
+	task.wait(v_u_14)
+	v19:Disconnect()
+	v20:Disconnect()
+	if v_u_17 and not v_u_12 then
+		return nil
+	else
+		return v_u_16 / (os.clock() - v18)
+	end
+end
+local function v_u_27(p_u_22) -- name: show
+	-- upvalues: (copy) v_u_10, (copy) v_u_7, (copy) v_u_9, (copy) v_u_8
+	local v_u_23 = v_u_10.newPanel("PerformancePromptGui", v_u_7)
+	local v_u_24 = false
+	local v25 = v_u_8:WaitForChild("TurnOnButton")
+	local v26 = v_u_8:WaitForChild("NoThanksButton")
+	v25.Activated:Connect(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_24, (copy) v_u_23, (copy) p_u_22
+		v_u_10.click()
+		if not v_u_24 then
+			v_u_24 = true
+			v_u_23.close()
+			p_u_22.turnOn()
+			v_u_10.alert("Graphics set to Low. You can change it in Settings.")
+		end
+	end)
+	v26.Activated:Connect(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_24, (copy) v_u_23, (ref) v_u_9
+		v_u_10.click()
+		if not v_u_24 then
+			v_u_24 = true
+			v_u_23.close()
+			v_u_9:FireServer("PerformancePromptDeclined", true)
+		end
+	end)
+	v_u_7:WaitForChild("ExitButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_24, (copy) v_u_23, (ref) v_u_9
+		if not v_u_24 then
+			v_u_24 = true
+			v_u_23.close()
+			v_u_9:FireServer("PerformancePromptDeclined", true)
+		end
+	end)
+	v_u_23.open()
+end
+function v15.start(p_u_28) -- name: start
+	-- upvalues: (copy) v_u_3, (copy) v_u_12, (copy) v_u_5, (copy) v_u_13, (copy) v_u_21, (copy) v_u_10, (copy) v_u_11, (copy) v_u_6, (copy) v_u_27
+	if not v_u_3:IsStudio() or v_u_12 then
+		task.spawn(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_13, (copy) p_u_28, (ref) v_u_21, (ref) v_u_10, (ref) v_u_11, (ref) v_u_6, (ref) v_u_27
+			while not v_u_5:GetAttribute("Loaded") do
+				task.wait(1)
+			end
+			task.wait(v_u_13)
+			local v29 = 0
+			while true do
+				if v29 >= 2 then
+					while v_u_10.blocked() or (v_u_10.anyPanelOpen("PerformancePromptGui") or (v_u_11.busy() or not v_u_6.Enabled)) do
+						task.wait(1)
+					end
+					if not p_u_28.isOn() then
+						local v30 = v_u_5:GetAttribute("PerfPromptDeclinedAt")
+						local v31
+						if typeof(v30) == "number" and v30 > 0 then
+							v31 = workspace:GetServerTimeNow() - v30 < 604800
+						else
+							v31 = false
+						end
+						if not v31 then
+							v_u_27(p_u_28)
+							return
+						end
+					end
+					return
+				end
+				if p_u_28.isOn() then
+					break
+				end
+				local v32 = v_u_5:GetAttribute("PerfPromptDeclinedAt")
+				local v33
+				if typeof(v32) == "number" and v32 > 0 then
+					v33 = workspace:GetServerTimeNow() - v32 < 604800
+				else
+					v33 = false
+				end
+				if v33 then
+					break
+				end
+				local v34 = v_u_21()
+				if v34 == nil then
+					continue
+				end
+				v29 = v34 >= 30 and 0 or v29 + 1
+			end
+		end)
+	end
+end
+return v15
