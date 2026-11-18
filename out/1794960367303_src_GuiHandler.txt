@@ -1,0 +1,438 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1.PlayerGui:WaitForChild("MainGui")
+local v_u_3 = v_u_2:WaitForChild("MoneyStatLabel")
+local v4 = v_u_2:WaitForChild("TeleportGui")
+local v_u_5 = v4:WaitForChild("PlotButton")
+local v_u_6 = v4:WaitForChild("StackButton")
+local v_u_7 = v_u_2:WaitForChild("MoneyGamepassButton")
+local v_u_8 = v_u_2:WaitForChild("SquishyIndexButton")
+local v_u_9 = v_u_2:WaitForChild("SquishyIndexGui")
+local v_u_10 = v_u_2:WaitForChild("OfflineInfoGui")
+local v_u_11 = v_u_2:WaitForChild("SellButton")
+local v_u_12 = v_u_1:WaitForChild("MoneyValue")
+local v_u_13 = require(script.Parent:WaitForChild("PlotHandler"))
+local v_u_14 = require(script.Parent:WaitForChild("SquishyHandler"))
+local v_u_15 = game:GetService("RunService")
+local v_u_16 = game:GetService("UserInputService")
+local v17 = game:GetService("ReplicatedStorage")
+local v_u_18 = v17:WaitForChild("SFX")
+local v_u_19 = v17:WaitForChild("Remotes")
+local v_u_20 = v_u_18:WaitForChild("UIClickSound"):Clone()
+v_u_20.Parent = workspace
+local v21 = v17:WaitForChild("Modules")
+local v_u_22 = require(v21:WaitForChild("PrettyNumber"))
+local v_u_23 = require(v21:WaitForChild("Abbreviate"))
+local v_u_24 = require(v21:WaitForChild("OfflineEarnings"))
+local v_u_25 = require(v21:WaitForChild("GamepassPerks"))
+local v_u_26 = require(v21:WaitForChild("SquishyInfo"))
+local v_u_27 = require(v21:WaitForChild("PointerUI"))
+local v_u_28 = require(v21:WaitForChild("MoneyMultTiers"))
+local v_u_29 = game:GetService("MarketplaceService")
+local v_u_30 = v17:WaitForChild("Assets")
+game:GetService("Lighting")
+local v_u_31 = game:GetService("GuiService")
+local v_u_96 = {
+	["updateMoneyStatLabel"] = function(_) -- name: updateMoneyStatLabel
+		-- upvalues: (copy) v_u_3, (copy) v_u_22, (copy) v_u_12
+		v_u_3.Text = ("$%*"):format((v_u_22(v_u_12.Value)))
+	end,
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_96, (copy) v_u_12, (copy) v_u_5, (copy) v_u_13, (copy) v_u_1, (copy) v_u_20, (copy) v_u_6, (copy) v_u_14, (copy) v_u_19, (copy) v_u_7, (copy) v_u_16, (copy) v_u_28, (copy) v_u_29, (copy) v_u_9, (copy) v_u_8, (copy) v_u_2, (copy) v_u_26, (copy) v_u_30, (copy) v_u_23, (copy) v_u_31, (copy) v_u_24, (copy) v_u_25, (copy) v_u_10, (copy) v_u_11, (copy) v_u_27, (copy) v_u_18, (copy) v_u_15
+		v_u_96:updateMoneyStatLabel()
+		v_u_12.Changed:Connect(v_u_96.updateMoneyStatLabel)
+		local v_u_32 = false
+		v_u_5.Activated:Connect(function()
+			-- upvalues: (ref) v_u_13, (ref) v_u_1, (ref) v_u_32, (ref) v_u_20
+			if v_u_13.PlotModel then
+				local v33 = v_u_1.Character
+				if v33 then
+					local v34 = v33:FindFirstChild("HumanoidRootPart")
+					if v34 then
+						if not v_u_32 then
+							v_u_32 = true
+							v34.CFrame = v_u_13.PlotModel:WaitForChild("Spawn").CFrame
+							v_u_20:Play()
+							task.wait(0.5)
+							v_u_32 = false
+						end
+					else
+						return
+					end
+				else
+					return
+				end
+			else
+				return
+			end
+		end)
+		v_u_5.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_5
+			v_u_5.BackgroundTransparency = 0
+			v_u_5:TweenSize(UDim2.fromScale(0.5, 0.85), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		v_u_5.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_5
+			v_u_5.BackgroundTransparency = 0.5
+			v_u_5:TweenSize(UDim2.fromScale(0.4, 0.65), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		local v_u_35 = false
+		v_u_6.Activated:Connect(function()
+			-- upvalues: (ref) v_u_13, (ref) v_u_1, (ref) v_u_14, (ref) v_u_35, (ref) v_u_19, (ref) v_u_6, (ref) v_u_20
+			if v_u_13.PlotModel then
+				local v36 = v_u_1.Character
+				if v36 then
+					if v36:FindFirstChild("HumanoidRootPart") then
+						if v_u_14.SquishyStack then
+							if v_u_35 then
+								return
+							else
+								v_u_35 = true
+								local v37 = v_u_19.ToggleStackSpiral.InvokeServer
+								local v38 = v_u_19.ToggleStackSpiral
+								local v39, v40 = pcall(v37, v38)
+								if v39 then
+									v_u_6.TextLabel.Text = v40 and "Stack" or "Spiral"
+									v_u_20:Play()
+									task.wait(0.5)
+									v_u_35 = false
+								else
+									warn((("Stack spiral toggle failed: %*"):format(v40)))
+									v_u_35 = false
+								end
+							end
+						else
+							return
+						end
+					else
+						return
+					end
+				else
+					return
+				end
+			else
+				return
+			end
+		end)
+		v_u_6.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_6
+			v_u_6.BackgroundTransparency = 0
+			v_u_6:TweenSize(UDim2.fromScale(0.5, 0.85), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		v_u_6.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_6
+			v_u_6.BackgroundTransparency = 0.5
+			v_u_6:TweenSize(UDim2.fromScale(0.4, 0.65), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		local v_u_41 = false
+		v_u_7.Activated:Connect(function()
+			-- upvalues: (ref) v_u_41, (ref) v_u_19, (ref) v_u_20
+			if not v_u_41 then
+				v_u_41 = true
+				v_u_19.PromptMultMoneyGamepass:FireServer()
+				v_u_20:Play()
+				task.wait(0.5)
+				v_u_41 = false
+			end
+		end)
+		v_u_7.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_16, (ref) v_u_7
+			if not v_u_16.TouchEnabled or v_u_16.MouseEnabled then
+				v_u_7.BackgroundTransparency = 0
+				v_u_7:TweenSize(UDim2.fromScale(0.17, 0.1), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+			end
+		end)
+		v_u_7.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_7
+			v_u_7.BackgroundTransparency = 0.5
+			v_u_7:TweenSize(UDim2.fromScale(0.15, 0.08), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		local function v47() -- name: updateMoneyGamepassButton
+			-- upvalues: (ref) v_u_1, (ref) v_u_28, (ref) v_u_7, (ref) v_u_29
+			local v42 = (v_u_1:GetAttribute("MoneyMultLevel") or 0) + 1
+			local v_u_43 = v_u_28[v42]
+			v_u_7.Visible = v_u_43 ~= nil
+			if v_u_43 then
+				v_u_7["2xMoneyLabel"].Text = ("%*x Money"):format(v_u_43.mult)
+				v_u_7.PriceLabel.Text = ""
+				local function v44()
+					-- upvalues: (ref) v_u_29, (copy) v_u_43
+					return v_u_29:GetProductInfoAsync(v_u_43.productId, Enum.InfoType.Product)
+				end
+				local v45, v46 = pcall(v44)
+				if v45 then
+					if (v_u_1:GetAttribute("MoneyMultLevel") or 0) + 1 == v42 then
+						v_u_7.PriceLabel.Text = ("%* %*"):format(utf8.char(57346), v46.PriceInRobux)
+					end
+				else
+					print((("failed to get %*x Money price: %*"):format(v_u_43.mult, v46)))
+					return
+				end
+			else
+				return
+			end
+		end
+		task.spawn(v47)
+		v_u_1:GetAttributeChangedSignal("MoneyMultLevel"):Connect(v47)
+		local v_u_48 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util")).newPanel("Index", v_u_9)
+		v_u_8.Activated:Connect(function()
+			-- upvalues: (ref) v_u_20, (copy) v_u_48
+			v_u_20:Play()
+			v_u_48.toggle()
+		end)
+		for _, v_u_49 in { v_u_8, (v_u_2:WaitForChild("PetsButton")) } do
+			local v_u_50 = v_u_49.Size
+			v_u_49.MouseEnter:Connect(function()
+				-- upvalues: (copy) v_u_49, (copy) v_u_50
+				v_u_49:TweenSize(UDim2.fromScale(v_u_50.X.Scale * 1.18, v_u_50.Y.Scale * 1.18), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+			end)
+			v_u_49.MouseLeave:Connect(function()
+				-- upvalues: (copy) v_u_49, (copy) v_u_50
+				v_u_49:TweenSize(v_u_50, Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+			end)
+		end
+		task.spawn(function()
+			-- upvalues: (ref) v_u_26, (ref) v_u_19, (ref) v_u_30, (ref) v_u_23, (ref) v_u_9
+			local v51 = Instance.new("Camera")
+			v51.CFrame = CFrame.new(0, 10, 20) * CFrame.fromEulerAnglesYXZ(-0.4363323129985824, 0, -0.4363323129985824)
+			v51.Focus = CFrame.new(0, 0, 0)
+			local v52 = {}
+			for _, v53 in v_u_26 do
+				table.insert(v52, v53)
+			end
+			table.sort(v52, function(p54, p55)
+				return p54.price < p55.price
+			end)
+			local v56 = v_u_19.GetSquishiesDiscovered:InvokeServer()
+			for v57, v58 in v52 do
+				local v_u_59 = v_u_30:WaitForChild("SquishyIndexElement"):Clone()
+				v_u_59.NameLabel.Text = "???"
+				if v58.incomeType == "MultBest" and v58.income == 1 then
+					v_u_59.IncomeLabel.Text = "= your best"
+				elseif v58.incomeType == "MultBest" then
+					v_u_59.IncomeLabel.Text = ("%%%*/squish"):format(v58.income * 100)
+				else
+					v_u_59.IncomeLabel.Text = ("$%*/squish"):format((v_u_23(v58.income)))
+				end
+				v_u_59.IncomeLabel.Visible = false
+				v_u_59.LayoutOrder = v57 + v_u_9.ScrollingFrame[("%*Label"):format(v58.rarity)].LayoutOrder
+				local v60 = v_u_30.Squishies:FindFirstChild(v58.name)
+				if v60 then
+					local v61 = v60:Clone()
+					v61.SolidWax.Mesh.Transparency = v61.SolidWax:GetAttribute("Transparency") or 0.3
+					if v61.Name == "MozzarellaButter" then
+						v61.Toppings.Left.Mesh.Transparency = 0
+						v61.Toppings.Right.Mesh.Transparency = 0
+					end
+					v61:PivotTo(CFrame.new(0, 0, 0))
+					v61.Parent = v_u_59.ViewportFrame
+					v_u_59.ViewportFrame.CurrentCamera = v51
+				end
+				v_u_59.ViewportFrame.ImageColor3 = Color3.new(0, 0, 0)
+				if v_u_30.RarityTextLabels[v58.rarity].RarityText:FindFirstChildWhichIsA("UIGradient") then
+					v_u_30.RarityTextLabels[v58.rarity].RarityText:FindFirstChildWhichIsA("UIGradient"):Clone().Parent = v_u_59
+				else
+					v_u_59.BackgroundColor = v_u_30.RarityTextLabels[v58.rarity].RarityText.TextColor
+				end
+				v_u_59.Name = v58.name
+				if v56 and v56[v58.name] then
+					v_u_59:WaitForChild("ViewportFrame").ImageColor3 = Color3.new(1, 1, 1)
+					v_u_59:WaitForChild("NameLabel").Text = v58.displayName
+					v_u_59:WaitForChild("IncomeLabel").Visible = true
+				elseif v58.hiddenAfter then
+					local v_u_62 = v58.hiddenAfter
+					v_u_59.Visible = workspace:GetServerTimeNow() < v_u_62 and true or v_u_59.ViewportFrame.ImageColor3 == Color3.new(1, 1, 1)
+					v_u_9:GetPropertyChangedSignal("Visible"):Connect(function() -- name: hideIfOver
+						-- upvalues: (copy) v_u_59, (copy) v_u_62
+						v_u_59.Visible = workspace:GetServerTimeNow() < v_u_62 and true or v_u_59.ViewportFrame.ImageColor3 == Color3.new(1, 1, 1)
+					end)
+				end
+				v_u_59.Parent = v_u_9:WaitForChild("ScrollingFrame")
+			end
+			require(script:WaitForChild("IndexRefresh")).init(v_u_9)
+			require(script:WaitForChild("IndexRows")).init(v_u_9)
+		end)
+		v_u_31.MenuOpened:Connect(function()
+			-- upvalues: (ref) v_u_24, (ref) v_u_14, (ref) v_u_1, (ref) v_u_25, (ref) v_u_10, (ref) v_u_23
+			local v63 = v_u_24.getLeaveScreenPayout(v_u_14.SquishyStack, v_u_1:GetAttribute("MoneyMult") * v_u_25.getMoneyMult(v_u_1) * (v_u_1:GetAttribute("PetOfflineMult") or 1))
+			v_u_10.EarningsLabel.Text = ("Come Back Tomorrow For <font color = \'rgb(40, 255, 29)\'>$%*</font> Offline Earnings!"):format((v_u_23(v63)))
+			v_u_10.Visible = true
+		end)
+		v_u_31.MenuClosed:Connect(function()
+			-- upvalues: (ref) v_u_10
+			v_u_10.Visible = false
+		end)
+		local v_u_64 = {}
+		local v_u_65 = false
+		for _, v66 in {
+			"CrateGui",
+			"OfflineEarningsGui",
+			"LuckRollRevealGui",
+			"GiftRevealGui",
+			"RollConfirmGui",
+			"PetAdoptGui",
+			"PetDialogGui"
+		} do
+			local v67 = v_u_2
+			table.insert(v_u_64, v67:WaitForChild(v66))
+		end
+		local v_u_68 = game:GetService("ContextActionService")
+		local v_u_69 = game:GetService("GuiService")
+		local v_u_70 = Enum.KeyCode.ButtonB
+		local v_u_71 = Instance.new("ImageLabel")
+		v_u_71.Name = "PadHint"
+		v_u_71.BackgroundTransparency = 1
+		v_u_71.AnchorPoint = Vector2.new(0, 0.5)
+		v_u_71.Position = UDim2.fromScale(0.04, 0.5)
+		v_u_71.Size = UDim2.fromScale(0.6, 0.6)
+		v_u_71.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		v_u_71.ZIndex = v_u_11.ZIndex + 2
+		v_u_71.Image = v_u_16:GetImageForKeyCode(v_u_70)
+		v_u_71.Visible = v_u_16:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+		v_u_71.Parent = v_u_11
+		local v_u_72 = Instance.new("Frame")
+		v_u_72.Name = "HoldFill"
+		v_u_72.BackgroundColor3 = Color3.new(1, 1, 1)
+		v_u_72.BackgroundTransparency = 0.5
+		v_u_72.BorderSizePixel = 0
+		v_u_72.Size = UDim2.fromScale(0, 1)
+		v_u_72.ZIndex = 0
+		v_u_72.Visible = false
+		v_u_11.UICorner:Clone().Parent = v_u_72
+		v_u_72.Parent = v_u_11
+		v_u_16.LastInputTypeChanged:Connect(function()
+			-- upvalues: (copy) v_u_71, (ref) v_u_16, (copy) v_u_70
+			v_u_71.Visible = v_u_16:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+			v_u_71.Image = v_u_16:GetImageForKeyCode(v_u_70)
+		end)
+		local function v_u_77(p73) -- name: trySell
+			-- upvalues: (ref) v_u_65, (ref) v_u_11, (copy) v_u_64, (ref) v_u_27, (ref) v_u_20, (ref) v_u_18, (ref) v_u_19
+			if not v_u_65 and v_u_11.Visible then
+				for _, v74 in v_u_64 do
+					if not v74.Visible then
+						continue
+					end
+					v75 = true
+				end
+				local v75 = false
+				if not v75 and (not p73 or v_u_27.isTopmost(v_u_11)) then
+					v_u_65 = true
+					v_u_20:Play()
+					local v76 = v_u_18.BuySound:Clone()
+					v76.Volume = 0.5
+					v76.PlayOnRemove = true
+					v76.Parent = workspace
+					v76:Destroy()
+					v_u_19.SellSquishy:FireServer()
+					task.wait(0.5)
+					v_u_65 = false
+					return
+				end
+			end
+		end
+		local v_u_78 = 0
+		local function v_u_82() -- name: holdToSell
+			-- upvalues: (ref) v_u_78, (copy) v_u_72, (ref) v_u_11, (copy) v_u_69, (copy) v_u_77, (ref) v_u_15
+			v_u_78 = v_u_78 + 1
+			local v79 = v_u_78
+			local v80 = os.clock()
+			v_u_72.Size = UDim2.fromScale(0, 1)
+			v_u_72.Visible = true
+			while v_u_78 == v79 do
+				if not v_u_11.Visible or v_u_69.SelectedObject ~= nil then
+					v_u_78 = v_u_78 + 1
+					v_u_72.Visible = false
+					v_u_72.Size = UDim2.fromScale(0, 1)
+					return
+				end
+				local v81 = (os.clock() - v80) / 0.5
+				if v81 >= 1 then
+					v_u_78 = v_u_78 + 1
+					v_u_72.Visible = false
+					v_u_72.Size = UDim2.fromScale(0, 1)
+					v_u_77(false)
+					return
+				end
+				v_u_72.Size = UDim2.fromScale(v81, 1)
+				v_u_15.RenderStepped:Wait()
+			end
+		end
+		local function v_u_87(_, p83) -- name: onSellAction
+			-- upvalues: (ref) v_u_78, (copy) v_u_72, (ref) v_u_11, (copy) v_u_69, (copy) v_u_82
+			if p83 ~= Enum.UserInputState.Begin then
+				v_u_78 = v_u_78 + 1
+				v_u_72.Visible = false
+				v_u_72.Size = UDim2.fromScale(0, 1)
+				return Enum.ContextActionResult.Pass
+			end
+			local v84 = workspace.CurrentCamera.ViewportSize
+			local v85 = v_u_11.AbsolutePosition
+			local v86
+			if v85.Y < v84.Y and (v85.Y + v_u_11.AbsoluteSize.Y > 0 and v85.X < v84.X) then
+				v86 = v85.X + v_u_11.AbsoluteSize.X > 0
+			else
+				v86 = false
+			end
+			if v_u_69.SelectedObject ~= nil or not (v_u_11.Visible and v86) then
+				return Enum.ContextActionResult.Pass
+			end
+			task.spawn(v_u_82)
+			return Enum.ContextActionResult.Sink
+		end
+		local function v93() -- name: refreshSell
+			-- upvalues: (ref) v_u_1, (ref) v_u_26, (ref) v_u_78, (copy) v_u_72, (ref) v_u_11, (copy) v_u_64, (copy) v_u_68, (copy) v_u_87, (copy) v_u_70
+			local v88 = v_u_1:GetAttribute("SquishyEquipped")
+			if v88 then
+				v88 = v_u_26[v88]
+			end
+			v_u_78 = v_u_78 + 1
+			v_u_72.Visible = false
+			v_u_72.Size = UDim2.fromScale(0, 1)
+			local v89 = v_u_11
+			local v90
+			if v88 == nil or v88.rarity == "Limited" then
+				v90 = false
+			else
+				for _, v91 in v_u_64 do
+					if not v91.Visible then
+						continue
+					end
+					v92 = true
+				end
+				local v92 = false
+				v90 = not v92
+			end
+			v89.Visible = v90
+			if v_u_11.Visible then
+				v_u_68:BindActionAtPriority("SellHeldButter", v_u_87, false, Enum.ContextActionPriority.Low.Value, v_u_70)
+			else
+				v_u_68:UnbindAction("SellHeldButter")
+			end
+		end
+		v_u_11.MouseEnter:Connect(function()
+			-- upvalues: (ref) v_u_11
+			v_u_11.BackgroundTransparency = 0
+			v_u_11:TweenSize(UDim2.fromScale(0.25, 0.15), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		v_u_11.MouseLeave:Connect(function()
+			-- upvalues: (ref) v_u_11
+			v_u_11.BackgroundTransparency = 0.5
+			v_u_11:TweenSize(UDim2.fromScale(0.2, 0.1), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+		end)
+		v_u_11.MouseButton1Down:Connect(function()
+			-- upvalues: (copy) v_u_77
+			v_u_77(true)
+		end)
+		v_u_11.Activated:Connect(function(p94)
+			-- upvalues: (copy) v_u_69, (ref) v_u_11, (copy) v_u_77
+			if p94 and (p94.UserInputType.Name:sub(1, 7) == "Gamepad" and v_u_69.SelectedObject == v_u_11) then
+				v_u_77(false)
+			end
+		end)
+		v93()
+		v_u_1:GetAttributeChangedSignal("SquishyEquipped"):Connect(v93)
+		for _, v95 in v_u_64 do
+			v95:GetPropertyChangedSignal("Visible"):Connect(v93)
+		end
+	end
+}
+return v_u_96
