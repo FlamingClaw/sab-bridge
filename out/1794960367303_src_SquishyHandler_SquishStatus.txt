@@ -1,0 +1,30 @@
+local v1 = game:GetService("Players").LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local v_u_2 = v1:WaitForChild("DataLoading"):Clone()
+v_u_2.Name = "SquishStatus"
+v_u_2.Visible = false
+v_u_2.Parent = v1
+local v_u_3 = v_u_2:WaitForChild("Label")
+local v4 = {}
+local v_u_5 = false
+function v4.show() -- name: show
+	-- upvalues: (ref) v_u_5, (copy) v_u_2, (copy) v_u_3
+	if not v_u_5 then
+		v_u_5 = true
+		v_u_2.Visible = true
+		task.spawn(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_3
+			local v6 = 0
+			while v_u_5 do
+				v_u_3.Text = ("Squishing paused, retrying%*"):format((string.rep(".", v6 // 10)))
+				v6 = (v6 + 1) % 40
+				task.wait(0.1)
+			end
+		end)
+	end
+end
+function v4.hide() -- name: hide
+	-- upvalues: (ref) v_u_5, (copy) v_u_2
+	v_u_5 = false
+	v_u_2.Visible = false
+end
+return v4
