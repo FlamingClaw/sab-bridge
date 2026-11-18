@@ -1,0 +1,345 @@
+local v_u_1 = game:GetService("GuiService")
+local v_u_2 = game:GetService("MarketplaceService")
+local v3 = game:GetService("Players")
+local v_u_4 = game:GetService("ProximityPromptService")
+local v5 = game:GetService("ReplicatedStorage")
+local v_u_6 = game:GetService("TweenService")
+local v_u_7 = v3.LocalPlayer
+local v_u_8 = v_u_7.PlayerGui:WaitForChild("MainGui")
+local v_u_9 = v_u_8:WaitForChild("AutoRollGui")
+local v_u_10 = v_u_9:WaitForChild("ToggleButtonSlot")
+local v_u_11 = v_u_9:WaitForChild("StopButtonSlot")
+local v_u_12 = v_u_9:WaitForChild("UnlockButtonSlot")
+local v_u_13 = v_u_10:WaitForChild("ToggleButton")
+local v_u_14 = v_u_11:WaitForChild("StopButton")
+local v_u_15 = v_u_12:WaitForChild("UnlockButton")
+local v_u_16 = require(v5:WaitForChild("Modules"):WaitForChild("SquishyRNG"))
+local v_u_17 = require(v5:WaitForChild("Modules"):WaitForChild("AutoRollRules"))
+local v_u_18 = require(script:WaitForChild("Sheet"))
+local v_u_19 = require(script:WaitForChild("LuckSlider"))
+local v_u_20 = require(v5:WaitForChild("Modules"):WaitForChild("ShopProducts"))
+local v_u_21 = v5:WaitForChild("Remotes"):WaitForChild("AutoRollAction")
+local v_u_22 = v5:WaitForChild("SFX"):WaitForChild("UIClickSound"):Clone()
+v_u_22.Parent = workspace
+local v_u_23 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_24 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_25 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_26 = v_u_9:GetAttribute("ShownY")
+local v_u_27 = UDim2.fromScale(0.5, v_u_9:GetAttribute("HiddenY"))
+local v_u_28 = false
+local v_u_29 = false
+local v_u_30 = nil
+local v_u_31 = {
+	["On"] = {
+		["colors"] = nil,
+		["stroke"] = nil,
+		["text"] = "Auto Roll: ON",
+		["colors"] = { Color3.fromRGB(131, 255, 124), Color3.fromRGB(41, 255, 55), Color3.fromRGB(41, 126, 41) },
+		["stroke"] = Color3.fromRGB(18, 80, 22)
+	},
+	["Off"] = {
+		["colors"] = nil,
+		["stroke"] = nil,
+		["text"] = "Auto Roll: OFF",
+		["colors"] = { Color3.fromRGB(205, 205, 210), Color3.fromRGB(160, 160, 168), Color3.fromRGB(125, 125, 133) },
+		["stroke"] = Color3.fromRGB(86, 86, 92)
+	}
+}
+local v_u_32 = {
+	["Rare"] = {
+		["colors"] = { Color3.fromRGB(130, 200, 255), Color3.fromRGB(56, 162, 255), Color3.fromRGB(25, 105, 200) },
+		["stroke"] = Color3.fromRGB(12, 55, 115)
+	},
+	["Epic"] = {
+		["colors"] = { Color3.fromRGB(222, 145, 255), Color3.fromRGB(191, 41, 255), Color3.fromRGB(120, 20, 175) },
+		["stroke"] = Color3.fromRGB(70, 10, 105)
+	},
+	["Legendary"] = {
+		["colors"] = { Color3.fromRGB(255, 242, 130), Color3.fromRGB(255, 205, 40), Color3.fromRGB(228, 150, 12) },
+		["stroke"] = Color3.fromRGB(120, 66, 10)
+	},
+	["Mythic"] = {
+		["colors"] = { Color3.fromRGB(255, 165, 198), Color3.fromRGB(255, 60, 130), Color3.fromRGB(171, 0, 60) },
+		["stroke"] = Color3.fromRGB(100, 0, 35)
+	},
+	["Celestial"] = {
+		["colors"] = { Color3.fromRGB(228, 232, 255), Color3.fromRGB(150, 160, 255), Color3.fromRGB(92, 72, 212) },
+		["stroke"] = Color3.fromRGB(45, 30, 120)
+	},
+	["Divine"] = {
+		["colors"] = { Color3.fromRGB(255, 248, 215), Color3.fromRGB(255, 200, 110), Color3.fromRGB(226, 110, 90) },
+		["stroke"] = Color3.fromRGB(110, 42, 28)
+	},
+	["Dream"] = {
+		["colors"] = { Color3.fromRGB(255, 252, 240), Color3.fromRGB(240, 206, 140), Color3.fromRGB(184, 128, 60) },
+		["stroke"] = Color3.fromRGB(96, 56, 24)
+	},
+	["Sugar Rush"] = {
+		["colors"] = { Color3.fromRGB(255, 240, 248), Color3.fromRGB(242, 150, 206), Color3.fromRGB(176, 110, 226) },
+		["stroke"] = Color3.fromRGB(110, 30, 90)
+	},
+	["Picnic"] = {
+		["colors"] = { Color3.fromRGB(240, 255, 250), Color3.fromRGB(130, 226, 210), Color3.fromRGB(150, 120, 230) },
+		["stroke"] = Color3.fromRGB(18, 78, 92)
+	}
+}
+local v33 = {}
+local function v_u_46(p34) -- name: place
+	-- upvalues: (ref) v_u_28, (copy) v_u_7, (copy) v_u_26, (copy) v_u_8, (copy) v_u_1, (copy) v_u_27, (copy) v_u_9, (copy) v_u_6, (copy) v_u_24, (copy) v_u_25
+	local v_u_35 = v_u_28
+	if v_u_35 then
+		v_u_35 = not v_u_7:GetAttribute("InTutorial")
+	end
+	local v36
+	if v_u_35 then
+		local v37 = v_u_26 * v_u_8.AbsoluteSize.Y
+		local v38 = UDim2.new
+		local v39 = v_u_26
+		local v40 = v_u_1.TopbarInset.Max.Y - v37
+		v36 = v38(0.5, 0, v39, (math.max(0, v40)))
+	else
+		v36 = v_u_27
+	end
+	if v_u_35 then
+		v_u_9.Visible = true
+	end
+	if p34 then
+		local v41 = v_u_6
+		local v42 = v_u_9
+		local v43
+		if v_u_35 then
+			v43 = v_u_24
+		else
+			v43 = v_u_25
+		end
+		local v44 = v41:Create(v42, v43, {
+			["Position"] = v36
+		})
+		v44.Completed:Once(function(p45)
+			-- upvalues: (copy) v_u_35, (ref) v_u_9
+			if p45 == Enum.PlaybackState.Completed and not v_u_35 then
+				v_u_9.Visible = false
+			end
+		end)
+		v44:Play()
+	else
+		v_u_9.Position = v36
+		v_u_9.Visible = v_u_35
+	end
+end
+local function v_u_51(p47) -- name: isMyLeverPrompt
+	-- upvalues: (copy) v_u_7
+	local v48 = workspace:FindFirstChild("Plots")
+	if v48 then
+		local v49 = v_u_7
+		v48 = v48:FindFirstChild((tostring(v49:GetAttribute("PlotNumber"))))
+	end
+	if v48 then
+		v48 = v48:FindFirstChild("Lever")
+	end
+	local v50
+	if v48 == nil then
+		v50 = false
+	else
+		v50 = p47:IsDescendantOf(v48)
+	end
+	return v50
+end
+local function v_u_53()
+	-- upvalues: (copy) v_u_13, (copy) v_u_14
+	for _, v52 in { v_u_13.ValueLabel, v_u_14.ValueLabel } do
+		v52.UITextSizeConstraint.MaxTextSize = 100
+	end
+end
+local function v_u_60() -- name: refresh
+	-- upvalues: (copy) v_u_7, (copy) v_u_10, (copy) v_u_11, (copy) v_u_12, (copy) v_u_31, (copy) v_u_13, (copy) v_u_17, (copy) v_u_14, (copy) v_u_32, (ref) v_u_30, (copy) v_u_19, (ref) v_u_53
+	local v54 = v_u_7:GetAttribute("AutoRoll") == true
+	v_u_10.Visible = v54
+	v_u_11.Visible = v54
+	v_u_12.Visible = not v54
+	local v55
+	if v_u_7:GetAttribute("AutoRollOn") then
+		v55 = v_u_31.On
+	else
+		v55 = v_u_31.Off
+	end
+	local v56 = v_u_13.ValueLabel
+	v_u_13.UIGradient.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, v55.colors[1]), ColorSequenceKeypoint.new(0.5, v55.colors[2]), ColorSequenceKeypoint.new(1, v55.colors[3]) })
+	v_u_13.UIStroke.Color = v55.stroke
+	v56.Text = v55.text
+	v56.UIStroke.Color = v55.stroke
+	local v57 = v_u_7:GetAttribute("AutoRollStop") or "Mythic"
+	local v58 = v_u_17.parse(v_u_7:GetAttribute("AutoRollRules")) ~= nil
+	v_u_14.ValueLabel.Text = v58 and "Custom" or ("Stop at %*+"):format(v57)
+	local v59
+	if v58 then
+		v59 = v_u_32.Celestial
+	else
+		v59 = v_u_32[v57] or v_u_32.Legendary
+	end
+	if v_u_30 then
+		v_u_30.setChip(v54, v58, v_u_19.isUnlocked())
+		v_u_30.refresh()
+	end
+	v_u_14.UIGradient.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, v59.colors[1]), ColorSequenceKeypoint.new(0.5, v59.colors[2]), ColorSequenceKeypoint.new(1, v59.colors[3]) })
+	v_u_14.UIStroke.Color = v59.stroke
+	v_u_14.ValueLabel.UIStroke.Color = v59.stroke
+	v_u_53()
+end
+local function v_u_61() -- name: promptPass
+	-- upvalues: (ref) v_u_29, (copy) v_u_2, (copy) v_u_7, (copy) v_u_20
+	v_u_29 = true
+	v_u_2:PromptGamePassPurchase(v_u_7, v_u_20.AutoRollPass)
+end
+local function v_u_65(p62, p_u_63) -- name: bindButton
+	-- upvalues: (copy) v_u_22, (copy) v_u_6, (copy) v_u_23
+	local v_u_64 = p62.UIScale
+	p62.Activated:Connect(function()
+		-- upvalues: (ref) v_u_22, (copy) p_u_63
+		v_u_22:Play()
+		p_u_63()
+	end)
+	p62.MouseEnter:Connect(function()
+		-- upvalues: (ref) v_u_6, (copy) v_u_64, (ref) v_u_23
+		v_u_6:Create(v_u_64, v_u_23, {
+			["Scale"] = 1.04
+		}):Play()
+	end)
+	p62.MouseLeave:Connect(function()
+		-- upvalues: (ref) v_u_6, (copy) v_u_64, (ref) v_u_23
+		v_u_6:Create(v_u_64, v_u_23, {
+			["Scale"] = 1
+		}):Play()
+	end)
+end
+function v33.init(_) -- name: init
+	-- upvalues: (ref) v_u_30, (copy) v_u_18, (copy) v_u_9, (copy) v_u_8, (copy) v_u_7, (copy) v_u_21, (copy) v_u_22, (copy) v_u_2, (copy) v_u_20, (copy) v_u_60, (ref) v_u_28, (copy) v_u_26, (copy) v_u_1, (copy) v_u_27, (copy) v_u_19, (ref) v_u_53, (copy) v_u_46, (ref) v_u_29, (copy) v_u_4, (copy) v_u_51, (copy) v_u_65, (copy) v_u_15, (copy) v_u_61, (copy) v_u_13, (copy) v_u_14, (copy) v_u_17, (copy) v_u_16
+	local v68 = {
+		["value"] = function() -- name: value
+			-- upvalues: (ref) v_u_7
+			return v_u_7:GetAttribute("AutoRollRules") or ""
+		end,
+		["stop"] = function() -- name: stop
+			-- upvalues: (ref) v_u_7
+			return v_u_7:GetAttribute("AutoRollStop") or "Mythic"
+		end,
+		["send"] = function(p66, p67) -- name: send
+			-- upvalues: (ref) v_u_21
+			v_u_21:FireServer(p66, p67)
+		end,
+		["click"] = function() -- name: click
+			-- upvalues: (ref) v_u_22
+			v_u_22:Play()
+		end,
+		["locked"] = function() -- name: locked
+			-- upvalues: (ref) v_u_7
+			return v_u_7:GetAttribute("AutoRoll") ~= true
+		end,
+		["promptPass"] = function() -- name: promptPass
+			-- upvalues: (ref) v_u_2, (ref) v_u_7, (ref) v_u_20
+			v_u_2:PromptGamePassPurchase(v_u_7, v_u_20.AutoRollPass)
+		end
+	}
+	v_u_30 = v_u_18.new(v_u_9, v_u_8, v68)
+	v_u_60()
+	local v69 = v_u_28
+	if v69 then
+		v69 = not v_u_7:GetAttribute("InTutorial")
+	end
+	local v70
+	if v69 then
+		local v71 = v_u_26 * v_u_8.AbsoluteSize.Y
+		local v72 = UDim2.new
+		local v73 = v_u_26
+		local v74 = v_u_1.TopbarInset.Max.Y - v71
+		v70 = v72(0.5, 0, v73, (math.max(0, v74)))
+	else
+		v70 = v_u_27
+	end
+	if v69 then
+		v_u_9.Visible = true
+	end
+	v_u_9.Position = v70
+	v_u_9.Visible = v69
+	v_u_19.init(v_u_8:WaitForChild("AutoRollSheet"):WaitForChild("Rows"), function()
+		-- upvalues: (ref) v_u_22
+		v_u_22:Play()
+	end)
+	v_u_9:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_53)
+	v_u_8:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		-- upvalues: (ref) v_u_28, (ref) v_u_7, (ref) v_u_9, (ref) v_u_26, (ref) v_u_8, (ref) v_u_1
+		local v75 = v_u_28
+		if v75 then
+			v75 = not v_u_7:GetAttribute("InTutorial")
+		end
+		if v75 then
+			local v76 = v_u_9
+			local v77 = v_u_26 * v_u_8.AbsoluteSize.Y
+			local v78 = UDim2.new
+			local v79 = v_u_26
+			local v80 = v_u_1.TopbarInset.Max.Y - v77
+			v76.Position = v78(0.5, 0, v79, (math.max(0, v80)))
+		end
+	end)
+	for _, v81 in {
+		"AutoRoll",
+		"AutoRollOn",
+		"AutoRollStop",
+		"AutoRollRules",
+		"LuckRange"
+	} do
+		v_u_7:GetAttributeChangedSignal(v81):Connect(v_u_60)
+	end
+	v_u_7:GetAttributeChangedSignal("InTutorial"):Connect(function()
+		-- upvalues: (ref) v_u_46
+		v_u_46(true)
+	end)
+	v_u_7:GetAttributeChangedSignal("AutoRoll"):Connect(function()
+		-- upvalues: (ref) v_u_7, (ref) v_u_29, (ref) v_u_21
+		if v_u_7:GetAttribute("AutoRoll") == true and v_u_29 then
+			v_u_29 = false
+			v_u_21:FireServer("Toggle", true)
+		end
+	end)
+	v_u_2.PromptGamePassPurchaseFinished:Connect(function(p82, p83, p84)
+		-- upvalues: (ref) v_u_7, (ref) v_u_20, (ref) v_u_29
+		if p82 == v_u_7 and (p83 == v_u_20.AutoRollPass and not p84) then
+			v_u_29 = false
+		end
+	end)
+	v_u_4.PromptShown:Connect(function(p85)
+		-- upvalues: (ref) v_u_51, (ref) v_u_28, (ref) v_u_46
+		if v_u_51(p85) and not v_u_28 then
+			v_u_28 = true
+			v_u_46(true)
+		end
+	end)
+	v_u_4.PromptHidden:Connect(function(p86)
+		-- upvalues: (ref) v_u_51, (ref) v_u_28, (ref) v_u_46
+		if v_u_51(p86) and v_u_28 then
+			v_u_28 = false
+			v_u_46(true)
+		end
+	end)
+	v_u_65(v_u_15, v_u_61)
+	v_u_65(v_u_13, function()
+		-- upvalues: (ref) v_u_21, (ref) v_u_7
+		v_u_21:FireServer("Toggle", not v_u_7:GetAttribute("AutoRollOn"))
+	end)
+	v_u_65(v_u_14, function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_7, (ref) v_u_30, (ref) v_u_16, (ref) v_u_21
+		if v_u_17.parse(v_u_7:GetAttribute("AutoRollRules")) then
+			v_u_30.toSimple()
+		else
+			local v87 = {}
+			for v88, v89 in v_u_16.Keys do
+				if v88 <= 1 then
+					continue
+				end
+				table.insert(v87, v89)
+			end
+			v_u_21:FireServer("Stop", v87[(table.find(v87, (v_u_7:GetAttribute("AutoRollStop"))) or #v87) % #v87 + 1])
+		end
+	end)
+end
+return v33
