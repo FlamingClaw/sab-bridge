@@ -1,0 +1,1489 @@
+-- DATA
+{
+  AgeFirstSeconds = 300,
+  AgeGrowth = 0.5,
+  Caps = {
+    cashGiftPerMinute = 9,
+    cratePulls = 4,
+    glaze = 0.25,
+    glazeUp = 0.5,
+    headStart = 0.4,
+    income = 0.5,
+    longWax = 0.3,
+    luck = 3,
+    newFind = 2,
+    offline = 1,
+    price = 0.25,
+    waxSpeed = 0.25,
+    waxStirPerMinute = 30,
+  },
+  EquipSlots = {
+    max = 3,
+    product = "PetEquipSlot",
+  },
+  Genders = {
+    F = {
+      color = Color3(0.941176, 0.509804, 0.666667),
+      symbol = "♀",
+      their = "her",
+      them = "her",
+      they = "she",
+    },
+    M = {
+      color = Color3(0.431373, 0.666667, 0.941176),
+      symbol = "♂",
+      their = "his",
+      them = "him",
+      they = "he",
+    },
+  },
+  HeadStartShare = 0.5,
+  LongWaxSeconds = 3600,
+  LoveEnabled = false,
+  MaxAge = 500,
+  MaxOwned = 60,
+  NameMaxLength = 16,
+  Order = {
+    [1] = "Hamster",
+    [2] = "Frog",
+    [3] = "Chicken",
+    [4] = "Bunny",
+    [5] = "GuineaPig",
+    [6] = "Turtle",
+    [7] = "Giraffe",
+    [8] = "Cow",
+    [9] = "Cat",
+    [10] = "Kangaroo",
+    [11] = "Koala",
+    [12] = "Capybara",
+    [13] = "Seal",
+    [14] = "GoldenRetriever",
+    [15] = "Goat",
+    [16] = "Owl",
+    [17] = "Bat",
+    [18] = "PolarBear",
+    [19] = "BobaAxolotl",
+    [20] = "Jellyfish",
+    [21] = "Llama",
+    [22] = "Pony",
+    [23] = "Unicorn",
+    [24] = "MoonRabbit",
+    [25] = "Parrot",
+    [26] = "Kitsune",
+    [27] = "Snail",
+    [28] = "Triceratops",
+    [29] = "Elephant",
+    [30] = "Eagle",
+    [31] = "Goldfish",
+  },
+  Pets = {
+    Bat = {
+      boost = {
+        kind = "offline",
+        value = 0.5,
+      },
+      description = "+50% money while you're away",
+      displayName = "Bat",
+      height = 2.4,
+      price = 4000000000,
+      quote = "Works the night shift. You sleep, it earns. Fair deal.",
+      rarity = "Legendary",
+      spawnWeight = 1,
+    },
+    BobaAxolotl = {
+      boost = {
+        kind = "socialIncome",
+        value = 0.1,
+      },
+      description = "+10% money for you and guildmates nearby",
+      displayName = "Boba Axolotl",
+      height = 2.1,
+      price = 7000000000,
+      quote = "Shares its boba with your whole guild. Everybody earns a little more!",
+      rarity = "Legendary",
+      spawnWeight = 1,
+    },
+    Bunny = {
+      boost = {
+        every = 20,
+        kind = "luckyPull",
+        value = 1,
+      },
+      description = "Lucky pull every 20th butter",
+      displayName = "Bunny",
+      height = 2.6,
+      price = 400000,
+      quote = "Hops on your lever every now and then. For luck! Probably.",
+      rarity = "Common",
+      spawnWeight = 12,
+    },
+    Capybara = {
+      boost = {
+        kind = "income",
+        value = 0.2,
+      },
+      description = "+20% money",
+      displayName = "Capybara",
+      height = 2.8,
+      price = 350000000,
+      quote = "The chillest one here. Everything earns more when it's around.",
+      rarity = "Epic",
+      spawnWeight = 3,
+    },
+    Cat = {
+      boost = {
+        kind = "price",
+        value = 0.07,
+      },
+      description = "Butters 7% cheaper",
+      displayName = "Cat",
+      height = 2.6,
+      price = 20000000,
+      quote = "Stares at the price tag until it gets smaller. Works every time.",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Chicken = {
+      boost = {
+        kind = "offline",
+        value = 0.1,
+      },
+      description = "+10% money while you're away",
+      displayName = "Chicken",
+      height = 2.4,
+      price = 300000,
+      quote = "Keeps an eye on your plot while you're gone. Very serious bird.",
+      rarity = "Common",
+      spawnWeight = 12,
+    },
+    Cow = {
+      boost = {
+        kind = "crate",
+        value = 1,
+      },
+      description = "Higher chance of crates",
+      displayName = "Cow",
+      fixedText = true,
+      height = 3,
+      price = 18000000,
+      quote = "Moo! Sniffs out crates in the grass. Don't ask me how.",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Eagle = {
+      boost = {
+        kind = "newFind",
+        value = 1,
+      },
+      description = "2x chance of the rarest butter in your highest rarity",
+      displayName = "Eagle",
+      height = 2.6,
+      price = 300000000000000,
+      quote = "Eagle eyes! It spots your rarest butter from way up high.",
+      rarity = "Exotic",
+      spawnWeight = 0.1,
+    },
+    Elephant = {
+      boost = {
+        kind = "socialWax",
+        value = 0.2,
+      },
+      description = "Wax dries 20% faster for you and guildmates nearby",
+      displayName = "Elephant",
+      height = 3,
+      price = 280000000000000,
+      quote = "Sprays cool water on your whole guild's wax. Everybody's dries way faster!",
+      rarity = "Exotic",
+      spawnWeight = 0.1,
+    },
+    Frog = {
+      boost = {
+        kind = "price",
+        value = 0.03,
+      },
+      description = "Butters 3% cheaper",
+      displayName = "Frog",
+      height = 1.8,
+      price = 250000,
+      quote = "A tiny haggler. Ribbit means 'is that your best price?'",
+      rarity = "Common",
+      spawnWeight = 12,
+    },
+    Giraffe = {
+      boost = {
+        every = 15,
+        kind = "luckyPull",
+        value = 1,
+      },
+      description = "Lucky pull every 15th butter",
+      displayName = "Giraffe",
+      height = 3.6,
+      price = 16000000,
+      quote = "Peeks over the lever from way up there. Every so often it spots a better butter!",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Goat = {
+      boost = {
+        kind = "headStart",
+        value = 0.15,
+      },
+      description = "15% of your waxes start half done",
+      displayName = "Goat",
+      height = 2.6,
+      price = 550000000,
+      quote = "Headbutts your wax to give it a head start. Get it? HEAD start.",
+      rarity = "Epic",
+      spawnWeight = 3,
+    },
+    GoldenRetriever = {
+      boost = {
+        kind = "crate",
+        value = 2,
+      },
+      description = "Much higher chance of crates",
+      displayName = "Golden Retriever",
+      height = 3,
+      price = 500000000,
+      quote = "Fetches crates! Good boy. GOOD boy. The best boy.",
+      rarity = "Epic",
+      spawnWeight = 3,
+    },
+    Goldfish = {
+      boost = {
+        kind = "socialLuck",
+        value = 2,
+      },
+      description = "+2 Luck: 2 extra butters per pull, keeps the best (+ guild)",
+      displayName = "Goldfish",
+      height = 2.2,
+      price = 360000000000000,
+      quote = "A lucky goldfish! Two extra butters every pull, best one kept, for you and your guild. I've never seen one up close.",
+      rarity = "Exotic",
+      spawnWeight = 0.1,
+    },
+    GuineaPig = {
+      boost = {
+        kind = "income",
+        value = 0.1,
+      },
+      description = "+10% money",
+      displayName = "Guinea Pig",
+      height = 2.2,
+      price = 12500000,
+      quote = "Squeaks every time a butter lands. Best cheerleader I've got.",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Hamster = {
+      boost = {
+        kind = "income",
+        value = 0.05,
+      },
+      description = "+5% money",
+      displayName = "Hamster",
+      height = 2,
+      price = 150000,
+      quote = "Runs on its little wheel all day. Your butters LOVE the breeze.",
+      rarity = "Common",
+      spawnWeight = 12,
+    },
+    Jellyfish = {
+      boost = {
+        kind = "glaze",
+        value = 0.03,
+      },
+      description = "+3% chance of any glaze",
+      displayName = "Jellyfish",
+      height = 2.4,
+      price = 7500000000,
+      quote = "It glows! Wobbles past your wax and leaves a little shine behind.",
+      rarity = "Legendary",
+      spawnWeight = 1,
+    },
+    Kangaroo = {
+      boost = {
+        every = 300,
+        kind = "cashGift",
+        value = 15,
+      },
+      description = "Every 5 min, brings you 15s of money",
+      displayName = "Kangaroo",
+      height = 3,
+      price = 22000000,
+      quote = "Hops over with something in its pouch. It's money! Every single time!",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Kitsune = {
+      boost = {
+        kind = "luck",
+        value = 2,
+      },
+      description = "+2 Luck: 2 extra butters per pull, keeps the best",
+      displayName = "Kitsune",
+      height = 3.4,
+      price = 160000000000,
+      quote = "A spirit fox! Every pull rolls two extra butters and keeps the best. I've only seen one twice.",
+      rarity = "Mythic",
+      spawnWeight = 0.25,
+    },
+    Koala = {
+      boost = {
+        every = 120,
+        kind = "waxStir",
+        value = 20,
+      },
+      description = "Every 2 min, one wax finishes 20s sooner",
+      displayName = "Koala",
+      height = 2.4,
+      price = 25000000,
+      quote = "Hugs your wax stations. Somehow that helps them dry. Don't ask.",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Llama = {
+      boost = {
+        kind = "socialWax",
+        value = 0.1,
+      },
+      description = "Wax dries 10% faster for you and guildmates nearby",
+      displayName = "Llama",
+      height = 3.4,
+      price = 8000000000,
+      quote = "Wraps your whole guild's wax in its cozy wool. Everybody's dries faster!",
+      rarity = "Legendary",
+      spawnWeight = 1,
+    },
+    MoonRabbit = {
+      boost = {
+        kind = "socialLuck",
+        value = 1,
+      },
+      description = "+1 Luck: 1 extra butter per pull, keeps the best (+ guild)",
+      displayName = "Moon Rabbit",
+      height = 3,
+      price = 120000000000,
+      quote = "Hopped down from the moon! It brings luck to you and your whole guild.",
+      rarity = "Mythic",
+      spawnWeight = 0.25,
+    },
+    Owl = {
+      boost = {
+        every = 10,
+        kind = "luckyPull",
+        value = 3,
+      },
+      description = "Lucky pull every 10th butter (+3 chances)",
+      displayName = "Owl",
+      height = 2.6,
+      price = 700000000,
+      quote = "Very wise. Knows exactly when to pull. Hoo-hoo!",
+      rarity = "Epic",
+      spawnWeight = 3,
+    },
+    Parrot = {
+      boost = {
+        kind = "glazeUp",
+        value = 0.25,
+      },
+      description = "25% of glazes come out one rarer",
+      displayName = "Rainbow Parrot",
+      height = 2.4,
+      price = 140000000000,
+      quote = "Squawks at plain glazes until they get fancier. Golden? Make it Matcha!",
+      rarity = "Mythic",
+      spawnWeight = 0.25,
+    },
+    PolarBear = {
+      boost = {
+        kind = "waxSpeed",
+        value = 0.15,
+      },
+      description = "Your wax dries 15% faster",
+      displayName = "Polar Bear",
+      height = 3.4,
+      price = 6000000000,
+      quote = "Cools your wax with its big fluffy breath. Brrr-illiant.",
+      rarity = "Legendary",
+      spawnWeight = 1,
+    },
+    Pony = {
+      boost = {
+        kind = "luck",
+        value = 1,
+      },
+      description = "+1 Luck: 1 extra butter per pull, keeps the best",
+      displayName = "Pony",
+      height = 3.4,
+      price = 9000000000,
+      quote = "Every single pull rolls one more butter and keeps the best. Every. Single. One.",
+      rarity = "Legendary",
+      spawnWeight = 1,
+    },
+    Seal = {
+      boost = {
+        every = 60,
+        kind = "waxStir",
+        value = 20,
+      },
+      description = "Every minute, one wax finishes 20s sooner",
+      displayName = "Seal",
+      height = 1.4,
+      price = 450000000,
+      quote = "Claps at your wax until it hurries up. Very motivating.",
+      rarity = "Epic",
+      spawnWeight = 3,
+    },
+    Snail = {
+      boost = {
+        kind = "longWax",
+        value = 0.2,
+      },
+      description = "Waxes of 1 h+ dry 20% faster",
+      displayName = "Snail",
+      height = 2.4,
+      price = 220000000000000,
+      quote = "Slow and steady wins the wax! The longer the wait, the more it helps.",
+      rarity = "Exotic",
+      spawnWeight = 0.1,
+    },
+    Triceratops = {
+      boost = {
+        kind = "socialHeadStart",
+        value = 0.2,
+      },
+      description = "20% of waxes start half done for you and guildmates nearby",
+      displayName = "Triceratops",
+      height = 2.8,
+      price = 260000000000000,
+      quote = "A gentle herd dino. It nudges your whole guild's wax along. Teamwork!",
+      rarity = "Exotic",
+      spawnWeight = 0.1,
+    },
+    Turtle = {
+      boost = {
+        kind = "offline",
+        value = 0.25,
+      },
+      description = "+25% money while you're away",
+      displayName = "Turtle",
+      height = 2,
+      price = 15000000,
+      quote = "Slow and steady. Keeps earning while you sleep.",
+      rarity = "Rare",
+      spawnWeight = 6,
+    },
+    Unicorn = {
+      boost = {
+        kind = "glaze",
+        value = 0.05,
+      },
+      description = "+5% chance of any glaze",
+      displayName = "Unicorn",
+      height = 3.6,
+      price = 80000000000,
+      quote = "A sprinkle of magic on your wax. Golden, Choco, even Brûlée!",
+      rarity = "Mythic",
+      spawnWeight = 0.25,
+    },
+  },
+  Rarities = {
+    [1] = "Common",
+    [2] = "Rare",
+    [3] = "Epic",
+    [4] = "Legendary",
+    [5] = "Mythic",
+    [6] = "Exotic",
+  },
+  RenameCash = 30000000,
+  Restock = {
+    product = "PetRestock",
+  },
+  Rigs = {
+    Bat = "TwoLegs",
+    Chicken = "TwoLegs",
+    Eagle = "TwoLegs",
+    Goldfish = "Fish",
+    Hamster = "TwoLegs",
+    Jellyfish = "Fish",
+    Kangaroo = "TwoLegs",
+    Owl = "TwoLegs",
+    Parrot = "TwoLegs",
+    Seal = "Fish",
+    Snail = "Fish",
+  },
+  SellShare = 0.1,
+  Slots = {
+    start = 3,
+  },
+  SpacePasses = {
+    [1] = {
+      attribute = "PetInventory50",
+      owned = 50,
+      product = "PetInventory50Pass",
+    },
+    [2] = {
+      attribute = "PetInventory100",
+      owned = 100,
+      product = "PetInventory100Pass",
+    },
+  },
+  Spawn = {
+    intervalMax = 90,
+    intervalMin = 60,
+    lifetime = 240,
+    maxInMeadow = 6,
+    shoutRarities = {
+      Exotic = true,
+      Legendary = true,
+      Mythic = true,
+    },
+  },
+  Variants = {
+    Big = {
+      chance = 0.05,
+      mult = 1.5,
+      scale = 1.35,
+    },
+  },
+  WalkSeconds = 8,
+  Wish = {
+    cashShare = 2,
+    duration = 1200,
+    mult = 10,
+    product = "PetWish",
+  },
+  activeWish = function(function: 0x7aff389be76c824a),
+  age = function(function: 0x470e337d3f7c64e4),
+  boostValue = function(function: 0x274cd980b67de4b9),
+  capGroup = function(function: 0x738eb1f5a63ca014),
+  capText = function(function: 0xcecbaff4d937ca7a),
+  describe = function(function: 0x9d344ee665612e5d),
+  equipBought = function(function: 0xa7c1d0d0e416eaa6),
+  isMaxedFor = function(function: 0xd0dd3ac1102e53df),
+  maxEquipped = function(function: 0xf9387c61ce210f5e),
+  maxOwned = function(function: 0x62814a298afb1d90),
+  maxedGroups = function(function: 0x231921be0362cb80),
+  nextSpacePass = function(function: 0x24e5b84970450549),
+  rarityRank = function(function: 0xd3a90e04f100100d),
+  spawnOdds = function(function: 0x9de05ac9bb7edc50),
+  wishPrice = function(function: 0x2b8508b3fd5d1959),
+}
+
+-- DECOMPILED
+local v_u_25 = {
+	["Rarities"] = {
+		"Common",
+		"Rare",
+		"Epic",
+		"Legendary",
+		"Mythic",
+		"Exotic"
+	},
+	["Variants"] = {
+		["Big"] = {
+			["chance"] = 0.05,
+			["mult"] = 1.5,
+			["scale"] = 1.35
+		}
+	},
+	["Spawn"] = {
+		["intervalMin"] = 60,
+		["intervalMax"] = 90,
+		["lifetime"] = 240,
+		["maxInMeadow"] = 6,
+		["shoutRarities"] = nil,
+		["shoutRarities"] = {
+			["Legendary"] = true,
+			["Mythic"] = true,
+			["Exotic"] = true
+		}
+	},
+	["Wish"] = {
+		["product"] = "PetWish",
+		["cashShare"] = 2,
+		["mult"] = 10,
+		["duration"] = 1200
+	},
+	["Restock"] = {
+		["product"] = "PetRestock"
+	},
+	["activeWish"] = function(p1, p2) -- name: activeWish
+		-- upvalues: (copy) v_u_25
+		for v3, v4 in p1 do
+			if typeof(v4) ~= "number" or (p2 >= v4 or not v_u_25.Pets[v3]) then
+				continue
+			end
+			return v3, v4
+		end
+		return nil, nil
+	end,
+	["wishPrice"] = function(p5) -- name: wishPrice
+		-- upvalues: (copy) v_u_25
+		local v6 = v_u_25.Pets[p5].price * v_u_25.Wish.cashShare
+		return math.floor(v6)
+	end,
+	["spawnOdds"] = function(p7) -- name: spawnOdds
+		-- upvalues: (copy) v_u_25
+		local v8 = {}
+		local v9 = 0
+		for v10, v11 in v_u_25.Pets do
+			local v12 = v11.spawnWeight * (not (p7 and p7[v10]) and 1 or v_u_25.Wish.mult)
+			v8[v10] = v12
+			v9 = v9 + v12
+		end
+		for v13, v14 in v8 do
+			v8[v13] = v9 <= 0 and 0 or v14 / v9
+		end
+		return v8
+	end,
+	["Slots"] = {
+		["start"] = 3
+	},
+	["EquipSlots"] = {
+		["product"] = "PetEquipSlot",
+		["max"] = 3
+	},
+	["MaxOwned"] = 60,
+	["SpacePasses"] = {
+		{
+			["product"] = "PetInventory50Pass",
+			["attribute"] = "PetInventory50",
+			["owned"] = 50
+		},
+		{
+			["product"] = "PetInventory100Pass",
+			["attribute"] = "PetInventory100",
+			["owned"] = 100
+		}
+	},
+	["equipBought"] = function(p15) -- name: equipBought
+		-- upvalues: (copy) v_u_25
+		local v16 = p15:GetAttribute("PetEquipBought")
+		if typeof(v16) ~= "number" then
+			return 0
+		end
+		local v17 = v_u_25.EquipSlots.max
+		return math.clamp(v16, 0, v17)
+	end,
+	["maxEquipped"] = function(p18) -- name: maxEquipped
+		-- upvalues: (copy) v_u_25
+		return v_u_25.Slots.start + v_u_25.equipBought(p18)
+	end,
+	["maxOwned"] = function(p19) -- name: maxOwned
+		-- upvalues: (copy) v_u_25
+		local v20 = v_u_25.MaxOwned
+		for _, v21 in v_u_25.SpacePasses do
+			if not (v21.owned and p19:GetAttribute(v21.attribute)) then
+				continue
+			end
+			v20 = v20 + v21.owned
+		end
+		return v20
+	end,
+	["nextSpacePass"] = function(p22, p23) -- name: nextSpacePass
+		-- upvalues: (copy) v_u_25
+		for _, v24 in v_u_25.SpacePasses do
+			if not v24[p23] or p22:GetAttribute(v24.attribute) then
+				continue
+			end
+			return v24
+		end
+		return nil
+	end,
+	["Caps"] = {
+		["income"] = 0.5,
+		["price"] = 0.25,
+		["waxSpeed"] = 0.25,
+		["offline"] = 1,
+		["luck"] = 3,
+		["waxStirPerMinute"] = 30,
+		["cratePulls"] = 4,
+		["glaze"] = 0.25,
+		["glazeUp"] = 0.5,
+		["headStart"] = 0.4,
+		["cashGiftPerMinute"] = 9,
+		["newFind"] = 2,
+		["longWax"] = 0.3
+	},
+	["LongWaxSeconds"] = 3600,
+	["SellShare"] = 0.1,
+	["WalkSeconds"] = 8,
+	["LoveEnabled"] = false,
+	["RenameCash"] = 30000000,
+	["NameMaxLength"] = 16,
+	["AgeFirstSeconds"] = 300,
+	["AgeGrowth"] = 0.5,
+	["MaxAge"] = 500
+}
+local v_u_26 = { 0 }
+for v27 = 2, v_u_25.MaxAge do
+	v_u_26[v27] = v_u_26[v27 - 1] + v_u_25.AgeFirstSeconds * (v27 - 1) ^ v_u_25.AgeGrowth
+end
+function v_u_25.age(p28) -- name: age
+	-- upvalues: (copy) v_u_25, (copy) v_u_26
+	local v29 = v_u_25.MaxAge
+	local v30 = 1
+	local v31 = p28 or 0
+	while v30 < v29 do
+		local v32 = (v30 + v29 + 1) // 2
+		if v_u_26[v32] <= v31 then
+			v30 = v32
+		else
+			v29 = v32 - 1
+		end
+	end
+	return v30
+end
+local v33 = {
+	["M"] = {
+		["symbol"] = "\226\153\130",
+		["color"] = nil,
+		["they"] = "he",
+		["them"] = "him",
+		["their"] = "his",
+		["color"] = Color3.fromRGB(110, 170, 240)
+	},
+	["F"] = {
+		["symbol"] = "\226\153\128",
+		["color"] = nil,
+		["they"] = "she",
+		["them"] = "her",
+		["their"] = "her",
+		["color"] = Color3.fromRGB(240, 130, 170)
+	}
+}
+v_u_25.Genders = v33
+v_u_25.Rigs = {
+	["Hamster"] = "TwoLegs",
+	["Chicken"] = "TwoLegs",
+	["Owl"] = "TwoLegs",
+	["Bat"] = "TwoLegs",
+	["Seal"] = "Fish",
+	["Parrot"] = "TwoLegs",
+	["Kangaroo"] = "TwoLegs",
+	["Eagle"] = "TwoLegs",
+	["Goldfish"] = "Fish",
+	["Snail"] = "Fish",
+	["Jellyfish"] = "Fish"
+}
+v_u_25.HeadStartShare = 0.5
+local v34 = {
+	["Hamster"] = {
+		["displayName"] = "Hamster",
+		["rarity"] = "Common",
+		["price"] = 150000,
+		["spawnWeight"] = 12,
+		["height"] = 2,
+		["boost"] = nil,
+		["description"] = "+5% money",
+		["quote"] = "Runs on its little wheel all day. Your butters LOVE the breeze.",
+		["boost"] = {
+			["kind"] = "income",
+			["value"] = 0.05
+		}
+	},
+	["Bunny"] = {
+		["displayName"] = "Bunny",
+		["rarity"] = "Common",
+		["price"] = 400000,
+		["spawnWeight"] = 12,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "Lucky pull every 20th butter",
+		["quote"] = "Hops on your lever every now and then. For luck! Probably.",
+		["boost"] = {
+			["kind"] = "luckyPull",
+			["value"] = 1,
+			["every"] = 20
+		}
+	},
+	["Frog"] = {
+		["displayName"] = "Frog",
+		["rarity"] = "Common",
+		["price"] = 250000,
+		["spawnWeight"] = 12,
+		["height"] = 1.8,
+		["boost"] = nil,
+		["description"] = "Butters 3% cheaper",
+		["quote"] = "A tiny haggler. Ribbit means \'is that your best price?\'",
+		["boost"] = {
+			["kind"] = "price",
+			["value"] = 0.03
+		}
+	},
+	["Chicken"] = {
+		["displayName"] = "Chicken",
+		["rarity"] = "Common",
+		["price"] = 300000,
+		["spawnWeight"] = 12,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "+10% money while you\'re away",
+		["quote"] = "Keeps an eye on your plot while you\'re gone. Very serious bird.",
+		["boost"] = {
+			["kind"] = "offline",
+			["value"] = 0.1
+		}
+	},
+	["GuineaPig"] = {
+		["displayName"] = "Guinea Pig",
+		["rarity"] = "Rare",
+		["price"] = 12500000,
+		["spawnWeight"] = 6,
+		["height"] = 2.2,
+		["boost"] = nil,
+		["description"] = "+10% money",
+		["quote"] = "Squeaks every time a butter lands. Best cheerleader I\'ve got.",
+		["boost"] = {
+			["kind"] = "income",
+			["value"] = 0.1
+		}
+	},
+	["Cow"] = {
+		["displayName"] = "Cow",
+		["rarity"] = "Rare",
+		["price"] = 18000000,
+		["spawnWeight"] = 6,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Higher chance of crates",
+		["fixedText"] = true,
+		["quote"] = "Moo! Sniffs out crates in the grass. Don\'t ask me how.",
+		["boost"] = {
+			["kind"] = "crate",
+			["value"] = 1
+		}
+	},
+	["Cat"] = {
+		["displayName"] = "Cat",
+		["rarity"] = "Rare",
+		["price"] = 20000000,
+		["spawnWeight"] = 6,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "Butters 7% cheaper",
+		["quote"] = "Stares at the price tag until it gets smaller. Works every time.",
+		["boost"] = {
+			["kind"] = "price",
+			["value"] = 0.07
+		}
+	},
+	["Turtle"] = {
+		["displayName"] = "Turtle",
+		["rarity"] = "Rare",
+		["price"] = 15000000,
+		["spawnWeight"] = 6,
+		["height"] = 2,
+		["boost"] = nil,
+		["description"] = "+25% money while you\'re away",
+		["quote"] = "Slow and steady. Keeps earning while you sleep.",
+		["boost"] = {
+			["kind"] = "offline",
+			["value"] = 0.25
+		}
+	},
+	["Koala"] = {
+		["displayName"] = "Koala",
+		["rarity"] = "Rare",
+		["price"] = 25000000,
+		["spawnWeight"] = 6,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "Every 2 min, one wax finishes 20s sooner",
+		["quote"] = "Hugs your wax stations. Somehow that helps them dry. Don\'t ask.",
+		["boost"] = {
+			["kind"] = "waxStir",
+			["value"] = 20,
+			["every"] = 120
+		}
+	},
+	["Capybara"] = {
+		["displayName"] = "Capybara",
+		["rarity"] = "Epic",
+		["price"] = 350000000,
+		["spawnWeight"] = 3,
+		["height"] = 2.8,
+		["boost"] = nil,
+		["description"] = "+20% money",
+		["quote"] = "The chillest one here. Everything earns more when it\'s around.",
+		["boost"] = {
+			["kind"] = "income",
+			["value"] = 0.2
+		}
+	},
+	["GoldenRetriever"] = {
+		["displayName"] = "Golden Retriever",
+		["rarity"] = "Epic",
+		["price"] = 500000000,
+		["spawnWeight"] = 3,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Much higher chance of crates",
+		["quote"] = "Fetches crates! Good boy. GOOD boy. The best boy.",
+		["boost"] = {
+			["kind"] = "crate",
+			["value"] = 2
+		}
+	},
+	["Owl"] = {
+		["displayName"] = "Owl",
+		["rarity"] = "Epic",
+		["price"] = 700000000,
+		["spawnWeight"] = 3,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "Lucky pull every 10th butter (+3 chances)",
+		["quote"] = "Very wise. Knows exactly when to pull. Hoo-hoo!",
+		["boost"] = {
+			["kind"] = "luckyPull",
+			["value"] = 3,
+			["every"] = 10
+		}
+	},
+	["Seal"] = {
+		["displayName"] = "Seal",
+		["rarity"] = "Epic",
+		["price"] = 450000000,
+		["spawnWeight"] = 3,
+		["height"] = 1.4,
+		["boost"] = nil,
+		["description"] = "Every minute, one wax finishes 20s sooner",
+		["quote"] = "Claps at your wax until it hurries up. Very motivating.",
+		["boost"] = {
+			["kind"] = "waxStir",
+			["value"] = 20,
+			["every"] = 60
+		}
+	},
+	["Pony"] = {
+		["displayName"] = "Pony",
+		["rarity"] = "Legendary",
+		["price"] = 9000000000,
+		["spawnWeight"] = 1,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "+1 Luck: 1 extra butter per pull, keeps the best",
+		["quote"] = "Every single pull rolls one more butter and keeps the best. Every. Single. One.",
+		["boost"] = {
+			["kind"] = "luck",
+			["value"] = 1
+		}
+	},
+	["PolarBear"] = {
+		["displayName"] = "Polar Bear",
+		["rarity"] = "Legendary",
+		["price"] = 6000000000,
+		["spawnWeight"] = 1,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "Your wax dries 15% faster",
+		["quote"] = "Cools your wax with its big fluffy breath. Brrr-illiant.",
+		["boost"] = {
+			["kind"] = "waxSpeed",
+			["value"] = 0.15
+		}
+	},
+	["Bat"] = {
+		["displayName"] = "Bat",
+		["rarity"] = "Legendary",
+		["price"] = 4000000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "+50% money while you\'re away",
+		["quote"] = "Works the night shift. You sleep, it earns. Fair deal.",
+		["boost"] = {
+			["kind"] = "offline",
+			["value"] = 0.5
+		}
+	},
+	["BobaAxolotl"] = {
+		["displayName"] = "Boba Axolotl",
+		["rarity"] = "Legendary",
+		["price"] = 7000000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.1,
+		["boost"] = nil,
+		["description"] = "+10% money for you and guildmates nearby",
+		["quote"] = "Shares its boba with your whole guild. Everybody earns a little more!",
+		["boost"] = {
+			["kind"] = "socialIncome",
+			["value"] = 0.1
+		}
+	},
+	["Unicorn"] = {
+		["displayName"] = "Unicorn",
+		["rarity"] = "Mythic",
+		["price"] = 80000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 3.6,
+		["boost"] = nil,
+		["description"] = "+5% chance of any glaze",
+		["quote"] = "A sprinkle of magic on your wax. Golden, Choco, even Br\195\187l\195\169e!",
+		["boost"] = {
+			["kind"] = "glaze",
+			["value"] = 0.05
+		}
+	},
+	["Kitsune"] = {
+		["displayName"] = "Kitsune",
+		["rarity"] = "Mythic",
+		["price"] = 160000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "+2 Luck: 2 extra butters per pull, keeps the best",
+		["quote"] = "A spirit fox! Every pull rolls two extra butters and keeps the best. I\'ve only seen one twice.",
+		["boost"] = {
+			["kind"] = "luck",
+			["value"] = 2
+		}
+	},
+	["MoonRabbit"] = {
+		["displayName"] = "Moon Rabbit",
+		["rarity"] = "Mythic",
+		["price"] = 120000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "+1 Luck: 1 extra butter per pull, keeps the best (+ guild)",
+		["quote"] = "Hopped down from the moon! It brings luck to you and your whole guild.",
+		["boost"] = {
+			["kind"] = "socialLuck",
+			["value"] = 1
+		}
+	},
+	["Kangaroo"] = {
+		["displayName"] = "Kangaroo",
+		["rarity"] = "Rare",
+		["price"] = 22000000,
+		["spawnWeight"] = 6,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Every 5 min, brings you 15s of money",
+		["quote"] = "Hops over with something in its pouch. It\'s money! Every single time!",
+		["boost"] = {
+			["kind"] = "cashGift",
+			["value"] = 15,
+			["every"] = 300
+		}
+	},
+	["Goat"] = {
+		["displayName"] = "Goat",
+		["rarity"] = "Epic",
+		["price"] = 550000000,
+		["spawnWeight"] = 3,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "15% of your waxes start half done",
+		["quote"] = "Headbutts your wax to give it a head start. Get it? HEAD start.",
+		["boost"] = {
+			["kind"] = "headStart",
+			["value"] = 0.15
+		}
+	},
+	["Llama"] = {
+		["displayName"] = "Llama",
+		["rarity"] = "Legendary",
+		["price"] = 8000000000,
+		["spawnWeight"] = 1,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "Wax dries 10% faster for you and guildmates nearby",
+		["quote"] = "Wraps your whole guild\'s wax in its cozy wool. Everybody\'s dries faster!",
+		["boost"] = {
+			["kind"] = "socialWax",
+			["value"] = 0.1
+		}
+	},
+	["Parrot"] = {
+		["displayName"] = "Rainbow Parrot",
+		["rarity"] = "Mythic",
+		["price"] = 140000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "25% of glazes come out one rarer",
+		["quote"] = "Squawks at plain glazes until they get fancier. Golden? Make it Matcha!",
+		["boost"] = {
+			["kind"] = "glazeUp",
+			["value"] = 0.25
+		}
+	},
+	["Snail"] = {
+		["displayName"] = "Snail",
+		["rarity"] = "Exotic",
+		["price"] = 220000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "Waxes of 1 h+ dry 20% faster",
+		["quote"] = "Slow and steady wins the wax! The longer the wait, the more it helps.",
+		["boost"] = {
+			["kind"] = "longWax",
+			["value"] = 0.2
+		}
+	},
+	["Triceratops"] = {
+		["displayName"] = "Triceratops",
+		["rarity"] = "Exotic",
+		["price"] = 260000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.8,
+		["boost"] = nil,
+		["description"] = "20% of waxes start half done for you and guildmates nearby",
+		["quote"] = "A gentle herd dino. It nudges your whole guild\'s wax along. Teamwork!",
+		["boost"] = {
+			["kind"] = "socialHeadStart",
+			["value"] = 0.2
+		}
+	},
+	["Eagle"] = {
+		["displayName"] = "Eagle",
+		["rarity"] = "Exotic",
+		["price"] = 300000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "2x chance of the rarest butter in your highest rarity",
+		["quote"] = "Eagle eyes! It spots your rarest butter from way up high.",
+		["boost"] = {
+			["kind"] = "newFind",
+			["value"] = 1
+		}
+	},
+	["Goldfish"] = {
+		["displayName"] = "Goldfish",
+		["rarity"] = "Exotic",
+		["price"] = 360000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.2,
+		["boost"] = nil,
+		["description"] = "+2 Luck: 2 extra butters per pull, keeps the best (+ guild)",
+		["quote"] = "A lucky goldfish! Two extra butters every pull, best one kept, for you and your guild. I\'ve never seen one up close.",
+		["boost"] = {
+			["kind"] = "socialLuck",
+			["value"] = 2
+		}
+	},
+	["Giraffe"] = {
+		["displayName"] = "Giraffe",
+		["rarity"] = "Rare",
+		["price"] = 16000000,
+		["spawnWeight"] = 6,
+		["height"] = 3.6,
+		["boost"] = nil,
+		["description"] = "Lucky pull every 15th butter",
+		["quote"] = "Peeks over the lever from way up there. Every so often it spots a better butter!",
+		["boost"] = {
+			["kind"] = "luckyPull",
+			["value"] = 1,
+			["every"] = 15
+		}
+	},
+	["Jellyfish"] = {
+		["displayName"] = "Jellyfish",
+		["rarity"] = "Legendary",
+		["price"] = 7500000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "+3% chance of any glaze",
+		["quote"] = "It glows! Wobbles past your wax and leaves a little shine behind.",
+		["boost"] = {
+			["kind"] = "glaze",
+			["value"] = 0.03
+		}
+	},
+	["Elephant"] = {
+		["displayName"] = "Elephant",
+		["rarity"] = "Exotic",
+		["price"] = 280000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Wax dries 20% faster for you and guildmates nearby",
+		["quote"] = "Sprays cool water on your whole guild\'s wax. Everybody\'s dries way faster!",
+		["boost"] = {
+			["kind"] = "socialWax",
+			["value"] = 0.2
+		}
+	}
+}
+v_u_25.Pets = v34
+v_u_25.Order = {}
+for v35 in v_u_25.Pets do
+	local v36 = v_u_25.Order
+	table.insert(v36, v35)
+end
+table.sort(v_u_25.Order, function(p37, p38)
+	-- upvalues: (copy) v_u_25
+	local v39 = v_u_25.Pets[p37]
+	local v40 = v_u_25.Pets[p38]
+	if v39.rarity == v40.rarity then
+		return v39.price < v40.price
+	end
+	local v41 = v39.rarity
+	local v42 = table.find(v_u_25.Rarities, v41) or 0
+	local v43 = v40.rarity
+	return v42 < (table.find(v_u_25.Rarities, v43) or 0)
+end)
+function v_u_25.rarityRank(p44) -- name: rarityRank
+	-- upvalues: (copy) v_u_25
+	return table.find(v_u_25.Rarities, p44) or 0
+end
+local v_u_45 = require(script.Parent:WaitForChild("CrateInfo"))
+local v_u_46 = {
+	["luck"] = true,
+	["luckyPull"] = true,
+	["crate"] = true,
+	["waxStir"] = true,
+	["socialLuck"] = true,
+	["cashGift"] = true
+}
+function v_u_25.boostValue(p47, p48) -- name: boostValue
+	-- upvalues: (copy) v_u_25, (copy) v_u_46
+	local v49 = v_u_25.Pets[p47]
+	if p48 then
+		p48 = v_u_25.Variants[p48]
+	end
+	local v50 = v49.boost.value * (not p48 and 1 or p48.mult)
+	if not (p48 and v_u_46[v49.boost.kind]) then
+		return v50
+	end
+	local v51 = v49.boost.value + 1
+	local v52 = math.round(v50)
+	return math.max(v51, v52)
+end
+function v_u_25.capGroup(p53) -- name: capGroup
+	-- upvalues: (copy) v_u_25
+	local v54 = v_u_25.Pets[p53].boost.kind
+	return v54 == "luckyPull" and "luck" or v54
+end
+function v_u_25.maxedGroups(p55) -- name: maxedGroups
+	-- upvalues: (copy) v_u_25, (copy) v_u_45
+	local v56 = {}
+	for _, v57 in p55.pets do
+		v56[v57.id] = v57
+	end
+	local v58 = {}
+	local v59 = 0
+	local v60 = 0
+	for _, v61 in p55.equipped do
+		local v62 = v56[v61]
+		local v63
+		if v62 then
+			v63 = v_u_25.Pets[v62.name]
+		else
+			v63 = v62
+		end
+		if not v63 then
+			continue
+		end
+		local v64 = v_u_25.boostValue(v62.name, v62.variant)
+		if v63.boost.kind == "waxStir" then
+			v60 = v60 + v64 * 60 / v63.boost.every
+		elseif v63.boost.kind == "cashGift" then
+			v59 = v59 + v64 * 60 / v63.boost.every
+		else
+			if v63.boost.kind == "luckyPull" then
+				continue
+			end
+			v58[v63.boost.kind] = (v58[v63.boost.kind] or 0) + v64
+		end
+	end
+	local v65 = v_u_25.Caps
+	local v66 = {}
+	for _, v67 in {
+		"income",
+		"price",
+		"waxSpeed",
+		"offline",
+		"luck",
+		"glaze",
+		"glazeUp",
+		"headStart"
+	} do
+		v66[v67] = (v58[v67] or 0) >= v65[v67] - 1e-9
+	end
+	v66.longWax = (v58.longWax or 0) >= v65.longWax - 1e-9
+	v66.newFind = (v58.newFind or 0) >= v65.newFind - 1e-9
+	v66.socialHeadStart = (v58.socialHeadStart or 0) > 0
+	local v68 = v_u_45.pullsPerCrate
+	local v69 = v58.crate or 0
+	v66.crate = v68 - math.floor(v69) <= v65.cratePulls
+	v66.waxStir = v65.waxStirPerMinute <= v60
+	v66.cashGift = v65.cashGiftPerMinute <= v59
+	v66.socialIncome = (v58.socialIncome or 0) > 0
+	v66.socialLuck = (v58.socialLuck or 0) > 0
+	v66.socialWax = (v58.socialWax or 0) > 0
+	return v66
+end
+function v_u_25.isMaxedFor(p70, p71, p72, p73) -- name: isMaxedFor
+	-- upvalues: (copy) v_u_25
+	local v74 = v_u_25.capGroup(p72)
+	if not p71[v74] then
+		return false
+	end
+	if v74 ~= "socialIncome" and (v74 ~= "socialLuck" and (v74 ~= "socialWax" and v74 ~= "socialHeadStart")) then
+		return true
+	end
+	local v75 = -1
+	local v76 = nil
+	for _, v77 in p70.equipped do
+		for _, v78 in p70.pets do
+			if v78.id ~= v77 or (not v_u_25.Pets[v78.name] or v_u_25.capGroup(v78.name) ~= v74) then
+				continue
+			end
+			local v79 = v_u_25.boostValue(v78.name, v78.variant)
+			if v75 >= v79 then
+				continue
+			end
+			v76 = v78.id
+			v75 = v79
+		end
+	end
+	return p73 == nil and true or p73 ~= v76
+end
+function v_u_25.capText(p80) -- name: capText
+	-- upvalues: (copy) v_u_25
+	local v81 = v_u_25.Caps
+	if p80 == "income" then
+		local v82 = v81.income * 100
+		return ("Pets maxed at +%*%% money"):format((math.round(v82)))
+	end
+	if p80 == "offline" then
+		local v83 = v81.offline * 100
+		return ("Pets maxed at +%*%% away money"):format((math.round(v83)))
+	end
+	if p80 == "price" then
+		local v84 = v81.price * 100
+		return ("Pets maxed at %*%% cheaper"):format((math.round(v84)))
+	end
+	if p80 == "waxSpeed" then
+		local v85 = v81.waxSpeed * 100
+		return ("Pets maxed at %*%% faster wax"):format((math.round(v85)))
+	end
+	if p80 == "longWax" then
+		local v86 = v81.longWax * 100
+		return ("Pets maxed at %*%% faster on long waxes"):format((math.round(v86)))
+	end
+	if p80 == "newFind" then
+		return "Eagle pets are maxed"
+	end
+	if p80 == "glaze" then
+		local v87 = v81.glaze * 100
+		return ("Pets maxed at +%*%% glaze chance"):format((math.round(v87)))
+	end
+	if p80 == "glazeUp" then
+		local v88 = v81.glazeUp * 100
+		return ("Pets maxed at %*%% rarer glazes"):format((math.round(v88)))
+	end
+	if p80 ~= "headStart" then
+		return p80 == "cashGift" and "Gift pets are maxed" or (p80 == "luck" and "Luck pets are maxed" or (p80 == "crate" and "Crate pets are maxed" or (p80 == "waxStir" and "Wax helpers are maxed" or "Only one of these works at once")))
+	end
+	local v89 = v81.headStart * 100
+	return ("Pets maxed at %*%% head starts"):format((math.round(v89)))
+end
+function v_u_25.describe(p90, p91) -- name: describe
+	-- upvalues: (copy) v_u_25
+	local v92 = v_u_25.Pets[p90]
+	local v93 = v_u_25.boostValue(p90, p91)
+	local v94 = v92.boost
+	local v95 = ("%* extra butter%* per pull, keeps the best"):format(v93, v93 == 1 and "" or "s")
+	if v92.fixedText then
+		return v92.description
+	end
+	if v94.kind == "income" then
+		local v96 = v93 * 100
+		return ("+%*%% money"):format((math.round(v96)))
+	end
+	if v94.kind == "offline" then
+		local v97 = v93 * 100
+		return ("+%*%% money while you\'re away"):format((math.round(v97)))
+	end
+	if v94.kind == "price" then
+		local v98 = v93 * 100
+		return ("Butters %*%% cheaper"):format((math.round(v98)))
+	end
+	if v94.kind == "luck" then
+		return ("+%* Luck: %*"):format(v93, v95)
+	end
+	if v94.kind == "luckyPull" then
+		return ("Lucky pull every %*th butter%*"):format(v94.every, v93 <= 1 and "" or (" (+%* chances)"):format(v93))
+	end
+	if v94.kind == "crate" then
+		return v93 >= 2 and "Much higher chance of crates" or "Higher chance of crates"
+	end
+	if v94.kind == "waxStir" then
+		local v99 = "Every %*, one wax finishes %*s sooner"
+		local v100 = v94.every
+		local v101
+		if v100 == 60 then
+			v101 = "minute"
+		elseif v100 % 60 == 0 then
+			v101 = ("%* min"):format(v100 // 60)
+		else
+			v101 = ("%*s"):format(v100)
+		end
+		return v99:format(v101, v93)
+	end
+	if v94.kind == "waxSpeed" then
+		local v102 = v93 * 100
+		return ("Wax dries %*%% faster"):format((math.round(v102)))
+	end
+	if v94.kind == "glaze" then
+		local v103 = v93 * 100
+		return ("+%*%% chance of any glaze"):format((math.round(v103)))
+	end
+	if v94.kind == "glazeUp" then
+		local v104 = v93 * 100
+		return ("%*%% of glazes come out one rarer"):format((math.round(v104)))
+	end
+	if v94.kind == "cashGift" then
+		local v105 = "Every %*, brings you %*s of money"
+		local v106 = v94.every
+		local v107
+		if v106 == 60 then
+			v107 = "minute"
+		elseif v106 % 60 == 0 then
+			v107 = ("%* min"):format(v106 // 60)
+		else
+			v107 = ("%*s"):format(v106)
+		end
+		return v105:format(v107, v93)
+	end
+	if v94.kind == "headStart" then
+		local v108 = v93 * 100
+		return ("%*%% of your waxes start half done"):format((math.round(v108)))
+	end
+	if v94.kind == "socialIncome" then
+		local v109 = v93 * 100
+		return ("+%*%% money for you and guildmates nearby"):format((math.round(v109)))
+	end
+	if v94.kind == "socialLuck" then
+		return ("+%* Luck: %* (+ guild)"):format(v93, v95)
+	end
+	if v94.kind == "socialWax" then
+		local v110 = v93 * 100
+		return ("Wax dries %*%% faster for you and guildmates nearby"):format((math.round(v110)))
+	end
+	if v94.kind == "socialHeadStart" then
+		local v111 = v93 * 100
+		return ("%*%% of waxes start half done for you and guildmates nearby"):format((math.round(v111)))
+	end
+	if v94.kind ~= "longWax" then
+		if v94.kind ~= "newFind" then
+			return v92.description
+		end
+		local v112 = (1 + v93) * 10
+		return ("%*x chance of the rarest butter in your highest rarity"):format(math.round(v112) / 10)
+	end
+	local v113 = v_u_25.LongWaxSeconds // 3600
+	local v114 = v_u_25.Caps.longWax
+	local v115 = math.min(v93, v114) * 100
+	return ("Waxes of %* h+ dry %*%% faster"):format(v113, (math.round(v115)))
+end
+return v_u_25
