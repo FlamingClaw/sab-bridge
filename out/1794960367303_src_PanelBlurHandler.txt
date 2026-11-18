@@ -1,0 +1,60 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("TweenService")
+local v_u_3 = v1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_4 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_5 = {
+	"ShopGui",
+	"PetsGui",
+	"SquishyIndexGui",
+	"DailyGui",
+	"EditStackGui",
+	"OfflineEarningsGui",
+	"CrateGui",
+	"PetNameGui",
+	"ClansGui",
+	"ClanPopupGui",
+	"HalloweenGui",
+	"UpdateLogGui"
+}
+local v6 = {}
+local v_u_7 = nil
+local v_u_8 = {}
+local v_u_9 = nil
+local function v_u_14() -- name: update
+	-- upvalues: (copy) v_u_8, (ref) v_u_7, (ref) v_u_9, (copy) v_u_2, (copy) v_u_4
+	for _, v10 in v_u_8 do
+		if not v10.Visible then
+			continue
+		end
+		v11 = true
+	end
+	local v11 = false
+	local v12 = v11 and 14 or 0
+	local v13 = workspace.CurrentCamera
+	if v13 and v_u_7.Parent ~= v13 then
+		v_u_7.Parent = v13
+	end
+	if v_u_9 then
+		v_u_9:Cancel()
+	end
+	v_u_9 = v_u_2:Create(v_u_7, v_u_4, {
+		["Size"] = v12
+	})
+	v_u_9:Play()
+end
+function v6.init(_) -- name: init
+	-- upvalues: (ref) v_u_7, (copy) v_u_5, (copy) v_u_3, (copy) v_u_8, (copy) v_u_14
+	v_u_7 = Instance.new("BlurEffect")
+	v_u_7.Name = "PanelBlur"
+	v_u_7.Size = 0
+	v_u_7.Parent = workspace.CurrentCamera
+	for _, v15 in v_u_5 do
+		local v16 = v_u_3:WaitForChild(v15)
+		local v17 = v_u_8
+		table.insert(v17, v16)
+		v16:GetPropertyChangedSignal("Visible"):Connect(v_u_14)
+	end
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(v_u_14)
+	v_u_14()
+end
+return v6
