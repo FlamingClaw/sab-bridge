@@ -1,31 +1,18 @@
---id:1794966544062
+--id:1794966629998
 local B = ...
 local SAB = getgenv().SAB
+local S = SAB.S
+print("bought", S.bought, "placed", S.placed, "sold", S.sold, "started", S.startedAt or S.t0 or "?", "clock", os.clock())
+local n = 0
+local lines = {}
+for _, l in ipairs(SAB.logAll or {}) do
+  local s = type(l) == "table" and (l.t or l[1] or "") or tostring(l)
+  if tostring(s):find("WAXED") or tostring(s):find("BOUGHT") or tostring(s):find("bought") then lines[#lines+1] = tostring(s) end
+end
+print(#lines, "wax/buy lines")
+for i = math.max(1, #lines - 40), #lines do print(lines[i]) end
+local free, total = 0, 0
 local LP = game.Players.LocalPlayer
-local ok, v = pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = v.state
-print("entry sample:", B.ser(st.entries[1], 2))
-local by = {}
-for _, e in ipairs(st.entries) do
-  local k = tostring(e.name or e.squishy or e.id) .. "|" .. tostring(e.glaze)
-  by[k] = (by[k] or 0) + 1
-end
-for k, n in pairs(by) do print("  ", k, n) end
-local other = {}
-for k, x in pairs(st) do if k ~= "entries" then other[#other+1] = k .. "=" .. (type(x) == "table" and ("{" .. #x .. "}") or tostring(x)) end end
-print("state keys:", table.concat(other, " "))
-local list, d = SAB.TM.teams()
-for _, t in ipairs(list) do
-  local pets = {}
-  for _, id in ipairs(t.pets or {}) do for _, p in ipairs(d.pets) do if tostring(p.id) == tostring(id) then pets[#pets+1] = p end end end
-  local s, soc = SAB.FU.stats(pets)
-  local a = {}
-  for k, x in pairs(s) do a[#a+1] = k .. "=" .. string.format("%.3g", x) end
-  for k, x in pairs(soc) do a[#a+1] = k .. "=" .. string.format("%.3g", x) end
-  local nm = {}
-  for _, p in ipairs(pets) do nm[#nm+1] = (p.variant ~= "" and p.variant .. " " or "") .. p.name end
-  print("team", t.name, "|", table.concat(nm, ", "), "|", table.concat(a, " "))
-end
-print("stations:", LP:GetAttribute("WaxStations"), "income attr:", LP:GetAttribute("PetIncome"), LP:GetAttribute("PetGlaze"), LP:GetAttribute("PetGlazeUp"))
-local at = {} for k, x in pairs(LP:GetAttributes()) do if tostring(k):find("Pet") then at[#at+1] = k .. "=" .. tostring(x) end end
-print("player pet attrs:", table.concat(at, " "))
+local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
+for _, s in ipairs(plot.WaxStations:GetChildren()) do total = total + 1 if s:GetAttribute("Unlocked") and not s:GetAttribute("HasSquishy") then free = free + 1 end end
+print("stations children", total, "free unlocked", free, "attr", LP:GetAttribute("WaxStations"))
