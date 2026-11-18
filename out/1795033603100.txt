@@ -1,0 +1,33 @@
+#1795033603100 OK in 0.00s
+help cfg	{
+  helperIncomeSeconds = 60,
+  inServer = 0.1,
+  leftSeconds = 60,
+  madeWithMax = 3,
+  maxHelps = 6,
+  maxShare = 0.3,
+  minSeconds = 600,
+  range = 18,
+  remote = 0.05,
+}
+plot 6 st 7 owner ccrue1 long=true full=false left=432 helpers=1 eligible=false dist=371
+plot 1 st 7 owner casinkdinko long=true full=false left=3953 helpers=1 eligible=false dist=334
+plot 1 st 9 owner casinkdinko long=true full=false left=3896 helpers=1 eligible=false dist=342
+plot 1 st 11 owner casinkdinko long=true full=false left=6189 helpers=0 eligible=true dist=334
+plot 1 st 3 owner casinkdinko long=true full=false left=4139 helpers=0 eligible=true dist=336
+plot 1 st 4 owner casinkdinko long=true full=false left=567 helpers=0 eligible=true dist=288
+plot 1 st 6 owner casinkdinko long=true full=false left=2697 helpers=0 eligible=true dist=315
+plot 1 st 5 owner casinkdinko long=true full=false left=1847 helpers=0 eligible=true dist=344
+plot 1 st 12 owner casinkdinko long=true full=false left=5836 helpers=0 eligible=true dist=311
+plot 1 st 10 owner casinkdinko long=true full=false left=4954 helpers=0 eligible=true dist=282
+plot 1 st 8 owner casinkdinko long=true full=false left=4889 helpers=0 eligible=true dist=257
+plot 1 st 13 owner casinkdinko long=true full=false left=6896 helpers=0 eligible=true dist=332
+plot 1 st 15 owner casinkdinko long=true full=false left=7313 helpers=0 eligible=true dist=341
+plot 1 st 17 owner casinkdinko long=true full=false left=7623 helpers=0 eligible=true dist=333
+plot 1 st 18 owner casinkdinko long=true full=false left=9848 helpers=0 eligible=true dist=310
+plot 1 st 16 owner casinkdinko long=true full=false left=10818 helpers=0 eligible=true dist=280
+plot 1 st 14 owner casinkdinko long=true full=false left=11415 helpers=0 eligible=true dist=255
+plot 1 st 2 owner casinkdinko long=true full=false left=12442 helpers=0 eligible=true dist=266
+plot 1 st 1 owner casinkdinko long=true full=false left=3841 helpers=0 eligible=true dist=315
+other waxes	19	eligible	16	players	6
+my plot	3	guild?	nil	nil
