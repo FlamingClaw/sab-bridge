@@ -1,29 +1,16 @@
---id:1794963058311
+--id:1794963139795
 local B = ...
-local RunS = game:GetService("RunService")
-local function fps(secs)
-  local f, t0 = 0, os.clock()
-  local c = RunS.Heartbeat:Connect(function() f = f + 1 end)
-  task.wait(secs or 6)
-  c:Disconnect()
-  return f / (os.clock() - t0)
-end
+local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
+local src, t0 = "", os.clock()
+repeat
+  src = game:HttpGet(url .. "?t=" .. tick())
+  if #src == 112462 then break end
+  task.wait(20)
+until os.clock() - t0 > 420
+print("served size", #src, "after", math.floor(os.clock() - t0), "s")
+if #src ~= 112462 then print("still the old copy") return end
+loadstring(src)()
+task.wait(5)
 local SAB = getgenv().SAB
-local PF = SAB.PF
-print(string.format("v25+perf loaded, running=%s", tostring(SAB.S.running)))
-local r = {}
-r[#r+1] = string.format("normal: %.1f", fps())
-PF.lite(true) task.wait(3)
-local nb = 0 for _ in pairs(PF.bb) do nb = nb + 1 end
-local nf = 0 for _ in pairs(PF.fx) do nf = nf + 1 end
-r[#r+1] = string.format("LITE (%d labels, %d effects off): %.1f", nb, nf, fps())
-PF.hideHud(true) task.wait(1)
-r[#r+1] = string.format("LITE + HUD hidden: %.1f", fps())
-PF.render(true)
-r[#r+1] = string.format("LITE + HUD + 3D off: %.1f", fps())
-PF.render(false) PF.hideHud(false)
-r[#r+1] = string.format("LITE only again: %.1f", fps())
-PF.lite(false) task.wait(2)
-r[#r+1] = string.format("all off: %.1f", fps())
-print(table.concat(r, "\n"))
-print("mem", PF.mem, "peak", PF.memPeak, "fps counter", PF.fps)
+print("running", SAB.S.running, "config", SAB.S.config, "PF", SAB.PF ~= nil, "dump button gone", SAB.U.dumpB == nil, "lite button", SAB.U.pfLite ~= nil)
+print(SAB.U.log.Text)
