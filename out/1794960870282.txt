@@ -1,0 +1,6 @@
+#1794960870282 OK in 0.63s
+0.1s	true	{
+  ok = true,
+  text = "money equipped!",
+}
+equipped	75,73,59,112,113	income	1.5	social	0	glaze	0
