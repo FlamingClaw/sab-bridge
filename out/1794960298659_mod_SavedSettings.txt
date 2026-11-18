@@ -1,0 +1,23 @@
+-- DATA
+{
+  [1] = "Music",
+  [2] = "SoundEffects",
+  [3] = "Vibrations",
+  [4] = "PerformanceMode",
+  [5] = "NightMode",
+  [6] = "RollConfirmMode",
+  [7] = "WaxHelp",
+  [8] = "TradeRequests",
+}
+
+-- DECOMPILED
+return {
+	"Music",
+	"SoundEffects",
+	"Vibrations",
+	"PerformanceMode",
+	"NightMode",
+	"RollConfirmMode",
+	"WaxHelp",
+	"TradeRequests"
+}
