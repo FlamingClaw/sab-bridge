@@ -1,0 +1,288 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v_u_1.LocalPlayer
+local v_u_4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v5 = v2:WaitForChild("Remotes")
+local v_u_6 = v5:WaitForChild("TradeRequest")
+local v_u_7 = v5:WaitForChild("TradeEvent")
+local v_u_8 = v2:WaitForChild("Assets"):WaitForChild("GivePrompt")
+local v_u_9 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_10 = require(script.Parent:WaitForChild("PetHandler"):WaitForChild("Fx"))
+local v_u_11 = require(script:WaitForChild("Panel"))
+local v_u_12 = require(script.Parent:WaitForChild("SettingsHandler"))
+local v_u_13 = v_u_4:WaitForChild("TradeInviteGui")
+local v14 = v_u_13:WaitForChild("Well")
+local v_u_15 = v14:WaitForChild("Body")
+local v16 = v_u_13:WaitForChild("Title")
+local v_u_17 = v16:WaitForChild("TextLabel")
+local v_u_18 = v16:WaitForChild("HeaderIcon")
+local v_u_19 = v14:WaitForChild("YesButton")
+local v_u_20 = v14:WaitForChild("NoThanksButton")
+local v_u_21 = v_u_13:WaitForChild("OffButton")
+local v22 = {}
+local v_u_23 = {}
+local v_u_24 = false
+local v_u_25 = {}
+local v_u_26 = nil
+local v_u_27 = nil
+local function v_u_34(p28, ...) -- name: request
+	-- upvalues: (ref) v_u_24, (copy) v_u_6, (copy) v_u_10, (copy) v_u_9
+	local v29 = p28 == "cancel"
+	if v_u_24 and not v29 then
+		return nil
+	end
+	if not v29 then
+		v_u_24 = true
+	end
+	local v30 = v_u_6.InvokeServer
+	local v31 = v_u_6
+	local v32, v33 = pcall(v30, v31, p28, ...)
+	if not v29 then
+		v_u_24 = false
+	end
+	if not v32 then
+		warn((("[TradeHandler] %* failed: %*"):format(p28, v33)))
+		return nil
+	end
+	if typeof(v33) ~= "table" then
+		return nil
+	end
+	if v33.ok or not v33.reason then
+		if v33.ok and v33.text then
+			v_u_9.alert(v33.text)
+		end
+		return v33
+	end
+	v_u_10.play("FailedSound")
+	v_u_9.alert(v33.reason)
+	return v33
+end
+local function v_u_39() -- name: updatePrompts
+	-- upvalues: (copy) v_u_3, (copy) v_u_23
+	local v35
+	if v_u_3:GetAttribute("SquishyEquipped") == nil and v_u_3:GetAttribute("TradingWith") == nil then
+		v35 = not v_u_3:GetAttribute("InTutorial")
+	else
+		v35 = false
+	end
+	for v36, v37 in v_u_23 do
+		local v38 = v35 and (v36:GetAttribute("Loaded") == true and not v36:GetAttribute("InTutorial"))
+		if v38 then
+			v38 = v36:GetAttribute("TradingWith") == nil
+		end
+		v37.Enabled = v38
+	end
+end
+local function v_u_44(p_u_40, p41) -- name: attachPrompt
+	-- upvalues: (copy) v_u_8, (copy) v_u_23, (copy) v_u_3, (copy) v_u_1, (copy) v_u_34, (copy) v_u_39
+	if not p41:FindFirstChild("TradePrompt") then
+		local v42 = v_u_8:Clone()
+		v42.Name = "TradePrompt"
+		v42.ActionText = "Trade"
+		v42.ObjectText = ""
+		v42.Parent = p41
+		v_u_23[p_u_40] = v42
+		v42.Triggered:Connect(function(p43)
+			-- upvalues: (ref) v_u_3, (copy) p_u_40, (ref) v_u_1, (ref) v_u_34
+			if p43 == v_u_3 and p_u_40.Parent == v_u_1 then
+				v_u_34("invite", p_u_40)
+			end
+		end)
+		v_u_39()
+	end
+end
+local v_u_45 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_50(p_u_46, p47) -- name: onOtherCharacter
+	-- upvalues: (copy) v_u_45, (copy) v_u_44
+	if not v_u_45[p47] then
+		v_u_45[p47] = true
+		local v48 = p47:FindFirstChild("HumanoidRootPart")
+		if v48 and v48:IsA("BasePart") then
+			v_u_44(p_u_46, v48)
+		end
+		p47.ChildAdded:Connect(function(p49)
+			-- upvalues: (ref) v_u_44, (copy) p_u_46
+			if p49.Name == "HumanoidRootPart" and p49:IsA("BasePart") then
+				v_u_44(p_u_46, p49)
+			end
+		end)
+	end
+end
+local function v_u_54(p_u_51) -- name: onOtherPlayer
+	-- upvalues: (copy) v_u_3, (copy) v_u_50, (copy) v_u_39
+	if p_u_51 ~= v_u_3 then
+		if p_u_51.Character then
+			v_u_50(p_u_51, p_u_51.Character)
+		end
+		p_u_51.CharacterAdded:Connect(function(p52)
+			-- upvalues: (ref) v_u_50, (copy) p_u_51
+			v_u_50(p_u_51, p52)
+		end)
+		p_u_51:GetPropertyChangedSignal("Character"):Connect(function()
+			-- upvalues: (copy) p_u_51, (ref) v_u_50
+			if p_u_51.Character then
+				v_u_50(p_u_51, p_u_51.Character)
+			end
+		end)
+		for _, v53 in {
+			"Loaded",
+			"InTutorial",
+			"TradingWith",
+			"TradeRequestsOff"
+		} do
+			p_u_51:GetAttributeChangedSignal(v53):Connect(v_u_39)
+		end
+	end
+end
+local function v_u_58() -- name: pump
+	-- upvalues: (ref) v_u_26, (ref) v_u_27, (copy) v_u_25, (copy) v_u_4, (copy) v_u_9, (copy) v_u_3, (copy) v_u_17, (copy) v_u_18, (copy) v_u_15, (copy) v_u_19
+	while true do
+		while true do
+			task.wait(0.5)
+			local v55 = os.clock()
+			if not v_u_26 then
+				break
+			end
+			if v_u_26.expires >= v55 then
+				continue
+			end
+			v_u_26 = nil
+			v_u_27.close()
+		end
+		for v56 = #v_u_25, 1, -1 do
+			if v_u_25[v56].expires >= v55 then
+				continue
+			end
+			table.remove(v_u_25, v56)
+		end
+		if #v_u_25 <= 0 or (not v_u_4.Enabled or (v_u_9.blocked() or (v_u_9.anyPanelOpen("TradeInvite") or v_u_3:GetAttribute("TradingWith") ~= nil))) then
+			break
+		end
+		local v57 = table.remove(v_u_25, 1)
+		v_u_26 = v57
+		v_u_17.Text = v57.name
+		v_u_18.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v57.userId)
+		v_u_18.Visible = true
+		v_u_15.Text = "Wants to trade pets with you!"
+		v_u_27.open()
+		v_u_9.focusGamepad(v_u_19)
+	end
+end
+local function v_u_65(p59, p60, p61) -- name: onInvite
+	-- upvalues: (copy) v_u_25, (ref) v_u_26
+	if typeof(p59) == "number" and (typeof(p60) == "string" and typeof(p61) == "number") then
+		for v62 = #v_u_25, 1, -1 do
+			if v_u_25[v62].userId ~= p59 then
+				continue
+			end
+			table.remove(v_u_25, v62)
+		end
+		if v_u_26 and v_u_26.userId == p59 then
+			v_u_26.expires = os.clock() + p61
+		else
+			local v63 = v_u_25
+			local v64 = {
+				["userId"] = p59,
+				["name"] = p60,
+				["expires"] = os.clock() + p61
+			}
+			table.insert(v63, v64)
+		end
+	else
+		return
+	end
+end
+function v22.init(_) -- name: init
+	-- upvalues: (ref) v_u_27, (copy) v_u_9, (copy) v_u_13, (copy) v_u_11, (copy) v_u_34, (copy) v_u_19, (ref) v_u_26, (copy) v_u_20, (copy) v_u_21, (copy) v_u_12, (copy) v_u_3, (copy) v_u_25, (copy) v_u_7, (copy) v_u_65, (copy) v_u_39, (copy) v_u_1, (copy) v_u_54, (copy) v_u_23, (copy) v_u_58
+	v_u_27 = v_u_9.newPanel("TradeInvite", v_u_13)
+	v_u_11.init(v_u_34)
+	v_u_19.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_26, (ref) v_u_27, (ref) v_u_13, (ref) v_u_34
+		v_u_9.click()
+		local v66 = v_u_26
+		if v66 then
+			v_u_26 = nil
+			v_u_27.close()
+			v_u_9.releaseGamepad(v_u_13)
+			v_u_34("answer", v66.userId, true)
+		end
+	end)
+	v_u_20.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_26, (ref) v_u_27, (ref) v_u_13, (ref) v_u_34
+		v_u_9.click()
+		local v67 = v_u_26
+		if v67 then
+			v_u_26 = nil
+			v_u_27.close()
+			v_u_9.releaseGamepad(v_u_13)
+			v_u_34("answer", v67.userId, false)
+		end
+	end)
+	v_u_21.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_26, (ref) v_u_27, (ref) v_u_13, (ref) v_u_34, (ref) v_u_12
+		v_u_9.click()
+		local v68 = v_u_26
+		if v68 then
+			v_u_26 = nil
+			v_u_27.close()
+			v_u_9.releaseGamepad(v_u_13)
+			v_u_34("answer", v68.userId, false)
+		end
+		v_u_12.openAt("TradeRequests")
+	end)
+	v_u_3:GetAttributeChangedSignal("TradeRequestsOff"):Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_25
+		if v_u_3:GetAttribute("TradeRequestsOff") then
+			table.clear(v_u_25)
+		end
+	end)
+	v_u_13:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_26, (ref) v_u_27, (ref) v_u_9, (ref) v_u_34
+		if not v_u_13.Visible and v_u_26 then
+			local v69 = v_u_26
+			if not v69 then
+				return
+			end
+			v_u_26 = nil
+			v_u_27.close()
+			v_u_9.releaseGamepad(v_u_13)
+			v_u_34("answer", v69.userId, false)
+		end
+	end)
+	v_u_7.OnClientEvent:Connect(function(p70, p71, p72, p73)
+		-- upvalues: (ref) v_u_65, (ref) v_u_11, (ref) v_u_9
+		if p70 == "invite" then
+			v_u_65(p71, p72, p73)
+			return
+		elseif p70 == "state" and typeof(p71) == "table" then
+			v_u_11.show(p71)
+			return
+		elseif p70 == "closed" then
+			v_u_11.hide()
+			local v74 = typeof(p71) ~= "string" and "Trade cancelled" or p71
+			local v75 = typeof(p73) ~= "table" and {} or p73
+			local v76 = v_u_9.alert
+			if p72 == true and #v75 > 0 then
+				v74 = ("%* You got %*."):format(v74, (table.concat(v75, ", ")))
+			end
+			v76(v74)
+		elseif p70 == "notice" and typeof(p71) == "string" then
+			v_u_9.alert(p71)
+		end
+	end)
+	for _, v77 in { "SquishyEquipped", "TradingWith", "InTutorial" } do
+		v_u_3:GetAttributeChangedSignal(v77):Connect(v_u_39)
+	end
+	for _, v78 in v_u_1:GetPlayers() do
+		v_u_54(v78)
+	end
+	v_u_1.PlayerAdded:Connect(v_u_54)
+	v_u_1.PlayerRemoving:Connect(function(p79)
+		-- upvalues: (ref) v_u_23
+		v_u_23[p79] = nil
+	end)
+	task.spawn(v_u_58)
+end
+return v22
