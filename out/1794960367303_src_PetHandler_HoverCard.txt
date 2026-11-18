@@ -1,0 +1,167 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("ProximityPromptService")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = require(v3:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_5 = v3:WaitForChild("Assets"):WaitForChild("PetTemplates"):WaitForChild("PetHoverCard")
+local v_u_6 = require(script.Parent:WaitForChild("Fx"))
+local v_u_7 = require(script.Parent:WaitForChild("Petting"):WaitForChild("Love"):WaitForChild("Status"))
+local v_u_8 = v1.LocalPlayer
+local v_u_9 = {}
+local v_u_10 = nil
+local v_u_11 = nil
+local v_u_12 = nil
+function v_u_9.escape(p13) -- name: escape
+	return p13:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+end
+local function v_u_30(p14) -- name: fill
+	-- upvalues: (copy) v_u_4, (copy) v_u_9, (ref) v_u_10, (copy) v_u_6, (copy) v_u_8, (copy) v_u_7
+	local v15 = p14:GetAttribute("Pet")
+	local v16
+	if typeof(v15) == "string" then
+		v16 = v_u_4.Pets[v15]
+	else
+		v16 = nil
+	end
+	if not v16 then
+		return false
+	end
+	local v17 = p14:GetAttribute("Nickname")
+	local v18 = p14:GetAttribute("Variant")
+	local v19 = p14:GetAttribute("Age")
+	local v20 = v_u_4.Genders[p14:GetAttribute("Gender")]
+	local v21 = not v20 and "" or (" <font color=\"#%*\">%*</font>"):format(v20.color:ToHex(), v20.symbol)
+	local v22
+	if typeof(v17) == "string" and v17 ~= "" then
+		v22 = v_u_9.escape(v17)
+	else
+		v22 = v16.displayName
+	end
+	local v23 = v_u_10:FindFirstChild("Card")
+	v23:FindFirstChild("NameLabel").Text = v22 .. v21
+	v23:FindFirstChild("AgeLabel").Text = ("Age %*"):format(typeof(v19) ~= "number" and 1 or v19)
+	local v24 = v23:FindFirstChild("RarityLabel")
+	local v25
+	if typeof(v18) == "string" and v18 ~= "" then
+		v25 = ("%* %*"):format(v18, v16.rarity)
+	else
+		v25 = v16.rarity
+	end
+	v24.Text = v25
+	v_u_6.applyRarity(v24, v16.rarity)
+	local v26 = v23:FindFirstChild("BoostLabel")
+	local v27 = v_u_4.describe
+	if typeof(v18) ~= "string" then
+		v18 = nil
+	end
+	v26.Text = v27(v15, v18)
+	local v28 = v_u_10:FindFirstChild("LoveTag")
+	local v29
+	if p14:GetAttribute("OwnerId") == v_u_8.UserId then
+		v29 = v_u_7.text(p14:GetAttribute("PetId"))
+	else
+		v29 = nil
+	end
+	v28.Visible = v29 ~= nil
+	if v29 then
+		v28:FindFirstChild("LoveLabel").Text = ("\226\153\165 %*"):format(v29)
+	end
+	return true
+end
+local function v_u_36(p31) -- name: show
+	-- upvalues: (ref) v_u_11, (copy) v_u_30, (ref) v_u_12, (ref) v_u_10
+	if p31 == v_u_11 then
+		if p31 then
+			v_u_30(p31)
+		end
+		return
+	else
+		if v_u_12 then
+			v_u_12.Enabled = true
+			v_u_12 = nil
+		end
+		v_u_11 = nil
+		v_u_10.Enabled = false
+		v_u_10.Adornee = nil
+		local v32
+		if p31 then
+			v32 = p31:FindFirstChild("Body")
+		else
+			v32 = p31
+		end
+		if p31 and (v32 and v_u_30(p31)) then
+			v_u_11 = p31
+			v_u_10.Adornee = v32
+			local v33 = v_u_10
+			local v34 = p31:GetExtentsSize().Y * 0.5 + 2.6
+			v33.StudsOffsetWorldSpace = Vector3.new(0, v34, 0)
+			v_u_10.Enabled = true
+			local v35 = v32:FindFirstChild("PetNameTag")
+			if v35 and v35.Enabled then
+				v35.Enabled = false
+				v_u_12 = v35
+			end
+		end
+	end
+end
+function v_u_9.init() -- name: init
+	-- upvalues: (ref) v_u_10, (copy) v_u_5, (copy) v_u_8, (copy) v_u_2, (copy) v_u_36, (ref) v_u_11, (ref) v_u_12
+	v_u_10 = v_u_5:Clone()
+	v_u_10.Enabled = false
+	v_u_10.Parent = v_u_8:WaitForChild("PlayerGui")
+	v_u_2.PromptShown:Connect(function(p37)
+		-- upvalues: (ref) v_u_36, (ref) v_u_11, (ref) v_u_12, (ref) v_u_10
+		local v_u_38
+		if p37.Name == "PetPrompt" then
+			v_u_38 = p37:FindFirstAncestorOfClass("Model")
+			if not (v_u_38 and (v_u_38:GetAttribute("PetId") and v_u_38:GetAttribute("OwnerId"))) then
+				v_u_38 = nil
+			end
+		else
+			v_u_38 = nil
+		end
+		if v_u_38 then
+			v_u_36(v_u_38)
+			p37.PromptHidden:Once(function()
+				-- upvalues: (ref) v_u_11, (copy) v_u_38, (ref) v_u_12, (ref) v_u_10
+				if v_u_11 == v_u_38 then
+					if v_u_11 == nil then
+						return
+					end
+					if v_u_12 then
+						v_u_12.Enabled = true
+						v_u_12 = nil
+					end
+					v_u_11 = nil
+					v_u_10.Enabled = false
+					v_u_10.Adornee = nil
+				end
+			end)
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_11, (ref) v_u_12, (ref) v_u_10, (ref) v_u_36
+		while true do
+			while true do
+				task.wait(1)
+				if v_u_11 and not v_u_11.Parent then
+					break
+				end
+				if not v_u_11 then
+					continue
+				end
+				v_u_36(v_u_11)
+			end
+			if v_u_11 == nil then
+				continue
+			end
+			if v_u_12 then
+				v_u_12.Enabled = true
+				v_u_12 = nil
+			end
+			v_u_11 = nil
+			v_u_10.Enabled = false
+			v_u_10.Adornee = nil
+		end
+	end)
+end
+return v_u_9
