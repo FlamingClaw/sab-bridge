@@ -1,0 +1,30 @@
+local v_u_1 = {
+	"JoinButton",
+	"BakerButton",
+	"SprinkleButton",
+	"HeadButton",
+	"RemoveButton",
+	"CancelButton"
+}
+return {
+	["fit"] = function(p2) -- name: fit
+		-- upvalues: (copy) v_u_1
+		local v3 = {}
+		for _, v4 in v_u_1 do
+			local v5 = p2[v4]
+			if not v5.Visible then
+				continue
+			end
+			table.insert(v3, v5)
+		end
+		local v6 = (#v3 - 1) * 0.16 + 0.18 + 0.13 + 0.05
+		local v7 = p2.Title
+		p2.Size = UDim2.fromScale(p2.Size.X.Scale, v6 * 0.66)
+		v7.Position = UDim2.fromScale(v7.Position.X.Scale, 0.03 / v6)
+		v7.Size = UDim2.fromScale(v7.Size.X.Scale, 0.12 / v6)
+		for v8, v9 in v3 do
+			v9.Position = UDim2.fromScale(v9.Position.X.Scale, (0.18 + (v8 - 1) * 0.16) / v6)
+			v9.Size = UDim2.fromScale(v9.Size.X.Scale, 0.13 / v6)
+		end
+	end
+}
