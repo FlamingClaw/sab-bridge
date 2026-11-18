@@ -1,0 +1,22 @@
+#1794962121809 OK in 3.97s
+PETS tab rows:	31	built	true
+pets info:	pets 30/60 | cash $19.37Sx
+adopt: auto adopt is off
+wish: auto wish is off
+snail row:	Snail   * wish 5m
+TEAMS built:	true
+teams info:	auto teams is off
+switches 0 | waxes finished 0 | glazed 0
+waxes:
+st 1  Apple Pie Butter         1:21:07  helps 3
+st 2  Apple Pie Butter         2:48:32  helps 3
+st 3  Apple Pie Butter         2:50:40  helps 3
+st 8  Apple Pie Butter         3:44:34  helps 1
+st 4  Apple Pie Butter         4:33:54  helps 0
+log:
+18:35:07 started by itself
+18:35:07 START
+18:35:07 catalog: 57 butters in 11 rarities
+18:35:07 remembered how to open crates directly
+18:35:07 v25 loaded
+18:35:07 loaded config apple pie
