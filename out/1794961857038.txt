@@ -1,0 +1,8 @@
+#1794961857038 OK in 52.65s
+waited 53s, crates 0 -> 1, nearFails 0
+18:31:49 SOLD Cantaloupe Butter
+18:31:45 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+18:31:44 Picnic Crate is waiting on your stand
+18:30:54 started by itself
+18:30:54 START
+18:30:54 catalog: 57 butters in 11 rarities
