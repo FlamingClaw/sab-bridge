@@ -1,0 +1,82 @@
+local v1 = game:GetService("RunService")
+local v_u_2 = {
+	["Waist"] = "UpperTorso",
+	["RightShoulder"] = "RightUpperArm",
+	["RightElbow"] = "RightLowerArm"
+}
+local v3 = {}
+local v_u_4 = {}
+local function v_u_18(p5) -- name: pose
+	local v6 = p5 / 0.2
+	local v7 = math.clamp(v6, 0, 1)
+	local v8 = (1.6 - p5) / 0.3
+	local v9 = v7 * math.clamp(v8, 0, 1)
+	local v10 = v9 * v9 * (3 - v9 * 2)
+	local v11 = p5 * 2.4 * 3.141592653589793 * 2
+	local v12 = math.sin(v11)
+	local v13 = {
+		["Waist"] = CFrame.Angles(v10 * -0.4188790204786391, 0, 0)
+	}
+	local v14 = CFrame.Angles
+	local v15 = v12 * 10 + 62
+	v13.RightShoulder = v14(math.rad(v15) * v10, 0, v10 * -0.17453292519943295)
+	local v16 = CFrame.Angles
+	local v17 = 18 - v12 * 8
+	v13.RightElbow = v16(math.rad(v17) * v10, 0, 0)
+	return v13
+end
+function v3.play(p19) -- name: play
+	-- upvalues: (copy) v_u_2, (copy) v_u_4
+	local v20 = {}
+	for v21, v22 in v_u_2 do
+		local v23 = p19:FindFirstChild(v22)
+		if v23 then
+			v23 = v23:FindFirstChild(v21)
+		end
+		if v23 and v23:IsA("Motor6D") then
+			v20[v21] = {
+				["joint"] = v23,
+				["frame"] = v23.C0
+			}
+		else
+			if not (v23 and (v23:IsA("AnimationConstraint") and v23.Attachment0)) then
+				return
+			end
+			v20[v21] = {
+				["joint"] = v23,
+				["frame"] = v23.Attachment0.CFrame
+			}
+		end
+	end
+	v_u_4[p19] = {
+		["start"] = os.clock(),
+		["joints"] = v20
+	}
+end
+v1.PreSimulation:Connect(function()
+	-- upvalues: (copy) v_u_4, (copy) v_u_18
+	local v24 = os.clock()
+	for v25, v26 in v_u_4 do
+		local v27 = v24 - v26.start
+		if v27 >= 1.6 or not v25.Parent then
+			v_u_4[v25] = nil
+		else
+			local v28 = v_u_18(v27)
+			for v29, v30 in v26.joints do
+				local v31 = v30.joint
+				if not v31.Parent then
+					continue
+				end
+				local v32 = v31.Transform
+				if v30.written and v32:FuzzyEq(v30.written, 0.0001) then
+					v32 = v30.animated or v32
+				end
+				v30.animated = v32
+				local v33 = v30.frame.Rotation
+				v30.written = v33:Inverse() * v28[v29] * v33 * v32
+				v31.Transform = v30.written
+			end
+		end
+	end
+end)
+return v3
