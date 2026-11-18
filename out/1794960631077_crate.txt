@@ -6,3 +6,6 @@
 } dist 4
 537.32 CrateUpdate nil nil opened nil price nil win false prize nil dist 5
 658.70 CrateUpdate PicnicCrate Picnic Crate opened false price 97656250000000000 win false prize nil dist 25
+659.12 TEST1 direct open -> true {
+  ok = false,
+} dist 25
