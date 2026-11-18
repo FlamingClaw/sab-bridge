@@ -1,0 +1,23 @@
+#1794961012385 OK in 2.35s
+wishes now:	{
+  BobaAxolotl = 1794961572.399802,
+  Frog = 1794961464.170795,
+  Koala = 1794961465.454087,
+}	server	1794961015.576168
+wish	Koala	->	true	{
+  ok = false,
+  reason = "The Koala wish is already running (8 min left). Pick another pet!",
+}
+wish	Hamster	->	true	{
+  ok = true,
+}
+wish	Chicken	->	true	{
+  ok = true,
+}
+wishes after:	{
+  BobaAxolotl = 1794961572.399802,
+  Chicken = 1794962216.840685,
+  Frog = 1794961464.170795,
+  Hamster = 1794962215.724081,
+  Koala = 1794961465.454087,
+}
