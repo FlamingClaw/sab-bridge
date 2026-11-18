@@ -15,3 +15,4 @@
 660.77 TEST2 open after prompt -> true {
   ok = false,
 }
+660.77 TEST3 prompt with big local distance -> true nil
