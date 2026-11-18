@@ -1,16 +1,15 @@
---id:1794963139795
+--id:1794963693374
 local B = ...
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat
-  src = game:HttpGet(url .. "?t=" .. tick())
-  if #src == 112462 then break end
-  task.wait(20)
-until os.clock() - t0 > 420
-print("served size", #src, "after", math.floor(os.clock() - t0), "s")
-if #src ~= 112462 then print("still the old copy") return end
-loadstring(src)()
-task.wait(5)
-local SAB = getgenv().SAB
-print("running", SAB.S.running, "config", SAB.S.config, "PF", SAB.PF ~= nil, "dump button gone", SAB.U.dumpB == nil, "lite button", SAB.U.pfLite ~= nil)
-print(SAB.U.log.Text)
+local LP = game.Players.LocalPlayer
+local d = game:GetService("HttpService"):JSONDecode(LP:GetAttribute("PetsData"))
+print("slots", d.slots, "equipBought", LP:GetAttribute("PetEquipBought"), "owned", #d.pets, "/", d.maxOwned)
+local c = {}
+for _, p in ipairs(d.pets) do local k = (p.variant ~= "" and p.variant .. " " or "") .. p.name c[k] = (c[k] or 0) + 1 end
+local t = {} for k, v in pairs(c) do t[#t+1] = k .. " x" .. v end table.sort(t)
+print(table.concat(t, ", "))
+for i, tm in ipairs(d.teams) do
+  local names = {}
+  for _, id in ipairs(tm.pets) do for _, p in ipairs(d.pets) do if p.id == id then names[#names+1] = (p.variant ~= "" and "Big " or "") .. p.name end end end
+  print("team", i, tm.name, table.concat(names, ", "))
+end
+print("equipped", table.concat(d.equipped, ","), "FusePass", tostring(LP:GetAttribute("FusePass")), "BestRarity", LP:GetAttribute("BestRarity"))
