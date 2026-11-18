@@ -1,0 +1,394 @@
+-- DATA
+{
+  buttersOf = {
+    Celestial = {
+      [1] = "WatermelonButter",
+      [2] = "StrawberryMatchaButter",
+      [3] = "DragonfruitButter",
+      [4] = "PurinButter",
+      [5] = "UbeButter",
+    },
+    Divine = {
+      [1] = "PeachButter",
+      [2] = "PistachioButter",
+      [3] = "SoufflePancakeButter",
+      [4] = "MintChocoButter",
+      [5] = "StrawberryDaifukuButter",
+    },
+    Dream = {
+      [1] = "ChurroButter",
+      [2] = "StrawberryDonutButter",
+      [3] = "HoneyToastButter",
+      [4] = "ChocolateFountainButter",
+      [5] = "CremeBruleeButter",
+    },
+    Epic = {
+      [1] = "OrangeButter",
+      [2] = "GrapeButter",
+      [3] = "CakeButter",
+      [4] = "MacaronButter",
+      [5] = "PopcornButter",
+      [6] = "MuffinButter",
+    },
+    Legendary = {
+      [1] = "DubaiButter",
+      [2] = "GummyButter",
+      [3] = "BlossomButter",
+      [4] = "TanghuluButter",
+      [5] = "CookieButter",
+      [6] = "SpicyButter",
+    },
+    Mythic = {
+      [1] = "CottonCandyButter",
+      [2] = "BobaButter",
+      [3] = "IcecreamButter",
+      [4] = "MochiButter",
+      [5] = "RoyalButter",
+      [6] = "MozzarellaButter",
+      [7] = "MatchaButter",
+    },
+    Picnic = {
+      [1] = "CantaloupeButter",
+      [2] = "CinnamonRollButter",
+      [3] = "StrawberryShortcakeButter",
+      [4] = "BreakfastButter",
+      [5] = "ApplePieButter",
+    },
+    Rare = {
+      [1] = "BlueberryButter",
+      [2] = "StrawberryButter",
+      [3] = "MarshmellowButter",
+      [4] = "NeedohButter",
+      [5] = "CakePopButter",
+    },
+    ["Sugar Rush"] = {
+      [1] = "CherryButter",
+      [2] = "StrawberryCrepeButter",
+      [3] = "CreamPuffButter",
+      [4] = "CheesecakeButter",
+      [5] = "TiramisuButter",
+    },
+  },
+  crates = {
+    [1] = "StarterCrate",
+    [2] = "BerryCrate",
+    [3] = "BakeryCrate",
+    [4] = "GourmetCrate",
+    [5] = "RoyalCrate",
+    [6] = "CelestialCrate",
+    [7] = "DivineCrate",
+    [8] = "DreamCrate",
+    [9] = "SugarRushCrate",
+    [10] = "PicnicCrate",
+  },
+  encode = function(function: 0xdab9ca3a74faf162),
+  fromStop = function(function: 0x8fda9f5cfb945aa2),
+  isEmpty = function(function: 0xd2588db726072e2b),
+  isValidStop = function(function: 0xc43310ee89105201),
+  parse = function(function: 0xa5c814c8ef7fb166),
+  picksButter = function(function: 0xaf808e24f754555f),
+  rankOf = function(function: 0x0649ee5d7025e2c1),
+  setTier = function(function: 0x717216447dd1a392),
+  tierOf = {
+    ApplePieButter = "Picnic",
+    BlossomButter = "Legendary",
+    BlueberryButter = "Rare",
+    BobaButter = "Mythic",
+    BreakfastButter = "Picnic",
+    CakeButter = "Epic",
+    CakePopButter = "Rare",
+    CantaloupeButter = "Picnic",
+    CheesecakeButter = "Sugar Rush",
+    CherryButter = "Sugar Rush",
+    ChocolateFountainButter = "Dream",
+    ChurroButter = "Dream",
+    CinnamonRollButter = "Picnic",
+    CookieButter = "Legendary",
+    CottonCandyButter = "Mythic",
+    CreamPuffButter = "Sugar Rush",
+    CremeBruleeButter = "Dream",
+    DragonfruitButter = "Celestial",
+    DubaiButter = "Legendary",
+    GrapeButter = "Epic",
+    GummyButter = "Legendary",
+    HoneyToastButter = "Dream",
+    IcecreamButter = "Mythic",
+    MacaronButter = "Epic",
+    MarshmellowButter = "Rare",
+    MatchaButter = "Mythic",
+    MintChocoButter = "Divine",
+    MochiButter = "Mythic",
+    MozzarellaButter = "Mythic",
+    MuffinButter = "Epic",
+    NeedohButter = "Rare",
+    OrangeButter = "Epic",
+    PeachButter = "Divine",
+    PistachioButter = "Divine",
+    PopcornButter = "Epic",
+    PurinButter = "Celestial",
+    RoyalButter = "Mythic",
+    SoufflePancakeButter = "Divine",
+    SpicyButter = "Legendary",
+    StrawberryButter = "Rare",
+    StrawberryCrepeButter = "Sugar Rush",
+    StrawberryDaifukuButter = "Divine",
+    StrawberryDonutButter = "Dream",
+    StrawberryMatchaButter = "Celestial",
+    StrawberryShortcakeButter = "Picnic",
+    TanghuluButter = "Legendary",
+    TiramisuButter = "Sugar Rush",
+    UbeButter = "Celestial",
+    WatermelonButter = "Celestial",
+  },
+  tierState = function(function: 0x1ba2d977d224abb5),
+  tiers = {
+    [1] = "Rare",
+    [2] = "Epic",
+    [3] = "Legendary",
+    [4] = "Mythic",
+    [5] = "Celestial",
+    [6] = "Divine",
+    [7] = "Dream",
+    [8] = "Sugar Rush",
+    [9] = "Picnic",
+  },
+  toggleButter = function(function: 0xea4f637e789f3bb2),
+}
+
+-- DECOMPILED
+local v1 = script.Parent
+local v_u_2 = require(v1:WaitForChild("SquishyInfo"))
+local v_u_3 = require(v1:WaitForChild("SquishyRNG"))
+local v_u_4 = require(v1:WaitForChild("CrateInfo"))
+local v_u_5 = {
+	["tiers"] = {},
+	["buttersOf"] = {},
+	["tierOf"] = {},
+	["crates"] = {}
+}
+for v6, v7 in v_u_3.Keys do
+	if v6 <= 1 then
+		continue
+	end
+	local v8 = {}
+	for _, v9 in v_u_3.Values[v7].squishies do
+		if not v_u_2[v9] then
+			continue
+		end
+		table.insert(v8, v9)
+		v_u_5.tierOf[v9] = v7
+	end
+	table.sort(v8, function(p10, p11)
+		-- upvalues: (copy) v_u_2
+		return v_u_2[p10].price < v_u_2[p11].price
+	end)
+	local v12 = v_u_5.tiers
+	table.insert(v12, v7)
+	v_u_5.buttersOf[v7] = v8
+end
+for v13 in v_u_4.crates do
+	local v14 = v_u_5.crates
+	table.insert(v14, v13)
+end
+table.sort(v_u_5.crates, function(p15, p16)
+	-- upvalues: (copy) v_u_4
+	return v_u_4.crates[p15].price < v_u_4.crates[p16].price
+end)
+function v_u_5.rankOf(p17) -- name: rankOf
+	-- upvalues: (copy) v_u_3
+	return table.find(v_u_3.Keys, p17) or 0
+end
+function v_u_5.isValidStop(p18) -- name: isValidStop
+	-- upvalues: (copy) v_u_5
+	local v19
+	if type(p18) == "string" then
+		v19 = v_u_5.rankOf(p18) > 1
+	else
+		v19 = false
+	end
+	return v19
+end
+local function v_u_20() -- name: newRules
+	return {
+		["rarities"] = nil,
+		["butters"] = nil,
+		["crates"] = nil,
+		["index"] = false,
+		["rarities"] = {},
+		["butters"] = {},
+		["crates"] = {}
+	}
+end
+function v_u_5.fromStop(p21) -- name: fromStop
+	-- upvalues: (copy) v_u_20, (copy) v_u_5, (copy) v_u_4, (copy) v_u_2
+	local v22 = v_u_20()
+	local v23 = v_u_5.rankOf(p21)
+	for _, v24 in v_u_5.tiers do
+		if v23 > v_u_5.rankOf(v24) then
+			continue
+		end
+		v22.rarities[v24] = true
+	end
+	for _, v25 in v_u_5.crates do
+		local v26 = 0
+		for _, v27 in v_u_4.crates[v25].contents do
+			local v28 = v_u_2[v27.butter]
+			if not v28 then
+				continue
+			end
+			local v29 = v_u_5.rankOf
+			local v30 = v28.rarity
+			v26 = math.max(v26, v29(v30))
+		end
+		if v23 > v26 then
+			break
+		end
+		v22.crates[v25] = true
+	end
+	return v22
+end
+function v_u_5.isEmpty(p31) -- name: isEmpty
+	local v32
+	if next(p31.rarities) == nil and (next(p31.butters) == nil and next(p31.crates) == nil) then
+		v32 = not p31.index
+	else
+		v32 = false
+	end
+	return v32
+end
+function v_u_5.picksButter(p33, p34) -- name: picksButter
+	-- upvalues: (copy) v_u_5
+	local v35 = v_u_5.tierOf[p34]
+	local v36
+	if p33.butters[p34] == true then
+		v36 = true
+	elseif v35 == nil then
+		v36 = false
+	else
+		v36 = p33.rarities[v35] == true
+	end
+	return v36
+end
+function v_u_5.tierState(p37, p38) -- name: tierState
+	-- upvalues: (copy) v_u_5
+	if p37.rarities[p38] then
+		return "all"
+	end
+	for _, v39 in v_u_5.buttersOf[p38] or {} do
+		if not p37.butters[v39] then
+			continue
+		end
+		return "some"
+	end
+	return "none"
+end
+function v_u_5.setTier(p40, p41, p42) -- name: setTier
+	-- upvalues: (copy) v_u_5
+	for _, v43 in v_u_5.buttersOf[p41] or {} do
+		p40.butters[v43] = nil
+	end
+	p40.rarities[p41] = p42 and true or nil
+end
+function v_u_5.toggleButter(p44, p45) -- name: toggleButter
+	-- upvalues: (copy) v_u_5
+	local v46 = v_u_5.tierOf[p45]
+	if v46 then
+		if p44.rarities[v46] then
+			p44.rarities[v46] = nil
+			for _, v47 in v_u_5.buttersOf[v46] do
+				p44.butters[v47] = v47 ~= p45 and true or nil
+			end
+		else
+			p44.butters[p45] = not p44.butters[p45] and true or nil
+		end
+		for _, v48 in v_u_5.buttersOf[v46] do
+			if p44.butters[v48] then
+				continue
+			end
+			return
+		end
+		v_u_5.setTier(p44, v46, true)
+	end
+end
+function v_u_5.parse(p49) -- name: parse
+	-- upvalues: (copy) v_u_20, (copy) v_u_5, (copy) v_u_4
+	if type(p49) == "string" and (#p49 <= 2000 and string.sub(p49, 1, 4) == "adv:") then
+		local v50 = v_u_20()
+		local v51 = string.split(string.sub(p49, 5), ";")
+		for _, v52 in string.split(v51[1], ",") do
+			if v52 == "" then
+				continue
+			end
+			if not table.find(v_u_5.tiers, v52) or v50.rarities[v52] then
+				return nil
+			end
+			v50.rarities[v52] = true
+		end
+		for v53 = 2, #v51 do
+			local v54 = v51[v53]
+			if v54 == "index" and not v50.index then
+				v50.index = true
+			elseif string.sub(v54, 1, 8) == "butters:" then
+				for _, v55 in string.split(string.sub(v54, 9), ",") do
+					if not v_u_5.tierOf[v55] or v50.butters[v55] then
+						return nil
+					end
+					v50.butters[v55] = true
+				end
+			else
+				if string.sub(v54, 1, 7) ~= "crates:" then
+					return nil
+				end
+				for _, v56 in string.split(string.sub(v54, 8), ",") do
+					if not v_u_4.crates[v56] or v50.crates[v56] then
+						return nil
+					end
+					v50.crates[v56] = true
+				end
+			end
+		end
+		if v_u_5.isEmpty(v50) then
+			return nil
+		else
+			return v50
+		end
+	else
+		return nil
+	end
+end
+function v_u_5.encode(p57) -- name: encode
+	-- upvalues: (copy) v_u_5
+	local v58 = {}
+	local v59 = {}
+	local v60 = {}
+	for _, v61 in v_u_5.tiers do
+		if p57.rarities[v61] then
+			table.insert(v58, v61)
+		else
+			for _, v62 in v_u_5.buttersOf[v61] do
+				if not p57.butters[v62] then
+					continue
+				end
+				table.insert(v59, v62)
+			end
+		end
+	end
+	for _, v63 in v_u_5.crates do
+		if not p57.crates[v63] then
+			continue
+		end
+		table.insert(v60, v63)
+	end
+	local v64 = "adv:" .. table.concat(v58, ",")
+	if #v59 > 0 then
+		v64 = v64 .. ";" .. "butters:" .. table.concat(v59, ",")
+	end
+	if #v60 > 0 then
+		v64 = v64 .. ";" .. "crates:" .. table.concat(v60, ",")
+	end
+	if p57.index then
+		v64 = v64 .. ";index"
+	end
+	return v64
+end
+return v_u_5
