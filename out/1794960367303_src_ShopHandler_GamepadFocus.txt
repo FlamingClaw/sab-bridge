@@ -1,0 +1,268 @@
+local v1 = game:GetService("ContextActionService")
+local v_u_2 = game:GetService("GuiService")
+local v3 = game:GetService("Players")
+local v_u_4 = game:GetService("UserInputService")
+local v_u_5 = v3.LocalPlayer
+local v_u_6 = {
+	"^Exit",
+	"Close",
+	"^Back",
+	"^Cancel"
+}
+local v_u_7 = {
+	"Discard",
+	"Delete",
+	"Remove",
+	"Sell",
+	"Reset",
+	"Leave",
+	"Double"
+}
+local v_u_8 = {
+	"CrateGui",
+	"OfflineEarningsGui",
+	"PetNameGui",
+	"PetDialogGui",
+	"ClanPopupGui"
+}
+local v_u_9 = { "AutoRollGui", "FloorTeleportGui" }
+local v_u_10 = {}
+local v_u_11 = {}
+local function v_u_14(p12) -- name: onScreen
+	while p12 and not p12:IsA("LayerCollector") do
+		if p12:IsA("GuiObject") and not p12.Visible then
+			return false
+		end
+		p12 = p12.Parent
+	end
+	local v13
+	if p12 == nil then
+		v13 = false
+	else
+		v13 = p12.Enabled
+	end
+	return v13
+end
+local function v_u_31(p15) -- name: firstTarget
+	-- upvalues: (copy) v_u_14, (copy) v_u_7, (copy) v_u_6
+	local v16 = nil
+	local v17 = nil
+	local v18 = nil
+	local v19 = (1 / 0)
+	local v20 = nil
+	for _, v21 in p15:GetDescendants() do
+		if not v21:IsA("GuiObject") or (not v21.Selectable or (v21.AbsoluteSize.X <= 0 or not v_u_14(v21))) then
+			continue
+		end
+		local v22 = v21.Name
+		for _, v23 in v_u_7 do
+			if not v22:find(v23) then
+				continue
+			end
+			v24 = true
+		end
+		local v24 = false
+		if v24 then
+			v16 = v16 or v21
+		else
+			local v25 = v21.Name
+			for _, v26 in v_u_6 do
+				if not v25:find(v26) then
+					continue
+				end
+				v27 = true
+			end
+			local v27 = false
+			if v27 then
+				v17 = v17 or v21
+			elseif v21:IsA("ScrollingFrame") then
+				v18 = v18 or v21
+			else
+				local v28 = v21.AbsolutePosition
+				local v29 = v28.Y / 24
+				local v30 = math.floor(v29) * 100000 + v28.X
+				if v30 >= v19 then
+					break
+				end
+				v20 = v21
+				v19 = v30
+			end
+		end
+	end
+	return v20 or (v18 or (v17 or v16))
+end
+local function v_u_36(p32) -- name: focus
+	-- upvalues: (copy) v_u_4, (copy) v_u_14, (copy) v_u_11, (copy) v_u_36, (copy) v_u_2, (copy) v_u_31
+	if v_u_4:GetLastInputType().Name:sub(1, 7) == "Gamepad" and v_u_14(p32.gui) then
+		for _, v33 in v_u_11 do
+			if v33.parent ~= p32.gui or not v_u_14(v33.gui) then
+				continue
+			end
+			v_u_36(v33)
+			return
+		end
+		local v34 = v_u_2.SelectedObject
+		if not v34 or v34 ~= p32.gui and not v34:IsDescendantOf(p32.gui) or not v_u_14(v34) then
+			local v35 = v_u_31(p32.gui)
+			if not v35 then
+				if p32.gui.Selectable then
+					v35 = p32.gui
+				else
+					v35 = nil
+				end
+			end
+			if v35 then
+				v_u_2.SelectedObject = v35
+			end
+		end
+	else
+		return
+	end
+end
+local function v_u_39() -- name: topmost
+	-- upvalues: (copy) v_u_11, (copy) v_u_14
+	local v37 = nil
+	for _, v38 in v_u_11 do
+		if v38.passive or (not v_u_14(v38.gui) or v37 and v38.shownAt <= v37.shownAt) then
+			continue
+		end
+		v37 = v38
+	end
+	return v37
+end
+function v_u_10.watch(p_u_40, p41, p42) -- name: watch
+	-- upvalues: (copy) v_u_11, (copy) v_u_36, (copy) v_u_2
+	if not v_u_11[p_u_40] then
+		local v_u_43
+		if p42 == nil then
+			v_u_43 = false
+		else
+			v_u_43 = p42.passive == true
+		end
+		local v_u_44 = {
+			["gui"] = nil,
+			["close"] = nil,
+			["parent"] = nil,
+			["passive"] = nil,
+			["shownAt"] = 0,
+			["gui"] = p_u_40,
+			["close"] = p41
+		}
+		if p42 then
+			p42 = p42.parent
+		end
+		v_u_44.parent = p42
+		v_u_44.passive = v_u_43
+		v_u_11[p_u_40] = v_u_44
+		if not v_u_43 then
+			p_u_40.SelectionGroup = true
+			p_u_40.SelectionBehaviorUp = Enum.SelectionBehavior.Stop
+			p_u_40.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
+			p_u_40.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
+			p_u_40.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
+		end
+		p_u_40:GetPropertyChangedSignal("Visible"):Connect(function()
+			-- upvalues: (copy) p_u_40, (copy) v_u_44, (copy) v_u_43, (ref) v_u_36, (ref) v_u_2, (ref) v_u_11
+			if p_u_40.Visible then
+				v_u_44.shownAt = os.clock()
+				if not v_u_43 then
+					task.delay(0.06, v_u_36, v_u_44)
+				end
+			else
+				local v45 = p_u_40
+				local v46 = v_u_2.SelectedObject
+				if v46 and (v46 == v45 or v46:IsDescendantOf(v45)) then
+					v_u_2.SelectedObject = nil
+				end
+				local v47 = v_u_44.parent
+				if v47 then
+					v47 = v_u_11[v_u_44.parent]
+				end
+				if v47 and not v_u_43 then
+					task.delay(0.06, v_u_36, v47)
+				end
+			end
+		end)
+	end
+end
+local function v_u_62(p48) -- name: keepVisible
+	local v49 = p48:FindFirstAncestorWhichIsA("ScrollingFrame")
+	if v49 then
+		local v50 = v49.AbsoluteWindowSize
+		local v51 = p48.AbsolutePosition - v49.AbsolutePosition
+		local v52 = p48.AbsoluteSize
+		local v53 = v49.CanvasPosition
+		local v54 = v51.X
+		local v55 = v52.X
+		local v56 = v50.X
+		local v57 = v53.X
+		if v54 < 0 or v56 < v55 then
+			v57 = v57 + v54 - 6
+		elseif v56 < v54 + v55 then
+			v57 = v57 + v54 + v55 - v56 + 6
+		end
+		local v58 = v51.Y
+		local v59 = v52.Y
+		local v60 = v50.Y
+		local v61 = v53.Y
+		if v58 < 0 or v60 < v59 then
+			v61 = v61 + v58 - 6
+		elseif v60 < v58 + v59 then
+			v61 = v61 + v58 + v59 - v60 + 6
+		end
+		if v57 ~= v53.X or v61 ~= v53.Y then
+			v49.CanvasPosition = Vector2.new(math.max(v57, 0), (math.max(v61, 0)))
+		end
+	end
+end
+v_u_2:GetPropertyChangedSignal("SelectedObject"):Connect(function()
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_62
+	local v63 = v_u_2.SelectedObject
+	if v63 and v63:IsA("GuiObject") and v_u_4:GetLastInputType().Name:sub(1, 7) == "Gamepad" then
+		v_u_62(v63)
+	end
+end)
+v_u_4.LastInputTypeChanged:Connect(function()
+	-- upvalues: (copy) v_u_39, (copy) v_u_4, (copy) v_u_36
+	local v64 = v_u_39()
+	if v64 and v_u_4:GetLastInputType().Name:sub(1, 7) == "Gamepad" then
+		v_u_36(v64)
+	end
+end)
+v1:BindActionAtPriority("PanelGamepadBack", function(_, p65) -- name: onBack
+	-- upvalues: (copy) v_u_39, (copy) v_u_2
+	if p65 ~= Enum.UserInputState.Begin then
+		return Enum.ContextActionResult.Pass
+	end
+	local v66 = v_u_39()
+	if not (v66 and v66.close) then
+		return Enum.ContextActionResult.Pass
+	end
+	local v67 = v_u_2.SelectedObject
+	if v67 and (v67 ~= v66.gui and not v67:IsDescendantOf(v66.gui)) then
+		return Enum.ContextActionResult.Pass
+	end
+	v66.close()
+	return Enum.ContextActionResult.Sink
+end, false, Enum.ContextActionPriority.Medium.Value, Enum.KeyCode.ButtonB)
+task.spawn(function()
+	-- upvalues: (copy) v_u_5, (copy) v_u_8, (copy) v_u_10, (copy) v_u_9
+	local v68 = v_u_5:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+	for _, v69 in v_u_8 do
+		v_u_10.watch(v68:WaitForChild(v69), nil)
+	end
+	for _, v70 in v_u_9 do
+		v_u_10.watch(v68:WaitForChild(v70), nil, {
+			["passive"] = true
+		})
+	end
+	local v71 = v68:WaitForChild("ClansGui")
+	local v_u_72 = v71:WaitForChild("Overlay")
+	v_u_10.watch(v_u_72, function()
+		-- upvalues: (copy) v_u_72
+		v_u_72.Visible = false
+	end, {
+		["parent"] = v71
+	})
+end)
+return v_u_10
