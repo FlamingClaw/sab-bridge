@@ -1,0 +1,180 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("Debris")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = v1.LocalPlayer
+local v_u_6 = v2:WaitForChild("SFX")
+local v_u_7 = Color3.fromRGB(255, 196, 58)
+local v_u_8 = Color3.fromRGB(255, 226, 120)
+local v9 = {}
+local v_u_10 = {}
+local v_u_11 = {}
+local function v_u_18(p12) -- name: applyLever
+	-- upvalues: (copy) v_u_10, (copy) v_u_7, (copy) v_u_8, (copy) v_u_11, (copy) v_u_5
+	local v13 = p12:GetAttribute("GoldenPulls") or 0
+	local v14
+	if v13 > 0 then
+		v14 = not p12:GetAttribute("GoldenLocked")
+	else
+		v14 = false
+	end
+	if v14 and not v_u_10[p12] then
+		local v15 = Instance.new("Highlight")
+		v15.Name = "GoldPullHighlight"
+		v15.FillColor = v_u_7
+		v15.OutlineColor = v_u_8
+		v15.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+		v15.Adornee = p12
+		v15.Parent = p12
+		v_u_10[p12] = v15
+	elseif not v14 and v_u_10[p12] then
+		v_u_10[p12]:Destroy()
+		v_u_10[p12] = nil
+	end
+	local v16 = p12:FindFirstChild("Ball")
+	if v16 then
+		local v17 = v16:FindFirstChild("GoldenSign")
+		if v17 then
+			if not v_u_11[v17] then
+				v_u_11[v17] = v17.Size
+			end
+			if v14 then
+				v14 = v_u_5:GetAttribute("PaidRandomRestricted") == false
+			end
+			v17.Enabled = v14
+			v17.Frame.Label.Text = v13 <= 1 and "x99 READY" or ("x99 READY x%*"):format(v13)
+		end
+	end
+end
+local function v_u_20(p_u_19) -- name: watchLever
+	-- upvalues: (copy) v_u_18, (copy) v_u_10, (copy) v_u_5
+	if p_u_19:IsA("Model") then
+		v_u_18(p_u_19)
+		p_u_19:GetAttributeChangedSignal("GoldenPulls"):Connect(function()
+			-- upvalues: (ref) v_u_18, (copy) p_u_19
+			v_u_18(p_u_19)
+		end)
+		p_u_19:GetAttributeChangedSignal("GoldenLocked"):Connect(function()
+			-- upvalues: (ref) v_u_18, (copy) p_u_19
+			v_u_18(p_u_19)
+		end)
+		p_u_19.Destroying:Connect(function()
+			-- upvalues: (ref) v_u_10, (copy) p_u_19
+			v_u_10[p_u_19] = nil
+		end)
+		v_u_5:GetAttributeChangedSignal("PaidRandomRestricted"):Connect(function()
+			-- upvalues: (ref) v_u_18, (copy) p_u_19
+			v_u_18(p_u_19)
+		end)
+	end
+end
+local function v_u_26(p21) -- name: burst
+	-- upvalues: (copy) v_u_8, (copy) v_u_7, (copy) v_u_6, (copy) v_u_3
+	local v22 = p21:GetPivot().Position
+	local v23 = Instance.new("Part")
+	v23.Anchored = true
+	v23.CanCollide = false
+	v23.CanTouch = false
+	v23.CanQuery = false
+	v23.CastShadow = false
+	v23.Transparency = 1
+	v23.Size = Vector3.new(1, 1, 1)
+	v23.Position = v22 + Vector3.new(0, 3, 0)
+	v23.Parent = workspace
+	local v24 = Instance.new("ParticleEmitter")
+	v24.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	v24.Color = ColorSequence.new(v_u_8, v_u_7)
+	v24.LightEmission = 0.8
+	v24.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.9), NumberSequenceKeypoint.new(1, 0) })
+	v24.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) })
+	v24.Lifetime = NumberRange.new(0.9, 1.5)
+	v24.Speed = NumberRange.new(12, 22)
+	v24.SpreadAngle = Vector2.new(180, 180)
+	v24.Drag = 4
+	v24.Rate = 0
+	v24.Enabled = false
+	v24.Parent = v23
+	v24:Emit(36)
+	local v25 = v_u_6.DoneSound:Clone()
+	v25.Volume = 0.8
+	v25.RollOffMaxDistance = 80
+	v25.Parent = v23
+	v25:Play()
+	v_u_3:AddItem(v23, 3)
+end
+local function v_u_29(p_u_27) -- name: watchRolled
+	-- upvalues: (copy) v_u_26
+	if p_u_27:IsA("Model") then
+		if p_u_27:GetAttribute("GoldenRoll") then
+			if p_u_27:GetAttribute("GoldenRoll") then
+				v_u_26(p_u_27)
+				return
+			end
+		else
+			local v_u_28 = nil
+			v_u_28 = p_u_27:GetAttributeChangedSignal("GoldenRoll"):Connect(function()
+				-- upvalues: (ref) v_u_28, (copy) p_u_27, (ref) v_u_26
+				v_u_28:Disconnect()
+				if p_u_27:GetAttribute("GoldenRoll") then
+					v_u_26(p_u_27)
+				end
+			end)
+		end
+	end
+end
+local function v_u_33(p_u_30) -- name: watchPlot
+	-- upvalues: (copy) v_u_20, (copy) v_u_29
+	task.spawn(function()
+		-- upvalues: (ref) v_u_20, (copy) p_u_30
+		v_u_20(p_u_30:WaitForChild("Lever"))
+	end)
+	task.spawn(function()
+		-- upvalues: (copy) p_u_30, (ref) v_u_29
+		local v31 = p_u_30:WaitForChild("RolledSquishy")
+		v31.ChildAdded:Connect(v_u_29)
+		for _, v32 in v31:GetChildren() do
+			v_u_29(v32)
+		end
+	end)
+end
+function v9.init(_) -- name: init
+	-- upvalues: (copy) v_u_4, (copy) v_u_10, (copy) v_u_11, (copy) v_u_33
+	task.spawn(function()
+		require(script:WaitForChild("Reveal")).init()
+	end)
+	v_u_4.RenderStepped:Connect(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_11
+		if next(v_u_10) ~= nil then
+			local v34 = os.clock() * 2 * 3.141592653589793 / 2
+			local v35 = (1 - math.cos(v34)) / 2
+			for v36, v37 in v_u_10 do
+				v37.FillTransparency = v35 * -0.75 + 1
+				v37.OutlineTransparency = v35 * -0.75 + 0.75
+				local v38 = v36:FindFirstChild("Ball")
+				if v38 then
+					v38 = v38:FindFirstChild("GoldenSign")
+				end
+				local v39
+				if v38 then
+					v39 = v_u_11[v38]
+				else
+					v39 = v38
+				end
+				if not v39 then
+					continue
+				end
+				local v40 = v35 * 0.08 + 1
+				v38.Size = UDim2.new(v39.X.Scale * v40, v39.X.Offset, v39.Y.Scale * v40, v39.Y.Offset)
+			end
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_33
+		local v41 = workspace:WaitForChild("Plots")
+		v41.ChildAdded:Connect(v_u_33)
+		for _, v42 in v41:GetChildren() do
+			v_u_33(v42)
+		end
+	end)
+end
+return v9
