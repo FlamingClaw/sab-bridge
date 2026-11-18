@@ -1,0 +1,266 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v5 = v2:WaitForChild("Modules")
+local v_u_6 = require(v5:WaitForChild("PetInfo"))
+local v_u_7 = v2:WaitForChild("Remotes"):WaitForChild("PetRequest")
+local v_u_8 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_9 = require(script.Parent:WaitForChild("Fx"))
+local v_u_10 = require(script.Parent:WaitForChild("Data"))
+local v_u_11 = require(script:WaitForChild("Grid"))
+local v_u_12 = require(script:WaitForChild("Detail"))
+local v_u_13 = require(script:WaitForChild("Space"))
+local v_u_14 = require(script:WaitForChild("Teams"))
+local v_u_15 = require(script:WaitForChild("Fuse"))
+local v_u_16 = v4:WaitForChild("PetsGui")
+local v_u_17 = v_u_16:WaitForChild("Slots")
+local v_u_18 = v_u_17:WaitForChild("MoreSpace")
+local v_u_19 = v_u_16:WaitForChild("Grid")
+local v_u_20 = v_u_16:WaitForChild("EmptyLabel")
+local v_u_21 = v_u_16:WaitForChild("Detail")
+local v_u_22 = v_u_16:WaitForChild("CountLabel")
+local v_u_23 = v_u_16:WaitForChild("MoreBagButton")
+local v_u_24 = v_u_16:WaitForChild("EquippedLabel")
+local v_u_25 = v_u_16:WaitForChild("EquipBestButton")
+local v_u_26 = v_u_16:WaitForChild("TeamsButton")
+local v_u_27 = v_u_26:WaitForChild("TextLabel")
+local v_u_28 = v_u_16:WaitForChild("FuseButton")
+local v_u_29 = v4:WaitForChild("PetsButton")
+local v_u_30 = {}
+local v_u_31 = nil
+local v_u_32 = nil
+local v_u_33 = false
+local v_u_34 = {}
+local function v_u_35()
+	return nil
+end
+local function v_u_44(p36, p37) -- name: request
+	-- upvalues: (ref) v_u_33, (ref) v_u_35, (copy) v_u_8, (copy) v_u_7, (copy) v_u_9
+	if v_u_33 then
+		return nil
+	else
+		v_u_33 = true
+		local v38 = v_u_35()
+		local v39 = not v38 and function() end or v_u_8.pending(v38)
+		local v40 = v_u_7.InvokeServer
+		local v41 = v_u_7
+		local v42, v43 = pcall(v40, v41, p36, p37)
+		v_u_33 = false
+		v39()
+		if not v42 then
+			warn((("Pet %* failed: %*"):format(p36, v43)))
+			v43 = {
+				["ok"] = false,
+				["reason"] = "Couldn\'t do that, try again!"
+			}
+		end
+		if typeof(v43) == "table" and v43.ok then
+			if v43.text then
+				v_u_9.alert(v43.text)
+			end
+			return v43
+		else
+			v_u_9.play("FailedSound")
+			if typeof(v43) == "table" and v43.reason then
+				v_u_9.alert(v43.reason)
+			end
+			if typeof(v43) == "table" then
+				return v43
+			else
+				return nil
+			end
+		end
+	end
+end
+local function v_u_59(p45) -- name: renderSlots
+	-- upvalues: (copy) v_u_17, (copy) v_u_10, (copy) v_u_34, (copy) v_u_9, (copy) v_u_6, (copy) v_u_11, (copy) v_u_13, (copy) v_u_18, (copy) v_u_24, (copy) v_u_14, (copy) v_u_27, (copy) v_u_22, (copy) v_u_23
+	for v46 = 1, 6 do
+		local v47 = v_u_17:FindFirstChild((("Slot%*"):format(v46)))
+		local v48 = v47:FindFirstChild("Viewport")
+		local v49 = v47:FindFirstChild("Hint")
+		local v50 = v47:FindFirstChild("Tag")
+		local v51 = p45.equipped[v46]
+		if v51 then
+			v51 = v_u_10.find(p45, v51)
+		end
+		v47.Visible = v46 <= p45.slots
+		v48.Visible = v51 ~= nil
+		v50.Visible = v51 ~= nil
+		v49.Visible = v51 == nil
+		if v51 then
+			if v_u_34[v46] ~= v51.id then
+				v_u_34[v46] = v51.id
+				v_u_9.showPet(v48, v51.name)
+				v_u_9.applyRarity(v50, v_u_6.Pets[v51.name].rarity)
+			end
+			v50.Text = v_u_11.title(v51)
+		else
+			v_u_34[v46] = nil
+		end
+	end
+	local v52 = v_u_13.canBuyEquip()
+	local v53 = v_u_18:FindFirstChild("PriceLabel")
+	v_u_18.Visible = v52
+	v53.Text = v52 and "+1" or ""
+	local v54 = p45.slots + (v52 and 1 or 0)
+	local v55 = (1 - 0.015 * (v54 - 1)) / v54
+	local v56 = math.min(0.15, v55)
+	for _, v57 in v_u_17:GetChildren() do
+		if not v57:IsA("GuiButton") then
+			continue
+		end
+		v57.Size = UDim2.new(v56, 0, 1, 0)
+	end
+	v_u_24.Text = ("Equipped (%*/%*)"):format(#p45.equipped, p45.slots)
+	local _, v58 = v_u_14.current(p45)
+	v_u_27.Text = v58 or "Teams"
+	v_u_22.Text = ("Pets %*/%*"):format(#p45.pets, p45.maxOwned)
+	v_u_23.Visible = v_u_13.canBuyBag()
+end
+v_u_30.promptSpace = v_u_13.prompt
+local function v_u_61(p60) -- name: select
+	-- upvalues: (ref) v_u_32, (copy) v_u_12, (copy) v_u_11, (copy) v_u_10, (copy) v_u_3
+	if p60 ~= v_u_32 then
+		v_u_32 = p60
+		v_u_12.disarm()
+		v_u_11.paint(v_u_32)
+		v_u_12.render(v_u_10.get(v_u_3), v_u_32)
+	end
+end
+function v_u_30.render() -- name: render
+	-- upvalues: (ref) v_u_31, (copy) v_u_10, (copy) v_u_3, (ref) v_u_32, (copy) v_u_59, (copy) v_u_11, (copy) v_u_12, (copy) v_u_14, (copy) v_u_15
+	if v_u_31 and v_u_31.isOpen() then
+		local v62 = v_u_10.get(v_u_3)
+		if v_u_32 and not v_u_10.find(v62, v_u_32) then
+			v_u_32 = nil
+		end
+		v_u_59(v62)
+		v_u_11.render(v62, v_u_32)
+		v_u_12.render(v62, v_u_32)
+		v_u_14.render(v62)
+		v_u_15.render(v62)
+	end
+end
+function v_u_30.open() -- name: open
+	-- upvalues: (ref) v_u_31, (copy) v_u_30
+	if v_u_31 and not v_u_31.isOpen() then
+		v_u_31.open()
+		v_u_30.render()
+	end
+end
+function v_u_30.init() -- name: init
+	-- upvalues: (ref) v_u_31, (copy) v_u_8, (copy) v_u_16, (ref) v_u_35, (copy) v_u_11, (copy) v_u_19, (copy) v_u_20, (copy) v_u_61, (copy) v_u_13, (copy) v_u_14, (copy) v_u_44, (copy) v_u_30, (copy) v_u_12, (copy) v_u_21, (ref) v_u_32, (copy) v_u_15, (copy) v_u_10, (copy) v_u_3, (copy) v_u_29, (copy) v_u_25, (copy) v_u_26, (copy) v_u_28, (copy) v_u_18, (copy) v_u_23, (copy) v_u_22, (copy) v_u_17
+	v_u_31 = v_u_8.newPanel("Pets", v_u_16)
+	v_u_35 = v_u_8.pressTracker(v_u_16)
+	v_u_11.init(v_u_19, v_u_20, v_u_61)
+	v_u_13.init()
+	local v63 = {
+		["request"] = v_u_44,
+		["changed"] = function() -- name: changed
+			-- upvalues: (ref) v_u_30
+			v_u_30.render()
+		end
+	}
+	v_u_14.init(v_u_16, v63)
+	v_u_12.init(v_u_21, {
+		["selected"] = function() -- name: selected
+			-- upvalues: (ref) v_u_32
+			return v_u_32
+		end,
+		["request"] = v_u_44,
+		["changed"] = v_u_30.render
+	})
+	local v65 = {
+		["request"] = v_u_44,
+		["select"] = function(p64) -- name: select
+			-- upvalues: (ref) v_u_32, (ref) v_u_12, (ref) v_u_11, (ref) v_u_10, (ref) v_u_3, (ref) v_u_30
+			if p64 ~= v_u_32 then
+				v_u_32 = p64
+				v_u_12.disarm()
+				v_u_11.paint(v_u_32)
+				v_u_12.render(v_u_10.get(v_u_3), v_u_32)
+			end
+			v_u_30.render()
+		end
+	}
+	v_u_15.init(v_u_16, v65)
+	v_u_29.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_31, (ref) v_u_30
+		v_u_8.click()
+		v_u_31.toggle()
+		v_u_30.render()
+	end)
+	v_u_16:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (ref) v_u_16, (ref) v_u_12, (ref) v_u_32, (ref) v_u_10, (ref) v_u_3, (ref) v_u_30
+		if v_u_16.Visible then
+			v_u_12.disarm()
+			if not v_u_32 then
+				local v66 = v_u_10.get(v_u_3)
+				local v67
+				if #v66.pets > 0 then
+					v67 = v66.equipped[1] or v66.pets[1].id
+				else
+					v67 = nil
+				end
+				v_u_32 = v67
+			end
+			v_u_30.render()
+		end
+	end)
+	v_u_3:GetAttributeChangedSignal("PetsData"):Connect(function()
+		-- upvalues: (ref) v_u_30
+		v_u_30.render()
+	end)
+	v_u_25.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_44, (ref) v_u_30
+		v_u_8.click()
+		v_u_44("equipBest")
+		v_u_30.render()
+	end)
+	v_u_26.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_12, (ref) v_u_14
+		v_u_8.click()
+		v_u_12.disarm()
+		v_u_14.open()
+	end)
+	v_u_28.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_12, (ref) v_u_15
+		v_u_8.click()
+		v_u_12.disarm()
+		v_u_15.open()
+	end)
+	v_u_18.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_30
+		v_u_8.click()
+		v_u_30.promptSpace("equip")
+	end)
+	v_u_23.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_30
+		v_u_8.click()
+		v_u_30.promptSpace("owned")
+	end)
+	v_u_8.bindTap(v_u_22, function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_30
+		v_u_8.click()
+		v_u_30.promptSpace("owned")
+	end)
+	for v_u_68 = 1, 6 do
+		v_u_17:WaitForChild((("Slot%*"):format(v_u_68))).Activated:Connect(function()
+			-- upvalues: (ref) v_u_10, (ref) v_u_3, (copy) v_u_68, (ref) v_u_8, (ref) v_u_32, (ref) v_u_12, (ref) v_u_11
+			local v69 = v_u_10.get(v_u_3).equipped[v_u_68]
+			if v69 then
+				v_u_8.click()
+				if v69 ~= v_u_32 then
+					v_u_32 = v69
+					v_u_12.disarm()
+					v_u_11.paint(v_u_32)
+					v_u_12.render(v_u_10.get(v_u_3), v_u_32)
+				end
+			else
+				return
+			end
+		end)
+	end
+end
+return v_u_30
