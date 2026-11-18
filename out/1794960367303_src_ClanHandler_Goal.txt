@@ -1,0 +1,79 @@
+local v_u_1 = game:GetService("ContextActionService")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("SoundService")
+local v_u_4 = require(script.Parent:WaitForChild("Data"))
+local v_u_5 = require(script.Parent:WaitForChild("Panel"))
+local v_u_6 = v_u_5.pages:WaitForChild("Tasks"):WaitForChild("Goal")
+local v_u_7 = v_u_5.overlay:WaitForChild("GoalInfo")
+local v_u_8 = v2:WaitForChild("SFX"):WaitForChild("DoneSound")
+local v9 = {}
+local function v_u_13(p10) -- name: render
+	-- upvalues: (copy) v_u_6, (copy) v_u_4
+	local v11 = p10.goal
+	if p10.inClan and typeof(v11) == "table" then
+		local v12 = v11.total or 0
+		if v11.nextAt then
+			v_u_6.Bar.Label.Text = ("%*/%* \194\183 \226\173\144 +%*"):format(v12, v11.nextAt, v11.nextPoints)
+			v_u_4.fill(v_u_6.Bar, v12 / v11.nextAt)
+		else
+			v_u_6.Bar.Label.Text = ("%* \194\183 all done! \240\159\142\137"):format(v12)
+			v_u_4.fill(v_u_6.Bar, 1)
+		end
+	else
+		return
+	end
+end
+function v9.onEvent() -- name: onEvent
+	-- upvalues: (copy) v_u_3, (copy) v_u_8
+	v_u_3:PlayLocalSound(v_u_8)
+end
+local function v_u_14() -- name: closeInfo
+	-- upvalues: (copy) v_u_7, (copy) v_u_4, (copy) v_u_5
+	if v_u_7.Visible then
+		v_u_4.click()
+		v_u_5.hideOverlay()
+	end
+end
+local function v_u_17(_, p15) -- name: onBack
+	-- upvalues: (copy) v_u_5, (copy) v_u_7, (copy) v_u_4
+	if p15 == Enum.UserInputState.Begin then
+		local v16 = v_u_5.gui.Visible and v_u_5.overlay.Visible
+		if v16 then
+			v16 = v_u_7.Visible
+		end
+		if v16 then
+			if v_u_7.Visible then
+				v_u_4.click()
+				v_u_5.hideOverlay()
+			end
+			return Enum.ContextActionResult.Sink
+		end
+	end
+	return Enum.ContextActionResult.Pass
+end
+local function v_u_19() -- name: unbindWhenGone
+	-- upvalues: (copy) v_u_5, (copy) v_u_7, (copy) v_u_1
+	local v18 = v_u_5.gui.Visible and v_u_5.overlay.Visible
+	if v18 then
+		v18 = v_u_7.Visible
+	end
+	if not v18 then
+		v_u_1:UnbindAction("GuildGoalInfoBack")
+	end
+end
+function v9.init() -- name: init
+	-- upvalues: (copy) v_u_4, (copy) v_u_13, (copy) v_u_6, (copy) v_u_5, (copy) v_u_1, (copy) v_u_17, (copy) v_u_7, (copy) v_u_19, (copy) v_u_14
+	v_u_4.onChanged(v_u_13)
+	v_u_6:WaitForChild("Hit").Activated:Connect(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_5, (ref) v_u_1, (ref) v_u_17
+		v_u_4.click()
+		v_u_5.showOverlay("GoalInfo")
+		v_u_1:BindActionAtPriority("GuildGoalInfoBack", v_u_17, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB, Enum.KeyCode.B)
+	end)
+	for _, v20 in { v_u_5.gui, v_u_5.overlay, v_u_7 } do
+		v20:GetPropertyChangedSignal("Visible"):Connect(v_u_19)
+	end
+	v_u_7:WaitForChild("GotItButton").Activated:Connect(v_u_14)
+	v_u_7:WaitForChild("Hit").Activated:Connect(v_u_14)
+end
+return v9
