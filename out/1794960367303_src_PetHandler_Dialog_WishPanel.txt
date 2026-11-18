@@ -1,0 +1,448 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("UserInputService")
+local v_u_4 = v1.LocalPlayer
+local v5 = v_u_4:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v6 = v2:WaitForChild("Modules")
+local v_u_7 = require(v6:WaitForChild("PetInfo"))
+local v_u_8 = require(v6:WaitForChild("ShopProducts"))
+local v_u_9 = require(v6:WaitForChild("PrettyNumber"))
+local v_u_10 = v2:WaitForChild("Remotes"):WaitForChild("PetRequest")
+local v_u_11 = v2:WaitForChild("Assets"):WaitForChild("PetTemplates"):WaitForChild("PetCard")
+local v_u_12 = v2:WaitForChild("PetMeadowSpawns")
+local v13 = script.Parent.Parent
+local v_u_14 = require(v13.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_15 = require(v13.Parent:WaitForChild("ShopHandler"):WaitForChild("GamepadFocus"))
+local v_u_16 = require(v13:WaitForChild("Fx"))
+local v_u_17 = require(v13:WaitForChild("Data"))
+local v_u_18 = require(script.Parent:WaitForChild("Pen"))
+local v_u_19 = v5:WaitForChild("PetWishGui")
+local v_u_20 = v_u_19:WaitForChild("Grid")
+local v_u_21 = v_u_19:WaitForChild("HintLabel")
+local v22 = v_u_19:WaitForChild("Detail")
+local v_u_23 = v22:WaitForChild("NameLabel")
+local v_u_24 = v22:WaitForChild("RarityLabel")
+local v_u_25 = v22:WaitForChild("Viewport")
+local v_u_26 = v22:WaitForChild("BoostLabel")
+local v_u_27 = v22:WaitForChild("OddsLabel")
+local v_u_28 = v22:WaitForChild("NoteLabel")
+local v_u_29 = v22:WaitForChild("WishButton")
+local v_u_30 = v_u_29:WaitForChild("TextLabel")
+local v_u_31 = v_u_29:WaitForChild("UIGradient")
+local v_u_32 = v22:WaitForChild("RobuxButton")
+local v_u_33 = v_u_32:WaitForChild("TextLabel")
+local v_u_34 = v_u_32:WaitForChild("UIGradient")
+local v_u_35 = v22:WaitForChild("OddsButton")
+local v_u_36 = v22:WaitForChild("OddsPopup")
+local v_u_37 = v_u_36:WaitForChild("Text")
+local v_u_38 = v_u_4:WaitForChild("MoneyValue")
+local v_u_39 = Color3.fromRGB(255, 190, 60)
+local v_u_40 = Color3.fromRGB(214, 186, 152)
+local v_u_41 = Color3.fromRGB(255, 196, 46)
+local v_u_42 = Color3.fromRGB(120, 90, 70)
+local v_u_43 = v_u_31.Color
+local v_u_44 = v_u_34.Color
+local v_u_45 = ColorSequence.new(Color3.fromRGB(205, 205, 205), Color3.fromRGB(150, 150, 150))
+local v_u_46 = {
+	["position"] = v_u_29.Position,
+	["size"] = v_u_29.Size
+}
+local v47 = v_u_29.Position.X.Scale - v_u_29.Size.X.Scale / 2
+local v48 = v_u_32.Position.X.Scale + v_u_32.Size.X.Scale / 2
+local v_u_49 = {
+	["position"] = UDim2.fromScale((v47 + v48) / 2, v_u_29.Position.Y.Scale),
+	["size"] = UDim2.fromScale(v48 - v47, v_u_29.Size.Y.Scale)
+}
+local v50 = {}
+local v_u_51 = nil
+local v_u_52 = nil
+local v_u_53 = {}
+local v_u_54 = false
+local v_u_55 = nil
+local function v_u_58(p56) -- name: tint
+	-- upvalues: (copy) v_u_16
+	local v57 = Color3.new(1, 1, 1):Lerp(v_u_16.rarityColor(p56), 0.22)
+	return ColorSequence.new(Color3.new(1, 1, 1), v57)
+end
+local function v_u_67(p59, p60, p61, p62) -- name: oddsDetail
+	-- upvalues: (copy) v_u_7, (copy) v_u_18
+	local v63 = ("<b>%*</b>\n"):format(not p60 and "???" or v_u_7.Pets[p59].displayName)
+	local v64 = ("<font color=\"#8A6A4F\">%*</font> \226\134\146 <font color=\"#E0408A\"><b>%*</b></font>\n"):format(v_u_18.percent(p61), (v_u_18.percent(p62)))
+	local v65 = v_u_7.Wish.duration / 60
+	local v66 = math.ceil(v65)
+	return v63 .. v64 .. ("for %*"):format((("%* min"):format((math.max(1, v66)))))
+end
+local function v_u_110(p68, p69) -- name: renderDetail
+	-- upvalues: (ref) v_u_52, (copy) v_u_36, (copy) v_u_27, (copy) v_u_28, (copy) v_u_29, (copy) v_u_32, (copy) v_u_35, (copy) v_u_24, (copy) v_u_25, (copy) v_u_7, (copy) v_u_23, (copy) v_u_16, (copy) v_u_26, (ref) v_u_55, (copy) v_u_18, (copy) v_u_37, (copy) v_u_67, (copy) v_u_4, (copy) v_u_38, (copy) v_u_30, (copy) v_u_9, (copy) v_u_31, (copy) v_u_43, (copy) v_u_45, (copy) v_u_34, (copy) v_u_44, (copy) v_u_46, (copy) v_u_49, (copy) v_u_33, (copy) v_u_14, (copy) v_u_8
+	local v70 = v_u_52
+	if v70 then
+		for _, v71 in {
+			v_u_27,
+			v_u_28,
+			v_u_29,
+			v_u_32,
+			v_u_35,
+			v_u_24,
+			v_u_25
+		} do
+			v71.Visible = true
+		end
+		local v72 = v_u_7.Pets[v70]
+		local v73 = p69[v70] == true
+		v_u_23.Text = not v73 and "???" or v72.displayName
+		v_u_24.Text = v72.rarity
+		v_u_16.applyRarity(v_u_24, v72.rarity)
+		v_u_26.Text = not v73 and "A pet you haven\'t found yet!" or v_u_7.describe(v70)
+		if v_u_55 ~= v70 then
+			v_u_55 = v70
+			v_u_16.showPet(v_u_25, v70)
+		end
+		local v74 = v_u_25
+		local v75
+		if v73 then
+			v75 = Color3.new(1, 1, 1)
+		else
+			v75 = Color3.new(0, 0, 0)
+		end
+		v74.ImageColor3 = v75
+		local v76 = workspace:GetServerTimeNow()
+		local v77 = p68[v70]
+		local v78 = v77 ~= nil
+		local v79
+		if v77 then
+			local v80 = not v73 and "???" or v72.displayName
+			local v81 = (v77 - v76) / 60
+			local v82 = math.ceil(v81)
+			v79 = ("%* (%*)"):format(v80, (("%* min"):format((math.max(1, v82)))))
+		else
+			v79 = ""
+		end
+		local v83 = v_u_18.active()
+		v83[v70] = nil
+		local v84 = table.clone(v83)
+		v84[v70] = true
+		local v85 = v_u_7.spawnOdds(v83)[v70]
+		local v86 = v_u_7.spawnOdds(v84)[v70]
+		local v87
+		if v77 then
+			local v88 = (v77 - v76) / 60
+			local v89 = math.ceil(v88)
+			v87 = ("Wished now: %* left"):format((("%* min"):format((math.max(1, v89)))))
+		else
+			local v90 = v86 / math.max(v85, 1e-9)
+			if v90 < 3 then
+				local v91 = (v90 - 1) * 100
+				v87 = ("+%*%% chance to show up"):format((math.round(v91)))
+			else
+				v87 = ("%*x more likely to show up"):format((math.round(v90)))
+			end
+		end
+		v_u_27.Text = ("<font color=\"#E0408A\"><b>%*</b></font>"):format(v87)
+		v_u_37.Text = v_u_67(v70, v73, v85, v86)
+		local v92 = v_u_28
+		local v93
+		if v78 then
+			v93 = ("Wish active: %*. One wish per pet at a time."):format(v79)
+		else
+			local v94 = v_u_7.Wish.duration / 60
+			local v95 = math.ceil(v94)
+			v93 = ("%*, for everyone here. Not a sure thing!"):format((("%* min"):format((math.max(1, v95)))))
+		end
+		v92.Text = v93
+		local v96 = v_u_4:GetAttribute("PetWishCredits")
+		local v97
+		if typeof(v96) == "number" then
+			v97 = v96 > 0
+		else
+			v97 = false
+		end
+		local v98 = v_u_7.wishPrice(v70)
+		local v99 = not v78
+		if v99 then
+			v99 = v97 or v98 <= v_u_38.Value
+		end
+		local v100 = v_u_30
+		local v101
+		if v78 then
+			v101 = ("Wish active: %*"):format(v79)
+		elseif v97 then
+			v101 = ("Free wish (%*)"):format(v96)
+		else
+			v101 = ("%* $%*"):format(v99 and "Wish" or "Need", (v_u_9(v98)))
+		end
+		v100.Text = v101
+		local v102 = v_u_31
+		local v103
+		if v99 then
+			v103 = v_u_43
+		else
+			v103 = v_u_45
+		end
+		v102.Color = v103
+		v_u_29.AutoButtonColor = v99
+		local v104 = v_u_34
+		local v105
+		if v78 then
+			v105 = v_u_45
+		else
+			v105 = v_u_44
+		end
+		v104.Color = v105
+		v_u_32.AutoButtonColor = not v78
+		local v106 = not v78
+		local v107 = v_u_18.canWishRobux(v72.rarity)
+		local v108
+		if v107 then
+			v108 = v_u_46
+		else
+			v108 = v_u_49
+		end
+		v_u_32.Visible = v107
+		v_u_29.Position = v108.position
+		v_u_29.Size = v108.size
+		if v107 then
+			v_u_33.Text = v106 and (v_u_14.getPrice(v_u_8.PetWishRarity[v72.rarity]) or "Robux") or "Wait"
+		end
+	else
+		v_u_36.Visible = false
+		for _, v109 in {
+			v_u_27,
+			v_u_28,
+			v_u_29,
+			v_u_32,
+			v_u_35,
+			v_u_24,
+			v_u_25
+		} do
+			v109.Visible = false
+		end
+	end
+end
+local function v_u_121(p111, p112) -- name: renderHint
+	-- upvalues: (copy) v_u_7, (copy) v_u_21
+	local v113 = workspace:GetServerTimeNow()
+	local v114 = {}
+	for _, v115 in v_u_7.Order do
+		local v116 = p111[v115]
+		if not v116 then
+			continue
+		end
+		local v117 = not p112[v115] and "???" or v_u_7.Pets[v115].displayName
+		local v118 = (v116 - v113) / 60
+		local v119 = math.ceil(v118)
+		local v120 = ("%* (%*)"):format(v117, (("%* min"):format((math.max(1, v119)))))
+		table.insert(v114, v120)
+	end
+	v_u_21.Text = #v114 <= 0 and "Pick a pet. It shows up way more in the pen!" or ("Wish active here: %*"):format((table.concat(v114, ", ")))
+end
+local function v_u_133(p122, p123) -- name: paint
+	-- upvalues: (copy) v_u_53, (ref) v_u_52, (copy) v_u_7, (copy) v_u_16, (copy) v_u_42, (copy) v_u_39, (copy) v_u_40
+	for v124, v125 in v_u_53 do
+		local v126 = p123[v124] == true
+		local v127 = v124 == v_u_52
+		local v128 = v125.viewport
+		local v129
+		if v126 then
+			v129 = Color3.new(1, 1, 1)
+		else
+			v129 = Color3.new(0, 0, 0)
+		end
+		v128.ImageColor3 = v129
+		if v126 then
+			v125.nameLabel.Text = v_u_7.Pets[v124].displayName
+			v_u_16.applyRarity(v125.nameLabel, v_u_7.Pets[v124].rarity)
+		else
+			v125.nameLabel.Text = "???"
+			v125.nameLabel.TextColor3 = v_u_42
+			local v130 = v125.nameLabel:FindFirstChild("RarityGradient")
+			if v130 then
+				v130:Destroy()
+			end
+		end
+		local v131 = v125.border
+		local v132
+		if v127 then
+			v132 = v_u_39
+		else
+			v132 = v_u_40
+		end
+		v131.Color = v132
+		v125.border.Thickness = v127 and 0.02 or 0.012
+		v125.star.Visible = p122[v124] ~= nil
+	end
+end
+local function v_u_138() -- name: render
+	-- upvalues: (ref) v_u_51, (copy) v_u_18, (copy) v_u_17, (copy) v_u_4, (ref) v_u_52, (copy) v_u_7, (copy) v_u_133, (copy) v_u_110, (copy) v_u_121
+	if v_u_51 and v_u_51.isOpen() then
+		local v134 = v_u_18.wishes()
+		local v135 = {}
+		for _, v136 in v_u_17.get(v_u_4).discovered do
+			v135[v136] = true
+		end
+		if not (v_u_52 and v_u_7.Pets[v_u_52]) then
+			v_u_52 = v_u_7.Order[1]
+			for _, v137 in v_u_7.Order do
+				if not v135[v137] then
+					continue
+				end
+				v_u_52 = v137
+			end
+		end
+		v_u_133(v134, v135)
+		v_u_110(v134, v135)
+		v_u_121(v134, v135)
+	end
+end
+local function v_u_147() -- name: buildCards
+	-- upvalues: (copy) v_u_7, (copy) v_u_11, (copy) v_u_58, (copy) v_u_41, (copy) v_u_20, (copy) v_u_16, (copy) v_u_14, (ref) v_u_52, (copy) v_u_36, (copy) v_u_138, (copy) v_u_53
+	for v139, v_u_140 in v_u_7.Order do
+		local v141 = v_u_7.Pets[v_u_140]
+		local v142 = v_u_11:Clone()
+		v142.Name = v_u_140
+		v142.LayoutOrder = v139
+		v142:FindFirstChild("RarityGradient").Color = v_u_58(v141.rarity)
+		for _, v143 in { "Variant", "Walking", "MaxBadge" } do
+			v142:FindFirstChild(v143).Visible = false
+		end
+		local v144 = v142:FindFirstChild("Check")
+		v144.Text = "\226\152\133"
+		v144.TextColor3 = v_u_41
+		v144.Visible = false
+		local v145 = v142:FindFirstChild("Viewport")
+		v142.Parent = v_u_20
+		v_u_16.showPet(v145, v_u_140)
+		v_u_14.bindTap(v142, function()
+			-- upvalues: (ref) v_u_14, (copy) v_u_140, (ref) v_u_52, (ref) v_u_36, (ref) v_u_138
+			v_u_14.click()
+			local v146 = v_u_140
+			if v146 ~= v_u_52 then
+				v_u_52 = v146
+				v_u_36.Visible = false
+				v_u_138()
+			end
+		end)
+		v_u_53[v_u_140] = {
+			["button"] = v142,
+			["border"] = v142:FindFirstChild("Border"),
+			["star"] = v144,
+			["nameLabel"] = v142:FindFirstChild("NameLabel"),
+			["viewport"] = v145
+		}
+	end
+end
+local function v_u_154(p148) -- name: buy
+	-- upvalues: (ref) v_u_52, (ref) v_u_54, (copy) v_u_18, (copy) v_u_7, (copy) v_u_16, (copy) v_u_10
+	local v149 = v_u_52
+	if v_u_54 or (not v149 or p148 == "wishRobux" and not v_u_18.canWishRobux(v_u_7.Pets[v149].rarity)) then
+		v_u_16.play("FailedSound")
+		return
+	else
+		v_u_54 = true
+		local v150 = v_u_10.InvokeServer
+		local v151 = v_u_10
+		local v152, v153 = pcall(v150, v151, p148, v149)
+		v_u_54 = false
+		if v152 then
+			if typeof(v153) ~= "table" or not v153.ok then
+				v_u_16.play("FailedSound")
+				if typeof(v153) == "table" and v153.reason then
+					v_u_16.alert(v153.reason)
+				end
+			end
+		else
+			warn((("[PetHandler.Dialog.WishPanel] wish failed: %*"):format(v153)))
+			v_u_16.play("FailedSound")
+		end
+	end
+end
+function v50.isOpen() -- name: isOpen
+	-- upvalues: (ref) v_u_51
+	local v155
+	if v_u_51 == nil then
+		v155 = false
+	else
+		v155 = v_u_51.isOpen()
+	end
+	return v155
+end
+function v50.close() -- name: close
+	-- upvalues: (ref) v_u_51, (copy) v_u_36
+	if v_u_51 then
+		v_u_36.Visible = false
+		v_u_51.close()
+	end
+end
+function v50.open() -- name: open
+	-- upvalues: (ref) v_u_51, (copy) v_u_53, (copy) v_u_147, (copy) v_u_36, (copy) v_u_138
+	if v_u_51 and not v_u_51.isOpen() then
+		if next(v_u_53) == nil then
+			v_u_147()
+		end
+		v_u_36.Visible = false
+		v_u_51.open()
+		v_u_138()
+	end
+end
+function v50.init() -- name: init
+	-- upvalues: (ref) v_u_51, (copy) v_u_14, (copy) v_u_19, (copy) v_u_36, (copy) v_u_29, (copy) v_u_4, (copy) v_u_154, (copy) v_u_32, (copy) v_u_35, (copy) v_u_15, (copy) v_u_3, (copy) v_u_38, (copy) v_u_138, (copy) v_u_12
+	v_u_51 = v_u_14.newPanel("PetWish", v_u_19)
+	v_u_36.Visible = false
+	v_u_29.Activated:Connect(function()
+		-- upvalues: (ref) v_u_14, (ref) v_u_4, (ref) v_u_154
+		v_u_14.click()
+		local v156 = v_u_4:GetAttribute("PetWishCredits")
+		v_u_154(typeof(v156) == "number" and v156 > 0 and "wishCredit" or "wish")
+	end)
+	v_u_32.Activated:Connect(function()
+		-- upvalues: (ref) v_u_14, (ref) v_u_154
+		v_u_14.click()
+		v_u_154("wishRobux")
+	end)
+	v_u_35.Activated:Connect(function()
+		-- upvalues: (ref) v_u_14, (ref) v_u_36
+		v_u_14.click()
+		v_u_36.Visible = not v_u_36.Visible
+	end)
+	v_u_36.Activated:Connect(function()
+		-- upvalues: (ref) v_u_36
+		v_u_36.Visible = false
+	end)
+	local v157 = {
+		["parent"] = v_u_19
+	}
+	v_u_15.watch(v_u_36, function()
+		-- upvalues: (ref) v_u_36
+		v_u_36.Visible = false
+	end, v157)
+	v_u_3.InputBegan:Connect(function(p158)
+		-- upvalues: (ref) v_u_36, (ref) v_u_35
+		if v_u_36.Visible then
+			if p158.UserInputType == Enum.UserInputType.MouseButton1 or p158.UserInputType == Enum.UserInputType.Touch then
+				local v159 = Vector2.new(p158.Position.X, p158.Position.Y)
+				for _, v160 in { v_u_36, v_u_35 } do
+					local v161 = v160.AbsolutePosition
+					local v162 = v160.AbsoluteSize
+					if v159.X < v161.X or (v159.Y < v161.Y or (v159.X > v161.X + v162.X or v159.Y > v161.Y + v162.Y)) then
+						continue
+					end
+					return
+				end
+				v_u_36.Visible = false
+			end
+		else
+			return
+		end
+	end)
+	v_u_38.Changed:Connect(v_u_138)
+	v_u_12:GetAttributeChangedSignal("Wishes"):Connect(v_u_138)
+	v_u_4:GetAttributeChangedSignal("PetsData"):Connect(v_u_138)
+	v_u_4:GetAttributeChangedSignal("PetWishCredits"):Connect(v_u_138)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_138
+		while true do
+			task.wait(15)
+			v_u_138()
+		end
+	end)
+end
+return v50
