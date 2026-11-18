@@ -1,0 +1,12 @@
+-- DATA
+{
+  holdFor = function(function: 0xa8b2bfb3b0ac03a7),
+}
+
+-- DECOMPILED
+return {
+	["holdFor"] = function(p1, p2) -- name: holdFor
+		local v3 = 3 + (utf8.len(p1 .. p2) or #(p1 .. p2)) / 15
+		return math.clamp(v3, 5, 15)
+	end
+}
