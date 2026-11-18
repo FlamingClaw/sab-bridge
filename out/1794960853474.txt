@@ -1,0 +1,15 @@
+#1794960853474 OK in 1.25s
+before	equipped=75,73,59,112,113	PetIncomeMult=1.5 PetPriceMult=1 PetOfflineMult=1 PetWaxSpeed=0 PetSocialWax=0.2 PetLongWax=0 PetGlazeBonus=0 PetGlazeUp=0 PetExtraRolls=0 PetCratePulls=9 PetWishCredits=0
+team	1	money	75,73,59,112,113	<- current
+team	2	Luck	52,57,107,108,112	
+team	3	time	54,37,93,112,88	
+team	4	glaze	94,99,73,75,45	
+teamEquip glaze ->	true	{
+  ok = true,
+  text = "glaze equipped!",
+}	0.12s
+glaze on	equipped=94,99,73,75,45	PetIncomeMult=1.5 PetPriceMult=1 PetOfflineMult=1 PetWaxSpeed=0 PetSocialWax=0.2 PetLongWax=0 PetGlazeBonus=0.095 PetGlazeUp=0.25 PetExtraRolls=0 PetCratePulls=9 PetWishCredits=0
+teamEquip back ->	true	{
+  ok = false,
+}	0.10s
+after	equipped=94,99,73,75,45	PetIncomeMult=1.5 PetPriceMult=1 PetOfflineMult=1 PetWaxSpeed=0 PetSocialWax=0 PetLongWax=0 PetGlazeBonus=0.095 PetGlazeUp=0.25 PetExtraRolls=0 PetCratePulls=9 PetWishCredits=0
