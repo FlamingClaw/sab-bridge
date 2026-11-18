@@ -4,3 +4,4 @@
   ok = true,
   prize = "CinnamonRollButter",
 } dist 4
+537.32 CrateUpdate nil nil opened nil price nil win false prize nil dist 5
