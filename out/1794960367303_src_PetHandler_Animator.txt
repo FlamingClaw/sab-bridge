@@ -1,0 +1,211 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v3 = game:GetService("RunService")
+local v4 = v2:WaitForChild("Modules")
+local v_u_5 = require(v4:WaitForChild("PetAnimations"))
+local v_u_6 = require(v4:WaitForChild("PetInfo"))
+local v7 = {}
+local v_u_8 = {}
+local v_u_9 = {}
+local function v_u_37(p10) -- name: decode
+	local v11 = {
+		["length"] = p10.length,
+		["times"] = {},
+		["poses"] = {}
+	}
+	local v12 = #p10.bones
+	local v13 = {}
+	for v14, v15 in p10.moving do
+		v13[v15] = v14
+	end
+	for _, v16 in p10.bones do
+		v11.poses[v16] = {}
+	end
+	for _, v17 in p10.frames do
+		local v18 = v11.times
+		local v19 = v17[1]
+		table.insert(v18, v19)
+		local v20 = v17[2]
+		for v21, v22 in p10.bones do
+			local v23 = (v21 - 1) * 3
+			local v24 = v20[v23 + 1]
+			local v25 = v20[v23 + 2]
+			local v26 = v20[v23 + 3]
+			local v27 = 1 - v24 * v24 - v25 * v25 - v26 * v26
+			local v28 = math.max(0, v27)
+			local v29 = math.sqrt(v28)
+			local v30 = v13[v22]
+			local v31, v32, v33
+			if v30 then
+				local v34 = v12 * 3 + (v30 - 1) * 3
+				v31 = v20[v34 + 1]
+				v32 = v20[v34 + 2]
+				v33 = v20[v34 + 3]
+			else
+				v31 = 0
+				v32 = 0
+				v33 = 0
+			end
+			local v35 = v11.poses[v22]
+			local v36 = CFrame.new
+			table.insert(v35, v36(v31, v32, v33, v24, v25, v26, v29))
+		end
+	end
+	return v11
+end
+local function v_u_48(p38, p39, p40) -- name: sample
+	local v41 = p38.poses[p39]
+	if not v41 then
+		return nil
+	end
+	local v42 = p38.times
+	local v43 = #v42
+	local v44 = p40 % p38.length
+	local v45 = 1
+	while v45 < v43 and v42[v45 + 1] <= v44 do
+		v45 = v45 + 1
+	end
+	if v43 <= v45 then
+		return v41[v43]
+	end
+	local v46 = v42[v45 + 1] - v42[v45]
+	local v47 = v46 <= 0 and 0 or (v44 - v42[v45]) / v46
+	return v41[v45]:Lerp(v41[v45 + 1], v47)
+end
+function v7.attach(p49, p50) -- name: attach
+	-- upvalues: (copy) v_u_6, (copy) v_u_8, (copy) v_u_37, (copy) v_u_5, (copy) v_u_9
+	local v51 = v_u_6.Rigs[p50 or p49.Name] or "FourLegs"
+	local v52 = {}
+	for _, v53 in p49:GetDescendants() do
+		if not v53:IsA("Bone") then
+			continue
+		end
+		v52[v53.Name] = v53
+	end
+	local v54 = {}
+	for _, v55 in p49:GetChildren() do
+		local v56 = v55:GetAttribute("FollowBone")
+		local v57
+		if typeof(v56) == "string" then
+			v57 = v52[v56]
+		else
+			v57 = false
+		end
+		if not (v55:IsA("BasePart") and v57) then
+			continue
+		end
+		local v58 = {
+			["part"] = v55,
+			["bone"] = v57,
+			["offset"] = v57.TransformedWorldCFrame:ToObjectSpace(v55.CFrame)
+		}
+		table.insert(v54, v58)
+	end
+	local v59 = {
+		["model"] = nil,
+		["bones"] = nil,
+		["followers"] = nil,
+		["idle"] = nil,
+		["walk"] = nil,
+		["scale"] = nil,
+		["clock"] = nil,
+		["blend"] = 0,
+		["walking"] = false,
+		["rate"] = 1,
+		["range"] = nil,
+		["model"] = p49,
+		["bones"] = v52,
+		["followers"] = v54
+	}
+	local v60 = ("%*_Idle"):format(v51)
+	local v61 = v_u_8[v60]
+	if not v61 then
+		v61 = v_u_37(v_u_5[v60])
+		v_u_8[v60] = v61
+	end
+	v59.idle = v61
+	local v62 = ("%*_Walk"):format(v51)
+	local v63 = v_u_8[v62]
+	if not v63 then
+		v63 = v_u_37(v_u_5[v62])
+		v_u_8[v62] = v63
+	end
+	v59.walk = v63
+	v59.scale = p49:GetScale()
+	v59.clock = math.random() * 3
+	v_u_9[p49] = v59
+	return v59
+end
+function v7.setWalking(p64, p65, p66) -- name: setWalking
+	p64.walking = p65
+	local v67
+	if p65 and p66 then
+		local v68 = p66 / 4.5
+		v67 = math.clamp(v68, 0.7, 2.4)
+	else
+		v67 = 1
+	end
+	p64.rate = v67
+end
+function v7.detach(p69) -- name: detach
+	-- upvalues: (copy) v_u_9
+	v_u_9[p69] = nil
+end
+local function v_u_83(p70, p71) -- name: update
+	-- upvalues: (copy) v_u_48
+	local v72 = p70.walking and 1 or 0
+	local v73 = p70.blend
+	local v74 = v72 - p70.blend
+	local v75 = -p71 * 6
+	local v76 = p71 * 6
+	p70.blend = v73 + math.clamp(v74, v75, v76)
+	p70.clock = p70.clock + p71 * (not p70.walking and 1 or p70.rate)
+	local v77 = p70.blend
+	local v78 = p70.scale
+	for v79, v80 in p70.bones do
+		local v81
+		if v77 <= 0.001 then
+			v81 = v_u_48(p70.idle, v79, p70.clock)
+		elseif v77 >= 0.999 then
+			v81 = v_u_48(p70.walk, v79, p70.clock)
+		else
+			v81 = (v_u_48(p70.idle, v79, p70.clock) or CFrame.identity):Lerp(v_u_48(p70.walk, v79, p70.clock) or CFrame.identity, v77)
+		end
+		if not v81 then
+			continue
+		end
+		v80.Transform = v81 - v81.Position + v81.Position * v78
+	end
+	for _, v82 in p70.followers do
+		v82.part.CFrame = v82.bone.TransformedWorldCFrame * v82.offset
+	end
+end
+local v_u_84 = false
+local v_u_85 = 0
+v3.PreRender:Connect(function(p86)
+	-- upvalues: (copy) v_u_1, (ref) v_u_84, (ref) v_u_85, (copy) v_u_9, (copy) v_u_83
+	local v87 = workspace.CurrentCamera
+	local v88 = not v87 and Vector3.new(0, 0, 0) or v87.CFrame.Position
+	local v89 = v_u_1.LocalPlayer:GetAttribute("GraphicsLow") == true
+	local v90 = v89 and 60 or 140
+	if v89 then
+		v_u_84 = not v_u_84
+		v_u_85 = v_u_85 + p86
+		if v_u_84 then
+			return
+		end
+		p86 = v_u_85
+	end
+	v_u_85 = 0
+	for v91, v92 in v_u_9 do
+		if v91.Parent then
+			if (v91:GetPivot().Position - v88).Magnitude > (v92.range or v90) then
+				continue
+			end
+			v_u_83(v92, p86)
+		else
+			v_u_9[v91] = nil
+		end
+	end
+end)
+return v7
