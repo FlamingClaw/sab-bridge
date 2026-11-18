@@ -1,0 +1,47 @@
+-- DATA
+{
+  floorSignExitTime = 1,
+  floors = {
+    [2] = {
+      deck = "Deck",
+      price = 31250000000,
+    },
+    [3] = {
+      deck = "Deck3",
+      price = 50000000000000,
+    },
+  },
+  getStationFloor = function(function: 0xf7588cafc89c450a),
+  groundWaxStationCount = 6,
+  maxStackCapacity = 100,
+  plotCount = 6,
+  stationsPerFloor = 6,
+  waxStationCount = 18,
+}
+
+-- DECOMPILED
+local v3 = {
+	["plotCount"] = 6,
+	["waxStationCount"] = 18,
+	["groundWaxStationCount"] = 6,
+	["stationsPerFloor"] = 6,
+	["floors"] = nil,
+	["floorSignExitTime"] = 1,
+	["maxStackCapacity"] = 100,
+	["getStationFloor"] = nil,
+	["floors"] = {
+		[2] = {
+			["deck"] = "Deck",
+			["price"] = 31250000000
+		},
+		[3] = {
+			["deck"] = "Deck3",
+			["price"] = 50000000000000
+		}
+	},
+	["getStationFloor"] = function(p1) -- name: getStationFloor
+		local v2 = p1 / 6
+		return math.ceil(v2)
+	end
+}
+return v3
