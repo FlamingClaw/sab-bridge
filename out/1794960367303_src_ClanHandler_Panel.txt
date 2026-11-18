@@ -1,0 +1,325 @@
+local v1 = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_2 = require(script.Parent:WaitForChild("Data"))
+local v_u_3 = v1:WaitForChild("ClansGui")
+local v_u_4 = v1:WaitForChild("ClansButton")
+local v_u_5 = v_u_3:WaitForChild("Tabs")
+local v_u_6 = v_u_3:WaitForChild("Pages")
+local v_u_7 = v_u_3:WaitForChild("Overlay")
+local v_u_8 = {
+	["Guild"] = "GuildTab",
+	["Calls"] = "GuildTab",
+	["Tasks"] = "TasksTab",
+	["Shop"] = "ShopTab",
+	["Bank"] = "BankTab",
+	["Invites"] = "InvitesTab",
+	["Make"] = "CreateTab",
+	["Join"] = "JoinTab",
+	["Best"] = "BestTab"
+}
+local v_u_9 = {
+	["GuildTab"] = "Guild",
+	["TasksTab"] = "Tasks",
+	["ShopTab"] = "Shop",
+	["BankTab"] = "Bank",
+	["InvitesTab"] = "Invites",
+	["CreateTab"] = "Make",
+	["JoinTab"] = "Join",
+	["BestTab"] = "Best"
+}
+local v_u_10 = {
+	["GuildTab"] = true,
+	["TasksTab"] = true,
+	["ShopTab"] = true,
+	["BankTab"] = true,
+	["BestTab"] = true
+}
+local v_u_11 = {
+	["InvitesTab"] = true,
+	["CreateTab"] = true,
+	["JoinTab"] = true,
+	["BestTab"] = true
+}
+local v_u_12 = {
+	["Invites"] = true,
+	["Make"] = true,
+	["Join"] = true,
+	["Best"] = true
+}
+local v_u_13 = Color3.fromRGB(96, 178, 72)
+local v_u_14 = Color3.fromRGB(88, 54, 40)
+local v_u_15 = v_u_7.BackgroundTransparency
+local v_u_16 = {
+	["gui"] = v_u_3,
+	["pages"] = v_u_6,
+	["overlay"] = v_u_7,
+	["extraDot"] = false,
+	["yes"] = nil
+}
+local v_u_17 = nil
+local v_u_18 = "Make"
+local v_u_19 = {}
+function v_u_16.register(p20, p21, p22) -- name: register
+	-- upvalues: (copy) v_u_19
+	v_u_19[p20] = {
+		["render"] = p21,
+		["onShow"] = p22
+	}
+end
+function v_u_16.isOpen() -- name: isOpen
+	-- upvalues: (ref) v_u_17
+	local v23
+	if v_u_17 == nil then
+		v23 = false
+	else
+		v23 = v_u_17.isOpen()
+	end
+	return v23
+end
+local function v_u_30() -- name: paintTabs
+	-- upvalues: (copy) v_u_8, (ref) v_u_18, (copy) v_u_9, (copy) v_u_5, (copy) v_u_13, (copy) v_u_14
+	local v24 = v_u_8[v_u_18]
+	for v25 in v_u_9 do
+		local v26 = v_u_5[v25]
+		local v27 = v25 == v24
+		local v28 = v26:FindFirstChildOfClass("UIStroke")
+		local v29
+		if v27 then
+			v29 = v_u_13
+		else
+			v29 = v_u_14
+		end
+		v28.Color = v29
+		v28.Thickness = v27 and 0.04 or 0.025
+		v26:FindFirstChild("Icon").ImageTransparency = v27 and 0 or 0.35
+		v26:FindFirstChild("TextLabel").TextTransparency = v27 and 0 or 0.35
+	end
+end
+function v_u_16.show(p31) -- name: show
+	-- upvalues: (ref) v_u_18, (copy) v_u_16, (copy) v_u_6, (copy) v_u_30, (copy) v_u_19, (copy) v_u_2
+	v_u_18 = p31
+	if p31 ~= "Make" then
+		v_u_16.editing = false
+	end
+	for _, v32 in v_u_6:GetChildren() do
+		if not v32:IsA("GuiObject") then
+			continue
+		end
+		v32.Visible = v32.Name == p31
+	end
+	v_u_30()
+	v_u_16.hideOverlay()
+	local v33 = v_u_19[p31]
+	if v33 then
+		if v33.onShow then
+			task.spawn(v33.onShow)
+		end
+		if v33.render then
+			task.spawn(v33.render, v_u_2.state)
+		end
+	end
+end
+function v_u_16.open(p34) -- name: open
+	-- upvalues: (ref) v_u_17, (copy) v_u_16, (copy) v_u_2
+	if v_u_17 then
+		if not v_u_17.isOpen() then
+			v_u_17.open()
+		end
+		v_u_16.show(p34 or (v_u_2.state.inClan and "Guild" or "Make"))
+	end
+end
+function v_u_16.showOverlay(p35) -- name: showOverlay
+	-- upvalues: (copy) v_u_7, (copy) v_u_15
+	local v36 = v_u_7:FindFirstChild(p35)
+	v_u_7.BackgroundTransparency = v36:GetAttribute("NoDim") and 1 or v_u_15
+	v_u_7.Visible = true
+	for _, v37 in v_u_7:GetChildren() do
+		if not v37:IsA("GuiObject") then
+			continue
+		end
+		v37.Visible = v37.Name == p35
+	end
+	return v36
+end
+function v_u_16.hideOverlay() -- name: hideOverlay
+	-- upvalues: (copy) v_u_7
+	v_u_7.Visible = false
+end
+function v_u_16.confirm(p38, p39) -- name: confirm
+	-- upvalues: (copy) v_u_16
+	v_u_16.showOverlay("Confirm"):FindFirstChild("Text").Text = p38
+	v_u_16.yes = p39
+end
+function v_u_16.paintDots(p40) -- name: paintDots
+	-- upvalues: (copy) v_u_5, (copy) v_u_4, (copy) v_u_16
+	local v41 = not p40.inClan
+	if v41 then
+		v41 = #(p40.invites or {}) > 0
+	end
+	v_u_5.InvitesTab.Dot.Visible = v41
+	v_u_4.Dot.Visible = v41 or (p40.help ~= nil and p40.help.friend or v_u_16.extraDot == true)
+end
+local function v_u_46(p42) -- name: render
+	-- upvalues: (copy) v_u_5, (copy) v_u_10, (copy) v_u_11, (copy) v_u_12, (ref) v_u_18, (copy) v_u_16, (copy) v_u_19
+	for _, v43 in v_u_5:GetChildren() do
+		if not v43:IsA("GuiButton") then
+			continue
+		end
+		local v44
+		if p42.inClan then
+			v44 = v_u_10[v43.Name] == true
+		else
+			v44 = v_u_11[v43.Name] == true
+		end
+		v43.Visible = v44
+	end
+	if p42.inClan and (v_u_12[v_u_18] and (v_u_18 ~= "Best" and (v_u_18 ~= "Make" or not v_u_16.editing))) then
+		v_u_18 = "Guild"
+		if v_u_16.isOpen() then
+			v_u_16.show("Guild")
+		end
+	elseif not (p42.inClan or v_u_12[v_u_18]) then
+		v_u_18 = "Make"
+		if v_u_16.isOpen() then
+			v_u_16.show("Make")
+		end
+	end
+	v_u_16.paintDots(p42)
+	if v_u_16.isOpen() then
+		local v45 = v_u_19[v_u_18]
+		if v45 and v45.render then
+			v45.render(p42)
+		end
+	end
+end
+v_u_16.editing = false
+local v_u_47 = {}
+local function v_u_52(p48) -- name: uiScale
+	local v49 = p48.Parent
+	local v50 = 1
+	while v49 do
+		local v51 = v49:FindFirstChildOfClass("UIScale")
+		if v51 then
+			v50 = v50 * v51.Scale
+		end
+		v49 = v49.Parent
+	end
+	return v50 <= 0 and 1 or v50
+end
+local function v_u_69(p_u_53) -- name: fitCanvas
+	-- upvalues: (copy) v_u_47, (copy) v_u_69, (copy) v_u_52
+	if v_u_47[p_u_53] then
+		return
+	else
+		local v_u_54 = p_u_53:FindFirstChildWhichIsA("UIGridStyleLayout")
+		if v_u_54 then
+			v_u_47[p_u_53] = true
+			local v_u_55 = p_u_53:FindFirstChildOfClass("UIPadding")
+			local v_u_56 = not v_u_54:IsA("UIListLayout") and 0 or v_u_54.Padding.Scale
+			local function v66() -- name: fit
+				-- upvalues: (ref) v_u_52, (copy) p_u_53, (copy) v_u_56, (copy) v_u_54, (copy) v_u_55
+				local v57 = v_u_52(p_u_53)
+				local v58 = p_u_53.AbsoluteSize.Y / v57
+				local v59 = 0
+				if v_u_56 > 0 then
+					local v60 = v_u_54
+					local v61 = UDim.new
+					local v62 = v_u_56 * v58
+					v60.Padding = v61(0, (math.floor(v62)))
+				end
+				if v_u_55 then
+					v59 = v_u_55.PaddingTop.Offset + v_u_55.PaddingBottom.Offset + (v_u_55.PaddingTop.Scale + v_u_55.PaddingBottom.Scale) * v58
+				end
+				local v63 = p_u_53
+				local v64 = UDim2.fromOffset
+				local v65 = v_u_54.AbsoluteContentSize.Y / v57 + v59
+				v63.CanvasSize = v64(0, (math.ceil(v65)))
+			end
+			p_u_53.AutomaticCanvasSize = Enum.AutomaticSize.None
+			v_u_54:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(v66)
+			p_u_53:GetPropertyChangedSignal("AbsoluteSize"):Connect(v66)
+			v66()
+		else
+			local v_u_67 = nil
+			v_u_67 = p_u_53.ChildAdded:Connect(function(p68)
+				-- upvalues: (ref) v_u_67, (ref) v_u_69, (copy) p_u_53
+				if p68:IsA("UIGridStyleLayout") then
+					v_u_67:Disconnect()
+					v_u_69(p_u_53)
+				end
+			end)
+		end
+	end
+end
+function v_u_16.init() -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_69, (ref) v_u_17, (copy) v_u_2, (copy) v_u_4, (copy) v_u_16, (copy) v_u_9, (copy) v_u_5, (copy) v_u_7, (copy) v_u_46
+	for _, v70 in v_u_3:GetDescendants() do
+		if not v70:IsA("ScrollingFrame") then
+			continue
+		end
+		v_u_69(v70)
+	end
+	v_u_3.DescendantAdded:Connect(function(p71)
+		-- upvalues: (ref) v_u_69
+		if p71:IsA("ScrollingFrame") then
+			task.defer(v_u_69, p71)
+		end
+	end)
+	v_u_17 = v_u_2.Util.newPanel("Clans", v_u_3)
+	v_u_4.Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16, (ref) v_u_17
+		v_u_2.click()
+		v_u_16.extraDot = false
+		if v_u_17.isOpen() then
+			v_u_17.close()
+		else
+			v_u_16.open()
+		end
+	end)
+	for v72, v_u_73 in v_u_9 do
+		v_u_5:WaitForChild(v72).Activated:Connect(function()
+			-- upvalues: (ref) v_u_2, (ref) v_u_16, (copy) v_u_73
+			v_u_2.click()
+			v_u_16.show(v_u_73)
+		end)
+	end
+	local v74 = v_u_7:WaitForChild("Confirm")
+	v74:WaitForChild("YesButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16
+		v_u_2.click()
+		v_u_16.hideOverlay()
+		local v75 = v_u_16.yes
+		v_u_16.yes = nil
+		if v75 then
+			v75()
+		end
+	end)
+	v74:WaitForChild("NoButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16
+		v_u_2.click()
+		v_u_16.yes = nil
+		v_u_16.hideOverlay()
+	end)
+	v_u_3:WaitForChild("HelpButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16
+		v_u_2.click()
+		v_u_16.showOverlay("Help")
+	end)
+	v_u_7:WaitForChild("Help"):WaitForChild("GotItButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16
+		v_u_2.click()
+		v_u_16.hideOverlay()
+	end)
+	v_u_7:WaitForChild("Picker"):WaitForChild("CloseButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16
+		v_u_2.click()
+		v_u_16.hideOverlay()
+	end)
+	v_u_7:WaitForChild("Menu"):WaitForChild("CancelButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_16
+		v_u_2.click()
+		v_u_16.hideOverlay()
+	end)
+	v_u_2.onChanged(v_u_46)
+	v_u_46(v_u_2.state)
+end
+return v_u_16
