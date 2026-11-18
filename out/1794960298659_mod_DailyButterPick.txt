@@ -1,0 +1,25 @@
+-- DATA
+function(function: 0xac5370e1fbad9023)
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("SquishyInfo"))
+return function(p2, p3)
+	-- upvalues: (copy) v_u_1
+	local v4 = {}
+	for _, v5 in p2 do
+		local v6 = v_u_1[v5]
+		if not v6 or v6.rarity == "Limited" then
+			continue
+		end
+		table.insert(v4, v5)
+	end
+	if #v4 == 0 then
+		return nil
+	end
+	table.sort(v4, function(p7, p8)
+		-- upvalues: (ref) v_u_1
+		return v_u_1[p7].price > v_u_1[p8].price
+	end)
+	local v9 = #v4
+	return v4[math.min(p3, v9)]
+end
