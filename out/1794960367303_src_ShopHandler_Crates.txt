@@ -1,0 +1,349 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("RunService")
+local v3 = game:GetService("Players")
+local v4 = v1:WaitForChild("Modules")
+local v_u_5 = v1:WaitForChild("Assets")
+local v_u_6 = v1:WaitForChild("Remotes")
+local v_u_7 = require(v4:WaitForChild("CrateInfo"))
+local v_u_8 = require(v4:WaitForChild("ShopProducts"))
+local v_u_9 = require(v4:WaitForChild("SquishyInfo"))
+local v_u_10 = require(v4:WaitForChild("SquishyRNG"))
+local v_u_11 = require(script.Parent:WaitForChild("Util"))
+local v12 = {}
+local v_u_13 = v3.LocalPlayer
+local v_u_14 = v_u_5:WaitForChild("RarityTextLabels")
+local v_u_15 = {
+	["CelestialCrate"] = {
+		["top"] = Color3.fromRGB(196, 226, 255),
+		["bottom"] = Color3.fromRGB(150, 170, 242),
+		["outline"] = Color3.fromRGB(58, 72, 150)
+	},
+	["RoyalCrate"] = {
+		["top"] = Color3.fromRGB(255, 160, 132),
+		["bottom"] = Color3.fromRGB(214, 72, 92),
+		["outline"] = Color3.fromRGB(112, 28, 48)
+	},
+	["DreamCrate"] = {
+		["top"] = Color3.fromRGB(176, 170, 236),
+		["bottom"] = Color3.fromRGB(96, 104, 186),
+		["outline"] = Color3.fromRGB(38, 42, 96)
+	},
+	["DivineCrate"] = {
+		["top"] = Color3.fromRGB(255, 244, 212),
+		["bottom"] = Color3.fromRGB(240, 190, 80),
+		["outline"] = Color3.fromRGB(120, 80, 22)
+	},
+	["SugarRushCrate"] = {
+		["top"] = Color3.fromRGB(255, 218, 236),
+		["bottom"] = Color3.fromRGB(240, 140, 200),
+		["outline"] = Color3.fromRGB(118, 38, 104)
+	}
+}
+local function v_u_24(p16, p17) -- name: paletteFor
+	-- upvalues: (copy) v_u_15, (copy) v_u_14
+	if v_u_15[p16] then
+		return v_u_15[p16]
+	end
+	local v18 = v_u_14:FindFirstChild(p17)
+	if v18 then
+		v18 = v18:FindFirstChildWhichIsA("UIGradient", true)
+	end
+	if not v18 then
+		return nil
+	end
+	local v19 = v18.Color.Keypoints
+	local v20 = v19[#v19].Value
+	local v21 = {}
+	local v22 = #v19
+	v21.top = v19[math.min(2, v22)].Value
+	local v23 = #v19 - 1
+	v21.bottom = v19[math.max(1, v23)].Value
+	v21.outline = Color3.new(v20.R * 0.45, v20.G * 0.45, v20.B * 0.45)
+	return v21
+end
+local function v_u_34() -- name: sellable
+	-- upvalues: (copy) v_u_8, (copy) v_u_7, (copy) v_u_10, (copy) v_u_5
+	local v25 = {}
+	for _, v26 in v_u_8.RobuxCrates do
+		local v27 = v_u_7.crates[v26.crate]
+		if not v27 then
+			continue
+		end
+		local v28 = v27.rarity
+		if (table.find(v_u_10.Keys, v28) or 0) == 0 or (not v_u_5.Crates:FindFirstChild(v26.crate) or v26.productId == 0) then
+			continue
+		end
+		table.insert(v25, v26)
+	end
+	table.sort(v25, function(p29, p30)
+		-- upvalues: (ref) v_u_7, (ref) v_u_10
+		local v31 = v_u_7.crates[p29.crate].rarity
+		local v32 = table.find(v_u_10.Keys, v31) or 0
+		local v33 = v_u_7.crates[p30.crate].rarity
+		return v32 < (table.find(v_u_10.Keys, v33) or 0)
+	end)
+	return v25
+end
+local function v_u_49(p35, p36) -- name: pick
+	-- upvalues: (copy) v_u_7, (copy) v_u_10
+	local v37 = #p35 + 1
+	for v38, v39 in p35 do
+		local v40 = v_u_7.crates[v39.crate].rarity
+		if p36 > (table.find(v_u_10.Keys, v40) or 0) then
+			continue
+		end
+		v37 = v38
+	end
+	local v41 = #p35 - 3 + 1
+	local v42 = math.min(v37, v41)
+	local v43 = math.max(1, v42)
+	local v44 = #p35
+	local v45 = v43 + 3 - 1
+	local v46 = {}
+	for v47 = v43, math.min(v44, v45) do
+		local v48 = p35[v47]
+		table.insert(v46, v48)
+	end
+	return v46
+end
+local function v_u_100(p50, p51, p52) -- name: buildStrip
+	-- upvalues: (copy) v_u_11, (copy) v_u_5, (copy) v_u_9
+	local v_u_53 = p50.NameTip
+	local v54 = p50.Strip
+	local v55 = v54.CellTemplate
+	local v_u_56 = v55.Size.X.Scale
+	local v_u_57 = v55.Position.Y.Scale
+	local v58 = (1 + v_u_56) / (#p51 * v_u_56)
+	local v59 = math.ceil(v58)
+	local v60 = math.max(1, v59)
+	local v_u_61 = v60 * #p51 * v_u_56
+	local v_u_62 = {}
+	local v_u_63 = {}
+	local v_u_64 = 0
+	local v65 = nil
+	local v66 = nil
+	local v67 = nil
+	local function v_u_72() -- name: place
+		-- upvalues: (copy) v_u_62, (copy) v_u_56, (ref) v_u_64, (copy) v_u_61, (copy) v_u_57
+		for v68, v69 in v_u_62 do
+			local v70 = ((v68 - 1) * v_u_56 + v_u_64) % v_u_61 - v_u_56
+			v69.Position = UDim2.fromScale(v70, v_u_57)
+			v69.Visible = v70 < 1
+			local v71
+			if v70 >= -0.02 then
+				v71 = v70 <= 1 - v_u_56 + 0.02
+			else
+				v71 = false
+			end
+			v69.Selectable = v71
+		end
+	end
+	local v_u_73 = v_u_64
+	local v_u_74 = v67
+	local v_u_75 = v66
+	local v_u_76 = v65
+	local v_u_77 = 0
+	for _ = 1, v60 do
+		for _, v78 in p51 do
+			local v_u_79 = v55:Clone()
+			v_u_79.Name = v78.butter
+			local v80 = v_u_79.Badge.PercentLabel
+			local v81 = v78.chance / p52 * 100
+			v80.Text = string.format("%.1f", v81):gsub("%.0$", "") .. "%"
+			v_u_79.Parent = v54
+			v_u_11.showModel(v_u_79.Model, v_u_5.Squishies[v78.butter])
+			local v82 = v_u_79.Model
+			local v83 = v82.CurrentCamera
+			local v84 = v82:FindFirstChildWhichIsA("Model"):GetBoundingBox().Position
+			v83.CFrame = CFrame.lookAt(v84 + (v83.CFrame.Position - v84) * 0.62, v84)
+			v_u_63[v_u_79] = v_u_9[v78.butter].displayName
+			table.insert(v_u_62, v_u_79)
+			v_u_79.InputBegan:Connect(function(p85)
+				-- upvalues: (ref) v_u_76, (copy) v_u_79, (ref) v_u_75, (ref) v_u_74, (copy) v_u_53, (copy) v_u_63, (copy) v_u_62
+				if p85.UserInputType == Enum.UserInputType.MouseMovement then
+					v_u_76 = v_u_79
+					local v86 = v_u_75 or (v_u_76 or v_u_74)
+					v_u_53.Text = not v86 and "Your odds" or v_u_63[v86]
+					for _, v87 in v_u_62 do
+						v87.UIScale.Scale = v87 == v86 and 1.08 or 1
+					end
+				end
+			end)
+			v_u_79.InputEnded:Connect(function(p88)
+				-- upvalues: (ref) v_u_76, (copy) v_u_79, (ref) v_u_75, (ref) v_u_74, (copy) v_u_53, (copy) v_u_63, (copy) v_u_62
+				if p88.UserInputType == Enum.UserInputType.MouseMovement and v_u_76 == v_u_79 then
+					v_u_76 = nil
+					local v89 = v_u_75 or (v_u_76 or v_u_74)
+					v_u_53.Text = not v89 and "Your odds" or v_u_63[v89]
+					for _, v90 in v_u_62 do
+						v90.UIScale.Scale = v90 == v89 and 1.08 or 1
+					end
+				end
+			end)
+			v_u_79.SelectionGained:Connect(function()
+				-- upvalues: (ref) v_u_75, (copy) v_u_79, (ref) v_u_76, (ref) v_u_74, (copy) v_u_53, (copy) v_u_63, (copy) v_u_62
+				v_u_75 = v_u_79
+				local v91 = v_u_75 or (v_u_76 or v_u_74)
+				v_u_53.Text = not v91 and "Your odds" or v_u_63[v91]
+				for _, v92 in v_u_62 do
+					v92.UIScale.Scale = v92 == v91 and 1.08 or 1
+				end
+			end)
+			v_u_79.SelectionLost:Connect(function()
+				-- upvalues: (ref) v_u_75, (copy) v_u_79, (ref) v_u_76, (ref) v_u_74, (copy) v_u_53, (copy) v_u_63, (copy) v_u_62
+				if v_u_75 == v_u_79 then
+					v_u_75 = nil
+					local v93 = v_u_75 or (v_u_76 or v_u_74)
+					v_u_53.Text = not v93 and "Your odds" or v_u_63[v93]
+					for _, v94 in v_u_62 do
+						v94.UIScale.Scale = v94 == v93 and 1.08 or 1
+					end
+				end
+			end)
+			v_u_11.bindTap(v_u_79, function()
+				-- upvalues: (ref) v_u_74, (copy) v_u_79, (ref) v_u_77, (ref) v_u_75, (ref) v_u_76, (copy) v_u_53, (copy) v_u_63, (copy) v_u_62
+				v_u_74 = v_u_79
+				v_u_77 = os.clock() + 2.5
+				local v95 = v_u_75 or (v_u_76 or v_u_74)
+				v_u_53.Text = not v95 and "Your odds" or v_u_63[v95]
+				for _, v96 in v_u_62 do
+					v96.UIScale.Scale = v96 == v95 and 1.08 or 1
+				end
+			end)
+		end
+	end
+	v55:Destroy()
+	v_u_53.Text = "Your odds"
+	v_u_72()
+	return function(p97)
+		-- upvalues: (ref) v_u_74, (ref) v_u_77, (ref) v_u_75, (ref) v_u_76, (copy) v_u_53, (copy) v_u_63, (copy) v_u_62, (ref) v_u_73, (copy) v_u_56, (copy) v_u_61, (copy) v_u_72
+		if v_u_74 and v_u_77 <= os.clock() then
+			v_u_74 = nil
+			local v98 = v_u_75 or (v_u_76 or v_u_74)
+			v_u_53.Text = not v98 and "Your odds" or v_u_63[v98]
+			for _, v99 in v_u_62 do
+				v99.UIScale.Scale = v99 == v98 and 1.08 or 1
+			end
+		end
+		if not (v_u_75 or (v_u_76 or v_u_74)) then
+			v_u_73 = (v_u_73 + p97 * v_u_56 / 1.75) % v_u_61
+			v_u_72()
+		end
+	end
+end
+local function v_u_110(p101, p102) -- name: fillCard
+	-- upvalues: (copy) v_u_7, (copy) v_u_24, (copy) v_u_11, (copy) v_u_5, (copy) v_u_100
+	local v103 = v_u_7.crates[p102]
+	local v104 = p101.Odds
+	local v105 = v104.NameTip
+	local v106 = v104.Strip.CellTemplate
+	local v107 = 0
+	for _, v108 in v103.contents do
+		v107 = v107 + v108.chance
+	end
+	p101.TitleLabel.Text = v103.title
+	local v109 = v_u_24(p102, v103.rarity)
+	if v109 then
+		p101.UIGradient.Color = ColorSequence.new(v109.top, v109.bottom)
+		p101.Outer.Color = v109.outline
+		p101.TitleLabel.UIStroke.Color = v109.outline
+		v104.BackgroundColor3 = v109.outline
+		v105.UIStroke.Color = v109.outline
+		v106.Badge.PercentLabel.UIStroke.Color = v109.outline
+	end
+	v_u_11.showModel(p101.Icon, v_u_5.Crates[p102])
+	return v_u_100(v104, v103.contents, v107)
+end
+function v12.init(p111, p_u_112, p_u_113) -- name: init
+	-- upvalues: (copy) v_u_11, (copy) v_u_34, (copy) v_u_13, (copy) v_u_49, (copy) v_u_10, (copy) v_u_110, (copy) v_u_6, (copy) v_u_2
+	local v_u_114 = p111:WaitForChild("CrateHeading")
+	local v_u_115 = p111:WaitForChild("CrateRow")
+	local v_u_116 = v_u_115:WaitForChild("CrateCard")
+	local v_u_117 = p111.Parent
+	local v_u_118 = {}
+	v_u_114.Visible = false
+	v_u_115.Visible = false
+	v_u_116.Visible = false
+	if v_u_11.paidRandomRestricted() then
+		v_u_115:Destroy()
+		v_u_114:Destroy()
+		return
+	else
+		local v_u_119 = v_u_34()
+		if #v_u_119 == 0 then
+			v_u_116:Destroy()
+			v_u_114:Destroy()
+			v_u_115:Destroy()
+		else
+			local v_u_120 = {}
+			local v_u_121 = ""
+			local function v137() -- name: build
+				-- upvalues: (ref) v_u_13, (ref) v_u_49, (copy) v_u_119, (ref) v_u_10, (ref) v_u_121, (copy) v_u_120, (copy) v_u_118, (copy) v_u_116, (ref) v_u_110, (copy) v_u_115, (copy) p_u_112, (ref) v_u_6, (ref) v_u_11, (copy) v_u_114
+				local v122 = v_u_13:GetAttribute("BestRarity")
+				if typeof(v122) == "string" then
+					local v123 = v_u_49(v_u_119, table.find(v_u_10.Keys, v122) or 0)
+					local v124 = {}
+					for _, v125 in v123 do
+						local v126 = v125.crate
+						table.insert(v124, v126)
+					end
+					local v127 = table.concat(v124, ",")
+					if v127 ~= v_u_121 then
+						v_u_121 = v127
+						for _, v128 in v_u_120 do
+							v128:Destroy()
+						end
+						table.clear(v_u_120)
+						table.clear(v_u_118)
+						for v129, v_u_130 in v123 do
+							local v131 = v_u_116:Clone()
+							v131.Name = ("%*Card"):format(v_u_130.crate)
+							v131.LayoutOrder = v129
+							local v132 = v_u_118
+							local v133 = v_u_110(v131, v_u_130.crate)
+							table.insert(v132, v133)
+							local v134 = v_u_120
+							table.insert(v134, v131)
+							local v_u_135 = v131.BuyButton.Face.PriceLabel
+							v_u_135.Text = "..."
+							v131.Visible = true
+							v131.Parent = v_u_115
+							p_u_112(v131, function()
+								-- upvalues: (ref) v_u_6, (copy) v_u_130
+								v_u_6.PromptShopCrate:FireServer(v_u_130.crate)
+							end)
+							task.spawn(function()
+								-- upvalues: (ref) v_u_11, (copy) v_u_130, (copy) v_u_135
+								local v136 = v_u_11.getPrice(v_u_130.productId)
+								if v136 and v_u_135.Parent then
+									v_u_135.Text = v136
+								end
+							end)
+						end
+						v_u_114.Visible = true
+						v_u_115.Visible = true
+					end
+				else
+					return
+				end
+			end
+			v137()
+			v_u_13:GetAttributeChangedSignal("BestRarity"):Connect(v137)
+			v_u_6:WaitForChild("CrateUpdate").OnClientEvent:Connect(function(_, _, _, p138)
+				-- upvalues: (copy) p_u_113
+				if p138 == true then
+					p_u_113()
+				end
+			end)
+			v_u_2.RenderStepped:Connect(function(p139)
+				-- upvalues: (copy) v_u_117, (copy) v_u_118
+				if v_u_117.Visible then
+					for _, v140 in v_u_118 do
+						v140(p139)
+					end
+				end
+			end)
+		end
+	end
+end
+return v12
