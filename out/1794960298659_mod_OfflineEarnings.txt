@@ -1,0 +1,50 @@
+-- DATA
+{
+  capSeconds = 43200,
+  doubleProductId = 3717522758,
+  getLeaveScreenPayout = function(function: 0xa5070b8f628091f3),
+  getPayout = function(function: 0x3af5c701356e79cb),
+  getRewardSeconds = function(function: 0x815d21f0e6e76611),
+  incomeShare = 0.1,
+  leaveScreenSeconds = 28800,
+  minSeconds = 1800,
+  shouldShowPopup = function(function: 0xcf3e65ab0008ab9a),
+}
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("StackIncome"))
+local v_u_13 = {
+	["doubleProductId"] = 3717522758,
+	["incomeShare"] = 0.1,
+	["capSeconds"] = 43200,
+	["minSeconds"] = 1800,
+	["leaveScreenSeconds"] = 28800,
+	["getRewardSeconds"] = function(p2) -- name: getRewardSeconds
+		-- upvalues: (copy) v_u_13
+		if p2 < v_u_13.minSeconds then
+			return 0
+		end
+		local v3 = v_u_13.capSeconds
+		return math.min(p2, v3) * v_u_13.incomeShare
+	end,
+	["shouldShowPopup"] = function(p4, p5) -- name: shouldShowPopup
+		-- upvalues: (copy) v_u_13
+		local v6
+		if v_u_13.minSeconds <= p4 then
+			v6 = math.floor(p5) >= 1
+		else
+			v6 = false
+		end
+		return v6
+	end,
+	["getPayout"] = function(p7, p8, p9) -- name: getPayout
+		-- upvalues: (copy) v_u_1, (copy) v_u_13
+		local v10 = v_u_1.getStackBase(p7) * p8 / 3 * v_u_13.getRewardSeconds(p9)
+		return math.floor(v10)
+	end,
+	["getLeaveScreenPayout"] = function(p11, p12) -- name: getLeaveScreenPayout
+		-- upvalues: (copy) v_u_13
+		return v_u_13.getPayout(p11, p12, v_u_13.leaveScreenSeconds)
+	end
+}
+return v_u_13
