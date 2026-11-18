@@ -1,0 +1,6 @@
+#1795033693614 OK in 3.50s
+income/s	926143066406250000
+placeholder class	Part	24, 6, 6
+plot 1 st 11: true {   ok = true,   text = "You helped! 💛", } in 0.15s | helpers  -> 471277440 | timer 75:05 -> 58:08 | cash 5.721923925707871e+22 -> 5.721923925707871e+22 (+0)
+placeholder class	Part	24, 6, 6
+plot 1 st 3: true {   ok = true,   text = "You helped! 💛", } in 0.18s | helpers  -> 471277440 | timer 48:46 -> 31:50 | cash 5.721923925707871e+22 -> 5.721923925707871e+22 (+0)
