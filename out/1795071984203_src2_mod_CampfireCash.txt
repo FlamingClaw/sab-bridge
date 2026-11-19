@@ -1,0 +1,201 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = v_u_1.LocalPlayer
+local v_u_3 = require(script:WaitForChild("Visuals"))
+return {
+	["start"] = function() -- name: start
+		-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_1
+		local v_u_4 = true
+		local v_u_5 = nil
+		local v_u_6 = {}
+		local v_u_7 = {}
+		local v_u_8 = {}
+		local function v_u_14(p9) -- name: onBatch
+			-- upvalues: (copy) v_u_8, (copy) v_u_6, (ref) v_u_2, (ref) v_u_5, (copy) v_u_7, (ref) v_u_3
+			local v10 = p9:GetAttribute("CampfireBonus")
+			if typeof(v10) == "number" then
+				local v11 = v_u_8[p9]
+				v_u_8[p9] = v10
+				if typeof(p9:GetAttribute("CampfireBoost")) == "number" and (v11 and v10 > v11) then
+					local v12 = v_u_6[p9]
+					if v12 then
+						v12 = v12:FindFirstChild("CampfireCash")
+					end
+					if v12 then
+						v12:Emit(2)
+					end
+					local v13
+					if p9 == v_u_2 then
+						v13 = v_u_5
+					else
+						v13 = v_u_7[p9]
+					end
+					if v13 then
+						v_u_3.drawTag(v13, v10)
+					end
+				end
+			else
+				return
+			end
+		end
+		local v_u_15 = {}
+		local v_u_16 = v_u_5
+		local function v22(p_u_17) -- name: watch
+			-- upvalues: (copy) v_u_8, (copy) v_u_15, (copy) v_u_14
+			local v18 = p_u_17:GetAttribute("CampfireBonus")
+			v_u_8[p_u_17] = typeof(v18) ~= "number" and 0 or v18
+			local v19 = v_u_15
+			local v20 = p_u_17:GetAttributeChangedSignal("CampfireBonus")
+			local function v21()
+				-- upvalues: (ref) v_u_14, (copy) p_u_17
+				v_u_14(p_u_17)
+			end
+			table.insert(v19, v20:Connect(v21))
+		end
+		local v_u_23 = 0
+		local v_u_24 = Vector3.new(0, 0, 0)
+		local v_u_25 = nil
+		for _, v26 in v_u_1:GetPlayers() do
+			v22(v26)
+		end
+		local v27 = v_u_1.PlayerAdded
+		table.insert(v_u_15, v27:Connect(v22))
+		task.spawn(function()
+			-- upvalues: (ref) v_u_4, (ref) v_u_1, (copy) v_u_6, (ref) v_u_3, (ref) v_u_2, (copy) v_u_7, (ref) v_u_25, (ref) v_u_23, (ref) v_u_24, (ref) v_u_16
+			while v_u_4 do
+				for _, v28 in v_u_1:GetPlayers() do
+					local v29 = v28.Character
+					if v29 then
+						v29 = v29:FindFirstChild("HumanoidRootPart")
+					end
+					local v30 = typeof(v28:GetAttribute("CampfireBoost")) == "number"
+					local v31 = v_u_6[v28]
+					if v30 and (v29 and (not v31 or v31.Parent ~= v29)) then
+						if v31 then
+							v31:Destroy()
+						end
+						local v32 = Instance.new("Attachment")
+						v32.Name = "CampfireCashFx"
+						v_u_3.newBills().Parent = v32
+						if v_u_2:GetAttribute("GraphicsLow") ~= true then
+							v_u_3.newEmbers().Parent = v32
+						end
+						v32.Parent = v29
+						v_u_6[v28] = v32
+					else
+						if v30 or not v31 then
+							continue
+						end
+						v31:Destroy()
+						v_u_6[v28] = nil
+					end
+				end
+				for v33, v34 in v_u_6 do
+					if v33.Parent == v_u_1 then
+						continue
+					end
+					v34:Destroy()
+					v_u_6[v33] = nil
+				end
+				for _, v35 in v_u_1:GetPlayers() do
+					if v35 == v_u_2 then
+						continue
+					end
+					local v36 = v35:GetAttribute("CampfireBoost")
+					local v37 = v35.Character
+					local v38 = not v37 or v37:FindFirstChild("UpperTorso") or (v37:FindFirstChild("Torso") or v37:FindFirstChild("HumanoidRootPart"))
+					local v39 = v_u_7[v35]
+					if typeof(v36) == "number" and v38 then
+						if not v39 then
+							v39 = v_u_3.newTag(70, true)
+							v_u_7[v35] = v39
+						end
+						v39.Adornee = v38
+						local v40 = v35:GetAttribute("CampfireBonus")
+						v_u_3.drawTag(v39, typeof(v40) ~= "number" and 0 or v40)
+					else
+						if not v39 then
+							continue
+						end
+						v39:Destroy()
+						v_u_7[v35] = nil
+					end
+				end
+				for v41, v42 in v_u_7 do
+					if v41.Parent == v_u_1 then
+						continue
+					end
+					v42:Destroy()
+					v_u_7[v41] = nil
+				end
+				local v43 = v_u_2.Character
+				if v43 then
+					v43 = v43:FindFirstChild("HumanoidRootPart")
+				end
+				local v44 = v_u_2.Character
+				local v45 = not v44 or v44:FindFirstChild("UpperTorso") or (v44:FindFirstChild("Torso") or v44:FindFirstChild("HumanoidRootPart"))
+				local v46 = v_u_2:GetAttribute("CampfireBoost")
+				if typeof(v46) == "number" and (v43 and v45) then
+					v_u_25 = nil
+					local v47 = v_u_2:GetAttribute("CampfireBonus")
+					v_u_23 = typeof(v47) ~= "number" and 0 or v47
+					v_u_24 = v43.Position
+					if not v_u_16 then
+						v_u_16 = v_u_3.newTag(2000, false)
+					end
+					local v48 = v_u_16
+					v48.Adornee = v45
+					v_u_3.drawTag(v48, v_u_23)
+				elseif v_u_16 then
+					local v49 = v_u_2:GetAttribute("CampfireBonus")
+					if typeof(v49) == "number" then
+						local v50 = v_u_23
+						v_u_23 = math.max(v50, v49)
+						v_u_3.drawTag(v_u_16, v_u_23)
+					end
+					v_u_25 = v_u_25 or os.clock()
+					if os.clock() - v_u_25 >= 2 then
+						if v43 then
+							v_u_24 = v43.Position
+						end
+						if v_u_16 and v_u_23 > 0 then
+							v_u_3.flyToBase(v_u_24, v_u_23)
+						end
+						v_u_23 = 0
+						v_u_25 = nil
+						if v_u_16 then
+							v_u_16:Destroy()
+							v_u_16 = nil
+						end
+					end
+				end
+				task.wait(0.2)
+			end
+		end)
+		return function()
+			-- upvalues: (ref) v_u_4, (copy) v_u_15, (copy) v_u_8, (ref) v_u_16, (ref) v_u_23, (ref) v_u_3, (ref) v_u_24, (ref) v_u_25, (copy) v_u_6, (copy) v_u_7
+			v_u_4 = false
+			for _, v51 in v_u_15 do
+				v51:Disconnect()
+			end
+			table.clear(v_u_15)
+			table.clear(v_u_8)
+			if v_u_16 and v_u_23 > 0 then
+				v_u_3.flyToBase(v_u_24, v_u_23)
+			end
+			v_u_23 = 0
+			v_u_25 = nil
+			if v_u_16 then
+				v_u_16:Destroy()
+				v_u_16 = nil
+			end
+			for _, v52 in v_u_6 do
+				v52:Destroy()
+			end
+			table.clear(v_u_6)
+			for _, v53 in v_u_7 do
+				v53:Destroy()
+			end
+			table.clear(v_u_7)
+		end
+	end
+}
