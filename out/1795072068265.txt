@@ -1,0 +1,56 @@
+#1795072068265 OK in 0.00s
+seated	LogSeat	CampfireBoost	200	running	true	Help	true
+01:00:16 help refused for GOBBLE's wax: Walk up to the wax station to help!
+01:00:18 help refused for GOBBLE's wax: Walk up to the wax station to help!
+01:00:20 help refused for GOBBLE's wax: Walk up to the wax station to help!
+01:00:39 ROLL ApplePieButter [Picnic] = TARGET
+01:00:42 BOUGHT Apple Pie Butter for $0 via hold
+01:00:42 team: wax - placing a butter
+01:00:44 WAXED Apple Pie Butter #3 at 7 via zap
+01:00:44 team: farm
+01:01:05 ROLL ApplePieButter [Picnic] = TARGET
+01:01:11 BUY REFUSED: cash short? have $74.77Sx, price $3.125Qn
+01:01:19 BOUGHT Apple Pie Butter for $0 via zap
+01:01:20 team: wax - placing a butter
+01:01:20 WAXED Apple Pie Butter #4 at 10 via zap
+01:01:21 team: farm
+01:01:24 HELPED GOBBLE's wax (station 1)
+01:01:26 HELPED GOBBLE's wax (station 3)
+01:01:28 help refused for GOBBLE's wax: Walk up to the wax station to help!
+01:01:29 team: full - every station is busy
+01:01:31 team: farm
+01:01:38 Picnic Crate is waiting on your stand
+01:01:39 OPENED Picnic Crate -> Cinnamon Roll Butter (no window)
+01:01:42 SOLD Cinnamon Roll Butter
+01:01:44 HELPED StandingGino's wax (station 8)
+01:01:46 HELPED StandingGino's wax (station 14)
+01:01:48 HELPED StandingGino's wax (station 16)
+01:01:50 HELPED StandingGino's wax (station 10)
+01:01:52 help refused for StandingGino's wax: Walk up to the wax station to help!
+01:01:53 help refused for StandingGino's wax: Walk up to the wax station to help!
+01:01:55 help refused for StandingGino's wax: Walk up to the wax station to help!
+01:02:59 HELPED StandingGino's wax (station 18)
+01:03:01 HELPED StandingGino's wax (station 17)
+01:03:40 Picnic Crate is waiting on your stand
+01:03:46 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+01:03:49 SOLD Cantaloupe Butter
+01:05:09 help refused for StandingGino's wax: Walk up to the wax station to help!
+01:05:40 Picnic Crate is waiting on your stand
+01:05:44 Picnic Crate found waiting on your stand
+01:05:50 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+01:05:53 SOLD Cantaloupe Butter
+01:07:41 Sugar Rush Crate is waiting on your stand
+01:07:41 Sugar Rush Crate is not ticked - leaving it to the game
+HX:	helped 26 waxes here | none to help right now	n	26	waits	nil
+skip	3fb9b4f46aa0	Walk up to the wax station to help!
+skip	97d9301aa9d5	Walk up to the wax station to help!
+skip	9014bbbb2614	Walk up to the wax station to help!
+skip	8124afe17c6d	Walk up to the wax station to help!
+skip	6060db792f1d	Walk up to the wax station to help!
+skip	ac57eba6bc0d	Walk up to the wax station to help!
+skip	2f695586bc42	Walk up to the wax station to help!
+skip	4223ff55a718	Walk up to the wax station to help!
+skip	3e97585d8a3c	Walk up to the wax station to help!
+skip	ffe34e68e78f	Walk up to the wax station to help!
+skip	2c19617a06de	Walk up to the wax station to help!
+skip	48214daed8a9	Walk up to the wax station to help!
