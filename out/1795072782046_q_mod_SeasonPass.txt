@@ -1,0 +1,88 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("RunService")
+local v3 = {}
+local v_u_4 = { "collect", "stack", "help" }
+function v3.define(p_u_5) -- name: define
+	-- upvalues: (copy) v_u_2, (copy) v_u_1, (copy) v_u_4
+	if v_u_2:IsStudio() then
+		for _, v6 in { "startsAt", "endsAt", "claimEndsAt" } do
+			local v7 = p_u_5.id .. v6:sub(1, 1):upper() .. v6:sub(2)
+			local v8 = v_u_1:GetAttribute(v7)
+			if typeof(v8) ~= "number" then
+				continue
+			end
+			warn((("%* Season Pass: Studio date override %* = %*"):format(p_u_5.id, v7, v8)))
+			p_u_5[v6] = v8
+		end
+	end
+	p_u_5.questById = {}
+	for _, v9 in p_u_5.quests do
+		p_u_5.questById[v9.id] = v9
+	end
+	function p_u_5.day(p10) -- name: day
+		return p10 // 86400
+	end
+	function p_u_5.isLive(p11) -- name: isLive
+		-- upvalues: (copy) p_u_5
+		local v12
+		if p_u_5.startsAt <= p11 then
+			v12 = p11 < p_u_5.endsAt
+		else
+			v12 = false
+		end
+		return v12
+	end
+	function p_u_5.pickQuests(p13) -- name: pickQuests
+		-- upvalues: (copy) p_u_5, (ref) v_u_4
+		local v_u_14 = Random.new(p13)
+		local v_u_15 = {}
+		local v_u_16 = {}
+		local function v23(p17) -- name: pickFrom
+			-- upvalues: (ref) p_u_5, (copy) v_u_16, (copy) v_u_14, (copy) v_u_15
+			local v18 = {}
+			for _, v19 in p_u_5.quests do
+				if v_u_16[v19.id] or p17 ~= nil and v19.slot ~= p17 then
+					continue
+				end
+				local v20 = v19.id
+				table.insert(v18, v20)
+			end
+			if #v18 ~= 0 then
+				local v21 = v18[v_u_14:NextInteger(1, #v18)]
+				v_u_16[v21] = true
+				local v22 = v_u_15
+				table.insert(v22, v21)
+			end
+		end
+		for _, v24 in v_u_4 do
+			v23(v24)
+		end
+		if #v_u_15 < p_u_5.questsPerDay then
+			local v25 = #v_u_15
+			v23("any")
+			if #v_u_15 ~= v25 then
+				continue
+			end
+		end
+		return v_u_15
+	end
+	function p_u_5.pointsFor(p26) -- name: pointsFor
+		-- upvalues: (copy) p_u_5
+		local v27 = #p_u_5.rankCosts
+		local v28 = 0
+		for v29 = 1, math.min(p26, v27) do
+			v28 = v28 + p_u_5.rankCosts[v29]
+		end
+		return v28
+	end
+	function p_u_5.rankOf(p30) -- name: rankOf
+		-- upvalues: (copy) p_u_5
+		local v31 = 0
+		while v31 < #p_u_5.rankCosts and p_u_5.pointsFor(v31 + 1) <= p30 do
+			v31 = v31 + 1
+		end
+		return v31
+	end
+	return p_u_5
+end
+return v3
