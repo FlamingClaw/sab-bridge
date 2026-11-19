@@ -1,0 +1,29 @@
+#1795072157133 OK in 0.12s
+== Money total x71.44 (Every boost multiplies your stack's income)
+   value=x20 | name=Money tier
+   value=+15% | note=Friends and guildmates in your server | name=Friend Boost
+   value=+50% | name=VIP
+   value=+50% | name=Pets
+   value=+19% | note=Guild level +13% · Guild Money +6% | name=Guild
+   value=+16% | note=16 rarities complete | name=Index rows
+== Luck total 15 (Butters drawn every pull, the best one kept)
+   value=+2 | name=Base luck
+   value=+5 | note=More money, more luck | name=Butters you can afford
+   value=+3 | name=Pets
+   value=+3 | name=Guild pet nearby
+   value=+2 | name=Guild level
+== Crates total +0% (More crates from the lever)
+== Wax speed total +50% (How much faster your waxes dry)
+   value=+50% | name=Fast Wax
+   value=30% | note=Of your waxes start half done | name=Head start pets | extra=true
+== Glaze chance total 2.4% (Chance a butter comes out glazed when its wax finishes)
+   value=2.3% | name=Golden chance | extra=true
+   value=0.05% | name=Choco chance | extra=true
+   value=0.02% | name=Brûlée chance | extra=true
+   value=+2% | note=Golden only | name=Guild Glaze upgrade
+== Away money total x37.5 (What you earn while you're offline)
+   value=x20 | name=Money tier
+   value=+50% | name=VIP
+   value=+25% | name=Guild level
+== Butter price total Full price (Off every butter you buy)
+team now	farm
