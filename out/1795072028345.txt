@@ -1,0 +1,45 @@
+#1795072028345 OK in 0.01s
+Nighttime child	Fireflies	ModuleScript
+Nighttime child	Campfire	ModuleScript
+Nighttime child	Layout	ModuleScript
+Nighttime child	SitPrompts	ModuleScript
+Nighttime child	PlayerGlows	ModuleScript
+Nighttime child	CampfireCash	ModuleScript
+Campers child	Prompts	ModuleScript
+Campers child	Boost	ModuleScript
+ok	SitPrompts	1007
+ok	Layout	1182
+ok	Campers_Boost	5577
+ok	Campers_Prompts	1842
+NightSeats [Folder]
+  BenchLog [Part]
+  BenchLog [Part]
+  BenchLog [Part]
+  LogSeat [Seat]
+    SeatWeld [Weld]
+    ProximityPrompt [ProximityPrompt]
+  LogSeat [Seat]
+    ProximityPrompt [ProximityPrompt]
+    SeatWeld [Weld]
+  LogSeat [Seat]
+    ProximityPrompt [ProximityPrompt]
+  CutFace [Part]
+  BoostSign [Part]
+    CampfireBoostSign [BillboardGui]
+      Card [Frame]
+  LogSeat [Seat]
+    ProximityPrompt [ProximityPrompt]
+    SeatWeld [Weld]
+  CutFace [Part]
+  CutFace [Part]
+  CutFace [Part]
+  LogSeat [Seat]
+    ProximityPrompt [ProximityPrompt]
+    SeatWeld [Weld]
+  LogSeat [Seat]
+    ProximityPrompt [ProximityPrompt]
+  CutFace [Part]
+  CutFace [Part]
+seat	Workspace.NightSeats.LogSeat	occupant check	true
+seatweld	Weld	Workspace.o_oFlame3.HumanoidRootPart
+hrp pos	21.615707397460938, 2.8252477645874023, -23.678680419921875	seat pos	21.615707397460938, 1.299996018409729, -23.678680419921875
