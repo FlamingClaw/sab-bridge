@@ -1,0 +1,13 @@
+#1795072093979 OK in 7.77s
+candidates	13
+start	seat	nil	weld	false	pos	21.615707397460938, 3.2060251235961914, -23.678680419921875	boost	nil
+station	Workspace.Plots.4.WaxStations.18	placeholder	-28.415987014770508, 68.69932556152344, 197.0323486328125	size	24, 6, 6	pivot	-35.308223724365234, 72.10494995117188, 206.01449584960938	dist ph-pivot	11.822866439819336
+  on top	seat	nil	weld	false	pos	-28.415987014770508, 74.49525451660156, 197.0323486328125	boost	nil
+  help on top:	true	{   ok = true,   text = "You helped! 💛", }	3
+station	Workspace.Plots.1.WaxStations.9	placeholder	-28.415916442871094, 35.999393463134766, -197.03236389160156	size	24, 6, 6	pivot	-35.30814743041992, 39.40501022338867, -206.01449584960938	dist ph-pivot	11.82284927368164
+  on top	seat	nil	weld	false	pos	-28.60407829284668, 36.06410598754883, -197.174072265625	boost	nil
+  help on top:	true	{   ok = true,   text = "You helped! 💛", }	3
+station	Workspace.Plots.1.WaxStations.11	placeholder	0.00000680568109601154, 35.9993896484375, -206.67825317382812	size	24, 6, 6	pivot	0.000009298717486672103, 39.40501022338867, -218	dist ph-pivot	11.822867393493652
+  on top	seat	nil	weld	false	pos	0.000022831532987765968, 41.77818298339844, -206.67825317382812	boost	nil
+  help on top:	true	{   ok = true,   text = "You helped! 💛", }	3
+back	seat	nil	weld	false	pos	21.615707397460938, 3.2060251235961914, -23.678680419921875	boost	nil
