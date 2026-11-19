@@ -1,0 +1,198 @@
+#1795072816099 OK in 0.29s
+== CrateAction	true
+  ok=false
+== HalloweenAction	true
+  resetsAt=1795132800 live=false bonusTreats=100 pass=false bonus=false claimed={..} bonusReady=false treats=2100 bonusQuests=4 rank=12
+  quest 1: id=collect25 | text=Collect your cash 25 times | done=false | claimed=false | goal=25 | treats=110 | kind=collect | progress=0 | how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.
+  quest 2: id=stack6 | text=Wax 6 butters | done=false | claimed=false | goal=6 | treats=110 | kind=stack | progress=0 | how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.
+  quest 3: id=help3 | text=Help 3 players' wax | done=false | claimed=false | goal=3 | treats=130 | kind=help | progress=0 | how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.
+  quest 4: id=legend1 | text=Wax a Legendary or better butter | done=false | claimed=false | goal=1 | treats=150 | kind=rare | progress=0 | how=Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.
+  quest 5: id=buy8 | text=Buy 8 butters | done=false | claimed=false | goal=8 | treats=70 | kind=buy | progress=0 | how=Pull the lever, then buy the butter it rolls with your cash.
+== ThanksgivingAction	true
+  resetsAt=1795132800 bonusPoints=100 live=true pass=false rank=4 claimed={..} bonusReady=false bonusQuests=4 points=670 bonus=true
+  quest 1: id=collect25 | text=Collect your cash 25 times | done=true | claimed=true | goal=25 | kind=collect | points=110 | progress=25 | how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.
+  quest 2: id=stack6 | text=Wax 6 butters | done=true | claimed=true | goal=6 | kind=stack | points=110 | progress=6 | how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.
+  quest 3: id=help3 | text=Help 3 players' wax | done=true | claimed=true | goal=3 | kind=help | points=130 | progress=3 | how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.
+  quest 4: id=legend1 | text=Wax a Legendary or better butter | done=true | claimed=true | goal=1 | kind=rare | points=150 | progress=1 | how=Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.
+  quest 5: id=buy8 | text=Buy 8 butters | done=true | claimed=true | goal=8 | kind=buy | points=70 | progress=8 | how=Pull the lever, then buy the butter it rolls with your cash.
+== guild tasks: resetsAt=1795132800 bonusPoints=75 done=6 bonus=true bonusXp=500
+  task 1: id=help6 | text=Super Helper | xp=400 | desc=Help 4 waxes | goal=4 | done=true | points=60 | progress=4 | kind=help
+  task 2: id=stack25 | text=Stack 6 Butters | xp=350 | desc=Add 6 butters to your stack | goal=6 | done=true | points=52 | progress=6 | kind=stack
+  task 3: id=together15 | text=Bake Together | xp=250 | desc=Play for 10 minutes with a guild member | goal=10 | done=true | points=38 | progress=10 | kind=together
+  task 4: id=pull50 | text=Pull 10 Times | xp=200 | desc=Pull the lever 10 times | goal=10 | done=true | points=30 | progress=10 | kind=pull
+  task 5: id=rare1 | text=Something Special | xp=200 | desc=Stack a Sugar Rush butter or rarer | goal=1 | done=true | points=30 | progress=1 | kind=rare
+  task 6: id=play30 | text=Play 15 Minutes | xp=150 | desc=Play for 15 minutes | goal=15 | done=true | points=22 | progress=15 | kind=minutes
+ClanConfig keys:
+  	taskBonus
+  	roleNames
+  	bar
+  	tasks
+  	achievements
+  	podiumColors
+  	leagues
+  	levels
+  	jarRewards
+  	emblems
+  	help
+  	roleIcons
+  	shop
+  	settingNames
+  	taskById
+  	settings
+  	shopDaily
+  	milestones
+  	jarPerMember
+  	raceRewards
+  	perks
+  	colors
+  	roleImages
+  	weeklyBands
+  	roleInfo
+{
+  [1] = {
+    desc = "Play for 15 minutes",
+    goal = 15,
+    id = "play30",
+    kind = "minutes",
+    points = 22,
+    text = "Play 15 Minutes",
+    xp = 150,
+  },
+  [2] = {
+    desc = "Play for 30 minutes",
+    goal = 30,
+    id = "play60",
+    kind = "minutes",
+    points = 38,
+    text = "Play 30 Minutes",
+    xp = 250,
+  },
+  [3] = {
+    desc = "Play for 1 hour",
+    goal = 60,
+    id = "play120",
+    kind = "minutes",
+    points = 60,
+    text = "Play 1 Hour",
+    xp = 400,
+  },
+  [4] = {
+    desc = "Play for 10 minutes with a guild member",
+    goal = 10,
+    id = "together15",
+    kind = "together",
+    points = 38,
+    text = "Bake Together",
+    xp = 250,
+  },
+  [5] = {
+    desc = "Play for 15 minutes with a guild member",
+    goal = 15,
+    id = "together30",
+    kind = "together",
+    points = 52,
+    text = "Best Buddies",
+    xp = 350,
+  },
+  [6] = {
+    desc = "Help 2 waxes",
+    goal = 2,
+    id = "help3",
+    kind = "help",
+    points = 38,
+    text = "Helping Hands",
+    xp = 250,
+  },
+  [7] = {
+    desc = "Help 4 waxes",
+    goal = 4,
+    id = "help6",
+    kind = "help",
+    points = 60,
+    text = "Super Helper",
+    xp = 400,
+  },
+  [8] = {
+    desc = "Add 3 butters to your stack",
+    goal = 3,
+    id = "stack10",
+    kind = "stack",
+    points = 30,
+    text = "Stack 3 Butters",
+    xp = 200,
+  },
+  [9] = {
+    desc = "Add 6 butters to your stack",
+    goal = 6,
+    id = "stack25",
+    kind = "stack",
+    points = 52,
+    text = "Stack 6 Butters",
+    xp = 350,
+  },
+  [10] = {
+    desc = "Add 10 butters to your stack",
+    goal = 10,
+    id = "stack50",
+    kind = "stack",
+    points = 75,
+    text = "Stack 10 Butters",
+    xp = 500,
+  },
+  [11] = {
+    desc = "Stack a {rarity} butter or rarer",
+    drop = 1,
+    goal = 1,
+    id = "rare1",
+    kind = "rare",
+    points = 30,
+    text = "Something Special",
+    xp = 200,
+  },
+  [12] = {
+    desc = "Stack 3 {rarity} butters or rarer",
+    drop = 2,
+    goal = 3,
+    id = "rare3",
+    kind = "rare",
+    points = 60,
+    text = "Rare Collector",
+    xp = 400,
+  },
+  [13] = {
+    desc = "Pull the lever 10 times",
+    goal = 10,
+    id = "pull50",
+    kind = "pull",
+    points = 30,
+    text = "Pull 10 Times",
+    xp = 200,
+  },
+  [14] = {
+    desc = "Pull the lever 25 times",
+    goal = 25,
+    id = "pull150",
+    kind = "pull",
+    points = 52,
+    text = "Pull 25 Times",
+    xp = 350,
+  },
+  [15] = {
+    desc = "Buy 5 butters",
+    goal = 5,
+    id = "buy20",
+    kind = "buy",
+    points = 30,
+    text = "Buy 5 Butters",
+    xp = 200,
+  },
+  [16] = {
+    desc = "Buy 15 butters",
+    goal = 15,
+    id = "buy50",
+    kind = "buy",
+    points = 52,
+    text = "Buy 15 Butters",
+    xp = 350,
+  },
+}
