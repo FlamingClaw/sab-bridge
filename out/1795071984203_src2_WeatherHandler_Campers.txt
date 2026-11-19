@@ -1,0 +1,36 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v2 = v_u_1:WaitForChild("Modules")
+local v_u_3 = require(v2:WaitForChild("AdminShowConfig")).Show
+local v4 = v2:WaitForChild("WeatherConfig"):WaitForChild("Nighttime")
+local v_u_5 = require(v4:WaitForChild("Campfire"))
+local v_u_6 = require(v4:WaitForChild("Layout"))
+local v_u_7 = require(v4:WaitForChild("SitPrompts"))
+local v_u_8 = require(v4:WaitForChild("CampfireCash"))
+local v_u_9 = require(script:WaitForChild("Boost"))
+local v_u_10 = require(script:WaitForChild("Prompts"))
+local v11 = {}
+local v_u_12 = nil
+local function v_u_18() -- name: refresh
+	-- upvalues: (copy) v_u_1, (copy) v_u_3, (ref) v_u_12, (copy) v_u_7, (copy) v_u_8, (copy) v_u_9, (copy) v_u_6, (copy) v_u_5
+	local v13 = (v_u_1:GetAttribute(v_u_3.WeatherAttribute) or "") ~= ""
+	if v13 and not v_u_12 then
+		local v14 = { v_u_7.start(), v_u_8.start(), v_u_9.start() }
+		for _, v15 in v_u_6.Campfires do
+			local v16 = v_u_5.build
+			table.insert(v14, v16(v15))
+		end
+		v_u_12 = v14
+	elseif not v13 and v_u_12 then
+		for _, v17 in v_u_12 do
+			v17()
+		end
+		v_u_12 = nil
+	end
+end
+function v11.init() -- name: init
+	-- upvalues: (copy) v_u_10, (copy) v_u_1, (copy) v_u_3, (copy) v_u_18
+	v_u_10.start()
+	v_u_1:GetAttributeChangedSignal(v_u_3.WeatherAttribute):Connect(v_u_18)
+	v_u_18()
+end
+return v11
