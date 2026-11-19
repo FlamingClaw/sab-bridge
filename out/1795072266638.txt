@@ -1,0 +1,8 @@
+#1795072266638 ERROR in 0.01s
+my station 1	144.2651824951172, 3.299408435821533, 36.69542694091797	->	Hitbox(Part 0.3..6.3) | SquishyPlaceHolder(Part 0.3..6.3) | Base(Part -74.8..75.2) | Baseplate(Part -253.0..247.0)
+plot1 st9	-28.415916442871094, 35.999393463134766, -197.03236389160156	->	SquishyPlaceHolder(Part 33.0..39.0) | FloorPart(Part 31.5..33.0) | Mesh(MeshPart 13.0..25.8) | Base(Part -74.8..75.2) | Baseplate(Part -253.0..247.0)
+ERROR: SquishyPlaceHolder is not a valid member of Model "Workspace.Plots.4.WaxStations.18"
+[string "CoJHrUqzWSMuTvANCpQH"]:366
+cmd1795072266638:20
+[string "CoJHrUqzWSMuTvANCpQH"]:366
+[string "CoJHrUqzWSMuTvANCpQH"]:366 function runCmd
