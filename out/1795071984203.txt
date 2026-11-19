@@ -1,0 +1,91 @@
+#1795071984203 OK in 0.16s
+ok	WeatherHandler_Campers	1329
+ok	WeatherHandler	15577
+ok	StatsHandler	5074
+ok	IdleStationCull	6439
+ok	mod_Campfire	10746
+ok	mod_CampfireCash	5548
+ok	mod_Nighttime	1844
+ok	ClanHandler_Prompts	14842
+require	Campfire	true	{
+  build = function(function: 0x1abfe48b50fafdd1),
+}
+require	CampfireCash	true	{
+  start = function(function: 0x964b8a7ddc25ae14),
+}
+require	Nighttime	true	{
+  Start = function(function: 0xf1246c286f0fd8ac),
+  Weather = {
+    Color = Color3(0.54902, 0.509804, 0.921569),
+    Effect = "1.5x Roll Luck",
+    From = 1794682800,
+    Icon = "🌙",
+    Id = "Nighttime",
+    Kind = "Luck",
+    Look = "Nighttime",
+    MaxSeconds = 480,
+    MinSeconds = 480,
+    Name = "Cozy Night",
+    Value = 1.5,
+  },
+}
+GetStats():	true	{
+  groups = {
+    [1] = {
+      icon = "💵",
+      key = "Money",
+      sources = {...},
+      sub = "Every boost multiplies your stack's income",
+      title = "Money",
+      total = "x257.17",
+    },
+    [2] = {
+      icon = "🍀",
+      key = "Luck",
+      sources = {...},
+      sub = "Butters drawn every pull, the best one kept",
+      title = "Luck",
+      total = "15",
+    },
+    [3] = {
+      icon = "📦",
+      key = "Crates",
+      sources = {...},
+      sub = "More crates from the lever",
+      title = "Crates",
+      total = "+0%",
+    },
+    [4] = {
+      icon = "🕯️",
+      key = "Wax",
+      sources = {...},
+      sub = "How much faster your waxes dry",
+      title = "Wax speed",
+      total = "+80%",
+    },
+    [5] = {
+      icon = "✨",
+      key = "Glaze",
+      sources = {...},
+      sub = "Chance a butter comes out glazed when its wax finishes",
+      title = "Glaze chance",
+      total = "4.7%",
+    },
+    [6] = {
+      icon = "🌙",
+      key = "Away",
+      sources = {...},
+      sub = "What you earn while you're offline",
+      title = "Away money",
+      total = "x37.5",
+    },
+    [7] = {
+      icon = "🏷️",
+      key = "Price",
+      sources = {...},
+      sub = "Off every butter you buy",
+      title = "Butter price",
+      total = "Full price",
+    },
+  },
+}
