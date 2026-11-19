@@ -1,0 +1,51 @@
+local v_u_1 = game:GetService("Players")
+local v2 = {}
+local function v_u_9() -- name: apply
+	-- upvalues: (copy) v_u_1
+	local v3 = workspace:FindFirstChild("NightSeats")
+	if v3 then
+		local v4 = v_u_1.LocalPlayer.Character
+		if v4 then
+			v4 = v4:FindFirstChildOfClass("Humanoid")
+		end
+		if v4 then
+			v4 = v4.SeatPart
+		end
+		local v5
+		if v4 == nil then
+			v5 = false
+		else
+			v5 = v4.Name == "LogSeat"
+		end
+		for _, v6 in v3:GetChildren() do
+			if not v6:IsA("Seat") then
+				continue
+			end
+			local v7 = v6:FindFirstChildOfClass("ProximityPrompt")
+			local v8 = not v5
+			if v8 then
+				v8 = v6.Occupant == nil
+			end
+			if not v7 or v7.Enabled == v8 then
+				continue
+			end
+			v7.Enabled = v8
+		end
+	end
+end
+function v2.start() -- name: start
+	-- upvalues: (copy) v_u_9
+	local v_u_10 = true
+	task.spawn(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_9
+		while v_u_10 do
+			v_u_9()
+			task.wait(0.1)
+		end
+	end)
+	return function()
+		-- upvalues: (ref) v_u_10
+		v_u_10 = false
+	end
+end
+return v2
