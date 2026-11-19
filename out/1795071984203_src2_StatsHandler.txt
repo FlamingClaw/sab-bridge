@@ -1,0 +1,189 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v3 = v1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainGui"):WaitForChild("StatsGui")
+local v4 = v3:WaitForChild("Well")
+local v_u_5 = v4:WaitForChild("List")
+local v_u_6 = v4:WaitForChild("GroupTemplate")
+local v_u_7 = v_u_6:WaitForChild("SourceTemplate")
+local v_u_8 = v2:WaitForChild("Remotes"):WaitForChild("GetStats")
+local v_u_9 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_10 = v_u_7:WaitForChild("Value").TextColor3
+local v_u_11 = v_u_7:WaitForChild("Label").TextColor3
+local v_u_12 = v_u_7:WaitForChild("Note").TextColor3
+local v_u_13 = {
+	["name"] = "No boosts yet",
+	["value"] = "",
+	["extra"] = true
+}
+local v14 = {}
+local v_u_15 = v_u_9.newPanel("StatsGui", v3)
+local v_u_16 = v_u_9.fitCanvas(v_u_5)
+local v_u_17 = {}
+local v_u_18 = {}
+local v_u_19 = nil
+local v_u_20 = false
+local function v_u_31(p21, p22, p23) -- name: addLine
+	-- upvalues: (copy) v_u_7, (copy) v_u_12, (copy) v_u_11, (copy) v_u_10
+	local v24 = v_u_7:Clone()
+	v24.Name = ("Source%*"):format(p23)
+	v24.LayoutOrder = p23
+	local v25 = v24:FindFirstChild("Label")
+	local v26 = v24:FindFirstChild("Value")
+	local v27 = v24:FindFirstChild("Note")
+	local v28 = 24
+	v25.Text = p22.name
+	v26.Text = p22.value or ""
+	local v29
+	if p22.extra then
+		v29 = v_u_12
+	else
+		v29 = v_u_11
+	end
+	v25.TextColor3 = v29
+	local v30
+	if p22.extra then
+		v30 = v_u_11
+	else
+		v30 = v_u_10
+	end
+	v26.TextColor3 = v30
+	if p22.note then
+		v27.Text = p22.note
+		v27.Visible = true
+		v28 = v28 + 16
+	end
+	v24.Size = UDim2.new(1, 0, 0, v28)
+	v24.Visible = true
+	v24.Parent = p21
+	return v28
+end
+local function v_u_41(p32, p33) -- name: drawSources
+	-- upvalues: (copy) v_u_18, (copy) v_u_13, (copy) v_u_31
+	local v34 = p32:FindFirstChild("Sources")
+	local v35 = v_u_18[p33.key] == true
+	for _, v36 in v34:GetChildren() do
+		if not v36:IsA("Frame") then
+			continue
+		end
+		v36:Destroy()
+	end
+	p32:FindFirstChild("Header"):FindFirstChild("Chevron").Text = v35 and "\226\150\178" or "\226\150\188"
+	v34.Visible = v35
+	if v35 then
+		local v37 = 0
+		local v38
+		if #p33.sources > 0 then
+			v38 = p33.sources
+		else
+			v38 = { v_u_13 }
+		end
+		for v39, v40 in v38 do
+			v37 = v37 + (v_u_31(v34, v40, v39) + 2)
+		end
+		v34.Size = UDim2.new(1, 0, 0, v37)
+		p32.Size = UDim2.new(1, 0, 0, v37 + 66 + 10)
+	else
+		p32.Size = UDim2.new(1, 0, 0, 66)
+	end
+end
+local function v_u_47(p42, p43) -- name: cardFor
+	-- upvalues: (copy) v_u_17, (copy) v_u_6, (copy) v_u_5, (copy) v_u_9, (copy) v_u_18, (ref) v_u_19, (copy) v_u_41, (copy) v_u_16
+	local v44 = v_u_17[p42.key]
+	if not v44 then
+		v44 = v_u_6:Clone()
+		v44:FindFirstChild("SourceTemplate"):Destroy()
+		v44.Name = p42.key
+		v44.Visible = true
+		v44.Parent = v_u_5
+		v_u_17[p42.key] = v44
+		local v_u_45 = p42.key
+		v_u_9.bindTap(v44:FindFirstChild("Header"):FindFirstChild("Hit"), function()
+			-- upvalues: (ref) v_u_9, (ref) v_u_18, (copy) v_u_45, (ref) v_u_19, (ref) v_u_41, (ref) v_u_17, (ref) v_u_16
+			v_u_9.click()
+			v_u_18[v_u_45] = not v_u_18[v_u_45]
+			if v_u_19 then
+				for _, v46 in v_u_19.groups do
+					if v46.key ~= v_u_45 then
+						continue
+					end
+					v_u_41(v_u_17[v_u_45], v46)
+				end
+			end
+			v_u_16()
+		end)
+	end
+	v44.LayoutOrder = p43
+	return v44
+end
+local function v_u_60(p48) -- name: render
+	-- upvalues: (ref) v_u_19, (copy) v_u_47, (copy) v_u_41, (copy) v_u_17, (copy) v_u_16
+	v_u_19 = p48
+	local v49 = {}
+	for v50, v51 in p48.groups do
+		local v52 = v_u_47(v51, v50)
+		local v53 = v52:FindFirstChild("Header")
+		v49[v51.key] = true
+		local v54 = v51.icon
+		v53:FindFirstChild("Icon").Text = v54
+		local v55 = v51.title
+		v53:FindFirstChild("Label").Text = v55
+		local v56 = v51.sub or ""
+		v53:FindFirstChild("Description").Text = v56
+		local v57 = v51.total
+		v53:FindFirstChild("Total").Text = v57
+		v_u_41(v52, v51)
+	end
+	for v58, v59 in v_u_17 do
+		if v49[v58] then
+			continue
+		end
+		v59:Destroy()
+		v_u_17[v58] = nil
+	end
+	v_u_16()
+end
+local function v_u_64() -- name: refresh
+	-- upvalues: (copy) v_u_8, (copy) v_u_15, (copy) v_u_60
+	local function v61()
+		-- upvalues: (ref) v_u_8
+		return v_u_8:InvokeServer()
+	end
+	local v62, v63 = pcall(v61)
+	if v62 then
+		if v63 and v_u_15.isOpen() then
+			v_u_60(v63)
+		end
+	else
+		warn("StatsHandler: GetStats failed:", v63)
+	end
+end
+function v14.open() -- name: open
+	-- upvalues: (copy) v_u_15, (copy) v_u_5, (ref) v_u_20, (copy) v_u_64, (copy) v_u_17, (copy) v_u_9
+	if v_u_15.isOpen() then
+		return
+	else
+		v_u_15.toggle()
+		if v_u_15.isOpen() then
+			v_u_5.CanvasPosition = Vector2.zero
+			if not v_u_20 then
+				v_u_20 = true
+				task.spawn(function()
+					-- upvalues: (ref) v_u_15, (ref) v_u_64, (ref) v_u_20
+					while v_u_15.isOpen() do
+						v_u_64()
+						task.wait(1)
+					end
+					v_u_20 = false
+				end)
+			end
+			task.defer(function()
+				-- upvalues: (ref) v_u_17, (ref) v_u_9
+				local v65 = v_u_17.Money
+				if v65 then
+					v_u_9.focusGamepad((v65:FindFirstChild("Header"):FindFirstChild("Hit")))
+				end
+			end)
+		end
+	end
+end
+return v14
