@@ -1,25 +1,19 @@
---id:1795071984203
+--id:1795072028345
 local B = ...
 local LS = game.Players.LocalPlayer.PlayerScripts.LocalScript
-local list = {
-  { LS.WeatherHandler.Campers, "WeatherHandler_Campers" },
-  { LS.WeatherHandler, "WeatherHandler" },
-  { LS.StatsHandler, "StatsHandler" },
-  { LS.IdleStationCull, "IdleStationCull" },
-  { game.ReplicatedStorage.Modules.WeatherConfig.Nighttime.Campfire, "mod_Campfire" },
-  { game.ReplicatedStorage.Modules.WeatherConfig.Nighttime.CampfireCash, "mod_CampfireCash" },
-  { game.ReplicatedStorage.Modules.WeatherConfig.Nighttime, "mod_Nighttime" },
-  { LS.ClanHandler.Prompts, "ClanHandler_Prompts" },
-}
+local N = game.ReplicatedStorage.Modules.WeatherConfig.Nighttime
+local list = { { N:FindFirstChild("SitPrompts"), "SitPrompts" }, { N:FindFirstChild("Layout"), "Layout" },
+  { LS.WeatherHandler.Campers:FindFirstChild("Boost"), "Campers_Boost" }, { LS.WeatherHandler.Campers:FindFirstChild("Prompts"), "Campers_Prompts" } }
+for _, c in ipairs(N:GetChildren()) do print("Nighttime child", c.Name, c.ClassName) end
+for _, c in ipairs(LS.WeatherHandler.Campers:GetChildren()) do print("Campers child", c.Name, c.ClassName) end
 for _, x in ipairs(list) do
-  local ok, src = pcall(decompile, x[1])
-  if ok and type(src) == "string" then B.post("src2_" .. x[2], src) print("ok", x[2], #src) else print("fail", x[2], tostring(src)) end
+  if x[1] then local ok, src = pcall(decompile, x[1]) if ok then B.post("src3_" .. x[2], src) print("ok", x[2], #src) end end
 end
-for _, k in ipairs({"Campfire", "CampfireCash", "Nighttime"}) do
-  local m = game.ReplicatedStorage.Modules.WeatherConfig.Nighttime
-  m = k == "Nighttime" and m or m[k]
-  local ok, v = pcall(require, m)
-  print("require", k, ok, ok and B.ser(v, 3):sub(1, 1500))
-end
-local ok, st = pcall(function() return game.ReplicatedStorage.Remotes.GetStats:InvokeServer() end)
-print("GetStats():", ok, B.ser(st, 3):sub(1, 3000))
+local ns = workspace.NightSeats
+print(B.tree(ns, 3, true))
+local LP = game.Players.LocalPlayer
+local hum = LP.Character.Humanoid
+print("seat", hum.SeatPart and hum.SeatPart:GetFullName(), "occupant check", hum.SeatPart and hum.SeatPart.Occupant == hum)
+local w = hum.SeatPart and hum.SeatPart:FindFirstChild("SeatWeld")
+print("seatweld", w and w.ClassName, w and w.Part1 and w.Part1:GetFullName())
+print("hrp pos", LP.Character.HumanoidRootPart.Position, "seat pos", hum.SeatPart and hum.SeatPart.Position)
