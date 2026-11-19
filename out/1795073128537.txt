@@ -1,0 +1,14 @@
+#1795073128537 OK in 45.69s
+running	true	| Quests	true	Campfire	true	Ghost	false	Help	true
+quests:	all quests done for today	| pull left	0	collect left	0	| events	1	| AutoRoll on	true
+camp:	no campfire right now (it comes with every weather event)
+01:25:55 Picnic Crate is waiting on your stand
+01:25:55 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+01:25:58 SOLD Cantaloupe Butter
+01:25:59 ROLL ApplePieButter [Picnic] = TARGET
+01:26:02 BOUGHT Apple Pie Butter for $0 via hold
+01:26:02 team: wax - placing a butter
+01:26:05 WAXED Apple Pie Butter #1 at 9 via zap
+01:26:05 team: farm
+01:26:05 HELPED Sterling's wax (station 8)
+config:	saved as apple pie
