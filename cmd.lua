@@ -1,22 +1,28 @@
---id:1795072266638
+--id:1795072641484
 local B = ...
-local LP = game.Players.LocalPlayer
-local function column(pos, label)
-  local rp = RaycastParams.new() rp.FilterType = Enum.RaycastFilterType.Exclude rp.FilterDescendantsInstances = { LP.Character }
-  local y, hits = pos.Y + 20, {}
-  for i = 1, 8 do
-    local r = workspace:Raycast(Vector3.new(pos.X, y, pos.Z), Vector3.new(0, -400, 0), rp)
-    if not r then break end
-    local p = r.Instance
-    hits[#hits+1] = ("%s(%s %.1f..%.1f)"):format(p.Name, p.ClassName, p.Position.Y - p.Size.Y/2, p.Position.Y + p.Size.Y/2)
-    local list = rp.FilterDescendantsInstances table.insert(list, p) rp.FilterDescendantsInstances = list
-    y = r.Position.Y + 0.01
-  end
-  print(label, pos, "->", table.concat(hits, " | "))
+local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
+local src, t0 = "", os.clock()
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 140200 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 140200 then print("GitHub still serves the old build", #src) return end
+loadstring(src)()
+task.wait(8)
+local SAB = getgenv().SAB
+local CFG, PF, LP = SAB.CFG, SAB.PF, game.Players.LocalPlayer
+print("running", SAB.S.running, "Campfire", CFG.Campfire, "Help", CFG.Help, "camp:", SAB.CF.msg)
+local hrp = LP.Character.HumanoidRootPart
+local y0 = hrp.Position.Y
+local n0 = #SAB.logAll
+CFG.Ghost = true
+local samples = {}
+for i = 1, 30 do
+  task.wait(2)
+  samples[#samples+1] = ("%s y=%.1f hold=%s busy=%s"):format(os.date("%M:%S"), hrp.Position.Y, tostring(PF.hold ~= nil), SAB.S.busyText)
 end
-local me = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
-column(me.WaxStations["1"].SquishyPlaceHolder.Position, "my station 1")
-column(workspace.Plots["1"].WaxStations["9"].SquishyPlaceHolder.Position, "plot1 st9")
-column(workspace.Plots["4"].WaxStations["18"].SquishyPlaceHolder.Position, "plot4 st18")
-column(LP.Character.HumanoidRootPart.Position, "where I stand")
-print("FallenPartsDestroyHeight", workspace.FallenPartsDestroyHeight)
+print("start y", y0)
+print(table.concat(samples, "\n"))
+for i = n0 + 1, #SAB.logAll do print(SAB.logAll[i]) end
+print("health", LP.Character.Humanoid.Health, "HX", SAB.HX.msg)
+CFG.Ghost = false
+task.wait(1.5)
+SAB.PF.unpin()
+print("ghost off, y", hrp.Position.Y)
