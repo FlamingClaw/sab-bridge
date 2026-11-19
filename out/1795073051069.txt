@@ -1,0 +1,21 @@
+#1795073051069 OK in 0.08s
+pets	39	/	60	equip slots	?	FusePass	nil
+Big BobaAxolotl x2, Big Capybara x2, Big Elephant x1, Big Goat x2, Big Jellyfish x1, Big Kangaroo x2, Big Kitsune x1, Big PolarBear x1, Big Pony x1, Big Seal x1, Big Unicorn x3, Eagle x2, Elephant x2, Goldfish x6, Parrot x2, Snail x5, Triceratops x5
+team farm: Big Capybara, Big Capybara, Big Kitsune, Eagle, Goldfish, Eagle
+team wax: Big Capybara, Big Polar Bear, Big Goat, Big Goat, Triceratops, Elephant
+team glaze: Big Unicorn, Big Unicorn, Big Unicorn, Rainbow Parrot, Rainbow Parrot, Big Jellyfish
+team money: Big Capybara, Big Capybara, Goldfish, Eagle, Big Boba Axolotl, Big Kitsune
+team full: Big Capybara, Big Capybara, Big Boba Axolotl, Big Elephant, Big Polar Bear, Big Kangaroo
+roles: normal	farm	full	full	glaze	glaze	wax	wax	| AutoBuild	true	AutoFuse	true
+wearing	farm
+optimizer changes:	0
+fuse goals:
+  Kitsune	buy	true	big	nil	wish	true	fuse goal	1	|	nil
+  Elephant	buy	true	big	nil	wish	true	fuse goal	1	|	nil
+  Goat	buy	true	big	nil	wish	true	fuse goal	2	|	nil
+  Triceratops	buy	true	big	nil	wish	true	fuse goal	1	|	nil
+  Unicorn	buy	true	big	nil	wish	true	fuse goal	3	|	nil
+  Kangaroo	buy	true	big	nil	wish	true	fuse goal	2	|	nil
+  Goldfish	buy	true	big	nil	wish	true	fuse goal	1	|	nil
+  Snail	buy	true	big	nil	wish	true	fuse goal	1	|	nil
+  BobaAxolotl	buy	true	big	nil	wish	true	fuse goal	1	|	nil
