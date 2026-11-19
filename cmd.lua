@@ -1,34 +1,22 @@
---id:1795072205950
+--id:1795072266638
 local B = ...
-local SAB = getgenv().SAB
 local LP = game.Players.LocalPlayer
-local hrp = LP.Character.HumanoidRootPart
-local R = game.ReplicatedStorage.Remotes.ClanRequest
-local list = SAB.HX.list()
-print("helpable", #list)
--- what is drawn over my head (made by whom?)
-for _, d in ipairs(LP.Character:GetDescendants()) do if d:IsA("BillboardGui") or d:IsA("SurfaceGui") then print("over-head gui", d:GetFullName(), d.ClassName) end end
-print("humanoid name display", LP.Character.Humanoid.DisplayDistanceType, LP.Character.Humanoid.NameDisplayDistance)
-while SAB.S.busy do task.wait(0.1) end
-SAB.S.busy = true
-local home = hrp.CFrame
-local hb
-local function hold(cf) hrp.CFrame = cf hrp.AssemblyLinearVelocity = Vector3.zero end
-for i = 1, math.min(3, #list) do
-  local w = list[i]
-  local ph, piv = w.part, w.st:GetPivot().Position
-  local mid = (ph.Position + piv) / 2
-  local depth = ({ 9, 12, 14 })[i]
-  local target = CFrame.new(mid.X, ph.Position.Y - depth, mid.Z)
-  if hb then hb:Disconnect() end
-  hb = game:GetService("RunService").Heartbeat:Connect(function() hold(target) end)
-  task.wait(0.4)
-  local d1, d2 = (hrp.Position - ph.Position).Magnitude, (hrp.Position - piv).Magnitude
-  local ok, r = pcall(function() return R:InvokeServer("help", w.st:GetAttribute("PourOwner"), tonumber(w.st.Name)) end)
-  print(("depth %d under: dist placeholder %.1f pivot %.1f -> %s %s"):format(depth, d1, d2, tostring(ok), B.ser(r, 1):gsub("\n", " ")))
-  task.wait(1.7)
+local function column(pos, label)
+  local rp = RaycastParams.new() rp.FilterType = Enum.RaycastFilterType.Exclude rp.FilterDescendantsInstances = { LP.Character }
+  local y, hits = pos.Y + 20, {}
+  for i = 1, 8 do
+    local r = workspace:Raycast(Vector3.new(pos.X, y, pos.Z), Vector3.new(0, -400, 0), rp)
+    if not r then break end
+    local p = r.Instance
+    hits[#hits+1] = ("%s(%s %.1f..%.1f)"):format(p.Name, p.ClassName, p.Position.Y - p.Size.Y/2, p.Position.Y + p.Size.Y/2)
+    local list = rp.FilterDescendantsInstances table.insert(list, p) rp.FilterDescendantsInstances = list
+    y = r.Position.Y + 0.01
+  end
+  print(label, pos, "->", table.concat(hits, " | "))
 end
-if hb then hb:Disconnect() end
-hrp.CFrame = home
-hrp.AssemblyLinearVelocity = Vector3.zero
-SAB.S.busy = false
+local me = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
+column(me.WaxStations["1"].SquishyPlaceHolder.Position, "my station 1")
+column(workspace.Plots["1"].WaxStations["9"].SquishyPlaceHolder.Position, "plot1 st9")
+column(workspace.Plots["4"].WaxStations["18"].SquishyPlaceHolder.Position, "plot4 st18")
+column(LP.Character.HumanoidRootPart.Position, "where I stand")
+print("FallenPartsDestroyHeight", workspace.FallenPartsDestroyHeight)
