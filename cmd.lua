@@ -1,25 +1,18 @@
---id:1795072816099
+--id:1795073051069
 local B = ...
-local LP = game.Players.LocalPlayer
-local R = game.ReplicatedStorage.Remotes
-for _, r in ipairs(R:GetChildren()) do
-  if r.Name:match("Action$") and r:IsA("RemoteFunction") then
-    local ok, st = pcall(function() return r:InvokeServer("state") end)
-    print("== " .. r.Name, ok)
-    if ok and type(st) == "table" then
-      local keys = {} for k, v in pairs(st) do if k ~= "quests" then keys[#keys+1] = k .. "=" .. (type(v) == "table" and "{..}" or tostring(v)) end end
-      print("  " .. table.concat(keys, " "))
-      for i, q in ipairs(st.quests or {}) do local t = {} for k, v in pairs(q) do t[#t+1] = k .. "=" .. tostring(v) end print("  quest " .. i .. ": " .. table.concat(t, " | ")) end
-    end
-  end
-end
-local ok, cs = pcall(function() return require(LP.PlayerScripts.LocalScript.ClanHandler.Data).state end)
-local tk = ok and cs and cs.tasks
-if tk then
-  local keys = {} for k, v in pairs(tk) do if k ~= "list" then keys[#keys+1] = k .. "=" .. tostring(v) end end
-  print("== guild tasks: " .. table.concat(keys, " "))
-  for i, q in ipairs(tk.list or {}) do local t = {} for k, v in pairs(q) do t[#t+1] = k .. "=" .. tostring(v) end print("  task " .. i .. ": " .. table.concat(t, " | ")) end
-end
-local cc = require(game.ReplicatedStorage.Modules.ClanConfig)
-print("ClanConfig keys:") for k, v in pairs(cc) do if type(v) == "table" then print("  ", k) end end
-print(B.ser(cc.tasks or cc.quests, 4):sub(1, 5000))
+local SAB = getgenv().SAB
+local PX, FU, TM, CFG = SAB.PX, SAB.FU, SAB.TM, SAB.CFG
+local d = PX.data()
+print("pets", #d.pets, "/", d.maxOwned, "equip slots", d.maxEquipped or d.equipSlots or "?", "FusePass", game.Players.LocalPlayer:GetAttribute("FusePass"))
+local by = {}
+for _, p in ipairs(d.pets) do local k = (p.variant ~= "" and p.variant .. " " or "") .. p.name by[k] = (by[k] or 0) + 1 end
+local ks = {} for k, n in pairs(by) do ks[#ks+1] = k .. " x" .. n end table.sort(ks) print(table.concat(ks, ", "))
+local function nm(id) for _, p in ipairs(d.pets) do if tostring(p.id) == tostring(id) then return PX.nice(p.name, p.variant) end end return "?" .. tostring(id) end
+for _, t in ipairs(d.teams) do local n = {} for _, id in ipairs(t.pets) do n[#n+1] = nm(id) end print("team " .. t.name .. ": " .. table.concat(n, ", ")) end
+print("roles: normal", CFG.TeamNormal, "full", CFG.TeamFull, "glaze", CFG.TeamGlaze, "wax", CFG.TeamWax, "| AutoBuild", CFG.AutoBuild, "AutoFuse", CFG.AutoFuse)
+print("wearing", TM.current())
+local plan = FU.plan()
+print("optimizer changes:", #plan)
+for _, ch in ipairs(plan) do local n = {} for _, id in ipairs(ch.ids) do n[#n+1] = nm(id) end print("  " .. ch.team .. " (" .. ch.role .. ", +" .. string.format("%.4f", ch.gain) .. "): " .. table.concat(n, ", ")) end
+print("fuse goals:")
+for name, w in pairs(CFG.Pets) do print("  " .. name, "buy", tostring(w.b), "big", tostring(w.g), "wish", tostring(w.w), "fuse goal", tostring(w.f), "|", FU.status(name)) end
