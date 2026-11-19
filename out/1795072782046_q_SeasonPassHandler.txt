@@ -1,0 +1,284 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v_u_4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_5 = v2:WaitForChild("Remotes")
+local v_u_6 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_7 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_8 = require(script:WaitForChild("Pass"))
+local v_u_9 = require(script:WaitForChild("Quests"))
+local v_u_10 = require(script:WaitForChild("Shop"))
+local v_u_11 = require(script:WaitForChild("Theme"))
+local v_u_12 = require(script:WaitForChild("Area"))
+local v_u_13 = UDim2.fromScale(0.7, 0.82)
+local v_u_71 = {
+	["timeLeft"] = function(p14) -- name: timeLeft
+		local v15 = math.floor(p14)
+		local v16 = math.max(0, v15)
+		local v17 = v16 // 86400
+		local v18 = v16 % 86400 // 3600
+		local v19 = v16 % 3600 // 60
+		if v17 > 0 then
+			return ("%*d %*h"):format(v17, v18)
+		elseif v18 > 0 then
+			return ("%*h %*m"):format(v18, v19)
+		else
+			return ("%*m"):format((math.max(1, v19)))
+		end
+	end,
+	["new"] = function(p_u_20) -- name: new
+		-- upvalues: (copy) v_u_4, (copy) v_u_11, (copy) v_u_5, (copy) v_u_6, (copy) v_u_71, (copy) v_u_8, (copy) v_u_9, (copy) v_u_10, (copy) v_u_3, (copy) v_u_7, (copy) v_u_13, (copy) v_u_12
+		local v_u_21 = v_u_4:WaitForChild(p_u_20.guiName)
+		v_u_11.apply(v_u_21, p_u_20.theme)
+		local v_u_22 = v_u_5:WaitForChild((("%*Action"):format(p_u_20.id)))
+		local v_u_23 = v_u_5:WaitForChild((("%*Push"):format(p_u_20.id)))
+		local v_u_24 = ("%*Ready"):format(p_u_20.id)
+		local v_u_25 = v_u_21:WaitForChild("Tabs")
+		local v_u_26 = v_u_21:WaitForChild("Header"):WaitForChild("TitleLabel")
+		local v_u_27 = v_u_21:WaitForChild("TimerPill"):WaitForChild("TimerLabel")
+		local v_u_28 = v_u_6.newPanel(p_u_20.guiName, v_u_21)
+		local v_u_29 = Instance.new("BindableEvent")
+		local v_u_30 = {
+			["config"] = p_u_20,
+			["gui"] = v_u_21,
+			["timeLeft"] = v_u_71.timeLeft,
+			["changed"] = v_u_29.Event
+		}
+		local v_u_31 = v_u_8.new(v_u_30)
+		local v_u_32 = v_u_9.new(v_u_30)
+		local v_u_33 = v_u_10.new(v_u_30)
+		local v_u_34 = {
+			["Pass"] = {
+				["page"] = nil,
+				["part"] = nil,
+				["title"] = "SEASON PASS",
+				["page"] = v_u_21:WaitForChild("PassPage"),
+				["part"] = v_u_31
+			},
+			["Quests"] = {
+				["page"] = nil,
+				["part"] = nil,
+				["title"] = "QUESTS",
+				["page"] = v_u_21:WaitForChild("QuestsPage"),
+				["part"] = v_u_32
+			},
+			["Butters"] = {
+				["page"] = nil,
+				["part"] = nil,
+				["title"] = "EVENT SHOP",
+				["page"] = v_u_21:WaitForChild("ButtersPage"),
+				["part"] = v_u_33
+			}
+		}
+		local v_u_35 = nil
+		local v_u_36 = false
+		function v_u_30.readyCount(_) -- name: readyCount
+			-- upvalues: (ref) v_u_3, (copy) v_u_24
+			return v_u_3:GetAttribute(v_u_24) or 0
+		end
+		local function v_u_40() -- name: updateDots
+			-- upvalues: (copy) v_u_25, (copy) v_u_30, (ref) v_u_35
+			v_u_25.PassTab.Dot.Visible = v_u_30:readyCount() > 0
+			local v37 = false
+			for _, v38 in v_u_35 and (v_u_35.live and v_u_35.quests) or {} do
+				if not v38.done or v38.claimed then
+					continue
+				end
+				v37 = true
+			end
+			local v39 = v_u_25.QuestsTab.Dot
+			if not v37 then
+				if v_u_35 == nil then
+					v37 = false
+				else
+					v37 = v_u_35.bonusReady == true
+				end
+			end
+			v39.Visible = v37
+		end
+		local function v_u_45(p41) -- name: showTab
+			-- upvalues: (copy) v_u_34, (copy) v_u_25, (copy) v_u_26, (ref) v_u_35, (copy) v_u_31
+			for v42, v43 in v_u_34 do
+				local v44 = v_u_25[("%*Tab"):format(v42)]
+				v43.page.Visible = v42 == p41
+				v44.Picked.Enabled = v42 == p41
+				v44.UIScale.Scale = v42 == p41 and 1.06 or 0.94
+			end
+			v_u_26.Text = v_u_34[p41].title
+			if v_u_35 then
+				v_u_34[p41].part.render(v_u_35)
+			end
+			if p41 == "Pass" then
+				v_u_31.showRank(not v_u_35 and 1 or v_u_35.rank + 1)
+			end
+		end
+		local function v_u_47() -- name: render
+			-- upvalues: (ref) v_u_35, (copy) v_u_34, (copy) v_u_40, (copy) v_u_29
+			if v_u_35 then
+				for _, v46 in v_u_34 do
+					if not v46.page.Visible then
+						continue
+					end
+					v46.part.render(v_u_35)
+				end
+				v_u_40()
+				v_u_29:Fire()
+			end
+		end
+		function v_u_30.act(p_u_48, p_u_49, p_u_50) -- name: act
+			-- upvalues: (ref) v_u_36, (copy) v_u_22, (copy) p_u_20, (ref) v_u_6
+			if not v_u_36 then
+				v_u_36 = true
+				local function v51()
+					-- upvalues: (ref) v_u_22, (copy) p_u_48, (copy) p_u_49, (copy) p_u_50
+					return v_u_22:InvokeServer(p_u_48, p_u_49, p_u_50)
+				end
+				local v52, v53 = pcall(v51)
+				if v52 then
+					if type(v53) == "table" and v53.text then
+						v_u_6.alert(v53.text)
+					end
+				else
+					warn((("%* %* failed: %*"):format(p_u_20.id, p_u_48, v53)))
+				end
+				task.wait(0.25)
+				v_u_36 = false
+			end
+		end
+		local function v_u_58() -- name: updateTimers
+			-- upvalues: (copy) p_u_20, (copy) v_u_27, (copy) v_u_30, (ref) v_u_35, (copy) v_u_34, (copy) v_u_33
+			local v54 = workspace:GetServerTimeNow()
+			local v55 = v54 < p_u_20.endsAt
+			local v56 = v_u_27
+			local v57
+			if v55 then
+				v57 = ("Ends in %*"):format((v_u_30.timeLeft(p_u_20.endsAt - v54)))
+			else
+				v57 = ("%* is over!"):format(p_u_20.text.event)
+			end
+			v56.Text = v57
+			if v_u_35 then
+				v_u_34.Quests.page.Reset.Label.Text = not v55 and "" or ("New quests in %*"):format((v_u_30.timeLeft(v_u_35.resetsAt - v54)))
+				v_u_33.tick(v54)
+			end
+		end
+		function v_u_30.open(_, p59) -- name: open
+			-- upvalues: (ref) v_u_6, (ref) v_u_7, (copy) p_u_20, (copy) v_u_28, (copy) v_u_21, (ref) v_u_4, (ref) v_u_13, (copy) v_u_45, (copy) v_u_58, (copy) v_u_22, (ref) v_u_35, (copy) v_u_31, (copy) v_u_47
+			if not (v_u_6.blocked() or v_u_7.popupShowing()) then
+				if not v_u_7.isTurn(p_u_20.id) then
+					v_u_7.done(p_u_20.id)
+				end
+				if not v_u_28.isOpen() then
+					v_u_21.Visible = false
+				end
+				v_u_4.OfflineInfoGui.Visible = false
+				v_u_21.Size = v_u_13
+				v_u_45(p59 or "Pass")
+				v_u_58()
+				v_u_28.open()
+				task.spawn(function()
+					-- upvalues: (ref) v_u_22, (ref) p_u_20, (ref) v_u_35, (ref) v_u_31, (ref) v_u_47
+					local function v60()
+						-- upvalues: (ref) v_u_22
+						return v_u_22:InvokeServer("state")
+					end
+					local v61, v62 = pcall(v60)
+					if v61 then
+						if type(v62) == "table" and v62.quests then
+							v_u_35 = v62
+							v_u_31.showRank(v_u_35.rank + 1)
+							v_u_47()
+						end
+					else
+						warn((("%* state failed: %*"):format(p_u_20.id, v62)))
+					end
+				end)
+			end
+		end
+		function v_u_30.toggle(_) -- name: toggle
+			-- upvalues: (copy) v_u_28, (copy) v_u_30
+			if v_u_28.isOpen() then
+				v_u_28.close()
+			else
+				v_u_30:open()
+			end
+		end
+		local function v_u_68() -- name: autoOpen
+			-- upvalues: (ref) v_u_3, (copy) p_u_20, (ref) v_u_7, (copy) v_u_22, (copy) v_u_28, (copy) v_u_30, (copy) v_u_21
+			while not v_u_3:GetAttribute("Loaded") do
+				task.wait(0.2)
+			end
+			if v_u_3:GetAttribute("InTutorial") or not p_u_20.isLive(workspace:GetServerTimeNow()) then
+				v_u_7.skip(p_u_20.id)
+			else
+				local v_u_63 = false
+				local v67 = {
+					["open"] = nil,
+					["shown"] = nil,
+					["doneOnHide"] = true,
+					["open"] = function() -- name: open
+						-- upvalues: (ref) v_u_63, (ref) v_u_22, (ref) p_u_20, (ref) v_u_28, (ref) v_u_7, (ref) v_u_30
+						if not v_u_63 then
+							local function v64()
+								-- upvalues: (ref) v_u_22
+								return v_u_22:InvokeServer("autoOpen")
+							end
+							local v65, v66 = pcall(v64)
+							if not v65 then
+								warn((("%* autoOpen failed: %*"):format(p_u_20.id, v66)))
+							end
+							if not v65 or (type(v66) ~= "table" or (not v66.ok or v_u_28.isOpen())) then
+								v_u_7.done(p_u_20.id)
+								return
+							end
+							v_u_63 = true
+						end
+						v_u_30:open("Pass")
+					end,
+					["shown"] = function() -- name: shown
+						-- upvalues: (ref) v_u_21
+						return v_u_21.Visible
+					end
+				}
+				v_u_7.request(p_u_20.id, v67)
+			end
+		end
+		function v_u_30.init(_) -- name: init
+			-- upvalues: (copy) v_u_31, (copy) v_u_32, (copy) v_u_33, (copy) v_u_34, (copy) v_u_25, (ref) v_u_6, (copy) v_u_45, (copy) v_u_23, (ref) v_u_35, (copy) v_u_47, (ref) v_u_3, (copy) v_u_24, (copy) v_u_40, (copy) v_u_29, (copy) v_u_21, (copy) v_u_58, (copy) v_u_68, (ref) v_u_12, (copy) v_u_30
+			v_u_31.init()
+			v_u_32.init()
+			v_u_33.init()
+			for v_u_69 in v_u_34 do
+				v_u_25[("%*Tab"):format(v_u_69)].Activated:Connect(function()
+					-- upvalues: (ref) v_u_6, (ref) v_u_45, (copy) v_u_69
+					v_u_6.click()
+					v_u_45(v_u_69)
+				end)
+			end
+			v_u_23.OnClientEvent:Connect(function(p70)
+				-- upvalues: (ref) v_u_35, (ref) v_u_47
+				v_u_35 = p70
+				v_u_47()
+			end)
+			v_u_3:GetAttributeChangedSignal(v_u_24):Connect(function()
+				-- upvalues: (ref) v_u_40, (ref) v_u_29
+				v_u_40()
+				v_u_29:Fire()
+			end)
+			v_u_3:GetAttributeChangedSignal("SteadyIncomePerSecond"):Connect(v_u_47)
+			task.spawn(function()
+				-- upvalues: (ref) v_u_21, (ref) v_u_58
+				while true do
+					if v_u_21.Visible then
+						v_u_58()
+					end
+					task.wait(1)
+				end
+			end)
+			task.spawn(v_u_68)
+			task.spawn(v_u_12.init, v_u_30)
+		end
+		return v_u_30
+	end
+}
+return v_u_71
