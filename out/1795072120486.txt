@@ -1,0 +1,4 @@
+#1795072120486 OK in 0.00s
+weather attr		NightSeats	false	campfire	false
+RS attrs	AdminShowWeather= AdminShowWeatherAt=1795071600 GuildPresetsEnabled=true WeatherCycle=[] CodesActive=true
+me seated	nil	CampfireBoost	nil	CampfireBonus	533142488025002150000
