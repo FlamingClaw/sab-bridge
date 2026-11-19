@@ -1,0 +1,190 @@
+local v_u_1 = game:GetService("TweenService")
+local v_u_2 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_3 = require(script.Parent:WaitForChild("Theme"))
+local v_u_4 = {
+	["collect"] = "rbxassetid://116336617092152",
+	["stack"] = "rbxassetid://116561700607683",
+	["help"] = "rbxassetid://107815822450104",
+	["pull"] = "rbxassetid://118873744268505",
+	["buy"] = "rbxassetid://124513803951901",
+	["rare"] = "rbxassetid://104964620687928"
+}
+return {
+	["new"] = function(p_u_5) -- name: new
+		-- upvalues: (copy) v_u_4, (copy) v_u_3, (copy) v_u_1, (copy) v_u_2
+		local v_u_6 = p_u_5.config
+		local v7 = v_u_6.theme
+		local v8 = p_u_5.gui:WaitForChild("QuestsPage")
+		local v_u_9 = {}
+		for v10, v11 in v_u_4 do
+			v_u_9[v10] = {
+				["icon"] = v11,
+				["color"] = v_u_3.seq(v7.questKinds[v10])
+			}
+		end
+		local v_u_12 = v_u_3.seq(v7.row)
+		local v_u_13 = v_u_3.seq(v7.rowReady)
+		local v_u_14 = v_u_3.rgb(v7.rowStroke)
+		local v_u_15 = v_u_3.rgb(v7.rowStrokeReady)
+		local v_u_16 = v_u_3.seq(v7.bar.going)
+		local v_u_17 = v_u_3.seq(v7.bar.done)
+		local v_u_18 = v8:WaitForChild("List")
+		local v_u_19 = v_u_18:WaitForChild("QuestRow")
+		local v_u_20 = v8:WaitForChild("Bonus")
+		local v_u_21 = v8:WaitForChild("HowTip")
+		local v22 = {}
+		local v_u_23 = {}
+		local v_u_24 = {}
+		function v22.render(p25) -- name: render
+			-- upvalues: (ref) v_u_24, (copy) v_u_23, (copy) v_u_9, (copy) v_u_13, (copy) v_u_12, (copy) v_u_15, (copy) v_u_14, (copy) v_u_17, (copy) v_u_16, (copy) v_u_6, (copy) v_u_20
+			v_u_24 = p25.quests
+			local v26 = 0
+			for v27, v28 in v_u_23 do
+				local v29 = p25.quests[v27]
+				v28.Visible = v29 ~= nil
+				if not v29 then
+					continue
+				end
+				local v30 = v29.done
+				if v30 then
+					v30 = not v29.claimed
+				end
+				local v31 = v_u_9[v29.kind] or v_u_9.collect
+				if v29.done then
+					v26 = v26 + 1
+				end
+				v28.Text.Text = v29.text
+				v28.Icon.UIGradient.Color = v31.color
+				v28.Icon.Picture.Image = v31.icon
+				local v32 = v28.UIGradient
+				local v33
+				if v30 then
+					v33 = v_u_13
+				else
+					v33 = v_u_12
+				end
+				v32.Color = v33
+				local v34 = v28.UIStroke
+				local v35
+				if v30 then
+					v35 = v_u_15
+				else
+					v35 = v_u_14
+				end
+				v34.Color = v35
+				v28.UIStroke.Thickness = v30 and 0.07 or 0.045
+				v28.Bar.Fill.Visible = v29.progress > 0
+				local v36 = v28.Bar.Fill
+				local v37 = UDim2.fromScale
+				local v38 = v29.progress / v29.goal
+				v36.Size = v37(math.clamp(v38, 0, 1), 1)
+				local v39 = v28.Bar.Fill.UIGradient
+				local v40
+				if v29.done then
+					v40 = v_u_17
+				else
+					v40 = v_u_16
+				end
+				v39.Color = v40
+				v28.Bar.Progress.Text = v29.done and "DONE!" or ("%* / %*"):format(v29.progress, v29.goal)
+				local v41 = v28.Reward
+				local v42 = not v30
+				if v42 then
+					v42 = not v29.claimed
+				end
+				v41.Visible = v42
+				v28.Reward.Text.Text = ("+%*"):format(v29.points)
+				v28.ClaimButton.Visible = v30
+				v28.ClaimButton.TextLabel.Text = ("CLAIM +%*"):format(v29.points)
+				v28.Done.Visible = v29.claimed
+			end
+			local v43 = v_u_6.bonusQuests
+			local v44 = math.min(v26, v43)
+			local v45 = v_u_20.Bar
+			v45.Fill.Visible = v44 > 0 and true or p25.bonus
+			v45.Fill.Size = UDim2.fromScale(p25.bonus and 1 or v44 / v43, 1)
+			local v46 = v45.Count
+			local v47
+			if p25.live then
+				v47 = p25.bonus and "BONUS CLAIMED! New quests tomorrow" or ("%* / %* QUESTS DONE"):format(v44, v43)
+			else
+				v47 = ("%* is over!"):format(v_u_6.text.event)
+			end
+			v46.Text = v47
+			local v48 = v_u_20.Reward
+			local v49 = not p25.bonusReady
+			if v49 then
+				v49 = not p25.bonus
+			end
+			v48.Visible = v49
+			v_u_20.Reward.Text.Text = ("+%*"):format(p25.bonusPoints)
+			v_u_20.ClaimButton.Visible = p25.bonusReady == true
+			v_u_20.ClaimButton.TextLabel.Text = ("CLAIM +%*"):format(p25.bonusPoints)
+		end
+		local function v_u_52(p50) -- name: pulse
+			-- upvalues: (ref) v_u_1
+			local v51 = p50:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
+			v51.Parent = p50
+			v_u_1:Create(v51, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+				["Scale"] = 1.06
+			}):Play()
+		end
+		function v22.init() -- name: init
+			-- upvalues: (copy) v_u_52, (copy) v_u_20, (copy) v_u_6, (copy) v_u_19, (copy) v_u_18, (ref) v_u_24, (copy) v_u_21, (ref) v_u_2, (copy) p_u_5, (copy) v_u_23
+			v_u_52(v_u_20.ClaimButton)
+			for v_u_53 = 1, v_u_6.questsPerDay do
+				local v_u_54 = v_u_19:Clone()
+				v_u_52(v_u_54.ClaimButton)
+				v_u_54.Name = ("Quest%*"):format(v_u_53)
+				v_u_54.LayoutOrder = v_u_53
+				v_u_54.Visible = true
+				v_u_54.Parent = v_u_18
+				v_u_54.ClaimButton.Activated:Connect(function()
+					-- upvalues: (ref) v_u_24, (copy) v_u_53, (ref) v_u_21, (ref) v_u_2, (ref) p_u_5
+					local v55 = v_u_24[v_u_53]
+					if v55 then
+						v_u_21.Visible = false
+						v_u_2.click()
+						p_u_5.act("claimQuest", v55.id)
+					end
+				end)
+				local function v58() -- name: placeHelp
+					-- upvalues: (copy) v_u_54
+					local v56 = v_u_54.AbsoluteSize.X
+					if v56 > 0 then
+						local v57 = v_u_54.Text.AbsolutePosition.X - v_u_54.AbsolutePosition.X + v_u_54.Text.TextBounds.X
+						v_u_54.Badge.Position = UDim2.fromScale(v57 / v56 + 0.006, v_u_54.Badge.Position.Y.Scale)
+					end
+				end
+				v_u_54.Text:GetPropertyChangedSignal("TextBounds"):Connect(v58)
+				v_u_54:GetPropertyChangedSignal("AbsoluteSize"):Connect(v58)
+				v_u_54.Badge.HelpButton.Activated:Connect(function()
+					-- upvalues: (ref) v_u_24, (copy) v_u_53, (ref) v_u_21
+					local v59 = v_u_24[v_u_53]
+					if v59 then
+						v_u_21.TitleLabel.Text = ("How to: %*"):format(v59.text)
+						v_u_21.BodyLabel.Text = v59.how or ""
+						v_u_21.Visible = true
+					end
+				end)
+				local v60 = v_u_23
+				table.insert(v60, v_u_54)
+			end
+			v_u_21.Activated:Connect(function()
+				-- upvalues: (ref) v_u_21
+				v_u_21.Visible = false
+			end)
+			v_u_21.CloseButton.Activated:Connect(function()
+				-- upvalues: (ref) v_u_21
+				v_u_21.Visible = false
+			end)
+			v_u_20.ClaimButton.Activated:Connect(function()
+				-- upvalues: (ref) v_u_21, (ref) v_u_2, (ref) p_u_5
+				v_u_21.Visible = false
+				v_u_2.click()
+				p_u_5.act("claimBonus")
+			end)
+		end
+		return v22
+	end
+}
