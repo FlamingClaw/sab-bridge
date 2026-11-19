@@ -1,28 +1,19 @@
---id:1795072641484
+--id:1795072771126
 local B = ...
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 140200 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 140200 then print("GitHub still serves the old build", #src) return end
-loadstring(src)()
-task.wait(8)
-local SAB = getgenv().SAB
-local CFG, PF, LP = SAB.CFG, SAB.PF, game.Players.LocalPlayer
-print("running", SAB.S.running, "Campfire", CFG.Campfire, "Help", CFG.Help, "camp:", SAB.CF.msg)
-local hrp = LP.Character.HumanoidRootPart
-local y0 = hrp.Position.Y
-local n0 = #SAB.logAll
-CFG.Ghost = true
-local samples = {}
-for i = 1, 30 do
-  task.wait(2)
-  samples[#samples+1] = ("%s y=%.1f hold=%s busy=%s"):format(os.date("%M:%S"), hrp.Position.Y, tostring(PF.hold ~= nil), SAB.S.busyText)
+local LP = game.Players.LocalPlayer
+local hits = {}
+local function scan(root)
+  for _, x in ipairs(root:GetDescendants()) do
+    local n = x.Name:lower()
+    if (x:IsA("ModuleScript") or x:IsA("RemoteEvent") or x:IsA("RemoteFunction") or x:IsA("LocalScript")) and (n:find("quest") or n:find("pass") or n:find("season") or n:find("task") or n:find("mission") or n:find("lever") or n:find("pull") or n:find("bp")) then
+      hits[#hits+1] = x:GetFullName() .. " [" .. x.ClassName .. "]"
+    end
+  end
 end
-print("start y", y0)
-print(table.concat(samples, "\n"))
-for i = n0 + 1, #SAB.logAll do print(SAB.logAll[i]) end
-print("health", LP.Character.Humanoid.Health, "HX", SAB.HX.msg)
-CFG.Ghost = false
-task.wait(1.5)
-SAB.PF.unpin()
-print("ghost off, y", hrp.Position.Y)
+scan(game.ReplicatedStorage) scan(LP.PlayerScripts)
+print(table.concat(hits, "\n"))
+local at = {} for k, v in pairs(LP:GetAttributes()) do local kl = k:lower() if kl:find("quest") or kl:find("pass") or kl:find("season") or kl:find("task") or kl:find("pull") or kl:find("lever") then at[#at+1] = k .. "=" .. tostring(v):sub(1, 300) end end
+print("attrs:\n" .. table.concat(at, "\n"))
+local g = {}
+for _, x in ipairs(LP.PlayerGui:GetDescendants()) do local n = x.Name:lower() if (x:IsA("Frame") or x:IsA("ScreenGui")) and (n:find("quest") or n:find("season") or n:find("pass")) and #g < 30 then g[#g+1] = x:GetFullName() end end
+print("gui:\n" .. table.concat(g, "\n"))
