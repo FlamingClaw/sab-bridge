@@ -1,22 +1,24 @@
---id:1795067042293
+--id:1795071953150
 local B = ...
 local LP = game.Players.LocalPlayer
-local SAB = getgenv().SAB
-local ls = LP:FindFirstChild("leaderstats")
-for _, v in ipairs(ls and ls:GetChildren() or {}) do print("leaderstat", v.Name, v.Value) end
+local found = {}
+for _, d in ipairs(workspace:GetDescendants()) do
+  local n = d.Name:lower()
+  if n:find("camp") or n:find("fire") and not d:IsA("Fire") or d:IsA("Seat") or d:IsA("VehicleSeat") then
+    if #found < 60 then found[#found+1] = d:GetFullName() .. " [" .. d.ClassName .. "]" end
+  end
+end
+print(table.concat(found, "\n"))
+local hum = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
+print("sitting", hum and hum.Sit, hum and hum.SeatPart and hum.SeatPart:GetFullName())
 local at = {}
-for k, v in pairs(LP:GetAttributes()) do
-  local kl = tostring(k):lower()
-  if kl:find("money") or kl:find("earn") or kl:find("income") or kl:find("cash") or kl:find("total") or kl:find("mult") or kl:find("rebirth") or kl:find("tier") or kl:find("boost") then at[#at+1] = k .. "=" .. tostring(v) end
-end
-table.sort(at) print(table.concat(at, "\n"))
-print("PX.money", SAB and SAB.PX.money())
-local ok, v = pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State", nil) end)
-if ok and v and v.state then
-  local st = v.state
-  local g = {}
-  for _, e in ipairs(st.entries or {}) do local k = tostring(e.glaze) g[k] = (g[k] or 0) + 1 end
-  local gs = {} for k, n in pairs(g) do gs[#gs+1] = k .. "=" .. n end
-  print("stack", #(st.entries or {}), "glazes", table.concat(gs, " "), "perSecond", st.incomePerSecond or st.perSecond, "entry1", st.entries[1] and st.entries[1].perSecond)
-end
-print("team", SAB and SAB.TM.current(), "PetIncomeMult", LP:GetAttribute("PetIncomeMult"))
+for k, v in pairs(LP:GetAttributes()) do local kl = k:lower() if kl:find("camp") or kl:find("fire") or kl:find("event") or kl:find("seat") or kl:find("boost") then at[#at+1] = k .. "=" .. tostring(v) end end
+print("player attrs:", table.concat(at, " "))
+local wa = {} for k, v in pairs(workspace:GetAttributes()) do wa[#wa+1] = k .. "=" .. tostring(v) end
+print("workspace attrs:", table.concat(wa, " "))
+local r = {}
+for _, x in ipairs(game.ReplicatedStorage:GetDescendants()) do local n = x.Name:lower() if (x:IsA("RemoteEvent") or x:IsA("RemoteFunction") or x:IsA("ModuleScript")) and (n:find("camp") or n:find("fire") or n:find("event") or n:find("stat") or n:find("seat")) then r[#r+1] = x:GetFullName() .. " [" .. x.ClassName .. "]" end end
+print("RS:", table.concat(r, "\n"))
+local s = {}
+for _, x in ipairs(LP.PlayerScripts:GetDescendants()) do local n = x.Name:lower() if n:find("camp") or n:find("fire") or n:find("stat") or n:find("event") then s[#s+1] = x:GetFullName() .. " [" .. x.ClassName .. "]" end end
+print("PlayerScripts:", table.concat(s, "\n"))
