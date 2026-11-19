@@ -1,0 +1,11 @@
+#1795076594901 ERROR in 0.00s
+viewport	742, 360	| GuiInset	0, 58	0, 0
+gui	Players.o_oFlame3.PlayerGui.SABFarmGui	IgnoreGuiInset	true
+window	391, -58	320, 68	visible	true	hidden flag	false
+UIScale	nil
+gui objects	1230	labels	216	buttons	343	frames	251
+ERROR: AbsoluteSize is not a valid member of UICorner "Players.o_oFlame3.PlayerGui.SABFarmGui.Root.UICorner"
+[string "NAwrZSbKjkqNioQbrhin"]:366
+cmd1795076594901:14
+[string "NAwrZSbKjkqNioQbrhin"]:366
+[string "NAwrZSbKjkqNioQbrhin"]:366 function runCmd
