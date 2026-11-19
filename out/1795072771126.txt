@@ -1,0 +1,50 @@
+#1795072771126 OK in 0.20s
+ReplicatedStorage.Remotes.PromptMultMoneyGamepass [RemoteEvent]
+ReplicatedStorage.Remotes.RequestFavoritePrompt [RemoteFunction]
+ReplicatedStorage.Remotes.PetRequest [RemoteFunction]
+ReplicatedStorage.Remotes.ClanRequest [RemoteFunction]
+ReplicatedStorage.Remotes.TradeRequest [RemoteFunction]
+ReplicatedStorage.Remotes.BoardHideRequest [RemoteFunction]
+ReplicatedStorage.Modules.GamepassPerks [ModuleScript]
+ReplicatedStorage.Modules.SeasonPass [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.FusePass [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.GoldenPullHandler [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.ClanHandler.Tasks [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.TradeHandler.LeverZone [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.HalloweenHandler.Pass [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.HalloweenHandler.Quests [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.SeasonPassHandler [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.SeasonPassHandler.Pass [ModuleScript]
+Players.o_oFlame3.PlayerScripts.LocalScript.SeasonPassHandler.Quests [ModuleScript]
+attrs:
+AtOwnLever=false
+TradeRequestsOff=false
+PetPullCount=41972
+PetCratePulls=9
+GoldenPulls=0
+gui:
+Players.o_oFlame3.PlayerGui.MainGui.ShopGui.List.FusePassCard
+Players.o_oFlame3.PlayerGui.MainGui.PetsGui.FuseOverlay.PassCard
+Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Tasks.Grid.Quest1
+Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Tasks.Grid.Quest2
+Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Tasks.Grid.Quest3
+Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Tasks.Grid.Quest4
+Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Tasks.Grid.Quest5
+Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Tasks.Grid.Quest6
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage.List.QuestRow
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage.List.Quest1
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage.List.Quest2
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage.List.Quest3
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage.List.Quest4
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.QuestsPage.List.Quest5
+Players.o_oFlame3.PlayerGui.MainGui.HalloweenGui.PassPage
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage.List.QuestRow
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage.List.Quest1
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage.List.Quest2
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage.List.Quest3
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage.List.Quest4
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.QuestsPage.List.Quest5
+Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui.PassPage
+Players.o_oFlame3.PlayerGui.SettingsScreen.SettingsGui.Well.List.GameGrid.TradeRequests
