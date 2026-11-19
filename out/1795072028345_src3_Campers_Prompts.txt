@@ -1,0 +1,82 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = v_u_1.LocalPlayer
+local v_u_3 = require(script.Parent.Parent.Parent:WaitForChild("SettingsHandler"):WaitForChild("HidePlayers"))
+local v4 = {}
+local v_u_5 = {}
+local v_u_6 = false
+local function v_u_10(p7, p8) -- name: release
+	-- upvalues: (copy) v_u_1, (copy) v_u_3
+	if p7.Parent == nil then
+		return true
+	end
+	if p8.Parent == v_u_1 and v_u_3.isHidden(p8) then
+		return false
+	end
+	local v9 = p7:GetAttribute("CampfireDistance")
+	if typeof(v9) == "number" and p7.MaxActivationDistance == 0 then
+		p7.MaxActivationDistance = v9
+	end
+	p7:SetAttribute("CampfireDistance", nil)
+	return true
+end
+local function v_u_18() -- name: step
+	-- upvalues: (copy) v_u_2, (copy) v_u_1, (copy) v_u_5, (copy) v_u_10
+	local v11 = v_u_2.Character
+	if v11 then
+		v11 = v11:FindFirstChildOfClass("Humanoid")
+	end
+	if v11 then
+		v11 = v11.SeatPart
+	end
+	local v12
+	if v11 == nil then
+		v12 = false
+	else
+		v12 = v11.Name == "LogSeat"
+	end
+	if v12 then
+		for _, v13 in v_u_1:GetPlayers() do
+			local v14
+			if v13 == v_u_2 then
+				v14 = false
+			else
+				v14 = v13.Character
+			end
+			if not v14 then
+				continue
+			end
+			for _, v15 in v14:GetDescendants() do
+				if not v15:IsA("ProximityPrompt") or v_u_5[v15] then
+					continue
+				end
+				if v15.MaxActivationDistance <= 0 then
+					continue
+				end
+				v15:SetAttribute("CampfireDistance", v15.MaxActivationDistance)
+				v15.MaxActivationDistance = 0
+				v_u_5[v15] = v13
+			end
+		end
+	else
+		for v16, v17 in v_u_5 do
+			if not v_u_10(v16, v17) then
+				continue
+			end
+			v_u_5[v16] = nil
+		end
+	end
+end
+function v4.start() -- name: start
+	-- upvalues: (ref) v_u_6, (copy) v_u_18
+	if not v_u_6 then
+		v_u_6 = true
+		task.spawn(function()
+			-- upvalues: (ref) v_u_18
+			while true do
+				v_u_18()
+				task.wait(0.2)
+			end
+		end)
+	end
+end
+return v4
