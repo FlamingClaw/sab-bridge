@@ -1,0 +1,6 @@
+#1795076817341 OK in 21.50s
+viewport	742, 360	window	326, 302	at	391, -58	farm canvas	522
+ghost	true	false	quick	G: FULL	29, -14	46, 18
+text that does not fit on the visible tab:	1
+  TextLabel 'camp: no campfire right now (it comes wi' 296, 14
+gui objects	208	| fps	52.19224848135232
