@@ -1,0 +1,9 @@
+#1795073190116 OK in 50.33s
+y every 2 s (^ = up for a job):	25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 25 4^ 25 25 25 25
+01:27:11 ROLL ApplePieButter [Picnic] = TARGET
+01:27:14 BOUGHT Apple Pie Butter for $0 via zap
+01:27:15 team: wax - placing a butter
+01:27:16 WAXED Apple Pie Butter #2 at 11 via zap
+01:27:16 team: farm
+health	100	| ghost	true
+config:	saved as apple pie
