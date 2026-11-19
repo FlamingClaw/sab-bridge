@@ -1,16 +1,12 @@
---id:1795073190116
+--id:1795073272234
 local B = ...
 local SAB = getgenv().SAB
 local LP = game.Players.LocalPlayer
 local hrp = LP.Character.HumanoidRootPart
-local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
-if not SAB.CFG.Ghost then tap(SAB.U.ghostT) end
-local n0 = #SAB.logAll
-local ys = {}
-for i = 1, 25 do task.wait(2) ys[#ys+1] = ("%.0f%s"):format(hrp.Position.Y, SAB.PF.hold and "" or "^") end
-print("y every 2 s (^ = up for a job):", table.concat(ys, " "))
-for i = n0 + 1, #SAB.logAll do print(SAB.logAll[i]) end
-print("health", LP.Character.Humanoid.Health, "| ghost", SAB.CFG.Ghost)
-SAB.U.cfgName.Text = "apple pie"
-tap(SAB.U.cfgSave)
-print("config:", SAB.U.cfgMsg.Text)
+print("now", hrp.Position, "hold", SAB.PF.hold and SAB.PF.hold.Position, "surface", SAB.PF.surface and SAB.PF.surface.Position)
+local rp = RaycastParams.new() rp.FilterType = Enum.RaycastFilterType.Exclude rp.FilterDescendantsInstances = { LP.Character }
+local sf = SAB.PF.surface and SAB.PF.surface.Position or hrp.Position
+local r = workspace:Raycast(sf + Vector3.new(0, 2, 0), Vector3.new(0, -200, 0), rp)
+print("under the surface spot:", r and r.Instance:GetFullName(), r and r.Position)
+local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
+print("my plot pivot", plot:GetPivot().Position)
