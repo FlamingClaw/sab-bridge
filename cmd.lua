@@ -1,18 +1,20 @@
---id:1795073051069
+--id:1795073128537
 local B = ...
+local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
+local src, t0 = "", os.clock()
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 144914 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 144914 then print("GitHub still serves the old build", #src) return end
+loadstring(src)()
+task.wait(20)
 local SAB = getgenv().SAB
-local PX, FU, TM, CFG = SAB.PX, SAB.FU, SAB.TM, SAB.CFG
-local d = PX.data()
-print("pets", #d.pets, "/", d.maxOwned, "equip slots", d.maxEquipped or d.equipSlots or "?", "FusePass", game.Players.LocalPlayer:GetAttribute("FusePass"))
-local by = {}
-for _, p in ipairs(d.pets) do local k = (p.variant ~= "" and p.variant .. " " or "") .. p.name by[k] = (by[k] or 0) + 1 end
-local ks = {} for k, n in pairs(by) do ks[#ks+1] = k .. " x" .. n end table.sort(ks) print(table.concat(ks, ", "))
-local function nm(id) for _, p in ipairs(d.pets) do if tostring(p.id) == tostring(id) then return PX.nice(p.name, p.variant) end end return "?" .. tostring(id) end
-for _, t in ipairs(d.teams) do local n = {} for _, id in ipairs(t.pets) do n[#n+1] = nm(id) end print("team " .. t.name .. ": " .. table.concat(n, ", ")) end
-print("roles: normal", CFG.TeamNormal, "full", CFG.TeamFull, "glaze", CFG.TeamGlaze, "wax", CFG.TeamWax, "| AutoBuild", CFG.AutoBuild, "AutoFuse", CFG.AutoFuse)
-print("wearing", TM.current())
-local plan = FU.plan()
-print("optimizer changes:", #plan)
-for _, ch in ipairs(plan) do local n = {} for _, id in ipairs(ch.ids) do n[#n+1] = nm(id) end print("  " .. ch.team .. " (" .. ch.role .. ", +" .. string.format("%.4f", ch.gain) .. "): " .. table.concat(n, ", ")) end
-print("fuse goals:")
-for name, w in pairs(CFG.Pets) do print("  " .. name, "buy", tostring(w.b), "big", tostring(w.g), "wish", tostring(w.w), "fuse goal", tostring(w.f), "|", FU.status(name)) end
+local CFG, QX = SAB.CFG, SAB.QX
+print("running", SAB.S.running, "| Quests", CFG.Quests, "Campfire", CFG.Campfire, "Ghost", CFG.Ghost, "Help", CFG.Help)
+print("quests:", QX.msg, "| pull left", QX.pullLeft, "collect left", QX.collectLeft, "| events", #QX.events, "| AutoRoll on", game.Players.LocalPlayer:GetAttribute("AutoRollOn"))
+print("camp:", SAB.CF.msg)
+local n0 = #SAB.logAll
+task.wait(25)
+for i = n0 + 1, #SAB.logAll do print(SAB.logAll[i]) end
+local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
+SAB.U.cfgName.Text = "apple pie"
+tap(SAB.U.cfgSave)
+print("config:", SAB.U.cfgMsg.Text)
