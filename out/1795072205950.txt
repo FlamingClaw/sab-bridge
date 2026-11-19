@@ -1,0 +1,5 @@
+#1795072205950 OK in 0.01s
+helpable	0
+over-head gui	Workspace.o_oFlame3.Head.VipTag	BillboardGui
+over-head gui	Workspace.o_oFlame3.Head.ClanTag	BillboardGui
+humanoid name display	Enum.HumanoidDisplayDistanceType.Viewer	100
