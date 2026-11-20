@@ -1,0 +1,17 @@
+#1795164321715 OK in 120.05s
+msg:	pulling the lever	| pulls	30	bought	10	waxed	10	helps	0	collects	15
+cash	2199	stations	2
+rank	1	points	150
+collect25	14/25		
+stack3	3/3	done	claimed
+help1	1/1	done	claimed
+pull60	28/60		
+rare1	0/1		
+02:47:00 WAXING Sugar Butter on station 2
+02:47:04 COLLECTED +$180
+02:47:11 COLLECTED +$326
+02:47:12 BOUGHT Sugar Butter for $0
+02:47:12 WAXING Sugar Butter on station 1
+02:47:16 BOUGHT Sugar Butter for $0
+02:47:16 WAXING Sugar Butter on station 2
+02:47:20 COLLECTED +$418
