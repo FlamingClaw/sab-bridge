@@ -1,0 +1,6 @@
+#1795171514728 OK in 80.38s
+loaded | mode	1	BASES: OTHERS HIDDEN	| hidden	16875	0
+tap ->	BASES: ALL HIDDEN	| hidden total/yours	23325	| running	true
+tap ->	BASES: ALL DRAWN	| hidden	0	0
+tap ->	BASES: OTHERS HIDDEN	| hidden total/yours	16350	0
+config:	saved as apple pie	| HideBases	true	HideMine	false	| helpable now	0
