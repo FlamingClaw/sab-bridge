@@ -1,0 +1,6 @@
+#1795164071485 OK in 19.31s
+claim help1:	{   ok = true,   text = "+80 Acorns!", }	3
+rolls:	SugarButter (2.2s), SugarButter (4.1s), SugarButter (2.1s), SugarButter (4.1s), SaltedButter (2.2s), SaltedButter (4.0s)
+asks:	
+pull60	3/60
+points	80	rank	0	money	$90
