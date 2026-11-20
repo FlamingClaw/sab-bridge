@@ -1,0 +1,18 @@
+#1795163930022 OK in 0.08s
+server today:	collect25,stack3,help1,pull60,rare1
+seed	20777	collect25,stack6,help3,pull60,epic2
+seed	145439	collect25,stack6,help3,legend1,pull60
+seed	20778	collect10,stack6,help1,pull60,buy8
+seed	20777	collect25,stack6,help3,pull60,epic2
+pts total	4300	rank19	3990
+Nov 20	collect25,stack6,help3,pull60,epic2	=	690
+Nov 21	collect10,stack6,help1,pull60,buy8	=	540
+Nov 22	collect10,stack3,help3,epic2,pull25	=	570
+Nov 23	collect10,stack6,help1,legend1,pull60	=	620
+Nov 24	collect10,stack6,help3,legend1,pull60	=	670
+Nov 25	collect25,stack3,help3,pull60,legend1	=	670
+Nov 26	collect10,stack6,help1,pull25,epic2	=	560
+Nov 27	collect25,stack3,help1,pull60,pull25	=	540
+Nov 28	collect10,stack6,help3,rare1,pull60	=	610
+Nov 29	collect25,stack6,help3,legend1,epic2	=	730
+Nov 30	collect10,stack3,help1,pull25,epic2	=	520
