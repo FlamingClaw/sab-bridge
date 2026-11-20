@@ -1,0 +1,30 @@
+#1795164013088 OK in 23.08s
+buy prompt	Buy		hold	0.20000000298023224
+holding	nil	| step	Wax	| money	$50
+station	true	3	| step	WaitWax
+after wait: station	false	| step	Collect
+collector	Model	Collector [Model]
+  Base [Part]
+  CollectorPart [Part]
+    IncomeGui [BillboardGui]
+    MoneyGui [BillboardGui]
+    VipGui [BillboardGui]
+    TouchInterest [TouchTransmitter]
+    MoneySound [Sound]
+614.2 AtOwnLever=false
+614.7 SquishyEquipped=SaltedButter
+614.8 TutorialStep=Wax
+615.4 BoardValueMoney=50
+617.2 SquishyEquipped=nil
+617.2 WaxingCount=1
+617.2 FinishAllProduct=3729573529
+617.5 TutorialStep=WaitWax
+617.5 TutorialReady=false
+622.6 WaxingCount=0
+622.6 FinishAllProduct=0
+623.4 DailyButter=SaltedButter
+623.5 TutorialStep=Collect
+623.6 BoardValueStackIncome=1
+626.3 IncomePerSecond=1.6666666666666667
+626.3 SteadyIncomePerSecond=1.6666666666666667
+628.5 TutorialReady=true
