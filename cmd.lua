@@ -1,14 +1,13 @@
---id:1795163930022
+--id:1795163945465
 local T = require(game.ReplicatedStorage.Modules.ThanksgivingConfig)
-local now = workspace:GetServerTimeNow()
-local today = T.day(now)
-local st = game.ReplicatedStorage.Remotes.ThanksgivingAction:InvokeServer("state")
-local ids = {} for _, q in ipairs(st.quests) do ids[#ids+1] = q.id end
-print("server today:", table.concat(ids, ","))
-for _, seed in ipairs({ today, today * 7, today + 1, now // 86400 }) do print("seed", seed, table.concat(T.pickQuests(seed), ",")) end
-print("pts total", T.pointsFor(20), "rank19", T.pointsFor(19))
-for d = today, T.day(T.endsAt - 1) do
-  local q = T.pickQuests(d) local pts = 100
-  for _, id in ipairs(q) do pts = pts + T.questById[id].points end
-  print(os.date("!%b %d", d * 86400), table.concat(q, ","), "=", pts)
+local LP = game.Players.LocalPlayer
+local u = LP.UserId
+local d = T.day(workspace:GetServerTimeNow())
+local want = "collect25,stack3,help1,pull60,rare1"
+local cands = { d + u, d * u, u * 100000 + d, d * 100000 + u, u + d * 1000, u + d * 7919, d * 1000003 + u, (u * 31 + d), (d * 31 + u), u - d, d - u, u * d + d, u % 100000 * d,
+  tonumber(tostring(u) .. tostring(d)), tonumber(tostring(d) .. tostring(u)), d * 2654435761 % 4294967296 + u, u * 1000 + d }
+for i, s in ipairs(cands) do
+  local ok, q = pcall(T.pickQuests, s)
+  if ok and table.concat(q, ",") == want then print("MATCH", i, s) end
 end
+print("tried", #cands, "day", d, "user", u)
