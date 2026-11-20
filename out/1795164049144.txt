@@ -1,0 +1,9 @@
+#1795164049144 OK in 3.08s
+money before	$50	collector money gui	$40
+money after	$90	| InTutorial	false	step	nil
+collect25	1/25		
+stack3	1/3		
+help1	1/1	DONE	
+pull60	0/60		
+rare1	0/1		
+points	0	rank	0
