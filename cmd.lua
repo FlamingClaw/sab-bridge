@@ -1,18 +1,8 @@
---id:1795163814208
-local B = ...
+--id:1795163896472
+local SI = require(game.ReplicatedStorage.Modules.SquishyInfo)
+for _, n in ipairs({"PecanPieButter", "TurkeyButter"}) do local t = SI[n] local a = {} for k, v in pairs(t or {}) do a[#a+1] = k .. "=" .. tostring(v) end print(n, table.concat(a, " ")) end
 local LP = game.Players.LocalPlayer
-local SAB = getgenv().SAB
-print("farm running", SAB and SAB.S.running, "ticked", SAB and #(SAB.CFG.targets or {}))
-local RS = game.ReplicatedStorage
-local LS = LP.PlayerScripts.LocalScript
-for _, c in ipairs(LS:GetChildren()) do if c.Name:lower():find("tutor") then print("tutorial script", c:GetFullName()) local ok, s = pcall(decompile, c) if ok then B.post("tut_" .. c.Name, s) end for _, cc in ipairs(c:GetDescendants()) do local ok2, s2 = pcall(decompile, cc) if ok2 then B.post("tut_" .. c.Name .. "_" .. cc.Name, s2) end end end end
-for _, m in ipairs(RS.Modules:GetChildren()) do
-  local n = m.Name:lower()
-  if n:find("tutor") or n:find("thanksgiving") or n:find("season") or n:find("quest") then
-    print("module", m.Name)
-    local ok, s = pcall(decompile, m) if ok then B.post("mod_" .. m.Name, s) end
-    for _, cc in ipairs(m:GetDescendants()) do if cc:IsA("ModuleScript") then local ok2, s2 = pcall(decompile, cc) if ok2 then B.post("mod_" .. m.Name .. "_" .. cc.Name, s2) end end end
-  end
-end
-local ok, st = pcall(function() return RS.Remotes.ThanksgivingAction:InvokeServer("state") end)
-if ok then local keep = {} for k, v in pairs(st) do keep[k] = v end B.post("tg_state", B.ser(keep, 6)) print("state keys posted") end
+local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
+local ws = plot:FindFirstChild("WaxStations") local n, u = 0, 0 for _, s in ipairs(ws and ws:GetChildren() or {}) do n = n + 1 if s:GetAttribute("Unlocked") ~= false and s:FindFirstChild("SquishyPlaceHolder") then u = u + 1 end end
+print("stations", n, "usable?", u, "WaxStations attr", LP:GetAttribute("WaxStations"))
+local tl = 0 for _, d in ipairs(plot:GetDescendants()) do if d:IsA("ProximityPrompt") then print("prompt", d:GetFullName(), d.ActionText, d.Enabled) tl = tl + 1 if tl > 25 then break end end end
