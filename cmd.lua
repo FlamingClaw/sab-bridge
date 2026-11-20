@@ -1,8 +1,14 @@
---id:1795163896472
-local SI = require(game.ReplicatedStorage.Modules.SquishyInfo)
-for _, n in ipairs({"PecanPieButter", "TurkeyButter"}) do local t = SI[n] local a = {} for k, v in pairs(t or {}) do a[#a+1] = k .. "=" .. tostring(v) end print(n, table.concat(a, " ")) end
-local LP = game.Players.LocalPlayer
-local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
-local ws = plot:FindFirstChild("WaxStations") local n, u = 0, 0 for _, s in ipairs(ws and ws:GetChildren() or {}) do n = n + 1 if s:GetAttribute("Unlocked") ~= false and s:FindFirstChild("SquishyPlaceHolder") then u = u + 1 end end
-print("stations", n, "usable?", u, "WaxStations attr", LP:GetAttribute("WaxStations"))
-local tl = 0 for _, d in ipairs(plot:GetDescendants()) do if d:IsA("ProximityPrompt") then print("prompt", d:GetFullName(), d.ActionText, d.Enabled) tl = tl + 1 if tl > 25 then break end end end
+--id:1795163930022
+local T = require(game.ReplicatedStorage.Modules.ThanksgivingConfig)
+local now = workspace:GetServerTimeNow()
+local today = T.day(now)
+local st = game.ReplicatedStorage.Remotes.ThanksgivingAction:InvokeServer("state")
+local ids = {} for _, q in ipairs(st.quests) do ids[#ids+1] = q.id end
+print("server today:", table.concat(ids, ","))
+for _, seed in ipairs({ today, today * 7, today + 1, now // 86400 }) do print("seed", seed, table.concat(T.pickQuests(seed), ",")) end
+print("pts total", T.pointsFor(20), "rank19", T.pointsFor(19))
+for d = today, T.day(T.endsAt - 1) do
+  local q = T.pickQuests(d) local pts = 100
+  for _, id in ipairs(q) do pts = pts + T.questById[id].points end
+  print(os.date("!%b %d", d * 86400), table.concat(q, ","), "=", pts)
+end
