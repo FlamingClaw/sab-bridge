@@ -1,0 +1,261 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1.PlayerGui:WaitForChild("MainGui")
+local v_u_3 = v_u_2:WaitForChild("TutorialGui")
+local v_u_4 = v_u_3:WaitForChild("InstructionLabel")
+local v5 = game:GetService("ReplicatedStorage")
+local v_u_6 = v5:WaitForChild("Assets")
+local v7 = v5:WaitForChild("SFX")
+local v_u_8 = game:GetService("TweenService")
+local v9 = game:GetService("RunService")
+local v_u_10 = v7:WaitForChild("SquishyPopSound"):Clone()
+v_u_10.Parent = workspace
+local v_u_11 = v7:WaitForChild("ConfettiSound"):Clone()
+v_u_11.Parent = workspace
+local v_u_12 = require(v5:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v_u_13 = require(script.Parent:WaitForChild("OfflineEarningsHandler"))
+local v_u_14 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_15 = {
+	Color3.fromRGB(255, 225, 110),
+	Color3.fromRGB(130, 225, 150),
+	Color3.fromRGB(120, 195, 255),
+	Color3.fromRGB(255, 170, 120),
+	Color3.fromRGB(255, 255, 255)
+}
+local v_u_22 = {
+	["Roll"] = {
+		["text"] = "Pull the lever to roll a squishy!",
+		["beamTarget"] = "Roll",
+		["getHighlightTarget"] = nil,
+		["getHighlightTarget"] = function(p16) -- name: getHighlightTarget
+			return p16:FindFirstChild("Lever")
+		end
+	},
+	["Buy"] = {
+		["text"] = "Buy your squishy!",
+		["beamTarget"] = "Buy",
+		["getHighlightTarget"] = nil,
+		["getHighlightTarget"] = function(p17) -- name: getHighlightTarget
+			local v18 = p17:FindFirstChild("RolledSquishy")
+			if v18 then
+				v18 = v18:FindFirstChildWhichIsA("Model")
+			end
+			return v18
+		end
+	},
+	["Wax"] = {
+		["text"] = "Take it to the wax station!",
+		["beamTarget"] = "Wax",
+		["getHighlightTarget"] = nil,
+		["getHighlightTarget"] = function(p19) -- name: getHighlightTarget
+			local v20 = p19:FindFirstChild("WaxStations")
+			if v20 then
+				v20 = v20:FindFirstChild("1")
+			end
+			return v20
+		end
+	},
+	["WaitWax"] = {
+		["text"] = "Wait for the wax to set!"
+	},
+	["Collect"] = {
+		["text"] = "Collect your money!",
+		["beamTarget"] = "Collect",
+		["getHighlightTarget"] = nil,
+		["getHighlightTarget"] = function(p21) -- name: getHighlightTarget
+			return p21:FindFirstChild("Collector")
+		end
+	}
+}
+local v_u_23 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_24 = v_u_6:WaitForChild("TutorialHighlight"):Clone()
+v_u_24.Parent = workspace
+local v_u_25 = os.clock()
+v9.RenderStepped:Connect(function()
+	-- upvalues: (copy) v_u_24, (ref) v_u_25
+	if v_u_24.Enabled then
+		local v26 = (os.clock() - v_u_25) * 2 * 3.141592653589793 / 3
+		local v27 = (1 - math.cos(v26)) / 2
+		v_u_24.FillTransparency = v27 * -0.35 + 1
+		v_u_24.OutlineTransparency = v27 * -0.5 + 0.5
+	end
+end)
+local v_u_28 = nil
+local v_u_29 = false
+local v_u_30 = {}
+local function v_u_37() -- name: getBeam
+	-- upvalues: (copy) v_u_1, (copy) v_u_6
+	local v31 = v_u_1.Character
+	local v32
+	if v31 then
+		v32 = v31:FindFirstChildWhichIsA("Humanoid")
+	else
+		v32 = v31
+	end
+	if v31 then
+		v31 = v31:FindFirstChild("HumanoidRootPart")
+	end
+	if not (v32 and v31) then
+		return nil
+	end
+	local v33 = v31:FindFirstChild("GuideBeam")
+	if v33 then
+		return v33
+	end
+	local v34 = Instance.new("Attachment")
+	v34.Name = "GuideAttachment"
+	local v35 = 1 - v32.HipHeight - v31.Size.Y / 2
+	v34.Position = Vector3.new(0, v35, 0)
+	v34.Parent = v31
+	local v36 = v_u_6.GuideBeam:Clone()
+	v36.Attachment1 = v34
+	v36.Enabled = false
+	v36.Parent = v31
+	return v36
+end
+local function v_u_41() -- name: clearBeam
+	-- upvalues: (copy) v_u_1
+	local v38 = v_u_1.Character
+	if v38 then
+		v38 = v38:FindFirstChild("HumanoidRootPart")
+	end
+	if v38 then
+		for _, v39 in { "GuideBeam", "GuideAttachment" } do
+			local v40 = v38:FindFirstChild(v39)
+			if not v40 then
+				continue
+			end
+			v40:Destroy()
+		end
+	end
+end
+function v_u_30.update(_) -- name: update
+	-- upvalues: (copy) v_u_1, (copy) v_u_22, (copy) v_u_3, (ref) v_u_29, (copy) v_u_24, (copy) v_u_41, (ref) v_u_28, (copy) v_u_10, (copy) v_u_4, (copy) v_u_8, (copy) v_u_23, (copy) v_u_37, (ref) v_u_25
+	local v42
+	if v_u_1:GetAttribute("IntroPlaying") then
+		v42 = nil
+	else
+		v42 = v_u_1:GetAttribute("TutorialStep")
+	end
+	local v43
+	if v42 then
+		v43 = v_u_22[v42]
+	else
+		v43 = v42
+	end
+	local v44 = v_u_1:GetAttribute("PlotNumber")
+	local v45 = workspace:FindFirstChild("Plots")
+	if v44 then
+		if v45 then
+			v45 = v45:FindFirstChild((tostring(v44)))
+		end
+	else
+		v45 = v44
+	end
+	if v43 and v45 then
+		if v42 ~= v_u_28 then
+			if v_u_28 then
+				v_u_10:Play()
+			end
+			v_u_28 = v42
+			v_u_4.Text = v43.text
+			v_u_4.UIScale.Scale = 0.8
+			v_u_8:Create(v_u_4.UIScale, v_u_23, {
+				["Scale"] = 1
+			}):Play()
+		end
+		v_u_3.Visible = true
+		local v46 = v45:FindFirstChild("TutorialStuff")
+		local v47 = v43.beamTarget
+		if v47 then
+			if v46 then
+				v46 = v46:FindFirstChild(v43.beamTarget)
+			end
+		else
+			v46 = v47
+		end
+		local v48 = v_u_37()
+		if v48 then
+			v48.Attachment0 = v46
+			v48.Enabled = v46 ~= nil
+		end
+		local v49
+		if v_u_1:GetAttribute("TutorialReady") == true and v43.getHighlightTarget then
+			v49 = v43.getHighlightTarget(v45)
+		else
+			v49 = nil
+		end
+		if v_u_24.Adornee ~= v49 then
+			v_u_24.Adornee = v49
+			v_u_25 = os.clock()
+		end
+		v_u_24.Enabled = v49 ~= nil
+	else
+		v_u_3.Visible = v_u_29
+		v_u_24.Adornee = nil
+		v_u_24.Enabled = false
+		v_u_41()
+		v_u_28 = nil
+	end
+end
+local function v_u_51() -- name: celebrate
+	-- upvalues: (ref) v_u_29, (copy) v_u_12, (copy) v_u_2, (copy) v_u_15, (copy) v_u_11, (copy) v_u_14, (copy) v_u_13, (copy) v_u_4, (copy) v_u_8, (copy) v_u_23, (copy) v_u_3, (copy) v_u_30
+	v_u_29 = true
+	local v50 = {
+		["Root"] = nil,
+		["Count"] = 250,
+		["Colors"] = nil,
+		["Root"] = v_u_2,
+		["Colors"] = v_u_15
+	}
+	v_u_12.Confetti.Play(v50)
+	v_u_11:Play()
+	v_u_14.expect("OfflineEarnings")
+	task.delay(5, function()
+		-- upvalues: (ref) v_u_13
+		v_u_13:openIntro()
+	end)
+	v_u_4.Text = "You\'re all set!"
+	v_u_4.UIScale.Scale = 0.8
+	v_u_8:Create(v_u_4.UIScale, v_u_23, {
+		["Scale"] = 1
+	}):Play()
+	v_u_3.Visible = true
+	task.delay(3, function()
+		-- upvalues: (ref) v_u_29, (ref) v_u_30
+		v_u_29 = false
+		v_u_30:update()
+	end)
+end
+function v_u_30.init(_) -- name: init
+	-- upvalues: (copy) v_u_1, (copy) v_u_51, (copy) v_u_30
+	local v_u_52 = v_u_1:GetAttribute("InTutorial") == true
+	v_u_1:GetAttributeChangedSignal("InTutorial"):Connect(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_52, (ref) v_u_51
+		local v53 = v_u_1:GetAttribute("InTutorial") == true
+		if v_u_52 and not v53 then
+			v_u_51()
+		end
+		v_u_52 = v53
+	end)
+	v_u_1:GetAttributeChangedSignal("TutorialReady"):Connect(function()
+		-- upvalues: (ref) v_u_30
+		v_u_30:update()
+	end)
+	v_u_1:GetAttributeChangedSignal("TutorialStep"):Connect(function()
+		-- upvalues: (ref) v_u_30
+		v_u_30:update()
+	end)
+	v_u_1:GetAttributeChangedSignal("IntroPlaying"):Connect(function()
+		-- upvalues: (ref) v_u_30
+		v_u_30:update()
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_30
+		while v_u_1:GetAttribute("InTutorial") do
+			v_u_30:update()
+			task.wait(0.5)
+		end
+		v_u_30:update()
+	end)
+end
+return v_u_30
