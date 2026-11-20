@@ -1,0 +1,57 @@
+#1795164152025 OK in 0.07s
+stack:	1	incomePerSecond=1.6666666666666667 stored={0} capacity=100
+remotes:	AddSquishyToStack AdminShow AdminShowSync AfkRejoin AutoRollAction BaseSkin BoardHideRequest BuyFloor BuyWax CastGlobalVote ClaimDaily ClaimOfflineEarnings ClanEvent ClanRequest CountSquishyStack CrateAction CrateUpdate CreatorTagToggle EditStack FinishSquishy FinishWaxOffer FloorTeleport FriendBoostAlert GetGlazesDiscovered GetSquishiesDiscovered GetStats GiftReceived GiftThanked GiftThanks GiveSquishy HalloweenAction HalloweenPush IndexRefresh IndexRowComplete InitPlot InitSquishy IntroCutscene LuckSlider NewSquishyDiscovered PetEvent PetRequest PromptDoubleOfflineEarnings PromptGift PromptLimitedSquishy PromptMultMoneyGamepass PromptServerLuck PromptShopCrate PromptTimeSkip RedeemCode RequestFavoritePrompt RollConfirmAnswer RollConfirmAsk SaveSetting SellSquishy SquishyRollAnimation StackRelaid ThanksgivingAction ThanksgivingPush ThrowSquishy ToggleStackSpiral TradeEvent TradeRequest UpdateSquishyStack
+2 [Model]
+  Pitcher [Model]  {RBX_ReimportId=7a9d8c55-b6dc-4dce-b9b1-6745ccf5e7b3}
+    Liquid [Part]
+    Mesh [MeshPart]  {SkinColor=1, 1, 1, SkinMaterial=SmoothPlastic, SkinPart=Pitcher}
+      BuyWaxPrompt [ProximityPrompt]
+  SquishyPlaceHolder [Part]
+    PitcherPouring [Attachment]
+    FinishWaxAttachment [Attachment]
+      FinishWaxPrompt [ProximityPrompt]
+    PlacePrompt [ProximityPrompt]
+    TimerGui [BillboardGui]
+      Label [TextLabel]
+    PitcherDefault [Attachment]
+module	MoneyMultTiers
+module	StackIncome
+module	FloorSides
+MoneyMultTiers	{
+  [1] = {
+    mult = 2,
+    productId = 3717502357,
+  },
+  [2] = {
+    mult = 4,
+    productId = 3717502629,
+  },
+  [3] = {
+    mult = 7,
+    productId = 3717502631,
+  },
+  [4] = {
+    mult = 12,
+    productId = 3717502637,
+  },
+  [5] = {
+    mult = 20,
+    productId = 3717502641,
+  },
+  [6] = {
+    mult = 32,
+    productId = 3717502644,
+  },
+  [7] = {
+    mult = 50,
+    productId = 3717502646,
+  },
+  [8] = {
+    mult = 75,
+    productId = 3717502652,
+  },
+  [9] = {
+    mult = 100,
+    productId = 3717502657,
+  },
+}
