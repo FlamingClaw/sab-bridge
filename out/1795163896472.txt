@@ -1,0 +1,29 @@
+#1795163896472 OK in 0.00s
+PecanPieButter	hiddenAfter=1796083200 incomeType=MultBest rarity=Limited income=0.9 price=500000000000 name=PecanPieButter waxDuration=15 displayName=Pecan Pie Butter
+TurkeyButter	hiddenAfter=1796083200 incomeType=MultBest rarity=Limited income=2 price=600000000000 name=TurkeyButter waxDuration=15 displayName=Turkey Butter
+stations	18	usable?	6	WaxStations attr	1
+prompt	Workspace.Plots.3.Lever.Wheel.ProximityPrompt	Roll Squishy	true
+prompt	Workspace.Plots.3.WaxStations.1.SquishyPlaceHolder.PlacePrompt	Place Squishy	true
+prompt	Workspace.Plots.3.WaxStations.1.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	Finish Wax	false
+prompt	Workspace.Plots.3.WaxStations.6.Pitcher.Mesh.BuyWaxPrompt	Buy Wax Station	false
+prompt	Workspace.Plots.3.WaxStations.6.SquishyPlaceHolder.PlacePrompt	Place Squishy	false
+prompt	Workspace.Plots.3.WaxStations.6.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	Finish Wax	false
+prompt	Workspace.Plots.3.WaxStations.4.Pitcher.Mesh.BuyWaxPrompt	Buy Wax Station	false
+prompt	Workspace.Plots.3.WaxStations.4.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	Finish Wax	false
+prompt	Workspace.Plots.3.WaxStations.4.SquishyPlaceHolder.PlacePrompt	Place Squishy	false
+prompt	Workspace.Plots.3.WaxStations.5.Pitcher.Mesh.BuyWaxPrompt	Buy Wax Station	false
+prompt	Workspace.Plots.3.WaxStations.5.SquishyPlaceHolder.PlacePrompt	Place Squishy	false
+prompt	Workspace.Plots.3.WaxStations.5.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	Finish Wax	false
+prompt	Workspace.Plots.3.WaxStations.3.Pitcher.Mesh.BuyWaxPrompt	Buy Wax Station	false
+prompt	Workspace.Plots.3.WaxStations.3.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	Finish Wax	false
+prompt	Workspace.Plots.3.WaxStations.3.SquishyPlaceHolder.PlacePrompt	Place Squishy	false
+prompt	Workspace.Plots.3.WaxStations.2.Pitcher.Mesh.BuyWaxPrompt	Buy Wax Station	false
+prompt	Workspace.Plots.3.WaxStations.2.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	Finish Wax	false
+prompt	Workspace.Plots.3.WaxStations.2.SquishyPlaceHolder.PlacePrompt	Place Squishy	false
+prompt	Workspace.Plots.3.CrateStand.Spot.PromptAttachment.CratePrompt	Open	false
+prompt	Workspace.Plots.3.Deck.FloorSign.Screen.FloorSignPrompt	Unlock Floor 2	false
+prompt	Workspace.Plots.3.SkinSign.Screen.PromptAttachment.SkinPrompt	Open	true
+prompt	Workspace.Plots.3.Deck3.FloorSign.Screen.FloorSignPrompt	Unlock Floor 3	false
+prompt	Workspace.Plots.3.Plate.EditStackAttachment.EditStackPrompt	Edit Stack	true
+prompt	Workspace.Plots.3.RolledSquishyPlaceHolder.BuyPromptAttachment.BuyPrompt	Buy	false
+prompt	Workspace.Plots.3.LimitedSquishyPlaceHolder.BuyPromptAttachment.BuyPrompt	Buy	true
