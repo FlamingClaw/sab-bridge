@@ -1,0 +1,6 @@
+#1795171153131 OK in 126.31s
+pass farmer stopped on this account
+cleared teleport queue via	clear_teleport_queue
+cleared teleport queue via	clearqueueonteleport
+hidden on other bases:	17745	| fps before	47	after	40
+config:	saved as apple pie	| HideBases	true	| helpable now	0
