@@ -1,0 +1,17 @@
+#1795164707225 OK in 0.01s
+msg:	all stations waxing	| pulls	65	bought	17	waxed	19	helps	8	collects	31
+cash	15619	income/s	114.33333333333333	stations	2	best	Epic
+rank	4	points	560	claimed free	{"1":true,"4":true,"3":true,"2":true}
+collect25	25/25	done	claimed
+stack3	3/3	done	claimed
+help1	1/1	done	claimed
+pull60	60/60	done	claimed
+rare1	1/1	done	claimed
+02:49:52 COLLECTED +$2.02K
+02:50:09 BOUGHT Peanut Butter for $0
+02:50:09 WAXING Peanut Butter on station 2
+02:50:11 HELPED ZeViped's wax
+02:50:18 COLLECTED +$2.42K
+02:50:23 WAXING Popcorn Butter on station 2
+02:50:44 COLLECTED +$3.01K
+02:51:36 COLLECTED +$3.09K
