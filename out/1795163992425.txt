@@ -1,0 +1,9 @@
+#1795163992425 OK in 4.62s
+lever prompt hold	0.20000000298023224	dist	7	requiresLOS	false
+AtOwnLever	true
+592.0 AtOwnLever=true
+592.6 TutorialReady=false
+594.6 ROLLED SaltedButter
+594.7 TutorialStep=Buy
+594.7 TutorialReady=true
+on pad:	SaltedButter	| step	Buy	| buy prompt	true
