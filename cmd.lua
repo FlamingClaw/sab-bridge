@@ -1,13 +1,20 @@
---id:1795163945465
-local T = require(game.ReplicatedStorage.Modules.ThanksgivingConfig)
+--id:1795163992425
+local B = ...
 local LP = game.Players.LocalPlayer
-local u = LP.UserId
-local d = T.day(workspace:GetServerTimeNow())
-local want = "collect25,stack3,help1,pull60,rare1"
-local cands = { d + u, d * u, u * 100000 + d, d * 100000 + u, u + d * 1000, u + d * 7919, d * 1000003 + u, (u * 31 + d), (d * 31 + u), u - d, d - u, u * d + d, u % 100000 * d,
-  tonumber(tostring(u) .. tostring(d)), tonumber(tostring(d) .. tostring(u)), d * 2654435761 % 4294967296 + u, u * 1000 + d }
-for i, s in ipairs(cands) do
-  local ok, q = pcall(T.pickQuests, s)
-  if ok and table.concat(q, ",") == want then print("MATCH", i, s) end
-end
-print("tried", #cands, "day", d, "user", u)
+local plot = workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))]
+local hrp = LP.Character.HumanoidRootPart
+local ev = {}
+local c1 = LP.AttributeChanged:Connect(function(a) ev[#ev+1] = ("%.1f %s=%s"):format(os.clock() % 1000, a, tostring(LP:GetAttribute(a)):sub(1, 80)) end)
+local rolled = plot:FindFirstChild("RolledSquishy")
+local c2 = rolled and rolled.ChildAdded:Connect(function(c) ev[#ev+1] = ("%.1f ROLLED %s"):format(os.clock() % 1000, c.Name) end)
+local p = plot.Lever.Wheel.ProximityPrompt
+print("lever prompt hold", p.HoldDuration, "dist", p.MaxActivationDistance, "requiresLOS", p.RequiresLineOfSight)
+hrp.CFrame = CFrame.new(plot.Lever.Wheel.Position + Vector3.new(0, 2, 5), plot.Lever.Wheel.Position)
+task.wait(0.6)
+print("AtOwnLever", LP:GetAttribute("AtOwnLever"))
+fireproximityprompt(p)
+task.wait(4)
+c1:Disconnect() if c2 then c2:Disconnect() end
+print(table.concat(ev, "\n"))
+local m = rolled and rolled:FindFirstChildWhichIsA("Model")
+print("on pad:", m and m.Name, "| step", LP:GetAttribute("TutorialStep"), "| buy prompt", plot.RolledSquishyPlaceHolder.BuyPromptAttachment.BuyPrompt.Enabled)
