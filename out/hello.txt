@@ -1,7 +1,7 @@
 bridge v2 online
 executor: Delta
-player: Lightning_God121 (720728579)
-place: 80959592833753  job: d391c173-e587-48ba-99d9-5616d10e455e
-farm loaded: true
+player: PINKYSAYSG (4893404409)
+place: 80959592833753  job: 923f38f6-1a1f-43b6-926e-c973c376eaef
+farm loaded: false
 b64: executor
-time: 1795163578
+time: 1795166975
