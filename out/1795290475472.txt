@@ -1,0 +1,41 @@
+#1795290475472 OK in 15.94s
+cash	$258.757Sx	| floors	3	| packs	0	| live	true	nil
+BuyFloor:	true	true	nil
+floors now	4
+pack	1	true	true	nil	| packs	1	cap	105
+pack	2	true	true	nil	| packs	2	cap	110
+pack	3	true	true	nil	| packs	3	cap	115
+pack	4	true	true	nil	| packs	4	cap	120
+pack	5	true	true	nil	| packs	5	cap	125
+pack	6	true	true	nil	| packs	6	cap	130
+pack	7	true	true	nil	| packs	7	cap	135
+pack	8	true	true	nil	| packs	8	cap	140
+pack	9	true	true	nil	| packs	9	cap	145
+pack	10	true	true	nil	| packs	10	cap	150
+cash after	$258.073Sx	| WaxStations attr	18
+wax prices:	{
+  [2] = 500,
+  [3] = 10000,
+  [4] = 500000,
+  [5] = 25000000,
+  [6] = 1250000000,
+  [7] = 62500000000,
+  [8] = 125000000000,
+  [9] = 250000000000,
+  [10] = 500000000000,
+  [11] = 1000000000000,
+  [12] = 2000000000000,
+  [13] = 8000000000000,
+  [14] = 16000000000000,
+  [15] = 32000000000000,
+  [16] = 64000000000000,
+  [17] = 128000000000000,
+  [18] = 256000000000000,
+  [19] = 1000000000000000000,
+  [20] = 2000000000000000000,
+  [21] = 4000000000000000000,
+  [22] = 8000000000000000000,
+  [23] = 16000000000000000000,
+  [24] = 32000000000000000000,
+}
+station models	24	1,6,4,5,3,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24
