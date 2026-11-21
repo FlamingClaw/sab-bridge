@@ -1,16 +1,15 @@
---id:1795254406167
+--id:1795254434287
 local B = ...
 local RS = game.ReplicatedStorage
-local m = RS:FindFirstChild("AdminAbuseClient")
-print("AdminAbuseClient", m and m.ClassName)
-if m then
-  local ok, s = pcall(decompile, m) if ok then B.post("aac_src", s) end
-  for _, c in ipairs(m:GetDescendants()) do if c:IsA("ModuleScript") then local ok2, s2 = pcall(decompile, c) if ok2 then B.post("aac_" .. c.Name, s2) end end end
-  local at = {} for k, v in pairs(m:GetAttributes()) do at[#at + 1] = k .. "=" .. tostring(v) end print("attrs:", table.concat(at, " "))
-  local ok3, M = pcall(require, m)
-  if ok3 then local ok4, st = pcall(function() return M:GetState() end) print("state", ok4, ok4 and B.ser(st, 4) or st) end
-end
-local f = RS:FindFirstChild("AdminShow")
-if f then local at = {} for k, v in pairs(f:GetAttributes()) do at[#at + 1] = k .. "=" .. tostring(v) end print("AdminShow attrs:", table.concat(at, " "))
-  local ch = {} for _, c in ipairs(f:GetChildren()) do ch[#ch + 1] = c.Name .. ":" .. c.ClassName end print("AdminShow kids:", table.concat(ch, " ")) end
-print("now", workspace:GetServerTimeNow())
+local A = RS.Assets
+local t = {} for _, c in ipairs(A.RarityTextLabels:GetChildren()) do t[#t + 1] = c.Name end print("rarity labels:", table.concat(t, ","))
+local k = {} for _, c in ipairs(A:GetChildren()) do k[#k + 1] = c.Name .. "(" .. #c:GetChildren() .. ")" end print("assets:", table.concat(k, " "))
+local cr = A:FindFirstChild("Crates") if cr then local c2 = {} for _, c in ipairs(cr:GetChildren()) do c2[#c2 + 1] = c.Name end print("crate assets:", table.concat(c2, ",")) end
+local idx = game.Players.LocalPlayer.PlayerGui:FindFirstChild("IndexGui", true)
+print("IndexGui", idx and idx:GetFullName())
+local sf = idx and idx:FindFirstChild("ScrollingFrame", true)
+if sf then local l = {} for _, c in ipairs(sf:GetChildren()) do if c.Name:find("Label$") then l[#l + 1] = c.Name end end print("index headers:", table.concat(l, ",")) end
+local SI = require(RS.Modules.SquishyInfo)
+local top = {} for n, v in pairs(SI) do if not v.incomeType then top[#top + 1] = { n, v.income, v.price, v.rarity, v.waxDuration } end end
+table.sort(top, function(a, b) return a[2] > b[2] end)
+for i = 1, 8 do local e = top[i] print(i, e[1], e[4], "income", e[2], "price", e[3], "wax", e[5]) end
