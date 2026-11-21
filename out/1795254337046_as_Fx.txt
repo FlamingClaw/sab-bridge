@@ -1,0 +1,404 @@
+local v_u_1 = game:GetService("Debris")
+local v_u_2 = game:GetService("Players")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = game:GetService("TweenService")
+local v_u_6 = require(script.Parent.Parent.Effects)
+local v7 = {}
+local v_u_8 = v3.AdminShow
+local v_u_9 = Random.new()
+local function v_u_18(p10, p11) -- name: scaled
+	local v12 = {}
+	for _, v13 in p10.Keypoints do
+		local v14 = NumberSequenceKeypoint.new
+		local v15 = v13.Time
+		local v16 = v13.Value * p11
+		local v17 = v13.Envelope * p11
+		table.insert(v12, v14(v15, v16, v17))
+	end
+	return NumberSequence.new(v12)
+end
+local function v_u_26(p19, p20, p21) -- name: dust
+	-- upvalues: (copy) v_u_8, (copy) v_u_18, (copy) v_u_1
+	local v22 = p19.Scale / 8
+	local v23 = v_u_8.ImpactDust:Clone()
+	local v24 = v23.Dust
+	v24.Size = v_u_18(v24.Size, v22)
+	v24.Speed = NumberRange.new(v24.Speed.Min * v22, v24.Speed.Max * v22)
+	v24.Acceleration = v24.Acceleration * v22
+	local v25 = v23.Sparks
+	v25.Size = v_u_18(v25.Size, v22)
+	v25.Speed = NumberRange.new(v25.Speed.Min * v22, v25.Speed.Max * v22)
+	v25.Acceleration = v25.Acceleration * v22
+	v23.CFrame = CFrame.new(p19.Feet)
+	v23.Parent = workspace
+	v23.Dust:Emit(p20)
+	v23.Sparks:Emit(p21)
+	v_u_1:AddItem(v23, 4)
+end
+local function v_u_76(p27) -- name: rocks
+	-- upvalues: (copy) v_u_2, (copy) v_u_9, (copy) v_u_4, (copy) v_u_5, (copy) v_u_1
+	local v_u_28 = p27.Scale / 8
+	local v29 = { p27.Model }
+	for _, v30 in v_u_2:GetPlayers() do
+		if not v30.Character then
+			continue
+		end
+		local v31 = v30.Character
+		table.insert(v29, v31)
+	end
+	local v_u_32 = {}
+	for _ = 1, 12 do
+		local v33 = Instance.new("Part")
+		v33.Anchored = true
+		v33.CanCollide = false
+		v33.CanQuery = false
+		v33.CanTouch = false
+		v33.CastShadow = false
+		v33.Material = Enum.Material.Slate
+		local v34 = v_u_9:NextInteger(90, 140)
+		v33.Color = Color3.fromRGB(v34, v34 - 8, v34 - 18)
+		local v35 = v_u_9:NextNumber(1.5, 3.5)
+		local v36 = v_u_9:NextNumber(1.2, 3)
+		local v37 = v_u_9
+		v33.Size = Vector3.new(v35, v36, v37:NextNumber(1.5, 3.5)) * v_u_28
+		local v38 = v_u_9:NextNumber(0, 6.283185307179586)
+		local v39 = v_u_9:NextNumber(35, 85)
+		local v40 = math.cos(v38) * v39
+		local v41 = v_u_9:NextNumber(55, 110)
+		local v42 = math.sin(v38) * v39
+		local v43 = Vector3.new(v40, v41, v42) * v_u_28
+		local v44 = p27.Feet
+		local v45 = v_u_28 * 2
+		local v46 = v44 + Vector3.new(0, v45, 0)
+		local v47 = v43.Y * 2 / (v_u_28 * 196)
+		local v48 = v43.X
+		local v49 = v43.Z
+		local v50 = v46 + Vector3.new(v48, 0, v49) * v47
+		local v51 = RaycastParams.new()
+		v51.FilterType = Enum.RaycastFilterType.Exclude
+		v51.FilterDescendantsInstances = v29
+		local v52 = workspace:Raycast(v50 + Vector3.new(0, 60, 0), Vector3.new(0, -400, 0), v51)
+		local v53
+		if v52 then
+			v53 = v52.Position.Y
+		else
+			v53 = v50.Y
+		end
+		local v54 = v53 + v33.Size.Y / 2
+		local v55 = v_u_28 * 196
+		v33.CFrame = CFrame.new(v46)
+		v33.Parent = workspace
+		local v56 = {
+			["Part"] = v33,
+			["Start"] = v46,
+			["Velocity"] = v43
+		}
+		local v57 = v43.Y
+		local v58 = v43.Y ^ 2
+		local v59 = v55 * 2
+		local v60 = v46.Y - v54
+		local v61 = v58 + v59 * math.max(v60, 0)
+		v56.Lands = (v57 + math.sqrt(v61)) / v55
+		local v62 = v_u_9:NextNumber(-8, 8)
+		local v63 = v_u_9:NextNumber(-8, 8)
+		local v64 = v_u_9
+		v56.Spin = Vector3.new(v62, v63, v64:NextNumber(-8, 8))
+		table.insert(v_u_32, v56)
+	end
+	local v_u_65 = os.clock()
+	local v_u_66 = nil
+	v_u_66 = v_u_4.RenderStepped:Connect(function()
+		-- upvalues: (copy) v_u_65, (copy) v_u_32, (copy) v_u_28, (ref) v_u_66, (ref) v_u_5, (ref) v_u_1
+		local v67 = os.clock() - v_u_65
+		for _, v68 in v_u_32 do
+			local v69 = v68.Lands
+			local v70 = math.min(v67, v69)
+			local v71 = v68.Start + v68.Velocity * v70
+			local v72 = v_u_28 * -98 * v70 * v70
+			local v73 = v71 + Vector3.new(0, v72, 0)
+			local v74 = v68.Spin * v70
+			v68.Part.CFrame = CFrame.new(v73) * CFrame.Angles(v74.X, v74.Y, v74.Z)
+		end
+		if v67 >= 1.2 then
+			v_u_66:Disconnect()
+			for _, v75 in v_u_32 do
+				v_u_5:Create(v75.Part, TweenInfo.new(0.8), {
+					["Transparency"] = 1
+				}):Play()
+				v_u_1:AddItem(v75.Part, 0.9)
+			end
+		end
+	end)
+end
+local function v_u_88(p77) -- name: crater
+	-- upvalues: (copy) v_u_5, (copy) v_u_1
+	local v78 = p77.Scale / 8
+	local v79 = Instance.new("Part")
+	v79.Anchored = true
+	v79.CanCollide = false
+	v79.CanQuery = false
+	v79.CanTouch = false
+	v79.CastShadow = false
+	v79.Shape = Enum.PartType.Cylinder
+	v79.Material = Enum.Material.Neon
+	v79.Color = Color3.fromRGB(255, 150, 60)
+	v79.Transparency = 0.15
+	local v80 = v78 * 30
+	local v81 = v78 * 30
+	v79.Size = Vector3.new(0.3, v80, v81)
+	v79.CFrame = CFrame.new(p77.Feet + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)
+	local v82 = Instance.new("PointLight")
+	v82.Color = v79.Color
+	v82.Brightness = 5
+	v82.Range = v78 * 60
+	v82.Parent = v79
+	v79.Parent = workspace
+	local v83 = TweenInfo.new(1.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local v84 = v_u_5
+	local v85 = {
+		["Transparency"] = 1,
+		["Size"] = nil
+	}
+	local v86 = v78 * 40
+	local v87 = v78 * 40
+	v85.Size = Vector3.new(0.3, v86, v87)
+	v84:Create(v79, v83, v85):Play()
+	v_u_5:Create(v82, v83, {
+		["Brightness"] = 0
+	}):Play()
+	v_u_1:AddItem(v79, 1.7)
+end
+function v7.Trail(p89, p90) -- name: Trail
+	-- upvalues: (copy) v_u_8, (copy) v_u_18, (copy) v_u_1
+	if p90 and not p89.Trail then
+		local v91 = p89.Scale / 8
+		local v_u_92 = {}
+		local function v102(p93, p94, p95) -- name: attach
+			-- upvalues: (copy) v_u_92
+			if p93 then
+				local v96 = Instance.new("Attachment")
+				v96.Position = -p95
+				v96.Parent = p93
+				local v97 = Instance.new("Attachment")
+				v97.Position = p95
+				v97.Parent = p93
+				local v98 = p94:Clone()
+				v98.Attachment0 = v96
+				v98.Attachment1 = v97
+				v98.Enabled = true
+				v98.Parent = p93
+				local v99 = v_u_92
+				table.insert(v99, v98)
+				local v100 = v_u_92
+				table.insert(v100, v96)
+				local v101 = v_u_92
+				table.insert(v101, v97)
+			end
+		end
+		local v103 = p89.Model
+		local v104 = v103:FindFirstChild("UpperTorso") or p89.Root
+		local v105 = v_u_8.GiantTrail.Body
+		local v106 = v91 * 9
+		v102(v104, v105, (Vector3.new(v106, 0, 0)))
+		local v107 = v103:FindFirstChild("RightHand")
+		local v108 = v_u_8.GiantTrail.Hand
+		local v109 = v91 * 1.2
+		v102(v107, v108, (Vector3.new(0, v109, 0)))
+		local v110 = v103:FindFirstChild("LeftHand")
+		local v111 = v_u_8.GiantTrail.Hand
+		local v112 = v91 * 1.2
+		v102(v110, v111, (Vector3.new(0, v112, 0)))
+		local v113 = v_u_8.GiantTrail.Sparks:Clone()
+		v113.Size = v_u_18(v113.Size, v91)
+		v113.Speed = NumberRange.new(v113.Speed.Min * v91, v113.Speed.Max * v91)
+		v113.Acceleration = v113.Acceleration * v91
+		v113.Enabled = true
+		v113.Parent = p89.Root
+		table.insert(v_u_92, v113)
+		p89.Trail = v_u_92
+	elseif not p90 and p89.Trail then
+		local v114 = p89.Trail
+		p89.Trail = nil
+		for _, v115 in v114 do
+			if v115:IsA("Trail") or v115:IsA("ParticleEmitter") then
+				v115.Enabled = false
+			end
+			v_u_1:AddItem(v115, 1.2)
+		end
+	end
+end
+function v7.Glow(p116, p117) -- name: Glow
+	-- upvalues: (copy) v_u_8, (copy) v_u_5, (copy) v_u_1
+	if p117 and not p116.Glow then
+		local v118 = v_u_8.GiantTrail.Glow:Clone()
+		v118.Adornee = p116.Root
+		v118.Parent = p116.Root
+		p116.Glow = v118
+	elseif not p117 and p116.Glow then
+		local v119 = p116.Glow
+		p116.Glow = nil
+		for _, v120 in v119:GetChildren() do
+			v_u_5:Create(v120, TweenInfo.new(0.3), {
+				["ImageTransparency"] = 1
+			}):Play()
+		end
+		v_u_1:AddItem(v119, 0.35)
+	end
+end
+function v7.Boom(p121, p_u_122) -- name: Boom
+	-- upvalues: (copy) v_u_5, (copy) v_u_1, (copy) v_u_6
+	local v123 = p121.Scale / 8
+	local v_u_124 = p121.Root.Position
+	local v_u_125 = v123 * 10
+	local v_u_126 = v123 * 170
+	task.delay(0, function()
+		-- upvalues: (copy) v_u_125, (copy) v_u_124, (copy) p_u_122, (ref) v_u_5, (copy) v_u_126, (ref) v_u_1
+		local v127 = Instance.new("Part")
+		v127.Anchored = true
+		v127.CanCollide = false
+		v127.CanQuery = false
+		v127.CanTouch = false
+		v127.CastShadow = false
+		v127.Shape = Enum.PartType.Cylinder
+		v127.Material = Enum.Material.Neon
+		v127.Color = Color3.fromRGB(255, 245, 225)
+		v127.Transparency = 0.35
+		local v128 = v_u_125
+		local v129 = v_u_125
+		v127.Size = Vector3.new(0.6, v128, v129)
+		v127.CFrame = CFrame.lookAt(v_u_124, v_u_124 + p_u_122) * CFrame.Angles(0, 1.5707963267948966, 0)
+		v127.Parent = workspace
+		local v130 = v_u_5
+		local v131 = TweenInfo.new(0.6, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+		local v132 = {
+			["Size"] = nil,
+			["Transparency"] = 1
+		}
+		local v133 = v_u_126
+		local v134 = v_u_126
+		v132.Size = Vector3.new(0.6, v133, v134)
+		v130:Create(v127, v131, v132):Play()
+		v_u_1:AddItem(v127, 0.7)
+	end)
+	local v_u_135 = v123 * 6
+	local v_u_136 = v123 * 110
+	task.delay(0.08, function()
+		-- upvalues: (copy) v_u_135, (copy) v_u_124, (copy) p_u_122, (ref) v_u_5, (copy) v_u_136, (ref) v_u_1
+		local v137 = Instance.new("Part")
+		v137.Anchored = true
+		v137.CanCollide = false
+		v137.CanQuery = false
+		v137.CanTouch = false
+		v137.CastShadow = false
+		v137.Shape = Enum.PartType.Cylinder
+		v137.Material = Enum.Material.Neon
+		v137.Color = Color3.fromRGB(255, 245, 225)
+		v137.Transparency = 0.35
+		local v138 = v_u_135
+		local v139 = v_u_135
+		v137.Size = Vector3.new(0.6, v138, v139)
+		v137.CFrame = CFrame.lookAt(v_u_124, v_u_124 + p_u_122) * CFrame.Angles(0, 1.5707963267948966, 0)
+		v137.Parent = workspace
+		local v140 = v_u_5
+		local v141 = TweenInfo.new(0.6, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+		local v142 = {
+			["Size"] = nil,
+			["Transparency"] = 1
+		}
+		local v143 = v_u_136
+		local v144 = v_u_136
+		v142.Size = Vector3.new(0.6, v143, v144)
+		v140:Create(v137, v141, v142):Play()
+		v_u_1:AddItem(v137, 0.7)
+	end)
+	local v145 = p121.Feet
+	if (workspace.CurrentCamera.CFrame.Position - v145).Magnitude <= 1200 then
+		v_u_6.PlaySound("SonicBoom")
+		if (workspace.CurrentCamera.CFrame.Position - v_u_124).Magnitude <= 900 then
+			v_u_6.Shake("Bump")
+		end
+	end
+end
+function v7.FlyBy(p146) -- name: FlyBy
+	-- upvalues: (copy) v_u_6
+	local v147 = p146.Feet
+	if (workspace.CurrentCamera.CFrame.Position - v147).Magnitude <= 1200 then
+		v_u_6.PlaySound("FlyBy")
+	end
+end
+function v7.Launch(p148) -- name: Launch
+	-- upvalues: (copy) v_u_6, (copy) v_u_26
+	v_u_6.Shockwave(p148.Feet, p148.Scale / 8 * 90)
+	v_u_26(p148, 14, 30)
+	local v149 = p148.Feet
+	if (workspace.CurrentCamera.CFrame.Position - v149).Magnitude <= 1200 then
+		v_u_6.PlaySound("SonicBoom", 0.7)
+		local v150 = p148.Feet
+		if (workspace.CurrentCamera.CFrame.Position - v150).Magnitude <= 450 then
+			v_u_6.Shake("Bump")
+		end
+	end
+end
+function v7.Impact(p151) -- name: Impact
+	-- upvalues: (copy) v_u_6, (copy) v_u_26, (copy) v_u_76, (copy) v_u_88
+	local v152 = p151.Scale / 8
+	v_u_6.Shockwave(p151.Feet, v152 * 150)
+	task.delay(0.12, v_u_6.Shockwave, p151.Feet, v152 * 95)
+	v_u_6.Lightning(p151.Feet)
+	v_u_26(p151, 28, 60)
+	v_u_76(p151)
+	v_u_88(p151)
+	local v153 = p151.Feet
+	if (workspace.CurrentCamera.CFrame.Position - v153).Magnitude <= 1200 then
+		v_u_6.PlaySound("Impact")
+		local v154 = p151.Feet
+		if (workspace.CurrentCamera.CFrame.Position - v154).Magnitude <= 450 then
+			v_u_6.Shake("Explosion")
+		end
+	end
+end
+function v7.Power(p155, p156) -- name: Power
+	-- upvalues: (copy) v_u_8, (copy) v_u_18, (copy) v_u_6, (copy) v_u_5, (copy) v_u_1
+	if p156 == (p155.Power ~= nil) then
+		return
+	elseif p156 then
+		local v157 = p155.Scale / 8
+		local v158 = {}
+		for _, v159 in v_u_8.GiantPower:GetChildren() do
+			local v160 = v159:Clone()
+			if v160:IsA("ParticleEmitter") then
+				v160.Size = v_u_18(v160.Size, v157)
+				v160.Speed = NumberRange.new(v160.Speed.Min * v157, v160.Speed.Max * v157)
+				v160.Acceleration = v160.Acceleration * v157
+			elseif v160:IsA("PointLight") then
+				v160.Range = v160.Range * v157
+			end
+			v160.Parent = p155.Root
+			table.insert(v158, v160)
+		end
+		local v161 = v_u_8.GiantPowerHighlight:Clone()
+		v161.Adornee = p155.Model
+		v161.Parent = p155.Model
+		table.insert(v158, v161)
+		p155.Power = v158
+		v_u_6.Shockwave(p155.Feet, v157 * 70)
+	else
+		local v162 = p155.Power
+		p155.Power = nil
+		for _, v163 in v162 do
+			if v163:IsA("ParticleEmitter") then
+				v163.Enabled = false
+			elseif v163:IsA("Highlight") or v163:IsA("PointLight") then
+				v_u_5:Create(v163, TweenInfo.new(0.8), v163:IsA("Highlight") and {
+					["FillTransparency"] = 1,
+					["OutlineTransparency"] = 1
+				} or {
+					["Brightness"] = 0
+				}):Play()
+			end
+			v_u_1:AddItem(v163, 1.6)
+		end
+	end
+end
+return v7
