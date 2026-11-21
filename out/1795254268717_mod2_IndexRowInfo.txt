@@ -1,0 +1,3 @@
+return {
+	["incomePerRow"] = 0.01
+}
