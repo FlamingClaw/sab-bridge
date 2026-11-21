@@ -1,12 +1,9 @@
-tick 68 | running true | free stations 11 | team farm | fps 8 mem 867
-status: rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+tick 69 | running true | free stations 11 | team farm | fps 10 mem 870
+status: on pad: Strawberry Matcha Butter [Celestial] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.614209978800905e+23 | waxes: 13
 --- farm log ---
-14:11:55 HELPED cason's wax (station 16)
-14:11:55 health: 7 fps, 872 MB (peak 982)
-14:12:01 COLLECTED (manual pad) +$111.52Qi
 14:12:46 Picnic Crate is waiting on your stand
 14:12:46 Picnic Crate is not ticked - leaving it to the game
 14:13:01 COLLECTED (manual pad) +$111.52Qi
@@ -30,6 +27,9 @@ cash: 2.614209978800905e+23 | waxes: 13
 14:17:02 COLLECTED (manual pad) +$105.95Qi
 14:17:18 HELPED cason's wax (station 18)
 14:18:02 COLLECTED (manual pad) +$111.52Qi
+14:18:35 HELPED Jay's wax (station 12)
+14:18:52 Sugar Rush Crate is waiting on your stand
+14:18:52 Sugar Rush Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.614209978800905e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292312.519168
+posted 1795292337.537076
