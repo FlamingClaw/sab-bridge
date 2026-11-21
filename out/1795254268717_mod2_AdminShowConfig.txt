@@ -1,0 +1,87 @@
+local v1 = {
+	["Show"] = {
+		["HostName"] = "Twoket9",
+		["HostUserId"] = 5352587850,
+		["AvatarAttribute"] = "AdminShowAvatar",
+		["AvatarAtAttribute"] = "AdminShowAvatarAt",
+		["WeatherAttribute"] = "AdminShowWeather",
+		["WeatherAtAttribute"] = "AdminShowWeatherAt",
+		["MusicAttribute"] = "AdminShowMusic",
+		["SkyAttribute"] = "AdminShowSky",
+		["AmbienceAttribute"] = "AdminShowAmbience",
+		["GiantPetAttribute"] = "AdminShowGiantPet",
+		["GiantPetAtAttribute"] = "AdminShowGiantPetAt",
+		["GiantPetUntilAttribute"] = "AdminShowGiantPetUntil",
+		["GiantPetLineAttribute"] = "AdminShowGiantPetLine",
+		["GiantPetHeight"] = 30,
+		["FreshWindow"] = 3,
+		["Weathers"] = nil,
+		["WeatherMusic"] = nil,
+		["AvatarScale"] = 7,
+		["PowerMoney"] = 2.5,
+		["IdleAnimation"] = 507766388,
+		["Gestures"] = nil,
+		["Dances"] = nil,
+		["Weathers"] = {
+			"Storm",
+			"Disco",
+			"Snowfall",
+			"CottonCandy",
+			"Comet",
+			"Golden",
+			"Matcha"
+		},
+		["WeatherMusic"] = {
+			["Disco"] = "AdminDisco"
+		},
+		["Gestures"] = {
+			"Wave",
+			"Point",
+			"Cheer",
+			"Laugh",
+			"TaDa"
+		},
+		["Dances"] = {
+			["Dance"] = 507771019,
+			["Dance2"] = 507776043,
+			["Dance3"] = 507777268
+		}
+	}
+}
+local v2 = {
+	["Golden"] = {
+		["Mult"] = 1.5,
+		["Chance"] = 0.003,
+		["Color"] = nil,
+		["Color"] = Color3.fromRGB(255, 196, 45)
+	},
+	["Matcha"] = {
+		["Mult"] = 1.5,
+		["Color"] = nil,
+		["Color"] = Color3.fromRGB(140, 200, 90)
+	},
+	["Choco"] = {
+		["Mult"] = 2,
+		["Chance"] = 0.0005,
+		["Color"] = nil,
+		["Color"] = Color3.fromRGB(190, 120, 75)
+	},
+	["Br\195\187l\195\169e"] = {
+		["Mult"] = 2.5,
+		["Chance"] = 0.0002,
+		["Color"] = nil,
+		["Color"] = Color3.fromRGB(222, 135, 50)
+	}
+}
+v1.Glazes = v2
+v1.GlazeRenames = {
+	["Rainbow"] = "Br\195\187l\195\169e",
+	["Sparkle"] = "Choco",
+	["Mirror Glaze"] = "Choco",
+	["Chocolate Glaze"] = "Choco"
+}
+for v3 in require(script.Parent:WaitForChild("WeatherConfig")).Seasonal do
+	local v4 = v1.Show.Weathers
+	table.insert(v4, v3)
+end
+return v1
