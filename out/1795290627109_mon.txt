@@ -1,11 +1,9 @@
-tick 58 | running true | free stations 11 | team farm | fps 10 mem 867
-status: rolled Apple Pie Butter [Picnic] - not ticked (sold out)
+tick 59 | running true | free stations 11 | team farm | fps 9 mem 857
+status: on pad: Strawberry Donut Butter [Dream] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.609749112240906e+23 | waxes: 13
 --- farm log ---
-14:08:01 COLLECTED (manual pad) +$116.17Qi
-14:08:32 HELPED cason's wax (station 10)
 14:08:43 Picnic Crate is waiting on your stand
 14:08:43 Picnic Crate is not ticked - leaving it to the game
 14:09:01 COLLECTED (manual pad) +$114.08Qi
@@ -30,6 +28,8 @@ cash: 2.609749112240906e+23 | waxes: 13
 14:13:28 HELPED cason's wax (station 14)
 14:14:01 COLLECTED (manual pad) +$111.52Qi
 14:14:12 ADOPTED Ostrich
+14:14:23 FUSED 7 Ostrich -> Big Ostrich
+14:14:31 HELPED Lyricalone0's wax (station 10)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.609749112240906e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292061.453552
+posted 1795292086.557267
