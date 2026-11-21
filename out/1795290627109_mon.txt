@@ -1,10 +1,9 @@
-tick 65 | running true | free stations 11 | team farm | fps 5 mem 847
-status: rolled Ube Butter [Celestial] - not ticked (sold out)
+tick 66 | running true | free stations 11 | team farm | fps 10 mem 857
+status: rolled Strawberry Matcha Butter [Celestial] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.613039001328905e+23 | waxes: 13
 --- farm log ---
-14:11:01 COLLECTED (manual pad) +$111.52Qi
 14:11:53 ADOPTED Ostrich
 14:11:55 HELPED cason's wax (station 16)
 14:11:55 health: 7 fps, 872 MB (peak 982)
@@ -30,6 +29,7 @@ cash: 2.613039001328905e+23 | waxes: 13
 14:16:50 Picnic Crate is waiting on your stand
 14:16:50 Picnic Crate is not ticked - leaving it to the game
 14:17:02 COLLECTED (manual pad) +$105.95Qi
+14:17:18 HELPED cason's wax (station 18)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.613039001328905e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292237.278928
+posted 1795292262.34963
