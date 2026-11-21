@@ -1,0 +1,10 @@
+return {
+	["Name"] = "Server Luck",
+	["Owner"] = "ServerLuck",
+	["Value"] = 1.5,
+	["Ceiling"] = 1.5,
+	["DurationSeconds"] = 900,
+	["StateAttribute"] = "ServerLuck",
+	["Color"] = Color3.fromRGB(21, 255, 0),
+	["Icon"] = "\240\159\141\128"
+}
