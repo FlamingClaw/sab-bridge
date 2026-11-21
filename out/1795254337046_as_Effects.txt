@@ -1,0 +1,366 @@
+local v_u_1 = game:GetService("Debris")
+local v_u_2 = game:GetService("Players")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = game:GetService("SoundService")
+local v_u_6 = game:GetService("TweenService")
+local v_u_7 = require(v3:WaitForChild("Packages"):WaitForChild("CameraShaker"))
+local v_u_8 = require(v3:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v9 = require(v3:WaitForChild("Modules"):WaitForChild("AdminShowConfig"))
+local v_u_10 = require(script.Parent.Interface)
+local v_u_11 = {}
+local v_u_12 = v9.Show
+local v_u_13 = v3.AdminShow
+local v_u_14 = v3:WaitForChild("SFX"):WaitForChild("AdminShow")
+local v_u_15 = v3:WaitForChild("SFX"):WaitForChild("BuySound")
+local v_u_16 = Color3.fromRGB(190, 210, 255)
+local v_u_17 = Random.new()
+local v_u_18 = {
+	Color3.fromRGB(255, 214, 102),
+	Color3.fromRGB(125, 220, 140),
+	Color3.fromRGB(120, 190, 255),
+	Color3.fromRGB(255, 160, 190),
+	Color3.fromRGB(190, 150, 255)
+}
+local v_u_19 = v_u_2.LocalPlayer
+local v_u_20 = nil
+local v_u_23 = v_u_7.new(Enum.RenderPriority.Camera.Value + 1, function(p21)
+	local v22 = workspace.CurrentCamera
+	v22.CFrame = v22.CFrame * p21
+end)
+v_u_23:Start()
+local function v_u_30(p24) -- name: groundAt
+	-- upvalues: (copy) v_u_2
+	local v25 = {}
+	for _, v26 in v_u_2:GetPlayers() do
+		if not v26.Character then
+			continue
+		end
+		local v27 = v26.Character
+		table.insert(v25, v27)
+	end
+	local v28 = RaycastParams.new()
+	v28.FilterType = Enum.RaycastFilterType.Exclude
+	v28.FilterDescendantsInstances = v25
+	local v29 = workspace:Raycast(p24 + Vector3.new(0, 200, 0), Vector3.new(0, -600, 0), v28)
+	if v29 then
+		return v29.Position
+	else
+		return p24
+	end
+end
+local function v_u_34(p31, p32) -- name: fadeAway
+	-- upvalues: (copy) v_u_6, (copy) v_u_1
+	for _, v33 in p31 do
+		v_u_6:Create(v33, TweenInfo.new(p32), {
+			["Transparency"] = 1
+		}):Play()
+		v_u_1:AddItem(v33, p32 + 0.1)
+	end
+end
+function v_u_11.PlaySound(p35, p36) -- name: PlaySound
+	-- upvalues: (copy) v_u_14, (copy) v_u_5
+	local v37 = v_u_14:FindFirstChild(p35)
+	if v37 then
+		local v_u_38 = v37:Clone()
+		v_u_38.Volume = v_u_38.Volume * (p36 or 1)
+		v_u_38.Parent = v_u_5
+		v_u_38:Play()
+		v_u_38.Ended:Once(function()
+			-- upvalues: (copy) v_u_38
+			v_u_38:Destroy()
+		end)
+	else
+		warn((("[AdminShow.Effects] No sound \"%*\" in SFX.AdminShow"):format(p35)))
+	end
+end
+function v_u_11.NearCamera(p39) -- name: NearCamera
+	-- upvalues: (copy) v_u_17
+	local v40 = workspace.CurrentCamera.Focus.Position
+	local v41 = v_u_17:NextNumber(0, 6.283185307179586)
+	local v42 = v_u_17:NextNumber(p39 * 0.3, p39)
+	local v43 = math.cos(v41) * v42
+	local v44 = math.sin(v41) * v42
+	return v40 + Vector3.new(v43, 0, v44)
+end
+function v_u_11.Shake(p45) -- name: Shake
+	-- upvalues: (copy) v_u_23, (copy) v_u_7
+	v_u_23:Shake(v_u_7.Presets[p45])
+end
+function v_u_11.Shockwave(p46, p47) -- name: Shockwave
+	-- upvalues: (copy) v_u_6, (copy) v_u_1
+	local v48 = Instance.new("Part")
+	v48.Anchored = true
+	v48.CanCollide = false
+	v48.CanQuery = false
+	v48.CanTouch = false
+	v48.CastShadow = false
+	v48.Material = Enum.Material.Neon
+	v48.Shape = Enum.PartType.Cylinder
+	v48.Color = Color3.fromRGB(255, 248, 230)
+	v48.Transparency = 0.2
+	v48.Size = Vector3.new(0.5, 4, 4)
+	v48.CFrame = CFrame.new(p46) * CFrame.Angles(0, 0, 1.5707963267948966)
+	v48.Parent = workspace
+	v_u_6:Create(v48, TweenInfo.new(0.85, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+		["Size"] = nil,
+		["Transparency"] = 1,
+		["Size"] = Vector3.new(0.15, p47, p47)
+	}):Play()
+	v_u_1:AddItem(v48, 0.95)
+end
+function v_u_11.Lightning(p49, p50) -- name: Lightning
+	-- upvalues: (copy) v_u_30, (copy) v_u_17, (copy) v_u_16, (copy) v_u_11, (copy) v_u_10, (copy) v_u_34, (copy) v_u_6
+	local v51 = v_u_30(p49)
+	local v52 = v_u_17:NextNumber(-25, 25)
+	local v53 = v_u_17
+	local v54 = v51 + Vector3.new(v52, 220, v53:NextNumber(-25, 25))
+	local v55 = v54
+	local v_u_56 = {}
+	for v57 = 1, 9 do
+		local v58 = v54:Lerp(v51, v57 / 9)
+		if v57 < 9 then
+			local v59 = v_u_17:NextNumber(-1, 1)
+			local v60 = v_u_17
+			v58 = v58 + Vector3.new(v59, 0, v60:NextNumber(-1, 1)) * 7
+		end
+		local v61 = Instance.new("Part")
+		v61.Anchored = true
+		v61.CanCollide = false
+		v61.CanQuery = false
+		v61.CanTouch = false
+		v61.CastShadow = false
+		v61.Material = Enum.Material.Neon
+		v61.Color = v_u_16
+		local v62 = (v58 - v55).Magnitude
+		v61.Size = Vector3.new(0.9, 0.9, v62)
+		v61.CFrame = CFrame.lookAt((v55 + v58) / 2, v58)
+		v61.Parent = workspace
+		table.insert(v_u_56, v61)
+		v55 = v58
+	end
+	local v_u_63 = Instance.new("PointLight")
+	v_u_63.Color = v_u_16
+	v_u_63.Brightness = 4
+	v_u_63.Range = 60
+	v_u_63.Parent = v_u_56[#v_u_56]
+	v_u_11.Shockwave(v51, 40)
+	if p50 then
+		v_u_11.PlaySound("Thunder", v_u_17:NextNumber(0.3, 0.5))
+	elseif (workspace.CurrentCamera.CFrame.Position - v51).Magnitude <= 600 then
+		v_u_11.PlaySound("Thunder", v_u_17:NextNumber(0.8, 1.1))
+		v_u_10.Flash(0.2)
+		v_u_11.Shake("Bump")
+	end
+	task.spawn(function()
+		-- upvalues: (copy) v_u_56, (ref) v_u_34, (ref) v_u_6, (copy) v_u_63
+		task.wait(0.07)
+		for _, v64 in v_u_56 do
+			v64.Transparency = 1
+		end
+		task.wait(0.05)
+		for _, v65 in v_u_56 do
+			v65.Transparency = 0
+		end
+		task.wait(0.12)
+		v_u_34(v_u_56, 0.3)
+		v_u_6:Create(v_u_63, TweenInfo.new(0.3), {
+			["Brightness"] = 0
+		}):Play()
+	end)
+end
+function v_u_11.CashRain(p66) -- name: CashRain
+	-- upvalues: (copy) v_u_19, (copy) v_u_13, (copy) v_u_4, (copy) v_u_1, (copy) v_u_15, (copy) v_u_5
+	local v67 = v_u_19.Character
+	if v67 then
+		v67 = v67:FindFirstChild("HumanoidRootPart")
+	end
+	if v67 then
+		local v_u_68 = v_u_13.CashRain:Clone()
+		v_u_68.Bills.Enabled = true
+		v_u_68.Glints.Enabled = true
+		v_u_68.Parent = workspace
+		local v_u_69 = os.clock() + p66
+		local v_u_70 = nil
+		v_u_70 = v_u_4.RenderStepped:Connect(function()
+			-- upvalues: (ref) v_u_19, (copy) v_u_68, (copy) v_u_69, (ref) v_u_70, (ref) v_u_1
+			local v71 = v_u_19.Character
+			if v71 then
+				v71 = v71:FindFirstChild("HumanoidRootPart")
+			end
+			if v71 then
+				v_u_68.CFrame = CFrame.new(v71.Position + Vector3.new(0, 45, 0))
+			end
+			if v_u_69 <= os.clock() then
+				v_u_70:Disconnect()
+				v_u_68.Bills.Enabled = false
+				v_u_68.Glints.Enabled = false
+				v_u_1:AddItem(v_u_68, 7)
+			end
+		end)
+		for v72 = 0, 2 do
+			task.delay(v72 * 0.7, function()
+				-- upvalues: (ref) v_u_15, (ref) v_u_5, (ref) v_u_1
+				local v73 = v_u_15:Clone()
+				v73.Parent = v_u_5
+				v73:Play()
+				v_u_1:AddItem(v73, 4)
+			end)
+		end
+	end
+end
+function v_u_11.Spotlight(p_u_74, p75) -- name: Spotlight
+	-- upvalues: (copy) v_u_2, (copy) v_u_13, (copy) v_u_4
+	if p_u_74 then
+		p_u_74 = v_u_2:GetPlayerByUserId(p_u_74)
+	end
+	if p_u_74 then
+		p_u_74 = p_u_74.Character
+	end
+	if p_u_74 then
+		p_u_74 = p_u_74:FindFirstChild("HumanoidRootPart")
+	end
+	if p_u_74 then
+		local v_u_76 = Instance.new("Attachment")
+		v_u_76.Name = "AdminSpotlightTarget"
+		v_u_76.Parent = p_u_74
+		local v_u_77 = v_u_13.SpotlightAura:Clone()
+		v_u_77.Parent = p_u_74
+		local v_u_78 = v_u_13.Spotlight:Clone()
+		v_u_78.Ray.Attachment1 = v_u_76
+		v_u_78.CFrame = CFrame.new(p_u_74.Position + Vector3.new(0, 140, 0))
+		v_u_78.Parent = workspace
+		local v_u_79 = os.clock() + p75
+		local v_u_80 = nil
+		v_u_80 = v_u_4.RenderStepped:Connect(function()
+			-- upvalues: (copy) p_u_74, (copy) v_u_79, (copy) v_u_78, (ref) v_u_80, (copy) v_u_76, (copy) v_u_77
+			if p_u_74.Parent and os.clock() < v_u_79 then
+				v_u_78.CFrame = CFrame.new(p_u_74.Position + Vector3.new(0, 140, 0))
+			else
+				v_u_80:Disconnect()
+				v_u_78:Destroy()
+				v_u_76:Destroy()
+				v_u_77:Destroy()
+			end
+		end)
+	end
+end
+function v_u_11.Confetti() -- name: Confetti
+	-- upvalues: (copy) v_u_19, (copy) v_u_8, (copy) v_u_18
+	local v81 = v_u_19.PlayerGui:FindFirstChild("AdminShow")
+	if v81 then
+		local v82 = {
+			["Root"] = nil,
+			["Count"] = 300,
+			["Colors"] = nil,
+			["Root"] = v81,
+			["Colors"] = v_u_18
+		}
+		v_u_8.Confetti.Play(v82)
+	end
+end
+function v_u_11.Fireworks(p83) -- name: Fireworks
+	-- upvalues: (copy) v_u_19, (copy) v_u_17, (copy) v_u_30, (copy) v_u_13, (copy) v_u_6, (copy) v_u_11, (copy) v_u_1
+	local v84 = v_u_19.Character
+	if v84 then
+		v84 = v84:FindFirstChild("HumanoidRootPart")
+	end
+	local v_u_85
+	if v84 then
+		v_u_85 = v84.Position
+	else
+		v_u_85 = workspace.CurrentCamera.Focus.Position
+	end
+	for v86 = 1, p83 do
+		task.delay((v86 - 1) * 0.35 + v_u_17:NextNumber(0, 0.25), function()
+			-- upvalues: (ref) v_u_17, (ref) v_u_30, (copy) v_u_85, (ref) v_u_13, (ref) v_u_6, (ref) v_u_11, (ref) v_u_1
+			local v87 = v_u_17:NextNumber(0, 6.283185307179586)
+			local v88 = v_u_17:NextNumber(25, 70)
+			local v89 = v_u_30
+			local v90 = v_u_85
+			local v91 = math.cos(v87) * v88
+			local v92 = math.sin(v87) * v88
+			local v93 = v89(v90 + Vector3.new(v91, 0, v92))
+			local v_u_94 = v_u_13.Firework:Clone()
+			v_u_94.CFrame = CFrame.new(v93)
+			v_u_94.Parent = workspace
+			local v95 = v_u_17:NextNumber(1, 1.3)
+			local v96 = v_u_6
+			local v97 = TweenInfo.new(v95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			local v98 = {}
+			local v99 = CFrame.new
+			local v100 = v_u_17:NextNumber(-8, 8)
+			local v101 = v_u_17:NextNumber(55, 85)
+			local v102 = v_u_17
+			v98.CFrame = v99(v93 + Vector3.new(v100, v101, v102:NextNumber(-8, 8)))
+			v96:Create(v_u_94, v97, v98):Play()
+			task.wait(v95)
+			local v103 = v_u_17:NextNumber()
+			v_u_94.Transparency = 1
+			v_u_94.Sparks.Enabled = false
+			v_u_94.Burst.Color = ColorSequence.new(Color3.fromHSV(v103, 0.85, 1), Color3.fromHSV((v103 + 0.15) % 1, 0.6, 1))
+			v_u_94.Burst:Emit(90)
+			task.delay(0.22, function()
+				-- upvalues: (copy) v_u_94
+				if v_u_94.Parent then
+					v_u_94.Burst:Emit(25)
+				end
+			end)
+			v_u_94.Flash.Color = Color3.fromHSV(v103, 0.7, 1)
+			v_u_94.Flash.Brightness = 6
+			v_u_6:Create(v_u_94.Flash, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				["Brightness"] = 0
+			}):Play()
+			v_u_11.PlaySound("Firework", v_u_17:NextNumber(0.7, 1))
+			v_u_1:AddItem(v_u_94, 3)
+		end)
+	end
+end
+function v_u_11.Dance(p104) -- name: Dance
+	-- upvalues: (copy) v_u_19, (ref) v_u_20, (copy) v_u_12, (copy) v_u_17
+	local v_u_105 = v_u_19.Character
+	local v_u_106
+	if v_u_105 then
+		v_u_106 = v_u_105:FindFirstChildOfClass("Humanoid")
+	else
+		v_u_106 = v_u_105
+	end
+	local v107
+	if v_u_106 then
+		v107 = v_u_106:FindFirstChildOfClass("Animator")
+	else
+		v107 = v_u_106
+	end
+	local v108 = v_u_19.Character
+	if v108 then
+		v108 = v108:FindFirstChild("HumanoidRootPart")
+	end
+	if v107 and (v108 and (v_u_106.Health > 0 and (not v108.Anchored and (v_u_106.WalkSpeed > 0 and not v_u_105:FindFirstChildOfClass("Tool"))))) then
+		if v_u_20 then
+			v_u_20:Stop(0.2)
+		end
+		local v109 = {}
+		for _, v110 in v_u_12.Dances do
+			table.insert(v109, v110)
+		end
+		local v111 = Instance.new("Animation")
+		v111.AnimationId = ("rbxassetid://%*"):format(v109[v_u_17:NextInteger(1, #v109)])
+		local v_u_112 = v107:LoadAnimation(v111)
+		v_u_112.Priority = Enum.AnimationPriority.Action
+		v_u_112.Looped = true
+		v_u_112:Play(0.3)
+		v_u_20 = v_u_112
+		local v_u_113 = os.clock() + p104
+		task.spawn(function()
+			-- upvalues: (ref) v_u_20, (copy) v_u_112, (copy) v_u_113, (copy) v_u_106, (copy) v_u_105
+			while v_u_20 == v_u_112 and (os.clock() < v_u_113 and (v_u_106.MoveDirection.Magnitude <= 0.1 and (not v_u_106.Jump and (v_u_106.Health > 0 and not v_u_105:FindFirstChildOfClass("Tool"))))) do
+				task.wait(0.1)
+			end
+			v_u_112:Stop(0.3)
+			if v_u_20 == v_u_112 then
+				v_u_20 = nil
+			end
+		end)
+	end
+end
+return v_u_11
