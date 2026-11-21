@@ -1,0 +1,171 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v5 = v2:WaitForChild("Modules")
+local v_u_6 = require(v5:WaitForChild("PetInfo"))
+local v7 = v2:WaitForChild("Assets")
+v7:WaitForChild("Pets")
+local v_u_8 = v7:WaitForChild("SquishyIndexElement")
+local v_u_9 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_10 = require(script.Parent:WaitForChild("Data"))
+local v_u_11 = require(script.Parent:WaitForChild("Fx"))
+local v_u_12 = require(script.Parent:WaitForChild("Glazes"))
+local v_u_13 = require(script.Parent:WaitForChild("Dialog"):WaitForChild("Pen"))
+local v_u_14 = require(script:WaitForChild("PetRows"))
+local v_u_15 = v2:WaitForChild("PetMeadowSpawns")
+local v_u_16 = v4:WaitForChild("SquishyIndexGui")
+local v_u_17 = v_u_16:WaitForChild("ScrollingFrame")
+local v_u_18 = v_u_16:WaitForChild("PetsFrame")
+local v_u_19 = v_u_16:WaitForChild("GlazesFrame")
+local v20 = v_u_16:WaitForChild("Tabs")
+local v_u_21 = v20:WaitForChild("ButtersTab")
+local v_u_22 = v20:WaitForChild("PetsTab")
+local v_u_23 = v20:WaitForChild("GlazesTab")
+local v_u_24 = Color3.fromRGB(232, 108, 100)
+local v_u_25 = Color3.fromRGB(88, 54, 40)
+local v_u_26 = Color3.fromRGB(255, 196, 46)
+local v_u_27 = v_u_8:WaitForChild("Card"):WaitForChild("Outer").Color
+local v_u_28 = v_u_8:WaitForChild("Card"):WaitForChild("Outer").Thickness
+local v29 = {}
+local v_u_30 = {}
+local v_u_31 = nil
+local function v_u_40(p32) -- name: setTab
+	-- upvalues: (copy) v_u_17, (copy) v_u_18, (copy) v_u_19, (copy) v_u_21, (copy) v_u_22, (copy) v_u_23, (copy) v_u_24, (copy) v_u_25
+	v_u_17.Visible = p32 == v_u_17
+	v_u_18.Visible = p32 == v_u_18
+	v_u_19.Visible = p32 == v_u_19
+	for _, v33 in {
+		{ v_u_21, p32 == v_u_17 },
+		{ v_u_22, p32 == v_u_18 },
+		{ v_u_23, p32 == v_u_19 }
+	} do
+		local v34 = v33[1]
+		local v35 = v33[2]
+		local v36 = v34:FindFirstChildOfClass("UIStroke")
+		local v37
+		if v35 then
+			v37 = v_u_24
+		else
+			v37 = v_u_25
+		end
+		v36.Color = v37
+		v36.Thickness = v35 and 0.04 or 0.025
+		local v38 = v34:FindFirstChild("Icon")
+		local v39 = v34:FindFirstChild("TextLabel")
+		v38.ImageTransparency = v35 and 0 or 0.35
+		v39.TextTransparency = v35 and 0 or 0.35
+	end
+end
+local function v_u_48() -- name: build
+	-- upvalues: (copy) v_u_6, (copy) v_u_18, (copy) v_u_8, (copy) v_u_11, (copy) v_u_30
+	local v41 = {}
+	for _, v42 in v_u_6.Order do
+		local v43 = v_u_6.Pets[v42]
+		local v44 = v_u_18:FindFirstChild((("%*Label"):format(v43.rarity)))
+		if not v44 then
+			continue
+		end
+		v41[v43.rarity] = (v41[v43.rarity] or 0) + 1
+		local v45 = v_u_8:Clone()
+		v45.Name = v42
+		v45.LayoutOrder = v44.LayoutOrder + v41[v43.rarity]
+		local v46 = v45:FindFirstChild("ViewportFrame")
+		v_u_11.showPet(v46, v42)
+		v46.ImageColor3 = Color3.new(0, 0, 0)
+		v45:FindFirstChild("NameLabel").Text = "???"
+		local v47 = v45:FindFirstChild("IncomeLabel")
+		v47.Text = v_u_6.describe(v42)
+		v47.Visible = false
+		v45:FindFirstChild("ChanceLabel").Visible = true
+		v45.Parent = v_u_18
+		v_u_30[v42] = v45
+	end
+end
+local function v_u_60() -- name: paintOdds
+	-- upvalues: (copy) v_u_13, (copy) v_u_6, (copy) v_u_30, (copy) v_u_26, (copy) v_u_27, (copy) v_u_28
+	local v49 = v_u_13.active()
+	local v50 = v_u_6.spawnOdds(v49)
+	for v51, v52 in v_u_30 do
+		local v53 = v52:FindFirstChild("ChanceLabel")
+		local v54 = v52:FindFirstChild("WishTag")
+		local v55 = v52:FindFirstChild("Card"):FindFirstChild("Outer")
+		local v56 = v49[v51] == true
+		if v56 then
+			local v57 = table.clone(v49)
+			v57[v51] = nil
+			v53.Text = ("%* \226\134\146 <font color=\"#FF8AC8\"><b>%*</b></font>"):format(v_u_13.percent(v_u_6.spawnOdds(v57)[v51]), (v_u_13.percent(v50[v51])))
+		else
+			v53.Text = ("%* chance"):format((v_u_13.percent(v50[v51])))
+		end
+		v54.Visible = v56
+		local v58
+		if v56 then
+			v58 = v_u_26
+		else
+			v58 = v_u_27
+		end
+		v55.Color = v58
+		local v59
+		if v56 then
+			v59 = v_u_28 * 2
+		else
+			v59 = v_u_28
+		end
+		v55.Thickness = v59
+	end
+end
+local function v_u_72() -- name: refresh
+	-- upvalues: (copy) v_u_3, (ref) v_u_31, (copy) v_u_10, (copy) v_u_30, (copy) v_u_6
+	local v61 = v_u_3:GetAttribute("PetsData")
+	if v61 ~= v_u_31 then
+		v_u_31 = v61
+		local v62 = {}
+		for _, v63 in v_u_10.get(v_u_3).discovered do
+			v62[v63] = true
+		end
+		for v64, v65 in v_u_30 do
+			local v66 = v_u_6.Pets[v64]
+			local v67 = v62[v64] == true
+			local v68 = v65:FindFirstChild("ViewportFrame")
+			local v69 = v65:FindFirstChild("NameLabel")
+			local v70 = v65:FindFirstChild("IncomeLabel")
+			local v71
+			if v67 then
+				v71 = Color3.new(1, 1, 1)
+			else
+				v71 = Color3.new(0, 0, 0)
+			end
+			v68.ImageColor3 = v71
+			v69.Text = not v67 and "???" or v66.displayName
+			v70.Visible = v67
+		end
+	end
+end
+function v29.init() -- name: init
+	-- upvalues: (copy) v_u_48, (copy) v_u_72, (copy) v_u_60, (copy) v_u_40, (copy) v_u_17, (copy) v_u_14, (copy) v_u_18, (copy) v_u_16, (copy) v_u_3, (copy) v_u_15, (copy) v_u_21, (copy) v_u_9, (copy) v_u_22, (copy) v_u_23, (copy) v_u_19, (copy) v_u_12
+	v_u_48()
+	v_u_72()
+	v_u_60()
+	v_u_40(v_u_17)
+	v_u_14.init(v_u_18, v_u_16)
+	v_u_3:GetAttributeChangedSignal("PetsData"):Connect(v_u_72)
+	v_u_15:GetAttributeChangedSignal("Wishes"):Connect(v_u_60)
+	v_u_21.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_40, (ref) v_u_17
+		v_u_9.click()
+		v_u_40(v_u_17)
+	end)
+	v_u_22.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_40, (ref) v_u_18
+		v_u_9.click()
+		v_u_40(v_u_18)
+	end)
+	v_u_23.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_40, (ref) v_u_19, (ref) v_u_12
+		v_u_9.click()
+		v_u_40(v_u_19)
+		v_u_12.refresh()
+	end)
+end
+return v29
