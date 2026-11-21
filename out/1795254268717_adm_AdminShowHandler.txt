@@ -1,0 +1,386 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v3 = require(v_u_2:WaitForChild("Modules"):WaitForChild("AdminShowConfig"))
+require(v_u_2:WaitForChild("Modules"):WaitForChild("PrettyNumber"))
+local v_u_4 = require(v_u_2:WaitForChild("Modules"):WaitForChild("Abbreviate"))
+local v_u_5 = require(v_u_2:WaitForChild("Modules"):WaitForChild("AdminMessageTime"))
+local v_u_6 = require(script:WaitForChild("Avatar"))
+local v_u_7 = require(script:WaitForChild("Effects"))
+local v_u_8 = require(script:WaitForChild("Interface"))
+local v_u_9 = require(script:WaitForChild("Weather"))
+local v_u_10 = require(script:WaitForChild("Shower"))
+local v_u_11 = require(script:WaitForChild("Hud"))
+local v_u_12 = require(script:WaitForChild("Music"))
+local v_u_13 = require(script:WaitForChild("Ambience"))
+local v_u_14 = require(script:WaitForChild("GiantPet"))
+local v_u_15 = v_u_1.LocalPlayer
+local v_u_16 = v_u_15:WaitForChild("PlayerGui")
+local v_u_17 = v_u_2:WaitForChild("Assets")
+local v_u_18 = v_u_2:WaitForChild("Remotes"):WaitForChild("AdminShow")
+local v_u_19 = v3.Show
+local v_u_20 = Color3.fromRGB(255, 140, 40)
+local v21 = {}
+local v_u_22 = {}
+local function v_u_28(p23) -- name: showCard
+	-- upvalues: (copy) v_u_16, (copy) v_u_22, (copy) v_u_17, (copy) v_u_19, (copy) v_u_5
+	local v24 = v_u_16:WaitForChild("ServerGui"):WaitForChild("AdminMessages")
+	while #v_u_22 >= 2 do
+		table.remove(v_u_22, 1):Destroy()
+	end
+	local v_u_25 = v_u_17.AdminMessage:Clone()
+	local v26 = v_u_22
+	table.insert(v26, v_u_25)
+	v_u_25.Label.Text = ("%*%* : %*"):format(v_u_19.HostName, utf8.char(57344), p23)
+	v_u_25.Parent = v24
+	task.delay(v_u_5.holdFor(v_u_19.HostName, p23), function()
+		-- upvalues: (copy) v_u_25, (ref) v_u_22
+		if v_u_25.Parent then
+			v_u_25:SetAttribute("Closing", true)
+			task.delay(0.15, v_u_25.Destroy, v_u_25)
+		end
+		local v27 = table.find(v_u_22, v_u_25)
+		if v27 then
+			table.remove(v_u_22, v27)
+		end
+	end)
+end
+local function v_u_30(p29) -- name: say
+	-- upvalues: (copy) v_u_6, (copy) v_u_28
+	v_u_6.Typing(0.9)
+	task.wait(0.9)
+	v_u_6.Speak(p29)
+	v_u_28(p29)
+end
+local v_u_131 = {
+	["Lightning"] = function(p31) -- name: Lightning
+		-- upvalues: (copy) v_u_6, (copy) v_u_7
+		local v32 = p31.Strikes
+		local v33 = tonumber(v32) or 1
+		local v34 = math.clamp(v33, 1, 10)
+		v_u_6.Gesture("Summon")
+		for v35 = 1, v34 do
+			task.delay((v35 - 1) * 0.45 + 0.65, function()
+				-- upvalues: (ref) v_u_7
+				v_u_7.Lightning(v_u_7.NearCamera(80))
+			end)
+		end
+	end,
+	["CashRain"] = function(p36) -- name: CashRain
+		-- upvalues: (copy) v_u_7, (copy) v_u_6, (copy) v_u_8
+		v_u_7.CashRain(6)
+		v_u_7.Confetti()
+		v_u_6.ThrowCash(6)
+		v_u_8.Hype("\240\159\146\184 MONEY RAIN \240\159\146\184")
+		local v37 = v_u_8.Cash
+		local v38 = p36.Amount
+		v37(tonumber(v38) or 0)
+	end,
+	["DrumRoll"] = function(p39) -- name: DrumRoll
+		-- upvalues: (copy) v_u_7, (copy) v_u_6, (copy) v_u_8
+		local v40 = p39.Seconds
+		local v41 = tonumber(v40) or 3
+		v_u_7.PlaySound("DrumRoll")
+		v_u_6.Gesture("Raise", {
+			["Seconds"] = v41
+		})
+		v_u_8.Hype("\240\159\141\128 LUCKY WINNER \240\159\141\128", "who\'s it gonna be...")
+	end,
+	["Spotlight"] = function(p42) -- name: Spotlight
+		-- upvalues: (copy) v_u_1, (copy) v_u_7, (copy) v_u_6, (copy) v_u_15, (copy) v_u_8, (copy) v_u_4
+		local v43 = p42.UserId
+		local v44 = tonumber(v43)
+		local v45 = p42.Amount
+		local v46 = tonumber(v45) or 0
+		local v47
+		if v44 then
+			v47 = v_u_1:GetPlayerByUserId(v44)
+		else
+			v47 = v44
+		end
+		local v48 = v47 and v47.Character
+		if v48 then
+			v48 = v47.Character:FindFirstChild("HumanoidRootPart")
+		end
+		v_u_7.Spotlight(v44, 8)
+		v_u_7.PlaySound("Crowd")
+		v_u_6.Gesture("Point", {
+			["Seconds"] = 4,
+			["Target"] = nil,
+			["Target"] = v48
+		})
+		if v44 == v_u_15.UserId then
+			v_u_8.Hype("YOU WON!! \240\159\141\128", (("+$%*"):format((v_u_4(v46)))))
+			v_u_8.Cash(v46)
+			v_u_7.Confetti()
+		else
+			local v49 = string.upper
+			local v50 = p42.Name
+			local v51 = v49((tostring(v50)))
+			local v52 = v_u_8.Hype
+			local v53
+			if p42.Another then
+				v53 = ("AND %*!!"):format(v51)
+			else
+				v53 = ("%* WON! \240\159\141\128"):format(v51)
+			end
+			v52(v53, (("+$%*"):format((v_u_4(v46)))))
+		end
+	end,
+	["Fireworks"] = function(p54) -- name: Fireworks
+		-- upvalues: (copy) v_u_7, (copy) v_u_6
+		local v55 = v_u_7.Fireworks
+		local v56 = p54.Count
+		local v57 = tonumber(v56) or 8
+		v55((math.clamp(v57, 1, 30)))
+		v_u_6.Gesture("Cheer", {
+			["Seconds"] = 4
+		})
+	end,
+	["Confetti"] = function() -- name: Confetti
+		-- upvalues: (copy) v_u_7
+		v_u_7.Confetti()
+	end,
+	["Dance"] = function(p58) -- name: Dance
+		-- upvalues: (copy) v_u_7, (copy) v_u_6
+		local v59 = p58.Seconds
+		local v60 = tonumber(v59) or 12
+		local v61 = math.clamp(v60, 1, 60)
+		v_u_7.Dance(v61)
+		v_u_6.Emote("Dance")
+	end,
+	["Fly"] = function(p62) -- name: Fly
+		-- upvalues: (copy) v_u_6
+		v_u_6.Fly({
+			["Cash"] = p62.Cash == true
+		})
+	end,
+	["Hype"] = function(p63) -- name: Hype
+		-- upvalues: (copy) v_u_8, (copy) v_u_6
+		local v64 = v_u_8.Hype
+		local v65 = p63.Title
+		local v66 = tostring(v65)
+		local v67 = p63.Sub
+		if v67 then
+			local v68 = p63.Sub
+			v67 = tostring(v68)
+		end
+		v64(v66, v67)
+		v_u_6.Gesture("TaDa")
+	end,
+	["Countdown"] = function(p69) -- name: Countdown
+		-- upvalues: (copy) v_u_6, (copy) v_u_8
+		local v70 = p69.From
+		local v71 = tonumber(v70) or 3
+		local v72 = math.clamp(v71, 1, 10)
+		v_u_6.Gesture("Raise", {
+			["Seconds"] = v72
+		})
+		local v73 = v_u_8.Countdown
+		local v74 = p69.Text
+		if v74 then
+			local v75 = p69.Text
+			v74 = tostring(v75)
+		end
+		v73(v72, v74)
+	end,
+	["WaxGlow"] = function(p76) -- name: WaxGlow
+		-- upvalues: (copy) v_u_13, (copy) v_u_6
+		local v77 = p76.SnapAt
+		local v78 = tonumber(v77) or 0
+		v_u_13.WaxGlow(v78)
+		local v79 = task.delay
+		local v80 = v78 - workspace:GetServerTimeNow()
+		v79(math.max(0, v80), v_u_6.Gesture, "Cheer", {
+			["Seconds"] = 4
+		})
+	end,
+	["SnapFlash"] = function() -- name: SnapFlash
+		-- upvalues: (copy) v_u_8, (copy) v_u_7, (copy) v_u_6
+		v_u_8.WhiteOut()
+		v_u_7.PlaySound("SonicBoom")
+		task.delay(0.6, v_u_7.PlaySound, "Impact")
+		v_u_6.Gesture("Summon")
+	end,
+	["Recap"] = function(p81) -- name: Recap
+		-- upvalues: (copy) v_u_4, (copy) v_u_8, (copy) v_u_7, (copy) v_u_6
+		local v82 = {}
+		for _, v83 in {
+			{ "Stacked", "butters stacked" },
+			{ "Glazed", "glazed forever" },
+			{ "Snapped", "snapped" }
+		} do
+			local v84 = p81[v83[1]]
+			local v85 = tonumber(v84) or 0
+			if v85 <= 0 then
+				continue
+			end
+			local v86 = ("%* %*"):format(v_u_4(v85), v83[2])
+			table.insert(v82, v86)
+		end
+		v_u_8.Hype("WE DID THIS \226\157\164\239\184\143", #v82 <= 0 and "look at this server \240\159\165\185" or table.concat(v82, " \194\183 "), 5)
+		v_u_7.Confetti()
+		v_u_7.PlaySound("Crowd")
+		v_u_6.Gesture("Cheer", {
+			["Seconds"] = 4
+		})
+	end,
+	["ThankYou"] = function(p87) -- name: ThankYou
+		-- upvalues: (copy) v_u_8
+		local v88 = p87.Names
+		local v89 = typeof(v88) ~= "table" and {} or p87.Names
+		local v90 = v_u_8.Credits
+		local v91 = p87.Seconds
+		local v92 = tonumber(v91) or 40
+		v90(v89, (math.clamp(v92, 10, 90)))
+	end,
+	["Toast"] = function(p93) -- name: Toast
+		-- upvalues: (copy) v_u_11
+		local v94 = v_u_11.toast
+		local v95 = p93.Text
+		v94((tostring(v95)))
+	end,
+	["ShowerStart"] = function(p96) -- name: ShowerStart
+		-- upvalues: (copy) v_u_10, (copy) v_u_6
+		local v97 = v_u_10.start
+		local v98 = p96.Seconds
+		local v99 = tonumber(v98) or 120
+		v97((math.clamp(v99, 5, 240)))
+		v_u_6.Gesture("Summon")
+	end,
+	["Shower"] = function(p100) -- name: Shower
+		-- upvalues: (copy) v_u_10
+		v_u_10.spawn(p100)
+	end,
+	["ShowerTaken"] = function(p101) -- name: ShowerTaken
+		-- upvalues: (copy) v_u_10
+		v_u_10.taken(p101.Id, p101.UserId)
+	end,
+	["ShowerGrabbed"] = function(p102) -- name: ShowerGrabbed
+		-- upvalues: (copy) v_u_11
+		v_u_11.grabbed(p102.Butter, p102.Rarity)
+	end,
+	["ShowerClear"] = function() -- name: ShowerClear
+		-- upvalues: (copy) v_u_10
+		v_u_10.clear()
+	end,
+	["HuntFound"] = function(p103) -- name: HuntFound
+		-- upvalues: (copy) v_u_7, (copy) v_u_15, (copy) v_u_8, (copy) v_u_4
+		local v104 = p103.UserId
+		local v105 = tonumber(v104)
+		local v106 = p103.Amount
+		local v107 = tonumber(v106) or 0
+		v_u_7.Spotlight(v105, 8)
+		v_u_7.PlaySound("Crowd")
+		if v105 == v_u_15.UserId then
+			v_u_8.Hype("YOU FOUND IT!! \240\159\143\134", (("+$%*"):format((v_u_4(v107)))))
+			v_u_8.Cash(v107)
+			v_u_7.Confetti()
+		else
+			local v108 = v_u_8.Hype
+			local v109 = string.upper
+			local v110 = p103.Name
+			v108(("%* FOUND IT! \240\159\143\134"):format((v109((tostring(v110))))), (("+$%*"):format((v_u_4(v107)))))
+		end
+	end,
+	["GoalOpen"] = function(p111) -- name: GoalOpen
+		-- upvalues: (copy) v_u_8, (copy) v_u_6
+		v_u_8.Hype("\240\159\164\157 SERVER GOAL \240\159\164\157", (("fill the bar together: %* for everyone"):format(p111.Reward)))
+		v_u_6.Gesture("TaDa")
+	end,
+	["GoalPoint"] = function() -- name: GoalPoint
+		-- upvalues: (copy) v_u_11
+		v_u_11.goalPoint()
+	end,
+	["GoalDone"] = function(p112) -- name: GoalDone
+		-- upvalues: (copy) v_u_8, (copy) v_u_7, (copy) v_u_6
+		local v113 = v_u_8.Hype
+		local v114 = p112.Reward
+		v113("GOAL COMPLETE! \240\159\142\137", (tostring(v114)))
+		v_u_7.Confetti()
+		v_u_7.PlaySound("Crowd")
+		v_u_6.Gesture("Cheer", {
+			["Seconds"] = 4
+		})
+	end,
+	["GoalMissed"] = function(p115) -- name: GoalMissed
+		-- upvalues: (copy) v_u_11
+		local v116 = v_u_11.toast
+		local v117 = p115.Count
+		local v118 = tonumber(v117) or 0
+		local v119 = p115.Target
+		v116((("So close! %*/%*"):format(v118, tonumber(v119) or 0)))
+	end,
+	["HandsFull"] = function() -- name: HandsFull
+		-- upvalues: (copy) v_u_11
+		v_u_11.toast("Hands full! Put your butter on wax first \240\159\167\136")
+	end,
+	["HalloweenReveal"] = function(p120) -- name: HalloweenReveal
+		-- upvalues: (copy) v_u_2, (copy) v_u_20, (copy) v_u_7, (copy) v_u_6, (copy) v_u_8
+		local v121 = p120.Position
+		if typeof(v121) == "Vector3" then
+			local v122 = p120.Seconds
+			local v123 = tonumber(v122) or 15
+			local v124 = math.clamp(v123, 3, 30)
+			local v_u_125 = v_u_2.AdminShow.Pillar:Clone()
+			v_u_125.Color = v_u_20
+			v_u_125.Size = Vector3.new(160, 6, 6)
+			v_u_125.CFrame = CFrame.new(v121 + Vector3.new(0, 80, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)
+			v_u_125.Parent = workspace
+			task.delay(v124, function()
+				-- upvalues: (copy) v_u_125
+				v_u_125:Destroy()
+			end)
+			v_u_7.Shockwave(v121 + Vector3.new(0, 0.5, 0), 60)
+			v_u_7.PlaySound("Impact")
+			v_u_6.Gesture("Point", {
+				["Seconds"] = 4,
+				["Target"] = nil,
+				["Target"] = v121 + Vector3.new(0, 10, 0)
+			})
+			local v126 = v_u_8.Hype
+			local v127 = p120.Title
+			local v128 = tostring(v127)
+			local v129 = p120.Sub
+			if v129 then
+				local v130 = p120.Sub
+				v129 = tostring(v130)
+			end
+			v126(v128, v129)
+		else
+			warn("[AdminShow] Halloween reveal without a position")
+		end
+	end
+}
+function v21.init(_) -- name: init
+	-- upvalues: (copy) v_u_11, (copy) v_u_6, (copy) v_u_9, (copy) v_u_12, (copy) v_u_10, (copy) v_u_13, (copy) v_u_14, (copy) v_u_18, (copy) v_u_30, (copy) v_u_131
+	v_u_11.init()
+	v_u_6.Init()
+	v_u_9.Init()
+	v_u_12.init()
+	v_u_10.init()
+	v_u_13.Init()
+	v_u_14.Init()
+	v_u_18.OnClientEvent:Connect(function(p132, p133, p134)
+		-- upvalues: (ref) v_u_30, (ref) v_u_6, (ref) v_u_131
+		if p132 == "Say" then
+			if typeof(p133) == "string" then
+				task.spawn(v_u_30, p133)
+				return
+			end
+		else
+			if p132 == "Emote" then
+				v_u_6.Emote(p133)
+				return
+			end
+			if p132 == "Effect" then
+				local v135 = v_u_131[p133]
+				if not v135 then
+					warn((("[AdminShow] Unknown show effect \"%*\""):format(p133)))
+					return
+				end
+				task.spawn(v135, typeof(p134) ~= "table" and {} or p134)
+			end
+		end
+	end)
+end
+return v21
