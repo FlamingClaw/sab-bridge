@@ -1,0 +1,51 @@
+{
+  BASE_CAPACITY = 100,
+  MAX_CAPACITY = 150,
+  SLOTS_PER_PACK = 5,
+  getAllowedPacks = function(function: 0x203ccf7c7b3a7f2b),
+  getCapacity = function(function: 0xd9fc4495df18e4e6),
+  getFloorCap = function(function: 0x169695f2daed7e20),
+  getNextPack = function(function: 0xd7dee987d617938d),
+  packs = {
+    [1] = {
+      floor = 2,
+      price = 75000000000000,
+    },
+    [2] = {
+      floor = 2,
+      price = 112500000000000,
+    },
+    [3] = {
+      floor = 3,
+      price = 9500000000000000000,
+    },
+    [4] = {
+      floor = 3,
+      price = 14000000000000000000,
+    },
+    [5] = {
+      floor = 3,
+      price = 21000000000000000000,
+    },
+    [6] = {
+      floor = 4,
+      price = 48000000000000000000,
+    },
+    [7] = {
+      floor = 4,
+      price = 72000000000000000000,
+    },
+    [8] = {
+      floor = 4,
+      price = 108000000000000000000,
+    },
+    [9] = {
+      floor = 4,
+      price = 162000000000000000000,
+    },
+    [10] = {
+      floor = 4,
+      price = 243000000000000000000,
+    },
+  },
+}
