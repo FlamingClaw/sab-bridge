@@ -1,0 +1,381 @@
+require(script.Parent:WaitForChild("PlotInfo"))
+local v_u_1 = {
+	["MIN_FLOORS"] = 2,
+	["SLOTS"] = {
+		{
+			["key"] = "hanging",
+			["name"] = "Hanging",
+			["blurb"] = "Hangs from the edges of your upper floors."
+		},
+		{
+			["key"] = "pillars",
+			["name"] = "Pillars",
+			["blurb"] = "Dresses up the posts holding your floors."
+		},
+		{
+			["key"] = "walls",
+			["name"] = "Walls",
+			["blurb"] = "Runs round the outside of your upper floors."
+		},
+		{
+			["key"] = "planters",
+			["name"] = "Planters",
+			["blurb"] = "Little pieces along the inside edge of your upper floors."
+		},
+		{
+			["key"] = "garden",
+			["name"] = "Garden",
+			["blurb"] = "Round the edge of your base on the ground.",
+			["minFloors"] = 1
+		},
+		{
+			["key"] = "wayup",
+			["name"] = "Way Up",
+			["blurb"] = "How you get up your floors (instead of the bounce pads)."
+		}
+	},
+	["ITEMS"] = {
+		{
+			["id"] = "IvyVines",
+			["name"] = "Ivy Vines",
+			["slot"] = "hanging",
+			["price"] = 30000000000,
+			["blurb"] = "Leafy vines spilling over every edge."
+		},
+		{
+			["id"] = "Bunting",
+			["name"] = "Bunting",
+			["slot"] = "hanging",
+			["price"] = 1000000000000,
+			["blurb"] = "Party flags strung round your floors."
+		},
+		{
+			["id"] = "FlowerVines",
+			["name"] = "Flower Vines",
+			["slot"] = "hanging",
+			["price"] = 50000000000000,
+			["blurb"] = "Vines dotted with little blossoms."
+		},
+		{
+			["id"] = "Lanterns",
+			["name"] = "Lanterns",
+			["slot"] = "hanging",
+			["price"] = 400000000000000,
+			["blurb"] = "Glowing paper lanterns, lovely at night."
+		},
+		{
+			["id"] = "PinkCurtains",
+			["name"] = "Pink Curtains",
+			["slot"] = "hanging",
+			["price"] = 5000000000000000,
+			["blurb"] = "Soft pink drapes on every edge and post."
+		},
+		{
+			["id"] = "CreamCurtains",
+			["name"] = "Cream Curtains",
+			["slot"] = "hanging",
+			["price"] = 1.5e17,
+			["blurb"] = "Cosy cream drapes on every edge and post."
+		},
+		{
+			["id"] = "MidnightCurtains",
+			["name"] = "Midnight Curtains",
+			["slot"] = "hanging",
+			["price"] = 1e20,
+			["blurb"] = "Deep purple drapes with golden ties."
+		},
+		{
+			["id"] = "IvyPillars",
+			["name"] = "Ivy Pillars",
+			["slot"] = "pillars",
+			["price"] = 100000000000,
+			["blurb"] = "Posts wrapped in leaves."
+		},
+		{
+			["id"] = "MarblePillars",
+			["name"] = "Marble Pillars",
+			["slot"] = "pillars",
+			["price"] = 150000000000000,
+			["blurb"] = "Grand white columns."
+		},
+		{
+			["id"] = "CandyPillars",
+			["name"] = "Candy Pillars",
+			["slot"] = "pillars",
+			["price"] = 5000000000000000,
+			["blurb"] = "Pink candy-striped columns."
+		},
+		{
+			["id"] = "GoldPillars",
+			["name"] = "Gold Pillars",
+			["slot"] = "pillars",
+			["price"] = 2.5e20,
+			["blurb"] = "Shiny golden columns."
+		},
+		{
+			["id"] = "PicketFence",
+			["name"] = "Picket Fence",
+			["slot"] = "walls",
+			["price"] = 75000000000,
+			["blurb"] = "A white picket fence round each floor."
+		},
+		{
+			["id"] = "FlowerHedge",
+			["name"] = "Flower Hedge",
+			["slot"] = "walls",
+			["price"] = 8000000000000,
+			["blurb"] = "A trimmed hedge with flowers."
+		},
+		{
+			["id"] = "BrickWall",
+			["name"] = "Brick Wall",
+			["slot"] = "walls",
+			["price"] = 1000000000000000,
+			["blurb"] = "A low brick wall with a stone cap."
+		},
+		{
+			["id"] = "CandyWall",
+			["name"] = "Frosted Wall",
+			["slot"] = "walls",
+			["price"] = 6e17,
+			["blurb"] = "A pink wall with frosting and a cherry."
+		},
+		{
+			["id"] = "FlowerPots",
+			["name"] = "Flower Pots",
+			["slot"] = "planters",
+			["price"] = 40000000000,
+			["blurb"] = "Pots of pink blooms along the inside edge."
+		},
+		{
+			["id"] = "LittleTrees",
+			["name"] = "Little Trees",
+			["slot"] = "planters",
+			["price"] = 50000000000000,
+			["blurb"] = "Potted trees round the inside of each floor."
+		},
+		{
+			["id"] = "CandyCanes",
+			["name"] = "Candy Canes",
+			["slot"] = "planters",
+			["price"] = 1500000000000000,
+			["blurb"] = "Giant candy canes along the inside edge."
+		},
+		{
+			["id"] = "MushroomLamps",
+			["name"] = "Mushroom Lamps",
+			["slot"] = "planters",
+			["price"] = 2.5e19,
+			["blurb"] = "Glowing toadstools, cosy at night."
+		},
+		{
+			["id"] = "Bushes",
+			["name"] = "Bushes",
+			["slot"] = "garden",
+			["price"] = 250000,
+			["blurb"] = "Round bushes along the edge of your base."
+		},
+		{
+			["id"] = "FlowerBeds",
+			["name"] = "Flower Beds",
+			["slot"] = "garden",
+			["price"] = 2000000000,
+			["blurb"] = "Little beds of flowers round your base."
+		},
+		{
+			["id"] = "LampPosts",
+			["name"] = "Lamp Posts",
+			["slot"] = "garden",
+			["price"] = 3000000000000,
+			["blurb"] = "Warm street lamps round your base."
+		},
+		{
+			["id"] = "CrystalLamps",
+			["name"] = "Crystal Lamps",
+			["slot"] = "garden",
+			["price"] = 1e20,
+			["blurb"] = "Glowing crystal lamps round your base."
+		},
+		{
+			["id"] = "StrawberryPads",
+			["name"] = "Strawberry Pads",
+			["slot"] = "wayup",
+			["price"] = 30000000000,
+			["blurb"] = "Bounce pads made of strawberry butter."
+		},
+		{
+			["id"] = "LadderRamp",
+			["name"] = "Ladder Ramp",
+			["slot"] = "wayup",
+			["price"] = 90000000000,
+			["blurb"] = "A steep wooden ladder ramp up to each floor."
+		},
+		{
+			["id"] = "ChocolatePads",
+			["name"] = "Chocolate Pads",
+			["slot"] = "wayup",
+			["price"] = 100000000000,
+			["blurb"] = "Bounce pads made of chocolate butter."
+		},
+		{
+			["id"] = "SpiralStairs",
+			["name"] = "Spiral Stairs",
+			["slot"] = "wayup",
+			["price"] = 1000000000000,
+			["blurb"] = "Spiral stairs up to each floor."
+		},
+		{
+			["id"] = "MatchaPads",
+			["name"] = "Matcha Pads",
+			["slot"] = "wayup",
+			["price"] = 3000000000000,
+			["blurb"] = "Bounce pads made of matcha butter."
+		},
+		{
+			["id"] = "UbePads",
+			["name"] = "Ube Pads",
+			["slot"] = "wayup",
+			["price"] = 50000000000000,
+			["blurb"] = "Bounce pads made of ube butter."
+		},
+		{
+			["id"] = "CottonCandyPads",
+			["name"] = "Cotton Candy Pads",
+			["slot"] = "wayup",
+			["price"] = 5000000000000000,
+			["blurb"] = "Fluffy cotton candy bounce pads."
+		},
+		{
+			["id"] = "TeleportPads",
+			["name"] = "Teleport Pads",
+			["slot"] = "wayup",
+			["price"] = 1.5e17,
+			["blurb"] = "Step on the glowing pad to warp up; the ring on each floor warps you back down."
+		},
+		{
+			["id"] = "RoyalPads",
+			["name"] = "Royal Pads",
+			["slot"] = "wayup",
+			["price"] = 2.5e19,
+			["blurb"] = "Golden royal butter bounce pads."
+		}
+	}
+}
+local v2 = {
+	["StrawberryPads"] = {
+		["lift"] = "Pads",
+		["padStyle"] = "StrawberryButter"
+	},
+	["ChocolatePads"] = {
+		["lift"] = "Pads",
+		["padStyle"] = "ChocolateButter"
+	},
+	["LadderRamp"] = {
+		["lift"] = "Ramp"
+	},
+	["MatchaPads"] = {
+		["lift"] = "Pads",
+		["padStyle"] = "MatchaButter"
+	},
+	["SpiralStairs"] = {
+		["lift"] = "Stairs"
+	},
+	["UbePads"] = {
+		["lift"] = "Pads",
+		["padStyle"] = "UbeButter"
+	},
+	["CottonCandyPads"] = {
+		["lift"] = "Pads",
+		["padStyle"] = "CottonCandyButter"
+	},
+	["RoyalPads"] = {
+		["lift"] = "Pads",
+		["padStyle"] = "RoyalButter"
+	},
+	["TeleportPads"] = {
+		["lift"] = "Teleport"
+	}
+}
+for _, v3 in v_u_1.ITEMS do
+	local v4 = v2[v3.id]
+	if not v4 then
+		continue
+	end
+	v3.lift = v4.lift
+	v3.padStyle = v4.padStyle
+end
+v_u_1.byId = {}
+for _, v5 in v_u_1.ITEMS do
+	v_u_1.byId[v5.id] = v5
+end
+local v_u_6 = {}
+local v_u_7 = {}
+for _, v8 in v_u_1.SLOTS do
+	v_u_6[v8.key] = true
+	v_u_7[v8.key] = v8.minFloors or v_u_1.MIN_FLOORS
+end
+function v_u_1.minFloors(p9) -- name: minFloors
+	-- upvalues: (copy) v_u_7, (copy) v_u_1
+	return v_u_7[p9.slot] or v_u_1.MIN_FLOORS
+end
+function v_u_1.sanitizeOwned(p10) -- name: sanitizeOwned
+	-- upvalues: (copy) v_u_1
+	local v11 = {}
+	if type(p10) ~= "table" then
+		return v11
+	end
+	for v12, v13 in p10 do
+		if v13 ~= true or (type(v12) ~= "string" or not v_u_1.byId[v12]) then
+			continue
+		end
+		v11[v12] = true
+	end
+	return v11
+end
+function v_u_1.sanitizePlaced(p14, p15) -- name: sanitizePlaced
+	-- upvalues: (copy) v_u_1, (copy) v_u_6
+	local v16 = {}
+	if type(p14) ~= "table" then
+		return v16
+	end
+	for v17, v18 in p14 do
+		local v19
+		if type(v18) == "string" then
+			v19 = v_u_1.byId[v18]
+		else
+			v19 = nil
+		end
+		if not v_u_6[v17] or (not v19 or (v19.slot ~= v17 or not p15[v18])) then
+			continue
+		end
+		v16[v17] = v18
+	end
+	return v16
+end
+function v_u_1.itemsOf(p20) -- name: itemsOf
+	-- upvalues: (copy) v_u_1
+	local v21 = {}
+	for _, v22 in v_u_1.SLOTS do
+		local v23 = v_u_1.byId[p20[v22.key] or ""]
+		if not v23 or v23.lift then
+			continue
+		end
+		table.insert(v21, v23)
+	end
+	return v21
+end
+function v_u_1.padStyleOf(p24) -- name: padStyleOf
+	-- upvalues: (copy) v_u_1
+	local v25 = v_u_1.byId[p24.wayup or ""]
+	if v25 then
+		return v25.padStyle
+	else
+		return nil
+	end
+end
+function v_u_1.liftOf(p26) -- name: liftOf
+	-- upvalues: (copy) v_u_1
+	local v27 = v_u_1.byId[p26.wayup or ""]
+	return not (v27 and v27.lift) and "Pads" or v27.lift
+end
+return v_u_1
