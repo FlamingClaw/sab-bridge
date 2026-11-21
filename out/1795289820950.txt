@@ -1,0 +1,57 @@
+#1795289820950 OK in 0.49s
+now	1795289824.829254	| farm	nil	true	apple pie	| reason	no result on pad (auto-roll running)
+admin state	{
+  EndsAt = 1795293000,
+  EventId = "launch-6a2453c482",
+  Kind = "both",
+  NextKind = "",
+  NextStartsAt = 0,
+  Phase = "Update",
+  Script = "Jboy",
+  StartsAt = 1795287600,
+}
+AdminShow attrs:	MoneyMult=1 Weather= MoneyUntil=0 SpeedMult=1 SpeedUntil=0
+RNG keys:	Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Dotonbori
+butters in info:	64
+ crate	StarterCrate	Snack Crate	Common	250
+ crate	BerryCrate	Berry Crate	Rare	1900
+ crate	BakeryCrate	Bakery Crate	Epic	89000
+ crate	GourmetCrate	Gourmet Crate	Legendary	4500000
+ crate	RoyalCrate	Royal Crate	Mythic	380000000
+ crate	CelestialCrate	Celestial Crate	Celestial	15625000000
+ crate	DivineCrate	Divine Crate	Divine	781250000000
+ crate	DreamCrate	Dream Crate	Dream	39062500000000
+ crate	SugarRushCrate	Sugar Rush Crate	Sugar Rush	1953125000000000
+ crate	PicnicCrate	Picnic Crate	Picnic	97656250000000000
+ crate	DotonboriCrate	Dotonbori Crate	Dotonbori	4882812500000000000
+ 	CantaloupeButter	Picnic	inc	19531250000000	price	195312500000000000	wax	19800
+ 	CinnamonRollButter	Picnic	inc	39062500000000	price	390625000000000000	wax	19800
+ 	StrawberryShortcakeButter	Picnic	inc	78125000000000	price	781250000000000000	wax	19800
+ 	BreakfastButter	Picnic	inc	156250000000000	price	1562500000000000000	wax	19800
+ 	ApplePieButter	Picnic	inc	312500000000000	price	3125000000000000000	wax	19800
+ 	StarfruitButter	Dotonbori	inc	976562500000000	price	9765625000000000000	wax	23400
+ 	LycheeButter	Dotonbori	inc	1953125000000000	price	19531250000000000000	wax	23400
+ 	SoupDumplingButter	Dotonbori	inc	3906250000000000	price	39062500000000000000	wax	23400
+ 	RamenButter	Dotonbori	inc	7812500000000000	price	78125000000000000000	wax	23400
+ 	SushiButter	Dotonbori	inc	15625000000000000	price	156250000000000000000	wax	23400
+update log:	Update 7	Nov 21
+not discovered (rollable):	SoupDumplingButter,SushiButter,LycheeButter,RamenButter,StarfruitButter
+remotes:	67
+modules:	52
+ix:	index: 3 to get, 2 waxing | upgrades: 5 butters | crate: DotonboriCrate	| rules	adv:;butters:StarfruitButter,LycheeButter,SoupDumplingButter,RamenButter,SushiButter;crates:PicnicCrate,DotonboriCrate
+13:35:46 team: wax - placing a butter
+13:35:47 WAXED Starfruit Butter #3 at 8 via hold
+13:35:48 team: farm
+13:35:50 HELPED cason's wax (station 1)
+13:35:52 HELPED cason's wax (station 4)
+13:36:04 COLLECTED (manual pad) +$90.72Qi
+13:36:15 Picnic Crate is waiting on your stand
+13:36:19 Picnic Crate found waiting on your stand
+13:36:19 OPENED Picnic Crate -> Strawberry Shortcake Butter (no window)
+13:36:22 SOLD Strawberry Shortcake Butter
+13:36:56 ROLL StarfruitButter [Dotonbori] = TARGET
+13:37:00 BOUGHT Starfruit Butter for $0 via zap
+13:37:01 team: wax - placing a butter
+13:37:02 WAXED Starfruit Butter #4 at 3 via hold
+13:37:03 team: farm
+13:37:04 COLLECTED (manual pad) no cash change seen
