@@ -1,11 +1,9 @@
-tick 98 | running true | free stations 11 | team farm | fps 0 mem 940
-status: on pad: Spicy Butter [Legendary] - not ticked
+tick 99 | running true | free stations 11 | team farm | fps 8 mem 919
+status: rolled Icecream Butter [Mythic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6275368176489037e+23 | waxes: 13
+cash: 2.6286520342889037e+23 | waxes: 13
 --- farm log ---
-14:20:54 Picnic Crate is waiting on your stand
-14:20:54 Picnic Crate is not ticked - leaving it to the game
 14:21:02 COLLECTED (manual pad) no cash change seen
 14:21:46 HELPED cason's wax (station 17)
 14:22:02 COLLECTED (manual pad) +$111.52Qi
@@ -30,6 +28,8 @@ cash: 2.6275368176489037e+23 | waxes: 13
 14:29:03 COLLECTED (manual pad) +$111.52Qi
 14:29:03 Picnic Crate is not ticked - leaving it to the game
 14:30:03 COLLECTED (manual pad) +$111.52Qi
+14:31:07 COLLECTED (manual pad) no cash change seen
+14:31:11 Picnic Crate is waiting on your stand
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -45,4 +45,4 @@ cash: 2.6275368176489037e+23 | waxes: 13
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293068.288684
+posted 1795293093.384435
