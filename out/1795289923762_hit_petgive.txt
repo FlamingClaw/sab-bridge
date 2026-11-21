@@ -1,0 +1,33 @@
+return {
+	["Name"] = "petgive",
+	["Description"] = "Pet power test (Update 8 F): gives N pets of a kind as Normal/Big/Huge and equips them in place of yours (caps, MAX text, roll speed, Cosmic). Undo: petpowerreset.",
+	["Group"] = "Admin",
+	["Args"] = nil,
+	["Args"] = {
+		{
+			["Type"] = "petspecies",
+			["Name"] = "pet",
+			["Description"] = "Which pet"
+		},
+		{
+			["Type"] = "petsize",
+			["Name"] = "size",
+			["Description"] = "Normal, Big or Huge",
+			["Optional"] = true,
+			["Default"] = "Normal"
+		},
+		{
+			["Type"] = "integer",
+			["Name"] = "count",
+			["Description"] = "How many (1-20)",
+			["Optional"] = true,
+			["Default"] = 1
+		},
+		{
+			["Type"] = "player",
+			["Name"] = "player",
+			["Description"] = "Whose pets (you by default)",
+			["Optional"] = true
+		}
+	}
+}
