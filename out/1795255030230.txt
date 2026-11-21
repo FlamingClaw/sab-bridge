@@ -1,0 +1,22 @@
+#1795255030230 OK in 15.44s
+running	true	| config	apple pie	| teams	true	glaze team	glaze	| autoroll	true	game on	true
+targets	buying: Apple Pie Butter	| crates ticked:	picniccrate
+rules now:	adv:;butters:ApplePieButter;crates:PicnicCrate
+index msg:	index / best: off
+not in index:	0		| waxing:	
+discovered	53
+best order:	applepie	breakfast	| best crate	PicnicCrate
+running waxes	2	| stations attr	18
+  st	4	ApplePieButter	ends in	5754
+  st	2	ApplePieButter	ends in	12337
+log:	03:57:13 HELPED IamPixxiee's wax (station 2)
+03:57:15 HELPED IamPixxiee's wax (station 4)
+03:57:15 Auto Roll switched ON (joined)
+03:57:17 HELPED IamPixxiee's wax (station 6)
+03:57:18 HELPED IamPixxiee's wax (station 12)
+03:57:20 HELPED IamPixxiee's wax (station 16)
+03:57:21 CLAIMED Thanksgiving quest: Help someone's wax (+80)
+03:57:22 HELPED IamPixxiee's wax (station 14)
+03:57:23 HELPED IamPixxiee's wax (station 17)
+03:57:25 HELPED IamPixxiee's wax (station 15)
+03:57:27 HELPED IamPixxiee's wax (station 13)
