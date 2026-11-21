@@ -1,5 +1,5 @@
-tick 4 | running true | free stations 18 | team farm | fps 11 mem 509
-status: Picnic Crate waiting - opening it
+tick 5 | running true | free stations 18 | team farm | fps 10 mem 515
+status: rolled Apple Pie Butter [Picnic] - not ticked (sold out)
 ix: index: complete | upgrades: none better than your stack - stations kept free | crate: PicnicCrate | shower got 0 miss 0
 rules: adv:;crates:PicnicCrate | AR true
 cash: 2.565610015050945e+23 | waxes: 0
@@ -26,6 +26,7 @@ cash: 2.565610015050945e+23 | waxes: 0
 12:11:29 HELPED hai's wax (station 4)
 12:11:34 Picnic Crate is waiting on your stand
 12:11:35 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+12:11:39 SOLD Cantaloupe Butter
 --- events ---
 12:10:20 PHASE Countdown starts 1795287600 ends 1795289100
 12:10:20 ATTR MoneyMult=1
@@ -39,4 +40,4 @@ cash: 2.565610015050945e+23 | waxes: 0
 12:10:20 ATTR SpeedMult=1
 12:10:20 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 12:10:20 BEST BUTTER NOW applepie
-posted 1795284696.397971
+posted 1795284721.448957
