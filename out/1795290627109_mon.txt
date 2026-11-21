@@ -1,5 +1,5 @@
-tick 36 | running true | free stations 11 | team farm | fps 13 mem 972
-status: on pad: Mochi Butter [Mythic] - not ticked
+tick 37 | running true | free stations 11 | team farm | fps 7 mem 920
+status: rolled Dragonfruit Butter [Celestial] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.5996052875529073e+23 | waxes: 13
@@ -42,4 +42,4 @@ cash: 2.5996052875529073e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291509.877134
+posted 1795291534.940315
