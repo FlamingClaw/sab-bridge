@@ -1,0 +1,692 @@
+local v_u_1 = game:GetService("CollectionService")
+local v_u_2 = game:GetService("Debris")
+local v_u_3 = game:GetService("Lighting")
+local v_u_4 = game:GetService("Players")
+local v_u_5 = game:GetService("ReplicatedStorage")
+local v_u_6 = game:GetService("RunService")
+local v_u_7 = game:GetService("SoundService")
+local v_u_8 = game:GetService("TweenService")
+local v9 = require(v_u_5:WaitForChild("Modules"):WaitForChild("AdminShowConfig"))
+local v_u_10 = require(v_u_5:WaitForChild("Modules"):WaitForChild("WeatherConfig"))
+local v_u_11 = require(script.Parent.Effects)
+local v_u_12 = require(script:WaitForChild("NightMode"))
+local v13 = {}
+local v_u_14 = v9.Show
+local v_u_15 = v_u_5.AdminShow
+local v_u_16 = v_u_5:WaitForChild("SFX"):WaitForChild("AdminShow")
+local v_u_17 = v_u_5:WaitForChild("Assets")
+local v_u_18 = TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_19 = {
+	["Brightness"] = 0,
+	["Contrast"] = 0,
+	["Saturation"] = 0,
+	["TintColor"] = nil,
+	["TintColor"] = Color3.new(1, 1, 1)
+}
+local v_u_20 = Random.new()
+local v_u_21 = {
+	["ClockTime"] = 17.6,
+	["Brightness"] = 3,
+	["ExposureCompensation"] = 0.45,
+	["Ambient"] = nil,
+	["OutdoorAmbient"] = nil,
+	["Ambient"] = Color3.fromRGB(170, 180, 205),
+	["OutdoorAmbient"] = Color3.fromRGB(200, 205, 225)
+}
+local v_u_22 = { "BloomEffect", "SunRaysEffect", "DepthOfFieldEffect" }
+local v_u_23 = ""
+local v_u_24 = nil
+local v_u_25 = {
+	"ClockTime",
+	"Brightness",
+	"ExposureCompensation",
+	"Ambient",
+	"OutdoorAmbient"
+}
+local v_u_26 = {}
+local v_u_27 = nil
+local v_u_28 = {}
+local v_u_29 = nil
+local function v_u_32() -- name: restoreWorld
+	-- upvalues: (copy) v_u_26, (copy) v_u_3, (copy) v_u_8, (copy) v_u_18, (ref) v_u_27
+	local v30 = table.clone(v_u_26)
+	v_u_3.ClockTime = v30.ClockTime
+	v30.ClockTime = nil
+	v_u_8:Create(v_u_3, v_u_18, v30):Play()
+	local v31 = v_u_3:FindFirstChildOfClass("Sky")
+	if v31 and v_u_27 then
+		v31.MoonAngularSize = v_u_27
+	end
+end
+local function v_u_35(p33) -- name: tint
+	-- upvalues: (copy) v_u_3, (copy) v_u_8, (copy) v_u_18, (copy) v_u_19, (copy) v_u_2
+	local v_u_34 = Instance.new("ColorCorrectionEffect")
+	v_u_34.Name = "AdminWeather"
+	v_u_34.Parent = v_u_3
+	v_u_8:Create(v_u_34, v_u_18, p33):Play()
+	return v_u_34, function()
+		-- upvalues: (ref) v_u_8, (copy) v_u_34, (ref) v_u_18, (ref) v_u_19, (ref) v_u_2
+		v_u_8:Create(v_u_34, v_u_18, v_u_19):Play()
+		v_u_2:AddItem(v_u_34, v_u_18.Time)
+	end
+end
+local function v_u_41() -- name: nearestDiscoSpot
+	-- upvalues: (copy) v_u_1
+	local v36 = workspace.CurrentCamera.CFrame.Position
+	local v37 = (1 / 0)
+	local v38 = nil
+	for _, v39 in v_u_1:GetTagged("AdminShowDisco") do
+		local v40 = (v39.Position - v36).Magnitude
+		if not v39:IsA("BasePart") or v40 >= v37 then
+			continue
+		end
+		v38 = v39
+		v37 = v40
+	end
+	return v38
+end
+local v_u_58 = {
+	["Storm"] = function(p_u_42) -- name: Storm
+		-- upvalues: (copy) v_u_35, (copy) v_u_15, (copy) v_u_4, (copy) v_u_6, (copy) v_u_16, (copy) v_u_7, (copy) v_u_11, (copy) v_u_20, (copy) v_u_2, (copy) v_u_8, (copy) v_u_18
+		local _, v_u_43 = v_u_35({
+			["Brightness"] = -0.06,
+			["Contrast"] = 0.08,
+			["Saturation"] = -0.3,
+			["TintColor"] = nil,
+			["TintColor"] = Color3.fromRGB(205, 213, 235)
+		})
+		local v_u_44 = v_u_15.Rain:Clone()
+		local v45 = v_u_44.Drops
+		if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+			v45.Rate = v45.Rate * 0.5
+		end
+		v_u_44.Parent = workspace
+		local v_u_46 = v_u_6.RenderStepped:Connect(function()
+			-- upvalues: (copy) v_u_44
+			v_u_44.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 40, 0))
+		end)
+		local v_u_47 = v_u_16.Rain:Clone()
+		v_u_47.Parent = v_u_7
+		v_u_47:Play()
+		local v_u_48 = true
+		task.spawn(function()
+			-- upvalues: (copy) p_u_42, (ref) v_u_11, (ref) v_u_48, (ref) v_u_20
+			if p_u_42 then
+				v_u_11.Lightning(v_u_11.NearCamera(60))
+			end
+			while v_u_48 do
+				task.wait(v_u_20:NextNumber(5, 10))
+				if not v_u_48 then
+					continue
+				end
+				v_u_11.Lightning(v_u_11.NearCamera(160), true)
+			end
+		end)
+		return function()
+			-- upvalues: (ref) v_u_48, (copy) v_u_46, (copy) v_u_44, (ref) v_u_2, (ref) v_u_8, (copy) v_u_47, (ref) v_u_18, (copy) v_u_43
+			v_u_48 = false
+			v_u_46:Disconnect()
+			v_u_44.Drops.Enabled = false
+			v_u_2:AddItem(v_u_44, 2)
+			v_u_8:Create(v_u_47, v_u_18, {
+				["Volume"] = 0
+			}):Play()
+			v_u_2:AddItem(v_u_47, v_u_18.Time)
+			v_u_43()
+		end
+	end,
+	["Disco"] = function(p49) -- name: Disco
+		-- upvalues: (copy) v_u_35, (copy) v_u_41, (copy) v_u_15, (copy) v_u_6, (copy) v_u_11
+		local v_u_50, v_u_51 = v_u_35({
+			["Brightness"] = 0.03,
+			["Contrast"] = 0.1,
+			["Saturation"] = 0.35
+		})
+		local v52 = v_u_41()
+		local v_u_53 = v_u_15.DiscoBall:Clone()
+		local v54
+		if v52 then
+			v54 = v52.CFrame
+		else
+			v54 = CFrame.new(workspace.CurrentCamera.Focus.Position + Vector3.new(0, 35, 0))
+		end
+		v_u_53.CFrame = v54
+		v_u_53.Parent = workspace
+		local v_u_57 = v_u_6.RenderStepped:Connect(function(p55)
+			-- upvalues: (copy) v_u_50, (copy) v_u_53
+			v_u_50.TintColor = Color3.fromHSV(os.clock() * 0.35 % 1, 0.3, 1)
+			local v56 = v_u_53
+			v56.CFrame = v56.CFrame * CFrame.Angles(0, p55 * 1.2, 0)
+		end)
+		if p49 then
+			v_u_11.Dance(12)
+		end
+		return function()
+			-- upvalues: (copy) v_u_57, (copy) v_u_53, (copy) v_u_51
+			v_u_57:Disconnect()
+			v_u_53:Destroy()
+			v_u_51()
+		end
+	end
+}
+local v_u_59 = { Color3.fromRGB(190, 220, 255), Color3.fromRGB(255, 215, 245), Color3.fromRGB(215, 200, 255) }
+local function v_u_82() -- name: spawnComet
+	-- upvalues: (copy) v_u_20, (copy) v_u_59, (copy) v_u_4, (copy) v_u_8, (copy) v_u_2
+	local v60 = workspace.CurrentCamera
+	local v61 = v60.CFrame.LookVector
+	local v62 = v61.X
+	local v63 = v61.Z
+	local v64 = Vector3.new(v62, 0, v63)
+	local v65 = v64.Magnitude <= 0.01 and Vector3.new(0, 0, 1) or v64.Unit
+	local v66 = v65:Cross(Vector3.new(0, 1, 0)) * (v_u_20:NextNumber() < 0.5 and 1 or -1)
+	local v67 = v60.CFrame.Position + v65 * v_u_20:NextNumber(450, 650) + v66 * v_u_20:NextNumber(-120, 120)
+	local v68 = v_u_20:NextNumber(170, 260)
+	local v69 = v67 + Vector3.new(0, v68, 0)
+	local v70 = v69 - v66 * 650 + Vector3.new(0, 70, 0)
+	local v71 = v69 + v66 * 650 - Vector3.new(0, 110, 0)
+	local v72 = v_u_59[v_u_20:NextInteger(1, #v_u_59)]
+	local v73 = v_u_20:NextNumber(9, 12)
+	local v_u_74 = Instance.new("Part")
+	v_u_74.Name = "Comet"
+	v_u_74.Shape = Enum.PartType.Ball
+	v_u_74.Size = Vector3.new(1, 1, 1) * v73
+	v_u_74.Material = Enum.Material.Neon
+	v_u_74.Color = v72
+	v_u_74.Anchored = true
+	v_u_74.CanCollide = false
+	v_u_74.CanQuery = false
+	v_u_74.CanTouch = false
+	v_u_74.CastShadow = false
+	v_u_74.CFrame = CFrame.lookAt(v70, v71)
+	local v75 = Instance.new("Attachment")
+	local v76 = v73 * 0.45
+	v75.Position = Vector3.new(0, v76, 0)
+	v75.Parent = v_u_74
+	local v77 = Instance.new("Attachment")
+	local v78 = -v73 * 0.45
+	v77.Position = Vector3.new(0, v78, 0)
+	v77.Parent = v_u_74
+	local v79 = Instance.new("Trail")
+	v79.Attachment0 = v75
+	v79.Attachment1 = v77
+	v79.Lifetime = 1.6
+	v79.FaceCamera = true
+	v79.LightEmission = 1
+	v79.LightInfluence = 0
+	v79.Color = ColorSequence.new(Color3.new(1, 1, 1), v72)
+	v79.Transparency = NumberSequence.new(0, 1)
+	v79.WidthScale = NumberSequence.new(1, 0)
+	v79.Parent = v_u_74
+	local v_u_80 = Instance.new("ParticleEmitter")
+	v_u_80.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	v_u_80.Color = ColorSequence.new(v72)
+	v_u_80.LightEmission = 1
+	v_u_80.Rate = 40
+	v_u_80.Lifetime = NumberRange.new(0.8, 1.4)
+	v_u_80.Speed = NumberRange.new(0, 3)
+	v_u_80.SpreadAngle = Vector2.new(180, 180)
+	v_u_80.Size = NumberSequence.new(v73 * 0.4, 0)
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		v_u_80.Rate = v_u_80.Rate * 0.5
+	end
+	v_u_80.Parent = v_u_74
+	v_u_74.Parent = workspace
+	local v81 = v_u_8:Create(v_u_74, TweenInfo.new(v_u_20:NextNumber(4, 6), Enum.EasingStyle.Linear), {
+		["CFrame"] = CFrame.lookAt(v71, v71 + (v71 - v70))
+	})
+	v81.Completed:Connect(function()
+		-- upvalues: (copy) v_u_80, (copy) v_u_74, (ref) v_u_2
+		v_u_80.Enabled = false
+		v_u_74.Transparency = 1
+		v_u_2:AddItem(v_u_74, 1.2)
+	end)
+	v81:Play()
+end
+function v_u_58.Comet(p_u_83) -- name: Comet
+	-- upvalues: (copy) v_u_35, (copy) v_u_3, (copy) v_u_17, (copy) v_u_82, (copy) v_u_20
+	local _, v_u_84 = v_u_35({
+		["Brightness"] = 0.02,
+		["Contrast"] = 0.05,
+		["Saturation"] = 0.12,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(245, 238, 255)
+	})
+	local v_u_85 = v_u_3:FindFirstChildOfClass("Sky")
+	if v_u_85 then
+		v_u_85.Parent = nil
+	end
+	local v_u_86 = v_u_17.SquishyRainSky:Clone()
+	v_u_86.Parent = v_u_3
+	local v_u_87 = true
+	task.spawn(function()
+		-- upvalues: (copy) p_u_83, (ref) v_u_82, (ref) v_u_87, (ref) v_u_20
+		if p_u_83 then
+			v_u_82()
+			task.wait(0.6)
+			v_u_82()
+			task.wait(0.6)
+			v_u_82()
+			task.wait(0.6)
+		end
+		while v_u_87 do
+			v_u_82()
+			task.wait(v_u_20:NextNumber(2.5, 5))
+		end
+	end)
+	return function()
+		-- upvalues: (ref) v_u_87, (copy) v_u_86, (copy) v_u_85, (ref) v_u_3, (copy) v_u_84
+		v_u_87 = false
+		v_u_86:Destroy()
+		if v_u_85 then
+			v_u_85.Parent = v_u_3
+		end
+		v_u_84()
+	end
+end
+local function v_u_91(p88) -- name: sparkles
+	-- upvalues: (copy) v_u_15, (copy) v_u_6, (copy) v_u_2
+	local v_u_89 = v_u_15.GlazeSparkles:Clone()
+	v_u_89.Sparkles.Color = p88
+	v_u_89.Parent = workspace
+	local v_u_90 = v_u_6.RenderStepped:Connect(function()
+		-- upvalues: (copy) v_u_89
+		v_u_89.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 35, 0))
+	end)
+	return function()
+		-- upvalues: (copy) v_u_90, (copy) v_u_89, (ref) v_u_2
+		v_u_90:Disconnect()
+		v_u_89.Sparkles.Enabled = false
+		v_u_2:AddItem(v_u_89, 14)
+	end, v_u_89.Sparkles
+end
+function v_u_58.Golden(p92) -- name: Golden
+	-- upvalues: (copy) v_u_35, (copy) v_u_3, (copy) v_u_91, (copy) v_u_4, (copy) v_u_11, (copy) v_u_32
+	local _, v_u_93 = v_u_35({
+		["Brightness"] = 0.04,
+		["Contrast"] = 0.06,
+		["Saturation"] = 0.15,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(255, 236, 190)
+	})
+	v_u_3.ClockTime = 17.2
+	local v_u_94, v95 = v_u_91(ColorSequence.new(Color3.fromRGB(255, 225, 90), Color3.fromRGB(255, 190, 40)))
+	v95.Rate = 40
+	v95.Speed = NumberRange.new(1.5, 3)
+	v95.Lifetime = NumberRange.new(10, 14)
+	v95.Acceleration = Vector3.new(0.6, -0.4, 0.3)
+	v95.RotSpeed = NumberRange.new(-30, 30)
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		v95.Rate = v95.Rate * 0.5
+	end
+	if p92 then
+		v_u_11.PlaySound("Whoosh")
+	end
+	return function()
+		-- upvalues: (copy) v_u_94, (copy) v_u_93, (ref) v_u_32
+		v_u_94()
+		v_u_93()
+		v_u_32()
+	end
+end
+function v_u_58.Matcha(p96) -- name: Matcha
+	-- upvalues: (copy) v_u_35, (copy) v_u_3, (copy) v_u_8, (copy) v_u_18, (copy) v_u_91, (copy) v_u_4, (copy) v_u_6, (copy) v_u_11, (copy) v_u_2, (copy) v_u_32
+	local _, v_u_97 = v_u_35({
+		["Brightness"] = 0.05,
+		["Contrast"] = 0.05,
+		["Saturation"] = 0.15,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(226, 246, 206)
+	})
+	v_u_3.ClockTime = 16.8
+	local v_u_98 = Instance.new("Atmosphere")
+	v_u_98.Name = "MatchaAir"
+	v_u_98.Density = 0
+	v_u_98.Color = Color3.fromRGB(215, 238, 190)
+	v_u_98.Decay = Color3.fromRGB(245, 240, 215)
+	v_u_98.Haze = 0.6
+	v_u_98.Glare = 0
+	v_u_98.Parent = v_u_3
+	v_u_8:Create(v_u_98, v_u_18, {
+		["Density"] = 0.14
+	}):Play()
+	local v_u_99, v100 = v_u_91(ColorSequence.new(Color3.fromRGB(150, 205, 95), Color3.fromRGB(240, 245, 210)))
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		v100.Rate = v100.Rate * 0.5
+	end
+	local v_u_101 = Instance.new("ParticleEmitter")
+	v_u_101.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	v_u_101.Color = ColorSequence.new(Color3.fromRGB(255, 252, 240), Color3.fromRGB(215, 235, 195))
+	v_u_101.Rate = 28
+	v_u_101.Lifetime = NumberRange.new(6, 8)
+	v_u_101.Speed = NumberRange.new(2, 5)
+	v_u_101.EmissionDirection = Enum.NormalId.Top
+	v_u_101.SpreadAngle = Vector2.new(20, 20)
+	v_u_101.RotSpeed = NumberRange.new(-20, 20)
+	v_u_101.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 6), NumberSequenceKeypoint.new(1, 20) })
+	v_u_101.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.3), NumberSequenceKeypoint.new(1, 1) })
+	v_u_101.LightEmission = 0.2
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		v_u_101.Rate = v_u_101.Rate * 0.5
+	end
+	local v_u_102 = Instance.new("Part")
+	v_u_102.Anchored = true
+	v_u_102.CanCollide = false
+	v_u_102.CanQuery = false
+	v_u_102.CanTouch = false
+	v_u_102.Transparency = 1
+	v_u_102.Size = Vector3.new(200, 1, 200)
+	v_u_101.Parent = v_u_102
+	v_u_102.Parent = workspace
+	local v_u_103 = v_u_6.RenderStepped:Connect(function()
+		-- upvalues: (copy) v_u_102
+		v_u_102.CFrame = CFrame.new(workspace.CurrentCamera.Focus.Position - Vector3.new(0, 2, 0))
+	end)
+	if p96 then
+		v_u_11.PlaySound("Whoosh")
+	end
+	return function()
+		-- upvalues: (copy) v_u_103, (copy) v_u_101, (ref) v_u_2, (copy) v_u_102, (ref) v_u_8, (copy) v_u_98, (ref) v_u_18, (copy) v_u_99, (copy) v_u_97, (ref) v_u_32
+		v_u_103:Disconnect()
+		v_u_101.Enabled = false
+		v_u_2:AddItem(v_u_102, 8)
+		v_u_8:Create(v_u_98, v_u_18, {
+			["Density"] = 0
+		}):Play()
+		v_u_2:AddItem(v_u_98, v_u_18.Time)
+		v_u_99()
+		v_u_97()
+		v_u_32()
+	end
+end
+function v_u_58.Snowfall(_) -- name: Snowfall
+	-- upvalues: (copy) v_u_35, (copy) v_u_8, (copy) v_u_3, (copy) v_u_21, (copy) v_u_15, (copy) v_u_4, (copy) v_u_6, (copy) v_u_2, (copy) v_u_32
+	local _, v_u_104 = v_u_35({
+		["Brightness"] = 0.03,
+		["Contrast"] = 0.04,
+		["Saturation"] = -0.05,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(240, 246, 255)
+	})
+	v_u_8:Create(v_u_3, TweenInfo.new(2), v_u_21):Play()
+	local v_u_105 = v_u_15.GlazeSparkles:Clone()
+	local v_u_106 = v_u_105.Sparkles
+	v_u_106.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+	v_u_106.LightEmission = 0.8
+	v_u_106.Rate = 55
+	v_u_106.Speed = NumberRange.new(2, 3.5)
+	v_u_106.Lifetime = NumberRange.new(10, 14)
+	v_u_106.SpreadAngle = Vector2.new(30, 30)
+	v_u_106.RotSpeed = NumberRange.new(-40, 40)
+	v_u_106.Size = NumberSequence.new(1.1)
+	v_u_106.Acceleration = Vector3.new(0.8, -0.2, 0.4)
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		v_u_106.Rate = v_u_106.Rate * 0.5
+	end
+	local v_u_107 = Instance.new("ParticleEmitter")
+	v_u_107.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	v_u_107.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+	v_u_107.LightEmission = 0.6
+	v_u_107.Rate = 6
+	v_u_107.Speed = NumberRange.new(1, 2)
+	v_u_107.Lifetime = NumberRange.new(12, 16)
+	v_u_107.Size = NumberSequence.new(1.8)
+	v_u_107.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.15, 0.35),
+		NumberSequenceKeypoint.new(0.85, 0.45),
+		NumberSequenceKeypoint.new(1, 1)
+	})
+	v_u_107.Acceleration = Vector3.new(0.6, -0.25, 0.3)
+	v_u_107.RotSpeed = NumberRange.new(-20, 20)
+	v_u_107.EmissionDirection = Enum.NormalId.Bottom
+	v_u_107.SpreadAngle = Vector2.new(30, 30)
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		v_u_107.Rate = v_u_107.Rate * 0.5
+	end
+	v_u_107.Parent = v_u_105
+	v_u_105.Parent = workspace
+	local v_u_108 = v_u_6.RenderStepped:Connect(function()
+		-- upvalues: (copy) v_u_105
+		v_u_105.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 35, 0))
+	end)
+	return function()
+		-- upvalues: (copy) v_u_108, (copy) v_u_106, (copy) v_u_107, (ref) v_u_2, (copy) v_u_105, (copy) v_u_104, (ref) v_u_32
+		v_u_108:Disconnect()
+		v_u_106.Enabled = false
+		v_u_107.Enabled = false
+		v_u_2:AddItem(v_u_105, 16)
+		v_u_104()
+		v_u_32()
+	end
+end
+local v_u_109 = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 190, 225)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(250, 235, 250)), ColorSequenceKeypoint.new(1, Color3.fromRGB(175, 215, 255)) })
+local function v_u_116(p_u_110, p111, p_u_112) -- name: followCamera
+	-- upvalues: (copy) v_u_4, (copy) v_u_6, (copy) v_u_2
+	local v_u_113 = Instance.new("Part")
+	v_u_113.Anchored = true
+	v_u_113.CanCollide = false
+	v_u_113.CanQuery = false
+	v_u_113.CanTouch = false
+	v_u_113.CastShadow = false
+	v_u_113.Transparency = 1
+	v_u_113.Size = p111
+	if v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		p_u_112.Rate = p_u_112.Rate * 0.5
+	end
+	p_u_112.Parent = v_u_113
+	v_u_113.Parent = workspace
+	local v_u_115 = v_u_6.RenderStepped:Connect(function()
+		-- upvalues: (copy) v_u_113, (copy) p_u_110
+		local v114 = p_u_110
+		v_u_113.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, v114, 0))
+	end)
+	return function()
+		-- upvalues: (copy) v_u_115, (copy) p_u_112, (ref) v_u_2, (copy) v_u_113
+		v_u_115:Disconnect()
+		p_u_112.Enabled = false
+		v_u_2:AddItem(v_u_113, 14)
+	end
+end
+function v_u_58.CottonCandy(_) -- name: CottonCandy
+	-- upvalues: (copy) v_u_35, (copy) v_u_3, (copy) v_u_8, (copy) v_u_18, (copy) v_u_109, (copy) v_u_116, (copy) v_u_2, (copy) v_u_32
+	local _, v_u_117 = v_u_35({
+		["Brightness"] = 0.05,
+		["Contrast"] = 0.04,
+		["Saturation"] = 0.18,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(255, 242, 252)
+	})
+	v_u_3.ClockTime = 16.6
+	local v_u_118 = Instance.new("Atmosphere")
+	v_u_118.Name = "CottonCandyAir"
+	v_u_118.Density = 0
+	v_u_118.Color = Color3.fromRGB(255, 205, 230)
+	v_u_118.Decay = Color3.fromRGB(170, 205, 255)
+	v_u_118.Haze = 0.5
+	v_u_118.Glare = 0
+	v_u_118.Parent = v_u_3
+	v_u_8:Create(v_u_118, v_u_18, {
+		["Density"] = 0.1
+	}):Play()
+	local v119 = Instance.new("ParticleEmitter")
+	v119.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	v119.Color = v_u_109
+	v119.Rate = 3
+	v119.Lifetime = NumberRange.new(14, 18)
+	v119.Speed = NumberRange.new(1, 3)
+	v119.SpreadAngle = Vector2.new(180, 10)
+	v119.RotSpeed = NumberRange.new(-6, 6)
+	v119.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 26), NumberSequenceKeypoint.new(0.5, 44), NumberSequenceKeypoint.new(1, 36) })
+	v119.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.15, 0.02),
+		NumberSequenceKeypoint.new(0.85, 0.08),
+		NumberSequenceKeypoint.new(1, 1)
+	})
+	v119.LightInfluence = 0.2
+	v119.LightEmission = 0.15
+	local v_u_120 = v_u_116(45, Vector3.new(360, 20, 360), v119)
+	v119:Emit(10)
+	local v121 = Instance.new("ParticleEmitter")
+	v121.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	v121.Color = v_u_109
+	v121.Rate = 40
+	v121.Lifetime = NumberRange.new(5, 8)
+	v121.Speed = NumberRange.new(3, 6)
+	v121.EmissionDirection = Enum.NormalId.Bottom
+	v121.SpreadAngle = Vector2.new(25, 25)
+	v121.LightEmission = 1
+	v121.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.2), NumberSequenceKeypoint.new(0.5, 0.8), NumberSequenceKeypoint.new(1, 0) })
+	local v_u_122 = v_u_116(30, Vector3.new(140, 1, 140), v121)
+	local v123 = Instance.new("ParticleEmitter")
+	v123.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	v123.Color = v_u_109
+	v123.Rate = 10
+	v123.Lifetime = NumberRange.new(7, 10)
+	v123.Speed = NumberRange.new(2, 4)
+	v123.EmissionDirection = Enum.NormalId.Bottom
+	v123.SpreadAngle = Vector2.new(20, 20)
+	v123.RotSpeed = NumberRange.new(-30, 30)
+	v123.Size = NumberSequence.new(2.6)
+	v123.LightEmission = 0.3
+	v123.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.15, 0.15), NumberSequenceKeypoint.new(1, 0.6) })
+	v123.LightInfluence = 0.2
+	local v_u_124 = v_u_116(35, Vector3.new(160, 1, 160), v123)
+	return function()
+		-- upvalues: (copy) v_u_120, (copy) v_u_124, (copy) v_u_122, (ref) v_u_8, (copy) v_u_118, (ref) v_u_18, (ref) v_u_2, (copy) v_u_117, (ref) v_u_32
+		v_u_120()
+		v_u_124()
+		v_u_122()
+		v_u_8:Create(v_u_118, v_u_18, {
+			["Density"] = 0
+		}):Play()
+		v_u_2:AddItem(v_u_118, v_u_18.Time)
+		v_u_117()
+		v_u_32()
+	end
+end
+function v_u_58.AdminSky(_) -- name: AdminSky
+	-- upvalues: (copy) v_u_3, (copy) v_u_15, (copy) v_u_22, (copy) v_u_4
+	local v_u_125 = v_u_3:FindFirstChildOfClass("Sky")
+	if v_u_125 then
+		v_u_125.Parent = nil
+	end
+	local v_u_126 = {}
+	local v_u_127 = {}
+	for _, v128 in v_u_15:WaitForChild("AdminSky"):GetChildren() do
+		local v129 = v128:Clone()
+		if v129:IsA("PostEffect") and table.find(v_u_22, v129.ClassName) then
+			v_u_126[v129] = v129.Enabled
+		end
+		v129.Parent = v_u_3
+		table.insert(v_u_127, v129)
+	end
+	local function v134() -- name: applyGraphics
+		-- upvalues: (copy) v_u_126, (ref) v_u_4
+		for v130, v133 in v_u_126 do
+			if v133 then
+				local v132 = v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true
+				local v133 = not v132
+			end
+			v130.Enabled = v133
+		end
+	end
+	for v135, v138 in v_u_126 do
+		if v138 then
+			local v137 = v_u_4.LocalPlayer:GetAttribute("GraphicsLow") == true
+			local v138 = not v137
+		end
+		v135.Enabled = v138
+	end
+	local v_u_139 = v_u_4.LocalPlayer:GetAttributeChangedSignal("GraphicsLow"):Connect(v134)
+	return function()
+		-- upvalues: (copy) v_u_139, (copy) v_u_127, (copy) v_u_125, (ref) v_u_3
+		v_u_139:Disconnect()
+		for _, v140 in v_u_127 do
+			v140:Destroy()
+		end
+		if v_u_125 then
+			v_u_125.Parent = v_u_3
+		end
+	end
+end
+local function v_u_150() -- name: refresh
+	-- upvalues: (copy) v_u_5, (copy) v_u_14, (copy) v_u_4, (ref) v_u_23, (ref) v_u_24, (copy) v_u_58
+	local v141 = v_u_5:GetAttribute(v_u_14.WeatherAttribute) or ""
+	local v142 = v141 == "" and v_u_5:GetAttribute(v_u_14.SkyAttribute) == true and "AdminSky" or v141
+	local v143 = v142 == "" and v_u_4.LocalPlayer:GetAttribute("NightMode") == true and "NightMode" or v142
+	local v144 = v_u_4.LocalPlayer:GetAttribute("PreviewLook")
+	local v145 = v144 == "Night" and "NightMode" or (v144 == "Day" and "" or v143)
+	if v145 == v_u_23 then
+		return
+	else
+		v_u_23 = v145
+		if v_u_24 then
+			v_u_24(v145 ~= "")
+			v_u_24 = nil
+		end
+		local v146 = v_u_58[v145]
+		if v146 then
+			local v147 = v_u_5
+			local v148 = v_u_14.WeatherAtAttribute
+			local v149 = tonumber(v147:GetAttribute(v148)) or 0
+			v_u_24 = v146(workspace:GetServerTimeNow() - v149 <= v_u_14.FreshWindow)
+		elseif v145 ~= "" then
+			warn((("[AdminShow.Weather] Unknown weather \"%*\""):format(v145)))
+		end
+	end
+end
+function v13.Init() -- name: Init
+	-- upvalues: (copy) v_u_35, (copy) v_u_32, (copy) v_u_116, (copy) v_u_26, (copy) v_u_28, (ref) v_u_29, (ref) v_u_27, (copy) v_u_58, (copy) v_u_12, (copy) v_u_10, (copy) v_u_25, (copy) v_u_3, (copy) v_u_4, (copy) v_u_150, (copy) v_u_5, (copy) v_u_14
+	local v_u_154 = {
+		["tint"] = v_u_35,
+		["restoreWorld"] = v_u_32,
+		["followCamera"] = v_u_116,
+		["placeLook"] = function() -- name: placeLook
+			-- upvalues: (ref) v_u_26, (ref) v_u_28, (ref) v_u_29, (ref) v_u_27
+			local v151 = table.clone(v_u_26)
+			for v152, v153 in v_u_28 do
+				v151[v152] = v153
+			end
+			return {
+				["Lighting"] = v151,
+				["StarCount"] = v_u_29,
+				["MoonAngularSize"] = v_u_27
+			}
+		end
+	}
+	function v_u_58.NightMode()
+		-- upvalues: (ref) v_u_12, (copy) v_u_154
+		return v_u_12.start(v_u_154)
+	end
+	for v155, v_u_156 in v_u_10.Seasonal do
+		v_u_58[v155] = function(p157)
+			-- upvalues: (copy) v_u_156, (copy) v_u_154
+			return v_u_156.Start(p157, v_u_154)
+		end
+	end
+	for _, v158 in v_u_25 do
+		v_u_26[v158] = v_u_3[v158]
+	end
+	local v159 = v_u_3:FindFirstChildOfClass("Sky")
+	local v160
+	if v159 then
+		v160 = v159.MoonAngularSize
+	else
+		v160 = v159
+	end
+	v_u_27 = v160
+	if v159 then
+		v159 = v159.StarCount
+	end
+	v_u_29 = v159
+	for _, v161 in { "ColorShift_Top", "ColorShift_Bottom" } do
+		v_u_28[v161] = v_u_3[v161]
+	end
+	v_u_4.LocalPlayer:GetAttributeChangedSignal("NightMode"):Connect(v_u_150)
+	v_u_4.LocalPlayer:GetAttributeChangedSignal("PreviewLook"):Connect(v_u_150)
+	v_u_5:GetAttributeChangedSignal(v_u_14.WeatherAttribute):Connect(v_u_150)
+	v_u_5:GetAttributeChangedSignal(v_u_14.SkyAttribute):Connect(v_u_150)
+	v_u_150()
+end
+return v13
