@@ -1,0 +1,5 @@
+return {
+	["Shelf"] = false,
+	["Tab"] = false,
+	["HandButton"] = true
+}
