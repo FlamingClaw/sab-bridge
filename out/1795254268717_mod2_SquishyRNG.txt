@@ -1,0 +1,134 @@
+local v1 = {
+	["Keys"] = {
+		"Common",
+		"Rare",
+		"Epic",
+		"Legendary",
+		"Mythic",
+		"Celestial",
+		"Divine",
+		"Dream",
+		"Sugar Rush",
+		"Picnic"
+	}
+}
+local v2 = {
+	["Common"] = {
+		["squishies"] = nil,
+		["weight"] = 44,
+		["squishies"] = {
+			"SaltedButter",
+			"SugarButter",
+			"ChocolateButter",
+			"PeanutButter"
+		}
+	},
+	["Rare"] = {
+		["squishies"] = nil,
+		["weight"] = 25,
+		["squishies"] = {
+			"MarshmellowButter",
+			"StrawberryButter",
+			"CakePopButter",
+			"BlueberryButter",
+			"NeedohButter"
+		}
+	},
+	["Epic"] = {
+		["squishies"] = nil,
+		["weight"] = 15,
+		["squishies"] = {
+			"CakeButter",
+			"OrangeButter",
+			"MacaronButter",
+			"GrapeButter",
+			"PopcornButter",
+			"MuffinButter"
+		}
+	},
+	["Legendary"] = {
+		["squishies"] = nil,
+		["weight"] = 10,
+		["squishies"] = {
+			"GummyButter",
+			"DubaiButter",
+			"TanghuluButter",
+			"BlossomButter",
+			"CookieButter",
+			"SpicyButter"
+		}
+	},
+	["Mythic"] = {
+		["squishies"] = nil,
+		["weight"] = 5,
+		["squishies"] = {
+			"CottonCandyButter",
+			"BobaButter",
+			"MochiButter",
+			"IcecreamButter",
+			"RoyalButter",
+			"MozzarellaButter",
+			"MatchaButter"
+		}
+	},
+	["Celestial"] = {
+		["squishies"] = nil,
+		["weight"] = 1,
+		["squishies"] = {
+			"WatermelonButter",
+			"StrawberryMatchaButter",
+			"DragonfruitButter",
+			"PurinButter",
+			"UbeButter"
+		}
+	},
+	["Divine"] = {
+		["squishies"] = nil,
+		["weight"] = 0.5,
+		["squishies"] = {
+			"PeachButter",
+			"PistachioButter",
+			"SoufflePancakeButter",
+			"MintChocoButter",
+			"StrawberryDaifukuButter"
+		}
+	},
+	["Dream"] = {
+		["squishies"] = nil,
+		["weight"] = 0.25,
+		["focusWeight"] = 0.417,
+		["squishies"] = {
+			"ChurroButter",
+			"StrawberryDonutButter",
+			"HoneyToastButter",
+			"ChocolateFountainButter",
+			"CremeBruleeButter"
+		}
+	},
+	["Sugar Rush"] = {
+		["squishies"] = nil,
+		["weight"] = 0.125,
+		["focusWeight"] = 0.363,
+		["squishies"] = {
+			"CherryButter",
+			"StrawberryCrepeButter",
+			"CreamPuffButter",
+			"CheesecakeButter",
+			"TiramisuButter"
+		}
+	},
+	["Picnic"] = {
+		["squishies"] = nil,
+		["weight"] = 0.0625,
+		["focusWeight"] = 0.328,
+		["squishies"] = {
+			"CantaloupeButter",
+			"CinnamonRollButter",
+			"StrawberryShortcakeButter",
+			"BreakfastButter",
+			"ApplePieButter"
+		}
+	}
+}
+v1.Values = v2
+return v1
