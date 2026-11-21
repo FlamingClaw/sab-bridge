@@ -1,10 +1,9 @@
-tick 3 | running true | free stations 12 | team farm | fps 50 mem 944
-status: on pad: Tanghulu Butter [Legendary] - not ticked
+tick 4 | running true | free stations 12 | team farm | fps 48 mem 948
+status: rolled Cream Puff Butter [Sugar Rush] - not ticked (sold out)
 ix: index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.583560964844908e+23 | waxes: 12
 --- farm log ---
-13:46:23 Picnic Crate is not ticked - leaving it to the game
 13:46:43 HELPED cason's wax (station 3)
 13:46:47 HELPED Lyricalone0's wax (station 4)
 13:46:57 COLLECTED (manual pad) no cash change seen
@@ -30,6 +29,7 @@ cash: 2.583560964844908e+23 | waxes: 12
 13:50:27 Picnic Crate is not ticked - leaving it to the game
 13:50:41 HELPED cason's wax (station 6)
 13:50:58 COLLECTED (manual pad) +$115.16Qi
+13:51:30 HELPED Sterling's wax (station 6)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -39,4 +39,4 @@ cash: 2.583560964844908e+23 | waxes: 12
 13:50:30 ATTR SpeedUntil=0
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
-posted 1795290680.469061
+posted 1795290705.493349
