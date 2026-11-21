@@ -1,0 +1,13 @@
+#1795289923762 OK in 2.03s
+scanned	639	hits:	Players.o_oFlame3.PlayerScripts.LocalScript.PlotHandler
+Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.Codes
+Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Panel.Fuse
+Players.o_oFlame3.PlayerScripts.LocalScript.StackSlotsHandler
+ReplicatedStorage.CmdrClient.Types.petsize
+ReplicatedStorage.CmdrClient.Commands.petfill
+ReplicatedStorage.CmdrClient.Commands.petgive
+ReplicatedStorage.CmdrClient.Commands.petfuseready
+ReplicatedStorage.Modules.PetInfo
+ReplicatedStorage.Modules.UpdateLog
+plot attrs:	BaseSkinLights=true BaseSkin=Legendary LiftMode=Pads FloorsUnlocked=3
+floor children:	
