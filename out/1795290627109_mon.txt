@@ -1,5 +1,5 @@
-tick 115 | running true | free stations 10 | team farm | fps 0 mem 1080
-status: rolled Boba Butter [Mythic] - not ticked (sold out)
+tick 116 | running true | free stations 10 | team farm | fps 0 mem 1084
+status: on pad: Cookie Butter [Legendary] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6349374067193036e+23 | waxes: 14
@@ -45,4 +45,4 @@ cash: 2.6349374067193036e+23 | waxes: 14
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293496.520004
+posted 1795293523.733543
