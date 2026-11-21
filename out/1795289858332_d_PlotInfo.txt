@@ -1,0 +1,48 @@
+{
+  STACK_RAISE_ATTRIBUTE = "StackRaiseLive",
+  allFloors = {
+    [2] = {
+      deck = "Deck",
+      price = 31250000000,
+    },
+    [3] = {
+      deck = "Deck3",
+      price = 50000000000000,
+    },
+    [4] = {
+      deck = "Deck4",
+      price = 6250000000000000000,
+    },
+  },
+  floorSignExitTime = 1,
+  floors = {
+    [2] = {
+      deck = "Deck",
+      price = 31250000000,
+    },
+    [3] = {
+      deck = "Deck3",
+      price = 50000000000000,
+    },
+    [4] = {
+      deck = "Deck4",
+      price = 6250000000000000000,
+    },
+  },
+  getStackCapacity = function(function: 0x2bdc5b05dcec5ed6),
+  getStationFloor = function(function: 0xe2c918c7d0cc1d53),
+  groundWaxStationCount = 6,
+  isStackRaiseLive = function(function: 0xeed3d88189ca0dad),
+  maxStackCapacity = 100,
+  onStackRaiseChanged = function(function: 0x2826d18f3537c946),
+  plotCount = 6,
+  raisedFloors = {
+    [4] = {
+      deck = "Deck4",
+      price = 6250000000000000000,
+    },
+  },
+  stationsPerFloor = 6,
+  totalWaxStationCount = 24,
+  waxStationCount = 24,
+}
