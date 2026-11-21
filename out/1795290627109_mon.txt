@@ -1,10 +1,9 @@
-tick 40 | running true | free stations 11 | team farm | fps 9 mem 815
-status: rolled Mochi Butter [Mythic] - not ticked (sold out)
+tick 41 | running true | free stations 11 | team farm | fps 11 mem 799
+status: on pad: Popcorn Butter [Epic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6007088873529074e+23 | waxes: 13
+cash: 2.6018705713529075e+23 | waxes: 13
 --- farm log ---
-13:57:04 team: farm
 13:58:00 COLLECTED (manual pad) +$116.17Qi
 13:58:09 HELPED StandingGino's wax (station 13)
 13:58:26 HELPED Lyricalone0's wax (station 7)
@@ -30,6 +29,7 @@ cash: 2.6007088873529074e+23 | waxes: 13
 14:06:01 COLLECTED (manual pad) +$110.36Qi
 14:06:41 Picnic Crate is waiting on your stand
 14:06:41 Picnic Crate is not ticked - leaving it to the game
+14:07:01 COLLECTED (manual pad) +$116.17Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -42,4 +42,4 @@ cash: 2.6007088873529074e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291610.094512
+posted 1795291635.149828
