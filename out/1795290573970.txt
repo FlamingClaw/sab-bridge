@@ -1,0 +1,32 @@
+#1795290573970 OK in 0.00s
+{
+  contents = {
+    [1] = {
+      butter = "StarfruitButter",
+      chance = 50,
+    },
+    [2] = {
+      butter = "LycheeButter",
+      chance = 25,
+    },
+    [3] = {
+      butter = "SoupDumplingButter",
+      chance = 12,
+    },
+    [4] = {
+      butter = "RamenButter",
+      chance = 8,
+    },
+    [5] = {
+      butter = "SushiButter",
+      chance = 5,
+    },
+  },
+  price = 4882812500000000000,
+  rarity = "Dotonbori",
+  title = "Dotonbori Crate",
+}
+fuseNeed	Rare	true	7
+fuseNeed	Legendary	true	7
+fuseNeed	Cosmic	true	7
+FU.need()	7
