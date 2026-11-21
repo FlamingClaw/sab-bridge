@@ -1,0 +1,135 @@
+return function(p1, p2, p3)
+	local v_u_4 = p3.angles
+	local v_u_5 = p3.arm
+	local v_u_6 = p3.both
+	local v_u_7 = p3.curve
+	local v_u_8 = math.sin
+	local v_u_9 = math.clamp
+	function p1.Fly(p10) -- name: Fly
+		-- upvalues: (copy) v_u_5, (copy) v_u_4, (copy) v_u_8
+		return {
+			["RightShoulder"] = nil,
+			["RightElbow"] = nil,
+			["LeftShoulder"] = nil,
+			["LeftElbow"] = nil,
+			["Neck"] = nil,
+			["Waist"] = nil,
+			["RightHip"] = nil,
+			["LeftHip"] = nil,
+			["LeftKnee"] = nil,
+			["Look"] = 0,
+			["RightShoulder"] = v_u_5(true, 172, 4),
+			["RightElbow"] = v_u_4(6),
+			["LeftShoulder"] = v_u_5(false, -18, 12),
+			["LeftElbow"] = v_u_4(12),
+			["Neck"] = v_u_4(48),
+			["Waist"] = v_u_4(v_u_8(p10 * 2.4) * 2 + 6),
+			["RightHip"] = v_u_4(v_u_8(p10 * 3) * 3 + -4),
+			["LeftHip"] = v_u_4(-10),
+			["LeftKnee"] = v_u_4(-30)
+		}
+	end
+	function p1.Stall() -- name: Stall
+		-- upvalues: (copy) v_u_6, (copy) v_u_4
+		return v_u_6({
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Neck"] = nil,
+			["RightHip"] = nil,
+			["LeftHip"] = nil,
+			["LeftKnee"] = nil,
+			["Look"] = 0,
+			["RightElbow"] = v_u_4(10),
+			["LeftElbow"] = v_u_4(10),
+			["Neck"] = v_u_4(12),
+			["RightHip"] = v_u_4(6),
+			["LeftHip"] = v_u_4(-6),
+			["LeftKnee"] = v_u_4(-15)
+		}, 5, 85)
+	end
+	function p1.Drop() -- name: Drop
+		-- upvalues: (copy) v_u_6, (copy) v_u_4
+		return v_u_6({
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["RightHip"] = nil,
+			["LeftHip"] = nil,
+			["RightKnee"] = nil,
+			["LeftKnee"] = nil,
+			["Look"] = 0.3,
+			["RightElbow"] = v_u_4(15),
+			["LeftElbow"] = v_u_4(15),
+			["Waist"] = v_u_4(-8),
+			["Neck"] = v_u_4(-15),
+			["RightHip"] = v_u_4(25),
+			["LeftHip"] = v_u_4(45),
+			["RightKnee"] = v_u_4(-35),
+			["LeftKnee"] = v_u_4(-55)
+		}, 15, 115)
+	end
+	function p1.Land(p11) -- name: Land
+		-- upvalues: (copy) v_u_7, (copy) v_u_9, (copy) v_u_5, (copy) v_u_4
+		local v12 = v_u_7(v_u_9((p11 - 0.9) / 0.6, 0, 1), {
+			{ 0, 0 },
+			{ 1, 1 }
+		})
+		local v13 = 1 - v12
+		return {
+			["RightShoulder"] = v_u_5(true, 25 * v13 + 20 * v12, -4 * v13 + 110 * v12),
+			["RightElbow"] = v_u_4(4 + 11 * v12),
+			["LeftShoulder"] = v_u_5(false, -40 * v13 + 20 * v12, 55 * v13 + 110 * v12),
+			["LeftElbow"] = v_u_4(15),
+			["Waist"] = v_u_4(-36 * v13 + 5 * v12),
+			["Neck"] = v_u_4(26 * v13 + 8 * v12),
+			["LeftHip"] = v_u_4(88 * v13),
+			["LeftKnee"] = v_u_4(-90 * v13),
+			["RightHip"] = v_u_4(-15 * v13),
+			["RightKnee"] = v_u_4(-105 * v13),
+			["Look"] = p11 < 0.4 and 0.2 or 1,
+			["Snap"] = p11 < 0.2
+		}
+	end
+	function p1.Launch(p14, p15) -- name: Launch
+		-- upvalues: (copy) v_u_6, (copy) v_u_4, (copy) v_u_5
+		return p14 >= p15.Hold and {
+			["RightShoulder"] = nil,
+			["RightElbow"] = nil,
+			["LeftShoulder"] = nil,
+			["Neck"] = nil,
+			["LeftKnee"] = nil,
+			["Look"] = 0,
+			["Snap"] = nil,
+			["RightShoulder"] = v_u_5(true, 8, 172),
+			["RightElbow"] = v_u_4(4),
+			["LeftShoulder"] = v_u_5(false, -12, 12),
+			["Neck"] = v_u_4(25),
+			["LeftKnee"] = v_u_4(-25),
+			["Snap"] = p14 < p15.Hold + 0.15
+		} or v_u_6({
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["RightHip"] = nil,
+			["LeftHip"] = nil,
+			["RightKnee"] = nil,
+			["LeftKnee"] = nil,
+			["Look"] = 0.6,
+			["RightElbow"] = v_u_4(20),
+			["LeftElbow"] = v_u_4(20),
+			["Waist"] = v_u_4(-22),
+			["Neck"] = v_u_4(14),
+			["RightHip"] = v_u_4(70),
+			["LeftHip"] = v_u_4(70),
+			["RightKnee"] = v_u_4(-100),
+			["LeftKnee"] = v_u_4(-100)
+		}, -25, 25)
+	end
+	p2.Fly = 30
+	p2.Stall = 2
+	p2.Drop = 2
+	p2.Land = 2.4
+	p2.Launch = 3
+end
