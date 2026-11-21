@@ -1,0 +1,46 @@
+#1795290002729 OK in 0.00s
+HugeRecipe	Ladder	| Huge	{
+  mult = 1.75,
+  scale = 1.7,
+}
+fuseNeed(Unicorn,Big)	false	ReplicatedStorage.Modules.PetInfo:151: attempt to call missing method 'GetAttribute' of string
+Ostrich	{
+  boost = {
+    kind = "rollSpeed",
+    value = 0.15,
+  },
+  description = "Rolls spin 15% faster",
+  displayName = "Ostrich",
+  height = 1.6,
+  price = 21000000,
+  quote = "The fastest bird around! It races your lever so fast the butters can barely keep up.",
+  rarity = "Rare",
+  spawnWeight = 6,
+}
+Tiger	{
+  boost = {
+    kind = "glazeUp",
+    value = 0.1,
+  },
+  description = "10% of glazes come out one rarer",
+  displayName = "Tiger",
+  height = 2.8,
+  price = 6500000000,
+  quote = "Paints its stripes on your wax. The glazes come out showing off!",
+  rarity = "Legendary",
+  spawnWeight = 1,
+}
+StarWhale	{
+  boost = {
+    kind = "rollSpeed",
+    value = 0.35,
+  },
+  description = "Rolls spin 35% faster",
+  displayName = "Star Whale",
+  height = 3,
+  price = 900000000000000000,
+  quote = "It swims through the stars! One swish of its tail and your lever spins like crazy.",
+  rarity = "Cosmic",
+  spawnWeight = 0.04,
+}
+farm AutoFuse	true	| FU keys	stats,score,lastBuild,ROLES,caps,failUntil,goal,tick,value,fuseTick,best,rebuild,buildMsg,plan,quiet,wantMore,sig,ROUND,need,saveTeam,fused,wear,count,status,builds,CAPS,glazeGain,fuseMsg
