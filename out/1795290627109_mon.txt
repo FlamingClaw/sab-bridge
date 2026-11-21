@@ -1,10 +1,9 @@
-tick 21 | running true | free stations 11 | team farm | fps 0 mem 931
-status: rolled Dubai Butter [Legendary] - not ticked (sold out)
+tick 22 | running true | free stations 11 | team farm | fps 4 mem 940
+status: rolled Popcorn Butter [Epic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.591473499552907e+23 | waxes: 13
+cash: 2.592635183552907e+23 | waxes: 13
 --- farm log ---
-13:54:30 Picnic Crate is not ticked - leaving it to the game
 13:54:52 HELPED Jay's wax (station 13)
 13:54:54 HELPED Lyricalone0's wax (station 1)
 13:54:58 COLLECTED (manual pad) +$115.24Qi
@@ -30,6 +29,7 @@ cash: 2.591473499552907e+23 | waxes: 13
 13:58:33 Sugar Rush Crate is waiting on your stand
 13:58:33 Sugar Rush Crate is not ticked - leaving it to the game
 13:58:39 ADOPTED Ostrich
+13:59:01 COLLECTED (manual pad) no cash change seen
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -40,4 +40,4 @@ cash: 2.591473499552907e+23 | waxes: 13
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795291133.484597
+posted 1795291158.590304
