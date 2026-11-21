@@ -1,0 +1,269 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("RunService")
+local v_u_3 = game:GetService("SoundService")
+local v4 = require(v_u_1:WaitForChild("Modules"):WaitForChild("AdminShowConfig"))
+local v_u_5 = require(script.Parent.Parent:WaitForChild("MusicHandler"))
+local v_u_6 = v_u_1:WaitForChild("AdminShowMusic")
+local v_u_7 = v4.Show
+local v_u_8 = game:GetService("Players").LocalPlayer
+local v9 = {}
+local v_u_10 = ""
+local v_u_11 = nil
+local v_u_12 = 0
+local v_u_13 = {}
+local v_u_14 = false
+local v_u_15 = {}
+local v_u_16 = {}
+local v_u_17 = {}
+local v_u_18 = Random.new()
+local function v_u_39(p19) -- name: muteGame
+	-- upvalues: (copy) v_u_5, (copy) v_u_13, (copy) v_u_15, (copy) v_u_2, (ref) v_u_14, (copy) v_u_8
+	local v_u_20 = v_u_5.currentSong
+	if p19 then
+		if v_u_20 and not v_u_13[v_u_20] then
+			v_u_13[v_u_20] = v_u_20.Volume
+			local v_u_21 = v_u_20.Volume
+			local v_u_22 = os.clock()
+			local v_u_23 = (v_u_15[v_u_20] or 0) + 1
+			v_u_15[v_u_20] = v_u_23
+			local v_u_24 = nil
+			local v_u_25 = 0
+			local v_u_26 = nil
+			v_u_24 = v_u_2.Heartbeat:Connect(function()
+				-- upvalues: (ref) v_u_15, (copy) v_u_20, (copy) v_u_23, (ref) v_u_24, (copy) v_u_22, (copy) v_u_21, (copy) v_u_25, (copy) v_u_26
+				if v_u_15[v_u_20] == v_u_23 then
+					local v27 = (os.clock() - v_u_22) / 1.2
+					local v28 = math.min(v27, 1)
+					v_u_20.Volume = v_u_21 + (v_u_25 - v_u_21) * v28
+					if v28 >= 1 then
+						v_u_24:Disconnect()
+						if v_u_26 then
+							v_u_26()
+						end
+					end
+				else
+					v_u_24:Disconnect()
+				end
+			end)
+		end
+	elseif v_u_14 then
+		for v_u_29, v30 in v_u_13 do
+			local v_u_31 = v_u_29.Volume
+			local v_u_32 = v_u_8:GetAttribute("MusicOn") == false and 0 or v30
+			local v_u_33 = os.clock()
+			local v_u_34 = (v_u_15[v_u_29] or 0) + 1
+			v_u_15[v_u_29] = v_u_34
+			local v_u_35 = nil
+			local v_u_36 = nil
+			v_u_35 = v_u_2.Heartbeat:Connect(function()
+				-- upvalues: (ref) v_u_15, (copy) v_u_29, (copy) v_u_34, (ref) v_u_35, (copy) v_u_33, (copy) v_u_31, (copy) v_u_32, (copy) v_u_36
+				if v_u_15[v_u_29] == v_u_34 then
+					local v37 = (os.clock() - v_u_33) / 1.2
+					local v38 = math.min(v37, 1)
+					v_u_29.Volume = v_u_31 + (v_u_32 - v_u_31) * v38
+					if v38 >= 1 then
+						v_u_35:Disconnect()
+						if v_u_36 then
+							v_u_36()
+						end
+					end
+				else
+					v_u_35:Disconnect()
+				end
+			end)
+		end
+		table.clear(v_u_13)
+	end
+	v_u_14 = p19
+end
+local function v_u_43(p40) -- name: songsIn
+	local v41 = {}
+	for _, v42 in p40:GetChildren() do
+		if not v42:IsA("Sound") then
+			continue
+		end
+		table.insert(v41, v42)
+	end
+	return v41
+end
+local function v_u_55(p44, p45) -- name: nextSong
+	-- upvalues: (copy) v_u_16, (copy) v_u_18, (copy) v_u_17
+	local v46 = v_u_16[p44]
+	if not v46 or #v46 == 0 then
+		v46 = table.clone(p45)
+		for v47 = #v46, 2, -1 do
+			local v48 = v_u_18:NextInteger(1, v47)
+			local v49 = v46[v48]
+			local v50 = v46[v47]
+			v46[v47] = v49
+			v46[v48] = v50
+		end
+		if #v46 > 1 and v46[1] == v_u_17[p44] then
+			local v51 = #v46
+			local v52 = v46[#v46]
+			local v53 = v46[1]
+			v46[1] = v52
+			v46[v51] = v53
+		end
+		v_u_16[p44] = v46
+	end
+	local v54 = table.remove(v46, 1)
+	v_u_17[p44] = v54
+	return v54
+end
+local function v_u_68(p_u_56) -- name: playNext
+	-- upvalues: (copy) v_u_6, (copy) v_u_43, (copy) v_u_55, (ref) v_u_12, (copy) v_u_3, (ref) v_u_11, (copy) v_u_8, (copy) v_u_15, (copy) v_u_2, (ref) v_u_10, (copy) v_u_68
+	local v57 = v_u_6:FindFirstChild(p_u_56)
+	local v58 = not v57 and {} or v_u_43(v57)
+	if #v58 ~= 0 then
+		local v_u_59 = v_u_55(p_u_56, v58):Clone()
+		v_u_12 = v_u_59.Volume
+		v_u_59.Looped = #v58 == 1
+		v_u_59.Volume = 0
+		v_u_59.Parent = v_u_3
+		v_u_59:Play()
+		v_u_11 = v_u_59
+		local v_u_60 = v_u_8:GetAttribute("MusicOn") == false and 0 or v_u_12
+		local v_u_61 = os.clock()
+		local v_u_62 = (v_u_15[v_u_59] or 0) + 1
+		v_u_15[v_u_59] = v_u_62
+		local v_u_63 = nil
+		local v_u_64 = 0
+		local v_u_65 = nil
+		v_u_63 = v_u_2.Heartbeat:Connect(function()
+			-- upvalues: (ref) v_u_15, (copy) v_u_59, (copy) v_u_62, (ref) v_u_63, (copy) v_u_61, (copy) v_u_64, (copy) v_u_60, (copy) v_u_65
+			if v_u_15[v_u_59] == v_u_62 then
+				local v66 = (os.clock() - v_u_61) / 1.2
+				local v67 = math.min(v66, 1)
+				v_u_59.Volume = v_u_64 + (v_u_60 - v_u_64) * v67
+				if v67 >= 1 then
+					v_u_63:Disconnect()
+					if v_u_65 then
+						v_u_65()
+					end
+				end
+			else
+				v_u_63:Disconnect()
+			end
+		end)
+		v_u_59.Ended:Once(function()
+			-- upvalues: (ref) v_u_11, (copy) v_u_59, (ref) v_u_10, (copy) p_u_56, (ref) v_u_68
+			if v_u_11 == v_u_59 and v_u_10 == p_u_56 then
+				v_u_11 = nil
+				v_u_59:Destroy()
+				v_u_68(p_u_56)
+			end
+		end)
+	end
+end
+local function v_u_79() -- name: refresh
+	-- upvalues: (copy) v_u_7, (copy) v_u_1, (copy) v_u_39, (ref) v_u_10, (ref) v_u_11, (copy) v_u_15, (copy) v_u_2, (copy) v_u_68
+	local v69 = v_u_7.WeatherMusic[v_u_1:GetAttribute(v_u_7.WeatherAttribute) or ""] or (v_u_1:GetAttribute(v_u_7.MusicAttribute) == true and "AdminAbuse" or "")
+	v_u_39(v69 ~= "")
+	if v69 ~= v_u_10 then
+		v_u_10 = v69
+		local v_u_70 = v_u_11
+		if v_u_70 then
+			v_u_11 = nil
+			local v_u_71 = v_u_70.Volume
+			local function v_u_72()
+				-- upvalues: (copy) v_u_70
+				v_u_70:Destroy()
+			end
+			local v_u_73 = os.clock()
+			local v_u_74 = (v_u_15[v_u_70] or 0) + 1
+			v_u_15[v_u_70] = v_u_74
+			local v_u_75 = nil
+			local v_u_76 = 0
+			v_u_75 = v_u_2.Heartbeat:Connect(function()
+				-- upvalues: (ref) v_u_15, (copy) v_u_70, (copy) v_u_74, (ref) v_u_75, (copy) v_u_73, (copy) v_u_71, (copy) v_u_76, (copy) v_u_72
+				if v_u_15[v_u_70] == v_u_74 then
+					local v77 = (os.clock() - v_u_73) / 1.2
+					local v78 = math.min(v77, 1)
+					v_u_70.Volume = v_u_71 + (v_u_76 - v_u_71) * v78
+					if v78 >= 1 then
+						v_u_75:Disconnect()
+						if v_u_72 then
+							v_u_72()
+						end
+					end
+				else
+					v_u_75:Disconnect()
+				end
+			end)
+		end
+		if v69 ~= "" then
+			v_u_68(v69)
+		end
+	end
+end
+local function v_u_98() -- name: onMusicSetting
+	-- upvalues: (copy) v_u_13, (copy) v_u_15, (copy) v_u_2, (ref) v_u_11, (copy) v_u_8, (ref) v_u_12
+	for v_u_80 in v_u_13 do
+		v_u_13[v_u_80] = v_u_80.Volume
+		v_u_80.Volume = 0
+		local v_u_81 = os.clock()
+		local v_u_82 = (v_u_15[v_u_80] or 0) + 1
+		v_u_15[v_u_80] = v_u_82
+		local v_u_83 = nil
+		local v_u_84 = 0
+		local v_u_85 = 0
+		local v_u_86 = nil
+		v_u_83 = v_u_2.Heartbeat:Connect(function()
+			-- upvalues: (ref) v_u_15, (copy) v_u_80, (copy) v_u_82, (ref) v_u_83, (copy) v_u_81, (copy) v_u_84, (copy) v_u_85, (copy) v_u_86
+			if v_u_15[v_u_80] == v_u_82 then
+				local v87 = (os.clock() - v_u_81) / 1.2
+				local v88 = math.min(v87, 1)
+				v_u_80.Volume = v_u_84 + (v_u_85 - v_u_84) * v88
+				if v88 >= 1 then
+					v_u_83:Disconnect()
+					if v_u_86 then
+						v_u_86()
+					end
+				end
+			else
+				v_u_83:Disconnect()
+			end
+		end)
+	end
+	local v_u_89 = v_u_11
+	if v_u_89 then
+		local v_u_90 = v_u_89.Volume
+		local v_u_91 = v_u_8:GetAttribute("MusicOn") == false and 0 or v_u_12
+		local v_u_92 = os.clock()
+		local v_u_93 = (v_u_15[v_u_89] or 0) + 1
+		v_u_15[v_u_89] = v_u_93
+		local v_u_94 = nil
+		local v_u_95 = nil
+		v_u_94 = v_u_2.Heartbeat:Connect(function()
+			-- upvalues: (ref) v_u_15, (copy) v_u_89, (copy) v_u_93, (ref) v_u_94, (copy) v_u_92, (copy) v_u_90, (copy) v_u_91, (copy) v_u_95
+			if v_u_15[v_u_89] == v_u_93 then
+				local v96 = (os.clock() - v_u_92) / 1.2
+				local v97 = math.min(v96, 1)
+				v_u_89.Volume = v_u_90 + (v_u_91 - v_u_90) * v97
+				if v97 >= 1 then
+					v_u_94:Disconnect()
+					if v_u_95 then
+						v_u_95()
+					end
+				end
+			else
+				v_u_94:Disconnect()
+			end
+		end)
+	end
+end
+function v9.init() -- name: init
+	-- upvalues: (copy) v_u_1, (copy) v_u_7, (copy) v_u_79, (copy) v_u_8, (copy) v_u_98
+	v_u_1:GetAttributeChangedSignal(v_u_7.WeatherAttribute):Connect(v_u_79)
+	v_u_1:GetAttributeChangedSignal(v_u_7.MusicAttribute):Connect(v_u_79)
+	v_u_8:GetAttributeChangedSignal("MusicOn"):Connect(v_u_98)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_79
+		while true do
+			v_u_79()
+			task.wait(1)
+		end
+	end)
+end
+return v9
