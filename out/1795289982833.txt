@@ -1,0 +1,40 @@
+#1795289982833 OK in 0.00s
+PetInfo keys:	AgeFirstSeconds:number AgeGrowth:number CappedKinds:table Caps:table CosmicCaps:table EquipSlots:table FuseNeed:table Genders:table HeadStartShare:number HugeRecipe:string HugeRecipes:table LongWaxSeconds:number LoveEnabled:boolean MaxAge:number MaxOwned:number NameMaxLength:number Order:table Pets:table Rarities:table RenameCash:number Restock:table Rigs:table SellShare:number Slots:table SpacePasses:table Spawn:table StillBones:table Variants:table WalkSeconds:number Wish:table activeWish:function age:function applyCap:function boostValue:function capGroup:function capLine:function capText:function crateBonus:function describe:function equipBought:function fuseNeed:function fuseResult:function isMaxedFor:function maxEquipped:function maxOwned:function maxedGroups:function nextSpacePass:function rarityRank:function spawnOdds:function wishMult:function wishPrice:function
+FuseNeed	{
+  base = 7,
+  pro = 3,
+  regular = 5,
+}
+HugeRecipes	{
+  Grand = {
+    mult = 3,
+    need = 10,
+    scale = 1.9,
+  },
+  Ladder = {
+    mult = 1.75,
+    scale = 1.7,
+  },
+  Trio = {
+    mult = 2,
+    need = 3,
+    scale = 1.6,
+  },
+}
+Variants	{
+  Big = {
+    chance = 0.05,
+    minAdd = 1,
+    mult = 1.5,
+    scale = 1.35,
+  },
+  Huge = {
+    chance = 0,
+    minAdd = 2,
+    mult = 1.75,
+    scale = 1.7,
+  },
+}
+Ostrich	nil
+Tiger	nil
+StarWhale	nil
