@@ -1,10 +1,9 @@
-tick 14 | running true | free stations 12 | team farm | fps 0 mem 843
-status: no result on pad (auto-roll running)
+tick 15 | running true | free stations 12 | team farm | fps 0 mem 842
+status: on pad: Cake Butter [Epic] - not ticked
 ix: index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.5881837600529072e+23 | waxes: 12
+cash: 2.5893454440529073e+23 | waxes: 12
 --- farm log ---
-13:50:03 WISHED for Ostrich ($42M)
 13:50:11 saved as dotonbori sushi
 13:50:27 Picnic Crate is waiting on your stand
 13:50:27 Picnic Crate is not ticked - leaving it to the game
@@ -30,6 +29,7 @@ cash: 2.5881837600529072e+23 | waxes: 12
 13:54:52 HELPED Jay's wax (station 13)
 13:54:54 HELPED Lyricalone0's wax (station 1)
 13:54:58 COLLECTED (manual pad) +$115.24Qi
+13:56:00 COLLECTED (manual pad) +$116.17Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -40,4 +40,4 @@ cash: 2.5881837600529072e+23 | waxes: 12
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795290956.078123
+posted 1795290981.215243
