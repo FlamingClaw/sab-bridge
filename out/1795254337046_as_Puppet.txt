@@ -1,0 +1,598 @@
+local v_u_1 = {}
+v_u_1.__index = v_u_1
+local v_u_2 = {
+	["Neck"] = "Head",
+	["Waist"] = "UpperTorso",
+	["RightShoulder"] = "RightUpperArm",
+	["LeftShoulder"] = "LeftUpperArm",
+	["RightElbow"] = "RightLowerArm",
+	["LeftElbow"] = "LeftLowerArm"
+}
+local v_u_3 = {
+	["RightHip"] = "RightUpperLeg",
+	["LeftHip"] = "LeftUpperLeg",
+	["RightKnee"] = "RightLowerLeg",
+	["LeftKnee"] = "LeftLowerLeg"
+}
+local v_u_4 = math.rad
+local v_u_5 = math.sin
+local v_u_6 = math.abs
+local v_u_7 = math.clamp
+local function v_u_15(p8, p9) -- name: curve
+	for v10 = 2, #p9 do
+		local v11 = p9[v10 - 1]
+		local v12 = p9[v10]
+		if p8 > v12[1] then
+			continue
+		end
+		local v13 = (p8 - v11[1]) / (v12[1] - v11[1])
+		local v14 = v13 * v13 * (3 - 2 * v13)
+		return v11[2] + (v12[2] - v11[2]) * v14
+	end
+	return p9[#p9][2]
+end
+local v_u_35 = {
+	["Idle"] = function(p16) -- name: Idle
+		-- upvalues: (copy) v_u_5, (copy) v_u_4
+		local v17 = {
+			["Waist"] = nil,
+			["Look"] = 1
+		}
+		local v18 = v_u_5(p16 * 1.6) * 1.2
+		local v19 = v_u_5(p16 * 0.7) * 3
+		v17.Waist = CFrame.Angles(v_u_4(v18 or 0), v_u_4(v19 or 0), 0)
+		local v20 = v_u_5(p16 * 1.6) * 2 + 4
+		v17.RightShoulder = CFrame.Angles(0, 0, 0.10471975511965978) * CFrame.Angles(v_u_4(v20), 0, 0)
+		v17.LeftShoulder = CFrame.Angles(0, 0, -0.10471975511965978) * CFrame.Angles(v_u_4(v20), 0, 0)
+		return v17
+	end,
+	["Typing"] = function(p21) -- name: Typing
+		-- upvalues: (copy) v_u_5, (copy) v_u_4
+		local v22 = {
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["Look"] = 0.25
+		}
+		local v23 = v_u_5(p21 * 22) * 7 + 78
+		v22.RightElbow = CFrame.Angles(v_u_4(v23 or 0), 0, 0)
+		local v24 = v_u_5(p21 * 22 + 1.7) * 7 + 78
+		v22.LeftElbow = CFrame.Angles(v_u_4(v24 or 0), 0, 0)
+		v22.Waist = CFrame.Angles(-0.08726646259971647, 0, 0)
+		v22.Neck = CFrame.Angles(-0.3839724354387525, 0, 0)
+		v22.RightShoulder = CFrame.Angles(0, 0, -0.24434609527920614) * CFrame.Angles(0.8377580409572782, 0, 0)
+		v22.LeftShoulder = CFrame.Angles(0, 0, 0.24434609527920614) * CFrame.Angles(0.8377580409572782, 0, 0)
+		return v22
+	end,
+	["Talking"] = function(p25) -- name: Talking
+		-- upvalues: (copy) v_u_5, (copy) v_u_4
+		local v26 = {
+			["RightShoulder"] = nil,
+			["RightElbow"] = nil,
+			["LeftShoulder"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["Look"] = 1
+		}
+		local v27 = v_u_5(p25 * 5.5) * 10 + 38
+		local v28 = v_u_5(p25 * 2.3) * 6 + 12
+		v26.RightShoulder = CFrame.Angles(0, 0, (v_u_4(v28 * 1))) * CFrame.Angles(v_u_4(v27), 0, 0)
+		local v29 = v_u_5(p25 * 5.5 + 0.8) * 15 + 65
+		v26.RightElbow = CFrame.Angles(v_u_4(v29 or 0), 0, 0)
+		local v30 = v_u_5(p25 * 4.1 + 1) * 6 + 18
+		v26.LeftShoulder = CFrame.Angles(0, 0, -0.17453292519943295) * CFrame.Angles(v_u_4(v30), 0, 0)
+		local v31 = v_u_5(p25 * 4.1 + 2) * 10 + 35
+		v26.LeftElbow = CFrame.Angles(v_u_4(v31 or 0), 0, 0)
+		local v32 = v_u_5(p25 * 5.5) * 1.5
+		local v33 = v_u_5(p25 * 1.2) * 5
+		v26.Waist = CFrame.Angles(v_u_4(v32 or 0), v_u_4(v33 or 0), 0)
+		local v34 = v_u_5(p25 * 5.5) * 4
+		v26.Neck = CFrame.Angles(v_u_4(v34 or 0), 0, 0)
+		return v26
+	end
+}
+local v_u_66 = {
+	["Wave"] = function(p36) -- name: Wave
+		-- upvalues: (copy) v_u_5, (copy) v_u_4
+		local v37 = {
+			["RightShoulder"] = nil,
+			["RightElbow"] = nil,
+			["LeftShoulder"] = nil,
+			["Neck"] = nil,
+			["Look"] = 1
+		}
+		local v38 = v_u_5(p36 * 9) * 18 + 140
+		v37.RightShoulder = CFrame.Angles(0, 0, (v_u_4(v38 * 1))) * CFrame.Angles(0.17453292519943295, 0, 0)
+		local v39 = v_u_5(p36 * 9 + 1) * 12 + 25
+		v37.RightElbow = CFrame.Angles(v_u_4(v39 or 0), 0, 0)
+		v37.LeftShoulder = CFrame.Angles(0, 0, -0.10471975511965978) * CFrame.Angles(0.03490658503988659, 0, 0)
+		local v40 = v_u_5(p36 * 9) * 4
+		v37.Neck = CFrame.Angles(0, 0, (v_u_4(v40 or 0)))
+		return v37
+	end,
+	["Point"] = function(p41) -- name: Point
+		-- upvalues: (copy) v_u_5, (copy) v_u_6, (copy) v_u_4
+		local v42 = {
+			["AimRight"] = true,
+			["RightElbow"] = nil,
+			["LeftShoulder"] = nil,
+			["LeftElbow"] = nil,
+			["Look"] = 1
+		}
+		local v43 = v_u_6((v_u_5(p41 * 3))) * 4 + 4
+		v42.RightElbow = CFrame.Angles(v_u_4(v43 or 0), 0, 0)
+		v42.LeftShoulder = CFrame.Angles(0, 0, -0.4886921905584123) * CFrame.Angles(-0.17453292519943295, 0, 0)
+		v42.LeftElbow = CFrame.Angles(0.3490658503988659, 0, 0)
+		return v42
+	end,
+	["Cheer"] = function(p44) -- name: Cheer
+		-- upvalues: (copy) v_u_5, (copy) v_u_4
+		local v45 = {
+			["RightShoulder"] = nil,
+			["LeftShoulder"] = nil,
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["Look"] = 0.5
+		}
+		local v46 = v_u_5(p44 * 8) * 12 + 165
+		v45.RightShoulder = CFrame.Angles(0, 0, (v_u_4(v46 * 1))) * CFrame.Angles(0.2617993877991494, 0, 0)
+		local v47 = v_u_5(p44 * 8 + 0.4) * 12 + 165
+		v45.LeftShoulder = CFrame.Angles(0, 0, (v_u_4(v47 * -1))) * CFrame.Angles(0.2617993877991494, 0, 0)
+		local v48 = v_u_5(p44 * 8) * 15 + 20
+		v45.RightElbow = CFrame.Angles(v_u_4(v48 or 0), 0, 0)
+		local v49 = v_u_5(p44 * 8 + 0.4) * 15 + 20
+		v45.LeftElbow = CFrame.Angles(v_u_4(v49 or 0), 0, 0)
+		local v50 = v_u_5(p44 * 8) * 2 + 6
+		v45.Waist = CFrame.Angles(v_u_4(v50 or 0), 0, 0)
+		v45.Neck = CFrame.Angles(0.20943951023931956, 0, 0)
+		return v45
+	end,
+	["Laugh"] = function(p51) -- name: Laugh
+		-- upvalues: (copy) v_u_5, (copy) v_u_6, (copy) v_u_4
+		local v52 = {
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["Look"] = 0.3,
+			["RightElbow"] = CFrame.Angles(1.6580627893946132, 0, 0),
+			["LeftElbow"] = CFrame.Angles(1.6580627893946132, 0, 0)
+		}
+		local v53 = -12 - v_u_6((v_u_5(p51 * 11))) * 6
+		v52.Waist = CFrame.Angles(v_u_4(v53 or 0), 0, 0)
+		local v54 = v_u_5(p51 * 11) * 4 + 18
+		v52.Neck = CFrame.Angles(v_u_4(v54 or 0), 0, 0)
+		v52.RightShoulder = CFrame.Angles(0, 0, -0.3490658503988659) * CFrame.Angles(0.4363323129985824, 0, 0)
+		v52.LeftShoulder = CFrame.Angles(0, 0, 0.3490658503988659) * CFrame.Angles(0.4363323129985824, 0, 0)
+		return v52
+	end,
+	["TaDa"] = function(p55) -- name: TaDa
+		-- upvalues: (copy) v_u_15, (copy) v_u_4
+		local v56 = v_u_15
+		local v57 = p55 / 0.4
+		local v58 = v56(math.min(v57, 1), {
+			{ 0, 0 },
+			{ 0.7, 1.12 },
+			{ 1, 1 }
+		})
+		local v59 = {
+			["RightElbow"] = nil,
+			["LeftElbow"] = nil,
+			["Waist"] = nil,
+			["Neck"] = nil,
+			["Look"] = 0.8,
+			["RightElbow"] = CFrame.Angles(0.2617993877991494, 0, 0),
+			["LeftElbow"] = CFrame.Angles(0.2617993877991494, 0, 0)
+		}
+		local v60 = v58 * 5
+		v59.Waist = CFrame.Angles(v_u_4(v60 or 0), 0, 0)
+		v59.Neck = CFrame.Angles(0.13962634015954636, 0, 0)
+		local v61 = v58 * 115
+		v59.RightShoulder = CFrame.Angles(0, 0, (v_u_4(v61 * 1))) * CFrame.Angles(0.3490658503988659, 0, 0)
+		v59.LeftShoulder = CFrame.Angles(0, 0, (v_u_4(v61 * -1))) * CFrame.Angles(0.3490658503988659, 0, 0)
+		return v59
+	end,
+	["Summon"] = function(p62) -- name: Summon
+		-- upvalues: (copy) v_u_5, (copy) v_u_15, (copy) v_u_4
+		if p62 >= 0.6 then
+			return {
+				["RightElbow"] = nil,
+				["LeftElbow"] = nil,
+				["Waist"] = nil,
+				["Neck"] = nil,
+				["Look"] = 0.5,
+				["Snap"] = nil,
+				["RightElbow"] = CFrame.Angles(0.17453292519943295, 0, 0),
+				["LeftElbow"] = CFrame.Angles(0.17453292519943295, 0, 0),
+				["Waist"] = CFrame.Angles(-0.17453292519943295, 0, 0),
+				["Neck"] = CFrame.Angles(-0.17453292519943295, 0, 0),
+				["Snap"] = p62 < 0.9,
+				["RightShoulder"] = CFrame.Angles(0, 0, 0.3490658503988659) * CFrame.Angles(1.2217304763960306, 0, 0),
+				["LeftShoulder"] = CFrame.Angles(0, 0, -0.3490658503988659) * CFrame.Angles(1.2217304763960306, 0, 0)
+			}
+		end
+		local v63 = v_u_5(p62 * 40) * 3 * (p62 / 0.6)
+		local v64 = {
+			["Neck"] = nil,
+			["Waist"] = nil,
+			["Look"] = 0.2,
+			["Neck"] = CFrame.Angles(0.4363323129985824, 0, 0),
+			["Waist"] = CFrame.Angles(0.10471975511965978, 0, 0)
+		}
+		local v65 = v_u_15(p62 / 0.6, {
+			{ 0, 0 },
+			{ 1, 1 }
+		}) * 170 + v63
+		v64.RightShoulder = CFrame.Angles(0, 0, (v_u_4(v65 * 1))) * CFrame.Angles(0.17453292519943295, 0, 0)
+		v64.LeftShoulder = CFrame.Angles(0, 0, (v_u_4(v65 * -1))) * CFrame.Angles(0.17453292519943295, 0, 0)
+		return v64
+	end
+}
+local v_u_67 = {
+	{ 0, 60 },
+	{ 0.45, 170 },
+	{ 0.62, 30 },
+	{ 1, 60 }
+}
+local v_u_68 = {
+	{ 0, 30 },
+	{ 0.45, 70 },
+	{ 0.62, 5 },
+	{ 1, 30 }
+}
+function v_u_66.Throw(p69) -- name: Throw
+	-- upvalues: (copy) v_u_15, (copy) v_u_67, (copy) v_u_4, (copy) v_u_68, (copy) v_u_5
+	local v70 = p69 / 0.7 % 1
+	local v71 = (v70 + 0.5) % 1
+	local v72 = {
+		["RightShoulder"] = nil,
+		["LeftShoulder"] = nil,
+		["RightElbow"] = nil,
+		["LeftElbow"] = nil,
+		["Waist"] = nil,
+		["Look"] = 0.6,
+		["Snap"] = true
+	}
+	local v73 = v_u_15(v70, v_u_67)
+	v72.RightShoulder = CFrame.Angles(0, 0, 0.2617993877991494) * CFrame.Angles(v_u_4(v73), 0, 0)
+	local v74 = v_u_15(v71, v_u_67)
+	v72.LeftShoulder = CFrame.Angles(0, 0, -0.2617993877991494) * CFrame.Angles(v_u_4(v74), 0, 0)
+	local v75 = v_u_15(v70, v_u_68)
+	v72.RightElbow = CFrame.Angles(v_u_4(v75 or 0), 0, 0)
+	local v76 = v_u_15(v71, v_u_68)
+	v72.LeftElbow = CFrame.Angles(v_u_4(v76 or 0), 0, 0)
+	local v77 = v_u_5(p69 / 0.7 * 3.141592653589793 * 2) * 12
+	v72.Waist = CFrame.Angles(0, v_u_4(v77 or 0), 0)
+	return v72
+end
+function v_u_66.Raise(p78) -- name: Raise
+	-- upvalues: (copy) v_u_4
+	local v79 = 1 - p78 % 1 / 0.25
+	local v80 = math.max(0, v79) * 12
+	local v81 = {
+		["RightShoulder"] = nil,
+		["RightElbow"] = nil,
+		["LeftShoulder"] = nil,
+		["Neck"] = nil,
+		["Look"] = 1
+	}
+	local v82 = 160 - v80
+	v81.RightShoulder = CFrame.Angles(0, 0, (v_u_4(v82 * 1))) * CFrame.Angles(0.3490658503988659, 0, 0)
+	local v83 = v80 + 10
+	v81.RightElbow = CFrame.Angles(v_u_4(v83 or 0), 0, 0)
+	v81.LeftShoulder = CFrame.Angles(0, 0, -0.13962634015954636) * CFrame.Angles(0.06981317007977318, 0, 0)
+	v81.Neck = CFrame.Angles(0.10471975511965978, 0, 0)
+	return v81
+end
+function v_u_66.Dance() -- name: Dance
+	return {
+		["Rest"] = true
+	}
+end
+local v_u_84 = {
+	["Wave"] = 2.6,
+	["Point"] = 3,
+	["Cheer"] = 3,
+	["Laugh"] = 2.6,
+	["TaDa"] = 2.2,
+	["Summon"] = 1.8,
+	["Throw"] = 6,
+	["Raise"] = 3,
+	["Dance"] = 10
+}
+require(script.Flight)(v_u_66, v_u_84, {
+	["angles"] = function(p85, p86, p87) -- name: angles
+		-- upvalues: (copy) v_u_4
+		return CFrame.Angles(v_u_4(p85 or 0), v_u_4(p86 or 0), (v_u_4(p87 or 0)))
+	end,
+	["arm"] = function(p88, p89, p90) -- name: arm
+		-- upvalues: (copy) v_u_4
+		return CFrame.Angles(0, 0, (v_u_4(p90 * (p88 and 1 or -1)))) * CFrame.Angles(v_u_4(p89), 0, 0)
+	end,
+	["both"] = function(p91, p92, p93) -- name: both
+		-- upvalues: (copy) v_u_4
+		p91.RightShoulder = CFrame.Angles(0, 0, (v_u_4(p93 * 1))) * CFrame.Angles(v_u_4(p92), 0, 0)
+		p91.LeftShoulder = CFrame.Angles(0, 0, (v_u_4(p93 * -1))) * CFrame.Angles(v_u_4(p92), 0, 0)
+		return p91
+	end,
+	["curve"] = v_u_15
+})
+function v_u_1.new(p94) -- name: new
+	-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_1
+	local v95 = {}
+	for v96, v97 in v_u_2 do
+		local v98 = p94:FindFirstChild(v97)
+		if v98 then
+			v98 = v98:FindFirstChild(v96)
+		end
+		local v99 = nil
+		local v100
+		if v98 and (v98:IsA("Motor6D") and v98.Part1) then
+			v100 = {
+				["Joint"] = v98,
+				["Frame"] = v98.C0,
+				["Part1"] = v98.Part1
+			}
+		else
+			v100 = v98 and (v98:IsA("AnimationConstraint") and (v98.Attachment0 and v98.Attachment1)) and {
+				["Joint"] = v98,
+				["Frame"] = v98.Attachment0.CFrame,
+				["Part1"] = v98.Attachment1.Parent
+			} or v99
+		end
+		if not v100 then
+			print((("[AdminShow.Puppet] %* has no %* joint (not R15?), so he won\'t gesture"):format(p94.Name, v96)))
+			return nil
+		end
+		v100.Current = CFrame.identity
+		v95[v96] = v100
+	end
+	for v101, v102 in v_u_3 do
+		local v103 = p94:FindFirstChild(v102)
+		if v103 then
+			v103 = v103:FindFirstChild(v101)
+		end
+		if v103 and (v103:IsA("Motor6D") and v103.Part1) then
+			v95[v101] = {
+				["Joint"] = v103,
+				["Frame"] = v103.C0,
+				["Part1"] = v103.Part1,
+				["Current"] = CFrame.identity
+			}
+		else
+			if not (v103 and (v103:IsA("AnimationConstraint") and (v103.Attachment0 and v103.Attachment1))) then
+				continue
+			end
+			v95[v101] = {
+				["Joint"] = v103,
+				["Frame"] = v103.Attachment0.CFrame,
+				["Part1"] = v103.Attachment1.Parent,
+				["Current"] = CFrame.identity
+			}
+		end
+	end
+	local v104 = {
+		["Model"] = nil,
+		["Joints"] = nil,
+		["Mood"] = "Idle",
+		["MoodStart"] = nil,
+		["MoodUntil"] = (1 / 0),
+		["Gesture"] = nil,
+		["Model"] = p94,
+		["Joints"] = v95,
+		["MoodStart"] = os.clock()
+	}
+	local v105 = v_u_1
+	return setmetatable(v104, v105)
+end
+function v_u_1.SetMood(p106, p107, p108) -- name: SetMood
+	if p106.Mood ~= p107 then
+		p106.Mood = p107
+		p106.MoodStart = os.clock()
+	end
+	p106.MoodUntil = not p108 and (1 / 0) or os.clock() + p108
+end
+function v_u_1.Play(p109, p110, p111) -- name: Play
+	-- upvalues: (copy) v_u_66, (copy) v_u_84
+	if v_u_66[p110] then
+		local v112 = p111 or {}
+		p109.Gesture = {
+			["Name"] = p110,
+			["Start"] = os.clock(),
+			["Duration"] = v112.Seconds or v_u_84[p110],
+			["Target"] = v112.Target,
+			["Hold"] = v112.Hold or 0
+		}
+	else
+		warn((("[AdminShow.Puppet] Unknown gesture \"%*\""):format(p110)))
+	end
+end
+function v_u_1.Update(p113, p114) -- name: Update
+	-- upvalues: (copy) v_u_66, (copy) v_u_35, (copy) v_u_7
+	local v115 = os.clock()
+	if p113.MoodUntil <= v115 then
+		p113:SetMood("Idle")
+	end
+	local v116 = p113.Gesture
+	if v116 and v115 - v116.Start >= v116.Duration then
+		p113.Gesture = nil
+		v116 = nil
+	end
+	local v117
+	if v116 then
+		v117 = v_u_66[v116.Name](v115 - v116.Start, v116)
+	else
+		v117 = v_u_35[p113.Mood](v115 - p113.MoodStart)
+	end
+	local v118 = p113.Joints.Waist.Part1.CFrame
+	local v119, v120, v121, v122, v123, v124, v125, v126, v127, v128, v129, v130, v131, v132, v133, v134, v135, v136, v137, v138, v139, v140, v141, v142, v143, v144, v145
+	if v116 then
+		v119 = v116.Target
+		if typeof(v119) ~= "Vector3" then
+			if typeof(v119) == "Instance" and v119.Parent then
+				v119 = v119.Position
+			else
+				v119 = nil
+			end
+		end
+		if v119 then
+			if not v117.Rest then
+				v120 = v117.Look or 0
+				v121 = v118:VectorToObjectSpace(v119 - p113.Joints.Neck.Part1.Position).Unit
+				v122 = -v121.X
+				v123 = -v121.Z
+				v124 = math.atan2(v122, v123)
+				v125 = v_u_7(v121.Y, -1, 1)
+				v126 = math.asin(v125)
+				v127 = v_u_7(v124, -1.2217304763960306, 1.2217304763960306) * v120
+				v128 = v_u_7(v126, -0.6981317007977318, 0.6981317007977318) * v120
+				v117.Neck = CFrame.Angles(0, v127, 0) * CFrame.Angles(v128, 0, 0) * (v117.Neck or CFrame.identity)
+			end
+			if v117.AimRight then
+				v129 = (v118 * p113.Joints.RightShoulder.Frame).Position
+				v130 = v118:VectorToObjectSpace(v119 - v129).Unit
+				v131 = (Vector3.new(0, -1, 0)):Cross(v130)
+				if v131.Magnitude > 0.001 then
+					v132 = CFrame.fromAxisAngle
+					v133 = v131.Unit
+					v134 = v_u_7((Vector3.new(0, -1, 0)):Dot(v130), -1, 1)
+					v117.RightShoulder = v132(v133, (math.acos(v134)))
+				end
+				v135 = v118:VectorToObjectSpace(v119 - v129).Unit
+				v136 = -v135.X
+				v137 = -v135.Z
+				v138 = math.atan2(v136, v137)
+				v139 = v_u_7(v135.Y, -1, 1)
+				math.asin(v139)
+				v117.Waist = CFrame.Angles(0, v_u_7(v138 * 0.35, -0.4363323129985824, 0.4363323129985824), 0)
+			end
+			v140 = -p114 * (v117.Snap and 26 or 8)
+			v141 = 1 - math.exp(v140)
+			for v150, v151 in p113.Joints do
+				if v117.Rest then
+					v142 = CFrame.identity
+				else
+					v142 = v117[v150] or CFrame.identity
+				end
+				v151.Current = v151.Current:Lerp(v142, v141)
+				v143 = v151.Joint
+				v144 = v143.Transform
+				if v151.Written and v144:FuzzyEq(v151.Written, 0.0001) then
+					v144 = v151.Animated
+				end
+				v151.Animated = v144
+				v145 = v151.Frame.Rotation
+				v151.Written = v145:Inverse() * v151.Current * v145 * v144
+				v143.Transform = v151.Written
+			end
+		else
+			v119 = workspace.CurrentCamera.CFrame.Position
+			if not v117.Rest then
+				v120 = v117.Look or 0
+				v121 = v118:VectorToObjectSpace(v119 - p113.Joints.Neck.Part1.Position).Unit
+				v122 = -v121.X
+				v123 = -v121.Z
+				v124 = math.atan2(v122, v123)
+				v125 = v_u_7(v121.Y, -1, 1)
+				v126 = math.asin(v125)
+				v127 = v_u_7(v124, -1.2217304763960306, 1.2217304763960306) * v120
+				v128 = v_u_7(v126, -0.6981317007977318, 0.6981317007977318) * v120
+				v117.Neck = CFrame.Angles(0, v127, 0) * CFrame.Angles(v128, 0, 0) * (v117.Neck or CFrame.identity)
+			end
+			if v117.AimRight then
+				v129 = (v118 * p113.Joints.RightShoulder.Frame).Position
+				v130 = v118:VectorToObjectSpace(v119 - v129).Unit
+				v131 = (Vector3.new(0, -1, 0)):Cross(v130)
+				if v131.Magnitude > 0.001 then
+					v132 = CFrame.fromAxisAngle
+					v133 = v131.Unit
+					v134 = v_u_7((Vector3.new(0, -1, 0)):Dot(v130), -1, 1)
+					v117.RightShoulder = v132(v133, (math.acos(v134)))
+				end
+				v135 = v118:VectorToObjectSpace(v119 - v129).Unit
+				v136 = -v135.X
+				v137 = -v135.Z
+				v138 = math.atan2(v136, v137)
+				v139 = v_u_7(v135.Y, -1, 1)
+				math.asin(v139)
+				v117.Waist = CFrame.Angles(0, v_u_7(v138 * 0.35, -0.4363323129985824, 0.4363323129985824), 0)
+			end
+			v140 = -p114 * (v117.Snap and 26 or 8)
+			v141 = 1 - math.exp(v140)
+			for v150, v151 in p113.Joints do
+				if v117.Rest then
+					v142 = CFrame.identity
+				else
+					v142 = v117[v150] or CFrame.identity
+				end
+				v151.Current = v151.Current:Lerp(v142, v141)
+				v143 = v151.Joint
+				v144 = v143.Transform
+				if v151.Written and v144:FuzzyEq(v151.Written, 0.0001) then
+					v144 = v151.Animated
+				end
+				v151.Animated = v144
+				v145 = v151.Frame.Rotation
+				v151.Written = v145:Inverse() * v151.Current * v145 * v144
+				v143.Transform = v151.Written
+			end
+		end
+	else
+		v119 = workspace.CurrentCamera.CFrame.Position
+		if not v117.Rest then
+			v120 = v117.Look or 0
+			v121 = v118:VectorToObjectSpace(v119 - p113.Joints.Neck.Part1.Position).Unit
+			v122 = -v121.X
+			v123 = -v121.Z
+			v124 = math.atan2(v122, v123)
+			v125 = v_u_7(v121.Y, -1, 1)
+			v126 = math.asin(v125)
+			v127 = v_u_7(v124, -1.2217304763960306, 1.2217304763960306) * v120
+			v128 = v_u_7(v126, -0.6981317007977318, 0.6981317007977318) * v120
+			v117.Neck = CFrame.Angles(0, v127, 0) * CFrame.Angles(v128, 0, 0) * (v117.Neck or CFrame.identity)
+		end
+		if v117.AimRight then
+			v129 = (v118 * p113.Joints.RightShoulder.Frame).Position
+			v130 = v118:VectorToObjectSpace(v119 - v129).Unit
+			v131 = (Vector3.new(0, -1, 0)):Cross(v130)
+			if v131.Magnitude > 0.001 then
+				v132 = CFrame.fromAxisAngle
+				v133 = v131.Unit
+				v134 = v_u_7((Vector3.new(0, -1, 0)):Dot(v130), -1, 1)
+				v117.RightShoulder = v132(v133, (math.acos(v134)))
+			end
+			v135 = v118:VectorToObjectSpace(v119 - v129).Unit
+			v136 = -v135.X
+			v137 = -v135.Z
+			v138 = math.atan2(v136, v137)
+			v139 = v_u_7(v135.Y, -1, 1)
+			math.asin(v139)
+			v117.Waist = CFrame.Angles(0, v_u_7(v138 * 0.35, -0.4363323129985824, 0.4363323129985824), 0)
+		end
+		v140 = -p114 * (v117.Snap and 26 or 8)
+		v141 = 1 - math.exp(v140)
+		for v150, v151 in p113.Joints do
+			if v117.Rest then
+				v142 = CFrame.identity
+			else
+				v142 = v117[v150] or CFrame.identity
+			end
+			v151.Current = v151.Current:Lerp(v142, v141)
+			v143 = v151.Joint
+			v144 = v143.Transform
+			if v151.Written and v144:FuzzyEq(v151.Written, 0.0001) then
+				v144 = v151.Animated
+			end
+			v151.Animated = v144
+			v145 = v151.Frame.Rotation
+			v151.Written = v145:Inverse() * v151.Current * v145 * v144
+			v143.Transform = v151.Written
+		end
+		return
+	end
+end
+return v_u_1
