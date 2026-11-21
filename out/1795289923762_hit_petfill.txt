@@ -1,0 +1,21 @@
+return {
+	["Name"] = "petfill",
+	["Description"] = "Pet UI test (Update 8 E): adds that many mixed pets (every kind Common to rarest, some Big/Huge) to try Sort, the trash and the panel. Undo: petreset.",
+	["Group"] = "Admin",
+	["Args"] = nil,
+	["Args"] = {
+		{
+			["Type"] = "integer",
+			["Name"] = "count",
+			["Description"] = "How many pets (1-200)",
+			["Optional"] = true,
+			["Default"] = 40
+		},
+		{
+			["Type"] = "player",
+			["Name"] = "player",
+			["Description"] = "Whose pets (you by default)",
+			["Optional"] = true
+		}
+	}
+}
