@@ -1,0 +1,662 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = v_u_1.LocalPlayer
+local v_u_6 = require(script.Parent:WaitForChild("Effects"))
+local v_u_7 = v2:WaitForChild("Assets")
+local v_u_8 = v2:WaitForChild("SFX")
+local v_u_9 = v2:WaitForChild("AdminShow")
+local v_u_10 = v2:WaitForChild("Remotes"):WaitForChild("AdminShowSync")
+local v_u_11 = { 5 }
+local v_u_12 = {
+	["Common"] = Color3.fromRGB(43, 255, 39),
+	["Rare"] = Color3.fromRGB(56, 162, 255),
+	["Epic"] = Color3.fromRGB(191, 41, 255),
+	["Legendary"] = Color3.fromRGB(255, 221, 0),
+	["Mythic"] = Color3.fromRGB(255, 120, 190),
+	["Celestial"] = Color3.fromRGB(165, 180, 255),
+	["Divine"] = Color3.fromRGB(255, 200, 130),
+	["Dream"] = Color3.fromRGB(255, 232, 185),
+	["Sugar Rush"] = Color3.fromRGB(255, 190, 222),
+	["Picnic"] = Color3.fromRGB(150, 236, 222)
+}
+local v_u_13 = {}
+local v_u_14 = {}
+local v_u_15 = {}
+local v_u_16 = {}
+local function v_u_24(p17, p18, p19) -- name: playAt
+	-- upvalues: (copy) v_u_8
+	local v_u_20 = Instance.new("Part")
+	v_u_20.Anchored = true
+	v_u_20.CanCollide = false
+	v_u_20.CanQuery = false
+	v_u_20.CanTouch = false
+	v_u_20.Transparency = 1
+	v_u_20.Size = Vector3.new(1, 1, 1)
+	v_u_20.Position = p18
+	v_u_20.Parent = workspace.CurrentCamera
+	local v21 = v_u_8:WaitForChild(p17):Clone()
+	if p19 then
+		v21.Volume = p19
+	end
+	v21.RollOffMaxDistance = 250
+	v21.Parent = v_u_20
+	v21:Play()
+	local v22 = task.delay
+	local v23 = v21.TimeLength
+	v22(math.max(v23, 1) + 0.5, function()
+		-- upvalues: (copy) v_u_20
+		v_u_20:Destroy()
+	end)
+end
+local function v_u_34(p25, p26) -- name: cloneButter
+	-- upvalues: (copy) v_u_7, (copy) v_u_5
+	local v27 = v_u_7.Squishies:FindFirstChild(p25)
+	if not v27 then
+		warn((("[AdminShow] No butter model \"%*\""):format(p25)))
+		return nil
+	end
+	local v28 = v27:Clone()
+	local v29 = v_u_5:GetAttribute("GraphicsLow") == true
+	for _, v30 in v28:GetDescendants() do
+		if v30:IsA("BillboardGui") or (v30:IsA("ProximityPrompt") or (v30:IsA("LuaSourceContainer") or (v30:IsA("Sound") or v29 and (v30:IsA("ParticleEmitter") or v30:IsA("Light"))))) then
+			v30:Destroy()
+		else
+			if not v30:IsA("BasePart") then
+				continue
+			end
+			v30.Anchored = true
+			v30.CanCollide = false
+			v30.CanTouch = false
+			v30.CanQuery = false
+			v30.CastShadow = false
+		end
+	end
+	for _, v31 in { "Wax", "SolidWax" } do
+		local v32 = v28:FindFirstChild(v31)
+		local v33
+		if v32 then
+			v33 = v32:FindFirstChild("Mesh")
+		else
+			v33 = v32
+		end
+		if not (v32 and v33) then
+			continue
+		end
+		v33.Transparency = v32:GetAttribute("Transparency") or 0.3
+	end
+	v28:ScaleTo(p26)
+	return v28
+end
+local function v_u_46(p35, p36, p37) -- name: buildPiece
+	-- upvalues: (copy) v_u_34, (copy) v_u_12, (copy) v_u_9, (copy) v_u_7
+	local v38 = v_u_34(p35, 0.3)
+	if not v38 then
+		return nil
+	end
+	local v39 = v38:FindFirstChild("Mesh")
+	local v40 = v_u_12[p36] or Color3.new(1, 1, 1)
+	local v41 = v_u_9.PieceFx:Clone()
+	v41.Sparkle.Color = ColorSequence.new(v40)
+	v41.Light.Color = v40
+	v41.Parent = v39
+	local v42 = v_u_9.Tag:Clone()
+	local v43 = v_u_7.RarityTextLabels[p36]:FindFirstChildWhichIsA("TextLabel")
+	if v43 then
+		local v44 = v43:Clone()
+		v44.Size = UDim2.fromScale(1, 1)
+		v44.Position = UDim2.fromScale(0.5, 0.5)
+		v44.AnchorPoint = Vector2.new(0.5, 0.5)
+		v44.Parent = v42
+	end
+	v42.Adornee = v39
+	v42.Parent = v38
+	local v45 = v_u_9.Pillar:Clone()
+	v45.Name = "Beam"
+	v45.Color = v40
+	v45.Transparency = p37 and 0.55 or 0.7
+	v45:SetAttribute("Width", p37 and 2.6 or 1.2)
+	v45.Size = Vector3.new(0.1, 0.1, 0.1)
+	v45.Parent = v38
+	return v38
+end
+local function v_u_51(p47) -- name: poof
+	-- upvalues: (copy) v_u_9
+	local v48 = p47:FindFirstChild("Mesh")
+	if v48 then
+		local v_u_49 = v_u_9.Crater.Burst:Clone()
+		v_u_49.CFrame = v48.CFrame
+		v_u_49.Parent = workspace.CurrentCamera
+		for _, v50 in v_u_49:GetChildren() do
+			if not v50:IsA("ParticleEmitter") then
+				continue
+			end
+			v50:Emit(12)
+		end
+		task.delay(2, function()
+			-- upvalues: (copy) v_u_49
+			v_u_49:Destroy()
+		end)
+	end
+	p47:Destroy()
+end
+local function v_u_55(p52) -- name: removeCrater
+	-- upvalues: (copy) v_u_16, (copy) v_u_4
+	local v_u_53 = v_u_16[p52]
+	if v_u_53 then
+		v_u_16[p52] = nil
+		for _, v54 in v_u_53.Model:GetDescendants() do
+			if not v54:IsA("BasePart") then
+				continue
+			end
+			v_u_4:Create(v54, TweenInfo.new(1.5), {
+				["Transparency"] = 1
+			}):Play()
+		end
+		task.delay(1.6, function()
+			-- upvalues: (copy) v_u_53
+			v_u_53.Model:Destroy()
+		end)
+	end
+end
+local function v_u_69(p56, p57) -- name: crash
+	-- upvalues: (copy) v_u_9, (copy) v_u_16, (copy) v_u_24, (copy) v_u_15, (copy) v_u_46
+	local v58 = v_u_9.Crater:Clone()
+	v58:PivotTo(CFrame.new(p56.Position))
+	v58.Parent = workspace.CurrentCamera
+	v_u_16[p56.Id] = {
+		["Model"] = nil,
+		["Pieces"] = 0,
+		["ExpiresAt"] = nil,
+		["Model"] = v58,
+		["ExpiresAt"] = p56.LandAt + 40
+	}
+	if not p57 then
+		for _, v59 in v58.Burst:GetChildren() do
+			if not v59:IsA("ParticleEmitter") then
+				continue
+			end
+			local v60 = (v59:GetAttribute("Emit") or 40) * 1.6
+			v59:Emit((math.floor(v60)))
+		end
+		v_u_24("SquishyPopSound", p56.Position, 1)
+		v_u_24("ConfettiSound", p56.Position, 0.5)
+	end
+	for _, v61 in p56.Pieces do
+		if workspace:GetServerTimeNow() >= v61.ExpiresAt or v_u_15[v61.Id] then
+			continue
+		end
+		local v62 = v_u_46(v61.Butter, v61.Rarity, v61.Star)
+		if not v62 then
+			continue
+		end
+		v62:PivotTo(CFrame.new(p56.Position + Vector3.new(0, 1.6, 0)))
+		v62.Parent = workspace.CurrentCamera
+		local v63 = v_u_15
+		local v64 = v61.Id
+		local v65 = {
+			["Model"] = v62,
+			["From"] = p56.Position,
+			["To"] = v61.Position,
+			["LandAt"] = p56.LandAt
+		}
+		local v66 = workspace:GetServerTimeNow()
+		local v67 = v61.OpensAt - 0.05
+		v65.PopAt = math.min(v66, v67)
+		v65.OpensAt = v61.OpensAt
+		v65.ExpiresAt = v61.ExpiresAt
+		v65.Seed = math.random() * 10
+		v65.DropId = p56.Id
+		v63[v64] = v65
+		local v68 = v_u_16[p56.Id]
+		v68.Pieces = v68.Pieces + 1
+	end
+end
+local v_u_70 = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 210, 120)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 245, 220)), ColorSequenceKeypoint.new(1, Color3.fromRGB(160, 210, 255)) })
+local v_u_71 = {
+	Color3.fromRGB(255, 225, 140),
+	Color3.fromRGB(255, 245, 210),
+	Color3.fromRGB(170, 215, 255),
+	Color3.fromRGB(180, 230, 170)
+}
+local v_u_72 = nil
+local v_u_73 = 0
+local function v_u_102(p74) -- name: openPortal
+	-- upvalues: (ref) v_u_73, (ref) v_u_72, (copy) v_u_70, (copy) v_u_3
+	local v75 = v_u_73
+	local v76 = os.clock() + p74
+	v_u_73 = math.max(v75, v76)
+	if not v_u_72 then
+		local v_u_77 = Instance.new("Model")
+		v_u_77.Name = "ShowerPortal"
+		local v_u_78 = Instance.new("Part")
+		v_u_78.Anchored = true
+		v_u_78.CanCollide = false
+		v_u_78.CanQuery = false
+		v_u_78.CanTouch = false
+		v_u_78.CastShadow = false
+		v_u_78.Material = Enum.Material.Neon
+		v_u_78.Shape = Enum.PartType.Cylinder
+		v_u_78.Color = Color3.fromRGB(255, 240, 205)
+		v_u_78.Transparency = 0.55
+		v_u_78.Size = Vector3.new(0.5, 68, 68)
+		v_u_78.CFrame = CFrame.new(Vector3.new(0, 170, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)
+		v_u_78.Parent = v_u_77
+		local v79 = Instance.new("ParticleEmitter")
+		v79.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+		v79.Rate = 140
+		v79.Lifetime = NumberRange.new(1.5, 2.5)
+		v79.Speed = NumberRange.new(4, 10)
+		v79.SpreadAngle = Vector2.new(180, 180)
+		v79.RotSpeed = NumberRange.new(-180, 180)
+		v79.LightEmission = 1
+		v79.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 4), NumberSequenceKeypoint.new(1, 0) })
+		v79.Color = v_u_70
+		v79.Parent = v_u_78
+		local v80 = Instance.new("PointLight")
+		v80.Color = Color3.fromRGB(255, 225, 170)
+		v80.Brightness = 6
+		v80.Range = 60
+		v80.Parent = v_u_78
+		local v_u_81 = {}
+		for v82 = 1, 24 do
+			local v83 = Instance.new("Part")
+			v83.Anchored = true
+			v83.CanCollide = false
+			v83.CanQuery = false
+			v83.CanTouch = false
+			v83.CastShadow = false
+			v83.Material = Enum.Material.Neon
+			v83.Shape = Enum.PartType.Ball
+			v83.Size = Vector3.new(4, 4, 4)
+			local v84
+			if v82 % 2 == 0 then
+				v84 = Color3.fromRGB(255, 220, 140)
+			else
+				v84 = Color3.fromRGB(255, 248, 225)
+			end
+			v83.Color = v84
+			v83.Parent = v_u_77
+			table.insert(v_u_81, v83)
+		end
+		v_u_77.Parent = workspace.CurrentCamera
+		v_u_72 = v_u_77
+		local v_u_85 = os.clock()
+		local v_u_86 = nil
+		v_u_86 = v_u_3.RenderStepped:Connect(function()
+			-- upvalues: (copy) v_u_85, (ref) v_u_73, (ref) v_u_86, (copy) v_u_77, (ref) v_u_72, (copy) v_u_78, (copy) v_u_81
+			local v87 = os.clock()
+			local v88 = (v87 - v_u_85) / 1.2
+			local v89 = math.clamp(v88, 0, 1)
+			local v90 = (v_u_73 - v87) / 1.5
+			local v91 = v89 * math.clamp(v90, 0, 1)
+			if v91 <= 0 and v_u_73 < v87 then
+				v_u_86:Disconnect()
+				v_u_77:Destroy()
+				v_u_72 = nil
+			else
+				local v92 = v_u_78
+				local v93 = v91 * 68
+				local v94 = v91 * 68
+				v92.Size = Vector3.new(0.5, v93, v94)
+				v_u_78.CFrame = CFrame.new(Vector3.new(0, 170, 0)) * CFrame.Angles(0, v87 * 0.6, 1.5707963267948966)
+				for v95, v96 in v_u_81 do
+					local v97 = v87 * 0.8 + v95 / #v_u_81 * 3.141592653589793 * 2
+					local v98 = v87 * 3 + v95
+					local v99 = math.sin(v98) * 2
+					local v100 = math.cos(v97) * 34 * v91
+					local v101 = math.sin(v97) * 34 * v91
+					v96.Position = Vector3.new(0, 170, 0) + Vector3.new(v100, v99, v101)
+				end
+			end
+		end)
+	end
+end
+local function v_u_117(p103) -- name: dressComet
+	-- upvalues: (copy) v_u_9, (copy) v_u_5, (copy) v_u_70
+	local v104 = p103:FindFirstChild("Mesh")
+	if v104 then
+		for _, v105 in v_u_9.Meteor.Core:GetChildren() do
+			if not v105:IsA("ParticleEmitter") then
+				continue
+			end
+			local v106 = v105:Clone()
+			v106.EmissionDirection = Enum.NormalId.Back
+			v106.Rate = v106.Rate * (v_u_5:GetAttribute("GraphicsLow") == true and 0.75 or 1.5)
+			local v107 = {}
+			for _, v108 in v106.Size.Keypoints do
+				local v109 = NumberSequenceKeypoint.new
+				local v110 = v108.Time
+				local v111 = v108.Value * 2
+				local v112 = v108.Envelope
+				table.insert(v107, v109(v110, v111, v112))
+			end
+			v106.Size = NumberSequence.new(v107)
+			v106.Parent = v104
+		end
+		if v_u_5:GetAttribute("GraphicsLow") ~= true then
+			local v113 = Instance.new("PointLight")
+			v113.Color = Color3.fromRGB(255, 230, 180)
+			v113.Brightness = 5
+			v113.Range = 40
+			v113.Parent = v104
+		end
+		local v114 = Instance.new("Attachment")
+		v114.Position = Vector3.new(0, 3, 0)
+		v114.Parent = v104
+		local v115 = Instance.new("Attachment")
+		v115.Position = Vector3.new(0, -3, 0)
+		v115.Parent = v104
+		local v116 = Instance.new("Trail")
+		v116.Attachment0 = v114
+		v116.Attachment1 = v115
+		v116.Lifetime = 0.9
+		v116.LightEmission = 1
+		v116.FaceCamera = true
+		v116.Color = v_u_70
+		v116.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.05), NumberSequenceKeypoint.new(1, 1) })
+		v116.WidthScale = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.4), NumberSequenceKeypoint.new(1, 0.2) })
+		v116.Parent = v104
+	end
+end
+local function v_u_127(p118) -- name: impact
+	-- upvalues: (copy) v_u_4, (copy) v_u_71, (copy) v_u_9, (copy) v_u_6, (copy) v_u_24, (copy) v_u_5
+	local v_u_119 = Instance.new("Part")
+	v_u_119.Anchored = true
+	v_u_119.CanCollide = false
+	v_u_119.CanQuery = false
+	v_u_119.CanTouch = false
+	v_u_119.CastShadow = false
+	v_u_119.Material = Enum.Material.Neon
+	v_u_119.Transparency = 1
+	v_u_119.Size = Vector3.new(1, 1, 1)
+	v_u_119.Position = p118 + Vector3.new(0, 3, 0)
+	local v120 = Instance.new("PointLight")
+	v120.Color = Color3.fromRGB(255, 235, 200)
+	v120.Brightness = 12
+	v120.Range = 50
+	v120.Parent = v_u_119
+	v_u_119.Parent = workspace.CurrentCamera
+	v_u_4:Create(v120, TweenInfo.new(0.6), {
+		["Brightness"] = 0
+	}):Play()
+	local v_u_121 = Instance.new("Part")
+	v_u_121.Anchored = true
+	v_u_121.CanCollide = false
+	v_u_121.CanQuery = false
+	v_u_121.CanTouch = false
+	v_u_121.CastShadow = false
+	v_u_121.Material = Enum.Material.Neon
+	v_u_121.Shape = Enum.PartType.Cylinder
+	v_u_121.Material = Enum.Material.SmoothPlastic
+	v_u_121.Color = v_u_71[math.random(#v_u_71)]
+	v_u_121.Transparency = 0.2
+	v_u_121.Size = Vector3.new(0.2, 4, 4)
+	v_u_121.CFrame = CFrame.new(p118 + Vector3.new(0, 0.1, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)
+	v_u_121.Parent = workspace.CurrentCamera
+	v_u_4:Create(v_u_121, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		["Size"] = Vector3.new(0.2, 16, 16)
+	}):Play()
+	task.delay(2, function()
+		-- upvalues: (ref) v_u_4, (copy) v_u_121
+		v_u_4:Create(v_u_121, TweenInfo.new(1.5), {
+			["Transparency"] = 1
+		}):Play()
+	end)
+	local v_u_122 = v_u_9.Crater.Burst:Clone()
+	v_u_122.CFrame = CFrame.new(p118 + Vector3.new(0, 1, 0))
+	v_u_122.Parent = workspace.CurrentCamera
+	for _, v123 in v_u_122:GetChildren() do
+		if not v123:IsA("ParticleEmitter") then
+			continue
+		end
+		local v124 = (v123:GetAttribute("Emit") or 40) * 2
+		v123:Emit((math.floor(v124)))
+	end
+	v_u_6.Shockwave(p118, 50)
+	v_u_24("SquishLandingSound", p118, 1.8)
+	v_u_24("BoomSound", p118, 0.35)
+	local v125 = v_u_5.Character
+	if v125 then
+		v125 = v_u_5.Character:FindFirstChild("HumanoidRootPart")
+	end
+	local v126
+	if v125 == nil then
+		v126 = false
+	else
+		v126 = (v125.Position - p118).Magnitude < 60
+	end
+	if v126 then
+		v_u_6.Shake("Bump")
+	end
+	task.delay(4, function()
+		-- upvalues: (copy) v_u_119, (copy) v_u_121, (copy) v_u_122
+		v_u_119:Destroy()
+		v_u_121:Destroy()
+		v_u_122:Destroy()
+	end)
+end
+local function v_u_154(p_u_128) -- name: fall
+	-- upvalues: (copy) v_u_102, (copy) v_u_34, (copy) v_u_117, (copy) v_u_5, (copy) v_u_3, (copy) v_u_6, (copy) v_u_127, (copy) v_u_11, (copy) v_u_69
+	v_u_102(6)
+	local v_u_129 = p_u_128.Pieces[1]
+	if v_u_129 then
+		v_u_129 = v_u_34(v_u_129.Butter, 0.3)
+	end
+	if v_u_129 then
+		v_u_117(v_u_129)
+		v_u_129.Parent = workspace.CurrentCamera
+	end
+	local v_u_130 = not v_u_129 and 1 or v_u_129:GetScale()
+	local v131 = math.random() * 3.141592653589793 * 2
+	local v132 = math.random() * 34 * 0.7
+	local v133 = math.cos(v131) * v132
+	local v134 = math.sin(v131) * v132
+	local v_u_135 = Vector3.new(v133, 170, v134)
+	local v_u_136 = (math.random() - 0.5) * 20
+	local v137 = p_u_128.Position
+	local v138 = v_u_5.Character
+	if v138 then
+		v138 = v_u_5.Character:FindFirstChild("HumanoidRootPart")
+	end
+	local v_u_139
+	if v138 == nil then
+		v_u_139 = false
+	else
+		v_u_139 = (v138.Position - v137).Magnitude < 120
+	end
+	local v_u_140 = false
+	local v_u_141 = false
+	local v_u_142 = nil
+	v_u_142 = v_u_3.RenderStepped:Connect(function()
+		-- upvalues: (copy) p_u_128, (copy) v_u_135, (copy) v_u_129, (copy) v_u_136, (copy) v_u_139, (ref) v_u_140, (ref) v_u_6, (ref) v_u_141, (ref) v_u_127, (ref) v_u_11, (copy) v_u_130, (ref) v_u_142, (ref) v_u_69
+		local v143 = workspace:GetServerTimeNow()
+		local v144 = (v143 - p_u_128.FallAt) / (p_u_128.LandAt - p_u_128.FallAt)
+		if v144 < 1 then
+			local v145 = v144 * v144
+			local v146 = v_u_135:Lerp(p_u_128.Position, v145)
+			if v_u_129 then
+				local v147 = (p_u_128.Position - v_u_135).Unit
+				v_u_129:PivotTo(CFrame.lookAt(v146, v146 + v147) * CFrame.Angles(0, 0, v144 * v_u_136))
+			end
+			if v_u_139 and (not v_u_140 and v144 > 0.35) then
+				v_u_140 = true
+				v_u_6.PlaySound("FlyBy", 0.5)
+			end
+			return
+		else
+			if not v_u_141 then
+				v_u_141 = true
+				v_u_127(p_u_128.Position)
+			end
+			local v148 = (v143 - p_u_128.LandAt) / 1.05
+			if v148 < 1 and v_u_129 then
+				local v149 = v_u_11[1] * 4 * v148 * (1 - v148)
+				v_u_129:ScaleTo(v_u_130 * (v148 >= 0.2 and 1 or 0.75 + v148))
+				local v150 = v_u_129
+				local v151 = CFrame.new
+				local v152 = p_u_128.Position
+				local v153 = 3.2 + v149
+				v150:PivotTo(v151(v152 + Vector3.new(0, v153, 0)) * CFrame.Angles(0, v148 * 3, 0))
+			else
+				v_u_142:Disconnect()
+				if v_u_129 then
+					v_u_129:Destroy()
+				end
+				v_u_69(p_u_128, true)
+			end
+		end
+	end)
+end
+function v_u_13.start(p155) -- name: start
+	-- upvalues: (copy) v_u_102
+	v_u_102(p155 + 4)
+end
+function v_u_13.spawn(p156) -- name: spawn
+	-- upvalues: (copy) v_u_14, (copy) v_u_154, (copy) v_u_69
+	if v_u_14[p156.Id] then
+		return
+	else
+		v_u_14[p156.Id] = true
+		if workspace:GetServerTimeNow() < p156.LandAt + 1.05 then
+			v_u_154(p156)
+		else
+			v_u_69(p156, workspace:GetServerTimeNow() - p156.LandAt > 1)
+		end
+	end
+end
+function v_u_13.taken(p157, p158) -- name: taken
+	-- upvalues: (copy) v_u_15, (copy) v_u_16, (copy) v_u_5, (copy) v_u_24, (copy) v_u_1, (copy) v_u_51, (copy) v_u_3
+	local v_u_159 = v_u_15[p157]
+	if v_u_159 then
+		v_u_15[p157] = nil
+		local v160 = v_u_16[v_u_159.DropId]
+		if v160 then
+			v160.Pieces = v160.Pieces - 1
+		end
+	else
+		v_u_159 = nil
+	end
+	if v_u_159 then
+		local v161 = p158 == v_u_5.UserId
+		local v162 = v_u_159.Model:FindFirstChild("Mesh")
+		local v163 = v_u_24
+		local v164 = "SquishyPopSound"
+		local v165
+		if v162 then
+			v165 = v162.Position
+		else
+			v165 = v_u_159.To
+		end
+		v163(v164, v165, v161 and 0.6 or 0.3)
+		local v166 = v_u_1:GetPlayerByUserId(p158)
+		local v_u_167 = v166 and v166.Character
+		if v_u_167 then
+			v_u_167 = v166.Character:FindFirstChild("HumanoidRootPart")
+		end
+		if v_u_167 then
+			local v_u_168 = v_u_159.Model:GetPivot()
+			local v_u_169 = os.clock()
+			local v_u_170 = nil
+			v_u_170 = v_u_3.RenderStepped:Connect(function()
+				-- upvalues: (copy) v_u_169, (copy) v_u_167, (ref) v_u_170, (copy) v_u_159, (copy) v_u_168
+				local v171 = (os.clock() - v_u_169) / 0.25
+				local v172 = math.min(v171, 1)
+				if v172 >= 1 or not v_u_167.Parent then
+					v_u_170:Disconnect()
+					v_u_159.Model:Destroy()
+				else
+					v_u_159.Model:PivotTo(v_u_168:Lerp(v_u_167.CFrame + Vector3.new(0, 2, 0), v172))
+				end
+			end)
+		else
+			v_u_51(v_u_159.Model)
+		end
+	else
+		return
+	end
+end
+function v_u_13.clear() -- name: clear
+	-- upvalues: (copy) v_u_15, (copy) v_u_51, (copy) v_u_16, (copy) v_u_55
+	for v173, v174 in v_u_15 do
+		v_u_15[v173] = nil
+		v_u_51(v174.Model)
+	end
+	for v175 in v_u_16 do
+		v_u_55(v175)
+	end
+end
+local function v_u_201() -- name: step
+	-- upvalues: (copy) v_u_15, (copy) v_u_16, (copy) v_u_51, (copy) v_u_55
+	local v176 = workspace:GetServerTimeNow()
+	for v177, v178 in v_u_15 do
+		if v178.ExpiresAt <= v176 then
+			local v179 = v_u_15[v177]
+			if v179 then
+				v_u_15[v177] = nil
+				local v180 = v_u_16[v179.DropId]
+				if v180 then
+					v180.Pieces = v180.Pieces - 1
+				end
+			end
+			v_u_51(v178.Model)
+		else
+			local v181 = CFrame.Angles(0, v178.Seed + os.clock() * 1.2, 0)
+			local v182
+			if v176 < v178.OpensAt then
+				local v183 = (v176 - v178.PopAt) / (v178.OpensAt - v178.PopAt)
+				local v184 = math.clamp(v183, 0, 1)
+				local v185 = v178.From:Lerp(v178.To, v184)
+				local v186 = v184 * 3.141592653589793
+				local v187 = math.sin(v186) * 7 + 1.6
+				v182 = v185 + Vector3.new(0, v187, 0)
+			else
+				local v188 = v178.To
+				local v189 = v178.Seed + os.clock() * 3
+				local v190 = math.sin(v189) * 0.4 + 1.6
+				v182 = v188 + Vector3.new(0, v190, 0)
+			end
+			v178.Model:PivotTo(CFrame.new(v182) * v181)
+			local v191 = v178.Model:FindFirstChild("Beam")
+			if not v191 then
+				continue
+			end
+			local v192 = (v176 - v178.PopAt) / 0.8
+			local v193 = (1 - (1 - math.clamp(v192, 0, 1)) ^ 3) * 90
+			local v194 = v191:GetAttribute("Width") or 1.2
+			local v195 = math.max(v193, 0.1)
+			v191.Size = Vector3.new(v195, v194, v194)
+			local v196 = CFrame.new
+			local v197 = v178.To
+			local v198 = v193 / 2
+			v191.CFrame = v196(v197 + Vector3.new(0, v198, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)
+		end
+	end
+	for v199, v200 in v_u_16 do
+		if v200.Pieces > 0 and v200.ExpiresAt > v176 then
+			continue
+		end
+		v_u_55(v199)
+	end
+end
+function v_u_13.init() -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_201, (copy) v_u_10, (copy) v_u_13
+	v_u_3.RenderStepped:Connect(v_u_201)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_13
+		local function v202()
+			-- upvalues: (ref) v_u_10
+			return v_u_10:InvokeServer()
+		end
+		local v203, v204 = pcall(v202)
+		if v203 then
+			for _, v205 in v204 do
+				v_u_13.spawn(v205)
+			end
+		else
+			warn((("[AdminShow] Couldn\'t load the squishies already out: %*"):format(v204)))
+		end
+	end)
+end
+return v_u_13
