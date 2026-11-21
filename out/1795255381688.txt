@@ -1,0 +1,9 @@
+#1795255381688 OK in 0.11s
+ARrules=adv:;butters:ApplePieButter;crates:PicnicCrate ARstop=Picnic AutoBuild=true AutoFuse=true AutoIndex=true AutoRoll=true AutoStart=true Best=1 BestCrate=true BuyGap=1.2 Campfire=true Collect=false Confirm=0.35 Crates=true Every=2 FpsCap=0 Ghost=false GhostHelps=false GlazeLead=45 Help=true HelpGuild=false HideBases=true HideHud=false HideMine=false Lite=true MemLimit=2000 NoRender=false PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=true SellJunk=true Shower=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+autoload:	apple pie	| config:	apple pie
+stations	18	free	16
+stack	100	/	100	glazed	35
+teams:	farm	full	glaze	wax	| lead	45
+fps	38	mem	572.41015625	peak	601.59375
+help:	helped 0 waxes here | none to help right now	| camp:	sitting at the campfire: +50% cash	| quests:	open: Collect your cash 25 times 0/25, Wax 3 butters 0/3, Wax 2 Epic or better butters 0/2, Wax a Rare or better butter 0/1
+reason:	rolled Mozzarella Butter [Mythic] - not ticked (sold out)
