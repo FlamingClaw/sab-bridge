@@ -1,5 +1,5 @@
-tick 101 | running true | free stations 11 | team farm | fps 7 mem 912
-status: rolled Cheesecake Butter [Sugar Rush] - not ticked (sold out)
+tick 102 | running true | free stations 11 | team farm | fps 8 mem 914
+status: rolled Breakfast Butter [Picnic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6297114900969036e+23 | waxes: 13
@@ -45,4 +45,4 @@ cash: 2.6297114900969036e+23 | waxes: 13
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293143.492087
+posted 1795293168.539507
