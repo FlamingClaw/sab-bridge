@@ -1,5 +1,5 @@
-tick 80 | running true | free stations 11 | team farm | fps 6 mem 876
-status: on pad: Watermelon Butter [Celestial] - not ticked
+tick 81 | running true | free stations 11 | team farm | fps 9 mem 872
+status: rolled Starfruit Butter [Dotonbori] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6197303011689043e+23 | waxes: 13
@@ -44,4 +44,4 @@ cash: 2.6197303011689043e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292613.616481
+posted 1795292638.706313
