@@ -1,12 +1,9 @@
-tick 60 | running true | free stations 11 | team farm | fps 6 mem 856
-status: rolled Pistachio Butter [Divine] - not ticked (sold out)
+tick 61 | running true | free stations 11 | team farm | fps 12 mem 855
+status: on pad: Mozzarella Butter [Mythic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.610864328880906e+23 | waxes: 13
+cash: 2.6108643288809056e+23 | waxes: 13
 --- farm log ---
-14:09:07 HELPED Jay's wax (station 15)
-14:09:26 HELPED Jay's wax (station 19)
-14:09:31 HELPED Lyricalone0's wax (station 8)
 14:09:35 HELPED Sterling's wax (station 9)
 14:10:01 COLLECTED (manual pad) +$111.52Qi
 14:10:04 WISHED for Ostrich ($42M)
@@ -30,6 +27,9 @@ cash: 2.610864328880906e+23 | waxes: 13
 14:14:48 Sugar Rush Crate is waiting on your stand
 14:14:48 Sugar Rush Crate is not ticked - leaving it to the game
 14:15:01 COLLECTED (manual pad) +$111.52Qi
+14:15:19 HELPED Jay's wax (station 14)
+14:15:23 HELPED Jay's wax (station 17)
+14:15:28 ADOPTED Ostrich
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.610864328880906e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292111.703183
+posted 1795292136.885195
