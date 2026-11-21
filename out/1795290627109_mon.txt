@@ -1,11 +1,9 @@
-tick 25 | running true | free stations 11 | team farm | fps 17 mem 946
-status: on pad: Cookie Butter [Legendary] - not ticked
+tick 26 | running true | free stations 11 | team farm | fps 7 mem 954
+status: rolled Dubai Butter [Legendary] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.5937968675529072e+23 | waxes: 13
 --- farm log ---
-13:54:54 HELPED Lyricalone0's wax (station 1)
-13:54:58 COLLECTED (manual pad) +$115.24Qi
 13:56:00 COLLECTED (manual pad) +$116.17Qi
 13:56:28 HELPED cason's wax (station 7)
 13:56:33 Picnic Crate is waiting on your stand
@@ -30,6 +28,8 @@ cash: 2.5937968675529072e+23 | waxes: 13
 13:58:39 ADOPTED Ostrich
 13:59:01 COLLECTED (manual pad) no cash change seen
 14:00:01 COLLECTED (manual pad) +$116.17Qi
+14:00:35 Sugar Rush Crate is waiting on your stand
+14:00:35 Sugar Rush Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -42,4 +42,4 @@ cash: 2.5937968675529072e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291233.834582
+posted 1795291258.978614
