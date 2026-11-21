@@ -1,0 +1,6 @@
+#1795255065273 OK in 8.03s
+AUTO INDEX: ON	|	BEST: TOP 1	|	BEST CRATE: ON	|	GRAB SHOWER: ON
+status:	index: complete | best: Apple Pie Butter | crate: PicnicCrate	| buying line:	buying: Apple Pie Butter
+rules:	adv:;butters:ApplePieButter;crates:PicnicCrate	| sent	false
+config:	saved as apple pie	| rejoin	true	autostart	true
+reason:	rolled Dubai Butter [Legendary] - not ticked (sold out)
