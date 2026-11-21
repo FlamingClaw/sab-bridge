@@ -1,0 +1,110 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(script.Parent:WaitForChild("StackSlots"))
+local v_u_5 = {
+	["plotCount"] = 6,
+	["waxStationCount"] = 18,
+	["totalWaxStationCount"] = 24,
+	["groundWaxStationCount"] = 6,
+	["stationsPerFloor"] = 6,
+	["floors"] = nil,
+	["raisedFloors"] = nil,
+	["allFloors"] = nil,
+	["floorSignExitTime"] = 1,
+	["maxStackCapacity"] = nil,
+	["STACK_RAISE_ATTRIBUTE"] = "StackRaiseLive",
+	["getStationFloor"] = nil,
+	["isStackRaiseLive"] = nil,
+	["getStackCapacity"] = nil,
+	["onStackRaiseChanged"] = nil,
+	["floors"] = {
+		[2] = {
+			["deck"] = "Deck",
+			["price"] = 31250000000
+		},
+		[3] = {
+			["deck"] = "Deck3",
+			["price"] = 50000000000000
+		}
+	},
+	["raisedFloors"] = {
+		[4] = {
+			["deck"] = "Deck4",
+			["price"] = 6.25e18
+		}
+	},
+	["allFloors"] = {},
+	["maxStackCapacity"] = v_u_2.BASE_CAPACITY,
+	["getStationFloor"] = function(p3) -- name: getStationFloor
+		local v4 = p3 / 6
+		return math.ceil(v4)
+	end,
+	["isStackRaiseLive"] = function() -- name: isStackRaiseLive
+		-- upvalues: (copy) v_u_1
+		return v_u_1:GetAttribute("StackRaiseLive") == true
+	end
+}
+for v6, v7 in v_u_5.floors do
+	v_u_5.allFloors[v6] = v7
+end
+for v8, v9 in v_u_5.raisedFloors do
+	v_u_5.allFloors[v8] = v9
+end
+function v_u_5.getStackCapacity(p10) -- name: getStackCapacity
+	-- upvalues: (copy) v_u_2, (copy) v_u_5
+	if typeof(p10) == "Instance" then
+		local v11 = p10:GetAttribute("StackCapacity")
+		if typeof(v11) == "number" then
+			return v11
+		else
+			return v_u_2.BASE_CAPACITY
+		end
+	else
+		if typeof(p10) ~= "table" then
+			return v_u_2.BASE_CAPACITY
+		end
+		local v12 = v_u_2.getCapacity
+		local v13 = p10.stackPacks
+		local v14 = tonumber(v13) or 0
+		local v15 = p10.floorsUnlocked
+		return v12(v14, tonumber(v15) or 1, v_u_5.isStackRaiseLive())
+	end
+end
+function v_u_5.onStackRaiseChanged(p_u_16) -- name: onStackRaiseChanged
+	-- upvalues: (copy) v_u_1, (copy) v_u_5
+	return v_u_1:GetAttributeChangedSignal("StackRaiseLive"):Connect(function()
+		-- upvalues: (ref) v_u_5, (copy) p_u_16
+		local v17 = v_u_5.isStackRaiseLive()
+		for v18, v21 in v_u_5.raisedFloors do
+			local v20 = v_u_5.floors
+			if not v17 then
+				local v21 = nil
+			end
+			v20[v18] = v21
+		end
+		v_u_5.waxStationCount = not v17 and 18 or v_u_5.totalWaxStationCount
+		p_u_16(v_u_5.isStackRaiseLive())
+	end)
+end
+local v22 = v_u_5.isStackRaiseLive()
+local function v28() -- name: applyStackRaise
+	-- upvalues: (copy) v_u_5
+	local v23 = v_u_5.isStackRaiseLive()
+	for v24, v27 in v_u_5.raisedFloors do
+		local v26 = v_u_5.floors
+		if not v23 then
+			local v27 = nil
+		end
+		v26[v24] = v27
+	end
+	v_u_5.waxStationCount = not v23 and 18 or v_u_5.totalWaxStationCount
+end
+for v29, v32 in v_u_5.raisedFloors do
+	local v31 = v_u_5.floors
+	if not v22 then
+		local v32 = nil
+	end
+	v31[v29] = v32
+end
+v_u_5.waxStationCount = not v22 and 18 or v_u_5.totalWaxStationCount
+v_u_1:GetAttributeChangedSignal("StackRaiseLive"):Connect(v28)
+return v_u_5
