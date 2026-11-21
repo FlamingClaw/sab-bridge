@@ -1,0 +1,122 @@
+{
+  Keys = {
+    [1] = "Common",
+    [2] = "Rare",
+    [3] = "Epic",
+    [4] = "Legendary",
+    [5] = "Mythic",
+    [6] = "Celestial",
+    [7] = "Divine",
+    [8] = "Dream",
+    [9] = "Sugar Rush",
+    [10] = "Picnic",
+  },
+  Values = {
+    Celestial = {
+      squishies = {
+        [1] = "WatermelonButter",
+        [2] = "StrawberryMatchaButter",
+        [3] = "DragonfruitButter",
+        [4] = "PurinButter",
+        [5] = "UbeButter",
+      },
+      weight = 1,
+    },
+    Common = {
+      squishies = {
+        [1] = "SaltedButter",
+        [2] = "SugarButter",
+        [3] = "ChocolateButter",
+        [4] = "PeanutButter",
+      },
+      weight = 44,
+    },
+    Divine = {
+      squishies = {
+        [1] = "PeachButter",
+        [2] = "PistachioButter",
+        [3] = "SoufflePancakeButter",
+        [4] = "MintChocoButter",
+        [5] = "StrawberryDaifukuButter",
+      },
+      weight = 0.5,
+    },
+    Dream = {
+      focusWeight = 0.417,
+      squishies = {
+        [1] = "ChurroButter",
+        [2] = "StrawberryDonutButter",
+        [3] = "HoneyToastButter",
+        [4] = "ChocolateFountainButter",
+        [5] = "CremeBruleeButter",
+      },
+      weight = 0.25,
+    },
+    Epic = {
+      squishies = {
+        [1] = "CakeButter",
+        [2] = "OrangeButter",
+        [3] = "MacaronButter",
+        [4] = "GrapeButter",
+        [5] = "PopcornButter",
+        [6] = "MuffinButter",
+      },
+      weight = 15,
+    },
+    Legendary = {
+      squishies = {
+        [1] = "GummyButter",
+        [2] = "DubaiButter",
+        [3] = "TanghuluButter",
+        [4] = "BlossomButter",
+        [5] = "CookieButter",
+        [6] = "SpicyButter",
+      },
+      weight = 10,
+    },
+    Mythic = {
+      squishies = {
+        [1] = "CottonCandyButter",
+        [2] = "BobaButter",
+        [3] = "MochiButter",
+        [4] = "IcecreamButter",
+        [5] = "RoyalButter",
+        [6] = "MozzarellaButter",
+        [7] = "MatchaButter",
+      },
+      weight = 5,
+    },
+    Picnic = {
+      focusWeight = 0.328,
+      squishies = {
+        [1] = "CantaloupeButter",
+        [2] = "CinnamonRollButter",
+        [3] = "StrawberryShortcakeButter",
+        [4] = "BreakfastButter",
+        [5] = "ApplePieButter",
+      },
+      weight = 0.0625,
+    },
+    Rare = {
+      squishies = {
+        [1] = "MarshmellowButter",
+        [2] = "StrawberryButter",
+        [3] = "CakePopButter",
+        [4] = "BlueberryButter",
+        [5] = "NeedohButter",
+      },
+      weight = 25,
+    },
+    ["Sugar Rush"] = {
+      focusWeight = 0.363,
+      squishies = {
+        [1] = "CherryButter",
+        [2] = "StrawberryCrepeButter",
+        [3] = "CreamPuffButter",
+        [4] = "CheesecakeButter",
+        [5] = "TiramisuButter",
+      },
+      weight = 0.125,
+    },
+  },
+}
