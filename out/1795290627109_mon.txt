@@ -1,11 +1,9 @@
-tick 45 | running true | free stations 11 | team farm | fps 8 mem 865
-status: rolled Starfruit Butter [Dotonbori] - not ticked (sold out)
+tick 46 | running true | free stations 11 | team farm | fps 10 mem 893
+status: on pad: Tanghulu Butter [Legendary] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6030322553529076e+23 | waxes: 13
+cash: 2.6041730290409077e+23 | waxes: 13
 --- farm log ---
-13:58:33 Sugar Rush Crate is not ticked - leaving it to the game
-13:58:39 ADOPTED Ostrich
 13:59:01 COLLECTED (manual pad) no cash change seen
 14:00:01 COLLECTED (manual pad) +$116.17Qi
 14:00:35 Sugar Rush Crate is waiting on your stand
@@ -30,6 +28,8 @@ cash: 2.6030322553529076e+23 | waxes: 13
 14:08:32 HELPED cason's wax (station 10)
 14:08:43 Picnic Crate is waiting on your stand
 14:08:43 Picnic Crate is not ticked - leaving it to the game
+14:09:01 COLLECTED (manual pad) +$114.08Qi
+14:09:07 HELPED Jay's wax (station 15)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.6030322553529076e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795291735.553379
+posted 1795291760.60118
