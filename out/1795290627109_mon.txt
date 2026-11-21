@@ -1,11 +1,9 @@
-tick 30 | running true | free stations 11 | team farm | fps 4 mem 976
-status: no result on pad (auto-roll running)
+tick 31 | running true | free stations 11 | team farm | fps 10 mem 975
+status: on pad: Strawberry Shortcake Butter [Picnic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.5961202355529074e+23 | waxes: 13
+cash: 2.5972819195529075e+23 | waxes: 13
 --- farm log ---
-13:56:50 HELPED cason's wax (station 11)
-13:56:54 HELPED cason's wax (station 12)
 13:56:57 ROLL LycheeButter [Dotonbori] = TARGET
 13:56:58 HELPED Jay's wax (station 16)
 13:57:00 COLLECTED (manual pad) +$116.17Qi
@@ -30,6 +28,8 @@ cash: 2.5961202355529074e+23 | waxes: 13
 14:02:01 COLLECTED (manual pad) +$116.17Qi
 14:02:37 Sugar Rush Crate is waiting on your stand
 14:02:37 Sugar Rush Crate is not ticked - leaving it to the game
+14:02:39 HELPED Lyricalone0's wax (station 5)
+14:03:01 COLLECTED (manual pad) +$116.17Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -42,4 +42,4 @@ cash: 2.5961202355529074e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291359.453802
+posted 1795291384.546314
