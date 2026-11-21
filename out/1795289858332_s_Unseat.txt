@@ -1,0 +1,52 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = require(v_u_2:WaitForChild("Packages"):WaitForChild("SitService"))
+return {
+	["release"] = function(p5) -- name: release
+		-- upvalues: (copy) v_u_1, (copy) v_u_4, (copy) v_u_3, (copy) v_u_2
+		local v6
+		if p5 then
+			v6 = v_u_1:GetPlayerFromCharacter(p5)
+		else
+			v6 = p5
+		end
+		local v7
+		if p5 then
+			v7 = p5:FindFirstChildOfClass("Humanoid")
+		else
+			v7 = p5
+		end
+		if not (p5 and (v6 and v7)) then
+			return false
+		end
+		local v8 = v_u_4.IsSitting(v6)
+		local v9 = v7.SeatPart
+		if v9 then
+			v8 = true
+			for _, v10 in v9:GetChildren() do
+				if not v10:IsA("Weld") or (v10.Name ~= "SeatWeld" or not (v10.Part1 and v10.Part1:IsDescendantOf(p5))) then
+					continue
+				end
+				v10:Destroy()
+			end
+		end
+		if not v8 then
+			return false
+		end
+		if v_u_3:IsServer() then
+			v_u_4.Unsit(v6, true)
+			v7.Sit = false
+			return true
+		end
+		local v11 = p5:FindFirstChild("HumanoidRootPart")
+		if v11 then
+			v11 = v11:FindFirstChild("SitServiceWeld")
+		end
+		if v11 then
+			v11:Destroy()
+		end
+		v_u_2:WaitForChild("Remotes"):WaitForChild("LeaveSeat"):FireServer()
+		return true
+	end
+}
