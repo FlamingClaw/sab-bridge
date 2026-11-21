@@ -1,0 +1,49 @@
+#1795290539901 OK in 0.01s
+Caps	{
+  cashGiftPerMinute = 9,
+  cratePulls = 4,
+  glaze = 0.25,
+  glazeUp = 0.5,
+  headStart = 0.4,
+  income = 0.5,
+  longWax = 0.3,
+  luck = 3,
+  newFind = 2,
+  offline = 1,
+  price = 0.25,
+  rollSpeed = 0.4,
+  waxSpeed = 0.25,
+  waxStirPerMinute = 30,
+}
+CosmicCaps	{
+  StarWhale = 0.1,
+}
+CappedKinds	{
+  [1] = "income",
+  [2] = "price",
+  [3] = "waxSpeed",
+  [4] = "offline",
+  [5] = "luck",
+  [6] = "glaze",
+  [7] = "glazeUp",
+  [8] = "headStart",
+  [9] = "longWax",
+  [10] = "newFind",
+  [11] = "rollSpeed",
+}
+Restock	{
+  product = "PetRestock",
+}	| Wish	{
+  cashShare = 2,
+  duration = 1200,
+  maxStacks = 5,
+  mult = 10,
+  product = "PetWish",
+  stackPriceGrowth = 3,
+}
+Ostrich	base	0.15	big	0.22499999999999998	huge	0.2625	| capGroup	true	rollSpeed
+Tiger	base	0.1	big	0.15000000000000002	huge	0.17500000000000002	| capGroup	true	glazeUp
+StarWhale	base	0.35	big	0.5249999999999999	huge	0.6124999999999999	| capGroup	true	cosmic:StarWhale
+CFG.Pets:	BobaAxolotl{bwf1} Elephant{bwf1} Goat{bwf2} Goldfish{bwf1} Kangaroo{bwf2} Kitsune{bwf1} Snail{bwf1} Triceratops{bwf1} Unicorn{bwf3}
+PetBuy	true	PetWish	true	AutoFuse	true	AutoBuild	true
+activeWish	false	ReplicatedStorage.Modules.PetInfo:207: attempt to iterate over a nil value
