@@ -1,12 +1,9 @@
-tick 78 | running true | free stations 11 | team farm | fps 8 mem 880
-status: rolled Gummy Butter [Legendary] - not ticked (sold out)
+tick 79 | running true | free stations 11 | team farm | fps 12 mem 882
+status: rolled Mochi Butter [Mythic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6186150845289044e+23 | waxes: 13
+cash: 2.6197303011689043e+23 | waxes: 13
 --- farm log ---
-14:14:48 Sugar Rush Crate is not ticked - leaving it to the game
-14:15:01 COLLECTED (manual pad) +$111.52Qi
-14:15:19 HELPED Jay's wax (station 14)
 14:15:23 HELPED Jay's wax (station 17)
 14:15:28 ADOPTED Ostrich
 14:16:01 COLLECTED (manual pad) +$111.52Qi
@@ -30,6 +27,9 @@ cash: 2.6186150845289044e+23 | waxes: 13
 14:21:02 COLLECTED (manual pad) no cash change seen
 14:21:46 HELPED cason's wax (station 17)
 14:22:02 COLLECTED (manual pad) +$111.52Qi
+14:22:56 Sugar Rush Crate is waiting on your stand
+14:22:56 Sugar Rush Crate is not ticked - leaving it to the game
+14:23:02 COLLECTED (manual pad) +$111.52Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.6186150845289044e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292563.497834
+posted 1795292588.543896
