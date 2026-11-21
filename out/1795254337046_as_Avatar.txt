@@ -1,0 +1,441 @@
+local v_u_1 = game:GetService("CollectionService")
+local v_u_2 = game:GetService("Debris")
+local v_u_3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = game:GetService("TweenService")
+local v6 = require(v_u_3:WaitForChild("Modules"):WaitForChild("AdminShowConfig"))
+local v_u_7 = require(script.Parent.Cinematic)
+local v_u_8 = require(script.Flight)
+local v_u_9 = require(script.Fx)
+local v_u_10 = require(script.Puppet)
+local v_u_11 = {}
+local v_u_12 = v6.Show
+local v_u_13 = v_u_3.AdminShow
+local v_u_14 = TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_15 = {
+	"RightHand",
+	"LeftHand",
+	"Right Arm",
+	"Left Arm"
+}
+local v_u_16 = {}
+local v_u_17 = false
+local v_u_18 = nil
+local v_u_19 = nil
+local function v_u_30(p20, p21, p22, p23) -- name: turnTowardCamera
+	local v24 = p20.Base:VectorToObjectSpace(p21 - p20.Base.Position)
+	if v24.X * v24.X + v24.Z * v24.Z >= 1 then
+		local v25 = -v24.X
+		local v26 = -v24.Z
+		local v27 = (math.atan2(v25, v26) - p20.Yaw + 3.141592653589793) % 6.283185307179586 - 3.141592653589793
+		if math.abs(v27) > 0.5235987755982988 then
+			p20.TurnPendingSince = p20.TurnPendingSince or p22
+			if p22 - p20.TurnPendingSince >= 0.7 then
+				p20.Turning = true
+			end
+		else
+			p20.TurnPendingSince = nil
+		end
+		if p20.Turning then
+			local v28 = p20.Yaw
+			local v29 = p23 * 1.3
+			p20.Yaw = v28 + v27 * math.min(1, v29)
+			if math.abs(v27) < 0.05235987755982989 then
+				p20.Turning = false
+			end
+		end
+	end
+end
+local function v_u_41(p31) -- name: step
+	-- upvalues: (copy) v_u_16, (copy) v_u_8, (copy) v_u_30
+	local v32 = os.clock()
+	local v33 = v32 * 1.1
+	local v34 = math.sin(v33) * 1.8
+	local v35 = v32 * 0.5
+	local v36 = math.sin(v35) * 0.06
+	local v37 = workspace.CurrentCamera.CFrame.Position
+	for _, v38 in v_u_16 do
+		if v38.Flight then
+			v38.Root.CFrame = v_u_8.Step(v38, v32, p31)
+			v38.Yaw = 0
+			v38.Turning = false
+			v38.TurnPendingSince = nil
+		else
+			local v39 = (v32 - v38.LandedAt) / 1.5
+			local v40 = math.clamp(v39, 0, 1)
+			v_u_30(v38, v37, v32, p31)
+			v38.Root.CFrame = v38.Base * CFrame.Angles(0, v38.Yaw, 0) * CFrame.new(0, v34 * v40 + v38.Offset.Value, 0) * CFrame.Angles(0, v36 * v40, 0)
+		end
+		if not v38.Puppet or not v38.Flight and (v38.Root.Position - v37).Magnitude > 1500 then
+			continue
+		end
+		v38.Puppet:Update(p31)
+	end
+end
+local function v_u_45() -- name: refreshPower
+	-- upvalues: (copy) v_u_3, (copy) v_u_12, (copy) v_u_16, (copy) v_u_9
+	local v42 = v_u_3.AdminShow
+	local v43 = (tonumber(v42:GetAttribute("MoneyMult")) or 1) >= v_u_12.PowerMoney
+	for _, v44 in v_u_16 do
+		if v44.Leaving then
+			continue
+		end
+		v_u_9.Power(v44, v43)
+	end
+end
+local function v_u_67(p46, p47, p48) -- name: build
+	-- upvalues: (copy) v_u_12, (copy) v_u_13, (copy) v_u_10, (copy) v_u_4, (copy) v_u_8
+	local v49 = p47:Clone()
+	local v50 = p46:GetAttribute("AvatarScale") or v_u_12.AvatarScale
+	v49:ScaleTo(v50)
+	v49:PivotTo(p46.CFrame)
+	local v51, v52 = v49:GetBoundingBox()
+	local v53 = p46.Position.Y - (v51.Position.Y - v52.Y / 2)
+	local v54 = v49:FindFirstChildOfClass("Humanoid")
+	if v54 then
+		v54.BreakJointsOnDeath = false
+		v54:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+	end
+	local v55 = v49:FindFirstChild("Head") or v49.PrimaryPart
+	local v56 = v_u_13.AvatarName:Clone()
+	v56.Adornee = v55
+	v56.Parent = v49
+	local v57 = v_u_13.AvatarBubble:Clone()
+	v57.Adornee = v55
+	v57.Parent = v49
+	local v58 = {
+		["Model"] = nil,
+		["Root"] = nil,
+		["Base"] = nil,
+		["Feet"] = nil,
+		["Scale"] = nil,
+		["HipHeight"] = nil,
+		["Offset"] = nil,
+		["Animator"] = nil,
+		["Puppet"] = nil,
+		["NameTag"] = nil,
+		["Bubble"] = nil,
+		["Tracks"] = nil,
+		["Dance"] = nil,
+		["Flight"] = nil,
+		["Trail"] = nil,
+		["Glow"] = nil,
+		["Power"] = nil,
+		["LandedAt"] = nil,
+		["Leaving"] = false,
+		["Yaw"] = 0,
+		["Turning"] = false,
+		["TurnPendingSince"] = nil,
+		["Model"] = v49,
+		["Root"] = v49.PrimaryPart,
+		["Base"] = p46.CFrame + Vector3.new(0, v53, 0),
+		["Feet"] = p46.Position,
+		["Scale"] = v50
+	}
+	local v59
+	if v54 then
+		v59 = v54.HipHeight
+	else
+		v59 = 2 * v50
+	end
+	v58.HipHeight = v59
+	v58.Offset = Instance.new("NumberValue")
+	if v54 then
+		v54 = v54:FindFirstChildOfClass("Animator")
+	end
+	v58.Animator = v54
+	v58.Puppet = v_u_10.new(v49)
+	v58.NameTag = v56
+	v58.Bubble = v57.Bubble
+	v58.Tracks = {}
+	v58.LandedAt = os.clock() - 1.5
+	if p48 then
+		v49:PivotTo(p46.CFrame + Vector3.new(0, 4000, 0))
+	end
+	v49.Parent = p46.Parent
+	v_u_4.Heartbeat:Wait()
+	local v60, v61 = v49:GetBoundingBox()
+	local v62 = v60.Position.Y + v61.Y / 2 - v55.Position.Y + v56.Size.Y.Scale / 2
+	v56.StudsOffsetWorldSpace = Vector3.new(0, v62, 0)
+	local v63 = v_u_12.IdleAnimation
+	local v64 = Enum.AnimationPriority.Idle
+	local v65
+	if v58.Animator then
+		v65 = v58.Tracks[v63]
+		if not v65 then
+			local v66 = Instance.new("Animation")
+			v66.AnimationId = ("rbxassetid://%*"):format(v63)
+			v65 = v58.Animator:LoadAnimation(v66)
+			v65.Looped = true
+			v65.Priority = v64
+			v58.Tracks[v63] = v65
+		end
+	else
+		v65 = nil
+	end
+	if v65 then
+		v65:Play()
+	end
+	if p48 then
+		v_u_8.Start(v58, "Arrive")
+	end
+	return v58
+end
+local function v_u_70(p68) -- name: forEachPuppet
+	-- upvalues: (copy) v_u_16
+	for _, v69 in v_u_16 do
+		if not v69.Puppet or (v69.Leaving or v69.Flight) then
+			continue
+		end
+		p68(v69.Puppet, v69)
+	end
+end
+local function v_u_77(p71) -- name: nearestToCamera
+	local v72 = workspace.CurrentCamera.CFrame.Position
+	local v73 = (1 / 0)
+	local v74 = nil
+	for _, v75 in p71 do
+		local v76 = (v75.Feet - v72).Magnitude
+		if v76 >= v73 then
+			continue
+		end
+		v74 = v75
+		v73 = v76
+	end
+	return v74
+end
+local function v_u_85(p78) -- name: arrive
+	-- upvalues: (copy) v_u_13, (copy) v_u_12, (ref) v_u_17, (copy) v_u_16, (copy) v_u_1, (copy) v_u_67, (ref) v_u_18, (copy) v_u_4, (copy) v_u_41, (copy) v_u_45, (copy) v_u_77, (copy) v_u_7, (copy) v_u_8
+	local v79 = v_u_13:WaitForChild(v_u_12.HostName)
+	if v_u_17 then
+		for _, v80 in v_u_16 do
+			if v80.Leaving then
+				continue
+			end
+			return
+		end
+		local v81 = {}
+		for _, v82 in v_u_1:GetTagged("AdminShowStage") do
+			if not v82:IsA("BasePart") then
+				continue
+			end
+			local v83 = v_u_67(v82, v79, p78)
+			local v84 = v_u_16
+			table.insert(v84, v83)
+			table.insert(v81, v83)
+		end
+		if not v_u_18 then
+			v_u_18 = v_u_4.PreSimulation:Connect(v_u_41)
+		end
+		v_u_45()
+		if p78 then
+			p78 = v_u_77(v81)
+		end
+		if p78 then
+			v_u_7.Entrance(p78, v_u_8.Duration("Arrive"), v_u_12.HostName)
+		end
+	end
+end
+local function v_u_88(p86) -- name: remove
+	-- upvalues: (copy) v_u_16, (ref) v_u_18
+	local v87 = table.find(v_u_16, p86)
+	if v87 then
+		table.remove(v_u_16, v87)
+	end
+	p86.Model:Destroy()
+	p86.Offset:Destroy()
+	if #v_u_16 == 0 and v_u_18 then
+		v_u_18:Disconnect()
+		v_u_18 = nil
+	end
+end
+local function v_u_91() -- name: leave
+	-- upvalues: (copy) v_u_16, (copy) v_u_88, (copy) v_u_8
+	for _, v_u_89 in v_u_16 do
+		if v_u_89.Leaving then
+			continue
+		end
+		v_u_89.Leaving = true
+		if v_u_89.Dance then
+			v_u_89.Dance:Stop(0.2)
+			v_u_89.Dance = nil
+		end
+		if v_u_89.Flight then
+			task.defer(v_u_88, v_u_89)
+		else
+			local v90 = {
+				["OnFinish"] = function() -- name: OnFinish
+					-- upvalues: (ref) v_u_88, (copy) v_u_89
+					v_u_88(v_u_89)
+				end
+			}
+			v_u_8.Start(v_u_89, "Leave", v90)
+		end
+	end
+end
+local function v_u_98(p92, p93) -- name: showBubble
+	-- upvalues: (ref) v_u_19, (copy) v_u_16, (copy) v_u_5, (copy) v_u_14
+	local v_u_94 = {}
+	v_u_19 = v_u_94
+	for _, v95 in v_u_16 do
+		local v96 = v95.Bubble
+		v96.Text.Text = p92
+		v96.UIScale.Scale = 0.6
+		v96.Visible = true
+		v_u_5:Create(v96.UIScale, v_u_14, {
+			["Scale"] = 1
+		}):Play()
+	end
+	task.delay(p93, function()
+		-- upvalues: (ref) v_u_19, (copy) v_u_94, (ref) v_u_16
+		if v_u_19 == v_u_94 then
+			for _, v97 in v_u_16 do
+				v97.Bubble.Visible = false
+			end
+		end
+	end)
+end
+local function v_u_104(p99, p100) -- name: emitCash
+	-- upvalues: (copy) v_u_15, (copy) v_u_13, (copy) v_u_2
+	for _, v101 in v_u_15 do
+		local v102 = p99.Model:FindFirstChild(v101)
+		if not v102 then
+			continue
+		end
+		local v_u_103 = v_u_13.GiantCash:Clone()
+		v_u_103.Enabled = true
+		v_u_103.Parent = v102
+		task.delay(p100, function()
+			-- upvalues: (copy) v_u_103, (ref) v_u_2
+			v_u_103.Enabled = false
+			v_u_2:AddItem(v_u_103, 5)
+		end)
+	end
+end
+function v_u_11.Typing(p_u_105) -- name: Typing
+	-- upvalues: (copy) v_u_98, (copy) v_u_70
+	v_u_98("\226\128\162 \226\128\162 \226\128\162", p_u_105 + 0.3)
+	v_u_70(function(p106)
+		-- upvalues: (copy) p_u_105
+		p106:SetMood("Typing", p_u_105 + 0.3)
+	end)
+end
+function v_u_11.Speak(p107) -- name: Speak
+	-- upvalues: (copy) v_u_98, (copy) v_u_70
+	local v108 = #string.split(p107, " ") * 0.35 + 2.2
+	local v_u_109 = math.clamp(v108, 3, 8)
+	v_u_98(p107, v_u_109)
+	v_u_70(function(p110)
+		-- upvalues: (copy) v_u_109
+		p110:SetMood("Talking", v_u_109)
+	end)
+end
+function v_u_11.Gesture(p_u_111, p_u_112) -- name: Gesture
+	-- upvalues: (copy) v_u_70
+	v_u_70(function(p113)
+		-- upvalues: (copy) p_u_111, (copy) p_u_112
+		p113:Play(p_u_111, p_u_112)
+	end)
+end
+function v_u_11.Emote(p114) -- name: Emote
+	-- upvalues: (copy) v_u_12, (copy) v_u_11, (copy) v_u_16
+	if table.find(v_u_12.Gestures, p114) then
+		v_u_11.Gesture(p114)
+		return
+	else
+		local v115 = v_u_12.Dances[p114]
+		if v115 then
+			for _, v_u_116 in v_u_16 do
+				if v_u_116.Flight or v_u_116.Leaving then
+					continue
+				end
+				if v_u_116.Dance then
+					v_u_116.Dance:Stop(0.2)
+				end
+				local v117 = Enum.AnimationPriority.Action
+				local v_u_118
+				if v_u_116.Animator then
+					v_u_118 = v_u_116.Tracks[v115]
+					if not v_u_118 then
+						local v119 = Instance.new("Animation")
+						v119.AnimationId = ("rbxassetid://%*"):format(v115)
+						v_u_118 = v_u_116.Animator:LoadAnimation(v119)
+						v_u_118.Looped = true
+						v_u_118.Priority = v117
+						v_u_116.Tracks[v115] = v_u_118
+					end
+				else
+					v_u_118 = nil
+				end
+				if not v_u_118 then
+					continue
+				end
+				v_u_118:Play(0.2)
+				v_u_116.Dance = v_u_118
+				task.delay(10, function()
+					-- upvalues: (copy) v_u_116, (copy) v_u_118
+					if v_u_116.Dance == v_u_118 then
+						v_u_118:Stop(0.4)
+						v_u_116.Dance = nil
+					end
+				end)
+			end
+			v_u_11.Gesture("Dance", {
+				["Seconds"] = 10
+			})
+		else
+			warn((("[AdminShow.Avatar] Unknown emote \"%*\""):format(p114)))
+		end
+	end
+end
+function v_u_11.ThrowCash(p120) -- name: ThrowCash
+	-- upvalues: (copy) v_u_16, (copy) v_u_104, (copy) v_u_11
+	for _, v121 in v_u_16 do
+		v_u_104(v121, p120)
+	end
+	v_u_11.Gesture("Throw", {
+		["Seconds"] = p120
+	})
+end
+function v_u_11.Fly(p122) -- name: Fly
+	-- upvalues: (copy) v_u_16, (copy) v_u_8, (copy) v_u_104
+	for _, v_u_123 in v_u_16 do
+		if v_u_123.Leaving or v_u_123.Flight then
+			continue
+		end
+		if v_u_123.Dance then
+			v_u_123.Dance:Stop(0.2)
+			v_u_123.Dance = nil
+		end
+		v_u_8.Start(v_u_123, "Swoop", {
+			["OnCash"] = p122.Cash and function(p124)
+				-- upvalues: (ref) v_u_104, (copy) v_u_123
+				v_u_104(v_u_123, p124)
+			end or nil
+		})
+	end
+end
+function v_u_11.Init() -- name: Init
+	-- upvalues: (copy) v_u_3, (copy) v_u_12, (ref) v_u_17, (copy) v_u_85, (copy) v_u_91, (copy) v_u_45
+	local function v129() -- name: refresh
+		-- upvalues: (ref) v_u_3, (ref) v_u_12, (ref) v_u_17, (ref) v_u_85, (ref) v_u_91
+		local v125 = v_u_3:GetAttribute(v_u_12.AvatarAttribute) == true
+		if v125 == v_u_17 then
+			return
+		else
+			v_u_17 = v125
+			if v125 then
+				local v126 = v_u_3
+				local v127 = v_u_12.AvatarAtAttribute
+				local v128 = tonumber(v126:GetAttribute(v127)) or 0
+				task.spawn(v_u_85, workspace:GetServerTimeNow() - v128 <= v_u_12.FreshWindow)
+			else
+				task.spawn(v_u_91)
+			end
+		end
+	end
+	v_u_3:GetAttributeChangedSignal(v_u_12.AvatarAttribute):Connect(v129)
+	v_u_3:WaitForChild("AdminShow"):GetAttributeChangedSignal("MoneyMult"):Connect(v_u_45)
+	v129()
+end
+return v_u_11
