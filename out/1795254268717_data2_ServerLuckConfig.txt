@@ -1,0 +1,10 @@
+{
+  Ceiling = 1.5,
+  Color = Color3(0.0823529, 1, 0),
+  DurationSeconds = 900,
+  Icon = "🍀",
+  Name = "Server Luck",
+  Owner = "ServerLuck",
+  StateAttribute = "ServerLuck",
+  Value = 1.5,
+}
