@@ -1,8 +1,8 @@
-tick 5 | running true | free stations 18 | team farm | fps 10 mem 515
-status: rolled Apple Pie Butter [Picnic] - not ticked (sold out)
+tick 6 | running true | free stations 18 | team farm | fps 14 mem 513
+status: on pad: Apple Pie Butter [Picnic] - not ticked
 ix: index: complete | upgrades: none better than your stack - stations kept free | crate: PicnicCrate | shower got 0 miss 0
 rules: adv:;crates:PicnicCrate | AR true
-cash: 2.565610015050945e+23 | waxes: 0
+cash: 2.5664251702509453e+23 | waxes: 0
 --- farm log ---
 12:09:24 loaded config apple pie
 12:09:24 v26 loaded
@@ -40,4 +40,4 @@ cash: 2.565610015050945e+23 | waxes: 0
 12:10:20 ATTR SpeedMult=1
 12:10:20 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 12:10:20 BEST BUTTER NOW applepie
-posted 1795284721.448957
+posted 1795284746.496941
