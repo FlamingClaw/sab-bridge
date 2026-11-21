@@ -1,0 +1,311 @@
+local v_u_9 = {
+	["note"] = {
+		["vibes"] = nil,
+		["vibeMax"] = 3,
+		["rules"] = nil,
+		["plans"] = nil,
+		["planMax"] = 2,
+		["expiry"] = nil,
+		["saveCooldown"] = 20,
+		["viewCache"] = 600,
+		["vibes"] = {
+			{
+				["id"] = "cozy",
+				["text"] = "\240\159\140\191 Chill & cozy"
+			},
+			{
+				["id"] = "new",
+				["text"] = "\240\159\145\139 Newbies welcome"
+			},
+			{
+				["id"] = "daily",
+				["text"] = "\240\159\147\133 Daily stackers"
+			},
+			{
+				["id"] = "helpers",
+				["text"] = "\240\159\164\157 Wax helpers"
+			},
+			{
+				["id"] = "quests",
+				["text"] = "\240\159\147\156 Quest lovers"
+			},
+			{
+				["id"] = "race",
+				["text"] = "\240\159\143\134 Race to the top"
+			},
+			{
+				["id"] = "collect",
+				["text"] = "\240\159\167\136 Butter collectors"
+			},
+			{
+				["id"] = "fun",
+				["text"] = "\240\159\142\137 Just for fun"
+			}
+		},
+		["rules"] = {
+			{
+				["id"] = "kind",
+				["text"] = "\240\159\146\155 Be kind"
+			},
+			{
+				["id"] = "wax",
+				["text"] = "\240\159\164\157 Help waxes"
+			},
+			{
+				["id"] = "quests",
+				["text"] = "\240\159\147\156 Do guild quests"
+			},
+			{
+				["id"] = "thanks",
+				["text"] = "\240\159\153\143 Say thanks"
+			},
+			{
+				["id"] = "race",
+				["text"] = "\240\159\143\129 Join the race"
+			},
+			{
+				["id"] = "rest",
+				["text"] = "\240\159\152\180 Breaks are OK"
+			}
+		},
+		["plans"] = {
+			{
+				["id"] = "league",
+				["text"] = "\226\172\134\239\184\143 Climb a league"
+			},
+			{
+				["id"] = "quests",
+				["text"] = "\240\159\147\156 Finish all quests"
+			},
+			{
+				["id"] = "upgrade",
+				["text"] = "\240\159\143\166 Save for an upgrade"
+			},
+			{
+				["id"] = "rare",
+				["text"] = "\226\156\168 Find rare butters"
+			},
+			{
+				["id"] = "help",
+				["text"] = "\240\159\164\157 Help every wax"
+			},
+			{
+				["id"] = "chill",
+				["text"] = "\240\159\140\191 Chill week"
+			}
+		},
+		["expiry"] = {
+			{
+				["id"] = "never",
+				["text"] = "Never",
+				["secs"] = 0
+			},
+			{
+				["id"] = "1d",
+				["text"] = "24 h",
+				["secs"] = 86400
+			},
+			{
+				["id"] = "3d",
+				["text"] = "3 days",
+				["secs"] = 259200
+			},
+			{
+				["id"] = "1w",
+				["text"] = "1 week",
+				["secs"] = 604800
+			}
+		}
+	},
+	["req"] = {
+		["ips"] = {
+			0,
+			1000,
+			1000000,
+			1000000000,
+			1000000000000,
+			1000000000000000,
+			1e18,
+			1e21,
+			1e24
+		},
+		["activity"] = {
+			{
+				["id"] = "any",
+				["text"] = "Anyone welcome"
+			},
+			{
+				["id"] = "chill",
+				["text"] = "Chill"
+			},
+			{
+				["id"] = "daily",
+				["text"] = "Play daily"
+			},
+			{
+				["id"] = "active",
+				["text"] = "Very active"
+			}
+		}
+	},
+	["elder"] = {
+		["title"] = "Helper",
+		["max"] = 10,
+		["hintSeconds"] = 108000
+	},
+	["vote"] = {
+		["cooldown"] = 3,
+		["max"] = 3
+	},
+	["captain"] = {
+		["headAwayDays"] = 21
+	},
+	["board"] = {
+		["life"] = 1800,
+		["renew"] = 600,
+		["shown"] = 40,
+		["postCooldown"] = 20,
+		["styles"] = nil,
+		["styles"] = {
+			{
+				["id"] = "chill",
+				["text"] = "Chill"
+			},
+			{
+				["id"] = "daily",
+				["text"] = "Play daily"
+			},
+			{
+				["id"] = "active",
+				["text"] = "Very active"
+			},
+			{
+				["id"] = "helper",
+				["text"] = "Loves helping"
+			},
+			{
+				["id"] = "quests",
+				["text"] = "Does quests"
+			}
+		}
+	},
+	["hall"] = {
+		["open"] = false,
+		["floors"] = nil,
+		["places"] = nil,
+		["refresh"] = 60,
+		["spots"] = 30,
+		["medals"] = 12,
+		["floors"] = {
+			{
+				["level"] = 1,
+				["name"] = "Ground Floor",
+				["unlock"] = "Guild banner, the Captain\'s Note and every Bank upgrade you bought"
+			},
+			{
+				["level"] = 3,
+				["name"] = "Trophy Room",
+				["unlock"] = "A spot for every member, showing off their best butter"
+			},
+			{
+				["level"] = 6,
+				["name"] = "MVP Balcony",
+				["unlock"] = "Last week\'s MVPs on the podium"
+			},
+			{
+				["level"] = 10,
+				["name"] = "Medal Gallery",
+				["unlock"] = "Your guild\'s Weekly Cash places on the wall"
+			},
+			{
+				["level"] = 15,
+				["name"] = "Golden Roof",
+				["unlock"] = "A glowing golden butter crown on top"
+			}
+		},
+		["places"] = {
+			{
+				["name"] = "live",
+				["main"] = 80959592833753,
+				["hall"] = 0
+			},
+			{
+				["name"] = "test",
+				["main"] = 96695679533951,
+				["hall"] = 97413253604049
+			}
+		}
+	},
+	["hallPlaceOf"] = function(p1) -- name: hallPlaceOf
+		-- upvalues: (copy) v_u_9
+		for _, v2 in v_u_9.hall.places do
+			if v2.main ~= p1 or v2.hall == 0 then
+				continue
+			end
+			return v2.hall
+		end
+		return nil
+	end,
+	["mainPlaceOf"] = function(p3) -- name: mainPlaceOf
+		-- upvalues: (copy) v_u_9
+		for _, v4 in v_u_9.hall.places do
+			if v4.hall ~= p3 or v4.hall == 0 then
+				continue
+			end
+			return v4.main
+		end
+		return nil
+	end,
+	["isHallPlace"] = function() -- name: isHallPlace
+		-- upvalues: (copy) v_u_9
+		return v_u_9.mainPlaceOf(game.PlaceId) ~= nil
+	end,
+	["hallFloor"] = function(p5) -- name: hallFloor
+		-- upvalues: (copy) v_u_9
+		local v6 = 1
+		for v7, v8 in v_u_9.hall.floors do
+			if v8.level > p5 then
+				continue
+			end
+			v6 = v7
+		end
+		return v6
+	end,
+	["activityById"] = {},
+	["styleById"] = {},
+	["expiryById"] = {},
+	["vibeById"] = {},
+	["ruleById"] = {},
+	["planById"] = {}
+}
+for _, v10 in v_u_9.req.activity do
+	v_u_9.activityById[v10.id] = v10
+end
+for _, v11 in v_u_9.board.styles do
+	v_u_9.styleById[v11.id] = v11
+end
+for _, v12 in v_u_9.note.expiry do
+	v_u_9.expiryById[v12.id] = v12
+end
+for _, v13 in v_u_9.note.vibes do
+	v_u_9.vibeById[v13.id] = v13
+end
+for _, v14 in v_u_9.note.rules do
+	v_u_9.ruleById[v14.id] = v14
+end
+for _, v15 in v_u_9.note.plans do
+	v_u_9.planById[v15.id] = v15
+end
+function v_u_9.chipText(p16, p17, p18) -- name: chipText
+	local v19 = {}
+	for _, v20 in type(p16) ~= "table" and {} or p16 do
+		local v21 = p17[v20]
+		if not v21 then
+			continue
+		end
+		local v22 = v21.text
+		table.insert(v19, v22)
+	end
+	return table.concat(v19, p18 or "   ")
+end
+return v_u_9
