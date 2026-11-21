@@ -1,20 +1,9 @@
-tick 131 | running true | free stations 11 | team glaze | fps 12 mem 1166
-status: holding Sushi Butter - glaze team is on for a wax that is finishing, placing right after
-ix: index: 1 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
+tick 132 | running true | free stations 11 | team wax | fps 6 mem 1162
+status: waxing Sushi Butter (11 free)
+ix: index: 1 to get, 2 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.639823330423304e+23 | waxes: 13
+cash: 2.6405203897962992e+23 | waxes: 13
 --- farm log ---
-14:36:58 HELPED Sterling's wax (station 8)
-14:37:04 COLLECTED (manual pad) +$111.52Qi
-14:37:09 Picnic Crate is waiting on your stand
-14:37:09 Picnic Crate is not ticked - leaving it to the game
-14:38:12 COLLECTED (manual pad) no cash change seen
-14:38:55 help refused for Sterling's wax: Walk up to the wax station to help!
-14:39:09 COLLECTED (manual pad) no cash change seen
-14:39:12 Picnic Crate is waiting on your stand
-14:39:12 Picnic Crate is not ticked - leaving it to the game
-14:40:14 COLLECTED (manual pad) +$220.02Qi
-14:41:11 COLLECTED (manual pad) +$106.87Qi
 14:41:13 Picnic Crate is waiting on your stand
 14:41:13 Picnic Crate is not ticked - leaving it to the game
 14:41:56 health: 13 fps, 1109 MB (peak 1113)
@@ -30,6 +19,17 @@ cash: 2.639823330423304e+23 | waxes: 13
 14:44:32 BOUGHT Sushi Butter for $0 via hold
 14:44:53 INDEX: Starfruit Butter is in your Index now
 14:44:54 wax done on station 1: Starfruit Butter, no glaze (stack 101/150)
+14:45:06 INDEX: Sushi Butter is in your Index now
+14:45:06 team: wax - placing a butter
+14:45:07 wax done on station 2: Sushi Butter, no glaze (stack 102/150)
+14:45:09 WAXED Sushi Butter #5 at 1 via zap
+14:45:09 team: farm
+14:45:13 COLLECTED (manual pad) +$74.59Qi
+14:45:17 learned the Dotonbori order from its crate
+14:45:17 Dotonbori Crate is waiting on your stand
+14:45:21 Dotonbori Crate found waiting on your stand
+14:45:22 OPENED Dotonbori Crate -> Sushi Butter (no window)
+14:45:25 team: wax - placing a butter
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -46,4 +46,5 @@ cash: 2.639823330423304e+23 | waxes: 13
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
 14:44:54 DISCOVERED StarfruitButter nil
-posted 1795293902.327912
+14:45:07 DISCOVERED SushiButter nil
+posted 1795293927.435913
