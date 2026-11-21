@@ -1,0 +1,37 @@
+{
+  [1] = {
+    icon = "rbxassetid://116336617092152",
+    kind = "income",
+    seconds = 600,
+  },
+  [2] = {
+    icon = "rbxassetid://120472243404005",
+    kind = "income",
+    seconds = 900,
+  },
+  [3] = {
+    icon = "rbxassetid://115617927841633",
+    kind = "boost",
+    minutes = 15,
+    mult = 2,
+  },
+  [4] = {
+    icon = "rbxassetid://136142854759938",
+    kind = "income",
+    seconds = 1800,
+  },
+  [5] = {
+    kind = "butter",
+    rank = 3,
+  },
+  [6] = {
+    icon = "rbxassetid://134904982298371",
+    kind = "income",
+    seconds = 3600,
+  },
+  [7] = {
+    big = "x99 Luck Roll",
+    desc = "a great roll around your best butter!",
+    kind = "goldenpull",
+  },
+}
