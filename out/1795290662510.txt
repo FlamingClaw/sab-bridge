@@ -1,0 +1,50 @@
+#1795290662510 OK in 0.00s
+openProductId	3717664119
+minGapSeconds	120
+dropWeights	{
+  Celestial = {
+    CelestialCrate = 70,
+    RoyalCrate = 30,
+  },
+  Common = {
+    StarterCrate = 100,
+  },
+  Divine = {
+    CelestialCrate = 30,
+    DivineCrate = 70,
+  },
+  Dotonbori = {
+    DotonboriCrate = 70,
+    PicnicCrate = 30,
+  },
+  Dream = {
+    DivineCrate = 30,
+    DreamCrate = 70,
+  },
+  Epic = {
+    BakeryCrate = 70,
+    BerryCrate = 30,
+  },
+  Legendary = {
+    BakeryCrate = 30,
+    GourmetCrate = 70,
+  },
+  Mythic = {
+    GourmetCrate = 30,
+    RoyalCrate = 70,
+  },
+  Picnic = {
+    PicnicCrate = 70,
+    SugarRushCrate = 30,
+  },
+  Rare = {
+    BerryCrate = 70,
+    StarterCrate = 30,
+  },
+  ["Sugar Rush"] = {
+    DreamCrate = 30,
+    SugarRushCrate = 70,
+  },
+}
+pullsPerCrate	9
+testEveryOtherPull	false
