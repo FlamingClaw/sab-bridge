@@ -1,5 +1,5 @@
-tick 77 | running true | free stations 11 | team farm | fps 10 mem 883
-status: on pad: Mozzarella Butter [Mythic] - not ticked
+tick 78 | running true | free stations 11 | team farm | fps 8 mem 880
+status: rolled Gummy Butter [Legendary] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6186150845289044e+23 | waxes: 13
@@ -44,4 +44,4 @@ cash: 2.6186150845289044e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292538.373487
+posted 1795292563.497834
