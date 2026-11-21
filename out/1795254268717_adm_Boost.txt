@@ -1,0 +1,175 @@
+local v_u_1 = game:GetService("Debris")
+local v2 = game:GetService("Players")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("SoundService")
+local v_u_5 = game:GetService("TweenService")
+local v_u_6 = v2.LocalPlayer
+local v_u_7 = require(v3:WaitForChild("Modules"):WaitForChild("WeatherConfig"):WaitForChild("Nighttime"):WaitForChild("Layout"))
+local v_u_8 = v3:WaitForChild("SFX"):WaitForChild("LoveChime")
+local v_u_9 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_10 = TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v11 = {}
+local v_u_12 = (-1 / 0)
+local function v_u_16() -- name: sparks
+	-- upvalues: (copy) v_u_6, (copy) v_u_1
+	local v13 = v_u_6.Character
+	if v13 then
+		v13 = v13:FindFirstChild("HumanoidRootPart")
+	end
+	if v_u_6:GetAttribute("GraphicsLow") ~= true and v13 then
+		local v14 = Instance.new("Attachment")
+		v14.Name = "CampfireBoostSparks"
+		v14.Position = Vector3.new(0, 0.5, 0)
+		local v15 = Instance.new("ParticleEmitter")
+		v15.Texture = "rbxasset://textures/particles/forcefield_glow_main.dds"
+		v15.Color = ColorSequence.new(Color3.fromRGB(255, 205, 130), Color3.fromRGB(240, 110, 45))
+		v15.LightEmission = 0.3
+		v15.LightInfluence = 0
+		v15.Rate = 0
+		v15.Lifetime = NumberRange.new(0.8, 1.2)
+		v15.Speed = NumberRange.new(2, 4)
+		v15.SpreadAngle = Vector2.new(40, 40)
+		v15.EmissionDirection = Enum.NormalId.Top
+		v15.Drag = 1.5
+		v15.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 0) })
+		v15.Parent = v14
+		v14.Parent = v13
+		v15:Emit(6)
+		v_u_1:AddItem(v14, 2)
+	end
+end
+function v11.start() -- name: start
+	-- upvalues: (copy) v_u_6, (copy) v_u_5, (copy) v_u_7, (copy) v_u_9, (copy) v_u_8, (copy) v_u_4, (copy) v_u_1, (copy) v_u_16, (copy) v_u_10, (ref) v_u_12
+	local v_u_17 = true
+	local v_u_18 = nil
+	task.spawn(function()
+		-- upvalues: (ref) v_u_6, (ref) v_u_17, (ref) v_u_5, (ref) v_u_7, (ref) v_u_9, (ref) v_u_8, (ref) v_u_4, (ref) v_u_1, (ref) v_u_16, (ref) v_u_10, (ref) v_u_18, (ref) v_u_12
+		local v_u_19 = v_u_6:WaitForChild("PlayerGui"):WaitForChild("CampfireScreen")
+		if v_u_17 then
+			local v_u_20 = v_u_19:WaitForChild("Pop")
+			local v_u_21 = v_u_20:WaitForChild("UIScale")
+			local v_u_22 = { v_u_20:WaitForChild("Title"), (v_u_20:WaitForChild("Sub")) }
+			local v_u_23 = false
+			local v_u_24 = 0
+			local function v_u_29(p25, p26) -- name: fadePop
+				-- upvalues: (copy) v_u_22, (ref) v_u_5
+				for _, v27 in v_u_22 do
+					local v28 = v27:FindFirstChildOfClass("UIStroke")
+					if p26 then
+						v_u_5:Create(v27, p26, {
+							["TextTransparency"] = p25
+						}):Play()
+						v_u_5:Create(v28, p26, {
+							["Transparency"] = p25
+						}):Play()
+					else
+						v27.TextTransparency = p25
+						v28.Transparency = p25
+					end
+				end
+			end
+			local function v34(p30) -- name: popIn
+				-- upvalues: (ref) v_u_24, (ref) v_u_23, (copy) v_u_22, (copy) v_u_29, (ref) v_u_9, (copy) v_u_20, (copy) v_u_21, (ref) v_u_5, (ref) v_u_8, (ref) v_u_4, (copy) v_u_19, (ref) v_u_1, (ref) v_u_16
+				v_u_24 = v_u_24 + 1
+				if not v_u_23 then
+					for _, v31 in v_u_22 do
+						local v32 = v31:FindFirstChildOfClass("UIStroke")
+						v31.TextTransparency = 1
+						v32.Transparency = 1
+					end
+					v_u_29(0, v_u_9)
+				end
+				v_u_23 = true
+				v_u_20.Visible = true
+				v_u_21.Scale = 0.92
+				v_u_5:Create(v_u_21, v_u_9, {
+					["Scale"] = 1
+				}):Play()
+				if p30 then
+					local v33 = v_u_8:Clone()
+					v33.Volume = 0.2
+					v33.SoundGroup = v_u_4:WaitForChild("SFX")
+					v33.Parent = v_u_19
+					v33:Play()
+					v_u_1:AddItem(v33, 4)
+					v_u_16()
+				end
+			end
+			v_u_18 = function()
+				-- upvalues: (ref) v_u_24, (ref) v_u_23, (copy) v_u_20
+				v_u_24 = v_u_24 + 1
+				v_u_23 = false
+				v_u_20.Visible = false
+			end
+			local v35 = v_u_24
+			local v36 = v_u_23
+			local v37 = nil
+			while v_u_17 do
+				local v38 = v_u_6:GetAttribute("CampfireBoost")
+				if typeof(v38) ~= "number" then
+					v38 = nil
+				end
+				if v38 then
+					local v39 = ("\240\159\148\165 Campfire +%*%% Cash"):format(v38)
+					if v_u_22[1].Text ~= v39 then
+						v_u_22[1].Text = v39
+					end
+					local v40 = v38 / v_u_7.PercentPerSitter
+					local v41 = math.round(v40)
+					local v42 = math.max(1, v41)
+					local v43 = ("%* by the fire"):format(v42 == 1 and "1 camper" or ("%* campers"):format(v42))
+					if v_u_22[2].Text ~= v43 then
+						v_u_22[2].Text = v43
+					end
+					if (v37 == nil and true or v37 < v38) and os.clock() - v_u_12 >= 90 then
+						v_u_12 = os.clock()
+						v34(true)
+					elseif not v36 then
+						v_u_24 = v35 + 1
+						if v36 then
+							v35 = v_u_24
+						else
+							v35 = v_u_24
+							for _, v44 in v_u_22 do
+								local v45 = v44:FindFirstChildOfClass("UIStroke")
+								v44.TextTransparency = 1
+								v45.Transparency = 1
+							end
+							v_u_29(0, v_u_9)
+						end
+						v_u_23 = true
+						v_u_20.Visible = true
+						v_u_21.Scale = 0.92
+						v_u_5:Create(v_u_21, v_u_9, {
+							["Scale"] = 1
+						}):Play()
+						v36 = v_u_23
+					end
+				elseif v36 then
+					v_u_23 = false
+					v_u_24 = v35 + 1
+					local v_u_46 = v_u_24
+					v_u_29(1, v_u_10)
+					task.delay(v_u_10.Time, function()
+						-- upvalues: (copy) v_u_46, (ref) v_u_24, (copy) v_u_20
+						if v_u_46 == v_u_24 then
+							v_u_20.Visible = false
+						end
+					end)
+					v35 = v_u_24
+					v36 = v_u_23
+				end
+				task.wait(0.2)
+				v37 = v38
+			end
+		end
+	end)
+	return function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_18
+		v_u_17 = false
+		if v_u_18 then
+			v_u_18()
+		end
+	end
+end
+return v11
