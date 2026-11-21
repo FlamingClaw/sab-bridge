@@ -1,0 +1,639 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1.PlayerGui
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = game:GetService("RunService")
+local v5 = game:GetService("ReplicatedStorage")
+local v_u_6 = v5:WaitForChild("Assets")
+local v_u_7 = v5:WaitForChild("Remotes")
+local v8 = v5:WaitForChild("Modules")
+local v_u_9 = require(v8:WaitForChild("WaxPrices"))
+local v_u_10 = require(v8:WaitForChild("PrettyNumber"))
+local v_u_11 = require(v8:WaitForChild("Abbreviate"))
+local v_u_12 = v5:WaitForChild("SFX")
+local v_u_13 = require(v8:WaitForChild("PlotInfo"))
+local v_u_14 = require(v8:WaitForChild("PointerUI"))
+local v_u_15 = require(v8:WaitForChild("Unseat"))
+local v_u_16 = require(script:WaitForChild("FloorSignHighlight"))
+local v_u_17 = require(script:WaitForChild("GamepadPrompts"))
+local v_u_18 = require(script.Parent:WaitForChild("VirtualCursorHandler"):WaitForChild("State"))
+local v_u_19 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_20 = { "RolledSquishyPlaceHolder", "LimitedSquishyPlaceHolder" }
+local v_u_21 = Color3.fromRGB(80, 205, 95)
+local v_u_22 = {}
+local v_u_23 = 1
+local v_u_24 = {}
+function v_u_22.playCollectorIncomeAnimation(p25, p26) -- name: playCollectorIncomeAnimation
+	-- upvalues: (copy) v_u_11, (copy) v_u_3
+	if p25.PlotModel then
+		local v_u_27 = p25.PlotModel:FindFirstChild("Collector")
+		if v_u_27 then
+			v_u_27 = v_u_27:FindFirstChild("CollectorPart")
+		end
+		if v_u_27 then
+			v_u_27 = v_u_27:FindFirstChild("IncomeGui")
+		end
+		if v_u_27 then
+			v_u_27 = v_u_27:FindFirstChild("TextLabel")
+		end
+		if v_u_27 then
+			local v_u_28 = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, 0, false)
+			v_u_27.Text = ("+$%*"):format((v_u_11(p26)))
+			task.spawn(function()
+				-- upvalues: (ref) v_u_3, (copy) v_u_27, (copy) v_u_28
+				v_u_3:Create(v_u_27, v_u_28, {
+					["TextTransparency"] = 0
+				}):Play()
+				task.wait(1)
+				v_u_3:Create(v_u_27, v_u_28, {
+					["TextTransparency"] = 1
+				}):Play()
+			end)
+		end
+	else
+		return
+	end
+end
+local function v_u_32(p29) -- name: getWaxStationPrice
+	-- upvalues: (copy) v_u_9
+	local v30 = 0
+	for _, v31 in p29:GetChildren() do
+		if not v31:GetAttribute("Unlocked") then
+			continue
+		end
+		v30 = v30 + 1
+	end
+	return v_u_9[v30 + 1]
+end
+local function v_u_38() -- name: getStandingFloor
+	-- upvalues: (copy) v_u_1, (copy) v_u_22, (copy) v_u_13
+	local v33 = v_u_1.Character
+	if v33 then
+		v33 = v33:FindFirstChild("HumanoidRootPart")
+	end
+	if not (v33 and v_u_22.PlotModel) then
+		return 1
+	end
+	local v34 = 1
+	for v35, v36 in v_u_13.floors do
+		local v37 = v_u_22.PlotModel:FindFirstChild(v36.deck)
+		if v37 then
+			v37 = v37:FindFirstChild("RingCenter")
+		end
+		if not v37 or (not v37:IsA("BasePart") or (v33.Position.Y < v37.Position.Y or v34 >= v35)) then
+			continue
+		end
+		v34 = v35
+	end
+	return v34
+end
+local function v_u_50() -- name: refreshBuyWaxGuis
+	-- upvalues: (copy) v_u_2, (copy) v_u_22, (copy) v_u_13, (ref) v_u_23, (copy) v_u_32, (copy) v_u_10, (copy) v_u_24, (copy) v_u_17
+	local v39 = v_u_2:FindFirstChild("BuyWaxGuiFolder")
+	if v_u_22.PlotModel and v39 then
+		local v40 = v_u_22.PlotModel:WaitForChild("WaxStations")
+		local v41 = v_u_22.PlotModel:GetAttribute("FloorsUnlocked") or 1
+		for v42 = 2, v_u_13.waxStationCount do
+			local v43 = v39:FindFirstChild((("BuyWaxGui%*"):format(v42)))
+			if not v43 then
+				continue
+			end
+			local v44 = v40:WaitForChild((tostring(v42)))
+			local v45 = v_u_13.getStationFloor(v42)
+			local v46 = v45 <= v41
+			local v47 = not v44:GetAttribute("Unlocked")
+			if v47 then
+				if v46 then
+					v46 = v45 == v_u_23
+				end
+			else
+				v46 = v47
+			end
+			v43.Enabled = v46
+			local v48 = v_u_32(v40)
+			if v48 then
+				v43.Frame.BuyButton.PriceLabel.Text = ("$%*"):format((v_u_10(v48)))
+			end
+			local v49 = v_u_24[v42]
+			if not v49 then
+				continue
+			end
+			v49.ObjectText = not v48 and "" or ("$%*"):format((v_u_10(v48)))
+			v_u_17.refresh(v49)
+		end
+	end
+end
+local function v_u_58(p_u_51, p_u_52, p_u_53) -- name: adorneeWhenThere
+	local function v_u_55() -- name: bind
+		-- upvalues: (copy) p_u_51, (copy) p_u_52, (copy) p_u_53
+		local v54 = p_u_51:FindFirstChild("Pitcher")
+		if v54 then
+			v54 = v54:FindFirstChild("Mesh")
+		end
+		if v54 and (v54:IsA("BasePart") and p_u_52.Adornee ~= v54) then
+			p_u_52.Adornee = v54
+		end
+		if v54 and (v54:IsA("BasePart") and p_u_53.Parent ~= v54) then
+			p_u_53.Parent = v54
+		end
+	end
+	v_u_55()
+	local v_u_57 = p_u_51.DescendantAdded:Connect(function(p56)
+		-- upvalues: (copy) v_u_55
+		if p56.Name == "Mesh" or p56.Name == "Pitcher" then
+			v_u_55()
+		end
+	end)
+	p_u_52.Destroying:Connect(function()
+		-- upvalues: (copy) v_u_57
+		v_u_57:Disconnect()
+	end)
+end
+local function v_u_79(p59, p60) -- name: initWaxStationGui
+	-- upvalues: (copy) v_u_22, (copy) v_u_13, (copy) v_u_6, (copy) v_u_24, (copy) v_u_58, (copy) v_u_2, (copy) v_u_17, (copy) v_u_14, (copy) v_u_19, (copy) v_u_7, (copy) v_u_12, (copy) v_u_50, (copy) v_u_18
+	local v61 = v_u_22.PlotModel:WaitForChild("WaxStations")
+	for v_u_62 = p59 or 2, p60 or v_u_13.waxStationCount do
+		local v_u_63 = v_u_6:WaitForChild("BuyWaxGui"):Clone()
+		v_u_63.Name = ("BuyWaxGui%*"):format(v_u_62)
+		local v64 = v61:WaitForChild((tostring(v_u_62)))
+		if v_u_24[v_u_62] then
+			v_u_24[v_u_62]:Destroy()
+		end
+		local v65 = Instance.new("ProximityPrompt")
+		v65.Name = "BuyWaxPrompt"
+		v65.ActionText = "Buy Wax Station"
+		v65.HoldDuration = 0.3
+		v65.MaxActivationDistance = 14
+		v65.RequiresLineOfSight = false
+		v65.GamepadKeyCode = Enum.KeyCode.ButtonX
+		v65.Enabled = false
+		v_u_24[v_u_62] = v65
+		v_u_58(v64, v_u_63, v65)
+		v_u_63.Parent = v_u_2:WaitForChild("BuyWaxGuiFolder")
+		v_u_17.track(v65, function()
+			-- upvalues: (copy) v_u_63
+			local v66
+			if v_u_63.Parent == nil then
+				v66 = false
+			else
+				v66 = v_u_63.Enabled
+			end
+			return v66
+		end)
+		local v_u_67 = false
+		local function v_u_78(p68) -- name: buyStation
+			-- upvalues: (ref) v_u_67, (ref) v_u_14, (ref) v_u_19, (copy) v_u_63, (ref) v_u_7, (copy) v_u_62, (ref) v_u_12, (ref) v_u_50
+			if v_u_67 or p68 and v_u_14.isMouseOver() then
+				return
+			else
+				v_u_67 = true
+				local v69 = v_u_19.pending(v_u_63.Frame.BuyButton)
+				local v70 = v_u_7.BuyWax.InvokeServer
+				local v71 = v_u_7.BuyWax
+				local v72 = v_u_62
+				local v73, v74, v75 = pcall(v70, v71, v72)
+				v_u_67 = false
+				v69()
+				if not v73 then
+					warn((("BuyWax %* failed: %*"):format(v_u_62, v74)))
+					v74 = false
+					v75 = "Couldn\'t buy that, try again!"
+				end
+				if not v74 and typeof(v75) == "string" then
+					v_u_19.alert(v75)
+				end
+				if v74 then
+					v_u_63.Enabled = false
+					local v76 = v_u_12.BuySound:Clone()
+					v76.Parent = workspace
+					v76.PlayOnRemove = true
+					v76:Destroy()
+					v_u_50()
+				else
+					local v77 = v_u_12.FailedSound:Clone()
+					v77.Parent = workspace
+					v77.PlayOnRemove = true
+					v77:Destroy()
+				end
+			end
+		end
+		v_u_63.Frame.BuyButton.MouseButton1Up:Connect(function()
+			-- upvalues: (copy) v_u_78
+			v_u_78(true)
+		end)
+		v_u_18.worldButton(v_u_63.Frame.BuyButton, function()
+			-- upvalues: (copy) v_u_78
+			v_u_78(false)
+		end)
+		v65.Triggered:Connect(function()
+			-- upvalues: (copy) v_u_78
+			v_u_78(false)
+		end)
+	end
+	v_u_50()
+end
+local function v_u_143(p_u_80, p_u_81) -- name: initFloorButton
+	-- upvalues: (copy) v_u_22, (copy) v_u_2, (copy) v_u_13, (copy) v_u_17, (copy) v_u_16, (copy) v_u_1, (copy) v_u_21, (copy) v_u_14, (copy) v_u_19, (copy) v_u_7, (copy) v_u_12, (copy) v_u_10, (copy) v_u_18
+	local v_u_82 = v_u_22.PlotModel
+	local v_u_83 = v_u_82:WaitForChild(p_u_81.deck):WaitForChild("FloorSign")
+	local v_u_84 = Instance.new("SurfaceGui")
+	v_u_84.Name = "FloorSignButton"
+	v_u_84.Face = Enum.NormalId.Front
+	v_u_84.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	v_u_84.PixelsPerStud = 50
+	v_u_84.ResetOnSpawn = false
+	local v_u_85 = Instance.new("TextButton")
+	v_u_85.Text = ""
+	v_u_85.BackgroundTransparency = 1
+	v_u_85.Parent = v_u_84
+	v_u_84.Parent = v_u_2
+	local v_u_86 = nil
+	local v_u_87 = nil
+	local v_u_88 = nil
+	local v_u_89 = nil
+	local v_u_90 = v_u_82:WaitForChild("WaxStations")
+	local function v_u_93() -- name: ownsEnoughStations
+		-- upvalues: (copy) v_u_90
+		local v91 = 0
+		for _, v92 in v_u_90:GetChildren() do
+			if not v92:GetAttribute("Unlocked") then
+				continue
+			end
+			v91 = v91 + 1
+		end
+		return v91 >= 2
+	end
+	local function v_u_95() -- name: isForSale
+		-- upvalues: (ref) v_u_13, (copy) p_u_80, (copy) v_u_82, (copy) v_u_93
+		local v94
+		if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+			v94 = false
+		else
+			v94 = v_u_93()
+		end
+		return v94
+	end
+	local function v100() -- name: updateShown
+		-- upvalues: (copy) v_u_84, (ref) v_u_13, (copy) p_u_80, (copy) v_u_82, (copy) v_u_93, (ref) v_u_86, (ref) v_u_89, (copy) p_u_81, (ref) v_u_17
+		local v96 = v_u_84
+		local v97
+		if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+			v97 = false
+		else
+			v97 = v_u_93()
+		end
+		if v97 then
+			v97 = v_u_86 ~= nil
+		end
+		v96.Enabled = v97
+		if v_u_89 and p_u_81.buyPrompt then
+			local v98 = v_u_89
+			local v99
+			if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+				v99 = false
+			else
+				v99 = v_u_93()
+			end
+			v98.Enabled = v99
+		elseif v_u_89 then
+			v_u_17.refresh(v_u_89)
+		end
+	end
+	local v_u_101 = v_u_16.attach(v_u_83)
+	local v_u_102 = v_u_1:WaitForChild("MoneyValue")
+	local v_u_103 = v_u_82:WaitForChild("WaxStations")
+	local v_u_104 = (p_u_80 - 1) * v_u_13.stationsPerFloor
+	local v_u_105 = v_u_104 - v_u_13.stationsPerFloor + 1
+	local function v_u_111() -- name: updateColor
+		-- upvalues: (copy) v_u_102, (copy) p_u_81, (copy) v_u_105, (copy) v_u_104, (copy) v_u_103, (ref) v_u_87, (ref) v_u_88, (ref) v_u_21, (copy) v_u_101, (ref) v_u_13, (copy) p_u_80, (copy) v_u_82, (copy) v_u_93
+		local v106 = v_u_102.Value >= p_u_81.price
+		for v107 = v_u_105, v_u_104 do
+			if v_u_103:WaitForChild((tostring(v107))):GetAttribute("Unlocked") then
+				continue
+			end
+			v106 = false
+		end
+		if v_u_87 and v_u_88 then
+			local v108 = v_u_87
+			local v109
+			if v106 then
+				v109 = v_u_21
+			else
+				v109 = v_u_88
+			end
+			v108.BackgroundColor3 = v109
+		end
+		local v110 = v_u_101
+		if v106 then
+			if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+				v106 = false
+			else
+				v106 = v_u_93()
+			end
+		end
+		v110(v106)
+	end
+	local v_u_112 = false
+	local function v_u_122(p113) -- name: buy
+		-- upvalues: (ref) v_u_112, (ref) v_u_14, (ref) v_u_87, (ref) v_u_19, (ref) v_u_7, (ref) v_u_12
+		if not (v_u_112 or p113 and v_u_14.isMouseOver()) then
+			v_u_112 = true
+			local v114 = not v_u_87 and function() end or v_u_19.pending(v_u_87)
+			local v115 = v_u_7.BuyFloor.InvokeServer
+			local v116 = v_u_7.BuyFloor
+			local v117, v118, v119 = pcall(v115, v116)
+			v_u_112 = false
+			v114()
+			if not v117 then
+				warn((("BuyFloor failed: %*"):format(v118)))
+				v118 = false
+				v119 = "Couldn\'t unlock that, try again!"
+			end
+			if not v118 and typeof(v119) == "string" then
+				v_u_19.alert(v119)
+			end
+			local v120
+			if v118 then
+				v120 = v_u_12.BuySound
+			else
+				v120 = v_u_12.FailedSound
+			end
+			local v121 = v120:Clone()
+			v121.Parent = workspace
+			v121.PlayOnRemove = true
+			v121:Destroy()
+		end
+	end
+	local function v_u_130(p123) -- name: bindScreen
+		-- upvalues: (ref) v_u_86, (copy) v_u_83, (ref) v_u_87, (ref) v_u_88, (copy) v_u_84, (copy) v_u_85, (ref) v_u_89, (copy) p_u_80, (ref) v_u_10, (copy) p_u_81, (copy) v_u_122, (ref) v_u_17, (copy) v_u_95, (ref) v_u_13, (copy) v_u_82, (copy) v_u_93, (copy) v_u_111
+		if p123 == v_u_86 or not p123:IsA("BasePart") then
+			return
+		else
+			local v124 = p123:WaitForChild("SurfaceGui"):WaitForChild("BuyButton")
+			if p123.Parent == v_u_83 then
+				v_u_86 = p123
+				v_u_87 = v124
+				v_u_88 = v_u_88 or v124.BackgroundColor3
+				v_u_84.Adornee = p123
+				v_u_85.AnchorPoint = v124.AnchorPoint
+				v_u_85.Position = v124.Position
+				v_u_85.Size = v124.Size
+				if v_u_89 then
+					v_u_89:Destroy()
+				end
+				local v125 = Instance.new("ProximityPrompt")
+				v125.Name = "FloorSignPrompt"
+				v125.ActionText = ("Unlock Floor %*"):format(p_u_80)
+				v125.ObjectText = ("$%*"):format((v_u_10(p_u_81.price)))
+				v125.HoldDuration = 0.5
+				v125.MaxActivationDistance = 14
+				v125.RequiresLineOfSight = false
+				v125.KeyboardKeyCode = Enum.KeyCode.F
+				v125.GamepadKeyCode = Enum.KeyCode.ButtonY
+				v125.Triggered:Connect(function()
+					-- upvalues: (ref) v_u_122
+					v_u_122(false)
+				end)
+				v125.Parent = p123
+				v_u_89 = v125
+				if not p_u_81.buyPrompt then
+					v_u_17.track(v125, v_u_95)
+				end
+				local v126 = v_u_84
+				local v127
+				if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+					v127 = false
+				else
+					v127 = v_u_93()
+				end
+				if v127 then
+					v127 = v_u_86 ~= nil
+				end
+				v126.Enabled = v127
+				if v_u_89 and p_u_81.buyPrompt then
+					local v128 = v_u_89
+					local v129
+					if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+						v129 = false
+					else
+						v129 = v_u_93()
+					end
+					v128.Enabled = v129
+				elseif v_u_89 then
+					v_u_17.refresh(v_u_89)
+				end
+				v_u_111()
+			end
+		end
+	end
+	v_u_83.ChildAdded:Connect(function(p131)
+		-- upvalues: (copy) v_u_130
+		if p131.Name == "Screen" then
+			task.spawn(v_u_130, p131)
+		end
+	end)
+	local v132 = v_u_83:FindFirstChild("Screen")
+	if v132 then
+		task.spawn(v_u_130, v132)
+	end
+	local v133
+	if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+		v133 = false
+	else
+		v133 = v_u_93()
+	end
+	if v133 then
+		v133 = v_u_86 ~= nil
+	end
+	v_u_84.Enabled = v133
+	if v_u_89 and p_u_81.buyPrompt then
+		local v134
+		if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+			v134 = false
+		else
+			v134 = v_u_93()
+		end
+		v_u_89.Enabled = v134
+	elseif v_u_89 then
+		v_u_17.refresh(v_u_89)
+	end
+	v_u_111()
+	v_u_82:GetAttributeChangedSignal("FloorsUnlocked"):Connect(v100)
+	v_u_82:GetAttributeChangedSignal("FloorsUnlocked"):Connect(v_u_111)
+	v_u_102.Changed:Connect(v_u_111)
+	local v_u_135 = v_u_89
+	local v_u_136 = v_u_86
+	for v137 = v_u_105, v_u_104 do
+		v_u_103:WaitForChild((tostring(v137))):GetAttributeChangedSignal("Unlocked"):Connect(v_u_111)
+	end
+	for _, v138 in v_u_90:GetChildren() do
+		v138:GetAttributeChangedSignal("Unlocked"):Connect(function()
+			-- upvalues: (copy) v_u_84, (ref) v_u_13, (copy) p_u_80, (copy) v_u_82, (copy) v_u_93, (ref) v_u_136, (ref) v_u_135, (copy) p_u_81, (ref) v_u_17, (copy) v_u_111
+			local v139 = v_u_84
+			local v140
+			if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+				v140 = false
+			else
+				v140 = v_u_93()
+			end
+			if v140 then
+				v140 = v_u_136 ~= nil
+			end
+			v139.Enabled = v140
+			if v_u_135 and p_u_81.buyPrompt then
+				local v141 = v_u_135
+				local v142
+				if v_u_13.floors[p_u_80] == nil or (v_u_82:GetAttribute("FloorsUnlocked") or 1) ~= p_u_80 - 1 then
+					v142 = false
+				else
+					v142 = v_u_93()
+				end
+				v141.Enabled = v142
+			elseif v_u_135 then
+				v_u_17.refresh(v_u_135)
+			end
+			v_u_111()
+		end)
+	end
+	v_u_85.Activated:Connect(function()
+		-- upvalues: (copy) v_u_122
+		v_u_122(true)
+	end)
+	v_u_18.worldButton(v_u_85, function()
+		-- upvalues: (copy) v_u_122
+		v_u_122(false)
+	end)
+end
+local v_u_144 = {
+	["ProximityPrompt"] = true,
+	["BuyPrompt"] = true,
+	["CratePrompt"] = true,
+	["SkinPrompt"] = true,
+	["PlacePrompt"] = true,
+	["FinishWaxPrompt"] = true
+}
+local v_u_145 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_148(p146) -- name: updateOwnerPrompt
+	-- upvalues: (copy) v_u_22, (copy) v_u_144, (copy) v_u_145
+	if v_u_22.PlotModel and (p146:IsA("ProximityPrompt") and v_u_144[p146.Name]) then
+		if p146:IsDescendantOf(v_u_22.PlotModel) then
+			local v147 = v_u_145[p146]
+			if v147 then
+				v_u_145[p146] = nil
+				p146.MaxActivationDistance = v147
+				return
+			end
+		elseif not v_u_145[p146] then
+			v_u_145[p146] = p146.MaxActivationDistance
+			p146.MaxActivationDistance = 0
+		end
+	end
+end
+local v_u_149 = nil
+local function v_u_161(p150, _) -- name: initPlot
+	-- upvalues: (ref) v_u_149, (copy) v_u_22, (copy) v_u_148, (copy) v_u_2, (copy) v_u_79, (copy) v_u_50, (copy) v_u_4, (copy) v_u_38, (ref) v_u_23, (copy) v_u_13, (copy) v_u_143
+	if v_u_149 ~= tostring(p150) then
+		v_u_149 = tostring(p150)
+		v_u_22.PlotModel = workspace:WaitForChild("Plots"):WaitForChild((tostring(p150)))
+		local v151 = workspace:WaitForChild("Plots")
+		v151.DescendantAdded:Connect(v_u_148)
+		for _, v152 in v151:GetDescendants() do
+			v_u_148(v152)
+		end
+		v_u_2:WaitForChild("BuyWaxGuiFolder").Destroying:Connect(v_u_79)
+		for _, v153 in v_u_22.PlotModel:WaitForChild("WaxStations"):GetChildren() do
+			v153:GetAttributeChangedSignal("Unlocked"):Connect(v_u_50)
+		end
+		v_u_22.PlotModel:GetAttributeChangedSignal("FloorsUnlocked"):Connect(v_u_50)
+		v_u_4.Heartbeat:Connect(function()
+			-- upvalues: (ref) v_u_38, (ref) v_u_23, (ref) v_u_50
+			local v154 = v_u_38()
+			if v154 ~= v_u_23 then
+				v_u_23 = v154
+				v_u_50()
+			end
+		end)
+		v_u_79()
+		local v_u_155 = {}
+		local function v_u_158() -- name: initFloorButtons
+			-- upvalues: (ref) v_u_13, (copy) v_u_155, (ref) v_u_143
+			for v156, v157 in v_u_13.floors do
+				if v_u_155[v156] then
+					continue
+				end
+				v_u_155[v156] = true
+				task.spawn(v_u_143, v156, v157)
+			end
+		end
+		v_u_158()
+		local v_u_159 = v_u_13.waxStationCount
+		v_u_13.onStackRaiseChanged(function()
+			-- upvalues: (ref) v_u_13, (ref) v_u_159, (ref) v_u_79, (copy) v_u_158, (ref) v_u_50
+			if v_u_159 < v_u_13.waxStationCount then
+				local v160 = v_u_159 + 1
+				v_u_159 = v_u_13.waxStationCount
+				v_u_79(v160, v_u_159)
+			end
+			v_u_158()
+			v_u_50()
+		end)
+	end
+end
+local function v_u_172() -- name: faceBuyPromptsToCamera
+	-- upvalues: (copy) v_u_22, (copy) v_u_20
+	local v162 = workspace.CurrentCamera
+	if v_u_22.PlotModel and v162 then
+		for _, v163 in v_u_20 do
+			local v164 = v_u_22.PlotModel:FindFirstChild(v163)
+			local v165
+			if v164 then
+				v165 = v164:FindFirstChild("BuyPromptAttachment")
+			else
+				v165 = v164
+			end
+			if not (v164 and v165) then
+				continue
+			end
+			local v166 = v164.CFrame:PointToObjectSpace(v162.CFrame.Position).Z
+			if math.abs(v166) < 1 then
+				continue
+			end
+			local v167 = v165.Position
+			local v168 = v167.Z
+			local v169 = math.abs(v168) * math.sign(v166)
+			if v167.Z == v169 then
+				continue
+			end
+			local v170 = v167.X
+			local v171 = v167.Y
+			v165.Position = Vector3.new(v170, v171, v169)
+		end
+	end
+end
+function v_u_22.init(p_u_173) -- name: init
+	-- upvalues: (copy) v_u_7, (copy) v_u_161, (copy) v_u_1, (copy) v_u_4, (copy) v_u_172, (copy) v_u_22, (copy) v_u_15
+	v_u_7.InitPlot.OnClientEvent:Connect(v_u_161)
+	local v174 = v_u_1:GetAttribute("PlotNumber")
+	if v174 then
+		task.spawn(v_u_161, v174)
+	end
+	v_u_4.RenderStepped:Connect(v_u_172)
+	task.spawn(function()
+		-- upvalues: (copy) p_u_173, (ref) v_u_1, (ref) v_u_22, (ref) v_u_15
+		while task.wait(1) do
+			local v175 = p_u_173.PlotModel and v_u_1.Character
+			if not v175 then
+				continue
+			end
+			local v176 = v175:FindFirstChild("HumanoidRootPart")
+			if not v176 or v176.Position.Y >= 0 then
+				continue
+			end
+			local v177 = v_u_22.PlotModel:WaitForChild("Spawn")
+			v_u_15.release(v175)
+			v176.CFrame = v177.CFrame
+		end
+	end)
+end
+return v_u_22
