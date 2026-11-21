@@ -1,0 +1,180 @@
+local v_u_1 = game:GetService("Debris")
+local v_u_2 = game:GetService("Lighting")
+local v_u_3 = game:GetService("Players")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = {
+	["SPARKLE"] = "rbxasset://textures/particles/sparkles_main.dds",
+	["HALO"] = "rbxasset://textures/particles/smoke_main.dds",
+	["BLEND_IN"] = TweenInfo.new(3, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+	["BLEND_OUT"] = TweenInfo.new(2.5, Enum.EasingStyle.Sine, Enum.EasingDirection.In),
+	["NEUTRAL"] = {
+		["Brightness"] = 0,
+		["Contrast"] = 0,
+		["Saturation"] = 0,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.new(1, 1, 1)
+	},
+	["WARM"] = Color3.fromRGB(255, 196, 120),
+	["GOLD"] = ColorSequence.new(Color3.fromRGB(255, 214, 130), Color3.fromRGB(255, 246, 222))
+}
+local v_u_6 = {
+	["High"] = {
+		["Stations"] = 16,
+		["StationBurst"] = 14,
+		["TowerBurst"] = 24,
+		["TowerLights"] = true,
+		["Share"] = 1
+	},
+	["Low"] = {
+		["Stations"] = 6,
+		["StationBurst"] = 6,
+		["TowerBurst"] = 10,
+		["TowerLights"] = false,
+		["Share"] = 0.5
+	}
+}
+function v_u_5.tier() -- name: tier
+	-- upvalues: (copy) v_u_3, (copy) v_u_6
+	if v_u_3.LocalPlayer:GetAttribute("GraphicsLow") == true then
+		return v_u_6.Low
+	else
+		return v_u_6.High
+	end
+end
+function v_u_5.ghost(p7, p8) -- name: ghost
+	local v9 = Instance.new("Part")
+	v9.Anchored = true
+	v9.CanCollide = false
+	v9.CanQuery = false
+	v9.CanTouch = false
+	v9.CastShadow = false
+	v9.Transparency = 1
+	v9.Size = p8 or Vector3.new(1, 1, 1)
+	v9.CFrame = CFrame.new(p7)
+	v9.Parent = workspace
+	return v9
+end
+function v_u_5.sparkles(p10, p11) -- name: sparkles
+	-- upvalues: (copy) v_u_5
+	local v12 = Instance.new("ParticleEmitter")
+	v12.Texture = v_u_5.SPARKLE
+	v12.Color = v_u_5.GOLD
+	v12.LightEmission = 1
+	v12.LightInfluence = 0
+	v12.Size = NumberSequence.new(0.45, 0)
+	v12.Transparency = NumberSequence.new(0.1, 1)
+	v12.Lifetime = NumberRange.new(1.6, 2.6)
+	local v13
+	if p11 then
+		v13 = NumberRange.new(3, 6)
+	else
+		v13 = NumberRange.new(0.5, 1.5)
+	end
+	v12.Speed = v13
+	v12.SpreadAngle = Vector2.new(25, 25)
+	v12.Acceleration = Vector3.new(0, 1, 0)
+	v12.Drag = 1.5
+	v12.Rotation = NumberRange.new(0, 360)
+	v12.RotSpeed = NumberRange.new(-40, 40)
+	v12.Rate = 0
+	v12.Parent = p10
+	return v12
+end
+function v_u_5.halo(p14, p15) -- name: halo
+	-- upvalues: (copy) v_u_5
+	local v16 = Instance.new("ParticleEmitter")
+	v16.Texture = v_u_5.HALO
+	v16.Color = ColorSequence.new(Color3.fromRGB(255, 205, 120))
+	v16.LightEmission = 1
+	v16.LightInfluence = 0
+	v16.Size = NumberSequence.new(p15 * 0.8, p15)
+	v16.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.4, 0.4), NumberSequenceKeypoint.new(1, 1) })
+	v16.Lifetime = NumberRange.new(1.2, 1.6)
+	v16.Speed = NumberRange.new(0, 0)
+	v16.Rotation = NumberRange.new(0, 360)
+	v16.RotSpeed = NumberRange.new(-15, 15)
+	v16.LockedToPart = true
+	v16.Rate = 0
+	v16.Parent = p14
+	return v16
+end
+function v_u_5.light(p17, p18) -- name: light
+	-- upvalues: (copy) v_u_5
+	local v19 = Instance.new("PointLight")
+	v19.Color = v_u_5.WARM
+	v19.Range = p18
+	v19.Brightness = 0
+	v19.Shadows = false
+	v19.Parent = p17
+	return v19
+end
+function v_u_5.grade(p20, p21, p22) -- name: grade
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_5, (copy) v_u_1
+	local v_u_23 = Instance.new("ColorCorrectionEffect")
+	v_u_23.Name = p20
+	v_u_23.Parent = v_u_2
+	v_u_4:Create(v_u_23, p22, p21):Play()
+	return v_u_23, function()
+		-- upvalues: (ref) v_u_4, (copy) v_u_23, (ref) v_u_5, (ref) v_u_1
+		v_u_4:Create(v_u_23, v_u_5.BLEND_OUT, v_u_5.NEUTRAL):Play()
+		v_u_1:AddItem(v_u_23, v_u_5.BLEND_OUT.Time)
+	end
+end
+local function v_u_32() -- name: towerTops
+	local v24 = workspace:FindFirstChild("Plots")
+	local v25 = {}
+	for _, v26 in not v24 and {} or v24:GetChildren() do
+		local v27 = v26:FindFirstChild("SquishyStack")
+		local v28 = nil
+		for _, v29 in not v27 and {} or v27:GetChildren() do
+			if not v29:IsA("Model") then
+				continue
+			end
+			local v30 = v29:GetPivot().Position
+			if v28 and v30.Y <= v28.Y then
+				continue
+			end
+			v28 = v30
+		end
+		if not v28 then
+			break
+		end
+		local v31 = v28 + Vector3.new(0, 4, 0)
+		table.insert(v25, v31)
+	end
+	return v25
+end
+function v_u_5.towers(p33, p34) -- name: towers
+	-- upvalues: (copy) v_u_32, (copy) v_u_5, (copy) v_u_4
+	local v35 = {}
+	for _, v36 in v_u_32() do
+		local v37 = v_u_5.ghost(v36)
+		v_u_5.sparkles(v37, false).Rate = p33
+		if p34 then
+			v_u_4:Create(v_u_5.light(v37, 18), v_u_5.BLEND_IN, {
+				["Brightness"] = 1.2
+			}):Play()
+		end
+		table.insert(v35, v37)
+	end
+	return v35
+end
+function v_u_5.fade(p38) -- name: fade
+	-- upvalues: (copy) v_u_4, (copy) v_u_5, (copy) v_u_1
+	for _, v39 in p38 do
+		for _, v40 in v39:GetChildren() do
+			if v40:IsA("ParticleEmitter") then
+				v40.Enabled = false
+			else
+				if not v40:IsA("PointLight") then
+					continue
+				end
+				v_u_4:Create(v40, v_u_5.BLEND_OUT, {
+					["Brightness"] = 0
+				}):Play()
+			end
+		end
+		v_u_1:AddItem(v39, 4)
+	end
+end
+return v_u_5
