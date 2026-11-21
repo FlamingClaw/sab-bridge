@@ -1,16 +1,9 @@
-tick 5 | running true | free stations 12 | team farm | fps 44 mem 836
-status: on pad: Starfruit Butter [Dotonbori] - not ticked
+tick 6 | running true | free stations 12 | team farm | fps 42 mem 843
+status: rolled Popcorn Butter [Epic] - not ticked (sold out)
 ix: index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.584712547244908e+23 | waxes: 12
+cash: 2.5847125472449077e+23 | waxes: 12
 --- farm log ---
-13:46:57 COLLECTED (manual pad) no cash change seen
-13:47:07 team: full - every station is busy
-13:47:08 auto roll now stops on 5 butters and 1 crates
-13:47:09 HELPED Jay's wax (station 3)
-13:47:14 auto roll now stops on 4 butters and 1 crates
-13:47:23 team: farm
-13:47:56 HELPED Jay's wax (station 7)
 13:47:58 COLLECTED (manual pad) +$230.32Qi
 13:47:58 HELPED Jay's wax (station 8)
 13:48:02 HELPED Lyricalone0's wax (station 3)
@@ -30,6 +23,13 @@ cash: 2.584712547244908e+23 | waxes: 12
 13:51:30 HELPED Sterling's wax (station 6)
 13:51:58 COLLECTED (manual pad) +$115.16Qi
 13:52:04 HELPED Jay's wax (station 11)
+13:52:22 HELPED cason's wax (station 2)
+13:52:23 INDEX: the whole Rare row is complete
+13:52:23 ADOPTED Ostrich
+13:52:26 HELPED Jay's wax (station 9)
+13:52:28 Sugar Rush Crate is waiting on your stand
+13:52:28 Sugar Rush Crate is not ticked - leaving it to the game
+13:52:29 HELPED Jay's wax (station 10)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -39,4 +39,5 @@ cash: 2.584712547244908e+23 | waxes: 12
 13:50:30 ATTR SpeedUntil=0
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
-posted 1795290730.510255
+13:52:24 INDEX ROW Rare
+posted 1795290755.519935
