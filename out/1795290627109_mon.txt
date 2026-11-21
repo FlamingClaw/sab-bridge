@@ -1,13 +1,9 @@
-tick 104 | running true | free stations 11 | team farm | fps 7 mem 934
-status: target on pad but Buy is off
+tick 105 | running true | free stations 10 | team farm | fps 9 mem 962
+status: on pad: Purin Butter [Celestial] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6308267067369035e+23 | waxes: 13
+cash: 2.6303719885993038e+23 | waxes: 14
 --- farm log ---
-14:23:02 COLLECTED (manual pad) +$111.52Qi
-14:24:02 COLLECTED (manual pad) +$111.52Qi
-14:24:21 HELPED cason's wax (station 15)
-14:24:38 HELPED cason's wax (station 13)
 14:24:56 HELPED Lyricalone0's wax (station 9)
 14:24:58 Sugar Rush Crate is waiting on your stand
 14:24:59 Sugar Rush Crate is not ticked - leaving it to the game
@@ -30,6 +26,10 @@ cash: 2.6308267067369035e+23 | waxes: 13
 14:33:06 Picnic Crate is waiting on your stand
 14:33:06 Picnic Crate is not ticked - leaving it to the game
 14:33:37 ROLL SushiButter [Dotonbori] = TARGET
+14:33:40 BOUGHT Sushi Butter for $156.25Qi via zap
+14:33:40 team: wax - placing a butter
+14:33:43 WAXED Sushi Butter #4 at 13 via hold
+14:33:43 team: farm
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -45,4 +45,4 @@ cash: 2.6308267067369035e+23 | waxes: 13
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293218.79211
+posted 1795293243.847801
