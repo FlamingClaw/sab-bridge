@@ -1,0 +1,218 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("RunService")
+local v_u_3 = game:GetService("StarterGui")
+local v_u_4 = game:GetService("TweenService")
+local v5 = {}
+local v_u_6 = TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_7 = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_8 = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_9 = UDim2.fromScale(0.06, 0.64)
+local v_u_10 = UDim2.fromScale(-0.5, 0.64)
+local v_u_11 = {
+	["AdminShow"] = true,
+	["AdminNotifications"] = true,
+	["ServerGui"] = true,
+	["NotificationBar"] = true,
+	["AwaitingPurchase"] = true,
+	["ScreenEffects"] = true,
+	["TouchGui"] = true,
+	["Cmdr"] = true,
+	["Freecam"] = true
+}
+local v_u_12 = v_u_1.LocalPlayer
+local v_u_13 = false
+local function v_u_17() -- name: canWatch
+	-- upvalues: (copy) v_u_12
+	if workspace.CurrentCamera.CameraType ~= Enum.CameraType.Custom then
+		return false
+	end
+	local v14 = v_u_12.Character
+	local v15
+	if v14 then
+		v15 = v14:FindFirstChildOfClass("Humanoid")
+	else
+		v15 = v14
+	end
+	if v14 then
+		v14 = v14:FindFirstChild("HumanoidRootPart")
+	end
+	local v16 = v15 ~= nil and (v14 ~= nil and (v15.Health > 0 and not v14.Anchored))
+	if v16 then
+		v16 = v15.WalkSpeed > 0
+	end
+	return v16
+end
+local function v_u_22() -- name: hideHud
+	-- upvalues: (copy) v_u_12, (copy) v_u_11, (copy) v_u_3
+	local v_u_18 = {}
+	for _, v19 in v_u_12.PlayerGui:GetChildren() do
+		if not v19:IsA("ScreenGui") or (not v19.Enabled or v_u_11[v19.Name]) then
+			continue
+		end
+		v19.Enabled = false
+		table.insert(v_u_18, v19)
+	end
+	local v_u_20 = v_u_3:GetCoreGuiEnabled(Enum.CoreGuiType.Backpack)
+	v_u_3:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+	return function()
+		-- upvalues: (copy) v_u_18, (copy) v_u_20, (ref) v_u_3
+		for _, v21 in v_u_18 do
+			if not v21.Parent then
+				continue
+			end
+			v21.Enabled = true
+		end
+		if v_u_20 then
+			v_u_3:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, true)
+		end
+	end
+end
+local function v_u_25(p23) -- name: showBars
+	-- upvalues: (copy) v_u_12, (copy) v_u_4, (copy) v_u_6
+	local v24 = v_u_12.PlayerGui:WaitForChild("AdminShow").Letterbox
+	if p23 then
+		v24.Visible = true
+	end
+	v_u_4:Create(v24.Top, v_u_6, {
+		["Position"] = UDim2.fromScale(0, p23 and 0 or -0.12)
+	}):Play()
+	v_u_4:Create(v24.Bottom, v_u_6, {
+		["Position"] = UDim2.fromScale(0, p23 and 0.88 or 1)
+	}):Play()
+end
+local function v_u_30(p26, p27) -- name: showCard
+	-- upvalues: (copy) v_u_12, (copy) v_u_10, (copy) v_u_4, (copy) v_u_7, (copy) v_u_9, (copy) v_u_8
+	local v_u_28 = v_u_12.PlayerGui:WaitForChild("AdminShow").Letterbox.Card
+	v_u_28.HostName.Text = string.upper(p26)
+	v_u_28.Position = v_u_10
+	v_u_28.Visible = true
+	v_u_4:Create(v_u_28, v_u_7, {
+		["Position"] = v_u_9
+	}):Play()
+	task.delay(p27, function()
+		-- upvalues: (ref) v_u_4, (copy) v_u_28, (ref) v_u_8, (ref) v_u_10
+		local v29 = v_u_4:Create(v_u_28, v_u_8, {
+			["Position"] = v_u_10
+		})
+		v29.Completed:Once(function()
+			-- upvalues: (ref) v_u_28
+			v_u_28.Visible = false
+		end)
+		v29:Play()
+	end)
+end
+local function v_u_43(p31) -- name: eyeFor
+	-- upvalues: (copy) v_u_1
+	local v32 = p31.Base
+	local v33 = p31.Scale
+	local v34 = p31.Feet
+	local v35 = 2 * v33
+	local v36 = v34 + Vector3.new(0, v35, 0)
+	local v37 = v36 + v32.LookVector * (11 * v33) - v32.RightVector * (3 * v33)
+	local v38 = RaycastParams.new()
+	v38.FilterType = Enum.RaycastFilterType.Exclude
+	local v39 = { p31.Model }
+	for _, v40 in v_u_1:GetPlayers() do
+		if not v40.Character then
+			continue
+		end
+		local v41 = v40.Character
+		table.insert(v39, v41)
+	end
+	v38.FilterDescendantsInstances = v39
+	local v42 = workspace:Raycast(v36, v37 - v36, v38)
+	if v42 then
+		return v42.Position - (v37 - v36).Unit * 2
+	else
+		return v37
+	end
+end
+function v5.Entrance(p_u_44, p_u_45, p46) -- name: Entrance
+	-- upvalues: (ref) v_u_13, (copy) v_u_17, (copy) v_u_43, (copy) v_u_22, (copy) v_u_2, (copy) v_u_12, (copy) v_u_25, (copy) v_u_30
+	if not v_u_13 and v_u_17() then
+		v_u_13 = true
+		local v_u_47 = workspace.CurrentCamera
+		local v_u_48 = v_u_47.CFrame
+		local v_u_49 = v_u_47.FieldOfView
+		local v_u_50 = v_u_43(p_u_44)
+		local v_u_51 = os.clock()
+		local v_u_52 = v_u_51 + p_u_45 + 2.4
+		local v_u_53 = p_u_44.Root.Position
+		local v_u_54 = p_u_44.Scale
+		local v_u_55 = nil
+		local v_u_56 = false
+		local v_u_57 = v_u_22()
+		local function v59(p58) -- name: stop
+			-- upvalues: (ref) v_u_56, (ref) v_u_2, (copy) v_u_47, (copy) v_u_48, (copy) v_u_49, (ref) v_u_12, (copy) v_u_57, (ref) v_u_13
+			if not v_u_56 then
+				v_u_56 = true
+				v_u_2:UnbindFromRenderStep("AdminShowCinematic")
+				if p58 and v_u_47.CameraType == Enum.CameraType.Scriptable then
+					v_u_47.CFrame = v_u_48
+					v_u_47.FieldOfView = v_u_49
+					v_u_47.CameraType = Enum.CameraType.Custom
+				end
+				v_u_12.PlayerGui:WaitForChild("AdminShow").Letterbox.Visible = false
+				v_u_57()
+				v_u_13 = false
+			end
+		end
+		v_u_47.CameraType = Enum.CameraType.Scriptable
+		v_u_25(true)
+		task.delay(p_u_45, v_u_30, p46, 2.4)
+		task.delay(p_u_45 + 2.4 + 0.7 + 3, v59, true)
+		v_u_2:BindToRenderStep("AdminShowCinematic", Enum.RenderPriority.Camera.Value, function(p60)
+			-- upvalues: (copy) v_u_47, (ref) v_u_56, (ref) v_u_2, (ref) v_u_12, (copy) v_u_57, (ref) v_u_13, (ref) v_u_55, (copy) v_u_52, (copy) p_u_44, (ref) v_u_25, (copy) v_u_48, (copy) v_u_49, (copy) v_u_54, (ref) v_u_53, (copy) v_u_51, (copy) p_u_45, (copy) v_u_50
+			if v_u_47.CameraType == Enum.CameraType.Scriptable then
+				local v61 = os.clock()
+				if not v_u_55 and (v_u_52 <= v61 or not p_u_44.Root.Parent) then
+					v_u_55 = {
+						["From"] = v_u_47.CFrame,
+						["Fov"] = v_u_47.FieldOfView,
+						["At"] = v61
+					}
+					v_u_25(false)
+				end
+				if v_u_55 then
+					local v62 = (v61 - v_u_55.At) / 0.7
+					local v63 = math.clamp(v62, 0, 1)
+					v_u_47.CFrame = v_u_55.From:Lerp(v_u_48, v63 * v63 * (3 - v63 * 2))
+					v_u_47.FieldOfView = v_u_55.Fov + (v_u_49 - v_u_55.Fov) * (v63 * v63 * (3 - v63 * 2))
+					if v63 >= 1 then
+						if v_u_56 then
+							return
+						end
+						v_u_56 = true
+						v_u_2:UnbindFromRenderStep("AdminShowCinematic")
+						if v_u_47.CameraType == Enum.CameraType.Scriptable then
+							v_u_47.CFrame = v_u_48
+							v_u_47.FieldOfView = v_u_49
+							v_u_47.CameraType = Enum.CameraType.Custom
+						end
+						v_u_12.PlayerGui:WaitForChild("AdminShow").Letterbox.Visible = false
+						v_u_57()
+						v_u_13 = false
+					end
+				else
+					local v64 = p_u_44.Root.Position
+					local v65 = 0.8 * v_u_54
+					local v66 = v64 + Vector3.new(0, v65, 0)
+					local v67 = v_u_53
+					local v68 = -p60 * 7
+					v_u_53 = v67:Lerp(v66, 1 - math.exp(v68))
+					local v69 = (v61 - v_u_51) / (p_u_45 * 0.6)
+					local v70 = math.clamp(v69, 0, 1)
+					v_u_47.FieldOfView = v70 * v70 * (3 - v70 * 2) * 25 + 45
+					v_u_47.CFrame = CFrame.lookAt(v_u_50, v_u_53)
+				end
+			elseif not v_u_56 then
+				v_u_56 = true
+				v_u_2:UnbindFromRenderStep("AdminShowCinematic")
+				v_u_12.PlayerGui:WaitForChild("AdminShow").Letterbox.Visible = false
+				v_u_57()
+				v_u_13 = false
+			end
+		end)
+	end
+end
+return v5
