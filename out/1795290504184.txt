@@ -1,0 +1,8 @@
+#1795290504184 OK in 6.82s
+station	19	true	true	nil	| stations	19
+station	20	true	true	nil	| stations	20
+station	21	true	true	nil	| stations	21
+station	22	true	true	nil	| stations	22
+station	23	true	true	nil	| stations	23
+station	24	true	true	nil	| stations	24
+cash	$258.01Sx
