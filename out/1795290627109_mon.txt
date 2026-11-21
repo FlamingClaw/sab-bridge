@@ -1,10 +1,9 @@
-tick 119 | running true | free stations 10 | team farm | fps 1 mem 1086
-status: rolled Tanghulu Butter [Legendary] - not ticked (sold out)
+tick 120 | running true | free stations 10 | team farm | fps 0 mem 1092
+status: on pad: Dragonfruit Butter [Celestial] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6349374067193036e+23 | waxes: 14
+cash: 2.6371376362153036e+23 | waxes: 14
 --- farm log ---
-14:31:11 Picnic Crate is waiting on your stand
 14:32:03 COLLECTED (manual pad) +$105.95Qi
 14:33:04 COLLECTED (manual pad) +$111.52Qi
 14:33:06 Picnic Crate is waiting on your stand
@@ -30,6 +29,7 @@ cash: 2.6349374067193036e+23 | waxes: 14
 14:39:09 COLLECTED (manual pad) no cash change seen
 14:39:12 Picnic Crate is waiting on your stand
 14:39:12 Picnic Crate is not ticked - leaving it to the game
+14:40:14 COLLECTED (manual pad) +$220.02Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -45,4 +45,4 @@ cash: 2.6349374067193036e+23 | waxes: 14
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293599.677783
+posted 1795293624.944678
