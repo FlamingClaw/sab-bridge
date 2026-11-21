@@ -1,0 +1,279 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui")
+local v5 = v4:WaitForChild("MainGui")
+local v6 = v2:WaitForChild("Modules")
+local v_u_7 = require(v6:WaitForChild("PlotInfo"))
+local v_u_8 = require(v6:WaitForChild("StackSlots"))
+local v_u_9 = require(v6:WaitForChild("PrettyNumber"))
+local v_u_10 = v2:WaitForChild("Remotes"):WaitForChild("BuyStackSlots")
+local v_u_11 = v2:WaitForChild("SFX")
+local v_u_12 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_13 = require(script.Parent:WaitForChild("VirtualCursorHandler"):WaitForChild("State"))
+local v_u_14 = v5:WaitForChild("StackSlotsGui")
+local v15 = v_u_14:WaitForChild("Well")
+local v_u_16 = v15:WaitForChild("Body")
+local v_u_17 = v15:WaitForChild("NoteLabel")
+local v_u_18 = v15:WaitForChild("PipsLabel")
+local v_u_19 = v15:WaitForChild("Pips")
+local v_u_20 = v15:WaitForChild("BuyButton")
+local v_u_21 = v_u_20:WaitForChild("PriceLabel")
+local v_u_22 = v4:WaitForChild("StackSlotsPlateButton")
+local v_u_23 = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(205, 205, 210)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(160, 160, 168)), ColorSequenceKeypoint.new(1, Color3.fromRGB(125, 125, 133)) })
+local v_u_24 = Color3.fromRGB(86, 86, 92)
+local v_u_25 = ColorSequence.new(Color3.fromRGB(255, 252, 245), Color3.fromRGB(246, 236, 220))
+local v_u_26 = Color3.fromRGB(214, 186, 152)
+local v27 = {}
+local v_u_28 = v_u_20:WaitForChild("UIGradient").Color
+local v_u_29 = v_u_20:WaitForChild("UIStroke").Color
+local v_u_30 = nil
+local v_u_31 = false
+local function v_u_40(p32, p33) -- name: refreshPips
+	-- upvalues: (copy) v_u_8, (copy) v_u_19, (copy) v_u_28, (copy) v_u_25, (copy) v_u_23, (copy) v_u_29, (copy) v_u_26, (copy) v_u_24
+	for v34 = 1, #v_u_8.packs do
+		local v35 = v_u_19:FindFirstChild((tostring(v34)))
+		if not v35 then
+			continue
+		end
+		local v36 = v35:FindFirstChildOfClass("UIGradient")
+		local v37 = v35:FindFirstChildOfClass("UIStroke")
+		local v38
+		if v34 <= p32 then
+			v38 = v_u_28
+		elseif v34 <= p33 then
+			v38 = v_u_25
+		else
+			v38 = v_u_23
+		end
+		v36.Color = v38
+		local v39
+		if v34 <= p32 then
+			v39 = v_u_29
+		elseif v34 <= p33 then
+			v39 = v_u_26
+		else
+			v39 = v_u_24
+		end
+		v37.Color = v39
+		v35.BackgroundTransparency = p33 < v34 and 0.55 or 0
+		v37.Transparency = p33 < v34 and 0.55 or 0
+	end
+end
+local function v_u_66() -- name: refreshCard
+	-- upvalues: (copy) v_u_7, (copy) v_u_3, (copy) v_u_8, (copy) v_u_40, (copy) v_u_16, (copy) v_u_18, (copy) v_u_17, (copy) v_u_21, (copy) v_u_20, (copy) v_u_23, (copy) v_u_24, (copy) v_u_9, (copy) v_u_28, (copy) v_u_29
+	local v41 = v_u_7.getStackCapacity(v_u_3)
+	local v42 = workspace:FindFirstChild("Plots")
+	if v42 then
+		local v43 = v_u_3
+		v42 = v42:FindFirstChild((tostring(v43:GetAttribute("PlotNumber"))))
+	end
+	if not (v42 and v42:IsA("Model")) then
+		v42 = nil
+	end
+	local v44 = v42 and (v42:GetAttribute("FloorsUnlocked") or 1) or 1
+	local v45 = v_u_3
+	local v46 = tonumber(v45:GetAttribute("StackPacks")) or 0
+	local v47 = math.floor(v46)
+	local v48 = v_u_8.getAllowedPacks(v44)
+	local v49 = v_u_8.getNextPack(v47)
+	local v50 = #v_u_8.packs
+	v_u_40(v47, v48)
+	if v49 then
+		v_u_18.Text = ("%* of %* packs bought"):format(math.min(v47, v48), v48)
+		if v44 < v49.floor then
+			v_u_16.Text = ("Stack <b>%*</b> slots"):format(v41)
+			local v51 = v_u_17
+			local v52 = v49.floor
+			local v53 = v49.floor
+			v51.Text = ("Buy Floor %* to unlock %* more packs"):format(v52, v_u_8.getAllowedPacks(v53) - v_u_8.getAllowedPacks(v53 - 1))
+			v_u_21.Text = ("Unlock Floor %*"):format(v49.floor)
+			v_u_20:FindFirstChild("UIGradient").Color = v_u_23
+			local v54 = v_u_24
+			v_u_20:FindFirstChild("UIStroke").Color = v54
+			local v55 = v_u_21:FindFirstChildOfClass("UIStroke")
+			if v55 then
+				v55.Color = v54
+			end
+		else
+			local v56 = v_u_3:FindFirstChild("MoneyValue")
+			local v57 = (not (v56 and v56:IsA("NumberValue")) and 0 or v56.Value) >= v49.price
+			v_u_16.Text = ("Stack <b>%*</b> \226\134\146 <font color=\"#3C9B46\"><b>%*</b></font>"):format(v41, v41 + v_u_8.SLOTS_PER_PACK)
+			v_u_17.Text = ("Each pack adds +%* slots"):format(v_u_8.SLOTS_PER_PACK)
+			local v58 = v_u_21
+			local v59
+			if v57 then
+				v59 = ("Buy $%*"):format((v_u_9(v49.price)))
+			else
+				v59 = ("Need $%*"):format((v_u_9(v49.price)))
+			end
+			v58.Text = v59
+			local v60 = v_u_20:FindFirstChild("UIGradient")
+			local v61
+			if v57 then
+				v61 = v_u_28
+			else
+				v61 = v_u_23
+			end
+			v60.Color = v61
+			local v62
+			if v57 then
+				v62 = v_u_29
+			else
+				v62 = v_u_24
+			end
+			v_u_20:FindFirstChild("UIStroke").Color = v62
+			local v63 = v_u_21:FindFirstChildOfClass("UIStroke")
+			if v63 then
+				v63.Color = v62
+			end
+		end
+	else
+		v_u_16.Text = ("Stack <b>%*</b> slots"):format(v41)
+		v_u_18.Text = ("All %* packs bought"):format(v50)
+		v_u_17.Text = "Your stack is maxed out!"
+		v_u_21.Text = "Maxed!"
+		v_u_20:FindFirstChild("UIGradient").Color = v_u_23
+		local v64 = v_u_24
+		v_u_20:FindFirstChild("UIStroke").Color = v64
+		local v65 = v_u_21:FindFirstChildOfClass("UIStroke")
+		if v65 then
+			v65.Color = v64
+		end
+		return
+	end
+end
+local function v_u_77() -- name: refresh
+	-- upvalues: (copy) v_u_3, (copy) v_u_8, (copy) v_u_7, (copy) v_u_22, (ref) v_u_30, (copy) v_u_14, (copy) v_u_66
+	local v67 = workspace:FindFirstChild("Plots")
+	if v67 then
+		local v68 = v_u_3
+		v67 = v67:FindFirstChild((tostring(v68:GetAttribute("PlotNumber"))))
+	end
+	if not (v67 and v67:IsA("Model")) then
+		v67 = nil
+	end
+	if v67 then
+		v67 = v67:FindFirstChild("Plate")
+	end
+	local v69 = v_u_3
+	local v70 = v_u_8.getNextPack(tonumber(v69:GetAttribute("StackPacks")) or 0) ~= nil
+	local v71 = v_u_7.isStackRaiseLive()
+	if v71 then
+		v71 = false
+		local v72 = workspace:FindFirstChild("Plots")
+		if v72 then
+			local v73 = v_u_3
+			v72 = v72:FindFirstChild((tostring(v73:GetAttribute("PlotNumber"))))
+		end
+		if not (v72 and v72:IsA("Model")) then
+			v72 = nil
+		end
+		if (v72 and (v72:GetAttribute("FloorsUnlocked") or 1) or 1) >= 2 then
+			v71 = v70
+		end
+	end
+	local v74 = v_u_22
+	if not (v67 and v67:IsA("BasePart")) then
+		v67 = nil
+	end
+	v74.Adornee = v67
+	local v75 = v_u_22
+	local v76
+	if v71 then
+		v76 = v_u_22.Adornee ~= nil
+	else
+		v76 = v71
+	end
+	v75.Enabled = v76
+	if not v71 and (v_u_30 and v_u_30.isOpen()) then
+		v_u_30.close()
+	end
+	if v_u_14.Visible then
+		v_u_66()
+	end
+end
+local function v_u_78() -- name: openCard
+	-- upvalues: (copy) v_u_7, (copy) v_u_12, (copy) v_u_66, (ref) v_u_30, (copy) v_u_20
+	if v_u_7.isStackRaiseLive() then
+		v_u_12.click()
+		v_u_66()
+		v_u_30.open()
+		v_u_12.focusGamepad(v_u_20)
+	end
+end
+local function v_u_87() -- name: buy
+	-- upvalues: (ref) v_u_31, (copy) v_u_12, (copy) v_u_20, (copy) v_u_10, (copy) v_u_11, (copy) v_u_66
+	if not v_u_31 then
+		v_u_31 = true
+		local v79 = v_u_12.pending(v_u_20)
+		local v80 = v_u_10.InvokeServer
+		local v81 = v_u_10
+		local v82, v83, v84 = pcall(v80, v81)
+		v_u_31 = false
+		v79()
+		if not v82 then
+			warn((("BuyStackSlots failed: %*"):format(v83)))
+			v83 = false
+			v84 = "Couldn\'t buy that, try again!"
+		end
+		if not v83 and typeof(v84) == "string" then
+			v_u_12.alert(v84)
+		end
+		local v85
+		if v83 then
+			v85 = v_u_11:WaitForChild("BuySound")
+		else
+			v85 = v_u_11:WaitForChild("FailedSound")
+		end
+		local v86 = v85:Clone()
+		v86.Parent = workspace
+		v86.PlayOnRemove = true
+		v86:Destroy()
+		v_u_66()
+	end
+end
+local function v_u_91() -- name: watchPlot
+	-- upvalues: (copy) v_u_3, (copy) v_u_77
+	local v88 = workspace:FindFirstChild("Plots")
+	if v88 then
+		local v89 = v_u_3
+		v88 = v88:FindFirstChild((tostring(v89:GetAttribute("PlotNumber"))))
+	end
+	if not (v88 and v88:IsA("Model")) then
+		v88 = nil
+	end
+	if v88 then
+		v88:GetAttributeChangedSignal("FloorsUnlocked"):Connect(v_u_77)
+		v88.ChildAdded:Connect(function(p90)
+			-- upvalues: (ref) v_u_77
+			if p90.Name == "Plate" then
+				v_u_77()
+			end
+		end)
+	end
+	v_u_77()
+end
+function v27.init(_) -- name: init
+	-- upvalues: (copy) v_u_14, (ref) v_u_30, (copy) v_u_12, (copy) v_u_22, (copy) v_u_78, (copy) v_u_13, (copy) v_u_20, (copy) v_u_87, (copy) v_u_7, (copy) v_u_77, (copy) v_u_3, (copy) v_u_91, (copy) v_u_66
+	v_u_14.Visible = false
+	v_u_30 = v_u_12.newPanel("StackSlots", v_u_14)
+	v_u_22:WaitForChild("Button").Activated:Connect(v_u_78)
+	v_u_13.worldButton(v_u_22:WaitForChild("Button"), v_u_78)
+	v_u_20.Activated:Connect(v_u_87)
+	v_u_7.onStackRaiseChanged(v_u_77)
+	v_u_3:GetAttributeChangedSignal("StackCapacity"):Connect(v_u_77)
+	v_u_3:GetAttributeChangedSignal("StackPacks"):Connect(v_u_77)
+	v_u_3:GetAttributeChangedSignal("PlotNumber"):Connect(v_u_91)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_14, (ref) v_u_66
+		v_u_3:WaitForChild("MoneyValue").Changed:Connect(function()
+			-- upvalues: (ref) v_u_14, (ref) v_u_66
+			if v_u_14.Visible then
+				v_u_66()
+			end
+		end)
+	end)
+	v_u_91()
+end
+return v27
