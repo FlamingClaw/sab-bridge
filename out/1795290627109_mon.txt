@@ -1,10 +1,9 @@
-tick 6 | running true | free stations 12 | team farm | fps 42 mem 843
-status: rolled Popcorn Butter [Epic] - not ticked (sold out)
+tick 7 | running true | free stations 12 | team farm | fps 48 mem 835
+status: rolled Macaron Butter [Epic] - not ticked (sold out)
 ix: index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.5847125472449077e+23 | waxes: 12
+cash: 2.5858696855249076e+23 | waxes: 12
 --- farm log ---
-13:47:58 COLLECTED (manual pad) +$230.32Qi
 13:47:58 HELPED Jay's wax (station 8)
 13:48:02 HELPED Lyricalone0's wax (station 3)
 13:48:05 HELPED Jay's wax (station 5)
@@ -30,6 +29,7 @@ cash: 2.5847125472449077e+23 | waxes: 12
 13:52:28 Sugar Rush Crate is waiting on your stand
 13:52:28 Sugar Rush Crate is not ticked - leaving it to the game
 13:52:29 HELPED Jay's wax (station 10)
+13:52:58 COLLECTED (manual pad) +$115.71Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -40,4 +40,4 @@ cash: 2.5847125472449077e+23 | waxes: 12
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795290755.519935
+posted 1795290780.528155
