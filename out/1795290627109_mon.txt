@@ -1,5 +1,5 @@
-tick 32 | running true | free stations 11 | team farm | fps 15 mem 976
-status: rolled Starfruit Butter [Dotonbori] - not ticked (sold out)
+tick 33 | running true | free stations 11 | team farm | fps 12 mem 979
+status: on pad: Honey Toast Butter [Dream] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.5972819195529075e+23 | waxes: 13
@@ -42,4 +42,4 @@ cash: 2.5972819195529075e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291409.603455
+posted 1795291434.654011
