@@ -1,0 +1,96 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v2 = v_u_1.PlayerGui:WaitForChild("MainGui")
+local v_u_3 = v2:WaitForChild("FriendBoostLabel")
+local v_u_4 = v2:WaitForChild("FriendBoostAlert")
+local v5 = game:GetService("ReplicatedStorage")
+local v_u_6 = v5:WaitForChild("Remotes")
+local v7 = v5:WaitForChild("SFX")
+local v_u_8 = game:GetService("TweenService")
+local v_u_9 = v7:WaitForChild("notification"):Clone()
+v_u_9.Parent = workspace
+local v_u_14 = {
+	["Joined"] = {
+		["getText"] = function(p10) -- name: getText
+			return ("\226\156\133 Friend joined! Friend Boost is now +%*%% Money! \226\156\133"):format(p10)
+		end,
+		["color"] = Color3.fromRGB(150, 255, 165),
+		["strokeColor"] = Color3.fromRGB(16, 64, 28)
+	},
+	["Present"] = {
+		["getText"] = function(p11) -- name: getText
+			return ("\226\156\133 Playing with friends! Friend Boost is +%*%% Money! \226\156\133"):format(p11)
+		end,
+		["color"] = Color3.fromRGB(150, 255, 165),
+		["strokeColor"] = Color3.fromRGB(16, 64, 28)
+	},
+	["GuildJoined"] = {
+		["getText"] = function(p12) -- name: getText
+			return ("\226\156\133 Guildmate joined! Friend Boost is now +%*%% Money! \226\156\133"):format(p12)
+		end,
+		["color"] = Color3.fromRGB(150, 255, 165),
+		["strokeColor"] = Color3.fromRGB(16, 64, 28)
+	},
+	["GuildPresent"] = {
+		["getText"] = function(p13) -- name: getText
+			return ("\226\156\133 Playing with guildmates! Friend Boost is +%*%% Money! \226\156\133"):format(p13)
+		end,
+		["color"] = Color3.fromRGB(150, 255, 165),
+		["strokeColor"] = Color3.fromRGB(16, 64, 28)
+	}
+}
+local v_u_15 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_16 = TweenInfo.new(0.5)
+local v_u_17 = 0
+local v_u_24 = {
+	["updateLabel"] = function(_) -- name: updateLabel
+		-- upvalues: (copy) v_u_1, (copy) v_u_3
+		v_u_3.Text = ("Friend Boost: <font color=\"#5CE6F0\">+%*%%</font>"):format(v_u_1:GetAttribute("FriendBoost") or 0)
+	end,
+	["showAlert"] = function(_, p18, p19) -- name: showAlert
+		-- upvalues: (copy) v_u_14, (ref) v_u_17, (copy) v_u_4, (copy) v_u_8, (copy) v_u_15, (copy) v_u_9, (copy) v_u_16
+		local v20 = v_u_14[p18]
+		if v20 then
+			v_u_17 = v_u_17 + 1
+			local v_u_21 = v_u_17
+			v_u_4.Text = v20.getText(p19)
+			v_u_4.TextColor3 = v20.color
+			v_u_4.TextTransparency = 0
+			v_u_4.UIStroke.Color = v20.strokeColor
+			v_u_4.UIStroke.Transparency = 0
+			v_u_4.UIScale.Scale = 0.6
+			v_u_4.Visible = true
+			v_u_8:Create(v_u_4.UIScale, v_u_15, {
+				["Scale"] = 1
+			}):Play()
+			v_u_9:Play()
+			task.delay(4, function()
+				-- upvalues: (copy) v_u_21, (ref) v_u_17, (ref) v_u_8, (ref) v_u_4, (ref) v_u_16
+				if v_u_21 == v_u_17 then
+					v_u_8:Create(v_u_4, v_u_16, {
+						["TextTransparency"] = 1
+					}):Play()
+					v_u_8:Create(v_u_4.UIStroke, v_u_16, {
+						["Transparency"] = 1
+					}):Play()
+					task.wait(v_u_16.Time)
+					if v_u_21 == v_u_17 then
+						v_u_4.Visible = false
+					end
+				end
+			end)
+		end
+	end,
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_24, (copy) v_u_1, (copy) v_u_6
+		v_u_24:updateLabel()
+		v_u_1:GetAttributeChangedSignal("FriendBoost"):Connect(function()
+			-- upvalues: (ref) v_u_24
+			v_u_24:updateLabel()
+		end)
+		v_u_6:WaitForChild("FriendBoostAlert").OnClientEvent:Connect(function(p22, p23)
+			-- upvalues: (ref) v_u_24
+			v_u_24:showAlert(p22, p23)
+		end)
+	end
+}
+return v_u_24
