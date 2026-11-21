@@ -1,0 +1,278 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = v_u_4:WaitForChild("PlayerGui")
+local v_u_6 = require(v_u_2:WaitForChild("AdminAbuseClient"))
+local v_u_7 = require(v_u_2:WaitForChild("Modules"):WaitForChild("SquishyInfo"))
+local v_u_8 = require(v_u_2:WaitForChild("Modules"):WaitForChild("WeatherConfig"))
+local v_u_9 = v_u_2:WaitForChild("AdminShow")
+local v_u_10 = {}
+for _, v11 in v_u_8.Weathers do
+	v_u_10[v11.Id] = v11.Kind
+end
+local v_u_12 = {
+	["Midweek"] = "\240\159\167\136 Wax Wednesday"
+}
+local v_u_13 = v_u_2:WaitForChild("AdminAbuseClient")
+local v_u_14 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_15 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_16 = {
+	["Common"] = Color3.fromRGB(43, 255, 39),
+	["Rare"] = Color3.fromRGB(56, 162, 255),
+	["Epic"] = Color3.fromRGB(191, 41, 255),
+	["Legendary"] = Color3.fromRGB(255, 221, 0),
+	["Mythic"] = Color3.fromRGB(255, 120, 190),
+	["Celestial"] = Color3.fromRGB(165, 180, 255),
+	["Divine"] = Color3.fromRGB(255, 200, 130),
+	["Dream"] = Color3.fromRGB(255, 232, 185),
+	["Sugar Rush"] = Color3.fromRGB(255, 190, 222),
+	["Picnic"] = Color3.fromRGB(150, 236, 222)
+}
+local v_u_17 = {
+	{
+		["Name"] = "Money",
+		["Label"] = "Money",
+		["Color"] = "#5CE65C"
+	},
+	{
+		["Name"] = "Wax",
+		["Label"] = "Wax Speed",
+		["Color"] = "#FFB347"
+	},
+	{
+		["Name"] = "Luck",
+		["Label"] = "Roll Luck",
+		["Color"] = "#5CE6F0"
+	},
+	{
+		["Name"] = "Sale",
+		["Label"] = "Butters",
+		["Color"] = "#FF6B6B",
+		["Percent"] = true
+	},
+	{
+		["Name"] = "Speed",
+		["Label"] = "Walk Speed",
+		["Color"] = "#8FB8FF"
+	}
+}
+local v18 = {}
+local v_u_19 = nil
+local v_u_20 = nil
+local v_u_21 = nil
+local v_u_22 = nil
+local v_u_23 = nil
+local v_u_24 = nil
+local v_u_25 = 0
+local v_u_26 = 0
+local v_u_27 = {}
+local v_u_28 = nil
+local v_u_29 = nil
+local v_u_30 = nil
+local v_u_31 = nil
+local v_u_32 = nil
+local v_u_33 = nil
+local v_u_34 = -1
+local v_u_35 = 0
+local function v_u_45(p36) -- name: updateGoal
+	-- upvalues: (copy) v_u_9, (ref) v_u_28, (ref) v_u_34, (ref) v_u_29, (copy) v_u_6, (ref) v_u_31, (ref) v_u_32, (ref) v_u_30, (copy) v_u_3, (copy) v_u_14, (copy) v_u_15
+	local v37 = v_u_9:GetAttribute("GoalUntil") or 0
+	if v_u_9:GetAttribute("GoalOpen") == true and v37 > p36 then
+		local v38 = v_u_9:GetAttribute("GoalCount") or 0
+		local v39 = v_u_9:GetAttribute("GoalTarget") or 1
+		local v40 = math.max(1, v39)
+		v_u_29.Text = ("SERVER GOAL <font color=\"#FF6B6B\">%*</font>"):format((v_u_6:FormatClock(v37 - p36)))
+		v_u_31.Text = ("%* / %*"):format(v38, v40)
+		v_u_32.Text = ("buy, grab or wax butters: <font color=\"#5CE65C\">%*</font> for everyone"):format(v_u_9:GetAttribute("GoalReward") or "")
+		if v38 ~= v_u_34 then
+			local v41 = UDim2.fromScale
+			local v42 = v38 / v40
+			local v43 = v41(math.clamp(v42, 0, 1), 1)
+			if v_u_34 < 0 then
+				v_u_30.Size = v43
+			else
+				v_u_3:Create(v_u_30, v_u_14, {
+					["Size"] = v43
+				}):Play()
+			end
+			v_u_34 = v38
+		end
+		if not v_u_28.Visible then
+			v_u_28.Visible = true
+			local v44 = v_u_28:FindFirstChildOfClass("UIScale")
+			v44.Scale = 0.6
+			v_u_3:Create(v44, v_u_15, {
+				["Scale"] = 1
+			}):Play()
+		end
+	else
+		v_u_28.Visible = false
+		v_u_34 = -1
+	end
+end
+local function v_u_63() -- name: update
+	-- upvalues: (copy) v_u_6, (copy) v_u_12, (copy) v_u_13, (copy) v_u_4, (ref) v_u_20, (copy) v_u_2, (copy) v_u_8, (copy) v_u_10, (copy) v_u_17, (copy) v_u_9, (copy) v_u_27, (ref) v_u_22, (ref) v_u_21, (copy) v_u_3, (copy) v_u_15, (copy) v_u_45
+	local v46 = v_u_6:GetState()
+	local v47 = v46.Phase == "Live"
+	local v48 = v_u_12[v_u_13:GetAttribute("Script") or ""] or "Admin Abuse"
+	if v_u_4:GetAttribute("InTutorial") then
+		v_u_20.Visible = false
+	elseif v46.Phase == "Countdown" then
+		v_u_20.Visible = true
+		local v49 = v_u_6:SecondsUntil(v46.StartsAt)
+		v_u_20.Text = ("%* in: <font color=\"#FF6B6B\">%*</font>"):format(v48, v49 < 1 and "NOW!" or v_u_6:FormatClock(v49))
+	elseif v47 then
+		v_u_20.Visible = true
+		v_u_20.Text = ("%*: <font color=\"#FF6B6B\">LIVE!</font>"):format(v48)
+	else
+		v_u_20.Visible = false
+	end
+	local v50 = workspace:GetServerTimeNow()
+	local v51 = v_u_2:GetAttribute(v_u_8.CurrentAttribute)
+	local v52
+	if v47 or typeof(v51) ~= "string" then
+		v52 = nil
+	else
+		v52 = v_u_10[v51]
+	end
+	for v53, v54 in v_u_17 do
+		local v55 = v_u_9:GetAttribute((("%*Mult"):format(v54.Name))) or 1
+		local v56 = v_u_9:GetAttribute((("%*Until"):format(v54.Name))) or 0
+		local v57
+		if v55 > 1 and v50 < v56 then
+			v57 = v54.Name ~= v52
+		else
+			v57 = false
+		end
+		local v58
+		if v54.Percent then
+			v58 = ("%*%% OFF"):format(v55)
+		else
+			v58 = ("x%*"):format(v55)
+		end
+		local v59 = ("<font color=\"%*\">%*</font> %* %*"):format(v54.Color, v58, v54.Label, (v_u_6:FormatClock(v56 - v50)))
+		local v60 = v54.Name
+		if not v57 then
+			v59 = nil
+		end
+		local v61 = v_u_27[v60]
+		if v59 then
+			if not v61 then
+				v61 = v_u_22:Clone()
+				v61.Name = v60
+				v61.Parent = v_u_21
+				v_u_27[v60] = v61
+			end
+			v61.LayoutOrder = v53
+			v61.Text = v59
+			if v61.Visible then
+				continue
+			end
+			v61.Visible = true
+			local v62 = v61:FindFirstChildOfClass("UIScale")
+			v62.Scale = 0.6
+			v_u_3:Create(v62, v_u_15, {
+				["Scale"] = 1
+			}):Play()
+		else
+			if not v61 then
+				continue
+			end
+			v61.Visible = false
+		end
+	end
+	v_u_45(v50)
+end
+function v18.init() -- name: init
+	-- upvalues: (ref) v_u_19, (copy) v_u_5, (ref) v_u_20, (ref) v_u_21, (ref) v_u_22, (ref) v_u_23, (ref) v_u_24, (ref) v_u_28, (ref) v_u_29, (ref) v_u_30, (ref) v_u_31, (ref) v_u_32, (ref) v_u_33, (copy) v_u_63
+	v_u_19 = v_u_5:WaitForChild("AdminShow")
+	v_u_20 = v_u_19:WaitForChild("Pill")
+	v_u_21 = v_u_19:WaitForChild("Chips")
+	v_u_22 = v_u_21:WaitForChild("Template")
+	v_u_22.Visible = false
+	v_u_22.Parent = nil
+	v_u_23 = v_u_19:WaitForChild("Toast")
+	v_u_24 = v_u_19:WaitForChild("Grabbed")
+	v_u_28 = v_u_19:WaitForChild("Goal")
+	v_u_29 = v_u_28:WaitForChild("Title")
+	v_u_30 = v_u_28:WaitForChild("Bar"):WaitForChild("Fill")
+	v_u_31 = v_u_28.Bar:WaitForChild("Count")
+	v_u_32 = v_u_28:WaitForChild("Reward")
+	v_u_33 = v_u_28:WaitForChild("Point")
+	v_u_28.Visible = false
+	v_u_33.Visible = false
+	v_u_20.Visible = false
+	v_u_23.Visible = false
+	v_u_24.Visible = false
+	task.spawn(function()
+		-- upvalues: (ref) v_u_63
+		while true do
+			v_u_63()
+			task.wait(0.25)
+		end
+	end)
+end
+function v18.toast(p64) -- name: toast
+	-- upvalues: (ref) v_u_25, (ref) v_u_23, (copy) v_u_3, (copy) v_u_15
+	v_u_25 = v_u_25 + 1
+	local v_u_65 = v_u_25
+	v_u_23.Text = p64
+	v_u_23.Visible = true
+	local v66 = v_u_23:FindFirstChildOfClass("UIScale")
+	v66.Scale = 0.6
+	v_u_3:Create(v66, v_u_15, {
+		["Scale"] = 1
+	}):Play()
+	task.delay(3, function()
+		-- upvalues: (copy) v_u_65, (ref) v_u_25, (ref) v_u_23
+		if v_u_65 == v_u_25 then
+			v_u_23.Visible = false
+		end
+	end)
+end
+function v18.goalPoint() -- name: goalPoint
+	-- upvalues: (ref) v_u_35, (ref) v_u_33, (copy) v_u_3, (copy) v_u_15
+	v_u_35 = v_u_35 + 1
+	local v_u_67 = v_u_35
+	v_u_33.Visible = true
+	local v68 = v_u_33:FindFirstChildOfClass("UIScale")
+	v68.Scale = 0.6
+	v_u_3:Create(v68, v_u_15, {
+		["Scale"] = 1
+	}):Play()
+	task.delay(0.8, function()
+		-- upvalues: (copy) v_u_67, (ref) v_u_35, (ref) v_u_33
+		if v_u_67 == v_u_35 then
+			v_u_33.Visible = false
+		end
+	end)
+end
+function v18.grabbed(p69, p70) -- name: grabbed
+	-- upvalues: (ref) v_u_26, (copy) v_u_7, (ref) v_u_24, (copy) v_u_16, (copy) v_u_3, (copy) v_u_15
+	v_u_26 = v_u_26 + 1
+	local v_u_71 = v_u_26
+	local v72 = v_u_7[p69]
+	local v73 = v_u_24:FindFirstChild("Name")
+	local v74 = v_u_24:FindFirstChild("Sub")
+	local v75 = "+ %*!"
+	if v72 then
+		p69 = v72.displayName
+	end
+	v73.Text = v75:format(p69)
+	v74.Text = ("%* \194\183 put it on wax!"):format((string.upper(p70)))
+	v74.TextColor3 = v_u_16[p70] or Color3.new(1, 1, 1)
+	v_u_24.Visible = true
+	local v76 = v_u_24:FindFirstChildOfClass("UIScale")
+	v76.Scale = 0.6
+	v_u_3:Create(v76, v_u_15, {
+		["Scale"] = 1
+	}):Play()
+	task.delay(2.6, function()
+		-- upvalues: (copy) v_u_71, (ref) v_u_26, (ref) v_u_24
+		if v_u_71 == v_u_26 then
+			v_u_24.Visible = false
+		end
+	end)
+end
+return v18
