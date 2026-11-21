@@ -1,13 +1,21 @@
---id:1795255414106
+--id:1795255510786
 local B = ...
-local r = game.ReplicatedStorage.Remotes.EditStack
-local ok, v = pcall(function() return r:InvokeServer("State", nil) end)
-print(ok, type(v))
-if ok and type(v) == "table" then
-  local st = v.state
-  local ks = {} for k, x in pairs(st) do ks[#ks + 1] = k .. ":" .. type(x) end print("state keys", table.concat(ks, " "))
-  local e = st.entries or {}
-  print("entries", #e, "first:", B.ser(e[1], 3))
-  local cnt = {} for _, x in ipairs(e) do local n = tostring(x.name or x.butter or x.squishy or "?") .. (x.glaze and x.glaze ~= "" and ("+" .. x.glaze) or "") cnt[n] = (cnt[n] or 0) + 1 end
-  for n, c in pairs(cnt) do print(" ", n, c) end
-end
+local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
+local src, t0 = "", os.clock()
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 161343 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 161343 then print("GitHub still serves the old build", #src) return end
+loadstring(src)()
+task.wait(12)
+local SAB = getgenv().SAB
+local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
+local guard = 0
+while SAB.CFG.Best ~= 4 and guard < 6 do tap(SAB.U.bestT) guard = guard + 1 end
+task.wait(10)
+print(SAB.U.ixT.Text, "|", SAB.U.bestT.Text, "|", SAB.U.bcT.Text, "|", SAB.U.shT.Text)
+print("status:", SAB.IX.msg, "| stack full", SAB.IX.stackFull, "weakest", SAB.IX.stackMin)
+print("rules:", game.Players.LocalPlayer:GetAttribute("AutoRollRules"))
+SAB.U.cfgName.Text = "apple pie" tap(SAB.U.cfgSave)
+task.wait(1)
+local raw = readfile("SAB/configs/apple pie.txt")
+print("config:", SAB.U.cfgMsg.Text, "| saved Best line:", raw:match("N|Best|%d"), raw:match("B|AutoIndex|%d"), raw:match("B|BestCrate|%d"), raw:match("B|Shower|%d"))
+print("autoload:", SAB.S.autoload, "| running", SAB.S.running, "| reason", SAB.S.reason)
