@@ -1,0 +1,79 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("SquishyInfo"))
+local v_u_3 = v1:WaitForChild("Remotes"):WaitForChild("IndexRefresh")
+local v_u_4 = Color3.new(1, 1, 1)
+local v_u_5 = Color3.new(0, 0, 0)
+local v6 = {}
+local function v_u_17(p7, p8) -- name: applyButters
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_5
+	local v9 = workspace:GetServerTimeNow()
+	for _, v10 in p7:GetChildren() do
+		local v11 = v_u_2[v10.Name]
+		if typeof(v11) ~= "table" or not v10:IsA("GuiObject") then
+			continue
+		end
+		local v12 = p8[v10.Name] == true
+		local v13 = v10:FindFirstChild("ViewportFrame")
+		local v14 = v10:FindFirstChild("NameLabel")
+		local v15 = v10:FindFirstChild("IncomeLabel")
+		if not (v13 and (v14 and v15)) then
+			continue
+		end
+		local v16
+		if v12 then
+			v16 = v_u_4
+		else
+			v16 = v_u_5
+		end
+		v13.ImageColor3 = v16
+		v14.Text = not v12 and "???" or v11.displayName
+		v15.Visible = v12
+		if not v11.hiddenAfter then
+			continue
+		end
+		v10.Visible = v12 or v9 < v11.hiddenAfter
+	end
+end
+local function v_u_22(p18, p19) -- name: refreshGlazes
+	if p18.Visible and p19.Visible then
+		local v20, v21 = pcall(function()
+			require(script.Parent.Parent:WaitForChild("PetHandler"):WaitForChild("Glazes")).refresh()
+		end)
+		if not v20 then
+			warn((("IndexRefresh: Glazes refresh failed: %*"):format(v21)))
+		end
+	end
+end
+function v6.init(p_u_23) -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_17, (copy) v_u_22
+	local v_u_24 = p_u_23:WaitForChild("ScrollingFrame")
+	local v_u_25 = p_u_23:WaitForChild("GlazesFrame")
+	local v26 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+	local v_u_27 = v26.fitCanvas(v_u_24)
+	v26.fitCanvas((p_u_23:WaitForChild("PetsFrame")))
+	v26.fitCanvas(v_u_25)
+	local v_u_28 = nil
+	local v_u_29 = false
+	v_u_3.OnClientEvent:Connect(function(p30)
+		-- upvalues: (ref) v_u_28, (ref) v_u_29, (ref) v_u_17, (copy) v_u_24, (copy) v_u_27, (ref) v_u_22, (copy) p_u_23, (copy) v_u_25
+		if type(p30) == "table" then
+			v_u_28 = p30
+			if not v_u_29 then
+				v_u_29 = true
+				task.defer(function()
+					-- upvalues: (ref) v_u_29, (ref) v_u_28, (ref) v_u_17, (ref) v_u_24, (ref) v_u_27, (ref) v_u_22, (ref) p_u_23, (ref) v_u_25
+					v_u_29 = false
+					local v31 = v_u_28
+					if v31 then
+						v_u_17(v_u_24, v31)
+						v_u_27()
+						v_u_22(p_u_23, v_u_25)
+					end
+				end)
+			end
+		else
+			return
+		end
+	end)
+end
+return v6
