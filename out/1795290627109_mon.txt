@@ -1,11 +1,9 @@
-tick 39 | running true | free stations 11 | team farm | fps 10 mem 922
-status: rolled Matcha Butter [Mythic] - not ticked (sold out)
+tick 40 | running true | free stations 11 | team farm | fps 9 mem 815
+status: rolled Mochi Butter [Mythic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6007088873529074e+23 | waxes: 13
 --- farm log ---
-13:57:03 INDEX: Lychee Butter is waxing - it counts once it finishes, not buying it again
-13:57:03 auto roll now stops on 2 butters and 1 crates
 13:57:04 team: farm
 13:58:00 COLLECTED (manual pad) +$116.17Qi
 13:58:09 HELPED StandingGino's wax (station 13)
@@ -30,6 +28,8 @@ cash: 2.6007088873529074e+23 | waxes: 13
 14:04:39 Picnic Crate is not ticked - leaving it to the game
 14:05:01 COLLECTED (manual pad) +$116.17Qi
 14:06:01 COLLECTED (manual pad) +$110.36Qi
+14:06:41 Picnic Crate is waiting on your stand
+14:06:41 Picnic Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -42,4 +42,4 @@ cash: 2.6007088873529074e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291585.008724
+posted 1795291610.094512
