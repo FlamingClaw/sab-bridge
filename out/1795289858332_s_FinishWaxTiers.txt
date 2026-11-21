@@ -1,0 +1,45 @@
+local v_u_3 = {
+	["Bands"] = {
+		{
+			["maxWaxes"] = 6,
+			["product"] = 3729573529
+		},
+		{
+			["maxWaxes"] = 12,
+			["product"] = 3729574186
+		},
+		{
+			["maxWaxes"] = 18,
+			["product"] = 3729574207
+		}
+	},
+	["productFor"] = function(p1) -- name: productFor
+		-- upvalues: (copy) v_u_3
+		if p1 <= 0 then
+			return nil
+		end
+		for _, v2 in v_u_3.Bands do
+			if p1 > v2.maxWaxes then
+				continue
+			end
+			return v2.product
+		end
+		return v_u_3.Bands[#v_u_3.Bands].product
+	end,
+	["Legacy"] = {
+		3729573532,
+		3729574179,
+		3729574183,
+		3729465075,
+		3729573535,
+		3729574189,
+		3729574193,
+		3729574195,
+		3729574200,
+		3729574204,
+		3729574205,
+		3729574182,
+		3729574191
+	}
+}
+return v_u_3
