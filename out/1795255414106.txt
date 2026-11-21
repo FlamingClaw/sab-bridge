@@ -1,0 +1,14 @@
+#1795255414106 OK in 0.21s
+true	table
+state keys	incomePerSecond:number stored:table capacity:number entries:table
+entries	100	first:	{
+  glaze = "Brûlée",
+  limited = false,
+  name = "ApplePieButter",
+  perSecond = 119407499999999980,
+  refund = 312500000000000000,
+}
+ 	ApplePieButter+Choco	9
+ 	ApplePieButter	65
+ 	ApplePieButter+Brûlée	5
+ 	ApplePieButter+Golden	21
