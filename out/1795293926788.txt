@@ -1,0 +1,11 @@
+#1795293926788 OK in 0.01s
+waxing:	LycheeButter x1, StarfruitButter x9, RamenButter x1, SushiButter x2	| holding	SushiButter
+status:	waxing Sushi Butter (11 free)	| ix:	index: 1 to get, 2 waxing | best: Sushi Butter | crate: DotonboriCrate
+14:45:09 team: farm
+14:45:13 COLLECTED (manual pad) +$74.59Qi
+14:45:17 learned the Dotonbori order from its crate
+14:45:17 Dotonbori Crate is waiting on your stand
+14:45:21 Dotonbori Crate found waiting on your stand
+14:45:22 OPENED Dotonbori Crate -> Sushi Butter (no window)
+14:45:25 team: wax - placing a butter
+fps	8	mem	1160	| running	true	| config	dotonbori sushi	autoload	dotonbori sushi
