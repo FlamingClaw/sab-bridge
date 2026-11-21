@@ -1,5 +1,5 @@
-tick 92 | running true | free stations 11 | team farm | fps 7 mem 872
-status: rolled Mochi Butter [Mythic] - not ticked (sold out)
+tick 93 | running true | free stations 11 | team farm | fps 11 mem 879
+status: on pad: Cotton Candy Butter [Mythic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.625306384368904e+23 | waxes: 13
@@ -44,4 +44,4 @@ cash: 2.625306384368904e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292914.930257
+posted 1795292939.991708
