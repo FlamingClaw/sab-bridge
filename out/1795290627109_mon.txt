@@ -1,5 +1,5 @@
-tick 17 | running true | free stations 11 | team farm | fps 7 mem 881
-status: rolled Cinnamon Roll Butter [Picnic] - not ticked (sold out)
+tick 18 | running true | free stations 11 | team farm | fps 12 mem 892
+status: rolled Matcha Butter [Mythic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.5903118155529073e+23 | waxes: 13
@@ -40,4 +40,4 @@ cash: 2.5903118155529073e+23 | waxes: 13
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795291031.412194
+posted 1795291056.552225
