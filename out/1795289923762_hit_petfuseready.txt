@@ -1,0 +1,26 @@
+return {
+	["Name"] = "petfuseready",
+	["Description"] = "Pet power test (Update 8 F): gives exactly enough pets of a kind to fuse once (Normal -> Big, Big -> Huge), unequipped. Undo: petpowerreset.",
+	["Group"] = "Admin",
+	["Args"] = nil,
+	["Args"] = {
+		{
+			["Type"] = "petspecies",
+			["Name"] = "pet",
+			["Description"] = "Which pet"
+		},
+		{
+			["Type"] = "petsize",
+			["Name"] = "size",
+			["Description"] = "Normal (makes a Big) or Big (makes a Huge)",
+			["Optional"] = true,
+			["Default"] = "Big"
+		},
+		{
+			["Type"] = "player",
+			["Name"] = "player",
+			["Description"] = "Whose pets (you by default)",
+			["Optional"] = true
+		}
+	}
+}
