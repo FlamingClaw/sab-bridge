@@ -1,10 +1,9 @@
-tick 90 | running true | free stations 11 | team farm | fps 11 mem 871
-status: on pad: Cookie Butter [Legendary] - not ticked
+tick 91 | running true | free stations 11 | team farm | fps 7 mem 871
+status: rolled Cake Butter [Epic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.624191167728904e+23 | waxes: 13
+cash: 2.625306384368904e+23 | waxes: 13
 --- farm log ---
-14:19:02 COLLECTED (manual pad) +$105.95Qi
 14:19:10 HELPED Sterling's wax (station 11)
 14:20:02 COLLECTED (manual pad) +$111.52Qi
 14:20:11 ADOPTED Big Ostrich
@@ -30,6 +29,7 @@ cash: 2.624191167728904e+23 | waxes: 13
 14:27:03 COLLECTED (manual pad) +$111.52Qi
 14:27:17 HELPED Lyricalone0's wax (station 11)
 14:27:37 HELPED Lyricalone0's wax (station 13)
+14:28:03 COLLECTED (manual pad) +$111.52Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.624191167728904e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292864.736302
+posted 1795292889.771469
