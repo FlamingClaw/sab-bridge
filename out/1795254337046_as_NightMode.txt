@@ -1,0 +1,58 @@
+local v_u_1 = game:GetService("Debris")
+local v_u_2 = game:GetService("Lighting")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = require(v3:WaitForChild("Modules"):WaitForChild("NightLook"))
+local v_u_6 = TweenInfo.new(3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_7 = TweenInfo.new(2.5, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_8 = { "ColorShift_Top", "ColorShift_Bottom" }
+return {
+	["start"] = function(p_u_9) -- name: start
+		-- upvalues: (copy) v_u_5, (copy) v_u_4, (copy) v_u_2, (copy) v_u_6, (copy) v_u_8, (copy) v_u_7, (copy) v_u_1
+		local v_u_10 = p_u_9.placeLook()
+		local _, v_u_11 = p_u_9.tint(v_u_5.Tint)
+		local v_u_12 = v_u_4:Create(v_u_2, v_u_6, v_u_5.Lighting)
+		v_u_12:Play()
+		local v_u_13 = v_u_2:FindFirstChildOfClass("Sky")
+		if v_u_13 then
+			v_u_13.StarCount = v_u_5.Sky.StarCount
+			v_u_13.MoonAngularSize = v_u_5.Sky.MoonAngularSize
+		end
+		local v_u_14 = Instance.new("Atmosphere")
+		v_u_14.Name = "NightModeAir"
+		for v15, v16 in v_u_5.Atmosphere do
+			v_u_14[v15] = v16
+		end
+		v_u_14.Density = 0
+		v_u_14.Parent = v_u_2
+		v_u_4:Create(v_u_14, v_u_6, {
+			["Density"] = v_u_5.Atmosphere.Density
+		}):Play()
+		return function(p17)
+			-- upvalues: (copy) v_u_12, (copy) v_u_11, (copy) v_u_13, (copy) v_u_10, (ref) v_u_8, (ref) v_u_2, (copy) v_u_14, (copy) p_u_9, (ref) v_u_4, (ref) v_u_7, (ref) v_u_1
+			v_u_12:Cancel()
+			v_u_11()
+			if v_u_13 then
+				if v_u_10.StarCount then
+					v_u_13.StarCount = v_u_10.StarCount
+				end
+				if v_u_10.MoonAngularSize then
+					v_u_13.MoonAngularSize = v_u_10.MoonAngularSize
+				end
+			end
+			if p17 then
+				for _, v18 in v_u_8 do
+					v_u_2[v18] = v_u_10.Lighting[v18]
+				end
+				v_u_14:Destroy()
+				p_u_9.restoreWorld()
+			else
+				v_u_4:Create(v_u_2, v_u_7, v_u_10.Lighting):Play()
+				v_u_4:Create(v_u_14, v_u_7, {
+					["Density"] = 0
+				}):Play()
+				v_u_1:AddItem(v_u_14, v_u_7.Time)
+			end
+		end
+	end
+}
