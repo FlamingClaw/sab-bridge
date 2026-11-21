@@ -1,5 +1,5 @@
-tick 2 | running true | free stations 18 | team farm | fps 14 mem 440
-status: rolled Breakfast Butter [Picnic] - not ticked (sold out)
+tick 3 | running true | free stations 18 | team farm | fps 8 mem 472
+status: rolled Purin Butter [Celestial] - not ticked (sold out)
 ix: index: complete | upgrades: none better than your stack - stations kept free | crate: PicnicCrate | shower got 0 miss 0
 rules: adv:;crates:PicnicCrate | AR true
 cash: 2.564794859850945e+23 | waxes: 0
@@ -20,6 +20,7 @@ cash: 2.564794859850945e+23 | waxes: 0
 12:09:37 SOLD Cinnamon Roll Butter
 12:10:18 HELPED hai's wax (station 1)
 12:10:26 COLLECTED (manual pad) +$653.35Qi
+12:11:05 HELPED hai's wax (station 3)
 --- events ---
 12:10:20 PHASE Countdown starts 1795287600 ends 1795289100
 12:10:20 ATTR MoneyMult=1
@@ -33,4 +34,4 @@ cash: 2.564794859850945e+23 | waxes: 0
 12:10:20 ATTR SpeedMult=1
 12:10:20 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 12:10:20 BEST BUTTER NOW applepie
-posted 1795284646.031355
+posted 1795284671.361679
