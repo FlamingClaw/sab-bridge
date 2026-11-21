@@ -1,0 +1,6 @@
+#1795290600757 OK in 9.13s
+AUTO INDEX: ON	|	BEST: TOP 1	|	BEST CRATE: ON	|	GRAB SHOWER: ON
+status:	index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate	| buying:	buying: Ramen Butter, Sushi Butter
+rules:	adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate
+config:	saved as dotonbori sushi	| autoload file:	dotonbori sushi
+saved:	N|Best|1	B|AutoIndex|1	B|BestCrate|1	Ostrich ok	sushi ok
