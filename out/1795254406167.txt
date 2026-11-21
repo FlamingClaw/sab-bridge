@@ -1,0 +1,16 @@
+#1795254406167 OK in 0.01s
+AdminAbuseClient	ModuleScript
+attrs:	EventId=launch-6a2453c482 NextStartsAt=1795287600 Script=Variant3 Phase=Countdown EndsAt=1795289100 StartsAt=1795287600 Kind=both Revision=2 NextKind=both
+state	true	{
+  EndsAt = 1795289100,
+  EventId = "launch-6a2453c482",
+  Kind = "both",
+  NextKind = "both",
+  NextStartsAt = 1795287600,
+  Phase = "Countdown",
+  Script = "Variant3",
+  StartsAt = 1795287600,
+}
+AdminShow attrs:	SaleMult=1 LuckUntil=0 MoneyMult=1 WaxMult=1 GlazeUntil=0 SpeedUntil=0 LuckMult=1 Weather= SaleUntil=0 WaxUntil=0 MoneyUntil=0 GlazeMult=1 SpeedMult=1
+AdminShow kids:	GlazeBrûlée:Attachment Meteor:Model AvatarBubble:BillboardGui GiantTrail:Folder GiantPower:Folder GiantPowerHighlight:Highlight GlazeGolden:Attachment GlazeMatcha:Attachment AdminSky:Folder AvatarName:BillboardGui SpotlightAura:Attachment GiantCash:ParticleEmitter Tag:BillboardGui PieceFx:Attachment Crater:Model Marker:Model Twoket9:Model GlazeChoco:Attachment Pillar:Part ImpactDust:Part CashRain:Part Spotlight:Part Firework:Part DiscoBall:Part Rain:Part GlazeSparkles:Part
+now	1795254410.771888
