@@ -1,0 +1,25 @@
+#1795284516675 OK in 60.95s
+before: config	apple pie	Best	4	running	false
+AUTO INDEX: ON	|	BEST: UPGRADES	|	BEST CRATE: ON	|	GRAB SHOWER: ON	| config	apple pie
+status:	index: complete | upgrades: none better than your stack - stations kept free | crate: PicnicCrate
+rules:	adv:;crates:PicnicCrate	| AR on	true
+stations	18	free	18	| reason	on pad: Purin Butter [Celestial] - not ticked
+admin state	{
+  EndsAt = 1795289100,
+  EventId = "launch-6a2453c482",
+  Kind = "both",
+  NextKind = "both",
+  NextStartsAt = 1795287600,
+  Phase = "Countdown",
+  Script = "Variant3",
+  StartsAt = 1795287600,
+}	| now	1795284580.726882
+log:	12:09:25 HELPED SidisCool05's wax (station 2)
+12:09:26 auto roll now stops on 0 butters and 1 crates
+12:09:27 HELPED Peachmuncher4's wax (station 1)
+12:09:27 Auto Roll switched ON (joined)
+12:09:29 HELPED Peachmuncher4's wax (station 3)
+12:09:31 HELPED hai's wax (station 2)
+12:09:33 Picnic Crate is waiting on your stand
+12:09:34 OPENED Picnic Crate -> Cinnamon Roll Butter (no window)
+12:09:37 SOLD Cinnamon Roll Butter
