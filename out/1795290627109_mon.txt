@@ -1,5 +1,5 @@
-tick 125 | running true | free stations 10 | team farm | fps 10 mem 1109
-status: rolled Starfruit Butter [Dotonbori] - not ticked (sold out)
+tick 126 | running true | free stations 10 | team farm | fps 11 mem 1124
+status: on pad: Boba Butter [Mythic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6392751347753038e+23 | waxes: 14
@@ -45,4 +45,4 @@ cash: 2.6392751347753038e+23 | waxes: 14
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293751.677119
+posted 1795293776.736788
