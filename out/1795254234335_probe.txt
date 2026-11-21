@@ -1,0 +1,23 @@
+remotes:	UpdateSquishyStack(RemoteEvent) GetSquishiesDiscovered(RemoteFunction) CrateUpdate(RemoteEvent) NewSquishyDiscovered(RemoteEvent) AdminShow(RemoteEvent) AdminShowSync(RemoteFunction) PromptServerLuck(RemoteEvent) PetEvent(RemoteEvent) ClanEvent(RemoteEvent) IndexRefresh(RemoteEvent) GetGlazesDiscovered(RemoteFunction) LuckSlider(RemoteEvent) TradeEvent(RemoteEvent) IndexRowComplete(RemoteEvent)
+discovered ok	true	count	21	MuffinButter=true:boolean BlossomButter=true:boolean CakeButter=true:boolean CakePopButter=true:boolean
+SquishyInfo	59	Dream=5 Common=4 Mythic=7 Limited=6 Rare=5 Legendary=6 Celestial=5 Epic=6 Sugar Rush=5 Picnic=5 Divine=5
+RNG keys	Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic
+AR tiers	Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic	crates	StarterCrate,BerryCrate,BakeryCrate,GourmetCrate,RoyalCrate,CelestialCrate,DivineCrate,DreamCrate,SugarRushCrate,PicnicCrate
+ crate	StarterCrate	Snack Crate	Common	250	3
+ crate	BerryCrate	Berry Crate	Rare	1900	4
+ crate	BakeryCrate	Bakery Crate	Epic	89000	5
+ crate	GourmetCrate	Gourmet Crate	Legendary	4500000	5
+ crate	RoyalCrate	Royal Crate	Mythic	380000000	5
+ crate	CelestialCrate	Celestial Crate	Celestial	15625000000	5
+ crate	DivineCrate	Divine Crate	Divine	781250000000	5
+ crate	DreamCrate	Dream Crate	Dream	39062500000000	5
+ crate	SugarRushCrate	Sugar Rush Crate	Sugar Rush	1953125000000000	5
+ crate	PicnicCrate	Picnic Crate	Picnic	97656250000000000	5
+not discovered:	38	StrawberryButter[Rare] MintChocoButter[Divine] MarshmellowButter[Rare] RoyalButter[Mythic] CreamPuffButter[Sugar Rush] KeyboardButter[Limited] GummyButter[Legendary] BlackKittenButter[Limited] MatchaButter[Mythic] OrangeButter[Epic] PurinButter[Celestial] WitchyPumpkinButter[Limited] GrapeButter[Epic] PecanPieButter[Limited] BreakfastButter[Picnic] StrawberryShortcakeButter[Picnic] CantaloupeButter[Picnic] HoneyToastButter[Dream] PeanutButter[Common] PeachButter[Divine] SoufflePancakeButter[Divine] TurkeyButter[Limited] StrawberryCrepeButter[Sugar Rush] CremeBruleeButter[Dream] CherryButter[Sugar Rush] ChocolateFountainButter[Dream] NeedohButter[Rare] ChurroButter[Dream] StrawberryDonutButter[Dream] StrawberryDaifukuButter[Divine] BlueberryButter[Rare] TiramisuButter[Sugar Rush] MozzarellaButter[Mythic] UbeButter[Celestial] CottonCandyButter[Mythic] PopItButter[Limited] CheesecakeButter[Sugar Rush] IcecreamButter[Mythic]
+not rollable:	SaltedButter[Common] KeyboardButter[Limited] BlackKittenButter[Limited] WitchyPumpkinButter[Limited] PecanPieButter[Limited] PeanutButter[Common] ChocolateButter[Common] TurkeyButter[Limited] SugarButter[Common] PopItButter[Limited]
+assets	59	assets not in info:	
+update log top:	Mid-Week Update	Nov 18
+ws attrs:	PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
+rs attrs:	AdminShowWeather= AdminShowWeatherAt=1795251600 GuildPresetsEnabled=true WeatherCycle=[] CodesActive=true
+plr attrs:	AutoRollStop=Mythic LuckPercent=100 PetIndexRows= AutoRollOn=false LuckRange=6|10 AutoRollRules= IndexRows= AutoRoll=false
+modules:	Abbreviate AdminMessageTime AdminShowConfig AutoRollRules BannerSlot BaseSkins BoardHideConfig ClanConfig CrateInfo DailyButterPick DailyRewards FinishWaxTiers FloorSides FriendBoost GamepadGlyph GamepassPerks GiveRules GlazeOdds GuildBank GuildCalls GuildGoal GuildNames HalloweenConfig IndexRowInfo LocalToppings MoneyMultTiers NightLook OfflineEarnings PetAnimations PetInfo PlotInfo PointerUI PrettyNumber RollConfirmConfig SavedSettings SeasonPass ServerLuckConfig ShopProducts SquishyInfo SquishyRNG StackIncome StarterPack ThanksgivingConfig TimeSkipProducts UpdateLog WaxPrices WeatherConfig
