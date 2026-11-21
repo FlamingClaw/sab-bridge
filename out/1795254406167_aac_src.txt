@@ -1,0 +1,30 @@
+return {
+	["Changed"] = script:GetAttributeChangedSignal("Revision"),
+	["GetState"] = function(_) -- name: GetState
+		return {
+			["Phase"] = script:GetAttribute("Phase") or "Idle",
+			["EventId"] = script:GetAttribute("EventId") or "",
+			["Kind"] = script:GetAttribute("Kind") or "",
+			["Script"] = script:GetAttribute("Script") or "",
+			["StartsAt"] = script:GetAttribute("StartsAt") or 0,
+			["EndsAt"] = script:GetAttribute("EndsAt") or 0,
+			["NextStartsAt"] = script:GetAttribute("NextStartsAt") or 0,
+			["NextKind"] = script:GetAttribute("NextKind") or ""
+		}
+	end,
+	["SecondsUntil"] = function(_, p1) -- name: SecondsUntil
+		local v2 = p1 - workspace:GetServerTimeNow()
+		return math.max(0, v2)
+	end,
+	["FormatClock"] = function(_, p3) -- name: FormatClock
+		local v4 = math.floor(p3)
+		local v5 = math.max(0, v4)
+		local v6 = v5 // 3600
+		local v7 = v5 // 60 % 60
+		if v6 > 0 then
+			return string.format("%d:%02d:%02d", v6, v7, v5 % 60)
+		else
+			return string.format("%d:%02d", v7, v5 % 60)
+		end
+	end
+}
