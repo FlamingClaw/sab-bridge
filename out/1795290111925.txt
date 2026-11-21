@@ -1,0 +1,18 @@
+#1795290111925 OK in 23.34s
+AUTO INDEX: ON	|	BEST: UPGRADES	|	BEST CRATE: ON	|	GRAB SHOWER: ON
+status:	index: 3 to get, 2 waxing | upgrades: 5 butters | crate: DotonboriCrate
+rules:	adv:;butters:StarfruitButter,LycheeButter,SoupDumplingButter,RamenButter,SushiButter;crates:DotonboriCrate
+config:	saved as apple pie	| running	true
+free stations	7	| waxing:	SushiButter x1, StarfruitButter x10
+team rebuild	true	true	teams are already the best your pets allow
+13:41:55 auto roll now stops on 5 butters and 2 crates
+13:41:57 HELPED Jay's wax (station 4)
+13:42:01 HELPED Sterling's wax (station 7)
+13:42:03 ghost: helps only
+13:42:07 ROLL StarfruitButter [Dotonbori] = TARGET
+13:42:10 auto roll now stops on 5 butters and 1 crates
+13:42:10 BOUGHT Starfruit Butter for $0 via hold
+13:42:10 team: wax - placing a butter
+13:42:13 WAXED Starfruit Butter #1 at 9 via zap
+13:42:13 team: farm
+13:42:17 saved as apple pie
