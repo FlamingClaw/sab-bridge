@@ -1,0 +1,5 @@
+#1795289858332 OK in 0.15s
+player kids	PlayerScripts:PlayerScripts PlayerGui:PlayerGui StarterGear:StarterGear leaderstats:Folder MoneyValue:NumberValue AudioDeviceInput:AudioDeviceInput Backpack:Backpack
+  ls	Money	$257.731Sx
+stack	100	/	100
+done
