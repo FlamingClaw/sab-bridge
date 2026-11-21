@@ -1,0 +1,198 @@
+local v_u_1 = game:GetService("Players").LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local v_u_2 = v_u_1:WaitForChild("NewSquishyGui")
+local v_u_3 = v_u_2:WaitForChild("TitleLabel")
+local v_u_4 = v_u_2:WaitForChild("NameLabel")
+local v5 = game:GetService("ReplicatedStorage")
+local v6 = v5:WaitForChild("SFX")
+local v_u_7 = v5:WaitForChild("Remotes")
+local v8 = v5:WaitForChild("Modules")
+local v_u_9 = require(v8:WaitForChild("SquishyInfo"))
+local v_u_10 = require(v8:WaitForChild("AdminShowConfig"))
+local v_u_11 = game:GetService("TweenService")
+local v_u_12 = v6:WaitForChild("notification"):Clone()
+v_u_12.Parent = workspace
+local v_u_13 = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_14 = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_15 = TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_16 = v_u_3.Text
+local v_u_17 = v_u_3.TextColor3
+local v_u_18 = require(v5:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v_u_19 = v5:WaitForChild("Assets"):WaitForChild("RarityTextLabels")
+local v_u_20 = v6:WaitForChild("ConfettiSound"):Clone()
+v_u_20.Volume = 0.5
+v_u_20.Parent = workspace
+local v_u_21 = { Color3.fromRGB(255, 214, 92), Color3.fromRGB(255, 240, 170), Color3.fromRGB(255, 255, 255) }
+local v_u_22 = {}
+local v_u_23 = false
+local v24 = {}
+local function v_u_35(p25, p26) -- name: showBanner
+	-- upvalues: (copy) v_u_9, (copy) v_u_10, (copy) v_u_3, (copy) v_u_16, (copy) v_u_17, (copy) v_u_4, (copy) v_u_2, (copy) v_u_12, (copy) v_u_11, (copy) v_u_13, (copy) v_u_15, (copy) v_u_14
+	local v27 = v_u_9[p25]
+	if v27 then
+		p25 = v27.displayName or p25
+	end
+	local v28
+	if p26 then
+		v28 = v_u_10.Glazes[p26]
+	else
+		v28 = p26
+	end
+	local v29 = v_u_3
+	local v30
+	if v28 then
+		v30 = ("%* Glaze!"):format(p26)
+	else
+		v30 = v_u_16
+	end
+	v29.Text = v30
+	local v31 = v_u_3
+	local v32
+	if v28 then
+		v32 = v28.Color
+	else
+		v32 = v_u_17
+	end
+	v31.TextColor3 = v32
+	local v33 = v_u_4
+	if v28 then
+		p25 = ("%* %*"):format(p26, p25)
+	end
+	v33.Text = p25
+	v_u_2.GroupTransparency = 1
+	v_u_3.UIScale.Scale = 0.8
+	v_u_4.UIScale.Scale = 0.6
+	v_u_2.Visible = true
+	v_u_12:Play()
+	v_u_11:Create(v_u_2, v_u_13, {
+		["GroupTransparency"] = 0
+	}):Play()
+	v_u_11:Create(v_u_3.UIScale, v_u_15, {
+		["Scale"] = 1
+	}):Play()
+	task.delay(0.1, function()
+		-- upvalues: (ref) v_u_11, (ref) v_u_4, (ref) v_u_15
+		v_u_11:Create(v_u_4.UIScale, v_u_15, {
+			["Scale"] = 1
+		}):Play()
+	end)
+	task.wait(2.5)
+	local v34 = v_u_11:Create(v_u_2, v_u_14, {
+		["GroupTransparency"] = 1
+	})
+	v34:Play()
+	v34.Completed:Wait()
+	v_u_2.Visible = false
+end
+local function v_u_50(p36, p37, p38) -- name: showRowBanner
+	-- upvalues: (copy) v_u_19, (copy) v_u_3, (copy) v_u_4, (copy) v_u_20, (copy) v_u_18, (copy) v_u_1, (copy) v_u_21, (copy) v_u_2, (copy) v_u_11, (copy) v_u_13, (copy) v_u_15, (copy) v_u_14
+	local v39 = v_u_19:FindFirstChild(p36)
+	if v39 then
+		v39 = v_u_19[p36]:FindFirstChild("RarityText")
+	end
+	local v40
+	if v39 then
+		v40 = v39:FindFirstChildWhichIsA("UIGradient")
+	else
+		v40 = v39
+	end
+	local v41
+	if v40 then
+		v41 = v40:Clone()
+		v41.Parent = v_u_3
+	else
+		v41 = nil
+	end
+	local v42 = v_u_3
+	local v43
+	if p38 then
+		v43 = ("%* %* Complete!"):format(p36, p38)
+	else
+		v43 = ("%* Complete!"):format(p36)
+	end
+	v42.Text = v43
+	local v44 = v_u_3
+	local v45
+	if v40 or not v39 then
+		v45 = Color3.new(1, 1, 1)
+	else
+		v45 = v39.TextColor3
+	end
+	v44.TextColor3 = v45
+	local v46 = v_u_4
+	local v47 = p37 * 100
+	v46.Text = ("Index bonus: +%*%% income"):format((math.round(v47)))
+	v_u_20:Play()
+	local v48 = {
+		["Root"] = nil,
+		["Count"] = 60,
+		["Colors"] = nil,
+		["Root"] = v_u_1,
+		["Colors"] = v_u_21
+	}
+	v_u_18.Confetti.Play(v48)
+	v_u_2.GroupTransparency = 1
+	v_u_3.UIScale.Scale = 0.8
+	v_u_4.UIScale.Scale = 0.6
+	v_u_2.Visible = true
+	v_u_11:Create(v_u_2, v_u_13, {
+		["GroupTransparency"] = 0
+	}):Play()
+	v_u_11:Create(v_u_3.UIScale, v_u_15, {
+		["Scale"] = 1
+	}):Play()
+	task.delay(0.1, function()
+		-- upvalues: (ref) v_u_11, (ref) v_u_4, (ref) v_u_15
+		v_u_11:Create(v_u_4.UIScale, v_u_15, {
+			["Scale"] = 1
+		}):Play()
+	end)
+	task.wait(3)
+	local v49 = v_u_11:Create(v_u_2, v_u_14, {
+		["GroupTransparency"] = 1
+	})
+	v49:Play()
+	v49.Completed:Wait()
+	v_u_2.Visible = false
+	if v41 then
+		v41:Destroy()
+	end
+end
+local function v_u_52() -- name: playQueue
+	-- upvalues: (ref) v_u_23, (copy) v_u_22, (copy) v_u_50, (copy) v_u_35
+	if not v_u_23 then
+		v_u_23 = true
+		while #v_u_22 > 0 do
+			local v51 = table.remove(v_u_22, 1)
+			if v51.row then
+				v_u_50(v51.row, v51.total or 0, v51.kind)
+			else
+				v_u_35(v51.name, v51.glaze)
+			end
+		end
+		v_u_23 = false
+	end
+end
+function v24.init(_) -- name: init
+	-- upvalues: (copy) v_u_7, (copy) v_u_22, (copy) v_u_52
+	v_u_7:WaitForChild("NewSquishyDiscovered").OnClientEvent:Connect(function(p53, p54)
+		-- upvalues: (ref) v_u_22, (ref) v_u_52
+		local v55 = v_u_22
+		table.insert(v55, {
+			["name"] = p53,
+			["glaze"] = p54
+		})
+		task.spawn(v_u_52)
+	end)
+	v_u_7:WaitForChild("IndexRowComplete").OnClientEvent:Connect(function(p56, p57, p58)
+		-- upvalues: (ref) v_u_22, (ref) v_u_52
+		local v59 = v_u_22
+		table.insert(v59, {
+			["name"] = p56,
+			["row"] = p56,
+			["total"] = p57,
+			["kind"] = p58
+		})
+		task.spawn(v_u_52)
+	end)
+end
+return v24
