@@ -1,11 +1,9 @@
-tick 71 | running true | free stations 11 | team farm | fps 9 mem 872
-status: rolled Matcha Butter [Mythic] - not ticked (sold out)
+tick 72 | running true | free stations 11 | team farm | fps 10 mem 876
+status: on pad: Apple Pie Butter [Picnic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.615269434608905e+23 | waxes: 13
+cash: 2.6163846512489045e+23 | waxes: 13
 --- farm log ---
-14:13:01 COLLECTED (manual pad) +$111.52Qi
-14:13:12 ADOPTED Ostrich
 14:13:28 HELPED cason's wax (station 14)
 14:14:01 COLLECTED (manual pad) +$111.52Qi
 14:14:12 ADOPTED Ostrich
@@ -30,6 +28,8 @@ cash: 2.615269434608905e+23 | waxes: 13
 14:18:52 Sugar Rush Crate is not ticked - leaving it to the game
 14:19:02 COLLECTED (manual pad) +$105.95Qi
 14:19:10 HELPED Sterling's wax (station 11)
+14:20:02 COLLECTED (manual pad) +$111.52Qi
+14:20:11 ADOPTED Big Ostrich
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.615269434608905e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292387.632504
+posted 1795292412.681385
