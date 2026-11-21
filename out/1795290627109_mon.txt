@@ -1,10 +1,9 @@
-tick 18 | running true | free stations 11 | team farm | fps 12 mem 892
-status: rolled Matcha Butter [Mythic] - not ticked (sold out)
+tick 19 | running true | free stations 11 | team farm | fps 5 mem 877
+status: rolled Mochi Butter [Mythic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.5903118155529073e+23 | waxes: 13
+cash: 2.5914734995529074e+23 | waxes: 13
 --- farm log ---
-13:52:58 COLLECTED (manual pad) +$115.71Qi
 13:53:34 ADOPTED Ostrich
 13:53:47 HELPED Lyricalone0's wax (station 6)
 13:53:58 COLLECTED (manual pad) +$116.17Qi
@@ -30,6 +29,7 @@ cash: 2.5903118155529073e+23 | waxes: 13
 13:57:03 INDEX: Lychee Butter is waxing - it counts once it finishes, not buying it again
 13:57:03 auto roll now stops on 2 butters and 1 crates
 13:57:04 team: farm
+13:58:00 COLLECTED (manual pad) +$116.17Qi
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -40,4 +40,4 @@ cash: 2.5903118155529073e+23 | waxes: 13
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795291056.552225
+posted 1795291081.61535
