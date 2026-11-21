@@ -1,0 +1,11 @@
+{
+  Order = {
+    [1] = "Golden",
+    [2] = "Choco",
+    [3] = "Brûlée",
+  },
+  base = function(function: 0x448de971a2f504a3),
+  final = function(function: 0xe49d3c8306ed04d5),
+  pick = function(function: 0xa95b7417a37760a0),
+  rarer = function(function: 0x1ab15d39a8ade83f),
+}
