@@ -1,0 +1,77 @@
+local v_u_1 = {
+	["SLOTS_PER_PACK"] = 5,
+	["BASE_CAPACITY"] = 100,
+	["packs"] = {
+		{
+			["floor"] = 2,
+			["price"] = 75000000000000
+		},
+		{
+			["floor"] = 2,
+			["price"] = 112500000000000
+		},
+		{
+			["floor"] = 3,
+			["price"] = 9.5e18
+		},
+		{
+			["floor"] = 3,
+			["price"] = 1.4e19
+		},
+		{
+			["floor"] = 3,
+			["price"] = 2.1e19
+		},
+		{
+			["floor"] = 4,
+			["price"] = 4.8e19
+		},
+		{
+			["floor"] = 4,
+			["price"] = 7.2e19
+		},
+		{
+			["floor"] = 4,
+			["price"] = 1.08e20
+		},
+		{
+			["floor"] = 4,
+			["price"] = 1.62e20
+		},
+		{
+			["floor"] = 4,
+			["price"] = 2.43e20
+		}
+	}
+}
+v_u_1.MAX_CAPACITY = v_u_1.BASE_CAPACITY + #v_u_1.packs * v_u_1.SLOTS_PER_PACK
+function v_u_1.getAllowedPacks(p2) -- name: getAllowedPacks
+	-- upvalues: (copy) v_u_1
+	local v3 = 0
+	for _, v4 in v_u_1.packs do
+		if v4.floor > p2 then
+			continue
+		end
+		v3 = v3 + 1
+	end
+	return v3
+end
+function v_u_1.getCapacity(p5, p6, p7) -- name: getCapacity
+	-- upvalues: (copy) v_u_1
+	if not p7 then
+		return v_u_1.BASE_CAPACITY
+	end
+	local v8 = math.floor(p5)
+	local v9 = v_u_1.getAllowedPacks
+	local v10 = math.clamp(v8, 0, v9(p6))
+	return v_u_1.BASE_CAPACITY + v10 * v_u_1.SLOTS_PER_PACK
+end
+function v_u_1.getNextPack(p11) -- name: getNextPack
+	-- upvalues: (copy) v_u_1
+	return v_u_1.packs[math.floor(p11) + 1]
+end
+function v_u_1.getFloorCap(p12) -- name: getFloorCap
+	-- upvalues: (copy) v_u_1
+	return v_u_1.BASE_CAPACITY + v_u_1.getAllowedPacks(p12) * v_u_1.SLOTS_PER_PACK
+end
+return v_u_1
