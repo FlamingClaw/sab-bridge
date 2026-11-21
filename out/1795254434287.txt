@@ -1,0 +1,13 @@
+#1795254434287 OK in 0.06s
+rarity labels:	Common,Rare,Epic,Legendary,Mythic,Limited,Celestial,Divine,Dream,Sugar Rush,Picnic
+assets:	SquishyIndexElement(8) ButterModel(4) AdminMessage(4) LimitedSquishy(2) Plot(17) GivePrompt(0) AlertLabel(1) ClanTag(2) MoneyLeaderboardStat(3) PickupPromptAttachment(1) Sky(0) SquishyRainSky(0) Squishies(59) IncomeGui(1) ShadowHighlight(0) RarityTextLabels(11) GuideBeam(0) SquishyEquipAnim(0) BuyWaxGui(1) FinishWaxPrompt(0) Crates(10) TutorialHighlight(0) CelestialStarfall(0) VipTag(1) Pets(31) PetTemplates(8) CampfireBonusFly(3) DivineStarfall(0) BaseSkins(9) AdminTag(2) DreamStarfall(0) GlazeShowcase(4) ButterProxies(60) Sugar RushStarfall(0) AfkRejoinGui(1) RankTag(1) CampfireBonusTag(1) CampfireBoostSign(1) PicnicStarfall(0)
+crate assets:	StarterCrate,BerryCrate,BakeryCrate,GourmetCrate,RoyalCrate,CelestialCrate,DivineCrate,DreamCrate,SugarRushCrate,PicnicCrate
+IndexGui	nil
+1	ApplePieButter	Picnic	income	312500000000000	price	3125000000000000000	wax	19800
+2	BreakfastButter	Picnic	income	156250000000000	price	1562500000000000000	wax	19800
+3	StrawberryShortcakeButter	Picnic	income	78125000000000	price	781250000000000000	wax	19800
+4	CinnamonRollButter	Picnic	income	39062500000000	price	390625000000000000	wax	19800
+5	CantaloupeButter	Picnic	income	19531250000000	price	195312500000000000	wax	19800
+6	TiramisuButter	Sugar Rush	income	6250000000000	price	62500000000000000	wax	16200
+7	CheesecakeButter	Sugar Rush	income	3125000000000	price	31250000000000000	wax	16200
+8	CreamPuffButter	Sugar Rush	income	1562500000000	price	15625000000000000	wax	16200
