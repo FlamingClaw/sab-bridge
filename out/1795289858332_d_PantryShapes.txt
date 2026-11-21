@@ -1,0 +1,5 @@
+{
+  HandButton = true,
+  Shelf = false,
+  Tab = false,
+}
