@@ -1,11 +1,9 @@
-tick 8 | running true | free stations 12 | team farm | fps 45 mem 780
-status: on pad: Pistachio Butter [Divine] - not ticked
+tick 9 | running true | free stations 12 | team farm | fps 6 mem 753
+status: rolled Mochi Butter [Mythic] - not ticked (sold out)
 ix: index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.5858696855249076e+23 | waxes: 12
+cash: 2.5858696855249072e+23 | waxes: 12
 --- farm log ---
-13:47:58 HELPED Jay's wax (station 8)
-13:48:02 HELPED Lyricalone0's wax (station 3)
 13:48:05 HELPED Jay's wax (station 5)
 13:48:25 Picnic Crate is waiting on your stand
 13:48:25 Picnic Crate is not ticked - leaving it to the game
@@ -30,6 +28,8 @@ cash: 2.5858696855249076e+23 | waxes: 12
 13:52:28 Sugar Rush Crate is not ticked - leaving it to the game
 13:52:29 HELPED Jay's wax (station 10)
 13:52:58 COLLECTED (manual pad) +$115.71Qi
+13:53:34 ADOPTED Ostrich
+13:53:47 HELPED Lyricalone0's wax (station 6)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -40,4 +40,4 @@ cash: 2.5858696855249076e+23 | waxes: 12
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795290805.536748
+posted 1795290830.621839
