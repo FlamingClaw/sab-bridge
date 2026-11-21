@@ -1,0 +1,250 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("SoundService")
+local v_u_4 = game:GetService("TweenService")
+require(v2:WaitForChild("Modules"):WaitForChild("PrettyNumber"))
+local v_u_5 = require(v2:WaitForChild("Modules"):WaitForChild("Abbreviate"))
+local v_u_6 = {}
+local v_u_7 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_8 = TweenInfo.new(0.6, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out)
+local v_u_9 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_10 = TweenInfo.new(1.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+local v_u_11 = TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_12 = TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_13 = TweenInfo.new(2.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local v_u_14 = Color3.fromRGB(255, 214, 90)
+local v_u_15 = TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_16 = v2:WaitForChild("SFX"):WaitForChild("AdminShow")
+local v_u_17 = nil
+local v_u_18 = nil
+local v_u_19 = nil
+local v_u_20 = nil
+local v_u_21 = nil
+local function v_u_27(p22, p23, p24) -- name: fade
+	-- upvalues: (copy) v_u_4
+	for _, v25 in p22:GetDescendants() do
+		local v26 = v25:IsA("TextLabel") and "TextTransparency" or (v25:IsA("UIStroke") and "Transparency" or nil)
+		if not v26 then
+			continue
+		end
+		if p24 then
+			v_u_4:Create(v25, p24, {
+				[v26] = p23
+			}):Play()
+		else
+			v25[v26] = p23
+		end
+	end
+	if p22:IsA("TextLabel") then
+		p22.TextTransparency = p23
+	end
+end
+local function v_u_30(p28, p29) -- name: slamIn
+	-- upvalues: (copy) v_u_27, (copy) v_u_4, (copy) v_u_7, (copy) v_u_8
+	v_u_27(p28, 0)
+	p28.UIScale.Scale = p29
+	p28.Rotation = -6
+	p28.Visible = true
+	v_u_4:Create(p28.UIScale, v_u_7, {
+		["Scale"] = 1
+	}):Play()
+	v_u_4:Create(p28, v_u_8, {
+		["Rotation"] = 0
+	}):Play()
+end
+function v_u_6.Hype(p31, p32, p33) -- name: Hype
+	-- upvalues: (ref) v_u_17, (copy) v_u_1, (ref) v_u_18, (copy) v_u_30, (copy) v_u_16, (copy) v_u_3, (copy) v_u_27, (copy) v_u_9, (copy) v_u_4
+	if not v_u_17 then
+		v_u_17 = v_u_1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("AdminShow")
+	end
+	local v_u_34 = v_u_17.Hype
+	local v_u_35 = {}
+	v_u_18 = v_u_35
+	v_u_34.Title.Text = p31
+	v_u_34.Sub.Text = p32 or ""
+	v_u_34.Sub.Visible = p32 ~= nil
+	v_u_30(v_u_34, 2.4)
+	local v_u_36 = v_u_16.AirHorn:Clone()
+	v_u_36.Parent = v_u_3
+	v_u_36:Play()
+	v_u_36.Ended:Once(function()
+		-- upvalues: (copy) v_u_36
+		v_u_36:Destroy()
+	end)
+	local function v_u_37()
+		-- upvalues: (ref) v_u_18, (copy) v_u_35
+		return v_u_18 == v_u_35
+	end
+	task.delay(p33 or 2.6, function()
+		-- upvalues: (copy) v_u_37, (ref) v_u_27, (copy) v_u_34, (ref) v_u_9, (ref) v_u_4
+		if v_u_37() then
+			v_u_27(v_u_34, 1, v_u_9)
+			local v38 = v_u_34:FindFirstChildOfClass("UIScale")
+			if v38 then
+				v_u_4:Create(v38, v_u_9, {
+					["Scale"] = v38.Scale * 1.06
+				}):Play()
+			end
+			task.wait(v_u_9.Time)
+			if v_u_37() then
+				v_u_34.Visible = false
+			end
+		end
+	end)
+end
+function v_u_6.Countdown(p39, p40) -- name: Countdown
+	-- upvalues: (ref) v_u_17, (copy) v_u_1, (ref) v_u_19, (copy) v_u_30, (copy) v_u_16, (copy) v_u_3, (copy) v_u_6
+	if not v_u_17 then
+		v_u_17 = v_u_1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("AdminShow")
+	end
+	local v41 = v_u_17.Countdown
+	local v42 = {}
+	v_u_19 = v42
+	for v43 = p39, 1, -1 do
+		if v_u_19 ~= v42 then
+			return
+		end
+		v41.Text = tostring(v43)
+		v_u_30(v41, 1.8)
+		local v_u_44 = v_u_16.Tick:Clone()
+		v_u_44.Parent = v_u_3
+		v_u_44:Play()
+		v_u_44.Ended:Once(function()
+			-- upvalues: (copy) v_u_44
+			v_u_44:Destroy()
+		end)
+		task.wait(1)
+	end
+	if v_u_19 == v42 then
+		v41.Visible = false
+		if p40 then
+			v_u_6.Hype(p40)
+		end
+	end
+end
+function v_u_6.Cash(p45) -- name: Cash
+	-- upvalues: (ref) v_u_17, (copy) v_u_1, (ref) v_u_20, (copy) v_u_5, (copy) v_u_30, (copy) v_u_4, (copy) v_u_10, (copy) v_u_27, (copy) v_u_9
+	if not v_u_17 then
+		v_u_17 = v_u_1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("AdminShow")
+	end
+	local v_u_46 = v_u_17.Cash
+	local v_u_47 = {}
+	v_u_20 = v_u_47
+	local v_u_48 = Instance.new("NumberValue")
+	v_u_48.Changed:Connect(function(p49)
+		-- upvalues: (ref) v_u_20, (copy) v_u_47, (copy) v_u_46, (ref) v_u_5
+		if v_u_20 == v_u_47 then
+			v_u_46.Amount.Text = "+$" .. v_u_5((math.floor(p49)))
+		end
+	end)
+	v_u_46.Amount.Text = "+$0"
+	v_u_30(v_u_46, 1.6)
+	local v50 = v_u_4:Create(v_u_48, v_u_10, {
+		["Value"] = p45
+	})
+	v50.Completed:Once(function()
+		-- upvalues: (copy) v_u_48
+		v_u_48:Destroy()
+	end)
+	v50:Play()
+	local function v_u_51()
+		-- upvalues: (ref) v_u_20, (copy) v_u_47
+		return v_u_20 == v_u_47
+	end
+	task.delay(2.4, function()
+		-- upvalues: (copy) v_u_51, (ref) v_u_27, (copy) v_u_46, (ref) v_u_9, (ref) v_u_4
+		if v_u_51() then
+			v_u_27(v_u_46, 1, v_u_9)
+			local v52 = v_u_46:FindFirstChildOfClass("UIScale")
+			if v52 then
+				v_u_4:Create(v52, v_u_9, {
+					["Scale"] = v52.Scale * 1.06
+				}):Play()
+			end
+			task.wait(v_u_9.Time)
+			if v_u_51() then
+				v_u_46.Visible = false
+			end
+		end
+	end)
+end
+function v_u_6.Flash(p53) -- name: Flash
+	-- upvalues: (ref) v_u_17, (copy) v_u_1, (copy) v_u_4, (copy) v_u_11
+	if not v_u_17 then
+		v_u_17 = v_u_1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("AdminShow")
+	end
+	local v54 = v_u_17.Flash
+	v54.BackgroundTransparency = 1 - math.clamp(p53, 0, 1)
+	v_u_4:Create(v54, v_u_11, {
+		["BackgroundTransparency"] = 1
+	}):Play()
+end
+function v_u_6.WhiteOut() -- name: WhiteOut
+	-- upvalues: (ref) v_u_17, (copy) v_u_1, (copy) v_u_4, (copy) v_u_12, (copy) v_u_13
+	if not v_u_17 then
+		v_u_17 = v_u_1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("AdminShow")
+	end
+	local v_u_55 = v_u_17.Flash
+	v_u_55.BackgroundTransparency = 1
+	v_u_4:Create(v_u_55, v_u_12, {
+		["BackgroundTransparency"] = 0
+	}):Play()
+	task.delay(v_u_12.Time + 0.9, function()
+		-- upvalues: (ref) v_u_4, (copy) v_u_55, (ref) v_u_13
+		v_u_4:Create(v_u_55, v_u_13, {
+			["BackgroundTransparency"] = 1
+		}):Play()
+	end)
+end
+function v_u_6.Credits(p56, p57) -- name: Credits
+	-- upvalues: (ref) v_u_17, (copy) v_u_1, (ref) v_u_21, (copy) v_u_14, (copy) v_u_30, (copy) v_u_27, (copy) v_u_4, (copy) v_u_15
+	if not v_u_17 then
+		v_u_17 = v_u_1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("AdminShow")
+	end
+	local v_u_58 = v_u_17.Credits
+	local v59 = v_u_58.Roll.List
+	local v_u_60 = {}
+	v_u_21 = v_u_60
+	for _, v61 in v59:GetChildren() do
+		if not v61:IsA("TextLabel") then
+			continue
+		end
+		v61:Destroy()
+	end
+	local v62 = #p56
+	local v63 = math.max(v62, 1)
+	v59.Size = UDim2.fromScale(1, v63 * 0.1)
+	for v64, v65 in p56 do
+		local v66 = v_u_58.Template:Clone()
+		v66.Name = tostring(v64)
+		v66.LayoutOrder = v64
+		v66.Size = UDim2.fromScale(1, 1 / v63)
+		local v67 = v65.Name
+		v66.Text = tostring(v67)
+		local v68 = v65.UserId
+		if tonumber(v68) == v_u_1.LocalPlayer.UserId then
+			v66.TextColor3 = v_u_14
+		end
+		v66.Visible = true
+		v66.Parent = v59
+	end
+	v59.Position = UDim2.fromScale(0, 1)
+	v_u_30(v_u_58.Title, 1.8)
+	v_u_27(v_u_58.Sub, 0)
+	v_u_27(v59, 0)
+	v_u_58.Visible = true
+	v_u_4:Create(v59, TweenInfo.new(p57, Enum.EasingStyle.Linear), {
+		["Position"] = UDim2.fromScale(0, v63 * -0.1)
+	}):Play()
+	task.delay(p57, function()
+		-- upvalues: (ref) v_u_21, (copy) v_u_60, (ref) v_u_27, (copy) v_u_58, (ref) v_u_15
+		if v_u_21 == v_u_60 then
+			v_u_27(v_u_58, 1, v_u_15)
+			task.wait(v_u_15.Time)
+			if v_u_21 == v_u_60 then
+				v_u_58.Visible = false
+			end
+		end
+	end)
+end
+return v_u_6
