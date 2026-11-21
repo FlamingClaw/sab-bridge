@@ -1,0 +1,399 @@
+local v_u_1 = game:GetService("CollectionService")
+local v_u_2 = game:GetService("Players")
+local v_u_3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = game:GetService("TweenService")
+local v_u_6 = game:GetService("Debris")
+local v7 = v_u_3:WaitForChild("Modules")
+local v8 = require(v7:WaitForChild("AdminShowConfig"))
+local v_u_9 = require(v7:WaitForChild("PetInfo"))
+local v_u_10 = require(script.Parent.Parent:WaitForChild("PetHandler"):WaitForChild("Animator"))
+local v_u_11 = require(script.Parent:WaitForChild("Ambience"):WaitForChild("Glow"))
+local v_u_12 = require(script.Parent:WaitForChild("Effects"))
+local v_u_13 = v_u_3:WaitForChild("Assets"):WaitForChild("Pets")
+local v_u_14 = v8.Show
+local v15 = {}
+local v_u_16 = Color3.fromRGB(255, 214, 120)
+local v_u_17 = Color3.fromRGB(255, 240, 214)
+local v_u_18 = Color3.fromRGB(110, 70, 30)
+local v_u_19 = nil
+local v_u_20 = ""
+local function v_u_36() -- name: lapCenter
+	-- upvalues: (copy) v_u_1, (copy) v_u_2
+	local v21 = v_u_1:GetTagged("AdminShowStage")[1]
+	local v22 = not (v21 and v21:IsA("BasePart")) and Vector3.new(0, 0, 8) or v21.Position
+	local v23 = RaycastParams.new()
+	v23.FilterType = Enum.RaycastFilterType.Exclude
+	v23.RespectCanCollide = true
+	local v24 = {}
+	if v21 then
+		table.insert(v24, v21)
+	end
+	local v25 = workspace:FindFirstChild("AdminShow")
+	if v25 then
+		table.insert(v24, v25)
+	end
+	for _, v26 in v_u_2:GetPlayers() do
+		if not v26.Character then
+			continue
+		end
+		local v27 = v26.Character
+		table.insert(v24, v27)
+	end
+	v23.FilterDescendantsInstances = v24
+	local v28 = workspace
+	local v29 = v22.X
+	local v30 = v22.Y + 100
+	local v31 = v22.Z
+	local v32 = v28:Raycast(Vector3.new(v29, v30, v31), Vector3.new(0, -400, 0), v23)
+	local v33 = v22.X
+	local v34 = not v32 and 0 or v32.Position.Y
+	local v35 = v22.Z
+	return Vector3.new(v33, v34, v35)
+end
+local function v_u_60(p37, p38) -- name: glideCFrame
+	local v39 = p37 + Vector3.new(46, 0, 0)
+	local v40 = (p37 + Vector3.new(46.249756, 0, 1.0055879) - v39).Unit
+	local v41 = v39 - v40 * 200 + Vector3.new(0, 120, 0)
+	local v42 = v41 + v40 * 90
+	local v43 = v39 - v40 * 40 + Vector3.new(0, 14.4, 0)
+	local v44 = 1 - (1 - p38) ^ 2.4
+	local v45 = 1 - v44
+	local v46 = v41 * (v45 * v45 * v45) + v42 * (v45 * 3 * v45 * v44) + v43 * (v45 * 3 * v44 * v44) + v39 * (v44 * v44 * v44)
+	local v47 = v44 + 0.01
+	local v48 = math.min(v47, 1)
+	local v49 = 1 - v48
+	local v50 = v41 * (v49 * v49 * v49) + v42 * (v49 * 3 * v49 * v48) + v43 * (v49 * 3 * v48 * v48) + v39 * (v48 * v48 * v48)
+	local v51 = v50.X - v46.X
+	local v52 = v50.Z - v46.Z
+	local v53 = Vector3.new(v51, 0, v52)
+	if v53.Magnitude < 0.0001 then
+		v53 = v40
+	end
+	local v54 = p38 * 1.3
+	local v55 = 3.141592653589793 * math.min(v54, 1)
+	local v56 = math.sin(v55) * -0.24434609527920614 * (1 - p38)
+	local v57 = p38 * 3.141592653589793 * 3
+	local v58 = math.sin(v57) * 0.08726646259971647 * (1 - p38)
+	local v59
+	if v53.Magnitude < 0.0001 then
+		v59 = CFrame.new(v46)
+	else
+		v59 = CFrame.lookAt(v46, v46 + v53)
+	end
+	return v59 * CFrame.Angles(v56, 0, v58)
+end
+local function v_u_65(p61) -- name: landingRing
+	-- upvalues: (copy) v_u_16, (copy) v_u_14
+	local v62 = Instance.new("Part")
+	v62.Name = "AdminGiantPetLanding"
+	v62.Shape = Enum.PartType.Cylinder
+	v62.Anchored = true
+	v62.CanCollide = false
+	v62.CanQuery = false
+	v62.CanTouch = false
+	v62.CastShadow = false
+	v62.Material = Enum.Material.Neon
+	v62.Color = v_u_16
+	v62.Transparency = 1
+	local v63 = v_u_14.GiantPetHeight * 1.1
+	local v64 = v_u_14.GiantPetHeight * 1.1
+	v62.Size = Vector3.new(0.2, v63, v64)
+	v62.CFrame = CFrame.new(p61 + Vector3.new(0, 0.15, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)
+	v62.Parent = workspace
+	return v62
+end
+local function v_u_75(p66, p67, p68) -- name: nameTag
+	-- upvalues: (copy) v_u_14, (copy) v_u_17, (copy) v_u_18
+	local v69 = Instance.new("BillboardGui")
+	v69.Name = "GiantPetTag"
+	v69.Size = UDim2.fromOffset(320, 76)
+	local v70 = v_u_14.GiantPetHeight * 0.7
+	v69.StudsOffsetWorldSpace = Vector3.new(0, v70, 0)
+	v69.MaxDistance = 500
+	v69.LightInfluence = 0
+	v69.Adornee = p66.PrimaryPart
+	for v71, v72 in { p67, p68 } do
+		local v73 = Instance.new("TextLabel")
+		v73.BackgroundTransparency = 1
+		v73.Size = UDim2.fromScale(1, v71 == 1 and 0.58 or 0.42)
+		v73.Position = UDim2.fromScale(0, v71 == 1 and 0 or 0.58)
+		v73.Font = Enum.Font.FredokaOne
+		v73.TextScaled = true
+		v73.TextColor3 = v_u_17
+		v73.Text = v72
+		local v74 = Instance.new("UIStroke")
+		v74.Color = v_u_18
+		v74.Thickness = 2.5
+		v74.Parent = v73
+		v73.Parent = v69
+	end
+	v69.Parent = p66
+end
+local function v_u_87(p76) -- name: build
+	-- upvalues: (copy) v_u_13, (copy) v_u_9, (copy) v_u_14, (copy) v_u_75, (copy) v_u_3, (copy) v_u_11, (copy) v_u_36, (copy) v_u_60, (copy) v_u_65, (copy) v_u_10
+	local v77 = v_u_13:FindFirstChild(p76)
+	local v78 = v_u_9.Pets[p76]
+	if not (v77 and (v77:IsA("Model") and v78)) then
+		warn((("[AdminShow] Giant pet \"%*\" has no model"):format(p76)))
+		return nil
+	end
+	local v79 = v77:Clone()
+	local v80 = v_u_14.GiantPetHeight / v78.height
+	v79:ScaleTo(v79:GetScale() * v80)
+	for _, v81 in v79:GetDescendants() do
+		if not v81:IsA("BasePart") then
+			continue
+		end
+		v81.Anchored = true
+		v81.CanCollide = false
+		v81.CanQuery = false
+		v81.CanTouch = false
+	end
+	v_u_75(v79, ("Giant %*"):format(v78.displayName), v_u_3:GetAttribute(v_u_14.GiantPetLineAttribute) or "")
+	local v82 = v_u_11.sparkles(v79.PrimaryPart, false)
+	v82.Size = NumberSequence.new(1.6, 0)
+	v82.Lifetime = NumberRange.new(2, 3.5)
+	local v83 = v_u_3:GetAttribute(v_u_14.GiantPetAtAttribute) or workspace:GetServerTimeNow()
+	local v84 = v_u_36()
+	v79:PivotTo((v_u_60(v84, 0)))
+	v79.Parent = workspace
+	local v85
+	if workspace:GetServerTimeNow() - v83 < 6.5 then
+		v85 = v_u_65(v84 + Vector3.new(46, 0, 0))
+	else
+		v85 = nil
+	end
+	local v86 = v_u_10.attach(v79, p76)
+	v86.range = 600
+	return {
+		["model"] = nil,
+		["handle"] = nil,
+		["sparkles"] = nil,
+		["base"] = nil,
+		["arrivedAt"] = nil,
+		["legRate"] = nil,
+		["walking"] = false,
+		["landed"] = false,
+		["leavingAt"] = nil,
+		["leaveFrom"] = nil,
+		["ring"] = nil,
+		["connection"] = nil,
+		["model"] = v79,
+		["handle"] = v86,
+		["sparkles"] = v82,
+		["base"] = v84,
+		["arrivedAt"] = v83,
+		["legRate"] = 8 / v80,
+		["ring"] = v85
+	}
+end
+local function v_u_164(p88) -- name: update
+	-- upvalues: (copy) v_u_11, (copy) v_u_14, (copy) v_u_10, (copy) v_u_60, (copy) v_u_12, (copy) v_u_5, (copy) v_u_6
+	local v89 = v_u_11.tier().Share
+	local v90 = p88.leavingAt
+	local v91 = p88.leaveFrom
+	if v90 and v91 then
+		local v92 = (os.clock() - v90) / 4.5
+		local v93 = math.min(v92, 1)
+		local v94 = v93 / 0.08
+		local v95 = math.clamp(v94, 0, 1)
+		local v96 = v93 - 0.08
+		local v97 = math.max(v96, 0) / 0.92
+		local v98 = v_u_14.GiantPetHeight
+		local v99 = v97 * 156 * v97
+		local v100 = v98 * 0.04
+		local v101 = 3.141592653589793 * v95
+		local v102 = v99 - v100 * math.sin(v101)
+		local v103 = Vector3.new(0, v102, 0) + v91.LookVector * (v97 * 100 * v97)
+		local v104 = p88.model
+		local v105 = v91 + v103
+		local v106 = CFrame.Angles
+		local v107 = v97 * 3
+		v104:PivotTo(v105 * v106(math.min(v107, 1) * 0.2792526803190927, 0, 0))
+		if v93 >= 1 then
+			if p88.connection then
+				p88.connection:Disconnect()
+			end
+			v_u_10.detach(p88.model)
+			p88.model:Destroy()
+			if p88.ring then
+				p88.ring:Destroy()
+			end
+		end
+		return
+	else
+		local v108 = workspace:GetServerTimeNow() - p88.arrivedAt
+		local v109 = p88.ring
+		if v108 < 6.5 then
+			local v110 = v108 / 6.5
+			local v111 = math.clamp(v110, 0, 1)
+			p88.sparkles.Rate = 24 * v89
+			if v109 then
+				local v112 = v111 * 2
+				local v113 = math.min(v112, 1) * 0.55
+				local v114 = v108 * 6
+				v109.Transparency = 1 - v113 * (math.sin(v114) * 0.15 + 0.85)
+			end
+			p88.model:PivotTo((v_u_60(p88.base, v111)))
+			return
+		else
+			if not p88.landed then
+				p88.landed = true
+				p88.sparkles.Rate = 8 * v89
+				if v108 < 7.5 then
+					local v115 = p88.base + Vector3.new(46, 0, 0) + Vector3.new(0, 0.5, 0)
+					v_u_12.Shockwave(v115, v_u_14.GiantPetHeight * 2.4)
+					task.delay(0.18, v_u_12.Shockwave, v115, v_u_14.GiantPetHeight * 1.4)
+					local v116 = p88.sparkles
+					local v117 = 45 * v89
+					v116:Emit((math.floor(v117)))
+				end
+				if v109 then
+					p88.ring = nil
+					v_u_5:Create(v109, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+						["Transparency"] = 1,
+						["Size"] = nil,
+						["Size"] = v109.Size * Vector3.new(1, 1.6, 1.6)
+					}):Play()
+					v_u_6:AddItem(v109, 1.3)
+				end
+			end
+			local v118 = v_u_14.GiantPetHeight
+			local v119 = v108 - 6.5
+			if v119 < 2.5 then
+				local v120 = p88.base
+				local v121 = v120 + Vector3.new(46, 0, 0)
+				local v122 = v120 + Vector3.new(46.249756, 0, 1.0055879) - v121
+				local v123
+				if v122.Magnitude < 0.0001 then
+					v123 = CFrame.new(v121)
+				else
+					v123 = CFrame.lookAt(v121, v121 + v122)
+				end
+				local v124 = v118 * 0.05
+				local v125 = v119 / 0.6
+				local v126 = 3.141592653589793 * math.min(v125, 1)
+				local v127 = v124 * math.sin(v126)
+				local v128 = p88.base.X - v123.Position.X
+				local v129 = p88.base.Z - v123.Position.Z
+				local v130 = Vector3.new(v128, 0, v129)
+				local v131 = v123.Position
+				local v132
+				if v130.Magnitude < 0.0001 then
+					v132 = CFrame.new(v131)
+				else
+					v132 = CFrame.lookAt(v131, v131 + v130)
+				end
+				local v133 = 3.141592653589793 * v119 / 2.5
+				local v134 = math.sin(v133)
+				local v135 = v123.Rotation:Lerp(v132.Rotation, v134 * 0.8)
+				if p88.walking then
+					p88.walking = false
+					v_u_10.setWalking(p88.handle, false)
+				end
+				p88.model:PivotTo(CFrame.new(v123.Position - Vector3.new(0, v127, 0)) * v135)
+			else
+				local v136 = v119 - 2.5
+				local v137 = v136 / 28
+				local v138 = math.floor(v137)
+				local v139 = v136 - v138 * 28
+				local v140 = math.min(v139, 24)
+				local v141
+				if v140 < 1.5 then
+					v141 = v140 * 8 * v140 / 3
+				elseif v140 < 22.5 then
+					v141 = (v140 - 0.75) * 8
+				else
+					local v142 = 24 - v140
+					v141 = 180 - v142 * 8 * v142 / 3
+				end
+				local v143 = v138 * 180 + v141
+				local v144 = v140 < 23.8
+				if v144 ~= p88.walking then
+					p88.walking = v144
+					v_u_10.setWalking(p88.handle, v144, p88.legRate)
+				end
+				local v145
+				if v144 then
+					local v146 = v118 * 0.012
+					local v147 = v108 * 1.6 * 3.141592653589793
+					local v148 = math.sin(v147)
+					v145 = v146 * math.abs(v148)
+				else
+					v145 = 0
+				end
+				local v149 = p88.model
+				local v150 = p88.base
+				local v151 = v143 / 46
+				local v152 = v151 * 3
+				local v153 = math.sin(v152) * 4 + 46
+				local v154 = math.cos(v151)
+				local v155 = math.sin(v151)
+				local v156 = v150 + Vector3.new(v154, 0, v155) * v153
+				local v157 = (v143 + 1) / 46
+				local v158 = v157 * 3
+				local v159 = math.sin(v158) * 4 + 46
+				local v160 = math.cos(v157)
+				local v161 = math.sin(v157)
+				local v162 = v150 + Vector3.new(v160, 0, v161) * v159 - v156
+				local v163
+				if v162.Magnitude < 0.0001 then
+					v163 = CFrame.new(v156)
+				else
+					v163 = CFrame.lookAt(v156, v156 + v162)
+				end
+				v149:PivotTo(v163 + Vector3.new(0, v145, 0))
+			end
+		end
+	end
+end
+local function v_u_169(p165) -- name: leave
+	-- upvalues: (copy) v_u_11, (copy) v_u_10
+	p165.leavingAt = os.clock()
+	p165.leaveFrom = p165.model:GetPivot()
+	p165.sparkles.Rate = 24 * v_u_11.tier().Share
+	local v166 = p165.sparkles
+	local v167 = 30 * v_u_11.tier().Share
+	v166:Emit((math.floor(v167)))
+	v_u_10.setWalking(p165.handle, false)
+	if p165.ring then
+		p165.ring:Destroy()
+		p165.ring = nil
+	end
+	local v168 = p165.model:FindFirstChild("GiantPetTag")
+	if v168 then
+		v168:Destroy()
+	end
+end
+local function v_u_172() -- name: refresh
+	-- upvalues: (copy) v_u_3, (copy) v_u_14, (ref) v_u_20, (ref) v_u_19, (copy) v_u_169, (copy) v_u_87, (copy) v_u_4, (copy) v_u_164
+	local v170 = v_u_3:GetAttribute(v_u_14.GiantPetAttribute) or ""
+	if v170 == v_u_20 then
+		return
+	else
+		v_u_20 = v170
+		if v_u_19 then
+			v_u_169(v_u_19)
+			v_u_19 = nil
+		end
+		if v170 == "" then
+			return
+		else
+			local v_u_171 = v_u_87(v170)
+			if v_u_171 then
+				v_u_171.connection = v_u_4.Heartbeat:Connect(function()
+					-- upvalues: (ref) v_u_164, (copy) v_u_171
+					v_u_164(v_u_171)
+				end)
+				v_u_19 = v_u_171
+			end
+		end
+	end
+end
+function v15.Init() -- name: Init
+	-- upvalues: (copy) v_u_3, (copy) v_u_14, (copy) v_u_172
+	v_u_3:GetAttributeChangedSignal(v_u_14.GiantPetAttribute):Connect(v_u_172)
+	v_u_172()
+end
+return v15
