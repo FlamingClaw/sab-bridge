@@ -1,10 +1,9 @@
-tick 103 | running true | free stations 11 | team farm | fps 11 mem 915
-status: on pad: Blossom Butter [Legendary] - not ticked
+tick 104 | running true | free stations 11 | team farm | fps 7 mem 934
+status: target on pad but Buy is off
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6308267067369035e+23 | waxes: 13
 --- farm log ---
-14:22:56 Sugar Rush Crate is not ticked - leaving it to the game
 14:23:02 COLLECTED (manual pad) +$111.52Qi
 14:24:02 COLLECTED (manual pad) +$111.52Qi
 14:24:21 HELPED cason's wax (station 15)
@@ -30,6 +29,7 @@ cash: 2.6308267067369035e+23 | waxes: 13
 14:33:04 COLLECTED (manual pad) +$111.52Qi
 14:33:06 Picnic Crate is waiting on your stand
 14:33:06 Picnic Crate is not ticked - leaving it to the game
+14:33:37 ROLL SushiButter [Dotonbori] = TARGET
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -45,4 +45,4 @@ cash: 2.6308267067369035e+23 | waxes: 13
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293193.604617
+posted 1795293218.79211
