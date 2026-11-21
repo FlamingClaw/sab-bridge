@@ -1,0 +1,8 @@
+{
+  getBest = function(function: 0x298243614c5f463c),
+  getButterBase = function(function: 0x091eb0f9e75db2a4),
+  getGlazeMult = function(function: 0xc13c958d5b038ecb),
+  getStackBase = function(function: 0x39fe13ced77d159a),
+  getTick = function(function: 0x1a76d7bfe4fbef1c),
+  tickSeconds = 3,
+}
