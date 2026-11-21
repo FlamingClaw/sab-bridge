@@ -1,0 +1,259 @@
+local v_u_1 = game:GetService("Debris")
+local v_u_2 = game:GetService("Lighting")
+local v_u_3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = game:GetService("TweenService")
+local v6 = require(v_u_3:WaitForChild("Modules"):WaitForChild("AdminShowConfig"))
+local v_u_7 = require(script:WaitForChild("Glow"))
+local v_u_8 = require(script:WaitForChild("WaxGlow"))
+local v9 = {}
+local v_u_10 = v6.Show
+local v_u_11 = {
+	["Atmosphere"] = {
+		["Density"] = 0,
+		["Glare"] = 0,
+		["Haze"] = 0
+	},
+	["BloomEffect"] = {
+		["Intensity"] = 0
+	},
+	["SunRaysEffect"] = {
+		["Intensity"] = 0
+	}
+}
+local v_u_12 = {}
+local v13 = {
+	["Grade"] = nil,
+	["Atmosphere"] = nil,
+	["BloomEffect"] = nil,
+	["SunRaysEffect"] = nil,
+	["Motes"] = nil,
+	["Towers"] = false,
+	["Grade"] = {
+		["Brightness"] = 0.02,
+		["Contrast"] = 0.05,
+		["Saturation"] = 0.08,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(255, 236, 214)
+	},
+	["Atmosphere"] = {
+		["Density"] = 0.26,
+		["Offset"] = 0.12,
+		["Color"] = nil,
+		["Decay"] = nil,
+		["Glare"] = 0.45,
+		["Haze"] = 1.2,
+		["Color"] = Color3.fromRGB(255, 214, 172),
+		["Decay"] = Color3.fromRGB(255, 168, 120)
+	},
+	["BloomEffect"] = {
+		["Intensity"] = 0.4,
+		["Size"] = 26,
+		["Threshold"] = 1.3
+	},
+	["SunRaysEffect"] = {
+		["Intensity"] = 0.06,
+		["Spread"] = 0.6
+	},
+	["Motes"] = {
+		["Color"] = nil,
+		["Rate"] = 12,
+		["Acceleration"] = Vector3.new(0, 0.35, 0),
+		["Size"] = 0.4,
+		["Color"] = v_u_7.GOLD
+	}
+}
+v_u_12.GoldenHour = v13
+local v14 = {
+	["Grade"] = nil,
+	["Atmosphere"] = nil,
+	["BloomEffect"] = nil,
+	["SunRaysEffect"] = nil,
+	["Motes"] = nil,
+	["Towers"] = false,
+	["Grade"] = {
+		["Brightness"] = 0.02,
+		["Contrast"] = 0.06,
+		["Saturation"] = 0.12,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(255, 230, 204)
+	},
+	["Atmosphere"] = {
+		["Density"] = 0.27,
+		["Offset"] = 0.12,
+		["Color"] = nil,
+		["Decay"] = nil,
+		["Glare"] = 0.4,
+		["Haze"] = 1.3,
+		["Color"] = Color3.fromRGB(255, 200, 150),
+		["Decay"] = Color3.fromRGB(214, 122, 72)
+	},
+	["BloomEffect"] = {
+		["Intensity"] = 0.4,
+		["Size"] = 26,
+		["Threshold"] = 1.3
+	},
+	["SunRaysEffect"] = {
+		["Intensity"] = 0.06,
+		["Spread"] = 0.6
+	},
+	["Motes"] = {
+		["Color"] = nil,
+		["Rate"] = 14,
+		["Acceleration"] = Vector3.new(0, -0.5, 0),
+		["Size"] = 0.45,
+		["Color"] = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 176, 72)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(236, 104, 52)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 214, 120)) })
+	}
+}
+v_u_12.Ember = v14
+local v15 = {
+	["Grade"] = nil,
+	["Atmosphere"] = nil,
+	["BloomEffect"] = nil,
+	["SunRaysEffect"] = nil,
+	["Motes"] = nil,
+	["Towers"] = true,
+	["Grade"] = {
+		["Brightness"] = 0.025,
+		["Contrast"] = 0.05,
+		["Saturation"] = 0.1,
+		["TintColor"] = nil,
+		["TintColor"] = Color3.fromRGB(255, 230, 226)
+	},
+	["Atmosphere"] = {
+		["Density"] = 0.28,
+		["Offset"] = 0.12,
+		["Color"] = nil,
+		["Decay"] = nil,
+		["Glare"] = 0.5,
+		["Haze"] = 1.4,
+		["Color"] = Color3.fromRGB(255, 206, 196),
+		["Decay"] = Color3.fromRGB(240, 150, 160)
+	},
+	["BloomEffect"] = {
+		["Intensity"] = 0.5,
+		["Size"] = 28,
+		["Threshold"] = 1.25
+	},
+	["SunRaysEffect"] = {
+		["Intensity"] = 0.07,
+		["Spread"] = 0.7
+	},
+	["Motes"] = {
+		["Color"] = nil,
+		["Rate"] = 14,
+		["Acceleration"] = Vector3.new(0, -0.6, 0),
+		["Size"] = 0.42,
+		["Color"] = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 190, 212)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 240, 222)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 214, 140)) })
+	}
+}
+v_u_12.Afterglow = v15
+local function v_u_21(p16, p17) -- name: motes
+	-- upvalues: (copy) v_u_7, (copy) v_u_4
+	local v_u_18 = v_u_7.ghost(workspace.CurrentCamera.CFrame.Position, Vector3.new(80, 34, 80))
+	local v_u_19 = Instance.new("ParticleEmitter")
+	v_u_19.Texture = v_u_7.SPARKLE
+	v_u_19.Color = p16.Color
+	v_u_19.LightEmission = 0.8
+	v_u_19.LightInfluence = 0
+	v_u_19.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.2, p16.Size), NumberSequenceKeypoint.new(1, 0) })
+	v_u_19.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.25), NumberSequenceKeypoint.new(1, 1) })
+	v_u_19.Lifetime = NumberRange.new(6, 9)
+	v_u_19.Speed = NumberRange.new(0.3, 1)
+	v_u_19.SpreadAngle = Vector2.new(180, 180)
+	v_u_19.Acceleration = p16.Acceleration
+	v_u_19.Rotation = NumberRange.new(0, 360)
+	v_u_19.RotSpeed = NumberRange.new(-30, 30)
+	v_u_19.Shape = Enum.ParticleEmitterShape.Box
+	v_u_19.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
+	v_u_19.Rate = p16.Rate * p17
+	v_u_19.Parent = v_u_18
+	local v_u_20 = v_u_4.RenderStepped:Connect(function()
+		-- upvalues: (copy) v_u_18
+		v_u_18.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 4, 0))
+	end)
+	return function()
+		-- upvalues: (copy) v_u_19, (copy) v_u_20, (copy) v_u_18
+		v_u_19.Enabled = false
+		task.delay(9, function()
+			-- upvalues: (ref) v_u_20, (ref) v_u_18
+			v_u_20:Disconnect()
+			v_u_18:Destroy()
+		end)
+	end
+end
+local function v_u_29(p22, p23) -- name: blendIn
+	-- upvalues: (copy) v_u_11, (copy) v_u_2, (copy) v_u_5, (copy) v_u_7, (copy) v_u_1
+	local v_u_24 = v_u_11[p22]
+	local v_u_25 = Instance.new(p22)
+	v_u_25.Name = "AdminAmbience"
+	for v26, v28 in p23 do
+		if v_u_24[v26] ~= nil then
+			local v28 = v_u_24[v26]
+		end
+		v_u_25[v26] = v28
+	end
+	v_u_25.Parent = v_u_2
+	v_u_5:Create(v_u_25, v_u_7.BLEND_IN, p23):Play()
+	return function()
+		-- upvalues: (ref) v_u_5, (copy) v_u_25, (ref) v_u_7, (copy) v_u_24, (ref) v_u_1
+		v_u_5:Create(v_u_25, v_u_7.BLEND_OUT, v_u_24):Play()
+		v_u_1:AddItem(v_u_25, v_u_7.BLEND_OUT.Time)
+	end
+end
+local function v_u_40(p30) -- name: startLook
+	-- upvalues: (copy) v_u_7, (copy) v_u_29, (copy) v_u_21
+	local v31 = v_u_7.tier()
+	local v_u_32 = {}
+	local _, v33 = v_u_7.grade("AdminAmbience", p30.Grade, v_u_7.BLEND_IN)
+	table.insert(v_u_32, v33)
+	local v34 = v_u_29("Atmosphere", p30.Atmosphere)
+	table.insert(v_u_32, v34)
+	if v31.TowerLights then
+		local v35 = v_u_29("BloomEffect", p30.BloomEffect)
+		table.insert(v_u_32, v35)
+		local v36 = v_u_29("SunRaysEffect", p30.SunRaysEffect)
+		table.insert(v_u_32, v36)
+	end
+	local v37 = v_u_21(p30.Motes, v31.Share)
+	table.insert(v_u_32, v37)
+	local v_u_38 = not p30.Towers and {} or v_u_7.towers(3 * v31.Share, v31.TowerLights)
+	return function()
+		-- upvalues: (copy) v_u_32, (ref) v_u_7, (copy) v_u_38
+		for _, v39 in v_u_32 do
+			v39()
+		end
+		v_u_7.fade(v_u_38)
+	end
+end
+local v_u_41 = ""
+local v_u_42 = nil
+local function v_u_45() -- name: refresh
+	-- upvalues: (copy) v_u_3, (copy) v_u_10, (ref) v_u_41, (ref) v_u_42, (copy) v_u_12, (copy) v_u_40
+	local v43 = v_u_3:GetAttribute(v_u_10.AmbienceAttribute) or ""
+	if v43 == v_u_41 then
+		return
+	else
+		v_u_41 = v43
+		if v_u_42 then
+			v_u_42()
+			v_u_42 = nil
+		end
+		local v44 = v_u_12[v43]
+		if v44 then
+			v_u_42 = v_u_40(v44)
+		elseif v43 ~= "" then
+			warn((("[AdminShow.Ambience] Unknown look \"%*\""):format(v43)))
+		end
+	end
+end
+function v9.WaxGlow(p46) -- name: WaxGlow
+	-- upvalues: (copy) v_u_8
+	v_u_8.Play(p46)
+end
+function v9.Init() -- name: Init
+	-- upvalues: (copy) v_u_3, (copy) v_u_10, (copy) v_u_45
+	v_u_3:GetAttributeChangedSignal(v_u_10.AmbienceAttribute):Connect(v_u_45)
+	v_u_45()
+end
+return v9
