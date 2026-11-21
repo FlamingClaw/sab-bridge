@@ -1,12 +1,9 @@
-tick 93 | running true | free stations 11 | team farm | fps 11 mem 879
-status: on pad: Cotton Candy Butter [Mythic] - not ticked
+tick 94 | running true | free stations 11 | team farm | fps 13 mem 879
+status: rolled Blossom Butter [Legendary] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.625306384368904e+23 | waxes: 13
+cash: 2.6264216010089038e+23 | waxes: 13
 --- farm log ---
-14:19:10 HELPED Sterling's wax (station 11)
-14:20:02 COLLECTED (manual pad) +$111.52Qi
-14:20:11 ADOPTED Big Ostrich
 14:20:43 HELPED Jay's wax (station 3)
 14:20:54 Picnic Crate is waiting on your stand
 14:20:54 Picnic Crate is not ticked - leaving it to the game
@@ -30,6 +27,9 @@ cash: 2.625306384368904e+23 | waxes: 13
 14:27:17 HELPED Lyricalone0's wax (station 11)
 14:27:37 HELPED Lyricalone0's wax (station 13)
 14:28:03 COLLECTED (manual pad) +$111.52Qi
+14:29:02 Picnic Crate is waiting on your stand
+14:29:03 COLLECTED (manual pad) +$111.52Qi
+14:29:03 Picnic Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.625306384368904e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292939.991708
+posted 1795292965.098856
