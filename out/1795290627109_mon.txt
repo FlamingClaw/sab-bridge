@@ -1,12 +1,9 @@
-tick 63 | running true | free stations 11 | team farm | fps 11 mem 839
-status: rolled Dragonfruit Butter [Celestial] - not ticked (sold out)
+tick 64 | running true | free stations 11 | team farm | fps 10 mem 839
+status: no result on pad (auto-roll running)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
-cash: 2.6119795455209055e+23 | waxes: 13
+cash: 2.6119795455209052e+23 | waxes: 13
 --- farm log ---
-14:10:04 WISHED for Ostrich ($42M)
-14:10:44 Picnic Crate is waiting on your stand
-14:10:45 Picnic Crate is not ticked - leaving it to the game
 14:10:53 HELPED cason's wax (station 8)
 14:11:01 COLLECTED (manual pad) +$111.52Qi
 14:11:53 ADOPTED Ostrich
@@ -30,6 +27,9 @@ cash: 2.6119795455209055e+23 | waxes: 13
 14:15:28 ADOPTED Ostrich
 14:16:01 COLLECTED (manual pad) +$111.52Qi
 14:16:13 HELPED Lyricalone0's wax (station 12)
+14:16:33 ADOPTED Ostrich
+14:16:50 Picnic Crate is waiting on your stand
+14:16:50 Picnic Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.6119795455209055e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292187.129807
+posted 1795292212.1933
