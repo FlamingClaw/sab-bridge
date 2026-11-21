@@ -1,0 +1,42 @@
+tick 1 | running true | free stations 12 | team farm | fps 48 mem 935
+status: rolled Tanghulu Butter [Legendary] - not ticked (sold out)
+ix: index: 2 to get, 3 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
+rules: adv:;butters:LycheeButter,SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
+cash: 2.5824093824449077e+23 | waxes: 12
+--- farm log ---
+13:45:57 COLLECTED (manual pad) +$115.16Qi
+13:46:23 Picnic Crate is waiting on your stand
+13:46:23 Picnic Crate is not ticked - leaving it to the game
+13:46:43 HELPED cason's wax (station 3)
+13:46:47 HELPED Lyricalone0's wax (station 4)
+13:46:57 COLLECTED (manual pad) no cash change seen
+13:47:07 team: full - every station is busy
+13:47:08 auto roll now stops on 5 butters and 1 crates
+13:47:09 HELPED Jay's wax (station 3)
+13:47:14 auto roll now stops on 4 butters and 1 crates
+13:47:23 team: farm
+13:47:56 HELPED Jay's wax (station 7)
+13:47:58 COLLECTED (manual pad) +$230.32Qi
+13:47:58 HELPED Jay's wax (station 8)
+13:48:02 HELPED Lyricalone0's wax (station 3)
+13:48:05 HELPED Jay's wax (station 5)
+13:48:25 Picnic Crate is waiting on your stand
+13:48:25 Picnic Crate is not ticked - leaving it to the game
+13:48:52 HELPED cason's wax (station 5)
+13:48:58 COLLECTED (manual pad) +$115.16Qi
+13:49:58 COLLECTED (manual pad) +$115.16Qi
+13:50:03 auto roll now stops on 3 butters and 1 crates
+13:50:03 WISHED for Ostrich ($42M)
+13:50:11 saved as dotonbori sushi
+13:50:27 Picnic Crate is waiting on your stand
+13:50:27 Picnic Crate is not ticked - leaving it to the game
+--- events ---
+13:50:30 PHASE Update starts 1795287600 ends 1795293000
+13:50:30 ATTR MoneyMult=1
+13:50:30 ATTR Weather=
+13:50:30 ATTR MoneyUntil=0
+13:50:30 ATTR SpeedMult=1
+13:50:30 ATTR SpeedUntil=0
+13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
+13:50:30 BEST BUTTER NOW sushi
+posted 1795290630.437873
