@@ -1,5 +1,5 @@
-tick 97 | running true | free stations 11 | team farm | fps 3 mem 901
-status: rolled Cherry Butter [Sugar Rush] - not ticked (sold out)
+tick 98 | running true | free stations 11 | team farm | fps 0 mem 940
+status: on pad: Spicy Butter [Legendary] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6275368176489037e+23 | waxes: 13
@@ -45,4 +45,4 @@ cash: 2.6275368176489037e+23 | waxes: 13
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293040.467771
+posted 1795293068.288684
