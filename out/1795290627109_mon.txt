@@ -1,12 +1,9 @@
-tick 117 | running true | free stations 9 | team farm | fps 3 mem 1100
-status: rolled Cookie Butter [Legendary] - not ticked (sold out)
+tick 118 | running true | free stations 10 | team farm | fps 1 mem 1102
+status: rolled Grape Butter [Epic] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6349374067193036e+23 | waxes: 14
 --- farm log ---
-14:29:03 Picnic Crate is not ticked - leaving it to the game
-14:30:03 COLLECTED (manual pad) +$111.52Qi
-14:31:07 COLLECTED (manual pad) no cash change seen
 14:31:11 Picnic Crate is waiting on your stand
 14:32:03 COLLECTED (manual pad) +$105.95Qi
 14:33:04 COLLECTED (manual pad) +$111.52Qi
@@ -30,6 +27,9 @@ cash: 2.6349374067193036e+23 | waxes: 14
 14:37:09 Picnic Crate is not ticked - leaving it to the game
 14:38:12 COLLECTED (manual pad) no cash change seen
 14:38:55 help refused for Sterling's wax: Walk up to the wax station to help!
+14:39:09 COLLECTED (manual pad) no cash change seen
+14:39:12 Picnic Crate is waiting on your stand
+14:39:12 Picnic Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -45,4 +45,4 @@ cash: 2.6349374067193036e+23 | waxes: 14
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293548.775347
+posted 1795293574.038908
