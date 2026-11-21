@@ -1,0 +1,284 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v2:WaitForChild("Modules")
+local v_u_5 = require(v4:WaitForChild("BannerSlot"))
+local v_u_6 = require(v4:WaitForChild("ClanConfig"))
+local v_u_7 = require(v4:WaitForChild("PetInfo"))
+local v_u_8 = require(script.Parent:WaitForChild("ClanHandler"):WaitForChild("Data"))
+local v_u_9 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_10 = Color3.fromRGB(92, 230, 240)
+local v_u_11 = Color3.fromRGB(255, 170, 220)
+local v_u_12 = {
+	"GuildUpMoney",
+	"GuildUpLuck",
+	"GuildUpWax",
+	"GuildUpGlaze"
+}
+local v_u_13 = {}
+local v14 = {
+	["kind"] = "Wax",
+	["name"] = "Speedy Wax",
+	["effect"] = nil
+}
+local v15 = v_u_6.perks.wax.speed * 100
+v14.effect = ("Wax dries %*%% faster"):format((math.round(v15)))
+local v16 = {
+	["kind"] = "Luck",
+	["name"] = "Lucky Pulls",
+	["effect"] = nil,
+	["effect"] = ("+1 Luck every %* pull"):format((v_u_6.ordinal(v_u_6.perks.luck.every)))
+}
+local v17 = {
+	["kind"] = "Glaze",
+	["name"] = "Golden Touch",
+	["effect"] = nil
+}
+local v18 = v_u_6.perks.glaze.chance * 100
+v17.effect = ("+%*%% Golden chance"):format((math.round(v18)))
+__set_list(v_u_13, 1, {v14, v16, v17})
+local v_u_26 = {
+	["socialIncome"] = function(p19) -- name: socialIncome
+		local v20 = p19 * 100
+		return ("+%*%% money for you"):format((math.round(v20)))
+	end,
+	["socialLuck"] = function(p21) -- name: socialLuck
+		return ("+%* Luck for you"):format(p21)
+	end,
+	["socialWax"] = function(p22) -- name: socialWax
+		local v23 = p22 * 100
+		return ("Wax dries %*%% faster for you"):format((math.round(v23)))
+	end,
+	["socialHeadStart"] = function(p24) -- name: socialHeadStart
+		local v25 = p24 * 100
+		return ("%*%% of your waxes start half done"):format((math.round(v25)))
+	end
+}
+local v27 = {}
+local v_u_28 = true
+local v_u_29 = {}
+local v_u_30 = {}
+local v_u_31 = false
+local v_u_32 = {}
+local v_u_33 = {}
+local v_u_34 = {}
+local function v_u_40(p35, p_u_36, p37, p38) -- name: note
+	-- upvalues: (copy) v_u_9, (copy) v_u_5
+	local v_u_39 = ("<font color=\"%*\">[%*]</font>\n%*"):format(p35, p37, p38)
+	if v_u_9.busy() then
+		task.spawn(function()
+			-- upvalues: (ref) v_u_9, (ref) v_u_5, (copy) v_u_39, (copy) p_u_36
+			while v_u_9.busy() do
+				task.wait(0.5)
+			end
+			v_u_5.Note(v_u_39, p_u_36)
+		end)
+	else
+		v_u_5.Note(v_u_39, p_u_36)
+	end
+end
+local function v_u_62() -- name: guildLines
+	-- upvalues: (copy) v_u_8, (copy) v_u_6, (copy) v_u_3
+	local v41 = v_u_8.state
+	if not (v41.inClan and v41.clan) then
+		return {}
+	end
+	local v42 = v41.clan.level or 1
+	local v43 = {}
+	local v44 = v_u_6.perksOf(v42).income
+	local v45 = v_u_3:GetAttribute("GuildUpMoney")
+	local v46 = (typeof(v45) ~= "number" and 0 or v45) * 100
+	local v47 = v44 + math.round(v46)
+	if v47 > 0 then
+		local v48 = ("+%*%% money"):format(v47)
+		table.insert(v43, v48)
+	end
+	for _, v49 in v_u_6.perkLines(v42) do
+		if string.find(v49, "% money$") then
+			continue
+		end
+		table.insert(v43, v49)
+	end
+	local v50 = v_u_3:GetAttribute("GuildUpLuck")
+	if (typeof(v50) ~= "number" and 0 or v50) > 0 then
+		local v51 = v_u_6.ordinal
+		local v52 = v_u_3:GetAttribute("GuildUpLuck")
+		local v53 = ("+1 Luck every %* pull"):format((v51(typeof(v52) ~= "number" and 0 or v52)))
+		table.insert(v43, v53)
+	end
+	local v54 = v_u_3:GetAttribute("GuildUpWax")
+	if (typeof(v54) ~= "number" and 0 or v54) > 0 then
+		local v55 = v_u_3:GetAttribute("GuildUpWax")
+		local v56 = (typeof(v55) ~= "number" and 0 or v55) * 100
+		local v57 = ("Wax dries %*%% faster"):format((math.round(v56)))
+		table.insert(v43, v57)
+	end
+	local v58 = v_u_3:GetAttribute("GuildUpGlaze")
+	if (typeof(v58) ~= "number" and 0 or v58) > 0 then
+		local v59 = v_u_3:GetAttribute("GuildUpGlaze")
+		local v60 = (typeof(v59) ~= "number" and 0 or v59) * 100
+		local v61 = ("+%*%% Golden chance"):format((math.round(v60)))
+		table.insert(v43, v61)
+	end
+	return v43
+end
+local function v_u_72() -- name: checkGuild
+	-- upvalues: (copy) v_u_8, (copy) v_u_62, (copy) v_u_32, (ref) v_u_28, (copy) v_u_29, (copy) v_u_40, (copy) v_u_10
+	if v_u_8.state.loaded then
+		local v63 = {}
+		for _, v64 in v_u_62() do
+			if v_u_32[v64] then
+				continue
+			end
+			v_u_32[v64] = true
+			table.insert(v63, v64)
+		end
+		if #v63 == 0 then
+			return
+		elseif v_u_28 then
+			table.move(v63, 1, #v63, #v_u_29 + 1, v_u_29)
+		else
+			local v65 = v_u_40
+			local v66 = "#5CE6F0"
+			local v67 = v_u_10
+			local v68 = "Guild perks"
+			local v69 = table.concat
+			local v70 = #v63
+			local v71 = v69(v63, " \194\183 ", 1, (math.min(2, v70)))
+			if #v63 > 2 then
+				v71 = ("%* \194\183 +%* more"):format(v71, #v63 - 2)
+			end
+			v65(v66, v67, v68, v71)
+		end
+	else
+		return
+	end
+end
+local function v_u_73() -- name: queueGuildCheck
+	-- upvalues: (ref) v_u_31, (copy) v_u_72
+	if not v_u_31 then
+		v_u_31 = true
+		task.delay(3, function()
+			-- upvalues: (ref) v_u_31, (ref) v_u_72
+			v_u_31 = false
+			v_u_72()
+		end)
+	end
+end
+local function v_u_85(p74) -- name: checkTimed
+	-- upvalues: (copy) v_u_3, (copy) v_u_34, (ref) v_u_28, (copy) v_u_30, (copy) v_u_40, (copy) v_u_10
+	local v75 = v_u_3:GetAttribute((("GuildPerk%*"):format(p74.kind)))
+	local v76 = typeof(v75) ~= "number" and 0 or v75
+	local v77 = workspace:GetServerTimeNow()
+	local v78 = v_u_34[p74.kind]
+	if v76 <= v77 + 5 then
+		return
+	else
+		v_u_34[p74.kind] = v76
+		if v78 and v77 < v78 then
+			return
+		else
+			local v79 = v_u_3:GetAttribute((("GuildBoost%*"):format(p74.kind)))
+			local v80
+			if (typeof(v79) ~= "number" and 0 or v79) == v76 then
+				v80 = ("Guild %*"):format(p74.name)
+			else
+				v80 = p74.name
+			end
+			local v81 = (v76 - v77) / 60
+			local v82 = math.ceil(v81)
+			if v_u_28 then
+				local v83 = v_u_30
+				local v84 = ("%* %*m"):format(v80, v82)
+				table.insert(v83, v84)
+			else
+				v_u_40("#5CE6F0", v_u_10, v80, (("%* \194\183 %*m left"):format(p74.effect, v82)))
+			end
+		end
+	end
+end
+local function v_u_96() -- name: checkGifts
+	-- upvalues: (copy) v_u_3, (copy) v_u_26, (copy) v_u_33, (copy) v_u_7, (ref) v_u_28, (copy) v_u_30, (copy) v_u_40, (copy) v_u_11
+	local v86 = v_u_3:GetAttribute("GuildPetGifts")
+	for v87 in string.gmatch(typeof(v86) ~= "string" and "" or v86, "[^\n]+") do
+		local v88, v89, v90, v91 = string.match(v87, "^(%w+)|([^|]+)|([^|]+)|(.+)$")
+		local v92
+		if v88 then
+			v92 = v_u_26[v88]
+		else
+			v92 = v88
+		end
+		if not v88 or (not v92 or (not v89 or (not v90 or (not v91 or v_u_33[v87])))) then
+			continue
+		end
+		v_u_33[v87] = true
+		local v93 = v_u_7.Pets[v91]
+		if v93 then
+			v91 = v93.displayName
+		end
+		if v_u_28 then
+			local v94 = v_u_30
+			local v95 = ("%*\'s %*"):format(v90, v91)
+			table.insert(v94, v95)
+		else
+			v_u_40("#FFAADC", v_u_11, ("%*\'s %*"):format(v90, v91), v92(tonumber(v89) or 0))
+		end
+	end
+end
+local function v_u_105() -- name: flushJoin
+	-- upvalues: (ref) v_u_28, (copy) v_u_29, (copy) v_u_30, (copy) v_u_40, (copy) v_u_10
+	v_u_28 = false
+	local v97 = table.clone(v_u_29)
+	table.move(v_u_30, 1, #v_u_30, #v97 + 1, v97)
+	if #v97 > 0 then
+		local v98 = v_u_40
+		local v99 = "#5CE6F0"
+		local v100 = v_u_10
+		local v101 = #v_u_29 > 0 and "Guild perks" or "Boosts"
+		local v102 = table.concat
+		local v103 = #v97
+		local v104 = v102(v97, " \194\183 ", 1, (math.min(2, v103)))
+		if #v97 > 2 then
+			v104 = ("%* \194\183 +%* more"):format(v104, #v97 - 2)
+		end
+		v98(v99, v100, v101, v104)
+	end
+end
+function v27.init(_) -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_73, (copy) v_u_12, (copy) v_u_3, (copy) v_u_13, (copy) v_u_85, (copy) v_u_96, (ref) v_u_31, (copy) v_u_72, (ref) v_u_28, (copy) v_u_105
+	v_u_8.onChanged(v_u_73)
+	for _, v106 in v_u_12 do
+		v_u_3:GetAttributeChangedSignal(v106):Connect(v_u_73)
+	end
+	for _, v_u_107 in v_u_13 do
+		v_u_3:GetAttributeChangedSignal((("GuildPerk%*"):format(v_u_107.kind))):Connect(function()
+			-- upvalues: (ref) v_u_85, (copy) v_u_107
+			v_u_85(v_u_107)
+		end)
+		v_u_85(v_u_107)
+	end
+	v_u_3:GetAttributeChangedSignal("GuildPetGifts"):Connect(v_u_96)
+	v_u_96()
+	if not v_u_31 then
+		v_u_31 = true
+		task.delay(3, function()
+			-- upvalues: (ref) v_u_31, (ref) v_u_72
+			v_u_31 = false
+			v_u_72()
+		end)
+	end
+	local v_u_108 = os.clock()
+	task.spawn(function()
+		-- upvalues: (ref) v_u_28, (copy) v_u_108, (ref) v_u_8, (ref) v_u_31, (ref) v_u_72, (ref) v_u_105
+		while v_u_28 do
+			task.wait(1)
+			local v109 = os.clock() - v_u_108
+			if v109 < 30 and (v109 < 12 or (not v_u_8.state.loaded or v_u_31)) then
+				continue
+			end
+			v_u_72()
+			v_u_105()
+		end
+	end)
+end
+return v27
