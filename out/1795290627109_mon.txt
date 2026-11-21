@@ -1,11 +1,9 @@
-tick 29 | running true | free stations 11 | team farm | fps 14 mem 968
-status: rolled Peach Butter [Divine] - not ticked (sold out)
+tick 30 | running true | free stations 11 | team farm | fps 4 mem 976
+status: no result on pad (auto-roll running)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.5961202355529074e+23 | waxes: 13
 --- farm log ---
-13:56:33 Picnic Crate is not ticked - leaving it to the game
-13:56:45 HELPED cason's wax (station 9)
 13:56:50 HELPED cason's wax (station 11)
 13:56:54 HELPED cason's wax (station 12)
 13:56:57 ROLL LycheeButter [Dotonbori] = TARGET
@@ -30,6 +28,8 @@ cash: 2.5961202355529074e+23 | waxes: 13
 14:01:00 COLLECTED (manual pad) +$116.17Qi
 14:01:05 HELPED Lyricalone0's wax (station 7)
 14:02:01 COLLECTED (manual pad) +$116.17Qi
+14:02:37 Sugar Rush Crate is waiting on your stand
+14:02:37 Sugar Rush Crate is not ticked - leaving it to the game
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -42,4 +42,4 @@ cash: 2.5961202355529074e+23 | waxes: 13
 13:52:24 INDEX ROW Rare
 14:00:08 ATTR WaxUntil=1795291680
 14:00:08 ATTR WaxMult=2
-posted 1795291334.171548
+posted 1795291359.453802
