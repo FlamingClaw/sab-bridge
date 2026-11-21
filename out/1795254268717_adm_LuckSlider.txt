@@ -1,0 +1,296 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("UserInputService")
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = v2:WaitForChild("Remotes"):WaitForChild("LuckSlider")
+local v_u_6 = v2:WaitForChild("Assets"):WaitForChild("RarityTextLabels")
+local v_u_7 = require(v2:WaitForChild("Modules"):WaitForChild("SquishyRNG"))
+local v_u_8 = require(script:WaitForChild("Look"))
+local v_u_9 = table.find(v_u_7.Keys, "Legendary")
+local v10 = {}
+local v_u_11 = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(205, 205, 212))
+local function v_u_22(p12, p13, p14) -- name: tickOf
+	local v15 = p13
+	local v16 = (1 / 0)
+	for v17 = 1, p13 do
+		local v18
+		if p13 <= v17 or p14 <= 1 then
+			v18 = 100
+		else
+			local v19 = (v17 - 1) / (p14 - 1) * 100
+			v18 = math.round(v19)
+		end
+		local v20 = v18 - p12
+		local v21 = math.abs(v20)
+		if v21 >= v16 then
+			continue
+		end
+		v15 = v17
+		v16 = v21
+	end
+	return v15
+end
+function v10.isUnlocked() -- name: isUnlocked
+	-- upvalues: (copy) v_u_4, (copy) v_u_9
+	local v23 = v_u_4:GetAttribute("LuckRange")
+	local v24
+	if typeof(v23) == "string" then
+		local v25, v26 = string.match(v23, "^(%d+)|(%d+)$")
+		tonumber(v25)
+		v24 = tonumber(v26) or 0
+	else
+		v24 = 0
+	end
+	return v_u_9 <= v24
+end
+function v10.init(p27, p_u_28) -- name: init
+	-- upvalues: (copy) v_u_7, (copy) v_u_4, (copy) v_u_9, (copy) v_u_8, (copy) v_u_22, (copy) v_u_11, (copy) v_u_5, (copy) v_u_3, (copy) v_u_6
+	local v_u_29 = p27:WaitForChild("LuckRow"):WaitForChild("LuckSlider")
+	local v_u_30 = p27:WaitForChild("LuckNote")
+	local v_u_31 = { p27:WaitForChild("LuckHeading"), p27:WaitForChild("LuckHint"), p27:WaitForChild("LuckRow") }
+	local v_u_32 = v_u_29:WaitForChild("Range")
+	local v_u_33 = { v_u_32:WaitForChild("Prefix"), v_u_32:WaitForChild("Tier"), (v_u_32:WaitForChild("Share")) }
+	local v_u_34 = v_u_33[2]
+	local v_u_35 = v_u_34:WaitForChild("Fill")
+	local v_u_36 = v_u_35:WaitForChild("UIGradient")
+	local v_u_37 = v_u_33[3]
+	local v_u_38 = v_u_32:WaitForChild("UIListLayout").Padding.Scale
+	local v_u_39 = v_u_29:WaitForChild("Track")
+	local v_u_40 = v_u_39:WaitForChild("Fill")
+	local v_u_41 = v_u_39:WaitForChild("Knob")
+	local v42 = v_u_29:WaitForChild("Hit")
+	local v43 = v_u_39:WaitForChild("Tick1")
+	local v_u_44 = {}
+	for v45 = 1, #v_u_7.Keys do
+		local v46 = v_u_39:FindFirstChild((("Tick%*"):format(v45)))
+		if not v46 then
+			v46 = v43:Clone()
+			v46.Name = ("Tick%*"):format(v45)
+			v46.Parent = v_u_39
+		end
+		v_u_44[v45] = v46
+	end
+	local v_u_47 = false
+	local v_u_48 = nil
+	local function v_u_63() -- name: fit
+		-- upvalues: (copy) v_u_32, (copy) v_u_33, (ref) v_u_8, (copy) v_u_38
+		local v49 = v_u_32.AbsoluteSize
+		if v49.X > 0 and v49.Y > 0 then
+			local v50 = v49.Y / v49.X
+			local v51 = {}
+			local v52 = 0
+			local v53 = 0
+			for v54, v55 in v_u_33 do
+				if not v55.Visible then
+					continue
+				end
+				local v56 = v_u_8.measure(v_u_8.measureKey(v55.Text), v55.FontFace)
+				v51[v54] = v56.X / v56.Y * v50 * v_u_8.WIDTH_SLACK
+				v52 = v52 + v51[v54]
+				v53 = v53 + 1
+			end
+			local v57 = v_u_38
+			local v58 = v53 - 1
+			local v59 = 1 - v57 * math.max(v58, 0)
+			local v60 = v59 >= v52 and 1 or v59 / v52
+			for v61, v62 in v_u_33 do
+				if not v51[v61] then
+					continue
+				end
+				v62.Size = UDim2.fromScale(v51[v61] * v60, 1)
+			end
+		end
+	end
+	local function v_u_83() -- name: draw
+		-- upvalues: (ref) v_u_4, (ref) v_u_9, (ref) v_u_22, (ref) v_u_48, (copy) v_u_29, (copy) v_u_33, (copy) v_u_34, (ref) v_u_7, (copy) v_u_35, (copy) v_u_36, (ref) v_u_11, (ref) v_u_8, (copy) v_u_37, (copy) v_u_63, (copy) v_u_44, (copy) v_u_31, (copy) v_u_30, (copy) v_u_41, (copy) v_u_40
+		local v64 = v_u_4:GetAttribute("LuckRange")
+		local v65, v66
+		if typeof(v64) == "string" then
+			local v67, v68 = string.match(v64, "^(%d+)|(%d+)$")
+			v65 = tonumber(v67)
+			v66 = tonumber(v68) or 0
+		else
+			v65 = nil
+			v66 = 0
+		end
+		local v69 = (not v65 or (v65 <= 1 or v_u_9 > v66)) and 0 or v66 - 1
+		local v70 = v69 <= 0 and 1 or v_u_22(v_u_48 or (v_u_4:GetAttribute("LuckPercent") or 100), v69, v66)
+		local v71
+		if v69 > 0 and (v69 > v70 and v66 > 1) then
+			local v72 = (v70 - 1) / (v66 - 1) * 100
+			v71 = math.round(v72)
+		else
+			v71 = 100
+		end
+		local v73 = v71 >= 100
+		local v74 = v69 <= 1 and 1 or (v70 - 1) / (v69 - 1)
+		local v75 = v_u_29.AbsoluteSize
+		v_u_33[1].Text = v73 and "Luck Reducer:" or "Luck:"
+		v_u_34.Text = v73 and "OFF" or v_u_7.Keys[v70]
+		v_u_35.Text = v_u_34.Text
+		local v76 = v_u_36
+		local v77
+		if v73 then
+			v77 = v_u_11
+		else
+			v77 = v_u_8.gradient(v_u_34.Text)
+		end
+		v76.Color = v77
+		v_u_34.UIStroke.Color = v_u_8.stroke(v_u_34.Text)
+		v_u_34.TextColor3 = v_u_34.UIStroke.Color
+		v_u_37.Text = ("(%*%%)"):format(v71)
+		v_u_37.Visible = not v73
+		v_u_63()
+		for v78, v79 in v_u_44 do
+			v79.Visible = v78 <= v69
+			v79.Position = UDim2.fromScale(v69 <= 1 and 1 or (v78 - 1) / (v69 - 1), 0.5)
+		end
+		local v80 = v_u_9 <= v66
+		for _, v81 in v_u_31 do
+			v81.Visible = v80
+		end
+		local v82 = v_u_30
+		if v80 then
+			v80 = v69 == 0
+		end
+		v82.Visible = v80
+		v_u_41.Position = UDim2.fromScale(v74, 0.5)
+		v_u_40.Size = UDim2.fromScale(v74, 1)
+		if v75.X > 0 and v75.Y > 0 then
+			v_u_29.TileSize = UDim2.fromScale(2.25 * v75.Y / v75.X, 2)
+		end
+	end
+	local function v_u_102(p84) -- name: chooseAt
+		-- upvalues: (ref) v_u_4, (ref) v_u_9, (copy) v_u_39, (ref) v_u_48, (copy) p_u_28, (copy) v_u_83, (ref) v_u_5
+		local v85 = v_u_4:GetAttribute("LuckRange")
+		local v86, v87
+		if typeof(v85) == "string" then
+			local v88, v89 = string.match(v85, "^(%d+)|(%d+)$")
+			v86 = tonumber(v88)
+			v87 = tonumber(v89) or 0
+		else
+			v86 = nil
+			v87 = 0
+		end
+		local v90 = (not v86 or (v86 <= 1 or v_u_9 > v87)) and 0 or v87 - 1
+		if v90 == 0 then
+			return
+		else
+			local v91 = (p84 - v_u_39.AbsolutePosition.X) / v_u_39.AbsoluteSize.X
+			local v92 = math.clamp(v91, 0, 1)
+			local v93 = v_u_4:GetAttribute("LuckRange")
+			local v94, v95
+			if typeof(v93) == "string" then
+				local v96, v97 = string.match(v93, "^(%d+)|(%d+)$")
+				v94 = tonumber(v96)
+				v95 = tonumber(v97) or 0
+			else
+				v94 = nil
+				v95 = 0
+			end
+			if v94 and (v94 > 1 and v_u_9 <= v95) then
+				local _ = v95 - 1
+			end
+			local v98 = v92 * (v90 - 1)
+			local v99 = math.round(v98) + 1
+			local v100
+			if v90 <= v99 or v95 <= 1 then
+				v100 = 100
+			else
+				local v101 = (v99 - 1) / (v95 - 1) * 100
+				v100 = math.round(v101)
+			end
+			if v100 ~= (v_u_48 or (v_u_4:GetAttribute("LuckPercent") or 100)) then
+				v_u_48 = v100
+				p_u_28()
+				v_u_83()
+				v_u_5:FireServer(v100)
+			end
+		end
+	end
+	v42.InputBegan:Connect(function(p103)
+		-- upvalues: (ref) v_u_47, (copy) v_u_102
+		if p103.UserInputType == Enum.UserInputType.MouseButton1 or p103.UserInputType == Enum.UserInputType.Touch then
+			v_u_47 = true
+			v_u_102(p103.Position.X)
+		end
+	end)
+	v_u_3.InputChanged:Connect(function(p104)
+		-- upvalues: (ref) v_u_47, (copy) v_u_102
+		if v_u_47 then
+			if p104.UserInputType == Enum.UserInputType.MouseMovement or p104.UserInputType == Enum.UserInputType.Touch then
+				v_u_102(p104.Position.X)
+			end
+		end
+	end)
+	v_u_3.InputEnded:Connect(function(p105)
+		-- upvalues: (ref) v_u_47
+		if v_u_47 then
+			if p105.UserInputType == Enum.UserInputType.MouseButton1 or p105.UserInputType == Enum.UserInputType.Touch then
+				v_u_47 = false
+			end
+		end
+	end)
+	v42.Activated:Connect(function(p106)
+		-- upvalues: (ref) v_u_4, (ref) v_u_9, (ref) v_u_22, (ref) v_u_48, (copy) p_u_28, (copy) v_u_83, (ref) v_u_5
+		if p106 then
+			p106 = p106.UserInputType
+		end
+		if p106 == Enum.UserInputType.MouseButton1 or p106 == Enum.UserInputType.Touch then
+			return
+		else
+			local v107 = v_u_4:GetAttribute("LuckRange")
+			local v108, v109
+			if typeof(v107) == "string" then
+				local v110, v111 = string.match(v107, "^(%d+)|(%d+)$")
+				v108 = tonumber(v110)
+				v109 = tonumber(v111) or 0
+			else
+				v108 = nil
+				v109 = 0
+			end
+			local v112 = (not v108 or (v108 <= 1 or v_u_9 > v109)) and 0 or v109 - 1
+			if v112 == 0 then
+				return
+			else
+				local v113 = v_u_22(v_u_48 or (v_u_4:GetAttribute("LuckPercent") or 100), v112, v109) % v112 + 1
+				local v114
+				if v112 <= v113 or v109 <= 1 then
+					v114 = 100
+				else
+					local v115 = (v113 - 1) / (v109 - 1) * 100
+					v114 = math.round(v115)
+				end
+				if v114 ~= (v_u_48 or (v_u_4:GetAttribute("LuckPercent") or 100)) then
+					v_u_48 = v114
+					p_u_28()
+					v_u_83()
+					v_u_5:FireServer(v114)
+				end
+			end
+		end
+	end)
+	v_u_4:GetAttributeChangedSignal("LuckPercent"):Connect(function()
+		-- upvalues: (ref) v_u_47, (ref) v_u_48, (copy) v_u_83
+		if not v_u_47 then
+			v_u_48 = nil
+		end
+		v_u_83()
+	end)
+	v_u_4:GetAttributeChangedSignal("LuckRange"):Connect(v_u_83)
+	v_u_32:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_83)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_8, (copy) v_u_33, (copy) v_u_37, (ref) v_u_6, (copy) v_u_34, (copy) v_u_83
+		for _, v116 in { "Luck:", "Luck Reducer:", "OFF" } do
+			v_u_8.measure(v116, v_u_33[1].FontFace)
+		end
+		for _, v117 in { "(0%)", "(00%)", "(000%)" } do
+			v_u_8.measure(v117, v_u_37.FontFace)
+		end
+		for _, v118 in v_u_6:GetChildren() do
+			v_u_8.measure(v118.Name, v_u_34.FontFace)
+		end
+		v_u_83()
+	end)
+end
+return v10
