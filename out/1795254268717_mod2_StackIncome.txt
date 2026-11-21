@@ -1,0 +1,55 @@
+local v1 = script.Parent
+local v_u_2 = require(v1:WaitForChild("SquishyInfo"))
+local v_u_3 = require(v1:WaitForChild("AdminShowConfig"))
+local v_u_22 = {
+	["tickSeconds"] = 3,
+	["getGlazeMult"] = function(p4) -- name: getGlazeMult
+		-- upvalues: (copy) v_u_3
+		local v5 = v_u_3.Glazes[p4:GetAttribute("Glaze") or ""]
+		return not v5 and 1 or v5.Mult
+	end,
+	["getBest"] = function(p6) -- name: getBest
+		-- upvalues: (copy) v_u_2, (copy) v_u_22
+		local v7 = 0
+		for _, v8 in p6 do
+			local v9 = v_u_2[v8.Name]
+			if v9.incomeType == "MultBest" then
+				continue
+			end
+			local v10 = v9.income * v_u_22.getGlazeMult(v8)
+			v7 = math.max(v7, v10)
+		end
+		return v7
+	end,
+	["getButterBase"] = function(p11, p12) -- name: getButterBase
+		-- upvalues: (copy) v_u_2, (copy) v_u_22
+		local v13 = v_u_2[p11.Name]
+		if v13.incomeType == "MultBest" then
+			return v13.income * p12 * v_u_22.getGlazeMult(p11)
+		else
+			return v13.income * v_u_22.getGlazeMult(p11)
+		end
+	end,
+	["getStackBase"] = function(p14) -- name: getStackBase
+		-- upvalues: (copy) v_u_22
+		local v15 = v_u_22.getBest(p14)
+		local v16 = 0
+		for _, v17 in p14 do
+			v16 = v16 + v_u_22.getButterBase(v17, v15)
+		end
+		return v16
+	end,
+	["getTick"] = function(p18, p19) -- name: getTick
+		-- upvalues: (copy) v_u_22
+		local v20 = v_u_22.getStackBase(p18)
+		if typeof(p19) == "table" then
+			for _, v21 in p19 do
+				v20 = v20 * v21
+			end
+		else
+			v20 = v20 * p19
+		end
+		return math.floor(v20)
+	end
+}
+return v_u_22
