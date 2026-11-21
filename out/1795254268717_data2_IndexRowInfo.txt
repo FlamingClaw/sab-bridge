@@ -1,0 +1,3 @@
+{
+  incomePerRow = 0.01,
+}
