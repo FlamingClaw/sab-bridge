@@ -1,5 +1,5 @@
-tick 22 | running true | free stations 11 | team farm | fps 4 mem 940
-status: rolled Popcorn Butter [Epic] - not ticked (sold out)
+tick 23 | running true | free stations 11 | team farm | fps 6 mem 923
+status: on pad: Cherry Butter [Sugar Rush] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.592635183552907e+23 | waxes: 13
@@ -40,4 +40,4 @@ cash: 2.592635183552907e+23 | waxes: 13
 13:50:30 WS PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
 13:50:30 BEST BUTTER NOW sushi
 13:52:24 INDEX ROW Rare
-posted 1795291158.590304
+posted 1795291183.660485
