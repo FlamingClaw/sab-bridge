@@ -1,0 +1,37 @@
+return {
+	{
+		["kind"] = "income",
+		["seconds"] = 600,
+		["icon"] = "rbxassetid://116336617092152"
+	},
+	{
+		["kind"] = "income",
+		["seconds"] = 900,
+		["icon"] = "rbxassetid://120472243404005"
+	},
+	{
+		["kind"] = "boost",
+		["minutes"] = 15,
+		["mult"] = 2,
+		["icon"] = "rbxassetid://115617927841633"
+	},
+	{
+		["kind"] = "income",
+		["seconds"] = 1800,
+		["icon"] = "rbxassetid://136142854759938"
+	},
+	{
+		["kind"] = "butter",
+		["rank"] = 3
+	},
+	{
+		["kind"] = "income",
+		["seconds"] = 3600,
+		["icon"] = "rbxassetid://134904982298371"
+	},
+	{
+		["kind"] = "goldenpull",
+		["big"] = "x99 Luck Roll",
+		["desc"] = "a great roll around your best butter!"
+	}
+}
