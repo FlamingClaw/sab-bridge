@@ -1,5 +1,5 @@
-tick 84 | running true | free stations 11 | team farm | fps 8 mem 838
-status: rolled Cookie Butter [Legendary] - not ticked (sold out)
+tick 85 | running true | free stations 11 | team farm | fps 4 mem 843
+status: on pad: Cantaloupe Butter [Picnic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.621960734448904e+23 | waxes: 13
@@ -44,4 +44,4 @@ cash: 2.621960734448904e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795292713.977738
+posted 1795292739.054961
