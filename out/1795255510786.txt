@@ -1,0 +1,6 @@
+#1795255510786 OK in 159.23s
+AUTO INDEX: ON	|	BEST: UPGRADES	|	BEST CRATE: ON	|	GRAB SHOWER: ON
+status:	index: complete | upgrades: 1 butter | crate: PicnicCrate	| stack full	true	weakest	312500000000000
+rules:	adv:;butters:ApplePieButter;crates:PicnicCrate
+config:	saved as apple pie	| saved Best line:	N|Best|4	B|AutoIndex|1	B|BestCrate|1	B|Shower|1
+autoload:	apple pie	| running	true	| reason	rolled Icecream Butter [Mythic] - not ticked (sold out)
