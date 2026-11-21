@@ -1,12 +1,9 @@
-tick 49 | running true | free stations 11 | team farm | fps 6 mem 888
-status: on pad: Pistachio Butter [Divine] - not ticked
+tick 50 | running true | free stations 11 | team farm | fps 8 mem 886
+status: rolled Starfruit Butter [Dotonbori] - not ticked (sold out)
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6052882456809073e+23 | waxes: 13
 --- farm log ---
-14:01:05 HELPED Lyricalone0's wax (station 7)
-14:02:01 COLLECTED (manual pad) +$116.17Qi
-14:02:37 Sugar Rush Crate is waiting on your stand
 14:02:37 Sugar Rush Crate is not ticked - leaving it to the game
 14:02:39 HELPED Lyricalone0's wax (station 5)
 14:03:01 COLLECTED (manual pad) +$116.17Qi
@@ -30,6 +27,9 @@ cash: 2.6052882456809073e+23 | waxes: 13
 14:09:35 HELPED Sterling's wax (station 9)
 14:10:01 COLLECTED (manual pad) +$111.52Qi
 14:10:04 WISHED for Ostrich ($42M)
+14:10:44 Picnic Crate is waiting on your stand
+14:10:45 Picnic Crate is not ticked - leaving it to the game
+14:10:53 HELPED cason's wax (station 8)
 --- events ---
 13:50:30 PHASE Update starts 1795287600 ends 1795293000
 13:50:30 ATTR MoneyMult=1
@@ -44,4 +44,4 @@ cash: 2.6052882456809073e+23 | waxes: 13
 14:00:08 ATTR WaxMult=2
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
-posted 1795291835.851545
+posted 1795291860.894321
