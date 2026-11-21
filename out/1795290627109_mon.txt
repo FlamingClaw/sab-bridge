@@ -1,5 +1,5 @@
-tick 99 | running true | free stations 11 | team farm | fps 8 mem 919
-status: rolled Icecream Butter [Mythic] - not ticked (sold out)
+tick 100 | running true | free stations 11 | team farm | fps 9 mem 915
+status: on pad: Matcha Butter [Mythic] - not ticked
 ix: index: 1 to get, 4 waxing | best: Sushi Butter | crate: DotonboriCrate | shower got 0 miss 0
 rules: adv:;butters:SoupDumplingButter,SushiButter;crates:DotonboriCrate | AR true
 cash: 2.6286520342889037e+23 | waxes: 13
@@ -45,4 +45,4 @@ cash: 2.6286520342889037e+23 | waxes: 13
 14:08:05 ATTR WaxUntil=0
 14:08:05 ATTR WaxMult=1
 14:30:15 PHASE Idle starts 0 ends 0
-posted 1795293093.384435
+posted 1795293118.446692
