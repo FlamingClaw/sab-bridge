@@ -1,0 +1,11 @@
+firework
+ReplicatedStorage.Packages.ClientEffects.Fireworks:94 function playSound
+ReplicatedStorage.Packages.ClientEffects.Fireworks:238 function fireRocket
+ReplicatedStorage.Packages.ClientEffects.Fireworks:263
+
+firework
+ReplicatedStorage.Packages.ClientEffects.Fireworks:94 function flash
+ReplicatedStorage.Packages.ClientEffects.Fireworks:239 function fireRocket
+ReplicatedStorage.Packages.ClientEffects.Fireworks:263
+
+culler fns: retarget ups=8, poll ups=11, targetFor ups=6
