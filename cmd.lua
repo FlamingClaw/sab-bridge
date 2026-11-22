@@ -1,9 +1,9 @@
---id:1795363870922
+--id:1795364052156
 local B = ...
 local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
 local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 180798 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 180798 then print("GitHub still serves the old build", #src) return end
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 180750 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 180750 then print("GitHub still serves the old build", #src) return end
 local f, e = loadstring(src)
 if not f then print("compile", e) return end
 f()
@@ -11,7 +11,7 @@ task.wait(14)
 local SAB = getgenv().SAB
 print("alive", SAB.S.alive, "running", SAB.S.running, "| config", SAB.S.config, "| uiErrs", SAB.S.uiErrs, "| reason", SAB.S.reason)
 for i = math.max(1, #SAB.logAll - 5), #SAB.logAll do print(SAB.logAll[i]) end
-getgenv().UIVIEWS = { "farm","farm1","farm2","run","run1","but","but1","crt","crt1","pet","pet1","pet2","team","team1","team2","srv","srv1","adm","adm1","set","set1","set2","set3" }
+getgenv().UIVIEWS = { "pet","pet1","pet2","pet3","srv1","set3","set4","team3" }
 -- dump the CHURN window as it really is on screen (Roblox's own layout): one JSON per view
 local HS = game:GetService("HttpService")
 local function c3(c) return { math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5) } end
@@ -98,6 +98,3 @@ tap(SAB.U.tabFarm)
 SAB.U.farm.CanvasPosition = Vector2.new(0, 0)
 print("views:", table.concat(made, "  "), "| viewport", vp.X, vp.Y, "| uiErrs", SAB.S.uiErrs)
 
-task.wait(0.5)
-tap(SAB.U.minB) task.wait(0.8) snap("min") tap(SAB.U.minB) task.wait(0.5)
-print("min view done")
