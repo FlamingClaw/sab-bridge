@@ -1,0 +1,9 @@
+#1795369993978 OK in 0.06s
+plot 6: Deck3=540 Deck4=529 Deck=644 RolledSquishy=261 SkinProps=287 WaxStations=491
+plot 3: Deck3=570 Deck4=547 Deck=667 RolledSquishy=259
+plot 2: Deck3=505 Deck4=491 Deck=591 RolledSquishy=260 SkinProps=584 WaxStations=1276
+plot 5 (mine): Deck3=374 Deck4=372 Deck=429 SkinProps=500 SquishyStack=5908 WaxStations=1673
+plot 1: Deck3=373 Deck4=362 Deck=438 RolledSquishy=261 SkinProps=496
+plot 4: Deck3=688 Deck4=674 Deck=822 SkinProps=496
+all plots: SquishyStack=5926 WaxStations=3728 Deck=3591 Deck3=3050 Deck4=2975 SkinProps=2514 RolledSquishy=1041 BaseDecor=643 SkinSign=96 Collector=84 Lever=84 RolledSquishyPlaceHolder=84
+workspace	31032	mem	1108.734375
