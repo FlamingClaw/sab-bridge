@@ -1,0 +1,10 @@
+#1795363870922 OK in 43.55s
+alive	true	running	true	| config	dotonbori sushi	| uiErrs	0	| reason	on pad: Lychee Butter [Dotonbori] - not ticked
+10:11:15 v27 loaded
+10:11:15 NO ANIMATIONS: 4 of the game's animation loops switched off
+10:11:16 catalog: 64 butters in 12 rarities
+10:11:16 START
+10:11:16 started by itself
+10:11:17 HELPED Lyricalone0's wax (station 1)
+views:	farm(canvas 472, view 231)  farm1(canvas 472, view 231)  farm2(canvas 472, view 231)  run(canvas 420, view 231)  run1(canvas 420, view 231)  but(canvas 2663, view 231)  but1(canvas 2663, view 231)  crt(canvas 635, view 231)  crt1(canvas 635, view 231)  pet(canvas 2172, view 231)  pet1(canvas 2172, view 231)  pet2(canvas 2172, view 231)  team(canvas 914, view 231)  team1(canvas 914, view 231)  team2(canvas 914, view 231)  srv(canvas 418, view 231)  srv1(canvas 418, view 231)  adm(canvas 443, view 231)  adm1(canvas 443, view 231)  set(canvas 898, view 231)  set1(canvas 898, view 231)  set2(canvas 898, view 231)  set3(canvas 898, view 231)	| viewport	740.9261474609375	359.7315368652344	| uiErrs	0
+min view done
