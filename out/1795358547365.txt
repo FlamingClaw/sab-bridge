@@ -1,0 +1,40 @@
+#1795358547365 OK in 0.56s
+workspace classes:	Part=36109 MeshPart=12096 Model=4304 TextLabel=4268 ParticleEmitter=3557 Attachment=3185 WedgePart=1881 Frame=1575 UIGradient=1551 UIStroke=1264 SurfaceGui=1219 SurfaceAppearance=1175 SpecialMesh=1112 BillboardGui=876 WeldConstraint=690 Bone=662 UIListLayout=633 Beam=624 Vector3Value=522 Texture=518 UICorner=488 Sound=303 ImageLabel=247 ProximityPrompt=219 PointLight=172 StringValue=167 Animation=165 NoCollisionConstraint=125 NumberValue=118 UIAspectRatioConstraint=101 AnimationConstraint=101 WrapTarget=99 BallSocketConstraint=95 Decal=76 Smoke=56 Animator=44 AnimationController=37
+particles	3557	enabled	1
+RenderStepped	63	
+   1x ?
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.AdminShowHandler.Shower
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.CrateHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler.List
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.FloorTeleportHandler.SignDodge
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GiftRevealHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GoldenPullHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GoldenPullHandler.Reveal
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PlotHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.Crates
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.TutorialHandler
+   1x Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule.DynamicThumbstick
+   1x ReplicatedStorage.Packages.ExpressivePrompts.NewInputConnections
+   48x ReplicatedStorage.Packages.Seam.Modules.StateManager
+Heartbeat	57	
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.BaseSkinHandler.Cannon
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.BaseSkinHandler.TeleportPads
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.ConveyorHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.DeckHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GlazeHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Meadow
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PlotHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.StairsGateHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler.Finder
+   2x LocalScript
+   45x ?
+Stepped	7	
+   1x Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.VehicleCamera
+   6x Players.o_oFlame3.PlayerScripts.RbxCharacterSounds
+camera kids:	2	AudioListener:AudioListener PanelBlur:BlurEffect
+PlayerGui objects	41639
+fps	0.4020185350275675	mem	1060.19921875	| Lite	true	HideHud	false	NoRender	false	FpsCap	15	HideBases	true	HideMine	false
+quality	Enum.QualityLevel.Level01	| graphics	Enum.SavedQualitySetting.QualityLevel1
