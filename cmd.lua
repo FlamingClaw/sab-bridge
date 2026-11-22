@@ -1,34 +1,16 @@
---id:1795365842627
-local RunS = game:GetService("RunService")
-local SAB = getgenv().SAB
+--id:1795365934268
+local mt = getrawmetatable(game)
 local out = {}
-local function measure(label, secs)
-    local dts = {}
-    local c1 = RunS.Heartbeat:Connect(function(dt) dts[#dts + 1] = dt end)
-    task.wait(secs)
-    c1:Disconnect()
-    table.sort(dts)
-    local sum = 0 for _, d in ipairs(dts) do sum = sum + d end
-    out[#out + 1] = ("%-28s fps %.1f median %.0f ms p95 %.0f ms"):format(label, #dts / sum, dts[math.floor(#dts / 2)] * 1000, dts[math.floor(#dts * 0.95)] * 1000)
-end
-measure("baseline", 6)
-RunS:Set3dRenderingEnabled(false) task.wait(0.5)
-measure("3D off", 6)
-RunS:Set3dRenderingEnabled(true) task.wait(0.5)
-local sg = game.Players.LocalPlayer.PlayerGui:FindFirstChild("SABFarmGui")
-sg.Enabled = false task.wait(0.5)
-measure("farm window off", 6)
-sg.Enabled = true
-local mg = game.Players.LocalPlayer.PlayerGui:FindFirstChild("MainGui")
-mg.Enabled = false task.wait(0.5)
-measure("game MainGui off", 6)
-mg.Enabled = true
--- undo my live test patches
-local n = 0
-for d, f in pairs(getgenv().FL_HELD or {}) do pcall(function() d.Parent = f end) n = n + 1 end
-getgenv().FL_HELD = {}
-if getgenv().TC_POLL and restorefunction then pcall(restorefunction, getgenv().TC_POLL) end
-task.wait(2)
-measure("test patches undone", 8)
+local function hooked(f) local ok, v = pcall(function() return (isfunctionhooked or is_function_hooked)(f) end) return ok and tostring(v) or "?" end
+out[#out + 1] = "namecall hooked " .. hooked(mt.__namecall) .. " | newindex hooked " .. hooked(mt.__newindex) .. " | index hooked " .. hooked(mt.__index)
+local p = Instance.new("Part")
+local t0 = os.clock()
+for i = 1, 20000 do p:GetAttribute("x") end
+local t1 = os.clock()
+for i = 1, 20000 do p.Transparency = 0.5 end
+local t2 = os.clock()
+for i = 1, 20000 do local _ = p.Transparency end
+local t3 = os.clock()
+out[#out + 1] = ("per call: namecall %.2f us | newindex %.2f us | index %.2f us"):format((t1 - t0) / 20000 * 1e6, (t2 - t1) / 20000 * 1e6, (t3 - t2) / 20000 * 1e6)
+p:Destroy()
 print(table.concat(out, "\n"))
-print("lights back", n, "pos", game.Players.LocalPlayer.Character:GetPivot().Position)
