@@ -1,0 +1,11 @@
+#1795359154485 OK in 15.01s
+alive	false	| stopWhy	nil	nil	| level	bad
+buyPrompt()	true	nil
+running	false	| reason	BuyPrompt of RolledSquishyPlaceHolder missing
+08:43:02 team: wax - placing a butter
+08:43:06 WAXED Sushi Butter #6 at 24 via zap
+08:43:06 team: farm
+08:43:15 Dotonbori Crate is waiting on your stand
+08:43:19 Dotonbori Crate found waiting on your stand
+08:43:22 OPENED Dotonbori Crate -> Lychee Butter (no window)
+08:43:26 SOLD Lychee Butter
