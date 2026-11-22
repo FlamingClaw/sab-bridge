@@ -1,21 +1,19 @@
---id:1795368968976
-local B = ...
-local st = game:GetService("Stats")
-local SAB = getgenv().SAB
-local pg = game.Players.LocalPlayer.PlayerGui
-local function count(root) local n = 0 for _ in ipairs(root:GetDescendants()) do n = n + 1 end return n end
-local rows = {}
-local tAdd, tRem = 0, 0
-local c1 = game.DescendantAdded:Connect(function() tAdd = tAdd + 1 end)
-local c2 = game.DescendantRemoving:Connect(function() tRem = tRem + 1 end)
-for i = 1, 12 do
-    local function cnt(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
-    rows[#rows + 1] = ("%3ds mem %4.0f MB | inst %6d | ws %6d | gui %6d | lua %3.0f MB | adds %6d rem %6d | unseen %d fx %d bb %d watch %d quiet %d dropped %d | fps %.0f"):format(
-        math.floor(workspace.DistributedGameTime), st:GetTotalMemoryUsageMb(), st.InstanceCount, count(workspace), count(pg), collectgarbage("count") / 1024,
-        tAdd, tRem, cnt(SAB.PF.unseen), cnt(SAB.PF.fx), cnt(SAB.PF.bb), cnt(SAB.PF.watch), cnt(SAB.PF.quiet), SAB.PF.dropped, SAB.PF.fps)
-    tAdd, tRem = 0, 0
-    task.wait(25)
+--id:1795369292866
+local add, rem = {}, {}
+local function key(d)
+    local path, p = {}, d
+    while p and p.Parent and p.Parent ~= workspace do table.insert(path, 1, p.Parent.Name) p = p.Parent end
+    return table.concat(path, "/", 1, math.min(#path, 2))
 end
+local c1 = workspace.DescendantAdded:Connect(function(d) local k = key(d) add[k] = (add[k] or 0) + 1 end)
+local c2 = workspace.DescendantRemoving:Connect(function(d) local k = key(d) rem[k] = (rem[k] or 0) + 1 end)
+local pos = {}
+for i = 1, 30 do task.wait(1) local c = game.Players.LocalPlayer.Character local p = c and c:GetPivot().Position if p then pos[#pos + 1] = ("%.0f,%.0f,%.0f"):format(p.X, p.Y, p.Z) end end
 c1:Disconnect() c2:Disconnect()
-B.post("memtrend", table.concat(rows, "\n"))
-print("done")
+local all = {}
+for k, n in pairs(add) do all[k] = { n, rem[k] or 0 } end
+for k, n in pairs(rem) do if not all[k] then all[k] = { 0, n } end end
+local L = {} for k, v in pairs(all) do L[#L + 1] = { k, v[1], v[2] } end table.sort(L, function(a, b) return a[2] + a[3] > b[2] + b[3] end)
+local out = { "pos: " .. table.concat(pos, " ") }
+for i = 1, math.min(20, #L) do out[#out + 1] = ("+%6d -%6d %s"):format(L[i][2], L[i][3], L[i][1]) end
+print(table.concat(out, "\n"))
