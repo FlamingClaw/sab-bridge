@@ -1,0 +1,7 @@
+#1795365842627 OK in 36.58s
+baseline                     fps 10.4 median 69 ms p95 116 ms
+3D off                       fps 14.8 median 67 ms p95 76 ms
+farm window off              fps 14.8 median 68 ms p95 74 ms
+game MainGui off             fps 14.8 median 67 ms p95 75 ms
+test patches undone          fps 13.3 median 69 ms p95 130 ms
+lights back	682	pos	-104.97772216796875, 3.505661725997925, 60.27955627441406
