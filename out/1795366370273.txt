@@ -1,0 +1,5 @@
+#1795366370273 OK in 40.29s
+farm running: 25.7 fps
+farm killed: 20.6 fps
+farm killed (again): 11.3 fps
+farm back: 14.0 fps
