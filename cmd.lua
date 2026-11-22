@@ -1,23 +1,27 @@
---id:1795365217869
+--id:1795365277539
 local B = ...
-local out = {}
-local RunS = game:GetService("RunService")
-for _, nm in ipairs({ "Heartbeat", "RenderStepped" }) do
-    local by = {}
-    for _, c in ipairs(getconnections(RunS[nm])) do
-        local f = c.Function
-        local src, line, fname = "?", 0, "?"
-        if f then pcall(function() src, line, fname = debug.info(f, "sln") end) end
-        local sc = "?"
-        pcall(function() local s = getfenv(f).script sc = s and (s:GetFullName() .. "|" .. tostring(s.Parent)) or "nil" end)
-        local k = ("%s  src=%s:%s fn=%s"):format(sc, tostring(src):sub(1, 80), tostring(line), tostring(fname))
-        by[k] = (by[k] or 0) + 1
+local out, n = {}, 0
+local old
+old = hookmetamethod(game, "__newindex", function(self, k, v)
+    if k == "Name" and v == "FireworkEffect" and n < 2 and not checkcaller() then
+        n = n + 1
+        out[#out + 1] = debug.traceback("firework", 2)
     end
-    out[#out + 1] = "== " .. nm
-    for k, n in pairs(by) do out[#out + 1] = ("%3d %s"):format(n, k) end
+    return old(self, k, v)
+end)
+local t0 = os.clock()
+repeat task.wait(0.2) until n >= 2 or os.clock() - t0 > 30
+hookmetamethod(game, "__newindex", old)
+-- the topping culler's functions, found by name
+local found = {}
+for _, f in ipairs(getgc(false)) do
+    if type(f) == "function" and islclosure(f) then
+        local ok, s, nm = pcall(debug.info, f, "sn")
+        if ok and type(s) == "string" and s:find("ToppingCullHandler", 1, true) and (nm == "poll" or nm == "retarget" or nm == "targetFor") then
+            found[#found + 1] = nm .. " ups=" .. #debug.getupvalues(f)
+        end
+    end
 end
-out[#out + 1] = "SABMON " .. tostring(getgenv().SABMON) .. " bridge " .. tostring(getgenv().SAB_BRIDGE or getgenv().BRIDGE)
-local keys = {} for k in pairs(getgenv()) do keys[#keys + 1] = tostring(k) end table.sort(keys)
-out[#out + 1] = "genv: " .. table.concat(keys, " ")
-B.post("hb", table.concat(out, "\n"))
-print("ok")
+out[#out + 1] = "culler fns: " .. table.concat(found, ", ")
+B.post("fw2", table.concat(out, "\n"))
+print("ok", n)
