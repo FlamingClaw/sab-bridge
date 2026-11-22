@@ -1,0 +1,3 @@
+#1795365934268 OK in 0.04s
+namecall hooked true | newindex hooked true | index hooked false
+per call: namecall 1.18 us | newindex 0.45 us | index 0.30 us
