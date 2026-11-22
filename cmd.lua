@@ -1,25 +1,34 @@
---id:1795365804927
-local B = ...
+--id:1795365842627
 local RunS = game:GetService("RunService")
-local by, dts = {}, {}
-local c1 = RunS.Heartbeat:Connect(function(dt) dts[#dts + 1] = dt end)
-local c = workspace.DescendantAdded:Connect(function(d)
-    local path, p = {}, d
-    while p and p.Parent and p.Parent ~= workspace do table.insert(path, 1, p.Parent.Name) p = p.Parent end
-    local k = table.concat(path, "/", 1, math.min(#path, 3))
-    by[k] = (by[k] or 0) + 1
-end)
-local rem = 0
-local c3 = workspace.DescendantRemoving:Connect(function() rem = rem + 1 end)
-task.wait(15)
-c:Disconnect() c1:Disconnect() c3:Disconnect()
-table.sort(dts)
-local sum = 0 for _, d in ipairs(dts) do sum = sum + d end
-local out = { ("fps %.1f median %.0f p95 %.0f max %.0f | removed %d"):format(#dts / sum, dts[math.floor(#dts/2)]*1000, dts[math.floor(#dts*0.95)]*1000, dts[#dts]*1000, rem) }
-local A = {} for k, n in pairs(by) do A[#A + 1] = ("%5d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
-for i = 1, math.min(20, #A) do out[#out + 1] = A[i] end
-local st = game:GetService("Stats")
-pcall(function() out[#out + 1] = ("instances %d | primitives %d | moving %d | contacts %d"):format(st.InstanceCount, st.PrimitivesCount, st.MovingPrimitivesCount, st.ContactsCount) end)
-pcall(function() out[#out + 1] = ("render cpu %.1f ms | gpu %.1f ms | heartbeat %.1f ms | physics %.1f ms"):format(st.RenderCPUFrameTime, st.RenderGPUFrameTime, st.HeartbeatTimeMs, st.PhysicsStepTimeMs) end)
-pcall(function() out[#out + 1] = ("scripts: %s"):format(tostring(st:FindFirstChild("PerformanceStats"))) end)
+local SAB = getgenv().SAB
+local out = {}
+local function measure(label, secs)
+    local dts = {}
+    local c1 = RunS.Heartbeat:Connect(function(dt) dts[#dts + 1] = dt end)
+    task.wait(secs)
+    c1:Disconnect()
+    table.sort(dts)
+    local sum = 0 for _, d in ipairs(dts) do sum = sum + d end
+    out[#out + 1] = ("%-28s fps %.1f median %.0f ms p95 %.0f ms"):format(label, #dts / sum, dts[math.floor(#dts / 2)] * 1000, dts[math.floor(#dts * 0.95)] * 1000)
+end
+measure("baseline", 6)
+RunS:Set3dRenderingEnabled(false) task.wait(0.5)
+measure("3D off", 6)
+RunS:Set3dRenderingEnabled(true) task.wait(0.5)
+local sg = game.Players.LocalPlayer.PlayerGui:FindFirstChild("SABFarmGui")
+sg.Enabled = false task.wait(0.5)
+measure("farm window off", 6)
+sg.Enabled = true
+local mg = game.Players.LocalPlayer.PlayerGui:FindFirstChild("MainGui")
+mg.Enabled = false task.wait(0.5)
+measure("game MainGui off", 6)
+mg.Enabled = true
+-- undo my live test patches
+local n = 0
+for d, f in pairs(getgenv().FL_HELD or {}) do pcall(function() d.Parent = f end) n = n + 1 end
+getgenv().FL_HELD = {}
+if getgenv().TC_POLL and restorefunction then pcall(restorefunction, getgenv().TC_POLL) end
+task.wait(2)
+measure("test patches undone", 8)
 print(table.concat(out, "\n"))
+print("lights back", n, "pos", game.Players.LocalPlayer.Character:GetPivot().Position)
