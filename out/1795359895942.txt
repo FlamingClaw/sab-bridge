@@ -1,0 +1,13 @@
+#1795359895942 OK in 254.71s
+PetBuy	true	PetWish	true	AutoFuse	true	AutoBuild	true	| Calm	true	FpsCap	0
+config:	saved as dotonbori sushi
+saved:	P|Goldfish|bw7	P|Capybara|bw7	B|Calm|1	N|FpsCap|0
+ 	09:06:27 ROLL SushiButter [Dotonbori] = TARGET
+ 	09:06:30 BOUGHT Sushi Butter for $156.25Qi via hold
+ 	09:06:34 WAXED Sushi Butter #1 at 10 via zap
+ 	09:07:21 ROLL SushiButter [Dotonbori] = TARGET
+ 	09:07:26 BOUGHT Sushi Butter for $0 via zap
+ 	09:07:29 WAXED Sushi Butter #2 at 8 via hold
+ 	09:08:32 ROLL SushiButter [Dotonbori] = TARGET
+ 	09:08:38 BOUGHT Sushi Butter for $0 via zap
+running	true	| reason	holding Sushi Butter - 0 free stations
