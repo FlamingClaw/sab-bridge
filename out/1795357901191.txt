@@ -1,0 +1,20 @@
+#1795357901191 OK in 0.01s
+CRATE:	at=1795335901.2206936 byYou=false fails=0 heldAt=1795335863.753116 ignoreUntil=0 lastFail=1795335917.490777 nearFails=0 on=false openedAt=0 ours=false quietUntil=1795335786.386715 replaying=false rolled=DotonboriCrate rolledAt=1795335900.1904402 scanAt=1795335900.5091538 summonFails=3 title=Dotonbori Crate waiting=true
+learned:	nil	| lastBad:	nil
+S.crateFails	0	| reason	Dotonbori Crate waiting - could not open it, open it by hand	| running	true	busy	false	
+stand	Workspace.Plots.4.CrateStand
+ prompt	Workspace.Plots.4.CrateStand.Spot.PromptAttachment.CratePrompt	enabled	true	obj	Dotonbori Crate	act	Open	dist	14	hold	0.20000000298023224
+ stand attrs	
+ stand pos	-0.00001840533150243573, 0.2999657392501831, 106.94000244140625
+me	1.8628060817718506, 3.506012201309204, 96.69509887695312
+crate log (last 25):
+ 	08:21:01 Dotonbori Crate is waiting on your stand
+ 	08:21:05 Dotonbori Crate found waiting on your stand
+ 	08:21:06 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+ 	08:23:02 Dotonbori Crate is waiting on your stand
+ 	08:23:03 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+ 	08:25:02 Dotonbori Crate is waiting on your stand
+ 	08:25:02 crate: cannot find where to open Dotonbori Crate - open it once by hand
+ 	08:25:10 crate: cannot find where to open Dotonbori Crate - open it once by hand
+ 	08:25:18 crate: cannot find where to open Dotonbori Crate - open it once by hand
+plr crate attrs:	SeeCrates=true PetPullCount=67162 PetCratePulls=9 GoldenPulls=0
