@@ -1,16 +1,5 @@
---id:1795362043744
+--id:1795362129884
 local B = ...
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 179617 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 179617 then print("GitHub still serves the old build", #src) return end
-local f, e = loadstring(src)
-if not f then print("compile", e) return end
-f()
-task.wait(14)
-local SAB = getgenv().SAB
-print("alive", SAB.S.alive, "running", SAB.S.running, "| config", SAB.S.config, "| uiErrs", SAB.S.uiErrs, "| reason", SAB.S.reason)
-for i = math.max(1, #SAB.logAll - 5), #SAB.logAll do print(SAB.logAll[i]) end
 getgenv().UIVIEWS = { "farm", "farm1", "run", "but", "but1", "crt", "pet", "team", "srv", "adm", "set", "set1", "set2" }
 local HS = game:GetService("HttpService")
 local HS = game:GetService("HttpService")
@@ -67,11 +56,12 @@ local function dumpGui(g, out)
 end
 local SAB = getgenv().SAB
 local vp = workspace.CurrentCamera.ViewportSize
+local inset = game:GetService("GuiService"):GetGuiInset()
 local function snap(name)
     local out = {}
     local pg = game.Players.LocalPlayer.PlayerGui
     for _, gn in ipairs({ "SABFarmGui", "SABToggle" }) do local g = pg:FindFirstChild(gn) if g then dumpGui(g, out) end end
-    B.post("ui_" .. name, HS:JSONEncode({ vw = vp.X, vh = vp.Y, items = out }))
+    B.post("ui_" .. name, HS:JSONEncode({ vw = vp.X, vh = vp.Y, iy = inset.Y, ix = inset.X, items = out }))
 end
 local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
 local VIEWS = getgenv().UIVIEWS or { "farm" }
