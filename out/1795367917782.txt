@@ -1,0 +1,50 @@
+#1795367917782 OK in 61.43s
+60 s: avg fps 31.6 | median 29 ms | p95 44 ms | max 248 ms | >100ms 9 | removed 1582
+path: -72,-46 -61,-69 -39,-81 -15,-88 10,-89 36,-88 56,-73 71,-53 86,-32 96,-8 92,17 85,41 74,62 53,76 30,88 5,91 -20,91 -41,85 -60,67 -76,47 -93,28 -102,5 -99,-21 -92,-43 -80,-66 -69,-86 -56,-107 -34,-120 -12,-133 12,-133 36,-124 58,-113 80,-99 95,-79 107,-57 116,-34 118,-17 118,-17 117,-4 118,22 117,46 108,70 89,86 75,103 52,91 37,71 23,49 10,28 5,4 12,-20 4,-32 18,-11 20,4 20,4 -99,57 -99,57 -99,57 -99,57 -99,57 -99,57
+== spikes
+  92 ms | adds last frame 180 (most: PetModels/Unicorn/Body 84) | at -33,4,88
+ 166 ms | adds last frame 763 (most: Plots/2/CrateStand 763) | at -38,4,86
+ 121 ms | adds last frame 261 (most: Plots/2/RolledSquishy 261) | at -93,4,-41
+ 102 ms | adds last frame 0 (most: - 0) | at -92,4,-43
+ 126 ms | adds last frame 0 (most: - 0) | at -69,4,-86
+  93 ms | adds last frame 0 (most: - 0) | at -69,4,-88
+ 104 ms | adds last frame 0 (most: - 0) | at 43,4,-121
+  84 ms | adds last frame 1 (most: PetModels/Unicorn 1) | at 106,4,-61
+  94 ms | adds last frame 0 (most: - 0) | at 114,4,-36
+  86 ms | adds last frame 1 (most: PetModels/Hamster 1) | at 20,3,-4
+  82 ms | adds last frame 1 (most: PetModels/Capybara 1) | at 20,3,-1
+  86 ms | adds last frame 1 (most: PetModels/Capybara 1) | at 20,3,4
+  95 ms | adds last frame 2 (most: PetModels/Chicken 1) | at 20,3,4
+  90 ms | adds last frame 0 (most: - 0) | at 20,3,4
+ 201 ms | adds last frame 23 (most: Plots/5/SquishyStack 8) | at 20,3,4
+ 248 ms | adds last frame 480 (most: o_oFlame3/SushiButter/Toppings 460) | at -99,4,57
+ 124 ms | adds last frame 0 (most: - 0) | at -99,4,57
+  89 ms | adds last frame 0 (most: - 0) | at -99,4,57
+ 243 ms | adds last frame 763 (most: Plots/5/CrateStand 763) | at -99,4,57
+  84 ms | adds last frame 0 (most: - 0) | at -99,4,57
+== added
+   763 Plots/5/CrateStand
+   763 Plots/2/CrateStand
+   460 o_oFlame3/SushiButter/Toppings
+   419 Plots/2/RolledSquishy
+    84 PetModels/Unicorn/Body
+    45 Plots/5/SquishyStack
+    38 PetModels/Parrot/Body
+    26 PetModels/Hamster/Body
+    22 PetModels/Jellyfish/Body
+     9 PetFx
+     8 Plots/5/WaxStations
+     8 PetModels/Unicorn
+     8 PetFx/Part
+     7 PetModels
+     6 
+     5 o_oFlame3/SushiButter
+     5 PetModels/Parrot
+     4 o_oFlame3/SushiButter/Mesh
+     4 Plots/1/SquishyStack
+     4 PetFx/BillboardGui/Frame
+     3 o_oFlame3/SushiButter/Hitbox
+     3 Plots/6/WaxStations
+     3 Plots/3/RolledSquishy
+     3 Plots/1/RolledSquishy
+     3 PetModels/Unicorn/AnimationController
