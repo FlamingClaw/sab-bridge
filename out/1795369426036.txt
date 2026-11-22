@@ -1,0 +1,10 @@
+#1795369426036 OK in 90.33s
+912s total 992 | untracked 746 core 204 place 42 script 42 | lua 42 MB | ws 38181
+922s total 943 | untracked 697 core 205 place 42 script 56 | lua 56 MB | ws 38149
+932s total 933 | untracked 687 core 204 place 42 script 43 | lua 43 MB | ws 39037
+942s total 937 | untracked 691 core 204 place 42 script 49 | lua 49 MB | ws 37855
+952s total 940 | untracked 694 core 204 place 42 script 53 | lua 53 MB | ws 37882
+962s total 939 | untracked 693 core 204 place 42 script 41 | lua 41 MB | ws 37909
+972s total 941 | untracked 695 core 204 place 42 script 55 | lua 55 MB | ws 37869
+982s total 937 | untracked 691 core 204 place 42 script 47 | lua 47 MB | ws 37869
+992s total 932 | untracked 697 core 194 place 42 script 61 | lua 61 MB | ws 24536
