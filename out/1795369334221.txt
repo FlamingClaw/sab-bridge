@@ -1,0 +1,51 @@
+#1795369334221 OK in 0.00s
+start	11:28:36
+11:35:19 loaded config dotonbori sushi
+11:35:19 v27 loaded
+11:35:19 NO ANIMATIONS: 8 of the game's animation loops switched off
+11:35:19 catalog: 64 butters in 12 rarities
+11:35:19 START
+11:35:19 started by itself
+11:35:22 ROLL SushiButter [Dotonbori] = TARGET
+11:35:26 BOUGHT Sushi Butter for $0 via zap
+11:35:26 team: wax - placing a butter
+11:35:28 WAXED Sushi Butter #1 at 15 via hold
+11:35:29 team: farm
+11:35:48 Dotonbori Crate is waiting on your stand
+11:35:51 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+11:35:53 SOLD Starfruit Butter
+11:36:08 ROLL SushiButter [Dotonbori] = TARGET
+11:36:15 BOUGHT Sushi Butter for $156.25Qi via zap
+11:36:15 team: wax - placing a butter
+11:36:18 WAXED Sushi Butter #2 at 20 via zap
+11:36:19 team: farm
+11:36:26 HELPED Lyricalone0's wax (station 7)
+11:36:28 ROLL SushiButter [Dotonbori] = TARGET
+11:36:30 BOUGHT Sushi Butter for $0 via zap
+11:36:30 team: wax - placing a butter
+11:36:31 WAXED Sushi Butter #3 at 22 via zap
+11:36:32 team: farm
+11:36:47 ROLL SushiButter [Dotonbori] = TARGET
+11:36:52 buy did not go through ($156.25Qn, try 1) - again in 1s
+11:36:53 BOUGHT Sushi Butter for $0 via zap
+11:36:54 team: wax - placing a butter
+11:36:56 WAXED Sushi Butter #4 at 19 via hold
+11:36:56 team: farm
+11:37:48 Picnic Crate is waiting on your stand
+11:37:48 Picnic Crate is not ticked - leaving it to the game
+11:38:17 ROLL SushiButter [Dotonbori] = TARGET
+11:38:21 BOUGHT Sushi Butter for $0 via zap
+11:38:21 team: wax - placing a butter
+11:38:25 WAXED Sushi Butter #5 at 24 via zap
+11:38:25 team: full - every station is busy
+11:39:54 Dotonbori Crate is waiting on your stand
+11:39:57 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+11:40:00 SOLD Starfruit Butter
+11:41:53 Dotonbori Crate is waiting on your stand
+11:41:57 Dotonbori Crate found waiting on your stand
+11:41:57 OPENED Dotonbori Crate -> Lychee Butter (no window)
+11:42:01 SOLD Lychee Butter
+11:42:15 WISHED for Snail ($440T)
+11:42:16 WISHED for Eagle ($600T)
+11:42:16 WISHED for Star Whale ($1.8Qi)
+11:42:17 ROLL SushiButter [Dotonbori] = TARGET
