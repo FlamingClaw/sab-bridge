@@ -1,0 +1,8 @@
+#1795365741925 OK in 12.06s
+fps 14.8 median 67 p95 74 max 153 | removed 263
+  261 Plots/2/RolledSquishy
+   12 Plots/5/WaxStations
+    1 Plots/6/WaxStations
+instances 159094 | primitives 54562 | moving 1719 | contacts 0
+render cpu 0.1 ms | gpu 0.0 ms | heartbeat 10.3 ms | physics 4.4 ms
+scripts: PerformanceStats
