@@ -1,11 +1,8 @@
---id:1795359213141
-local src = game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick())
-print("size", #src)
-local f, e = loadstring(src)
-if not f then print("compile error", e) return end
-local ok, err = pcall(f)
-print("ran", ok, err)
-task.wait(15)
-local SAB = getgenv().SAB
-print("alive", SAB.S.alive, "running", SAB.S.running, "| config", SAB.S.config, "| reason", SAB.S.reason)
-for i = math.max(1, #SAB.logAll - 8), #SAB.logAll do print(SAB.logAll[i]) end
+--id:1795359270750
+local B = ...
+local LS = game.Players.LocalPlayer.PlayerScripts.LocalScript
+for _, path in ipairs({ "GlazeHandler", "SquishyHandler", "ConveyorHandler", "DeckHandler", "StairsGateHandler", "PetHandler.Walker", "PetHandler.Meadow", "FloorTeleportHandler.SignDodge", "BaseSkinHandler.Cannon", "BaseSkinHandler.TeleportPads", "StationsHandler.Finder" }) do
+  local o = LS
+  for part in path:gmatch("[^%.]+") do o = o and o:FindFirstChild(part) end
+  if o then local ok, s = pcall(decompile, o) if ok then B.post("perf_" .. path:gsub("%.", "_"), s) end print(path, ok and #s) else print(path, "missing") end
+end
