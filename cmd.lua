@@ -1,16 +1,17 @@
---id:1795365934268
-local mt = getrawmetatable(game)
+--id:1795365953376
+local st = game:GetService("Stats")
 local out = {}
-local function hooked(f) local ok, v = pcall(function() return (isfunctionhooked or is_function_hooked)(f) end) return ok and tostring(v) or "?" end
-out[#out + 1] = "namecall hooked " .. hooked(mt.__namecall) .. " | newindex hooked " .. hooked(mt.__newindex) .. " | index hooked " .. hooked(mt.__index)
-local p = Instance.new("Part")
-local t0 = os.clock()
-for i = 1, 20000 do p:GetAttribute("x") end
-local t1 = os.clock()
-for i = 1, 20000 do p.Transparency = 0.5 end
-local t2 = os.clock()
-for i = 1, 20000 do local _ = p.Transparency end
-local t3 = os.clock()
-out[#out + 1] = ("per call: namecall %.2f us | newindex %.2f us | index %.2f us"):format((t1 - t0) / 20000 * 1e6, (t2 - t1) / 20000 * 1e6, (t3 - t2) / 20000 * 1e6)
-p:Destroy()
-print(table.concat(out, "\n"))
+local function walk(o, d)
+    if d > 3 then return end
+    for _, c in ipairs(o:GetChildren()) do
+        local v = ""
+        pcall(function() v = c:GetValueString() end)
+        if v ~= "" or #c:GetChildren() > 0 then out[#out + 1] = string.rep("  ", d) .. c.Name .. " = " .. v end
+        walk(c, d + 1)
+    end
+end
+pcall(walk, st, 0)
+-- raw CPU speed
+local t0 = os.clock() local x = 0 for i = 1, 2e6 do x = x + i % 7 end
+out[#out + 1] = ("bench 2e6 loop: %.1f ms"):format((os.clock() - t0) * 1000)
+print(table.concat(out, "\n"):sub(1, 6000))
