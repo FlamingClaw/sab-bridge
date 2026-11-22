@@ -1,20 +1,25 @@
---id:1795365774716
-local pg = game.Players.LocalPlayer.PlayerGui
-local out = {}
-local function vis(o) local p = o while p and not p:IsA("LayerCollector") do if p:IsA("GuiObject") and not p.Visible then return false end p = p.Parent end return p and p.Enabled end
-for _, g in ipairs(pg:GetChildren()) do
-    if g:IsA("LayerCollector") then
-        local n, vp, vpv, big = 0, 0, 0, {}
-        for _, d in ipairs(g:GetDescendants()) do
-            n = n + 1
-            if d:IsA("ViewportFrame") then vp = vp + 1 if vis(d) then vpv = vpv + 1 end end
-        end
-        local shown = {}
-        for _, f in ipairs(g:GetChildren()) do if f:IsA("GuiObject") and f.Visible then shown[#shown + 1] = f.Name end end
-        out[#out + 1] = ("%s en=%s n=%d viewports=%d (visible %d) shown: %s"):format(g.Name, tostring(g.Enabled), n, vp, vpv, table.concat(shown, ","):sub(1, 150))
-    end
-end
-local c = workspace.CurrentCamera
-out[#out + 1] = "camera " .. tostring(c.CameraType) .. " subject " .. tostring(c.CameraSubject) .. " fov " .. c.FieldOfView
-out[#out + 1] = "3d on? " .. tostring(pcall(function() return game:GetService("RunService"):IsRunning() end))
+--id:1795365804927
+local B = ...
+local RunS = game:GetService("RunService")
+local by, dts = {}, {}
+local c1 = RunS.Heartbeat:Connect(function(dt) dts[#dts + 1] = dt end)
+local c = workspace.DescendantAdded:Connect(function(d)
+    local path, p = {}, d
+    while p and p.Parent and p.Parent ~= workspace do table.insert(path, 1, p.Parent.Name) p = p.Parent end
+    local k = table.concat(path, "/", 1, math.min(#path, 3))
+    by[k] = (by[k] or 0) + 1
+end)
+local rem = 0
+local c3 = workspace.DescendantRemoving:Connect(function() rem = rem + 1 end)
+task.wait(15)
+c:Disconnect() c1:Disconnect() c3:Disconnect()
+table.sort(dts)
+local sum = 0 for _, d in ipairs(dts) do sum = sum + d end
+local out = { ("fps %.1f median %.0f p95 %.0f max %.0f | removed %d"):format(#dts / sum, dts[math.floor(#dts/2)]*1000, dts[math.floor(#dts*0.95)]*1000, dts[#dts]*1000, rem) }
+local A = {} for k, n in pairs(by) do A[#A + 1] = ("%5d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
+for i = 1, math.min(20, #A) do out[#out + 1] = A[i] end
+local st = game:GetService("Stats")
+pcall(function() out[#out + 1] = ("instances %d | primitives %d | moving %d | contacts %d"):format(st.InstanceCount, st.PrimitivesCount, st.MovingPrimitivesCount, st.ContactsCount) end)
+pcall(function() out[#out + 1] = ("render cpu %.1f ms | gpu %.1f ms | heartbeat %.1f ms | physics %.1f ms"):format(st.RenderCPUFrameTime, st.RenderGPUFrameTime, st.HeartbeatTimeMs, st.PhysicsStepTimeMs) end)
+pcall(function() out[#out + 1] = ("scripts: %s"):format(tostring(st:FindFirstChild("PerformanceStats"))) end)
 print(table.concat(out, "\n"))
