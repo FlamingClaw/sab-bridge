@@ -1,0 +1,14 @@
+#1795366102415 OK in 0.54s
+mem	786.36328125	instances	205271	moving	2241	prims	78853
+farm	true	holding Sushi Butter - 0 free stations	busy		fps	1.9522540756284594
+10:45:29 WISHED for Rainbow Parrot ($280B)
+10:45:31 WISHED for Triceratops ($520T)
+10:45:31 WISHED for Elephant ($560T)
+10:45:32 WISHED for Goldfish ($720T)
+10:46:06 ADOPTED Eagle
+10:46:23 health: 11 fps, 1230 MB (peak 1392)
+10:46:24 COLLECTED (manual pad) +$67.49Sx
+10:48:11 HELPED Lyricalone0's wax (station 5)
+10:48:13 HELPED Lyricalone0's wax (station 6)
+pos	-104.97772216796875, 3.505661725997925, 60.27955627441406
+workspace descendants	82278
