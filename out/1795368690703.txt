@@ -1,0 +1,30 @@
+#1795368690703 OK in 0.01s
+11:21:38 Dotonbori Crate is waiting on your stand
+11:21:39 OPENED Dotonbori Crate -> Lychee Butter (no window)
+11:23:40 Dotonbori Crate is waiting on your stand
+11:23:44 Dotonbori Crate found waiting on your stand
+11:23:45 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+11:25:42 Picnic Crate is waiting on your stand
+11:25:42 Picnic Crate is not ticked - leaving it to the game
+11:27:42 Dotonbori Crate is waiting on your stand
+11:27:46 Dotonbori Crate found waiting on your stand
+11:27:46 OPENED Dotonbori Crate -> Lychee Butter (no window)
+11:29:43 Dotonbori Crate is waiting on your stand
+11:29:43 crate: cannot open Dotonbori Crate right now (no crate stand)
+11:29:43 crate: cannot find where to open Dotonbori Crate - open it once by hand
+11:29:51 crate: cannot open Dotonbori Crate right now (no crate stand)
+11:29:51 crate: cannot find where to open Dotonbori Crate - open it once by hand
+11:30:00 crate: cannot open Dotonbori Crate right now (no crate stand)
+11:30:00 crate: cannot find where to open Dotonbori Crate - open it once by hand
+11:30:45 trying the Dotonbori Crate again
+11:30:46 OPENED Dotonbori Crate -> Lychee Butter (no window)
+11:30:49 HELPED Lyricalone0's wax (station 9)
+11:31:05 COLLECTED (manual pad) +$128.56Sx
+11:31:06 HELPED Lyricalone0's wax (station 12)
+plot	6	owner	nil	-130,-75		dist	150
+plot	3	owner	nil	130,75		dist	260
+plot	1	owner	nil	0,-150		dist	260
+plot	4	owner	nil	-0,150		dist	150
+plot	2	owner	nil	130,-75		dist	300
+plot	5	owner	nil	-130,75	MINE	dist	0
+stream min/target	64	1024	Enum.StreamOutBehavior.Opportunistic
