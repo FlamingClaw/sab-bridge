@@ -1,0 +1,276 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("RunService")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = require(v3:WaitForChild("Modules"):WaitForChild("PlotInfo"))
+local v_u_5 = require(script.Parent:WaitForChild("WayUpFx"))
+local v_u_6 = require(script.Parent:WaitForChild("WayUpRide"))
+local v_u_7 = require(script:WaitForChild("Portal"))
+local v_u_8 = v1.LocalPlayer
+local v_u_9 = { "Teleport", "Tube" }
+local v10 = {}
+local v_u_11 = nil
+local v_u_12 = 0
+local v_u_13 = 0
+local v_u_14 = nil
+local v_u_15 = 0
+local function v_u_23(p16, p17, p18) -- name: warp
+	-- upvalues: (copy) v_u_5, (ref) v_u_14
+	local v19 = p17.CFrame.LookVector
+	v_u_5.burst("Sparkle", p17.Position, "SpawnSound", 0.6)
+	local v20 = CFrame.lookAt
+	local v21 = v19.X
+	local v22 = v19.Z
+	p16:PivotTo(v20(p18, p18 + Vector3.new(v21, 0, v22)))
+	p17.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	v_u_5.burst("Pop", p18, "SquishyPopSound", 0.6)
+	v_u_14 = p17.Position
+end
+local function v_u_44(p24, p25, p26) -- name: tubeRide
+	-- upvalues: (copy) v_u_6, (copy) v_u_5, (ref) v_u_11, (ref) v_u_12, (ref) v_u_14
+	local v27 = p26:FindFirstChild("Entry")
+	local v28 = p26:FindFirstChild("Exit")
+	local v29 = p26:FindFirstChild("Mouth")
+	if v29 then
+		local v30 = v27.Position.X
+		local v31 = v27.Position.Y + v27.Size.X / 2 + v_u_6.rootHeight(p25, p24) + 0.2
+		local v32 = v27.Position.Z
+		local v33 = Vector3.new(v30, v31, v32)
+		local v34 = v29.Position
+		local v35 = v_u_6.rootHeight(p25, p24) - 1
+		local v36 = v34 + Vector3.new(0, v35, 0)
+		local v37 = v28.Position.X
+		local v38 = v28.Position.Y + v28.Size.X / 2 + v_u_6.rootHeight(p25, p24) + 0.2
+		local v39 = v28.Position.Z
+		local v40 = Vector3.new(v37, v38, v39)
+		local v41 = v36:Lerp(v40, 0.5) + Vector3.new(0, 4, 0)
+		local v42 = {
+			p24.Position,
+			v33,
+			v36,
+			v41,
+			v40
+		}
+		v_u_5.burst("Swirl", p24.Position, "UnstickSound", 0.8)
+		local v43 = v_u_5.trail(p24)
+		v_u_6.ride(v_u_6.spline(v42), 1.35, v_u_6.smooth)
+		v43()
+		v_u_5.burst("Pop", v42[#v42], "SquishyPopSound", 0.6)
+		v_u_11 = v28
+		v_u_12 = 2.8
+		v_u_14 = p24.Position
+	end
+end
+local function v_u_55(p45) -- name: updateEmitters
+	-- upvalues: (copy) v_u_4, (copy) v_u_9
+	local v46 = p45:GetAttribute("LiftMode")
+	local v47 = p45:GetAttribute("FloorsUnlocked") or 1
+	for v48, v49 in v_u_4.floors do
+		local v50 = p45:FindFirstChild(v49.deck)
+		if v50 then
+			v50 = v50:FindFirstChild("Lift")
+		end
+		for _, v51 in v_u_9 do
+			local v52
+			if v50 then
+				v52 = v50:FindFirstChild(v51)
+			else
+				v52 = v50
+			end
+			for _, v53 in not v52 and {} or v52:GetDescendants() do
+				if not v53:IsA("ParticleEmitter") then
+					continue
+				end
+				local v54
+				if v46 == v51 then
+					v54 = v48 <= v47
+				else
+					v54 = false
+				end
+				v53.Enabled = v54
+			end
+		end
+	end
+end
+local function v_u_58(p_u_56) -- name: watchPlot
+	-- upvalues: (copy) v_u_55
+	v_u_55(p_u_56)
+	p_u_56:GetAttributeChangedSignal("LiftMode"):Connect(function()
+		-- upvalues: (ref) v_u_55, (copy) p_u_56
+		v_u_55(p_u_56)
+	end)
+	p_u_56:GetAttributeChangedSignal("FloorsUnlocked"):Connect(function()
+		-- upvalues: (ref) v_u_55, (copy) p_u_56
+		v_u_55(p_u_56)
+	end)
+	p_u_56.DescendantAdded:Connect(function(p57)
+		-- upvalues: (ref) v_u_55, (copy) p_u_56
+		if p57:IsA("ParticleEmitter") and (p57:FindFirstAncestor("Teleport") or p57:FindFirstAncestor("Tube")) then
+			task.defer(v_u_55, p_u_56)
+		end
+	end)
+end
+local function v_u_74(p59, p60, p61) -- name: tryTube
+	-- upvalues: (copy) v_u_4, (ref) v_u_11, (ref) v_u_15, (ref) v_u_12, (copy) v_u_44
+	local v62 = workspace:FindFirstChild("Plots")
+	for _, v63 in not v62 and {} or v62:GetChildren() do
+		if v63:GetAttribute("LiftMode") ~= "Tube" then
+			continue
+		end
+		local v64 = v63:GetAttribute("FloorsUnlocked") or 1
+		for v65, v66 in v_u_4.floors do
+			local v67 = v63:FindFirstChild(v66.deck)
+			if v67 then
+				v67 = v67:FindFirstChild("Lift")
+			end
+			if v67 then
+				v67 = v67:FindFirstChild("Tube")
+			end
+			local v68
+			if v67 then
+				v68 = v67:FindFirstChild("Entry")
+			else
+				v68 = v67
+			end
+			local v69
+			if v67 then
+				v69 = v67:FindFirstChild("Exit")
+			else
+				v69 = v67
+			end
+			if v64 < v65 or (not v68 or (not v69 or v68 == v_u_11)) then
+				continue
+			end
+			local v70 = p59.Position - v68.Position
+			local v71 = v70.X
+			local v72 = v70.Z
+			local v73
+			if Vector3.new(v71, 0, v72).Magnitude <= 2.6 and v70.Y > -0.5 then
+				v73 = v70.Y < 6
+			else
+				v73 = false
+			end
+			if not v73 then
+				continue
+			end
+			if p61 < v_u_15 then
+				v_u_11 = v68
+				v_u_12 = 2.6
+			else
+				task.spawn(v_u_44, p59, p60, v67)
+			end
+		end
+	end
+end
+local function v_u_108() -- name: step
+	-- upvalues: (ref) v_u_13, (copy) v_u_6, (copy) v_u_8, (ref) v_u_14, (ref) v_u_15, (ref) v_u_11, (ref) v_u_12, (copy) v_u_7, (copy) v_u_23, (copy) v_u_74
+	local v_u_75 = os.clock()
+	if v_u_75 - v_u_13 < 0.1 or v_u_6.isBusy() then
+		return
+	else
+		v_u_13 = v_u_75
+		local v_u_76 = v_u_8.Character
+		local v_u_77
+		if v_u_76 then
+			v_u_77 = v_u_76:FindFirstChild("HumanoidRootPart")
+		else
+			v_u_77 = v_u_76
+		end
+		local v_u_78
+		if v_u_76 then
+			v_u_78 = v_u_76:FindFirstChildOfClass("Humanoid")
+		else
+			v_u_78 = v_u_76
+		end
+		if v_u_76 and (v_u_77 and (v_u_78 and v_u_78.Health > 0)) then
+			local v79
+			if v_u_14 == nil then
+				v79 = false
+			else
+				v79 = (v_u_77.Position - v_u_14).Magnitude > 12
+			end
+			v_u_14 = v_u_77.Position
+			if v79 then
+				v_u_15 = v_u_75 + 1.5
+			end
+			if v_u_11 then
+				local v80 = v_u_11
+				local v81 = v_u_12 + 0.5
+				local v82 = v_u_77.Position - v80.Position
+				local v83 = v82.X
+				local v84 = v82.Z
+				local v85
+				if Vector3.new(v83, 0, v84).Magnitude <= v81 and v82.Y > -0.5 then
+					v85 = v82.Y < 6
+				else
+					v85 = false
+				end
+				if not (v85 and v_u_11.Parent) then
+					v_u_11 = nil
+				end
+			end
+			if v_u_78.FloorMaterial ~= Enum.Material.Air then
+				local v_u_86 = false
+				v_u_7.each(v_u_77, 200, function(p87, p88, p89)
+					-- upvalues: (ref) v_u_11, (copy) v_u_77, (ref) v_u_86, (copy) v_u_75, (ref) v_u_15, (ref) v_u_12, (ref) v_u_7, (ref) v_u_23, (copy) v_u_76, (copy) v_u_78, (ref) v_u_6
+					if p89 ~= v_u_11 then
+						local v90 = v_u_77.Position - p89.Position
+						local v91 = v90.X
+						local v92 = v90.Z
+						local v93
+						if Vector3.new(v91, 0, v92).Magnitude <= 4.2 and v90.Y > -0.5 then
+							v93 = v90.Y < 6
+						else
+							v93 = false
+						end
+						if v93 then
+							v_u_86 = true
+							if v_u_75 < v_u_15 then
+								v_u_11 = p89
+								v_u_12 = 4.2
+								return true
+							else
+								local v94, v95 = v_u_7.landing(p87, p88)
+								if v94 then
+									local v96 = v_u_23
+									local v97 = v_u_76
+									local v98 = v_u_77
+									local v99 = v_u_78
+									local v100 = v_u_77
+									local v101 = v94.Position.X
+									local v102 = v94.Position.Y + v94.Size.X / 2 + v_u_6.rootHeight(v99, v100) + 0.2
+									local v103 = v94.Position.Z
+									v96(v97, v98, (Vector3.new(v101, v102, v103)))
+									v_u_11 = v94
+									v_u_12 = 4.2
+								elseif v95 then
+									local v104 = v_u_23
+									local v105 = v_u_76
+									local v106 = v_u_77
+									local v107 = v_u_6.rootHeight(v_u_78, v_u_77)
+									v104(v105, v106, v95 + Vector3.new(0, v107, 0))
+								end
+								return true
+							end
+						end
+					end
+					return false
+				end)
+				if not v_u_86 then
+					v_u_74(v_u_77, v_u_78, v_u_75)
+				end
+			end
+		else
+			return
+		end
+	end
+end
+function v10.init() -- name: init
+	-- upvalues: (copy) v_u_58, (copy) v_u_2, (copy) v_u_108
+	local v109 = workspace:WaitForChild("Plots")
+	for _, v110 in v109:GetChildren() do
+		v_u_58(v110)
+	end
+	v109.ChildAdded:Connect(v_u_58)
+	v_u_2.Heartbeat:Connect(v_u_108)
+end
+return v10
