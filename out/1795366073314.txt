@@ -1,0 +1,6 @@
+#1795366073314 OK in 9.30s
+getfpscap 60
+UserGameSettings.FramerateCap -1
+SAB FpsCap 0
+now 0.3 fps
+after setfpscap(60): 3.5 fps, cap 60
