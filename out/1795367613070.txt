@@ -1,0 +1,54 @@
+#1795367613070 OK in 60.07s
+60 s: avg fps 25.1 | median 20 ms | p95 88 ms | max 2586 ms | >100ms 62 | removed 11742
+== spikes
+ 352 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 554 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 190 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 280 ms | adds last frame 204 (most: Plots/5/RolledSquishy 204) | at -120,7,94
+ 144 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 115 ms | adds last frame 13 (most: Plots/2/RolledSquishy 13) | at -120,7,94
+ 121 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 143 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 106 ms | adds last frame 311 (most: Plots/2/RolledSquishy 311) | at -120,7,94
+ 164 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 150 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 136 ms | adds last frame 0 (most: - 0) | at -120,7,94
+  99 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 313 ms | adds last frame 294 (most: clairestlunee/UpperTorso 21) | at -120,7,94
+ 807 ms | adds last frame 3310 (most: Plots/6/WaxStations 641) | at -120,7,94
+ 859 ms | adds last frame 3520 (most: Plots/4/Deck 492) | at -120,7,94
+ 428 ms | adds last frame 762 (most:  463) | at -120,7,94
+ 106 ms | adds last frame 0 (most: - 0) | at -120,7,94
+ 113 ms | adds last frame 37 (most: Plots/5/SquishyStack 37) | at -120,7,94
+ 324 ms | adds last frame 972 (most: Plots/6/WaxStations 381) | at -120,7,94
+ 485 ms | adds last frame 1240 (most: Plots/6/WaxStations 324) | at -120,7,94
+2586 ms | adds last frame 5504 (most: Plots/2/WaxStations 1407) | at -120,7,94
+ 360 ms | adds last frame 127 (most:  60) | at -120,7,94
+ 147 ms | adds last frame 370 (most: PetModels/Capybara/Body 60) | at -120,7,94
+ 149 ms | adds last frame 37 (most: Plots/6/WaxStations 37) | at -120,7,94
+== added
+ 11907 Plots/3/SquishyStack
+  7514 Plots/2/WaxStations
+  2433 Plots/6/SquishyStack
+  1911 Plots/5/RolledSquishy
+  1733 Plots/6/WaxStations
+  1612 Plots/1/SquishyStack
+  1605 Plots/5/SquishyStack
+  1583 Plots/4/SquishyStack
+  1502 Plots/2/SquishyStack
+   926 Plots/2/RolledSquishy
+   656 Plots/3/Deck
+   629 Plots/6/Deck
+   583 Plots/2/Deck
+   577 Plots/4/Deck
+   568 Plots/2/SkinProps
+   563 Plots/3/Deck3
+   563 
+   540 Plots/3/Deck4
+   530 Plots/6/Deck3
+   520 Plots/6/Deck4
+   494 Plots/2/Deck3
+   492 Plots/1/SkinProps
+   481 Plots/2/Deck4
+   452 casinkdinko/SushiButter/Toppings
+   452 Jay_tech05/SushiButter/Toppings
