@@ -1,16 +1,10 @@
---id:1795369404483
-for _, e in ipairs(getgenv().VPHELD or {}) do pcall(function() e[1].Parent = e[2] end) end
-getgenv().VPHELD = nil
-local st = game:GetService("Stats")
-local m = st:FindFirstChild("PerformanceStats") and st.PerformanceStats:FindFirstChild("Memory")
+--id:1795369426036
+local m = game:GetService("Stats").PerformanceStats.Memory
 local out = {}
-local function walk(o, d)
-    for _, c in ipairs(o:GetChildren()) do
-        local v = 0
-        pcall(function() v = c:GetValue() end)
-        if v >= 8 then out[#out + 1] = string.rep("  ", d) .. c.Name .. " = " .. math.floor(v) end
-        if d < 2 and v >= 20 then walk(c, d + 1) end
-    end
+for i = 1, 9 do
+    local u, c, p, ps = m.UntrackedMemory:GetValue(), m.CoreMemory:GetValue(), m.PlaceMemory:GetValue(), m.PlaceScriptMemory:GetValue()
+    out[#out + 1] = ("%3ds total %.0f | untracked %.0f core %.0f place %.0f script %.0f | lua %.0f MB | ws %d"):format(math.floor(workspace.DistributedGameTime),
+        game:GetService("Stats"):GetTotalMemoryUsageMb(), u, c, p, ps, collectgarbage("count") / 1024, #workspace:GetDescendants())
+    task.wait(10)
 end
-if m then walk(m, 0) end
 print(table.concat(out, "\n"))
