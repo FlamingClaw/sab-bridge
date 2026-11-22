@@ -1,0 +1,36 @@
+#1795365774716 OK in 0.48s
+ClanHelpMarker en=false n=7 viewports=0 (visible 0) shown: Frame
+MainGui en=true n=42152 viewports=451 (visible 0) shown: MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,AlertGui,SellButton,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,PetsBut
+ServerGui en=true n=70 viewports=0 (visible 0) shown: AdminMessages
+AdminShow en=true n=73 viewports=0 (visible 0) shown: Flash,Chips
+SettingsScreen en=true n=392 viewports=0 (visible 0) shown: 
+IntroCutscene en=false n=22 viewports=0 (visible 0) shown: Top,Bottom
+BoardHideScreen en=true n=74 viewports=0 (visible 0) shown: 
+CampfireScreen en=true n=28 viewports=0 (visible 0) shown: Content
+StackSlotsPlateButton en=false n=5 viewports=0 (visible 0) shown: Button
+VirtualCursorGui en=true n=17 viewports=0 (visible 0) shown: 
+Cmdr en=true n=17 viewports=0 (visible 0) shown: 
+TouchGui en=true n=12 viewports=0 (visible 0) shown: TouchControlFrame
+ExpressivePromptsGui en=true n=15 viewports=0 (visible 0) shown: 
+FloorSignButton en=false n=1 viewports=0 (visible 0) shown: TextButton
+FloorSignButton en=false n=1 viewports=0 (visible 0) shown: TextButton
+FloorSignButton en=false n=1 viewports=0 (visible 0) shown: TextButton
+WeatherBanner en=true n=12 viewports=0 (visible 0) shown: Next
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+PetHoverCard en=true n=16 viewports=0 (visible 0) shown: Card
+TopbarCenteredClipped en=true n=1 viewports=0 (visible 0) shown: Holders
+TopbarStandardClipped en=true n=58 viewports=0 (visible 0) shown: Holders
+TopbarStandard en=true n=149 viewports=0 (visible 0) shown: Holders
+TopbarCentered en=true n=3 viewports=0 (visible 0) shown: Holders
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+SABFarmGui en=true n=2020 viewports=0 (visible 0) shown: 
+SABToggle en=true n=11 viewports=0 (visible 0) shown: Frame
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+StationFinderLabel en=false n=4 viewports=0 (visible 0) shown: Title,Hint
+camera Enum.CameraType.Custom subject Humanoid fov 70
+3d on? true
