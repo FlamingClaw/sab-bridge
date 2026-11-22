@@ -1,0 +1,11 @@
+#1795368329121 OK in 0.01s
+Internal=0 | HttpCache=0 | Instances=0 | Signals=0 | LuaHeap=0 | Script=0 | PhysicsCollision=0 | BaseParts=0 | GraphicsSolidModels=0 | GraphicsMeshParts=0 | GraphicsParticles=0 | GraphicsParts=0 | GraphicsSpatialHash=0 | GraphicsTerrain=0 | GraphicsTexture=0 | GraphicsTextureCharacter=0 | Sounds=0 | StreamingSounds=0 | TerrainVoxels=0 | Gui=0 | Animation=0 | Navigation=0 | GeometryCSG=0 | GraphicsSlimModels=0
+total	700.66015625	join	af347816-2a88-4c37-b24a-15337c3fb9ea	uptime	194.49584334343672
+11:21:03 loaded config dotonbori sushi
+11:21:03 v27 loaded
+11:21:03 NO ANIMATIONS: 8 of the game's animation loops switched off
+11:21:03 catalog: 64 butters in 12 rarities
+11:21:03 START
+11:21:03 started by itself
+11:21:04 team: glaze - station 11 finishes soon
+11:21:06 Auto Roll switched ON (joined)
