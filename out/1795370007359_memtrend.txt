@@ -1,0 +1,10 @@
+1371s mem 1117 MB | inst 160072 | ws  31169 | gui  51409 | lua  49 MB | adds      0 rem      0 | unseen 4301 fx 228 bb 278 watch 0 quiet 7 dropped 152 | fps 8
+1382s mem 1127 MB | inst 159459 | ws  30617 | gui  51411 | lua  56 MB | adds  11131 rem  11744 | unseen 5174 fx 211 bb 330 watch 0 quiet 7 dropped 152 | fps 12
+1390s mem 1126 MB | inst 148719 | ws  19880 | gui  51409 | lua  58 MB | adds  17623 rem  28362 | unseen 8022 fx 381 bb 349 watch 0 quiet 7 dropped 152 | fps 2
+1393s mem  789 MB | inst 153168 | ws  24334 | gui  51404 | lua  66 MB | adds  31124 rem  26462 | unseen 11227 fx 542 bb 393 watch 0 quiet 7 dropped 152 | fps 1
+1396s mem  672 MB | inst 159596 | ws  30728 | gui  51404 | lua  64 MB | adds  20507 rem  14293 | unseen 12350 fx 539 bb 462 watch 0 quiet 7 dropped 152 | fps 3
+1411s mem  782 MB | inst 160198 | ws  31082 | gui  51426 | lua  50 MB | adds   9473 rem   8871 | unseen 2945 fx 539 bb 491 watch 0 quiet 7 dropped 152 | fps 10
+1428s mem  830 MB | inst 160151 | ws  31260 | gui  51424 | lua  46 MB | adds   3832 rem   3879 | unseen 963 fx 29 bb 236 watch 0 quiet 7 dropped 152 | fps 15
+1448s mem  841 MB | inst 160159 | ws  31265 | gui  51424 | lua  55 MB | adds    615 rem    607 | unseen 912 fx 29 bb 199 watch 0 quiet 7 dropped 152 | fps 15
+1467s mem  868 MB | inst 160122 | ws  31263 | gui  51426 | lua  61 MB | adds    949 rem    986 | unseen 913 fx 29 bb 258 watch 0 quiet 7 dropped 152 | fps 15
+1480s mem  898 MB | inst 160213 | ws  31310 | gui  51424 | lua  55 MB | adds   1702 rem   1611 | unseen 913 fx 29 bb 199 watch 0 quiet 7 dropped 152 | fps 10
