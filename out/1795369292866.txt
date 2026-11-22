@@ -1,0 +1,22 @@
+#1795369292866 OK in 30.47s
+pos: -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -95,4,55 -95,4,55 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75 -178,102,75
++  1995 -     0 Plots/5
++     0 -  1750 Toppings/DotonboriMark
++     9 -  1425 
++     0 -   840 Toppings/MakiSlice
++   797 -     0 Plots/2
++   372 -     0 Plots/3
++     0 -   322 Toppings
++   294 -     0 o_oFlame3/LycheeButter
++     0 -   140 Toppings/KawaiiFace
++     0 -   126 Toppings/RoeEgg
++     0 -    98 Toppings/Ginger
++     0 -    56 Toppings/Wasabi
++     0 -    42 Mesh
++    42 -     0 PetModels/Capybara
++     0 -    28 Toppings/Chopsticks
++    26 -     0 PetFx/Part
++     0 -    14 SolidWax
++     0 -    14 Toppings/ArtistCredit
++     0 -    14 Wax
++     8 -     0 PetFx
