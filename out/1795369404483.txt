@@ -1,0 +1,17 @@
+#1795369404483 OK in 0.27s
+CoreMemory = 204
+  default = 16
+  render/gpu_geom_mgr = 73
+  render/shadowmap = 30
+  render/texture/local = 17
+  gui/FontData = 18
+  render/fonts = 12
+PlaceMemory = 41
+  GraphicsTexture = 20
+  GraphicsTextureCharacter = 11
+UntrackedMemory = 755
+PlaceScriptMemory = 63
+  MemoryCategory_0 = 14
+  MemoryCategory_114 = 31
+CoreScriptMemory = 69
+  MemoryCategory_101 = 20
