@@ -1,0 +1,5 @@
+now (fireworks off, culler frozen): avg fps 48.3 | median 20 ms | p95 27 ms | p99 33 ms | max 150 ms | >100ms: 2 | added 1987
+fairy light parts held: 682
+board guis off: 2
++ lights held, boards off: avg fps 39.7 | median 21 ms | p95 65 ms | p99 74 ms | max 91 ms | >100ms: 0 | added 803
+farm paused: avg fps 2.7 | median 68 ms | p95 1678 ms | p99 3434 ms | max 4545 ms | >100ms: 11 | added 36638
