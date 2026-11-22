@@ -1,0 +1,12 @@
+#1795359270750 OK in 0.29s
+GlazeHandler	1024
+SquishyHandler	112326
+ConveyorHandler	1515
+DeckHandler	23443
+StairsGateHandler	5427
+PetHandler.Walker	5758
+PetHandler.Meadow	12702
+FloorTeleportHandler.SignDodge	3231
+BaseSkinHandler.Cannon	5934
+BaseSkinHandler.TeleportPads	7737
+StationsHandler.Finder	8158
