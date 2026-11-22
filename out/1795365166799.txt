@@ -1,0 +1,4 @@
+#1795365166799 OK in 4.57s
+GraphicsLow=true
+SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"Vibrations":false,"PerformanceMode":true}
+firework Part size 0.5, 0.5, 0.5 pos -92.6353759765625, 4.243718147277832, 53.83893966674805 : ParticleEmitter:Trail en=false rate=26, ParticleEmitter:Spec en=false rate=30
