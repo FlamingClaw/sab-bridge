@@ -1,21 +1,9 @@
---id:1795368350175
-local B = ...
-local st = game:GetService("Stats")
+--id:1795368690703
 local SAB = getgenv().SAB
-local pg = game.Players.LocalPlayer.PlayerGui
-local function count(root) local n = 0 for _ in ipairs(root:GetDescendants()) do n = n + 1 end return n end
-local rows = {}
-local tAdd, tRem = 0, 0
-local c1 = game.DescendantAdded:Connect(function() tAdd = tAdd + 1 end)
-local c2 = game.DescendantRemoving:Connect(function() tRem = tRem + 1 end)
-for i = 1, 12 do
-    local function cnt(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
-    rows[#rows + 1] = ("%3ds mem %4.0f MB | inst %6d | ws %6d | gui %6d | lua %3.0f MB | adds %6d rem %6d | unseen %d fx %d bb %d watch %d quiet %d | fps %.0f"):format(
-        math.floor(workspace.DistributedGameTime), st:GetTotalMemoryUsageMb(), st.InstanceCount, count(workspace), count(pg), collectgarbage("count") / 1024,
-        tAdd, tRem, cnt(SAB.PF.unseen), cnt(SAB.PF.fx), cnt(SAB.PF.bb), cnt(SAB.PF.watch), cnt(SAB.PF.quiet), SAB.PF.fps)
-    tAdd, tRem = 0, 0
-    task.wait(25)
+for i = 1, #SAB.logAll do local l = SAB.logAll[i] if l:find("HELP") or l:find("COLLECT") or l:find("health") or l:find("REJOIN") or l:find("crate", 1, true) or l:find("Crate") then print(l) end end
+local me = SAB.S.plot
+for _, pl in ipairs(workspace.Plots:GetChildren()) do
+    local ok, piv = pcall(function() return pl:GetPivot().Position end)
+    print("plot", pl.Name, "owner", tostring(pl:GetAttribute("Owner") or pl:GetAttribute("OwnerName") or pl:GetAttribute("UserId")), ok and ("%.0f,%.0f"):format(piv.X, piv.Z) or "?", pl == me and "MINE" or "", "dist", ok and me and ("%.0f"):format((piv - me:GetPivot().Position).Magnitude) or "?")
 end
-c1:Disconnect() c2:Disconnect()
-B.post("memtrend", table.concat(rows, "\n"))
-print("done")
+print("stream min/target", workspace.StreamingMinRadius, workspace.StreamingTargetRadius, tostring(workspace.StreamOutBehavior))
