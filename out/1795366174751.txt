@@ -1,0 +1,5 @@
+#1795366174751 OK in 15.77s
+with hooks: 14.8 fps | namecall 1.03 us, newindex 0.62 us
+restored newindex true namecall true hooked now: false/false
+no hooks: 14.9 fps | namecall 0.63 us, newindex 0.66 us
+no hooks again: 14.8 fps
