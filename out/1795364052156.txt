@@ -1,0 +1,9 @@
+#1795364052156 OK in 151.96s
+alive	true	running	true	| config	dotonbori sushi	| uiErrs	0	| reason	0 free stations (24/24 busy) - waiting for wax
+10:16:21 v27 loaded
+10:16:22 NO ANIMATIONS: 8 of the game's animation loops switched off
+10:16:22 catalog: 64 butters in 12 rarities
+10:16:22 START
+10:16:22 started by itself
+10:16:34 HELPED Lyricalone0's wax (station 24)
+views:	pet(canvas 2502, view 231)  pet1(canvas 2502, view 231)  pet2(canvas 2502, view 231)  pet3(canvas 2502, view 231)  srv1(canvas 412, view 231)  set3(canvas 878, view 231)  set4(canvas 878, view 231)  team3(canvas 891, view 231)	| viewport	740.9261474609375	359.7315368652344	| uiErrs	0
