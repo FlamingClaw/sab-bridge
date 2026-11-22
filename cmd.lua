@@ -1,41 +1,30 @@
---id:1795367180511
-local B = ...
-local RunS = game:GetService("RunService")
-local SAB = getgenv().SAB
-local by, frameAdds, spikes = {}, 0, {}
-local plotOf = function(d)
-    local path, p = {}, d
-    while p and p.Parent and p.Parent ~= workspace do table.insert(path, 1, p.Parent.Name) p = p.Parent end
-    return table.concat(path, "/", 1, math.min(#path, 3))
+--id:1795367288822
+local seen = setmetatable({}, { __mode = "k" })
+local stats = { new = 0, again = 0 }
+local names = {}
+local stack4 = workspace.Plots["4"]:FindFirstChild("SquishyStack")
+local st6 = workspace.Plots["6"]:FindFirstChild("WaxStations")
+local lb = workspace.Leaderboards
+local tr = {}
+local function watch(root, tag)
+    return root.DescendantAdded:Connect(function(d)
+        if seen[d] then stats[tag .. " again"] = (stats[tag .. " again"] or 0) + 1 else seen[d] = true stats[tag .. " new"] = (stats[tag .. " new"] or 0) + 1 end
+        local k = tag .. " " .. d.ClassName .. " " .. d.Name .. " <" .. (d.Parent and d.Parent.Name or "?")
+        names[k] = (names[k] or 0) + 1
+        if #tr < 2 and tag == "stack4" and not seen.tr then
+            seen.tr = true
+            local ok = pcall(function() tr[#tr + 1] = "trace: " .. tostring(getcallingscript and getcallingscript()) end)
+        end
+    end)
 end
-local recent = {}
-local c2 = workspace.DescendantAdded:Connect(function(d)
-    frameAdds = frameAdds + 1
-    local k = plotOf(d)
-    by[k] = (by[k] or 0) + 1
-    recent[k] = (recent[k] or 0) + 1
-end)
+local cs = { watch(stack4, "stack4"), watch(st6, "st6"), watch(lb, "board") }
 local rem = 0
-local c3 = workspace.DescendantRemoving:Connect(function() rem = rem + 1 end)
-local dts = {}
-local c1 = RunS.Heartbeat:Connect(function(dt)
-    dts[#dts + 1] = dt
-    if dt > 0.08 and #spikes < 25 then
-        local top, tn = "-", 0
-        for k, n in pairs(recent) do if n > tn then top, tn = k, n end end
-        local c = game.Players.LocalPlayer.Character
-        local pos = c and c:GetPivot().Position
-        spikes[#spikes + 1] = ("%4.0f ms | adds last frame %d (most: %s %d) | at %s"):format(dt * 1000, frameAdds, top, tn, pos and ("%.0f,%.0f,%.0f"):format(pos.X, pos.Y, pos.Z) or "?")
-    end
-    frameAdds = 0
-    recent = {}
-end)
-task.wait(60)
-c1:Disconnect() c2:Disconnect() c3:Disconnect()
-table.sort(dts) local sum, big = 0, 0 for _, d in ipairs(dts) do sum = sum + d if d > 0.1 then big = big + 1 end end
-local out = { ("60 s: avg fps %.1f | median %.0f ms | p95 %.0f ms | max %.0f ms | >100ms %d | removed %d"):format(#dts / sum, dts[math.floor(#dts/2)]*1000, dts[math.floor(#dts*0.95)]*1000, dts[#dts]*1000, big, rem) }
-out[#out + 1] = "== spikes" for _, s in ipairs(spikes) do out[#out + 1] = s end
-local A = {} for k, n in pairs(by) do A[#A + 1] = ("%6d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
-out[#out + 1] = "== added" for i = 1, math.min(25, #A) do out[#out + 1] = A[i] end
-B.post("walk", table.concat(out, "\n"))
+local r = stack4.DescendantRemoving:Connect(function() rem = rem + 1 end)
+task.wait(40)
+for _, c in ipairs(cs) do c:Disconnect() end r:Disconnect()
+local out = {}
+for k, v in pairs(stats) do out[#out + 1] = k .. "=" .. v end
+out[#out + 1] = "stack4 removed " .. rem
+local A = {} for k, n in pairs(names) do A[#A + 1] = ("%5d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
+for i = 1, math.min(20, #A) do out[#out + 1] = A[i] end
 print(table.concat(out, "\n"))
