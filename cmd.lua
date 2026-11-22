@@ -1,6 +1,11 @@
---id:1795359187058
-local pg = game.Players.LocalPlayer.PlayerGui
-local cg = game:GetService("CoreGui")
-local function has(p, n) local ok, v = pcall(function() return p:FindFirstChild(n) end) return ok and v ~= nil end
-print("SABFarmGui in PlayerGui", has(pg, "SABFarmGui"), "| in CoreGui", has(cg, "SABFarmGui"), "| gethui", pcall(function() return gethui():FindFirstChild("SABFarmGui") ~= nil end))
-print("SAB alive", getgenv().SAB and getgenv().SAB.S.alive, "| SABPETS", getgenv().SABPETS ~= nil, "| SABP", getgenv().SABP ~= nil)
+--id:1795359213141
+local src = game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick())
+print("size", #src)
+local f, e = loadstring(src)
+if not f then print("compile error", e) return end
+local ok, err = pcall(f)
+print("ran", ok, err)
+task.wait(15)
+local SAB = getgenv().SAB
+print("alive", SAB.S.alive, "running", SAB.S.running, "| config", SAB.S.config, "| reason", SAB.S.reason)
+for i = math.max(1, #SAB.logAll - 8), #SAB.logAll do print(SAB.logAll[i]) end
