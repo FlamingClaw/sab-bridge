@@ -1,0 +1,5 @@
+#1795367364964 OK in 61.08s
+before: fps 34.5 | p95 64 ms | max 1100 ms | >100ms 41 | added 62624
+StackBandScale changes in 30 s: 0
+connections off: 15
+after: fps 44.2 | p95 27 ms | max 324 ms | >100ms 7 | added 9827
