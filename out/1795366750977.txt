@@ -1,0 +1,14 @@
+#1795366750977 OK in 156.79s
+alive	true	running	true	lite	true	uiErrs	0
+fireworks patched	true	culler frozen	true
+lights held	5208	boards off	3
+roll reel handlers off	1
+avg fps 8.9 | median 72 ms | p95 323 ms | max 2597 ms | >100ms 69 | added 35684 | fireworks 0
+11:00:49 loaded config dotonbori sushi
+11:00:49 v27 loaded
+11:00:50 NO ANIMATIONS: 2 of the game's animation loops switched off
+11:00:50 catalog: 64 butters in 12 rarities
+11:00:50 START
+11:00:50 started by itself
+11:00:54 HELPED Lyricalone0's wax (station 8)
+11:01:37 ADOPTED Capybara
