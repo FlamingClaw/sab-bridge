@@ -1,0 +1,13 @@
+#1795369356177 OK in 30.36s
+start 982 MB
+SquishyIndexGui visible false
+EditStackGui visible false
+ShopGui visible false
+PetsGui visible false
+viewport models parked: 217 (16905 parts)
++5s 1008 MB
++10s 1002 MB
++15s 1002 MB
++20s 1004 MB
++25s 997 MB
++30s 996 MB
