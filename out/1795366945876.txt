@@ -1,0 +1,3 @@
+#1795366945876 OK in 5.03s
+fps 42.8, worst frame 93 ms
+cpu bench 1e6: 9.0 ms
