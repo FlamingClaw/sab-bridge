@@ -1,0 +1,5 @@
+#1795369644753 OK in 44.59s
+alive	true	running	true	uiErrs	0	quiet conns	7	boards out	true	culler frozen	true
+dropped	2	queue	0	workspace	39061	mem	997.34375
+MemLimit	1250	|	saved as dotonbori sushi
+saved:	N|MemLimit|1250
