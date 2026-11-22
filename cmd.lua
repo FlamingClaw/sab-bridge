@@ -1,100 +1,73 @@
---id:1795364052156
+--id:1795364984530
 local B = ...
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 180750 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 180750 then print("GitHub still serves the old build", #src) return end
-local f, e = loadstring(src)
-if not f then print("compile", e) return end
-f()
-task.wait(14)
 local SAB = getgenv().SAB
-print("alive", SAB.S.alive, "running", SAB.S.running, "| config", SAB.S.config, "| uiErrs", SAB.S.uiErrs, "| reason", SAB.S.reason)
-for i = math.max(1, #SAB.logAll - 5), #SAB.logAll do print(SAB.logAll[i]) end
-getgenv().UIVIEWS = { "pet","pet1","pet2","pet3","srv1","set3","set4","team3" }
--- dump the CHURN window as it really is on screen (Roblox's own layout): one JSON per view
-local HS = game:GetService("HttpService")
-local function c3(c) return { math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5) } end
-local function shown(o)
-    local p = o
-    while p and not p:IsA("ScreenGui") do
-        if p:IsA("GuiObject") and not p.Visible then return false end
-        p = p.Parent
-    end
-    return p == nil or p.Enabled
-end
-local function clipOf(o)
-    local x1, y1, x2, y2 = -1e5, -1e5, 1e5, 1e5
-    local p = o.Parent
-    while p and not p:IsA("ScreenGui") do
-        if p:IsA("GuiObject") and (p.ClipsDescendants or p:IsA("ScrollingFrame")) then
-            local a, s = p.AbsolutePosition, p.AbsoluteSize
-            x1, y1 = math.max(x1, a.X), math.max(y1, a.Y)
-            x2, y2 = math.min(x2, a.X + s.X), math.min(y2, a.Y + s.Y)
-        end
-        p = p.Parent
-    end
-    return { x1, y1, x2, y2 }
-end
-local function dumpGui(g, out)
-    for _, o in ipairs(g:GetDescendants()) do
-        if o:IsA("GuiObject") and shown(o) then
-            local a, s = o.AbsolutePosition, o.AbsoluteSize
-            local e = { c = o.ClassName, n = o.Name, x = a.X, y = a.Y, w = s.X, h = s.Y, z = o.ZIndex,
-                bg = c3(o.BackgroundColor3), bt = o.BackgroundTransparency, clip = clipOf(o) }
-            local cr = o:FindFirstChildOfClass("UICorner")
-            if cr then e.r = cr.CornerRadius.Offset + cr.CornerRadius.Scale * math.min(s.X, s.Y) end
-            local st = o:FindFirstChildOfClass("UIStroke")
-            if st and st.Enabled then e.st = { c3(st.Color), st.Transparency, st.Thickness } end
-            local gr = o:FindFirstChildOfClass("UIGradient")
-            if gr and gr.Enabled then
-                local k = gr.Color.Keypoints
-                e.gr = { c3(k[1].Value), c3(k[#k].Value), gr.Rotation }
+local CFG, PF, S = SAB.CFG, SAB.PF, SAB.S
+local out = {}
+local function p(...) local t = {} for i = 1, select("#", ...) do t[#t + 1] = tostring(select(i, ...)) end out[#out + 1] = table.concat(t, " ") end
+p("CFG Lite", CFG.Lite, "Calm", CFG.Calm, "HideBases", CFG.HideBases, "HideMine", CFG.HideMine, "HideHud", CFG.HideHud, "NoRender", CFG.NoRender, "FpsCap", CFG.FpsCap)
+p("fps", PF.fps, "mem", PF.mem, "calmed", #PF.calmed, "config", S.config, "autoload", S.autoload)
+pcall(function() local t = readfile("SAB/configs/" .. tostring(S.autoload) .. ".txt") for l in t:gmatch("[^\n]+") do if l:match("^B|") then out[#out+1] = "  cfg " .. l end end end)
+-- per-frame connections by script
+local RunS = game:GetService("RunService")
+for _, nm in ipairs({ "RenderStepped", "Heartbeat", "Stepped", "PreRender", "PostSimulation", "PreSimulation", "PreAnimation" }) do
+    local okS, sig = pcall(function() return RunS[nm] end)
+    if okS and sig then
+        local ok, cs = pcall(getconnections, sig)
+        if ok and type(cs) == "table" then
+            local by = {}
+            for _, c in ipairs(cs) do
+                local src = "?"
+                pcall(function() local sc = getfenv(c.Function).script src = sc and sc:GetFullName() or "?" end)
+                local en = true pcall(function() en = c.Enabled end)
+                local k = src .. (en and "" or " [off]")
+                by[k] = (by[k] or 0) + 1
             end
-            if o:IsA("TextLabel") or o:IsA("TextButton") or o:IsA("TextBox") then
-                e.t = o.Text ~= "" and o.Text or (o:IsA("TextBox") and o.PlaceholderText or "")
-                e.ph = o.Text == "" and o:IsA("TextBox")
-                e.tc = c3(o.Text == "" and o:IsA("TextBox") and o.PlaceholderColor3 or o.TextColor3)
-                e.ts, e.tt, e.f = o.TextSize, o.TextTransparency, o.Font.Name
-                e.xa, e.ya = o.TextXAlignment.Name, o.TextYAlignment.Name
-                e.wr, e.tr = o.TextWrapped, o.TextTruncate.Name
-                e.fit = o.TextFits
-                e.tb = { math.floor(o.TextBounds.X + 0.5), math.floor(o.TextBounds.Y + 0.5) }
-                local pd = o:FindFirstChildOfClass("UIPadding")
-                if pd then e.pd = { pd.PaddingLeft.Offset, pd.PaddingTop.Offset, pd.PaddingRight.Offset, pd.PaddingBottom.Offset } end
-            end
-            out[#out + 1] = e
+            local L = {} for k, n in pairs(by) do L[#L + 1] = ("%dx %s"):format(n, k) end table.sort(L)
+            p("== " .. nm .. " (" .. #cs .. ")") for _, l in ipairs(L) do p("   " .. l) end
         end
     end
 end
-local SAB = getgenv().SAB
-local vp = workspace.CurrentCamera.ViewportSize
-local inset = game:GetService("GuiService"):GetGuiInset()
-local function snap(name)
-    local out = {}
-    local pg = game.Players.LocalPlayer.PlayerGui
-    for _, gn in ipairs({ "SABFarmGui", "SABToggle" }) do local g = pg:FindFirstChild(gn) if g then dumpGui(g, out) end end
-    B.post("ui_" .. name, HS:JSONEncode({ vw = vp.X, vh = vp.Y, iy = inset.Y, ix = inset.X, items = out }))
+-- effects in the world
+local cnt = { pe = 0, peOn = 0, bb = 0, bbOn = 0, light = 0, lightOn = 0, beam = 0, trail = 0, parts = 0, sg = 0 }
+for _, d in ipairs(workspace:GetDescendants()) do
+    if d:IsA("ParticleEmitter") then cnt.pe = cnt.pe + 1 if d.Enabled then cnt.peOn = cnt.peOn + 1 end
+    elseif d:IsA("BillboardGui") then cnt.bb = cnt.bb + 1 if d.Enabled then cnt.bbOn = cnt.bbOn + 1 end
+    elseif d:IsA("Light") then cnt.light = cnt.light + 1 if d.Enabled then cnt.lightOn = cnt.lightOn + 1 end
+    elseif d:IsA("Beam") then cnt.beam = cnt.beam + 1
+    elseif d:IsA("Trail") then cnt.trail = cnt.trail + 1
+    elseif d:IsA("SurfaceGui") then cnt.sg = cnt.sg + 1
+    elseif d:IsA("BasePart") then cnt.parts = cnt.parts + 1 end
 end
-local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
-local VIEWS = getgenv().UIVIEWS or { "farm" }
-local tabsBtn = { farm = "tabFarm", run = "tabRun", but = "tabBut", crt = "tabCrt", pet = "tabPet", team = "tabTeam", srv = "tabSrv", adm = "tabAdm", set = "tabSet" }
-local made = {}
-for _, v in ipairs(VIEWS) do
-    local tabName, page = v:match("^(%a+)(%d*)$")
-    if SAB.U[tabsBtn[tabName] or ""] then tap(SAB.U[tabsBtn[tabName]]) end
-    task.wait(0.8)
-    local pane = SAB.U[tabName]
-    if pane and pane:IsA("ScrollingFrame") then
-        local p = tonumber(page) or 0
-        pane.CanvasPosition = Vector2.new(0, p * math.max(1, pane.AbsoluteSize.Y - 40))
-        task.wait(0.3)
-        made[#made + 1] = v .. "(canvas " .. math.floor(pane.AbsoluteCanvasSize.Y) .. ", view " .. math.floor(pane.AbsoluteSize.Y) .. ")"
-    end
-    snap(v)
-end
-for _, k in pairs(tabsBtn) do local p = SAB.U[k:gsub("^tab", ""):lower()] end
-tap(SAB.U.tabFarm)
-SAB.U.farm.CanvasPosition = Vector2.new(0, 0)
-print("views:", table.concat(made, "  "), "| viewport", vp.X, vp.Y, "| uiErrs", SAB.S.uiErrs)
-
+local L = {} for k, v in pairs(cnt) do L[#L + 1] = k .. "=" .. v end table.sort(L) p("world: " .. table.concat(L, " "))
+local Lt = game:GetService("Lighting")
+local pe = {} for _, e in ipairs(Lt:GetChildren()) do pe[#pe + 1] = e.ClassName .. ":" .. e.Name .. (e:IsA("PostEffect") and (e.Enabled and "+" or "-") or "") end
+p("lighting: shadows", Lt.GlobalShadows, "tech", tostring(Lt.Technology), table.concat(pe, " "))
+p("quality", tostring(settings().Rendering.QualityLevel), "savedQ", pcall(function() return UserSettings().GameSettings.SavedQualityLevel end) and tostring(UserSettings().GameSettings.SavedQualityLevel))
+-- what appears over 25 s (roll effects etc.)
+local added, addedG, cam = {}, {}, {}
+local function key(d) local par = d.Parent local pn = par and par.Name or "?" return d.ClassName .. " " .. d.Name .. " in " .. pn end
+local c1 = workspace.DescendantAdded:Connect(function(d) if d:IsA("ParticleEmitter") or d:IsA("Attachment") or d:IsA("Model") or d:IsA("BasePart") or d:IsA("Beam") or d:IsA("Light") or d:IsA("Sound") or d:IsA("BillboardGui") then local k = key(d) added[k] = (added[k] or 0) + 1 end end)
+local pg = game.Players.LocalPlayer.PlayerGui
+local c2 = pg.DescendantAdded:Connect(function(d)
+    if d:IsDescendantOf(pg:FindFirstChild("SABFarmGui") or game) or d:IsDescendantOf(pg:FindFirstChild("SABToggle") or game) then return end
+    local root = d:FindFirstAncestorWhichIsA("ScreenGui") local k = (root and root.Name or "?") .. " / " .. d.ClassName .. " " .. d.Name
+    addedG[k] = (addedG[k] or 0) + 1 end)
+-- frame times meanwhile
+local dts, t0 = {}, os.clock()
+local c3 = RunS.Heartbeat:Connect(function(dt) dts[#dts + 1] = dt end)
+task.wait(25)
+c1:Disconnect() c2:Disconnect() c3:Disconnect()
+table.sort(dts)
+local sum = 0 for _, d in ipairs(dts) do sum = sum + d end
+local big = 0 for _, d in ipairs(dts) do if d > 0.1 then big = big + 1 end end
+p(("frames %d in 25s: avg fps %.1f | median dt %.0f ms | p95 %.0f ms | max %.0f ms | frames >100ms: %d"):format(#dts, #dts / sum, dts[math.floor(#dts / 2)] * 1000, dts[math.floor(#dts * 0.95)] * 1000, dts[#dts] * 1000, big))
+local A = {} for k, n in pairs(added) do A[#A + 1] = ("%4d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
+p("== workspace added (25s)") for i = 1, math.min(40, #A) do p(A[i]) end
+local G = {} for k, n in pairs(addedG) do G[#G + 1] = ("%4d %s"):format(n, k) end table.sort(G, function(a, b) return a > b end)
+p("== playergui added (25s)") for i = 1, math.min(40, #G) do p(G[i]) end
+local cc = {} for _, d in ipairs(workspace.CurrentCamera:GetChildren()) do cc[#cc + 1] = d.ClassName .. ":" .. d.Name end
+p("camera children:", table.concat(cc, " "))
+local ps = {} for _, d in ipairs(game.Players.LocalPlayer.PlayerScripts:GetDescendants()) do if d:IsA("LocalScript") or d:IsA("ModuleScript") then ps[#ps + 1] = d.Name end end
+p("playerscripts:", table.concat(ps, " "))
+B.post("perf", table.concat(out, "\n"))
+print("posted", #out)
