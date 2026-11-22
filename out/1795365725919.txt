@@ -1,0 +1,29 @@
+#1795365725919 OK in 0.00s
+running	true	reason	holding Sushi Butter - 0 free stations	fps	14.750812337828437	mem	1177.8984375
+10:27:28 ADOPTED Capybara
+10:27:53 Dotonbori Crate is waiting on your stand
+10:27:57 Dotonbori Crate found waiting on your stand
+10:27:58 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+10:28:01 SOLD Starfruit Butter
+10:28:31 HELPED Lyricalone0's wax (station 4)
+10:28:42 ADOPTED Capybara
+10:29:37 HELPED Lyricalone0's wax (station 21)
+10:29:55 Dotonbori Crate is waiting on your stand
+10:29:58 OPENED Dotonbori Crate -> Lychee Butter (no window)
+10:30:00 SOLD Lychee Butter
+10:31:57 Dotonbori Crate is waiting on your stand
+10:32:01 Dotonbori Crate found waiting on your stand
+10:32:03 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+10:32:05 SOLD Starfruit Butter
+10:32:26 HELPED Lyricalone0's wax (station 22)
+10:34:06 Picnic Crate is waiting on your stand
+10:34:06 Picnic Crate is not ticked - leaving it to the game
+10:34:45 ADOPTED Capybara
+10:35:10 ROLL SushiButter [Dotonbori] = TARGET
+10:36:22 Picnic Crate is waiting on your stand
+10:36:23 COLLECTED (manual pad) +$66.71Sx
+10:37:11 ADOPTED Big Capybara
+10:38:24 Dotonbori Crate is waiting on your stand
+10:40:18 HELPED Lyricalone0's wax (station 19)
+10:40:22 HELPED Lyricalone0's wax (station 20)
+pos	-104.97772216796875, 3.505661725997925, 60.27955627441406	hold	nil
