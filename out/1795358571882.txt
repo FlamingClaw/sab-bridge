@@ -1,0 +1,33 @@
+#1795358571882 OK in 3.14s
+40155	MainGui(ScreenGui,on)
+11754	   MainGui.SquishyIndexGui hid
+9669	      .ScrollingFrame hid
+6720	   MainGui.ShopGui hid
+6630	      .List vis
+5972	   MainGui.ClansGui hid
+4629	      .Pages vis
+3424	   MainGui.ThanksgivingGui hid
+2940	   MainGui.PetsGui hid
+2533	      .PassPage vis
+2492	      .Grid vis
+2367	   MainGui.BaseSkinDesigner hid
+2012	      .Body vis
+1900	   MainGui.UpdateLogGui hid
+1875	      .Well vis
+1844	      .PetsFrame vis
+392	SettingsScreen(ScreenGui,on)
+223	SABFarmGui(ScreenGui,on)
+184	BuyWaxGuiFolder(Folder)
+149	TopbarStandard(ScreenGui,on)
+74	BoardHideScreen(ScreenGui,on)
+73	AdminShow(ScreenGui,on)
+70	ServerGui(ScreenGui,on)
+58	TopbarStandardClipped(ScreenGui,on)
+30	ExpressivePromptsGui(ScreenGui,on)
+28	CampfireScreen(ScreenGui,on)
+22	IntroCutscene(ScreenGui,off)
+17	VirtualCursorGui(ScreenGui,on)
+17	Cmdr(ScreenGui,on)
+16	PetHoverCard(BillboardGui)
+PF.fps raw	14.98948060604003	| frames counter?	nil
+measured fps	15.169220019571787
