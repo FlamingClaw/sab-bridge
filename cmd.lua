@@ -1,9 +1,9 @@
---id:1795362470727
+--id:1795362855180
 local B = ...
 local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
 local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 179684 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 179684 then print("GitHub still serves the old build", #src) return end
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 180798 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 180798 then print("GitHub still serves the old build", #src) return end
 local f, e = loadstring(src)
 if not f then print("compile", e) return end
 f()
@@ -58,6 +58,8 @@ local function dumpGui(g, out)
                 e.ts, e.tt, e.f = o.TextSize, o.TextTransparency, o.Font.Name
                 e.xa, e.ya = o.TextXAlignment.Name, o.TextYAlignment.Name
                 e.wr, e.tr = o.TextWrapped, o.TextTruncate.Name
+                e.fit = o.TextFits
+                e.tb = { math.floor(o.TextBounds.X + 0.5), math.floor(o.TextBounds.Y + 0.5) }
                 local pd = o:FindFirstChildOfClass("UIPadding")
                 if pd then e.pd = { pd.PaddingLeft.Offset, pd.PaddingTop.Offset, pd.PaddingRight.Offset, pd.PaddingBottom.Offset } end
             end
