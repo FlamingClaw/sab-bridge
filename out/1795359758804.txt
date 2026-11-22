@@ -1,0 +1,100 @@
+#1795359758804 OK in 0.01s
+HugeRecipe	Ladder	| recipes	{
+  Grand = {
+    mult = 3,
+    need = 10,
+    scale = 1.9,
+  },
+  Ladder = {
+    mult = 1.75,
+    scale = 1.7,
+  },
+  Trio = {
+    mult = 2,
+    need = 3,
+    scale = 1.6,
+  },
+}
+fuseNeed Big->Huge?	false	ReplicatedStorage.Modules.PetInfo:152: attempt to index nil with 'GetAttribute'
+PI.LongWaxSeconds	3600
+PI.LoveEnabled	false
+PI.AgeFirstSeconds	300
+PI.HeadStartShare	0.5
+PI.HugeRecipe	Ladder
+PI.NameMaxLength	16
+PI.MaxAge	500
+PI.SellShare	0.1
+PI.AgeGrowth	0.5
+PI.WalkSeconds	8
+PI.RenameCash	30000000
+PI.MaxOwned	60
+Variants	{
+  Big = {
+    chance = 0.05,
+    minAdd = 1,
+    mult = 1.5,
+    scale = 1.35,
+  },
+  Huge = {
+    chance = 0,
+    minAdd = 2,
+    mult = 1.75,
+    scale = 1.7,
+  },
+}
+pets:	BobaAxolotl|Big=2 Capybara|Big=3 Eagle|=4 Elephant|=5 Elephant|Big=1 Goat|Big=3 Goldfish|=3 Goldfish|Big=1 Jellyfish|Big=1 Kangaroo|Big=2 Kitsune|Big=1 Parrot|=5 PolarBear|Big=1 Snail|=2 Snail|Big=1 StarWhale|Big=1 Triceratops|=1 Triceratops|Big=1 Unicorn|=5 Unicorn|Big=3
+team	farm	:	Big Capybara, Big Kitsune, Eagle, Eagle, Big Goldfish, Big StarWhale
+team	wax	:	Big Capybara, Big Elephant, Big PolarBear, Big Triceratops, Big Goat, Big Goat
+team	glaze	:	Big Unicorn, Big Unicorn, Big Unicorn, Parrot, Parrot, Big Jellyfish
+team	money	:	Big Capybara, Big Capybara, Eagle, Big BobaAxolotl, Big Kitsune
+team	full	:	Big Capybara, Big Capybara, Big BobaAxolotl, Big Elephant, Big Snail, Big Kangaroo
+Bat [Legendary] offline: base 0.5 big 0.75 huge 0.875
+BobaAxolotl [Legendary] socialIncome: base 0.1 big 0.15000000000000002 huge 0.17500000000000002
+Bunny [Common] luckyPull: base 1 big 2 huge 3
+Capybara [Epic] income: base 0.2 big 0.30000000000000004 huge 0.35000000000000003
+Cat [Rare] price: base 0.07 big 0.10500000000000001 huge 0.12250000000000001
+Chicken [Common] offline: base 0.1 big 0.15000000000000002 huge 0.17500000000000002
+Cow [Rare] crate: base 1 big 2 huge 3
+Eagle [Exotic] newFind: base 1 big 1.5 huge 1.75
+Elephant [Exotic] socialWax: base 0.2 big 0.30000000000000004 huge 0.35000000000000003
+Frog [Common] price: base 0.03 big 0.045 huge 0.0525
+Giraffe [Rare] luckyPull: base 1 big 2 huge 3
+Goat [Epic] headStart: base 0.15 big 0.22499999999999998 huge 0.2625
+GoldenRetriever [Epic] crate: base 2 big 3 huge 4
+Goldfish [Exotic] socialLuck: base 2 big 3 huge 4
+GuineaPig [Rare] income: base 0.1 big 0.15000000000000002 huge 0.17500000000000002
+Hamster [Common] income: base 0.05 big 0.07500000000000001 huge 0.08750000000000001
+Jellyfish [Legendary] glaze: base 0.03 big 0.045 huge 0.0525
+Kangaroo [Rare] cashGift: base 15 big 23 huge 26
+Kitsune [Mythic] luck: base 2 big 3 huge 4
+Koala [Rare] waxStir: base 20 big 30 huge 35
+Llama [Legendary] socialWax: base 0.1 big 0.15000000000000002 huge 0.17500000000000002
+MoonRabbit [Mythic] socialLuck: base 1 big 2 huge 3
+Ostrich [Rare] rollSpeed: base 0.15 big 0.22499999999999998 huge 0.2625
+Owl [Epic] luckyPull: base 3 big 5 huge 6
+Parrot [Mythic] glazeUp: base 0.25 big 0.375 huge 0.4375
+PolarBear [Legendary] waxSpeed: base 0.15 big 0.22499999999999998 huge 0.2625
+Pony [Legendary] luck: base 1 big 2 huge 3
+Seal [Epic] waxStir: base 20 big 30 huge 35
+Snail [Exotic] longWax: base 0.2 big 0.30000000000000004 huge 0.35000000000000003
+StarWhale [Cosmic] rollSpeed: base 0.35 big 0.5249999999999999 huge 0.6124999999999999
+Tiger [Legendary] glazeUp: base 0.1 big 0.15000000000000002 huge 0.17500000000000002
+Triceratops [Exotic] socialHeadStart: base 0.2 big 0.30000000000000004 huge 0.35000000000000003
+Turtle [Rare] offline: base 0.25 big 0.375 huge 0.4375
+Unicorn [Mythic] glaze: base 0.05 big 0.07500000000000001 huge 0.08750000000000001
+caps	{
+  cashGiftPerMinute = 9,
+  cratePulls = 4,
+  glaze = 0.25,
+  glazeUp = 0.5,
+  headStart = 0.4,
+  income = 0.5,
+  longWax = 0.3,
+  luck = 3,
+  newFind = 2,
+  offline = 1,
+  price = 0.25,
+  rollSpeed = 0.4,
+  waxSpeed = 0.25,
+  waxStirPerMinute = 30,
+}
