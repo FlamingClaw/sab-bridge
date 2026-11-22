@@ -1,0 +1,10 @@
+#1795358207935 OK in 314.96s
+running	true	| config	dotonbori sushi	| autoload	dotonbori sushi	| reason	on pad: Cotton Candy Butter [Mythic] - not ticked
+crate log:
+ 	08:37:02 Picnic Crate is waiting on your stand
+ 	08:37:03 Picnic Crate is not ticked - leaving it to the game
+ 	08:39:14 Dotonbori Crate is waiting on your stand
+ 	08:39:17 OPENED Dotonbori Crate -> Lychee Butter (no window)
+ 	08:41:15 Picnic Crate is waiting on your stand
+ 	08:41:15 Picnic Crate is not ticked - leaving it to the game
+now:	waxing Sushi Butter (3 free)	| summonFails	0	waiting	false
