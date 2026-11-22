@@ -1,0 +1,53 @@
+60 s: avg fps 41.8 | median 18 ms | p95 30 ms | max 985 ms | >100ms 40 | removed 61614
+== spikes
+ 104 ms | adds last frame 5 (most: PetFx/Part/BillboardGui 3) | at -112,4,57
+  89 ms | adds last frame 354 (most: Plots/2/RolledSquishy 354) | at -112,4,57
+ 192 ms | adds last frame 763 (most: Plots/5/CrateStand 763) | at -112,4,57
+  85 ms | adds last frame 0 (most: - 0) | at -95,4,55
+  93 ms | adds last frame 289 (most: o_oFlame3/LycheeButter/Toppings 275) | at -112,4,57
+  86 ms | adds last frame 2 (most: Plots/5/WaxStations 2) | at -112,4,57
+ 123 ms | adds last frame 0 (most: - 0) | at -112,4,57
+ 427 ms | adds last frame 1678 (most: Plots/6/WaxStations 643) | at -112,4,57
+ 293 ms | adds last frame 1556 (most: Plots/6/SquishyStack 434) | at -112,4,57
+ 600 ms | adds last frame 4378 (most: Leaderboards/StackIncomeBoard/Screen 1507) | at -112,4,57
+ 405 ms | adds last frame 1930 (most: Plots/4/SquishyStack 841) | at -112,4,57
+ 250 ms | adds last frame 1707 (most: ClanBoard/BestClansBoard/Screen 1550) | at -112,4,57
+ 160 ms | adds last frame 16 (most: Plots/5/RolledSquishy 16) | at -112,4,57
+ 163 ms | adds last frame 1 (most: Plots/5/RolledSquishy 1) | at -112,4,57
+ 413 ms | adds last frame 1995 (most: Plots/6/WaxStations 643) | at -112,4,57
+ 256 ms | adds last frame 1104 (most: Plots/6/WaxStations 322) | at -112,4,57
+ 985 ms | adds last frame 6566 (most: Leaderboards/StackIncomeBoard/Screen 1519) | at -112,4,57
+ 220 ms | adds last frame 5 (most: PetFx/Part/BillboardGui 3) | at -112,4,57
+ 159 ms | adds last frame 0 (most: - 0) | at -112,4,57
+ 108 ms | adds last frame 180 (most: PetModels/Unicorn/Body 84) | at -112,4,57
+ 397 ms | adds last frame 1801 (most: Plots/6/WaxStations 642) | at -112,4,57
+ 281 ms | adds last frame 1523 (most: Plots/6/SquishyStack 607) | at -112,4,57
+ 427 ms | adds last frame 3228 (most: Leaderboards/StackIncomeBoard/Screen 1531) | at -112,4,57
+ 501 ms | adds last frame 2869 (most: Plots/4/SquishyStack 1279) | at -112,4,57
+ 138 ms | adds last frame 94 (most: Plots/2/RolledSquishy 94) | at -112,4,57
+== added
+  9222 Leaderboards/StackIncomeBoard/Screen
+  6811 Plots/4/SquishyStack
+  5032 Plots/6/WaxStations
+  4544 Plots/6/SquishyStack
+  2460 Plots/4/SkinProps
+  2288 Plots/4/Deck
+  2260 Jay_tech05/SushiButter/Toppings
+  1710 Plots/6/Deck
+  1696 Plots/6/Deck3
+  1684 Plots/4/Deck3
+  1670 Plots/6/Deck4
+  1600 ClanBoard/BestClansBoard/Screen
+  1531 Plots/4/Deck4
+  1423 Plots/1/RolledSquishy
+  1372 Plots/2/RolledSquishy
+  1125 Toppings/DotonboriMark
+   979 Plots/2/WaxStations
+   802 Plots/1/Deck
+   764 Plots/5/CrateStand
+   691 Plots/5/RolledSquishy
+   660 Plots/5/SquishyStack
+   589 Plots/5/Deck4
+   542 Plots/1/SquishyStack
+   540 Toppings/MakiSlice
+   521 Plots/5/Deck
