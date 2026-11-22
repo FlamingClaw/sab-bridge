@@ -1,0 +1,8 @@
+#1795359795125 OK in 0.00s
+fuseNeed(me, Big)	true	| fuseNeed(me, Huge)	true	| (me, '')	true	7
+socialLuck desc:	+2 Luck: 2 extra butters per pull, keeps the best (+ guild)	| socialWax:	Wax dries 20% faster for you and guildmates nearby	| income:	+20% money
+team farm (farm) score 2.629 | Huge swap gains: Big Capybara +0.038, Big Kitsune +0.000, Eagle +0.000, Eagle +0.000, Big Goldfish +0.093, Big StarWhale +0.000
+team wax (wax) score 0.343 | Huge swap gains: Big Capybara +0.000, Big Elephant +0.000, Big PolarBear +0.000, Big Triceratops +0.021, Big Goat +0.000, Big Goat +0.000
+team glaze (glaze) score 0.240 | Huge swap gains: Big Unicorn +0.000, Big Unicorn +0.000, Big Unicorn +0.000, Parrot +0.000, Parrot +0.000, Big Jellyfish +0.000
+team money (full) score 0.587 | Huge swap gains: Big Capybara +0.000, Big Capybara +0.000, Eagle +0.006, Big BobaAxolotl +0.022, Big Kitsune +0.000
+team full (full) score 0.829 | Huge swap gains: Big Capybara +0.000, Big Capybara +0.000, Big BobaAxolotl +0.022, Big Elephant +0.015, Big Snail +0.000, Big Kangaroo +0.009
