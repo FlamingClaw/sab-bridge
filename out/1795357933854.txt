@@ -1,0 +1,9 @@
+#1795357933854 OK in 12.08s
+waiting	false	| reason	Dotonbori Crate waiting - opening it
+ 	08:31:25 WISHED for Snail ($440T)
+ 	08:31:29 WISHED for Eagle ($600T)
+ 	08:31:51 team: full - every station is busy
+ 	08:32:18 crate: cannot find where to open Dotonbori Crate - open it once by hand
+ 	08:32:20 ADOPTED Goldfish
+ 	08:32:29 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+ 	08:32:29 team: farm
