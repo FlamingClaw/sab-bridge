@@ -1,0 +1,11 @@
+#1795366541578 OK in 46.10s
+alive	true	running	true	lite	true	uiErrs	0
+fireworks patched	true	culler frozen	true
+lights held	682	boards off	2
+avg fps 47.3 | median 17 ms | p95 36 ms | max 589 ms | >100ms 9 | added 24675 | fireworks 0
+10:55:46 NO ANIMATIONS: 2 of the game's animation loops switched off
+10:55:46 catalog: 64 butters in 12 rarities
+10:55:46 START
+10:55:46 started by itself
+10:56:30 Picnic Crate is waiting on your stand
+10:56:30 Picnic Crate is not ticked - leaving it to the game
