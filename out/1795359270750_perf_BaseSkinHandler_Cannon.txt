@@ -1,0 +1,220 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("RunService")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = require(v3:WaitForChild("Modules"):WaitForChild("PlotInfo"))
+local v5 = script.Parent.Parent
+local v_u_6 = require(v5:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_7 = require(script.Parent:WaitForChild("WayUpFx"))
+local v_u_8 = require(script.Parent:WaitForChild("WayUpRide"))
+local v_u_9 = require(script:WaitForChild("Flight"))
+local v_u_10 = require(script:WaitForChild("Tuck"))
+local v_u_11 = require(script:WaitForChild("Picker"))
+local v_u_12 = v1.LocalPlayer
+local function v_u_14(p13) -- name: flightEase
+	return p13 + p13 * 0.4 * (1 - p13)
+end
+local v15 = {}
+local v_u_16 = nil
+local v_u_17 = 0
+local v_u_18 = 0
+local v_u_19 = false
+local function v_u_26(p20) -- name: cannonsOf
+	-- upvalues: (copy) v_u_4, (copy) v_u_9
+	local v21 = {}
+	for v22, v23 in v_u_4.floors do
+		local v24 = p20:FindFirstChild(v23.deck)
+		if v24 then
+			v24 = v24:FindFirstChild("Lift")
+		end
+		if v24 then
+			v24 = v24:FindFirstChild("Cannon")
+		end
+		if not (v24 and v_u_9.available(p20, v22)) then
+			continue
+		end
+		for _, v25 in v24:GetChildren() do
+			if not (v25:IsA("Model") and v25:FindFirstChild("Spot")) then
+				continue
+			end
+			table.insert(v21, v25)
+		end
+	end
+	return v21
+end
+local function v_u_54() -- name: launch
+	-- upvalues: (ref) v_u_16, (copy) v_u_12, (ref) v_u_19, (copy) v_u_8, (copy) v_u_11, (copy) v_u_9, (copy) v_u_6, (copy) v_u_14, (copy) v_u_7, (copy) v_u_10, (ref) v_u_17
+	local v27 = v_u_16
+	local v_u_28 = v_u_12.Character
+	local v_u_29
+	if v_u_28 then
+		v_u_29 = v_u_28:FindFirstChild("HumanoidRootPart")
+	else
+		v_u_29 = v_u_28
+	end
+	local v30
+	if v_u_28 then
+		v30 = v_u_28:FindFirstChildOfClass("Humanoid")
+	else
+		v30 = v_u_28
+	end
+	if v_u_19 or (not v27 or (not v_u_29 or (not v30 or v_u_8.isBusy()))) then
+		return
+	else
+		local v31, v32 = v_u_11.choice()
+		local v33 = v_u_9.spotFor(v27.plot, v31, v32)
+		local v34 = v27.cannon:FindFirstChild("MuzzlePoint")
+		if v33 and v34 then
+			v_u_19 = true
+			v_u_16 = nil
+			v_u_11.close()
+			local v_u_35 = v_u_29.Position
+			local v_u_36 = v34.Position
+			local v37 = v_u_9.path
+			local v38 = v27.plot
+			local v39 = v_u_8.rootHeight(v30, v_u_29)
+			local v40, v41 = v37(v38, v_u_36, v33 + Vector3.new(0, v39, 0))
+			local v46 = {
+				{
+					["path"] = nil,
+					["duration"] = 0.35,
+					["ease"] = nil,
+					["path"] = function(p42) -- name: path
+						-- upvalues: (copy) v_u_35, (copy) v_u_36
+						local v43 = v_u_35:Lerp(v_u_36, p42)
+						local v44 = 3.141592653589793 * p42
+						local v45 = math.sin(v44) * 2
+						return v43 + Vector3.new(0, v45, 0)
+					end,
+					["ease"] = v_u_8.smooth
+				}
+			}
+			local v_u_47 = nil
+			local v_u_48 = nil
+			local v_u_49 = 0
+			if v40 then
+				local v50 = {
+					["path"] = v40,
+					["duration"] = v41,
+					["ease"] = v_u_14
+				}
+				local v51 = v41 * 1.3
+				local v52 = math.round(v51)
+				v50.spin = math.clamp(v52, 2, 5)
+				function v50.onStart() -- name: onStart
+					-- upvalues: (ref) v_u_7, (copy) v_u_36, (ref) v_u_47, (copy) v_u_29, (ref) v_u_48, (ref) v_u_10, (copy) v_u_28, (ref) v_u_49
+					v_u_7.burst("Smoke", v_u_36, "BoomSound", 0.5, 1.6)
+					v_u_47 = v_u_7.trail(v_u_29)
+					v_u_48 = v_u_10.start(v_u_28, function()
+						-- upvalues: (ref) v_u_49
+						return v_u_49
+					end)
+				end
+				function v50.onUpdate(p53) -- name: onUpdate
+					-- upvalues: (ref) v_u_49
+					v_u_49 = p53
+				end
+				table.insert(v46, v50)
+			end
+			v_u_8.rideLegs(v46)
+			if v_u_47 then
+				v_u_47()
+			end
+			if v_u_48 then
+				v_u_48()
+			end
+			if v40 then
+				v_u_7.burst("Pop", v33 + Vector3.new(0, 0.5, 0), "RealLandingSound", 0.6)
+			end
+			v_u_17 = os.clock() + 1.5
+			v_u_19 = false
+		else
+			v_u_6.alert("That floor isn\'t loaded yet, try again!")
+		end
+	end
+end
+local function v_u_74() -- name: step
+	-- upvalues: (ref) v_u_19, (ref) v_u_18, (copy) v_u_12, (ref) v_u_16, (copy) v_u_11, (ref) v_u_17, (copy) v_u_8, (copy) v_u_26
+	local v55 = os.clock()
+	if v_u_19 or v55 - v_u_18 < 0.15 then
+		return
+	end
+	v_u_18 = v55
+	local v56 = v_u_12.Character
+	local v57
+	if v56 then
+		v57 = v56:FindFirstChild("HumanoidRootPart")
+	else
+		v57 = v56
+	end
+	if v56 then
+		v56 = v56:FindFirstChildOfClass("Humanoid")
+	end
+	if not v57 or (not v56 or v56.Health <= 0) then
+		v_u_16 = nil
+		v_u_11.close()
+		return
+	end
+	local v58 = v_u_16
+	if not v58 then
+		local v59 = workspace:FindFirstChild("Plots")
+		if v55 >= v_u_17 and (not v_u_8.isBusy() and v59) then
+			for _, v60 in v59:GetChildren() do
+				if not v60:IsA("Model") or v60:GetAttribute("LiftMode") ~= "Cannon" then
+					continue
+				end
+				for _, v61 in v_u_26(v60) do
+					local v62 = v61:FindFirstChild("Spot")
+					if not v62:IsDescendantOf(workspace) then
+						continue
+					end
+					local v63 = v57.Position - v62.Position
+					local v64 = v63.X
+					local v65 = v63.Z
+					local v66
+					if Vector3.new(v64, 0, v65).Magnitude <= 6 then
+						local v67 = v63.Y
+						v66 = math.abs(v67) <= 7
+					else
+						v66 = false
+					end
+					if not v66 then
+						continue
+					end
+					v_u_16 = {
+						["plot"] = v60,
+						["cannon"] = v61
+					}
+					v_u_11.open(v60, v61:GetAttribute("Floor") or 1)
+					return
+				end
+			end
+		end
+	end
+	local v68 = v58.cannon:FindFirstChild("Spot")
+	if v68 and (v68:IsDescendantOf(workspace) and v58.plot:GetAttribute("LiftMode") == "Cannon") then
+		local v69 = v57.Position - v68.Position
+		local v70 = v69.X
+		local v71 = v69.Z
+		local v72
+		if Vector3.new(v70, 0, v71).Magnitude <= 9 then
+			local v73 = v69.Y
+			v72 = math.abs(v73) <= 7
+		else
+			v72 = false
+		end
+		if not v72 then
+			v_u_16 = nil
+			v_u_11.close()
+		end
+	else
+		v_u_16 = nil
+		v_u_11.close()
+		return
+	end
+end
+function v15.init() -- name: init
+	-- upvalues: (copy) v_u_11, (copy) v_u_54, (copy) v_u_2, (copy) v_u_74
+	v_u_11.init(v_u_54)
+	v_u_2.Heartbeat:Connect(v_u_74)
+end
+return v15
