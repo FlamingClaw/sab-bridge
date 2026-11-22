@@ -1,0 +1,10 @@
+PotatoModeHandler Players.o_oFlame3.PlayerScripts.LocalScript.PotatoModeHandler ModuleScript 2716
+LocalToppingsHandler Players.o_oFlame3.PlayerScripts.LocalScript.LocalToppingsHandler ModuleScript 6722
+ToppingCullHandler Players.o_oFlame3.PlayerScripts.LocalScript.ToppingCullHandler ModuleScript 33775
+IdleStationCull Players.o_oFlame3.PlayerScripts.LocalScript.IdleStationCull ModuleScript 6439
+LockedFloorCull Players.o_oFlame3.PlayerScripts.LocalScript.LockedFloorCull ModuleScript 7298
+FairyLightsCull Players.o_oFlame3.PlayerScripts.LocalScript.DeckHandler.FairyLightsCull ModuleScript 1755
+HidePlayers Players.o_oFlame3.PlayerScripts.LocalScript.SettingsHandler.HidePlayers ModuleScript 6055
+BoardHide Players.o_oFlame3.PlayerScripts.LocalScript.SettingsHandler.BoardHide ModuleScript 2072
+SettingsHandler Players.o_oFlame3.PlayerScripts.LocalScript.SettingsHandler ModuleScript 23402
+   78 FireworkEffect <- Players.o_oFlame3.PlayerScripts.LocalScript
