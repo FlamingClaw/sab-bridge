@@ -1,23 +1,20 @@
---id:1795359519539
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 165040 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 165040 then print("GitHub still serves the old build", #src) return end
-loadstring(src)()
-task.wait(12)
+--id:1795359758804
+local B = ...
+local PI = require(game.ReplicatedStorage.Modules.PetInfo)
 local SAB = getgenv().SAB
-local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
-local RunS = game:GetService("RunService")
-local function fps(t) local f, s0 = 0, os.clock() local c = RunS.RenderStepped:Connect(function() f = f + 1 end) task.wait(t) c:Disconnect() return math.floor(f / (os.clock() - s0) * 10) / 10 end
-SAB.CFG.FpsCap = 0 pcall(setfpscap, 60)
-task.wait(2)
-print("before (uncapped):", fps(5))
-if not SAB.CFG.Calm then tap(SAB.U.pfCalm) end
-task.wait(2)
-print("NO ANIMATIONS on:", fps(5), "| switched off", #SAB.PF.calmed)
-SAB.U.cfgName.Text = "dotonbori sushi" tap(SAB.U.cfgSave) task.wait(1)
-print("config:", SAB.U.cfgMsg.Text, "| autoload", SAB.S.autoload)
-local n0 = #SAB.logAll
-task.wait(180)
-print("after 3 min: fps", fps(4), "| running", SAB.S.running, "| reason", SAB.S.reason)
-for i = n0 + 1, #SAB.logAll do local l = SAB.logAll[i] if l:find("ROLL") or l:find("BOUGHT") or l:find("WAXED") or l:find("buy") or l:find("OPENED") or l:find("COLLECT") then print(" ", l) end end
+print("HugeRecipe", PI.HugeRecipe, "| recipes", B.ser(PI.HugeRecipes, 3, 30))
+local okN, need = pcall(PI.fuseNeed, nil, "Big") print("fuseNeed Big->Huge?", okN, need)
+for k, v in pairs(PI) do if type(v) ~= "table" and type(v) ~= "function" then print("PI." .. k, v) end end
+print("Variants", B.ser(PI.Variants or PI.VariantMult or PI.variants, 3, 30))
+local d = SAB.PX.data()
+local byId, have = {}, {}
+for _, p in ipairs(d.pets) do byId[tostring(p.id)] = p local k = p.name .. "|" .. (p.variant or "") have[k] = (have[k] or 0) + 1 end
+local hv = {} for k, n in pairs(have) do hv[#hv + 1] = k .. "=" .. n end table.sort(hv) print("pets:", table.concat(hv, " "))
+for _, t in ipairs(d.teams) do local n = {} for _, id in ipairs(t.pets) do local p = byId[tostring(id)] n[#n + 1] = p and ((p.variant ~= "" and p.variant .. " " or "") .. p.name) or "?" end print("team", t.name, ":", table.concat(n, ", ")) end
+local names = {} for n in pairs(PI.Pets) do names[#names + 1] = n end table.sort(names)
+for _, n in ipairs(names) do
+  local p = PI.Pets[n]
+  local a = select(2, pcall(PI.boostValue, n, "")) local b = select(2, pcall(PI.boostValue, n, "Big")) local h = select(2, pcall(PI.boostValue, n, "Huge"))
+  print(("%s [%s] %s: base %s big %s huge %s"):format(n, tostring(p.rarity), tostring(p.boost and p.boost.kind), tostring(a), tostring(b), tostring(h)))
+end
+print("caps", B.ser(PI.Caps, 2, 40))
