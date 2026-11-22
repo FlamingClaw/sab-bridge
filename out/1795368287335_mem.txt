@@ -1,0 +1,16 @@
+total 572 MB
+instances 184606
+other bases: 10 parts still drawn, 0 highlights | hideQ 1/0 | HideBases true
+     1 2/WaxStations/9
+     1 2/WaxStations/7
+     1 2/WaxStations/24
+     1 2/WaxStations/21
+     1 2/WaxStations/2
+     1 2/WaxStations/17
+     1 2/WaxStations/15
+     1 2/WaxStations/14
+     1 2/WaxStations/11
+     1 2/WaxStations/1
+ours: logAll 34 evAll 40 unseen 14339 lit 5402 bb 1374 fx 5093 watch 6467 calmed 105 quiet 630
+parts inside game UI viewports: 14563
+lua heap 75 MB
