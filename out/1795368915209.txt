@@ -1,0 +1,3 @@
+#1795368915209 OK in 41.64s
+alive	true	running	true	uiErrs	0	quiet conns	7	boards out	true	culler frozen	true
+dropped	600	queue	0	workspace	15068	mem	1013.890625
