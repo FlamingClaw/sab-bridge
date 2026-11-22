@@ -1,0 +1,120 @@
+CFG Lite true Calm true HideBases true HideMine false HideHud false NoRender false FpsCap 0
+fps 52.2162527579365 mem 1214.27734375 calmed 176 config dotonbori sushi autoload dotonbori sushi
+  cfg B|Collect|1
+  cfg B|SellJunk|1
+  cfg B|Crates|1
+  cfg B|Rejoin|1
+  cfg B|AutoStart|1
+  cfg B|AutoRoll|1
+  cfg B|PetBuy|1
+  cfg B|PetWish|1
+  cfg B|Teams|1
+  cfg B|Lite|1
+  cfg B|HideHud|0
+  cfg B|NoRender|0
+  cfg B|AutoFuse|1
+  cfg B|AutoBuild|1
+  cfg B|Help|1
+  cfg B|HelpGuild|0
+  cfg B|Campfire|1
+  cfg B|Ghost|0
+  cfg B|GhostHelps|1
+  cfg B|Quests|1
+  cfg B|HideBases|1
+  cfg B|HideMine|0
+  cfg B|AutoIndex|0
+  cfg B|BestCrate|1
+  cfg B|Shower|0
+  cfg B|Calm|1
+== RenderStepped (24)
+   12x ReplicatedStorage.Packages.Seam.Modules.StateManager
+   1x LocalScript
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.AdminShowHandler.Shower
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.CrateHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler.List
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GiftRevealHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GoldenPullHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.GoldenPullHandler.Reveal
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PlotHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.Crates
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.TutorialHandler
+   1x Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule.DynamicThumbstick
+== Heartbeat (50)
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PlotHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.StairsGateHandler
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler.Finder
+   47x LocalScript
+== Stepped (7)
+   1x Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.VehicleCamera
+   6x Players.o_oFlame3.PlayerScripts.RbxCharacterSounds
+== PreRender (1)
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator
+== PostSimulation (0)
+== PreSimulation (1)
+   1x Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Pat
+== PreAnimation (0)
+world: bb=87 bbOn=2 beam=0 light=14 lightOn=0 parts=19212 pe=2294 peOn=0 sg=11 trail=0
+lighting: shadows false tech Enum.Technology.ShadowMap BlurEffect:Blur- Sky:DefaultSky ColorCorrectionEffect:AdminWeather- Atmosphere:NightModeAir
+quality Enum.QualityLevel.Level01 savedQ Enum.SavedQualitySetting.QualityLevel1
+frames 1104 in 25s: avg fps 43.8 | median dt 17 ms | p95 43 ms | max 901 ms | frames >100ms: 16
+== workspace added (25s)
+2850 MeshPart Petal in DotonboriMark
+1216 MeshPart Blossom in DotonboriMark
+1080 WedgePart Ray in Glints
+ 960 WedgePart Ray in Glint
+ 824 Part Sugar in CandyCrystalsR
+ 824 Part Sugar in CandyCrystalsL
+ 675 Part Grain in MakiSlice
+ 576 Part Band in RainbowArch
+ 560 WedgePart Piece in Star
+ 460 Part Check in Gingham
+ 405 Part Part in Heart
+ 326 WedgePart FloorPart in Floor
+ 319 Attachment Attachment in GlowAnchor
+ 304 MeshPart Center in DotonboriMark
+ 300 Part MayoDrip in MakiSlice
+ 288 WedgePart Ray in BigGlint
+ 246 Part T_Glow in Toppings
+ 228 Part Branch in DotonboriMark
+ 225 Part RoeEgg in Toppings
+ 184 Model StarSprinkle in Toppings
+ 184 MeshPart Star in StarSprinkle
+ 180 Part Part in Butterfly
+ 170 Beam Glow in GlowAnchor
+ 160 Part InnerEdge in Trim
+ 160 Part FloorPart in Floor
+ 152 Part Twig in DotonboriMark
+ 151 BillboardGui InfoGui in Hitbox
+ 150 Part Petal in Ginger
+ 144 Part Ring in Halo
+ 138 Part T_Blossom in Toppings
+ 135 Model Heart in Sprinkles
+ 130 Part Boba in Toppings
+ 126 UnionOperation Moon in DreamMark
+ 126 Part Piece in AngelWings
+ 126 MeshPart Mesh in Wax
+ 126 MeshPart Mesh in SolidWax
+ 120 Part SugarCube in SugarCubes
+ 117 Part FireworkEffect in Workspace
+ 116 Model Glint in Decor
+ 115 ParticleEmitter Sparkles in Mesh
+== playergui added (25s)
+   3 MainGui / UIStroke UIStroke
+   3 MainGui / TextLabel AlertLabel
+   2 ExpressivePromptsGui / UICorner UICorner
+   1 ExpressivePromptsGui / UIScale UIScale
+   1 ExpressivePromptsGui / UIGradient UIGradient
+   1 ExpressivePromptsGui / UIAspectRatioConstraint UIAspectRatioConstraint
+   1 ExpressivePromptsGui / TextLabel ObjectText
+   1 ExpressivePromptsGui / TextLabel ActionText
+   1 ExpressivePromptsGui / TextButton TextButton
+   1 ExpressivePromptsGui / ImageLabel ButtonImage
+   1 ExpressivePromptsGui / Frame RoundFrame
+   1 ExpressivePromptsGui / Frame ProgressBar
+   1 ExpressivePromptsGui / Frame InputFrame
+   1 ExpressivePromptsGui / Frame Frame
+   1 ExpressivePromptsGui / CanvasGroup CanvasGroup
+   1 ExpressivePromptsGui / BillboardGui Prompt_Workspace.Plots.5.CrateStand.Spot.PromptAttachment.CratePrompt
+camera children: AudioListener:AudioListener BlurEffect:PanelBlur
+playerscripts: LocalScript SquishyHandler SquishStatus Visiting SquishDeform PlotHandler FloorSignHighlight GamepadPrompts ConveyorHandler MusicHandler GuiHandler IndexRefresh IndexRows TopbarIcon Types VERSION Reference Attribute Utility Caption Container Indicator Menu Notice Selection Widget Dropdown Gamepad Overflow Themes Classic Default GoodSignal Janitor TopbarHandler DayNight NotificationHandler FeedbackHandler TimeSkipHandler OfflineEarningsHandler TutorialHandler CmdrHandler FriendBoostHandler CrateHandler DiscoveryHandler HudHandler PromptHighlightHandler SquishyThrowHandler GlobalVoteHandler LiveCounts ClickPlan Layout Pills PanelCover BarDodge PitcherHandler AdminShowHandler Cinematic Effects Hud Interface Music Shower Weather NightMode Avatar Flight Fx Puppet Flight Ambience Glow WaxGlow GiantPet Cohost Seek Moments Giant Entrance Camera Guard Screen Leap Mystery Whispers Whirl StackSlotsHandler DailyHandler PotionBanner GoldenPullHandler Reveal WeatherHandler BoostRow Immersive Sounds Campers Prompts Boost Call Screen Polish Kit Comet GoldenHour Sunset Snowfall CottonCandy Nighttime ServerLuckHandler PanelBlurHandler StackDropHandler BoostNotesHandler EditStackHandler View Confirm List Detail Prompt Stored SellPicker Gamepad TabText PerkHandler AutoRollHandler Sheet Lock LuckSlider Look PetHandler Data Walker Fx Meadow PlotPets Adopt Dialog Lines Pen WishPanel Panel Grid Space Detail SellConfirm Teams Fuse MultiSell Sort Gamepad Animator Petting Notes Love Burst Glow Status PromptGate Index PetRows Pat Naming HoverCard Glazes StudTileHandler DeckHandler FairyLightsCull ShopHandler Util Gift MoneyMult Crates Featured GiftText GamepadFocus PadHints FastWax Codes WaxBoostLine FusePass SettingsHandler SlowPrompt RowView SoundEffects HidePlayers BoardHide Confirm ToppingCullHandler ClanHandler Data Panel Best Cards Prompts Tasks Guild Roles MenuFit Invite Stats GoalStrip Join Make Shop GuildCard HelpNote WeekCard ThisWeek Look Bank Calls Goal HelpBackNotice Info Editors Week Votes Recruit Looking HallPage QuickCall HallWorld Activity GlazeHandler BaseSkinHandler Preview Designer ColorWheel Decor Palette NightPreview MyBases Toggles DecorShop Stage Catalog Orders TeleportPads Portal SheetFit WayUpFx WayUpRide Cannon Flight Picker Tuck DecorViews CreatorTagHandler TradeHandler Panel MyPets PetTip ReadyLook LeverZone Result OffToggle HalloweenHandler Butters Pass Card Quests Area JoinQueue VipOfferHandler LockedFloorCull PotatoModeHandler IdleStationCull RollConfirmHandler LocalToppingsHandler WaxTimerHandler FloorTeleportHandler SignDodge AfkRejoinHandler FinishOfferHandler FinishAllPill LeaderboardYouHandler IntroCutsceneHandler Shots Takeover Screen DreamPlot Hero UpdateLogHandler Style PumpkinNightHandler SeasonPassHandler Pass Card Quests Shop Theme Area StatsHandler BoostTimersHandler StationsHandler Finder PantryEntry AddFriendsHandler VirtualCursorHandler State Hint Targets Motion GiftRevealHandler Hud StairsGateHandler RbxCharacterSounds AtomicBinding PlayerModule CameraModule ClassicCamera CameraUtils VRBaseCamera VRVehicleCamera Invisicam BaseOcclusion VRCamera VehicleCamera VehicleCameraConfig VehicleCameraCore CameraInput CameraToggleStateController VRCameraTeleportDetector TransparencyController ZoomController Popper CameraUI LegacyCamera Poppercam OrbitalCamera BaseCamera MouseLockController ControlModule VRNavigation Keyboard TouchJump TouchThumbstick BaseCharacterController Gamepad ClickToMoveDisplay VehicleController ClickToMoveController PathDisplay DynamicThumbstick AvatarAbilitiesInterface FlagUtil CharacterUtil CameraWrapper ConnectionUtil PlayerScriptsLoader
