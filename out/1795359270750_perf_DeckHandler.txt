@@ -1,0 +1,833 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("RunService")
+local v_u_3 = game:GetService("AssetService")
+local v_u_4 = game:GetService("TweenService")
+local v5 = game:GetService("ReplicatedStorage")
+local v_u_6 = require(v5:WaitForChild("Modules"):WaitForChild("PlotInfo"))
+local v_u_7 = require(script.Parent:WaitForChild("LockedFloorCull"))
+local v_u_8 = v_u_1.LocalPlayer
+local v_u_9 = {
+	["Posts"] = 0,
+	["Floor"] = 0.25,
+	["Lift"] = 0.35,
+	["Trim"] = 0.45,
+	["Rails"] = 0.6
+}
+local v_u_10 = Content.fromAssetId(73903411555951)
+local v11 = {}
+local v_u_12 = {}
+local v_u_13 = {}
+local v_u_14 = nil
+local v_u_15 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_16 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_17 = {}
+local v_u_18 = nil
+local function v_u_27(p19) -- name: getTopY
+	local v20 = p19.CFrame
+	local v21 = v20.RightVector.Y
+	local v22 = math.abs(v21) * p19.Size.X
+	local v23 = v20.UpVector.Y
+	local v24 = v22 + math.abs(v23) * p19.Size.Y
+	local v25 = v20.LookVector.Y
+	local v26 = v24 + math.abs(v25) * p19.Size.Z
+	return v20.Position.Y + v26 / 2
+end
+local function v_u_38(p28, p29) -- name: getDeckStations
+	-- upvalues: (copy) v_u_6
+	local v30 = {}
+	for v33, v32 in v_u_6.floors do
+		if v32.deck ~= p29.Name then
+			continue
+		end
+	end
+	local v33 = nil
+	local v34 = p28:FindFirstChild("WaxStations")
+	if not (v33 and v34) then
+		return v30
+	end
+	for _, v35 in v34:GetChildren() do
+		local v36 = v_u_6.getStationFloor
+		local v37 = v35.Name
+		if v36(tonumber(v37) or 0) ~= v33 then
+			continue
+		end
+		table.insert(v30, v35)
+	end
+	return v30
+end
+local function v_u_46() -- name: getDecks
+	-- upvalues: (copy) v_u_6
+	local v39 = {}
+	local v40 = workspace:FindFirstChild("Plots")
+	if not v40 then
+		return v39
+	end
+	for _, v41 in v40:GetChildren() do
+		local v42 = v41:GetAttribute("FloorsUnlocked") or 1
+		for v43, v44 in v_u_6.floors do
+			local v45 = v41:FindFirstChild(v44.deck)
+			if not v45 or (not v45:IsA("Model") or v43 > v42) then
+				continue
+			end
+			table.insert(v39, v45)
+		end
+	end
+	return v39
+end
+local function v_u_54(p47, p48) -- name: isStandingOn
+	-- upvalues: (copy) v_u_27
+	local v49 = p47.CFrame:PointToObjectSpace(p48.Position)
+	local v50 = p48.Position.Y - v_u_27(p47)
+	local v51 = v49.X
+	local v52
+	if math.abs(v51) <= p47.Size.X / 2 + 0.5 then
+		local v53 = v49.Z
+		if math.abs(v53) <= p47.Size.Z / 2 + 0.5 and v50 > 0 then
+			v52 = v50 < 6
+		else
+			v52 = false
+		end
+	else
+		v52 = false
+	end
+	return v52
+end
+local v_u_55 = nil
+local function v_u_74(p56, p57, p58) -- name: updatePadSquish
+	if p58 or not p57.settled then
+		local v59
+		if p58 then
+			local v60 = p57.padSize / p57.nativeSize
+			local v61 = p56.CFrame:PointToObjectSpace(p58) / v60
+			local v62 = v61.X
+			local v63 = p57.nativeSize.Y / 2
+			local v64 = v61.Z
+			v59 = Vector3.new(v62, v63, v64)
+		else
+			v59 = nil
+		end
+		local v65 = os.clock() < p57.springUntil and 0.25 or 0.03
+		local v66 = true
+		for _, v67 in p57.vertices do
+			local v68 = p57.originalPositions[v67]
+			local v69, v70
+			if v59 then
+				local v71 = (v68 - v59).Magnitude / 8
+				local v72 = (1 - math.clamp(v71, 0, 1)) * 5
+				v69 = v68 - Vector3.new(0, v72, 0)
+				v70 = 0.1
+			else
+				v70 = v65
+				v69 = v68
+			end
+			local v73 = p57.editableMesh:GetPosition(v67):Lerp(v69, v70)
+			if (v73 - v68).Magnitude > 0.01 then
+				v66 = false
+			end
+			p57.editableMesh:SetPosition(v67, v73)
+		end
+		if v66 then
+			v66 = not v59
+		end
+		p57.settled = v66
+	end
+end
+local function v_u_89(p75, p76, p77, p78, p79, p80) -- name: planThrow
+	local v81 = p78 * p80
+	local v82 = p77.X
+	local v83 = p75.Y
+	local v84 = p77.Z
+	local v85 = p75:Lerp(Vector3.new(v82, v83, v84), p80)
+	local v86 = {
+		["bendTime"] = v81,
+		["bendVelocity"] = v81 <= 0 and Vector3.new(0, 0, 0) or (v85 - p75) / v81
+	}
+	local v87 = p76.X - v85.X
+	local v88 = p76.Z - v85.Z
+	v86.flatVelocity = Vector3.new(v87, 0, v88) / (p79 - v81)
+	return v86
+end
+local function v_u_102(p90, p91, p92, p93, p94) -- name: isThrowClear
+	local v95 = workspace.Gravity
+	for v96 = 1, 40 do
+		local v97 = (p93 - 0.06) * v96 / 40
+		local v98
+		if v97 < p90.bendTime then
+			v98 = p90.bendVelocity * v97
+		else
+			v98 = p90.bendVelocity * p90.bendTime + p90.flatVelocity * (v97 - p90.bendTime)
+		end
+		local v99 = p91 + v98
+		local v100 = p92 * v97 - v95 * v97 * v97 / 2
+		local v101 = v99 + Vector3.new(0, v100, 0) + Vector3.new(0, -0.2, 0)
+		if #workspace:GetPartBoundsInBox(CFrame.new(v101), Vector3.new(2.2, 5.6, 2.2), p94) <= 0 then
+			continue
+		end
+		return false
+	end
+	return true
+end
+local function v_u_133(p_u_103, p_u_104, p105, p106, p107) -- name: launch
+	-- upvalues: (copy) v_u_89, (copy) v_u_102, (ref) v_u_18, (copy) v_u_2
+	local v108 = workspace.Gravity
+	local v109 = p_u_103.Position
+	local v110 = v109.Y
+	local v111 = p105.Y
+	local v112 = math.max(v110, v111) + 10
+	local v113 = 2 * v108 * (v112 - v109.Y)
+	local v_u_114 = math.sqrt(v113)
+	local v115 = v_u_114 / v108
+	local v116 = (v112 - p105.Y) * 2 / v108
+	local v_u_117 = v115 + math.sqrt(v116)
+	local v_u_118 = v_u_89(v109, p105, p106, 0, v_u_117, 0)
+	local v119 = p105.Y + 1
+	if v109.Y < v119 then
+		local v120 = v_u_114 ^ 2 - 2 * v108 * (v119 - v109.Y)
+		local v121 = (v_u_114 - math.sqrt(v120)) / v108
+		local v122 = OverlapParams.new()
+		v122.FilterType = Enum.RaycastFilterType.Exclude
+		v122.FilterDescendantsInstances = { p_u_103.Parent, p107 }
+		v122.RespectCanCollide = true
+		v122.CollisionGroup = p_u_103.CollisionGroup
+		for v123 = 1, 10 do
+			if v_u_102(v_u_118, v109, v_u_114, v_u_117, v122) then
+				break
+			end
+			v_u_118 = v_u_89(v109, p105, p106, v121, v_u_117, v123 / 10)
+		end
+	end
+	p_u_104:ChangeState(Enum.HumanoidStateType.Freefall)
+	local v_u_124 = 0
+	local v_u_125 = 0
+	if v_u_18 then
+		v_u_18:Disconnect()
+	end
+	v_u_18 = v_u_2.PreSimulation:Connect(function(p126)
+		-- upvalues: (copy) p_u_103, (ref) v_u_18, (ref) v_u_125, (ref) v_u_118, (ref) v_u_124, (copy) v_u_114, (copy) v_u_117, (copy) p_u_104
+		if p_u_103.Parent then
+			v_u_125 = v_u_125 + p126
+			local v127
+			if v_u_125 < v_u_118.bendTime then
+				v127 = v_u_118.bendVelocity
+			else
+				v127 = v_u_118.flatVelocity
+			end
+			if v_u_124 < 3 then
+				v_u_124 = v_u_124 + 1
+				local v128 = v_u_114
+				p_u_103.AssemblyLinearVelocity = v127 + Vector3.new(0, v128, 0)
+				return
+			elseif v_u_125 > v_u_117 + 0.3 or v_u_125 > 0.25 and p_u_104.FloorMaterial ~= Enum.Material.Air then
+				if v_u_18 then
+					v_u_18:Disconnect()
+					v_u_18 = nil
+				end
+			else
+				local v129 = p_u_103
+				local v130 = v127.X
+				local v131 = p_u_103.AssemblyLinearVelocity.Y
+				local v132 = v127.Z
+				v129.AssemblyLinearVelocity = Vector3.new(v130, v131, v132)
+			end
+		else
+			if v_u_18 then
+				v_u_18:Disconnect()
+				v_u_18 = nil
+			end
+			return
+		end
+	end)
+end
+local function v_u_159(p134, p135, p136, p137, p138) -- name: pickOutSpot
+	local v139 = { p134.Parent, p135.Parent }
+	local v140 = RaycastParams.new()
+	v140.FilterType = Enum.RaycastFilterType.Exclude
+	v140.FilterDescendantsInstances = v139
+	v140.RespectCanCollide = true
+	local v141 = OverlapParams.new()
+	v141.FilterType = Enum.RaycastFilterType.Exclude
+	v141.FilterDescendantsInstances = v139
+	v141.RespectCanCollide = true
+	v141.CollisionGroup = p134.CollisionGroup
+	local v142 = -p136.Z
+	local v143 = p136.X
+	local v144 = Vector3.new(v142, 0, v143)
+	local v145 = p138:FindFirstChild("RingCenter")
+	local v146
+	if v145 and v145:IsA("BasePart") then
+		local v147 = v145.Position.X - p135.Position.X
+		local v148 = v145.Position.Z - p135.Position.Z
+		v146 = Vector3.new(v147, 0, v148).Unit
+	else
+		v146 = p136
+	end
+	for _, v149 in { 18, 12 } do
+		for _, v150 in {
+			-p136,
+			v146,
+			v144,
+			-v144,
+			p136
+		} do
+			local v151 = p135.Position.X
+			local v152 = p135.Position.Z
+			local v153 = Vector3.new(v151, p137, v152) + v150 * v149
+			local v154 = workspace:Raycast(v153 + Vector3.new(0, 6, 0), Vector3.new(0, -12, 0), v140)
+			if not v154 then
+				continue
+			end
+			local v155 = v154.Position.Y - p137
+			if math.abs(v155) > 2 or #workspace:GetPartBoundsInBox(CFrame.new(v153.X, v154.Position.Y + 3, v153.Z), Vector3.new(2.2, 5.6, 2.2), v141) ~= 0 then
+				continue
+			end
+			local v156 = v153.X
+			local v157 = v154.Position.Y
+			local v158 = v153.Z
+			return Vector3.new(v156, v157, v158)
+		end
+	end
+	return nil
+end
+local function v_u_181(p160, p161, p162, p163, p164) -- name: bounce
+	-- upvalues: (copy) v_u_27, (copy) v_u_17, (copy) v_u_159, (copy) v_u_133, (copy) v_u_16
+	local v165 = p160.Position.Y - v_u_27(p162)
+	local v166 = p163.Position.X - p160.Position.X
+	local v167 = p163.Position.Z - p160.Position.Z
+	local v168 = Vector3.new(v166, 0, v167).Unit
+	local v169 = os.clock() - (v_u_17[p164] or 0) < 4
+	v_u_17[p164] = nil
+	if v169 then
+		local v170 = p162.Position.Y - p162.Size.Y / 2
+		local v171 = v_u_159(p160, p162, v168, v170, p164)
+		local v172 = v171 or p162.Position - v168 * 18
+		if v171 then
+			v170 = v171.Y
+		end
+		local v173 = v_u_133
+		local v174 = v172.X
+		local v175 = v170 + v165
+		local v176 = v172.Z
+		v173(p160, p161, Vector3.new(v174, v175, v176), p162.Position, p162.Parent)
+	else
+		v_u_16[p164] = os.clock()
+		local v177 = v_u_133
+		local v178 = p163.Position.X
+		local v179 = v_u_27(p163) - p163.Size.Y + v165
+		local v180 = p163.Position.Z
+		v177(p160, p161, Vector3.new(v178, v179, v180), p162.Position, p162.Parent)
+	end
+end
+local v_u_182 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_191(p183) -- name: getDeckInfo
+	-- upvalues: (copy) v_u_182
+	local v184 = v_u_182[p183]
+	if v184 and os.clock() - v184.checkedAt < 1 then
+		return v184
+	end
+	local v185 = p183:FindFirstChild("RingCenter")
+	local v186 = p183:FindFirstChild("Lift")
+	local v187
+	if v186 then
+		v187 = v186:FindFirstChild("BouncePad")
+	else
+		v187 = v186
+	end
+	local v188
+	if v186 then
+		v188 = v186:FindFirstChild("BounceHitbox")
+	else
+		v188 = v186
+	end
+	if v186 then
+		v186 = v186:FindFirstChild("BounceTarget")
+	end
+	local v189 = {
+		["checkedAt"] = os.clock()
+	}
+	if not (v185 and v185:IsA("BasePart")) then
+		v185 = nil
+	end
+	v189.center = v185
+	v189.inner = p183:GetAttribute("InnerRadius") or 0
+	v189.outer = p183:GetAttribute("OuterRadius") or 0
+	v189.openHalfAngle = p183:GetAttribute("OpenHalfAngle") or 0
+	local v190 = p183.Parent
+	if v190 then
+		v190 = p183.Parent:GetAttribute("LiftMode")
+	end
+	v189.liftMode = v190
+	if not (v187 and v187:IsA("MeshPart")) then
+		v187 = nil
+	end
+	v189.pad = v187
+	if not (v188 and v188:IsA("BasePart")) then
+		v188 = nil
+	end
+	v189.hitbox = v188
+	if not (v186 and v186:IsA("BasePart")) then
+		v186 = nil
+	end
+	v189.target = v186
+	v_u_182[p183] = v189
+	return v189
+end
+local function v_u_201(p192, p193) -- name: isOnFloor
+	-- upvalues: (copy) v_u_191
+	local v194 = v_u_191(p192)
+	local v195 = v194.center
+	if not v195 then
+		return false
+	end
+	local v196 = p193.Position - v195.Position
+	local v197 = v196.X
+	local v198 = v196.Z
+	local v199 = Vector3.new(v197, 0, v198).Magnitude
+	local v200
+	if v196.Y > -1 and (v196.Y < 10 and v194.inner - 1 <= v199) then
+		v200 = v199 <= v194.outer + 1
+	else
+		v200 = false
+	end
+	return v200
+end
+local function v_u_205() -- name: getCharacterRoots
+	-- upvalues: (copy) v_u_1
+	local v202 = {}
+	for _, v203 in v_u_1:GetPlayers() do
+		local v204 = v203.Character
+		if v204 then
+			v204 = v203.Character:FindFirstChild("HumanoidRootPart")
+		end
+		if not (v204 and v204:IsA("BasePart")) then
+			continue
+		end
+		table.insert(v202, v204)
+	end
+	return v202
+end
+local function v_u_243(p206, p207, p208) -- name: updateBouncePads
+	-- upvalues: (copy) v_u_205, (copy) v_u_13, (ref) v_u_55, (copy) v_u_3, (copy) v_u_10, (copy) v_u_201, (copy) v_u_17, (copy) v_u_191, (copy) v_u_54, (copy) v_u_74, (ref) v_u_18, (copy) v_u_15, (copy) v_u_16, (ref) v_u_14, (copy) v_u_181
+	local v209 = workspace.CurrentCamera
+	local v210 = v_u_205()
+	local v211 = false
+	for v_u_212, v_u_213 in v_u_13 do
+		if not v_u_213 or (not v_u_212.Parent or (not v209 or (v209.CFrame.Position - v_u_212.Position).Magnitude <= 80)) then
+			continue
+		end
+		v_u_13[v_u_212] = false
+		task.spawn(function()
+			-- upvalues: (ref) v_u_55, (ref) v_u_3, (ref) v_u_10, (copy) v_u_212, (copy) v_u_213, (ref) v_u_13
+			local function v214()
+				-- upvalues: (ref) v_u_55, (ref) v_u_3, (ref) v_u_10, (ref) v_u_212, (ref) v_u_213
+				if not v_u_55 then
+					v_u_55 = v_u_3:CreateMeshPartAsync(v_u_10, {
+						["CollisionFidelity"] = Enum.CollisionFidelity.Box
+					})
+				end
+				if v_u_212.Parent then
+					v_u_212:ApplyMesh(v_u_55)
+					v_u_212.Size = v_u_213.padSize
+				end
+			end
+			local v215, v216 = pcall(v214)
+			if not v215 then
+				warn((("failed to put the bounce pad\'s plain mesh back: %*"):format(v216)))
+			end
+			v_u_213.editableMesh:Destroy()
+			if v_u_13[v_u_212] == false then
+				v_u_13[v_u_212] = nil
+			end
+		end)
+	end
+	for _, v217 in p206 do
+		if v_u_201(v217, p207) then
+			v_u_17[v217] = os.clock()
+		end
+		local v218 = v_u_191(v217)
+		local v219 = v218.liftMode
+		local v220 = v218.pad
+		if v220 then
+			v220 = v218.pad:GetAttribute("LiftMode")
+		end
+		local v221
+		if type(v219) == "string" and type(v220) == "string" then
+			v221 = string.find((",%*,"):format(v220), (",%*,"):format(v219), 1, true) ~= nil
+		else
+			v221 = false
+		end
+		if v219 ~= nil and (v219 ~= "Pads" and not v221) then
+			continue
+		end
+		local v_u_222 = v218.pad
+		local v223 = v218.hitbox
+		local v224 = v218.target
+		if not v_u_222 or (not v223 or (not v224 or v_u_222.Parent == nil)) then
+			continue
+		end
+		local v225 = v_u_13[v_u_222]
+		if v225 == nil and (v209 and (v209.CFrame.Position - v_u_222.Position).Magnitude < 60) then
+			v_u_13[v_u_222] = false
+			task.spawn(function()
+				-- upvalues: (ref) v_u_13, (copy) v_u_222, (ref) v_u_3, (ref) v_u_10
+				local v226 = v_u_13
+				local v227 = v_u_222
+				local v_u_228 = v_u_222
+				local v_u_229 = v_u_228.Size
+				local function v234()
+					-- upvalues: (ref) v_u_3, (ref) v_u_10, (copy) v_u_228, (copy) v_u_229
+					local v230 = v_u_3:CreateEditableMeshAsync(v_u_10, {})
+					v_u_228:ApplyMesh((v_u_3:CreateMeshPartAsync(Content.fromObject(v230), {
+						["CollisionFidelity"] = Enum.CollisionFidelity.Box
+					})))
+					v_u_228.Size = v_u_229
+					local v231 = v230:GetVertices()
+					local v232 = {}
+					for _, v233 in v231 do
+						v232[v233] = v230:GetPosition(v233)
+					end
+					return {
+						["editableMesh"] = nil,
+						["vertices"] = nil,
+						["originalPositions"] = nil,
+						["padSize"] = nil,
+						["nativeSize"] = nil,
+						["springUntil"] = 0,
+						["settled"] = true,
+						["editableMesh"] = v230,
+						["vertices"] = v231,
+						["originalPositions"] = v232,
+						["padSize"] = v_u_229,
+						["nativeSize"] = v230:GetSize()
+					}
+				end
+				local v235, v236 = pcall(v234)
+				if not v235 then
+					print((("failed to build the bounce pad\'s squish mesh, it bounces without squishing: %*"):format(v236)))
+					v236 = nil
+				end
+				v226[v227] = v236 or false
+			end)
+			v225 = false
+		end
+		if v225 then
+			local v237 = nil
+			for _, v238 in v210 do
+				if not v_u_54(v223, v238) then
+					continue
+				end
+				v237 = v238.Position
+			end
+			v_u_74(v_u_222, v225, v237)
+		end
+		if not v_u_54(v223, p207) or p208.FloorMaterial == Enum.Material.Air then
+			continue
+		end
+		v211 = true
+		if v_u_18 ~= nil or (os.clock() - (v_u_15[v217] or (-1 / 0)) < 1 or os.clock() - (v_u_16[v217] or (-1 / 0)) < 3) then
+			continue
+		end
+		if v_u_14 then
+			if os.clock() - v_u_14 < 0.12 then
+				continue
+			end
+			v_u_14 = nil
+			v_u_15[v217] = os.clock()
+			if v225 then
+				v225.springUntil = os.clock() + 0.5
+			end
+			v_u_181(p207, p208, v223, v224, v217)
+		else
+			v_u_14 = os.clock()
+		end
+	end
+	if not v211 then
+		v_u_14 = nil
+		if p208.FloorMaterial ~= Enum.Material.Air then
+			for v239, v240 in v_u_17 do
+				if os.clock() - v240 <= 0.5 then
+					continue
+				end
+				v_u_17[v239] = nil
+			end
+		end
+	end
+	for v241, v242 in v_u_13 do
+		if v241.Parent then
+			continue
+		end
+		if v242 then
+			v242.editableMesh:Destroy()
+		end
+		v_u_13[v241] = nil
+	end
+end
+local function v_u_252(p244, p245) -- name: setDeckFade
+	-- upvalues: (copy) v_u_38
+	local v246 = p244:FindFirstChild("FloorSign")
+	local v247 = p244:FindFirstChild("Lift")
+	for _, v248 in p244:GetDescendants() do
+		if v248:IsA("BasePart") and (v248.Transparency < 1 and not (v246 and v248:IsDescendantOf(v246))) and not (v247 and v248:IsDescendantOf(v247)) then
+			v248.LocalTransparencyModifier = p245
+		else
+			if not v248:IsA("Texture") or v248.Name ~= "SkinTexture" then
+				continue
+			end
+			v248.Transparency = p245
+		end
+	end
+	local v249 = p244.Parent
+	if v249 then
+		for _, v250 in v_u_38(v249, p244) do
+			for _, v251 in v250:GetDescendants() do
+				if not v251:IsA("BasePart") then
+					continue
+				end
+				v251.LocalTransparencyModifier = p245
+			end
+		end
+	end
+end
+local function v_u_271(p253, p254) -- name: isUnderDeck
+	-- upvalues: (copy) v_u_191
+	local v255 = v_u_191(p253)
+	local v256 = v255.center
+	if not v256 then
+		return false
+	end
+	local v257 = p254.Position - v256.Position
+	local v258 = v257.X
+	local v259 = v257.Z
+	local v260 = Vector3.new(v258, 0, v259).Magnitude
+	local v261 = v255.inner
+	local v262 = v255.outer
+	local v263 = v256.CFrame:VectorToObjectSpace(v257)
+	local v264 = v263.X
+	local v265 = v263.Z
+	local v266 = math.atan2(v264, v265)
+	local v267 = math.deg(v266)
+	local v268 = math.abs(v267)
+	local v269 = v255.openHalfAngle
+	local v270
+	if v257.Y < -2 and (v269 - 10 <= v268 and v261 - 6 <= v260) then
+		v270 = v260 <= v262 + 6
+	else
+		v270 = false
+	end
+	return v270
+end
+local function v_u_279(p272, p273) -- name: updateFade
+	-- upvalues: (copy) v_u_8, (copy) v_u_271, (copy) v_u_12, (copy) v_u_252
+	local v274 = v_u_8:GetAttribute("DesigningBase") == true
+	local v275 = {}
+	for _, v276 in p272 do
+		if v274 or not v_u_271(v276, p273) then
+			continue
+		end
+		v275[v276] = true
+	end
+	for v277 in v_u_12 do
+		if v275[v277] then
+			continue
+		end
+		if v277.Parent then
+			v_u_252(v277, 0)
+		end
+		v_u_12[v277] = nil
+	end
+	for v278 in v275 do
+		if v_u_12[v278] then
+			continue
+		end
+		v_u_252(v278, 0.35)
+		v_u_12[v278] = true
+	end
+end
+local function v_u_283(p280) -- name: animateSignExit
+	-- upvalues: (copy) v_u_4, (copy) v_u_6
+	for _, v_u_281 in p280:GetDescendants() do
+		if not v_u_281:IsA("BasePart") then
+			continue
+		end
+		local v_u_282 = v_u_281.CFrame
+		v_u_4:Create(v_u_281, TweenInfo.new(v_u_6.floorSignExitTime * 0.9, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
+			["CFrame"] = v_u_282 - Vector3.new(0, 14, 0)
+		}):Play()
+		task.delay(v_u_6.floorSignExitTime + 0.5, function()
+			-- upvalues: (copy) v_u_281, (copy) v_u_282
+			if v_u_281.Parent then
+				v_u_281.CFrame = v_u_282
+			end
+		end)
+	end
+end
+local function v_u_312(p284) -- name: animateBuild
+	-- upvalues: (copy) v_u_6, (copy) v_u_283, (copy) v_u_9, (copy) v_u_38, (copy) v_u_4
+	local v285 = v_u_6.floors[p284:GetAttribute("FloorsUnlocked") or 1]
+	if v285 then
+		v285 = p284:FindFirstChild(v285.deck)
+	end
+	local v_u_286
+	if v285 then
+		v_u_286 = v285:FindFirstChild("RingCenter")
+	else
+		v_u_286 = v285
+	end
+	if v285 and (v_u_286 and v_u_286:IsA("BasePart")) then
+		local v287 = v285:FindFirstChild("FloorSign")
+		if v287 then
+			v_u_283(v287)
+		end
+		local v_u_288 = {}
+		local function v300(p289, p290, p291) -- name: addPiece
+			-- upvalues: (copy) v_u_286, (copy) v_u_288
+			local v292 = v_u_286.CFrame:PointToObjectSpace(p289.Position)
+			local v293 = v292.X
+			local v294 = v292.Z
+			local v295 = math.atan2(v293, v294)
+			local v296 = (math.deg(v295) % 360 - 40) / 280
+			local v297 = math.clamp(v296, 0, 1)
+			p289.LocalTransparencyModifier = 1
+			local v298 = v_u_288
+			local v299 = {
+				["part"] = p289,
+				["delay"] = p290 + v297 * 2.4,
+				["rises"] = p291
+			}
+			table.insert(v298, v299)
+		end
+		for v301, v302 in v_u_9 do
+			local v303 = v285:FindFirstChild(v301)
+			for _, v304 in not v303 and {} or v303:GetDescendants() do
+				if not v304:IsA("BasePart") then
+					continue
+				end
+				local v305
+				if v301 == "Posts" then
+					v305 = v304.Name == "Post"
+				else
+					v305 = false
+				end
+				v300(v304, v302, v305)
+			end
+		end
+		for _, v306 in v_u_38(p284, v285) do
+			for _, v307 in v306:GetDescendants() do
+				if not v307:IsA("BasePart") then
+					continue
+				end
+				v300(v307, 0.8, false)
+			end
+		end
+		task.delay(v_u_6.floorSignExitTime, function()
+			-- upvalues: (copy) v_u_288, (ref) v_u_4
+			for _, v_u_308 in v_u_288 do
+				task.delay(v_u_308.delay, function()
+					-- upvalues: (copy) v_u_308, (ref) v_u_4
+					local v309 = v_u_308.part
+					if v309.Parent then
+						local v310 = v309.CFrame
+						local v311 = v_u_308.rises and -8 or 8
+						v309.CFrame = v310 + Vector3.new(0, v311, 0)
+						v_u_4:Create(v309, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+							["CFrame"] = nil,
+							["LocalTransparencyModifier"] = 0,
+							["CFrame"] = v310
+						}):Play()
+					end
+				end)
+			end
+		end)
+	end
+end
+local function v_u_315(p_u_313) -- name: watchPlot
+	-- upvalues: (copy) v_u_7, (copy) v_u_312
+	if p_u_313:IsA("Model") then
+		p_u_313:GetAttributeChangedSignal("FloorBuiltAt"):Connect(function()
+			-- upvalues: (copy) p_u_313, (ref) v_u_7, (ref) v_u_312
+			local v314 = p_u_313:GetAttribute("FloorBuiltAt")
+			if typeof(v314) == "number" and workspace:GetServerTimeNow() - v314 < 3 then
+				v_u_7:restore(p_u_313)
+				v_u_312(p_u_313)
+			end
+		end)
+	end
+end
+function v11.init(_) -- name: init
+	-- upvalues: (copy) v_u_7, (copy) v_u_312, (copy) v_u_315, (copy) v_u_191, (copy) v_u_2, (copy) v_u_8, (copy) v_u_46, (copy) v_u_243, (copy) v_u_279
+	local v316 = workspace:WaitForChild("Plots")
+	for _, v_u_317 in v316:GetChildren() do
+		if not v_u_317:IsA("Model") then
+			continue
+		end
+		v_u_317:GetAttributeChangedSignal("FloorBuiltAt"):Connect(function()
+			-- upvalues: (copy) v_u_317, (ref) v_u_7, (ref) v_u_312
+			local v318 = v_u_317:GetAttribute("FloorBuiltAt")
+			if typeof(v318) == "number" and workspace:GetServerTimeNow() - v318 < 3 then
+				v_u_7:restore(v_u_317)
+				v_u_312(v_u_317)
+			end
+		end)
+	end
+	v316.ChildAdded:Connect(v_u_315)
+	task.spawn(require(script:WaitForChild("FairyLightsCull")).init)
+	local v_u_319 = {}
+	local v_u_320 = (-1 / 0)
+	local function v_u_328(p321, p322) -- name: isNear
+		-- upvalues: (ref) v_u_191
+		local v323 = v_u_191(p321)
+		local v324 = v323.center
+		if not v324 then
+			return true
+		end
+		local v325 = v324.Position
+		local v326 = v323.outer + 90
+		for _, v327 in p322 do
+			if Vector2.new(v327.X - v325.X, v327.Z - v325.Z).Magnitude > v326 then
+				continue
+			end
+			return true
+		end
+		return false
+	end
+	v_u_2.Heartbeat:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_320, (ref) v_u_319, (ref) v_u_46, (copy) v_u_328, (ref) v_u_243, (ref) v_u_279
+		local v329 = v_u_8.Character
+		local v330
+		if v329 then
+			v330 = v329:FindFirstChild("HumanoidRootPart")
+		else
+			v330 = v329
+		end
+		if v329 then
+			v329 = v329:FindFirstChildOfClass("Humanoid")
+		end
+		if v330 and (v329 and v329.Health > 0) then
+			if os.clock() - v_u_320 >= 0.5 then
+				v_u_320 = os.clock()
+				v_u_319 = v_u_46()
+			end
+			local v331 = workspace.CurrentCamera
+			local v332 = { v330.Position }
+			if v331 then
+				local v333 = v331.CFrame.Position
+				table.insert(v332, v333)
+			end
+			local v334 = {}
+			for _, v335 in v_u_319 do
+				if not (v335.Parent and v_u_328(v335, v332)) then
+					continue
+				end
+				table.insert(v334, v335)
+			end
+			v_u_243(v334, v330, v329)
+			v_u_279(v334, v330)
+		end
+	end)
+end
+return v11
