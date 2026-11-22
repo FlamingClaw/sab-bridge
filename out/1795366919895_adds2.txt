@@ -1,0 +1,21 @@
+my plot: 5 | busy 
+ 1600 ClanBoard/BestClansBoard/Screen/SurfaceGui
+  104 Plots/2/RolledSquishy/HoneyToastButter
+   80 Plots/2/RolledSquishy/BlossomButter
+   74 Plots/5/RolledSquishy/TanghuluButter
+   70 Plots/2/RolledSquishy/DragonfruitButter
+   45 Plots/5/RolledSquishy/BobaButter
+   43 Plots/5/RolledSquishy/MochiButter
+   40 Plots/2/RolledSquishy/MochiButter
+   34 Plots/5/RolledSquishy/CookieButter
+   23 Plots/2/RolledSquishy/OrangeButter
+   19 Plots/5/RolledSquishy/RoyalButter
+   12 PetFx/Part/BillboardGui/TextLabel
+    6 Plots/5/RolledSquishy
+    6 Plots/2/RolledSquishy
+    6 PetFx/Part/BillboardGui
+    6 PetFx/Part
+    6 PetFx
+    4 
+Leaderboards: Folder
+ClanBoard: Workspace.ClanBoard
