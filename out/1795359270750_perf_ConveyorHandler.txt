@@ -1,0 +1,45 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = game:GetService("RunService")
+local v_u_3 = workspace:WaitForChild("InnerConveyor")
+local v_u_4 = workspace:WaitForChild("OuterConveyor")
+return {
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_2, (copy) v_u_1, (copy) v_u_3, (copy) v_u_4
+		v_u_2.Heartbeat:Connect(function()
+			-- upvalues: (ref) v_u_1, (ref) v_u_3, (ref) v_u_4
+			local v5 = v_u_1.Character
+			if v5 then
+				local v6 = v5:FindFirstChild("HumanoidRootPart")
+				if v6 then
+					for _, v7 in v_u_3:GetChildren() do
+						if not v7:IsA("BasePart") then
+							continue
+						end
+						v7.Texture.OffsetStudsU = -(os.clock() * 10 % v7.Texture.StudsPerTileU)
+						if (v7.Position - v6.Position).Magnitude > 80 then
+							continue
+						end
+						local v8 = v7.CFrame:ToObjectSpace(v6.CFrame).Z
+						local v9 = math.sign(v8) * 1.5
+						v7.AssemblyLinearVelocity = v7.CFrame.RightVector * 30 + v7.CFrame.LookVector * v9
+					end
+					for _, v10 in v_u_4:GetChildren() do
+						if not v10:IsA("BasePart") then
+							continue
+						end
+						local v11 = (v10.Position - v6.Position).Magnitude
+						v10.Texture.OffsetStudsU = -(os.clock() * 10 % v10.Texture.StudsPerTileU)
+						if v11 > 80 then
+							continue
+						end
+						local v12 = v10.CFrame:ToObjectSpace(v6.CFrame).Z
+						local v13 = math.sign(v12) * 1.5
+						v10.AssemblyLinearVelocity = v10.CFrame.RightVector * 30 + v10.CFrame.LookVector * v13
+					end
+				end
+			else
+				return
+			end
+		end)
+	end
+}
