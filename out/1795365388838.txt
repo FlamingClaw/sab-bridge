@@ -1,0 +1,8 @@
+#1795365388838 OK in 53.37s
+before: avg fps 40.5 | median 19 ms | p95 42 ms | max 692 ms | >100ms: 13 | added 25585 | fireworks 105 | busy: 
+fireworks patched true frozen? false
+poll true retarget true
+retarget ups: 1=number:0 2=table 3=function:targetFor 4=Instance 5=table 6=number:1 7=boolean 8=function:drain
+poll hooked true
+retarget took 0.6 ms
+after: avg fps 48.9 | median 18 ms | p95 33 ms | max 138 ms | >100ms: 5 | added 11353 | fireworks 0 | busy: 
