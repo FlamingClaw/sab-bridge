@@ -1,26 +1,24 @@
---id:1795365464008
+--id:1795365546236
 local B = ...
-local added, top = {}, {}
-local function anc(d)
-    local p, path = d, {}
-    for i = 1, 5 do p = p.Parent if not p or p == workspace then break end table.insert(path, 1, p.Name) end
-    return table.concat(path, "/")
-end
+local plots = workspace.Plots
+local by = {}
 local c = workspace.DescendantAdded:Connect(function(d)
-    local k = d.ClassName .. " " .. d.Name
-    added[k] = (added[k] or 0) + 1
-    -- which top-level model (butter) it arrived in
-    local m = d:FindFirstAncestorWhichIsA("Model")
-    local mm = m
-    while mm and mm.Parent and mm.Parent:IsA("Model") do mm = mm.Parent end
-    local tk = mm and (mm.Name .. " @ " .. anc(mm)) or "?"
-    top[tk] = (top[tk] or 0) + 1
+    local path, p = {}, d
+    while p and p.Parent and p.Parent ~= workspace do table.insert(path, 1, p.Parent.Name) p = p.Parent end
+    local k = table.concat(path, "/", 1, math.min(#path, 4))
+    by[k] = (by[k] or 0) + 1
 end)
 task.wait(20)
 c:Disconnect()
-local A = {} for k, n in pairs(added) do A[#A + 1] = ("%5d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
-local T = {} for k, n in pairs(top) do T[#T + 1] = ("%5d %s"):format(n, k) end table.sort(T, function(a, b) return a > b end)
-local out = { "== by class/name" } for i = 1, math.min(15, #A) do out[#out + 1] = A[i] end
-out[#out + 1] = "== by top model / where" for i = 1, math.min(25, #T) do out[#out + 1] = T[i] end
-B.post("adds", table.concat(out, "\n"))
+local A = {} for k, n in pairs(by) do A[#A + 1] = ("%5d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
+local out = { "my plot: " .. tostring(getgenv().SAB.S.plot and getgenv().SAB.S.plot.Name) .. " | busy " .. tostring(getgenv().SAB.S.busyText) }
+for i = 1, math.min(30, #A) do out[#out + 1] = A[i] end
+-- who builds the boards
+local lb = workspace:FindFirstChild("Leaderboards")
+out[#out + 1] = "Leaderboards: " .. tostring(lb and lb.ClassName)
+local cb = workspace:FindFirstChild("ClanBoard")
+out[#out + 1] = "ClanBoard: " .. tostring(cb and cb:GetFullName())
+local ugc = workspace:FindFirstChild("Ugc")
+if ugc then local n = 0 for _ in ipairs(ugc:GetDescendants()) do n = n + 1 end out[#out + 1] = "Ugc descendants " .. n .. " children: " .. #ugc:GetChildren() end
+B.post("adds2", table.concat(out, "\n"))
 print(table.concat(out, "\n"))
