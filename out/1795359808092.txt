@@ -1,0 +1,65 @@
+#1795359808092 OK in 0.12s
+e
+v_u_1.FuseNeed = {
+	["base"] = 7,
+	["pro"] = 3,
+	["regular"] = 5
+}
+function v_u_1.fuseResult(p2) -- name: fuseResult
+	return p2 == "" and "Big" or (p2 == "Big" and "Huge" or nil)
+end
+function v_u_1.fuseNeed(p3, p4) -- name: fuseNeed
+	-- upvalues: (copy) v_u_1
+	local v5 = v_u_1.HugeRecipes[v_u_1.HugeRecipe]
+	if p4 == "Big" and v5.need then
+		return v5.need
+	elseif p3:GetAttribute("FusePass") == true or p3:GetAttribute("FusePass4") == true then
+		return v_u_1.FuseNeed.pro
+	elseif p3:GetAttribute("FusePass5") == true then
+		return v_u_1.FuseNeed.regular
+	else
+		return v_u_1.FuseNeed.base
+	end
+end
+v_u_1.Spawn = {
+	["intervalMin"] = 60,
+	["intervalMax"] = 90,
+	["lifetime"] = 240,
+	["maxInMeadow"] = 6,
+	["shoutRarities"] = nil,
+	["shoutRarities"] = {
+		["Legendary"] = true,
+		["Mythic"] = true,
+		["Exotic"] = true,
+		["Cosmic"] = true
+	}
+}
+v_u_1.Wish = {
+	["product"] = "PetWish",
+	["cashShare"] = 2,
+	["mult"] = 10,
+	["duration"] = 1200,
+	["maxStacks"] = 5,
+	["stackPriceGrowth"] = 3
+}
+v_u_1.Restock = {
+	["product"] = "PetRestock"
+}
+function v_u_1.activeWish(p6, p7) -- name: activeWish
+	-- upvalues: (copy) v_u_1
+	for v8, v9 in p6 do
+		if typeof(v9) ~= "number" or (p7 >= v9 or not v_u_1.Pets[v8]) then
+			continue
+		end
+		return v8, v9
+	end
+	return nil, nil
+end
+function v_u_1.wishPrice(p10, p11) -- name: wishPrice
+	-- upvalues: (copy) v_u_1
+	local v12 = v_u_1.Wish.maxStacks
+	local v13 = math.clamp(p11 or 1, 1, v12) - 1
+	local v14 = v_u_1.Pets[p10].price * v_u_1.Wish.cashShare * v_u_1.Wish.stackPriceGrowth ^ v13
+	return math.floor(v14)
+end
+function v_u_1.wishMult(p15) -- name: wishMu
