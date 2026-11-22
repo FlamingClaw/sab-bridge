@@ -1,0 +1,301 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("ProximityPromptService")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = v1.LocalPlayer
+local v_u_6 = v_u_5:WaitForChild("PlayerGui")
+local v7 = v3:WaitForChild("Assets"):WaitForChild("Plot"):WaitForChild("WaxStations"):WaitForChild("1")
+local v_u_8 = v7:WaitForChild("Pitcher"):WaitForChild("Liquid")
+local v9 = v7:WaitForChild("SquishyPlaceHolder")
+local v10 = v3:WaitForChild("Modules")
+local v_u_11 = require(v10:WaitForChild("PlotInfo"))
+local v12 = {}
+local v_u_13 = Color3.fromRGB(110, 255, 130)
+local v_u_14 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+local v_u_15 = UDim2.fromScale(10, 3.3)
+local v_u_16 = v7:GetPivot():ToObjectSpace(v_u_8.CFrame)
+local v17 = v7:GetPivot():ToObjectSpace(v9.CFrame)
+local v_u_18 = CFrame.new(v17.Position + Vector3.new(0, 3, 0))
+local v_u_19 = {}
+local v_u_20 = {}
+local v_u_21 = nil
+local v_u_22 = nil
+local v_u_23 = nil
+local function v_u_34(p24) -- name: newLabel
+	-- upvalues: (copy) v_u_15, (copy) v_u_14, (copy) v_u_13, (copy) v_u_6
+	local v_u_25 = Instance.new("BillboardGui")
+	v_u_25.Name = "StationFinderLabel"
+	v_u_25.Adornee = p24
+	v_u_25.AlwaysOnTop = false
+	v_u_25.LightInfluence = 0
+	v_u_25.Size = v_u_15
+	v_u_25.MaxDistance = 80
+	v_u_25.Enabled = false
+	v_u_25.ResetOnSpawn = false
+	local function v33(p26, p27, p28, p29, p30) -- name: line
+		-- upvalues: (ref) v_u_14, (copy) v_u_25
+		local v31 = Instance.new("TextLabel")
+		v31.Name = p26
+		v31.BackgroundTransparency = 1
+		v31.Position = UDim2.fromScale(0, p28)
+		v31.Size = UDim2.fromScale(1, p29)
+		v31.FontFace = v_u_14
+		v31.Text = p27
+		v31.TextScaled = true
+		v31.TextColor3 = p30
+		local v32 = Instance.new("UIStroke")
+		v32.Color = Color3.fromRGB(70, 40, 20)
+		v32.Thickness = 2.5
+		v32.Parent = v31
+		v31.Parent = v_u_25
+	end
+	v33("Title", "WAXING STATION", 0, 0.36, Color3.fromRGB(255, 244, 214))
+	v33("Hint", "Bring a butter!", 0.36, 0.64, v_u_13)
+	v_u_25.Parent = v_u_6
+	return v_u_25
+end
+local function v_u_41(p_u_35) -- name: marker
+	-- upvalues: (copy) v_u_19, (copy) v_u_8, (copy) v_u_16, (copy) v_u_18, (ref) v_u_21, (copy) v_u_34, (copy) v_u_20
+	local v36 = v_u_19[p_u_35]
+	if v36 then
+		return v36
+	end
+	local v37 = p_u_35:GetPivot()
+	local v_u_38 = v_u_8:Clone()
+	v_u_38.Name = ("Ghost%*"):format(p_u_35.Name)
+	v_u_38:ClearAllChildren()
+	v_u_38.Anchored = true
+	v_u_38.CanCollide = false
+	v_u_38.CanQuery = false
+	v_u_38.CanTouch = false
+	v_u_38.CastShadow = false
+	v_u_38.Transparency = 0
+	v_u_38.Size = v_u_38.Size - Vector3.new(0.15, 0.15, 0.15)
+	v_u_38.CFrame = v37 * v_u_16
+	local v_u_39 = Instance.new("Part")
+	v_u_39.Name = ("Finder%*"):format(p_u_35.Name)
+	v_u_39.Anchored = true
+	v_u_39.CanCollide = false
+	v_u_39.CanQuery = false
+	v_u_39.CanTouch = false
+	v_u_39.CastShadow = false
+	v_u_39.Transparency = 1
+	v_u_39.Size = Vector3.new(1, 1, 1)
+	v_u_39.CFrame = CFrame.new((v37 * v_u_18).Position)
+	v_u_39.Parent = v_u_21
+	local v_u_40 = {
+		["ghost"] = v_u_38,
+		["anchor"] = v_u_39,
+		["label"] = v_u_34(v_u_39)
+	}
+	v_u_19[p_u_35] = v_u_40
+	p_u_35.Destroying:Once(function()
+		-- upvalues: (ref) v_u_19, (copy) p_u_35, (ref) v_u_20, (copy) v_u_38, (copy) v_u_39, (copy) v_u_40
+		v_u_19[p_u_35] = nil
+		v_u_20[p_u_35] = nil
+		v_u_38:Destroy()
+		v_u_39:Destroy()
+		v_u_40.label:Destroy()
+	end)
+	return v_u_40
+end
+local function v_u_49(p42) -- name: onMyBase
+	-- upvalues: (copy) v_u_5
+	local v43 = v_u_5.Character
+	if v43 then
+		v43 = v43:FindFirstChild("HumanoidRootPart")
+	end
+	local v44
+	if v43 and v43:IsA("BasePart") then
+		v44 = v43.Position
+	else
+		v44 = nil
+	end
+	if not (v44 and (p42 and p42:IsA("Model"))) then
+		return false
+	end
+	local v45 = p42:GetPivot():PointToObjectSpace(v44)
+	local v46 = v45.X
+	local v47
+	if math.abs(v46) <= 75 then
+		local v48 = v45.Z
+		v47 = math.abs(v48) <= 75
+	else
+		v47 = false
+	end
+	return v47
+end
+local function v_u_64(p50) -- name: wanted
+	-- upvalues: (copy) v_u_49, (copy) v_u_11, (copy) v_u_5
+	local v51 = {}
+	if not v_u_49(p50.Parent) then
+		return v51
+	end
+	local v52 = {}
+	local v53 = {}
+	local v54 = {}
+	for _, v55 in p50:GetChildren() do
+		local v56 = v55.Name
+		local v57 = tonumber(v56)
+		if not v55:IsA("Model") or (not v57 or v55:GetAttribute("Unlocked") ~= true) then
+			continue
+		end
+		local v58 = v_u_11.getStationFloor(v57)
+		v52[v58] = (v52[v58] or 0) + 1
+		local v59 = v55:GetAttribute("Unlocked") == true and not v55:GetAttribute("HasSquishy")
+		if v59 then
+			if v55:GetAttribute("PourOwner") == nil then
+				v59 = not v55:HasTag("Pouring")
+			else
+				v59 = false
+			end
+		end
+		if not v59 then
+			continue
+		end
+		v53[v58] = (v53[v58] or 0) + 1
+		table.insert(v54, v55)
+	end
+	if #v54 == 0 then
+		return v51
+	end
+	local v60 = (v_u_5:GetAttribute("WaxStations") or 0) <= 6
+	for v61, v62 in v52 do
+		if (v53[v61] or 0) > v62 * 0.5 then
+			continue
+		end
+		v60 = true
+	end
+	if v60 then
+		for _, v63 in v54 do
+			v51[v63] = true
+		end
+	end
+	return v51
+end
+local function v_u_73() -- name: update
+	-- upvalues: (copy) v_u_5, (copy) v_u_64, (ref) v_u_23, (copy) v_u_19, (copy) v_u_41, (copy) v_u_20, (ref) v_u_22
+	local v65 = workspace:FindFirstChild("Plots")
+	if v65 then
+		local v66 = v_u_5
+		v65 = v65:FindFirstChild((tostring(v66:GetAttribute("PlotNumber"))))
+	end
+	if v65 then
+		v65 = v65:FindFirstChild("WaxStations")
+	end
+	local v67
+	if v65 == nil or v_u_5:GetAttribute("SquishyEquipped") == nil then
+		v67 = false
+	else
+		v67 = not v_u_5:GetAttribute("InTutorial")
+	end
+	local v68 = not v67 and {} or v_u_64(v65)
+	v_u_23.Enabled = next(v68) ~= nil
+	for v69, v70 in v_u_19 do
+		if v68[v69] then
+			continue
+		end
+		v70.label.Enabled = false
+		v70.ghost.Parent = nil
+	end
+	for v71 in v68 do
+		local v72 = v_u_41(v71)
+		v72.label.Enabled = not v_u_20[v71]
+		v72.ghost.Parent = v_u_22
+	end
+end
+function v12.freeCount() -- name: freeCount
+	-- upvalues: (copy) v_u_5
+	local v74 = workspace:FindFirstChild("Plots")
+	if v74 then
+		local v75 = v_u_5
+		v74 = v74:FindFirstChild((tostring(v75:GetAttribute("PlotNumber"))))
+	end
+	if v74 then
+		v74 = v74:FindFirstChild("WaxStations")
+	end
+	local v76 = 0
+	for _, v77 in not v74 and {} or v74:GetChildren() do
+		local v78 = v77:GetAttribute("Unlocked") == true and not v77:GetAttribute("HasSquishy")
+		if v78 then
+			if v77:GetAttribute("PourOwner") == nil then
+				v78 = not v77:HasTag("Pouring")
+			else
+				v78 = false
+			end
+		end
+		if not v78 then
+			continue
+		end
+		v76 = v76 + 1
+	end
+	return v76
+end
+function v12.init() -- name: init
+	-- upvalues: (ref) v_u_21, (ref) v_u_22, (ref) v_u_23, (copy) v_u_13, (copy) v_u_4, (copy) v_u_73, (copy) v_u_2, (copy) v_u_20, (copy) v_u_5
+	v_u_21 = Instance.new("Folder")
+	v_u_21.Name = "StationFinder"
+	v_u_21.Parent = workspace
+	v_u_22 = Instance.new("Model")
+	v_u_22.Name = "Ghosts"
+	v_u_22.Parent = v_u_21
+	v_u_23 = Instance.new("Highlight")
+	v_u_23.Name = "StationFinderOutline"
+	v_u_23.FillColor = v_u_13
+	v_u_23.FillTransparency = 0.8
+	v_u_23.OutlineColor = v_u_13
+	v_u_23.OutlineTransparency = 0
+	v_u_23.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+	v_u_23.Enabled = false
+	v_u_23.Adornee = v_u_22
+	v_u_23.Parent = v_u_21
+	local v_u_79 = 0
+	v_u_4.Heartbeat:Connect(function(p80)
+		-- upvalues: (ref) v_u_79, (ref) v_u_73
+		v_u_79 = v_u_79 + p80
+		if v_u_79 >= 0.25 then
+			v_u_79 = 0
+			v_u_73()
+		end
+	end)
+	v_u_2.PromptShown:Connect(function(p81)
+		-- upvalues: (ref) v_u_20, (ref) v_u_73
+		local v82
+		if p81.Name == "PlacePrompt" then
+			v82 = p81.Parent
+			if v82 then
+				v82 = v82.Parent
+			end
+			if not (v82 and v82:HasTag("WaxStation")) then
+				v82 = nil
+			end
+		else
+			v82 = nil
+		end
+		if v82 then
+			v_u_20[v82] = true
+			v_u_73()
+		end
+	end)
+	v_u_2.PromptHidden:Connect(function(p83)
+		-- upvalues: (ref) v_u_20, (ref) v_u_73
+		local v84
+		if p83.Name == "PlacePrompt" then
+			v84 = p83.Parent
+			if v84 then
+				v84 = v84.Parent
+			end
+			if not (v84 and v84:HasTag("WaxStation")) then
+				v84 = nil
+			end
+		else
+			v84 = nil
+		end
+		if v84 then
+			v_u_20[v84] = nil
+			v_u_73()
+		end
+	end)
+	v_u_5:GetAttributeChangedSignal("SquishyEquipped"):Connect(v_u_73)
+end
+return v12
