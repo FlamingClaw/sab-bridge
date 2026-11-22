@@ -1,0 +1,42 @@
+== by class/name
+ 1866 Part Sugar
+  975 MeshPart Petal
+  727 UIStroke Outer
+  709 Part Wire
+  705 Part Bulb
+  656 Part Band
+  632 UIGradient UIGradient
+  462 UICorner UICorner
+  456 WedgePart Ray
+  436 WedgePart FloorPart
+  427 MeshPart Blossom
+  422 Part Part
+  388 MeshPart Mesh
+  344 SpecialMesh Mesh
+  319 Attachment Attachment
+== by top model / where
+ 8693 5 @ Plots
+ 1600 BestClansBoard @ ClanBoard
+ 1565 StackIncomeBoard @ Leaderboards
+ 1179 SushiButter @ Plots/4/SquishyStack
+ 1165 6 @ Plots
+ 1102 Workspace @ Ugc
+ 1091 4 @ Plots
+  539 ApplePieButter @ Plots/6/SquishyStack
+  505 1 @ Plots
+  482 Toppings @ 
+  343 Floor2 @ Plots/4/SkinProps/FairyLights
+  299 Floor2 @ Plots/5/SkinProps/FairyLights
+  296 SushiButter @ Plots/6/WaxStations/2/SquishyPlaceHolder
+  296 SushiButter @ Plots/6/WaxStations/18/SquishyPlaceHolder
+  296 SushiButter @ Plots/6/WaxStations/14/SquishyPlaceHolder
+  295 Floor3 @ Plots/5/SkinProps/FairyLights
+  276 Floor3 @ Plots/4/SkinProps/FairyLights
+  261 Floor4 @ Plots/4/SkinProps/FairyLights
+  260 SushiButter @ Plots/6/WaxStations/16/SquishyPlaceHolder
+  259 Floor4 @ Plots/5/SkinProps/FairyLights
+  252 SushiButter @ Plots/6/SquishyStack
+  120 SushiButter @ Plots/5/SquishyStack
+  112 Floor2 @ Plots/1/SkinProps/FairyLights
+   70 ?
+   57 RamenButter @ Plots/4/SquishyStack
