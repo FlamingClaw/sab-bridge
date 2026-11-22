@@ -1,0 +1,12 @@
+StreamingEnabled true target 1024 min 64
+board scripts: Players.o_oFlame3.PlayerScripts.LocalScript.SettingsHandler, Players.o_oFlame3.PlayerScripts.LocalScript.LeaderboardYouHandler
+board gui descendants 1638 enabled true
+adds in 10s: 3738 lua-parented: 3
+board
+Players.o_oFlame3.PlayerScripts.LocalScript.LeaderboardYouHandler:77 function setup
+
+board
+Players.o_oFlame3.PlayerScripts.LocalScript.LeaderboardYouHandler:77 function setup
+
+board
+Players.o_oFlame3.PlayerScripts.LocalScript.LeaderboardYouHandler:77 function setup
