@@ -1,0 +1,22 @@
+#1795359138477 OK in 0.05s
+Workspace.Plots.4.RolledSquishyPlaceHolder	Part	
+Workspace.Plots.4.RolledSquishyPlaceHolder.BuyPromptAttachment	Attachment	
+Workspace.Plots.4.RolledSquishyPlaceHolder.BuyPromptAttachment.BuyPrompt	ProximityPrompt	true
+Workspace.Plots.4.LimitedSquishyPlaceHolder.BuyPromptAttachment	Attachment	
+Workspace.Plots.4.LimitedSquishyPlaceHolder.BuyPromptAttachment.BuyPrompt	ProximityPrompt	true
+rolled:	SushiButter	Model
+AR on	true	| AutoRollOn	true	| rules	adv:;butters:SushiButter;crates:DotonboriCrate
+busy	false		| running	false	| held	true
+08:42:36 WISHED for Triceratops ($520T)
+08:42:37 WISHED for Elephant ($560T)
+08:42:38 WISHED for Goldfish ($720T)
+08:42:47 ROLL SushiButter [Dotonbori] = TARGET
+08:42:53 BUY REFUSED: cash short? have $2.24Sp, price $156.25Qn
+08:43:01 BOUGHT Sushi Butter for $0 via zap
+08:43:02 team: wax - placing a butter
+08:43:06 WAXED Sushi Butter #6 at 24 via zap
+08:43:06 team: farm
+08:43:15 Dotonbori Crate is waiting on your stand
+08:43:19 Dotonbori Crate found waiting on your stand
+08:43:22 OPENED Dotonbori Crate -> Lychee Butter (no window)
+08:43:26 SOLD Lychee Butter
