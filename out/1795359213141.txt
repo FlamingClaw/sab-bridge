@@ -1,0 +1,13 @@
+#1795359213141 OK in 15.52s
+size	162952
+ran	true	nil
+alive	true	running	true	| config	dotonbori sushi	| reason	waxing Sushi Butter (1 free)
+08:53:39 team: wax - placing a butter
+08:53:39 WISHED for Eagle ($600T)
+08:53:40 Picnic Crate is waiting on your stand
+08:53:40 WAXED Sushi Butter #1 at 2 via hold
+08:53:40 Picnic Crate is not ticked - leaving it to the game
+08:53:41 team: farm
+08:53:49 ROLL SushiButter [Dotonbori] = TARGET
+08:53:52 BOUGHT Sushi Butter for $0 via zap
+08:53:52 team: wax - placing a butter
