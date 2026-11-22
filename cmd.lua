@@ -1,41 +1,34 @@
---id:1795367613070
-local B = ...
-local RunS = game:GetService("RunService")
+--id:1795367696616
 local SAB = getgenv().SAB
-local by, frameAdds, spikes = {}, 0, {}
-local plotOf = function(d)
-    local path, p = {}, d
-    while p and p.Parent and p.Parent ~= workspace do table.insert(path, 1, p.Parent.Name) p = p.Parent end
-    return table.concat(path, "/", 1, math.min(#path, 3))
-end
-local recent = {}
-local c2 = workspace.DescendantAdded:Connect(function(d)
-    frameAdds = frameAdds + 1
-    local k = plotOf(d)
-    by[k] = (by[k] or 0) + 1
-    recent[k] = (recent[k] or 0) + 1
-end)
-local rem = 0
-local c3 = workspace.DescendantRemoving:Connect(function() rem = rem + 1 end)
-local dts = {}
-local c1 = RunS.Heartbeat:Connect(function(dt)
-    dts[#dts + 1] = dt
-    if dt > 0.08 and #spikes < 25 then
-        local top, tn = "-", 0
-        for k, n in pairs(recent) do if n > tn then top, tn = k, n end end
-        local c = game.Players.LocalPlayer.Character
-        local pos = c and c:GetPivot().Position
-        spikes[#spikes + 1] = ("%4.0f ms | adds last frame %d (most: %s %d) | at %s"):format(dt * 1000, frameAdds, top, tn, pos and ("%.0f,%.0f,%.0f"):format(pos.X, pos.Y, pos.Z) or "?")
+local stats, orig = {}, {}
+local function wrap(tbl, tname, fname)
+    local f = tbl[fname]
+    if type(f) ~= "function" then return end
+    orig[#orig + 1] = { tbl, fname, f }
+    local key = tname .. "." .. fname
+    tbl[fname] = function(...)
+        local t0 = os.clock()
+        local r = table.pack(f(...))
+        local dt = os.clock() - t0
+        local s = stats[key] or { n = 0, sum = 0, max = 0 }
+        stats[key] = s
+        s.n, s.sum, s.max = s.n + 1, s.sum + dt, math.max(s.max, dt)
+        return table.unpack(r, 1, r.n)
     end
-    frameAdds = 0
-    recent = {}
-end)
-task.wait(60)
-c1:Disconnect() c2:Disconnect() c3:Disconnect()
+end
+for _, x in ipairs({ { SAB.PF, "PF", { "tick", "lights", "quietPlots", "calmScan", "fxPatch", "hideStep", "rollFx" } },
+    { SAB.TM, "TM", { "tick", "paint" } }, { SAB.IX, "IX", { "tick", "admPaint" } }, { SAB.FU, "FU", { "tick" } },
+    { SAB.QX, "QX", { "tick" } }, { SAB.PX, "PX", { "live", "wishTick", "buyTick" } }, { SAB.HX, "HX", { "step", "list" } } }) do
+    for _, fn in ipairs(x[3]) do wrap(x[1], x[2], fn) end
+end
+local RunS = game:GetService("RunService")
+local spikes, dts = 0, {}
+local c = RunS.Heartbeat:Connect(function(dt) dts[#dts + 1] = dt end)
+task.wait(40)
+c:Disconnect()
+for _, o in ipairs(orig) do o[1][o[2]] = o[3] end
 table.sort(dts) local sum, big = 0, 0 for _, d in ipairs(dts) do sum = sum + d if d > 0.1 then big = big + 1 end end
-local out = { ("60 s: avg fps %.1f | median %.0f ms | p95 %.0f ms | max %.0f ms | >100ms %d | removed %d"):format(#dts / sum, dts[math.floor(#dts/2)]*1000, dts[math.floor(#dts*0.95)]*1000, dts[#dts]*1000, big, rem) }
-out[#out + 1] = "== spikes" for _, s in ipairs(spikes) do out[#out + 1] = s end
-local A = {} for k, n in pairs(by) do A[#A + 1] = ("%6d %s"):format(n, k) end table.sort(A, function(a, b) return a > b end)
-out[#out + 1] = "== added" for i = 1, math.min(25, #A) do out[#out + 1] = A[i] end
-B.post("walk", table.concat(out, "\n"))
+local out = { ("40 s: fps %.1f | max %.0f ms | >100ms %d"):format(#dts / sum, dts[#dts] * 1000, big) }
+local L = {} for k, s in pairs(stats) do L[#L + 1] = { k, s } end table.sort(L, function(a, b) return a[2].sum > b[2].sum end)
+for _, e in ipairs(L) do out[#out + 1] = ("%-16s calls %4d  total %6.1f ms  max %6.1f ms"):format(e[1], e[2].n, e[2].sum * 1000, e[2].max * 1000) end
 print(table.concat(out, "\n"))
