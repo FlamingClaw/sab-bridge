@@ -1,0 +1,11 @@
+#1795358606796 OK in 41.08s
+uncapped:	36.4	avg frame 21 ms, worst 91 ms
+without glaze:	47.9
+without squishy:	55.3
+without conveyor:	53.8
+without deck:	43.9
+without pets:	47.3
+without skins:	31.2
+without ui:	34.2
+without misc:	50.6
+animation tracks playing (non-player):	1
