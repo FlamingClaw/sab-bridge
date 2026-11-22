@@ -1,29 +1,16 @@
---id:1795369356177
+--id:1795369404483
+for _, e in ipairs(getgenv().VPHELD or {}) do pcall(function() e[1].Parent = e[2] end) end
+getgenv().VPHELD = nil
 local st = game:GetService("Stats")
-local pg = game.Players.LocalPlayer.PlayerGui
-local mg = pg.MainGui
+local m = st:FindFirstChild("PerformanceStats") and st.PerformanceStats:FindFirstChild("Memory")
 local out = {}
-local function mem() return st:GetTotalMemoryUsageMb() end
-out[#out + 1] = ("start %.0f MB"):format(mem())
-getgenv().VPHELD = getgenv().VPHELD or {}
-local n, parts = 0, 0
-for _, nm in ipairs({ "SquishyIndexGui", "EditStackGui", "ShopGui", "PetsGui" }) do
-    local g = mg:FindFirstChild(nm)
-    local vis = g and g.Visible
-    out[#out + 1] = nm .. " visible " .. tostring(vis)
-    if g and not vis then
-        for _, vp in ipairs(g:GetDescendants()) do
-            if vp:IsA("ViewportFrame") then
-                for _, m in ipairs(vp:GetChildren()) do
-                    if m:IsA("Model") or m:IsA("BasePart") then
-                        for _, x in ipairs(m:GetDescendants()) do if x:IsA("BasePart") then parts = parts + 1 end end
-                        table.insert(getgenv().VPHELD, { m, vp }) m.Parent = nil n = n + 1
-                    end
-                end
-            end
-        end
+local function walk(o, d)
+    for _, c in ipairs(o:GetChildren()) do
+        local v = 0
+        pcall(function() v = c:GetValue() end)
+        if v >= 8 then out[#out + 1] = string.rep("  ", d) .. c.Name .. " = " .. math.floor(v) end
+        if d < 2 and v >= 20 then walk(c, d + 1) end
     end
 end
-out[#out + 1] = ("viewport models parked: %d (%d parts)"):format(n, parts)
-for i = 1, 6 do task.wait(5) out[#out + 1] = ("+%ds %.0f MB"):format(i * 5, mem()) end
+if m then walk(m, 0) end
 print(table.concat(out, "\n"))
