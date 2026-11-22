@@ -1,0 +1,30 @@
+#1795367288822 OK in 40.01s
+st6 new=2788
+stack4 again=3104
+again=0
+st6 again=2306
+board again=3297
+stack4 new=2064
+board new=3335
+new=0
+stack4 removed 5168
+ 1200 st6 MeshPart Petal <DotonboriMark
+  546 board UIStroke Outer <Rank
+  542 board UIStroke Outer <Value
+  542 board UIStroke Outer <Username
+  542 board UICorner UICorner <Avatar
+  512 st6 MeshPart Blossom <DotonboriMark
+  432 st6 Part Grain <MakiSlice
+  300 stack4 UIListLayout UIListLayout <InfoGui
+  300 stack4 UIGradient UIGradient <RarityText
+  300 stack4 UIGradient UIGradient <NameText
+  300 stack4 TextLabel RarityText <InfoGui
+  300 stack4 TextLabel PriceText <InfoGui
+  300 stack4 TextLabel NameText <InfoGui
+  300 stack4 SurfaceAppearance ButterLabel <Mesh
+  300 stack4 ParticleEmitter Twinkle <Mesh
+  300 stack4 ParticleEmitter Sparkles <Mesh
+  300 stack4 BillboardGui InfoGui <Hitbox
+  284 stack4 ParticleEmitter ParticleEmitter <PicnicSparkle
+  284 stack4 Attachment PicnicSparkle <Hitbox
+  272 stack4 Part StepCollider <SushiButter
