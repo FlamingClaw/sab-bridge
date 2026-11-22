@@ -1,0 +1,16 @@
+#1795365804927 OK in 15.04s
+fps 14.8 median 68 p95 74 max 87 | removed 30
+   29 PetModels/Chicken/Body
+   15 Plots/5/WaxStations
+    8 Lyricalone0/SushiButter/Toppings
+    3 Lyricalone0/SushiButter
+    2 PetModels/Chicken
+    1 PetModels/Chicken/AnimationController
+    1 PetModels
+    1 PetFx/Part
+    1 PetFx
+    1 Lyricalone0
+    1 
+instances 159137 | primitives 54565 | moving 1719 | contacts 0
+render cpu 0.1 ms | gpu 0.0 ms | heartbeat 9.7 ms | physics 4.8 ms
+scripts: PerformanceStats
