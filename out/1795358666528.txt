@@ -1,0 +1,23 @@
+#1795358666528 OK in 0.00s
+08:36:58 BOUGHT Sushi Butter for $0 via zap
+08:37:03 WAXED Sushi Butter #1 at 18 via zap
+08:38:58 ROLL SushiButter [Dotonbori] = TARGET
+08:39:04 BUY REFUSED: cash short? have $2.24Sp, price $156.25Qn
+08:39:13 BOUGHT Sushi Butter for $0 via zap
+08:39:15 WAXED Sushi Butter #2 at 15 via zap
+08:39:54 ROLL SushiButter [Dotonbori] = TARGET
+08:39:58 BUY REFUSED: cash short? have $2.24Sp, price $156.25Qn
+08:40:07 BOUGHT Sushi Butter for $0 via zap
+08:40:08 WAXED Sushi Butter #3 at 20 via zap
+08:40:30 ROLL SushiButter [Dotonbori] = TARGET
+08:40:34 BOUGHT Sushi Butter for $0 via hold
+08:40:37 WAXED Sushi Butter #4 at 22 via zap
+08:41:45 ROLL SushiButter [Dotonbori] = TARGET
+08:41:57 BUY REFUSED: cash short? have $2.24Sp, price $156.25Qn
+08:42:05 BOUGHT Sushi Butter for $0 via zap
+08:42:07 WAXED Sushi Butter #5 at 19 via zap
+08:42:47 ROLL SushiButter [Dotonbori] = TARGET
+08:42:53 BUY REFUSED: cash short? have $2.24Sp, price $156.25Qn
+08:43:01 BOUGHT Sushi Butter for $0 via zap
+08:43:06 WAXED Sushi Butter #6 at 24 via zap
+---- last evlog
