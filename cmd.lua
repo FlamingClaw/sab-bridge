@@ -1,8 +1,9 @@
---id:1795359138477
+--id:1795359154485
 local SAB = getgenv().SAB
-local plot = SAB.S.plot
-for _, d in ipairs(plot:GetDescendants()) do if d.Name == "RolledSquishyPlaceHolder" or d.Name == "BuyPrompt" or d.Name == "BuyPromptAttachment" then print(d:GetFullName(), d.ClassName, d:IsA("ProximityPrompt") and d.Enabled or "") end end
-local rs = plot:FindFirstChild("RolledSquishy") for _, c in ipairs(rs:GetChildren()) do print("rolled:", c.Name, c.ClassName) end
-print("AR on", SAB.AR.isOn(), "| AutoRollOn", game.Players.LocalPlayer:GetAttribute("AutoRollOn"), "| rules", game.Players.LocalPlayer:GetAttribute("AutoRollRules"))
-print("busy", SAB.S.busy, SAB.S.busyText, "| running", SAB.S.running, "| held", tostring((select(1, pcall(function() return game.Players.LocalPlayer:GetAttribute("SquishyEquipped") end)))))
-for i = math.max(1, #SAB.logAll - 12), #SAB.logAll do print(SAB.logAll[i]) end
+print("alive", SAB.S.alive, "| stopWhy", SAB.S.stopWhy, SAB.S.stopReason, "| level", SAB.S.level)
+for _, l in ipairs(SAB.logAll) do if l:find("STOP") or l:find("stop") or l:find("error") or l:find("ERROR") then print(l) end end
+local okB, bp = pcall(function() return SAB.buyPrompt and SAB.buyPrompt() end) print("buyPrompt()", okB, bp and bp:GetFullName())
+for _, c in ipairs(getconnections(SAB.U.startB.MouseButton1Click)) do c:Fire() end
+task.wait(15)
+print("running", SAB.S.running, "| reason", SAB.S.reason)
+for i = math.max(1, #SAB.logAll - 6), #SAB.logAll do print(SAB.logAll[i]) end
