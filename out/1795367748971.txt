@@ -1,0 +1,16 @@
+#1795367748971 OK in 40.04s
+40 s: fps 10.5 | max 1215 ms | >100ms 105
+PF.hideStep      calls  371  total  742.4 ms  max    3.1 ms
+PF.tick          calls   32  total  582.1 ms  max  264.4 ms
+TM.tick          calls  105  total  188.4 ms  max    5.1 ms
+PF.lights        calls    7  total   49.1 ms  max   48.3 ms
+PF.calmScan      calls    2  total   17.1 ms  max   12.3 ms
+PF.quietPlots    calls    7  total   11.5 ms  max    4.4 ms
+PX.wishTick      calls   45  total   11.2 ms  max    0.6 ms
+IX.tick          calls   19  total   11.2 ms  max    1.6 ms
+PX.buyTick       calls   45  total    4.4 ms  max    0.2 ms
+FU.tick          calls    9  total    4.1 ms  max    1.1 ms
+HX.step          calls    2  total    2.0 ms  max    1.2 ms
+HX.list          calls    2  total    1.8 ms  max    1.1 ms
+PF.fxPatch       calls    7  total    0.2 ms  max    0.0 ms
+QX.tick          calls   11  total    0.1 ms  max    0.0 ms
