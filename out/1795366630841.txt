@@ -1,0 +1,9 @@
+#1795366630841 OK in 15.02s
+shadows: SquishyShadows children 1
+shadow
+Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler:2795 function squishyRollAnimation
+
+shadow
+Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler:2795 function squishyRollAnimation
+
+shadow children added in 15 s: 44 lua-parented seen: 2
