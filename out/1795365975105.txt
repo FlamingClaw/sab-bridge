@@ -1,0 +1,21 @@
+#1795365975105 OK in 80.76s
+baseline 14.3 fps
+  3.6 fps without RenderStepped LocalScript.CrateHandler (x1)
+ 14.8 fps without PreRender ReplicatedStorage.Packages.Seam.Constructors.States.Animation.Spring (x9)
+ 14.8 fps without RenderStepped LocalScript.TutorialHandler (x1)
+ 14.8 fps without RenderStepped LocalScript.PlotHandler (x1)
+ 14.8 fps without Stepped PlayerModule.CameraModule.VehicleCamera (x1)
+ 14.8 fps without RenderStepped LocalScript.ShopHandler.Crates (x1)
+ 14.8 fps without RenderStepped LocalScript.GoldenPullHandler.Reveal (x1)
+ 14.7 fps without PreRender LocalScript.PetHandler.Animator (x1)
+ 14.8 fps without RenderStepped LocalScript.GoldenPullHandler (x1)
+ 14.7 fps without Stepped RbxCharacterSounds (x4)
+ 14.8 fps without PreSimulation LocalScript.PetHandler.Pat (x1)
+ 14.2 fps without Heartbeat LocalScript.StationsHandler.Finder (x1)
+ 14.8 fps without RenderStepped LocalScript.EditStackHandler.List (x1)
+ 14.7 fps without Heartbeat LocalScript.PlotHandler (x1)
+ 14.8 fps without RenderStepped ReplicatedStorage.Packages.Seam.Modules.StateManager (x48)
+ 14.8 fps without RenderStepped LocalScript.AdminShowHandler.Shower (x1)
+ 14.2 fps without RenderStepped LocalScript.ShopHandler (x1)
+ 15.7 fps without RenderStepped LocalScript.GiftRevealHandler (x1)
+baseline again 9.4 fps
