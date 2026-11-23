@@ -1,0 +1,21 @@
+#1795403494803 OK in 0.19s
+team farm: Huge Capybara, Big Capybara, Big Kitsune, Big Eagle, Big Goldfish, Big Star Whale
+team wax: Huge Capybara, Big Triceratops, Huge Goat, Goat, Huge Elephant, Big Snail
+team glaze: Huge Unicorn, Big Unicorn, Big Unicorn, Rainbow Parrot, Unicorn, Rainbow Parrot
+team full: Huge Capybara, Big Capybara, Big Boba Axolotl, Huge Elephant, Big Snail, Big Kangaroo
+changes pending	0	| buildMsg	teams are already the best your pets allow	| quiet	true
+fuseMsg	
+  Kitsune	Huge 0/1 | 4/9 copies
+  Elephant	Huge 1/1 | 9/9 copies
+  Kangaroo	Huge 0/1 | 8/9 copies
+  Triceratops	Huge 0/1 | 6/9 copies
+  Goat	Huge 1/2 | 10/18 copies
+  Unicorn	Huge 1/2 Big 2/1 plain 2/1 | 17/22 copies
+  StarWhale	Huge 0/1 | 3/9 copies
+  Parrot	Huge 0/1 plain 2/1 | 8/10 copies
+  Capybara	Huge 1/1 Big 2/1 | 12/12 copies
+  Snail	Huge 0/1 | 8/9 copies
+  Eagle	Huge 0/1 | 8/9 copies
+  Goldfish	Huge 0/1 | 6/9 copies
+  BobaAxolotl	Huge 0/1 | 8/9 copies
+wish	13 running, the next one ends in 2m	| adopt	watching the pen (40/210 pets)
