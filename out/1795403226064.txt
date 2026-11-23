@@ -1,0 +1,7 @@
+#1795403226064 OK in 5.40s
+free	22.670446395874023, 1.2999999523162842, -25.60936164855957
+Occupant	471277440	me	471277440	boost	250
+sit	true	nil	anchored	false
+attrs	CampfireBonus=1.0119488249999996e+21 CampfireBoost=250 SitServiceSeated=true SitServiceSession=51 SitServiceCanUnsit=true
+char attrs	
+after 4s (farm running): Occupant	471277440	boost	250	pos	22.670446395874023, 2.799999952316284, -25.60936164855957
