@@ -1,24 +1,19 @@
---id:1795408635577
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 200526 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 200526 then print("old build still served", #src) return end
-loadstring(src)()
-task.wait(25)
+--id:1795408791081
 local SAB = getgenv().SAB
-local q = 0 for _ in pairs(SAB.PF.quiet) do q = q + 1 end
-print("alive", SAB.S.alive, "running", SAB.S.running, "uiErrs", SAB.S.uiErrs, "quiet conns", q, "boards out", workspace:FindFirstChild("Leaderboards") == nil, "culler frozen", SAB.PF.tc and SAB.PF.tc.old ~= nil)
-task.wait(15)
-print("dropped", SAB.PF.dropped, "queue", #SAB.PF.dropQ - SAB.PF.dropI + 1, "workspace", #workspace:GetDescendants(), "mem", game:GetService("Stats"):GetTotalMemoryUsageMb())
-task.wait(8)
-print("PetModels now", #workspace.PetModels:GetChildren())
-for i = 1, #SAB.logAll do local l = SAB.logAll[i] if l:find("NO ANIMATIONS") then print(l) end end
--- the next adoption anywhere in the server should go home at once: watch 90 s
-local pm = workspace.PetModels
-local adds, gone = 0, 0
-local c1 = pm.ChildAdded:Connect(function() adds = adds + 1 end)
-local c2 = pm.ChildRemoved:Connect(function() gone = gone + 1 end)
-task.wait(90)
-c1:Disconnect() c2:Disconnect()
-print(("in 90 s: %d pet models added, %d removed | now %d"):format(adds, gone, #pm:GetChildren()))
-for i = math.max(1, #SAB.logAll - 30), #SAB.logAll do local l = SAB.logAll[i] if l:find("ADOPT") or l:find("FUSE") or l:find("WISH") then print(l) end end
+local Wk = SAB.PF.walker()
+local all = SAB.PF.walkers(Wk)
+local n, walking, adopt, byName = 0, 0, 0, {}
+for w in pairs(all) do
+    n = n + 1
+    if w.target then walking = walking + 1 end
+    local bb = w.model and w.model:FindFirstChild("Body") and w.model.Body:FindFirstChild("PetBillboard")
+    local tl = bb and bb:FindFirstChild("TimerLabel", true)
+    if tl and tostring(tl.Text):find("'s plot!", 1, true) then adopt = adopt + 1 end
+    byName[w.model.Name] = (byName[w.model.Name] or 0) + 1
+end
+local L = {} for k, v in pairs(byName) do L[#L + 1] = k .. "=" .. v end table.sort(L)
+print(("walkers %d (walking %d, adoptions on the way %d) | PetModels %d | patched %s"):format(n, walking, adopt, #workspace.PetModels:GetChildren(), tostring(SAB.PF.wkOld ~= nil)))
+print(table.concat(L, " "))
+local pp = {}
+for _, p in ipairs(game.Players:GetPlayers()) do pp[#pp + 1] = p.Name end
+print("players", #pp)
