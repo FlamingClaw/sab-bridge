@@ -1,0 +1,7 @@
+#1795403118543 OK in 0.00s
+NightSeats	NightSeats	0
+NightCampfire attrs	
+player	CampfireBoost=nil Campers=nil AtCampfire=nil Sitting=nil CampSeat=nil
+sit	false	nil
+remote	LeaveSeat	RemoteEvent
+remote	CampfireCall	RemoteEvent
