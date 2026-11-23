@@ -1,0 +1,36 @@
+#1795410514361 OK in 0.00s
+station attrs: HasSquishy Helpers PourEnd PourFull PourId PourLong PourOwner Unlocked | placeholder: 
+pen attrs: Wishes={"Unicorn":1795411560.577071,"Elephant":1795411570.893273,"Triceratops":1795411564.460213,"StarWhale":1795411573.726714, | NextSpawnAt=1795410572.4901733 | WishStacks={"Unicorn":5,"Elephant":5,"Triceratops":5,"StarWhale":5,"Goldfish":5,"Kitsune":5,"Parrot":5,"Eagle":5,"Snail":5}
+PetInfo: fuseNeed function HugeCaps table boostValue function wishPrice function maxStacks 5 pets 34
+patches: fireworks true | culler frozen true | roll reel off 1 | walker true | calmed 8 | quiet 7 | lights held 5555 | boards out true
+need	3	3	slots	6	plan	true	| fuse		| build	teams are already the best your pets allow
+AR rules:	function: 0x13ec852cea6297e4	| ix:	crate: Dotonbori Crate
+wish:	9 running, the next one ends in 18m	| adopt:	watching the pen (39/210 pets)
+team on:	function: 0xbf3619ab380bd6b6	| reason:	rolled Mochi Butter [Mythic] - not ticked (sold out)	| fps	29	mem	918.390625
+log lines	52	errors	0
+23:05:53 WISH x4 on Snail ($11.88Qa)
+23:05:54 WISH x4 on Triceratops ($14.04Qa)
+23:05:59 WISH x4 on Unicorn ($4.32T)
+23:05:59 team: farm
+23:06:00 WISH x5 on Unicorn ($12.96T)
+23:06:01 WISH x5 on Rainbow Parrot ($22.68T)
+23:06:02 WISH x5 on Kitsune ($25.92T)
+23:06:03 WISH x5 on Snail ($35.64Qa)
+23:06:04 WISH x5 on Triceratops ($42.12Qa)
+23:06:05 WISH x4 on Elephant ($15.12Qa)
+23:06:06 WISH x4 on Eagle ($16.2Qa)
+23:06:07 WISH x4 on Goldfish ($19.44Qa)
+23:06:08 WISH x4 on Star Whale ($48.6Qi)
+23:06:10 WISH x5 on Elephant ($45.36Qa)
+23:06:11 WISH x5 on Eagle ($48.6Qa)
+23:06:12 WISH x5 on Goldfish ($58.32Qa)
+23:06:13 WISH x5 on Star Whale ($145.8Qi)
+23:06:32 team: glaze - station 24 finishes soon
+23:07:11 team: farm
+23:07:12 wax done on station 24: Sushi Butter, no glaze (stack 150/150)
+23:07:29 Dotonbori Crate is waiting on your stand
+23:08:00 SOLD Ramen Butter
+23:08:01 OPENED Dotonbori Crate -> Lychee Butter (no window)
+23:08:03 HELPED cason's wax (station 4)
+23:08:04 SOLD Lychee Butter
+23:08:04 ADOPTED Eagle
