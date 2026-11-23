@@ -1,0 +1,5 @@
+#1795401907701 OK in 0.00s
+CFGPETS {"Goldfish":{"f":7,"w":true,"b":true},"Elephant":{"w":true,"b":true},"Triceratops":{"w":true,"b":true},"StarWhale":{"w":true,"b":true},"Capybara":{"f":7,"w":true,"b":true},"Unicorn":{"w":true,"b":true},"Eagle":{"w":true,"b":true},"Parrot":{"w":true,"b":true},"Snail":{"w":true,"b":true}}
+ROLES	farm	full	glaze	wax	Teams	true	AutoBuild	true	AutoFuse	true	PetBuy	true	PetWish	true
+CFG ARrules=adv:;butters:SushiButter;crates:DotonboriCrate ARstop=Picnic AutoBuild=true AutoFuse=true AutoIndex=false AutoRoll=true AutoStart=true Best=0 BestCrate=true BuyGap=1.2 Calm=true Campfire=true Collect=true Confirm=0.35 Crates=true Every=600 FpsCap=30 Ghost=false GhostHelps=true GlazeLead=45 Help=true HelpGuild=false HideBases=true HideHud=false HideMine=false Lite=true MemLimit=1250 NoRender=false PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=true SellJunk=true Shower=false SnapGlaze=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+FU	teams are already the best your pets allow	|	fused a Big Goldfish 20:39	| need	3
