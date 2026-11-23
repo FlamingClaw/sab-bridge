@@ -1,0 +1,4 @@
+#1795403134222 OK in 0.04s
+Players.o_oFlame3.PlayerScripts.LocalScript.PromptHighlightHandler
+Players.o_oFlame3.PlayerScripts.LocalScript.WeatherHandler.Campers.Call
+campfire at	16.01546859741211, 2.0168237686157227, -28.075420379638672	me at	107.08516693115234, 36.206016540527344, 104.15462493896484
