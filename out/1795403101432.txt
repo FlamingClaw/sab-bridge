@@ -1,0 +1,29 @@
+#1795403101432 OK in 0.05s
+CF.msg	the campfire is full - waiting for a seat	| Campfire	true	| seated	function: 0xf7535ad09f4ecb4e	| busy	
+workspace: Camera(Camera) Plots(Folder) InvisibleWalls(Folder) SquishyRainFolder(Folder) ConfettiSound(Sound) StationFinder(Folder) ThanksgivingArea(Model) PetMeadow(Model) Mailbox(Model) OuterConveyor(Model) InnerConveyor(Model) Terrain(Terrain) Lyricalone0(Model) Coffee Page Mood(Sound) casinkdinko(Model) AdminShow(Model) o_oFlame3(Model) stayhard9999(Model) Baseplate(Part) UIClickSound(Sound) DoneSound(Sound) ConfettiSound(Sound) UIClickSound(Sound) UIClickSound(Sound) UIClickSound(Sound) HapticEffect(HapticEffect) UIClickSound(Sound) notification(Sound) UIClickSound(Sound) UIClickSound(Sound) TickSound(Sound) BuySound(Sound) UIClickSound(Sound) TickSound(Sound) BuySound(Sound) FloorSignHighlight(Highlight) FloorSignHighlight(Highlight) FloorSignHighlight(Highlight) SquishyPopSound(Sound) ConfettiSound(Sound) TutorialHighlight(Highlight) notification(Sound) ConfettiSound(Sound) BuySound(Sound) DoneSound(Sound) ShopBellSound(Sound) BuySound(Sound) BuySound(Sound) DoneSound(Sound) UIClickSound(Sound) DoneSound(Sound) PetFx(Folder) PetModels(Folder) DoneSound(Sound) gobbleonmypoop(Model) clairestlunee(Model) NightSeats(Folder) NightCampfire(Model) NightGlows(Folder) NightFireflies(Folder) WeatherPolish(Folder)
+  Workspace.stayhard9999.fire [Accessory]
+  Workspace.NightCampfire [Model]
+  Workspace.NightCampfire.Log [Part]
+  Workspace.NightCampfire.Log [Part]
+  Workspace.NightCampfire.Log [Part]
+  Workspace.NightCampfire.FireCore [Part]
+  Workspace.NightGlows.CampfireGlow [Part]
+  Workspace.NightFireflies [Folder]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+  Workspace.NightFireflies.FireflyArea [Part]
+  Workspace.NightFireflies.FireflyArea.Fireflies [ParticleEmitter]
+RS attrs: AdminShowWeather=Nighttime AdminShowWeatherAt=1795402800 GuildPresetsEnabled=true CurrentWeather=Nighttime WeatherCycle={"endsAt":1795403280,"startsAt":1795402800,"id":"Nighttime"} StackRaiseLive=true CodesActive=true
+WS attrs: PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
