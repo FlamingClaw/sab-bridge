@@ -1,0 +1,5 @@
+#1795408326500 OK in 0.01s
+PetHandler children: Data:ModuleScript Walker:ModuleScript Fx:ModuleScript Meadow:ModuleScript PlotPets:ModuleScript Adopt:ModuleScript Dialog:ModuleScript Panel:ModuleScript Animator:ModuleScript Petting:ModuleScript Index:ModuleScript Pat:ModuleScript Naming:ModuleScript HoverCard:ModuleScript Glazes:ModuleScript
+PetModels children 124: Bat=1 BobaAxolotl=17 Capybara=18 Cow=1 Eagle=4 Elephant=1 Goat=13 Goldfish=1 GuineaPig=1 Kangaroo=11 Kitsune=11 Parrot=7 PolarBear=1 Snail=2 StarWhale=8 Triceratops=1 Unicorn=26
+one model:	BobaAxolotl	24.380779266357422, 0.39999961853027344, -4.611706733703613	
+pen spawns now	3
