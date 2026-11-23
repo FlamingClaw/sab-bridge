@@ -1,0 +1,19 @@
+#1795410482885 OK in 0.18s
+place version 1353 | job 33c0ba79 | uptime 141 s
+farm alive true running true uiErrs 0 | reason: rolled Royal Butter [Mythic] - not ticked (sold out)
+not found anywhere (134): ALL ANY AUTO Admin AutoBuild AutoFuse AutoIndex AutoStart Automatic BIG BLOCKED BOUGHT BUY BasePart Bases BestCrate CHURN CLEAR Calm CampfireBoost ClanBoard Coins Config CoreGui Crate Delta Discard Every ExpiresAt FREE Farm FireServer FpsCap Full FusePass4 FusePass5 GhostHelps GlazeLead GoalPoint GuiButton GuiObject GuiService HasSquishy Heartbeat HelpGuild Helpers Helping HideBases HideHud HideMine Home HttpService Huge Idle Instance InvokeServer KEEP KILL LOAD Ladder Leaderboards Lighting Lite Live LogSeat Loop MONEY MemLimit NightCampfire NightSeats NoRender Normal OFF Occupant Opening Performance Pet PetBuy PetWish PostEffect PourEnd PourFull PourId PourLong PourOwner REFRESH RUNNING Rejoin RenderStepped ReplicatedStorage RobloxPromptGui RunService SAB SABError SAVE SET SOLD START STOP STOPPED Say ScreenGui Scripts Seat SellJunk SendNotification Server ShowerClear ShowerTaken SnackCrate SnapGlaze StarterGui Starting Stepped Strategy SuperFastWax Systems TeamFull TeamGlaze TeamNormal TeamWax TeleportService Tool Until UserInputService ViewportSize VirtualInputManager VirtualUser WAXED WISH When WishStacks Wishes Workspace
+update: Update 7 Nov 21
+  - New Dotonbori butters!
+  - Dotonbori Crate!
+  - New pets: Ostrich, Tiger and Star Whale!
+  - Fuse Bigs into Huge pets!
+  - Fourth floor, and a taller stack!
+  - Stairs mode: walk up your stack!
+  - Guild Helpers and Captain's Notes!
+  - Pantry and a Decor Shop for your base!
+  - Store any butter in your Inventory
+  - New My Pets look, with sorting
+  - Boost timers on screen
+  - Smoother squishing
+  - Better on controllers
+  - Bug fixes and improvements
