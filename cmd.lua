@@ -1,16 +1,13 @@
---id:1795403437653
-local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
-local src, t0 = "", os.clock()
-repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 198861 then break end task.wait(15) until os.clock() - t0 > 400
-if #src ~= 198861 then print("old build still served", #src) return end
-loadstring(src)()
-task.wait(25)
+--id:1795403494803
 local SAB = getgenv().SAB
-local q = 0 for _ in pairs(SAB.PF.quiet) do q = q + 1 end
-print("alive", SAB.S.alive, "running", SAB.S.running, "uiErrs", SAB.S.uiErrs, "quiet conns", q, "boards out", workspace:FindFirstChild("Leaderboards") == nil, "culler frozen", SAB.PF.tc and SAB.PF.tc.old ~= nil)
-task.wait(15)
-print("dropped", SAB.PF.dropped, "queue", #SAB.PF.dropQ - SAB.PF.dropI + 1, "workspace", #workspace:GetDescendants(), "mem", game:GetService("Stats"):GetTotalMemoryUsageMb())
-local plr = game.Players.LocalPlayer
-print("weather", game:GetService("ReplicatedStorage"):GetAttribute("CurrentWeather"), "seats", workspace:FindFirstChild("NightSeats") and #workspace.NightSeats:GetChildren())
-print("seated", SAB.CF.seat() ~= nil, plr:GetAttribute("SitServiceSeated"), "boost", plr:GetAttribute("CampfireBoost"), "| CF", SAB.CF.msg, "| reason", SAB.S.reason)
-for i = math.max(1, #SAB.logAll - 10), #SAB.logAll do print(SAB.logAll[i]) end
+local FU, PX = SAB.FU, SAB.PX
+local d = PX.data()
+local byId = {} for _, p in ipairs(d.pets) do byId[tostring(p.id)] = PX.nice(p.name, p.variant) end
+for _, t in ipairs(d.teams) do local n = {} for _, id in ipairs(t.pets) do n[#n + 1] = byId[tostring(id)] or "?" end print("team " .. t.name .. ": " .. table.concat(n, ", ")) end
+local ch = FU.plan()
+print("changes pending", #ch, "| buildMsg", FU.buildMsg, "| quiet", FU.quiet())
+for _, c in ipairs(ch) do local n = {} for _, id in ipairs(c.ids) do n[#n + 1] = byId[id] end print("  would set " .. c.team .. ": " .. table.concat(n, ", ") .. (" (+%.4f)"):format(c.gain)) end
+print("fuseMsg", FU.fuseMsg)
+for name in pairs(FU.dreamT or {}) do print("  " .. name, FU.status(name, d)) end
+print("wish", PX.wishMsg, "| adopt", PX.buyMsg)
+for i = 1, #SAB.logAll do local l = SAB.logAll[i] if l:find("FUSE") or l:find("TEAM") or l:find("ADOPT") then print(l) end end
