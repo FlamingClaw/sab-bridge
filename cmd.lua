@@ -1,25 +1,9 @@
---id:1795401791377
-local B = ...
-local RS = game:GetService("ReplicatedStorage")
-for _, nm in ipairs({ "PetInfo", "GamepassPerks", "ShopProducts" }) do
-    local m = RS.Modules:FindFirstChild(nm)
-    local ok, src = pcall(decompile, m)
-    B.post("src_" .. nm, ok and src or "fail")
-end
-local I = require(RS.Modules.PetInfo)
+--id:1795401907701
+local SAB = getgenv().SAB
 local HS = game:GetService("HttpService")
-local function safe(t, d)
-    d = d or 0
-    if type(t) ~= "table" then return (type(t) == "function") and "<fn>" or t end
-    if d > 6 then return "<deep>" end
-    local o = {}
-    for k, v in pairs(t) do o[tostring(k)] = safe(v, d + 1) end
-    return o
-end
-local dump = {}
-for _, k in ipairs({ "HugeRecipes", "HugeCaps", "CosmicCaps", "EquipSlots", "SpacePasses", "Slots", "CappedKinds", "Wish", "Restock", "Spawn", "Pets", "Order", "MaxOwned" }) do dump[k] = safe(I[k]) end
-B.post("petinfo_json", HS:JSONEncode(dump))
-local GP = require(RS.Modules.GamepassPerks)
-B.post("gp_json", HS:JSONEncode(safe(GP)))
-B.post("petsdata", game.Players.LocalPlayer:GetAttribute("PetsData"))
-print("ok")
+local CFG = SAB.CFG
+print("CFGPETS " .. HS:JSONEncode(CFG.Pets))
+print("ROLES", CFG.TeamNormal, CFG.TeamFull, CFG.TeamGlaze, CFG.TeamWax, "Teams", CFG.Teams, "AutoBuild", CFG.AutoBuild, "AutoFuse", CFG.AutoFuse, "PetBuy", CFG.PetBuy, "PetWish", CFG.PetWish)
+local ks = {} for k, v in pairs(CFG) do if type(v) ~= "table" and type(v) ~= "function" then ks[#ks + 1] = k .. "=" .. tostring(v) end end table.sort(ks)
+print("CFG " .. table.concat(ks, " "))
+print("FU", SAB.FU.buildMsg, "|", SAB.FU.fuseMsg, "| need", SAB.FU.need())
