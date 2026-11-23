@@ -1,0 +1,10 @@
+#1795410536238 OK in 0.23s
+stations busy	22	of	24
+stack	0	/	nil	:	
+Best	0	AutoIndex	false	BestCrate	true
+ticked:	sushi
+PX.wishWhy:
+Kangaroo	false	Huge 1/1 | 9/9 copies
+Goat	false	Huge 2/2 | 18/18 copies
+BobaAxolotl	false	Huge 1/1 | 9/9 copies
+Capybara	false	Huge 1/1 Big 2/1 | 12/12 copies
