@@ -1,0 +1,5 @@
+remote/module: ReplicatedStorage.CmdrClient.Commands.pantryfill ModuleScript
+remote/module: ReplicatedStorage.Modules.PantryShapes ModuleScript
+attr PantrySize=6
+attr PantryCount=0
+scripts: Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler, Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler.PantryEntry, ReplicatedStorage.CmdrClient.Commands.pantryfill, ReplicatedStorage.CmdrClient.Commands.stationreset, ReplicatedStorage.Modules.UpdateLog
