@@ -1,12 +1,11 @@
---id:1795410581534
-local r = game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State")
-local st = r.state
-local by, gl = {}, 0
-for _, e in ipairs(st.entries) do by[tostring(e.name)] = (by[tostring(e.name)] or 0) + 1 if e.glaze and e.glaze ~= "" then gl = gl + 1 end end
-local L = {} for k, v in pairs(by) do L[#L + 1] = k .. "=" .. v end table.sort(L)
-print("stack", #st.entries, "/", st.capacity, "glazed", gl, "| income/s", st.incomePerSecond)
-print(table.concat(L, " "))
-local s1 = st.stored and st.stored[1]
-local ks = {} for k, v in pairs(s1 or {}) do ks[#ks + 1] = k .. "=" .. tostring(v) end
-print("stored", st.stored and #st.stored, ":", table.concat(ks, " "))
-local e1 = st.entries[1] local ke = {} for k, v in pairs(e1) do ke[#ke + 1] = k .. "=" .. tostring(v) end print("entry:", table.concat(ke, " "))
+--id:1795410606728
+local SAB = getgenv().SAB
+local plr = game.Players.LocalPlayer
+local ok, r = pcall(function() return SAB.IX.rulesNow() end)
+print("AR rules wanted:", ok and tostring(r) or ("err " .. tostring(r)))
+local a = {} for k, v in pairs(plr:GetAttributes()) do local n = tostring(k) if n:find("AutoRoll") then a[#a + 1] = n .. "=" .. tostring(v):sub(1, 120) end end
+print("player AR attrs:", table.concat(a, " | "))
+local r0 = SAB.S.rolls or SAB.EV and SAB.EV.rolls
+task.wait(20)
+print("rolls seen", tostring(r0), "->", tostring(SAB.S.rolls or (SAB.EV and SAB.EV.rolls)))
+for i = math.max(1, #SAB.logAll - 8), #SAB.logAll do print(SAB.logAll[i]) end
