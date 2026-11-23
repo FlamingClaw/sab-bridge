@@ -1,0 +1,5 @@
+#1795410581534 OK in 0.19s
+stack	150	/	150	glazed	22	| income/s	139128342500000000000
+SushiButter=150
+stored	1	:	unwaxed=false name=SushiButter index=1 count=66 limited=false glaze=
+entry:	name=SushiButter perSecond=845765000000000100 refund=15625000000000000000 limited=false glaze=
