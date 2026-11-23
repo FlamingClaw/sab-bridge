@@ -1,0 +1,7 @@
+#1795402295562 OK in 1.27s
+Wishes	{"Goldfish":1795403309.371236,"Elephant":1795403034.248867,"Triceratops":1795403038.348676,"BobaAxolotl":1795402822.173996,"StarWhale":1795403491.047309,"Parrot":1795403319.054201,"Capybara":1795402997.183669,"Kitsune":1795403044.781802,"Eagle":1795403313.354331,"Unicorn":1795403315.854473,"Snail":1795403037.448721}
+WishStacks	{"Goldfish":1,"Elephant":1,"Triceratops":1,"BobaAxolotl":1,"StarWhale":1,"Parrot":1,"Capybara":1,"Kitsune":1,"Eagle":1,"Unicorn":2,"Snail":1}
+pick	Eagle	price next	1800000000000000	cash	4.855186934729939e+24
+wish again ->	{"ok":true}
+WishStacks after	{"Goldfish":1,"Elephant":1,"Triceratops":1,"BobaAxolotl":1,"StarWhale":1,"Parrot":1,"Capybara":1,"Kitsune":1,"Eagle":2,"Unicorn":2,"Snail":1}
+Wishes after	{"Goldfish":1795403309.371236,"Elephant":1795403034.248867,"Triceratops":1795403038.348676,"BobaAxolotl":1795402822.173996,"StarWhale":1795403491.047309,"Parrot":1795403319.054201,"Capybara":1795402997.183669,"Kitsune":1795403044.781802,"Eagle":1795403498.646976,"Unicorn":1795403315.854473,"Snail":1795403037.448721}
