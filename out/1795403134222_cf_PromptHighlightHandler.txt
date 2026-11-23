@@ -1,0 +1,135 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = game:GetService("ProximityPromptService")
+local v_u_3 = Color3.new(1, 1, 1)
+local v_u_4 = {}
+local v_u_5 = {}
+local v_u_6 = {}
+local v7 = {}
+local function v_u_14(p8) -- name: benchLog
+	local v9 = p8.Parent
+	if not v9 then
+		return nil
+	end
+	local v10 = (1 / 0)
+	local v11 = nil
+	for _, v12 in v9:GetChildren() do
+		if v12.Name ~= "BenchLog" or not v12:IsA("BasePart") then
+			continue
+		end
+		local v13 = (v12.Position - p8.Position).Magnitude
+		if v13 >= v10 then
+			continue
+		end
+		v11 = v12
+		v10 = v13
+	end
+	return v11
+end
+local function v_u_20(p15) -- name: getTarget
+	-- upvalues: (copy) v_u_14
+	if p15:GetAttribute("NoHighlight") then
+		return nil
+	else
+		local v16 = p15.Parent
+		if v16 and v16:IsA("Attachment") then
+			v16 = v16.Parent
+		end
+		if v16 then
+			if v16.Name == "RolledSquishyPlaceHolder" then
+				local v17 = v16.Parent
+				if v17 then
+					v17 = v16.Parent:FindFirstChild("RolledSquishy")
+				end
+				if v17 then
+					v17 = v17:FindFirstChildWhichIsA("Model")
+				end
+				return v17
+			elseif v16:GetAttribute("LimitedSquishy") then
+				return v16:FindFirstChildWhichIsA("Model")
+			elseif v16.Name == "Spot" and (v16.Parent and v16.Parent.Name == "CrateStand") then
+				local v18 = v16.Parent:FindFirstChild("Holder")
+				if v18 then
+					v18 = v18:FindFirstChildWhichIsA("Model")
+				end
+				return v18
+			elseif v16.Name == "LogSeat" and v16:IsA("BasePart") then
+				return v_u_14(v16)
+			else
+				local v19 = v16:FindFirstAncestorWhichIsA("Model")
+				if v19 and not v19:IsA("WorldRoot") then
+					return v19
+				else
+					return nil
+				end
+			end
+		else
+			return nil
+		end
+	end
+end
+local function v_u_25(p21) -- name: onPromptHidden
+	-- upvalues: (copy) v_u_4, (copy) v_u_6, (copy) v_u_5
+	local v22 = v_u_4[p21]
+	if v22 then
+		v_u_4[p21] = nil
+		local v23 = (v_u_6[v22] or 1) - 1
+		if v23 > 0 then
+			v_u_6[v22] = v23
+		else
+			v_u_6[v22] = nil
+			local v24 = v_u_5[v22]
+			v_u_5[v22] = nil
+			if v24 then
+				v24:Destroy()
+			end
+		end
+	else
+		return
+	end
+end
+local function v_u_33(p26) -- name: onPromptShown
+	-- upvalues: (copy) v_u_4, (copy) v_u_6, (copy) v_u_5, (copy) v_u_1, (copy) v_u_20, (copy) v_u_3
+	local v27 = v_u_4[p26]
+	if v27 then
+		v_u_4[p26] = nil
+		local v28 = (v_u_6[v27] or 1) - 1
+		if v28 > 0 then
+			v_u_6[v27] = v28
+		else
+			v_u_6[v27] = nil
+			local v29 = v_u_5[v27]
+			v_u_5[v27] = nil
+			if v29 then
+				v29:Destroy()
+			end
+		end
+	end
+	if v_u_1:GetAttribute("InTutorial") then
+		return
+	else
+		local v30 = v_u_20(p26)
+		if v30 then
+			v_u_4[p26] = v30
+			v_u_6[v30] = (v_u_6[v30] or 0) + 1
+			local v31 = v_u_5[v30]
+			if not (v31 and v31.Parent) then
+				local v32 = Instance.new("Highlight")
+				v32.FillTransparency = 1
+				v32.OutlineColor = v_u_3
+				v32.OutlineTransparency = 0
+				v32.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+				v32.Adornee = v30
+				v32.Parent = v30
+				v_u_5[v30] = v32
+			end
+		else
+			return
+		end
+	end
+end
+function v7.init(_) -- name: init
+	-- upvalues: (copy) v_u_2, (copy) v_u_33, (copy) v_u_25
+	v_u_2.PromptShown:Connect(v_u_33)
+	v_u_2.PromptHidden:Connect(v_u_25)
+end
+return v7
