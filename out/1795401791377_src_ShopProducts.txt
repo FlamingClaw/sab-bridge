@@ -1,0 +1,96 @@
+return {
+	["GoldenPull"] = 3718659411,
+	["CheaperLimited"] = 3718659414,
+	["StarterPack"] = 3718659420,
+	["AdminKeyboard"] = 3716053923,
+	["ServerLuck"] = 0,
+	["PetRename"] = 3719426321,
+	["PetAdopt"] = {
+		["Common"] = 3722993382,
+		["Rare"] = 3722993413,
+		["Epic"] = 3722993437,
+		["Legendary"] = 3722993464,
+		["Mythic"] = 3722993488,
+		["Exotic"] = 3728965123,
+		["Cosmic"] = 3734126167
+	},
+	["VipPass"] = 2037824796,
+	["AutoRollPass"] = 2040566271,
+	["FastWaxPass"] = 2040614280,
+	["SuperFastWaxPass"] = 2074874836,
+	["SuperFastWaxProduct"] = 3729460883,
+	["PetEquipSlot"] = 3718942242,
+	["PetRestock"] = 3728950095,
+	["PetWish"] = 3729367184,
+	["PetWishRarity"] = {
+		["Common"] = 3730441002,
+		["Rare"] = 3730441003,
+		["Epic"] = 3730441005,
+		["Legendary"] = 3730441012,
+		["Mythic"] = 3730441014,
+		["Exotic"] = 3730441020,
+		["Cosmic"] = 3734126168
+	},
+	["PetWishStackRarity"] = {
+		["Common"] = 3734126188,
+		["Rare"] = 3734126194,
+		["Epic"] = 3734126199,
+		["Legendary"] = 3734126202,
+		["Mythic"] = 3734126204,
+		["Exotic"] = 3734126208,
+		["Cosmic"] = 3734126210
+	},
+	["FusePass"] = 2089046959,
+	["FusePass4"] = 2093079602,
+	["FusePass5"] = 2095745211,
+	["PetInventory50Pass"] = 2037608885,
+	["PetInventory100Pass"] = 2036078894,
+	["RobuxCrates"] = {
+		{
+			["crate"] = "RoyalCrate",
+			["productId"] = 3724353558
+		},
+		{
+			["crate"] = "CelestialCrate",
+			["productId"] = 3724353529
+		},
+		{
+			["crate"] = "DivineCrate",
+			["productId"] = 3731280805
+		},
+		{
+			["crate"] = "DreamCrate",
+			["productId"] = 3724356496
+		},
+		{
+			["crate"] = "SugarRushCrate",
+			["productId"] = 3731280811
+		},
+		{
+			["crate"] = "PicnicCrate",
+			["productId"] = 3731335108
+		}
+	},
+	["GiftVip"] = 3718889477,
+	["GiftAutoRoll"] = 3718889481,
+	["GiftFastWax"] = 3718889478,
+	["GiftSuperFastWax"] = 3728947792,
+	["GiftFusePass5"] = 3734275497,
+	["GiftFusePass"] = 3734275503,
+	["GiftLuckRoll"] = 3718895856,
+	["GiftPopIt"] = 3718895860,
+	["GiftStarterPack"] = 3718895865,
+	["GiftKeyboard"] = 3718895870,
+	["GiftMoneyPacks"] = { 3718895874, 3718895879, 3718895882 },
+	["GiftMoneyMult"] = {
+		3718895885,
+		3718895887,
+		3718895889,
+		3718895890,
+		3718895892,
+		3718895894,
+		3718895896,
+		3718895897,
+		3718895900
+	}
+}
