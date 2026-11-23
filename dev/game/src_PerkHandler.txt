@@ -1,0 +1,19 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("TextChatService")
+return {
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_2, (copy) v_u_1
+		function v_u_2.OnIncomingMessage(p3)
+			-- upvalues: (ref) v_u_1
+			local v4 = Instance.new("TextChatMessageProperties")
+			local v5 = p3.TextSource
+			if v5 then
+				v5 = v_u_1:GetPlayerByUserId(v5.UserId)
+			end
+			if v5 and v5:GetAttribute("VIP") then
+				v4.PrefixText = "<font color=\"#FFC83D\"><b>[VIP]</b></font> " .. p3.PrefixText
+			end
+			return v4
+		end
+	end
+}

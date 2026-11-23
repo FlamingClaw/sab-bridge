@@ -1,0 +1,248 @@
+-- DATA
+{
+  CurrentAttribute = "CurrentWeather",
+  CycleOrder = {
+    [1] = "Comet",
+    [2] = "Snowfall",
+    [3] = "GoldenHour",
+    [4] = "Nighttime",
+    [5] = "CottonCandy",
+    [6] = "Sunset",
+  },
+  Immersive = true,
+  Owner = "Weather",
+  RotateFrom = 1795287600,
+  Seasonal = {
+    Nighttime = {
+      Start = function(function: 0x9b14fa8836e7f04f),
+      Weather = {
+        Color = Color3(0.54902, 0.509804, 0.921569),
+        Effect = "1.5x Roll Luck",
+        From = 1794682800,
+        Icon = "🌙",
+        Id = "Nighttime",
+        Kind = "Luck",
+        Look = "Nighttime",
+        MaxSeconds = 480,
+        MinSeconds = 480,
+        Name = "Cozy Night",
+        Value = 1.5,
+      },
+    },
+    PumpkinNight = {
+      Start = function(function: 0x64f5bb6701a189c3),
+      Weather = {
+        Color = Color3(0.588235, 0.431373, 0.862745),
+        Effect = "1.5x Money",
+        Icon = "🎃",
+        Id = "PumpkinNight",
+        Kind = "Money",
+        Look = "PumpkinNight",
+        MaxSeconds = 480,
+        MinSeconds = 480,
+        Name = "Pumpkin Night",
+        Until = 1793491200,
+        Value = 1.5,
+      },
+    },
+    Sunset = {
+      Start = function(function: 0x7b60c205843d1797),
+      Weather = {
+        Color = Color3(1, 0.509804, 0.352941),
+        Effect = "2x Glaze Chance",
+        From = 1794682800,
+        Icon = "🌇",
+        Id = "Sunset",
+        Kind = "Glaze",
+        Look = "Sunset",
+        MaxSeconds = 480,
+        MinSeconds = 480,
+        Name = "Sunset",
+        Value = 2,
+      },
+    },
+  },
+  SlotSeconds = 3600,
+  StartOffset = 0,
+  StateAttribute = "WeatherCycle",
+  WarnSeconds = 60,
+  Weathers = {
+    [1] = {
+      Color = Color3(0.470588, 0.54902, 0.921569),
+      Effect = "1.5x Roll Luck",
+      Icon = "☄️",
+      Id = "Comet",
+      Kind = "Luck",
+      Look = "Comet",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Comet",
+      Value = 1.5,
+    },
+    [2] = {
+      Color = Color3(0.372549, 0.666667, 0.843137),
+      Effect = "1.5x Money",
+      Icon = "❄️",
+      Id = "Snowfall",
+      Kind = "Money",
+      Look = "Snowfall",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Snowfall",
+      Value = 1.5,
+    },
+    [3] = {
+      Color = Color3(0.921569, 0.470588, 0.686275),
+      Effect = "25% off Butters",
+      Icon = "🍭",
+      Id = "CottonCandy",
+      Kind = "Sale",
+      Look = "CottonCandy",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Cotton Candy",
+      Value = 25,
+    },
+    [4] = {
+      Color = Color3(0.803922, 0.588235, 0.117647),
+      Effect = "2x Wax Speed",
+      Icon = "🌅",
+      Id = "GoldenHour",
+      Kind = "Wax",
+      Look = "Golden",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Golden Hour",
+      Value = 2,
+    },
+    [5] = {
+      Color = Color3(0.54902, 0.509804, 0.921569),
+      Effect = "1.5x Roll Luck",
+      From = 1794682800,
+      Icon = "🌙",
+      Id = "Nighttime",
+      Kind = "Luck",
+      Look = "Nighttime",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Cozy Night",
+      Value = 1.5,
+    },
+    [6] = {
+      Color = Color3(0.588235, 0.431373, 0.862745),
+      Effect = "1.5x Money",
+      Icon = "🎃",
+      Id = "PumpkinNight",
+      Kind = "Money",
+      Look = "PumpkinNight",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Pumpkin Night",
+      Until = 1793491200,
+      Value = 1.5,
+    },
+    [7] = {
+      Color = Color3(1, 0.509804, 0.352941),
+      Effect = "2x Glaze Chance",
+      From = 1794682800,
+      Icon = "🌇",
+      Id = "Sunset",
+      Kind = "Glaze",
+      Look = "Sunset",
+      MaxSeconds = 480,
+      MinSeconds = 480,
+      Name = "Sunset",
+      Value = 2,
+    },
+  },
+}
+
+-- DECOMPILED
+local v1 = {
+	["Owner"] = "Weather",
+	["StateAttribute"] = "WeatherCycle",
+	["CurrentAttribute"] = "CurrentWeather",
+	["SlotSeconds"] = 3600,
+	["StartOffset"] = 0,
+	["WarnSeconds"] = 60,
+	["CycleOrder"] = {
+		"Comet",
+		"Snowfall",
+		"GoldenHour",
+		"Nighttime",
+		"CottonCandy",
+		"Sunset"
+	},
+	["RotateFrom"] = 1795287600,
+	["Immersive"] = true,
+	["Weathers"] = {
+		{
+			["Id"] = "Comet",
+			["Look"] = "Comet",
+			["Name"] = "Comet",
+			["Icon"] = "\226\152\132\239\184\143",
+			["Color"] = nil,
+			["Kind"] = "Luck",
+			["Value"] = 1.5,
+			["Effect"] = "1.5x Roll Luck",
+			["MinSeconds"] = 480,
+			["MaxSeconds"] = 480,
+			["Color"] = Color3.fromRGB(120, 140, 235)
+		},
+		{
+			["Id"] = "Snowfall",
+			["Look"] = "Snowfall",
+			["Name"] = "Snowfall",
+			["Icon"] = "\226\157\132\239\184\143",
+			["Color"] = nil,
+			["Kind"] = "Money",
+			["Value"] = 1.5,
+			["Effect"] = "1.5x Money",
+			["MinSeconds"] = 480,
+			["MaxSeconds"] = 480,
+			["Color"] = Color3.fromRGB(95, 170, 215)
+		},
+		{
+			["Id"] = "CottonCandy",
+			["Look"] = "CottonCandy",
+			["Name"] = "Cotton Candy",
+			["Icon"] = "\240\159\141\173",
+			["Color"] = nil,
+			["Kind"] = "Sale",
+			["Value"] = 25,
+			["Effect"] = "25% off Butters",
+			["MinSeconds"] = 480,
+			["MaxSeconds"] = 480,
+			["Color"] = Color3.fromRGB(235, 120, 175)
+		},
+		{
+			["Id"] = "GoldenHour",
+			["Look"] = "Golden",
+			["Name"] = "Golden Hour",
+			["Icon"] = "\240\159\140\133",
+			["Color"] = nil,
+			["Kind"] = "Wax",
+			["Value"] = 2,
+			["Effect"] = "2x Wax Speed",
+			["MinSeconds"] = 480,
+			["MaxSeconds"] = 480,
+			["Color"] = Color3.fromRGB(205, 150, 30)
+		}
+	},
+	["Seasonal"] = {}
+}
+local v2 = script:GetChildren()
+table.sort(v2, function(p3, p4)
+	return p3.Name < p4.Name
+end)
+for _, v5 in v2 do
+	if not v5:IsA("ModuleScript") then
+		continue
+	end
+	local v6 = require(v5)
+	local v7 = v1.Weathers
+	local v8 = v6.Weather
+	table.insert(v7, v8)
+	v1.Seasonal[v6.Weather.Look] = v6
+end
+return v1

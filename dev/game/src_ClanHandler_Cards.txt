@@ -1,0 +1,687 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("TweenService")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_5 = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_6 = require(script.Parent:WaitForChild("Data"))
+local v_u_7 = require(script.Parent:WaitForChild("Panel"))
+local v_u_8 = require(script.Parent:WaitForChild("HelpNote"))
+local v_u_9 = require(script.Parent:WaitForChild("WeekCard"))
+local v_u_10 = require(script.Parent.Parent:WaitForChild("JoinQueue"))
+local v_u_11 = v4:WaitForChild("ClanPopupGui")
+local v_u_12 = v_u_11:WaitForChild("UIAspectRatioConstraint")
+local v_u_13 = v_u_11:WaitForChild("Content")
+local v_u_14 = v_u_13:WaitForChild("BadgeRow"):WaitForChild("Badge")
+local v_u_15 = v_u_13:WaitForChild("Title")
+local v_u_16 = v_u_13:WaitForChild("Body")
+local v_u_17 = v_u_13:WaitForChild("Perks")
+local v_u_18 = v_u_17:WaitForChild("Chip")
+local v_u_19 = v_u_13:WaitForChild("Rows")
+local v_u_20 = v_u_19:WaitForChild("Line")
+local v_u_21 = v_u_19:WaitForChild("Template")
+local v22 = v_u_13:WaitForChild("Buttons")
+local v_u_23 = v_u_11:WaitForChild("Week")
+local v_u_24 = v22:WaitForChild("PrimaryButton")
+local v_u_25 = v22:WaitForChild("SecondaryButton")
+local v_u_26 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_27 = {}
+local v_u_28 = {}
+local v_u_29 = nil
+local v_u_30 = false
+local v_u_31 = {
+	["lines"] = nil,
+	["thanks"] = nil,
+	["emblem"] = nil,
+	["color"] = nil,
+	["lines"] = {},
+	["thanks"] = {}
+}
+local v_u_32 = (-1 / 0)
+local v_u_33 = nil
+local v_u_34 = nil
+local v_u_35 = false
+local function v_u_40(p36) -- name: removedText
+	-- upvalues: (copy) v_u_6
+	local v37
+	if p36.name then
+		local v38 = p36.name
+		local v39 = p36.tag
+		v37 = ("the guild %*"):format((v_u_6.fullName(v38, v39)))
+	else
+		v37 = nil
+	end
+	if p36.why == "disbanded" then
+		return not v37 and "Your guild was deleted (everyone left)" or ("%*%* was deleted (everyone left)"):format(string.upper((string.sub(v37, 1, 1))), (string.sub(v37, 2)))
+	else
+		return ("You were removed from %*"):format(v37 or "your guild")
+	end
+end
+local function v_u_43(p41) -- name: clear
+	for _, v42 in p41:GetChildren() do
+		if not v42:GetAttribute("Filled") then
+			continue
+		end
+		v42:Destroy()
+	end
+end
+local function v_u_50(p44, p_u_45) -- name: addThank
+	-- upvalues: (copy) v_u_21, (copy) v_u_6
+	local v46 = v_u_21
+	local v47 = v46:Clone()
+	v47.Name = ("%*%*"):format(v46.Name, p44)
+	v47.LayoutOrder = p44
+	v47.Visible = true
+	v47:SetAttribute("Filled", true)
+	v47.Parent = v46.Parent
+	local v_u_48 = v47.Inner.ThankButton
+	v47.Inner:FindFirstChild("Name").Text = p_u_45.name
+	v_u_48.Activated:Connect(function()
+		-- upvalues: (copy) v_u_48, (ref) v_u_6, (copy) p_u_45
+		if v_u_48.Active then
+			v_u_6.click()
+			local v49 = v_u_48
+			v49.Active = false
+			v_u_6.setText(v49, "Thanked \240\159\146\155")
+			v_u_6.request("thank", p_u_45.u, p_u_45.p)
+		end
+	end)
+	return v_u_48
+end
+local function v_u_62(p51, p_u_52, p_u_53) -- name: addThankAll
+	-- upvalues: (copy) v_u_21, (copy) v_u_6
+	local v54 = v_u_21
+	local v55 = v54:Clone()
+	v55.Name = ("%*%*"):format(v54.Name, p51)
+	v55.LayoutOrder = p51
+	v55.Visible = true
+	v55:SetAttribute("Filled", true)
+	v55.Parent = v54.Parent
+	local v_u_56 = v55.Inner.ThankButton
+	v55.Inner:FindFirstChild("Name").Text = ("All %* helpers"):format(#p_u_52)
+	v_u_6.setText(v_u_56, "Thank all \240\159\146\155")
+	v_u_56.Activated:Connect(function()
+		-- upvalues: (copy) v_u_56, (copy) p_u_52, (ref) v_u_6, (copy) p_u_53
+		if v_u_56.Active then
+			local v57 = {}
+			for _, v58 in p_u_52 do
+				local v59 = {
+					["u"] = v58.u,
+					["p"] = v58.p
+				}
+				table.insert(v57, v59)
+			end
+			v_u_6.click()
+			local v60 = v_u_56
+			v60.Active = false
+			v_u_6.setText(v60, "Thanked \240\159\146\155")
+			for _, v61 in p_u_53 do
+				v61.Active = false
+				v_u_6.setText(v61, "Thanked \240\159\146\155")
+			end
+			task.spawn(v_u_6.request, "thankAll", v57)
+		end
+	end)
+end
+local v_u_63 = v_u_19:WaitForChild("UIListLayout")
+local function v68() -- name: fitCanvas
+	-- upvalues: (copy) v_u_19, (copy) v_u_13, (copy) v_u_63
+	local v64 = v_u_19.AbsoluteSize.Y
+	local v65 = v_u_13.AbsoluteSize.Y
+	local v66 = v_u_63.AbsoluteContentSize.Y
+	if v64 > 0 and v65 > 0 then
+		local v67 = v64 * 1.01 < v66
+		v_u_19.CanvasSize = UDim2.fromScale(0, not v67 and 0 or (v66 + v64 * 0.1) / v65)
+	end
+end
+v_u_63:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(v68)
+v_u_19:GetPropertyChangedSignal("AbsoluteSize"):Connect(v68)
+local function v_u_71() -- name: sizeRows
+	-- upvalues: (copy) v_u_19, (copy) v_u_12
+	for _, v69 in v_u_19:GetChildren() do
+		local v70 = v69:IsA("GuiObject")
+		if v70 then
+			v70 = v69:FindFirstChildOfClass("UIAspectRatioConstraint")
+		end
+		if not v70 then
+			continue
+		end
+		v70.AspectRatio = v_u_19.Size.X.Scale * v69.Size.X.Scale * v_u_12.AspectRatio / 0.13
+	end
+end
+local function v_u_74() -- name: fitHeight
+	-- upvalues: (copy) v_u_13, (copy) v_u_12
+	local v72 = 0
+	for _, v73 in v_u_13:GetChildren() do
+		if not (v73:IsA("GuiObject") and v73.Visible) then
+			continue
+		end
+		v72 = v72 + v73.Size.Y.Scale
+	end
+	v_u_12.AspectRatio = 1 / math.max(v72, 0.1)
+end
+local function v_u_76() -- name: popIn
+	-- upvalues: (copy) v_u_11, (copy) v_u_2, (copy) v_u_26
+	local v75 = v_u_11:FindFirstChildOfClass("UIScale")
+	v75.Scale = 0.6
+	v_u_11.Visible = true
+	v_u_2:Create(v75, v_u_26, {
+		["Scale"] = 1
+	}):Play()
+end
+local v_u_77 = v_u_11.Size
+local function v_u_97(p78) -- name: display
+	-- upvalues: (ref) v_u_29, (copy) v_u_11, (copy) v_u_9, (copy) v_u_77, (copy) v_u_13, (copy) v_u_23, (copy) v_u_12, (copy) v_u_76, (copy) v_u_14, (copy) v_u_6, (copy) v_u_15, (copy) v_u_16, (copy) v_u_43, (copy) v_u_17, (copy) v_u_18, (copy) v_u_19, (copy) v_u_20, (copy) v_u_62, (copy) v_u_50, (copy) v_u_24, (copy) v_u_25, (copy) v_u_74, (copy) v_u_71
+	v_u_29 = p78
+	local v79 = v_u_11
+	local v80
+	if p78.week then
+		v80 = v_u_9.SIZE
+	else
+		v80 = v_u_77
+	end
+	v79.Size = v80
+	v_u_13.Visible = p78.week == nil
+	v_u_23.Visible = p78.week ~= nil
+	if p78.week then
+		v_u_12.AspectRatio = v_u_9.RATIO
+		v_u_76()
+		v_u_9.show(p78.week)
+	else
+		v_u_9.hide()
+		v_u_14.Parent.Visible = p78.emblem ~= nil
+		if p78.emblem ~= nil then
+			v_u_6.paint(v_u_14, p78.emblem, p78.color, p78.level or 1)
+		end
+		v_u_15.Text = p78.title or ""
+		local v81 = string.gsub(v_u_15.Text, "<[^>]+>", "")
+		local v82 = (utf8.len(v81) or #v81) > 24
+		v_u_15.Size = UDim2.fromScale(v_u_15.Size.X.Scale, v82 and 0.19 or 0.12)
+		v_u_16.Text = p78.body or ""
+		v_u_16.Visible = v_u_16.Text ~= ""
+		v_u_43(v_u_17)
+		for v83, v84 in p78.chips or {} do
+			local v85 = v_u_18
+			local v86 = v85:Clone()
+			v86.Name = ("%*%*"):format(v85.Name, v83)
+			v86.LayoutOrder = v83
+			v86.Visible = true
+			v86:SetAttribute("Filled", true)
+			v86.Parent = v85.Parent
+			v86.Icon.Text = v84[1]
+			v86.Word.Text = v84[2]
+		end
+		local v87 = v_u_17
+		local v88
+		if p78.chips == nil then
+			v88 = false
+		else
+			v88 = #p78.chips > 0
+		end
+		v87.Visible = v88
+		v_u_43(v_u_19)
+		local v89 = 0
+		for _, v90 in p78.lines or {} do
+			v89 = v89 + 1
+			local v91 = v_u_20
+			local v92 = v91:Clone()
+			v92.Name = ("%*%*"):format(v91.Name, v89)
+			v92.LayoutOrder = v89
+			v92.Visible = true
+			v92:SetAttribute("Filled", true)
+			v92.Parent = v91.Parent
+			v92.Inner.Icon.Text = v90[1]
+			v92.Inner.Label.Text = v90[2]
+		end
+		local v93 = p78.thanks or {}
+		local v94 = {}
+		if #v93 >= 2 then
+			v89 = v89 + 1
+			v_u_62(v89, v93, v94)
+		end
+		for _, v95 in v93 do
+			v89 = v89 + 1
+			local v96 = v_u_50(v89, v95)
+			table.insert(v94, v96)
+		end
+		v_u_19.Visible = v89 > 0
+		v_u_19.Size = UDim2.fromScale(v_u_19.Size.X.Scale, (v89 > 3 and 3.4 or v89) * 0.13)
+		v_u_19.CanvasPosition = Vector2.zero
+		v_u_6.setText(v_u_24, p78.primary or "Yay!")
+		v_u_25.Visible = p78.secondary ~= nil
+		v_u_24.Size = UDim2.fromScale(p78.secondary and 0.44 or 1, 1)
+		if p78.secondary then
+			v_u_6.setText(v_u_25, p78.secondary)
+		end
+		v_u_74()
+		v_u_71()
+		v_u_76()
+	end
+end
+local function v_u_98() -- name: pump
+	-- upvalues: (ref) v_u_29, (copy) v_u_28, (copy) v_u_6, (copy) v_u_10, (copy) v_u_97
+	if not v_u_29 and #v_u_28 ~= 0 and not (v_u_6.Util.blocked() or v_u_10.busy()) then
+		v_u_97(table.remove(v_u_28, 1))
+	end
+end
+local v_u_99 = nil
+local function v_u_105(p100) -- name: close
+	-- upvalues: (ref) v_u_29, (copy) v_u_11, (copy) v_u_10, (copy) v_u_6, (ref) v_u_99, (copy) v_u_98
+	local v_u_101 = v_u_29
+	if v_u_101 then
+		v_u_29 = nil
+		v_u_11.Visible = false
+		if v_u_101.joinKey then
+			v_u_10.done(v_u_101.joinKey)
+		end
+		if v_u_101.joinKey == "GuildWeek" and v_u_101.week then
+			task.spawn(function()
+				-- upvalues: (ref) v_u_6, (copy) v_u_101, (ref) v_u_99
+				local v102 = v_u_6.request("cardSeen", v_u_101.week.week)
+				if v102.ok then
+					local v103 = v102.data
+					if typeof(v103) == "table" then
+						v_u_99()
+					end
+				end
+			end)
+		end
+		local v104
+		if p100 == "primary" then
+			v104 = v_u_101.onPrimary
+		else
+			v104 = v_u_101.onSecondary
+		end
+		if v104 then
+			task.spawn(v104)
+		end
+		task.delay(0.3, v_u_98)
+	end
+end
+function v_u_27.show(p106) -- name: show
+	-- upvalues: (copy) v_u_28, (ref) v_u_29, (copy) v_u_6, (copy) v_u_10, (copy) v_u_97
+	local v107 = v_u_28
+	table.insert(v107, p106)
+	if not v_u_29 and #v_u_28 ~= 0 then
+		if v_u_6.Util.blocked() or v_u_10.busy() then
+			return
+		end
+		v_u_97(table.remove(v_u_28, 1))
+	end
+end
+local function v_u_115(p_u_108, p_u_109) -- name: joinCard
+	-- upvalues: (copy) v_u_10, (ref) v_u_29, (copy) v_u_28, (copy) v_u_97, (copy) v_u_11
+	local v114 = {
+		["open"] = function() -- name: open
+			-- upvalues: (copy) p_u_108, (copy) p_u_109, (ref) v_u_29, (ref) v_u_28, (ref) v_u_97
+			local v110 = p_u_109
+			v110.joinKey = p_u_108
+			if v_u_29 and (v_u_29 ~= v110 and not v_u_29.joinKey) then
+				local v111 = v_u_28
+				local v112 = v_u_29
+				table.insert(v111, 1, v112)
+			end
+			v_u_97(v110)
+		end,
+		["shown"] = function() -- name: shown
+			-- upvalues: (ref) v_u_11, (ref) v_u_29, (copy) p_u_109
+			local v113 = v_u_11.Visible
+			if v113 then
+				v113 = v_u_29 == p_u_109
+			end
+			return v113
+		end
+	}
+	v_u_10.request(p_u_108, v114)
+end
+v_u_99 = function()
+	-- upvalues: (copy) v_u_10, (copy) v_u_6, (ref) v_u_29, (copy) v_u_28, (copy) v_u_97, (copy) v_u_11
+	local v123 = {
+		["open"] = function() -- name: open
+			-- upvalues: (ref) v_u_6, (ref) v_u_10, (ref) v_u_29, (ref) v_u_28, (ref) v_u_97
+			local v116 = v_u_6.request("weekCard")
+			local v117
+			if v116.ok then
+				local v118 = v116.data
+				if typeof(v118) == "table" then
+					v117 = v116.data
+				else
+					v117 = nil
+				end
+			else
+				v117 = nil
+			end
+			if v117 then
+				local v119 = {
+					["week"] = v117,
+					["joinKey"] = "GuildWeek"
+				}
+				if v_u_29 and (v_u_29 ~= v119 and not v_u_29.joinKey) then
+					local v120 = v_u_28
+					local v121 = v_u_29
+					table.insert(v120, 1, v121)
+				end
+				v_u_97(v119)
+			else
+				v_u_10.done("GuildWeek")
+			end
+		end,
+		["shown"] = function() -- name: shown
+			-- upvalues: (ref) v_u_11, (ref) v_u_29
+			local v122 = v_u_11.Visible
+			if v122 then
+				if v_u_29 == nil then
+					v122 = false
+				else
+					v122 = v_u_29.joinKey == "GuildWeek"
+				end
+			end
+			return v122
+		end
+	}
+	v_u_10.request("GuildWeek", v123)
+end
+local function v_u_124() -- name: flushAway
+	-- upvalues: (ref) v_u_99, (ref) v_u_31, (copy) v_u_115, (copy) v_u_10
+	v_u_99()
+	if #v_u_31.lines > 0 or #v_u_31.thanks > 0 then
+		v_u_115("GuildAway", {
+			["title"] = "While you were away",
+			["emblem"] = nil,
+			["color"] = nil,
+			["lines"] = nil,
+			["thanks"] = nil,
+			["primary"] = "Yay!",
+			["emblem"] = v_u_31.emblem,
+			["color"] = v_u_31.color,
+			["lines"] = v_u_31.lines,
+			["thanks"] = v_u_31.thanks
+		})
+	else
+		v_u_10.skip("GuildAway")
+	end
+	v_u_31 = {
+		["lines"] = {},
+		["thanks"] = {}
+	}
+end
+local function v_u_131() -- name: offerFriendClan
+	-- upvalues: (ref) v_u_34, (ref) v_u_35, (copy) v_u_6, (copy) v_u_115
+	local v_u_125 = v_u_34
+	if v_u_125 and not (v_u_35 or v_u_6.state.inClan) then
+		v_u_35 = true
+		local v126 = v_u_115
+		local v127 = {
+			["title"] = nil,
+			["body"] = "Join their guild?",
+			["emblem"] = nil,
+			["color"] = nil,
+			["primary"] = "Join",
+			["secondary"] = "Not now",
+			["onPrimary"] = nil
+		}
+		local v128 = v_u_125.friend
+		local v129 = v_u_125.name
+		local v130 = v_u_125.tag
+		v127.title = ("%* is in %*!"):format(v128, (v_u_6.fullName(v129, v130)))
+		v127.emblem = v_u_125.emblem
+		v127.color = v_u_125.color
+		function v127.onPrimary() -- name: onPrimary
+			-- upvalues: (ref) v_u_6, (copy) v_u_125
+			v_u_6.request("join", v_u_125.id)
+		end
+		v126("FriendGuild", v127)
+	end
+end
+local function v_u_138(p132) -- name: welcome
+	-- upvalues: (copy) v_u_27, (copy) v_u_6
+	local v133 = p132.clan
+	local v134 = v_u_27.show
+	local v135 = {
+		["emblem"] = nil,
+		["color"] = nil,
+		["level"] = nil,
+		["title"] = nil,
+		["primary"] = "Yes",
+		["emblem"] = v133.emblem,
+		["color"] = v133.color,
+		["level"] = v133.level
+	}
+	local v136 = v133.name
+	local v137 = v133.tag
+	v135.title = ("Welcome to %*!"):format((v_u_6.fullName(v136, v137)))
+	v134(v135)
+end
+local function v_u_141(p_u_139) -- name: invite
+	-- upvalues: (ref) v_u_30, (ref) v_u_32, (ref) v_u_29, (copy) v_u_7, (copy) v_u_6, (copy) v_u_27
+	local v140 = p_u_139.fr == true and (v_u_30 and true or false)
+	if v140 then
+		if os.clock() - v_u_32 > 60 then
+			v140 = not v_u_29
+		else
+			v140 = false
+		end
+	end
+	if v140 then
+		v_u_32 = os.clock()
+		v_u_27.show({
+			["title"] = nil,
+			["body"] = nil,
+			["emblem"] = nil,
+			["color"] = nil,
+			["primary"] = "Join",
+			["secondary"] = "No thanks",
+			["onPrimary"] = nil,
+			["onSecondary"] = nil,
+			["title"] = ("%* invited you!"):format(p_u_139.f),
+			["body"] = ("Join %*?"):format((v_u_6.fullName(p_u_139.nm, p_u_139.tg))),
+			["emblem"] = p_u_139.em,
+			["color"] = p_u_139.co,
+			["onPrimary"] = function() -- name: onPrimary
+				-- upvalues: (ref) v_u_6, (copy) p_u_139
+				v_u_6.request("respond", p_u_139.c, true)
+			end,
+			["onSecondary"] = function() -- name: onSecondary
+				-- upvalues: (ref) v_u_6, (copy) p_u_139
+				v_u_6.request("respond", p_u_139.c, false)
+			end
+		})
+	else
+		v_u_7.extraDot = true
+		v_u_7.paintDots(v_u_6.state)
+	end
+end
+function v_u_27.note(p142, p143) -- name: note
+	-- upvalues: (ref) v_u_30, (copy) v_u_124, (copy) v_u_3, (copy) v_u_131, (ref) v_u_29, (copy) v_u_6, (copy) v_u_28, (copy) v_u_97, (ref) v_u_99, (copy) v_u_141, (ref) v_u_34, (copy) v_u_27, (copy) v_u_115, (copy) v_u_8, (copy) v_u_40, (ref) v_u_31, (copy) v_u_5
+	local v144 = p143 or {}
+	if p142 == "arrived" then
+		if not v_u_30 then
+			v_u_30 = true
+			v_u_124()
+			task.spawn(function()
+				-- upvalues: (ref) v_u_3, (ref) v_u_131
+				while v_u_3:GetAttribute("InTutorial") do
+					task.wait(1)
+				end
+				v_u_131()
+			end)
+		end
+	elseif p142 == "results" then
+		if v_u_29 and v_u_29.joinKey == "GuildWeek" then
+			task.spawn(function()
+				-- upvalues: (ref) v_u_6, (ref) v_u_29, (ref) v_u_28, (ref) v_u_97
+				local v145 = v_u_6.request("weekCard")
+				if v145.ok then
+					local v146 = v145.data
+					if typeof(v146) == "table" and (v_u_29 and v_u_29.joinKey == "GuildWeek") then
+						local v147 = {
+							["week"] = v145.data,
+							["joinKey"] = "GuildWeek"
+						}
+						if v_u_29 and (v_u_29 ~= v147 and not v_u_29.joinKey) then
+							local v148 = v_u_28
+							local v149 = v_u_29
+							table.insert(v148, 1, v149)
+						end
+						v_u_97(v147)
+					end
+				end
+			end)
+		else
+			v_u_99()
+		end
+	elseif p142 == "invite" then
+		v_u_141(v144)
+		return
+	elseif p142 == "friendClan" then
+		v_u_34 = v144
+		return
+	elseif p142 == "firstHelp" then
+		v_u_6.state.helpedOnce = true
+		v_u_27.show({
+			["title"] = "You helped someone\'s butter! \240\159\142\137",
+			["body"] = nil,
+			["primary"] = "Yay!",
+			["body"] = ("%*\'s %* waxes faster thanks to you \240\159\146\155"):format(v144.owner or "Their", v144.butter or "butter")
+		})
+		return
+	elseif p142 == "goalIntro" then
+		v_u_115("GuildGoal", {
+			["title"] = "New: Daily Goal! \240\159\142\175",
+			["body"] = nil,
+			["primary"] = "Got it!",
+			["body"] = ("Guild quests fill your Guild Bank \226\173\144%*"):format(not v144.nextAt and "" or (" Today: %*/%*"):format(v144.total, v144.nextAt))
+		})
+		return
+	elseif v_u_30 then
+		if p142 == "finished" or p142 == "done" then
+			return
+		elseif p142 == "level" then
+			local v150 = v_u_6.state.clan
+			local v151 = v_u_5.perkLines(v144.level, true)
+			local v152 = v_u_27.show
+			local v153 = {
+				["title"] = nil,
+				["body"] = nil,
+				["emblem"] = nil,
+				["color"] = nil,
+				["level"] = nil,
+				["primary"] = "Yay!",
+				["title"] = ("Guild Level %*! \240\159\142\137"):format(v144.level),
+				["body"] = #v151 <= 0 and "Your guild earns more now!" or ("Everyone in the guild gets %*!"):format((table.concat(v151, ", ")))
+			}
+			local v154
+			if v150 then
+				v154 = v150.emblem
+			else
+				v154 = v150
+			end
+			v153.emblem = v154
+			if v150 then
+				v150 = v150.color
+			end
+			v153.color = v150
+			v153.level = v144.level
+			v152(v153)
+			return
+		elseif p142 == "removed" then
+			v_u_27.show({
+				["title"] = nil,
+				["body"] = "Find a new guild?",
+				["primary"] = "Join a guild",
+				["secondary"] = "OK",
+				["onPrimary"] = nil,
+				["title"] = v_u_40(v144),
+				["onPrimary"] = function() -- name: onPrimary
+					-- upvalues: (ref) v_u_6
+					v_u_6.request("cozy")
+				end
+			})
+			return
+		elseif p142 == "helped" then
+			v_u_8.show(v144)
+			return
+		elseif p142 == "thanks" then
+			local v155 = ("\240\159\146\155 %* said thank you!"):format(v144.name)
+			v_u_6.softAlert(v155)
+			return
+		elseif p142 == "hearts" then
+			local v156 = ("\240\159\146\150 %* guildmates loved your %*!"):format(v144.count, v144.butter or "news")
+			v_u_6.softAlert(v156)
+			return
+		elseif p142 == "task" then
+			local v157 = v144.goal
+			local v158 = typeof(v157) ~= "table" and "" or (not v157.nextAt and " \194\183 \240\159\142\175 Daily Goal maxed!" or (" \194\183 \240\159\142\175 Daily Goal %*/%*"):format(v157.total, v157.nextAt))
+			local v159 = ("\226\156\133 %*! +%* Guild Points%*"):format(v144.text, v144.points, v158)
+			v_u_6.softAlert(v159)
+			return
+		elseif p142 == "taskBonus" then
+			local v160 = ("\240\159\140\159 All tasks done! +%* Guild Points"):format(v144.points)
+			v_u_6.softAlert(v160)
+			return
+		elseif p142 == "finishedBy" then
+			local v161 = ("\226\156\168 %* finished your wax!"):format(v144.name)
+			v_u_6.softAlert(v161)
+		elseif p142 == "finishCredit" then
+			local v162 = ("\240\159\142\129 %* gave you a free Finish Wax!"):format(v144.name)
+			v_u_6.softAlert(v162)
+		end
+	else
+		local v163 = nil
+		if p142 == "helped" then
+			v_u_8.show(v144)
+		elseif p142 == "hearts" then
+			v163 = { "\240\159\146\150", (("%* guildmates loved your %*!"):format(v144.count, v144.butter or "news")) }
+		elseif p142 == "finishedBy" then
+			v163 = { "\226\156\168", (("%* finished your wax!"):format(v144.name)) }
+		elseif p142 == "finishCredit" then
+			v163 = { "\240\159\142\129", (("%* gave you a free Finish Wax!"):format(v144.name)) }
+		else
+			v163 = p142 == "removed" and { v144.why == "disbanded" and "\240\159\146\148" or "\240\159\145\139", (v_u_40(v144)) } or v163
+		end
+		if v163 then
+			local v164 = v_u_31.lines
+			table.insert(v164, v163)
+		end
+		return
+	end
+end
+function v_u_27.init() -- name: init
+	-- upvalues: (copy) v_u_9, (copy) v_u_105, (copy) v_u_24, (copy) v_u_6, (copy) v_u_25, (ref) v_u_33, (copy) v_u_138, (ref) v_u_30, (copy) v_u_10, (ref) v_u_29, (copy) v_u_28, (copy) v_u_97
+	v_u_9.init(function()
+		-- upvalues: (ref) v_u_105
+		v_u_105("primary")
+	end)
+	v_u_24.Activated:Connect(function()
+		-- upvalues: (ref) v_u_6, (ref) v_u_105
+		v_u_6.click()
+		v_u_105("primary")
+	end)
+	v_u_25.Activated:Connect(function()
+		-- upvalues: (ref) v_u_6, (ref) v_u_105
+		v_u_6.click()
+		v_u_105("secondary")
+	end)
+	v_u_6.onChanged(function(p165)
+		-- upvalues: (ref) v_u_33, (ref) v_u_138
+		if p165.loaded then
+			if v_u_33 == false and p165.inClan then
+				v_u_138(p165)
+			end
+			v_u_33 = p165.inClan == true
+		end
+	end)
+	if not v_u_30 then
+		v_u_10.expect("GuildWeek")
+		v_u_10.expect("GuildAway")
+	end
+	task.spawn(function()
+		-- upvalues: (ref) v_u_29, (ref) v_u_28, (ref) v_u_6, (ref) v_u_10, (ref) v_u_97
+		while true do
+			repeat
+				task.wait(1)
+			until not v_u_29 and #v_u_28 ~= 0 and not (v_u_6.Util.blocked() or v_u_10.busy())
+			v_u_97(table.remove(v_u_28, 1))
+		end
+	end)
+end
+return v_u_27

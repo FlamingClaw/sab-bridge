@@ -1,0 +1,223 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_3 = require(script.Parent:WaitForChild("TopbarIcon"))
+local v_u_4 = require(script.Parent:WaitForChild("DailyHandler"))
+local v_u_5 = require(script.Parent:WaitForChild("SettingsHandler"))
+local v_u_6 = require(script.Parent:WaitForChild("HalloweenHandler"))
+local v_u_7 = require(script.Parent:WaitForChild("UpdateLogHandler"))
+local v_u_8 = {}
+local v_u_9 = Color3.fromRGB(235, 70, 70)
+local function v_u_16(p10) -- name: makeDot
+	-- upvalues: (copy) v_u_9
+	local v11 = p10.widget
+	local v_u_12 = v11:FindFirstChild("AlertDot")
+	if not (v_u_12 and v_u_12:IsA("Frame")) then
+		v_u_12 = Instance.new("Frame")
+		v_u_12.Name = "AlertDot"
+		v_u_12.AnchorPoint = Vector2.new(1, 0)
+		v_u_12.Position = UDim2.new(1, -3, 0, 3)
+		v_u_12.Size = UDim2.fromOffset(14, 14)
+		v_u_12.BackgroundColor3 = v_u_9
+		v_u_12.BorderSizePixel = 0
+		v_u_12.ZIndex = 50
+		v_u_12.Visible = false
+		local v13 = Instance.new("UICorner")
+		v13.CornerRadius = UDim.new(1, 0)
+		v13.Parent = v_u_12
+		local v14 = Instance.new("UIStroke")
+		v14.Color = Color3.new(1, 1, 1)
+		v14.Thickness = 1.5
+		v14.Parent = v_u_12
+		v_u_12.Parent = v11
+	end
+	return function(p15)
+		-- upvalues: (ref) v_u_12
+		v_u_12.Visible = p15
+	end
+end
+local function v_u_31() -- name: setupDailyIcon
+	-- upvalues: (copy) v_u_4, (copy) v_u_8, (copy) v_u_3, (copy) v_u_16, (copy) v_u_2, (copy) v_u_1
+	v_u_4:init()
+	v_u_8.dailyIcon = v_u_3:new():setImage(71282119707608):setImageScale(1.15):setCaption("Daily"):setOrder(2):oneClick(true):bindEvent("selected", function()
+		-- upvalues: (ref) v_u_4
+		v_u_4:toggle()
+	end)
+	local v_u_17 = v_u_16(v_u_8.dailyIcon)
+	local v_u_18 = v_u_2:WaitForChild("DailyGui")
+	local v_u_19 = false
+	local v_u_20 = false
+	local function v23() -- name: updateDot
+		-- upvalues: (ref) v_u_4, (ref) v_u_19, (ref) v_u_20, (copy) v_u_18, (copy) v_u_17
+		local v21 = v_u_4:isReady()
+		if v21 and not v_u_19 then
+			v_u_20 = v_u_18.Visible
+		end
+		v_u_19 = v21
+		local v22 = v_u_17
+		if v21 then
+			v21 = not v_u_20
+		end
+		v22(v21)
+	end
+	v_u_18:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (copy) v_u_18, (ref) v_u_20, (ref) v_u_4, (ref) v_u_19, (copy) v_u_17
+		if v_u_18.Visible then
+			v_u_20 = true
+			local v24 = v_u_4:isReady()
+			if v24 and not v_u_19 then
+				v_u_20 = v_u_18.Visible
+			end
+			v_u_19 = v24
+			local v25 = v_u_17
+			if v24 then
+				v24 = not v_u_20
+			end
+			v25(v24)
+		end
+	end)
+	v_u_4.changed:Connect(v23)
+	local v26 = v_u_4:isReady()
+	local v27
+	if v26 and not v_u_19 then
+		v_u_20 = v_u_18.Visible
+		v27 = v_u_20
+	else
+		v27 = v_u_20
+	end
+	v_u_19 = v26
+	if v26 then
+		v26 = not v27
+	end
+	v_u_17(v26)
+	local function v29() -- name: updateEnabled
+		-- upvalues: (ref) v_u_1, (ref) v_u_8
+		local v28 = not v_u_1:GetAttribute("InTutorial")
+		v_u_8.dailyIcon:setEnabled(v28)
+	end
+	local v30 = not v_u_1:GetAttribute("InTutorial")
+	v_u_8.dailyIcon:setEnabled(v30)
+	v_u_1:GetAttributeChangedSignal("InTutorial"):Connect(v29)
+end
+local function v_u_52() -- name: setupHalloweenIcon
+	-- upvalues: (copy) v_u_6, (copy) v_u_3, (copy) v_u_8, (copy) v_u_16, (copy) v_u_2, (copy) v_u_1
+	v_u_6:init()
+	local v_u_32 = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("HalloweenConfig"))
+	if workspace:GetServerTimeNow() < v_u_32.claimEndsAt then
+		local v_u_33 = v_u_3:new():setImage(113982559966242):setImageScale(1.15):setCaption("Halloween"):setOrder(1):oneClick(true):bindEvent("selected", function()
+			-- upvalues: (ref) v_u_6
+			v_u_6:toggle()
+		end)
+		v_u_8.halloweenIcon = v_u_33
+		local v_u_34 = v_u_16(v_u_33)
+		local v_u_35 = v_u_2:WaitForChild("HalloweenGui")
+		local v_u_36 = 0
+		local function v38() -- name: updateDot
+			-- upvalues: (ref) v_u_6, (copy) v_u_35, (ref) v_u_36, (copy) v_u_34
+			local v37 = v_u_6:readyCount()
+			if v_u_35.Visible or v37 < v_u_36 then
+				v_u_36 = v37
+			end
+			v_u_34(v_u_36 < v37)
+		end
+		v_u_35:GetPropertyChangedSignal("Visible"):Connect(v38)
+		v_u_6.changed:Connect(v38)
+		local v39 = v_u_6:readyCount()
+		if v_u_35.Visible or v39 < v_u_36 then
+			v_u_36 = v39
+		end
+		v_u_34(v_u_36 < v39)
+		local function v43() -- name: updateEnabled
+			-- upvalues: (copy) v_u_33, (copy) v_u_32, (ref) v_u_6, (ref) v_u_1
+			local v40 = v_u_33
+			local v41 = workspace:GetServerTimeNow()
+			local v42
+			if v41 < v_u_32.endsAt then
+				v42 = true
+			elseif v41 < v_u_32.claimEndsAt then
+				v42 = v_u_6:readyCount() > 0
+			else
+				v42 = false
+			end
+			if v42 then
+				v42 = not v_u_1:GetAttribute("InTutorial")
+			end
+			v40:setEnabled(v42)
+		end
+		local v44 = workspace:GetServerTimeNow()
+		local v45
+		if v44 < v_u_32.endsAt then
+			v45 = true
+		elseif v44 < v_u_32.claimEndsAt then
+			v45 = v_u_6:readyCount() > 0
+		else
+			v45 = false
+		end
+		if v45 then
+			v45 = not v_u_1:GetAttribute("InTutorial")
+		end
+		v_u_33:setEnabled(v45)
+		v_u_1:GetAttributeChangedSignal("InTutorial"):Connect(v43)
+		v_u_1:GetAttributeChangedSignal("HalloweenReady"):Connect(v43)
+		task.spawn(function()
+			-- upvalues: (copy) v_u_32, (copy) v_u_33, (ref) v_u_6, (ref) v_u_1
+			while workspace:GetServerTimeNow() < v_u_32.claimEndsAt do
+				task.wait(1)
+				local v46 = v_u_33
+				local v47 = workspace:GetServerTimeNow()
+				local v48
+				if v47 < v_u_32.endsAt then
+					v48 = true
+				elseif v47 < v_u_32.claimEndsAt then
+					v48 = v_u_6:readyCount() > 0
+				else
+					v48 = false
+				end
+				if v48 then
+					v48 = not v_u_1:GetAttribute("InTutorial")
+				end
+				v46:setEnabled(v48)
+			end
+			local v49 = v_u_33
+			local v50 = workspace:GetServerTimeNow()
+			local v51
+			if v50 < v_u_32.endsAt then
+				v51 = true
+			elseif v50 < v_u_32.claimEndsAt then
+				v51 = v_u_6:readyCount() > 0
+			else
+				v51 = false
+			end
+			if v51 then
+				v51 = not v_u_1:GetAttribute("InTutorial")
+			end
+			v49:setEnabled(v51)
+		end)
+	end
+end
+local function v_u_55() -- name: setupUpdatesIcon
+	-- upvalues: (copy) v_u_7, (copy) v_u_3, (copy) v_u_8, (copy) v_u_1
+	v_u_7:init()
+	local v_u_53 = v_u_3:new():setImage(95337248655033):setImageScale(1.15):setCaption("Updates"):setOrder(4):oneClick(true):bindEvent("selected", function()
+		-- upvalues: (ref) v_u_7
+		v_u_7.toggle()
+	end)
+	v_u_8.updatesIcon = v_u_53
+	local function v54() -- name: updateEnabled
+		-- upvalues: (copy) v_u_53, (ref) v_u_1
+		v_u_53:setEnabled(not v_u_1:GetAttribute("InTutorial"))
+	end
+	v_u_53:setEnabled(not v_u_1:GetAttribute("InTutorial"))
+	v_u_1:GetAttributeChangedSignal("InTutorial"):Connect(v54)
+end
+function v_u_8.init(_) -- name: init
+	-- upvalues: (copy) v_u_52, (copy) v_u_31, (copy) v_u_5, (copy) v_u_8, (copy) v_u_3, (copy) v_u_55
+	v_u_52()
+	v_u_31()
+	v_u_5:init()
+	v_u_8.settingsIcon = v_u_3:new():setImage(89734472405776):setImageScale(1.15):setCaption("Settings"):setOrder(3):oneClick(true):bindEvent("selected", function()
+		-- upvalues: (ref) v_u_5
+		v_u_5.toggle()
+	end)
+	v_u_55()
+end
+return v_u_8

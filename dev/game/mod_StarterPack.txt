@@ -1,0 +1,11 @@
+-- DATA
+{
+  butter = "MarshmellowButter",
+  cash = 10000,
+}
+
+-- DECOMPILED
+return {
+	["butter"] = "MarshmellowButter",
+	["cash"] = 10000
+}

@@ -1,0 +1,429 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = game:GetService("GuiService")
+local v_u_6 = game:GetService("UserInputService")
+local v_u_7 = v_u_1.LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local v_u_8 = v_u_7:WaitForChild("GiftRevealGui")
+local v_u_9 = v_u_7:WaitForChild("GiftThanksGui")
+local v_u_10 = v_u_8:WaitForChild("Stage")
+local v_u_11 = v_u_10:WaitForChild("Box")
+local v_u_12 = v_u_10:WaitForChild("ItemImage")
+local v_u_13 = v_u_10:WaitForChild("ItemView")
+local v_u_14 = v_u_10:WaitForChild("ItemLabel")
+local v_u_15 = v_u_10:WaitForChild("From")
+local v_u_16 = v_u_10:WaitForChild("NoteLabel")
+local v_u_17 = v_u_10:WaitForChild("ThanksButton")
+local v_u_18 = v_u_10:WaitForChild("CloseButton")
+local v_u_19 = v2:WaitForChild("Remotes")
+local v_u_20 = v2:WaitForChild("Assets")
+local v21 = v2:WaitForChild("SFX")
+local v_u_22 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_23 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("GiftText"))
+local v_u_24 = require(script.Parent:WaitForChild("JoinQueue"))
+local v_u_25 = require(script:WaitForChild("Hud"))
+local v_u_26 = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_27 = TweenInfo.new(0.35, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local v_u_28 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_29 = TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_30 = TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+local v_u_31 = v21:WaitForChild("DoneSound"):Clone()
+v_u_31.Volume = 0.35
+v_u_31.Parent = workspace
+local v_u_32 = {
+	["LuckRoll"] = function() -- name: LuckRoll
+		-- upvalues: (copy) v_u_20
+		return v_u_20.Plot.Lever
+	end,
+	["PopIt"] = function() -- name: PopIt
+		-- upvalues: (copy) v_u_20
+		return v_u_20.LimitedSquishy.PopItButter
+	end,
+	["Keyboard"] = function() -- name: Keyboard
+		-- upvalues: (copy) v_u_20
+		return v_u_20.LimitedSquishy.KeyboardButter
+	end,
+	["Witchy"] = function() -- name: Witchy
+		-- upvalues: (copy) v_u_20
+		return v_u_20.Squishies:FindFirstChild("WitchyPumpkinButter") or v_u_20.LimitedSquishy:FindFirstChild("WitchyPumpkinButter")
+	end
+}
+local v_u_33 = {
+	["HalloweenPro"] = "rbxassetid://75707087008918"
+}
+local v_u_34 = {
+	["StarterPack"] = { "StarterPackCard" },
+	["VIP"] = { "VipCard" },
+	["AutoRoll"] = { "UpgradesRow2", "AutoRollCard" },
+	["FastWax"] = { "UpgradesRow2", "FastWaxCard" },
+	["SuperFastWax"] = { "UpgradesRow2", "FastWaxCard" },
+	["MoneyMult"] = { "MoneyMultCard" },
+	["MoneyPack1"] = { "BoostRow", "BoostCard1" },
+	["MoneyPack2"] = { "BoostRow", "BoostCard2" },
+	["MoneyPack3"] = { "BoostRow", "BoostCard3" }
+}
+local v35 = {}
+local v_u_36 = {}
+local v_u_37 = nil
+local v_u_38 = false
+local v_u_39 = {}
+local v_u_40 = false
+local function v_u_52(p41, p_u_42) -- name: showItem
+	-- upvalues: (copy) v_u_12, (copy) v_u_13, (copy) v_u_20, (copy) v_u_32, (copy) v_u_22, (copy) v_u_33, (copy) v_u_7, (copy) v_u_34, (copy) v_u_11
+	v_u_12.Visible = false
+	v_u_13.Visible = false
+	local v43
+	if p41 == "Butter" and p_u_42 and (v_u_20.Squishies:FindFirstChild(p_u_42) or v_u_20.LimitedSquishy:FindFirstChild(p_u_42)) then
+		v43 = function()
+			-- upvalues: (copy) p_u_42, (ref) v_u_20
+			local v44 = p_u_42
+			return v_u_20.Squishies:FindFirstChild(v44) or v_u_20.LimitedSquishy:FindFirstChild(v44)
+		end
+	else
+		v43 = v_u_32[p41]
+	end
+	if v43 then
+		local v45 = {}
+		for _, v46 in v_u_13:GetChildren() do
+			if not v46:IsA("UIComponent") then
+				continue
+			end
+			v46.Parent = nil
+			table.insert(v45, v46)
+		end
+		v_u_22.showModel(v_u_13, v43())
+		for _, v47 in v45 do
+			v47.Parent = v_u_13
+		end
+		v_u_13.Visible = true
+		return v_u_13
+	end
+	if v_u_33[p41] then
+		v_u_12.Image = v_u_33[p41]
+		v_u_12.Visible = true
+		return v_u_12
+	end
+	local v48 = v_u_7.ShopGui.List
+	for _, v49 in v_u_34[p41] or {} do
+		if not v48 then
+			continue
+		end
+		v48 = v48:FindFirstChild(v49)
+	end
+	if v48 then
+		v48 = v48:FindFirstChild("IconImage")
+	end
+	local v50 = v_u_12
+	local v51
+	if v48 then
+		v51 = v48.Image
+	else
+		v51 = v_u_11.Image
+	end
+	v50.Image = v51
+	v_u_12.Visible = true
+	return v_u_12
+end
+local v_u_53 = nil
+local v_u_54 = nil
+local function v_u_56() -- name: close
+	-- upvalues: (ref) v_u_37, (copy) v_u_5, (copy) v_u_8, (copy) v_u_4, (copy) v_u_10, (copy) v_u_28, (copy) v_u_27, (copy) v_u_36, (copy) v_u_24, (ref) v_u_53, (copy) v_u_25
+	if v_u_37 then
+		v_u_37 = nil
+		if v_u_5.SelectedObject and v_u_5.SelectedObject:IsDescendantOf(v_u_8) then
+			v_u_5.SelectedObject = nil
+		end
+		v_u_4:Create(v_u_10.UIScale, v_u_28, {
+			["Scale"] = 0.7
+		}):Play()
+		local v55 = v_u_4:Create(v_u_8, v_u_27, {
+			["BackgroundTransparency"] = 1
+		})
+		v55.Completed:Once(function()
+			-- upvalues: (ref) v_u_8, (ref) v_u_36, (ref) v_u_24, (ref) v_u_53, (ref) v_u_37, (ref) v_u_25
+			v_u_8.Visible = false
+			if #v_u_36 == 0 then
+				v_u_24.done("Gift")
+			elseif not v_u_24.screenBusy() then
+				v_u_53()
+			end
+			if not v_u_37 then
+				v_u_25.show()
+			end
+		end)
+		v55:Play()
+	end
+end
+v_u_53 = function()
+	-- upvalues: (ref) v_u_37, (copy) v_u_36, (ref) v_u_38, (copy) v_u_10, (copy) v_u_14, (copy) v_u_15, (copy) v_u_16, (copy) v_u_12, (copy) v_u_13, (copy) v_u_18, (copy) v_u_17, (copy) v_u_11, (copy) v_u_1, (ref) v_u_54, (copy) v_u_8, (copy) v_u_25, (copy) v_u_6, (copy) v_u_5, (copy) v_u_4, (copy) v_u_27, (copy) v_u_26, (copy) v_u_19, (copy) v_u_56
+	if not v_u_37 and #v_u_36 ~= 0 then
+		v_u_37 = table.remove(v_u_36, 1)
+		v_u_38 = false
+		v_u_10.TopLabel.Text = "You got a gift!"
+		v_u_10.TapLabel.Visible = true
+		v_u_14.Visible = false
+		v_u_15.Visible = false
+		v_u_16.Visible = false
+		v_u_12.Visible = false
+		v_u_13.Visible = false
+		v_u_18.Visible = false
+		v_u_17.Visible = false
+		local v57 = v_u_18
+		local v58
+		if v_u_17.Visible then
+			v58 = UDim2.fromScale(0.73, 0.91)
+		else
+			v58 = UDim2.fromScale(0.5, 0.91)
+		end
+		v57.Position = v58
+		v_u_11.Visible = true
+		v_u_11.UIScale.Scale = 1
+		v_u_17.TextLabel.Text = "Say Thanks \226\153\165"
+		v_u_15.FromLabel.Text = (v_u_37.fromUserId or 0) <= 0 and "A gift for you!" or ("From %*"):format(v_u_37.fromName)
+		local v_u_59 = v_u_15.Avatar
+		local v_u_60 = v_u_37.fromUserId or 0
+		v_u_59.Image = ""
+		if v_u_60 > 0 then
+			task.spawn(function()
+				-- upvalues: (ref) v_u_1, (copy) v_u_60, (copy) v_u_59
+				local function v61()
+					-- upvalues: (ref) v_u_1, (ref) v_u_60
+					return v_u_1:GetUserThumbnailAsync(v_u_60, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+				end
+				local v62, v63 = pcall(v61)
+				if v62 then
+					v_u_59.Image = v63
+				else
+					print((("GiftRevealHandler: failed to get the headshot of %*: %*"):format(v_u_60, v63)))
+				end
+			end)
+		end
+		v_u_15.Avatar.Visible = (v_u_37.fromUserId or 0) > 0
+		if v_u_37.key == "Butter" then
+			v_u_38 = true
+			v_u_11.Visible = false
+			v_u_10.TapLabel.Visible = false
+			v_u_54()
+		end
+		v_u_8.BackgroundTransparency = 1
+		v_u_10.UIScale.Scale = 0.6
+		v_u_8.Visible = true
+		v_u_25.hide()
+		if v_u_11.Visible then
+			local v64 = v_u_11
+			if v_u_6:GetLastInputType().Name:sub(1, 7) == "Gamepad" and v64.Visible then
+				v_u_5.SelectedObject = v64
+			end
+		end
+		v_u_4:Create(v_u_8, v_u_27, {
+			["BackgroundTransparency"] = 0.35
+		}):Play()
+		v_u_4:Create(v_u_10.UIScale, v_u_26, {
+			["Scale"] = 1
+		}):Play()
+		local v_u_65 = v_u_37
+		task.delay(20, function()
+			-- upvalues: (ref) v_u_37, (copy) v_u_65, (ref) v_u_17, (ref) v_u_19, (ref) v_u_56
+			if v_u_37 == v_u_65 then
+				if v_u_37 and ((v_u_37.fromUserId or 0) > 0 and v_u_17.TextLabel.Text == "Say Thanks \226\153\165") then
+					v_u_19:WaitForChild("GiftThanks"):FireServer(v_u_37.giftId)
+					v_u_17.TextLabel.Text = "Thanks sent \226\153\165"
+				end
+				v_u_56()
+			end
+		end)
+	end
+end
+v_u_54 = function() -- name: reveal
+	-- upvalues: (copy) v_u_31, (copy) v_u_52, (ref) v_u_37, (copy) v_u_4, (copy) v_u_29, (copy) v_u_10, (copy) v_u_14, (copy) v_u_15, (copy) v_u_16, (copy) v_u_23, (copy) v_u_18, (copy) v_u_17, (copy) v_u_6, (copy) v_u_5
+	v_u_31:Play()
+	local v66 = v_u_52(v_u_37.key, v_u_37.butter)
+	v66.UIScale.Scale = 0
+	v_u_4:Create(v66.UIScale, v_u_29, {
+		["Scale"] = 1
+	}):Play()
+	v_u_10.TopLabel.Text = "You got..."
+	v_u_14.Text = v_u_37.itemName
+	v_u_14.Visible = true
+	v_u_15.Visible = true
+	local v67 = v_u_16
+	local v68 = v_u_37.note
+	local v69
+	if typeof(v68) == "string" then
+		v69 = v_u_37.note
+	else
+		v69 = v_u_23.forRecipient(v_u_37.key) or ""
+	end
+	v67.Text = v69
+	v_u_16.Visible = v_u_16.Text ~= ""
+	v_u_18.Visible = true
+	local v70 = v_u_17
+	local v71
+	if v_u_37 == nil then
+		v71 = false
+	else
+		v71 = (v_u_37.fromUserId or 0) > 0
+	end
+	v70.Visible = v71
+	local v72 = v_u_18
+	local v73
+	if v_u_17.Visible then
+		v73 = UDim2.fromScale(0.73, 0.91)
+	else
+		v73 = UDim2.fromScale(0.5, 0.91)
+	end
+	v72.Position = v73
+	local v74
+	if v_u_17.Visible then
+		v74 = v_u_17
+	else
+		v74 = v_u_18
+	end
+	if v_u_6:GetLastInputType().Name:sub(1, 7) == "Gamepad" and v74.Visible then
+		v_u_5.SelectedObject = v74
+	end
+end
+local function v_u_77() -- name: open
+	-- upvalues: (ref) v_u_37, (ref) v_u_38, (copy) v_u_10, (copy) v_u_4, (copy) v_u_11, (copy) v_u_28, (ref) v_u_54
+	if v_u_37 and not v_u_38 then
+		v_u_38 = true
+		v_u_10.TapLabel.Visible = false
+		local v75 = v_u_37
+		local v76 = v_u_4:Create(v_u_11.UIScale, v_u_28, {
+			["Scale"] = 0
+		})
+		v76:Play()
+		v76.Completed:Wait()
+		if v_u_37 == v75 then
+			v_u_11.Visible = false
+			v_u_54()
+		end
+	else
+		return
+	end
+end
+local function v_u_85() -- name: showThanksCard
+	-- upvalues: (ref) v_u_40, (copy) v_u_39, (copy) v_u_9, (copy) v_u_1, (copy) v_u_31, (copy) v_u_4, (copy) v_u_30, (copy) v_u_85
+	if not v_u_40 and #v_u_39 ~= 0 then
+		v_u_40 = true
+		local v78 = table.remove(v_u_39, 1)
+		v_u_9.MessageLabel.Text = v78.message or ("%* says thank you for the %*!"):format(v78.fromName, v78.itemName)
+		local v_u_79 = v_u_9.Avatar
+		local v_u_80 = v78.fromUserId or 0
+		v_u_79.Image = ""
+		if v_u_80 > 0 then
+			task.spawn(function()
+				-- upvalues: (ref) v_u_1, (copy) v_u_80, (copy) v_u_79
+				local function v81()
+					-- upvalues: (ref) v_u_1, (ref) v_u_80
+					return v_u_1:GetUserThumbnailAsync(v_u_80, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150)
+				end
+				local v82, v83 = pcall(v81)
+				if v82 then
+					v_u_79.Image = v83
+				else
+					print((("GiftRevealHandler: failed to get the headshot of %*: %*"):format(v_u_80, v83)))
+				end
+			end)
+		end
+		v_u_9.Position = UDim2.fromScale(0.5, 1.25)
+		v_u_9.Visible = true
+		v_u_31:Play()
+		v_u_4:Create(v_u_9, v_u_30, {
+			["Position"] = UDim2.fromScale(0.5, 0.86)
+		}):Play()
+		task.delay(5, function()
+			-- upvalues: (ref) v_u_4, (ref) v_u_9, (ref) v_u_30, (ref) v_u_40, (ref) v_u_85
+			local v84 = v_u_4:Create(v_u_9, v_u_30, {
+				["Position"] = UDim2.fromScale(0.5, 1.25)
+			})
+			v84.Completed:Once(function()
+				-- upvalues: (ref) v_u_9, (ref) v_u_40, (ref) v_u_85
+				v_u_9.Visible = false
+				v_u_40 = false
+				v_u_85()
+			end)
+			v84:Play()
+		end)
+	end
+end
+function v35.init(_) -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_9, (copy) v_u_22, (ref) v_u_37, (copy) v_u_36, (copy) v_u_56, (copy) v_u_19, (copy) v_u_24, (ref) v_u_53, (copy) v_u_39, (copy) v_u_85, (copy) v_u_11, (copy) v_u_77, (copy) v_u_17, (copy) v_u_18, (copy) v_u_3, (copy) v_u_10
+	v_u_8.Visible = false
+	v_u_9.Visible = false
+	v_u_22.registerExclusive(v_u_8, function()
+		-- upvalues: (ref) v_u_37, (ref) v_u_36, (ref) v_u_56
+		if v_u_37 then
+			local v86 = v_u_36
+			local v87 = v_u_37
+			table.insert(v86, 1, v87)
+		end
+		v_u_56()
+	end)
+	v_u_19:WaitForChild("GiftReceived").OnClientEvent:Connect(function(p88)
+		-- upvalues: (ref) v_u_36, (ref) v_u_24, (ref) v_u_53, (ref) v_u_8
+		if typeof(p88) == "table" then
+			local v89 = v_u_36
+			table.insert(v89, p88)
+			local v90 = {
+				["open"] = v_u_53,
+				["shown"] = function() -- name: shown
+					-- upvalues: (ref) v_u_8
+					return v_u_8.Visible
+				end
+			}
+			v_u_24.request("Gift", v90)
+		end
+	end)
+	v_u_19:WaitForChild("GiftThanked").OnClientEvent:Connect(function(p91)
+		-- upvalues: (ref) v_u_39, (ref) v_u_85
+		if typeof(p91) == "table" then
+			local v92 = v_u_39
+			table.insert(v92, p91)
+			v_u_85()
+		end
+	end)
+	v_u_11.Activated:Connect(function()
+		-- upvalues: (ref) v_u_77
+		task.spawn(v_u_77)
+	end)
+	v_u_8.InputBegan:Connect(function(p93)
+		-- upvalues: (ref) v_u_77
+		if p93.UserInputType == Enum.UserInputType.MouseButton1 or p93.UserInputType == Enum.UserInputType.Touch then
+			task.spawn(v_u_77)
+		end
+	end)
+	v_u_17.Activated:Connect(function()
+		-- upvalues: (ref) v_u_37, (ref) v_u_17, (ref) v_u_19, (ref) v_u_22, (ref) v_u_56
+		local v94
+		if v_u_37 and ((v_u_37.fromUserId or 0) > 0 and v_u_17.TextLabel.Text == "Say Thanks \226\153\165") then
+			v_u_19:WaitForChild("GiftThanks"):FireServer(v_u_37.giftId)
+			v_u_17.TextLabel.Text = "Thanks sent \226\153\165"
+			v94 = true
+		else
+			v94 = false
+		end
+		if v94 then
+			v_u_22.click()
+			task.delay(0.9, v_u_56)
+		end
+	end)
+	v_u_18.Activated:Connect(function()
+		-- upvalues: (ref) v_u_22, (ref) v_u_56
+		v_u_22.click()
+		v_u_56()
+	end)
+	v_u_3.RenderStepped:Connect(function(p95)
+		-- upvalues: (ref) v_u_8, (ref) v_u_10, (ref) v_u_11
+		if v_u_8.Visible then
+			v_u_10.Rays.Rotation = (v_u_10.Rays.Rotation + p95 * 12) % 360
+			if v_u_11.Visible then
+				local v96 = v_u_11
+				local v97 = os.clock() * 2.2
+				v96.Rotation = math.sin(v97) * 5
+			end
+		end
+	end)
+end
+return v35

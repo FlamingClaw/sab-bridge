@@ -1,0 +1,154 @@
+== player attributes (86)
+  AtOwnLever=false
+  AutoRoll=true
+  AutoRollOn=true
+  AutoRollRules=adv:;butters:SushiButter;crates:DotonboriCrate
+  AutoRollStop=Picnic
+  BaseSkin=Legendary
+  BestRarity=Dotonbori
+  BoardHideAt=0
+  BoardHideEver=true
+  BoardHideOn=false
+  BoardRankMoney=61
+  BoardRankStackIncome=77
+  BoardValueMoney=4.727941207644446e+24
+  BoardValueStackIncome=40750000000000000000
+  CmdrAdmin=false
+  DailyBoostEndsAt=1795400511
+  DailyBoostMult=2
+  DailyButter=SushiButter
+  DailyClaimable=false
+  DailyDay=3
+  DailyWeeks=1
+  EditStackUnlockAt=5
+  EditStackUnlocked=true
+  FastWax=true
+  FinishAllCredits=0
+  FinishAllProduct=3729574207
+  FinishCredits=0
+  FriendBoost=15
+  FusePass=true
+  GoldenPulls=0
+  GraphicsLow=true
+  GuildUpGlaze=0.03
+  GuildUpMoney=0.06
+  HalloweenRank=12
+  HalloweenReady=0
+  IncomePerSecond=124132389200000000000
+  IndexRows=Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sug
+  Loaded=true
+  LuckPercent=100
+  LuckRange=7|11
+  MoneyMult=32
+  MoneyMultLevel=6
+  MusicOn=false
+  NightMode=true
+  OfflineBoosts=+50% VIP · +35% guild
+  OfflineEarnings=0
+  OfflineSeconds=90
+  PaidRandomRestricted=false
+  PantryCount=0
+  PantrySize=6
+  PerfPromptDeclinedAt=0
+  PetCratePulls=9
+  PetEquipBought=3
+  PetExtraRolls=0
+  PetGlazeBonus=0
+  PetGlazeUp=0
+  PetIncomeMult=1.6
+  PetIndexRows=Common,Rare,Epic,Legendary,Mythic,Exotic,Cosmic
+  PetInventory100=true
+  PetInventory50=true
+  PetLongWax=0.3
+  PetOfflineMult=1
+  PetPriceMult=1
+  PetPullCount=72406
+  PetRollSpeed=0
+  PetSocialWax=0.30000000000000004
+  PetWaxSpeed=0
+  PetWishCredits=0
+  PetsData={"pets":[{"ageSeconds":32010,"name":"Parrot","variant":"","i
+  PlotNumber=3
+  SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"NightMode":tr
+  SeeCrates=true
+  StackCapacity=150
+  StackMode=Tower
+  StackPacks=10
+  StarterPackBought=false
+  SteadyIncomePerSecond=107941207999999980000
+  ThanksgivingRank=15
+  ThanksgivingReady=1
+  TradeRequestsOff=false
+  UpdateLogNew=true
+  VIP=true
+  WaxHelpOff=false
+  WaxHelpWasOff=false
+  WaxStations=24
+  WaxingCount=24
+== modules
+  ReplicatedStorage.CmdrClient.Commands.petfill
+  ReplicatedStorage.CmdrClient.Commands.petgo
+  ReplicatedStorage.CmdrClient.Commands.petreset
+  ReplicatedStorage.CmdrClient.Commands.petgive
+  ReplicatedStorage.CmdrClient.Commands.petfuseready
+  ReplicatedStorage.CmdrClient.Commands.petpowerreset
+  ReplicatedStorage.CmdrClient.Commands.petwish
+  ReplicatedStorage.CmdrClient.Commands.petwishreset
+  ReplicatedStorage.CmdrClient.Commands.decorshop
+  ReplicatedStorage.CmdrClient.Commands.fusepass
+  ReplicatedStorage.CmdrClient.Commands.fusepassreset
+  ReplicatedStorage.CmdrClient.Types.petspot
+  ReplicatedStorage.CmdrClient.Types.petspecies
+  ReplicatedStorage.CmdrClient.Types.petsize
+  ReplicatedStorage.CmdrClient.Types.fusepasstier
+  ReplicatedStorage.Modules.TimeSkipProducts
+  ReplicatedStorage.Modules.ShopProducts
+  ReplicatedStorage.Modules.GamepassPerks
+  ReplicatedStorage.Modules.PetInfo
+  ReplicatedStorage.Modules.PetAnimations
+  ReplicatedStorage.Modules.SeasonPass
+== PetInfo keys: AgeFirstSeconds:number AgeGrowth:number CappedKinds:table Caps:table CosmicCaps:table EquipSlots:table FuseNeed:table Genders:table HeadStartShare:number HugeCaps:table HugeRecipe:string HugeRecipes:table LongWaxSeconds:number LoveEnabled:boolean MaxAge:number MaxOwned:number NameMaxLength:number Order:table Pets:table Rarities:table RenameCash:number Restock:table Rigs:table SellShare:number Slots:table SpacePasses:table Spawn:table StillBones:table Variants:table WalkSeconds:number Wish:table activeWish:function age:function applyCap:function boostValue:function cap:function capGroup:function capKey:function capLine:function capText:function crateBonus:function describe:function equipBought:function equippedHugeKeys:function fuseNeed:function fuseResult:function hugeKeys:function hugeLine:function isMaxedFor:function maxEquipped:function maxOwned:function maxedGroups:function nextSpacePass:function rarityRank:function socialGiver:function spawnOdds:function wishMult:function wishPrice:function
+-- Variants
+  Big = {
+    chance = 0.05
+    minAdd = 1
+    mult = 1.5
+    scale = 1.35
+  }
+  Huge = {
+    chance = 0
+    minAdd = 2
+    mult = 1.75
+    scale = 1.7
+  }
+-- HugeRecipe
+  Ladder
+-- Caps
+  cashGiftPerMinute = 9
+  cratePulls = 4
+  glaze = 0.25
+  glazeUp = 0.5
+  headStart = 0.4
+  income = 0.5
+  longWax = 0.3
+  luck = 3
+  newFind = 2
+  offline = 1
+  price = 0.25
+  rollSpeed = 0.4
+  waxSpeed = 0.25
+  waxStirPerMinute = 30
+-- FuseNeed
+  base = 7
+  pro = 3
+  regular = 5
+-- Rarities
+  1 = Common
+  2 = Rare
+  3 = Epic
+  4 = Legendary
+  5 = Mythic
+  6 = Exotic
+  7 = Cosmic
+-- Slots
+  start = 3

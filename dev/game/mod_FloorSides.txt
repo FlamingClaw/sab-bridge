@@ -1,0 +1,81 @@
+-- DATA
+{
+  Sides = {
+    [1] = "Left",
+    [2] = "Right",
+  },
+  getFloor = function(function: 0x77cfb349d7c528a4),
+  getRingCenter = function(function: 0x98c92e62fb8fd620),
+  getSide = function(function: 0x9fce1aa398c3d552),
+  getSpot = function(function: 0x0c6be47dba805193),
+}
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("PlotInfo"))
+local v_u_2 = {
+	[2] = {
+		["Left"] = Vector3.new(-39.6, 0.2, 38.2),
+		["Right"] = Vector3.new(46, 0.2, 31)
+	},
+	[3] = {
+		["Left"] = Vector3.new(-54.9, 0.2, 3.8),
+		["Right"] = Vector3.new(54.9, 0.2, 3.8)
+	}
+}
+local v_u_22 = {
+	["Sides"] = { "Left", "Right" },
+	["getRingCenter"] = function(p3, p4) -- name: getRingCenter
+		-- upvalues: (copy) v_u_1
+		local v5 = v_u_1.floors[p4]
+		if v5 then
+			v5 = p3:FindFirstChild(v5.deck)
+		end
+		if v5 then
+			v5 = v5:FindFirstChild("RingCenter")
+		end
+		if v5 and v5:IsA("BasePart") then
+			return v5
+		else
+			return nil
+		end
+	end,
+	["getFloor"] = function(p6, p7) -- name: getFloor
+		-- upvalues: (copy) v_u_22, (copy) v_u_2
+		local v8 = p6:GetAttribute("FloorsUnlocked")
+		if typeof(v8) ~= "number" then
+			return nil
+		end
+		for v9 = v8, 2, -1 do
+			local v10 = v_u_22.getRingCenter(p6, v9)
+			if not v10 or (not v_u_2[v9] or p7.Y < v10.Position.Y - 1.5) then
+				continue
+			end
+			local v11 = p7.X - v10.Position.X
+			local v12 = p7.Z - v10.Position.Z
+			if Vector3.new(v11, 0, v12).Magnitude > 80 then
+				continue
+			end
+			return v9
+		end
+		return nil
+	end,
+	["getSide"] = function(p13, p14, p15) -- name: getSide
+		-- upvalues: (copy) v_u_22
+		local v16 = v_u_22.getRingCenter(p13, p14)
+		return v16 and (v16.CFrame:PointToObjectSpace(p15).X < 0 and "Left" or "Right") or nil
+	end,
+	["getSpot"] = function(p17, p18, p19) -- name: getSpot
+		-- upvalues: (copy) v_u_22, (copy) v_u_2
+		local v20 = v_u_22.getRingCenter(p17, p18)
+		local v21 = v_u_2[p18]
+		if v21 then
+			v21 = v21[p19]
+		end
+		if v20 and v21 then
+			return v20.CFrame:PointToWorldSpace(v21)
+		else
+			return nil
+		end
+	end
+}
+return v_u_22

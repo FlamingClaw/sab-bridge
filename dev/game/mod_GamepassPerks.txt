@@ -1,0 +1,87 @@
+-- DATA
+{
+  fastWaxMult = 0.6666666666666666,
+  getMoneyMult = function(function: 0xc5276dc672fae027),
+  getPourDuration = function(function: 0xd32f053ebe3e363c),
+  getWaxBoostMult = function(function: 0x30f044007197e2ad),
+  getWaxDuration = function(function: 0xe1b310e417267584),
+  getWaxPassMult = function(function: 0x63a5081c3e24535b),
+  quickWaxDuration = 10,
+  superFastWaxMult = 0.5,
+  tutorialButter = "SaltedButter",
+  tutorialWaxDuration = 6,
+  vipMoneyMult = 1.5,
+  waxBoostMult = 0.5,
+}
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("SquishyInfo"))
+local v_u_2 = require(script.Parent:WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent:WaitForChild("PetInfo"))
+local v_u_17 = {
+	["vipMoneyMult"] = 1.5,
+	["fastWaxMult"] = 0.6666666666666666,
+	["superFastWaxMult"] = 0.5,
+	["tutorialButter"] = "SaltedButter",
+	["tutorialWaxDuration"] = 6,
+	["quickWaxDuration"] = 10,
+	["getMoneyMult"] = function(p4) -- name: getMoneyMult
+		-- upvalues: (copy) v_u_17
+		return not (p4 and p4:GetAttribute("VIP")) and 1 or v_u_17.vipMoneyMult
+	end,
+	["getWaxDuration"] = function(p5, p6) -- name: getWaxDuration
+		-- upvalues: (copy) v_u_17, (copy) v_u_1, (copy) v_u_3, (copy) v_u_2
+		if p5 and (p5:GetAttribute("InTutorial") and p6 == v_u_17.tutorialButter) then
+			return v_u_17.tutorialWaxDuration
+		end
+		local v7 = v_u_1[p6].waxDuration
+		if p5 then
+			local v8 = p5:GetAttribute("PetWaxSpeed")
+			local v9 = p5:GetAttribute("PetLongWax")
+			if typeof(v9) == "number" and (v9 > 0 and v_u_1[p6].waxDuration >= v_u_3.LongWaxSeconds) then
+				v8 = (typeof(v8) ~= "number" and 0 or v8) + v9
+			end
+			if typeof(v8) == "number" and v8 > 0 then
+				v7 = v7 / (1 + v8)
+			end
+			local v10 = p5:GetAttribute("PetSocialWax")
+			if typeof(v10) == "number" and v10 > 0 then
+				v7 = v7 / (1 + v10)
+			end
+			local v11 = p5:GetAttribute("GuildPerkWax")
+			if typeof(v11) == "number" and workspace:GetServerTimeNow() < v11 then
+				v7 = v7 / (1 + v_u_2.perks.wax.speed)
+			end
+			local v12 = p5:GetAttribute("GuildUpWax")
+			if typeof(v12) == "number" and v12 > 0 then
+				v7 = v7 / (1 + v12)
+			end
+		end
+		return v7 * v_u_17.getWaxPassMult(p5) * v_u_17.getWaxBoostMult(p5)
+	end,
+	["waxBoostMult"] = 0.5,
+	["getWaxBoostMult"] = function(p13) -- name: getWaxBoostMult
+		-- upvalues: (copy) v_u_17
+		if p13 then
+			p13 = p13:GetAttribute("WaxBoostEnds")
+		end
+		return (typeof(p13) ~= "number" or workspace:GetServerTimeNow() >= p13) and 1 or v_u_17.waxBoostMult
+	end,
+	["getWaxPassMult"] = function(p14) -- name: getWaxPassMult
+		-- upvalues: (copy) v_u_17
+		if p14 and p14:GetAttribute("SuperFastWax") then
+			return v_u_17.superFastWaxMult
+		else
+			return not (p14 and p14:GetAttribute("FastWax")) and 1 or v_u_17.fastWaxMult
+		end
+	end,
+	["getPourDuration"] = function(p15, p16) -- name: getPourDuration
+		-- upvalues: (copy) v_u_17
+		if p16.quickWax then
+			return v_u_17.quickWaxDuration
+		else
+			return v_u_17.getWaxDuration(p15, p16.squishyName)
+		end
+	end
+}
+return v_u_17

@@ -1,0 +1,197 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("TweenService")
+local v_u_3 = game:GetService("Debris")
+local v4 = v1:WaitForChild("Assets"):WaitForChild("PetTemplates")
+local v_u_5 = v4:WaitForChild("PetHeart")
+local v_u_6 = v4:WaitForChild("PetLoveLine")
+local v_u_7 = require(v1:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_8 = require(script.Parent.Parent.Parent:WaitForChild("Fx"))
+local v_u_9 = Color3.new(1, 0.54902, 0.627451)
+local v_u_10 = {
+	{
+		6,
+		1.5,
+		2.6,
+		0
+	},
+	{
+		6,
+		1.2,
+		3.8,
+		0.6
+	}
+}
+local v_u_16 = {
+	["height"] = function(p11) -- name: height
+		return p11.model:GetExtentsSize().Y
+	end,
+	["heartAt"] = function(p12, p13, p14) -- name: heartAt
+		-- upvalues: (copy) v_u_5
+		local v15 = v_u_5:Clone()
+		v15.Adornee = p12
+		v15.StudsOffsetWorldSpace = p13
+		if p14 then
+			v15.Size = UDim2.fromScale(p14, p14)
+		end
+		v15.Parent = p12
+		return v15
+	end
+}
+local function v_u_20(p17) -- name: spin
+	local v18 = os.clock()
+	local v19 = p17.yaw
+	p17.spinning = true
+	p17:jump(1.8, 0.7)
+	while os.clock() - v18 < 0.7 and p17.model.Parent do
+		p17.yaw = v19 + 6.283185307179586 * (1 - (1 - (os.clock() - v18) / 0.7) ^ 2)
+		task.wait()
+	end
+	p17.yaw = v19
+	p17.spinning = false
+end
+function v_u_16.petName(p21) -- name: petName
+	-- upvalues: (copy) v_u_7
+	local v22 = p21:GetAttribute("Nickname")
+	local v23 = p21:GetAttribute("Pet")
+	local v24
+	if typeof(v23) == "string" then
+		v24 = v_u_7.Pets[v23]
+	else
+		v24 = false
+	end
+	if typeof(v22) == "string" and v22 ~= "" then
+		return v22
+	else
+		return not v24 and "Your pet" or ("Your %*"):format(v24.displayName)
+	end
+end
+local function v_u_34(p25, p26, p27) -- name: loveLine
+	-- upvalues: (copy) v_u_6, (copy) v_u_16, (copy) v_u_2, (copy) v_u_3
+	local v_u_28 = v_u_6:Clone()
+	local v29 = v_u_28:FindFirstChild("Line")
+	local v30 = v29:FindFirstChild("Pop")
+	v29.Text = ("%* loves you!"):format((v_u_16.petName(p25.model)))
+	v30.Scale = 0.3
+	v_u_28.Adornee = p26
+	local v31 = p27 + 1
+	v_u_28.StudsOffsetWorldSpace = Vector3.new(0, v31, 0)
+	v_u_28.StudsOffset = Vector3.new(0, 1.8, 0)
+	v_u_28.Parent = p26
+	v_u_2:Create(v30, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		["Scale"] = 1
+	}):Play()
+	task.delay(2.2, function()
+		-- upvalues: (copy) v_u_28, (ref) v_u_2
+		if v_u_28.Parent then
+			v_u_2:Create(v_u_28, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				["StudsOffset"] = Vector3.new(0, 2.4, 0)
+			}):Play()
+		end
+	end)
+	local v_u_32 = 0.6
+	task.delay(2.2, function()
+		-- upvalues: (copy) v_u_28, (ref) v_u_2, (copy) v_u_32
+		for _, v33 in v_u_28:GetDescendants() do
+			if v33:IsA("TextLabel") then
+				v_u_2:Create(v33, TweenInfo.new(v_u_32), {
+					["TextTransparency"] = 1
+				}):Play()
+			else
+				if not v33:IsA("UIStroke") then
+					continue
+				end
+				v_u_2:Create(v33, TweenInfo.new(v_u_32), {
+					["Transparency"] = 1
+				}):Play()
+			end
+		end
+	end)
+	v_u_3:AddItem(v_u_28, 2.9000000000000004)
+end
+local function v_u_46(p35, p36) -- name: bigHeart
+	-- upvalues: (copy) v_u_16, (copy) v_u_2, (copy) v_u_3
+	local v37 = v_u_16.heartAt
+	local v38 = p36 * 0.6
+	local v_u_39 = v37(p35, Vector3.new(0, v38, 0), 1)
+	local v40 = v_u_2
+	local v41 = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local v42 = {
+		["Size"] = UDim2.fromScale(3.4, 3.4)
+	}
+	local v43 = p36 + 0.6
+	v42.StudsOffsetWorldSpace = Vector3.new(0, v43, 0)
+	v40:Create(v_u_39, v41, v42):Play()
+	local v_u_44 = 0.45
+	task.delay(0.45, function()
+		-- upvalues: (copy) v_u_39, (ref) v_u_2, (copy) v_u_44
+		for _, v45 in v_u_39:GetDescendants() do
+			if v45:IsA("TextLabel") then
+				v_u_2:Create(v45, TweenInfo.new(v_u_44), {
+					["TextTransparency"] = 1
+				}):Play()
+			else
+				if not v45:IsA("UIStroke") then
+					continue
+				end
+				v_u_2:Create(v45, TweenInfo.new(v_u_44), {
+					["Transparency"] = 1
+				}):Play()
+			end
+		end
+	end)
+	v_u_3:AddItem(v_u_39, 1)
+end
+function v_u_16.play(p47, p48) -- name: play
+	-- upvalues: (copy) v_u_16, (copy) v_u_20, (copy) v_u_46, (copy) v_u_10, (copy) v_u_2, (copy) v_u_3, (copy) v_u_8, (copy) v_u_9, (copy) v_u_34
+	local v49 = v_u_16.height(p47)
+	task.spawn(v_u_20, p47)
+	v_u_46(p48, v49)
+	for v50, v51 in v_u_10 do
+		local v52 = v51[1]
+		local v53 = v51[2]
+		local v54 = v51[3]
+		local v55 = v51[4]
+		for v56 = 1, v52 do
+			local v57 = (v56 + (v50 - 1) * 0.5) / v52 * 3.141592653589793 * 2
+			local v58 = v_u_16.heartAt
+			local v59 = v49 * 0.6
+			local v_u_60 = v58(p48, Vector3.new(0, v59, 0), v53)
+			local v61 = v_u_2
+			local v62 = TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			local v63 = {}
+			local v64 = math.cos(v57) * v54
+			local v65 = v49 + v55 + math.random() * 0.5
+			local v66 = math.sin(v57) * v54
+			v63.StudsOffsetWorldSpace = Vector3.new(v64, v65, v66)
+			v61:Create(v_u_60, v62, v63):Play()
+			local v67 = 0.6 + v50 * 0.15
+			local v_u_68 = 0.45
+			task.delay(v67, function()
+				-- upvalues: (copy) v_u_60, (ref) v_u_2, (copy) v_u_68
+				for _, v69 in v_u_60:GetDescendants() do
+					if v69:IsA("TextLabel") then
+						v_u_2:Create(v69, TweenInfo.new(v_u_68), {
+							["TextTransparency"] = 1
+						}):Play()
+					else
+						if not v69:IsA("UIStroke") then
+							continue
+						end
+						v_u_2:Create(v69, TweenInfo.new(v_u_68), {
+							["Transparency"] = 1
+						}):Play()
+					end
+				end
+			end)
+			v_u_3:AddItem(v_u_60, v67 + 0.45 + 0.1)
+		end
+	end
+	local v70 = v_u_8.sparkle
+	local v71 = p48.Position
+	local v72 = v49 * 0.6
+	v70(v71 + Vector3.new(0, v72, 0), v_u_9, 10)
+	v_u_8.play("LoveChime", 1, nil, p48)
+	v_u_8.play("ConfettiSound", 1.15, 0.3)
+	v_u_34(p47, p48, v49)
+end
+return v_u_16

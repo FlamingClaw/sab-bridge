@@ -1,0 +1,358 @@
+local v_u_1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("Players")
+local v_u_3 = require(v_u_1:WaitForChild("Modules"):WaitForChild("GuildCalls"))
+local v_u_4 = require(script.Parent:WaitForChild("Data"))
+local v_u_5 = require(script.Parent:WaitForChild("Panel"))
+local v_u_6 = v_u_5.pages:WaitForChild("Calls")
+local v_u_7 = v_u_6:WaitForChild("List")
+local v_u_8 = v_u_7:WaitForChild("Send")
+local v9 = v_u_6:WaitForChild("Templates")
+local v_u_10 = v9:WaitForChild("CallRow")
+local v_u_11 = v9:WaitForChild("EmptyRow")
+local v_u_12 = { v_u_5.gui:WaitForChild("Tabs"):WaitForChild("GuildTab"):WaitForChild("Dot"), v_u_5.pages:WaitForChild("Guild"):WaitForChild("CallButton"):WaitForChild("Dot") }
+local v_u_13 = Color3.fromRGB(205, 240, 190)
+local v_u_14 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local v_u_15 = Color3.fromRGB(122, 114, 106)
+local v16 = v_u_8:WaitForChild("Preset_help")
+local v_u_17 = {
+	["face"] = v16.Face.UIGradient.Color,
+	["stroke"] = v16.UIStroke.Color,
+	["text"] = v16.TextLabel.UIStroke.Color,
+	["color"] = v16.BackgroundColor3
+}
+local v18 = {}
+local v_u_19 = {}
+local v_u_20 = 0
+local v_u_21 = nil
+local v_u_22 = 0
+local function v_u_25(p23) -- name: joinState
+	-- upvalues: (copy) v_u_2, (copy) v_u_4
+	if v_u_2:GetPlayerByUserId(p23.u) then
+		return "here"
+	end
+	local v24 = v_u_4.member(p23.u)
+	return v24 and v24.here and "here" or (v24 and v24.away and "join" or ((p23.here or workspace:GetServerTimeNow() - p23.at >= 120) and "offline" or "join"))
+end
+local function v_u_41() -- name: paintButtons
+	-- upvalues: (copy) v_u_1, (copy) v_u_3, (ref) v_u_20, (copy) v_u_8, (copy) v_u_17, (copy) v_u_14, (copy) v_u_15, (ref) v_u_21, (ref) v_u_22
+	local v26 = v_u_1:GetAttribute(v_u_3.configKey) ~= false
+	local v27 = v_u_20 - os.clock()
+	local v28 = math.ceil(v27)
+	for _, v29 in v_u_3.presets do
+		local v30 = v_u_8:FindFirstChild((("Preset_%*"):format(v29.id)))
+		if not v30 then
+			continue
+		end
+		v30.Visible = v26
+		local v31 = v28 <= 0
+		v30.Active = v31
+		v30.AutoButtonColor = v31
+		local v32 = v30.Face.UIGradient
+		local v33
+		if v31 then
+			v33 = v_u_17.face
+		else
+			v33 = v_u_14
+		end
+		v32.Color = v33
+		local v34 = v30.UIStroke
+		local v35
+		if v31 then
+			v35 = v_u_17.stroke
+		else
+			v35 = v_u_15
+		end
+		v34.Color = v35
+		local v36 = v30.TextLabel.UIStroke
+		local v37
+		if v31 then
+			v37 = v_u_17.text
+		else
+			v37 = v_u_15
+		end
+		v36.Color = v37
+		local v38
+		if v31 then
+			v38 = v_u_17.color
+		else
+			v38 = v_u_15
+		end
+		v30.BackgroundColor3 = v38
+		local v39 = v30.TextLabel
+		local v40
+		if v28 <= 0 then
+			v40 = v29.button
+		else
+			v40 = v30 == v_u_21 and os.clock() < v_u_22 and "Sent! \226\156\147" or ("Wait %*s"):format(v28)
+		end
+		v39.Text = v40
+	end
+end
+local function v_u_71() -- name: render
+	-- upvalues: (copy) v_u_1, (copy) v_u_3, (copy) v_u_8, (copy) v_u_41, (copy) v_u_19, (copy) v_u_7, (copy) v_u_11, (copy) v_u_10, (copy) v_u_4, (copy) v_u_14, (copy) v_u_15, (copy) v_u_25, (copy) v_u_17, (copy) v_u_13
+	local v42 = v_u_1:GetAttribute(v_u_3.configKey) ~= false
+	local v43 = workspace:GetServerTimeNow()
+	v_u_8.Paused.Visible = not v42
+	v_u_41()
+	if not v42 then
+		table.clear(v_u_19)
+	end
+	for v44 = #v_u_19, 1, -1 do
+		if v43 - v_u_19[v44].at <= v_u_3.rowLife then
+			continue
+		end
+		table.remove(v_u_19, v44)
+	end
+	for _, v45 in v_u_7:GetChildren() do
+		if v45.Name ~= "CallRow" and v45.Name ~= "EmptyRow" then
+			continue
+		end
+		v45:Destroy()
+	end
+	if #v_u_19 == 0 then
+		local v46 = v_u_11:Clone()
+		v46.LayoutOrder = 10
+		v46.Visible = true
+		v46.Text.Text = v42 and "No calls yet. Calls from guildmates show here for 10 minutes." or "Guild calls are paused right now."
+		v46.Parent = v_u_7
+	else
+		for v47, v_u_48 in v_u_19 do
+			local v49 = v_u_3.byId[v_u_48.p]
+			local v_u_50 = v_u_10:Clone()
+			v_u_50.LayoutOrder = v47 + 10
+			v_u_50.Visible = true
+			local v51 = v_u_50.Text
+			local v52
+			if v_u_48.mine then
+				v52 = ("You: %*"):format(v49.button)
+			else
+				v52 = ("%*: %*"):format(v_u_4.withUser(v_u_48.n, v_u_48.un), v_u_48.t)
+			end
+			v51.Text = v52
+			local v53 = v_u_50.Ago
+			local v54 = v_u_48.at
+			local v55 = workspace:GetServerTimeNow() - v54
+			local v56 = math.max(0, v55)
+			local v57
+			if v56 < 60 then
+				v57 = "just now"
+			else
+				local v58 = v56 / 60
+				v57 = ("%*m ago"):format((math.floor(v58)))
+			end
+			v53.Text = v57
+			v_u_50.HelpButton.Visible = table.find(v49.actions, "help") ~= nil
+			v_u_50.JoinButton.Visible = table.find(v49.actions, "join") ~= nil
+			if v_u_48.mine then
+				local v59 = v_u_50.HelpButton
+				v59.Active = false
+				v59.AutoButtonColor = false
+				v59.Face.UIGradient.Color = v_u_14
+				v59.UIStroke.Color = v_u_15
+				v59.TextLabel.UIStroke.Color = v_u_15
+				v59.BackgroundColor3 = v_u_15
+				local v60 = v_u_50.JoinButton
+				v60.Active = false
+				v60.AutoButtonColor = false
+				v60.Face.UIGradient.Color = v_u_14
+				v60.UIStroke.Color = v_u_15
+				v60.TextLabel.UIStroke.Color = v_u_15
+				v60.BackgroundColor3 = v_u_15
+			elseif v_u_50.JoinButton.Visible then
+				local v61 = v_u_25(v_u_48)
+				local v62 = v_u_50.JoinButton
+				local v63 = v61 == "join"
+				v62.Active = v63
+				v62.AutoButtonColor = v63
+				local v64 = v62.Face.UIGradient
+				local v65
+				if v63 then
+					v65 = v_u_17.face
+				else
+					v65 = v_u_14
+				end
+				v64.Color = v65
+				local v66 = v62.UIStroke
+				local v67
+				if v63 then
+					v67 = v_u_17.stroke
+				else
+					v67 = v_u_15
+				end
+				v66.Color = v67
+				local v68 = v62.TextLabel.UIStroke
+				local v69
+				if v63 then
+					v69 = v_u_17.text
+				else
+					v69 = v_u_15
+				end
+				v68.Color = v69
+				local v70
+				if v63 then
+					v70 = v_u_17.color
+				else
+					v70 = v_u_15
+				end
+				v62.BackgroundColor3 = v70
+				v_u_50.JoinButton.TextLabel.Text = v61 == "join" and "Join" or (v61 == "here" and "Here" or "Offline")
+			end
+			if v_u_48.mine then
+				v_u_50.Tag.Label.Text = "Your call"
+				v_u_50.Tag.BackgroundColor3 = v_u_13
+			end
+			v_u_50.HelpButton.Activated:Connect(function()
+				-- upvalues: (ref) v_u_4, (copy) v_u_48
+				v_u_4.click()
+				if v_u_48.mine then
+					v_u_4.alert("That\'s your own call! Your guildmates see it with Help / Join.")
+				else
+					v_u_4.request("callHelp", v_u_48.u)
+				end
+			end)
+			v_u_50.JoinButton.Activated:Connect(function()
+				-- upvalues: (copy) v_u_48, (ref) v_u_4, (copy) v_u_50
+				if v_u_48.mine then
+					v_u_4.click()
+					v_u_4.alert("That\'s your own call! Your guildmates see it with Help / Join.")
+					return
+				elseif v_u_50.JoinButton.Active then
+					v_u_4.click()
+					v_u_4.request("callJoin", v_u_48.u)
+				end
+			end)
+			v_u_50.Parent = v_u_7
+		end
+	end
+end
+local function v_u_73() -- name: clearDot
+	-- upvalues: (copy) v_u_12
+	for _, v72 in v_u_12 do
+		v72.Visible = false
+	end
+end
+local function v_u_77(p74) -- name: onCall
+	-- upvalues: (copy) v_u_3, (copy) v_u_1, (copy) v_u_19, (copy) v_u_6, (copy) v_u_5, (copy) v_u_71, (copy) v_u_12, (copy) v_u_4
+	if type(p74) == "table" and v_u_3.byId[p74.p] and v_u_1:GetAttribute(v_u_3.configKey) ~= false then
+		local v75 = v_u_19
+		table.insert(v75, 1, p74)
+		while #v_u_19 > v_u_3.maxRows do
+			table.remove(v_u_19)
+		end
+		if v_u_6.Visible and v_u_5.isOpen() then
+			v_u_71()
+		else
+			for _, v76 in v_u_12 do
+				v76.Visible = true
+			end
+			v_u_5.extraDot = true
+			v_u_5.paintDots(v_u_4.state)
+		end
+	else
+		return
+	end
+end
+function v18.onEvent(p78) -- name: onEvent
+	-- upvalues: (copy) v_u_77
+	v_u_77(p78)
+end
+function v18.init() -- name: init
+	-- upvalues: (copy) v_u_5, (copy) v_u_71, (copy) v_u_73, (copy) v_u_3, (copy) v_u_8, (copy) v_u_4, (ref) v_u_20, (copy) v_u_41, (copy) v_u_19, (copy) v_u_2, (ref) v_u_21, (ref) v_u_22, (copy) v_u_1, (copy) v_u_12, (copy) v_u_6
+	v_u_5.register("Calls", function()
+		-- upvalues: (ref) v_u_71
+		v_u_71()
+	end, v_u_73)
+	for _, v_u_79 in v_u_3.presets do
+		local v_u_80 = v_u_8:WaitForChild((("Preset_%*"):format(v_u_79.id)))
+		v_u_80.Activated:Connect(function()
+			-- upvalues: (copy) v_u_80, (ref) v_u_4, (ref) v_u_20, (ref) v_u_41, (copy) v_u_79, (ref) v_u_19, (ref) v_u_2, (ref) v_u_3, (ref) v_u_21, (ref) v_u_22, (ref) v_u_71
+			if v_u_80.Active then
+				v_u_4.click()
+				local v81 = v_u_20
+				local v82 = os.clock() + 1
+				v_u_20 = math.max(v81, v82)
+				v_u_41()
+				local v83 = v_u_4.request("callSend", v_u_79.id)
+				if v83.ok then
+					local v84 = v_u_19
+					local v85 = {
+						["p"] = nil,
+						["u"] = nil,
+						["at"] = nil,
+						["mine"] = true,
+						["p"] = v_u_79.id,
+						["u"] = v_u_2.LocalPlayer.UserId,
+						["at"] = workspace:GetServerTimeNow()
+					}
+					table.insert(v84, 1, v85)
+					while #v_u_19 > v_u_3.maxRows do
+						table.remove(v_u_19)
+					end
+					v_u_20 = os.clock() + v_u_3.cooldown
+					v_u_21 = v_u_80
+					v_u_22 = os.clock() + 1.5
+					v_u_71()
+					task.spawn(function()
+						-- upvalues: (ref) v_u_20, (ref) v_u_41
+						while os.clock() < v_u_20 do
+							task.wait(0.25)
+							v_u_41()
+						end
+						v_u_41()
+					end)
+				else
+					if not v83.reason then
+						v_u_4.alert("Couldn\'t send the call. Try again in a moment.")
+					end
+					v_u_20 = 0
+					v_u_41()
+				end
+			else
+				return
+			end
+		end)
+	end
+	v_u_1:GetAttributeChangedSignal(v_u_3.configKey):Connect(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_3, (ref) v_u_19, (ref) v_u_12, (ref) v_u_6, (ref) v_u_71
+		if v_u_1:GetAttribute(v_u_3.configKey) == false then
+			table.clear(v_u_19)
+			for _, v86 in v_u_12 do
+				v86.Visible = false
+			end
+		end
+		if v_u_6.Visible then
+			v_u_71()
+		end
+	end)
+	local v_u_87 = v_u_4.state and v_u_4.state.clan
+	if v_u_87 then
+		v_u_87 = v_u_4.state.clan.id
+	end
+	v_u_4.onChanged(function(p88)
+		-- upvalues: (ref) v_u_87, (ref) v_u_19, (ref) v_u_12, (ref) v_u_6, (ref) v_u_71
+		local v89 = p88.clan
+		if v89 then
+			v89 = p88.clan.id
+		end
+		if v89 ~= v_u_87 then
+			v_u_87 = v89
+			table.clear(v_u_19)
+			for _, v90 in v_u_12 do
+				v90.Visible = false
+			end
+			if v_u_6.Visible then
+				v_u_71()
+			end
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_6, (ref) v_u_71
+		while true do
+			repeat
+				task.wait(20)
+			until v_u_6.Visible
+			v_u_71()
+		end
+	end)
+end
+return v18

@@ -1,0 +1,100 @@
+-- DATA
+{
+  isMouseOver = function(function: 0x2b1031ce0edd267f),
+  isOver = function(function: 0x0a3caa8c0f0733a6),
+  isTopmost = function(function: 0x71a06d10d62d750b),
+}
+
+-- DECOMPILED
+local v_u_1 = game:GetService("Players")
+local v_u_2 = game:GetService("UserInputService")
+local v_u_3 = game:GetService("GuiService")
+local v_u_4 = {}
+local function v_u_12(p5, p6) -- name: shownAt
+	local v7 = p5:FindFirstAncestorWhichIsA("LayerCollector")
+	if not (v7 and (v7:IsA("ScreenGui") and v7.Enabled)) then
+		return false
+	end
+	local v8 = p5
+	while p5 and p5 ~= v7 do
+		if p5:IsA("GuiObject") then
+			if not p5.Visible then
+				return false
+			end
+			if p5:IsA("CanvasGroup") and p5.GroupTransparency >= 0.95 then
+				return false
+			end
+			if p5 ~= v8 and p5.ClipsDescendants then
+				local v9 = p5.AbsolutePosition
+				local v10 = p5.AbsoluteSize
+				local v11
+				if p6.X >= v9.X and (p6.Y >= v9.Y and p6.X <= v9.X + v10.X) then
+					v11 = p6.Y <= v9.Y + v10.Y
+				else
+					v11 = false
+				end
+				if not v11 then
+					return false
+				end
+			end
+		end
+		p5 = p5.Parent
+	end
+	return true
+end
+function v_u_4.isOver(p13) -- name: isOver
+	-- upvalues: (copy) v_u_1, (copy) v_u_12
+	local v14 = v_u_1.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	if not v14 then
+		return false
+	end
+	local v15 = Vector2.new(p13.X, p13.Y)
+	for _, v16 in v14:GetGuiObjectsAtPosition(v15.X, v15.Y) do
+		local v17 = (not (v16.Active or v16:IsA("GuiButton")) and v16.BackgroundTransparency >= 0.95 and true or false) and v16:IsA("ImageLabel")
+		if v17 then
+			if v16.Image == "" then
+				v17 = false
+			else
+				v17 = v16.ImageTransparency < 0.95
+			end
+		end
+		if not (v17 and v_u_12(v16, v15)) then
+			continue
+		end
+		return true
+	end
+	return false
+end
+function v_u_4.isMouseOver() -- name: isMouseOver
+	-- upvalues: (copy) v_u_4, (copy) v_u_2, (copy) v_u_3
+	return v_u_4.isOver(v_u_2:GetMouseLocation() - v_u_3:GetGuiInset())
+end
+function v_u_4.isTopmost(p18, p19) -- name: isTopmost
+	-- upvalues: (copy) v_u_1, (copy) v_u_2, (copy) v_u_3, (copy) v_u_12
+	local v20 = v_u_1.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	if not v20 then
+		return false
+	end
+	local v21
+	if p19 then
+		v21 = Vector2.new(p19.X, p19.Y)
+	else
+		v21 = v_u_2:GetMouseLocation() - v_u_3:GetGuiInset()
+	end
+	for _, v22 in v20:GetGuiObjectsAtPosition(v21.X, v21.Y) do
+		local v23 = (not (v22.Active or v22:IsA("GuiButton")) and v22.BackgroundTransparency >= 0.95 and true or false) and v22:IsA("ImageLabel")
+		if v23 then
+			if v22.Image == "" then
+				v23 = false
+			else
+				v23 = v22.ImageTransparency < 0.95
+			end
+		end
+		if not (v23 and v_u_12(v22, v21)) then
+			continue
+		end
+		return v22 == p18 and true or v22:IsDescendantOf(p18)
+	end
+	return false
+end
+return v_u_4

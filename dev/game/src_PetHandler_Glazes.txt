@@ -1,0 +1,183 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v5 = v2:WaitForChild("Modules")
+local v_u_6 = require(v5:WaitForChild("AdminShowConfig"))
+local v_u_7 = require(v5:WaitForChild("ClanConfig"))
+local v_u_8 = require(v5:WaitForChild("GlazeOdds"))
+local v9 = v2:WaitForChild("Assets")
+local v_u_10 = v9:WaitForChild("SquishyIndexElement")
+local v_u_11 = v9:WaitForChild("GlazeShowcase")
+local v_u_12 = v2:WaitForChild("Remotes"):WaitForChild("GetGlazesDiscovered")
+local v_u_13 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_14 = v4:WaitForChild("SquishyIndexGui")
+local v_u_15 = v_u_14:WaitForChild("GlazesFrame")
+local v_u_16 = v_u_15:WaitForChild("BoostsLabel")
+local v_u_17 = v_u_15:WaitForChild("GlazesLabel"):WaitForChild("InfoButton")
+local v_u_18 = v_u_15:WaitForChild("GlazeInfo")
+local v_u_19 = {
+	"PetGlazeBonus",
+	"PetGlazeUp",
+	"GuildPerkGlaze",
+	"HalloweenGuildPerkGlaze",
+	"GuildUpGlaze"
+}
+local v_u_20 = Color3.fromRGB(40, 255, 29)
+local v_u_21 = {
+	0.5,
+	0.13,
+	0.8,
+	0.19
+}
+local v_u_22 = {
+	0.5,
+	0.735,
+	0.74,
+	0.1
+}
+local v_u_23 = {
+	0.5,
+	0.86,
+	0.8,
+	0.15
+}
+local v_u_24 = {}
+local v_u_25 = {}
+local function v_u_29(p26) -- name: percent
+	local v27 = p26 * 100
+	local v28 = string.format(v27 >= 10 and "%.0f" or (v27 >= 1 and "%.1f" or "%.2f"), v27)
+	if string.find(v28, "%.") then
+		v28 = string.gsub(string.gsub(v28, "0+$", ""), "%.$", "")
+	end
+	return ("%*%%"):format(v28)
+end
+local function v_u_50() -- name: render
+	-- upvalues: (copy) v_u_3, (copy) v_u_7, (copy) v_u_8, (copy) v_u_25, (copy) v_u_6, (copy) v_u_29, (copy) v_u_20, (copy) v_u_16
+	local v30 = v_u_3:GetAttribute("PetGlazeBonus")
+	local v31 = typeof(v30) ~= "number" and 0 or v30
+	local v32 = v_u_3:GetAttribute("PetGlazeUp")
+	local v33 = typeof(v32) ~= "number" and 0 or v32
+	local v34 = v_u_3:GetAttribute("GuildPerkGlaze")
+	local v35 = (typeof(v34) ~= "number" and 0 or v34) <= workspace:GetServerTimeNow() and 0 or v_u_7.perks.glaze.chance
+	local v36 = v_u_3:GetAttribute("GuildUpGlaze")
+	local v37 = v35 + (typeof(v36) ~= "number" and 0 or v36)
+	local v38 = v_u_8.final(v31, v37, v33)
+	for _, v39 in v_u_8.Order do
+		local v40 = v_u_25[v39]:FindFirstChild("ChanceLabel")
+		local v41 = v38[v39] - v_u_6.Glazes[v39].Chance
+		local v42 = math.abs(v41) > 1e-9
+		v40.Text = ("%* chance"):format((v_u_29(v38[v39])))
+		local v43
+		if v42 then
+			v43 = v_u_20
+		else
+			v43 = Color3.new(1, 1, 1)
+		end
+		v40.TextColor3 = v43
+	end
+	local v44 = {}
+	if v31 > 0 then
+		table.insert(v44, "Unicorn")
+	end
+	if v33 > 0 then
+		table.insert(v44, "Rainbow Parrot")
+	end
+	local v45 = v_u_3:GetAttribute("GuildPerkGlaze")
+	if (typeof(v45) ~= "number" and 0 or v45) > workspace:GetServerTimeNow() then
+		local v46 = v_u_3:GetAttribute("HalloweenGuildPerkGlaze")
+		local v47 = (typeof(v46) ~= "number" and 0 or v46) > workspace:GetServerTimeNow() and "Halloween Golden Glaze" or "guild Glaze perk"
+		table.insert(v44, v47)
+	end
+	local v48 = v_u_3:GetAttribute("GuildUpGlaze")
+	if (typeof(v48) ~= "number" and 0 or v48) > 0 then
+		table.insert(v44, "Guild Glaze upgrade")
+	end
+	local v49 = table.remove(v44)
+	v_u_16.Text = not v49 and "Unicorn and Rainbow Parrot pets make these more likely!" or ("Boosted by your %*%*"):format(#v44 <= 0 and "" or table.concat(v44, ", ") .. " and ", v49)
+end
+function v_u_24.refresh() -- name: refresh
+	-- upvalues: (copy) v_u_12, (copy) v_u_25, (copy) v_u_50
+	local function v51()
+		-- upvalues: (ref) v_u_12
+		return v_u_12:InvokeServer()
+	end
+	local v52, v53 = pcall(v51)
+	if v52 then
+		for v54, v55 in v_u_25 do
+			local v56 = v55:FindFirstChild("ViewportFrame")
+			local v57
+			if v53[v54] then
+				v57 = Color3.new(1, 1, 1)
+			else
+				v57 = Color3.new(0, 0, 0)
+			end
+			v56.ImageColor3 = v57
+		end
+		v_u_50()
+	else
+		warn("Glazes: GetGlazesDiscovered failed:", v53)
+	end
+end
+local function v_u_70(p58, p59) -- name: addCard
+	-- upvalues: (copy) v_u_6, (copy) v_u_10, (copy) v_u_13, (copy) v_u_11, (copy) v_u_21, (copy) v_u_23, (copy) v_u_22, (copy) v_u_15, (copy) v_u_25
+	local v60 = v_u_6.Glazes[p58]
+	local v61 = v_u_10:Clone()
+	v61.Name = p58
+	v61.LayoutOrder = p59
+	local v62 = Instance.new("UIGradient")
+	v62.Color = ColorSequence.new(v60.Color:Lerp(Color3.new(1, 1, 1), 0.35), v60.Color)
+	v62.Rotation = 90
+	v62.Parent = v61
+	local v63 = v61:FindFirstChild("ViewportFrame")
+	v_u_13.showModel(v63, v_u_11[p58])
+	v63.ImageColor3 = Color3.new(0, 0, 0)
+	local v64 = v61:FindFirstChild("NameLabel")
+	v64.Text = p58
+	local v65 = v_u_21
+	v64.Position = UDim2.fromScale(v65[1], v65[2])
+	v64.Size = UDim2.fromScale(v65[3], v65[4])
+	local v66 = v61:FindFirstChild("IncomeLabel")
+	v66.Text = ("x%* money"):format(v60.Mult)
+	local v67 = v_u_23
+	v66.Position = UDim2.fromScale(v67[1], v67[2])
+	v66.Size = UDim2.fromScale(v67[3], v67[4])
+	local v68 = v66:Clone()
+	v68.Name = "ChanceLabel"
+	local v69 = v_u_22
+	v68.Position = UDim2.fromScale(v69[1], v69[2])
+	v68.Size = UDim2.fromScale(v69[3], v69[4])
+	v68.Text = v60.Chance and "" or "Admin Abuse only"
+	v68.Parent = v61
+	v61.Parent = v_u_15
+	v_u_25[p58] = v61
+end
+function v_u_24.init() -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_70, (copy) v_u_6, (copy) v_u_50, (copy) v_u_18, (copy) v_u_17, (copy) v_u_13, (copy) v_u_19, (copy) v_u_3, (copy) v_u_14, (copy) v_u_15, (copy) v_u_24
+	for v71, v72 in v_u_8.Order do
+		v_u_70(v72, v71)
+	end
+	for v73, v74 in v_u_6.Glazes do
+		if v74.Chance then
+			continue
+		end
+		v_u_70(v73, 50)
+	end
+	v_u_50()
+	v_u_18.Visible = false
+	v_u_17.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (ref) v_u_18
+		v_u_13.click()
+		v_u_18.Visible = not v_u_18.Visible
+	end)
+	for _, v75 in v_u_19 do
+		v_u_3:GetAttributeChangedSignal(v75):Connect(v_u_50)
+	end
+	v_u_14:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (ref) v_u_14, (ref) v_u_15, (ref) v_u_24
+		if v_u_14.Visible and v_u_15.Visible then
+			v_u_24.refresh()
+		end
+	end)
+end
+return v_u_24

@@ -1,0 +1,81 @@
+local v_u_1 = game:GetService("Debris")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("SoundService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = require(v_u_2:WaitForChild("Modules"):WaitForChild("WeatherConfig"))
+local v_u_6 = v_u_3:WaitForChild("SFX")
+local v7 = {}
+local v_u_8 = TweenInfo.new(3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_9 = TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_10 = {
+	["Sunset"] = {
+		["SoundId"] = "rbxassetid://9112777807",
+		["Volume"] = 0.15
+	},
+	["Nighttime"] = {
+		["SoundId"] = "rbxassetid://9112764573",
+		["Volume"] = 0.12
+	},
+	["Snowfall"] = {
+		["SoundId"] = "rbxassetid://9113286969",
+		["Volume"] = 0.1
+	},
+	["GoldenHour"] = {
+		["SoundId"] = "rbxassetid://9112832288",
+		["Volume"] = 0.12
+	}
+}
+local v_u_11 = ""
+local v_u_12 = nil
+local function v_u_14() -- name: fadeOut
+	-- upvalues: (ref) v_u_12, (copy) v_u_4, (copy) v_u_9, (copy) v_u_1
+	local v13 = v_u_12
+	v_u_12 = nil
+	if v13 then
+		v_u_4:Create(v13, v_u_9, {
+			["Volume"] = 0
+		}):Play()
+		v_u_1:AddItem(v13, v_u_9.Time)
+	end
+end
+local function v_u_17(p15) -- name: play
+	-- upvalues: (copy) v_u_6, (copy) v_u_3, (copy) v_u_4, (copy) v_u_8, (ref) v_u_12
+	local v16 = Instance.new("Sound")
+	v16.SoundId = p15.SoundId
+	v16.Name = "WeatherAmbience"
+	v16.Looped = true
+	v16.Volume = 0
+	v16.SoundGroup = v_u_6
+	v16.Parent = v_u_3
+	v16:Play()
+	v_u_4:Create(v16, v_u_8, {
+		["Volume"] = p15.Volume
+	}):Play()
+	v_u_12 = v16
+end
+local function v_u_20() -- name: refresh
+	-- upvalues: (copy) v_u_2, (copy) v_u_5, (copy) v_u_10, (ref) v_u_11, (copy) v_u_14, (copy) v_u_17
+	local v18 = v_u_2:GetAttribute(v_u_5.CurrentAttribute)
+	local v19 = (type(v18) ~= "string" or not v_u_10[v18]) and "" or v18
+	if v19 ~= v_u_11 then
+		v_u_11 = v19
+		v_u_14()
+		if v19 ~= "" then
+			v_u_17(v_u_10[v19])
+		end
+	end
+end
+function v7.init() -- name: init
+	-- upvalues: (copy) v_u_2, (copy) v_u_5, (copy) v_u_20, (copy) v_u_10, (ref) v_u_11, (copy) v_u_14, (copy) v_u_17
+	v_u_2:GetAttributeChangedSignal(v_u_5.CurrentAttribute):Connect(v_u_20)
+	local v21 = v_u_2:GetAttribute(v_u_5.CurrentAttribute)
+	local v22 = (type(v21) ~= "string" or not v_u_10[v21]) and "" or v21
+	if v22 ~= v_u_11 then
+		v_u_11 = v22
+		v_u_14()
+		if v22 ~= "" then
+			v_u_17(v_u_10[v22])
+		end
+	end
+end
+return v7

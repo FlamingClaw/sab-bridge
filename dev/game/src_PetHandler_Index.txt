@@ -1,0 +1,128 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v_u_3:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v5 = v2:WaitForChild("Modules")
+local v_u_6 = require(v5:WaitForChild("PetInfo"))
+local v7 = v2:WaitForChild("Assets")
+v7:WaitForChild("Pets")
+local v_u_8 = v7:WaitForChild("SquishyIndexElement")
+local v_u_9 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_10 = require(script.Parent:WaitForChild("Data"))
+local v_u_11 = require(script.Parent:WaitForChild("Fx"))
+local v_u_12 = require(script.Parent:WaitForChild("Glazes"))
+local v13 = v4:WaitForChild("SquishyIndexGui")
+local v_u_14 = v13:WaitForChild("ScrollingFrame")
+local v_u_15 = v13:WaitForChild("PetsFrame")
+local v_u_16 = v13:WaitForChild("GlazesFrame")
+local v17 = v13:WaitForChild("Tabs")
+local v_u_18 = v17:WaitForChild("ButtersTab")
+local v_u_19 = v17:WaitForChild("PetsTab")
+local v_u_20 = v17:WaitForChild("GlazesTab")
+local v_u_21 = Color3.fromRGB(232, 108, 100)
+local v_u_22 = Color3.fromRGB(88, 54, 40)
+local v23 = {}
+local v_u_24 = {}
+local v_u_25 = nil
+local function v_u_34(p26) -- name: setTab
+	-- upvalues: (copy) v_u_14, (copy) v_u_15, (copy) v_u_16, (copy) v_u_18, (copy) v_u_19, (copy) v_u_20, (copy) v_u_21, (copy) v_u_22
+	v_u_14.Visible = p26 == v_u_14
+	v_u_15.Visible = p26 == v_u_15
+	v_u_16.Visible = p26 == v_u_16
+	for _, v27 in {
+		{ v_u_18, p26 == v_u_14 },
+		{ v_u_19, p26 == v_u_15 },
+		{ v_u_20, p26 == v_u_16 }
+	} do
+		local v28 = v27[1]
+		local v29 = v27[2]
+		local v30 = v28:FindFirstChildOfClass("UIStroke")
+		local v31
+		if v29 then
+			v31 = v_u_21
+		else
+			v31 = v_u_22
+		end
+		v30.Color = v31
+		v30.Thickness = v29 and 0.04 or 0.025
+		local v32 = v28:FindFirstChild("Icon")
+		local v33 = v28:FindFirstChild("TextLabel")
+		v32.ImageTransparency = v29 and 0 or 0.35
+		v33.TextTransparency = v29 and 0 or 0.35
+	end
+end
+local function v_u_42() -- name: build
+	-- upvalues: (copy) v_u_6, (copy) v_u_15, (copy) v_u_8, (copy) v_u_11, (copy) v_u_24
+	local v35 = {}
+	for _, v36 in v_u_6.Order do
+		local v37 = v_u_6.Pets[v36]
+		local v38 = v_u_15:FindFirstChild((("%*Label"):format(v37.rarity)))
+		if not v38 then
+			continue
+		end
+		v35[v37.rarity] = (v35[v37.rarity] or 0) + 1
+		local v39 = v_u_8:Clone()
+		v39.Name = v36
+		v39.LayoutOrder = v38.LayoutOrder + v35[v37.rarity]
+		local v40 = v39:FindFirstChild("ViewportFrame")
+		v_u_11.showPet(v40, v36)
+		v40.ImageColor3 = Color3.new(0, 0, 0)
+		v39:FindFirstChild("NameLabel").Text = "???"
+		local v41 = v39:FindFirstChild("IncomeLabel")
+		v41.Text = v_u_6.describe(v36)
+		v41.Visible = false
+		v39.Parent = v_u_15
+		v_u_24[v36] = v39
+	end
+end
+local function v_u_54() -- name: refresh
+	-- upvalues: (copy) v_u_3, (ref) v_u_25, (copy) v_u_10, (copy) v_u_24, (copy) v_u_6
+	local v43 = v_u_3:GetAttribute("PetsData")
+	if v43 ~= v_u_25 then
+		v_u_25 = v43
+		local v44 = {}
+		for _, v45 in v_u_10.get(v_u_3).discovered do
+			v44[v45] = true
+		end
+		for v46, v47 in v_u_24 do
+			local v48 = v_u_6.Pets[v46]
+			local v49 = v44[v46] == true
+			local v50 = v47:FindFirstChild("ViewportFrame")
+			local v51 = v47:FindFirstChild("NameLabel")
+			local v52 = v47:FindFirstChild("IncomeLabel")
+			local v53
+			if v49 then
+				v53 = Color3.new(1, 1, 1)
+			else
+				v53 = Color3.new(0, 0, 0)
+			end
+			v50.ImageColor3 = v53
+			v51.Text = not v49 and "???" or v48.displayName
+			v52.Visible = v49
+		end
+	end
+end
+function v23.init() -- name: init
+	-- upvalues: (copy) v_u_42, (copy) v_u_54, (copy) v_u_34, (copy) v_u_14, (copy) v_u_3, (copy) v_u_18, (copy) v_u_9, (copy) v_u_19, (copy) v_u_15, (copy) v_u_20, (copy) v_u_16, (copy) v_u_12
+	v_u_42()
+	v_u_54()
+	v_u_34(v_u_14)
+	v_u_3:GetAttributeChangedSignal("PetsData"):Connect(v_u_54)
+	v_u_18.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_34, (ref) v_u_14
+		v_u_9.click()
+		v_u_34(v_u_14)
+	end)
+	v_u_19.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_34, (ref) v_u_15
+		v_u_9.click()
+		v_u_34(v_u_15)
+	end)
+	v_u_20.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_34, (ref) v_u_16, (ref) v_u_12
+		v_u_9.click()
+		v_u_34(v_u_16)
+		v_u_12.refresh()
+	end)
+end
+return v23

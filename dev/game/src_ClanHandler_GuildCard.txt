@@ -1,0 +1,92 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent:WaitForChild("Panel"))
+local v_u_5 = v_u_4.overlay:WaitForChild("Card")
+local v_u_6 = v_u_5:WaitForChild("List")
+local v_u_7 = v_u_6:WaitForChild("Template")
+local v_u_8 = v_u_5:WaitForChild("JoinButton")
+local v_u_9 = v_u_5:WaitForChild("CloseButton")
+local v_u_10 = {}
+local v_u_11 = nil
+local v_u_12 = false
+function v_u_10.open(p13) -- name: open
+	-- upvalues: (ref) v_u_12, (copy) v_u_3, (copy) v_u_10
+	if not v_u_12 then
+		v_u_12 = true
+		local v14 = v_u_3.request("card", p13)
+		v_u_12 = false
+		if v14.ok then
+			local v15 = v14.data
+			if typeof(v15) == "table" then
+				v_u_10.show(v14.data)
+				return
+			end
+		end
+	end
+end
+function v_u_10.show(p16) -- name: show
+	-- upvalues: (ref) v_u_11, (copy) v_u_4, (copy) v_u_3, (copy) v_u_5, (copy) v_u_6, (copy) v_u_7, (copy) v_u_2, (copy) v_u_8, (copy) v_u_9
+	v_u_11 = p16
+	v_u_4.showOverlay("Card")
+	v_u_3.paint(v_u_5.Badge, p16.emblem, p16.color, p16.level, p16.rank == 1)
+	v_u_5.Title.Text = v_u_3.fullName(p16.name, p16.tag)
+	v_u_5.Sub.Text = ("Level %* \194\183 %* \194\183 %*/%*"):format(p16.level, p16.setting == "invite" and "Invite only" or (p16.setting == "friends" and "Friends only" or "Anyone can join"), p16.count, p16.max)
+	v_u_5.Stats.Text = ("Weekly Cash %*"):format((v_u_3.cash(p16.week or 0))) .. (not p16.rank and "" or (" \194\183 Rank #%*"):format(p16.rank))
+	for _, v17 in v_u_6:GetChildren() do
+		if not v17:IsA("Frame") or v17 == v_u_7 then
+			continue
+		end
+		v17:Destroy()
+	end
+	for v18, v19 in p16.members or {} do
+		local v20 = v_u_7:Clone()
+		v20.Name = ("Member%*"):format(v19.u)
+		v20.LayoutOrder = v18
+		v20.Visible = true
+		v20:FindFirstChild("Name").Text = v19.n or "Player"
+		v20.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v19.u)
+		v20.Avatar.Online.Visible = false
+		v20.Role.Text = v_u_2.roleNames[v19.r] or v19.r
+		v20.RoleIcon.Image = v_u_2.roleImages[v19.r] or ""
+		v20.Cash.Text = v_u_3.cash(v19.cash or 0)
+		v20.Week.Text = v_u_3.cash(v19.week or 0)
+		v20.Parent = v_u_6
+	end
+	local v21
+	if p16.setting == "anyone" then
+		v21 = true
+	elseif p16.setting == "friends" then
+		v21 = p16.friendIn == true
+	else
+		v21 = false
+	end
+	local v22 = not (v_u_3.state.inClan or p16.mine)
+	if v22 then
+		if v21 then
+			v21 = p16.count < p16.max
+		end
+	else
+		v21 = v22
+	end
+	v_u_8.Visible = v21
+	v_u_9.Position = UDim2.fromScale(v21 and 0.18 or 0.35, v_u_9.Position.Y.Scale)
+end
+function v_u_10.init() -- name: init
+	-- upvalues: (copy) v_u_9, (copy) v_u_3, (copy) v_u_4, (copy) v_u_8, (ref) v_u_11
+	v_u_9.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4
+		v_u_3.click()
+		v_u_4.hideOverlay()
+	end)
+	v_u_8.Activated:Connect(function()
+		-- upvalues: (ref) v_u_11, (ref) v_u_3, (ref) v_u_4
+		if v_u_11 then
+			v_u_3.click()
+			if v_u_3.request("join", v_u_11.id).ok then
+				v_u_4.hideOverlay()
+			end
+		end
+	end)
+end
+return v_u_10

@@ -1,0 +1,32 @@
+local v_u_1 = game:GetService("UserInputService")
+local v_u_2 = {}
+local v_u_3 = setmetatable({}, {
+	["__mode"] = "k"
+})
+function v_u_2.usingGamepad() -- name: usingGamepad
+	-- upvalues: (copy) v_u_1
+	return v_u_1:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+end
+function v_u_2.refresh(p4) -- name: refresh
+	-- upvalues: (copy) v_u_3, (copy) v_u_2
+	local v5 = v_u_3[p4]
+	if v5 then
+		local v6 = v_u_2.usingGamepad()
+		if v6 then
+			v6 = v5()
+		end
+		p4.Enabled = v6
+	end
+end
+function v_u_2.track(p7, p8) -- name: track
+	-- upvalues: (copy) v_u_3, (copy) v_u_2
+	v_u_3[p7] = p8
+	v_u_2.refresh(p7)
+end
+v_u_1.LastInputTypeChanged:Connect(function()
+	-- upvalues: (copy) v_u_3, (copy) v_u_2
+	for v9 in v_u_3 do
+		v_u_2.refresh(v9)
+	end
+end)
+return v_u_2

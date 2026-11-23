@@ -1,0 +1,181 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent.Parent:WaitForChild("Data"))
+local v_u_4 = Color3.fromRGB(96, 178, 72)
+local v_u_5 = Color3.fromRGB(240, 252, 230)
+local v_u_6 = Color3.fromRGB(208, 240, 186)
+local v_u_7 = {
+	{ Color3.fromRGB(255, 230, 112), Color3.fromRGB(240, 166, 34), Color3.fromRGB(170, 104, 16) },
+	{ Color3.fromRGB(246, 248, 252), Color3.fromRGB(176, 188, 206), Color3.fromRGB(118, 128, 148) },
+	{ Color3.fromRGB(248, 196, 140), Color3.fromRGB(204, 122, 64), Color3.fromRGB(140, 78, 36) },
+	{ Color3.fromRGB(210, 240, 174), Color3.fromRGB(134, 198, 104), Color3.fromRGB(74, 134, 56) },
+	{ Color3.fromRGB(252, 240, 218), Color3.fromRGB(222, 198, 160), Color3.fromRGB(156, 120, 80) }
+}
+local v_u_11 = {
+	["slots"] = function() -- name: slots
+		-- upvalues: (copy) v_u_2, (copy) v_u_11
+		local v8 = 0
+		for v9 in v_u_2.weeklyBands do
+			local v10 = #v_u_11.rewards(v9)
+			v8 = math.max(v8, v10)
+		end
+		return v8
+	end
+}
+local v_u_12 = nil
+function v_u_11.rewards(p13) -- name: rewards
+	-- upvalues: (copy) v_u_2
+	local v14 = v_u_2.weeklyBands[p13]
+	local v15 = {}
+	if not v14 then
+		return v15
+	end
+	if v14.luckRolls then
+		local v16 = v14.luckRolls == 1
+		local v17 = { "rbxassetid://111206957726533", v16 and "x99 Luck Roll" or ("%* x99 Luck Rolls"):format(v14.luckRolls), v16 and "Luck Roll" or ("%* Luck Rolls"):format(v14.luckRolls) }
+		table.insert(v15, v17)
+	end
+	if v14.income then
+		local v18 = { "rbxassetid://134904982298371", v_u_2.incomeWords(v14.income) }
+		table.insert(v15, v18)
+	end
+	if v14.potion then
+		local v19 = { "rbxassetid://115617927841633", (("%*x Cash Potion"):format(v14.potion.mult)) }
+		table.insert(v15, v19)
+	end
+	return v15
+end
+local function v_u_22(p20) -- name: clear
+	for _, v21 in p20:GetChildren() do
+		if not v21:GetAttribute("Filled") then
+			continue
+		end
+		v21:Destroy()
+	end
+end
+function v_u_11.tiles(p23, p24) -- name: tiles
+	-- upvalues: (copy) v_u_11, (copy) v_u_22, (copy) v_u_3
+	local v25 = not p24 and {} or v_u_11.rewards(p24)
+	local v26 = p23:WaitForChild("Tile")
+	v_u_22(p23)
+	local v27 = p23:FindFirstChildOfClass("UIListLayout").Padding.Scale
+	local v28
+	if #v25 > 2 then
+		v28 = (1 - v27 * (#v25 - 1)) / #v25
+	else
+		v28 = nil
+	end
+	local v29 = {}
+	for v30, v31 in v25 do
+		local v32 = v26:Clone()
+		v32.Name = ("Tile%*"):format(v30)
+		v32.LayoutOrder = v30
+		if v28 then
+			v32:FindFirstChildOfClass("UIAspectRatioConstraint"):Destroy()
+			v32.Size = UDim2.fromScale(v28, 1)
+			v32.Icon.Size = UDim2.fromScale(v26.Icon.Size.X.Scale, 0.4)
+			v32.Amount.Size = UDim2.fromScale(v26.Amount.Size.X.Scale, 0.4)
+		end
+		v32.Icon.Image = v31[1]
+		v32.Icon.Visible = true
+		v32.Emoji.Visible = false
+		v32.Amount.Text = v31[3] or v31[2]
+		v32.Visible = true
+		v32:SetAttribute("Filled", true)
+		v32.Parent = p23
+		local v33 = v32.Amount
+		table.insert(v29, v33)
+	end
+	v_u_3.evenText(v29)
+	p23.Visible = #v25 > 0
+	return #v25 > 0
+end
+function v_u_11.rows(p34, p35, p36, p37) -- name: rows
+	-- upvalues: (copy) v_u_2, (ref) v_u_12, (copy) v_u_7, (copy) v_u_4, (copy) v_u_5, (copy) v_u_6, (copy) v_u_22, (copy) v_u_11
+	local v38 = {}
+	for _, v39 in p34:GetChildren() do
+		local v40 = string.match
+		local v41 = v39.Name
+		local v42 = tonumber(v40(v41, "^Band(%d+)$"))
+		if not v42 then
+			continue
+		end
+		local v43 = v_u_2.weeklyBands[v42]
+		v39.Visible = v43 ~= nil
+		if not v43 then
+			continue
+		end
+		local v44 = v39:FindFirstChildOfClass("UIStroke")
+		local v45 = v39:FindFirstChildOfClass("UIGradient")
+		if not v_u_12 then
+			v_u_12 = {
+				["color"] = v44.Color,
+				["thickness"] = v44.Thickness,
+				["gradient"] = v45.Color
+			}
+		end
+		local v46 = v_u_7
+		local v47 = #v_u_7
+		local v48 = v46[math.min(v42, v47)]
+		local v49 = v39.Medal
+		local v50 = v42 == p35
+		local v51
+		if v50 then
+			v51 = not p37
+		else
+			v51 = v50
+		end
+		v49.UIGradient.Color = ColorSequence.new(v48[1], v48[2])
+		v49:FindFirstChildOfClass("UIStroke").Color = v48[3]
+		v49.Rank.Text = v_u_2.bandName(v42)
+		v39.Here.Visible = v50
+		v39.Here.Label.Text = p36
+		local v52
+		if v51 then
+			v52 = v_u_4
+		else
+			v52 = v_u_12.color
+		end
+		v44.Color = v52
+		local v53
+		if v51 then
+			v53 = v_u_12.thickness * 2.5
+		else
+			v53 = v_u_12.thickness
+		end
+		v44.Thickness = v53
+		local v54
+		if v51 then
+			v54 = ColorSequence.new(v_u_5, v_u_6)
+		else
+			v54 = v_u_12.gradient
+		end
+		v45.Color = v54
+		local v55 = v39.Items
+		v_u_22(v55)
+		local v56 = v_u_11.rewards(v42)
+		local v57 = v55.Item
+		local v58 = v_u_11.slots()
+		local v59 = #v56
+		local v60 = math.max(v58, v59, 1)
+		local v61 = (1 - v55.UIListLayout.Padding.Scale * (v60 - 1)) / v60
+		local v62 = v57.Icon.Position.X.Scale + v57.Word.Position.X.Scale * v57.Size.X.Scale / v61
+		for v63, v64 in v56 do
+			local v65 = v57:Clone()
+			v65.Name = ("Item%*"):format(v63)
+			v65.LayoutOrder = v63
+			v65.Icon.Image = v64[1]
+			v65.Word.Text = v64[3] or v64[2]
+			v65.Size = UDim2.new(UDim.new(v61, 0), v57.Size.Y)
+			v65.Word.Position = UDim2.new(UDim.new(v62, 0), v57.Word.Position.Y)
+			v65.Word.Size = UDim2.new(UDim.new(1 - v62 - 0.04, 0), v57.Word.Size.Y)
+			v65.Visible = true
+			v65:SetAttribute("Filled", true)
+			v65.Parent = v55
+			local v66 = v65.Word
+			table.insert(v38, v66)
+		end
+	end
+	return v38
+end
+return v_u_11

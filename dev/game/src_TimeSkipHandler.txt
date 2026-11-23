@@ -1,0 +1,63 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1.PlayerGui:WaitForChild("MainGui"):WaitForChild("TimeSkipGui")
+local v3 = game:GetService("ReplicatedStorage")
+local v4 = v3:WaitForChild("SFX")
+local v_u_5 = v3:WaitForChild("Remotes")
+local v_u_6 = v4:WaitForChild("UIClickSound"):Clone()
+v_u_6.Parent = workspace
+local v7 = v3:WaitForChild("Modules")
+require(v7:WaitForChild("PrettyNumber"))
+local v_u_8 = require(v7:WaitForChild("Abbreviate"))
+local v_u_9 = require(v7:WaitForChild("TimeSkipProducts"))
+local v_u_10 = game:GetService("TweenService")
+local v_u_11 = game:GetService("UserInputService")
+local v_u_12 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_22 = {
+	["updateAmounts"] = function(_) -- name: updateAmounts
+		-- upvalues: (copy) v_u_1, (copy) v_u_2, (copy) v_u_9, (copy) v_u_8
+		local v13 = v_u_1:GetAttribute("SteadyIncomePerSecond") or 0
+		v_u_2.Visible = v13 > 0
+		for v14, v15 in v_u_9 do
+			local v16 = v_u_2[("Button%*"):format(v14)].AmountLabel
+			local v17 = v_u_8
+			local v18 = v13 * v15.seconds
+			v16.Text = ("+$%*"):format((v17((math.floor(v18)))))
+		end
+	end,
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_22, (copy) v_u_1, (copy) v_u_9, (copy) v_u_2, (copy) v_u_5, (copy) v_u_6, (copy) v_u_11, (copy) v_u_10, (copy) v_u_12
+		v_u_22:updateAmounts()
+		v_u_1:GetAttributeChangedSignal("SteadyIncomePerSecond"):Connect(v_u_22.updateAmounts)
+		for v_u_19 in v_u_9 do
+			local v_u_20 = v_u_2[("Button%*"):format(v_u_19)]
+			local v_u_21 = false
+			v_u_20.Activated:Connect(function()
+				-- upvalues: (ref) v_u_21, (ref) v_u_5, (copy) v_u_19, (ref) v_u_6
+				if not v_u_21 then
+					v_u_21 = true
+					v_u_5.PromptTimeSkip:FireServer(v_u_19)
+					v_u_6:Play()
+					task.wait(0.5)
+					v_u_21 = false
+				end
+			end)
+			v_u_20.MouseEnter:Connect(function()
+				-- upvalues: (ref) v_u_11, (copy) v_u_20, (ref) v_u_10, (ref) v_u_12
+				if not v_u_11.TouchEnabled or v_u_11.MouseEnabled then
+					v_u_20.BackgroundTransparency = 0
+					v_u_10:Create(v_u_20.UIScale, v_u_12, {
+						["Scale"] = 1.13
+					}):Play()
+				end
+			end)
+			v_u_20.MouseLeave:Connect(function()
+				-- upvalues: (copy) v_u_20, (ref) v_u_10, (ref) v_u_12
+				v_u_20.BackgroundTransparency = 0.5
+				v_u_10:Create(v_u_20.UIScale, v_u_12, {
+					["Scale"] = 1
+				}):Play()
+			end)
+		end
+	end
+}
+return v_u_22

@@ -1,0 +1,695 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = v_u_1.LocalPlayer
+local v_u_6 = v_u_5:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_7 = require(v2:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_8 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_9 = require(script.Parent.Parent:WaitForChild("SettingsHandler"))
+local v_u_10 = require(script.Parent:WaitForChild("Fx"))
+local v_u_11 = require(script.Parent:WaitForChild("Data"))
+local v_u_12 = require(script.Parent:WaitForChild("Meadow"))
+local v_u_13 = require(script:WaitForChild("Lines"))
+local v_u_14 = require(script:WaitForChild("Pen"))
+local v_u_15 = require(script:WaitForChild("WishPanel"))
+local v_u_16 = require(script.Parent:WaitForChild("Animator"))
+local v_u_17 = workspace:WaitForChild("PetMeadow"):WaitForChild("PetKeeper")
+local v_u_18 = v_u_17:WaitForChild("Head")
+local v_u_19 = v_u_17:WaitForChild("HumanoidRootPart")
+local v_u_20 = v_u_19:WaitForChild("TalkPrompt")
+local v_u_21 = v_u_6:WaitForChild("PetDialogGui")
+local v_u_22 = v_u_21:WaitForChild("Box")
+local v_u_23 = v_u_22:WaitForChild("UIScale")
+local v_u_24 = v_u_22:WaitForChild("Body")
+local v_u_25 = v_u_22:WaitForChild("Continue")
+local v_u_26 = v_u_22:WaitForChild("Choices")
+local v_u_27 = v_u_21:WaitForChild("Catcher")
+local v_u_28 = v_u_22:WaitForChild("Portrait"):WaitForChild("Viewport")
+local v_u_29 = v_u_22:WaitForChild("Odds")
+local v_u_30 = v_u_6:WaitForChild("PetWishGui")
+local v_u_31 = {
+	["idle"] = "rbxassetid://507766388",
+	["wave"] = "rbxassetid://507770239",
+	["point"] = "rbxassetid://507770453",
+	["cheer"] = "rbxassetid://507770677"
+}
+local v32 = {}
+local v_u_33 = {}
+local v_u_34 = false
+local v_u_35 = nil
+local v_u_36 = false
+local v_u_37 = false
+local v_u_38 = nil
+local v_u_39 = {}
+local v_u_40 = false
+local function v_u_49() -- name: loadAnimations
+	-- upvalues: (copy) v_u_17, (copy) v_u_31, (copy) v_u_33
+	local v_u_41 = v_u_17:FindFirstChildOfClass("Humanoid")
+	if v_u_41 then
+		v_u_41 = v_u_41:FindFirstChildOfClass("Animator")
+	end
+	if v_u_41 then
+		for v42, v43 in v_u_31 do
+			local v_u_44 = Instance.new("Animation")
+			v_u_44.AnimationId = v43
+			local v45, v46 = pcall(function()
+				-- upvalues: (copy) v_u_41, (copy) v_u_44
+				return v_u_41:LoadAnimation(v_u_44)
+			end)
+			if v45 then
+				v_u_33[v42] = v46
+				v46.Looped = v42 == "idle"
+				local v47
+				if v42 == "idle" then
+					v47 = Enum.AnimationPriority.Idle
+				else
+					v47 = Enum.AnimationPriority.Action
+				end
+				v46.Priority = v47
+			else
+				print((("[PetHandler.Dialog] couldn\'t load the keeper\'s %* animation: %*"):format(v42, v46)))
+			end
+		end
+		local v48 = v_u_33.idle
+		if v48 then
+			v48:Play(0.2)
+		end
+	end
+end
+local function v_u_54() -- name: setupPortrait
+	-- upvalues: (copy) v_u_17, (copy) v_u_28
+	local v50 = v_u_17:Clone()
+	for _, v51 in v50:GetDescendants() do
+		if not (v51:IsA("ProximityPrompt") or (v51:IsA("BillboardGui") or v51:IsA("BaseScript"))) then
+			continue
+		end
+		v51:Destroy()
+	end
+	v50:PivotTo(CFrame.new())
+	v50.Parent = v_u_28
+	local v52 = v50:FindFirstChild("Head")
+	local v53 = Instance.new("Camera")
+	v53.FieldOfView = 32
+	v53.CFrame = CFrame.lookAt(v52.Position + v52.CFrame.LookVector * 4.2 + Vector3.new(0, 0.35, 0), v52.Position + Vector3.new(0, 0.15, 0))
+	v53.Parent = v_u_28
+	v_u_28.CurrentCamera = v53
+	v_u_28.Ambient = Color3.new(0.9, 0.9, 0.9)
+end
+local function v_u_62() -- name: cameraOn
+	-- upvalues: (ref) v_u_38, (copy) v_u_19, (copy) v_u_18, (copy) v_u_4, (copy) v_u_3, (copy) v_u_5
+	local v55 = workspace.CurrentCamera
+	if v55 then
+		v_u_38 = {
+			["type"] = v55.CameraType,
+			["cframe"] = v55.CFrame
+		}
+		local v56 = v_u_19.CFrame.LookVector
+		local v57 = v_u_19.CFrame.RightVector
+		local v58 = v_u_18.Position - Vector3.new(0, 0.6, 0)
+		local v59 = CFrame.lookAt(v58 + v56 * 9 + v57 * 2.2 + Vector3.new(0, 1.2, 0), v58 - v57 * 1.2)
+		v55.CameraType = Enum.CameraType.Scriptable
+		v_u_4:Create(v55, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			["CFrame"] = v59
+		}):Play()
+		v_u_3:BindToRenderStep("PetKeeperHideSelf", Enum.RenderPriority.Camera.Value + 1, function()
+			-- upvalues: (ref) v_u_5
+			local v60 = v_u_5.Character
+			if v60 then
+				for _, v61 in v60:GetDescendants() do
+					if not (v61:IsA("BasePart") or v61:IsA("Decal")) then
+						continue
+					end
+					v61.LocalTransparencyModifier = 1
+				end
+			end
+		end)
+	end
+end
+local function v_u_68() -- name: cameraOff
+	-- upvalues: (ref) v_u_38, (copy) v_u_3, (copy) v_u_5, (copy) v_u_4
+	local v_u_63 = workspace.CurrentCamera
+	local v_u_64 = v_u_38
+	v_u_38 = nil
+	v_u_3:UnbindFromRenderStep("PetKeeperHideSelf")
+	local v65 = v_u_5.Character
+	if v65 then
+		for _, v66 in v65:GetDescendants() do
+			if not (v66:IsA("BasePart") or v66:IsA("Decal")) then
+				continue
+			end
+			v66.LocalTransparencyModifier = 0
+		end
+	end
+	if v_u_63 and v_u_64 then
+		local v67 = v_u_4:Create(v_u_63, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), {
+			["CFrame"] = v_u_64.cframe
+		})
+		v67.Completed:Once(function()
+			-- upvalues: (copy) v_u_63, (copy) v_u_64
+			v_u_63.CameraType = v_u_64.type
+		end)
+		v67:Play()
+	end
+end
+local function v_u_74(p69) -- name: showChoices
+	-- upvalues: (copy) v_u_26, (copy) v_u_4
+	for v70 = 1, 4 do
+		local v71 = v_u_26:FindFirstChild((("Choice%*"):format(v70)))
+		local v72
+		if p69 then
+			v72 = p69[v70]
+		else
+			v72 = p69
+		end
+		v71.Visible = v72 ~= nil
+		if not v72 then
+			continue
+		end
+		v71:FindFirstChild("TextLabel").Text = v72
+		local v73 = v71:FindFirstChildOfClass("UIScale")
+		v73.Scale = 0.4
+		v_u_4:Create(v73, TweenInfo.new(v70 * 0.05 + 0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			["Scale"] = 1
+		}):Play()
+	end
+end
+local function v_u_85(p75) -- name: typeLine
+	-- upvalues: (copy) v_u_24, (copy) v_u_25, (copy) v_u_26, (ref) v_u_36, (ref) v_u_37, (ref) v_u_34, (copy) v_u_10
+	v_u_24.Text = p75
+	v_u_24.MaxVisibleGraphemes = 0
+	v_u_25.Visible = false
+	for v76 = 1, 4 do
+		v_u_26:FindFirstChild((("Choice%*"):format(v76))).Visible = false
+	end
+	v_u_36 = true
+	v_u_37 = false
+	local v77 = utf8.len(p75) or #p75
+	local v78 = os.clock()
+	local v79 = 0
+	while v79 < v77 and (not v_u_37 and v_u_34) do
+		task.wait()
+		local v80 = os.clock()
+		local v81 = (v80 - v78) * 48
+		local v82 = math.floor(v81)
+		local v83
+		if v82 > 0 then
+			local v84 = v79 + v82
+			v83 = math.min(v77, v84)
+			v_u_24.MaxVisibleGraphemes = v83
+			if v83 // 2 ~= v79 // 2 then
+				v_u_10.play("SquishyPopSound", 1.55 + math.random() * 0.45, 0.22)
+			end
+		else
+			v80 = v78
+			v83 = v79
+		end
+		v78 = v80
+		v79 = v83
+	end
+	v_u_24.MaxVisibleGraphemes = -1
+	v_u_36 = false
+end
+local function v_u_90(p86, p87) -- name: ask
+	-- upvalues: (copy) v_u_85, (ref) v_u_34, (copy) v_u_74, (ref) v_u_35, (copy) v_u_26
+	v_u_85(p86)
+	if not v_u_34 then
+		return #p87
+	end
+	v_u_74(p87)
+	v_u_35 = coroutine.running()
+	local v88 = coroutine.yield()
+	for v89 = 1, 4 do
+		v_u_26:FindFirstChild((("Choice%*"):format(v89))).Visible = false
+	end
+	return typeof(v88) ~= "number" and #p87 or v88
+end
+local v_u_91 = v_u_24.Size
+local v_u_92 = UDim2.new(v_u_24.Size.X.Scale, 0, 0.21, 0)
+local function v_u_98(p93) -- name: showOdds
+	-- upvalues: (copy) v_u_29, (copy) v_u_24, (copy) v_u_92, (copy) v_u_91, (copy) v_u_14
+	v_u_29.Visible = p93 ~= nil
+	local v94 = v_u_24
+	local v95
+	if p93 then
+		v95 = v_u_92
+	else
+		v95 = v_u_91
+	end
+	v94.Size = v95
+	if p93 then
+		for _, v96 in v_u_29:GetChildren() do
+			if not v96:IsA("Frame") then
+				continue
+			end
+			local v97 = p93[v96.Name]
+			v96.Visible = v97 ~= nil
+			if not v97 then
+				continue
+			end
+			v96:FindFirstChild("Percent").Text = v_u_14.percent(v97)
+		end
+	end
+end
+local function v_u_104(p99) -- name: setHud
+	-- upvalues: (copy) v_u_39, (copy) v_u_6
+	if p99 then
+		for _, v100 in v_u_39 do
+			v100.Visible = true
+		end
+		table.clear(v_u_39)
+	else
+		table.clear(v_u_39)
+		for _, v101 in { "TeleportGui", "SellButton" } do
+			local v102 = v_u_6:FindFirstChild(v101)
+			if not (v102 and v102.Visible) then
+				continue
+			end
+			v102.Visible = false
+			local v103 = v_u_39
+			table.insert(v103, v102)
+		end
+	end
+end
+local function v_u_111() -- name: open
+	-- upvalues: (copy) v_u_15, (ref) v_u_34, (copy) v_u_20, (ref) v_u_40, (copy) v_u_6, (copy) v_u_23, (copy) v_u_21, (copy) v_u_4, (copy) v_u_5, (copy) v_u_104, (copy) v_u_12, (copy) v_u_62, (copy) v_u_10, (copy) v_u_33
+	if v_u_15.isOpen() then
+		v_u_15.close()
+	end
+	v_u_34 = true
+	v_u_20.Enabled = false
+	v_u_40 = not v_u_6.Enabled
+	v_u_6.Enabled = true
+	v_u_23.Scale = 0.5
+	v_u_21.Visible = true
+	v_u_4:Create(v_u_23, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		["Scale"] = 1
+	}):Play()
+	local v_u_105 = false
+	local function v107()
+		-- upvalues: (ref) v_u_5, (copy) v_u_105
+		local v106 = require(v_u_5:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule")):GetControls()
+		if v_u_105 then
+			v106:Enable()
+		else
+			v106:Disable()
+		end
+	end
+	local v108, v109 = pcall(v107)
+	if not v108 then
+		warn((("[PetHandler.Dialog] couldn\'t change the controls: %*"):format(v109)))
+	end
+	v_u_104(false)
+	v_u_12.setLabelsHidden(true)
+	v_u_62()
+	v_u_10.play("ShopBellSound", 1, 0.3)
+	local v110 = v_u_33.wave
+	if v110 then
+		v110:Play(0.2)
+	end
+end
+local function v_u_122() -- name: close
+	-- upvalues: (ref) v_u_34, (ref) v_u_35, (copy) v_u_29, (copy) v_u_24, (copy) v_u_91, (copy) v_u_10, (copy) v_u_4, (copy) v_u_23, (copy) v_u_21, (copy) v_u_68, (copy) v_u_5, (copy) v_u_39, (copy) v_u_12, (ref) v_u_40, (copy) v_u_6, (copy) v_u_9, (copy) v_u_20, (copy) v_u_30
+	v_u_34 = false
+	local v112 = v_u_35
+	if v112 then
+		v_u_35 = nil
+		task.spawn(v112, nil)
+	end
+	v_u_29.Visible = false
+	v_u_24.Size = v_u_91
+	v_u_10.play("ShopBellSound")
+	local v113 = v_u_4:Create(v_u_23, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		["Scale"] = 0
+	})
+	v113.Completed:Once(function()
+		-- upvalues: (ref) v_u_34, (ref) v_u_21
+		if not v_u_34 then
+			v_u_21.Visible = false
+		end
+	end)
+	v113:Play()
+	v_u_68()
+	local v_u_114 = true
+	local function v116()
+		-- upvalues: (ref) v_u_5, (copy) v_u_114
+		local v115 = require(v_u_5:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule")):GetControls()
+		if v_u_114 then
+			v115:Enable()
+		else
+			v115:Disable()
+		end
+	end
+	local v117, v118 = pcall(v116)
+	if not v117 then
+		warn((("[PetHandler.Dialog] couldn\'t change the controls: %*"):format(v118)))
+	end
+	for _, v119 in v_u_39 do
+		v119.Visible = true
+	end
+	table.clear(v_u_39)
+	v_u_12.setLabelsHidden(false)
+	if v_u_40 then
+		v_u_40 = false
+		v_u_6.Enabled = v_u_9.get("UI")
+	end
+	task.delay(0.6, function()
+		-- upvalues: (ref) v_u_20, (ref) v_u_34, (ref) v_u_30
+		local v120 = v_u_20
+		local v121 = not v_u_34
+		if v121 then
+			v121 = not v_u_30.Visible
+		end
+		v120.Enabled = v121
+	end)
+end
+local function v_u_133() -- name: conversation
+	-- upvalues: (copy) v_u_111, (copy) v_u_13, (copy) v_u_11, (copy) v_u_5, (ref) v_u_34, (copy) v_u_14, (copy) v_u_85, (copy) v_u_74, (ref) v_u_35, (copy) v_u_26, (copy) v_u_122, (copy) v_u_15, (copy) v_u_90, (copy) v_u_98, (copy) v_u_33, (copy) v_u_10, (copy) v_u_18
+	v_u_111()
+	local v123 = v_u_13.greeting(v_u_11.get(v_u_5))
+	while v_u_34 do
+		local v124 = {}
+		local v125 = {}
+		if v_u_14.canWish() then
+			local v126 = v_u_13.CHOICE_WISH
+			table.insert(v124, v126)
+			table.insert(v125, "wish")
+		end
+		if v_u_14.canRestock() then
+			local v127 = v_u_13.CHOICE_RESTOCK
+			table.insert(v124, v127)
+			table.insert(v125, "restock")
+		end
+		local v128 = v_u_13.CHOICE_BYE
+		table.insert(v124, v128)
+		table.insert(v125, "bye")
+		v_u_85(v123)
+		local v129
+		if v_u_34 then
+			v_u_74(v124)
+			v_u_35 = coroutine.running()
+			v129 = coroutine.yield()
+			for v130 = 1, 4 do
+				v_u_26:FindFirstChild((("Choice%*"):format(v130))).Visible = false
+			end
+			if typeof(v129) ~= "number" then
+				v129 = #v124
+			end
+		else
+			v129 = #v124
+		end
+		local v131 = v125[v129]
+		if not v_u_34 then
+			return
+		end
+		if v131 == "wish" then
+			v_u_122()
+			v_u_15.open()
+			return
+		end
+		if v131 ~= "restock" then
+			v_u_122()
+			local v132 = v_u_33.wave
+			if v132 then
+				v132:Play(0.2)
+			end
+			v_u_10.bubble(v_u_18, v_u_13.farewell(), 3)
+			return
+		end
+		if v_u_14.restock(v_u_90, v_u_98) then
+			if v_u_34 then
+				v_u_122()
+			end
+			return
+		end
+		v123 = v_u_13.greeting(v_u_11.get(v_u_5))
+	end
+end
+function v32.onAdopted(p134, _, _, p135, _) -- name: onAdopted
+	-- upvalues: (ref) v_u_34, (copy) v_u_5, (copy) v_u_19, (copy) v_u_1, (copy) v_u_33, (copy) v_u_10, (copy) v_u_18, (copy) v_u_13, (copy) v_u_7
+	if not v_u_34 then
+		local v136 = v_u_5.Character
+		if v136 then
+			v136 = v136:FindFirstChild("HumanoidRootPart")
+		end
+		local v137
+		if v136 == nil then
+			v137 = false
+		else
+			v137 = (v136.Position - v_u_19.Position).Magnitude <= 51
+		end
+		if v137 then
+			local v138 = v_u_1:GetPlayerByUserId(p134)
+			if v138 then
+				local v139 = v_u_33.cheer
+				if v139 then
+					v139:Play(0.2)
+				end
+				v_u_10.bubble(v_u_18, v_u_13.adopted(v138.DisplayName, v_u_7.Pets[p135].displayName, v138 == v_u_5), 4.5)
+			end
+		end
+	end
+end
+function v32.onShout(p140, p141) -- name: onShout
+	-- upvalues: (copy) v_u_7, (copy) v_u_10, (ref) v_u_34, (copy) v_u_33, (copy) v_u_18, (copy) v_u_13
+	local v142 = v_u_7.Pets[p140]
+	if v142 then
+		local v143 = (p141 == "" and "" or ("%* "):format(p141)) .. v142.displayName
+		v_u_10.alert((("A %* wandered into the Pet Keeper\'s pen"):format(v143)))
+		if not v_u_34 then
+			local v144 = v_u_33.point
+			if v144 then
+				v144:Play(0.2)
+			end
+			v_u_10.bubble(v_u_18, v_u_13.shout(v143), 5)
+		end
+	end
+end
+function v32.onRestocked(p145, p146, p147) -- name: onRestocked
+	-- upvalues: (copy) v_u_1, (copy) v_u_7, (copy) v_u_10, (ref) v_u_34, (copy) v_u_5, (copy) v_u_19, (copy) v_u_33, (copy) v_u_18, (copy) v_u_13
+	local v148 = v_u_1:GetPlayerByUserId(p145)
+	local v149 = v_u_7.Pets[p146]
+	if v148 and v149 then
+		local v150 = (p147 == "" and "" or ("%* "):format(p147)) .. v149.displayName
+		v_u_10.alert((("%* restocked the Pet Keeper\'s pen: a %*!"):format(v148.DisplayName, v150)))
+		if not v_u_34 then
+			local v151 = v_u_5.Character
+			if v151 then
+				v151 = v151:FindFirstChild("HumanoidRootPart")
+			end
+			local v152
+			if v151 == nil then
+				v152 = false
+			else
+				v152 = (v151.Position - v_u_19.Position).Magnitude <= 51
+			end
+			if v152 then
+				local v153 = v_u_33.cheer
+				if v153 then
+					v153:Play(0.2)
+				end
+				v_u_10.bubble(v_u_18, v_u_13.restocked(v148.DisplayName, v150), 4.5)
+			end
+		end
+	end
+end
+local v_u_154 = {}
+local function v_u_169(p155) -- name: flushWishes
+	-- upvalues: (copy) v_u_154, (copy) v_u_169, (copy) v_u_1, (copy) v_u_7, (copy) v_u_10, (copy) v_u_13, (ref) v_u_34, (copy) v_u_5, (copy) v_u_19, (copy) v_u_33, (copy) v_u_18
+	local v156 = v_u_154[p155]
+	if v156 then
+		local v157 = v156.last + 4 - os.clock()
+		if v157 > 0 and os.clock() - v156.first < 12 then
+			task.delay(v157, v_u_169, p155)
+			return
+		else
+			v_u_154[p155] = nil
+			local v158 = v_u_1:GetPlayerByUserId(p155)
+			local v159 = v_u_7.Pets[v156.name]
+			if v158 and v159 then
+				local v160 = v156.count == 1
+				local v161 = v_u_10.alert
+				local v162
+				if v160 then
+					v162 = v_u_13.wishAlert(v158.DisplayName, v159.displayName)
+				else
+					v162 = v_u_13.wishesAlert(v158.DisplayName, v156.count)
+				end
+				v161(v162)
+				if not v_u_34 then
+					local v163 = v_u_5.Character
+					if v163 then
+						v163 = v163:FindFirstChild("HumanoidRootPart")
+					end
+					local v164
+					if v163 == nil then
+						v164 = false
+					else
+						v164 = (v163.Position - v_u_19.Position).Magnitude <= 51
+					end
+					if v164 then
+						local v165 = v_u_33.cheer
+						if v165 then
+							v165:Play(0.2)
+						end
+						local v166 = v_u_10.bubble
+						local v167 = v_u_18
+						local v168
+						if v160 then
+							v168 = v_u_13.wished(v158.DisplayName, v159.displayName)
+						else
+							v168 = v_u_13.wishesAlert(v158.DisplayName, v156.count)
+						end
+						v166(v167, v168, 4.5)
+					end
+				end
+			end
+		end
+	else
+		return
+	end
+end
+function v32.onWished(p170, p171) -- name: onWished
+	-- upvalues: (copy) v_u_1, (copy) v_u_7, (copy) v_u_154, (copy) v_u_169
+	if v_u_1:GetPlayerByUserId(p170) and v_u_7.Pets[p171] then
+		local v172 = v_u_154[p170]
+		if v172 then
+			v172.count = v172.count + 1
+			v172.last = os.clock()
+		else
+			v_u_154[p170] = {
+				["count"] = 1,
+				["name"] = nil,
+				["first"] = nil,
+				["last"] = nil,
+				["name"] = p171,
+				["first"] = os.clock(),
+				["last"] = os.clock()
+			}
+			task.delay(4, v_u_169, p170)
+		end
+	else
+		return
+	end
+end
+local function v_u_178() -- name: ambientLoop
+	-- upvalues: (ref) v_u_34, (copy) v_u_5, (copy) v_u_19, (copy) v_u_12, (copy) v_u_7, (copy) v_u_10, (copy) v_u_18, (copy) v_u_13
+	while true do
+		repeat
+			task.wait(14 + math.random() * 12)
+		until not v_u_34
+		local v173 = v_u_5.Character
+		if v173 then
+			v173 = v173:FindFirstChild("HumanoidRootPart")
+		end
+		local v174
+		if v173 == nil then
+			v174 = false
+		else
+			v174 = (v173.Position - v_u_19.Position).Magnitude <= 34
+		end
+		if not v174 then
+			continue
+		end
+		local v175 = v_u_12.current()
+		local v176 = v175[#v175]
+		local v177 = v176 and not v176.adopted
+		if v177 then
+			v177 = v_u_7.Pets[v176.name].displayName
+		end
+		v_u_10.bubble(v_u_18, v_u_13.ambient(v177 or nil))
+	end
+end
+function v32.init() -- name: init
+	-- upvalues: (copy) v_u_49, (copy) v_u_54, (copy) v_u_15, (copy) v_u_17, (copy) v_u_16, (copy) v_u_21, (copy) v_u_30, (ref) v_u_34, (copy) v_u_20, (copy) v_u_8, (copy) v_u_133, (copy) v_u_122, (copy) v_u_6, (copy) v_u_5, (copy) v_u_27, (ref) v_u_36, (ref) v_u_37, (copy) v_u_25, (ref) v_u_35, (copy) v_u_26, (copy) v_u_24, (copy) v_u_23, (copy) v_u_22, (copy) v_u_4, (copy) v_u_178
+	v_u_49()
+	v_u_54()
+	v_u_15.init()
+	local v179 = v_u_17:FindFirstChild("ShoulderHamster")
+	if v179 then
+		v_u_16.attach(v179, "Hamster")
+	end
+	v_u_21.Visible = false
+	v_u_30:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (ref) v_u_34, (ref) v_u_20, (ref) v_u_30
+		if not v_u_34 then
+			v_u_20.Enabled = not v_u_30.Visible
+		end
+	end)
+	v_u_20.Triggered:Connect(function()
+		-- upvalues: (ref) v_u_34, (ref) v_u_15, (ref) v_u_8, (ref) v_u_133, (ref) v_u_122
+		if not (v_u_34 or (v_u_15.isOpen() or v_u_8.blocked())) then
+			task.spawn(function()
+				-- upvalues: (ref) v_u_133, (ref) v_u_34, (ref) v_u_122
+				local v180 = v_u_133
+				local v181 = debug.traceback
+				local v182, v183 = xpcall(v180, v181)
+				if not v182 then
+					warn((("[PetHandler.Dialog] the conversation broke: %*"):format(v183)))
+					if v_u_34 then
+						v_u_122()
+					end
+				end
+			end)
+		end
+	end)
+	v_u_6:GetPropertyChangedSignal("Enabled"):Connect(function()
+		-- upvalues: (ref) v_u_34, (ref) v_u_6, (ref) v_u_122
+		if v_u_34 and not v_u_6.Enabled then
+			v_u_122()
+		end
+	end)
+	v_u_5.CharacterRemoving:Connect(function()
+		-- upvalues: (ref) v_u_34, (ref) v_u_122
+		if v_u_34 then
+			v_u_122()
+		end
+	end)
+	v_u_27.Activated:Connect(function()
+		-- upvalues: (ref) v_u_36, (ref) v_u_37, (ref) v_u_25, (ref) v_u_35
+		if v_u_36 then
+			v_u_37 = true
+		else
+			local v184 = v_u_25.Visible and v_u_35
+			if v184 then
+				v_u_35 = nil
+				task.spawn(v184, nil)
+			end
+		end
+	end)
+	for v_u_185 = 1, 4 do
+		v_u_26:WaitForChild((("Choice%*"):format(v_u_185))).Activated:Connect(function()
+			-- upvalues: (ref) v_u_36, (ref) v_u_8, (copy) v_u_185, (ref) v_u_35
+			if not v_u_36 then
+				v_u_8.click()
+				local v186 = v_u_185
+				local v187 = v_u_35
+				if v187 then
+					v_u_35 = nil
+					task.spawn(v187, v186)
+				end
+			end
+		end)
+	end
+	local v_u_188 = v_u_24:WaitForChild("UITextSizeConstraint")
+	local function v192() -- name: fitBodyText
+		-- upvalues: (ref) v_u_23, (ref) v_u_22, (copy) v_u_188
+		if v_u_23.Scale >= 0.05 then
+			local v189 = v_u_188
+			local v190 = v_u_22.AbsoluteSize.Y / v_u_23.Scale * 0.17
+			local v191 = math.floor(v190)
+			v189.MaxTextSize = math.clamp(v191, 1, 34)
+		end
+	end
+	v_u_22:GetPropertyChangedSignal("AbsoluteSize"):Connect(v192)
+	if v_u_23.Scale >= 0.05 then
+		local v193 = v_u_22.AbsoluteSize.Y / v_u_23.Scale * 0.17
+		local v194 = math.floor(v193)
+		v_u_188.MaxTextSize = math.clamp(v194, 1, 34)
+	end
+	v_u_4:Create(v_u_25, TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+		["Position"] = v_u_25.Position + UDim2.fromScale(0, 0.04)
+	}):Play()
+	task.spawn(v_u_178)
+end
+return v32

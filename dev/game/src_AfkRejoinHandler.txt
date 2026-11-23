@@ -1,0 +1,88 @@
+local v_u_1 = game:GetService("ContentProvider")
+local v2 = game:GetService("Players")
+local v_u_3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v_u_5 = game:GetService("TeleportService")
+local v_u_6 = game:GetService("UserInputService")
+local v_u_7 = v2.LocalPlayer
+local v_u_8 = v_u_3:WaitForChild("Remotes"):WaitForChild("AfkRejoin")
+local v_u_9 = v_u_3:WaitForChild("Assets"):WaitForChild("AfkRejoinGui")
+local v10 = {}
+local v_u_11 = nil
+local function v_u_12() -- name: stopWatching
+	-- upvalues: (ref) v_u_11
+	if v_u_11 then
+		v_u_11:Disconnect()
+		v_u_11 = nil
+	end
+end
+local function v_u_21(p13) -- name: onWarn
+	-- upvalues: (copy) v_u_9, (copy) v_u_5, (copy) v_u_1, (ref) v_u_11, (copy) v_u_6, (copy) v_u_8, (copy) v_u_12
+	local v_u_14 = v_u_9
+	local function v15()
+		-- upvalues: (ref) v_u_5, (copy) v_u_14
+		v_u_5:SetTeleportGui(v_u_14)
+	end
+	local v16, v17 = pcall(v15)
+	if not v16 then
+		warn((("AfkRejoinHandler: couldn\'t set the teleport screen: %*"):format(v17)))
+	end
+	task.spawn(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_9
+		local function v18()
+			-- upvalues: (ref) v_u_1, (ref) v_u_9
+			v_u_1:PreloadAsync({ v_u_9 })
+		end
+		local v19, v20 = pcall(v18)
+		if not v19 then
+			warn((("AfkRejoinHandler: couldn\'t preload the teleport screen: %*"):format(v20)))
+		end
+	end)
+	if v_u_11 then
+		v_u_11:Disconnect()
+		v_u_11 = nil
+	end
+	v_u_11 = v_u_6.InputBegan:Connect(function()
+		-- upvalues: (ref) v_u_11, (ref) v_u_8
+		if v_u_11 then
+			v_u_11:Disconnect()
+			v_u_11 = nil
+		end
+		v_u_8:FireServer("Stay")
+	end)
+	task.delay(p13 + 1, v_u_12)
+end
+function v10.init(_) -- name: init
+	-- upvalues: (copy) v_u_7, (copy) v_u_4, (copy) v_u_3, (copy) v_u_8, (copy) v_u_21, (ref) v_u_11, (copy) v_u_5
+	v_u_7.Idled:Connect(function(p22)
+		-- upvalues: (ref) v_u_4, (ref) v_u_3, (ref) v_u_7, (ref) v_u_8
+		local v23 = v_u_4:IsStudio()
+		if v23 then
+			v23 = v_u_3:GetAttribute("AfkRejoinTestSeconds")
+		end
+		if (typeof(v23) ~= "number" and 960 or v23) <= p22 and v_u_7:GetAttribute("Loaded") then
+			v_u_8:FireServer("Idle", p22)
+		end
+	end)
+	v_u_8.OnClientEvent:Connect(function(p24, p25)
+		-- upvalues: (ref) v_u_21, (ref) v_u_11, (ref) v_u_5
+		if p24 == "Warn" then
+			v_u_21(p25 or 5)
+		elseif p24 == "Cancel" then
+			if v_u_11 then
+				v_u_11:Disconnect()
+				v_u_11 = nil
+			end
+			local v_u_26 = nil
+			local function v27()
+				-- upvalues: (ref) v_u_5, (copy) v_u_26
+				v_u_5:SetTeleportGui(v_u_26)
+			end
+			local v28, v29 = pcall(v27)
+			if not v28 then
+				warn((("AfkRejoinHandler: couldn\'t set the teleport screen: %*"):format(v29)))
+			end
+		end
+	end)
+end
+return v10

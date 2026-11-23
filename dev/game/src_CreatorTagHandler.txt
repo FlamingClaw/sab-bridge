@@ -1,0 +1,18 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("UserInputService")
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = v2:WaitForChild("Remotes"):WaitForChild("CreatorTagToggle")
+return {
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_3, (copy) v_u_4, (copy) v_u_5
+		v_u_3.InputBegan:Connect(function(p6, p7)
+			-- upvalues: (ref) v_u_4, (ref) v_u_5
+			if p7 or p6.KeyCode ~= Enum.KeyCode.V then
+				return
+			elseif v_u_4:GetAttribute("Creator") then
+				v_u_5:FireServer()
+			end
+		end)
+	end
+}

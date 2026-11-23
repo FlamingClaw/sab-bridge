@@ -1,0 +1,13 @@
+local v_u_1 = game:GetService("ReplicatedStorage"):WaitForChild("Remotes")
+local v_u_2 = game:GetService("AvatarEditorService")
+return {
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_1, (copy) v_u_2
+		task.delay(60, function()
+			-- upvalues: (ref) v_u_1, (ref) v_u_2
+			if v_u_1.RequestFavoritePrompt:InvokeServer() then
+				v_u_2:PromptSetFavorite(80959592833753, Enum.AvatarItemType.Asset, true)
+			end
+		end)
+	end
+}

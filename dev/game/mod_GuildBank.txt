@@ -1,0 +1,668 @@
+-- DATA
+{
+  boostById = {
+    glaze = {
+      art = "rbxassetid://125276345739641",
+      id = "glaze",
+      text = "Golden Touch",
+    },
+    luck = {
+      art = "rbxassetid://90529244601029",
+      id = "luck",
+      text = "Lucky Pulls",
+    },
+    potion = {
+      art = "rbxassetid://115617927841633",
+      id = "potion",
+      text = "Mini Cash Potion",
+    },
+    wax = {
+      art = "rbxassetid://116561700607683",
+      id = "wax",
+      text = "Speedy Wax",
+    },
+  },
+  boostCost = 1500,
+  boostMinutes = 30,
+  boostText = function(function: 0x48fc5bd49127cf56),
+  boosts = {
+    [1] = {
+      art = "rbxassetid://116561700607683",
+      id = "wax",
+      text = "Speedy Wax",
+    },
+    [2] = {
+      art = "rbxassetid://90529244601029",
+      id = "luck",
+      text = "Lucky Pulls",
+    },
+    [3] = {
+      art = "rbxassetid://125276345739641",
+      id = "glaze",
+      text = "Golden Touch",
+    },
+    [4] = {
+      art = "rbxassetid://115617927841633",
+      id = "potion",
+      text = "Mini Cash Potion",
+    },
+  },
+  buyName = function(function: 0x7f7d3e51272b9a93),
+  donateAmounts = {
+    [1] = 50,
+    [2] = 250,
+  },
+  glazeStep = 0.01,
+  idsMax = 100,
+  level = function(function: 0x3e2fd90b6aeb4f67),
+  logMax = 20,
+  luckEvery = {
+    [1] = 10,
+    [2] = 8,
+    [3] = 6,
+    [4] = 4,
+    [5] = 2,
+  },
+  maxLevel = function(function: 0x4fd5554a7ca52cbb),
+  maxMembers = function(function: 0x7370d6baca5ea6b7),
+  maxVices = function(function: 0x3fd6e42e5c837f57),
+  moneyStep = 0.02,
+  nextBuy = function(function: 0x841d8de997b0655a),
+  parse = function(function: 0xb9b655b0ce3e6306),
+  potionMult = 1.25,
+  tuning = {
+    boostCost = 1500,
+    boostMinutes = 30,
+    donateAmounts = {
+      [1] = 50,
+      [2] = 250,
+    },
+    glazeStep = 0.01,
+    luckEvery = {
+      [1] = 10,
+      [2] = 8,
+      [3] = 6,
+      [4] = 4,
+      [5] = 2,
+    },
+    memberCosts = {
+      [1] = 3000,
+      [2] = 3750,
+      [3] = 4700,
+      [4] = 5850,
+      [5] = 7300,
+      [6] = 9150,
+      [7] = 11450,
+      [8] = 14300,
+      [9] = 17850,
+      [10] = 22300,
+    },
+    memberGates = {
+      [1] = 5,
+      [2] = 6,
+      [3] = 7,
+      [4] = 8,
+      [5] = 9,
+      [6] = 10,
+      [7] = 11,
+      [8] = 12,
+      [9] = 13,
+      [10] = 14,
+    },
+    moneyStep = 0.02,
+    potionMult = 1.25,
+    trackCosts = {
+      [1] = 3000,
+      [2] = 6000,
+      [3] = 12000,
+      [4] = 24000,
+      [5] = 48000,
+    },
+    trackGates = {
+      [1] = 4,
+      [2] = 8,
+      [3] = 12,
+      [4] = 16,
+      [5] = 20,
+    },
+    viceCosts = {
+      [1] = 8000,
+      [2] = 16000,
+      [3] = 32000,
+    },
+    viceGates = {
+      [1] = 8,
+      [2] = 12,
+      [3] = 16,
+    },
+    waxStep = 0.02,
+  },
+  upgradeById = {
+    glaze = {
+      art = "rbxassetid://125276345739641",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "glaze",
+      text = "Guild Glaze",
+    },
+    luck = {
+      art = "rbxassetid://90529244601029",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "luck",
+      text = "Guild Luck",
+    },
+    members = {
+      art = "rbxassetid://107815822450104",
+      costs = {
+        [1] = 3000,
+        [2] = 3750,
+        [3] = 4700,
+        [4] = 5850,
+        [5] = 7300,
+        [6] = 9150,
+        [7] = 11450,
+        [8] = 14300,
+        [9] = 17850,
+        [10] = 22300,
+      },
+      gates = {
+        [1] = 5,
+        [2] = 6,
+        [3] = 7,
+        [4] = 8,
+        [5] = 9,
+        [6] = 10,
+        [7] = 11,
+        [8] = 12,
+        [9] = 13,
+        [10] = 14,
+      },
+      id = "members",
+      text = "Member Slots",
+    },
+    money = {
+      art = "rbxassetid://116336617092152",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "money",
+      text = "Guild Money",
+    },
+    vices = {
+      art = "rbxassetid://125059924665258",
+      costs = {
+        [1] = 8000,
+        [2] = 16000,
+        [3] = 32000,
+      },
+      gates = {
+        [1] = 8,
+        [2] = 12,
+        [3] = 16,
+      },
+      id = "vices",
+      text = "Vice Captain Slots",
+    },
+    wax = {
+      art = "rbxassetid://116561700607683",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "wax",
+      text = "Guild Wax",
+    },
+  },
+  upgradeText = function(function: 0xa69d85bcec811c53),
+  upgrades = {
+    [1] = {
+      art = "rbxassetid://107815822450104",
+      costs = {
+        [1] = 3000,
+        [2] = 3750,
+        [3] = 4700,
+        [4] = 5850,
+        [5] = 7300,
+        [6] = 9150,
+        [7] = 11450,
+        [8] = 14300,
+        [9] = 17850,
+        [10] = 22300,
+      },
+      gates = {
+        [1] = 5,
+        [2] = 6,
+        [3] = 7,
+        [4] = 8,
+        [5] = 9,
+        [6] = 10,
+        [7] = 11,
+        [8] = 12,
+        [9] = 13,
+        [10] = 14,
+      },
+      id = "members",
+      text = "Member Slots",
+    },
+    [2] = {
+      art = "rbxassetid://125059924665258",
+      costs = {
+        [1] = 8000,
+        [2] = 16000,
+        [3] = 32000,
+      },
+      gates = {
+        [1] = 8,
+        [2] = 12,
+        [3] = 16,
+      },
+      id = "vices",
+      text = "Vice Captain Slots",
+    },
+    [3] = {
+      art = "rbxassetid://90529244601029",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "luck",
+      text = "Guild Luck",
+    },
+    [4] = {
+      art = "rbxassetid://116336617092152",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "money",
+      text = "Guild Money",
+    },
+    [5] = {
+      art = "rbxassetid://116561700607683",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "wax",
+      text = "Guild Wax",
+    },
+    [6] = {
+      art = "rbxassetid://125276345739641",
+      costs = {
+        [1] = 3000,
+        [2] = 6000,
+        [3] = 12000,
+        [4] = 24000,
+        [5] = 48000,
+      },
+      gates = {
+        [1] = 4,
+        [2] = 8,
+        [3] = 12,
+        [4] = 16,
+        [5] = 20,
+      },
+      id = "glaze",
+      text = "Guild Glaze",
+    },
+  },
+  waxStep = 0.02,
+}
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("ClanConfig"))
+local v_u_2 = {}
+local v3 = {
+	["donateAmounts"] = nil,
+	["boostMinutes"] = 30,
+	["boostCost"] = 1500,
+	["potionMult"] = 1.25,
+	["memberCosts"] = nil,
+	["memberGates"] = nil,
+	["viceCosts"] = nil,
+	["viceGates"] = nil,
+	["trackCosts"] = nil,
+	["trackGates"] = nil,
+	["luckEvery"] = nil,
+	["moneyStep"] = 0.02,
+	["waxStep"] = 0.02,
+	["glazeStep"] = 0.01,
+	["donateAmounts"] = { 50, 250 },
+	["memberCosts"] = {
+		3000,
+		3750,
+		4700,
+		5850,
+		7300,
+		9150,
+		11450,
+		14300,
+		17850,
+		22300
+	},
+	["memberGates"] = {
+		5,
+		6,
+		7,
+		8,
+		9,
+		10,
+		11,
+		12,
+		13,
+		14
+	},
+	["viceCosts"] = { 8000, 16000, 32000 },
+	["viceGates"] = { 8, 12, 16 },
+	["trackCosts"] = {
+		3000,
+		6000,
+		12000,
+		24000,
+		48000
+	},
+	["trackGates"] = {
+		4,
+		8,
+		12,
+		16,
+		20
+	},
+	["luckEvery"] = {
+		10,
+		8,
+		6,
+		4,
+		2
+	}
+}
+v_u_2.tuning = v3
+v_u_2.donateAmounts = v3.donateAmounts
+v_u_2.logMax = 20
+v_u_2.idsMax = 100
+v_u_2.boostMinutes = v3.boostMinutes
+v_u_2.boostCost = v3.boostCost
+v_u_2.potionMult = v3.potionMult
+v_u_2.boosts = {
+	{
+		["id"] = "wax",
+		["text"] = "Speedy Wax",
+		["art"] = "rbxassetid://116561700607683"
+	},
+	{
+		["id"] = "luck",
+		["text"] = "Lucky Pulls",
+		["art"] = "rbxassetid://90529244601029"
+	},
+	{
+		["id"] = "glaze",
+		["text"] = "Golden Touch",
+		["art"] = "rbxassetid://125276345739641"
+	},
+	{
+		["id"] = "potion",
+		["text"] = "Mini Cash Potion",
+		["art"] = "rbxassetid://115617927841633"
+	}
+}
+local v4 = v3.trackGates
+local v5 = v3.trackCosts
+v_u_2.luckEvery = v3.luckEvery
+v_u_2.moneyStep = v3.moneyStep
+v_u_2.waxStep = v3.waxStep
+v_u_2.glazeStep = v3.glazeStep
+v_u_2.upgrades = {
+	{
+		["id"] = "members",
+		["text"] = "Member Slots",
+		["art"] = "rbxassetid://107815822450104",
+		["gates"] = nil,
+		["costs"] = nil,
+		["gates"] = v3.memberGates,
+		["costs"] = v3.memberCosts
+	},
+	{
+		["id"] = "vices",
+		["text"] = "Vice Captain Slots",
+		["art"] = "rbxassetid://125059924665258",
+		["gates"] = nil,
+		["costs"] = nil,
+		["gates"] = v3.viceGates,
+		["costs"] = v3.viceCosts
+	},
+	{
+		["id"] = "luck",
+		["text"] = "Guild Luck",
+		["art"] = "rbxassetid://90529244601029",
+		["gates"] = nil,
+		["costs"] = nil,
+		["gates"] = v4,
+		["costs"] = v5
+	},
+	{
+		["id"] = "money",
+		["text"] = "Guild Money",
+		["art"] = "rbxassetid://116336617092152",
+		["gates"] = nil,
+		["costs"] = nil,
+		["gates"] = v4,
+		["costs"] = v5
+	},
+	{
+		["id"] = "wax",
+		["text"] = "Guild Wax",
+		["art"] = "rbxassetid://116561700607683",
+		["gates"] = nil,
+		["costs"] = nil,
+		["gates"] = v4,
+		["costs"] = v5
+	},
+	{
+		["id"] = "glaze",
+		["text"] = "Guild Glaze",
+		["art"] = "rbxassetid://125276345739641",
+		["gates"] = nil,
+		["costs"] = nil,
+		["gates"] = v4,
+		["costs"] = v5
+	}
+}
+v_u_2.boostById = {}
+v_u_2.upgradeById = {}
+for _, v6 in v_u_2.boosts do
+	v_u_2.boostById[v6.id] = v6
+end
+for _, v7 in v_u_2.upgrades do
+	v_u_2.upgradeById[v7.id] = v7
+end
+function v_u_2.level(p8, p9) -- name: level
+	local v10
+	if type(p8) == "table" then
+		v10 = p8.up
+	else
+		v10 = false
+	end
+	local v11
+	if type(v10) == "table" then
+		v11 = v10[p9]
+	else
+		v11 = false
+	end
+	return type(v11) ~= "number" and 0 or v11
+end
+function v_u_2.maxLevel(p12) -- name: maxLevel
+	-- upvalues: (copy) v_u_2
+	return #v_u_2.upgradeById[p12].costs
+end
+function v_u_2.maxMembers(p13) -- name: maxMembers
+	-- upvalues: (copy) v_u_1, (copy) v_u_2
+	return v_u_1.maxMembers + v_u_2.level(p13, "members")
+end
+function v_u_2.maxVices(p14) -- name: maxVices
+	-- upvalues: (copy) v_u_1, (copy) v_u_2
+	return v_u_1.maxBakers + v_u_2.level(p14, "vices")
+end
+function v_u_2.parse(p15) -- name: parse
+	-- upvalues: (copy) v_u_2
+	if type(p15) == "string" then
+		local v16, v17 = string.match(p15, "^(%a+):(%a+)$")
+		if v16 == "boost" and v_u_2.boostById[v17] then
+			return "boost", v_u_2.boostById[v17]
+		elseif v16 == "up" and v_u_2.upgradeById[v17] then
+			return "up", v_u_2.upgradeById[v17]
+		else
+			return nil, nil
+		end
+	else
+		return nil, nil
+	end
+end
+function v_u_2.boostText(p18) -- name: boostText
+	-- upvalues: (copy) v_u_1, (copy) v_u_2
+	if p18 == "wax" then
+		local v19 = v_u_1.perks.wax.speed * 100
+		return ("Wax %*%% faster"):format((math.round(v19)))
+	elseif p18 == "luck" then
+		return ("+1 roll every %* pulls"):format(v_u_1.perks.luck.every)
+	elseif p18 == "glaze" then
+		local v20 = v_u_1.perks.glaze.chance * 100
+		return ("+%*%% Golden butters"):format((math.round(v20)))
+	else
+		local v21 = (v_u_2.potionMult - 1) * 100
+		return ("+%*%% cash"):format((math.round(v21)))
+	end
+end
+function v_u_2.upgradeText(p22, p23) -- name: upgradeText
+	-- upvalues: (copy) v_u_1, (copy) v_u_2
+	if p22 == "members" then
+		return ("%* members"):format(v_u_1.maxMembers + p23)
+	elseif p22 == "vices" then
+		return ("%* Vice Captains"):format(v_u_1.maxBakers + p23)
+	elseif p23 <= 0 then
+		return "Nothing yet"
+	elseif p22 == "luck" then
+		return ("+1 roll every %* pulls"):format(v_u_2.luckEvery[p23])
+	elseif p22 == "money" then
+		local v24 = p23 * v_u_2.moneyStep * 100
+		return ("+%*%% income"):format((math.round(v24)))
+	elseif p22 == "wax" then
+		local v25 = p23 * v_u_2.waxStep * 100
+		return ("Wax %*%% faster"):format((math.round(v25)))
+	else
+		local v26 = p23 * v_u_2.glazeStep * 100
+		return ("+%*%% Golden chance"):format((math.round(v26)))
+	end
+end
+function v_u_2.buyName(p27, p28) -- name: buyName
+	-- upvalues: (copy) v_u_2, (copy) v_u_1
+	local v29, v30 = v_u_2.parse(p27)
+	if v29 == "boost" then
+		return ("%* boost"):format(v30.text)
+	elseif v29 == "up" then
+		local v31 = v_u_2.level(p28, v30.id) + 1
+		if v30.id == "members" then
+			return ("Member Slot %*"):format(v_u_1.maxMembers + v31)
+		elseif v30.id == "vices" then
+			return ("Vice Captain Slot %*"):format(v_u_1.maxBakers + v31)
+		else
+			return ("%* %*"):format(v30.text, v31)
+		end
+	else
+		return ""
+	end
+end
+function v_u_2.nextBuy(p32, p33) -- name: nextBuy
+	-- upvalues: (copy) v_u_2
+	local v34, v35 = v_u_2.parse(p32)
+	if v34 == "boost" then
+		return {
+			["cost"] = nil,
+			["gate"] = 0,
+			["maxed"] = false,
+			["cost"] = v_u_2.boostCost
+		}
+	end
+	local v36 = v_u_2.level(p33, v35.id) + 1
+	return {
+		["cost"] = v35.costs[v36] or 0,
+		["gate"] = v35.gates[v36] or 0,
+		["maxed"] = #v35.costs < v36
+	}
+end
+return v_u_2

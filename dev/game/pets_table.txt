@@ -1,0 +1,36 @@
+['spawnWeight', 'description', 'rarity', 'height', 'quote', 'boost', 'price', 'displayName']
+Hamster         Common    $1.5e+05   w=12    income           0.05   ev=    big=0.075 huge=0.0875
+Frog            Common    $2.5e+05   w=12    price            0.03   ev=    big=0.045 huge=0.0525
+Chicken         Common    $3e+05     w=12    offline          0.1    ev=    big=0.15 huge=0.175
+Bunny           Common    $4e+05     w=12    luckyPull        1      ev=20  big=2 huge=3
+GuineaPig       Rare      $1.25e+07  w=6     income           0.1    ev=    big=0.15 huge=0.175
+Turtle          Rare      $1.5e+07   w=6     offline          0.25   ev=    big=0.375 huge=0.438
+Giraffe         Rare      $1.6e+07   w=6     luckyPull        1      ev=15  big=2 huge=3
+Cow             Rare      $1.8e+07   w=6     crate            1      ev=    big=2 huge=3
+Cat             Rare      $2e+07     w=6     price            0.07   ev=    big=0.105 huge=0.123
+Ostrich         Rare      $2.1e+07   w=6     rollSpeed        0.15   ev=    big=0.225 huge=0.263
+Kangaroo        Rare      $2.2e+07   w=6     cashGift         15     ev=300 big=22 huge=26
+Koala           Rare      $2.5e+07   w=6     waxStir          20     ev=120 big=30 huge=35
+Capybara        Epic      $3.5e+08   w=3     income           0.2    ev=    big=0.3 huge=0.35
+Seal            Epic      $4.5e+08   w=3     waxStir          20     ev=60  big=30 huge=35
+GoldenRetriever Epic      $5e+08     w=3     crate            2      ev=    big=3 huge=4
+Goat            Epic      $5.5e+08   w=3     headStart        0.15   ev=    big=0.225 huge=0.263
+Owl             Epic      $7e+08     w=3     luckyPull        3      ev=10  big=4 huge=5
+Bat             Legendary $4e+09     w=1     offline          0.5    ev=    big=0.75 huge=0.875
+PolarBear       Legendary $6e+09     w=1     waxSpeed         0.15   ev=    big=0.225 huge=0.263
+Tiger           Legendary $6.5e+09   w=1     glazeUp          0.1    ev=    big=0.15 huge=0.175
+BobaAxolotl     Legendary $7e+09     w=1     socialIncome     0.1    ev=    big=0.15 huge=0.175
+Jellyfish       Legendary $7.5e+09   w=1     glaze            0.03   ev=    big=0.045 huge=0.0525
+Llama           Legendary $8e+09     w=1     socialWax        0.1    ev=    big=0.15 huge=0.175
+Pony            Legendary $9e+09     w=1     luck             1      ev=    big=2 huge=3
+Unicorn         Mythic    $8e+10     w=0.25  glaze            0.05   ev=    big=0.075 huge=0.0875
+MoonRabbit      Mythic    $1.2e+11   w=0.25  socialLuck       1      ev=    big=2 huge=3
+Parrot          Mythic    $1.4e+11   w=0.25  glazeUp          0.25   ev=    big=0.375 huge=0.438
+Kitsune         Mythic    $1.6e+11   w=0.25  luck             2      ev=    big=3 huge=4
+Snail           Exotic    $2.2e+14   w=0.1   longWax          0.2    ev=    big=0.3 huge=0.35
+Triceratops     Exotic    $2.6e+14   w=0.1   socialHeadStart  0.2    ev=    big=0.3 huge=0.35
+Elephant        Exotic    $2.8e+14   w=0.1   socialWax        0.2    ev=    big=0.3 huge=0.35
+Eagle           Exotic    $3e+14     w=0.1   newFind          1      ev=    big=1.5 huge=1.75
+Goldfish        Exotic    $3.6e+14   w=0.1   socialLuck       2      ev=    big=3 huge=4
+StarWhale       Cosmic    $9e+17     w=0.04  rollSpeed        0.35   ev=    big=0.525 huge=0.612
+{'max': 3, 'product': 'PetEquipSlot'} {'start': 3} 60

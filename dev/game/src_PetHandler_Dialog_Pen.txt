@@ -1,0 +1,145 @@
+local v_u_1 = game:GetService("HttpService")
+local v2 = game:GetService("ReplicatedStorage")
+local v3 = v2:WaitForChild("Modules")
+local v_u_4 = require(v3:WaitForChild("PetInfo"))
+local v_u_5 = require(v3:WaitForChild("ShopProducts"))
+local v_u_6 = v2:WaitForChild("PetMeadowSpawns")
+local v_u_7 = v2:WaitForChild("Remotes"):WaitForChild("PetRequest")
+local v_u_8 = require(script.Parent.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_9 = require(script.Parent:WaitForChild("Lines"))
+local v_u_51 = {
+	["wishes"] = function() -- name: wishes
+		-- upvalues: (copy) v_u_6, (copy) v_u_1, (copy) v_u_4
+		local v10 = v_u_6:GetAttribute("Wishes")
+		if typeof(v10) ~= "string" then
+			return {}
+		end
+		local v11 = v_u_1.JSONDecode
+		local v12 = v_u_1
+		local v13, v14 = pcall(v11, v12, v10)
+		if not v13 or typeof(v14) ~= "table" then
+			warn((("[PetHandler.Dialog.Pen] bad Wishes attribute: %*"):format(v14)))
+			return {}
+		end
+		local v15 = workspace:GetServerTimeNow()
+		local v16 = {}
+		for v17, v18 in v14 do
+			if typeof(v18) ~= "number" or (v15 >= v18 or not v_u_4.Pets[v17]) then
+				continue
+			end
+			v16[v17] = v18
+		end
+		return v16
+	end,
+	["active"] = function(p19) -- name: active
+		-- upvalues: (copy) v_u_51
+		local v20 = {}
+		for v21 in v_u_51.wishes() do
+			v20[v21] = true
+		end
+		if p19 then
+			v20[p19] = true
+		end
+		return v20
+	end,
+	["percent"] = function(p22) -- name: percent
+		local v23 = p22 * 100
+		if v23 >= 10 then
+			return ("%*%%"):format((math.round(v23)))
+		elseif v23 >= 1 then
+			local v24 = v23 * 10
+			return ("%*%%"):format(math.round(v24) / 10)
+		else
+			local v25 = v23 * 100
+			return ("%*%%"):format(math.round(v25) / 100)
+		end
+	end,
+	["every"] = function(p26) -- name: every
+		-- upvalues: (copy) v_u_4
+		local v27 = (v_u_4.Spawn.intervalMin + v_u_4.Spawn.intervalMax) / 2 / math.max(p26, 1e-6)
+		if v27 < 5400 then
+			local v28 = v27 / 60
+			local v29 = math.round(v28)
+			return ("every ~%* min"):format((math.max(1, v29)))
+		elseif v27 < 172800 then
+			local v30 = v27 / 3600
+			return ("every ~%* h"):format((math.round(v30)))
+		else
+			local v31 = v27 / 86400
+			return ("every ~%* days"):format((math.round(v31)))
+		end
+	end,
+	["rarityOdds"] = function() -- name: rarityOdds
+		-- upvalues: (copy) v_u_4, (copy) v_u_51
+		local v32 = {}
+		for v33, v34 in v_u_4.spawnOdds(v_u_51.active()) do
+			local v35 = v_u_4.Pets[v33].rarity
+			v32[v35] = (v32[v35] or 0) + v34
+		end
+		return v32
+	end,
+	["canRestock"] = function() -- name: canRestock
+		-- upvalues: (copy) v_u_5, (copy) v_u_8
+		local v36 = v_u_5.PetRestock
+		local v37
+		if typeof(v36) == "number" then
+			v37 = v36 ~= 0
+		else
+			v37 = false
+		end
+		if v37 then
+			v37 = not v_u_8.paidRandomRestricted()
+		end
+		return v37
+	end,
+	["canWish"] = function() -- name: canWish
+		return true
+	end,
+	["canWishRobux"] = function(p38) -- name: canWishRobux
+		-- upvalues: (copy) v_u_5, (copy) v_u_8
+		local v39 = v_u_5.PetWishRarity[p38]
+		local v40
+		if typeof(v39) == "number" then
+			v40 = v39 ~= 0
+		else
+			v40 = false
+		end
+		if v40 then
+			v40 = not v_u_8.paidRandomRestricted()
+		end
+		return v40
+	end,
+	["restock"] = function(p41, p42) -- name: restock
+		-- upvalues: (copy) v_u_8, (copy) v_u_5, (copy) v_u_9, (copy) v_u_51, (copy) v_u_7
+		local v43 = v_u_8.getPrice(v_u_5.PetRestock)
+		local v44
+		if v43 then
+			v44 = ("%* %*"):format(v_u_9.CHOICE_RESTOCK_BUY, v43)
+		else
+			v44 = v_u_9.CHOICE_RESTOCK_BUY
+		end
+		p42(v_u_51.rarityOdds())
+		local v45 = p41(v_u_9.RESTOCK_LINE, { v44, v_u_9.CHOICE_BACK })
+		p42(nil)
+		if v45 == 1 then
+			local v46 = v_u_7.InvokeServer
+			local v47 = v_u_7
+			local v48, v49 = pcall(v46, v47, "restock")
+			if v48 then
+				local v50
+				if typeof(v49) == "table" then
+					v50 = v49.ok == true
+				else
+					v50 = false
+				end
+				return v50
+			else
+				warn((("[PetHandler.Dialog.Pen] restock failed: %*"):format(v49)))
+				return false
+			end
+		else
+			return false
+		end
+	end
+}
+return v_u_51

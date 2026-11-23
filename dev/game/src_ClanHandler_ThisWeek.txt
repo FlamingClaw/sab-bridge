@@ -1,0 +1,186 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_3 = require(script.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent:WaitForChild("Panel"))
+local v_u_5 = require(script:WaitForChild("Look"))
+local v_u_6 = v_u_4.overlay:WaitForChild("Week")
+local v7 = v_u_6:WaitForChild("Body")
+local v_u_8 = v_u_4.pages:WaitForChild("Best"):WaitForChild("WeekInfoButton")
+local v9 = v7:WaitForChild("Top")
+local v_u_10 = v9:WaitForChild("Hero")
+local v_u_11 = v9:WaitForChild("NowTitle")
+local v_u_12 = v9:WaitForChild("NowValue")
+local v_u_13 = v9:WaitForChild("Next")
+local v_u_14 = v9:WaitForChild("Tiles")
+local v_u_15 = v9:WaitForChild("Member")
+local v_u_16 = v7:WaitForChild("Time")
+local v_u_17 = v7:WaitForChild("BandsTitle")
+local v_u_18 = v7:WaitForChild("Bands")
+local v_u_19 = {
+	["in"] = { "\226\156\133 You\'re in! Stay in your guild until Weekly Cash closes", Color3.fromRGB(70, 150, 60) },
+	["out"] = { "\240\159\155\161\239\184\143 Join a guild before Weekly Cash closes to get its reward", Color3.fromRGB(205, 120, 20) }
+}
+local v_u_20 = Color3.fromRGB(150, 110, 78)
+local v21 = {}
+local v_u_22 = 0
+local v_u_23 = 0
+local function v_u_28(p24) -- name: commas
+	local v25 = math.floor(p24)
+	local v26 = tostring(v25)
+	repeat
+		local v27
+		v26, v27 = string.gsub(v26, "^(-?%d+)(%d%d%d)", "%1,%2")
+	until v27 == 0
+	return v26
+end
+local function v_u_50() -- name: paintTime
+	-- upvalues: (ref) v_u_22, (copy) v_u_16, (ref) v_u_23
+	local v29 = workspace:GetServerTimeNow()
+	local v30 = v_u_22 - v29
+	if v30 > 0 then
+		local v31 = v_u_16
+		local v32 = "\226\143\176 Closes in %* \194\183 %*"
+		local v33 = math.floor(v30)
+		local v34 = math.max(0, v33)
+		local v35 = v34 // 86400
+		local v36 = v34 % 86400 // 3600
+		local v37 = v34 % 3600 // 60
+		local v38
+		if v35 > 0 then
+			v38 = ("%*d %*h %*m"):format(v35, v36, v37)
+		elseif v36 > 0 then
+			v38 = ("%*h %*m %*s"):format(v36, v37, v34 % 60)
+		else
+			v38 = ("%*m %*s"):format(v37, v34 % 60)
+		end
+		local v39 = v_u_22
+		v31.Text = v32:format(v38, (DateTime.fromUnixTimestamp(v39):FormatLocalTime("ddd h:mm A", "en-us")))
+		return
+	elseif v29 < v_u_23 then
+		local v40 = v_u_16
+		local v41 = "\226\143\176 Ranks final \194\183 new week in %* \194\183 %*"
+		local v42 = v_u_23 - v29
+		local v43 = math.floor(v42)
+		local v44 = math.max(0, v43)
+		local v45 = v44 // 86400
+		local v46 = v44 % 86400 // 3600
+		local v47 = v44 % 3600 // 60
+		local v48
+		if v45 > 0 then
+			v48 = ("%*d %*h %*m"):format(v45, v46, v47)
+		elseif v46 > 0 then
+			v48 = ("%*h %*m %*s"):format(v46, v47, v44 % 60)
+		else
+			v48 = ("%*m %*s"):format(v47, v44 % 60)
+		end
+		local v49 = v_u_23
+		v40.Text = v41:format(v48, (DateTime.fromUnixTimestamp(v49):FormatLocalTime("ddd h:mm A", "en-us")))
+	else
+		v_u_16.Text = "\226\143\176 A new week is starting..."
+	end
+end
+local function v_u_55(p51, p52, p53) -- name: paintBands
+	-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_5, (copy) v_u_18
+	local v54 = #v_u_2.weeklyBands
+	if p53 then
+		v_u_3.evenText(v_u_5.rows(v_u_18, p51 or v54, p52 and "You\'d be here" or "You are here", p51 == nil))
+	else
+		v_u_3.evenText(v_u_5.rows(v_u_18, nil, "", true))
+	end
+end
+local function v_u_68(p56) -- name: render
+	-- upvalues: (ref) v_u_22, (ref) v_u_23, (copy) v_u_2, (copy) v_u_10, (copy) v_u_28, (copy) v_u_11, (copy) v_u_12, (copy) v_u_5, (copy) v_u_14, (copy) v_u_13, (copy) v_u_17, (copy) v_u_19, (copy) v_u_15, (copy) v_u_20, (copy) v_u_16, (copy) v_u_50, (copy) v_u_55
+	local v57 = p56.inClan == true
+	local v58 = p56.weekly or {}
+	local v59
+	if v57 then
+		v59 = v58.rank
+	else
+		v59 = nil
+	end
+	local v60
+	if v57 then
+		v60 = v58.band
+	else
+		v60 = nil
+	end
+	local v61 = v58.rules == "old"
+	v_u_22 = v58.endsAt or 0
+	v_u_23 = not v58.week and 0 or v_u_2.weekStart(v58.week + 1)
+	local v62 = v_u_10.Value
+	local v63
+	if v59 then
+		v63 = ("#%*"):format((v_u_28(v59)))
+	else
+		v63 = v60 and "#1000+" or "\226\128\148"
+	end
+	v62.Text = v63
+	if v61 then
+		local v64 = v_u_2.weekStart(v_u_2.rewardsFromWeek)
+		local v65 = v64 - workspace:GetServerTimeNow() < 604800 and "dddd" or "MMM D"
+		local v66 = DateTime.fromUnixTimestamp(v64):FormatLocalTime(v65, "en-us")
+		v_u_11.Text = ("YOU\'D GET FROM %*"):format((string.upper(v66)))
+		v_u_12.Text = ("Start %*!"):format(v66)
+		v_u_12.Visible = not v_u_5.tiles(v_u_14, v60)
+		v_u_13.Visible = false
+		v_u_17.Text = ("Rewards from %*"):format(v66)
+	else
+		v_u_11.Text = "YOUR REWARD RIGHT NOW"
+		v_u_12.Text = v57 and "Nothing yet" or "Join a guild"
+		v_u_12.Visible = not v_u_5.tiles(v_u_14, v60)
+		v_u_13.Visible = false
+		v_u_17.Text = "Rewards by rank"
+	end
+	local v67 = v_u_19[v57 and "in" or "out"]
+	if v61 and v57 then
+		v_u_15.Text = "\240\159\142\129 Everyone in the guild when Weekly Cash closes gets one"
+		v_u_15.TextColor3 = v_u_20
+	else
+		v_u_15.Text = v67[1]
+		v_u_15.TextColor3 = v67[2]
+	end
+	v_u_15.Visible = true
+	v_u_16.Visible = v_u_22 > 0
+	v_u_50()
+	v_u_55(v60, v61, v57)
+end
+function v21.init() -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_3, (copy) v_u_4, (copy) v_u_68, (copy) v_u_6, (ref) v_u_22, (copy) v_u_50
+	v_u_8.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4, (ref) v_u_68
+		v_u_3.click()
+		v_u_4.showOverlay("Week")
+		v_u_68(v_u_3.state)
+	end)
+	v_u_6:WaitForChild("GotItButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4
+		v_u_3.click()
+		v_u_4.hideOverlay()
+	end)
+	v_u_3.onChanged(function(p69)
+		-- upvalues: (ref) v_u_4, (ref) v_u_6, (ref) v_u_68
+		local v70 = v_u_4.overlay.Visible
+		if v70 then
+			v70 = v_u_6.Visible
+		end
+		if v70 then
+			v_u_68(p69)
+		end
+	end)
+	v_u_8.Visible = true
+	task.spawn(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_6, (ref) v_u_22, (ref) v_u_50
+		while true do
+			task.wait(1)
+			local v71 = v_u_4.overlay.Visible
+			if v71 then
+				v71 = v_u_6.Visible
+			end
+			if not v71 or v_u_22 <= 0 then
+				continue
+			end
+			v_u_50()
+		end
+	end)
+end
+return v21

@@ -1,0 +1,257 @@
+local v_u_1 = game:GetService("ContextActionService")
+local v_u_2 = game:GetService("GuiService")
+local v3 = game:GetService("Players")
+local v4 = game:GetService("ReplicatedStorage")
+local v_u_5 = game:GetService("TweenService")
+local v_u_6 = game:GetService("UserInputService")
+local v_u_7 = v3.LocalPlayer
+local v_u_8 = v_u_7.PlayerGui:WaitForChild("MainGui")
+local v_u_9 = v_u_8:WaitForChild("FloorTeleportGui")
+local v_u_10 = v_u_8:WaitForChild("AutoRollGui")
+local v_u_11 = require(v4:WaitForChild("Modules"):WaitForChild("FloorSides"))
+local v_u_12 = v4:WaitForChild("Remotes"):WaitForChild("FloorTeleport")
+local v_u_13 = require(script:WaitForChild("SignDodge"))
+local v_u_14 = v4:WaitForChild("SFX"):WaitForChild("UIClickSound"):Clone()
+v_u_14.Parent = workspace
+local v_u_15 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_16 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v_u_17 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local v_u_18 = v_u_10:GetAttribute("ShownY") or v_u_9:GetAttribute("ShownY")
+local v_u_19 = v_u_10:GetAttribute("HiddenY") or v_u_9:GetAttribute("HiddenY")
+local v_u_20 = {
+	["Left"] = {
+		["button"] = nil,
+		["key"] = nil,
+		["badge"] = "LB",
+		["text"] = "Left Side",
+		["button"] = v_u_9:WaitForChild("LeftButtonSlot"):WaitForChild("LeftButton"),
+		["key"] = Enum.KeyCode.ButtonL1
+	},
+	["Right"] = {
+		["button"] = nil,
+		["key"] = nil,
+		["badge"] = "RB",
+		["text"] = "Right Side",
+		["button"] = v_u_9:WaitForChild("RightButtonSlot"):WaitForChild("RightButton"),
+		["key"] = Enum.KeyCode.ButtonR1
+	}
+}
+local v_u_21 = {
+	["Go"] = {
+		["colors"] = { Color3.fromRGB(130, 200, 255), Color3.fromRGB(56, 162, 255), Color3.fromRGB(25, 105, 200) },
+		["stroke"] = Color3.fromRGB(12, 55, 115)
+	},
+	["Here"] = {
+		["colors"] = { Color3.fromRGB(205, 205, 210), Color3.fromRGB(160, 160, 168), Color3.fromRGB(125, 125, 133) },
+		["stroke"] = Color3.fromRGB(86, 86, 92)
+	}
+}
+local v22 = {}
+local v_u_23 = false
+local v_u_24 = nil
+local v_u_25 = 0
+local v_u_26 = 0
+local function v_u_33() -- name: refreshLooks
+	-- upvalues: (copy) v_u_20, (ref) v_u_24, (copy) v_u_21, (copy) v_u_6
+	for v27, v28 in v_u_20 do
+		local v29
+		if v27 == v_u_24 then
+			v29 = v_u_21.Here
+		else
+			v29 = v_u_21.Go
+		end
+		local v30 = v28.button
+		v30.UIGradient.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, v29.colors[1]), ColorSequenceKeypoint.new(0.5, v29.colors[2]), ColorSequenceKeypoint.new(1, v29.colors[3]) })
+		v30.UIStroke.Color = v29.stroke
+		v30.ValueLabel.UIStroke.Color = v29.stroke
+		local v31 = v30.ValueLabel
+		local v32
+		if v_u_6:GetLastInputType().Name:match("^Gamepad") ~= nil then
+			v32 = ("%*  %*"):format(v28.badge, v28.text)
+		else
+			v32 = v28.text
+		end
+		v31.Text = v32
+		v30.ValueLabel.UITextSizeConstraint.MaxTextSize = 100
+	end
+end
+local function v_u_41(p34) -- name: bindKeys
+	-- upvalues: (copy) v_u_20, (copy) v_u_1, (ref) v_u_23, (ref) v_u_25, (copy) v_u_14, (copy) v_u_12
+	for v_u_35, v36 in v_u_20 do
+		local v37 = ("FloorTeleport%*"):format(v_u_35)
+		if p34 then
+			v_u_1:BindActionAtPriority(v37, function(_, p38)
+				-- upvalues: (copy) v_u_35, (ref) v_u_23, (ref) v_u_25, (ref) v_u_14, (ref) v_u_12
+				if p38 ~= Enum.UserInputState.Begin then
+					return Enum.ContextActionResult.Pass
+				end
+				local v39 = v_u_35
+				local v40 = os.clock()
+				if v_u_23 and v40 - v_u_25 >= 0.7 then
+					v_u_25 = v40
+					v_u_14:Play()
+					v_u_12:FireServer(v39)
+				end
+				return Enum.ContextActionResult.Sink
+			end, false, Enum.ContextActionPriority.Default.Value, v36.key)
+		else
+			v_u_1:UnbindAction(v37)
+		end
+	end
+end
+local function v_u_53(p42) -- name: place
+	-- upvalues: (ref) v_u_23, (copy) v_u_18, (copy) v_u_8, (copy) v_u_2, (copy) v_u_19, (copy) v_u_9, (copy) v_u_5, (copy) v_u_15, (copy) v_u_16
+	local v43
+	if v_u_23 then
+		local v44 = v_u_18 * v_u_8.AbsoluteSize.Y
+		local v45 = UDim2.new
+		local v46 = v_u_18
+		local v47 = v_u_2.TopbarInset.Max.Y - v44
+		v43 = v45(0.5, 0, v46, (math.max(0, v47)))
+	else
+		v43 = UDim2.fromScale(0.5, v_u_19)
+	end
+	if v_u_23 then
+		v_u_9.Visible = true
+	end
+	if p42 then
+		local v48 = v_u_5
+		local v49 = v_u_9
+		local v50
+		if v_u_23 then
+			v50 = v_u_15
+		else
+			v50 = v_u_16
+		end
+		local v51 = v48:Create(v49, v50, {
+			["Position"] = v43
+		})
+		v51.Completed:Once(function(p52)
+			-- upvalues: (ref) v_u_23, (ref) v_u_9
+			if p52 == Enum.PlaybackState.Completed and not v_u_23 then
+				v_u_9.Visible = false
+			end
+		end)
+		v51:Play()
+	else
+		v_u_9.Position = v43
+		v_u_9.Visible = v_u_23
+	end
+end
+local function v_u_61() -- name: evaluate
+	-- upvalues: (copy) v_u_7, (copy) v_u_11, (copy) v_u_10, (ref) v_u_24, (copy) v_u_33, (ref) v_u_23, (ref) v_u_26, (copy) v_u_41, (copy) v_u_13, (copy) v_u_9, (copy) v_u_53
+	local v54 = workspace:FindFirstChild("Plots")
+	if v54 then
+		local v55 = v_u_7
+		v54 = v54:FindFirstChild((tostring(v55:GetAttribute("PlotNumber"))))
+	end
+	if not (v54 and v54:IsA("Model")) then
+		v54 = nil
+	end
+	local v56 = v_u_7.Character
+	local v57
+	if v56 then
+		v57 = v56:FindFirstChild("HumanoidRootPart")
+	else
+		v57 = v56
+	end
+	if v56 then
+		v56 = v56:FindFirstChildOfClass("Humanoid")
+	end
+	local v58, v59
+	if v54 and (v57 and (v56 and v56.Health > 0)) then
+		v58 = v_u_11.getFloor(v54, v57.Position)
+		if v58 then
+			v59 = v_u_11.getSide(v54, v58, v57.Position)
+		else
+			v59 = nil
+		end
+	else
+		v58 = nil
+		v59 = nil
+	end
+	local v60
+	if v58 == nil then
+		v60 = false
+	else
+		v60 = not v_u_10.Visible
+	end
+	if v59 ~= v_u_24 then
+		v_u_24 = v59
+		v_u_33()
+	end
+	if v60 == v_u_23 then
+		v_u_26 = 0
+	else
+		v_u_26 = v_u_26 + 1
+		if v_u_26 >= 2 then
+			v_u_26 = 0
+			if v_u_23 == v60 then
+				return
+			end
+			v_u_23 = v60
+			v_u_41(v60)
+			v_u_13.setActive(v60, v_u_9)
+			v_u_53(true)
+		end
+	end
+end
+local function v_u_68(p_u_62, p63) -- name: bindButton
+	-- upvalues: (ref) v_u_23, (ref) v_u_25, (copy) v_u_14, (copy) v_u_12, (copy) v_u_5, (copy) v_u_17
+	local v64 = p63.button
+	local v_u_65 = v64.UIScale
+	v64.Activated:Connect(function()
+		-- upvalues: (copy) p_u_62, (ref) v_u_23, (ref) v_u_25, (ref) v_u_14, (ref) v_u_12
+		local v66 = p_u_62
+		local v67 = os.clock()
+		if v_u_23 then
+			if v67 - v_u_25 < 0.7 then
+				return
+			end
+			v_u_25 = v67
+			v_u_14:Play()
+			v_u_12:FireServer(v66)
+		end
+	end)
+	v64.MouseEnter:Connect(function()
+		-- upvalues: (ref) v_u_5, (copy) v_u_65, (ref) v_u_17
+		v_u_5:Create(v_u_65, v_u_17, {
+			["Scale"] = 1.04
+		}):Play()
+	end)
+	v64.MouseLeave:Connect(function()
+		-- upvalues: (ref) v_u_5, (copy) v_u_65, (ref) v_u_17
+		v_u_5:Create(v_u_65, v_u_17, {
+			["Scale"] = 1
+		}):Play()
+	end)
+end
+function v22.init(_) -- name: init
+	-- upvalues: (copy) v_u_9, (copy) v_u_19, (copy) v_u_33, (copy) v_u_20, (copy) v_u_68, (copy) v_u_8, (ref) v_u_23, (copy) v_u_18, (copy) v_u_2, (copy) v_u_6, (copy) v_u_61
+	v_u_9.Visible = false
+	v_u_9.Position = UDim2.fromScale(0.5, v_u_19)
+	v_u_33()
+	for v69, v70 in v_u_20 do
+		v_u_68(v69, v70)
+	end
+	v_u_8:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		-- upvalues: (ref) v_u_23, (ref) v_u_9, (ref) v_u_18, (ref) v_u_8, (ref) v_u_2
+		if v_u_23 then
+			local v71 = v_u_9
+			local v72 = v_u_18 * v_u_8.AbsoluteSize.Y
+			local v73 = UDim2.new
+			local v74 = v_u_18
+			local v75 = v_u_2.TopbarInset.Max.Y - v72
+			v71.Position = v73(0.5, 0, v74, (math.max(0, v75)))
+		end
+	end)
+	v_u_6.LastInputTypeChanged:Connect(v_u_33)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_61
+		while true do
+			v_u_61()
+			task.wait(0.15)
+		end
+	end)
+end
+return v22

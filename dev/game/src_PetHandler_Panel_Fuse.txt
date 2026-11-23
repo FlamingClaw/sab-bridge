@@ -1,0 +1,440 @@
+local v_u_1 = game:GetService("TweenService")
+local v_u_2 = game:GetService("MarketplaceService")
+local v3 = game:GetService("Players")
+local v4 = game:GetService("ReplicatedStorage")
+local v_u_5 = v3.LocalPlayer
+local v6 = v4:WaitForChild("Modules")
+local v_u_7 = require(v6:WaitForChild("PetInfo"))
+local v_u_8 = require(v6:WaitForChild("ShopProducts"))
+local v_u_9 = require(v4:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v_u_10 = v4:WaitForChild("Assets"):WaitForChild("PetTemplates"):WaitForChild("PetCard")
+local v11 = script.Parent.Parent
+local v_u_12 = require(v11.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_13 = require(v11:WaitForChild("Fx"))
+local v_u_14 = require(v11:WaitForChild("Data"))
+local v_u_15 = require(script.Parent:WaitForChild("Grid"))
+local v_u_16 = Color3.fromRGB(255, 190, 60)
+local v_u_17 = Color3.fromRGB(214, 186, 152)
+local v_u_18 = ColorSequence.new(Color3.fromRGB(205, 200, 195), Color3.fromRGB(150, 145, 140))
+local v_u_19 = Color3.fromRGB(95, 90, 85)
+local v_u_20 = Color3.fromRGB(205, 75, 60)
+local v_u_21 = {
+	Color3.fromRGB(255, 225, 110),
+	Color3.fromRGB(130, 225, 150),
+	Color3.fromRGB(120, 195, 255),
+	Color3.fromRGB(255, 170, 120),
+	Color3.fromRGB(255, 255, 255)
+}
+local v_u_22 = {}
+local v_u_23 = nil
+local v_u_24 = nil
+local v_u_25 = nil
+local v_u_26 = nil
+local v_u_27 = nil
+local v_u_28 = nil
+local v_u_29 = nil
+local v_u_30 = nil
+local v_u_31 = nil
+local v_u_32 = nil
+local v_u_33 = nil
+local v_u_34 = nil
+local v_u_35 = nil
+local v_u_36 = nil
+local v_u_37 = nil
+local v_u_38 = nil
+local v_u_39 = nil
+local v_u_40 = nil
+local v_u_41 = nil
+local v_u_42 = nil
+local v_u_43 = nil
+local v_u_44 = nil
+local v_u_45 = {}
+local v_u_46 = nil
+local v_u_47 = {}
+local v_u_48 = nil
+local v_u_49 = false
+local v_u_50 = false
+local v_u_51 = nil
+local v_u_52 = 0
+local function v_u_56(p53) -- name: fusable
+	-- upvalues: (copy) v_u_7
+	local v54 = {}
+	for _, v55 in p53.pets do
+		if v55.variant ~= "" or (not v_u_7.Pets[v55.name] or table.find(p53.arriving, v55.id)) then
+			continue
+		end
+		table.insert(v54, v55)
+	end
+	return v54
+end
+local function v_u_68() -- name: paintMachine
+	-- upvalues: (ref) v_u_47, (ref) v_u_46, (copy) v_u_5, (ref) v_u_34, (ref) v_u_32, (ref) v_u_30, (ref) v_u_36, (ref) v_u_37, (ref) v_u_39, (ref) v_u_38, (ref) v_u_26, (ref) v_u_35, (ref) v_u_48, (copy) v_u_13, (copy) v_u_7, (ref) v_u_33, (ref) v_u_51, (copy) v_u_20, (ref) v_u_41, (ref) v_u_42, (ref) v_u_44, (copy) v_u_18, (ref) v_u_43, (copy) v_u_19
+	local v57 = #v_u_47
+	local v58
+	if v_u_46 == nil then
+		v58 = false
+	else
+		v58 = v57 > 0
+	end
+	local v59 = v_u_5:GetAttribute("FusePass") == true
+	local v60
+	if v58 then
+		v60 = v57 == (v_u_5:GetAttribute("FusePass") == true and 3 or 7)
+	else
+		v60 = v58
+	end
+	local v61 = (v_u_5:GetAttribute("FusePass") == true and 3 or 7) - v57
+	v_u_34.Visible = not v58
+	v_u_32.Visible = not v58
+	v_u_30.Visible = v58
+	v_u_36.Visible = v58
+	v_u_37.Visible = false
+	v_u_39.Text = v59 and "Owned" or "Buy"
+	v_u_38.AutoButtonColor = not v59
+	v_u_26.Text = ("Pick %* of the same pet to fuse them into one Big pet! The pets you pick are used up."):format(v_u_5:GetAttribute("FusePass") == true and 3 or 7)
+	v_u_34.Text = ("Tap %* of the same pet on the right"):format(v_u_5:GetAttribute("FusePass") == true and 3 or 7)
+	v_u_35.Text = "Big ?"
+	if v58 then
+		local v62 = v_u_46
+		if v_u_48 ~= v62 then
+			v_u_48 = v62
+			v_u_13.showPet(v_u_30, v62)
+		end
+		v_u_35.Text = ("Big %*"):format(v_u_7.Pets[v62].displayName)
+		v_u_36.Text = v61 <= 0 and "Ready to fuse!" or ("Tap %* more %*"):format(v61, v_u_7.Pets[v62].displayName)
+	end
+	local v63
+	if v58 then
+		v63 = v_u_36
+	else
+		v63 = v_u_34
+	end
+	v_u_36.TextColor3 = v_u_33
+	v_u_34.TextColor3 = v_u_33
+	if v_u_51 then
+		v63.Text = v_u_51
+		v63.TextColor3 = v_u_20
+	end
+	v_u_41.Text = v60 and "Fuse!" or ("Fuse (%*/%*)"):format(v57, v_u_5:GetAttribute("FusePass") == true and 3 or 7)
+	local v64 = v_u_42
+	local v65
+	if v60 then
+		v65 = v_u_44.gradient
+	else
+		v65 = v_u_18
+	end
+	v64.Color = v65
+	local v66 = v_u_43
+	local v67
+	if v60 then
+		v67 = v_u_44.stroke
+	else
+		v67 = v_u_19
+	end
+	v66.Color = v67
+end
+local function v_u_74(p69) -- name: onTap
+	-- upvalues: (ref) v_u_49, (copy) v_u_12, (ref) v_u_47, (ref) v_u_46, (copy) v_u_5, (ref) v_u_51, (ref) v_u_52, (copy) v_u_68, (ref) v_u_50, (copy) v_u_22, (copy) v_u_14
+	if not v_u_49 then
+		v_u_12.click()
+		local v70 = table.find(v_u_47, p69.id)
+		if v70 then
+			table.remove(v_u_47, v70)
+			if #v_u_47 == 0 then
+				v_u_46 = nil
+			end
+		elseif v_u_46 == p69.name then
+			if #v_u_47 >= (v_u_5:GetAttribute("FusePass") == true and 3 or 7) then
+				v_u_51 = ("You only need %* pets!"):format(v_u_5:GetAttribute("FusePass") == true and 3 or 7)
+				v_u_52 = v_u_52 + 1
+				local v_u_71 = v_u_52
+				v_u_68()
+				task.delay(2, function()
+					-- upvalues: (ref) v_u_52, (copy) v_u_71, (ref) v_u_50, (ref) v_u_51, (ref) v_u_68
+					if v_u_52 == v_u_71 and not v_u_50 then
+						v_u_51 = nil
+						v_u_68()
+					end
+				end)
+				return
+			end
+			local v72 = v_u_47
+			local v73 = p69.id
+			table.insert(v72, v73)
+		else
+			v_u_46 = p69.name
+			v_u_47 = { p69.id }
+		end
+		v_u_51 = nil
+		v_u_22.render(v_u_14.get(v_u_5))
+	end
+end
+local function v_u_80(p_u_75) -- name: newCard
+	-- upvalues: (copy) v_u_7, (copy) v_u_10, (copy) v_u_13, (ref) v_u_24, (copy) v_u_12, (copy) v_u_74
+	local v76 = v_u_7.Pets[p_u_75.name]
+	local v77 = v_u_10:Clone()
+	v77.Name = ("Pet%*"):format(p_u_75.id)
+	local v78 = v77:FindFirstChild("NameLabel")
+	v_u_13.applyRarity(v78, v76.rarity)
+	v77:FindFirstChild("Variant").Visible = false
+	v77:FindFirstChild("Walking").Visible = false
+	v77:FindFirstChild("MaxBadge").Visible = false
+	local v79 = Color3.new(1, 1, 1):Lerp(v_u_13.rarityColor(v76.rarity), 0.22)
+	v77:FindFirstChild("RarityGradient").Color = ColorSequence.new(Color3.new(1, 1, 1), v79)
+	v77.Parent = v_u_24
+	v_u_13.showPet(v77:FindFirstChild("Viewport"), p_u_75.name)
+	v_u_12.bindTap(v77, function()
+		-- upvalues: (ref) v_u_74, (copy) p_u_75
+		v_u_74(p_u_75)
+	end)
+	return {
+		["button"] = v77,
+		["border"] = v77:FindFirstChild("Border"),
+		["nameLabel"] = v78,
+		["check"] = v77:FindFirstChild("Check")
+	}
+end
+function v_u_22.render(p81) -- name: render
+	-- upvalues: (ref) v_u_23, (ref) v_u_50, (copy) v_u_56, (ref) v_u_49, (ref) v_u_47, (copy) v_u_5, (ref) v_u_46, (copy) v_u_45, (copy) v_u_7, (copy) v_u_80, (copy) v_u_15, (copy) v_u_16, (copy) v_u_17, (ref) v_u_25, (copy) v_u_68
+	if v_u_23.Visible and not v_u_50 then
+		local v82 = v_u_56(p81)
+		local v83 = {}
+		for _, v84 in v82 do
+			v83[v84.id] = true
+		end
+		if not v_u_49 then
+			for v85 = #v_u_47, 1, -1 do
+				if v83[v_u_47[v85]] and (v_u_5:GetAttribute("FusePass") == true and 3 or 7) >= v85 then
+					continue
+				end
+				table.remove(v_u_47, v85)
+			end
+			if #v_u_47 == 0 then
+				v_u_46 = nil
+			end
+		end
+		for v86, v87 in v_u_45 do
+			if v83[v86] then
+				continue
+			end
+			v87.button:Destroy()
+			v_u_45[v86] = nil
+		end
+		local v88 = {}
+		for _, v89 in v82 do
+			if v_u_46 == nil or v89.name == v_u_46 then
+				table.insert(v88, v89)
+			else
+				if not v_u_45[v89.id] then
+					continue
+				end
+				v_u_45[v89.id].button.Visible = false
+			end
+		end
+		table.sort(v88, function(p90, p91)
+			-- upvalues: (ref) v_u_47, (ref) v_u_7
+			local v92 = table.find(v_u_47, p90.id) ~= nil
+			if v92 ~= (table.find(v_u_47, p91.id) ~= nil) then
+				return v92
+			end
+			local v93 = v_u_7.rarityRank(v_u_7.Pets[p90.name].rarity)
+			local v94 = v_u_7.rarityRank(v_u_7.Pets[p91.name].rarity)
+			if v93 ~= v94 then
+				return v94 < v93
+			end
+			if p90.name ~= p91.name then
+				return p90.name < p91.name
+			end
+			local v95 = p90.id
+			local v96 = tonumber(v95) or 0
+			local v97 = p91.id
+			return v96 < (tonumber(v97) or 0)
+		end)
+		for v98, v99 in v88 do
+			local v100 = v_u_45[v99.id]
+			if not v100 then
+				v100 = v_u_80(v99)
+				v_u_45[v99.id] = v100
+			end
+			local v101 = table.find(v_u_47, v99.id) ~= nil
+			v100.button.Visible = true
+			v100.button.LayoutOrder = v98
+			v100.nameLabel.Text = v_u_15.title(v99)
+			v100.check.Visible = v101
+			local v102 = v100.border
+			local v103
+			if v101 then
+				v103 = v_u_16
+			else
+				v103 = v_u_17
+			end
+			v102.Color = v103
+			v100.border.Thickness = v101 and 0.03 or 0.012
+		end
+		v_u_25.Visible = #v82 == 0
+		v_u_68()
+	end
+end
+local function v_u_111() -- name: onFuse
+	-- upvalues: (ref) v_u_49, (copy) v_u_12, (ref) v_u_46, (copy) v_u_5, (ref) v_u_51, (ref) v_u_52, (copy) v_u_68, (ref) v_u_50, (ref) v_u_47, (ref) v_u_29, (ref) v_u_35, (copy) v_u_7, (ref) v_u_36, (ref) v_u_41, (ref) v_u_30, (ref) v_u_31, (copy) v_u_1, (copy) v_u_9, (ref) v_u_23, (copy) v_u_21, (copy) v_u_13, (copy) v_u_22
+	if v_u_49 then
+		return
+	else
+		v_u_12.click()
+		if v_u_46 then
+			if #v_u_47 == (v_u_5:GetAttribute("FusePass") == true and 3 or 7) then
+				local v104 = v_u_46
+				v_u_49 = true
+				local v105 = v_u_29.request("fuse", {
+					["ids"] = table.clone(v_u_47)
+				})
+				if v105 and v105.ok then
+					local v106 = v105.id
+					if typeof(v106) == "string" then
+						v_u_50 = true
+						v_u_51 = nil
+						v_u_68()
+						v_u_35.Text = ("It\'s a Big %*!"):format(v_u_7.Pets[v104].displayName)
+						v_u_36.Text = "Fused!"
+						v_u_41.Text = "Fused!"
+						v_u_30.Size = UDim2.new(v_u_31.X.Scale * 0.4, 0, v_u_31.Y.Scale * 0.4, 0)
+						v_u_1:Create(v_u_30, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+							["Size"] = UDim2.new(v_u_31.X.Scale * 1.08, 0, v_u_31.Y.Scale * 1.08, 0)
+						}):Play()
+						local v107 = {
+							["Root"] = nil,
+							["Count"] = 120,
+							["Colors"] = nil,
+							["Root"] = v_u_23,
+							["Colors"] = v_u_21
+						}
+						for _, v108 in v_u_9.Confetti.Play(v107).Pieces do
+							v108.Frame.ZIndex = 80
+						end
+						v_u_13.play("SquishyPopSound", 1.2, 0.3)
+						v_u_13.play("PetPurr", 1, 0.3)
+						v_u_13.play("ConfettiSound", 1, 0.2)
+						task.wait(1.6)
+						v_u_50 = false
+						v_u_49 = false
+						v_u_30.Size = v_u_31
+						v_u_22.close()
+						v_u_29.select(v105.id)
+						return
+					end
+				end
+				v_u_49 = false
+				v_u_68()
+			else
+				v_u_51 = ("Tap %* more first!"):format((v_u_5:GetAttribute("FusePass") == true and 3 or 7) - #v_u_47)
+				v_u_52 = v_u_52 + 1
+				local v_u_109 = v_u_52
+				v_u_68()
+				task.delay(2, function()
+					-- upvalues: (ref) v_u_52, (copy) v_u_109, (ref) v_u_50, (ref) v_u_51, (ref) v_u_68
+					if v_u_52 == v_u_109 and not v_u_50 then
+						v_u_51 = nil
+						v_u_68()
+					end
+				end)
+			end
+		else
+			v_u_51 = ("Tap %* of the same pet first!"):format(v_u_5:GetAttribute("FusePass") == true and 3 or 7)
+			v_u_52 = v_u_52 + 1
+			local v_u_110 = v_u_52
+			v_u_68()
+			task.delay(2, function()
+				-- upvalues: (ref) v_u_52, (copy) v_u_110, (ref) v_u_50, (ref) v_u_51, (ref) v_u_68
+				if v_u_52 == v_u_110 and not v_u_50 then
+					v_u_51 = nil
+					v_u_68()
+				end
+			end)
+			return
+		end
+	end
+end
+local function v_u_112() -- name: onPass
+	-- upvalues: (copy) v_u_12, (copy) v_u_5, (copy) v_u_13, (copy) v_u_2, (copy) v_u_8
+	v_u_12.click()
+	if v_u_5:GetAttribute("FusePass") == true then
+		v_u_13.alert("You already own this!")
+	else
+		v_u_2:PromptGamePassPurchase(v_u_5, v_u_8.FusePass)
+	end
+end
+function v_u_22.isOpen() -- name: isOpen
+	-- upvalues: (ref) v_u_23
+	return v_u_23.Visible
+end
+function v_u_22.open() -- name: open
+	-- upvalues: (ref) v_u_46, (ref) v_u_47, (ref) v_u_51, (ref) v_u_23, (ref) v_u_28, (copy) v_u_22, (copy) v_u_14, (copy) v_u_5, (copy) v_u_12, (ref) v_u_27
+	v_u_46 = nil
+	table.clear(v_u_47)
+	v_u_51 = nil
+	v_u_23.Visible = true
+	v_u_28.Visible = false
+	v_u_22.render(v_u_14.get(v_u_5))
+	v_u_12.focusGamepad(v_u_27)
+end
+function v_u_22.close() -- name: close
+	-- upvalues: (ref) v_u_23, (ref) v_u_49, (ref) v_u_46, (ref) v_u_47, (ref) v_u_51, (ref) v_u_28, (copy) v_u_12
+	if v_u_23.Visible and not v_u_49 then
+		v_u_46 = nil
+		table.clear(v_u_47)
+		v_u_51 = nil
+		v_u_23.Visible = false
+		v_u_28.Visible = true
+		v_u_12.releaseGamepad(v_u_23)
+	end
+end
+function v_u_22.init(p_u_113, p114) -- name: init
+	-- upvalues: (ref) v_u_29, (ref) v_u_23, (ref) v_u_24, (ref) v_u_25, (ref) v_u_26, (ref) v_u_27, (ref) v_u_28, (ref) v_u_30, (ref) v_u_31, (ref) v_u_32, (ref) v_u_34, (ref) v_u_33, (ref) v_u_35, (ref) v_u_36, (ref) v_u_37, (ref) v_u_38, (ref) v_u_39, (ref) v_u_40, (ref) v_u_41, (ref) v_u_42, (ref) v_u_43, (ref) v_u_44, (copy) v_u_12, (copy) v_u_22, (copy) v_u_111, (copy) v_u_112, (copy) v_u_5, (copy) v_u_14
+	v_u_29 = p114
+	v_u_23 = p_u_113:WaitForChild("FuseOverlay")
+	local v115 = v_u_23:WaitForChild("Card")
+	v_u_24 = v115:WaitForChild("List")
+	v_u_25 = v115:WaitForChild("EmptyLabel")
+	v_u_26 = v115:WaitForChild("Hint")
+	v_u_27 = v115:WaitForChild("CloseButton")
+	v_u_28 = p_u_113:WaitForChild("ExitButton")
+	local v116 = v115:WaitForChild("Machine")
+	v_u_30 = v116:WaitForChild("Viewport")
+	v_u_31 = v_u_30.Size
+	v_u_32 = v116:WaitForChild("Mystery")
+	v_u_34 = v116:WaitForChild("PickLabel")
+	v_u_33 = v_u_34.TextColor3
+	v_u_35 = v116:WaitForChild("NameLabel")
+	v_u_36 = v116:WaitForChild("CountLabel")
+	v_u_37 = v116:WaitForChild("PassLabel")
+	v_u_38 = v_u_23:WaitForChild("PassCard"):WaitForChild("BuyButton")
+	v_u_39 = v_u_38:WaitForChild("Face"):WaitForChild("PriceLabel")
+	v_u_40 = v116:WaitForChild("FuseButton")
+	v_u_41 = v_u_40:WaitForChild("TextLabel")
+	v_u_42 = v_u_40:FindFirstChildOfClass("UIGradient")
+	v_u_43 = v_u_40:FindFirstChildOfClass("UIStroke")
+	v_u_44 = {
+		["gradient"] = v_u_42.Color,
+		["stroke"] = v_u_43.Color
+	}
+	v_u_23:WaitForChild("PassCard"):WaitForChild("Desc").Text = ("Only %* needed!"):format(3)
+	v_u_23.Visible = false
+	v_u_27.Activated:Connect(function()
+		-- upvalues: (ref) v_u_12, (ref) v_u_22
+		v_u_12.click()
+		v_u_22.close()
+	end)
+	v_u_40.Activated:Connect(v_u_111)
+	v_u_38.Activated:Connect(v_u_112)
+	v_u_5:GetAttributeChangedSignal("FusePass"):Connect(function()
+		-- upvalues: (ref) v_u_22, (ref) v_u_14, (ref) v_u_5
+		v_u_22.render(v_u_14.get(v_u_5))
+	end)
+	p_u_113:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (copy) p_u_113, (ref) v_u_22
+		if not p_u_113.Visible then
+			v_u_22.close()
+		end
+	end)
+end
+return v_u_22

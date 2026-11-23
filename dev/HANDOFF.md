@@ -1,0 +1,142 @@
+# SAB Farm — project handoff
+
+A handoff brief so a fresh chat can pick this project up with full context. Everything durable lives in two GitHub repos; this file is the map.
+
+The person is **o_oFlame3** (Roblox userId `471277440`), running an automation farm for the Roblox game **Stack A Butter Squishy [ASMR]** (place `80959592833753`, place version ~1353 as of 2026-11-23). The script is called **CHURN** (currently v28). It has been on a Delta executor on Android; the person is moving to a **PC executor with up to 6 coordinated accounts** (see "Roadmap" at the end).
+
+---
+
+## 1. Repos
+
+| repo | visibility | what's in it |
+| --- | --- | --- |
+| `github.com/FlamingClaw/sab-farm` | public | the live script. `SAB_Farm.lua` (compact, this is what the loader runs), `SAB_Farm_readable.lua` (same code, names + comments intact — **edit this one**), `loader.lua`, `bridge.lua`, `README.md`. Branch `main` is live; `dev` is for testing before promoting to `main`. |
+| `github.com/FlamingClaw/sab-bridge` | **private** | the live debug bridge (see §3). `cmd.lua` + `out/` are the live channel. `dev/` is this handoff + all the build/test/reference tooling. |
+| `github.com/FlamingClaw/sab-pass` | private | a separate alt-account pass farmer (v1.2). Not part of CHURN; leave it unless asked. |
+
+The player loads CHURN with this one line (the `?t=` defeats GitHub's CDN cache):
+
+```lua
+loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick()))()
+```
+
+---
+
+## 2. Build & test pipeline
+
+Everything is in `sab-bridge/dev/build/`. Requires `python3` and `texlua` (the Lua interpreter the tests run under — both are present in the standard container).
+
+**The source of truth to edit is `sab-farm/SAB_Farm_readable.lua`.** (Historically the working file was named `SAB_Farm_v25_src.lua` — the "v25" is just a legacy filename, the content is v28. `dev/SAB_Farm_readable_v28.lua` is a snapshot.)
+
+Full loop, in order — do **not** skip the bytecode compare or the tests before pushing:
+
+```bash
+SRC=/path/to/SAB_Farm_readable.lua          # your working copy
+B=dev/build
+python3 $B/luatool.py lint  $SRC                      # 1. grammar/Luau lint — must say OK
+python3 $B/luatool.py min   $SRC /tmp/compact.lua      # 2. make the compact build
+bash    $B/lst.sh $SRC       > /tmp/a.lst              # 3. bytecode of source
+bash    $B/lst.sh /tmp/compact.lua > /tmp/b.lst        #    bytecode of compact
+cmp /tmp/a.lst /tmp/b.lst && echo SAME                 #    MUST be SAME (identical bytecode)
+bash    $B/runall25.sh $SRC                            # 4. full test suite — expect "TOTAL: 746 passed, 0 failed"
+```
+
+- The test runner takes the source path as `$1` (or env `SAB_SCRIPT`). `tests25.lua` + `mock25.lua` must sit together (they do in `dev/build/`).
+- **Hard constraint:** main-chunk locals must stay **≤ 180** (Luau limit is 200; `luatool.py lint` prints the count as "most locals"). If you add top-level locals and blow past it, fold things into tables.
+- `luatool.py min` renames locals + strips comments; the bytecode compare proves the compact build is behaviorally identical to the readable one.
+
+**Deploy:** copy compact → `sab-farm/SAB_Farm.lua`, source → `sab-farm/SAB_Farm_readable.lua`, commit, push to **`dev`** first, load it live on the phone via the bridge (§3) and verify, then fast-forward `main`. Commit style: short lowercase summary of what changed.
+
+---
+
+## 3. The live bridge (testing on the real game)
+
+The bridge lets you run arbitrary Luau in the person's actual game session and read the result back, through the private `sab-bridge` repo. Scripts are in `dev/bridge/` (and live at `/home/claude/bridge/` in the old session).
+
+- **`br.sh <file.lua> [timeout]`** — pushes your Lua as `cmd.lua`; the in-game bridge runs it and posts output; the script polls `out/<id>.txt` and prints it. Your Lua gets a global `B` with `B.post(name, text)` (writes `out/<id>_<name>.txt`) and `B.ser`. Example body:
+  ```lua
+  local B = ...
+  local SAB = getgenv().SAB            -- the running CHURN instance: SAB.CFG, SAB.PF, SAB.FU, SAB.PX, SAB.IX, SAB.TM, SAB.S, SAB.logAll ...
+  print("running", SAB.S.alive, SAB.S.running, "fps", SAB.PF.fps)
+  ```
+- **`get.sh out/<file>`** — read any file from the repo (e.g. `out/hello.txt` shows the connected player + jobId).
+- **`ping.sh [timeout]`** — re-pings until the game answers (use after a rejoin).
+- **`watch.sh <monId> <max>`** — polls an in-game monitor in the background.
+- `br.sh` expects a local clone of `sab-bridge` at the path `D=` at the top of the script (it was `/home/claude/sab-bridge`) and writes results under `/home/claude/bridge/out`. In a new container, clone `sab-bridge` and adjust `D=` / the out path, or just re-create these two dirs.
+
+### SECURITY — non-negotiable
+- The GitHub token that authorises the in-game bridge lives **only on the phone**, in Delta's `SAB_bridge_token.txt`. **Never read, print, echo, or commit it.** The `dev/bridge/*` scripts contain no secret (they auth through ambient `git`/`gh`).
+- `sab-bridge` is private; keep it private.
+- Never commit the person's email or any credential.
+
+---
+
+## 4. What the script does (architecture)
+
+CHURN is one big Luau file. Major subsystems (all hang off the `SAB` global as tables):
+
+- **`CFG`** — the whole config: toggles + targets. Saved/loaded as named configs on the phone; one is the autoloader. Serialised as lines (`N|key|num`, `B|key|…`, `P|pet|flags`, etc.).
+- **`IX`** (index / auto-roll rules) — AUTO INDEX (wax each missing butter once; waxing = indexed, so no rebuy; ignores Limited + the 4 Commons), BEST BUTTER (0–4; 4 = UPGRADES), BEST CRATE. Builds the game's Auto Roll rule string and syncs it via `AutoRollAction:FireServer("Rules", …)`.
+- **`SH`** — admin-abuse butter **shower**: steps onto falling pieces (wanted ones first).
+- **`CF`** — **campfire** (weather events): walks to the fire so its logs stream in, sits on a free `LogSeat` (the game's SitService; a taken log has attribute `Occupant` = UserId; the seat physically holds you, so while seated the farm holds walking jobs and the crate clock stops).
+- **`PF`** — **performance** (the big one; see §6): NO ANIMATIONS, LITE MODE, hide bases, FPS cap, memory watchdog + rejoin, dropping other players' stacks from memory.
+- **`FU`** — **fusing, Huges, team building, "the plan"** (see §5).
+- **`PX`** — pets: auto-adopt from the pen, auto-wish (stacked to the game's max 5), the per-pet BUY/ANY/WISH/AUTO-KEEP buttons.
+- **`TM`** — teams: wears the right saved team per moment (GLAZE before a wax finishes, WAX while placing, FULL when all stations busy, NORMAL otherwise); AUTO BUILD re-derives the saved teams.
+- **`CRATE`** — opens ticked crates with no window; never-stall logic (wait-for-landing, 45s self-retry, 10-min discard).
+- **Quests** — claims finished event/day quests; for "pull the lever N times" quests it pauses Auto Roll and pulls itself.
+- **`U`** — the CHURN UI kit (dark + gold). Nine tabs down a rail: 🏠 Home, 🌾 Farm, 🧈 Butters, 📦 Crates, 🐾 Pets, 👥 Teams, 🤝 Server, ⚡ Admin, ⚙ Settings. Main-loop dispatcher is `step()` → `decide()`.
+
+### Standing rules (don't regress these)
+- React to the **Auto Roll** gamepass only. **Never** pull the lever or roll, except the lever-quest flow above.
+- **Never** buy the Limited squishy; never spend Robux; buy only wanted butters.
+- Don't do irreversible purchases (spend cash, redeem codes) **without explicit user authorization** in that session. (The person authorised the big buy/max-out earlier; treat each new session fresh.)
+
+---
+
+## 5. Pets, fusing & "the plan"  (most recent big feature, v28)
+
+Game rules, read live from `ReplicatedStorage.Modules.PetInfo`:
+- **Variants:** Big = ×1.5 boost (counted boosts at least +1), Huge = ×1.75 (at least +2, and one more than a Big).
+- **`fuseNeed`:** copies per fuse = **3** with the Fuse Pass (the person HAS this) / Fuse Pass 4, **5** with Fuse Pass 5, else **7**. Same count of Bigs → one Huge (recipe "Ladder"). All via `PetRequest("fuse", { ids = {...} })`.
+- **`HugeCaps`:** wearing a Huge raises the cap of its boost kind (income .5→.6, luck 3→4, Eagle newFind ×3→×3.5, rollSpeed .4→.5, glaze .25→.3, glazeUp .5→.6, headStart .4→.5, waxSpeed .25→.3, longWax .3→.4, cashGift 9→11/min, waxStir 30→36/min). A Star Whale (Cosmic) can go 10% past the rollSpeed cap.
+
+**`FU.dream()`** computes the best team per role (farm/full/glaze/wax) assuming you own every pet in every size — this is "the plan" shown on the Pets tab. Buying + wishing continue for a pet until you own what the plan needs (Big = `fuseNeed` copies, Huge = `fuseNeed²`), plus one fuse's slack. **`FU.noLoss`** guarantees a fuse only happens when every role's best wearable team is at least as good afterward — so fusing never temporarily weakens a team (the person cares about this a lot). Spare copies fuse first; a fuse that pulls a worn pet waits for a quiet moment. Per-pet button is **AUTO** (fuse per the plan) / **KEEP** (never fuse).
+
+The offline optimizer in `dev/petopt/` (`model.py`, `huge_value.py`, `dream.py`) mirrors the in-game scoring — handy for reasoning about teams without the bridge.
+
+Account facts: 24 wax stations, 4 floors, stack 150. Passes owned: VIP, Auto Roll, Fast Wax, **Fuse Pass (3/fuse)**, 210-pet bag, all 6 pet equip slots. Best butter = **Sushi** (Dotonbori rarity); best crate = **Dotonbori Crate**. The autoload config is named **"dotonbori sushi"**.
+
+---
+
+## 6. Performance work (why LITE/NO-ANIMATIONS do what they do)
+
+The person's phone was crashing (memory ~1 GB → Roblox streams whole bases in/out → app killed). The fixes, all reversible on toggle-off/KILL:
+- **NO ANIMATIONS** (`PF.calm`): disables the game's per-frame visual loops, AND patches `PetHandler.Walker` so pets jump to their destination instead of walking (otherwise every adopted pet in the server freezes at the pen forever).
+- **LITE MODE** (`PF.extras`): no roll reel (the game cloned 20–30 whole butters per roll), no fireworks/confetti (each shook the camera), freezes the topping culler (stacks drawn plain), fairy lights + leaderboards out, other bases stop building toppings as you walk up.
+- **Memory:** other players' stacks dropped from this phone while bases are hidden (~43k parts on a full server); rejoin this same server above **1250 MB** (immediately above 1500); helps pause while memory > 900 MB.
+- FPS capped at 30 to keep the phone cool. These are saved in the autoload config.
+
+---
+
+## 7. How to pick up (first moves in a new chat)
+
+1. Attach/clone both repos: `sab-farm` and `sab-bridge`. Read this file.
+2. Sanity-check the toolchain: run the test suite against `sab-farm/SAB_Farm_readable.lua` → expect **746 passed, 0 failed**.
+3. To test live, set up the bridge (§3) and confirm the game answers (`get.sh out/hello.txt` after the person loads the bridge, or `ping.sh`). Ask the person to connect the live dumper first — it's only on when they say so.
+4. Make changes on `SAB_Farm_readable.lua`, run the full pipeline (§2), push to `dev`, verify live, then `main`.
+
+---
+
+## 8. Roadmap — the multi-account build (discussed, not started)
+
+The person is switching to a **PC executor** to run **6 accounts in one server**, coordinated. Goals they stated:
+- Each alt rolls butters and **trades/gives them to the main** to fill its base; alts also buy pets and funnel to the main (which has all passes) to fuse into Huges, then redistribute so every account ends up with the best teams.
+- Heavy **help-wax / quest** sharing across the 6.
+- Possibly a **"team" tab** where accounts running CHURN discover each other and link up (coordination likely over a shared channel, same pattern as the bridge).
+
+Confirmed by the person (no need to re-test): **giving pets via in-game trading is fully supported**, and **giving butters works by walking up to the player** — the only open part is finding the exact remotes/flow for each, which should be done live with the bridge on the PC executor.
+
+Honest risks to keep on the table: coordinated multi-account alting + funnelling to a main is the pattern Roblox's anti-alt detection targets, and the main is the account carrying all the paid passes (single point of failure). Verify what trading actually supports before building around it.
+
+(Separately, the person asked about cleanly removing a PC executor afterward — that's a different project with its own handoff, `PC_CLEANUP_HANDOFF.md`.)

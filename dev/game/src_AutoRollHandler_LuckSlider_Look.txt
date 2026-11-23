@@ -1,0 +1,71 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("TextService")
+local v_u_3 = v1:WaitForChild("Assets"):WaitForChild("RarityTextLabels")
+local v4 = {}
+local v_u_5 = {
+	["Common"] = Color3.fromRGB(16, 92, 22),
+	["Rare"] = Color3.fromRGB(14, 60, 120),
+	["Epic"] = Color3.fromRGB(70, 12, 110),
+	["Legendary"] = Color3.fromRGB(120, 84, 0),
+	["Mythic"] = Color3.fromRGB(110, 10, 50),
+	["Celestial"] = Color3.fromRGB(34, 26, 92),
+	["Divine"] = Color3.fromRGB(110, 42, 28),
+	["Dream"] = Color3.fromRGB(96, 56, 24),
+	["Sugar Rush"] = Color3.fromRGB(110, 30, 90),
+	["Picnic"] = Color3.fromRGB(18, 78, 92)
+}
+local v_u_6 = Color3.fromRGB(86, 86, 92)
+function v4.stroke(p7) -- name: stroke
+	-- upvalues: (copy) v_u_5, (copy) v_u_6
+	return v_u_5[p7] or v_u_6
+end
+v4.WIDTH_SLACK = 1.06
+local v_u_8 = {}
+function v4.measure(p9, p10) -- name: measure
+	-- upvalues: (copy) v_u_8, (copy) v_u_2
+	local v11 = v_u_8[p9]
+	if v11 then
+		return v11
+	else
+		local v12 = Instance.new("GetTextBoundsParams")
+		v12.Text = p9
+		v12.Font = p10
+		v12.Size = 100
+		v12.Width = 100000
+		local v13 = v_u_2.GetTextBoundsAsync
+		local v14 = v_u_2
+		local v15, v16 = pcall(v13, v14, v12)
+		if v15 then
+			v_u_8[p9] = v16
+			return v16
+		else
+			warn((("LuckSlider couldn\'t measure \"%*\": %*"):format(p9, v16)))
+			return Vector2.new(#p9 * 100 * 0.55, 100)
+		end
+	end
+end
+function v4.measureKey(p17) -- name: measureKey
+	return string.gsub(p17, "%d", "0")
+end
+function v4.gradient(p18) -- name: gradient
+	-- upvalues: (copy) v_u_3
+	local v19 = v_u_3:FindFirstChild(p18)
+	if v19 then
+		v19 = v19:FindFirstChild("RarityText")
+	end
+	local v20
+	if v19 then
+		v20 = v19.TextColor3
+	else
+		v20 = Color3.new(1, 1, 1)
+	end
+	if v19 then
+		v19 = v19:FindFirstChildOfClass("UIGradient")
+	end
+	if v19 then
+		return v19.Color
+	else
+		return ColorSequence.new({ ColorSequenceKeypoint.new(0, v20:Lerp(Color3.new(1, 1, 1), 0.55)), ColorSequenceKeypoint.new(0.5, v20), ColorSequenceKeypoint.new(1, v20:Lerp(Color3.new(0, 0, 0), 0.3)) })
+	end
+end
+return v4

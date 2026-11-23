@@ -1,0 +1,53 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v2 = {}
+local function v_u_5() -- name: leverPrompt
+	-- upvalues: (copy) v_u_1
+	local v3 = workspace:FindFirstChild("Plots")
+	if v3 then
+		local v4 = v_u_1
+		v3 = v3:FindFirstChild((tostring(v4:GetAttribute("PlotNumber"))))
+	end
+	if v3 then
+		v3 = v3:FindFirstChild("Lever")
+	end
+	if v3 then
+		v3 = v3:FindFirstChild("Wheel")
+	end
+	if v3 then
+		v3 = v3:FindFirstChildOfClass("ProximityPrompt")
+	end
+	return v3
+end
+local function v_u_9() -- name: atLever
+	-- upvalues: (copy) v_u_1, (copy) v_u_5
+	local v6 = v_u_1.Character
+	if v6 then
+		v6 = v6:FindFirstChild("HumanoidRootPart")
+	end
+	local v7 = v_u_5()
+	local v8
+	if v7 then
+		v8 = v7.Parent
+	else
+		v8 = v7
+	end
+	if v6 and (v6:IsA("BasePart") and (v7 and (v8 and v8:IsA("BasePart")))) then
+		return (v6.Position - v8.Position).Magnitude <= v7.MaxActivationDistance + 1
+	else
+		return false
+	end
+end
+function v2.start() -- name: start
+	-- upvalues: (copy) v_u_9, (copy) v_u_1
+	task.spawn(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_1
+		while true do
+			local v10 = v_u_9()
+			if v_u_1:GetAttribute("AtOwnLever") ~= v10 then
+				v_u_1:SetAttribute("AtOwnLever", v10)
+			end
+			task.wait(0.15)
+		end
+	end)
+end
+return v2

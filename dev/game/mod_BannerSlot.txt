@@ -1,0 +1,79 @@
+-- DATA
+{
+  All = function(function: 0x1c07ab1f6f80f67d),
+  Clear = function(function: 0x4a9a44f95897d046),
+  Flash = function(function: 0x57bae0414c0c572f),
+  Flashing = function(function: 0x9a91c63e9a364f1a),
+  Note = function(function: 0xeb8ce536c2360b51),
+  Set = function(function: 0xf9b1067804fac22f),
+  TakeNote = function(function: 0x59ac3aba895f39c7),
+}
+
+-- DECOMPILED
+local v1 = {}
+local v_u_2 = {}
+local v_u_3 = {}
+local v_u_4 = 0
+local v_u_5 = nil
+local v_u_6 = 0
+local v_u_7 = {}
+local v_u_8 = (-1 / 0)
+function v1.Set(p9, p10) -- name: Set
+	-- upvalues: (copy) v_u_3, (ref) v_u_4, (copy) v_u_2
+	if not v_u_3[p9] then
+		v_u_4 = v_u_4 + 1
+		v_u_3[p9] = v_u_4
+	end
+	v_u_2[p9] = p10
+end
+function v1.Clear(p11) -- name: Clear
+	-- upvalues: (copy) v_u_2, (copy) v_u_3
+	v_u_2[p11] = nil
+	v_u_3[p11] = nil
+end
+function v1.Flash(p12, p13) -- name: Flash
+	-- upvalues: (ref) v_u_5, (ref) v_u_6
+	v_u_5 = p12
+	v_u_6 = os.clock() + p13
+end
+function v1.All() -- name: All
+	-- upvalues: (copy) v_u_2, (copy) v_u_3
+	local v14 = {}
+	for v15, v16 in v_u_2 do
+		table.insert(v14, {
+			["Key"] = v15,
+			["Entry"] = v16
+		})
+	end
+	table.sort(v14, function(p17, p18)
+		-- upvalues: (ref) v_u_3
+		return v_u_3[p17.Key] < v_u_3[p18.Key]
+	end)
+	return v14
+end
+function v1.Flashing() -- name: Flashing
+	-- upvalues: (ref) v_u_5, (copy) v_u_2, (ref) v_u_6
+	if v_u_5 and (v_u_2[v_u_5] and os.clock() < v_u_6) then
+		return v_u_5
+	else
+		return nil
+	end
+end
+function v1.Note(p19, p20) -- name: Note
+	-- upvalues: (copy) v_u_7
+	local v21 = v_u_7
+	table.insert(v21, {
+		["Text"] = p19,
+		["Color"] = p20
+	})
+end
+function v1.TakeNote() -- name: TakeNote
+	-- upvalues: (copy) v_u_7, (ref) v_u_8
+	if #v_u_7 == 0 or os.clock() - v_u_8 < 3.8 then
+		return nil, nil
+	end
+	v_u_8 = os.clock()
+	local v22 = table.remove(v_u_7, 1)
+	return v22.Text, v22.Color
+end
+return v1

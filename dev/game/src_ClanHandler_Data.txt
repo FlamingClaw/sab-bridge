@@ -1,0 +1,249 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v2:WaitForChild("Modules")
+local v_u_5 = require(v4:WaitForChild("ClanConfig"))
+local v_u_6 = require(v4:WaitForChild("Abbreviate"))
+local v_u_7 = v2:WaitForChild("Remotes"):WaitForChild("ClanRequest")
+local v_u_8 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_9 = {
+	Color3.fromRGB(110, 70, 44),
+	Color3.fromRGB(205, 215, 230),
+	Color3.fromRGB(255, 200, 60),
+	Color3.fromRGB(255, 140, 200),
+	Color3.fromRGB(90, 220, 255),
+	Color3.fromRGB(175, 110, 255)
+}
+local v_u_10 = {
+	0.06,
+	0.08,
+	0.1,
+	0.12,
+	0.13,
+	0.14
+}
+local v_u_11 = {
+	["state"] = {
+		["loaded"] = false,
+		["inClan"] = false
+	}
+}
+local v_u_12 = {}
+local v_u_13 = {}
+function v_u_11.onChanged(p14) -- name: onChanged
+	-- upvalues: (copy) v_u_12
+	local v15 = v_u_12
+	table.insert(v15, p14)
+end
+function v_u_11.set(p16) -- name: set
+	-- upvalues: (copy) v_u_11, (copy) v_u_12
+	if typeof(p16) == "table" then
+		v_u_11.state = p16
+		for _, v17 in v_u_12 do
+			task.spawn(v17, p16)
+		end
+	end
+end
+local function v_u_24(p18, p19, ...) -- name: send
+	-- upvalues: (copy) v_u_7, (copy) v_u_8
+	local v20 = v_u_7.InvokeServer
+	local v21 = v_u_7
+	local v22, v23 = pcall(v20, v21, p18, ...)
+	if v22 then
+		if typeof(v23) == "table" then
+			if v23.ok or not v23.reason then
+				if v23.ok and (v23.text and not p19) then
+					v_u_8.softAlert(v23.text)
+				end
+				return v23
+			else
+				v_u_8.alert(v23.reason)
+				return v23
+			end
+		else
+			return {
+				["ok"] = false
+			}
+		end
+	else
+		warn((("Clans: request %* failed: %*"):format(p18, v23)))
+		return {
+			["ok"] = false
+		}
+	end
+end
+function v_u_11.request(p25, ...) -- name: request
+	-- upvalues: (copy) v_u_24
+	return v_u_24(p25, false, ...)
+end
+function v_u_11.requestQuiet(p26, ...) -- name: requestQuiet
+	-- upvalues: (copy) v_u_24
+	return v_u_24(p26, true, ...)
+end
+function v_u_11.paint(p27, p28, p29, p30) -- name: paint
+	-- upvalues: (copy) v_u_5, (copy) v_u_11, (copy) v_u_9, (copy) v_u_10
+	local v31 = v_u_5.perksOf(p30 or 1).border
+	local v32 = p27:FindFirstChild("Border")
+	p27.BackgroundColor3 = v_u_5.colors[p29 or 1] or v_u_5.colors[1]
+	v_u_11.setEmblem(p27, p28)
+	v32.Color = v_u_9[v31] or v_u_9[1]
+	v32.Thickness = v_u_10[v31] or v_u_10[1]
+	local v33 = type(p28) == "string"
+	p27.BackgroundTransparency = v33 and 1 or 0
+	v32.Enabled = not v33
+end
+function v_u_11.setEmblem(p34, p35) -- name: setEmblem
+	-- upvalues: (copy) v_u_5
+	local v36 = v_u_5.emblemImage(p35)
+	local v37 = string.sub(v36, 1, 13) == "rbxassetid://" and true or string.sub(v36, 1, 11) == "rbxthumb://"
+	local v38 = p34:FindFirstChild("Art")
+	local v39 = p34:FindFirstChild("Emblem") or p34:FindFirstChild("TextLabel")
+	if v38 then
+		v38.Image = not v37 and "" or v36
+	end
+	if v39 then
+		v39.Text = v37 and "" or v36
+	end
+end
+function v_u_11.fullName(p40, p41) -- name: fullName
+	return (not p41 or p41 == "") and (p40 or "") or ("[%*] %*"):format(p41, p40 or "")
+end
+local v_u_42 = {}
+local v_u_43 = {}
+function v_u_11.evenText(p_u_44) -- name: evenText
+	-- upvalues: (copy) v_u_42, (copy) v_u_11, (copy) v_u_43
+	local v_u_45 = p_u_44[1]
+	if v_u_45 then
+		if not v_u_42[v_u_45] then
+			v_u_45:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+				-- upvalues: (ref) v_u_11, (ref) v_u_42, (copy) v_u_45
+				v_u_11.evenText(v_u_42[v_u_45])
+			end)
+		end
+		v_u_42[v_u_45] = p_u_44
+		if not v_u_43[v_u_45] then
+			v_u_43[v_u_45] = true
+			task.defer(function()
+				-- upvalues: (ref) v_u_43, (copy) v_u_45, (copy) p_u_44
+				v_u_43[v_u_45] = nil
+				for _, v46 in p_u_44 do
+					local v47 = v46:FindFirstChildOfClass("UITextSizeConstraint")
+					if not v47 then
+						continue
+					end
+					v47.MaxTextSize = 100
+				end
+				task.wait()
+				local v48 = (1 / 0)
+				for _, v49 in p_u_44 do
+					local v50 = v49.TextBounds.Y
+					v48 = math.min(v48, v50)
+				end
+				if v48 >= 4 and v48 ~= (1 / 0) then
+					for _, v51 in p_u_44 do
+						local v52 = v51:FindFirstChildOfClass("UITextSizeConstraint") or Instance.new("UITextSizeConstraint")
+						v52.MaxTextSize = math.floor(v48)
+						v52.Parent = v51
+					end
+				end
+			end)
+		end
+	else
+		return
+	end
+end
+function v_u_11.cash(p53) -- name: cash
+	-- upvalues: (copy) v_u_6
+	return ("$%*"):format((v_u_6((math.floor(p53 or 0)))))
+end
+function v_u_11.short(p54) -- name: short
+	local v55 = math.floor(p54 or 0)
+	if v55 >= 1000000 then
+		return string.format("%.1fM", v55 / 1000000)
+	elseif v55 >= 10000 then
+		return string.format("%.1fK", v55 / 1000)
+	else
+		return tostring(v55)
+	end
+end
+function v_u_11.untilText(p56) -- name: untilText
+	local v57 = p56 - workspace:GetServerTimeNow()
+	local v58 = math.max(0, v57)
+	if v58 < 3600 then
+		local v59 = v58 / 60
+		local v60 = math.ceil(v59)
+		return ("%*m"):format((math.max(1, v60)))
+	end
+	local v61 = v58 / 3600
+	local v62 = math.floor(v61)
+	local v63 = v58 % 3600 / 60
+	return ("%*h %*m"):format(v62, (math.floor(v63)))
+end
+function v_u_11.setText(p64, p65) -- name: setText
+	p64:FindFirstChild("TextLabel").Text = p65
+end
+function v_u_11.withUser(p66, p67) -- name: withUser
+	local v68 = p66 or "Player"
+	if type(p67) == "string" and (p67 ~= "" and string.lower(p67) ~= string.lower(v68)) then
+		return ("%* (@%*)"):format(v68, p67)
+	else
+		return v68
+	end
+end
+function v_u_11.fill(p69, p70) -- name: fill
+	local v71 = p69:FindFirstChild("Fill")
+	v71.Size = UDim2.fromScale(math.clamp(p70, 0, 1), 1)
+	v71.Visible = p70 > 0
+end
+function v_u_11.ordinal(p72) -- name: ordinal
+	return ("%*%*"):format(p72, (p72 % 100 < 11 or p72 % 100 > 13) and (({ "st", "nd", "rd" })[p72 % 10] or "th") or "th")
+end
+function v_u_11.rewardText(p73) -- name: rewardText
+	if p73 then
+		if p73.kind == "income" then
+			if p73.seconds >= 3600 then
+				return ("%* h of cash"):format(p73.seconds // 3600)
+			else
+				return ("%* min of cash"):format(p73.seconds // 60)
+			end
+		else
+			return p73.kind ~= "potion" and (p73.kind == "goldenpull" and "x99 Luck Roll" or "") or ("%*x Cash Potion"):format(p73.mult)
+		end
+	else
+		return ""
+	end
+end
+function v_u_11.isFriend(p_u_74) -- name: isFriend
+	-- upvalues: (copy) v_u_13, (copy) v_u_3
+	if v_u_13[p_u_74] == nil then
+		local function v75()
+			-- upvalues: (ref) v_u_3, (copy) p_u_74
+			return v_u_3:IsFriendsWith(p_u_74)
+		end
+		local v76, v77 = pcall(v75)
+		if not v76 then
+			print((("Clans: friend check failed: %*"):format(v77)))
+		end
+		local v78 = v_u_13
+		if v76 then
+			v76 = v77 == true
+		end
+		v78[p_u_74] = v76
+	end
+	return v_u_13[p_u_74]
+end
+function v_u_11.member(p79) -- name: member
+	-- upvalues: (copy) v_u_11
+	for _, v80 in v_u_11.state.members or {} do
+		if v80.u ~= p79 then
+			continue
+		end
+		return v80
+	end
+	return nil
+end
+v_u_11.click = v_u_8.click
+v_u_11.alert = v_u_8.alert
+v_u_11.softAlert = v_u_8.softAlert
+v_u_11.Util = v_u_8
+return v_u_11

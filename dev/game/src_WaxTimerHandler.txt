@@ -1,0 +1,89 @@
+local v_u_1 = game:GetService("CollectionService")
+local v2 = {}
+local v_u_3 = {}
+local function v_u_7(p4) -- name: timerOf
+	local v5 = p4:FindFirstChild("SquishyPlaceHolder")
+	if v5 and v5:IsA("BasePart") then
+		local v6 = v5:FindFirstChild("TimerGui")
+		if v6 and v6:IsA("BillboardGui") then
+			return v6, v5
+		else
+			return nil, nil
+		end
+	else
+		return nil, nil
+	end
+end
+local function v_u_12(p8, p9) -- name: setOnTop
+	p8.AlwaysOnTop = p9
+	local v10 = p8:FindFirstChildWhichIsA("TextLabel")
+	if v10 then
+		local v11 = v10:FindFirstChild("OnTopStroke")
+		if not v11 and p9 then
+			v11 = Instance.new("UIStroke")
+			v11.Name = "OnTopStroke"
+			v11.StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize
+			v11.Thickness = 0.025
+			v11.LineJoinMode = Enum.LineJoinMode.Round
+			v11.Parent = v10
+		end
+		if v11 then
+			v11.Enabled = p9
+		end
+	end
+end
+local function v_u_15(p13) -- name: onPouringRemoved
+	-- upvalues: (copy) v_u_3, (copy) v_u_7, (copy) v_u_12
+	v_u_3[p13] = nil
+	local v14 = v_u_7(p13)
+	if v14 then
+		v_u_12(v14, false)
+	end
+end
+local function v_u_23() -- name: check
+	-- upvalues: (copy) v_u_3, (copy) v_u_7, (copy) v_u_12
+	local v16 = workspace.CurrentCamera
+	if v16 then
+		local v17 = v16.CFrame.Position
+		for v18 in v_u_3 do
+			local v19, v20 = v_u_7(v18)
+			if not (v19 and v20) then
+				continue
+			end
+			local v21 = (v20.Position + Vector3.new(0, 8, 0) - v17).Magnitude
+			local v22
+			if v21 < 45 then
+				v22 = true
+			elseif v21 > 55 then
+				v22 = false
+			else
+				v22 = v19.AlwaysOnTop
+			end
+			if v19.AlwaysOnTop == v22 then
+				continue
+			end
+			v_u_12(v19, v22)
+		end
+	end
+end
+function v2.init(_) -- name: init
+	-- upvalues: (copy) v_u_1, (copy) v_u_3, (copy) v_u_15, (copy) v_u_23
+	for _, v24 in v_u_1:GetTagged("Pouring") do
+		v_u_3[v24] = true
+	end
+	v_u_1:GetInstanceAddedSignal("Pouring"):Connect(function(p25)
+		-- upvalues: (ref) v_u_3
+		v_u_3[p25] = true
+	end)
+	v_u_1:GetInstanceRemovedSignal("Pouring"):Connect(v_u_15)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_23
+		while true do
+			repeat
+				task.wait(0.25)
+			until next(v_u_3)
+			v_u_23()
+		end
+	end)
+end
+return v2

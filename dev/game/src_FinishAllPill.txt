@@ -1,0 +1,867 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("ProximityPromptService")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("RunService")
+local v5 = game:GetService("SoundService")
+local v_u_6 = game:GetService("TextService")
+local v_u_7 = game:GetService("TweenService")
+local v_u_8 = game:GetService("UserInputService")
+local v_u_9 = v1.LocalPlayer
+local v_u_10 = v_u_9:WaitForChild("PlayerGui")
+local v_u_11 = v3:WaitForChild("Remotes"):WaitForChild("FinishWaxOffer")
+local v_u_12 = require(v3:WaitForChild("Modules"):WaitForChild("PointerUI"))
+require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_13 = require(v3:WaitForChild("Packages"):WaitForChild("ExpressivePrompts"):WaitForChild("NewInputLabel"):WaitForChild("Gamepad"):WaitForChild("GamepadButtonImage"))
+local v_u_14 = Enum.Font.GothamBold
+local v_u_15 = Enum.Font.FredokaOne
+local v_u_16 = Color3.fromRGB(96, 52, 8)
+local v_u_17 = Enum.KeyCode.F
+local v_u_18 = Enum.KeyCode.ButtonY
+local v_u_19 = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 226, 110)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(248, 186, 38)), ColorSequenceKeypoint.new(1, Color3.fromRGB(232, 148, 20)) })
+local v_u_20 = Color3.fromRGB(92, 52, 6)
+local v_u_21 = Color3.new(1, 1, 1)
+local v_u_22 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_23 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v24 = {}
+local v_u_25 = Instance.new("Sound")
+v_u_25.Name = "FinishAllClick"
+v_u_25.SoundId = "rbxassetid://10128760939"
+v_u_25.Volume = 0.35
+v_u_25.Looped = false
+v_u_25.Parent = v5
+local v_u_26 = Instance.new("Sound")
+v_u_26.Name = "FinishAllHold"
+v_u_26.SoundId = "rbxassetid://421058925"
+v_u_26.Volume = 0.2
+v_u_26.Looped = true
+v_u_26.Parent = v5
+local v_u_27 = Instance.new("Sound")
+v_u_27.Name = "FinishAllTrigger"
+v_u_27.SoundId = "rbxassetid://10128766965"
+v_u_27.Volume = 0.35
+v_u_27.Looped = false
+v_u_27.Parent = v5
+local v_u_28 = nil
+local v_u_29 = 0
+local v_u_30 = 0
+local v_u_31 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_32 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_33 = nil
+local v_u_34 = nil
+local function v_u_46(p35, p36) -- name: beginHold
+	-- upvalues: (ref) v_u_28, (ref) v_u_33, (copy) v_u_25, (ref) v_u_29, (copy) v_u_11, (copy) v_u_26, (ref) v_u_34, (copy) v_u_4, (copy) v_u_27
+	local v_u_37 = v_u_28
+	if v_u_33 or not (v_u_37 and v_u_37.view) then
+		return
+	else
+		local v_u_38 = v_u_37.prompt.HoldDuration
+		if v_u_38 <= 0 then
+			v_u_25:Play()
+			if v_u_28 and v_u_28.view then
+				v_u_28.view.tap(v_u_28.inputType ~= Enum.ProximityPromptInputType.Touch)
+			end
+			if os.clock() - v_u_29 >= 0.4 then
+				v_u_29 = os.clock()
+				v_u_11:FireServer("PillFinishAll")
+			end
+		else
+			v_u_25:Play()
+			v_u_26.PlaybackSpeed = 0.5
+			v_u_26:Play()
+			v_u_37.view.held(true, p36)
+			local v_u_39 = os.clock()
+			local v40 = {
+				["kind"] = p35.UserInputType,
+				["input"] = p35
+			}
+			local v41
+			if p35.KeyCode == Enum.KeyCode.Unknown then
+				v41 = nil
+			else
+				v41 = p35.KeyCode
+			end
+			v40.key = v41
+			v_u_33 = v40
+			v_u_34 = v_u_4.RenderStepped:Connect(function()
+				-- upvalues: (copy) v_u_37, (ref) v_u_28, (ref) v_u_33, (ref) v_u_34, (ref) v_u_26, (copy) v_u_39, (copy) v_u_38, (ref) v_u_27, (ref) v_u_29, (ref) v_u_11
+				local v42 = v_u_37.view
+				if v_u_28 == v_u_37 and v42 then
+					local v43 = os.clock() - v_u_39
+					v_u_26.PlaybackSpeed = 0.5 + v43
+					local v44 = v42.bar
+					local v45 = v43 / v_u_38
+					v44((math.min(v45, 1)))
+					if v_u_38 <= v43 then
+						v_u_33 = nil
+						if v_u_34 then
+							v_u_34:Disconnect()
+							v_u_34 = nil
+						end
+						v_u_26:Stop()
+						if v_u_28 and v_u_28.view then
+							v_u_28.view.held(false, false)
+							v_u_28.view.bar(0)
+						end
+						v_u_27:Play()
+						if os.clock() - v_u_29 < 0.4 then
+							return
+						end
+						v_u_29 = os.clock()
+						v_u_11:FireServer("PillFinishAll")
+					end
+				else
+					v_u_33 = nil
+					if v_u_34 then
+						v_u_34:Disconnect()
+						v_u_34 = nil
+					end
+					v_u_26:Stop()
+					if v_u_28 and v_u_28.view then
+						v_u_28.view.held(false, false)
+						v_u_28.view.bar(0)
+					end
+				end
+			end)
+			return
+		end
+	end
+end
+local function v_u_157(p_u_47, p_u_48) -- name: build
+	-- upvalues: (ref) v_u_30, (copy) v_u_6, (copy) v_u_15, (copy) v_u_32, (copy) v_u_21, (copy) v_u_19, (copy) v_u_13, (copy) v_u_18, (copy) v_u_20, (copy) v_u_14, (copy) v_u_8, (copy) v_u_17, (copy) v_u_16, (copy) v_u_12, (copy) v_u_46, (copy) v_u_7, (copy) v_u_22, (copy) v_u_4, (copy) v_u_23
+	v_u_30 = v_u_30 + 1
+	local v_u_49 = v_u_30
+	local v50 = p_u_48 == Enum.ProximityPromptInputType.Touch
+	local v51 = v50 and 10 or 28
+	local v_u_52 = v51 + (v_u_6:GetTextSize("All", 17, v_u_15, Vector2.new((1 / 0), (1 / 0))).X + 2.8) + 6
+	local v_u_53 = {}
+	local v_u_54 = {}
+	local v_u_55 = p_u_47:FindFirstChildWhichIsA("CanvasGroup")
+	local v56
+	if v_u_55 then
+		v56 = v_u_55:FindFirstChildWhichIsA("UICorner")
+	else
+		v56 = v_u_55
+	end
+	local v57 = not v56 and 16 or v56.CornerRadius.Offset
+	local v58 = v_u_32[p_u_47] or {
+		["size"] = p_u_47.Size,
+		["offset"] = p_u_47.SizeOffset
+	}
+	v_u_32[p_u_47] = v58
+	local v_u_59 = v58.size
+	local v_u_60 = v58.offset
+	local v61 = v_u_59.X.Offset
+	local v62 = v_u_52 - 18 + 8
+	p_u_47.Size = UDim2.fromOffset(v61 + v62, v_u_59.Y.Offset)
+	p_u_47.SizeOffset = Vector2.new(v_u_60.X + v62 / 2 / (v61 + v62), v_u_60.Y)
+	if v_u_55 then
+		local v63 = Instance.new("Frame")
+		v63.Name = "FinishAllBacking"
+		v63.Size = UDim2.fromScale(1, 1)
+		v63.BackgroundColor3 = v_u_55.BackgroundColor3
+		v63.BackgroundTransparency = v_u_55.BackgroundTransparency >= 1 and 0.5 or v_u_55.BackgroundTransparency
+		v63.BorderSizePixel = 0
+		v63.ZIndex = 0
+		local v64 = Instance.new("UICorner")
+		v64.CornerRadius = UDim.new(0, v57)
+		v64.Parent = v63
+		v63.Parent = p_u_47
+		local v65 = {
+			["item"] = nil,
+			["property"] = "BackgroundTransparency",
+			["rest"] = nil,
+			["item"] = v63,
+			["rest"] = v63.BackgroundTransparency
+		}
+		table.insert(v_u_53, v65)
+		v63.BackgroundTransparency = 1
+		table.insert(v_u_54, v63)
+		v_u_55.BackgroundTransparency = 1
+	end
+	local v_u_66 = Instance.new("Frame")
+	v_u_66.Name = "FinishAllPill"
+	v_u_66.AnchorPoint = Vector2.new(0, 0.5)
+	v_u_66.Position = UDim2.new(0, v61 - 18, 0.5, 0)
+	v_u_66.Size = UDim2.fromOffset(v_u_52, 40)
+	v_u_66.BackgroundColor3 = v_u_21
+	v_u_66.BorderSizePixel = 0
+	v_u_66.ZIndex = 2
+	local v67 = Instance.new("UICorner")
+	v67.CornerRadius = UDim.new(0, 4)
+	v67.Parent = v_u_66
+	table.insert(v_u_54, v_u_66)
+	local v68 = Instance.new("UIGradient")
+	v68.Rotation = 90
+	v68.Color = v_u_19
+	v68.Parent = v_u_66
+	local v69 = {
+		["item"] = nil,
+		["property"] = "BackgroundTransparency",
+		["rest"] = nil,
+		["item"] = v_u_66,
+		["rest"] = v_u_66.BackgroundTransparency
+	}
+	table.insert(v_u_53, v69)
+	v_u_66.BackgroundTransparency = 1
+	local v70 = Instance.new("Frame")
+	v70.Name = "Shine"
+	v70.Position = UDim2.fromOffset(8, 3)
+	v70.Size = UDim2.new(1, -16, 0, 2)
+	v70.BackgroundColor3 = v_u_21
+	v70.BackgroundTransparency = 0.55
+	v70.BorderSizePixel = 0
+	v70.ZIndex = 1
+	v70.Parent = v_u_66
+	local v71 = Instance.new("UICorner")
+	v71.CornerRadius = UDim.new(0, 2)
+	v71.Parent = v70
+	local v72 = {
+		["item"] = nil,
+		["property"] = "BackgroundTransparency",
+		["rest"] = nil,
+		["item"] = v70,
+		["rest"] = v70.BackgroundTransparency
+	}
+	table.insert(v_u_53, v72)
+	v70.BackgroundTransparency = 1
+	if not v50 then
+		local v73 = Instance.new("Frame")
+		v73.Name = "Cap"
+		v73.Size = UDim2.new(0, 28, 1, 0)
+		v73.BackgroundTransparency = 1
+		v73.ZIndex = 1
+		v73.Parent = v_u_66
+		local v74 = v_u_13[v_u_18]
+		if p_u_48 == Enum.ProximityPromptInputType.Gamepad and v74 then
+			local v75 = Instance.new("ImageLabel")
+			v75.Name = "ButtonImage"
+			v75.AnchorPoint = Vector2.new(0.5, 0.5)
+			v75.Position = UDim2.fromScale(0.5, 0.5)
+			v75.Size = UDim2.fromOffset(18, 18)
+			v75.BackgroundTransparency = 1
+			v75.Image = v74
+			v75.ImageColor3 = v_u_20
+			v75.ZIndex = 2
+			v75.Parent = v73
+			local v76 = {
+				["item"] = nil,
+				["property"] = "ImageTransparency",
+				["rest"] = nil,
+				["item"] = v75,
+				["rest"] = v75.ImageTransparency
+			}
+			table.insert(v_u_53, v76)
+			v75.ImageTransparency = 1
+		else
+			local v77 = Instance.new("ImageLabel")
+			v77.Name = "Key"
+			v77.AnchorPoint = Vector2.new(0.5, 0.5)
+			v77.Position = UDim2.fromScale(0.5, 0.5)
+			v77.Size = UDim2.fromOffset(18, 20)
+			v77.BackgroundTransparency = 1
+			v77.Image = "rbxasset://textures/ui/Controls/key_single.png"
+			v77.ImageColor3 = v_u_20
+			v77.ZIndex = 2
+			v77.Parent = v73
+			local v78 = Instance.new("TextLabel")
+			v78.Name = "ButtonText"
+			v78.Size = UDim2.fromScale(1, 1)
+			v78.BackgroundTransparency = 1
+			v78.Font = v_u_14
+			v78.TextSize = 11
+			v78.TextColor3 = v_u_20
+			v78.Text = v_u_8:GetStringForKeyCode(v_u_17)
+			v78.ZIndex = 3
+			v78.Parent = v77
+			local v79 = {
+				["item"] = nil,
+				["property"] = "ImageTransparency",
+				["rest"] = nil,
+				["item"] = v77,
+				["rest"] = v77.ImageTransparency
+			}
+			table.insert(v_u_53, v79)
+			v77.ImageTransparency = 1
+			local v80 = {
+				["item"] = nil,
+				["property"] = "TextTransparency",
+				["rest"] = nil,
+				["item"] = v78,
+				["rest"] = v78.TextTransparency
+			}
+			table.insert(v_u_53, v80)
+			v78.TextTransparency = 1
+		end
+	end
+	local v81 = Instance.new("TextLabel")
+	v81.Name = "Title"
+	v81.Position = UDim2.fromOffset(v51 + 1.4, 0)
+	v81.Size = UDim2.new(1, -v51 - 1.4, 1, 0)
+	v81.BackgroundTransparency = 1
+	v81.Font = v_u_15
+	v81.TextSize = 17
+	v81.TextColor3 = v_u_21
+	v81.Text = "All"
+	v81.TextXAlignment = Enum.TextXAlignment.Left
+	v81.ZIndex = 2
+	v81.Parent = v_u_66
+	local v82 = Instance.new("UIStroke")
+	v82.Color = v_u_16
+	v82.Thickness = 1.4
+	v82.LineJoinMode = Enum.LineJoinMode.Round
+	v82.Parent = v81
+	local v83 = {
+		["item"] = nil,
+		["property"] = "TextTransparency",
+		["rest"] = nil,
+		["item"] = v81,
+		["rest"] = v81.TextTransparency
+	}
+	table.insert(v_u_53, v83)
+	v81.TextTransparency = 1
+	local v84 = {
+		["item"] = nil,
+		["property"] = "Transparency",
+		["rest"] = nil,
+		["item"] = v82,
+		["rest"] = v82.Transparency
+	}
+	table.insert(v_u_53, v84)
+	v82.Transparency = 1
+	local v85 = Instance.new("TextButton")
+	v85.Name = "Hit"
+	v85.Size = UDim2.fromScale(1, 1)
+	v85.BackgroundTransparency = 1
+	v85.Text = ""
+	v85.ZIndex = 10
+	v85.Parent = v_u_66
+	v85.InputBegan:Connect(function(p86)
+		-- upvalues: (ref) v_u_12, (ref) v_u_46, (copy) p_u_48
+		if p86.UserInputState == Enum.UserInputState.Begin and not v_u_12.isOver(p86.Position) then
+			if p86.UserInputType == Enum.UserInputType.MouseButton1 or p86.UserInputType == Enum.UserInputType.Touch then
+				local v87 = v_u_46
+				local v88
+				if p86.UserInputType == Enum.UserInputType.Touch then
+					v88 = false
+				else
+					v88 = p_u_48 ~= Enum.ProximityPromptInputType.Touch
+				end
+				v87(p86, v88)
+			end
+		end
+	end)
+	local v_u_89 = Instance.new("Frame")
+	v_u_89.Name = "ProgressTrack"
+	v_u_89.AnchorPoint = Vector2.new(0, 1)
+	v_u_89.Position = UDim2.new(0, 4, 1, 0)
+	v_u_89.Size = UDim2.new(1, -8, 0.1, 0)
+	v_u_89.BackgroundTransparency = 1
+	v_u_89.Visible = false
+	v_u_89.ZIndex = 1
+	v_u_89.Parent = v_u_66
+	local v_u_90 = Instance.new("Frame")
+	v_u_90.Name = "ProgressBar"
+	v_u_90.Size = UDim2.fromScale(0, 1)
+	v_u_90.BackgroundColor3 = v_u_21
+	v_u_90.BackgroundTransparency = 0.5
+	v_u_90.BorderSizePixel = 0
+	v_u_90.ZIndex = 1
+	v_u_90.Parent = v_u_89
+	local v91 = Instance.new("Frame")
+	v91.Name = "Sheen"
+	v91.Size = UDim2.fromScale(1, 1)
+	v91.BackgroundColor3 = v_u_21
+	v91.BackgroundTransparency = 0.35
+	v91.BorderSizePixel = 0
+	v91.ZIndex = 1
+	v91.Parent = v_u_66
+	local v92 = Instance.new("UICorner")
+	v92.CornerRadius = UDim.new(0, 4)
+	v92.Parent = v91
+	local v93 = Instance.new("UIGradient")
+	v93.Rotation = 45
+	v93.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.38, 1),
+		NumberSequenceKeypoint.new(0.5, 0),
+		NumberSequenceKeypoint.new(0.62, 1),
+		NumberSequenceKeypoint.new(1, 1)
+	})
+	v93.Offset = Vector2.new(-1, 0)
+	v93.Parent = v91
+	v_u_66.Parent = p_u_47
+	v_u_7:Create(v93, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		["Offset"] = Vector2.new(1, 0)
+	}):Play()
+	local function v_u_97(p94, p95) -- name: play
+		-- upvalues: (copy) v_u_53, (ref) v_u_7
+		for _, v96 in v_u_53 do
+			v_u_7:Create(v96.item, p94, {
+				[v96.property] = p95 and 1 or v96.rest
+			}):Play()
+		end
+	end
+	v_u_97(v_u_22, false)
+	local v_u_98 = {
+		["x"] = 1,
+		["v"] = 0
+	}
+	local v_u_99 = {
+		["x"] = 0,
+		["v"] = 0
+	}
+	local v_u_100 = 0
+	local v_u_101 = false
+	local v_u_102 = true
+	local v_u_103 = nil
+	v_u_99.x = 5
+	v_u_66.Rotation = v_u_99.x
+	v_u_103 = v_u_103 or v_u_4.RenderStepped:Connect(function(p104)
+		-- upvalues: (ref) v_u_101, (ref) v_u_100, (copy) v_u_98, (ref) v_u_102, (copy) v_u_99, (copy) v_u_66, (copy) v_u_52, (ref) v_u_103
+		local v105 = v_u_101 or v_u_100 > 0
+		local v106 = v_u_100 - 1
+		v_u_100 = math.max(v106, 0)
+		for _ = 1, 4 do
+			local v107 = v_u_98
+			local v108 = v105 and v_u_102 and 0.5 or 1
+			local v109 = p104 / 4
+			v107.v = v107.v + ((v107.x - v108) * -400 - v107.v * 16) * v109
+			v107.x = v107.x + v107.v * v109
+			local v110 = v_u_99
+			local v111 = p104 / 4
+			v110.v = v110.v + ((v110.x - (v105 and -5 or 0)) * -900 - v110.v * 6) * v111
+			v110.x = v110.x + v110.v * v111
+		end
+		local v112 = not v105
+		if v112 then
+			local v113 = v_u_98.x - 1
+			if math.abs(v113) < 0.002 then
+				local v114 = v_u_98.v
+				if math.abs(v114) < 0.02 then
+					local v115 = v_u_99.x
+					if math.abs(v115) < 0.02 then
+						local v116 = v_u_99.v
+						v112 = math.abs(v116) < 0.2
+					else
+						v112 = false
+					end
+				else
+					v112 = false
+				end
+			else
+				v112 = false
+			end
+		end
+		if v112 then
+			local v117 = v_u_98
+			local v118 = v_u_99
+			local v119 = v_u_99
+			v_u_98.x = 1
+			v117.v = 0
+			v118.x = 0
+			v119.v = 0
+		end
+		v_u_66.Size = UDim2.fromOffset(v_u_52 * v_u_98.x, 40)
+		v_u_66.Rotation = v_u_99.x
+		if v112 and v_u_103 then
+			v_u_103:Disconnect()
+			v_u_103 = nil
+		end
+	end)
+	return function() -- name: hide
+		-- upvalues: (ref) v_u_103, (copy) v_u_97, (ref) v_u_23, (copy) v_u_54, (ref) v_u_30, (copy) v_u_49, (copy) p_u_47, (copy) v_u_59, (copy) v_u_60, (copy) v_u_55
+		if v_u_103 then
+			v_u_103:Disconnect()
+			v_u_103 = nil
+		end
+		v_u_97(v_u_23, true)
+		task.delay(v_u_23.Time, function()
+			-- upvalues: (ref) v_u_54, (ref) v_u_30, (ref) v_u_49, (ref) p_u_47, (ref) v_u_59, (ref) v_u_60, (ref) v_u_55
+			for _, v120 in v_u_54 do
+				v120:Destroy()
+			end
+			if v_u_30 == v_u_49 and p_u_47.Parent then
+				p_u_47.Size = v_u_59
+				p_u_47.SizeOffset = v_u_60
+				if v_u_55 then
+					v_u_55.BackgroundTransparency = 0.5
+				end
+			end
+		end)
+	end, {
+		["tap"] = function(p121) -- name: tap
+			-- upvalues: (ref) v_u_102, (ref) v_u_100, (ref) v_u_103, (ref) v_u_4, (ref) v_u_101, (copy) v_u_98, (copy) v_u_99, (copy) v_u_66, (copy) v_u_52
+			v_u_102 = p121
+			v_u_100 = 1
+			if not v_u_103 then
+				v_u_103 = v_u_4.RenderStepped:Connect(function(p122)
+					-- upvalues: (ref) v_u_101, (ref) v_u_100, (ref) v_u_98, (ref) v_u_102, (ref) v_u_99, (ref) v_u_66, (ref) v_u_52, (ref) v_u_103
+					local v123 = v_u_101 or v_u_100 > 0
+					local v124 = v_u_100 - 1
+					v_u_100 = math.max(v124, 0)
+					for _ = 1, 4 do
+						local v125 = v_u_98
+						local v126 = v123 and v_u_102 and 0.5 or 1
+						local v127 = p122 / 4
+						v125.v = v125.v + ((v125.x - v126) * -400 - v125.v * 16) * v127
+						v125.x = v125.x + v125.v * v127
+						local v128 = v_u_99
+						local v129 = p122 / 4
+						v128.v = v128.v + ((v128.x - (v123 and -5 or 0)) * -900 - v128.v * 6) * v129
+						v128.x = v128.x + v128.v * v129
+					end
+					local v130 = not v123
+					if v130 then
+						local v131 = v_u_98.x - 1
+						if math.abs(v131) < 0.002 then
+							local v132 = v_u_98.v
+							if math.abs(v132) < 0.02 then
+								local v133 = v_u_99.x
+								if math.abs(v133) < 0.02 then
+									local v134 = v_u_99.v
+									v130 = math.abs(v134) < 0.2
+								else
+									v130 = false
+								end
+							else
+								v130 = false
+							end
+						else
+							v130 = false
+						end
+					end
+					if v130 then
+						local v135 = v_u_98
+						local v136 = v_u_99
+						local v137 = v_u_99
+						v_u_98.x = 1
+						v135.v = 0
+						v136.x = 0
+						v137.v = 0
+					end
+					v_u_66.Size = UDim2.fromOffset(v_u_52 * v_u_98.x, 40)
+					v_u_66.Rotation = v_u_99.x
+					if v130 and v_u_103 then
+						v_u_103:Disconnect()
+						v_u_103 = nil
+					end
+				end)
+			end
+		end,
+		["held"] = function(p138, p139) -- name: held
+			-- upvalues: (ref) v_u_101, (ref) v_u_102, (ref) v_u_103, (ref) v_u_4, (ref) v_u_100, (copy) v_u_98, (copy) v_u_99, (copy) v_u_66, (copy) v_u_52
+			v_u_101 = p138
+			if p138 then
+				v_u_102 = p139
+			end
+			if not v_u_103 then
+				v_u_103 = v_u_4.RenderStepped:Connect(function(p140)
+					-- upvalues: (ref) v_u_101, (ref) v_u_100, (ref) v_u_98, (ref) v_u_102, (ref) v_u_99, (ref) v_u_66, (ref) v_u_52, (ref) v_u_103
+					local v141 = v_u_101 or v_u_100 > 0
+					local v142 = v_u_100 - 1
+					v_u_100 = math.max(v142, 0)
+					for _ = 1, 4 do
+						local v143 = v_u_98
+						local v144 = v141 and v_u_102 and 0.5 or 1
+						local v145 = p140 / 4
+						v143.v = v143.v + ((v143.x - v144) * -400 - v143.v * 16) * v145
+						v143.x = v143.x + v143.v * v145
+						local v146 = v_u_99
+						local v147 = p140 / 4
+						v146.v = v146.v + ((v146.x - (v141 and -5 or 0)) * -900 - v146.v * 6) * v147
+						v146.x = v146.x + v146.v * v147
+					end
+					local v148 = not v141
+					if v148 then
+						local v149 = v_u_98.x - 1
+						if math.abs(v149) < 0.002 then
+							local v150 = v_u_98.v
+							if math.abs(v150) < 0.02 then
+								local v151 = v_u_99.x
+								if math.abs(v151) < 0.02 then
+									local v152 = v_u_99.v
+									v148 = math.abs(v152) < 0.2
+								else
+									v148 = false
+								end
+							else
+								v148 = false
+							end
+						else
+							v148 = false
+						end
+					end
+					if v148 then
+						local v153 = v_u_98
+						local v154 = v_u_99
+						local v155 = v_u_99
+						v_u_98.x = 1
+						v153.v = 0
+						v154.x = 0
+						v155.v = 0
+					end
+					v_u_66.Size = UDim2.fromOffset(v_u_52 * v_u_98.x, 40)
+					v_u_66.Rotation = v_u_99.x
+					if v148 and v_u_103 then
+						v_u_103:Disconnect()
+						v_u_103 = nil
+					end
+				end)
+			end
+		end,
+		["bar"] = function(p156) -- name: bar
+			-- upvalues: (copy) v_u_90, (copy) v_u_89
+			v_u_90.Size = UDim2.fromScale(p156, 1)
+			v_u_89.Visible = p156 > 0
+		end
+	}
+end
+local v_u_158 = nil
+local function v_u_169() -- name: sync
+	-- upvalues: (ref) v_u_28, (copy) v_u_9, (copy) v_u_157, (ref) v_u_33, (ref) v_u_34, (copy) v_u_26
+	local v159 = v_u_28
+	if v159 then
+		local v160 = v_u_9:GetAttribute("WaxingCount")
+		local v161 = v_u_28
+		local v162
+		if v161 and string.find(v161.prompt.ActionText, "^Free") or typeof(v160) ~= "number" then
+			v162 = false
+		else
+			v162 = v160 >= 3
+		end
+		if v162 and not v159.hide then
+			local v163, v164 = v_u_157(v159.billboard, v159.inputType)
+			v159.hide = v163
+			v159.view = v164
+		else
+			local v165 = v_u_9:GetAttribute("WaxingCount")
+			local v166 = v_u_28
+			local v167
+			if v166 and string.find(v166.prompt.ActionText, "^Free") or typeof(v165) ~= "number" then
+				v167 = false
+			else
+				v167 = v165 >= 3
+			end
+			if not v167 and v159.hide then
+				local v168 = v159.hide
+				v159.hide = nil
+				v159.view = nil
+				v_u_33 = nil
+				if v_u_34 then
+					v_u_34:Disconnect()
+					v_u_34 = nil
+				end
+				v_u_26:Stop()
+				if v_u_28 and v_u_28.view then
+					v_u_28.view.held(false, false)
+					v_u_28.view.bar(0)
+				end
+				v168()
+			end
+		end
+	else
+		return
+	end
+end
+local function v_u_175(p170) -- name: findBillboard
+	-- upvalues: (copy) v_u_10, (copy) v_u_31
+	local v171 = v_u_10:WaitForChild("ExpressivePromptsGui")
+	local v172 = ("Prompt_%*"):format((p170:GetFullName()))
+	task.wait()
+	for _ = 1, 10 do
+		local v173 = nil
+		for _, v174 in v171:GetChildren() do
+			if v174.Name ~= v172 or (not v174:IsA("BillboardGui") or v_u_31[v174]) then
+				continue
+			end
+			v173 = v174
+		end
+		if v173 then
+			return v173
+		end
+		task.wait()
+	end
+	return nil
+end
+local function v_u_183(p176, p177) -- name: onPromptShown
+	-- upvalues: (copy) v_u_9, (ref) v_u_28, (ref) v_u_33, (ref) v_u_34, (copy) v_u_26, (copy) v_u_175, (ref) v_u_158, (copy) v_u_169
+	if p176.Name == "FinishWaxPrompt" then
+		local v178 = workspace:FindFirstChild("Plots")
+		if v178 then
+			local v179 = v_u_9
+			v178 = v178:FindFirstChild((tostring(v179:GetAttribute("PlotNumber"))))
+		end
+		local v180
+		if v178 == nil then
+			v180 = false
+		else
+			v180 = p176:IsDescendantOf(v178)
+		end
+		if v180 then
+			local v181 = v_u_28
+			v_u_28 = nil
+			v_u_33 = nil
+			if v_u_34 then
+				v_u_34:Disconnect()
+				v_u_34 = nil
+			end
+			v_u_26:Stop()
+			if v_u_28 and v_u_28.view then
+				v_u_28.view.held(false, false)
+				v_u_28.view.bar(0)
+			end
+			if v181 and v181.hide then
+				v181.hide()
+			end
+			local v182 = v_u_175(p176)
+			if v182 and v_u_28 == nil then
+				v_u_28 = {
+					["prompt"] = nil,
+					["inputType"] = nil,
+					["billboard"] = nil,
+					["hide"] = nil,
+					["prompt"] = p176,
+					["inputType"] = p177,
+					["billboard"] = v182
+				}
+				if v_u_158 then
+					v_u_158:Disconnect()
+				end
+				v_u_158 = p176:GetPropertyChangedSignal("ActionText"):Connect(v_u_169)
+				v_u_169()
+			end
+		end
+	end
+end
+local function v_u_188(p184) -- name: onPromptHidden
+	-- upvalues: (copy) v_u_10, (copy) v_u_31, (ref) v_u_28, (ref) v_u_33, (ref) v_u_34, (copy) v_u_26, (ref) v_u_158
+	if p184.Name == "FinishWaxPrompt" then
+		local v185 = v_u_10:FindFirstChild("ExpressivePromptsGui")
+		if v185 then
+			for _, v186 in v185:GetChildren() do
+				if v186.Name ~= ("Prompt_%*"):format((p184:GetFullName())) then
+					continue
+				end
+				v_u_31[v186] = true
+			end
+		end
+		local v187 = v_u_28
+		if v187 and v187.prompt == p184 then
+			v_u_28 = nil
+			v_u_33 = nil
+			if v_u_34 then
+				v_u_34:Disconnect()
+				v_u_34 = nil
+			end
+			v_u_26:Stop()
+			if v_u_28 and v_u_28.view then
+				v_u_28.view.held(false, false)
+				v_u_28.view.bar(0)
+			end
+			if v_u_158 then
+				v_u_158:Disconnect()
+				v_u_158 = nil
+			end
+			if v187.hide then
+				v187.hide()
+			end
+		end
+	else
+		return
+	end
+end
+function v24.init(_) -- name: init
+	-- upvalues: (copy) v_u_2, (copy) v_u_183, (copy) v_u_188, (copy) v_u_9, (copy) v_u_169, (copy) v_u_8, (ref) v_u_28, (copy) v_u_17, (copy) v_u_18, (copy) v_u_46, (ref) v_u_33, (ref) v_u_34, (copy) v_u_26, (copy) v_u_25, (ref) v_u_29, (copy) v_u_11
+	v_u_2.PromptShown:Connect(v_u_183)
+	v_u_2.PromptHidden:Connect(v_u_188)
+	v_u_9:GetAttributeChangedSignal("WaxingCount"):Connect(v_u_169)
+	local v_u_189 = {}
+	local v_u_190 = nil
+	v_u_2.PromptShown:Connect(function(p191)
+		-- upvalues: (copy) v_u_189
+		if p191.Name == "FloorSignPrompt" then
+			v_u_189[p191] = true
+		end
+	end)
+	v_u_2.PromptHidden:Connect(function(p192)
+		-- upvalues: (copy) v_u_189
+		v_u_189[p192] = nil
+	end)
+	v_u_2.PromptTriggered:Connect(function(p193)
+		-- upvalues: (ref) v_u_190
+		if p193.Name == "FloorSignPrompt" then
+			v_u_190 = nil
+		end
+	end)
+	v_u_8.InputBegan:Connect(function(p194)
+		-- upvalues: (ref) v_u_8, (ref) v_u_28, (ref) v_u_17, (ref) v_u_18, (copy) v_u_189, (ref) v_u_46, (ref) v_u_190
+		if v_u_8:GetFocusedTextBox() or not (v_u_28 and v_u_28.hide) then
+			return
+		elseif p194.KeyCode == v_u_17 or p194.KeyCode == v_u_18 then
+			local v195 = (1 / 0)
+			for v196 in v_u_189 do
+				local v197 = v196.HoldDuration
+				v195 = math.min(v195, v197)
+			end
+			if v195 == (1 / 0) then
+				v_u_46(p194, v_u_28.inputType ~= Enum.ProximityPromptInputType.Touch)
+			else
+				v_u_190 = {
+					["key"] = p194.KeyCode,
+					["started"] = os.clock(),
+					["hold"] = v195
+				}
+			end
+		else
+			return
+		end
+	end)
+	v_u_8.InputEnded:Connect(function(p198)
+		-- upvalues: (ref) v_u_33, (ref) v_u_34, (ref) v_u_26, (ref) v_u_28, (ref) v_u_190, (ref) v_u_25, (ref) v_u_29, (ref) v_u_11
+		local v199 = v_u_33
+		local v200
+		if v199 then
+			if v199.key then
+				v200 = p198.KeyCode == v199.key
+			elseif v199.kind == Enum.UserInputType.Touch then
+				v200 = p198 == v199.input
+			else
+				v200 = p198.UserInputType == v199.kind
+			end
+		else
+			v200 = false
+		end
+		if v200 then
+			v_u_33 = nil
+			if v_u_34 then
+				v_u_34:Disconnect()
+				v_u_34 = nil
+			end
+			v_u_26:Stop()
+			if v_u_28 and v_u_28.view then
+				v_u_28.view.held(false, false)
+				v_u_28.view.bar(0)
+			end
+		end
+		local v201 = v_u_190
+		if v201 and p198.KeyCode == v201.key then
+			v_u_190 = nil
+			if os.clock() - v201.started < v201.hold and (v_u_28 and v_u_28.hide) then
+				v_u_25:Play()
+				if v_u_28 and v_u_28.view then
+					v_u_28.view.tap(v_u_28.inputType ~= Enum.ProximityPromptInputType.Touch)
+				end
+				if os.clock() - v_u_29 < 0.4 then
+					return
+				end
+				v_u_29 = os.clock()
+				v_u_11:FireServer("PillFinishAll")
+			end
+		end
+	end)
+end
+return v24

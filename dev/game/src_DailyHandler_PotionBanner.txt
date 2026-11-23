@@ -1,0 +1,73 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v3 = game:GetService("ReplicatedStorage"):WaitForChild("Modules")
+local v_u_4 = require(v3:WaitForChild("BannerSlot"))
+local v_u_5 = require(v3:WaitForChild("GuildBank"))
+local v_u_6 = Color3.fromRGB(64, 176, 72)
+local v_u_7 = v2:WaitForChild("CashBoostLabel")
+local v_u_8 = v_u_7:WaitForChild("Icon"):WaitForChild("Badge")
+local v_u_9 = v_u_7:WaitForChild("Label")
+local v10 = {}
+local function v_u_29() -- name: refresh
+	-- upvalues: (copy) v_u_1, (copy) v_u_5, (copy) v_u_7, (copy) v_u_8, (copy) v_u_9
+	local v11 = workspace:GetServerTimeNow()
+	local v12 = (v_u_1:GetAttribute("DailyBoostEndsAt") or 0) - v11
+	local v13 = v_u_1:GetAttribute("GuildBoostPotion")
+	local v14 = typeof(v13) ~= "number" and 0 or v13 - v11
+	local v15 = v12 > 0 and (v_u_1:GetAttribute("DailyBoostMult") or 2) or 1
+	local v16 = v14 <= 0 and 1 or v_u_5.potionMult
+	if v15 <= 1 and v16 <= 1 then
+		v_u_7.Visible = false
+	else
+		if v16 <= v15 then
+			v_u_8.Text = ("x%*"):format(v15)
+			local v17 = v_u_9
+			local v18 = math.ceil(v12)
+			local v19 = math.max(0, v18)
+			local v20
+			if v19 >= 3600 then
+				v20 = ("%*h %*m"):format(v19 // 3600, v19 % 3600 // 60)
+			elseif v19 >= 60 then
+				local v21 = v19 / 60
+				v20 = ("%*m"):format((math.ceil(v21)))
+			else
+				v20 = ("%*s"):format(v19)
+			end
+			v17.Text = v20
+		else
+			local v22 = v_u_8
+			local v23 = (v16 - 1) * 100
+			v22.Text = ("+%*%%"):format((math.round(v23)))
+			local v24 = v_u_9
+			local v25 = math.ceil(v14)
+			local v26 = math.max(0, v25)
+			local v27
+			if v26 >= 3600 then
+				v27 = ("%*h %*m"):format(v26 // 3600, v26 % 3600 // 60)
+			elseif v26 >= 60 then
+				local v28 = v26 / 60
+				v27 = ("%*m"):format((math.ceil(v28)))
+			else
+				v27 = ("%*s"):format(v26)
+			end
+			v24.Text = v27
+		end
+		v_u_7.Visible = true
+	end
+end
+function v10.announce() -- name: announce
+	-- upvalues: (copy) v_u_29, (copy) v_u_4, (copy) v_u_1, (copy) v_u_6
+	v_u_29()
+	v_u_4.Note(("\240\159\146\181 Cash Potion! x%* cash from your stack"):format(v_u_1:GetAttribute("DailyBoostMult") or 2), v_u_6)
+end
+function v10.start() -- name: start
+	-- upvalues: (copy) v_u_29
+	task.spawn(function()
+		-- upvalues: (ref) v_u_29
+		while true do
+			v_u_29()
+			task.wait(0.25)
+		end
+	end)
+end
+return v10

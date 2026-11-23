@@ -1,0 +1,123 @@
+local v_u_1 = game:GetService("GuiService")
+local v_u_2 = game:GetService("UserInputService")
+local v_u_3 = require(script.Parent:WaitForChild("View"))
+local v_u_4 = {
+	"IconWell",
+	"NameLabel",
+	"RefundLabel",
+	"IncomeLabel"
+}
+local v_u_5 = {}
+local v_u_6 = nil
+local v_u_7 = nil
+local v_u_8 = 0
+local v_u_9 = 0
+local v_u_10 = nil
+function v_u_5.setup(p11) -- name: setup
+	-- upvalues: (ref) v_u_6, (copy) v_u_5, (ref) v_u_7, (ref) v_u_8
+	local v12 = p11.Dialog
+	v_u_6 = p11
+	v_u_6.Visible = false
+	v_u_6.Selectable = false
+	v12.CancelButton.Activated:Connect(v_u_5.close)
+	v12.RemoveButton.Activated:Connect(function()
+		-- upvalues: (ref) v_u_7, (ref) v_u_8, (ref) v_u_5
+		local v13 = v_u_7
+		if v13 and v_u_8 <= os.clock() then
+			v_u_5.close()
+			v13()
+		end
+	end)
+end
+function v_u_5.isOpen() -- name: isOpen
+	-- upvalues: (ref) v_u_6
+	return v_u_6.Visible
+end
+function v_u_5.close() -- name: close
+	-- upvalues: (ref) v_u_6, (ref) v_u_7, (ref) v_u_9, (ref) v_u_10, (copy) v_u_1, (copy) v_u_2
+	v_u_6.Visible = false
+	v_u_7 = nil
+	v_u_9 = v_u_9 + 1
+	local v14 = v_u_10
+	v_u_10 = nil
+	if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_6) then
+		local v15 = v_u_1
+		if v14 and (v14.Visible and v14:IsDescendantOf(game)) then
+			if v_u_2:GetLastInputType().Name:sub(1, 7) ~= "Gamepad" then
+				v14 = nil
+			end
+		else
+			v14 = nil
+		end
+		v15.SelectedObject = v14
+	end
+end
+local function v_u_22(p16, p17) -- name: show
+	-- upvalues: (ref) v_u_6, (ref) v_u_9, (ref) v_u_7, (ref) v_u_8, (copy) v_u_1, (ref) v_u_10, (copy) v_u_2
+	local v18 = v_u_6.Dialog
+	local v_u_19 = v18.RemoveButton
+	v_u_9 = v_u_9 + 1
+	local v_u_20 = v_u_9
+	v_u_7 = p17
+	v_u_8 = os.clock() + 0.5
+	v_u_19.TextLabel.Text = p16
+	v_u_19.Lock.Visible = true
+	task.delay(0.5, function()
+		-- upvalues: (ref) v_u_9, (copy) v_u_20, (copy) v_u_19
+		if v_u_9 == v_u_20 then
+			v_u_19.Lock.Visible = false
+		end
+	end)
+	local v21 = v_u_1.SelectedObject
+	if not v21 or (not v21:IsA("GuiObject") or v21:IsDescendantOf(v_u_6)) then
+		v21 = v_u_10
+	end
+	v_u_10 = v21
+	v_u_6.Visible = true
+	if v_u_2:GetLastInputType().Name:sub(1, 7) == "Gamepad" then
+		v_u_1.SelectedObject = v18.CancelButton
+	end
+end
+function v_u_5.ask(p23, p24, p25, p26, p27) -- name: ask
+	-- upvalues: (ref) v_u_6, (copy) v_u_4, (copy) v_u_22
+	local v28 = v_u_6.Dialog
+	local v29 = v_u_6.Dialog
+	for _, v30 in v_u_4 do
+		v29[v30].Visible = false
+	end
+	v29.SortQuestion.Visible = true
+	v29.SortNote.Visible = true
+	v28.Header.TitleLabel.Text = p23
+	v28.SortQuestion.Text = p24
+	v28.SortNote.Text = p25
+	v28.WarningLabel.Visible = false
+	v_u_22(p26, p27)
+end
+function v_u_5.open(p31, p32) -- name: open
+	-- upvalues: (ref) v_u_6, (copy) v_u_4, (copy) v_u_3, (copy) v_u_22
+	local v33 = v_u_6.Dialog
+	local v34 = v_u_6.Dialog
+	for _, v35 in v_u_4 do
+		v34[v35].Visible = true
+	end
+	v34.SortQuestion.Visible = false
+	v34.SortNote.Visible = false
+	v_u_3.showModel(v33.IconWell.Icon, p31.name)
+	v33.Header.TitleLabel.Text = p31.count <= 1 and "Remove butter?" or ("Remove %* butters?"):format(p31.count)
+	local v36 = v33.NameLabel
+	local v37
+	if p31.count > 1 then
+		v37 = ("%* +%* more"):format(v_u_3.displayName(p31.name), p31.count - 1)
+	elseif p31.glaze == "" then
+		v37 = v_u_3.displayName(p31.name)
+	else
+		v37 = ("%* %*"):format(p31.glaze, (v_u_3.displayName(p31.name)))
+	end
+	v36.Text = v37
+	v33.RefundLabel.Text = ("+%* back (10%%)"):format((v_u_3.money(p31.refund)))
+	v33.IncomeLabel.Text = ("-%* income"):format((v_u_3.perSecond(p31.incomeDrop)))
+	v33.WarningLabel.Visible = p31.lowersBest
+	v33.WarningLabel.Text = p31.lowersLimited and "This is your best butter! Your Keyboard and limiteds will earn less." or "This is your best butter!"
+	v_u_22(p31.count <= 1 and "Remove" or ("Remove %*"):format(p31.count), p32)
+end
+return v_u_5

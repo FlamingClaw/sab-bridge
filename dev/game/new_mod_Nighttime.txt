@@ -1,0 +1,58 @@
+local v_u_1 = game:GetService("Lighting")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = TweenInfo.new(3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_5 = require(v2:WaitForChild("Modules"):WaitForChild("NightLook"))
+local v_u_6 = { "ColorShift_Top", "ColorShift_Bottom" }
+local v18 = {
+	["Weather"] = {
+		["Id"] = "Nighttime",
+		["Look"] = "Nighttime",
+		["Name"] = "Cozy Night",
+		["Icon"] = "\240\159\140\153",
+		["Color"] = nil,
+		["Kind"] = "Luck",
+		["Value"] = 1.5,
+		["MinSeconds"] = 480,
+		["MaxSeconds"] = 480,
+		["From"] = 1794682800,
+		["Color"] = Color3.fromRGB(140, 130, 235)
+	},
+	["Start"] = function(_, p_u_7) -- name: Start
+		-- upvalues: (copy) v_u_5, (copy) v_u_6, (copy) v_u_1, (copy) v_u_3, (copy) v_u_4
+		local v8 = require(script:WaitForChild("Layout"))
+		local v9 = require(script:WaitForChild("Fireflies"))
+		local v10 = require(script:WaitForChild("PlayerGlows"))
+		local _, v_u_11 = p_u_7.tint(v_u_5.Tint)
+		local v_u_12 = {}
+		for _, v13 in v_u_6 do
+			v_u_12[v13] = v_u_1[v13]
+		end
+		v_u_3:Create(v_u_1, v_u_4, v_u_5.Lighting):Play()
+		local v_u_14 = v_u_1:FindFirstChildOfClass("Sky")
+		local v_u_15
+		if v_u_14 then
+			v_u_15 = v_u_14.StarCount
+		else
+			v_u_15 = v_u_14
+		end
+		if v_u_14 then
+			v_u_14.MoonAngularSize = v_u_5.Sky.MoonAngularSize
+			v_u_14.StarCount = v_u_5.Sky.StarCount
+		end
+		local v_u_16 = v10.start(v8.Campfires)
+		local v_u_17 = v9.start()
+		return function()
+			-- upvalues: (copy) v_u_16, (copy) v_u_17, (copy) v_u_14, (copy) v_u_15, (ref) v_u_3, (ref) v_u_1, (ref) v_u_4, (copy) v_u_12, (copy) v_u_11, (copy) p_u_7
+			v_u_16()
+			v_u_17()
+			if v_u_14 and v_u_15 then
+				v_u_14.StarCount = v_u_15
+			end
+			v_u_3:Create(v_u_1, v_u_4, v_u_12):Play()
+			v_u_11()
+			p_u_7.restoreWorld()
+		end
+	end
+}
+return v18

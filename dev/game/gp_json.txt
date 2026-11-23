@@ -1,0 +1,1 @@
+{"getWaxDuration":"<fn>","getMoneyMult":"<fn>","tutorialWaxDuration":6,"waxBoostMult":0.5,"superFastWaxMult":0.5,"getPourDuration":"<fn>","getWaxBoostMult":"<fn>","fastWaxMult":0.6666666666666666,"vipMoneyMult":1.5,"tutorialButter":"SaltedButter","quickWaxDuration":10,"getWaxPassMult":"<fn>"}

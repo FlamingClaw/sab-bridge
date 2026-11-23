@@ -1,0 +1,115 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = v_u_1.LocalPlayer
+local v_u_3 = require(script.Parent.Parent:WaitForChild("Data"))
+local v_u_4 = require(script.Parent.Parent:WaitForChild("Panel"))
+local v_u_5 = v_u_4.pages:WaitForChild("Guild"):WaitForChild("InviteButton")
+local v_u_6 = v_u_4.overlay:WaitForChild("Picker")
+local v_u_7 = v_u_4.overlay:WaitForChild("NoInvite")
+local v8 = {}
+local v_u_9 = false
+local function v_u_26() -- name: openPicker
+	-- upvalues: (copy) v_u_4, (copy) v_u_2, (copy) v_u_3, (copy) v_u_1
+	local v10 = v_u_4.showOverlay("Picker")
+	local v_u_11 = v10:WaitForChild("List")
+	local v_u_12 = v_u_11:WaitForChild("Template")
+	v10.Title.Text = "Invite to your guild"
+	v10.SearchBox.Text = ""
+	local v_u_13 = {}
+	local v_u_14 = 0
+	for _, v15 in v_u_11:GetChildren() do
+		if not v15:IsA("Frame") or v15 == v_u_12 then
+			continue
+		end
+		v15:Destroy()
+	end
+	local function v20(p_u_16, p17) -- name: add
+		-- upvalues: (copy) v_u_13, (ref) v_u_2, (ref) v_u_3, (ref) v_u_14, (copy) v_u_12, (copy) v_u_11
+		if not v_u_13[p_u_16] and (p_u_16 ~= v_u_2.UserId and not v_u_3.member(p_u_16)) then
+			v_u_13[p_u_16] = true
+			v_u_14 = v_u_14 + 1
+			local v18 = v_u_12:Clone()
+			local v_u_19 = v18:WaitForChild("PickButton")
+			v18.Name = ("Pick%*"):format(v_u_14)
+			v18.LayoutOrder = v_u_14
+			v18.Visible = true
+			v18:FindFirstChild("Name").Text = p17
+			v18.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(p_u_16)
+			v_u_3.setText(v_u_19, "Invite")
+			v_u_19.Activated:Connect(function()
+				-- upvalues: (copy) v_u_19, (ref) v_u_3, (copy) p_u_16
+				if v_u_19.Active then
+					v_u_3.click()
+					if v_u_3.request("invite", p_u_16).ok then
+						v_u_3.setText(v_u_19, "Sent \226\156\147")
+						v_u_19.Active = false
+					end
+				end
+			end)
+			v18.Parent = v_u_11
+		end
+	end
+	for _, v21 in v_u_1:GetPlayers() do
+		v20(v21.UserId, v21.DisplayName)
+	end
+	if v_u_14 == 0 then
+		local function v22()
+			-- upvalues: (ref) v_u_2
+			return v_u_2:GetFriendsOnline(50)
+		end
+		local v23, v24 = pcall(v22)
+		if v23 then
+			for _, v25 in v24 do
+				v20(v25.VisitorId, v25.DisplayName or v25.UserName)
+			end
+		else
+			print((("Clans: couldn\'t read online friends: %*"):format(v24)))
+		end
+	end
+	v_u_11.Empty.Visible = v_u_14 == 0
+end
+function v8.render(p27) -- name: render
+	-- upvalues: (ref) v_u_9, (copy) v_u_5, (copy) v_u_4, (copy) v_u_6
+	v_u_9 = p27.canInvite == true
+	v_u_5.Visible = v_u_9
+	if not v_u_9 and (v_u_4.overlay.Visible and v_u_6.Visible) then
+		v_u_4.hideOverlay()
+	end
+end
+function v8.init() -- name: init
+	-- upvalues: (copy) v_u_5, (ref) v_u_9, (copy) v_u_3, (copy) v_u_26, (copy) v_u_4, (copy) v_u_7, (copy) v_u_6
+	v_u_5.Activated:Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_3, (ref) v_u_26, (ref) v_u_4
+		if v_u_9 then
+			v_u_3.click()
+			local v28 = v_u_3.request("canInvite")
+			if v28.ok then
+				if v28.data == true then
+					v_u_26()
+				else
+					v_u_4.showOverlay("NoInvite")
+				end
+			else
+				return
+			end
+		else
+			return
+		end
+	end)
+	v_u_7:WaitForChild("GotItButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (ref) v_u_4
+		v_u_3.click()
+		v_u_4.hideOverlay()
+	end)
+	local v_u_29 = v_u_6:WaitForChild("SearchBox")
+	v_u_6:WaitForChild("SearchButton").Activated:Connect(function()
+		-- upvalues: (copy) v_u_29, (ref) v_u_3
+		local v30 = string.gsub(v_u_29.Text, "%s", "")
+		if v30 ~= "" then
+			v_u_3.click()
+			if v_u_3.request("inviteName", v30).ok then
+				v_u_29.Text = ""
+			end
+		end
+	end)
+end
+return v8

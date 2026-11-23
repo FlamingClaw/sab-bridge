@@ -1,0 +1,258 @@
+local v_u_1 = game:GetService("GuiService")
+local v_u_2 = game:GetService("UserInputService")
+local v_u_3 = require(script.Parent:WaitForChild("View"))
+local v4 = {}
+local v_u_5 = nil
+local v_u_6 = {}
+local v_u_7 = {
+	["Icon"] = { 0.03, 0.15 },
+	["NameLabel"] = { 0.19, 0.08 },
+	["PlaceLabel"] = { 0.27, 0.05 },
+	["IncomeLabel"] = { 0.32, 0.05 },
+	["UpButton"] = { 0.39, 0.16 },
+	["DownButton"] = { 0.39, 0.16 },
+	["RemoveButton"] = { 0.58, 0.16 },
+	["StoreButton"] = { 0.58, 0.16 },
+	["LockedLabel"] = { 0.6, 0.08 },
+	["PlaceButton"] = { 0.39, 0.16 },
+	["RoomLabel"] = { 0.58, 0.08 }
+}
+local v_u_8 = {
+	["SortBestToWorst"] = "bestToWorst",
+	["SortWorstToBest"] = "worstToBest"
+}
+local v_u_9 = { 0.78, 0.15 }
+local v_u_10 = { 0, 0 }
+local v_u_11 = false
+local v_u_12 = UDim2.new()
+local function v_u_23(p_u_13, p_u_14) -- name: onHold
+	-- upvalues: (copy) v_u_3, (copy) v_u_2, (copy) v_u_1
+	local v_u_15 = 0
+	local function v_u_17() -- name: start
+		-- upvalues: (ref) v_u_3, (copy) p_u_13, (ref) v_u_15, (copy) p_u_14
+		if v_u_3.isEnabled(p_u_13) then
+			v_u_15 = v_u_15 + 1
+			local v_u_16 = v_u_15
+			v_u_3.playSound("UIClickSound")
+			p_u_14()
+			task.delay(0.35, function()
+				-- upvalues: (ref) v_u_15, (copy) v_u_16, (ref) v_u_3, (ref) p_u_13, (ref) p_u_14
+				while v_u_15 == v_u_16 and v_u_3.isEnabled(p_u_13) do
+					p_u_14()
+					task.wait(0.09)
+				end
+			end)
+		end
+	end
+	local function v18() -- name: stop
+		-- upvalues: (ref) v_u_15
+		v_u_15 = v_u_15 + 1
+	end
+	p_u_13.InputBegan:Connect(function(p19)
+		-- upvalues: (copy) v_u_17
+		if p19.UserInputType == Enum.UserInputType.MouseButton1 or p19.UserInputType == Enum.UserInputType.Touch then
+			v_u_17()
+		end
+	end)
+	p_u_13.InputEnded:Connect(function(p20)
+		-- upvalues: (ref) v_u_15
+		if p20.UserInputType == Enum.UserInputType.MouseButton1 or p20.UserInputType == Enum.UserInputType.Touch then
+			v_u_15 = v_u_15 + 1
+		end
+	end)
+	p_u_13.MouseLeave:Connect(v18)
+	v_u_2.InputBegan:Connect(function(p21)
+		-- upvalues: (ref) v_u_1, (copy) p_u_13, (copy) v_u_17
+		if p21.KeyCode == Enum.KeyCode.ButtonA and v_u_1.SelectedObject == p_u_13 then
+			v_u_17()
+		end
+	end)
+	v_u_2.InputEnded:Connect(function(p22)
+		-- upvalues: (ref) v_u_15
+		if p22.KeyCode == Enum.KeyCode.ButtonA then
+			v_u_15 = v_u_15 + 1
+		end
+	end)
+	v_u_1:GetPropertyChangedSignal("SelectedObject"):Connect(v18)
+end
+function v4.setup(p24, p_u_25) -- name: setup
+	-- upvalues: (ref) v_u_5, (copy) v_u_6, (ref) v_u_12, (copy) v_u_23, (copy) v_u_3, (copy) v_u_8
+	v_u_5 = p24
+	for _, v26 in { v_u_5.MovePane, v_u_5.SortPane, v_u_5.StoredPane } do
+		for _, v27 in v26:GetChildren() do
+			if not v27:IsA("GuiObject") then
+				continue
+			end
+			v_u_6[v27] = { v27.Position, v27.Size }
+		end
+	end
+	v_u_6[v_u_5.UndoButton] = { v_u_5.UndoButton.Position, v_u_5.UndoButton.Size }
+	v_u_12 = v_u_5.EmptyLabel.Position
+	local v28 = v_u_5.MovePane
+	local v29 = v_u_5.SelectPane
+	v_u_23(v28.UpButton, p_u_25.up)
+	v_u_23(v28.DownButton, p_u_25.down)
+	local v_u_30 = v28.TopButton
+	local v_u_31 = p_u_25.top
+	v_u_30.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_30, (copy) v_u_31
+		if v_u_3.isEnabled(v_u_30) then
+			v_u_3.playSound("UIClickSound")
+			v_u_31()
+		end
+	end)
+	local v_u_32 = v28.BottomButton
+	local v_u_33 = p_u_25.bottom
+	v_u_32.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_32, (copy) v_u_33
+		if v_u_3.isEnabled(v_u_32) then
+			v_u_3.playSound("UIClickSound")
+			v_u_33()
+		end
+	end)
+	local v_u_34 = v28.RemoveButton
+	local v_u_35 = p_u_25.remove
+	v_u_34.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_34, (copy) v_u_35
+		if v_u_3.isEnabled(v_u_34) then
+			v_u_3.playSound("UIClickSound")
+			v_u_35()
+		end
+	end)
+	local v_u_36 = v28.StoreButton
+	local v_u_37 = p_u_25.store
+	v_u_36.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_36, (copy) v_u_37
+		if v_u_3.isEnabled(v_u_36) then
+			v_u_3.playSound("UIClickSound")
+			v_u_37()
+		end
+	end)
+	local v_u_38 = v29.RemoveButton
+	local v_u_39 = p_u_25.removeTicked
+	v_u_38.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_38, (copy) v_u_39
+		if v_u_3.isEnabled(v_u_38) then
+			v_u_3.playSound("UIClickSound")
+			v_u_39()
+		end
+	end)
+	local v_u_40 = v29.ClearButton
+	local v_u_41 = p_u_25.clear
+	v_u_40.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_40, (copy) v_u_41
+		if v_u_3.isEnabled(v_u_40) then
+			v_u_3.playSound("UIClickSound")
+			v_u_41()
+		end
+	end)
+	local v_u_42 = v_u_5.UndoButton
+	local v_u_43 = p_u_25.undo
+	v_u_42.Activated:Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_42, (copy) v_u_43
+		if v_u_3.isEnabled(v_u_42) then
+			v_u_3.playSound("UIClickSound")
+			v_u_43()
+		end
+	end)
+	for v44, v_u_45 in v_u_8 do
+		local v_u_46 = v_u_5.SortPane[v44]
+		local function v_u_47()
+			-- upvalues: (copy) p_u_25, (copy) v_u_45
+			p_u_25.sort(v_u_45)
+		end
+		v_u_46.Activated:Connect(function()
+			-- upvalues: (ref) v_u_3, (copy) v_u_46, (copy) v_u_47
+			if v_u_3.isEnabled(v_u_46) then
+				v_u_3.playSound("UIClickSound")
+				v_u_47()
+			end
+		end)
+	end
+end
+function v4.setCompact(p48) -- name: setCompact
+	-- upvalues: (ref) v_u_5, (ref) v_u_11, (copy) v_u_6, (copy) v_u_9, (copy) v_u_7
+	local v49 = v_u_5.MovePane
+	v_u_11 = p48
+	for v50, v51 in v_u_6 do
+		local v52
+		if v50 == v_u_5.UndoButton then
+			v52 = v_u_9
+		else
+			v52 = v_u_7[v50.Name]
+		end
+		if p48 and v52 then
+			v50.Position = UDim2.new(v51[1].X, UDim.new(v52[1], 0))
+			v50.Size = UDim2.new(v51[2].X, UDim.new(v52[2], 0))
+		else
+			local v53 = v51[1]
+			local v54 = v51[2]
+			v50.Position = v53
+			v50.Size = v54
+		end
+	end
+	v49.TopButton.Visible = not p48
+	v49.BottomButton.Visible = not p48
+end
+function v4.renderMove(p55, p56, p57) -- name: renderMove
+	-- upvalues: (ref) v_u_5, (copy) v_u_3
+	local v58 = v_u_5.MovePane
+	v_u_5.SelectPane.Visible = false
+	v58.Visible = p55 ~= nil
+	v_u_5.EmptyLabel.Visible = p55 == nil
+	v_u_5.SortPane.Visible = p55 == nil
+	if p55 and p56 then
+		v_u_3.showModel(v58.Icon, p55.name)
+		local v59 = v58.NameLabel
+		local v60
+		if p55.glaze == "" then
+			v60 = v_u_3.displayName(p55.name)
+		else
+			v60 = ("%* %*"):format(p55.glaze, (v_u_3.displayName(p55.name)))
+		end
+		v59.Text = v60
+		local v61 = v58.PlaceLabel
+		local v62
+		if p56 == p57 then
+			v62 = ("#%* of %* (top)"):format(p56, p57)
+		elseif p56 == 1 then
+			v62 = ("#1 of %* (bottom)"):format(p57)
+		else
+			v62 = ("#%* of %*"):format(p56, p57)
+		end
+		v61.Text = v62
+		v58.IncomeLabel.Text = v_u_3.perSecond(p55.perSecond)
+		v_u_3.setEnabled(v58.UpButton, p56 < p57)
+		v_u_3.setEnabled(v58.TopButton, p56 < p57)
+		v_u_3.setEnabled(v58.DownButton, p56 > 1)
+		v_u_3.setEnabled(v58.BottomButton, p56 > 1)
+		v58.RemoveButton.Visible = not p55.limited
+		v58.RemoveButton.TextLabel.Text = ("Remove  +%*"):format((v_u_3.money(p55.refund)))
+		v58.StoreButton.Visible = p55.limited
+		v58.LockedLabel.Visible = false
+	end
+end
+function v4.renderSelect(p63, p64) -- name: renderSelect
+	-- upvalues: (ref) v_u_5, (copy) v_u_3
+	local v65 = v_u_5.SelectPane
+	v_u_5.MovePane.Visible = false
+	v_u_5.EmptyLabel.Visible = false
+	v_u_5.SortPane.Visible = false
+	v65.Visible = true
+	v65.CountLabel.Text = ("%* selected"):format(p63)
+	v65.RefundLabel.Text = p63 <= 0 and "" or ("+%* back"):format((v_u_3.money(p64)))
+	v65.RemoveButton.TextLabel.Text = p63 <= 0 and "Remove" or ("Remove %*"):format(p63)
+	v_u_3.setEnabled(v65.RemoveButton, p63 > 0)
+	v_u_3.setEnabled(v65.ClearButton, p63 > 0)
+end
+function v4.setUndo(p66) -- name: setUndo
+	-- upvalues: (ref) v_u_5, (copy) v_u_10, (ref) v_u_11, (ref) v_u_12
+	v_u_5.UndoButton.Visible = p66 ~= nil
+	local v67 = p66 and 0 or v_u_10[v_u_11 and 2 or 1]
+	v_u_5.SortPane.Position = UDim2.fromScale(0, v67)
+	v_u_5.EmptyLabel.Position = v_u_12 + UDim2.fromScale(0, v67)
+	if p66 then
+		v_u_5.UndoButton.TextLabel.Text = p66.count <= 1 and "Undo last remove" or ("Undo remove (%*)"):format(p66.count)
+	end
+end
+return v4

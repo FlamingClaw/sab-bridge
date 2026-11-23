@@ -1,0 +1,37 @@
+local v_u_1 = game:GetService("CollectionService")
+local v_u_2 = game:GetService("RunService")
+local v_u_3 = {}
+local v4 = {}
+local function v_u_6(p5) -- name: track
+	-- upvalues: (copy) v_u_3
+	if p5:IsA("BasePart") then
+		v_u_3[p5] = p5.Position.Y * 0.015 % 1
+	end
+end
+function v4.init(_) -- name: init
+	-- upvalues: (copy) v_u_1, (copy) v_u_6, (copy) v_u_3, (copy) v_u_2
+	v_u_1:GetInstanceAddedSignal("GlazeRainbow"):Connect(v_u_6)
+	v_u_1:GetInstanceRemovedSignal("GlazeRainbow"):Connect(function(p7)
+		-- upvalues: (ref) v_u_3
+		v_u_3[p7] = nil
+	end)
+	for _, v8 in v_u_1:GetTagged("GlazeRainbow") do
+		if not v8:IsA("BasePart") then
+			continue
+		end
+		v_u_3[v8] = v8.Position.Y * 0.015 % 1
+	end
+	local v_u_9 = 0
+	v_u_2.Heartbeat:Connect(function(p10)
+		-- upvalues: (ref) v_u_9, (ref) v_u_3
+		v_u_9 = v_u_9 + p10
+		if v_u_9 >= 0.05 and next(v_u_3) ~= nil then
+			v_u_9 = 0
+			local v11 = os.clock() / 6
+			for v12, v13 in v_u_3 do
+				v12.Color = Color3.fromHSV((v11 + v13) % 1, 0.55, 1)
+			end
+		end
+	end)
+end
+return v4

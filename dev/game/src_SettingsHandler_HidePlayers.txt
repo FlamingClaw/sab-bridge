@@ -1,0 +1,150 @@
+local v_u_1 = game:GetService("Players")
+local v_u_2 = v_u_1.LocalPlayer
+local v3 = {}
+local v_u_4 = false
+local v_u_5 = false
+local v_u_6 = {}
+local v_u_7 = {}
+local function v_u_10(p8, p9) -- name: hide
+	if p8:IsA("BasePart") then
+		if p9[p8] == nil then
+			p9[p8] = p8.LocalTransparencyModifier
+		end
+		p8.LocalTransparencyModifier = 1
+		return
+	elseif p8:IsA("Decal") or p8:IsA("Texture") then
+		if p9[p8] == nil then
+			p9[p8] = p8.Transparency
+		end
+		p8.Transparency = 1
+		return
+	elseif p8:IsA("Humanoid") then
+		if p9[p8] == nil then
+			p9[p8] = p8.DisplayDistanceType
+		end
+		p8.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	elseif p8:IsA("BillboardGui") or (p8:IsA("SurfaceGui") or (p8:IsA("ParticleEmitter") or (p8:IsA("Trail") or (p8:IsA("Beam") or (p8:IsA("Light") or (p8:IsA("Fire") or (p8:IsA("Smoke") or (p8:IsA("Sparkles") or (p8:IsA("Highlight") or p8:IsA("ProximityPrompt")))))))))) then
+		if p9[p8] == nil then
+			p9[p8] = p8.Enabled
+		end
+		p8.Enabled = false
+	end
+end
+local function v_u_13(p11, p12) -- name: show
+	if p11:IsA("BasePart") then
+		p11.LocalTransparencyModifier = p12
+		return
+	elseif p11:IsA("Decal") or p11:IsA("Texture") then
+		p11.Transparency = p12
+		return
+	elseif p11:IsA("Humanoid") then
+		p11.DisplayDistanceType = p12
+	elseif p11.Enabled == false then
+		p11.Enabled = p12
+	end
+end
+local function v_u_19(p_u_14) -- name: watch
+	-- upvalues: (copy) v_u_7, (copy) v_u_6, (ref) v_u_4, (copy) v_u_10
+	if not v_u_7[p_u_14] then
+		v_u_7[p_u_14] = true
+		v_u_6[p_u_14] = {}
+		p_u_14.DescendantAdded:Connect(function(p15)
+			-- upvalues: (ref) v_u_6, (copy) p_u_14, (ref) v_u_4, (ref) v_u_10
+			local v16 = v_u_6[p_u_14]
+			if v_u_4 and v16 then
+				v_u_10(p15, v16)
+			end
+		end)
+		p_u_14.Destroying:Connect(function()
+			-- upvalues: (ref) v_u_7, (copy) p_u_14, (ref) v_u_6
+			v_u_7[p_u_14] = nil
+			v_u_6[p_u_14] = nil
+		end)
+		if v_u_4 then
+			local v17 = v_u_6[p_u_14]
+			if not v17 then
+				return
+			end
+			for _, v18 in p_u_14:GetDescendants() do
+				v_u_10(v18, v17)
+			end
+		end
+	end
+end
+local function v_u_21(p20) -- name: track
+	-- upvalues: (copy) v_u_2, (copy) v_u_19
+	if p20 ~= v_u_2 then
+		p20.CharacterAdded:Connect(v_u_19)
+		if p20.Character then
+			v_u_19(p20.Character)
+		end
+	end
+end
+function v3.set(p22) -- name: set
+	-- upvalues: (ref) v_u_5, (copy) v_u_1, (copy) v_u_21, (copy) v_u_2, (copy) v_u_19, (ref) v_u_4, (copy) v_u_6, (copy) v_u_10, (copy) v_u_13
+	if not v_u_5 then
+		v_u_5 = true
+		v_u_1.PlayerAdded:Connect(v_u_21)
+		for _, v23 in v_u_1:GetPlayers() do
+			if v23 == v_u_2 then
+				continue
+			end
+			v23.CharacterAdded:Connect(v_u_19)
+			if not v23.Character then
+				continue
+			end
+			v_u_19(v23.Character)
+		end
+	end
+	if p22 == v_u_4 then
+		return
+	else
+		v_u_4 = p22
+		if p22 then
+			for _, v24 in v_u_1:GetPlayers() do
+				local v25
+				if v24 == v_u_2 then
+					v25 = false
+				else
+					v25 = v24.Character
+				end
+				if not v25 then
+					continue
+				end
+				v_u_19(v25)
+				local v26 = v_u_6[v25]
+				if not v26 then
+					continue
+				end
+				for _, v27 in v25:GetDescendants() do
+					v_u_10(v27, v26)
+				end
+			end
+		else
+			for _, v28 in v_u_6 do
+				for v29, v30 in v28 do
+					v_u_13(v29, v30)
+				end
+				table.clear(v28)
+			end
+			for _, v31 in v_u_1:GetPlayers() do
+				local v32
+				if v31 == v_u_2 then
+					v32 = false
+				else
+					v32 = v31.Character
+				end
+				if not v32 then
+					continue
+				end
+				for _, v33 in v32:GetDescendants() do
+					if not v33:IsA("BasePart") or v33.LocalTransparencyModifier < 1 then
+						continue
+					end
+					v33.LocalTransparencyModifier = 0
+				end
+			end
+		end
+	end
+end
+return v3

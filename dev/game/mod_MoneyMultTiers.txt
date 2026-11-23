@@ -1,0 +1,79 @@
+-- DATA
+{
+  [1] = {
+    mult = 2,
+    productId = 3717502357,
+  },
+  [2] = {
+    mult = 4,
+    productId = 3717502629,
+  },
+  [3] = {
+    mult = 7,
+    productId = 3717502631,
+  },
+  [4] = {
+    mult = 12,
+    productId = 3717502637,
+  },
+  [5] = {
+    mult = 20,
+    productId = 3717502641,
+  },
+  [6] = {
+    mult = 32,
+    productId = 3717502644,
+  },
+  [7] = {
+    mult = 50,
+    productId = 3717502646,
+  },
+  [8] = {
+    mult = 75,
+    productId = 3717502652,
+  },
+  [9] = {
+    mult = 100,
+    productId = 3717502657,
+  },
+}
+
+-- DECOMPILED
+return {
+	{
+		["mult"] = 2,
+		["productId"] = 3717502357
+	},
+	{
+		["mult"] = 4,
+		["productId"] = 3717502629
+	},
+	{
+		["mult"] = 7,
+		["productId"] = 3717502631
+	},
+	{
+		["mult"] = 12,
+		["productId"] = 3717502637
+	},
+	{
+		["mult"] = 20,
+		["productId"] = 3717502641
+	},
+	{
+		["mult"] = 32,
+		["productId"] = 3717502644
+	},
+	{
+		["mult"] = 50,
+		["productId"] = 3717502646
+	},
+	{
+		["mult"] = 75,
+		["productId"] = 3717502652
+	},
+	{
+		["mult"] = 100,
+		["productId"] = 3717502657
+	}
+}

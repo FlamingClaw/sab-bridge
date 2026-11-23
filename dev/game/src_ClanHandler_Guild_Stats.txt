@@ -1,0 +1,187 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("TweenService")
+local v_u_3 = require(v1:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_4 = require(script.Parent.Parent:WaitForChild("Data"))
+local v_u_5 = require(script.Parent.Parent:WaitForChild("Panel"))
+local v_u_6 = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v7 = {}
+local v_u_8 = nil
+local v_u_9 = nil
+local v_u_10 = nil
+local function v_u_19(p11) -- name: agoText
+	if not p11 or p11 <= 0 then
+		return "a while ago"
+	end
+	local v12 = workspace:GetServerTimeNow() - p11
+	local v13 = math.max(0, v12)
+	if v13 < 3600 then
+		local v14 = v13 / 60
+		local v15 = math.floor(v14)
+		return ("%*m ago"):format((math.max(1, v15)))
+	end
+	if v13 < 86400 then
+		local v16 = v13 / 3600
+		return ("%*h ago"):format((math.floor(v16)))
+	end
+	local v17 = v13 / 86400
+	local v18 = math.floor(v17)
+	return v18 == 1 and "1 day ago" or ("%* days ago"):format(v18)
+end
+local function v_u_23(p20) -- name: hoursText
+	local v21 = (p20 or 0) / 3600
+	if v21 < 1 then
+		local v22 = (p20 or 0) / 60
+		return ("%* min"):format((math.floor(v22)))
+	elseif v21 < 10 then
+		return ("%* hours"):format((string.format("%.1f", v21)))
+	else
+		return ("%* hours"):format((math.floor(v21)))
+	end
+end
+local function v_u_27() -- name: paintMember
+	-- upvalues: (ref) v_u_10, (copy) v_u_4, (copy) v_u_5, (ref) v_u_8, (copy) v_u_19, (copy) v_u_23
+	local v24 = v_u_10
+	if v24 then
+		v24 = v_u_4.member(v_u_10)
+	end
+	if v24 then
+		local v25 = v_u_4.withUser(v24.n, v24.un)
+		local v26 = v_u_8.Title
+		if v24.me then
+			v25 = ("%* (you)"):format(v25)
+		end
+		v26.Text = v25
+		v_u_8.Seen.Text = v24.online and "\240\159\159\162 Online now" or ("\240\159\149\146 Last seen %*"):format((v_u_19(v24.seen)))
+		v_u_8.Income.Text = (not v24.ips or v24.ips <= 0) and "\240\159\146\176 Earns ?/s" or ("\240\159\146\176 Earns %*/s"):format((v_u_4.cash(v24.ips)))
+		v_u_8.Played.Text = ("\226\143\177\239\184\143 Played %* this guild week"):format((v_u_23(v24.secs)))
+	elseif v_u_5.overlay.Visible and v_u_8.Visible then
+		v_u_5.hideOverlay()
+	end
+end
+function v7.openMember(p28) -- name: openMember
+	-- upvalues: (ref) v_u_10, (copy) v_u_5, (copy) v_u_27
+	v_u_10 = p28
+	v_u_5.showOverlay("Member")
+	v_u_27()
+end
+local v_u_29 = {}
+local function v_u_34(p30) -- name: uiScale
+	local v31 = p30.Parent
+	local v32 = 1
+	while v31 do
+		local v33 = v31:FindFirstChildOfClass("UIScale")
+		if v33 then
+			v32 = v32 * v33.Scale
+		end
+		v31 = v31.Parent
+	end
+	return v32 <= 0 and 1 or v32
+end
+local function v_u_43() -- name: fitHistory
+	-- upvalues: (ref) v_u_9, (copy) v_u_34
+	local v35 = v_u_9.List
+	local v36 = v35:FindFirstChildOfClass("UIListLayout")
+	local v37 = v35:FindFirstChildOfClass("UIPadding")
+	local v38 = v_u_34(v35)
+	local v39 = v35.AbsoluteSize.Y / v38
+	local v40 = not v37 and 0 or v37.PaddingTop.Offset + v37.PaddingBottom.Offset + (v37.PaddingTop.Scale + v37.PaddingBottom.Scale) * v39
+	v35.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	local v41 = UDim2.fromOffset
+	local v42 = v36.AbsoluteContentSize.Y / v38 + v40
+	v35.CanvasSize = v41(0, (math.ceil(v42)))
+end
+local function v_u_56(p44) -- name: paintHistory
+	-- upvalues: (ref) v_u_9, (copy) v_u_29, (copy) v_u_3, (copy) v_u_43
+	local v45 = v_u_9.List
+	local v46 = v45.Template
+	local v47 = p44.history or {}
+	for _, v48 in v_u_29 do
+		v48:Destroy()
+	end
+	table.clear(v_u_29)
+	for v49, v50 in v47 do
+		local v51 = v46:Clone()
+		v51.Name = ("Week%*"):format(v50.w)
+		v51.LayoutOrder = v49
+		v51.Visible = true
+		local v52 = v51.Week
+		local v53 = v50.w
+		local v54 = v_u_3.weekId(workspace:GetServerTimeNow()) - v53
+		v52.Text = v54 <= 0 and "This week" or (v54 == 1 and "Last week" or ("%* weeks ago"):format(v54))
+		v51.Cash.Text = ("#%*"):format(v50.r)
+		v51.Parent = v45
+		local v55 = v_u_29
+		table.insert(v55, v51)
+	end
+	v_u_9.Empty.Visible = #v47 == 0
+	v_u_9.Columns.Visible = #v47 > 0
+	task.defer(v_u_43)
+end
+function v7.init() -- name: init
+	-- upvalues: (ref) v_u_8, (copy) v_u_5, (ref) v_u_9, (copy) v_u_4, (ref) v_u_10, (copy) v_u_2, (copy) v_u_6, (copy) v_u_56, (copy) v_u_43, (copy) v_u_27
+	v_u_8 = v_u_5.overlay:WaitForChild("Member")
+	v_u_9 = v_u_5.overlay:WaitForChild("History")
+	v_u_8:WaitForChild("GotItButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_10, (ref) v_u_5
+		v_u_4.click()
+		v_u_10 = nil
+		v_u_5.hideOverlay()
+	end)
+	v_u_9:WaitForChild("GotItButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_5
+		v_u_4.click()
+		v_u_5.hideOverlay()
+	end)
+	local v57 = v_u_5.pages:WaitForChild("Guild"):WaitForChild("Head"):WaitForChild("Stats"):WaitForChild("Rank")
+	local v_u_58 = v57:WaitForChild("UIScale")
+	local v59 = v57:WaitForChild("HistoryHit")
+	v59.MouseButton1Down:Connect(function()
+		-- upvalues: (ref) v_u_2, (copy) v_u_58, (ref) v_u_6
+		v_u_2:Create(v_u_58, v_u_6, {
+			["Scale"] = 0.94
+		}):Play()
+	end)
+	v59.MouseButton1Up:Connect(function()
+		-- upvalues: (ref) v_u_2, (copy) v_u_58, (ref) v_u_6
+		v_u_2:Create(v_u_58, v_u_6, {
+			["Scale"] = 1
+		}):Play()
+	end)
+	v59.MouseLeave:Connect(function()
+		-- upvalues: (ref) v_u_2, (copy) v_u_58, (ref) v_u_6
+		v_u_2:Create(v_u_58, v_u_6, {
+			["Scale"] = 1
+		}):Play()
+	end)
+	v59.Activated:Connect(function()
+		-- upvalues: (ref) v_u_2, (copy) v_u_58, (ref) v_u_6, (ref) v_u_4, (ref) v_u_5, (ref) v_u_9, (ref) v_u_56
+		v_u_2:Create(v_u_58, v_u_6, {
+			["Scale"] = 1
+		}):Play()
+		v_u_4.click()
+		v_u_5.showOverlay("History")
+		v_u_9.List.CanvasPosition = Vector2.zero
+		v_u_56(v_u_4.state)
+	end)
+	local v60 = v_u_9:WaitForChild("List")
+	v60:WaitForChild("UIListLayout"):GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+		-- upvalues: (ref) v_u_43
+		task.defer(v_u_43)
+	end)
+	v60:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		-- upvalues: (ref) v_u_43
+		task.defer(v_u_43)
+	end)
+	v_u_4.onChanged(function(p61)
+		-- upvalues: (ref) v_u_5, (ref) v_u_8, (ref) v_u_27, (ref) v_u_9, (ref) v_u_56
+		if v_u_5.overlay.Visible then
+			if v_u_8.Visible then
+				v_u_27()
+			end
+			if v_u_9.Visible then
+				v_u_56(p61)
+			end
+		end
+	end)
+end
+return v7

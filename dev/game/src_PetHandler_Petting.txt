@@ -1,0 +1,255 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = game:GetService("Debris")
+local v_u_5 = v_u_1.LocalPlayer
+local v_u_6 = v2:WaitForChild("SFX")
+local v_u_7 = require(v2:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_8 = require(v2.Modules:WaitForChild("PointerUI"))
+local v_u_9 = v2:WaitForChild("Remotes"):WaitForChild("PetRequest")
+local v_u_10 = require(script.Parent:WaitForChild("Pat"))
+local v_u_11 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_12 = v2:WaitForChild("Assets"):WaitForChild("PetTemplates"):WaitForChild("PetHeart")
+local v_u_13 = v2:WaitForChild("Assets"):WaitForChild("FinishWaxPrompt")
+local v_u_14 = require(script:WaitForChild("Notes"))
+local v_u_15 = require(script:WaitForChild("Love"))
+local v_u_16 = {}
+local v_u_17 = math.random(2, 4)
+local v_u_18 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_19 = {}
+local v_u_20 = nil
+local function v_u_31(p21) -- name: drawLine
+	-- upvalues: (copy) v_u_19, (ref) v_u_20
+	local v22 = v_u_19[p21]
+	if not v22 or #v22 == 0 then
+		v22 = table.clone(p21)
+		for v23 = #v22, 2, -1 do
+			local v24 = math.random(v23)
+			local v25 = v22[v24]
+			local v26 = v22[v23]
+			v22[v23] = v25
+			v22[v24] = v26
+		end
+		if #v22 > 1 and v22[#v22] == v_u_20 then
+			local v27 = #v22
+			local v28 = v22[1]
+			local v29 = v22[#v22]
+			v22[v27] = v28
+			v22[1] = v29
+		end
+		v_u_19[p21] = v22
+	end
+	local v30 = table.remove(v22)
+	v_u_20 = v30
+	return v30
+end
+local function v_u_39(p32) -- name: faceTarget
+	-- upvalues: (copy) v_u_5
+	local v33 = v_u_5.Character
+	local v34
+	if v33 then
+		v34 = v33:FindFirstChild("HumanoidRootPart")
+	else
+		v34 = v33
+	end
+	if v33 then
+		v33 = v33:FindFirstChildOfClass("Humanoid")
+	end
+	if v34 and (v33 and v33.MoveDirection.Magnitude <= 0.1) then
+		local v35 = p32.X
+		local v36 = v34.Position.Y
+		local v37 = p32.Z
+		local v38 = Vector3.new(v35, v36, v37)
+		if (v38 - v34.Position).Magnitude > 0.2 then
+			v34.CFrame = CFrame.lookAt(v34.Position, v38)
+		end
+	end
+end
+local function v_u_49(p40) -- name: lovingNote
+	-- upvalues: (copy) v_u_5, (copy) v_u_7, (copy) v_u_14, (copy) v_u_31, (copy) v_u_11
+	if p40:GetAttribute("OwnerId") == v_u_5.UserId then
+		local v41 = p40:GetAttribute("Nickname")
+		local v42 = p40:GetAttribute("Pet")
+		local v43
+		if typeof(v42) == "string" then
+			v43 = v_u_7.Pets[v42]
+		else
+			v43 = false
+		end
+		if typeof(v41) ~= "string" or v41 == "" then
+			v41 = not v43 and "Your pet" or ("Your %*"):format(v43.displayName)
+		end
+		local v44 = v_u_7.Genders[p40:GetAttribute("Gender")]
+		local v_u_45 = {
+			["name"] = v41,
+			["they"] = not v44 and "they" or v44.they,
+			["them"] = not v44 and "them" or v44.them,
+			["their"] = not v44 and "their" or v44.their
+		}
+		local v46
+		if typeof(v42) == "string" then
+			v46 = v_u_14.BySpecies[v42]
+		else
+			v46 = false
+		end
+		if not v46 or math.random() >= v_u_14.SPECIES_CHANCE then
+			v46 = v_u_14.General
+		end
+		local v48 = v_u_31(v46):gsub("{(%a+)}", function(p47)
+			-- upvalues: (copy) v_u_45
+			return v_u_45[p47] or ""
+		end)
+		v_u_11.softAlert(v48)
+	end
+end
+function v_u_16.showPat(p50) -- name: showPat
+	-- upvalues: (copy) v_u_1, (copy) v_u_5, (copy) v_u_10
+	local v51 = v_u_1:GetPlayerByUserId(p50)
+	if v51 and (v51 ~= v_u_5 and v51.Character) then
+		v_u_10.play(v51.Character)
+	end
+end
+local function v_u_58(p52, p53, p54, p55) -- name: playSound
+	-- upvalues: (copy) v_u_6, (copy) v_u_4
+	local v56 = v_u_6:FindFirstChild(p52)
+	if v56 then
+		local v57 = v56:Clone()
+		v57.PlaybackSpeed = (p55 or v56.PlaybackSpeed) * (0.94 + math.random() * 0.12)
+		if p54 then
+			v57.Volume = p54
+		end
+		v57.Parent = p53
+		v57:Play()
+		v_u_4:AddItem(v57, 4)
+	end
+end
+local function v_u_65(p59, p60) -- name: floatHeart
+	-- upvalues: (copy) v_u_12, (copy) v_u_3, (copy) v_u_4
+	local v61 = v_u_12:Clone()
+	v61.Adornee = p59
+	local v62 = (math.random() - 0.5) * 0.6
+	v61.StudsOffsetWorldSpace = Vector3.new(v62, p60, 0)
+	v61.Parent = p59
+	local v_u_63 = v61:FindFirstChild("Heart")
+	local v_u_64 = v_u_63:FindFirstChildOfClass("UIStroke")
+	v_u_3:Create(v61, TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+		["StudsOffsetWorldSpace"] = v61.StudsOffsetWorldSpace + Vector3.new(0, 1.6, 0)
+	}):Play()
+	task.delay(0.6, function()
+		-- upvalues: (ref) v_u_3, (copy) v_u_63, (copy) v_u_64
+		v_u_3:Create(v_u_63, TweenInfo.new(0.8), {
+			["TextTransparency"] = 1
+		}):Play()
+		if v_u_64 then
+			v_u_3:Create(v_u_64, TweenInfo.new(0.8), {
+				["Transparency"] = 1
+			}):Play()
+		end
+	end)
+	v_u_4:AddItem(v61, 1.5)
+end
+local function v_u_71(p66, p67) -- name: wiggle
+	local v68 = os.clock()
+	while os.clock() - v68 < 0.9 and (p66.model.Parent and not p66.spinning) do
+		local v69 = (os.clock() - v68) / 0.9
+		local v70 = v69 * 3.141592653589793 * 4
+		p66.yaw = p67 + math.sin(v70) * 0.22 * (1 - v69)
+		task.wait()
+	end
+	if not p66.spinning then
+		p66.yaw = p67
+	end
+end
+function v_u_16.pet(p72) -- name: pet
+	-- upvalues: (copy) v_u_18, (copy) v_u_5, (copy) v_u_39, (copy) v_u_10, (copy) v_u_9, (copy) v_u_7, (copy) v_u_15, (copy) v_u_49, (ref) v_u_17, (copy) v_u_65, (copy) v_u_58, (copy) v_u_71
+	local v73 = os.clock()
+	if v73 < (v_u_18[p72] or 0) then
+		return
+	else
+		v_u_18[p72] = v73 + 1.2
+		local v74 = v_u_5.Character
+		local v75
+		if v74 then
+			v75 = v74:FindFirstChild("HumanoidRootPart")
+		else
+			v75 = v74
+		end
+		local v76 = p72.model:FindFirstChild("Body")
+		if v76 then
+			if not p72.busy then
+				p72:stop()
+			end
+			if v75 then
+				p72:face(v75.Position)
+			end
+			p72:jump(0.5, 0.35)
+			p72.pausedUntil = v73 + 2.5
+			v_u_39(v76.Position)
+			if v74 then
+				v_u_10.play(v74)
+			end
+			task.spawn(function()
+				-- upvalues: (ref) v_u_9
+				local v77 = v_u_9.InvokeServer
+				local v78 = v_u_9
+				local v79, v80 = pcall(v77, v78, "pat")
+				if not v79 then
+					warn((("[PetHandler.Petting] couldn\'t share the pat: %*"):format(v80)))
+				end
+			end)
+			if v_u_7.LoveEnabled then
+				if v_u_15.claim(p72) then
+					v_u_49(p72.model)
+					task.spawn(v_u_15.pat, p72, v76)
+				end
+			elseif p72.model:GetAttribute("OwnerId") == v_u_5.UserId then
+				v_u_17 = v_u_17 - 1
+				if v_u_17 <= 0 then
+					v_u_17 = math.random(2, 4)
+					v_u_49(p72.model)
+				end
+			end
+			v_u_65(v76, p72.model:GetExtentsSize().Y * 0.6 + 0.4)
+			v_u_58("PetPurr", v76)
+			v_u_58("SquishyPopSound", v76, 0.15, 1.4)
+			task.spawn(v_u_71, p72, p72.yaw)
+		end
+	end
+end
+function v_u_16.attach(p_u_81) -- name: attach
+	-- upvalues: (copy) v_u_15, (copy) v_u_8, (copy) v_u_16, (copy) v_u_13
+	v_u_15.track(p_u_81)
+	local v82 = p_u_81.model:FindFirstChild("Body")
+	if v82 and not v82:FindFirstChild("PetPrompt") then
+		v82.CanQuery = true
+		local v83 = Instance.new("ClickDetector")
+		v83.Name = "PetClick"
+		v83.MaxActivationDistance = 14
+		v83.Parent = v82
+		v83.MouseClick:Connect(function()
+			-- upvalues: (ref) v_u_8, (ref) v_u_16, (copy) p_u_81
+			if not v_u_8.isMouseOver() then
+				v_u_16.pet(p_u_81)
+			end
+		end)
+		local v84 = v_u_13:Clone()
+		v84.Name = "PetPrompt"
+		v84.ActionText = "Pet"
+		v84.ObjectText = ""
+		v84.HoldDuration = 0
+		v84.MaxActivationDistance = 7
+		v84.KeyboardKeyCode = Enum.KeyCode.Q
+		v84.GamepadKeyCode = Enum.KeyCode.ButtonX
+		v84.RequiresLineOfSight = false
+		v84.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
+		v84.Enabled = true
+		v84.Parent = v82
+		v84.Triggered:Connect(function()
+			-- upvalues: (ref) v_u_16, (copy) p_u_81
+			v_u_16.pet(p_u_81)
+		end)
+	end
+end
+return v_u_16

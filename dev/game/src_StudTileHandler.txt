@@ -1,0 +1,57 @@
+local v_u_1 = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+local v2 = {}
+local v_u_3 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_16(p_u_4) -- name: watch
+	-- upvalues: (copy) v_u_3
+	if p_u_4:IsA("ImageLabel") or p_u_4:IsA("ImageButton") then
+		if p_u_4.ScaleType == Enum.ScaleType.Tile and not v_u_3[p_u_4] then
+			if p_u_4.TileSize.X.Scale == 0 and p_u_4.TileSize.Y.Scale == 0 then
+				return
+			else
+				v_u_3[p_u_4] = p_u_4.TileSize
+				p_u_4:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+					-- upvalues: (copy) p_u_4, (ref) v_u_3
+					local v5 = p_u_4
+					local v6 = v_u_3[v5]
+					if v6 then
+						local v7 = v6.Y.Scale * v5.AbsoluteSize.Y + v6.Y.Offset
+						if v7 > 0 then
+							local v8 = v7 + 0.5
+							local v9 = math.floor(v8)
+							local v10 = math.max(v9, 1)
+							v5.TileSize = UDim2.fromOffset(v10, v10)
+						end
+					else
+						return
+					end
+				end)
+				local v11 = v_u_3[p_u_4]
+				if v11 then
+					local v12 = v11.Y.Scale * p_u_4.AbsoluteSize.Y + v11.Y.Offset
+					if v12 > 0 then
+						local v13 = v12 + 0.5
+						local v14 = math.floor(v13)
+						local v15 = math.max(v14, 1)
+						p_u_4.TileSize = UDim2.fromOffset(v15, v15)
+					end
+				else
+					return
+				end
+			end
+		else
+			return
+		end
+	else
+		return
+	end
+end
+function v2.init(_) -- name: init
+	-- upvalues: (copy) v_u_1, (copy) v_u_16
+	v_u_1.DescendantAdded:Connect(v_u_16)
+	for _, v17 in v_u_1:GetDescendants() do
+		v_u_16(v17)
+	end
+end
+return v2

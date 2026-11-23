@@ -1,0 +1,66 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("RunService")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = v1:WaitForChild("Remotes")
+local v5 = {}
+local v_u_6 = {}
+local function v_u_12(p7) -- name: onScreen
+	local v8 = workspace.CurrentCamera
+	local v9, v10 = v8:WorldToViewportPoint(p7)
+	local v11 = v8.ViewportSize
+	if v10 then
+		if v9.X > -v11.X * 0.15 and (v9.X < v11.X * 1.15 and v9.Y > -v11.Y * 0.15) then
+			v10 = v9.Y < v11.Y * 1.15
+		else
+			v10 = false
+		end
+	end
+	return v10
+end
+local function v_u_21(p13, p14, p15, p16) -- name: animate
+	-- upvalues: (copy) v_u_6, (copy) v_u_3, (copy) v_u_2
+	local v17 = (v_u_6[p13] or 0) + 1
+	v_u_6[p13] = v17
+	p13:PivotTo(p14)
+	task.wait(p16)
+	local v18 = os.clock()
+	while v_u_6[p13] == v17 and p13.Parent do
+		local v19 = (os.clock() - v18) / 0.45
+		local v20 = math.min(v19, 1)
+		p13:PivotTo(p14:Lerp(p15, v_u_3:GetValue(v20, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out)))
+		if v20 >= 1 then
+			break
+		end
+		v_u_2.RenderStepped:Wait()
+	end
+	if v_u_6[p13] == v17 then
+		v_u_6[p13] = nil
+	end
+end
+function v5.init(_) -- name: init
+	-- upvalues: (copy) v_u_4, (copy) v_u_12, (copy) v_u_6, (copy) v_u_21
+	v_u_4:WaitForChild("StackRelaid").OnClientEvent:Connect(function(p22)
+		-- upvalues: (ref) v_u_12, (ref) v_u_6, (ref) v_u_21
+		for v23, v24 in p22 do
+			local v25 = v24.model
+			if typeof(v25) ~= "Instance" or not (v25:IsA("Model") and v25.Parent) then
+				continue
+			end
+			if v_u_12(v24.from.Position) or v_u_12(v24.to.Position) then
+				local v26 = task.spawn
+				local v27 = v_u_21
+				local v28 = v24.from
+				local v29 = v24.to
+				local v30 = v23 * 0.02
+				v26(v27, v25, v28, v29, (math.min(v30, 0.4)))
+			else
+				if not v_u_6[v25] then
+					continue
+				end
+				v_u_6[v25] = nil
+				v25:PivotTo(v24.to)
+			end
+		end
+	end)
+end
+return v5

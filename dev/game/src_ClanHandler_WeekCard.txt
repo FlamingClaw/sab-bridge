@@ -1,0 +1,325 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("RunService")
+local v_u_4 = game:GetService("TweenService")
+local v_u_5 = v1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v6 = v2:WaitForChild("SFX")
+local v_u_7 = require(v2:WaitForChild("Packages"):WaitForChild("ClientEffects"))
+local v_u_8 = require(v2:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_9 = require(v2:WaitForChild("Modules"):WaitForChild("PrettyNumber"))
+local v_u_10 = require(script.Parent:WaitForChild("Data"))
+local v11 = v_u_5:WaitForChild("ClanPopupGui"):WaitForChild("Week")
+local v_u_12 = v11:WaitForChild("Rays")
+local v_u_13 = v11:WaitForChild("Badge")
+local v_u_14 = v11:WaitForChild("GuildName")
+local v15 = v11:WaitForChild("Hero")
+local v_u_16 = v15:WaitForChild("Caption")
+local v_u_17 = v15:WaitForChild("Value")
+local v_u_18 = v11:WaitForChild("Band")
+local v_u_19 = v11:WaitForChild("GotLabel")
+local v_u_20 = v11:WaitForChild("Rewards")
+local v_u_21 = v_u_20:WaitForChild("Tile")
+local v_u_22 = v11:WaitForChild("ClaimButton")
+local v23 = {
+	["RATIO"] = 0.9,
+	["SIZE"] = UDim2.fromScale(0.72, 0.72)
+}
+local v_u_24 = {
+	"k",
+	"M",
+	"B",
+	"T",
+	"Qa",
+	"Qn",
+	"Sx",
+	"Sp",
+	"Oc",
+	"N"
+}
+local v_u_25 = {
+	Color3.fromRGB(255, 214, 92),
+	Color3.fromRGB(255, 240, 170),
+	Color3.fromRGB(140, 214, 110),
+	Color3.fromRGB(255, 255, 255)
+}
+local v_u_26 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_27 = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_28 = TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_29 = v6:WaitForChild("DoneSound"):Clone()
+v_u_29.Volume = 0.6
+v_u_29.Parent = workspace
+local v_u_30 = v6:WaitForChild("ConfettiSound"):Clone()
+v_u_30.Volume = 0.5
+v_u_30.Parent = workspace
+local v_u_31 = 0
+local v_u_32 = false
+local v_u_33 = false
+local function v_u_54(p34) -- name: tilesOf
+	-- upvalues: (copy) v_u_24, (copy) v_u_9
+	local v35 = 0
+	local v36 = 0
+	local v37 = {}
+	local v38 = {}
+	local v39 = {}
+	for _, v40 in p34 do
+		local v41, v42 = string.match(v40, "^%$([%d%.]+)(%a*)$")
+		if v41 then
+			v41 = tonumber(v41)
+		end
+		if v41 then
+			if v42 ~= "" then
+				local v43 = table.find(v_u_24, v42)
+				if v43 then
+					v41 = v41 * 1000 ^ v43
+				else
+					v41 = nil
+				end
+			end
+		else
+			v41 = nil
+		end
+		if string.find(v40, "Luck Roll", 1, true) then
+			local v44 = string.match
+			v35 = v35 + (tonumber(v44(v40, "^(%d+) ")) or 1)
+		elseif v41 then
+			v36 = v36 + v41
+		elseif string.sub(v40, 1, 1) == "$" then
+			local v45 = { "rbxassetid://134904982298371", nil, (("%* Cash"):format(v40)) }
+			table.insert(v39, v45)
+		elseif string.find(v40, "Potion", 1, true) then
+			if not v37[v40] then
+				v37[v40] = 0
+				table.insert(v38, v40)
+			end
+			v37[v40] = v37[v40] + 1
+		else
+			table.insert(v39, { nil, "\240\159\142\129", v40 })
+		end
+	end
+	for v46, v51 in v38 do
+		local v48 = v37[v51]
+		local v49 = string.match(v51, "^(%d+x) Cash Potion")
+		local v50 = string.match(v51, "%((%d+) min%)")
+		if v48 > 1 and v49 then
+			local v51
+			if v50 then
+				v51 = ("%* Cash Potions (%*, %* min)"):format(v48, v49, v50)
+			else
+				v51 = ("%* Cash Potions (%*)"):format(v48, v49)
+			end
+		end
+		table.insert(v39, v46, { "rbxassetid://115617927841633", nil, v51 })
+	end
+	if v36 > 0 then
+		local v52 = { "rbxassetid://134904982298371", nil, (("$%* Cash"):format((v_u_9(v36)))) }
+		table.insert(v39, 1, v52)
+	end
+	if v35 > 0 then
+		local v53 = { "rbxassetid://111206957726533", nil, v35 == 1 and "1 Luck Roll" or ("%* Luck Rolls"):format(v35) }
+		table.insert(v39, 1, v53)
+	end
+	return v39
+end
+local function v_u_56() -- name: clearTiles
+	-- upvalues: (copy) v_u_20
+	for _, v55 in v_u_20:GetChildren() do
+		if not v55:GetAttribute("Filled") then
+			continue
+		end
+		v55:Destroy()
+	end
+end
+local function v_u_61(p57, p58, p59) -- name: addTile
+	-- upvalues: (copy) v_u_21, (copy) v_u_20
+	local v60 = v_u_21:Clone()
+	v60.Name = ("Tile%*"):format(p57)
+	v60.LayoutOrder = p57
+	v60.Size = UDim2.fromScale(p59, v60.Size.Y.Scale)
+	v60.Icon.Image = p58[1] or ""
+	v60.Icon.Visible = p58[1] ~= nil
+	v60.Emoji.Text = p58[2] or ""
+	v60.Emoji.Visible = p58[2] ~= nil
+	v60.Amount.Text = p58[3]
+	v60.UIScale.Scale = 0
+	v60.Visible = true
+	v60:SetAttribute("Filled", true)
+	v60.Parent = v_u_20
+	return v60
+end
+local function v_u_65(p62, p63) -- name: pillText
+	-- upvalues: (copy) v_u_8
+	local v64 = p62.band
+	if v64 then
+		v64 = v_u_8.weeklyBands[p62.band]
+	end
+	if p63 == 1 then
+		return "\240\159\143\134 #1 reward!"
+	elseif v64 and v64.top then
+		return ("%* reward"):format((v_u_8.bandName(p62.band)))
+	else
+		return v64 and "Thanks for earning!" or (#(p62.rewards or {}) > 0 and "This week\'s rewards" or nil)
+	end
+end
+local function v_u_82(p66) -- name: fill
+	-- upvalues: (copy) v_u_10, (copy) v_u_13, (copy) v_u_14, (copy) v_u_16, (copy) v_u_17, (copy) v_u_8, (copy) v_u_65, (copy) v_u_18, (copy) v_u_56, (copy) v_u_54, (copy) v_u_20, (copy) v_u_61, (ref) v_u_32, (copy) v_u_19, (copy) v_u_22
+	local v67 = p66.rewards or {}
+	local v68 = p66.rank or p66.best
+	local v69 = {}
+	v_u_10.paint(v_u_13, p66.emblem, p66.color, p66.level or 1)
+	v_u_14.Text = p66.name or "Your guild"
+	v_u_16.Text = "YOUR GUILD FINISHED"
+	local v70 = v_u_17
+	local v71
+	if v68 then
+		v71 = ("#%*"):format(v68)
+	else
+		v71 = ("#%*+"):format(v_u_8.placesShown)
+	end
+	v70.Text = v71
+	local v72 = v_u_65(p66, v68)
+	v_u_18.Text = v72 or ""
+	v_u_18.Visible = v72 ~= nil
+	v_u_18.UIScale.Scale = 0
+	if v72 then
+		local v73 = v_u_18
+		table.insert(v69, v73)
+	end
+	v_u_56()
+	local v74 = v_u_54(v67)
+	local v75 = 1 - v_u_20.UIListLayout.Padding.Scale * (#v74 - 1)
+	local v76 = #v74
+	local v77 = v75 / math.max(v76, 1)
+	local v78 = math.min(0.3, v77)
+	for v79, v80 in v74 do
+		local v81 = v_u_61(v79, v80, v78)
+		table.insert(v69, v81)
+	end
+	v_u_32 = #v74 > 0
+	v_u_20.Visible = v_u_32
+	if v_u_32 then
+		v_u_19.Text = not p66.earlier and "YOU GOT" or ("YOU GOT (%* WEEKS)"):format(p66.earlier + 1)
+	else
+		v_u_19.Text = "Earn cash for your guild next week to get a reward!"
+	end
+	v_u_22.TextLabel.Text = v_u_32 and "Collect!" or "Yay!"
+	return v69
+end
+local function v_u_100(p83, p84) -- name: play
+	-- upvalues: (ref) v_u_31, (copy) v_u_17, (copy) v_u_13, (copy) v_u_3, (copy) v_u_12, (copy) v_u_4, (copy) v_u_26, (copy) v_u_29, (copy) v_u_8, (copy) v_u_28, (copy) v_u_30, (copy) v_u_7, (copy) v_u_5, (copy) v_u_25
+	v_u_31 = v_u_31 + 1
+	local v_u_85 = v_u_31
+	local v86 = p83.rank or p83.best
+	local v87 = v_u_17.UIScale
+	local v88 = v_u_13.UIScale
+	local v_u_89 = nil
+	v_u_89 = v_u_3.RenderStepped:Connect(function(p90)
+		-- upvalues: (copy) v_u_85, (ref) v_u_31, (ref) v_u_89, (ref) v_u_12
+		if v_u_85 == v_u_31 then
+			v_u_12.Rotation = (v_u_12.Rotation + 20 * p90) % 360
+		else
+			v_u_89:Disconnect()
+		end
+	end)
+	v87.Scale = 0
+	v88.Scale = 0.6
+	v_u_4:Create(v88, v_u_26, {
+		["Scale"] = 1
+	}):Play()
+	task.wait(0.2)
+	if v_u_85 == v_u_31 then
+		v_u_29:Play()
+		v_u_4:Create(v87, v_u_26, {
+			["Scale"] = 1
+		}):Play()
+		if v86 and v86 > 1 then
+			local v_u_91 = Instance.new("NumberValue")
+			local v92 = v86 * 3
+			local v93 = v_u_8.placesShown
+			v_u_91.Value = math.min(v92, v93)
+			v_u_91.Changed:Connect(function(p94)
+				-- upvalues: (copy) v_u_85, (ref) v_u_31, (ref) v_u_17
+				if v_u_85 == v_u_31 then
+					local v95 = v_u_17
+					local v96 = p94 + 0.5
+					v95.Text = ("#%*"):format((math.floor(v96)))
+				end
+			end)
+			local v97 = v_u_4:Create(v_u_91, v_u_28, {
+				["Value"] = v86
+			})
+			v97.Completed:Connect(function()
+				-- upvalues: (copy) v_u_91
+				v_u_91:Destroy()
+			end)
+			v97:Play()
+		end
+		if v86 and v86 <= 100 then
+			v_u_30:Play()
+			local v98 = {
+				["Root"] = nil,
+				["Count"] = 60,
+				["Colors"] = nil,
+				["Root"] = v_u_5,
+				["Colors"] = v_u_25
+			}
+			v_u_7.Confetti.Play(v98)
+		end
+		for _, v99 in p84 do
+			task.wait(0.09)
+			if v_u_85 ~= v_u_31 then
+				return
+			end
+			v_u_4:Create(v99.UIScale, v_u_26, {
+				["Scale"] = 1
+			}):Play()
+		end
+	end
+end
+function v23.show(p101) -- name: show
+	-- upvalues: (ref) v_u_33, (copy) v_u_82, (copy) v_u_100
+	v_u_33 = false
+	local v102 = v_u_82(p101)
+	task.spawn(v_u_100, p101, v102)
+end
+function v23.hide() -- name: hide
+	-- upvalues: (ref) v_u_31
+	v_u_31 = v_u_31 + 1
+end
+function v23.init(p_u_103) -- name: init
+	-- upvalues: (copy) v_u_22, (ref) v_u_33, (copy) v_u_10, (copy) v_u_4, (copy) v_u_27, (copy) v_u_26, (ref) v_u_32, (copy) v_u_30, (copy) v_u_7, (copy) v_u_5, (copy) v_u_25, (ref) v_u_31
+	v_u_22.Activated:Connect(function()
+		-- upvalues: (ref) v_u_33, (ref) v_u_10, (ref) v_u_22, (ref) v_u_4, (ref) v_u_27, (ref) v_u_26, (ref) v_u_32, (ref) v_u_30, (ref) v_u_7, (ref) v_u_5, (ref) v_u_25, (ref) v_u_31, (copy) p_u_103
+		if not v_u_33 then
+			v_u_33 = true
+			v_u_10.click()
+			local v_u_104 = v_u_22.UIScale
+			local v105 = v_u_4:Create(v_u_104, v_u_27, {
+				["Scale"] = 0.88
+			})
+			v105.Completed:Connect(function()
+				-- upvalues: (ref) v_u_4, (copy) v_u_104, (ref) v_u_26
+				v_u_4:Create(v_u_104, v_u_26, {
+					["Scale"] = 1
+				}):Play()
+			end)
+			v105:Play()
+			if v_u_32 then
+				v_u_30:Play()
+				local v106 = {
+					["Root"] = nil,
+					["Count"] = 90,
+					["Colors"] = nil,
+					["Root"] = v_u_5,
+					["Colors"] = v_u_25
+				}
+				v_u_7.Confetti.Play(v106)
+			end
+			task.delay(0.25, function()
+				-- upvalues: (ref) v_u_31, (ref) p_u_103
+				v_u_31 = v_u_31 + 1
+				p_u_103()
+			end)
+		end
+	end)
+end
+return v23

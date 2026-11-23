@@ -1,0 +1,78 @@
+-- DATA
+{
+  Order = {
+    [1] = "Golden",
+    [2] = "Choco",
+    [3] = "Brûlée",
+  },
+  base = function(function: 0x6bb97994bf9cd510),
+  final = function(function: 0x078004f40569791c),
+  pick = function(function: 0xc70259786174d7b8),
+  rarer = function(function: 0x51c11d058d691f5a),
+}
+
+-- DECOMPILED
+local v_u_1 = require(script.Parent:WaitForChild("AdminShowConfig"))
+local v_u_2 = {
+	["Order"] = {}
+}
+local v_u_3 = 0
+for v4, v5 in v_u_1.Glazes do
+	if not v5.Chance then
+		continue
+	end
+	local v6 = v_u_2.Order
+	table.insert(v6, v4)
+	v_u_3 = v_u_3 + v5.Chance
+end
+table.sort(v_u_2.Order, function(p7, p8)
+	-- upvalues: (copy) v_u_1
+	return v_u_1.Glazes[p7].Chance > v_u_1.Glazes[p8].Chance
+end)
+function v_u_2.base(p9, p10) -- name: base
+	-- upvalues: (copy) v_u_2, (copy) v_u_1, (ref) v_u_3
+	local v11 = {}
+	for _, v12 in v_u_2.Order do
+		local v13 = v_u_1.Glazes[v12].Chance
+		v11[v12] = v13 + p9 * v13 / v_u_3 + (v12 ~= "Golden" and 0 or p10)
+	end
+	return v11
+end
+function v_u_2.final(p14, p15, p16) -- name: final
+	-- upvalues: (copy) v_u_2
+	local v17 = v_u_2.base(p14, p15)
+	local v18 = {}
+	for v19, v20 in v_u_2.Order do
+		local v21 = v_u_2.Order[v19 + 1]
+		local v22 = not v21 and 0 or v17[v20] * p16
+		v18[v20] = (v18[v20] or 0) + v17[v20] - v22
+		if not v21 then
+			continue
+		end
+		v18[v21] = (v18[v21] or 0) + v22
+	end
+	return v18
+end
+function v_u_2.pick(p23, p24, p25) -- name: pick
+	-- upvalues: (copy) v_u_2, (copy) v_u_1
+	local v26 = v_u_2.base(p24, p25)
+	local v27 = 0
+	for v28 = #v_u_2.Order, 1, -1 do
+		local v29 = v_u_2.Order[v28]
+		if p23 < v27 + v26[v29] then
+			return v29, v27 + v_u_1.Glazes[v29].Chance <= p23
+		end
+		v27 = v27 + v26[v29]
+	end
+	return nil, false
+end
+function v_u_2.rarer(p30) -- name: rarer
+	-- upvalues: (copy) v_u_2
+	local v31 = table.find(v_u_2.Order, p30)
+	if v31 then
+		return v_u_2.Order[v31 + 1]
+	else
+		return nil
+	end
+end
+return v_u_2

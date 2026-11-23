@@ -1,0 +1,122 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("PetInfo"))
+local v_u_3 = v1:WaitForChild("Assets"):WaitForChild("PetTemplates"):WaitForChild("PetCard")
+local v4 = script.Parent.Parent
+local v_u_5 = require(v4.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_6 = require(v4:WaitForChild("Fx"))
+local v_u_7 = Color3.fromRGB(255, 190, 60)
+local v_u_8 = Color3.fromRGB(214, 186, 152)
+local v_u_9 = {}
+local v_u_10 = nil
+local v_u_11 = nil
+local v_u_12 = nil
+local v_u_13 = {}
+function v_u_9.title(p14) -- name: title
+	-- upvalues: (copy) v_u_2
+	local v15 = p14.nickname
+	if typeof(v15) == "string" and p14.nickname ~= "" then
+		return p14.nickname
+	else
+		return (p14.variant == "" and "" or ("%* "):format(p14.variant)) .. v_u_2.Pets[p14.name].displayName
+	end
+end
+local function v_u_19(p16) -- name: tint
+	-- upvalues: (copy) v_u_6
+	local v17 = v_u_6.rarityColor(p16)
+	local v18 = Color3.new(1, 1, 1):Lerp(v17, 0.22)
+	return ColorSequence.new(Color3.new(1, 1, 1), v18)
+end
+local function v_u_25(p_u_20) -- name: newCard
+	-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_19, (copy) v_u_6, (ref) v_u_10, (copy) v_u_5, (ref) v_u_12
+	local v21 = v_u_2.Pets[p_u_20.name]
+	local v22 = v_u_3:Clone()
+	v22.Name = ("Pet%*"):format(p_u_20.id)
+	v22:FindFirstChild("RarityGradient").Color = v_u_19(v21.rarity)
+	local v23 = v22:FindFirstChild("NameLabel")
+	v_u_6.applyRarity(v23, v21.rarity)
+	local v24 = v22:FindFirstChild("Variant")
+	v24.Visible = p_u_20.variant ~= ""
+	v24.Text = string.upper(p_u_20.variant)
+	v22.Parent = v_u_10
+	v_u_6.showPet(v22:FindFirstChild("Viewport"), p_u_20.name)
+	v_u_5.bindTap(v22, function()
+		-- upvalues: (ref) v_u_5, (ref) v_u_12, (copy) p_u_20
+		v_u_5.click()
+		v_u_12(p_u_20.id)
+	end)
+	return {
+		["button"] = v22,
+		["border"] = v22:FindFirstChild("Border"),
+		["check"] = v22:FindFirstChild("Check"),
+		["nameLabel"] = v23,
+		["walking"] = v22:FindFirstChild("Walking"),
+		["maxBadge"] = v22:FindFirstChild("MaxBadge")
+	}
+end
+function v_u_9.paint(p26) -- name: paint
+	-- upvalues: (copy) v_u_13, (copy) v_u_7, (copy) v_u_8
+	for v27, v28 in v_u_13 do
+		local v29 = v27 == p26
+		local v30 = v28.border
+		local v31
+		if v29 then
+			v31 = v_u_7
+		else
+			v31 = v_u_8
+		end
+		v30.Color = v31
+		v28.border.Thickness = v29 and 0.02 or 0.012
+	end
+end
+function v_u_9.render(p_u_32, p33) -- name: render
+	-- upvalues: (copy) v_u_13, (ref) v_u_11, (copy) v_u_2, (copy) v_u_25, (copy) v_u_9
+	local v34 = {}
+	for _, v35 in p_u_32.pets do
+		v34[v35.id] = true
+	end
+	for v36, v37 in v_u_13 do
+		if v34[v36] then
+			continue
+		end
+		v37.button:Destroy()
+		v_u_13[v36] = nil
+	end
+	v_u_11.Visible = #p_u_32.pets == 0
+	local v38 = v_u_2.maxedGroups(p_u_32)
+	local v39 = table.clone(p_u_32.pets)
+	table.sort(v39, function(p40, p41)
+		-- upvalues: (copy) p_u_32, (ref) v_u_2
+		local v42 = table.find(p_u_32.equipped, p40.id) ~= nil
+		if v42 == (table.find(p_u_32.equipped, p41.id) ~= nil) then
+			local v43 = v_u_2.rarityRank(v_u_2.Pets[p40.name].rarity)
+			local v44 = v_u_2.rarityRank(v_u_2.Pets[p41.name].rarity)
+			if v43 == v44 then
+				return p40.id < p41.id
+			else
+				return v44 < v43
+			end
+		else
+			return v42
+		end
+	end)
+	for v45, v46 in v39 do
+		local v47 = v_u_13[v46.id]
+		if not v47 then
+			v47 = v_u_25(v46)
+			v_u_13[v46.id] = v47
+		end
+		v47.button.LayoutOrder = v45
+		v47.nameLabel.Text = v_u_9.title(v46)
+		v47.check.Visible = table.find(p_u_32.equipped, v46.id) ~= nil
+		v47.walking.Visible = table.find(p_u_32.arriving, v46.id) ~= nil
+		v47.maxBadge.Visible = v_u_2.isMaxedFor(p_u_32, v38, v46.name, v46.id)
+	end
+	v_u_9.paint(p33)
+end
+function v_u_9.init(p48, p49, p50) -- name: init
+	-- upvalues: (ref) v_u_10, (ref) v_u_11, (ref) v_u_12
+	v_u_10 = p48
+	v_u_11 = p49
+	v_u_12 = p50
+end
+return v_u_9

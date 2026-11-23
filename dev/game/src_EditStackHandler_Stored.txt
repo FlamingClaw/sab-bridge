@@ -1,0 +1,207 @@
+local v_u_1 = require(script.Parent:WaitForChild("View"))
+local v_u_2 = ColorSequence.new(Color3.fromRGB(255, 252, 244), Color3.fromRGB(250, 236, 210))
+local v_u_3 = Color3.fromRGB(214, 186, 152)
+local v_u_4 = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 242, 130)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 205, 40)), ColorSequenceKeypoint.new(1, Color3.fromRGB(228, 150, 12)) })
+local v_u_5 = Color3.fromRGB(120, 66, 10)
+local v_u_6 = ColorSequence.new(Color3.fromRGB(230, 220, 210), Color3.fromRGB(190, 175, 160))
+local v_u_7 = {}
+local v_u_8 = nil
+local v_u_9 = nil
+local v_u_10 = nil
+local v_u_11 = nil
+local v_u_12 = nil
+local v_u_13 = nil
+local v_u_14 = {}
+local v_u_15 = {}
+local v_u_16 = 0
+local v_u_17 = nil
+local function v_u_21(p_u_18) -- name: getRow
+	-- upvalues: (copy) v_u_14, (ref) v_u_12, (ref) v_u_10, (ref) v_u_15, (ref) v_u_17, (copy) v_u_1, (copy) v_u_7, (ref) v_u_16
+	local v19 = v_u_14[p_u_18]
+	if not v19 then
+		v19 = v_u_12:Clone()
+		v19.Name = ("Stored%*"):format(p_u_18)
+		v19.AnchorPoint = Vector2.zero
+		v19.LayoutOrder = p_u_18
+		v19.Handle.Visible = false
+		v19.Check.Visible = false
+		v19.IncomeLabel.TextColor3 = v19.PlaceLabel.TextColor3
+		v19.Parent = v_u_10
+		v_u_14[p_u_18] = v19
+		v19.Activated:Connect(function()
+			-- upvalues: (ref) v_u_15, (copy) p_u_18, (ref) v_u_17, (ref) v_u_1, (ref) v_u_7, (ref) v_u_16
+			if v_u_15[p_u_18] then
+				local v20
+				if v_u_17 == p_u_18 then
+					v20 = nil
+				else
+					v20 = p_u_18
+				end
+				v_u_17 = v20
+				v_u_1.playSound("UIClickSound")
+				v_u_7.render(v_u_15, v_u_16)
+			end
+		end)
+	end
+	return v19
+end
+local function v_u_28() -- name: renderPane
+	-- upvalues: (ref) v_u_17, (ref) v_u_15, (ref) v_u_8, (ref) v_u_11, (copy) v_u_1, (ref) v_u_16
+	local v22
+	if v_u_17 then
+		v22 = v_u_15[v_u_17]
+	else
+		v22 = nil
+	end
+	v_u_8.StoredEmpty.Visible = #v_u_15 == 0
+	local v23 = v_u_11.StoredEmpty
+	local v24
+	if #v_u_15 > 0 then
+		v24 = not v22
+	else
+		v24 = false
+	end
+	v23.Visible = v24
+	for _, v25 in {
+		"Icon",
+		"NameLabel",
+		"PlaceLabel",
+		"IncomeLabel",
+		"PlaceButton",
+		"RoomLabel"
+	} do
+		v_u_11[v25].Visible = v22 ~= nil
+	end
+	if v22 then
+		v_u_1.showModel(v_u_11.Icon, v22.name)
+		local v26 = v_u_11.NameLabel
+		local v27
+		if v22.glaze == "" then
+			v27 = v_u_1.displayName(v22.name)
+		else
+			v27 = ("%* %*"):format(v22.glaze, (v_u_1.displayName(v22.name)))
+		end
+		v26.Text = v27
+		v_u_11.RoomLabel.Text = v_u_16 <= 0 and "Your stack is full: make room first" or ("Room on your tower: %*"):format(v_u_16)
+		v_u_1.setEnabled(v_u_11.PlaceButton, v_u_16 > 0)
+	end
+end
+function v_u_7.setup(p29, p30, p31, p32) -- name: setup
+	-- upvalues: (ref) v_u_8, (ref) v_u_9, (ref) v_u_12, (ref) v_u_13, (ref) v_u_10, (ref) v_u_11, (ref) v_u_17, (ref) v_u_15, (copy) v_u_1, (copy) v_u_14
+	v_u_8 = p29
+	v_u_9 = p30
+	v_u_12 = p31
+	v_u_13 = p32
+	v_u_10 = v_u_8.StoredScroller
+	v_u_11 = v_u_9.StoredPane
+	v_u_11.PlaceButton.Activated:Connect(function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_15, (ref) v_u_1, (ref) v_u_11, (ref) v_u_13
+		local v33 = v_u_17
+		local v34
+		if v33 then
+			v34 = v_u_15[v33]
+		else
+			v34 = v33
+		end
+		if v33 and (v34 and v_u_1.isEnabled(v_u_11.PlaceButton)) then
+			v_u_1.playSound("UIClickSound")
+			v_u_13.place(v33, v34)
+		end
+	end)
+	v_u_10:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		-- upvalues: (ref) v_u_14, (ref) v_u_10
+		for _, v35 in v_u_14 do
+			local v36 = UDim2.new
+			local v37 = v_u_10.AbsoluteSize.X / 8
+			local v38 = math.floor(v37)
+			v35.Size = v36(1, 0, 0, (math.max(v38, 34)))
+		end
+	end)
+end
+function v_u_7.show(p39) -- name: show
+	-- upvalues: (ref) v_u_8, (ref) v_u_10, (ref) v_u_11, (ref) v_u_9, (ref) v_u_17
+	v_u_8.Scroller.Visible = not p39
+	v_u_10.Visible = p39
+	v_u_11.Visible = p39
+	if not p39 then
+		v_u_8.StoredEmpty.Visible = false
+	end
+	if p39 then
+		v_u_9.MovePane.Visible = false
+		v_u_9.SelectPane.Visible = false
+		v_u_9.SortPane.Visible = false
+		v_u_9.EmptyLabel.Visible = false
+	else
+		v_u_17 = nil
+	end
+end
+function v_u_7.unpick() -- name: unpick
+	-- upvalues: (ref) v_u_17, (ref) v_u_15, (copy) v_u_14, (copy) v_u_7, (ref) v_u_16
+	if not v_u_17 or #v_u_15 < 2 then
+		return nil
+	end
+	local v40 = v_u_14[v_u_17]
+	v_u_17 = nil
+	v_u_7.render(v_u_15, v_u_16)
+	return v40
+end
+function v_u_7.render(p41, p42) -- name: render
+	-- upvalues: (ref) v_u_15, (ref) v_u_16, (ref) v_u_17, (ref) v_u_10, (copy) v_u_14, (copy) v_u_21, (copy) v_u_1, (copy) v_u_4, (copy) v_u_2, (copy) v_u_5, (copy) v_u_3, (copy) v_u_6, (copy) v_u_28
+	v_u_15 = p41
+	v_u_16 = p42
+	if v_u_17 and not v_u_15[v_u_17] then
+		v_u_17 = nil
+	end
+	if not v_u_17 and #v_u_15 == 1 then
+		v_u_17 = 1
+	end
+	local v43 = v_u_10.AbsoluteSize.X / 8
+	local v44 = math.floor(v43)
+	local v45 = math.max(v44, 34)
+	local v46 = #v_u_15
+	local v47 = #v_u_14
+	for v48 = 1, math.max(v46, v47) do
+		local v49 = v_u_15[v48]
+		local v50
+		if v49 then
+			v50 = v_u_21(v48)
+		else
+			v50 = v_u_14[v48]
+		end
+		if not v50 then
+			continue
+		end
+		v50.Visible = v49 ~= nil
+		if not v49 then
+			continue
+		end
+		local v51 = v_u_17 == v48
+		v50.Size = UDim2.new(1, 0, 0, v45)
+		v50.PlaceLabel.Text = ""
+		v50.NameLabel.Text = v_u_1.displayName(v49.name)
+		v50.IncomeLabel.Text = "Limited"
+		local v52 = v50.UIGradient
+		local v53
+		if v51 then
+			v53 = v_u_4
+		else
+			v53 = v_u_2
+		end
+		v52.Color = v53
+		local v54 = v50.UIStroke
+		local v55
+		if v51 then
+			v55 = v_u_5
+		else
+			v55 = v_u_3
+		end
+		v54.Color = v55
+		v50.UIStroke.Thickness = v51 and 0.045 or 0.03
+		v50.Tag.Visible = true
+		v50.Tag.Text.Text = "Limited"
+		v50.Tag.UIGradient.Color = v_u_6
+		v_u_1.showModel(v50.Icon, v49.name)
+	end
+	v_u_28()
+end
+return v_u_7

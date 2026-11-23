@@ -1,0 +1,521 @@
+local v1 = game:GetService("ReplicatedStorage"):WaitForChild("Modules")
+local v_u_2 = require(v1:WaitForChild("ClanConfig"))
+local v_u_3 = require(v1:WaitForChild("GuildNames"))
+local v_u_4 = require(v1:WaitForChild("PrettyNumber"))
+local v_u_5 = require(script.Parent:WaitForChild("Data"))
+local v_u_6 = require(script.Parent:WaitForChild("Panel"))
+local v_u_7 = v_u_6.pages:WaitForChild("Make")
+local v_u_8 = v_u_7:WaitForChild("Info")
+local v_u_9 = v_u_8:WaitForChild("NameBox")
+local v_u_10 = v_u_8:WaitForChild("TagBox")
+local v_u_11 = v_u_8:WaitForChild("Suggestions")
+local v_u_12 = v_u_7:WaitForChild("Emblem")
+local v_u_13 = v_u_7:WaitForChild("IconCard")
+local v_u_14 = v_u_13:WaitForChild("Icons")
+local v_u_15 = v_u_13:WaitForChild("CustomBox")
+local v_u_16 = v_u_13:WaitForChild("UseButton")
+local v_u_17 = v_u_7:WaitForChild("Settings")
+local v_u_18 = v_u_7:WaitForChild("InviteRow")
+local v_u_19 = ColorSequence.new(Color3.fromRGB(255, 244, 149), Color3.fromRGB(235, 164, 19))
+local v_u_20 = ColorSequence.new(Color3.fromRGB(255, 250, 238), Color3.fromRGB(240, 224, 198))
+local v_u_21 = Color3.fromRGB(146, 102, 12)
+local v_u_22 = Color3.fromRGB(214, 186, 150)
+local v_u_23 = Color3.fromRGB(235, 164, 19)
+local v_u_24 = Color3.fromRGB(196, 166, 130)
+local v_u_25 = Color3.fromRGB(226, 72, 72)
+local v_u_26 = {}
+local v_u_27 = { "anyone", "invite" }
+local v_u_28 = {
+	8,
+	-8,
+	6,
+	-6,
+	3,
+	0
+}
+local v_u_29 = { false, true }
+local v_u_30 = "create"
+local v_u_31 = {
+	["create"] = {
+		["emblemY"] = 0.27,
+		["emblemH"] = 0.34,
+		["infoY"] = 0.47,
+		["settingsY"] = 0.662
+	},
+	["edit"] = {
+		["emblemY"] = 0.215,
+		["emblemH"] = 0.26,
+		["infoY"] = 0.37,
+		["settingsY"] = 0.562
+	}
+}
+local v32 = {}
+local v_u_33 = nil
+local v_u_34 = {
+	["emblem"] = 1,
+	["setting"] = "anyone",
+	["butterInvite"] = false
+}
+for _, v35 in { v_u_9, v_u_10 } do
+	local v36 = v35:WaitForChild("UIStroke")
+	v_u_26[v35] = {
+		["stroke"] = nil,
+		["position"] = nil,
+		["strokeColor"] = nil,
+		["strokeThickness"] = nil,
+		["placeholder"] = nil,
+		["text"] = nil,
+		["flash"] = 0,
+		["stroke"] = v36,
+		["position"] = v35.Position,
+		["strokeColor"] = v36.Color,
+		["strokeThickness"] = v36.Thickness,
+		["placeholder"] = v35.PlaceholderColor3,
+		["text"] = v35.TextColor3
+	}
+end
+local function v_u_44(p_u_37) -- name: flashBox
+	-- upvalues: (copy) v_u_26, (copy) v_u_25, (copy) v_u_28
+	local v38 = v_u_26[p_u_37]
+	v38.flash = v38.flash + 1
+	p_u_37.Position = v38.position
+	v38.stroke.Color = v38.strokeColor
+	v38.stroke.Thickness = v38.strokeThickness
+	p_u_37.PlaceholderColor3 = v38.placeholder
+	p_u_37.TextColor3 = v38.text
+	local v_u_39 = v_u_26[p_u_37]
+	local v_u_40 = v_u_39.flash
+	v_u_39.stroke.Color = v_u_25
+	v_u_39.stroke.Thickness = v_u_39.strokeThickness * 2
+	p_u_37.PlaceholderColor3 = v_u_25
+	p_u_37.TextColor3 = v_u_25
+	task.spawn(function()
+		-- upvalues: (ref) v_u_28, (copy) v_u_40, (copy) v_u_39, (copy) p_u_37, (ref) v_u_26
+		for _, v41 in v_u_28 do
+			if v_u_40 ~= v_u_39.flash then
+				return
+			end
+			p_u_37.Position = v_u_39.position + UDim2.fromOffset(v41, 0)
+			task.wait(0.04)
+		end
+		task.wait(1.5)
+		if v_u_40 == v_u_39.flash then
+			local v42 = p_u_37
+			local v43 = v_u_26[v42]
+			v43.flash = v43.flash + 1
+			v42.Position = v43.position
+			v43.stroke.Color = v43.strokeColor
+			v43.stroke.Thickness = v43.strokeThickness
+			v42.PlaceholderColor3 = v43.placeholder
+			v42.TextColor3 = v43.text
+		end
+	end)
+end
+local function v_u_71() -- name: paint
+	-- upvalues: (copy) v_u_5, (ref) v_u_30, (copy) v_u_2, (copy) v_u_14, (copy) v_u_34, (copy) v_u_23, (copy) v_u_24, (copy) v_u_27, (copy) v_u_17, (copy) v_u_19, (copy) v_u_20, (copy) v_u_21, (copy) v_u_22, (copy) v_u_31, (copy) v_u_12, (copy) v_u_8, (copy) v_u_18, (copy) v_u_29, (copy) v_u_16, (ref) v_u_33, (copy) v_u_7, (copy) v_u_4
+	local v45 = v_u_5.state
+	local v46 = v_u_30 == "edit"
+	for v47 = 1, #v_u_2.emblems do
+		local v48 = v_u_14:FindFirstChild((("Icon%*"):format(v47)))
+		if v48 then
+			v48 = v48:FindFirstChildOfClass("UIStroke")
+		end
+		if not v48 then
+			continue
+		end
+		local v49
+		if v47 == v_u_34.emblem then
+			v49 = v_u_23
+		else
+			v49 = v_u_24
+		end
+		v48.Color = v49
+		v48.Thickness = v47 == v_u_34.emblem and 0.1 or 0.04
+	end
+	for v50, v51 in v_u_27 do
+		local v52 = v_u_17[("Setting%*"):format(v50)]
+		local v53 = v_u_34.setting == v51
+		local v54 = v52.Face.UIGradient
+		local v55
+		if v53 then
+			v55 = v_u_19
+		else
+			v55 = v_u_20
+		end
+		v54.Color = v55
+		local v56
+		if v53 then
+			v56 = v_u_21
+		else
+			v56 = v_u_22
+		end
+		v52.BackgroundColor3 = v56
+	end
+	local v57
+	if v46 then
+		v57 = v_u_34.setting == "invite"
+	else
+		v57 = v46
+	end
+	local v58
+	if v57 then
+		v58 = v_u_31.edit
+	else
+		v58 = v_u_31.create
+	end
+	v_u_12.Position = UDim2.fromScale(0.5, v58.emblemY)
+	v_u_12.Size = UDim2.fromScale(0.32 * v58.emblemH / 0.34, v58.emblemH)
+	v_u_8.Position = UDim2.fromScale(v_u_8.Position.X.Scale, v58.infoY)
+	v_u_17.Position = UDim2.fromScale(v_u_17.Position.X.Scale, v58.settingsY)
+	v_u_18.Visible = v57
+	for v59, v60 in v_u_29 do
+		local v61 = v_u_18.Options[("Setting%*"):format(v59)]
+		local v62 = v_u_34.butterInvite == v60
+		local v63 = v61.Face.UIGradient
+		local v64
+		if v62 then
+			v64 = v_u_19
+		else
+			v64 = v_u_20
+		end
+		v63.Color = v64
+		local v65
+		if v62 then
+			v65 = v_u_21
+		else
+			v65 = v_u_22
+		end
+		v61.BackgroundColor3 = v65
+	end
+	local v66 = v_u_34.emblem
+	local v67 = type(v66) == "string"
+	v_u_5.setText(v_u_16, v67 and "\226\156\147 Using" or "Use")
+	local v68 = v45.clan
+	v_u_5.paint(v_u_12.Badge, v_u_34.emblem, v_u_33().color, v46 and v68 and (v68.level or 1) or 1, false)
+	v_u_7.Title.Text = v46 and "Guild settings" or "Create a guild"
+	v_u_7.BackButton.Visible = v46
+	v_u_7.SaveButton.Visible = v46
+	v_u_7.CashButton.Visible = not v46
+	local v69 = v_u_7.RobuxButton
+	local v70 = not v46
+	if v70 then
+		v70 = v45.createRobux == true
+	end
+	v69.Visible = v70
+	v_u_5.setText(v_u_7.CashButton, (v45.createCredits or 0) > 0 and "Create \194\183 Free!" or ("Create \194\183 $%*"):format((v_u_4(v45.createCash or v_u_2.createCash))))
+end
+local function v_u_78(p72) -- name: showSuggestions
+	-- upvalues: (copy) v_u_11, (copy) v_u_5
+	local v73 = v_u_11
+	local v74
+	if p72 == nil then
+		v74 = false
+	else
+		v74 = #p72 > 0
+	end
+	v73.Visible = v74
+	for v75 = 1, 3 do
+		local v76 = v_u_11[("Chip%*"):format(v75)]
+		local v77
+		if p72 then
+			v77 = p72[v75]
+		else
+			v77 = p72
+		end
+		v76.Visible = v77 ~= nil
+		if not v77 then
+			continue
+		end
+		v_u_5.setText(v76, v77)
+	end
+end
+local function v_u_89(p79) -- name: reset
+	-- upvalues: (ref) v_u_30, (copy) v_u_5, (copy) v_u_9, (copy) v_u_10, (copy) v_u_34, (copy) v_u_15, (copy) v_u_2, (copy) v_u_13, (copy) v_u_26, (copy) v_u_11, (copy) v_u_71
+	v_u_30 = p79
+	local v80 = v_u_5.state.clan
+	if v_u_30 == "edit" and v80 then
+		v_u_9.Text = v80.name
+		v_u_10.Text = v80.tag or ""
+		v_u_34.emblem = v80.emblem
+		v_u_34.setting = v80.setting == "invite" and "invite" or "anyone"
+		v_u_34.butterInvite = v80.butterInvite == true
+		local v81 = v_u_15
+		local v82 = v80.emblem
+		local v83
+		if type(v82) == "string" then
+			local v84 = v80.emblem
+			v83 = string.sub(v84, 3)
+		else
+			v83 = ""
+		end
+		v81.Text = v83
+	else
+		v_u_9.Text = ""
+		v_u_10.Text = ""
+		v_u_15.Text = ""
+		v_u_34.emblem = math.random(#v_u_2.emblems)
+		v_u_34.setting = "anyone"
+		v_u_34.butterInvite = false
+	end
+	v_u_13.Visible = false
+	local v85 = v_u_9
+	local v86 = v_u_26[v85]
+	v86.flash = v86.flash + 1
+	v85.Position = v86.position
+	v86.stroke.Color = v86.strokeColor
+	v86.stroke.Thickness = v86.strokeThickness
+	v85.PlaceholderColor3 = v86.placeholder
+	v85.TextColor3 = v86.text
+	local v87 = v_u_10
+	local v88 = v_u_26[v87]
+	v88.flash = v88.flash + 1
+	v87.Position = v88.position
+	v88.stroke.Color = v88.strokeColor
+	v88.stroke.Thickness = v88.strokeThickness
+	v87.PlaceholderColor3 = v88.placeholder
+	v87.TextColor3 = v88.text
+	v_u_11.Visible = false
+	v_u_11[("Chip%*"):format(1)].Visible = false
+	v_u_11[("Chip%*"):format(2)].Visible = false
+	v_u_11[("Chip%*"):format(3)].Visible = false
+	v_u_71()
+end
+function v32.open(p90) -- name: open
+	-- upvalues: (copy) v_u_6, (copy) v_u_89
+	v_u_6.editing = p90 == "edit"
+	v_u_89(p90)
+	v_u_6.open("Make")
+end
+local function v_u_95() -- name: current
+	-- upvalues: (copy) v_u_5, (copy) v_u_9, (copy) v_u_10, (copy) v_u_34, (ref) v_u_30, (copy) v_u_2
+	local v91 = v_u_5.state.clan
+	local v92 = {
+		["name"] = v_u_9.Text,
+		["tag"] = string.upper(v_u_10.Text),
+		["emblem"] = v_u_34.emblem
+	}
+	local v93
+	if v_u_30 == "edit" and v91 then
+		v93 = v91.color
+	else
+		local v94 = v_u_34.emblem
+		v93 = type(v94) ~= "number" and 1 or (v_u_34.emblem - 1) % #v_u_2.colors + 1
+	end
+	v92.color = v93
+	v92.setting = v_u_34.setting
+	v92.butterInvite = v_u_34.butterInvite
+	return v92
+end
+local v_u_96 = false
+local function v_u_107(p97, p98) -- name: submit
+	-- upvalues: (ref) v_u_96, (copy) v_u_5, (copy) v_u_3, (copy) v_u_9, (copy) v_u_44, (copy) v_u_7, (ref) v_u_95, (copy) v_u_6, (copy) v_u_10, (copy) v_u_78
+	if v_u_96 then
+		return
+	else
+		v_u_5.click()
+		local _, v99 = v_u_3.check(v_u_9.Text)
+		if v99 then
+			v_u_5.Util.alert(v99)
+			v_u_44(v_u_9)
+		else
+			local v100
+			if p97 == "edit" then
+				v100 = v_u_7.SaveButton
+			elseif p98 == "robux" then
+				v100 = v_u_7.RobuxButton
+			else
+				v100 = v_u_7.CashButton
+			end
+			local v101 = v100:FindFirstChild("TextLabel")
+			local v102 = v101.Text
+			v_u_96 = true
+			v101.Text = p97 == "edit" and "Saving..." or "Creating..."
+			local v103
+			if p97 == "edit" then
+				v103 = v_u_5.request("edit", v_u_95())
+			else
+				v103 = v_u_5.request("create", v_u_95(), p98)
+			end
+			v_u_96 = false
+			if v101.Text == "Saving..." or v101.Text == "Creating..." then
+				v101.Text = v102
+			end
+			if v103.ok then
+				if p97 == "edit" then
+					v_u_6.show("Guild")
+					return
+				end
+			else
+				local v104 = string.lower(v103.reason or "")
+				if string.find(v104, "code", 1, true) then
+					v_u_44(v_u_10)
+				else
+					local v105 = v103.data
+					if typeof(v105) == "table" or string.find(v104, "name", 1, true) then
+						v_u_44(v_u_9)
+					end
+				end
+				local v106 = v103.data
+				if typeof(v106) == "table" then
+					v_u_78(v103.data)
+				end
+			end
+		end
+	end
+end
+function v32.init() -- name: init
+	-- upvalues: (copy) v_u_6, (copy) v_u_71, (ref) v_u_30, (copy) v_u_89, (copy) v_u_14, (copy) v_u_2, (copy) v_u_5, (copy) v_u_34, (copy) v_u_13, (copy) v_u_12, (copy) v_u_27, (copy) v_u_17, (copy) v_u_29, (copy) v_u_18, (copy) v_u_11, (copy) v_u_9, (copy) v_u_10, (copy) v_u_26, (copy) v_u_15, (copy) v_u_16, (copy) v_u_8, (copy) v_u_78, (copy) v_u_7, (copy) v_u_107
+	v_u_6.register("Make", function()
+		-- upvalues: (ref) v_u_71
+		v_u_71()
+	end, function()
+		-- upvalues: (ref) v_u_6, (ref) v_u_30, (ref) v_u_89
+		if not v_u_6.editing and v_u_30 ~= "create" then
+			v_u_89("create")
+		end
+	end)
+	local v108 = v_u_14:WaitForChild("Template")
+	for v_u_109 in v_u_2.emblems do
+		local v110 = v108:Clone()
+		v110.Name = ("Icon%*"):format(v_u_109)
+		v110.LayoutOrder = v_u_109
+		v110.Visible = true
+		v_u_5.setEmblem(v110, v_u_109)
+		v110.Activated:Connect(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_34, (copy) v_u_109, (ref) v_u_13, (ref) v_u_71
+			v_u_5.click()
+			v_u_34.emblem = v_u_109
+			v_u_13.Visible = false
+			v_u_71()
+		end)
+		v110.Parent = v_u_14
+	end
+	v_u_12.Activated:Connect(function()
+		-- upvalues: (ref) v_u_5, (ref) v_u_13
+		v_u_5.click()
+		v_u_13.Visible = true
+	end)
+	v_u_13:WaitForChild("CloseButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_5, (ref) v_u_13
+		v_u_5.click()
+		v_u_13.Visible = false
+	end)
+	for v111, v_u_112 in v_u_27 do
+		v_u_17:WaitForChild((("Setting%*"):format(v111))).Activated:Connect(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_34, (copy) v_u_112, (ref) v_u_71
+			v_u_5.click()
+			v_u_34.setting = v_u_112
+			v_u_71()
+		end)
+	end
+	for v113, v_u_114 in v_u_29 do
+		v_u_18.Options:WaitForChild((("Setting%*"):format(v113))).Activated:Connect(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_34, (copy) v_u_114, (ref) v_u_71
+			v_u_5.click()
+			v_u_34.butterInvite = v_u_114
+			v_u_71()
+		end)
+	end
+	for v_u_115 = 1, 3 do
+		v_u_11:WaitForChild((("Chip%*"):format(v_u_115))).Activated:Connect(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_9, (ref) v_u_11, (copy) v_u_115
+			v_u_5.click()
+			v_u_9.Text = v_u_11[("Chip%*"):format(v_u_115)]:FindFirstChild("TextLabel").Text
+		end)
+	end
+	v_u_10:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_2, (ref) v_u_26
+		local v116 = string.gsub(string.upper(v_u_10.Text), ("[^%*]"):format(v_u_2.tagChars), "")
+		local v117 = v_u_2.tagMax
+		local v118 = string.sub(v116, 1, v117)
+		local v_u_119 = 0
+		local v121 = string.gsub(v118, "%p", function(p120)
+			-- upvalues: (ref) v_u_119, (ref) v_u_2
+			v_u_119 = v_u_119 + 1
+			return v_u_119 > v_u_2.tagMaxSymbols and "" or p120
+		end)
+		if v121 ~= v_u_10.Text then
+			v_u_10.Text = v121
+		end
+		if v_u_10.Text ~= "" then
+			local v122 = v_u_10
+			local v123 = v_u_26[v122]
+			v123.flash = v123.flash + 1
+			v122.Position = v123.position
+			v123.stroke.Color = v123.strokeColor
+			v123.stroke.Thickness = v123.strokeThickness
+			v122.PlaceholderColor3 = v123.placeholder
+			v122.TextColor3 = v123.text
+		end
+	end)
+	v_u_9:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_26
+		if v_u_9.Text ~= "" then
+			local v124 = v_u_9
+			local v125 = v_u_26[v124]
+			v125.flash = v125.flash + 1
+			v124.Position = v125.position
+			v125.stroke.Color = v125.strokeColor
+			v125.stroke.Thickness = v125.strokeThickness
+			v124.PlaceholderColor3 = v125.placeholder
+			v124.TextColor3 = v125.text
+		end
+	end)
+	v_u_15:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (ref) v_u_15
+		local v126 = string.gsub(v_u_15.Text, "%D", "")
+		local v127 = string.sub(v126, 1, 20)
+		if v127 ~= v_u_15.Text then
+			v_u_15.Text = v127
+		end
+	end)
+	v_u_16.Activated:Connect(function()
+		-- upvalues: (ref) v_u_15, (ref) v_u_5, (ref) v_u_34, (ref) v_u_13, (ref) v_u_71
+		if v_u_15.Text ~= "" then
+			v_u_5.click()
+			v_u_34.emblem = ("c:%*"):format(v_u_15.Text)
+			v_u_13.Visible = false
+			v_u_71()
+		end
+	end)
+	v_u_8:WaitForChild("SuggestButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_5, (ref) v_u_9, (ref) v_u_78
+		v_u_5.click()
+		local v128 = v_u_5.request("suggest")
+		if v128.ok then
+			local v129 = v128.data
+			if typeof(v129) == "table" and v128.data[1] then
+				v_u_9.Text = v128.data[1]
+				v_u_78(v128.data)
+			end
+		end
+	end)
+	v_u_7:WaitForChild("BackButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_5, (ref) v_u_6
+		v_u_5.click()
+		v_u_6.show("Guild")
+	end)
+	v_u_7:WaitForChild("CashButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_107
+		v_u_107("create", "cash")
+	end)
+	v_u_7:WaitForChild("RobuxButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_107
+		v_u_107("create", "robux")
+	end)
+	v_u_7:WaitForChild("SaveButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_107
+		v_u_107("edit")
+	end)
+	v_u_89("create")
+	if v_u_2.createProductId ~= 0 then
+		task.spawn(function()
+			-- upvalues: (ref) v_u_5, (ref) v_u_2, (ref) v_u_7
+			local v130 = v_u_5.Util.getPrice(v_u_2.createProductId)
+			if v130 then
+				v_u_5.setText(v_u_7.RobuxButton, (("Create \194\183 %*"):format(v130)))
+			end
+		end)
+	end
+end
+return v32

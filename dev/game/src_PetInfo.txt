@@ -1,0 +1,1477 @@
+local v_u_1 = {
+	["Rarities"] = {
+		"Common",
+		"Rare",
+		"Epic",
+		"Legendary",
+		"Mythic",
+		"Exotic",
+		"Cosmic"
+	},
+	["Variants"] = {
+		["Big"] = {
+			["chance"] = 0.05,
+			["mult"] = 1.5,
+			["scale"] = 1.35,
+			["minAdd"] = 1
+		},
+		["Huge"] = {
+			["chance"] = 0,
+			["mult"] = 1.75,
+			["scale"] = 1.7,
+			["minAdd"] = 2
+		}
+	},
+	["HugeRecipes"] = {
+		["Ladder"] = {
+			["need"] = nil,
+			["mult"] = 1.75,
+			["scale"] = 1.7
+		},
+		["Trio"] = {
+			["need"] = 3,
+			["mult"] = 2,
+			["scale"] = 1.6
+		},
+		["Grand"] = {
+			["need"] = 10,
+			["mult"] = 3,
+			["scale"] = 1.9
+		}
+	},
+	["HugeRecipe"] = "Ladder"
+}
+v_u_1.Variants.Huge.mult = v_u_1.HugeRecipes[v_u_1.HugeRecipe].mult
+v_u_1.Variants.Huge.scale = v_u_1.HugeRecipes[v_u_1.HugeRecipe].scale
+v_u_1.FuseNeed = {
+	["base"] = 7,
+	["pro"] = 3,
+	["regular"] = 5
+}
+function v_u_1.fuseResult(p2) -- name: fuseResult
+	return p2 == "" and "Big" or (p2 == "Big" and "Huge" or nil)
+end
+function v_u_1.fuseNeed(p3, p4) -- name: fuseNeed
+	-- upvalues: (copy) v_u_1
+	local v5 = v_u_1.HugeRecipes[v_u_1.HugeRecipe]
+	if p4 == "Big" and v5.need then
+		return v5.need
+	elseif p3:GetAttribute("FusePass") == true or p3:GetAttribute("FusePass4") == true then
+		return v_u_1.FuseNeed.pro
+	elseif p3:GetAttribute("FusePass5") == true then
+		return v_u_1.FuseNeed.regular
+	else
+		return v_u_1.FuseNeed.base
+	end
+end
+v_u_1.Spawn = {
+	["intervalMin"] = 60,
+	["intervalMax"] = 90,
+	["lifetime"] = 240,
+	["maxInMeadow"] = 6,
+	["shoutRarities"] = nil,
+	["shoutRarities"] = {
+		["Legendary"] = true,
+		["Mythic"] = true,
+		["Exotic"] = true,
+		["Cosmic"] = true
+	}
+}
+v_u_1.Wish = {
+	["product"] = "PetWish",
+	["cashShare"] = 2,
+	["mult"] = 10,
+	["duration"] = 1200,
+	["maxStacks"] = 5,
+	["stackPriceGrowth"] = 3
+}
+v_u_1.Restock = {
+	["product"] = "PetRestock"
+}
+function v_u_1.activeWish(p6, p7) -- name: activeWish
+	-- upvalues: (copy) v_u_1
+	for v8, v9 in p6 do
+		if typeof(v9) ~= "number" or (p7 >= v9 or not v_u_1.Pets[v8]) then
+			continue
+		end
+		return v8, v9
+	end
+	return nil, nil
+end
+function v_u_1.wishPrice(p10, p11) -- name: wishPrice
+	-- upvalues: (copy) v_u_1
+	local v12 = v_u_1.Wish.maxStacks
+	local v13 = math.clamp(p11 or 1, 1, v12) - 1
+	local v14 = v_u_1.Pets[p10].price * v_u_1.Wish.cashShare * v_u_1.Wish.stackPriceGrowth ^ v13
+	return math.floor(v14)
+end
+function v_u_1.wishMult(p15) -- name: wishMult
+	-- upvalues: (copy) v_u_1
+	local v16
+	if p15 == true then
+		v16 = 1
+	elseif typeof(p15) == "number" then
+		local v17 = math.floor(p15)
+		local v18 = v_u_1.Wish.maxStacks
+		v16 = math.clamp(v17, 0, v18)
+	else
+		v16 = 0
+	end
+	return 1 + (v_u_1.Wish.mult - 1) * v16
+end
+function v_u_1.spawnOdds(p19) -- name: spawnOdds
+	-- upvalues: (copy) v_u_1
+	local v20 = {}
+	local v21 = 0
+	for v22, v23 in v_u_1.Pets do
+		local v24 = v23.spawnWeight
+		local v25 = v_u_1.wishMult
+		local v26
+		if p19 then
+			v26 = p19[v22]
+		else
+			v26 = nil
+		end
+		local v27 = v24 * v25(v26)
+		v20[v22] = v27
+		v21 = v21 + v27
+	end
+	for v28, v29 in v20 do
+		v20[v28] = v21 <= 0 and 0 or v29 / v21
+	end
+	return v20
+end
+v_u_1.Slots = {
+	["start"] = 3
+}
+v_u_1.EquipSlots = {
+	["product"] = "PetEquipSlot",
+	["max"] = 3
+}
+v_u_1.MaxOwned = 60
+v_u_1.SpacePasses = {
+	{
+		["product"] = "PetInventory50Pass",
+		["attribute"] = "PetInventory50",
+		["owned"] = 50
+	},
+	{
+		["product"] = "PetInventory100Pass",
+		["attribute"] = "PetInventory100",
+		["owned"] = 100
+	}
+}
+function v_u_1.equipBought(p30) -- name: equipBought
+	-- upvalues: (copy) v_u_1
+	local v31 = p30:GetAttribute("PetEquipBought")
+	if typeof(v31) ~= "number" then
+		return 0
+	end
+	local v32 = v_u_1.EquipSlots.max
+	return math.clamp(v31, 0, v32)
+end
+function v_u_1.maxEquipped(p33) -- name: maxEquipped
+	-- upvalues: (copy) v_u_1
+	return v_u_1.Slots.start + v_u_1.equipBought(p33)
+end
+function v_u_1.maxOwned(p34) -- name: maxOwned
+	-- upvalues: (copy) v_u_1
+	local v35 = v_u_1.MaxOwned
+	for _, v36 in v_u_1.SpacePasses do
+		if not (v36.owned and p34:GetAttribute(v36.attribute)) then
+			continue
+		end
+		v35 = v35 + v36.owned
+	end
+	return v35
+end
+function v_u_1.nextSpacePass(p37, p38) -- name: nextSpacePass
+	-- upvalues: (copy) v_u_1
+	for _, v39 in v_u_1.SpacePasses do
+		if not v39[p38] or p37:GetAttribute(v39.attribute) then
+			continue
+		end
+		return v39
+	end
+	return nil
+end
+v_u_1.Caps = {
+	["income"] = 0.5,
+	["price"] = 0.25,
+	["waxSpeed"] = 0.25,
+	["offline"] = 1,
+	["luck"] = 3,
+	["waxStirPerMinute"] = 30,
+	["cratePulls"] = 4,
+	["glaze"] = 0.25,
+	["glazeUp"] = 0.5,
+	["headStart"] = 0.4,
+	["cashGiftPerMinute"] = 9,
+	["newFind"] = 2,
+	["longWax"] = 0.3,
+	["rollSpeed"] = 0.4
+}
+v_u_1.CosmicCaps = {
+	["StarWhale"] = 0.1
+}
+v_u_1.HugeCaps = {
+	["income"] = 0.6,
+	["price"] = 0.3,
+	["waxSpeed"] = 0.3,
+	["offline"] = 1.25,
+	["luck"] = 4,
+	["waxStirPerMinute"] = 36,
+	["cratePulls"] = 3,
+	["glaze"] = 0.3,
+	["glazeUp"] = 0.6,
+	["headStart"] = 0.5,
+	["cashGiftPerMinute"] = 11,
+	["newFind"] = 2.5,
+	["longWax"] = 0.4,
+	["rollSpeed"] = 0.5
+}
+local v_u_40 = {
+	["luckyPull"] = "luck",
+	["waxStir"] = "waxStirPerMinute",
+	["cashGift"] = "cashGiftPerMinute",
+	["crate"] = "cratePulls"
+}
+function v_u_1.capKey(p41) -- name: capKey
+	-- upvalues: (copy) v_u_40
+	return v_u_40[p41] or p41
+end
+function v_u_1.hugeKeys(p42) -- name: hugeKeys
+	-- upvalues: (copy) v_u_1
+	local v43 = {}
+	for _, v44 in p42 do
+		local v45 = v_u_1.Pets[v44.name]
+		if not v45 or v44.variant ~= "Huge" then
+			continue
+		end
+		local v46 = v_u_1.capKey(v45.boost.kind)
+		if not v_u_1.HugeCaps[v46] then
+			continue
+		end
+		v43[v46] = true
+	end
+	return v43
+end
+function v_u_1.equippedHugeKeys(p47) -- name: equippedHugeKeys
+	-- upvalues: (copy) v_u_1
+	local v48 = {}
+	for _, v49 in p47.pets do
+		if not table.find(p47.equipped, v49.id) then
+			continue
+		end
+		table.insert(v48, v49)
+	end
+	return v_u_1.hugeKeys(v48)
+end
+function v_u_1.cap(p50, p51) -- name: cap
+	-- upvalues: (copy) v_u_1
+	return not (p51 and p51[p50]) and (v_u_1.Caps[p50] or (1 / 0)) or v_u_1.HugeCaps[p50]
+end
+v_u_1.CappedKinds = {
+	"income",
+	"price",
+	"waxSpeed",
+	"offline",
+	"luck",
+	"glaze",
+	"glazeUp",
+	"headStart",
+	"longWax",
+	"newFind",
+	"rollSpeed"
+}
+function v_u_1.applyCap(p52, p53, p54, p55) -- name: applyCap
+	-- upvalues: (copy) v_u_1
+	local v56 = v_u_1.cap(p52, p55)
+	local v57 = math.min(p53, v56)
+	local v58 = 0
+	for v59, v60 in p54 or {} do
+		local v61 = v_u_1.CosmicCaps[v59] or 0
+		v58 = v58 + math.min(v60, v61)
+	end
+	local v62 = p53 - v56
+	local v63 = math.max(0, v62)
+	return v57, math.min(v63, v58)
+end
+v_u_1.LongWaxSeconds = 3600
+v_u_1.SellShare = 0.1
+v_u_1.WalkSeconds = 8
+v_u_1.LoveEnabled = false
+v_u_1.RenameCash = 30000000
+v_u_1.NameMaxLength = 16
+v_u_1.AgeFirstSeconds = 300
+v_u_1.AgeGrowth = 0.5
+v_u_1.MaxAge = 500
+local v_u_64 = { 0 }
+for v65 = 2, v_u_1.MaxAge do
+	v_u_64[v65] = v_u_64[v65 - 1] + v_u_1.AgeFirstSeconds * (v65 - 1) ^ v_u_1.AgeGrowth
+end
+function v_u_1.age(p66) -- name: age
+	-- upvalues: (copy) v_u_1, (copy) v_u_64
+	local v67 = v_u_1.MaxAge
+	local v68 = 1
+	local v69 = p66 or 0
+	while v68 < v67 do
+		local v70 = (v68 + v67 + 1) // 2
+		if v_u_64[v70] <= v69 then
+			v68 = v70
+		else
+			v67 = v70 - 1
+		end
+	end
+	return v68
+end
+local v71 = {
+	["M"] = {
+		["symbol"] = "\226\153\130",
+		["color"] = nil,
+		["they"] = "he",
+		["them"] = "him",
+		["their"] = "his",
+		["color"] = Color3.fromRGB(110, 170, 240)
+	},
+	["F"] = {
+		["symbol"] = "\226\153\128",
+		["color"] = nil,
+		["they"] = "she",
+		["them"] = "her",
+		["their"] = "her",
+		["color"] = Color3.fromRGB(240, 130, 170)
+	}
+}
+v_u_1.Genders = v71
+v_u_1.Rigs = {
+	["Hamster"] = "TwoLegs",
+	["Chicken"] = "TwoLegs",
+	["Owl"] = "TwoLegs",
+	["Bat"] = "TwoLegs",
+	["Seal"] = "Fish",
+	["Parrot"] = "TwoLegs",
+	["Kangaroo"] = "TwoLegs",
+	["Eagle"] = "TwoLegs",
+	["Goldfish"] = "Fish",
+	["Snail"] = "Fish",
+	["Jellyfish"] = "Fish",
+	["Ostrich"] = "TwoLegs",
+	["StarWhale"] = "Fish"
+}
+v_u_1.StillBones = {
+	["Kangaroo"] = { "joint7", "joint21" }
+}
+v_u_1.HeadStartShare = 0.5
+local v72 = {
+	["Hamster"] = {
+		["displayName"] = "Hamster",
+		["rarity"] = "Common",
+		["price"] = 150000,
+		["spawnWeight"] = 12,
+		["height"] = 2,
+		["boost"] = nil,
+		["description"] = "+5% money",
+		["quote"] = "Runs on its little wheel all day. Your butters LOVE the breeze.",
+		["boost"] = {
+			["kind"] = "income",
+			["value"] = 0.05
+		}
+	},
+	["Bunny"] = {
+		["displayName"] = "Bunny",
+		["rarity"] = "Common",
+		["price"] = 400000,
+		["spawnWeight"] = 12,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "Lucky pull every 20th butter",
+		["quote"] = "Hops on your lever every now and then. For luck! Probably.",
+		["boost"] = {
+			["kind"] = "luckyPull",
+			["value"] = 1,
+			["every"] = 20
+		}
+	},
+	["Frog"] = {
+		["displayName"] = "Frog",
+		["rarity"] = "Common",
+		["price"] = 250000,
+		["spawnWeight"] = 12,
+		["height"] = 1.8,
+		["boost"] = nil,
+		["description"] = "Butters 3% cheaper",
+		["quote"] = "A tiny haggler. Ribbit means \'is that your best price?\'",
+		["boost"] = {
+			["kind"] = "price",
+			["value"] = 0.03
+		}
+	},
+	["Chicken"] = {
+		["displayName"] = "Chicken",
+		["rarity"] = "Common",
+		["price"] = 300000,
+		["spawnWeight"] = 12,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "+10% money while you\'re away",
+		["quote"] = "Keeps an eye on your plot while you\'re gone. Very serious bird.",
+		["boost"] = {
+			["kind"] = "offline",
+			["value"] = 0.1
+		}
+	},
+	["GuineaPig"] = {
+		["displayName"] = "Guinea Pig",
+		["rarity"] = "Rare",
+		["price"] = 12500000,
+		["spawnWeight"] = 6,
+		["height"] = 2.2,
+		["boost"] = nil,
+		["description"] = "+10% money",
+		["quote"] = "Squeaks every time a butter lands. Best cheerleader I\'ve got.",
+		["boost"] = {
+			["kind"] = "income",
+			["value"] = 0.1
+		}
+	},
+	["Cow"] = {
+		["displayName"] = "Cow",
+		["rarity"] = "Rare",
+		["price"] = 18000000,
+		["spawnWeight"] = 6,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Higher chance of crates",
+		["fixedText"] = true,
+		["quote"] = "Moo! Sniffs out crates in the grass. Don\'t ask me how.",
+		["boost"] = {
+			["kind"] = "crate",
+			["value"] = 1
+		}
+	},
+	["Cat"] = {
+		["displayName"] = "Cat",
+		["rarity"] = "Rare",
+		["price"] = 20000000,
+		["spawnWeight"] = 6,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "Butters 7% cheaper",
+		["quote"] = "Stares at the price tag until it gets smaller. Works every time.",
+		["boost"] = {
+			["kind"] = "price",
+			["value"] = 0.07
+		}
+	},
+	["Turtle"] = {
+		["displayName"] = "Turtle",
+		["rarity"] = "Rare",
+		["price"] = 15000000,
+		["spawnWeight"] = 6,
+		["height"] = 2,
+		["boost"] = nil,
+		["description"] = "+25% money while you\'re away",
+		["quote"] = "Slow and steady. Keeps earning while you sleep.",
+		["boost"] = {
+			["kind"] = "offline",
+			["value"] = 0.25
+		}
+	},
+	["Koala"] = {
+		["displayName"] = "Koala",
+		["rarity"] = "Rare",
+		["price"] = 25000000,
+		["spawnWeight"] = 6,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "Every 2 min, one wax finishes 20s sooner",
+		["quote"] = "Hugs your wax stations. Somehow that helps them dry. Don\'t ask.",
+		["boost"] = {
+			["kind"] = "waxStir",
+			["value"] = 20,
+			["every"] = 120
+		}
+	},
+	["Capybara"] = {
+		["displayName"] = "Capybara",
+		["rarity"] = "Epic",
+		["price"] = 350000000,
+		["spawnWeight"] = 3,
+		["height"] = 2.8,
+		["boost"] = nil,
+		["description"] = "+20% money",
+		["quote"] = "The chillest one here. Everything earns more when it\'s around.",
+		["boost"] = {
+			["kind"] = "income",
+			["value"] = 0.2
+		}
+	},
+	["GoldenRetriever"] = {
+		["displayName"] = "Golden Retriever",
+		["rarity"] = "Epic",
+		["price"] = 500000000,
+		["spawnWeight"] = 3,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Much higher chance of crates",
+		["quote"] = "Fetches crates! Good boy. GOOD boy. The best boy.",
+		["boost"] = {
+			["kind"] = "crate",
+			["value"] = 2
+		}
+	},
+	["Owl"] = {
+		["displayName"] = "Owl",
+		["rarity"] = "Epic",
+		["price"] = 700000000,
+		["spawnWeight"] = 3,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "Lucky pull every 10th butter (+3 chances)",
+		["quote"] = "Very wise. Knows exactly when to pull. Hoo-hoo!",
+		["boost"] = {
+			["kind"] = "luckyPull",
+			["value"] = 3,
+			["every"] = 10
+		}
+	},
+	["Seal"] = {
+		["displayName"] = "Seal",
+		["rarity"] = "Epic",
+		["price"] = 450000000,
+		["spawnWeight"] = 3,
+		["height"] = 1.4,
+		["boost"] = nil,
+		["description"] = "Every minute, one wax finishes 20s sooner",
+		["quote"] = "Claps at your wax until it hurries up. Very motivating.",
+		["boost"] = {
+			["kind"] = "waxStir",
+			["value"] = 20,
+			["every"] = 60
+		}
+	},
+	["Pony"] = {
+		["displayName"] = "Pony",
+		["rarity"] = "Legendary",
+		["price"] = 9000000000,
+		["spawnWeight"] = 1,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "+1 Luck: 1 extra butter per pull, keeps the best",
+		["quote"] = "Every single pull rolls one more butter and keeps the best. Every. Single. One.",
+		["boost"] = {
+			["kind"] = "luck",
+			["value"] = 1
+		}
+	},
+	["PolarBear"] = {
+		["displayName"] = "Polar Bear",
+		["rarity"] = "Legendary",
+		["price"] = 6000000000,
+		["spawnWeight"] = 1,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "Your wax dries 15% faster",
+		["quote"] = "Cools your wax with its big fluffy breath. Brrr-illiant.",
+		["boost"] = {
+			["kind"] = "waxSpeed",
+			["value"] = 0.15
+		}
+	},
+	["Bat"] = {
+		["displayName"] = "Bat",
+		["rarity"] = "Legendary",
+		["price"] = 4000000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "+50% money while you\'re away",
+		["quote"] = "Works the night shift. You sleep, it earns. Fair deal.",
+		["boost"] = {
+			["kind"] = "offline",
+			["value"] = 0.5
+		}
+	},
+	["BobaAxolotl"] = {
+		["displayName"] = "Boba Axolotl",
+		["rarity"] = "Legendary",
+		["price"] = 7000000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.1,
+		["boost"] = nil,
+		["description"] = "+10% money for you and guildmates nearby",
+		["quote"] = "Shares its boba with your whole guild. Everybody earns a little more!",
+		["boost"] = {
+			["kind"] = "socialIncome",
+			["value"] = 0.1
+		}
+	},
+	["Unicorn"] = {
+		["displayName"] = "Unicorn",
+		["rarity"] = "Mythic",
+		["price"] = 80000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 3.6,
+		["boost"] = nil,
+		["description"] = "+5% chance of any glaze",
+		["quote"] = "A sprinkle of magic on your wax. Golden, Choco, even Br\195\187l\195\169e!",
+		["boost"] = {
+			["kind"] = "glaze",
+			["value"] = 0.05
+		}
+	},
+	["Kitsune"] = {
+		["displayName"] = "Kitsune",
+		["rarity"] = "Mythic",
+		["price"] = 160000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "+2 Luck: 2 extra butters per pull, keeps the best",
+		["quote"] = "A spirit fox! Every pull rolls two extra butters and keeps the best. I\'ve only seen one twice.",
+		["boost"] = {
+			["kind"] = "luck",
+			["value"] = 2
+		}
+	},
+	["MoonRabbit"] = {
+		["displayName"] = "Moon Rabbit",
+		["rarity"] = "Mythic",
+		["price"] = 120000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "+1 Luck: 1 extra butter per pull, keeps the best (+ guild)",
+		["quote"] = "Hopped down from the moon! It brings luck to you and your whole guild.",
+		["boost"] = {
+			["kind"] = "socialLuck",
+			["value"] = 1
+		}
+	},
+	["Kangaroo"] = {
+		["displayName"] = "Kangaroo",
+		["rarity"] = "Rare",
+		["price"] = 22000000,
+		["spawnWeight"] = 6,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Every 5 min, brings you 15s of money",
+		["quote"] = "Hops over with something in its pouch. It\'s money! Every single time!",
+		["boost"] = {
+			["kind"] = "cashGift",
+			["value"] = 15,
+			["every"] = 300
+		}
+	},
+	["Goat"] = {
+		["displayName"] = "Goat",
+		["rarity"] = "Epic",
+		["price"] = 550000000,
+		["spawnWeight"] = 3,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "15% of your waxes start half done",
+		["quote"] = "Headbutts your wax to give it a head start. Get it? HEAD start.",
+		["boost"] = {
+			["kind"] = "headStart",
+			["value"] = 0.15
+		}
+	},
+	["Llama"] = {
+		["displayName"] = "Llama",
+		["rarity"] = "Legendary",
+		["price"] = 8000000000,
+		["spawnWeight"] = 1,
+		["height"] = 3.4,
+		["boost"] = nil,
+		["description"] = "Wax dries 10% faster for you and guildmates nearby",
+		["quote"] = "Wraps your whole guild\'s wax in its cozy wool. Everybody\'s dries faster!",
+		["boost"] = {
+			["kind"] = "socialWax",
+			["value"] = 0.1
+		}
+	},
+	["Parrot"] = {
+		["displayName"] = "Rainbow Parrot",
+		["rarity"] = "Mythic",
+		["price"] = 140000000000,
+		["spawnWeight"] = 0.25,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "25% of glazes come out one rarer",
+		["quote"] = "Squawks at plain glazes until they get fancier. Golden? Make it Matcha!",
+		["boost"] = {
+			["kind"] = "glazeUp",
+			["value"] = 0.25
+		}
+	},
+	["Snail"] = {
+		["displayName"] = "Snail",
+		["rarity"] = "Exotic",
+		["price"] = 220000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "Waxes of 1 h+ dry 20% faster",
+		["quote"] = "Slow and steady wins the wax! The longer the wait, the more it helps.",
+		["boost"] = {
+			["kind"] = "longWax",
+			["value"] = 0.2
+		}
+	},
+	["Triceratops"] = {
+		["displayName"] = "Triceratops",
+		["rarity"] = "Exotic",
+		["price"] = 260000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.8,
+		["boost"] = nil,
+		["description"] = "20% of waxes start half done for you and guildmates nearby",
+		["quote"] = "A gentle herd dino. It nudges your whole guild\'s wax along. Teamwork!",
+		["boost"] = {
+			["kind"] = "socialHeadStart",
+			["value"] = 0.2
+		}
+	},
+	["Eagle"] = {
+		["displayName"] = "Eagle",
+		["rarity"] = "Exotic",
+		["price"] = 300000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.6,
+		["boost"] = nil,
+		["description"] = "2x chance of the rarest butter in your highest rarity",
+		["quote"] = "Eagle eyes! It spots your rarest butter from way up high.",
+		["boost"] = {
+			["kind"] = "newFind",
+			["value"] = 1
+		}
+	},
+	["Goldfish"] = {
+		["displayName"] = "Goldfish",
+		["rarity"] = "Exotic",
+		["price"] = 360000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 2.2,
+		["boost"] = nil,
+		["description"] = "+2 Luck: 2 extra butters per pull, keeps the best (+ guild)",
+		["quote"] = "A lucky goldfish! Two extra butters every pull, best one kept, for you and your guild. I\'ve never seen one up close.",
+		["boost"] = {
+			["kind"] = "socialLuck",
+			["value"] = 2
+		}
+	},
+	["Giraffe"] = {
+		["displayName"] = "Giraffe",
+		["rarity"] = "Rare",
+		["price"] = 16000000,
+		["spawnWeight"] = 6,
+		["height"] = 3.6,
+		["boost"] = nil,
+		["description"] = "Lucky pull every 15th butter",
+		["quote"] = "Peeks over the lever from way up there. Every so often it spots a better butter!",
+		["boost"] = {
+			["kind"] = "luckyPull",
+			["value"] = 1,
+			["every"] = 15
+		}
+	},
+	["Jellyfish"] = {
+		["displayName"] = "Jellyfish",
+		["rarity"] = "Legendary",
+		["price"] = 7500000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.4,
+		["boost"] = nil,
+		["description"] = "+3% chance of any glaze",
+		["quote"] = "It glows! Wobbles past your wax and leaves a little shine behind.",
+		["boost"] = {
+			["kind"] = "glaze",
+			["value"] = 0.03
+		}
+	},
+	["Elephant"] = {
+		["displayName"] = "Elephant",
+		["rarity"] = "Exotic",
+		["price"] = 280000000000000,
+		["spawnWeight"] = 0.1,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Wax dries 20% faster for you and guildmates nearby",
+		["quote"] = "Sprays cool water on your whole guild\'s wax. Everybody\'s dries way faster!",
+		["boost"] = {
+			["kind"] = "socialWax",
+			["value"] = 0.2
+		}
+	},
+	["Ostrich"] = {
+		["displayName"] = "Ostrich",
+		["rarity"] = "Rare",
+		["price"] = 21000000,
+		["spawnWeight"] = 6,
+		["height"] = 1.6,
+		["boost"] = nil,
+		["description"] = "Rolls spin 15% faster",
+		["quote"] = "The fastest bird around! It races your lever so fast the butters can barely keep up.",
+		["boost"] = {
+			["kind"] = "rollSpeed",
+			["value"] = 0.15
+		}
+	},
+	["Tiger"] = {
+		["displayName"] = "Tiger",
+		["rarity"] = "Legendary",
+		["price"] = 6500000000,
+		["spawnWeight"] = 1,
+		["height"] = 2.8,
+		["boost"] = nil,
+		["description"] = "10% of glazes come out one rarer",
+		["quote"] = "Paints its stripes on your wax. The glazes come out showing off!",
+		["boost"] = {
+			["kind"] = "glazeUp",
+			["value"] = 0.1
+		}
+	},
+	["StarWhale"] = {
+		["displayName"] = "Star Whale",
+		["rarity"] = "Cosmic",
+		["price"] = 9e17,
+		["spawnWeight"] = 0.04,
+		["height"] = 3,
+		["boost"] = nil,
+		["description"] = "Rolls spin 35% faster",
+		["quote"] = "It swims through the stars! One swish of its tail and your lever spins like crazy.",
+		["boost"] = {
+			["kind"] = "rollSpeed",
+			["value"] = 0.35
+		}
+	}
+}
+v_u_1.Pets = v72
+v_u_1.Order = {}
+for v73 in v_u_1.Pets do
+	local v74 = v_u_1.Order
+	table.insert(v74, v73)
+end
+table.sort(v_u_1.Order, function(p75, p76)
+	-- upvalues: (copy) v_u_1
+	local v77 = v_u_1.Pets[p75]
+	local v78 = v_u_1.Pets[p76]
+	if v77.rarity == v78.rarity then
+		return v77.price < v78.price
+	end
+	local v79 = v77.rarity
+	local v80 = table.find(v_u_1.Rarities, v79) or 0
+	local v81 = v78.rarity
+	return v80 < (table.find(v_u_1.Rarities, v81) or 0)
+end)
+function v_u_1.rarityRank(p82) -- name: rarityRank
+	-- upvalues: (copy) v_u_1
+	return table.find(v_u_1.Rarities, p82) or 0
+end
+local v_u_83 = require(script.Parent:WaitForChild("CrateInfo"))
+local v_u_84 = {
+	["luck"] = true,
+	["luckyPull"] = true,
+	["crate"] = true,
+	["waxStir"] = true,
+	["socialLuck"] = true,
+	["cashGift"] = true
+}
+function v_u_1.boostValue(p85, p86) -- name: boostValue
+	-- upvalues: (copy) v_u_1, (copy) v_u_84
+	local v87 = v_u_1.Pets[p85]
+	local v88
+	if p86 then
+		v88 = v_u_1.Variants[p86]
+	else
+		v88 = p86
+	end
+	local v89 = v87.boost.value * (not v88 and 1 or v88.mult)
+	if not (v88 and v_u_84[v87.boost.kind]) then
+		return v89
+	end
+	local v90 = v87.boost.value + (v88.minAdd or 1)
+	local v91 = math.round(v89)
+	local v92 = math.max(v90, v91)
+	if p86 ~= "Huge" then
+		return v92
+	end
+	local v93 = v_u_1.boostValue(p85, "Big") + 1
+	return math.max(v92, v93)
+end
+function v_u_1.capGroup(p94) -- name: capGroup
+	-- upvalues: (copy) v_u_1
+	if v_u_1.CosmicCaps[p94] then
+		return ("cosmic:%*"):format(p94)
+	end
+	local v95 = v_u_1.Pets[p94].boost.kind
+	return v95 == "luckyPull" and "luck" or v95
+end
+function v_u_1.crateBonus(p96) -- name: crateBonus
+	-- upvalues: (copy) v_u_1, (copy) v_u_83
+	local v97 = v_u_1.Caps.cratePulls
+	local v98 = v_u_83.pullsPerCrate - math.floor(p96)
+	local v99 = math.max(v97, v98)
+	return v_u_83.pullsPerCrate / v99 - 1
+end
+function v_u_1.maxedGroups(p100) -- name: maxedGroups
+	-- upvalues: (copy) v_u_1, (copy) v_u_83
+	local v101 = {}
+	for _, v102 in p100.pets do
+		v101[v102.id] = v102
+	end
+	local v103 = v_u_1.equippedHugeKeys(p100)
+	local v104 = {}
+	local v105 = {}
+	local v106 = 0
+	local v107 = 0
+	for _, v108 in p100.equipped do
+		local v109 = v101[v108]
+		local v110
+		if v109 then
+			v110 = v_u_1.Pets[v109.name]
+		else
+			v110 = v109
+		end
+		if not v110 then
+			continue
+		end
+		local v111 = v_u_1.boostValue(v109.name, v109.variant)
+		if v110.boost.kind == "waxStir" then
+			v107 = v107 + v111 * 60 / v110.boost.every
+		elseif v110.boost.kind == "cashGift" then
+			v106 = v106 + v111 * 60 / v110.boost.every
+		else
+			if v110.boost.kind == "luckyPull" then
+				continue
+			end
+			v104[v110.boost.kind] = (v104[v110.boost.kind] or 0) + v111
+			if not v_u_1.CosmicCaps[v109.name] then
+				continue
+			end
+			local v112 = v105[v110.boost.kind] or {}
+			v105[v110.boost.kind] = v112
+			v112[v109.name] = (v112[v109.name] or 0) + v111
+		end
+	end
+	local v113 = {}
+	for _, v114 in v_u_1.CappedKinds do
+		v113[v114] = (v104[v114] or 0) >= v_u_1.cap(v114, v103) - 1e-9
+	end
+	for v115, v116 in v_u_1.CosmicCaps do
+		local v117 = v_u_1.Pets[v115].boost.kind
+		local _, v118 = v_u_1.applyCap(v117, v104[v117] or 0, {
+			[v115] = (v105[v117] or {})[v115] or 0
+		}, v103)
+		local v119 = ("cosmic:%*"):format(v115)
+		local v120 = v113[v117]
+		if v120 then
+			v120 = v116 - 1e-9 <= v118
+		end
+		v113[v119] = v120
+	end
+	v113.socialHeadStart = (v104.socialHeadStart or 0) > 0
+	local v121 = v_u_83.pullsPerCrate
+	local v122 = v104.crate or 0
+	v113.crate = v121 - math.floor(v122) <= v_u_1.cap("cratePulls", v103)
+	v113.waxStir = v_u_1.cap("waxStirPerMinute", v103) <= v107
+	v113.cashGift = v_u_1.cap("cashGiftPerMinute", v103) <= v106
+	v113.socialIncome = (v104.socialIncome or 0) > 0
+	v113.socialLuck = (v104.socialLuck or 0) > 0
+	v113.socialWax = (v104.socialWax or 0) > 0
+	return v113
+end
+local v_u_123 = {
+	["socialIncome"] = true,
+	["socialLuck"] = true,
+	["socialWax"] = true,
+	["socialHeadStart"] = true
+}
+function v_u_1.socialGiver(p124, p125) -- name: socialGiver
+	-- upvalues: (copy) v_u_1
+	local v126 = -1
+	local v127 = nil
+	for _, v128 in p124.equipped do
+		for _, v129 in p124.pets do
+			if v129.id ~= v128 or (not v_u_1.Pets[v129.name] or v_u_1.capGroup(v129.name) ~= p125) then
+				continue
+			end
+			local v130 = v_u_1.boostValue(v129.name, v129.variant)
+			if v126 >= v130 then
+				continue
+			end
+			v127 = v129
+			v126 = v130
+		end
+	end
+	return v127
+end
+local function v_u_140(p131, p132) -- name: limitText
+	-- upvalues: (copy) v_u_1
+	local v133 = string.match(p131, "^cosmic:(.+)$")
+	local v134
+	if v133 and v_u_1.Pets[v133] then
+		v134 = v_u_1.capKey(v_u_1.Pets[v133].boost.kind)
+	else
+		v134 = v_u_1.capKey(p131)
+	end
+	local v135 = string.match(p131, "^cosmic:(.+)$")
+	local v136 = v_u_1.cap(v134, p132) + (v135 and (v_u_1.CosmicCaps[v135] or 0) or 0)
+	if v134 == "cratePulls" then
+		return nil
+	end
+	if v134 == "luck" then
+		return ("+%*"):format(v136)
+	end
+	if v134 == "newFind" then
+		local v137 = (1 + v136) * 10
+		return ("x%*"):format(math.round(v137) / 10)
+	end
+	if v134 == "waxStirPerMinute" or v134 == "cashGiftPerMinute" then
+		return ("%*s a minute"):format(v136)
+	end
+	local v138 = ((v134 == "income" or v134 == "offline") and true or v134 == "glaze") and "+" or ""
+	local v139 = v136 * 100
+	return ("%*%*%%"):format(v138, (math.round(v139)))
+end
+local function v_u_146(p141) -- name: hugeLimit
+	-- upvalues: (copy) v_u_1, (copy) v_u_140
+	local v142 = string.match(p141, "^cosmic:(.+)$")
+	local v143
+	if v142 and v_u_1.Pets[v142] then
+		v143 = v_u_1.capKey(v_u_1.Pets[v142].boost.kind)
+	else
+		v143 = v_u_1.capKey(p141)
+	end
+	if not v_u_1.HugeCaps[v143] then
+		return nil
+	end
+	local v144 = v_u_140(p141, nil)
+	local v145 = v_u_140(p141, {
+		[v143] = true
+	})
+	return not (v144 and v145) and "Huge: higher limit" or ("Huge: limit %* \226\134\146 %*"):format(v144, v145)
+end
+function v_u_1.hugeLine(p147) -- name: hugeLine
+	-- upvalues: (copy) v_u_146, (copy) v_u_1
+	return v_u_146(v_u_1.capGroup(p147))
+end
+function v_u_1.isMaxedFor(p148, p149, p150, p151, p152) -- name: isMaxedFor
+	-- upvalues: (copy) v_u_1, (copy) v_u_123
+	local v153 = v_u_1.capGroup(p150)
+	if p149[v153] then
+		local v154
+		if p151 == nil then
+			v154 = false
+		else
+			v154 = table.find(p148.equipped, p151) ~= nil
+		end
+		for _, v155 in p148.pets do
+			if not p151 or v155.id ~= p151 then
+				continue
+			end
+			p152 = v155.variant
+		end
+		if v_u_123[v153] then
+			local v156 = v_u_1.socialGiver(p148, v153)
+			if v156 and p151 ~= v156.id then
+				return v154 and true or v_u_1.boostValue(p150, p152) <= v_u_1.boostValue(v156.name, v156.variant)
+			else
+				return false
+			end
+		else
+			local v157 = string.match(v153, "^cosmic:(.+)$")
+			local v158
+			if v157 and v_u_1.Pets[v157] then
+				v158 = v_u_1.capKey(v_u_1.Pets[v157].boost.kind)
+			else
+				v158 = v_u_1.capKey(v153)
+			end
+			return v154 or (p152 ~= "Huge" or not v_u_1.HugeCaps[v158] or v_u_1.equippedHugeKeys(p148)[v158] == true)
+		end
+	else
+		return false
+	end
+end
+function v_u_1.capText(p159, p160) -- name: capText
+	-- upvalues: (copy) v_u_123, (copy) v_u_1, (copy) v_u_146
+	if v_u_123[p159] then
+		local v161
+		if p160 then
+			v161 = v_u_1.socialGiver(p160, p159)
+		else
+			v161 = nil
+		end
+		if not v161 then
+			return v_u_1.capLine(p159)
+		end
+		local v162 = v_u_1.Pets[v161.name]
+		local v163 = v161.variant
+		local v164 = typeof(v163) ~= "string" and "" or v161.variant
+		local v165
+		if v164 == "" then
+			v165 = v162.displayName
+		else
+			v165 = ("%* %*"):format(v164, v162.displayName)
+		end
+		return ("Only 1 works: %* is equipped"):format(v165)
+	end
+	local v166
+	if p160 then
+		v166 = v_u_1.equippedHugeKeys(p160)
+	else
+		v166 = nil
+	end
+	local v167 = v_u_146(p159)
+	if v167 then
+		if v166 then
+			local v168 = string.match(p159, "^cosmic:(.+)$")
+			local v169
+			if v168 and v_u_1.Pets[v168] then
+				v169 = v_u_1.capKey(v_u_1.Pets[v168].boost.kind)
+			else
+				v169 = v_u_1.capKey(p159)
+			end
+			if v166[v169] then
+				return ("%*; try a different kind"):format((v_u_1.capLine(p159, v166)))
+			else
+				return ("%*. %*"):format(v_u_1.capLine(p159), v167)
+			end
+		else
+			return ("%*. %*"):format(v_u_1.capLine(p159), v167)
+		end
+	else
+		return ("%*; try a different kind"):format((v_u_1.capLine(p159, v166)))
+	end
+end
+function v_u_1.capLine(p170, p_u_171) -- name: capLine
+	-- upvalues: (copy) v_u_1
+	local v173 = {
+		["__index"] = function(_, p172) -- name: __index
+			-- upvalues: (ref) v_u_1, (copy) p_u_171
+			return v_u_1.cap(p172, p_u_171)
+		end
+	}
+	local v174 = setmetatable({}, v173)
+	local v175 = string.match(p170, "^cosmic:(.+)$")
+	if v175 and v_u_1.Pets[v175] then
+		local v176 = v_u_1.Pets[v175].boost.kind
+		local v177 = (v174[v176] or 0) + v_u_1.CosmicCaps[v175]
+		local v178 = ("%*s maxed"):format(v_u_1.Pets[v175].displayName)
+		if v176 ~= "rollSpeed" then
+			return v178
+		end
+		local v179 = v177 * 100
+		return ("%* at %*%% faster rolls"):format(v178, (math.round(v179)))
+	end
+	if p170 == "income" then
+		local v180 = v174.income * 100
+		return ("Pets maxed at +%*%% money"):format((math.round(v180)))
+	end
+	if p170 == "offline" then
+		local v181 = v174.offline * 100
+		return ("Pets maxed at +%*%% away money"):format((math.round(v181)))
+	end
+	if p170 == "price" then
+		local v182 = v174.price * 100
+		return ("Pets maxed at %*%% cheaper"):format((math.round(v182)))
+	end
+	if p170 == "waxSpeed" then
+		local v183 = v174.waxSpeed * 100
+		return ("Pets maxed at %*%% faster wax"):format((math.round(v183)))
+	end
+	if p170 == "longWax" then
+		local v184 = v174.longWax * 100
+		return ("Pets maxed at %*%% faster on long waxes"):format((math.round(v184)))
+	end
+	if p170 == "newFind" then
+		return "Eagle pets are maxed"
+	end
+	if p170 == "glaze" then
+		local v185 = v174.glaze * 100
+		return ("Pets maxed at +%*%% glaze chance"):format((math.round(v185)))
+	end
+	if p170 == "glazeUp" then
+		local v186 = v174.glazeUp * 100
+		return ("Pets maxed at %*%% rarer glazes"):format((math.round(v186)))
+	end
+	if p170 == "headStart" then
+		local v187 = v174.headStart * 100
+		return ("Pets maxed at %*%% head starts"):format((math.round(v187)))
+	end
+	if p170 ~= "rollSpeed" then
+		return p170 == "cashGift" and "Gift pets are maxed" or (p170 == "luck" and "Luck pets are maxed" or (p170 == "crate" and "Crate pets are maxed" or (p170 == "waxStir" and "Wax helpers are maxed" or "Only one of these works at once")))
+	end
+	local v188 = v174.rollSpeed * 100
+	return ("Pets maxed at %*%% faster rolls"):format((math.round(v188)))
+end
+function v_u_1.describe(p189, p190) -- name: describe
+	-- upvalues: (copy) v_u_1
+	local v191 = v_u_1.Pets[p189]
+	local v192 = v_u_1.boostValue(p189, p190)
+	local v193 = v191.boost
+	local v194 = ("%* extra butter%* per pull, keeps the best"):format(v192, v192 == 1 and "" or "s")
+	local v195 = p190 == "Huge" and {
+		[v_u_1.capKey(v193.kind)] = true
+	} or nil
+	if v191.fixedText and (p190 == nil or p190 == "") then
+		return v191.description
+	end
+	if v193.kind == "income" then
+		local v196 = "+%*%% money"
+		local v197 = v192 * 100
+		local v198
+		if v197 >= 10 then
+			v198 = math.round(v197)
+			v202 = tostring(v198)
+			return v196:format(v202)
+		end
+		local v199 = v197 - math.round(v197)
+		if math.abs(v199) <= 1e-6 then
+			v198 = math.round(v197)
+			v202 = tostring(v198)
+			return v196:format(v202)
+		end
+		local v200 = v197 * 10 + 1e-6
+		local v201 = math.round(v200) / 10
+		local v202 = tostring(v201)
+		return v196:format(v202)
+	end
+	if v193.kind == "offline" then
+		local v203 = "+%*%% money while you\'re away"
+		local v204 = v192 * 100
+		local v205
+		if v204 >= 10 then
+			v205 = math.round(v204)
+			v209 = tostring(v205)
+			return v203:format(v209)
+		end
+		local v206 = v204 - math.round(v204)
+		if math.abs(v206) <= 1e-6 then
+			v205 = math.round(v204)
+			v209 = tostring(v205)
+			return v203:format(v209)
+		end
+		local v207 = v204 * 10 + 1e-6
+		local v208 = math.round(v207) / 10
+		local v209 = tostring(v208)
+		return v203:format(v209)
+	end
+	if v193.kind == "price" then
+		local v210 = "Butters %*%% cheaper"
+		local v211 = v192 * 100
+		local v212
+		if v211 >= 10 then
+			v212 = math.round(v211)
+			v216 = tostring(v212)
+			return v210:format(v216)
+		end
+		local v213 = v211 - math.round(v211)
+		if math.abs(v213) <= 1e-6 then
+			v212 = math.round(v211)
+			v216 = tostring(v212)
+			return v210:format(v216)
+		end
+		local v214 = v211 * 10 + 1e-6
+		local v215 = math.round(v214) / 10
+		local v216 = tostring(v215)
+		return v210:format(v216)
+	end
+	if v193.kind == "luck" then
+		return ("+%* Luck: %*"):format(v192, v194)
+	end
+	if v193.kind == "luckyPull" then
+		return ("Lucky pull every %*th butter%*"):format(v193.every, v192 <= 1 and "" or (" (+%* chances)"):format(v192))
+	end
+	if v193.kind == "crate" then
+		return v192 >= 4 and "Hugely higher chance of crates" or (v192 >= 3 and "Way higher chance of crates" or (v192 >= 2 and "Much higher chance of crates" or "Higher chance of crates"))
+	end
+	if v193.kind == "waxStir" then
+		local v217 = "Every %*, one wax finishes %*s sooner"
+		local v218 = v193.every
+		local v219
+		if v218 == 60 then
+			v219 = "minute"
+		elseif v218 % 60 == 0 then
+			v219 = ("%* min"):format(v218 // 60)
+		else
+			v219 = ("%*s"):format(v218)
+		end
+		return v217:format(v219, v192)
+	end
+	if v193.kind == "waxSpeed" then
+		local v220 = "Wax dries %*%% faster"
+		local v221 = v192 * 100
+		local v222
+		if v221 >= 10 then
+			v222 = math.round(v221)
+			v226 = tostring(v222)
+			return v220:format(v226)
+		end
+		local v223 = v221 - math.round(v221)
+		if math.abs(v223) <= 1e-6 then
+			v222 = math.round(v221)
+			v226 = tostring(v222)
+			return v220:format(v226)
+		end
+		local v224 = v221 * 10 + 1e-6
+		local v225 = math.round(v224) / 10
+		local v226 = tostring(v225)
+		return v220:format(v226)
+	end
+	if v193.kind == "glaze" then
+		local v227 = "+%*%% chance of any glaze"
+		local v228 = v192 * 100
+		local v229
+		if v228 >= 10 then
+			v229 = math.round(v228)
+			v233 = tostring(v229)
+			return v227:format(v233)
+		end
+		local v230 = v228 - math.round(v228)
+		if math.abs(v230) <= 1e-6 then
+			v229 = math.round(v228)
+			v233 = tostring(v229)
+			return v227:format(v233)
+		end
+		local v231 = v228 * 10 + 1e-6
+		local v232 = math.round(v231) / 10
+		local v233 = tostring(v232)
+		return v227:format(v233)
+	end
+	if v193.kind == "glazeUp" then
+		local v234 = "%*%% of glazes come out one rarer"
+		local v235 = v192 * 100
+		local v236
+		if v235 >= 10 then
+			v236 = math.round(v235)
+			v240 = tostring(v236)
+			return v234:format(v240)
+		end
+		local v237 = v235 - math.round(v235)
+		if math.abs(v237) <= 1e-6 then
+			v236 = math.round(v235)
+			v240 = tostring(v236)
+			return v234:format(v240)
+		end
+		local v238 = v235 * 10 + 1e-6
+		local v239 = math.round(v238) / 10
+		local v240 = tostring(v239)
+		return v234:format(v240)
+	end
+	if v193.kind == "cashGift" then
+		local v241 = "Every %*, brings you %*s of money"
+		local v242 = v193.every
+		local v243
+		if v242 == 60 then
+			v243 = "minute"
+		elseif v242 % 60 == 0 then
+			v243 = ("%* min"):format(v242 // 60)
+		else
+			v243 = ("%*s"):format(v242)
+		end
+		return v241:format(v243, v192)
+	end
+	if v193.kind == "headStart" then
+		local v244 = "%*%% of your waxes start half done"
+		local v245 = v192 * 100
+		local v246
+		if v245 >= 10 then
+			v246 = math.round(v245)
+			v250 = tostring(v246)
+			return v244:format(v250)
+		end
+		local v247 = v245 - math.round(v245)
+		if math.abs(v247) <= 1e-6 then
+			v246 = math.round(v245)
+			v250 = tostring(v246)
+			return v244:format(v250)
+		end
+		local v248 = v245 * 10 + 1e-6
+		local v249 = math.round(v248) / 10
+		local v250 = tostring(v249)
+		return v244:format(v250)
+	end
+	if v193.kind == "socialIncome" then
+		local v251 = "+%*%% money for you and guildmates nearby"
+		local v252 = v192 * 100
+		local v253
+		if v252 >= 10 then
+			v253 = math.round(v252)
+			v257 = tostring(v253)
+			return v251:format(v257)
+		end
+		local v254 = v252 - math.round(v252)
+		if math.abs(v254) <= 1e-6 then
+			v253 = math.round(v252)
+			v257 = tostring(v253)
+			return v251:format(v257)
+		end
+		local v255 = v252 * 10 + 1e-6
+		local v256 = math.round(v255) / 10
+		local v257 = tostring(v256)
+		return v251:format(v257)
+	end
+	if v193.kind == "socialLuck" then
+		return ("+%* Luck: %* (+ guild)"):format(v192, v194)
+	end
+	if v193.kind == "socialWax" then
+		local v258 = "Wax dries %*%% faster for you and guildmates nearby"
+		local v259 = v192 * 100
+		local v260
+		if v259 >= 10 then
+			v260 = math.round(v259)
+			v264 = tostring(v260)
+			return v258:format(v264)
+		end
+		local v261 = v259 - math.round(v259)
+		if math.abs(v261) <= 1e-6 then
+			v260 = math.round(v259)
+			v264 = tostring(v260)
+			return v258:format(v264)
+		end
+		local v262 = v259 * 10 + 1e-6
+		local v263 = math.round(v262) / 10
+		local v264 = tostring(v263)
+		return v258:format(v264)
+	end
+	if v193.kind ~= "socialHeadStart" then
+		if v193.kind == "longWax" then
+			local v265 = v_u_1.LongWaxSeconds // 3600
+			local v266 = v_u_1.cap
+			local v267 = math.min(v192, v266("longWax", v195)) * 100
+			return ("Waxes of %* h+ dry %*%% faster"):format(v265, (math.round(v267)))
+		elseif v193.kind == "rollSpeed" then
+			local v268 = v_u_1.cap("rollSpeed", v195) + (v_u_1.CosmicCaps[p189] or 0)
+			local v269 = math.min(v192, v268) * 100
+			return ("Rolls spin %*%% faster"):format((math.round(v269)))
+		else
+			if v193.kind ~= "newFind" then
+				return v191.description
+			end
+			local v270 = (1 + v192) * 10
+			return ("%*x chance of the rarest butter in your highest rarity"):format(math.round(v270) / 10)
+		end
+	end
+	local v271 = "%*%% of waxes start half done for you and guildmates nearby"
+	local v272 = v192 * 100
+	local v273
+	if v272 >= 10 then
+		v273 = math.round(v272)
+		v277 = tostring(v273)
+		return v271:format(v277)
+	end
+	local v274 = v272 - math.round(v272)
+	if math.abs(v274) <= 1e-6 then
+		v273 = math.round(v272)
+		v277 = tostring(v273)
+		return v271:format(v277)
+	end
+	local v275 = v272 * 10 + 1e-6
+	local v276 = math.round(v275) / 10
+	local v277 = tostring(v276)
+	return v271:format(v277)
+end
+return v_u_1

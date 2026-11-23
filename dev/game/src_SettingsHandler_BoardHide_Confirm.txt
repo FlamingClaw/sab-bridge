@@ -1,0 +1,403 @@
+local v_u_1 = game:GetService("GuiService")
+local v2 = game:GetService("Players")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("UserInputService")
+local v_u_5 = v2.LocalPlayer
+local v_u_6 = v_u_5:WaitForChild("PlayerGui")
+local v_u_7 = v_u_6:WaitForChild("BoardHideScreen")
+local v_u_8 = v_u_7:WaitForChild("Backdrop")
+local v_u_9 = v_u_8:WaitForChild("Ask")
+local v_u_10 = v_u_8:WaitForChild("Final")
+local v_u_11 = v_u_10:WaitForChild("NameBox")
+local v_u_12 = require(v3:WaitForChild("Modules"):WaitForChild("BoardHideConfig"))
+local v_u_13 = require(script.Parent.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_14 = v3:WaitForChild("Remotes"):WaitForChild("BoardHideRequest")
+local v_u_15 = Color3.fromRGB(255, 252, 244)
+local v_u_16 = Color3.fromRGB(215, 210, 204)
+local v_u_17 = {
+	[true] = {
+		["ask"] = "You\'ll be removed from the <b>Top Stacks</b> and <b>Most Money</b> leaderboards. Other players won\'t see you there or your rank tag. You\'ll still see your own rank.",
+		["final"] = "Your name and rank will be gone from the <b>Top Stacks</b> and <b>Most Money</b> leaderboards for everyone.",
+		["finalNote"] = "You can\'t undo this for 10 days."
+	},
+	[false] = {
+		["ask"] = "You\'ll go back on the <b>Top Stacks</b> and <b>Most Money</b> leaderboards, and everyone will see your rank tag again.",
+		["final"] = "Everyone will see you on the <b>Top Stacks</b> and <b>Most Money</b> leaderboards again, rank tag included.",
+		["finalNote"] = "You can\'t hide again for 10 days."
+	}
+}
+local v18 = {}
+local v_u_19 = v_u_9.NoButton.Position
+local v_u_20 = 0
+local v_u_21 = false
+local v_u_22 = nil
+local v_u_23 = false
+local v_u_24 = {}
+local function v_u_27() -- name: hideUi
+	-- upvalues: (copy) v_u_6, (copy) v_u_7, (copy) v_u_24
+	for _, v25 in v_u_6:GetChildren() do
+		if not v25:IsA("ScreenGui") or (v25 == v_u_7 or not v25.Enabled) then
+			continue
+		end
+		v25.Enabled = false
+		local v26 = v_u_24
+		table.insert(v26, v25)
+	end
+end
+local function v_u_36(p28) -- name: send
+	-- upvalues: (copy) v_u_14, (ref) v_u_21
+	local v29 = v_u_14.InvokeServer
+	local v30 = v_u_14
+	local v31 = v_u_21
+	local v32, v33, v34 = pcall(v29, v30, p28, v31)
+	if v32 then
+		local v35 = v33 == true
+		if typeof(v34) == "string" then
+			return v35, v34
+		else
+			return v35, ""
+		end
+	else
+		warn((("BoardHide.Confirm: %* failed: %*"):format(p28, v33)))
+		return false, "Nothing changed."
+	end
+end
+local function v_u_39(p37) -- name: close
+	-- upvalues: (ref) v_u_20, (ref) v_u_22, (copy) v_u_8, (copy) v_u_9, (copy) v_u_10, (copy) v_u_11, (copy) v_u_1, (copy) v_u_7, (copy) v_u_24, (copy) v_u_13
+	v_u_20 = v_u_20 + 1
+	v_u_22 = nil
+	v_u_8.Visible = false
+	v_u_9.Visible = false
+	v_u_10.Visible = false
+	v_u_11:ReleaseFocus()
+	if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_7) then
+		v_u_1.SelectedObject = nil
+	end
+	for _, v38 in v_u_24 do
+		if not v38.Parent then
+			continue
+		end
+		v38.Enabled = true
+	end
+	table.clear(v_u_24)
+	if p37 and p37 ~= "" then
+		v_u_13.alert(p37)
+	end
+end
+local function v_u_42(p40) -- name: unlockNameBox
+	-- upvalues: (copy) v_u_11, (copy) v_u_16, (copy) v_u_10, (ref) v_u_20, (copy) v_u_15, (copy) v_u_4
+	v_u_11.Text = ""
+	v_u_11.TextEditable = false
+	v_u_11.BackgroundColor3 = v_u_16
+	v_u_10.YesButton.Lock.Visible = true
+	for v41 = 3, 1, -1 do
+		if v_u_20 ~= p40 then
+			return
+		end
+		v_u_11.PlaceholderText = ("Wait %*..."):format(v41)
+		task.wait(1)
+	end
+	if v_u_20 == p40 then
+		v_u_11.PlaceholderText = "Click to enter"
+		v_u_11.BackgroundColor3 = v_u_15
+		v_u_11.TextEditable = true
+		if not v_u_4.GamepadEnabled then
+			v_u_11:CaptureFocus()
+		end
+	end
+end
+local function v_u_54() -- name: onYes
+	-- upvalues: (ref) v_u_22, (ref) v_u_23, (copy) v_u_9, (ref) v_u_20, (copy) v_u_14, (ref) v_u_21, (copy) v_u_39, (copy) v_u_10, (copy) v_u_4, (copy) v_u_1, (copy) v_u_12, (copy) v_u_8, (copy) v_u_11, (copy) v_u_7, (copy) v_u_24, (copy) v_u_13, (copy) v_u_36, (copy) v_u_42
+	if v_u_22 == "ask" and not (v_u_23 or v_u_9.YesButton.Lock.Visible) then
+		v_u_23 = true
+		local v_u_43 = v_u_20
+		local v44 = v_u_14.InvokeServer
+		local v45 = v_u_14
+		local v46 = v_u_21
+		local v47, v48, v49 = pcall(v44, v45, "arm", v46)
+		local v50
+		if v47 then
+			v50 = v48 == true
+			if typeof(v49) ~= "string" then
+				v49 = ""
+			end
+		else
+			warn((("BoardHide.Confirm: arm failed: %*"):format(v48)))
+			v50 = false
+			v49 = "Nothing changed."
+		end
+		v_u_23 = false
+		if v_u_20 == v_u_43 then
+			if v50 then
+				v_u_22 = "final"
+				v_u_9.Visible = false
+				v_u_10.Visible = true
+				local v51 = v_u_10.NoButton
+				if v_u_4.GamepadEnabled then
+					v_u_1.SelectedObject = v51
+				end
+				task.delay(v_u_12.CONFIRM_SECONDS, function()
+					-- upvalues: (ref) v_u_20, (copy) v_u_43, (ref) v_u_22, (ref) v_u_23, (ref) v_u_8, (ref) v_u_9, (ref) v_u_10, (ref) v_u_11, (ref) v_u_1, (ref) v_u_7, (ref) v_u_24, (ref) v_u_13, (ref) v_u_36
+					if v_u_20 == v_u_43 and v_u_22 then
+						if v_u_23 then
+							return
+						end
+						local v52 = v_u_22 == "final"
+						v_u_20 = v_u_20 + 1
+						v_u_22 = nil
+						v_u_8.Visible = false
+						v_u_9.Visible = false
+						v_u_10.Visible = false
+						v_u_11:ReleaseFocus()
+						if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_7) then
+							v_u_1.SelectedObject = nil
+						end
+						for _, v53 in v_u_24 do
+							if not v53.Parent then
+								continue
+							end
+							v53.Enabled = true
+						end
+						table.clear(v_u_24)
+						v_u_13.alert("Request canceled.")
+						if v52 then
+							task.spawn(v_u_36, "cancel")
+						end
+					end
+				end)
+				v_u_42(v_u_43)
+			else
+				v_u_39(v49 == "" and "Nothing changed." or v49)
+			end
+		else
+			return
+		end
+	else
+		return
+	end
+end
+local function v_u_63() -- name: onConfirm
+	-- upvalues: (ref) v_u_22, (ref) v_u_23, (copy) v_u_11, (copy) v_u_5, (ref) v_u_20, (copy) v_u_14, (ref) v_u_21, (copy) v_u_39
+	if v_u_22 == "final" and not v_u_23 and string.lower((string.gsub(v_u_11.Text, "^%s*(.-)%s*$", "%1"))) == string.lower(v_u_5.Name) then
+		v_u_23 = true
+		v_u_20 = v_u_20 + 1
+		local v55 = v_u_14.InvokeServer
+		local v56 = v_u_14
+		local v57 = v_u_21
+		local v58, v59, v60 = pcall(v55, v56, "confirm", v57)
+		local v61
+		if v58 then
+			v61 = v59 == true
+			if typeof(v60) ~= "string" then
+				v60 = ""
+			end
+		else
+			warn((("BoardHide.Confirm: confirm failed: %*"):format(v59)))
+			v60 = "Nothing changed."
+			v61 = false
+		end
+		v_u_23 = false
+		local v62 = v_u_39
+		if v60 == "" then
+			v60 = not v61 and "Nothing changed." or nil
+		end
+		v62(v60)
+	end
+end
+function v18.open(p64) -- name: open
+	-- upvalues: (ref) v_u_22, (ref) v_u_23, (ref) v_u_21, (ref) v_u_20, (copy) v_u_17, (copy) v_u_9, (copy) v_u_19, (copy) v_u_10, (copy) v_u_27, (copy) v_u_8, (copy) v_u_4, (copy) v_u_1
+	if not (v_u_22 or v_u_23) then
+		v_u_21 = p64
+		v_u_20 = v_u_20 + 1
+		v_u_22 = "ask"
+		local v65 = v_u_17[v_u_21]
+		v_u_9.Header.TitleLabel.Text = "Are you sure?"
+		v_u_9.Body.Text = v65.ask
+		v_u_9.Note.Text = "You can\'t change this again for 10 days."
+		v_u_9.Note.Visible = true
+		v_u_9.YesButton.Visible = true
+		v_u_9.NoButton.TextLabel.Text = "No"
+		v_u_9.NoButton.Position = v_u_19
+		v_u_10.Body.Text = v65.final
+		v_u_10.Note.Text = v65.finalNote
+		local v_u_66 = v_u_9.YesButton
+		local v_u_67 = v_u_20
+		v_u_66.Lock.Visible = true
+		task.spawn(function()
+			-- upvalues: (ref) v_u_20, (copy) v_u_67, (copy) v_u_66
+			for v68 = 3, 1, -1 do
+				if v_u_20 ~= v_u_67 then
+					return
+				end
+				v_u_66.TextLabel.Text = tostring(v68)
+				task.wait(1)
+			end
+			if v_u_20 == v_u_67 then
+				v_u_66.TextLabel.Text = "Yes"
+				v_u_66.Lock.Visible = false
+			end
+		end)
+		v_u_27()
+		v_u_10.Visible = false
+		v_u_9.Visible = true
+		v_u_8.Visible = true
+		local v69 = v_u_9.NoButton
+		if v_u_4.GamepadEnabled then
+			v_u_1.SelectedObject = v69
+		end
+	end
+end
+function v18.notice(p70, p71, p72) -- name: notice
+	-- upvalues: (ref) v_u_22, (ref) v_u_23, (ref) v_u_20, (copy) v_u_12, (copy) v_u_9, (copy) v_u_19, (copy) v_u_27, (copy) v_u_10, (copy) v_u_8, (copy) v_u_4, (copy) v_u_1
+	if not (v_u_22 or v_u_23) then
+		v_u_20 = v_u_20 + 1
+		v_u_22 = "notice"
+		local v73 = v_u_12.formatLeft(p71)
+		local v74 = os.date("%b %d", (math.floor(p72)))
+		v_u_9.Header.TitleLabel.Text = "Not yet"
+		local v75 = v_u_9.Body
+		local v76
+		if p70 then
+			v76 = ("You\'re hidden from the <b>Top Stacks</b> and <b>Most Money</b> leaderboards. You can go back on in <b>%*</b> (%*)."):format(v73, v74)
+		else
+			v76 = ("You\'re on the <b>Top Stacks</b> and <b>Most Money</b> leaderboards. You can hide again in <b>%*</b> (%*)."):format(v73, v74)
+		end
+		v75.Text = v76
+		v_u_9.Note.Visible = false
+		v_u_9.YesButton.Visible = false
+		v_u_9.NoButton.TextLabel.Text = "OK"
+		v_u_9.NoButton.Position = UDim2.new(0.5 - v_u_9.NoButton.Size.X.Scale / 2, 0, v_u_19.Y.Scale, v_u_19.Y.Offset)
+		v_u_27()
+		v_u_10.Visible = false
+		v_u_9.Visible = true
+		v_u_8.Visible = true
+		local v77 = v_u_9.NoButton
+		if v_u_4.GamepadEnabled then
+			v_u_1.SelectedObject = v77
+		end
+	end
+end
+function v18.init() -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_9, (copy) v_u_54, (copy) v_u_13, (ref) v_u_22, (ref) v_u_23, (ref) v_u_20, (copy) v_u_10, (copy) v_u_11, (copy) v_u_1, (copy) v_u_7, (copy) v_u_24, (copy) v_u_36, (copy) v_u_63, (copy) v_u_5, (copy) v_u_4
+	v_u_8.Visible = false
+	v_u_8.Selectable = false
+	local v_u_78 = v_u_54
+	v_u_9.YesButton.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (copy) v_u_78
+		v_u_13.click()
+		task.spawn(v_u_78)
+	end)
+	local function v_u_81()
+		-- upvalues: (ref) v_u_22, (ref) v_u_23, (ref) v_u_20, (ref) v_u_8, (ref) v_u_9, (ref) v_u_10, (ref) v_u_11, (ref) v_u_1, (ref) v_u_7, (ref) v_u_24, (ref) v_u_36
+		if v_u_22 then
+			if v_u_23 then
+				return
+			end
+			local v79 = v_u_22 == "final"
+			v_u_20 = v_u_20 + 1
+			v_u_22 = nil
+			v_u_8.Visible = false
+			v_u_9.Visible = false
+			v_u_10.Visible = false
+			v_u_11:ReleaseFocus()
+			if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_7) then
+				v_u_1.SelectedObject = nil
+			end
+			for _, v80 in v_u_24 do
+				if not v80.Parent then
+					continue
+				end
+				v80.Enabled = true
+			end
+			table.clear(v_u_24)
+			if v79 then
+				task.spawn(v_u_36, "cancel")
+			end
+		end
+	end
+	v_u_9.NoButton.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (copy) v_u_81
+		v_u_13.click()
+		task.spawn(v_u_81)
+	end)
+	local v_u_82 = v_u_63
+	v_u_10.YesButton.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (copy) v_u_82
+		v_u_13.click()
+		task.spawn(v_u_82)
+	end)
+	local function v_u_85()
+		-- upvalues: (ref) v_u_22, (ref) v_u_23, (ref) v_u_20, (ref) v_u_8, (ref) v_u_9, (ref) v_u_10, (ref) v_u_11, (ref) v_u_1, (ref) v_u_7, (ref) v_u_24, (ref) v_u_36
+		if v_u_22 then
+			if v_u_23 then
+				return
+			end
+			local v83 = v_u_22 == "final"
+			v_u_20 = v_u_20 + 1
+			v_u_22 = nil
+			v_u_8.Visible = false
+			v_u_9.Visible = false
+			v_u_10.Visible = false
+			v_u_11:ReleaseFocus()
+			if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_7) then
+				v_u_1.SelectedObject = nil
+			end
+			for _, v84 in v_u_24 do
+				if not v84.Parent then
+					continue
+				end
+				v84.Enabled = true
+			end
+			table.clear(v_u_24)
+			if v83 then
+				task.spawn(v_u_36, "cancel")
+			end
+		end
+	end
+	v_u_10.NoButton.Activated:Connect(function()
+		-- upvalues: (ref) v_u_13, (copy) v_u_85
+		v_u_13.click()
+		task.spawn(v_u_85)
+	end)
+	v_u_11:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (ref) v_u_22, (ref) v_u_10, (ref) v_u_11, (ref) v_u_5
+		if v_u_22 == "final" then
+			v_u_10.YesButton.Lock.Visible = string.lower((string.gsub(v_u_11.Text, "^%s*(.-)%s*$", "%1"))) ~= string.lower(v_u_5.Name)
+		end
+	end)
+	v_u_11.FocusLost:Connect(function(p86)
+		-- upvalues: (ref) v_u_63
+		if p86 then
+			task.spawn(v_u_63)
+		end
+	end)
+	v_u_4.InputBegan:Connect(function(p87)
+		-- upvalues: (ref) v_u_22, (ref) v_u_23, (ref) v_u_20, (ref) v_u_8, (ref) v_u_9, (ref) v_u_10, (ref) v_u_11, (ref) v_u_1, (ref) v_u_7, (ref) v_u_24, (ref) v_u_36
+		if p87.KeyCode == Enum.KeyCode.ButtonB and (v_u_22 and v_u_22) then
+			if v_u_23 then
+				return
+			end
+			local v88 = v_u_22 == "final"
+			v_u_20 = v_u_20 + 1
+			v_u_22 = nil
+			v_u_8.Visible = false
+			v_u_9.Visible = false
+			v_u_10.Visible = false
+			v_u_11:ReleaseFocus()
+			if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_7) then
+				v_u_1.SelectedObject = nil
+			end
+			for _, v89 in v_u_24 do
+				if not v89.Parent then
+					continue
+				end
+				v89.Enabled = true
+			end
+			table.clear(v_u_24)
+			if v88 then
+				task.spawn(v_u_36, "cancel")
+			end
+		end
+	end)
+end
+return v18

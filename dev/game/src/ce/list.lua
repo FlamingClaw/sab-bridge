@@ -1,0 +1,17 @@
+ReplicatedStorage.Packages.ClientEffects.Confetti
+ReplicatedStorage.Packages.ClientEffects.Fireworks
+ReplicatedStorage.Packages.ClientEffects.StatGain
+ReplicatedStorage.Packages.ClientEffects.StatGain.AmountTween
+ReplicatedStorage.Packages.ClientEffects.StatGain.IconBurst
+ReplicatedStorage.Packages.ClientEffects.StatGain.IconBurst.Popup
+USERS:
+Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler
+Players.o_oFlame3.PlayerScripts.LocalScript.TutorialHandler
+Players.o_oFlame3.PlayerScripts.LocalScript.DiscoveryHandler
+Players.o_oFlame3.PlayerScripts.LocalScript.AdminShowHandler
+Players.o_oFlame3.PlayerScripts.LocalScript.AdminShowHandler.Effects
+Players.o_oFlame3.PlayerScripts.LocalScript.AdminShowHandler.Cohost
+Players.o_oFlame3.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Entrance
+Players.o_oFlame3.PlayerScripts.LocalScript.GoldenPullHandler.Reveal
+Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Panel.Fuse
+Players.o_oFlame3.PlayerScripts.LocalScript.ClanHandler.WeekCard

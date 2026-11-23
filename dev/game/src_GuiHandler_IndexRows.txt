@@ -1,0 +1,95 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = require(v2:WaitForChild("Modules"):WaitForChild("SquishyRNG"))
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = Color3.fromRGB(255, 214, 92)
+local v_u_6 = Color3.fromRGB(122, 74, 18)
+local v_u_7 = Color3.new(1, 1, 1)
+local v_u_8 = Color3.new(0, 0, 0)
+local v9 = {}
+local function v_u_13(p10) -- name: makeTag
+	local v11 = Instance.new("TextLabel")
+	v11.Name = "RowTag"
+	v11.AnchorPoint = Vector2.new(1, 0.5)
+	v11.Position = UDim2.fromScale(0.985, 0.5)
+	v11.Size = UDim2.fromScale(0.34, 0.6)
+	v11.BackgroundTransparency = 1
+	v11.FontFace = p10.FontFace
+	v11.TextScaled = true
+	v11.TextXAlignment = Enum.TextXAlignment.Right
+	v11.ZIndex = p10.ZIndex + 1
+	local v12 = p10:FindFirstChildOfClass("UIStroke")
+	if v12 then
+		v12:Clone().Parent = v11
+	end
+	v11.Parent = p10
+	return v11
+end
+function v9.init(p_u_14) -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_13, (copy) v_u_7, (copy) v_u_4, (copy) v_u_5, (copy) v_u_6, (copy) v_u_8
+	local v_u_15 = p_u_14:WaitForChild("ScrollingFrame")
+	local v_u_16 = {}
+	for _, v17 in v_u_3.Keys do
+		local v18 = v_u_15:FindFirstChild((("%*Label"):format(v17)))
+		if v18 and v18:IsA("TextLabel") then
+			v_u_16[v17] = v_u_13(v18)
+		else
+			warn((("IndexRows: no Index header for %*"):format(v17)))
+		end
+	end
+	local function v_u_30() -- name: redraw
+		-- upvalues: (ref) v_u_4, (copy) v_u_16, (ref) v_u_5, (ref) v_u_6, (ref) v_u_3, (copy) v_u_15, (ref) v_u_7, (ref) v_u_8
+		local v19 = {}
+		local v20 = v_u_4:GetAttribute("IndexRows")
+		if typeof(v20) == "string" then
+			for v21 in string.gmatch(v20, "[^,]+") do
+				v19[v21] = true
+			end
+		end
+		for v22, v23 in v_u_16 do
+			local v24 = v23:FindFirstChildOfClass("UIStroke")
+			if v19[v22] then
+				v23.Text = ("+%*%% Cash"):format(1)
+				v23.TextColor3 = v_u_5
+				if not v24 then
+					continue
+				end
+				v24.Color = v_u_6
+			else
+				local v25 = v_u_3.Values[v22].squishies
+				local v26 = 0
+				for _, v27 in v25 do
+					local v28 = v_u_15:FindFirstChild(v27)
+					if v28 then
+						v28 = v28:FindFirstChild("ViewportFrame")
+					end
+					local v29
+					if v28 == nil then
+						v29 = false
+					else
+						v29 = v28.ImageColor3 == v_u_7
+					end
+					if not v29 then
+						continue
+					end
+					v26 = v26 + 1
+				end
+				v23.Text = ("%*/%*"):format(v26, #v25)
+				v23.TextColor3 = v_u_7
+				if not v24 then
+					break
+				end
+				v24.Color = v_u_8
+			end
+		end
+	end
+	v_u_30()
+	v_u_4:GetAttributeChangedSignal("IndexRows"):Connect(v_u_30)
+	p_u_14:GetPropertyChangedSignal("Visible"):Connect(function()
+		-- upvalues: (copy) p_u_14, (copy) v_u_30
+		if p_u_14.Visible then
+			v_u_30()
+		end
+	end)
+end
+return v9

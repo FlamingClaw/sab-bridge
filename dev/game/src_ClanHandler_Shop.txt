@@ -1,0 +1,454 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v2:WaitForChild("Modules")
+local v_u_5 = require(v4:WaitForChild("Abbreviate"))
+local v6 = require(v4:WaitForChild("ClanConfig"))
+local v_u_7 = require(script.Parent:WaitForChild("Data"))
+local v_u_8 = require(script.Parent:WaitForChild("Panel"))
+local v_u_9 = v_u_8.pages:WaitForChild("Shop")
+local v_u_10 = v_u_9:WaitForChild("Header")
+local v_u_11 = v_u_9:WaitForChild("List")
+local v12 = v_u_9:WaitForChild("Templates")
+local v_u_13 = v12:WaitForChild("Row")
+local v_u_14 = v12:WaitForChild("Card")
+local v_u_15 = {
+	["income"] = "Cash",
+	["potion"] = "Potion",
+	["finish"] = "Finish Wax",
+	["xp"] = "Guild XP",
+	["perk"] = "Perk"
+}
+local v_u_16 = {}
+local v17 = v6.perks.wax.speed * 100
+v_u_16.wax = ("Wax %*%% faster"):format((math.round(v17)))
+v_u_16.luck = ("+1 roll every %* pulls"):format(v6.perks.luck.every)
+local v18 = v6.perks.glaze.chance * 100
+v_u_16.glaze = ("+%*%% Golden butters"):format((math.round(v18)))
+local v_u_19 = {
+	["potion"] = "rbxassetid://115617927841633",
+	["finish"] = "rbxassetid://113954518540268",
+	["xp"] = "rbxassetid://117506659237320"
+}
+local v_u_20 = {
+	["wax"] = "rbxassetid://116561700607683",
+	["luck"] = "rbxassetid://90529244601029",
+	["glaze"] = "rbxassetid://125276345739641"
+}
+local v_u_21 = ColorSequence.new(Color3.fromRGB(255, 246, 212), Color3.fromRGB(255, 222, 140))
+local v_u_22 = Color3.fromRGB(230, 168, 56)
+local v_u_23 = Color3.fromRGB(214, 96, 80)
+local v_u_24 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local v_u_25 = Color3.fromRGB(122, 114, 106)
+local v_u_26 = Color3.fromRGB(86, 170, 62)
+local v_u_27 = {
+	["face"] = v_u_14.UIGradient.Color,
+	["stroke"] = v_u_14.UIStroke.Color,
+	["req"] = v_u_14.Req.TextColor3,
+	["sub"] = v_u_14.Sub.TextColor3,
+	["buyFace"] = v_u_14.BuyButton.Face.UIGradient.Color,
+	["buyStroke"] = v_u_14.BuyButton.UIStroke.Color,
+	["buyText"] = v_u_14.BuyButton.TextLabel.UIStroke.Color,
+	["buyColor"] = v_u_14.BuyButton.BackgroundColor3
+}
+local v28 = {}
+local v_u_29 = 0
+local function v_u_33(p30) -- name: perkLeft
+	-- upvalues: (copy) v_u_3
+	local v31 = v_u_3:GetAttribute((("GuildPerk%*%*"):format(string.upper((string.sub(p30, 1, 1))), (string.sub(p30, 2)))))
+	if typeof(v31) ~= "number" then
+		return 0
+	end
+	local v32 = v31 - workspace:GetServerTimeNow()
+	return math.max(0, v32)
+end
+local function v_u_37(p34) -- name: guildLeft
+	-- upvalues: (copy) v_u_3
+	local v35 = v_u_3:GetAttribute((("GuildBoost%*%*"):format(string.upper((string.sub(p34, 1, 1))), (string.sub(p34, 2)))))
+	if typeof(v35) ~= "number" then
+		return 0
+	end
+	local v36 = v35 - workspace:GetServerTimeNow()
+	return math.max(0, v36)
+end
+local function v_u_58(p38) -- name: subText
+	-- upvalues: (copy) v_u_3, (copy) v_u_37, (copy) v_u_33, (copy) v_u_5, (copy) v_u_16
+	local v39
+	if p38.kind == "potion" then
+		local v40 = v_u_3:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+		local v41
+		if typeof(v40) == "number" then
+			local v42 = v40 - workspace:GetServerTimeNow()
+			v41 = math.max(0, v42)
+		else
+			v41 = 0
+		end
+		v39 = v41 > 0
+	elseif p38.kind == "perk" then
+		local v43 = v_u_37(p38.perk)
+		if v43 > 0 then
+			v39 = v_u_33(p38.perk) - 1 <= v43
+		else
+			v39 = false
+		end
+	else
+		v39 = false
+	end
+	if v39 then
+		local v44
+		if p38.kind == "potion" then
+			local v45 = v_u_3:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+			if typeof(v45) == "number" then
+				local v46 = v45 - workspace:GetServerTimeNow()
+				v44 = math.max(0, v46)
+			else
+				v44 = 0
+			end
+		else
+			v44 = v_u_37(p38.perk)
+		end
+		local v47
+		if p38.kind == "perk" then
+			local v48 = p38.perk
+			local v49 = v_u_3:GetAttribute((("GuildHeld%*%*"):format(string.upper((string.sub(v48, 1, 1))), (string.sub(v48, 2)))))
+			v47 = typeof(v49) ~= "number" and 0 or v49
+		else
+			v47 = 0
+		end
+		if v47 <= 0 then
+			local v50 = v44 / 60
+			return ("Guild Boost: %*m"):format((math.ceil(v50)))
+		end
+		local v51 = v44 / 60
+		local v52 = math.ceil(v51)
+		local v53 = v47 / 60
+		return ("Guild Boost: %*m \194\183 next: %*m"):format(v52, (math.ceil(v53)))
+	end
+	if p38.kind == "income" then
+		local v54 = v_u_5
+		local v55 = (v_u_3:GetAttribute("IncomePerSecond") or 0) * p38.seconds
+		return ("+$%*"):format((v54((math.floor(v55)))))
+	end
+	if p38.kind == "potion" then
+		return ("%*x cash for %* min"):format(p38.mult, p38.minutes)
+	end
+	if p38.kind == "finish" then
+		return (p38.count or 1) <= 1 and "Finishes a wax" or ("Finishes %* waxes"):format(p38.count)
+	end
+	if p38.kind == "xp" then
+		return ("+%* XP for your guild"):format(p38.amount)
+	end
+	if p38.kind ~= "perk" then
+		return ""
+	end
+	local v56 = v_u_33(p38.perk)
+	if v56 <= 0 then
+		return ("%*, %* min"):format(v_u_16[p38.perk] or "", p38.minutes)
+	end
+	local v57 = v56 / 60
+	return ("Active! %*m left"):format((math.ceil(v57)))
+end
+local function v_u_69(p59, p60, p61) -- name: setButton
+	-- upvalues: (copy) v_u_7, (copy) v_u_27, (copy) v_u_24, (copy) v_u_25
+	v_u_7.setText(p59, p61)
+	p59.Active = p60
+	p59.AutoButtonColor = p60
+	local v62 = p59.Face.UIGradient
+	local v63
+	if p60 then
+		v63 = v_u_27.buyFace
+	else
+		v63 = v_u_24
+	end
+	v62.Color = v63
+	local v64 = p59.UIStroke
+	local v65
+	if p60 then
+		v65 = v_u_27.buyStroke
+	else
+		v65 = v_u_25
+	end
+	v64.Color = v65
+	local v66 = p59.TextLabel.UIStroke
+	local v67
+	if p60 then
+		v67 = v_u_27.buyText
+	else
+		v67 = v_u_25
+	end
+	v66.Color = v67
+	local v68
+	if p60 then
+		v68 = v_u_27.buyColor
+	else
+		v68 = v_u_25
+	end
+	p59.BackgroundColor3 = v68
+end
+local function v_u_91(p70, p71) -- name: paintCard
+	-- upvalues: (copy) v_u_15, (copy) v_u_21, (copy) v_u_27, (copy) v_u_22, (copy) v_u_58, (copy) v_u_33, (copy) v_u_3, (copy) v_u_37, (copy) v_u_26, (copy) v_u_23, (copy) v_u_69
+	p70.Type.Label.Text = p71.party and "Whole Guild" or (v_u_15[p71.kind] or "Reward")
+	p70.Exclusive.Visible = p71.exclusive
+	local v72 = p70.UIGradient
+	local v73
+	if p71.exclusive then
+		v73 = v_u_21
+	else
+		v73 = v_u_27.face
+	end
+	v72.Color = v73
+	local v74 = p70.UIStroke
+	local v75
+	if p71.exclusive then
+		v75 = v_u_22
+	else
+		v75 = v_u_27.stroke
+	end
+	v74.Color = v75
+	p70.Title.Text = p71.text
+	p70.Sub.Text = v_u_58(p71)
+	local v76 = p70.Sub
+	local v77, v78, v79, v80, v81, v82, v83, v84, v85
+	if p71.kind == "perk" and v_u_33(p71.perk) > 0 then
+		v77 = v_u_26
+		v76.TextColor3 = v77
+		v78 = p70.GuildIcon
+		if p71.kind == "potion" then
+			v79 = v_u_3:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+			if typeof(v79) == "number" then
+				v80 = v79 - workspace:GetServerTimeNow()
+				v81 = math.max(0, v80)
+			else
+				v81 = 0
+			end
+			v82 = v81 > 0
+		elseif p71.kind == "perk" then
+			v83 = v_u_37(p71.perk)
+			if v83 > 0 then
+				v82 = v_u_33(p71.perk) - 1 <= v83
+			else
+				v82 = false
+			end
+		else
+			v82 = false
+		end
+		v78.Visible = v82
+		p70.Req.Text = ("Req: Guild Lv %*"):format(p71.level)
+		v84 = p70.Req
+		if p71.locked then
+			v85 = v_u_23
+		else
+			v85 = v_u_27.req
+		end
+		v84.TextColor3 = v85
+		p70.ArtBack.Art.ImageTransparency = p71.locked and 0.35 or 0
+		if p71.locked then
+			v_u_69(p70.BuyButton, false, (("\240\159\148\146 \226\173\144 %*"):format(p71.price)))
+			return
+		elseif p71.bought then
+			v_u_69(p70.BuyButton, false, "Sold out")
+		else
+			v_u_69(p70.BuyButton, true, (("\226\173\144 %*"):format(p71.price)))
+		end
+	else
+		local v86
+		if p71.kind == "potion" then
+			local v87 = v_u_3:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+			local v88
+			if typeof(v87) == "number" then
+				local v89 = v87 - workspace:GetServerTimeNow()
+				v88 = math.max(0, v89)
+			else
+				v88 = 0
+			end
+			v86 = v88 > 0
+		elseif p71.kind == "perk" then
+			local v90 = v_u_37(p71.perk)
+			if v90 > 0 then
+				v86 = v_u_33(p71.perk) - 1 <= v90
+			else
+				v86 = false
+			end
+		else
+			v86 = false
+		end
+		if v86 then
+			v77 = v_u_26
+			v76.TextColor3 = v77
+			v78 = p70.GuildIcon
+			if p71.kind == "potion" then
+				v79 = v_u_3:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+				if typeof(v79) == "number" then
+					v80 = v79 - workspace:GetServerTimeNow()
+					v81 = math.max(0, v80)
+				else
+					v81 = 0
+				end
+				v82 = v81 > 0
+			elseif p71.kind == "perk" then
+				v83 = v_u_37(p71.perk)
+				if v83 > 0 then
+					v82 = v_u_33(p71.perk) - 1 <= v83
+				else
+					v82 = false
+				end
+			else
+				v82 = false
+			end
+			v78.Visible = v82
+			p70.Req.Text = ("Req: Guild Lv %*"):format(p71.level)
+			v84 = p70.Req
+			if p71.locked then
+				v85 = v_u_23
+			else
+				v85 = v_u_27.req
+			end
+			v84.TextColor3 = v85
+			p70.ArtBack.Art.ImageTransparency = p71.locked and 0.35 or 0
+			if p71.locked then
+				v_u_69(p70.BuyButton, false, (("\240\159\148\146 \226\173\144 %*"):format(p71.price)))
+				return
+			elseif p71.bought then
+				v_u_69(p70.BuyButton, false, "Sold out")
+			else
+				v_u_69(p70.BuyButton, true, (("\226\173\144 %*"):format(p71.price)))
+			end
+		else
+			v77 = v_u_27.sub
+			v76.TextColor3 = v77
+			v78 = p70.GuildIcon
+			if p71.kind == "potion" then
+				v79 = v_u_3:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+				if typeof(v79) == "number" then
+					v80 = v79 - workspace:GetServerTimeNow()
+					v81 = math.max(0, v80)
+				else
+					v81 = 0
+				end
+				v82 = v81 > 0
+			elseif p71.kind == "perk" then
+				v83 = v_u_37(p71.perk)
+				if v83 > 0 then
+					v82 = v_u_33(p71.perk) - 1 <= v83
+				else
+					v82 = false
+				end
+			else
+				v82 = false
+			end
+			v78.Visible = v82
+			p70.Req.Text = ("Req: Guild Lv %*"):format(p71.level)
+			v84 = p70.Req
+			if p71.locked then
+				v85 = v_u_23
+			else
+				v85 = v_u_27.req
+			end
+			v84.TextColor3 = v85
+			p70.ArtBack.Art.ImageTransparency = p71.locked and 0.35 or 0
+			if p71.locked then
+				v_u_69(p70.BuyButton, false, (("\240\159\148\146 \226\173\144 %*"):format(p71.price)))
+				return
+			elseif p71.bought then
+				v_u_69(p70.BuyButton, false, "Sold out")
+			else
+				v_u_69(p70.BuyButton, true, (("\226\173\144 %*"):format(p71.price)))
+			end
+		end
+	end
+end
+local function v_u_117(p92, p93, p94) -- name: fillRows
+	-- upvalues: (copy) v_u_11, (copy) v_u_13, (copy) v_u_14, (copy) v_u_20, (copy) v_u_19, (copy) v_u_7, (copy) v_u_91
+	local v95 = #p94 / 4
+	local v96 = math.ceil(v95)
+	local v97 = math.max(1, v96)
+	local v98 = {}
+	for v99, v100 in p94 do
+		local v101 = v99 / 4
+		local v102 = math.ceil(v101)
+		local v103 = ("%*%*"):format(p92, v102)
+		local v104 = p93 + v102 - 1
+		local v105 = v_u_11:FindFirstChild(v103)
+		if not v105 then
+			v105 = v_u_13:Clone()
+			v105.Name = v103
+			v105.LayoutOrder = v104
+			v105.Visible = true
+			v105.Parent = v_u_11
+		end
+		local v106 = v105:FindFirstChild(v100.id)
+		if not v106 then
+			v106 = v_u_14:Clone()
+			v106.Name = v100.id
+			v106.Visible = true
+			local v107 = v106.ArtBack.Art
+			local v108
+			if v100.kind == "income" then
+				v108 = "rbxassetid://116336617092152"
+			elseif v100.kind == "perk" then
+				v108 = v_u_20[v100.perk] or ""
+			else
+				v108 = v_u_19[v100.kind] or ""
+			end
+			v107.Image = v108
+			local v_u_109 = v106.BuyButton
+			local v_u_110 = v100.id
+			v_u_109.Activated:Connect(function()
+				-- upvalues: (copy) v_u_109, (ref) v_u_7, (copy) v_u_110
+				if v_u_109.Active then
+					v_u_7.click()
+					v_u_7.request("buy", v_u_110)
+				end
+			end)
+			v106.Parent = v105
+		end
+		v106.LayoutOrder = v99
+		v98[v106] = true
+		v_u_91(v106, v100)
+	end
+	for _, v111 in v_u_11:GetChildren() do
+		local v112 = string.match
+		local v113 = v111.Name
+		local v114 = ("^%*(%%d+)$"):format(p92)
+		local v115 = tonumber(v112(v113, v114))
+		if not v115 then
+			continue
+		end
+		if v97 < v115 then
+			v111:Destroy()
+		else
+			for _, v116 in v111:GetChildren() do
+				if not v116:IsA("Frame") or v98[v116] then
+					continue
+				end
+				v116:Destroy()
+			end
+		end
+	end
+end
+local function v_u_120(p118) -- name: render
+	-- upvalues: (copy) v_u_10, (copy) v_u_7, (ref) v_u_29, (copy) v_u_117
+	local v119 = p118.shop
+	if p118.inClan and v119 then
+		v_u_10.Level.Value.Text = ("Lv %*"):format(p118.clan.level)
+		v_u_10.Points.Value.Text = ("\226\173\144 %*"):format((v_u_7.short(p118.points or 0)))
+		v_u_29 = v119.restocksAt
+		v_u_10.Restock.Value.Text = v_u_7.untilText(v_u_29)
+		v_u_117("DailyRow", 2, v119.daily or {})
+		v_u_117("RewardsRow", 4, v119.list)
+	end
+end
+function v28.init() -- name: init
+	-- upvalues: (copy) v_u_8, (copy) v_u_120, (copy) v_u_9, (ref) v_u_29, (copy) v_u_7
+	v_u_8.register("Shop", v_u_120)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_9, (ref) v_u_29, (ref) v_u_120, (ref) v_u_7
+		while true do
+			repeat
+				task.wait(20)
+			until v_u_9.Visible and v_u_29 > 0
+			v_u_120(v_u_7.state)
+		end
+	end)
+end
+return v28

@@ -1,0 +1,14 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = workspace:WaitForChild("Mailbox"):WaitForChild("Base"):WaitForChild("Prompt")
+local v_u_3 = game:GetService("SocialService")
+return {
+	["init"] = function(_) -- name: init
+		-- upvalues: (copy) v_u_2, (copy) v_u_1, (copy) v_u_3
+		v_u_2.Triggered:Connect(function(p4)
+			-- upvalues: (ref) v_u_1, (ref) v_u_3
+			if p4 == v_u_1 then
+				v_u_3:PromptFeedbackSubmissionAsync()
+			end
+		end)
+	end
+}

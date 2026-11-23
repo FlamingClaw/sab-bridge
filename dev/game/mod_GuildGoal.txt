@@ -1,0 +1,84 @@
+-- DATA
+{
+  dailyMax = 960,
+  pointsUpTo = function(function: 0xacf3458430696b3b),
+  reached = function(function: 0x078c80aba7db7885),
+  tiers = {
+    [1] = {
+      points = 60,
+      quests = 10,
+    },
+    [2] = {
+      points = 90,
+      quests = 25,
+    },
+    [3] = {
+      points = 150,
+      quests = 50,
+    },
+    [4] = {
+      points = 180,
+      quests = 80,
+    },
+    [5] = {
+      points = 240,
+      quests = 120,
+    },
+    [6] = {
+      points = 240,
+      quests = 160,
+    },
+  },
+}
+
+-- DECOMPILED
+local v_u_9 = {
+	["tiers"] = {
+		{
+			["quests"] = 10,
+			["points"] = 60
+		},
+		{
+			["quests"] = 25,
+			["points"] = 90
+		},
+		{
+			["quests"] = 50,
+			["points"] = 150
+		},
+		{
+			["quests"] = 80,
+			["points"] = 180
+		},
+		{
+			["quests"] = 120,
+			["points"] = 240
+		},
+		{
+			["quests"] = 160,
+			["points"] = 240
+		}
+	},
+	["reached"] = function(p1) -- name: reached
+		-- upvalues: (copy) v_u_9
+		local v2 = 0
+		for v3, v4 in v_u_9.tiers do
+			if v4.quests > p1 then
+				continue
+			end
+			v2 = v3
+		end
+		return v2
+	end,
+	["pointsUpTo"] = function(p5) -- name: pointsUpTo
+		-- upvalues: (copy) v_u_9
+		local v6 = #v_u_9.tiers
+		local v7 = 0
+		for v8 = 1, math.min(p5, v6) do
+			v7 = v7 + v_u_9.tiers[v8].points
+		end
+		return v7
+	end
+}
+v_u_9.dailyMax = v_u_9.pointsUpTo(#v_u_9.tiers)
+return v_u_9

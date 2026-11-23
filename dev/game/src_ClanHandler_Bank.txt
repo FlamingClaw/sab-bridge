@@ -1,0 +1,797 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("SoundService")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = game:GetService("Players")
+local v5 = v1:WaitForChild("Modules")
+local v_u_6 = require(v5:WaitForChild("ClanConfig"))
+local v_u_7 = require(v5:WaitForChild("GuildBank"))
+local v_u_8 = require(script.Parent:WaitForChild("Data"))
+local v_u_9 = require(script.Parent:WaitForChild("Panel"))
+local v_u_10 = v_u_9.pages:WaitForChild("Bank")
+local v_u_11 = v_u_10:WaitForChild("Header")
+local v_u_12 = v_u_10:WaitForChild("List")
+local v_u_13 = v_u_12:WaitForChild("Goal")
+local v14 = v_u_10:WaitForChild("Templates")
+local v_u_15 = v14:WaitForChild("Row")
+local v_u_16 = v14:WaitForChild("Card")
+local v_u_17 = v14:WaitForChild("LogRow")
+local v_u_18 = v14:WaitForChild("DonorRow")
+local v_u_19 = v_u_12:WaitForChild("BuysTitle")
+local v_u_20 = v_u_9.overlay:WaitForChild("Donate")
+local v_u_21 = v1:WaitForChild("SFX"):WaitForChild("notification")
+local v_u_22 = v_u_13:WaitForChild("DonateAmount")
+local v_u_23 = v_u_13:WaitForChild("DonateCustom")
+local v_u_24 = v_u_13:WaitForChild("Rules")
+local v_u_25 = v_u_24.Text
+local v_u_26 = 0
+local v_u_27 = {
+	["Donate50"] = 50,
+	["Donate250"] = 250,
+	["DonateAll"] = "all"
+}
+local v_u_28 = Color3.fromRGB(214, 96, 80)
+local v_u_29 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local v_u_30 = Color3.fromRGB(122, 114, 106)
+local v_u_31 = Color3.fromRGB(86, 170, 62)
+local v_u_32 = Color3.fromRGB(240, 170, 30)
+local v_u_33 = ColorSequence.new(Color3.fromRGB(255, 246, 214), Color3.fromRGB(255, 222, 140))
+local v_u_34 = nil
+local v_u_35 = ""
+local v_u_36 = false
+local v_u_37 = (-1 / 0)
+local v_u_38 = {}
+local v_u_39 = Instance.new("NumberValue")
+local v_u_40 = nil
+local v_u_41 = nil
+local v_u_42 = nil
+local v_u_43 = {
+	["cardStroke"] = v_u_16.UIStroke.Color,
+	["cardThickness"] = v_u_16.UIStroke.Thickness,
+	["cardFill"] = v_u_16.UIGradient.Color,
+	["req"] = v_u_16.Req.TextColor3,
+	["sub"] = v_u_16.Sub.TextColor3,
+	["buyFace"] = v_u_16.BuyButton.Face.UIGradient.Color,
+	["buyStroke"] = v_u_16.BuyButton.UIStroke.Color,
+	["buyText"] = v_u_16.BuyButton.TextLabel.UIStroke.Color,
+	["buyColor"] = v_u_16.BuyButton.BackgroundColor3
+}
+local v_u_44 = {}
+local v_u_45 = nil
+local function v_u_50(p46) -- name: commas
+	local v47 = math.floor(p46)
+	local v48 = tostring(v47)
+	repeat
+		local v49
+		v48, v49 = string.gsub(v48, "^(-?%d+)(%d%d%d)", "%1,%2")
+	until v49 == 0
+	return v48
+end
+local function v_u_61(p51, p52, p53) -- name: setButton
+	-- upvalues: (copy) v_u_8, (copy) v_u_43, (copy) v_u_29, (copy) v_u_30
+	v_u_8.setText(p51, p53)
+	p51.Active = p52
+	p51.AutoButtonColor = p52
+	local v54 = p51.Face.UIGradient
+	local v55
+	if p52 then
+		v55 = v_u_43.buyFace
+	else
+		v55 = v_u_29
+	end
+	v54.Color = v55
+	local v56 = p51.UIStroke
+	local v57
+	if p52 then
+		v57 = v_u_43.buyStroke
+	else
+		v57 = v_u_30
+	end
+	v56.Color = v57
+	local v58 = p51.TextLabel.UIStroke
+	local v59
+	if p52 then
+		v59 = v_u_43.buyText
+	else
+		v59 = v_u_30
+	end
+	v58.Color = v59
+	local v60
+	if p52 then
+		v60 = v_u_43.buyColor
+	else
+		v60 = v_u_30
+	end
+	p51.BackgroundColor3 = v60
+end
+local function v_u_71(p62, p63) -- name: arrowText
+	-- upvalues: (copy) v_u_7, (copy) v_u_6
+	if v_u_7.maxLevel(p62) <= p63 then
+		return ("%* (max)"):format((v_u_7.upgradeText(p62, p63)))
+	else
+		local v64 = p63 + 1
+		if p62 == "members" then
+			return ("%* \226\134\146 %* members"):format(v_u_6.maxMembers + p63, v_u_6.maxMembers + v64)
+		elseif p62 == "vices" then
+			return ("%* \226\134\146 %* Vice Captains"):format(v_u_6.maxBakers + p63, v_u_6.maxBakers + v64)
+		elseif p62 == "luck" then
+			local v65 = v_u_7.luckEvery
+			if p63 == 0 then
+				return ("None \226\134\146 +1 roll / %* pulls"):format(v65[1])
+			else
+				return ("+1 roll / %* \226\134\146 %* pulls"):format(v65[p63], v65[v64])
+			end
+		else
+			local v66 = v_u_7.glazeStep
+			local v67 = "Golden chance"
+			if p62 == "money" then
+				v66 = v_u_7.moneyStep
+				v67 = "income"
+			elseif p62 == "wax" then
+				v66 = v_u_7.waxStep
+				v67 = "wax speed"
+			end
+			local v68 = p63 * v66 * 100
+			local v69 = math.round(v68)
+			local v70 = v64 * v66 * 100
+			return ("+%*%% \226\134\146 +%*%% %*"):format(v69, math.round(v70), v67)
+		end
+	end
+end
+local function v_u_78(p72) -- name: ago
+	local v73 = workspace:GetServerTimeNow() - (p72 or 0)
+	local v74 = math.max(0, v73)
+	if v74 < 60 then
+		return "just now"
+	elseif v74 < 3600 then
+		local v75 = v74 / 60
+		return ("%*m ago"):format((math.floor(v75)))
+	elseif v74 < 86400 then
+		local v76 = v74 / 3600
+		return ("%*h ago"):format((math.floor(v76)))
+	else
+		local v77 = v74 / 86400
+		return ("%*d ago"):format((math.floor(v77)))
+	end
+end
+local function v_u_81(p79, p80) -- name: hasBuy
+	-- upvalues: (copy) v_u_7
+	if p80.kind == "boost" then
+		return (p79.boosts[p80.id] or 0) > workspace:GetServerTimeNow()
+	else
+		return v_u_7.level({
+			["up"] = p79.up
+		}, p80.id) >= p80.level
+	end
+end
+local function v_u_90(p82) -- name: shownBank
+	-- upvalues: (ref) v_u_34, (copy) v_u_38, (copy) v_u_81, (copy) v_u_7, (copy) v_u_4
+	if not p82 then
+		return p82
+	end
+	local v83 = workspace:GetServerTimeNow()
+	local v84 = table.clone(p82)
+	v84.up = table.clone(p82.up)
+	v84.boosts = table.clone(p82.boosts)
+	v84.log = table.clone(p82.log)
+	if v_u_34 ~= nil then
+		local v85
+		if v_u_34 == "" then
+			v85 = nil
+		else
+			v85 = v_u_34
+		end
+		v84.goal = v85
+	end
+	for v86 = #v_u_38, 1, -1 do
+		local v87 = v_u_38[v86]
+		if v_u_81(p82, v87) or v87.done and os.clock() - v87.at > 15 then
+			table.remove(v_u_38, v86)
+		else
+			v84.bank = v84.bank - v87.cost
+			if v87.kind == "boost" then
+				v84.boosts[v87.id] = v83 + v_u_7.boostMinutes * 60
+			else
+				v84.up[v87.id] = v87.level
+				if v84.goal == v87.cardId and v_u_7.nextBuy(v87.cardId, {
+					["up"] = v84.up
+				}).maxed then
+					v84.goal = nil
+				end
+			end
+			local v88 = v84.log
+			local v89 = {
+				["k"] = "b",
+				["n"] = nil,
+				["un"] = nil,
+				["x"] = nil,
+				["a"] = nil,
+				["t"] = nil,
+				["n"] = v_u_4.LocalPlayer.DisplayName,
+				["un"] = v_u_4.LocalPlayer.Name,
+				["x"] = v87.name,
+				["a"] = v87.cost,
+				["t"] = v83
+			}
+			table.insert(v88, 1, v89)
+		end
+	end
+	return v84
+end
+local function v_u_96(p91) -- name: paintBank
+	-- upvalues: (copy) v_u_11, (copy) v_u_8, (ref) v_u_42, (copy) v_u_13, (copy) v_u_50
+	local v92 = p91 + 0.5
+	local v93 = math.floor(v92)
+	local v94 = math.max(0, v93)
+	v_u_11.Bank.Value.Text = ("\226\173\144 %*"):format((v_u_8.short(v94)))
+	if v_u_42 then
+		local v95 = v_u_42
+		v_u_13.Bar.Label.Text = ("\226\173\144 %* / %*"):format(v_u_50((math.min(v94, v95))), (v_u_50(v_u_42)))
+		v_u_8.fill(v_u_13.Bar, v94 / v_u_42)
+	else
+		v_u_13.Bar.Label.Text = ("\226\173\144 %* in the bank"):format((v_u_50(v94)))
+		v_u_8.fill(v_u_13.Bar, 0)
+	end
+end
+local function v_u_99(p97) -- name: setBank
+	-- upvalues: (ref) v_u_40, (copy) v_u_96, (copy) v_u_39, (ref) v_u_41, (copy) v_u_10, (copy) v_u_3
+	if v_u_40 == p97 then
+		v_u_96(v_u_39.Value)
+		return
+	else
+		local v98 = v_u_40 == nil
+		v_u_40 = p97
+		if v_u_41 then
+			v_u_41:Cancel()
+			v_u_41 = nil
+		end
+		if v98 or not v_u_10.Visible then
+			v_u_39.Value = p97
+			v_u_96(p97)
+		else
+			v_u_41 = v_u_3:Create(v_u_39, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				["Value"] = p97
+			})
+			v_u_41:Play()
+		end
+	end
+end
+v_u_39.Changed:Connect(v_u_96)
+local function v_u_104(p100) -- name: heldText
+	-- upvalues: (copy) v_u_4
+	local v101 = v_u_4.LocalPlayer:GetAttribute((("GuildHeld%*%*"):format(string.upper((string.sub(p100, 1, 1))), (string.sub(p100, 2)))))
+	if typeof(v101) == "number" and v101 > 0 then
+		local v102 = v101 / 60
+		local v103 = math.ceil(v102)
+		if p100 == "potion" then
+			return ("Next for you: %*m"):format(v103)
+		else
+			return ("Next: your own %*m"):format(v103)
+		end
+	else
+		return p100 == "potion" and "Waits for your potion" or "Pauses your own"
+	end
+end
+local function v_u_136(p105, p106, p107, p108, p109, p110) -- name: paintCard
+	-- upvalues: (copy) v_u_7, (copy) v_u_50, (copy) v_u_8, (copy) v_u_32, (copy) v_u_43, (copy) v_u_33, (copy) v_u_31, (copy) v_u_104, (copy) v_u_71, (copy) v_u_28, (copy) v_u_61
+	local v111 = {
+		["up"] = p109.up
+	}
+	local v112 = v_u_7.nextBuy(p106, v111)
+	local v113 = p109.goal == p106
+	local v114 = nil
+	local v115 = nil
+	local v116 = ("\226\173\144 %*\nOnly the Captain can buy this"):format((v_u_50(v112.cost)))
+	p105.ArtBack.Art.Image = p108.art
+	p105.Title.Text = p108.text
+	p105.Goal.Visible = v113
+	local v117 = p105.PinButton
+	local v118 = p109.captain
+	if v118 then
+		v118 = not v112.maxed
+		if v118 then
+			v118 = not v113
+		end
+	end
+	v117.Visible = v118
+	v_u_8.setText(p105.PinButton, "Set as goal")
+	local v119 = p105.UIStroke
+	local v120
+	if v113 then
+		v120 = v_u_32
+	else
+		v120 = v_u_43.cardStroke
+	end
+	v119.Color = v120
+	local v121 = p105.UIStroke
+	local v122
+	if v113 then
+		v122 = v_u_43.cardThickness * 2.5
+	else
+		v122 = v_u_43.cardThickness
+	end
+	v121.Thickness = v122
+	local v123 = p105.UIGradient
+	local v124
+	if v113 then
+		v124 = v_u_33
+	else
+		v124 = v_u_43.cardFill
+	end
+	v123.Color = v124
+	if p107 == "boost" then
+		local v125 = p109.boosts[p108.id] or 0
+		local v126 = workspace:GetServerTimeNow() < v125
+		p105.Type.Label.Text = "Boost"
+		local v127 = p105.Sub
+		local v128
+		if v126 then
+			v128 = ("Running! %* left"):format((v_u_8.untilText(v125)))
+		else
+			v128 = ("%*, %* min"):format(v_u_7.boostText(p108.id), v_u_7.boostMinutes)
+		end
+		v127.Text = v128
+		local v129 = p105.Sub
+		local v130
+		if v126 then
+			v130 = v_u_31
+		else
+			v130 = v_u_43.sub
+		end
+		v129.TextColor3 = v130
+		p105.Req.Text = v_u_104(p108.id)
+		p105.Req.TextColor3 = v_u_43.req
+		if v126 then
+			v115 = "Running"
+			v114 = false
+		end
+	else
+		local v131 = v_u_7.level(v111, p108.id)
+		p105.Type.Label.Text = ("Lv %*/%*"):format(v131, (v_u_7.maxLevel(p108.id)))
+		p105.Sub.Text = v_u_71(p108.id, v131)
+		p105.Sub.TextColor3 = v_u_43.sub
+		if v112.maxed then
+			p105.Req.Text = p108.id ~= "members" and "Maxed!" or ("Max: %* members"):format((v_u_7.maxMembers(v111)))
+			p105.Req.TextColor3 = v_u_43.req
+			v115 = "Maxed"
+			v116 = "Maxed!"
+			v114 = false
+		else
+			local v132 = p110 < v112.gate
+			p105.Req.Text = ("Needs Guild Lv %*"):format(v112.gate)
+			local v133 = p105.Req
+			local v134
+			if v132 then
+				v134 = v_u_28
+			else
+				v134 = v_u_43.req
+			end
+			v133.TextColor3 = v134
+			if v132 then
+				v115 = ("\240\159\148\146 \226\173\144 %*"):format((v_u_50(v112.cost)))
+				v114 = false
+			end
+		end
+	end
+	if v115 == nil then
+		local v135 = v112.cost - p109.bank
+		if v135 > 0 then
+			v115 = ("Need \226\173\144 %* more"):format((v_u_8.short(v135)))
+			v114 = false
+		else
+			v115 = ("Buy \226\173\144 %*"):format((v_u_50(v112.cost)))
+			v114 = true
+		end
+	end
+	p105.BuyButton.Visible = p109.captain
+	p105.CaptainOnly.Visible = not p109.captain
+	p105.CaptainOnly.Text = v116
+	v_u_61(p105.BuyButton, v114, v115)
+end
+local function v_u_157(p137, p138, p139, p140, p141, p142) -- name: fillRows
+	-- upvalues: (copy) v_u_12, (copy) v_u_15, (copy) v_u_16, (copy) v_u_8, (copy) v_u_90, (copy) v_u_7, (copy) v_u_9, (copy) v_u_50, (copy) v_u_44, (ref) v_u_34, (ref) v_u_35, (ref) v_u_36, (copy) v_u_136
+	for v143, v144 in p140 do
+		local v_u_145 = ("%*:%*"):format(p139, v144.id)
+		local v146 = v143 / 4
+		local v147 = ("%*%*"):format(p137, (math.ceil(v146)))
+		local v148 = v143 / 4
+		local v149 = p138 + math.ceil(v148) - 1
+		local v150 = v_u_12:FindFirstChild(v147)
+		if not v150 then
+			v150 = v_u_15:Clone()
+			v150.Name = v147
+			v150.LayoutOrder = v149
+			v150.Visible = true
+			v150.Parent = v_u_12
+		end
+		local v151 = v150:FindFirstChild(v_u_145)
+		if not v151 then
+			local v_u_152 = v_u_16:Clone()
+			v_u_152.Name = v_u_145
+			v_u_152.LayoutOrder = v143
+			v_u_152.Visible = true
+			v_u_152.BuyButton.Activated:Connect(function()
+				-- upvalues: (ref) v_u_152, (ref) v_u_8, (ref) v_u_90, (ref) v_u_7, (copy) v_u_145, (ref) v_u_9, (ref) v_u_50, (ref) v_u_44
+				if v_u_152.BuyButton.Active then
+					v_u_8.click()
+					local v153 = v_u_90(v_u_8.state.bank)
+					local v154 = v_u_7.nextBuy(v_u_145, {
+						["up"] = v153.up
+					}).cost
+					v_u_9.confirm(("Spend \226\173\144 %* of the guild bank on %*?"):format(v_u_50(v154), (v_u_7.buyName(v_u_145, {
+						["up"] = v153.up
+					}))), function()
+						-- upvalues: (ref) v_u_44, (ref) v_u_145
+						v_u_44.buy(v_u_145)
+					end)
+				end
+			end)
+			v_u_152.PinButton.Activated:Connect(function()
+				-- upvalues: (ref) v_u_8, (ref) v_u_34, (ref) v_u_35, (copy) v_u_145, (ref) v_u_44, (ref) v_u_36
+				local v155 = v_u_8.state.bank
+				if v155 then
+					v_u_8.click()
+					if v_u_34 == nil then
+						v_u_35 = v155.goal or ""
+					end
+					local v156
+					if v_u_34 == nil then
+						v156 = v155.goal or ""
+					else
+						v156 = v_u_34
+					end
+					v_u_34 = v156 == v_u_145 and "" or v_u_145
+					v_u_44.render(v_u_8.state)
+					if not v_u_36 then
+						task.spawn(v_u_44.sendGoal)
+					end
+				end
+			end)
+			v_u_152.Parent = v150
+			v151 = v_u_152
+		end
+		v_u_136(v151, v_u_145, p139, v144, p141, p142)
+	end
+end
+local function v_u_173(p158, p159) -- name: renderGoal
+	-- upvalues: (copy) v_u_7, (copy) v_u_13, (ref) v_u_42, (copy) v_u_96, (copy) v_u_39, (copy) v_u_50, (copy) v_u_27, (copy) v_u_61, (copy) v_u_22, (copy) v_u_23
+	local v160 = {
+		["up"] = p159.up
+	}
+	local v161 = v_u_7.parse(p159.goal)
+	if v161 then
+		v161 = v_u_7.nextBuy(p159.goal, v160)
+	end
+	if v161 and (not v161.maxed and v161.cost > 0) then
+		v_u_13.Title.Text = ("Saving for: %*"):format((v_u_7.buyName(p159.goal, v160)))
+		v_u_42 = v161.cost
+	else
+		v_u_13.Title.Text = p159.captain and "Tip: tap Set as goal on a card" or "Guild Bank"
+		v_u_42 = nil
+	end
+	v_u_96(v_u_39.Value)
+	local v162 = p158.points or 0
+	local v163 = math.floor(v162)
+	v_u_13.DonateTitle.Text = ("Donate \194\183 you have \226\173\144 %*"):format((v_u_50(v163)))
+	for v164, v165 in v_u_27 do
+		local v166 = v_u_13:FindFirstChild(v164)
+		local v167
+		if v165 == "all" then
+			v167 = v163 > 0
+		else
+			v167 = v165 <= v163
+		end
+		v_u_61(v166, v167, v165 == "all" and "All" or ("\226\173\144 %*"):format(v165))
+	end
+	local v168 = v_u_22.Text
+	local v169 = tonumber(v168)
+	local v170 = v_u_61
+	local v171 = v_u_23
+	local v172
+	if v169 == nil or v169 <= 0 then
+		v172 = false
+	else
+		v172 = v169 <= v163
+	end
+	v170(v171, v172, "Donate")
+end
+local v_u_174 = Color3.fromRGB(190, 86, 70)
+local function v_u_182(p175, p176, p177, p178, p179, p180) -- name: addRow
+	-- upvalues: (copy) v_u_18, (copy) v_u_12
+	local v181 = v_u_18:Clone()
+	v181.Name = "LogRow"
+	v181.LayoutOrder = p175
+	v181.Visible = true
+	v181.Avatar.Image = not p176 and "" or ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(p176)
+	v181:FindFirstChild("Name").Text = p177
+	v181.Info.Text = p178
+	v181.Total.Text = p179
+	if p180 then
+		v181.Total.TextColor3 = p180
+	end
+	v181.Parent = v_u_12
+end
+local function v_u_198(p183) -- name: renderLog
+	-- upvalues: (copy) v_u_12, (copy) v_u_17, (copy) v_u_50, (copy) v_u_78, (copy) v_u_8, (copy) v_u_18, (copy) v_u_182, (copy) v_u_174, (copy) v_u_19
+	for _, v184 in v_u_12:GetChildren() do
+		if v184.Name ~= "LogRow" then
+			continue
+		end
+		v184:Destroy()
+	end
+	local v185 = p183.donors or {}
+	if #v185 == 0 then
+		local v186 = v_u_17:Clone()
+		v186.LayoutOrder = 101
+		v186.Visible = true
+		v186.Text.Text = "No donations yet. Be the first to chip in!"
+		v186.Parent = v_u_12
+	end
+	for v187, v188 in v185 do
+		local v189 = v188.c or 1
+		local v190
+		if v189 > 1 then
+			v190 = ("%* donations \194\183 last \226\173\144 %* \194\183 %*"):format(v189, v_u_50(v188.l or 0), (v_u_78(v188.t)))
+		else
+			v190 = ("1 donation \194\183 %*"):format((v_u_78(v188.t)))
+		end
+		local v191 = 100 + v187
+		local v192 = v188.u
+		local v193 = v_u_8.withUser(v188.n, v188.un)
+		local v194 = ("\226\173\144 %*"):format((v_u_50(v188.a or 0)))
+		local v195 = v_u_18:Clone()
+		v195.Name = "LogRow"
+		v195.LayoutOrder = v191
+		v195.Visible = true
+		v195.Avatar.Image = not v192 and "" or ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v192)
+		v195:FindFirstChild("Name").Text = v193
+		v195.Info.Text = v190
+		v195.Total.Text = v194
+		v195.Parent = v_u_12
+	end
+	local v196 = 0
+	for _, v197 in p183.log or {} do
+		if v196 >= 6 then
+			break
+		end
+		if v197.k ~= "b" then
+			continue
+		end
+		v196 = v196 + 1
+		v_u_182(v196 + 310, v197.u, v_u_8.withUser(v197.n, v197.un), ("bought %* \194\183 %*"):format(v197.x, (v_u_78(v197.t))), ("-\226\173\144 %*"):format((v_u_50(v197.a or 0))), v_u_174)
+	end
+	v_u_19.Visible = v196 > 0
+end
+local function v_u_203(p199) -- name: render
+	-- upvalues: (copy) v_u_90, (copy) v_u_11, (copy) v_u_8, (copy) v_u_173, (copy) v_u_99, (copy) v_u_157, (copy) v_u_7, (copy) v_u_198
+	local v200 = p199.bank
+	if p199.inClan and v200 then
+		local v201 = v_u_90(v200)
+		local v202 = p199.clan.level
+		v_u_11.Points.Value.Text = ("\226\173\144 %*"):format((v_u_8.short(p199.points or 0)))
+		v_u_11.Level.Value.Text = ("Lv %*"):format(v202)
+		v_u_173(p199, v201)
+		v_u_99(v201.bank)
+		v_u_157("BoostRow", 4, "boost", v_u_7.boosts, v201, v202)
+		v_u_157("UpRow", 6, "up", v_u_7.upgrades, v201, v202)
+		v_u_198(v201)
+	end
+end
+v_u_44.render = v_u_203
+function v_u_44.sendGoal() -- name: sendGoal
+	-- upvalues: (ref) v_u_36, (ref) v_u_34, (ref) v_u_37, (ref) v_u_35, (copy) v_u_8, (copy) v_u_203
+	v_u_36 = true
+	while v_u_34 ~= nil do
+		local v204 = 2.2 - (os.clock() - v_u_37)
+		if v204 > 0 then
+			task.wait(v204)
+		end
+		local v205 = v_u_34
+		if v205 == nil then
+			break
+		end
+		if v205 == v_u_35 then
+			v_u_34 = nil
+			break
+		end
+		v_u_37 = os.clock()
+		local v206 = v_u_8.request("bankPin", v205)
+		if v206.ok then
+			v_u_35 = v205
+		end
+		if v_u_34 ~= v205 then
+			continue
+		end
+		v_u_34 = nil
+		if v206.ok or v206.reason then
+			continue
+		end
+		v_u_8.alert("Couldn\'t set the goal. Try again in a moment.")
+	end
+	if v_u_8.state.bank then
+		local v207 = v_u_8.state.bank
+		local v208
+		if v_u_35 == "" then
+			v208 = nil
+		else
+			v208 = v_u_35
+		end
+		v207.goal = v208
+		v_u_203(v_u_8.state)
+	end
+	v_u_36 = false
+end
+function v_u_44.buy(p_u_209) -- name: buy
+	-- upvalues: (copy) v_u_90, (copy) v_u_8, (copy) v_u_7, (copy) v_u_38, (copy) v_u_203
+	local v210 = v_u_90(v_u_8.state.bank)
+	local v211, v212 = v_u_7.parse(p_u_209)
+	if v210 and v211 then
+		local v213 = {
+			["up"] = v210.up
+		}
+		local v_u_214 = {
+			["cardId"] = p_u_209,
+			["kind"] = v211,
+			["id"] = v212.id,
+			["cost"] = v_u_7.nextBuy(p_u_209, v213).cost,
+			["level"] = v_u_7.level(v213, v212.id) + 1,
+			["name"] = v_u_7.buyName(p_u_209, v213),
+			["at"] = os.clock()
+		}
+		local v215 = v_u_38
+		table.insert(v215, v_u_214)
+		v_u_203(v_u_8.state)
+		task.spawn(function()
+			-- upvalues: (ref) v_u_8, (copy) p_u_209, (copy) v_u_214, (ref) v_u_38, (ref) v_u_203
+			local v216 = v_u_8.request("bankBuy", p_u_209)
+			if v216.ok then
+				v_u_214.done = true
+				v_u_214.at = os.clock()
+			else
+				local v217 = table.find(v_u_38, v_u_214)
+				if v217 then
+					table.remove(v_u_38, v217)
+				end
+				if not v216.reason then
+					v_u_8.alert("Couldn\'t buy that. Try again in a moment.")
+				end
+				v_u_203(v_u_8.state)
+			end
+		end)
+	end
+end
+local function v_u_225(p218) -- name: openDonate
+	-- upvalues: (copy) v_u_8, (copy) v_u_22, (ref) v_u_45, (copy) v_u_9, (copy) v_u_20, (copy) v_u_50
+	local v219 = v_u_8.state
+	local v220 = v219.points or 0
+	local v221 = math.floor(v220)
+	local v222
+	if p218 == "all" then
+		v222 = v221
+	elseif p218 == "custom" then
+		local v223 = v_u_22.Text
+		v222 = tonumber(v223) or 0
+	else
+		v222 = p218
+	end
+	local v224 = v219.clan and v_u_8.fullName(v219.clan.name, v219.clan.tag) or "your guild"
+	if v222 > 0 and v221 >= v222 then
+		v_u_45 = {
+			["choice"] = p218,
+			["amount"] = v222
+		}
+		v_u_9.showOverlay("Donate")
+		v_u_20.Text.Text = ("Donate \226\173\144 %* to %*?"):format(v_u_50(v222), v224)
+		v_u_20.Note.Text = "Donations can\'t be taken back."
+		v_u_8.setText(v_u_20.YesButton, (("Donate \226\173\144 %*"):format((v_u_50(v222)))))
+	end
+end
+function v_u_44.onEvent(p226) -- name: onEvent
+	-- upvalues: (copy) v_u_2, (copy) v_u_21
+	if p226 == "bought" then
+		v_u_2:PlayLocalSound(v_u_21)
+	end
+end
+function v_u_44.init() -- name: init
+	-- upvalues: (copy) v_u_9, (copy) v_u_203, (copy) v_u_27, (copy) v_u_13, (copy) v_u_8, (copy) v_u_225, (copy) v_u_22, (copy) v_u_173, (copy) v_u_90, (copy) v_u_23, (copy) v_u_50, (copy) v_u_20, (ref) v_u_45, (ref) v_u_26, (copy) v_u_24, (copy) v_u_25, (copy) v_u_10
+	v_u_9.register("Bank", v_u_203)
+	for v227, v_u_228 in v_u_27 do
+		local v_u_229 = v_u_13:WaitForChild(v227)
+		v_u_229.Activated:Connect(function()
+			-- upvalues: (copy) v_u_229, (ref) v_u_8, (ref) v_u_225, (copy) v_u_228
+			if v_u_229.Active then
+				v_u_8.click()
+				v_u_225(v_u_228)
+			end
+		end)
+	end
+	v_u_22:GetPropertyChangedSignal("Text"):Connect(function()
+		-- upvalues: (ref) v_u_22, (ref) v_u_8, (ref) v_u_173, (ref) v_u_90
+		local v230 = string.gsub(v_u_22.Text, "%D", "")
+		local v231 = string.gsub(v230, "^0+", "")
+		local v232 = string.sub(v231, 1, 12)
+		if v232 == v_u_22.Text then
+			if v_u_8.state.bank then
+				v_u_173(v_u_8.state, (v_u_90(v_u_8.state.bank)))
+			end
+		else
+			v_u_22.Text = v232
+		end
+	end)
+	v_u_23.Activated:Connect(function()
+		-- upvalues: (ref) v_u_22, (ref) v_u_8, (ref) v_u_50, (ref) v_u_225
+		local v233 = v_u_22.Text
+		local v234 = tonumber(v233)
+		local v235 = v_u_8.state.points or 0
+		local v236 = math.floor(v235)
+		v_u_8.click()
+		if v234 and v234 > 0 then
+			if v236 < v234 then
+				v_u_8.alert((("You have \226\173\144 %*, not enough for \226\173\144 %*."):format(v_u_50(v236), (v_u_50(v234)))))
+			else
+				v_u_225("custom")
+			end
+		else
+			v_u_8.alert("Type how many Guild Points to donate.")
+			return
+		end
+	end)
+	v_u_20:WaitForChild("YesButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_9, (ref) v_u_45, (ref) v_u_203, (ref) v_u_26, (ref) v_u_24, (ref) v_u_25, (ref) v_u_22
+		v_u_8.click()
+		v_u_9.hideOverlay()
+		local v237 = v_u_45
+		v_u_45 = nil
+		if v237 then
+			local v238 = v_u_8.state
+			v238.points = (v238.points or 0) - v237.amount
+			if v238.bank then
+				local v239 = v238.bank
+				v239.bank = v239.bank + v237.amount
+				v238.bank.pending = (v238.bank.pending or 0) + v237.amount
+			end
+			v_u_203(v238)
+			local v240 = v_u_8.requestQuiet("bankDonate", v237.choice, v237.amount)
+			if v240.ok and v240.text then
+				local v241 = v240.text
+				v_u_26 = v_u_26 + 1
+				local v_u_242 = v_u_26
+				v_u_24.Text = v241
+				task.delay(4, function()
+					-- upvalues: (ref) v_u_26, (copy) v_u_242, (ref) v_u_24, (ref) v_u_25
+					if v_u_26 == v_u_242 then
+						v_u_24.Text = v_u_25
+					end
+				end)
+			end
+			if v240.ok and v237.choice == "custom" then
+				v_u_22.Text = ""
+			end
+			if not v240.ok and v_u_8.state == v238 then
+				v238.points = v238.points + v237.amount
+				if v238.bank then
+					local v243 = v238.bank
+					v243.bank = v243.bank - v237.amount
+					local v244 = v238.bank
+					v244.pending = v244.pending - v237.amount
+				end
+				v_u_203(v238)
+			end
+		end
+	end)
+	v_u_20:WaitForChild("NoButton").Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_45, (ref) v_u_9
+		v_u_8.click()
+		v_u_45 = nil
+		v_u_9.hideOverlay()
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_10, (ref) v_u_8, (ref) v_u_203
+		while true do
+			repeat
+				task.wait(20)
+			until v_u_10.Visible and v_u_8.state.bank
+			v_u_203(v_u_8.state)
+		end
+	end)
+end
+return v_u_44

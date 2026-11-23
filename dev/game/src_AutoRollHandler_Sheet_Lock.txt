@@ -1,0 +1,38 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+return {
+	["new"] = function(p2, p_u_3, p_u_4) -- name: new
+		-- upvalues: (copy) v_u_1
+		local v_u_5 = p_u_3:WaitForChild("AutoRollLock")
+		local v_u_6 = p2:WaitForChild("AutoRollShade")
+		local v_u_7 = p2:WaitForChild("UIScale")
+		local function v14() -- name: place
+			-- upvalues: (copy) p_u_4, (copy) v_u_5, (copy) v_u_6, (copy) v_u_7, (copy) p_u_3
+			local v8 = p_u_4.locked()
+			v_u_5.Visible = v8
+			v_u_6.Visible = v8
+			if v8 then
+				local v9 = v_u_7.Scale
+				local v10 = math.max(v9, 0.01)
+				local v11 = v_u_5.AbsolutePosition.Y + v_u_5.AbsoluteSize.Y - p_u_3.AbsolutePosition.Y
+				local v12 = p_u_3.AbsoluteSize.Y
+				local v13 = math.clamp(v11, 0, v12) / v10
+				v_u_6.AnchorPoint = p_u_3.AnchorPoint
+				v_u_6.Position = p_u_3.Position + UDim2.fromOffset(0, v13)
+				v_u_6.Size = p_u_3.Size - UDim2.fromOffset(0, v13)
+			end
+		end
+		v_u_5.Activated:Connect(function()
+			-- upvalues: (copy) p_u_4
+			p_u_4.click()
+			p_u_4.promptPass()
+		end)
+		v_u_5:GetPropertyChangedSignal("AbsolutePosition"):Connect(v14)
+		p_u_3:GetPropertyChangedSignal("AbsoluteSize"):Connect(v14)
+		p_u_3:GetPropertyChangedSignal("AbsolutePosition"):Connect(v14)
+		v_u_1:GetAttributeChangedSignal("AutoRoll"):Connect(v14)
+		v14()
+		return {
+			["refresh"] = v14
+		}
+	end
+}

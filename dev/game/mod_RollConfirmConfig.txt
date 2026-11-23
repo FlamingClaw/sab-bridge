@@ -1,0 +1,186 @@
+-- DATA
+{
+  DefaultMode = "NewBest",
+  Descriptions = {
+    NewBest = "Asks before you roll away a new best",
+    Off = "Never asks before a roll",
+    Top10 = "Asks before you roll away a top 10 butter",
+    Upgrade = "Asks before you roll away an upgrade",
+  },
+  Labels = {
+    NewBest = "New best",
+    Off = "Off",
+    Top10 = "Top 10",
+    Upgrade = "Upgrade",
+  },
+  Modes = {
+    [1] = "Off",
+    [2] = "NewBest",
+    [3] = "Top10",
+    [4] = "Upgrade",
+  },
+  TopCount = 10,
+  askReason = function(function: 0xe3e6bb24250eeb9a),
+  isMode = function(function: 0x844b38452e593177),
+  minRarity = "Rare",
+}
+
+-- DECOMPILED
+local v1 = script.Parent
+local v_u_2 = require(v1:WaitForChild("SquishyInfo"))
+local v_u_3 = require(v1:WaitForChild("SquishyRNG"))
+local v_u_6 = {
+	["minRarity"] = "Rare",
+	["Modes"] = nil,
+	["DefaultMode"] = "NewBest",
+	["Labels"] = nil,
+	["Descriptions"] = nil,
+	["TopCount"] = 10,
+	["Modes"] = {
+		"Off",
+		"NewBest",
+		"Top10",
+		"Upgrade"
+	},
+	["Labels"] = {
+		["Off"] = "Off",
+		["NewBest"] = "New best",
+		["Top10"] = "Top 10",
+		["Upgrade"] = "Upgrade"
+	},
+	["Descriptions"] = {
+		["Off"] = "Never asks before a roll",
+		["NewBest"] = "Asks before you roll away a new best",
+		["Top10"] = "Asks before you roll away a top 10 butter",
+		["Upgrade"] = "Asks before you roll away an upgrade"
+	},
+	["isMode"] = function(p4) -- name: isMode
+		-- upvalues: (copy) v_u_6
+		local v5
+		if type(p4) == "string" then
+			v5 = table.find(v_u_6.Modes, p4) ~= nil
+		else
+			v5 = false
+		end
+		return v5
+	end
+}
+local function v_u_31(p7, p8, p9) -- name: stackReason
+	-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_6
+	local v10 = 0
+	local v11 = 0
+	local v12 = false
+	local v13 = false
+	for _, v14 in p8 do
+		local v15 = v_u_2[v14]
+		if not v15 then
+			continue
+		end
+		local v16 = v15.rarity
+		if (table.find(v_u_3.Keys, v16) or 0) == 0 then
+			continue
+		end
+		v10 = v10 + 1
+		local v17 = v_u_2[v14]
+		local v18 = v_u_2[p7]
+		local v19
+		if v17 and v18 then
+			local v20 = v17.rarity
+			local v21 = table.find(v_u_3.Keys, v20) or 0
+			local v22 = v18.rarity
+			local v23 = table.find(v_u_3.Keys, v22) or 0
+			if v21 == v23 then
+				v19 = v17.price > v18.price
+			else
+				v19 = v23 < v21
+			end
+		else
+			v19 = false
+		end
+		if v19 then
+			v11 = v11 + 1
+		elseif v14 == p7 then
+			v13 = true
+		else
+			local v24 = v_u_2[p7]
+			local v25 = v_u_2[v14]
+			local v26
+			if v24 and v25 then
+				local v27 = v24.rarity
+				local v28 = table.find(v_u_3.Keys, v27) or 0
+				local v29 = v25.rarity
+				local v30 = table.find(v_u_3.Keys, v29) or 0
+				if v28 == v30 then
+					v26 = v24.price > v25.price
+				else
+					v26 = v30 < v28
+				end
+			else
+				v26 = false
+			end
+			if not v26 then
+				continue
+			end
+			v12 = true
+		end
+	end
+	if v10 == 0 then
+		return nil
+	elseif v11 == 0 then
+		return v13 and "best" or "newBest"
+	elseif p9 == "Top10" then
+		return v11 < v_u_6.TopCount and "top10" or nil
+	else
+		return v12 and "upgrade" or nil
+	end
+end
+function v_u_6.askReason(p32, p33, p34) -- name: askReason
+	-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_31, (copy) v_u_6
+	if p34 == "Off" then
+		return nil
+	end
+	local v35 = v_u_2[p32]
+	if not v35 then
+		return nil
+	end
+	local v36 = v35.rarity
+	local v37 = table.find(v_u_3.Keys, v36) or 0
+	if v37 == 0 then
+		return nil
+	end
+	if p34 == "Top10" or p34 == "Upgrade" then
+		return v_u_31(p32, p33, p34)
+	end
+	local v38 = v_u_6.minRarity
+	if v37 < (table.find(v_u_3.Keys, v38) or 0) then
+		return nil
+	end
+	local v39 = false
+	for _, v40 in p33 do
+		local v41 = v_u_2[v40]
+		local v42 = v_u_2[p32]
+		local v43
+		if v41 and v42 then
+			local v44 = v41.rarity
+			local v45 = table.find(v_u_3.Keys, v44) or 0
+			local v46 = v42.rarity
+			local v47 = table.find(v_u_3.Keys, v46) or 0
+			if v45 == v47 then
+				v43 = v41.price > v42.price
+			else
+				v43 = v47 < v45
+			end
+		else
+			v43 = false
+		end
+		if v43 then
+			return nil
+		end
+		if v40 ~= p32 then
+			continue
+		end
+		v39 = true
+	end
+	return v39 and "best" or "newBest"
+end
+return v_u_6

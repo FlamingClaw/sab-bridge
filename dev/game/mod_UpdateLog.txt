@@ -1,0 +1,371 @@
+-- DATA
+{
+  [1] = {
+    color = Color3(1, 0.666667, 0.431373),
+    date = "Nov 14",
+    improvements = {
+      [1] = "Bigger leaderboards",
+      [2] = "VIP base decor for your base",
+      [3] = "Hide other players in Settings",
+      [4] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "New Picnic butters!",
+      [2] = "New pets: Giraffe, Jellyfish and Elephant!",
+      [3] = "Pet Fuse: fuse pets into a Big!",
+      [4] = "New weathers: Sunset and Cozy Night!",
+      [5] = "Guild Daily Goal: quests fill the Guild Bank!",
+      [6] = "Index rewards for collecting butters!",
+    },
+    picture = {
+      kind = "butter",
+      name = "ApplePieButter",
+    },
+    title = "Update 6",
+  },
+  [2] = {
+    color = Color3(1, 0.54902, 0.729412),
+    date = "Nov 7",
+    improvements = {
+      [1] = "Lower your luck in Roll Settings",
+      [2] = "Store your Limited butters",
+      [3] = "Boosts show side by side",
+      [4] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "New Sugar Rush butters!",
+      [2] = "New Exotic pets!",
+      [3] = "Wish for any pet at Biscuit's pen!",
+      [4] = "Trade pets with friends!",
+      [5] = "Spooky Season Pass revamp, now giftable!",
+      [6] = "Guild Bank and Guild Calls!",
+      [7] = "Weekly rewards for everyone!",
+      [8] = "Super Fast Wax in the Shop!",
+    },
+    picture = {
+      kind = "butter",
+      name = "TiramisuButter",
+    },
+    title = "Update 5",
+  },
+  [3] = {
+    color = Color3(0.470588, 0.823529, 0.784314),
+    date = "Nov 5",
+    improvements = {
+      [1] = "Ask before rolling away a top butter",
+      [2] = "Guild weeks reset Friday night",
+      [3] = "Money boost counts VIP",
+      [4] = "Less lag and faster loading",
+      [5] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "Pet loadouts: swap teams in a tap!",
+      [2] = "Teleport between sides of your floor!",
+      [3] = "Guild history and member stats!",
+      [4] = "Pick where Auto Roll stops!",
+      [5] = "Colour wheel for your custom base!",
+      [6] = "Help as many waxes as you like!",
+    },
+    picture = {
+      kind = "pet",
+      name = "Capybara",
+    },
+    title = "Mid-Week Update",
+  },
+  [4] = {
+    color = Color3(0.65098, 0.517647, 0.941176),
+    date = "Oct 31",
+    improvements = {
+      [1] = "Updates button to see what's new",
+      [2] = "See mutations in My Pets",
+      [3] = "Unicorn boosts every glaze",
+      [4] = "Shop works with controllers",
+      [5] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "New Dream butters!",
+      [2] = "New glazes: Choco and Brûlée!",
+      [3] = "New pets, like the Rainbow Parrot!",
+      [4] = "Third floor!",
+      [5] = "Halloween event with Midnight the cat!",
+      [6] = "Guilds level up higher, with new borders!",
+      [7] = "Honey Toast base skin, or design your own!",
+      [8] = "Gift cards, and help anyone's wax!",
+      [9] = "A Crates shop!",
+    },
+    picture = {
+      kind = "butter",
+      name = "HoneyToastButter",
+    },
+    title = "Update 4",
+  },
+  [5] = {
+    color = Color3(0.964706, 0.768627, 0.329412),
+    date = "Oct 24",
+    improvements = {
+      [1] = "New Settings menu",
+      [2] = "Smoother on phones",
+      [3] = "A full stack drops its lowest earner",
+      [4] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "New Divine butters!",
+      [2] = "Honey Butter joins the Commons!",
+      [3] = "Glazes! Shiny butters earn more",
+      [4] = "New pets: Cow, Boba Axolotl and Moon Rabbit!",
+      [5] = "Guilds! Team up with friends",
+      [6] = "Guild levels, tags and Best Guilds board!",
+      [7] = "Base Skins, with try-on!",
+    },
+    picture = {
+      kind = "butter",
+      name = "StrawberryDaifukuButter",
+    },
+    title = "Update 3",
+  },
+  [6] = {
+    color = Color3(0.431373, 0.690196, 0.941176),
+    date = "Oct 17",
+    improvements = {
+      [1] = "Daily rewards in the top bar",
+      [2] = "New leaderboards, with top stacks",
+      [3] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "New Celestial butters!",
+      [2] = "Limited Pop It butter!",
+      [3] = "Pets! Adopt one from Biscuit",
+      [4] = "Second floor with more stations!",
+      [5] = "Weather, Server Luck and Golden Pulls!",
+      [6] = "Weekly Admin Abuse shows!",
+      [7] = "A brand new Shop!",
+      [8] = "Edit Stack: tidy up your tower",
+    },
+    picture = {
+      kind = "butter",
+      name = "UbeButter",
+    },
+    title = "Update 2",
+  },
+  [7] = {
+    color = Color3(0.431373, 0.807843, 0.588235),
+    date = "Oct 10",
+    improvements = {
+      [1] = "Satisfying buttons",
+      [2] = "Safer saves",
+      [3] = "No more glitching into butters",
+      [4] = "Bug fixes and improvements",
+    },
+    newContent = {
+      [1] = "New butters, like Matcha and Mochi!",
+      [2] = "Crates with rare butters inside!",
+      [3] = "A cozy tutorial",
+      [4] = "Friend Boost: earn more with friends",
+      [5] = "Earn money while you're away",
+      [6] = "A fresh new look!",
+    },
+    picture = {
+      kind = "butter",
+      name = "MatchaButter",
+    },
+    title = "Update 1",
+  },
+}
+
+-- DECOMPILED
+return {
+	{
+		["title"] = "Update 6",
+		["date"] = "Nov 14",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(255, 170, 110),
+		["picture"] = {
+			["kind"] = "butter",
+			["name"] = "ApplePieButter"
+		},
+		["newContent"] = {
+			"New Picnic butters!",
+			"New pets: Giraffe, Jellyfish and Elephant!",
+			"Pet Fuse: fuse pets into a Big!",
+			"New weathers: Sunset and Cozy Night!",
+			"Guild Daily Goal: quests fill the Guild Bank!",
+			"Index rewards for collecting butters!"
+		},
+		["improvements"] = {
+			"Bigger leaderboards",
+			"VIP base decor for your base",
+			"Hide other players in Settings",
+			"Bug fixes and improvements"
+		}
+	},
+	{
+		["title"] = "Update 5",
+		["date"] = "Nov 7",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(255, 140, 186),
+		["picture"] = {
+			["kind"] = "butter",
+			["name"] = "TiramisuButter"
+		},
+		["newContent"] = {
+			"New Sugar Rush butters!",
+			"New Exotic pets!",
+			"Wish for any pet at Biscuit\'s pen!",
+			"Trade pets with friends!",
+			"Spooky Season Pass revamp, now giftable!",
+			"Guild Bank and Guild Calls!",
+			"Weekly rewards for everyone!",
+			"Super Fast Wax in the Shop!"
+		},
+		["improvements"] = {
+			"Lower your luck in Roll Settings",
+			"Store your Limited butters",
+			"Boosts show side by side",
+			"Bug fixes and improvements"
+		}
+	},
+	{
+		["title"] = "Mid-Week Update",
+		["date"] = "Nov 5",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(120, 210, 200),
+		["picture"] = {
+			["kind"] = "pet",
+			["name"] = "Capybara"
+		},
+		["newContent"] = {
+			"Pet loadouts: swap teams in a tap!",
+			"Teleport between sides of your floor!",
+			"Guild history and member stats!",
+			"Pick where Auto Roll stops!",
+			"Colour wheel for your custom base!",
+			"Help as many waxes as you like!"
+		},
+		["improvements"] = {
+			"Ask before rolling away a top butter",
+			"Guild weeks reset Friday night",
+			"Money boost counts VIP",
+			"Less lag and faster loading",
+			"Bug fixes and improvements"
+		}
+	},
+	{
+		["title"] = "Update 4",
+		["date"] = "Oct 31",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(166, 132, 240),
+		["picture"] = {
+			["kind"] = "butter",
+			["name"] = "HoneyToastButter"
+		},
+		["newContent"] = {
+			"New Dream butters!",
+			"New glazes: Choco and Br\195\187l\195\169e!",
+			"New pets, like the Rainbow Parrot!",
+			"Third floor!",
+			"Halloween event with Midnight the cat!",
+			"Guilds level up higher, with new borders!",
+			"Honey Toast base skin, or design your own!",
+			"Gift cards, and help anyone\'s wax!",
+			"A Crates shop!"
+		},
+		["improvements"] = {
+			"Updates button to see what\'s new",
+			"See mutations in My Pets",
+			"Unicorn boosts every glaze",
+			"Shop works with controllers",
+			"Bug fixes and improvements"
+		}
+	},
+	{
+		["title"] = "Update 3",
+		["date"] = "Oct 24",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(246, 196, 84),
+		["picture"] = {
+			["kind"] = "butter",
+			["name"] = "StrawberryDaifukuButter"
+		},
+		["newContent"] = {
+			"New Divine butters!",
+			"Honey Butter joins the Commons!",
+			"Glazes! Shiny butters earn more",
+			"New pets: Cow, Boba Axolotl and Moon Rabbit!",
+			"Guilds! Team up with friends",
+			"Guild levels, tags and Best Guilds board!",
+			"Base Skins, with try-on!"
+		},
+		["improvements"] = {
+			"New Settings menu",
+			"Smoother on phones",
+			"A full stack drops its lowest earner",
+			"Bug fixes and improvements"
+		}
+	},
+	{
+		["title"] = "Update 2",
+		["date"] = "Oct 17",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(110, 176, 240),
+		["picture"] = {
+			["kind"] = "butter",
+			["name"] = "UbeButter"
+		},
+		["newContent"] = {
+			"New Celestial butters!",
+			"Limited Pop It butter!",
+			"Pets! Adopt one from Biscuit",
+			"Second floor with more stations!",
+			"Weather, Server Luck and Golden Pulls!",
+			"Weekly Admin Abuse shows!",
+			"A brand new Shop!",
+			"Edit Stack: tidy up your tower"
+		},
+		["improvements"] = { "Daily rewards in the top bar", "New leaderboards, with top stacks", "Bug fixes and improvements" }
+	},
+	{
+		["title"] = "Update 1",
+		["date"] = "Oct 10",
+		["color"] = nil,
+		["picture"] = nil,
+		["newContent"] = nil,
+		["improvements"] = nil,
+		["color"] = Color3.fromRGB(110, 206, 150),
+		["picture"] = {
+			["kind"] = "butter",
+			["name"] = "MatchaButter"
+		},
+		["newContent"] = {
+			"New butters, like Matcha and Mochi!",
+			"Crates with rare butters inside!",
+			"A cozy tutorial",
+			"Friend Boost: earn more with friends",
+			"Earn money while you\'re away",
+			"A fresh new look!"
+		},
+		["improvements"] = {
+			"Satisfying buttons",
+			"Safer saves",
+			"No more glitching into butters",
+			"Bug fixes and improvements"
+		}
+	}
+}

@@ -1,0 +1,76 @@
+local v_u_1 = game:GetService("HttpService")
+local v2 = game:GetService("Players")
+local v3 = {}
+local v_u_4 = {}
+local v_u_5 = {
+	["pets"] = nil,
+	["equipped"] = nil,
+	["slots"] = 3,
+	["maxOwned"] = 60,
+	["arriving"] = nil,
+	["discovered"] = nil,
+	["teams"] = nil,
+	["teamsMax"] = 6,
+	["pets"] = {},
+	["equipped"] = {},
+	["arriving"] = {},
+	["discovered"] = {},
+	["teams"] = {}
+}
+function v3.get(p6) -- name: get
+	-- upvalues: (copy) v_u_5, (copy) v_u_4, (copy) v_u_1
+	local v7 = p6:GetAttribute("PetsData")
+	if typeof(v7) ~= "string" then
+		return v_u_5
+	end
+	local v8 = v_u_4[p6]
+	if v8 and v8.raw == v7 then
+		return v8.data
+	end
+	local v9 = v_u_1.JSONDecode
+	local v10 = v_u_1
+	local v11, v12 = pcall(v9, v10, v7)
+	if not v11 or typeof(v12) ~= "table" then
+		warn((("[PetHandler] couldn\'t read %*\'s pets: %*"):format(p6.Name, v12)))
+		return v_u_5
+	end
+	v12.pets = v12.pets or {}
+	v12.equipped = v12.equipped or {}
+	v12.arriving = v12.arriving or {}
+	v12.discovered = v12.discovered or {}
+	v12.teams = v12.teams or {}
+	v12.teamsMax = v12.teamsMax or 6
+	for _, v13 in v12.teams do
+		v13.pets = v13.pets or {}
+	end
+	v12.slots = v12.slots or 3
+	v12.maxOwned = v12.maxOwned or 60
+	v_u_4[p6] = {
+		["raw"] = v7,
+		["data"] = v12
+	}
+	return v12
+end
+function v3.find(p14, p15) -- name: find
+	for _, v16 in p14.pets do
+		if v16.id ~= p15 then
+			continue
+		end
+		return v16
+	end
+	return nil
+end
+function v3.plot(p17) -- name: plot
+	local v18 = p17:GetAttribute("PlotNumber")
+	local v19 = workspace:FindFirstChild("Plots")
+	if v18 and v19 then
+		return v19:FindFirstChild((tostring(v18)))
+	else
+		return nil
+	end
+end
+v2.PlayerRemoving:Connect(function(p20)
+	-- upvalues: (copy) v_u_4
+	v_u_4[p20] = nil
+end)
+return v3

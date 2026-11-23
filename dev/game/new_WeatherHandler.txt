@@ -1,0 +1,474 @@
+local v_u_1 = game:GetService("GuiService")
+local v_u_2 = game:GetService("HttpService")
+local v_u_3 = game:GetService("Players")
+local v_u_4 = game:GetService("ReplicatedStorage")
+local v_u_5 = game:GetService("RunService")
+local v_u_6 = game:GetService("TextChatService")
+local v_u_7 = game:GetService("TweenService")
+local v_u_8 = require(v_u_4:WaitForChild("Modules"):WaitForChild("WeatherConfig"))
+local v_u_9 = require(v_u_4:WaitForChild("AdminAbuseClient"))
+local v_u_10 = require(v_u_4:WaitForChild("Modules"):WaitForChild("BannerSlot"))
+local v_u_11 = require(script:WaitForChild("BoostRow"))
+local v_u_12 = require(script:WaitForChild("Immersive"))
+local v_u_13 = require(script:WaitForChild("Sounds"))
+local v_u_14 = require(script:WaitForChild("Campers"))
+local v_u_15 = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold)
+local v_u_16 = Color3.new(0, 0, 0)
+local v_u_17 = Color3.new(1, 1, 1)
+local v_u_18 = Color3.fromRGB(235, 235, 235)
+local v_u_19 = {}
+local v_u_20 = {
+	{
+		["At"] = 15,
+		["Text"] = "\240\159\140\166\239\184\143 A new weather starts every hour, on the hour! Next one in {m} minutes."
+	},
+	{
+		["At"] = 30,
+		["Text"] = "\240\159\140\166\239\184\143 Every new hour brings a new weather with its own boost. Next one in {m} minutes!"
+	},
+	{
+		["At"] = 45,
+		["Text"] = "\240\159\140\166\239\184\143 Next weather in {m} minutes! A new one rolls in every hour."
+	},
+	{
+		["At"] = 55,
+		["Text"] = "\240\159\140\166\239\184\143 Next weather in {m} minutes! Stick around for its boost."
+	}
+}
+for _, v21 in v_u_8.Weathers do
+	v_u_19[v21.Id] = v21
+end
+local v22 = {}
+local v_u_23 = {}
+local v_u_24 = nil
+local v_u_25 = false
+local v_u_26 = nil
+local v_u_27 = -1
+local v_u_28 = nil
+local v_u_29 = nil
+local v_u_30 = nil
+local v_u_31 = {}
+local v_u_32 = 0
+local v_u_33 = {}
+local v_u_34 = false
+local function v_u_40() -- name: readState
+	-- upvalues: (copy) v_u_4, (copy) v_u_8, (copy) v_u_2
+	local v35 = v_u_4:GetAttribute(v_u_8.StateAttribute)
+	if typeof(v35) ~= "string" then
+		return {}
+	end
+	local v36 = v_u_2.JSONDecode
+	local v37 = v_u_2
+	local v38, v39 = pcall(v36, v37, v35)
+	if v38 then
+		return v39
+	end
+	warn((("[WeatherHandler] Couldn\'t read the weather state: %*"):format(v39)))
+	return {}
+end
+local function v_u_47(p41, p42, p43, p44) -- name: outlined
+	-- upvalues: (copy) v_u_15
+	local v45 = Instance.new("TextLabel")
+	v45.Name = p42
+	v45.AutomaticSize = Enum.AutomaticSize.XY
+	v45.Size = UDim2.new()
+	v45.BackgroundTransparency = 1
+	v45.FontFace = v_u_15
+	v45.TextColor3 = Color3.new(1, 1, 1)
+	v45.RichText = true
+	v45.Parent = p41
+	local v46 = Instance.new("UIStroke")
+	v46.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+	v46.StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize
+	v46.Color = p43
+	v46.Thickness = p44
+	v46.Parent = v45
+	return v45, v46
+end
+local function v_u_51(p48, p49) -- name: setAmount
+	-- upvalues: (ref) v_u_28, (ref) v_u_29, (ref) v_u_30, (ref) v_u_31, (ref) v_u_32
+	v_u_28.BackgroundTransparency = 1 - p48 * 0.55
+	v_u_29.TextTransparency = 1 - p48
+	v_u_30.TextTransparency = 1 - p48
+	for _, v50 in v_u_31 do
+		v50.Transparency = 1 - p48 * 0.9
+	end
+	v_u_28.Position = UDim2.new(0.5, 0, 0, v_u_32 + p49)
+end
+local function v_u_61(p52, p_u_53, p_u_54, p_u_55) -- name: slide
+	-- upvalues: (copy) v_u_51, (copy) v_u_7
+	local v_u_56 = p52.Value
+	local v59 = p52.Changed:Connect(function(p57)
+		-- upvalues: (copy) p_u_53, (copy) v_u_56, (ref) v_u_51, (copy) p_u_54, (copy) p_u_55
+		local v58 = p_u_53 == v_u_56 and 1 or (p57 - v_u_56) / (p_u_53 - v_u_56)
+		v_u_51(p57, p_u_54 + (p_u_55 - p_u_54) * v58)
+	end)
+	local v60 = v_u_7:Create(p52, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		["Value"] = p_u_53
+	})
+	v60:Play()
+	v60.Completed:Wait()
+	v59:Disconnect()
+	v_u_51(p_u_53, p_u_55)
+end
+local function v_u_66(p62, p63) -- name: playStripe
+	-- upvalues: (ref) v_u_29, (ref) v_u_30, (ref) v_u_28, (ref) v_u_31, (ref) v_u_32, (copy) v_u_61
+	v_u_29.Text = p62
+	v_u_30.Text = p63
+	v_u_30.Visible = p63 ~= ""
+	v_u_28.Visible = true
+	local v64 = Instance.new("NumberValue")
+	v_u_28.BackgroundTransparency = 1
+	v_u_29.TextTransparency = 1
+	v_u_30.TextTransparency = 1
+	for _, v65 in v_u_31 do
+		v65.Transparency = 1
+	end
+	v_u_28.Position = UDim2.new(0.5, 0, 0, v_u_32 + -22)
+	v_u_61(v64, 1, -22, 0)
+	task.wait(4)
+	v_u_61(v64, 0, 0, -22)
+	v_u_28.Visible = false
+	v64:Destroy()
+end
+local function v_u_71(p67, p68) -- name: announce
+	-- upvalues: (copy) v_u_33, (ref) v_u_34, (copy) v_u_66
+	local v69 = v_u_33
+	table.insert(v69, {
+		["Title"] = p67,
+		["Effect"] = p68
+	})
+	if not v_u_34 then
+		v_u_34 = true
+		task.spawn(function()
+			-- upvalues: (ref) v_u_33, (ref) v_u_66, (ref) v_u_34
+			while #v_u_33 > 0 do
+				local v70 = table.remove(v_u_33, 1)
+				v_u_66(v70.Title, v70.Effect)
+			end
+			v_u_34 = false
+		end)
+	end
+end
+local function v_u_76(p72, p73) -- name: showNote
+	-- upvalues: (copy) v_u_71
+	if string.find(p72, "<font", 1, true) then
+		local v74, v75 = string.match(p72, "^(.-)\n(.*)$")
+		v_u_71(v74 or p72, v75 or "")
+	else
+		v_u_71(("<font color=\"%*\">%*</font>"):format("#" .. p73:ToHex(), p72), "")
+	end
+end
+local function v_u_91(p77) -- name: remind
+	-- upvalues: (copy) v_u_8, (copy) v_u_20, (ref) v_u_27, (copy) v_u_9, (copy) v_u_6
+	local v78 = p77 / v_u_8.SlotSeconds
+	local v79 = math.floor(v78)
+	local v80 = p77 - v79 * v_u_8.SlotSeconds
+	for v81, v82 in v_u_20 do
+		local v83 = v82.At * 60
+		local v84 = v79 * 10 + v81
+		if v83 > v80 or (v80 > v83 + 30 or v84 == v_u_27) then
+			continue
+		end
+		v_u_27 = v84
+		if v_u_9:GetState().Phase == "Live" then
+			continue
+		end
+		local v85 = v82.Text
+		local v86 = p77 % v_u_8.SlotSeconds
+		local v87 = (v_u_8.SlotSeconds - v86 + v_u_8.StartOffset) / 60
+		local v88 = math.ceil(v87)
+		local v89 = string.gsub(v85, "{m}", (tostring(v88)))
+		local v90 = v_u_6:FindFirstChild("TextChannels")
+		if v90 then
+			v90 = v90:FindFirstChild("RBXGeneral")
+		end
+		if v90 then
+			v90:DisplaySystemMessage("<font color=\"#9AD0FF\"><b>[Weather]</b></font> " .. v89)
+		else
+			print("[WeatherHandler] No RBXGeneral chat channel; the weather line only shows on screen")
+		end
+	end
+end
+local function v_u_108() -- name: refresh
+	-- upvalues: (ref) v_u_23, (copy) v_u_19, (copy) v_u_10, (copy) v_u_8, (copy) v_u_11, (ref) v_u_26, (copy) v_u_9, (copy) v_u_91, (copy) v_u_76
+	local v92 = workspace:GetServerTimeNow()
+	local v93 = v_u_23.id
+	if v93 then
+		v93 = v_u_19[v_u_23.id]
+	end
+	local v94 = v_u_23.nextId
+	if v94 then
+		v94 = v_u_19[v_u_23.nextId]
+	end
+	if v93 and (v_u_23.endsAt and (v_u_23.startsAt and v92 < v_u_23.endsAt)) then
+		local v95 = v_u_10.Set
+		local v96 = v_u_23.endsAt - v92
+		local v97 = v_u_23.endsAt - v_u_23.startsAt
+		v95("Weather", {
+			["Icon"] = nil,
+			["Title"] = nil,
+			["Effect"] = nil,
+			["Color"] = nil,
+			["Left"] = nil,
+			["Total"] = nil,
+			["Running"] = true,
+			["Icon"] = v93.Icon,
+			["Title"] = v93.Name,
+			["Effect"] = v93.Effect,
+			["Color"] = v93.Color,
+			["Left"] = v96,
+			["Total"] = v97
+		})
+	elseif v94 and (v_u_23.nextAt and v92 < v_u_23.nextAt) then
+		local v98 = v_u_10.Set
+		local v99 = v_u_23.nextAt - v92
+		local v100 = v_u_8.WarnSeconds
+		v98("Weather", {
+			["Icon"] = nil,
+			["Title"] = nil,
+			["Effect"] = nil,
+			["Color"] = nil,
+			["Left"] = nil,
+			["Total"] = nil,
+			["Running"] = false,
+			["Icon"] = v94.Icon,
+			["Title"] = v94.Name,
+			["Effect"] = v94.Effect,
+			["Color"] = v94.Color,
+			["Left"] = v99,
+			["Total"] = v100
+		})
+	else
+		v_u_10.Clear("Weather")
+	end
+	if v_u_11.paint() then
+		v_u_26.Visible = false
+	else
+		local v101 = (v92 - v_u_8.StartOffset) / v_u_8.SlotSeconds
+		local v102 = v_u_26
+		local v103 = math.ceil(v101) * v_u_8.SlotSeconds + v_u_8.StartOffset - v92
+		local v104 = math.ceil(v103)
+		local v105 = math.max(0, v104)
+		v102.Text = ("\240\159\140\166\239\184\143 Next weather in %*"):format((("%*:%*"):format(v105 // 60, (string.format("%02d", v105 % 60)))))
+		v_u_26.Visible = v_u_9:GetState().Phase ~= "Live"
+		v_u_11.place(v_u_26)
+	end
+	v_u_91(v92)
+	local v106, v107 = v_u_10.TakeNote()
+	if v106 and v107 then
+		v_u_76(v106, v107)
+	end
+end
+local function v_u_122() -- name: onChanged
+	-- upvalues: (ref) v_u_23, (copy) v_u_40, (copy) v_u_19, (copy) v_u_10, (copy) v_u_6, (copy) v_u_108
+	local v109 = v_u_23
+	local v110 = v_u_40()
+	v_u_23 = v110
+	local v111 = v110.id
+	if v111 then
+		v111 = v_u_19[v110.id]
+	end
+	local v112 = v110.nextId
+	if v112 then
+		v112 = v_u_19[v110.nextId]
+	end
+	if v111 and v110.id ~= v109.id then
+		local v113 = v_u_10.Note
+		local v114 = ("<font color=\"%*\">[%*]</font>"):format("#" .. v111.Color:ToHex(), v111.Name)
+		local v115 = v111.Effect
+		local v116, v117 = string.match(v115, "^(%S*%d%S*)%s+(.+)$")
+		if v116 and v117 then
+			v115 = ("<font color=\"#49CE1C\">%*</font> %*"):format(v116, v117)
+		end
+		v113(("%*\n%*"):format(v114, v115), v111.Color)
+		local v118
+		if v110.endsAt then
+			local v119 = (v110.endsAt - workspace:GetServerTimeNow()) / 60
+			v118 = math.ceil(v119)
+		else
+			v118 = 0
+		end
+		local v120 = ("%* <font color=\"%*\"><b>%*</b></font> is here! %* for %* min."):format(v111.Icon, "#" .. v111.Color:ToHex(), v111.Name, v111.Effect, v118)
+		local v121 = v_u_6:FindFirstChild("TextChannels")
+		if v121 then
+			v121 = v121:FindFirstChild("RBXGeneral")
+		end
+		if v121 then
+			v121:DisplaySystemMessage("<font color=\"#9AD0FF\"><b>[Weather]</b></font> " .. v120)
+		else
+			print("[WeatherHandler] No RBXGeneral chat channel; the weather line only shows on screen")
+		end
+	elseif v112 and v110.nextId ~= v109.nextId then
+		v_u_10.Note(("%*\nin 1 minute"):format((("<font color=\"%*\">[%*]</font>"):format("#" .. v112.Color:ToHex(), v112.Name))), v112.Color)
+	end
+	v_u_108()
+end
+local function v_u_135() -- name: layout
+	-- upvalues: (ref) v_u_25, (ref) v_u_24, (copy) v_u_1, (ref) v_u_32, (ref) v_u_29, (ref) v_u_30, (copy) v_u_11, (ref) v_u_26, (ref) v_u_28
+	v_u_25 = v_u_24.AbsoluteSize.Y < 500
+	local v_u_123
+	if v_u_25 then
+		local v124 = v_u_24.AbsoluteSize.Y / 375
+		v_u_123 = math.clamp(v124, 0.8, 1.3)
+	else
+		local v125 = v_u_24.AbsoluteSize.Y / 720
+		v_u_123 = math.clamp(v125, 0.85, 1.6)
+	end
+	local function v128(p126) -- name: px
+		-- upvalues: (copy) v_u_123
+		local v127 = p126 * v_u_123 + 0.5
+		return math.floor(v127)
+	end
+	local v129 = v_u_1.TopbarInset
+	if v129.Height > 0 then
+		local _ = v129.Min.Y + v129.Height / 2
+	end
+	local v130 = v129.Height <= 0 and 58 or v129.Max.Y
+	v_u_32 = v130 + (v_u_25 and 22 or 30)
+	local v131 = v_u_29
+	local v132 = (v_u_25 and 18 or 26) * v_u_123 + 0.5
+	v131.TextSize = math.floor(v132)
+	v_u_30.TextSize = v_u_29.TextSize
+	v_u_11.layout(v128, v_u_25, v130 + 8)
+	local v133 = v_u_26
+	local v134 = (v_u_25 and 15 or 19) * v_u_123 + 0.5
+	v133.TextSize = math.floor(v134)
+	v_u_11.place(v_u_26)
+	if v_u_28.Visible == false then
+		v_u_28.Position = UDim2.new(0.5, 0, 0, v_u_32)
+	end
+end
+local function v_u_163() -- name: build
+	-- upvalues: (ref) v_u_28, (ref) v_u_24, (ref) v_u_29, (copy) v_u_47, (ref) v_u_30, (ref) v_u_31, (copy) v_u_11, (copy) v_u_15, (copy) v_u_17, (copy) v_u_18, (copy) v_u_16, (ref) v_u_26
+	v_u_28 = Instance.new("Frame")
+	v_u_28.Name = "Stripe"
+	v_u_28.AnchorPoint = Vector2.new(0.5, 0.5)
+	v_u_28.AutomaticSize = Enum.AutomaticSize.XY
+	v_u_28.Size = UDim2.new()
+	v_u_28.BackgroundColor3 = Color3.new(0, 0, 0)
+	v_u_28.BackgroundTransparency = 1
+	v_u_28.BorderSizePixel = 0
+	v_u_28.Visible = false
+	v_u_28.Parent = v_u_24
+	local v136 = Instance.new("UIGradient")
+	v136.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.22, 0),
+		NumberSequenceKeypoint.new(0.78, 0),
+		NumberSequenceKeypoint.new(1, 1)
+	})
+	v136.Parent = v_u_28
+	local v137 = Instance.new("UIPadding")
+	local v138 = UDim.new(0, 90)
+	local v139 = UDim.new(0, 90)
+	v137.PaddingLeft = v138
+	v137.PaddingRight = v139
+	local v140 = UDim.new(0, 9)
+	local v141 = UDim.new(0, 9)
+	v137.PaddingTop = v140
+	v137.PaddingBottom = v141
+	v137.Parent = v_u_28
+	local v142 = Instance.new("UIListLayout")
+	v142.FillDirection = Enum.FillDirection.Horizontal
+	v142.VerticalAlignment = Enum.VerticalAlignment.Center
+	v142.Padding = UDim.new(0, 8)
+	v142.SortOrder = Enum.SortOrder.LayoutOrder
+	v142.Parent = v_u_28
+	local v143, v144 = v_u_47(v_u_28, "Title", Color3.new(0, 0, 0), 0.065)
+	v_u_29 = v143
+	v_u_29.LayoutOrder = 1
+	local v145, v146 = v_u_47(v_u_28, "Effect", Color3.new(0, 0, 0), 0.065)
+	v_u_30 = v145
+	v_u_30.LayoutOrder = 2
+	v_u_31 = { v144, v146 }
+	local v162 = {
+		["Heading"] = v_u_15,
+		["EffectText"] = v_u_17,
+		["LeftText"] = v_u_18,
+		["Outlined"] = function(p147, p148) -- name: Outlined
+			-- upvalues: (ref) v_u_47, (ref) v_u_16
+			local v149, v150 = v_u_47(p147, p148, v_u_16, 0.065)
+			v150.Transparency = 0.1
+			return v149
+		end,
+		["Effect"] = function(p151) -- name: Effect
+			local v152 = p151.Effect
+			local v153, v154 = string.match(v152, "^(%S*%d%S*)%s+(.+)$")
+			if v153 and v154 then
+				return ("<font color=\"#49CE1C\">%*</font> %*"):format(v153, v154)
+			else
+				return v152
+			end
+		end,
+		["Left"] = function(p155) -- name: Left
+			if p155.Running then
+				local v156 = p155.Left
+				local v157 = math.ceil(v156)
+				local v158 = math.max(0, v157)
+				return ("%* left"):format((("%*:%*"):format(v158 // 60, (string.format("%02d", v158 % 60)))))
+			else
+				local v159 = p155.Left
+				local v160 = math.ceil(v159)
+				local v161 = math.max(0, v160)
+				return ("starts in %*"):format((("%*:%*"):format(v161 // 60, (string.format("%02d", v161 % 60)))))
+			end
+		end
+	}
+	v_u_11.build(v_u_24, v162)
+	v_u_26 = v_u_47(v_u_24, "Next", v_u_16, 0.065)
+	v_u_26.AnchorPoint = Vector2.new(1, 0)
+	v_u_26.TextColor3 = v_u_17
+	v_u_26.TextXAlignment = Enum.TextXAlignment.Right
+	v_u_26.Visible = false
+end
+function v22.init(_) -- name: init
+	-- upvalues: (ref) v_u_24, (copy) v_u_3, (copy) v_u_163, (copy) v_u_135, (copy) v_u_1, (ref) v_u_23, (copy) v_u_40, (copy) v_u_4, (copy) v_u_8, (copy) v_u_122, (copy) v_u_12, (copy) v_u_13, (copy) v_u_14, (copy) v_u_5, (copy) v_u_20, (copy) v_u_6, (copy) v_u_108
+	v_u_24 = Instance.new("ScreenGui")
+	v_u_24.Name = "WeatherBanner"
+	v_u_24.ResetOnSpawn = false
+	v_u_24.IgnoreGuiInset = true
+	v_u_24.ScreenInsets = Enum.ScreenInsets.None
+	v_u_24.DisplayOrder = -1
+	v_u_24.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	v_u_24.Parent = v_u_3.LocalPlayer:WaitForChild("PlayerGui")
+	v_u_163()
+	v_u_24:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_135)
+	v_u_1:GetPropertyChangedSignal("TopbarInset"):Connect(v_u_135)
+	v_u_135()
+	v_u_23 = v_u_40()
+	v_u_4:GetAttributeChangedSignal(v_u_8.StateAttribute):Connect(v_u_122)
+	v_u_12.init()
+	v_u_13.init()
+	v_u_14.init()
+	if v_u_5:IsStudio() then
+		v_u_4:GetAttributeChangedSignal("WeatherRemindTest"):Connect(function()
+			-- upvalues: (ref) v_u_20, (ref) v_u_8, (ref) v_u_6
+			for _, v164 in v_u_20 do
+				local v165 = workspace:GetServerTimeNow()
+				local v166 = v164.Text
+				local v167 = v165 % v_u_8.SlotSeconds
+				local v168 = (v_u_8.SlotSeconds - v167 + v_u_8.StartOffset) / 60
+				local v169 = math.ceil(v168)
+				local v170 = string.gsub(v166, "{m}", (tostring(v169)))
+				local v171 = v_u_6:FindFirstChild("TextChannels")
+				if v171 then
+					v171 = v171:FindFirstChild("RBXGeneral")
+				end
+				if v171 then
+					v171:DisplaySystemMessage("<font color=\"#9AD0FF\"><b>[Weather]</b></font> " .. v170)
+				else
+					print("[WeatherHandler] No RBXGeneral chat channel; the weather line only shows on screen")
+				end
+			end
+		end)
+	end
+	task.spawn(function()
+		-- upvalues: (ref) v_u_108
+		while true do
+			v_u_108()
+			task.wait(0.25)
+		end
+	end)
+end
+return v22

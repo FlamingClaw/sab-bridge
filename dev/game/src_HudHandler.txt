@@ -1,0 +1,145 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = {
+	{
+		["name"] = "MoneyStatLabel",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "FriendBoostLabel",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "CashBoostLabel",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "SquishyIndexButton",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "ClansButton",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "ShopButton",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "PetsButton",
+		["edge"] = "Left"
+	},
+	{
+		["name"] = "TeleportGui",
+		["edge"] = "Bottom"
+	},
+	{
+		["name"] = "SellButton",
+		["edge"] = "Bottom"
+	},
+	{
+		["name"] = "MoneyGamepassButton",
+		["edge"] = "Right"
+	},
+	{
+		["name"] = "TimeSkipGui",
+		["edge"] = "Right"
+	},
+	{
+		["name"] = "SquishyRainTimer",
+		["edge"] = "Right"
+	}
+}
+local v_u_5 = {
+	["Left"] = UDim2.fromScale(-0.6, 0),
+	["Right"] = UDim2.fromScale(0.6, 0),
+	["Bottom"] = UDim2.fromScale(0, 0.6)
+}
+local v_u_6 = {
+	["Buy"] = true,
+	["Wax"] = true,
+	["WaitWax"] = true,
+	["Collect"] = true
+}
+local v_u_7 = TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_8 = {}
+local v_u_9 = {}
+local v_u_10 = {}
+local function v_u_12(p11) -- name: slideIn
+	-- upvalues: (copy) v_u_9, (copy) v_u_3, (copy) v_u_7, (copy) v_u_8
+	if v_u_9[p11] then
+		v_u_9[p11] = nil
+		v_u_3:Create(p11, v_u_7, {
+			["Position"] = v_u_8[p11]
+		}):Play()
+	end
+end
+function v_u_10.parkAll(_) -- name: parkAll
+	-- upvalues: (copy) v_u_4, (copy) v_u_2, (copy) v_u_8, (copy) v_u_5, (copy) v_u_9
+	for _, v13 in v_u_4 do
+		local v14 = v_u_2:WaitForChild(v13.name)
+		v_u_8[v14] = v_u_8[v14] or v14.Position
+		v14.Position = v_u_8[v14] + v_u_5[v13.edge]
+		v_u_9[v14] = true
+	end
+end
+function v_u_10.revealAll(_, p15) -- name: revealAll
+	-- upvalues: (copy) v_u_4, (copy) v_u_2, (copy) v_u_9, (copy) v_u_12
+	local v16 = 0
+	for _, v17 in v_u_4 do
+		local v18 = v_u_2[v17.name]
+		if not v_u_9[v18] then
+			continue
+		end
+		task.delay(v16 * p15, v_u_12, v18)
+		v16 = v16 + 1
+	end
+end
+function v_u_10.init(_) -- name: init
+	-- upvalues: (copy) v_u_10, (copy) v_u_1, (copy) v_u_6, (copy) v_u_2, (copy) v_u_9, (copy) v_u_3, (copy) v_u_7, (copy) v_u_8
+	v_u_10:parkAll()
+	task.spawn(function()
+		-- upvalues: (ref) v_u_1, (ref) v_u_10, (ref) v_u_6, (ref) v_u_2, (ref) v_u_9, (ref) v_u_3, (ref) v_u_7, (ref) v_u_8
+		while not v_u_1:GetAttribute("Loaded") do
+			task.wait(0.1)
+		end
+		if v_u_1:GetAttribute("InTutorial") then
+			local function v20() -- name: onStepChanged
+				-- upvalues: (ref) v_u_6, (ref) v_u_1, (ref) v_u_2, (ref) v_u_9, (ref) v_u_3, (ref) v_u_7, (ref) v_u_8
+				if v_u_6[v_u_1:GetAttribute("TutorialStep")] then
+					local v19 = v_u_2.MoneyStatLabel
+					if not v_u_9[v19] then
+						return
+					end
+					v_u_9[v19] = nil
+					v_u_3:Create(v19, v_u_7, {
+						["Position"] = v_u_8[v19]
+					}):Play()
+				end
+			end
+			if v_u_6[v_u_1:GetAttribute("TutorialStep")] then
+				local v21 = v_u_2.MoneyStatLabel
+				if v_u_9[v21] then
+					v_u_9[v21] = nil
+					v_u_3:Create(v21, v_u_7, {
+						["Position"] = v_u_8[v21]
+					}):Play()
+				end
+			end
+			v_u_1:GetAttributeChangedSignal("TutorialStep"):Connect(v20)
+			v_u_1:GetAttributeChangedSignal("InTutorial"):Connect(function()
+				-- upvalues: (ref) v_u_1, (ref) v_u_10
+				if not v_u_1:GetAttribute("InTutorial") then
+					task.delay(2.8, function()
+						-- upvalues: (ref) v_u_10
+						v_u_10:revealAll(0.12)
+					end)
+				end
+			end)
+		else
+			v_u_10:revealAll(0.05)
+		end
+	end)
+end
+return v_u_10

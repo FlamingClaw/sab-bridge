@@ -1,0 +1,201 @@
+local v_u_1 = game:GetService("CollectionService")
+local v_u_2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = { "SizzleSound", "GlugSound" }
+local v5 = {}
+local v_u_6 = {}
+local v_u_7 = {}
+local function v_u_11(p8) -- name: getParts
+	local v9 = p8:FindFirstChild("Pitcher")
+	local v10 = p8:FindFirstChild("SquishyPlaceHolder")
+	if v9 and (v9:IsA("Model") and (v10 and v10:IsA("BasePart"))) then
+		return v9, v10
+	else
+		return nil, nil
+	end
+end
+local v_u_12 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_16(p_u_13) -- name: followVolume
+	-- upvalues: (copy) v_u_4, (copy) v_u_12
+	if p_u_13:IsA("Sound") and table.find(v_u_4, p_u_13.Name) then
+		local v14 = v_u_12[p_u_13]
+		if v14 then
+			v14()
+		else
+			local function v15() -- name: apply
+				-- upvalues: (copy) p_u_13
+				p_u_13.Playing = p_u_13.Volume > 0
+			end
+			v_u_12[p_u_13] = v15
+			p_u_13:GetPropertyChangedSignal("Volume"):Connect(v15)
+			p_u_13.Playing = p_u_13.Volume > 0
+		end
+	else
+		return
+	end
+end
+local function v_u_21(p17, p18) -- name: eachPart
+	-- upvalues: (copy) v_u_7
+	for _, v19 in p17:GetDescendants() do
+		local v20 = v_u_7[v19.Name]
+		if not (v20 and v19:IsA("BasePart")) then
+			continue
+		end
+		p18(v19, v20)
+	end
+end
+local function v_u_39(p22) -- name: swing
+	-- upvalues: (copy) v_u_6, (copy) v_u_11, (copy) v_u_21, (copy) v_u_3
+	local v_u_23 = v_u_6[p22]
+	if v_u_23 then
+		v_u_23.queued = false
+		for _, v24 in v_u_23.tweens do
+			v24:Cancel()
+		end
+		table.clear(v_u_23.tweens)
+		local v25, v26 = v_u_11(p22)
+		local v27
+		if v26 then
+			v27 = v26:FindFirstChild("PitcherPouring")
+		else
+			v27 = v26
+		end
+		if v25 and (v26 and (v27 and v27:IsA("Attachment"))) then
+			local v28 = workspace:GetServerTimeNow() * 2 % 6.283185307179586
+			local v29 = math.cos(v28) >= 0 and 1 or -1
+			local v30 = ((v29 == 1 and 1.5707963267948966 or 4.71238898038469) - v28) % 6.283185307179586
+			if v30 < 0.2 then
+				v29 = -v29
+				v30 = v30 + 3.141592653589793
+			end
+			local v31
+			if v30 <= 1.5707963267948966 then
+				v31 = Enum.EasingDirection.Out
+			else
+				v31 = Enum.EasingDirection.InOut
+			end
+			local v_u_32 = TweenInfo.new(v30 / 2, Enum.EasingStyle.Sine, v31)
+			local v_u_33 = v27.WorldCFrame
+			local v_u_34 = v26.CFrame.RightVector * v29 * 5
+			v_u_21(v25, function(p35, p36)
+				-- upvalues: (ref) v_u_3, (copy) v_u_32, (copy) v_u_33, (copy) v_u_34, (copy) v_u_23
+				local v37 = v_u_3:Create(p35, v_u_32, {
+					["CFrame"] = v_u_33 * p36 + v_u_34
+				})
+				local v38 = v_u_23.tweens
+				table.insert(v38, v37)
+				v37:Play()
+			end)
+		end
+	else
+		return
+	end
+end
+local function v_u_46(p_u_40) -- name: onPouringAdded
+	-- upvalues: (copy) v_u_6, (copy) v_u_7, (copy) v_u_39
+	if not v_u_6[p_u_40] then
+		v_u_6[p_u_40] = {
+			["tweens"] = nil,
+			["queued"] = false,
+			["connection"] = nil,
+			["tweens"] = {},
+			["connection"] = p_u_40.DescendantAdded:Connect(function(p41)
+				-- upvalues: (ref) v_u_7, (copy) p_u_40, (ref) v_u_6, (ref) v_u_39
+				local v42 = p41:IsA("BasePart")
+				if v42 then
+					if v_u_7[p41.Name] == nil then
+						v42 = false
+					else
+						v42 = p41:FindFirstAncestor("Pitcher") ~= nil
+					end
+				end
+				if v42 or (p41.Name == "SquishyPlaceHolder" or p41.Name == "PitcherPouring") then
+					local v43 = p_u_40
+					local v44 = v_u_6[v43]
+					if v44 then
+						if v44.queued then
+							return
+						end
+						v44.queued = true
+						task.defer(v_u_39, v43)
+					end
+				end
+			end)
+		}
+	end
+	local v45 = v_u_6[p_u_40]
+	if v45 then
+		if v45.queued then
+			return
+		end
+		v45.queued = true
+		task.defer(v_u_39, p_u_40)
+	end
+end
+local function v_u_55(p47) -- name: onPouringRemoved
+	-- upvalues: (copy) v_u_6, (copy) v_u_11, (copy) v_u_21
+	local v48 = v_u_6[p47]
+	if v48 then
+		for _, v49 in v48.tweens do
+			v49:Cancel()
+		end
+		table.clear(v48.tweens)
+		v48.connection:Disconnect()
+		v_u_6[p47] = nil
+	end
+	local v50, v51 = v_u_11(p47)
+	if v51 then
+		v51 = v51:FindFirstChild("PitcherDefault")
+	end
+	if v50 and (v51 and v51:IsA("Attachment")) then
+		local v_u_52 = v51.WorldCFrame
+		v_u_21(v50, function(p53, p54)
+			-- upvalues: (copy) v_u_52
+			p53.CFrame = v_u_52 * p54
+		end)
+		v50.WorldPivot = v_u_52
+	end
+end
+function v5.init(_) -- name: init
+	-- upvalues: (copy) v_u_2, (copy) v_u_7, (copy) v_u_1, (copy) v_u_46, (copy) v_u_55, (copy) v_u_6, (copy) v_u_39, (copy) v_u_16
+	task.spawn(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_7, (ref) v_u_1, (ref) v_u_46, (ref) v_u_55, (ref) v_u_6, (ref) v_u_39
+		if not game:IsLoaded() then
+			game.Loaded:Wait()
+		end
+		local v56 = v_u_2:WaitForChild("Assets"):WaitForChild("Plot"):WaitForChild("WaxStations"):WaitForChild("1"):WaitForChild("Pitcher")
+		local v57 = v56:GetPivot()
+		for _, v58 in v56:GetDescendants() do
+			if not v58:IsA("BasePart") then
+				continue
+			end
+			v_u_7[v58.Name] = v57:ToObjectSpace(v58.CFrame)
+		end
+		for _, v59 in v_u_1:GetTagged("Pouring") do
+			v_u_46(v59)
+		end
+		v_u_1:GetInstanceAddedSignal("Pouring"):Connect(v_u_46)
+		v_u_1:GetInstanceRemovedSignal("Pouring"):Connect(v_u_55)
+		while true do
+			local v60 = workspace:GetServerTimeNow() * 2 % 6.283185307179586
+			local v61 = math.cos(v60) >= 0 and 1 or -1
+			local v62 = ((v61 == 1 and 1.5707963267948966 or 4.71238898038469) - v60) % 6.283185307179586
+			if v62 < 0.2 then
+				v61 = -v61
+				v62 = v62 + 3.141592653589793
+			end
+			task.wait(v62 / 2)
+			for v63 in v_u_6 do
+				v_u_39(v63)
+			end
+		end
+	end)
+	local v64 = workspace:WaitForChild("Plots")
+	for _, v65 in v64:GetDescendants() do
+		v_u_16(v65)
+	end
+	v64.DescendantAdded:Connect(v_u_16)
+end
+return v5

@@ -1,0 +1,213 @@
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Modules"):WaitForChild("PlotInfo"))
+local v_u_3 = {}
+local v_u_4 = {}
+local v_u_5 = true
+local v_u_6 = {}
+local v_u_7 = {}
+local function v_u_18(p8, p9) -- name: getFloor
+	-- upvalues: (copy) v_u_2
+	local v10 = p8:FindFirstChild("WaxStations")
+	if v10 and (p9 ~= v10 and p9:IsDescendantOf(v10)) then
+		while p9.Parent ~= v10 do
+			p9 = p9.Parent
+		end
+		local v11 = v_u_2.getStationFloor
+		local v12 = p9.Name
+		local v13 = v11(tonumber(v12) or 0)
+		if v_u_2.floors[v13] then
+			return v13
+		else
+			return nil
+		end
+	else
+		for v14, v15 in v_u_2.floors do
+			local v16 = p8:FindFirstChild(v15.deck)
+			if not v16 or (p9 == v16 or not p9:IsDescendantOf(v16)) then
+				continue
+			end
+			local v17 = v16:FindFirstChild("FloorSign")
+			if v17 and (p9 == v17 or p9:IsDescendantOf(v17)) then
+				return nil
+			else
+				return v14
+			end
+		end
+		return nil
+	end
+end
+local function v_u_24(p19, p20) -- name: getSignFloor
+	-- upvalues: (copy) v_u_2
+	for v21, v22 in v_u_2.floors do
+		local v23 = p19:FindFirstChild(v22.deck)
+		if v23 then
+			v23 = v23:FindFirstChild("FloorSign")
+		end
+		if not (v23 and p20:IsDescendantOf(v23)) then
+			continue
+		end
+		return v21
+	end
+	return nil
+end
+local function v_u_33(p_u_25, p_u_26) -- name: trackSign
+	-- upvalues: (copy) v_u_24, (copy) v_u_7, (ref) v_u_5, (copy) v_u_4, (copy) v_u_6
+	local v_u_27 = v_u_24(p_u_25, p_u_26)
+	if v_u_27 and not v_u_7[p_u_26] then
+		v_u_7[p_u_26] = true
+		p_u_26:GetPropertyChangedSignal("Transparency"):Connect(function()
+			-- upvalues: (copy) p_u_25, (copy) p_u_26, (copy) v_u_27, (ref) v_u_5, (ref) v_u_4, (ref) v_u_6
+			local v28 = p_u_25
+			local v29 = p_u_26
+			local v30 = v_u_27
+			local v31 = v29.Parent
+			if v_u_5 and (not v_u_4[v29] and (v31 and (v29.Name ~= "Screen" and v29.Transparency >= 1))) then
+				if (v28:GetAttribute("FloorsUnlocked") or 1) == v30 - 1 then
+					return
+				end
+				v_u_4[v29] = v31
+				v_u_6[v29] = v30
+				v29.Parent = nil
+			end
+		end)
+		local v32 = p_u_26.Parent
+		if v_u_5 and (not v_u_4[p_u_26] and (v32 and (p_u_26.Name ~= "Screen" and p_u_26.Transparency >= 1))) then
+			if (p_u_25:GetAttribute("FloorsUnlocked") or 1) == v_u_27 - 1 then
+				return
+			end
+			v_u_4[p_u_26] = v32
+			v_u_6[p_u_26] = v_u_27
+			p_u_26.Parent = nil
+		end
+	end
+end
+local function v_u_39(p34, p35) -- name: cull
+	-- upvalues: (ref) v_u_5, (copy) v_u_4, (copy) v_u_33, (copy) v_u_18
+	local v36 = p35.Parent
+	if v_u_5 and (not v_u_4[p35] and (v36 and p35:FindFirstAncestor("FloorSign"))) then
+		v_u_33(p34, p35)
+	elseif v_u_5 and (not v_u_4[p35] and (v36 and p35:GetAttribute("FloorTransparency") ~= nil)) then
+		local v37 = v_u_18(p34, v36)
+		local v38
+		if v37 == nil then
+			v38 = false
+		else
+			v38 = (p34:GetAttribute("FloorsUnlocked") or 1) < v37
+		end
+		if v38 then
+			v_u_4[p35] = v36
+			p35.Parent = nil
+			return
+		end
+	end
+end
+local function v_u_46(p40) -- name: scan
+	-- upvalues: (copy) v_u_2, (copy) v_u_39
+	if p40.Parent then
+		for _, v41 in v_u_2.floors do
+			local v42 = p40:FindFirstChild(v41.deck)
+			for _, v43 in not v42 and {} or v42:GetDescendants() do
+				if not v43:IsA("BasePart") then
+					continue
+				end
+				v_u_39(p40, v43)
+			end
+		end
+		local v44 = p40:FindFirstChild("WaxStations")
+		for _, v45 in not v44 and {} or v44:GetDescendants() do
+			if not v45:IsA("BasePart") then
+				continue
+			end
+			v_u_39(p40, v45)
+		end
+	end
+end
+function v_u_3.restore(_, p47) -- name: restore
+	-- upvalues: (copy) v_u_4, (copy) v_u_6, (copy) v_u_18
+	for v48, v49 in v_u_4 do
+		local v50 = v_u_6[v48]
+		if v50 then
+			if not v49:IsDescendantOf(p47) or (p47:GetAttribute("FloorsUnlocked") or 1) ~= v50 - 1 then
+				continue
+			end
+			v_u_4[v48] = nil
+			v_u_6[v48] = nil
+			v48.Parent = v49
+		else
+			if not v49:IsDescendantOf(p47) then
+				continue
+			end
+			local v51 = v_u_18(p47, v49)
+			local v52
+			if v51 == nil then
+				v52 = false
+			else
+				v52 = (p47:GetAttribute("FloorsUnlocked") or 1) < v51
+			end
+			if v52 then
+				continue
+			end
+			v_u_4[v48] = nil
+			v48.Parent = v49
+		end
+	end
+end
+local v_u_53 = {}
+function v_u_3.setEnabled(_, p54) -- name: setEnabled
+	-- upvalues: (ref) v_u_5, (copy) v_u_53, (copy) v_u_46, (copy) v_u_4, (copy) v_u_6
+	v_u_5 = p54
+	for _, v55 in v_u_53 do
+		if p54 then
+			v_u_46(v55)
+		else
+			for v56, v57 in v_u_4 do
+				if not v57:IsDescendantOf(v55) then
+					continue
+				end
+				v_u_4[v56] = nil
+				v_u_6[v56] = nil
+				v56.Parent = v57
+			end
+		end
+	end
+end
+local function v_u_61(p_u_58) -- name: watchPlot
+	-- upvalues: (copy) v_u_53, (copy) v_u_3, (copy) v_u_46, (copy) v_u_39
+	local v59 = v_u_53
+	table.insert(v59, p_u_58)
+	p_u_58:GetAttributeChangedSignal("FloorsUnlocked"):Connect(function()
+		-- upvalues: (ref) v_u_3, (copy) p_u_58, (ref) v_u_46
+		v_u_3:restore(p_u_58)
+		task.delay(1, v_u_46, p_u_58)
+	end)
+	p_u_58.DescendantAdded:Connect(function(p60)
+		-- upvalues: (ref) v_u_39, (copy) p_u_58
+		if p60:IsA("BasePart") then
+			task.defer(v_u_39, p_u_58, p60)
+		end
+	end)
+	v_u_46(p_u_58)
+end
+function v_u_3.init(_) -- name: init
+	-- upvalues: (copy) v_u_61, (copy) v_u_53, (copy) v_u_4, (copy) v_u_6
+	local v62 = workspace:WaitForChild("Plots")
+	for _, v63 in v62:GetChildren() do
+		v_u_61(v63)
+	end
+	v62.ChildAdded:Connect(v_u_61)
+	v62.ChildRemoved:Connect(function(p64)
+		-- upvalues: (ref) v_u_53, (ref) v_u_4, (ref) v_u_6
+		local v65 = table.find(v_u_53, p64)
+		if v65 then
+			table.remove(v_u_53, v65)
+		end
+		for v66, v67 in v_u_4 do
+			if v67 ~= p64 and not v67:IsDescendantOf(p64) then
+				continue
+			end
+			v_u_4[v66] = nil
+			v_u_6[v66] = nil
+		end
+	end)
+end
+return v_u_3

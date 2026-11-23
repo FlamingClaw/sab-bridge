@@ -1,0 +1,254 @@
+local v_u_1 = game:GetService("GuiService")
+local v2 = game:GetService("Players")
+local v3 = game:GetService("ReplicatedStorage")
+local v_u_4 = game:GetService("UserInputService")
+local v_u_5 = v2.LocalPlayer
+local v_u_6 = v_u_5.PlayerGui:WaitForChild("MainGui"):WaitForChild("RollConfirmGui")
+local v_u_7 = v_u_6:WaitForChild("Dialog")
+local v_u_8 = v_u_7:WaitForChild("RollButton")
+local v_u_9 = v_u_7:WaitForChild("KeepButton")
+local v_u_10 = v_u_7:WaitForChild("DontAskButton")
+local v11 = v3:WaitForChild("Modules")
+local v_u_12 = require(v11:WaitForChild("SquishyInfo"))
+local v_u_13 = require(script.Parent:WaitForChild("EditStackHandler"):WaitForChild("View"))
+local v_u_14 = require(script.Parent:WaitForChild("SettingsHandler"))
+local v_u_15 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v16 = v3:WaitForChild("Remotes")
+local v_u_17 = v16:WaitForChild("RollConfirmAsk")
+local v_u_18 = v16:WaitForChild("RollConfirmAnswer")
+local v_u_19 = v3:WaitForChild("SFX"):WaitForChild("UIClickSound"):Clone()
+v_u_19.Parent = workspace
+local v_u_20 = Color3.fromRGB(240, 96, 90)
+local v_u_21 = Color3.fromRGB(255, 252, 244)
+local v_u_22 = {
+	["newBest"] = "That\'s a new best!",
+	["best"] = "That\'s your best butter!",
+	["top10"] = "That\'s a top 10 butter on your stack!",
+	["upgrade"] = "That\'s better than one of yours!"
+}
+local v_u_23 = {
+	["Mythic"] = "#D62A64",
+	["Celestial"] = "#5C48D4",
+	["Divine"] = "#D85A50",
+	["Dream"] = "#B07A30",
+	["Sugar Rush"] = "#C2449A",
+	["Picnic"] = "#2A9D8F",
+	["Limited"] = "#C81EB4"
+}
+local v24 = {}
+local v_u_25 = nil
+local v_u_26 = 0
+local v_u_27 = 0
+local v_u_28 = false
+local v_u_29 = false
+local v_u_30 = nil
+local function v_u_33() -- name: pullLever
+	-- upvalues: (copy) v_u_5
+	local v31 = workspace:FindFirstChild("Plots")
+	if v31 then
+		local v32 = v_u_5
+		v31 = v31:FindFirstChild((tostring(v32:GetAttribute("PlotNumber"))))
+	end
+	if v31 then
+		v31 = v31:FindFirstChild("Lever")
+	end
+	if v31 then
+		v31 = v31:FindFirstChild("Wheel")
+	end
+	if v31 then
+		v31 = v31:FindFirstChildWhichIsA("ProximityPrompt")
+	end
+	if v31 and v31.Enabled then
+		v31:InputHoldBegin()
+		task.wait(v31.HoldDuration + 0.05)
+		v31:InputHoldEnd()
+	end
+end
+local function v_u_44(p_u_34, p35) -- name: open
+	-- upvalues: (copy) v_u_12, (ref) v_u_25, (copy) v_u_6, (ref) v_u_27, (ref) v_u_30, (copy) v_u_1, (copy) v_u_23, (ref) v_u_26, (ref) v_u_29, (copy) v_u_10, (copy) v_u_20, (copy) v_u_21, (copy) v_u_13, (copy) v_u_7, (copy) v_u_22, (copy) v_u_8, (copy) v_u_5, (copy) v_u_4, (copy) v_u_9
+	local v36 = v_u_12[p_u_34]
+	if v36 and v_u_25 ~= p_u_34 then
+		v_u_6.Visible = false
+		v_u_25 = nil
+		v_u_27 = v_u_27 + 1
+		if v_u_30 then
+			v_u_30:Disconnect()
+			v_u_30 = nil
+		end
+		if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_6) then
+			v_u_1.SelectedObject = nil
+		end
+		v_u_27 = v_u_27 + 1
+		local v_u_37 = v_u_27
+		local v38 = v_u_23[v36.rarity] or "#FFFFFF"
+		v_u_25 = p_u_34
+		v_u_26 = os.clock() + 0.75
+		v_u_29 = false
+		local v39 = v_u_10.Check
+		local v40
+		if v_u_29 then
+			v40 = v_u_20
+		else
+			v40 = v_u_21
+		end
+		v39.BackgroundColor3 = v40
+		v_u_10.Check.Tick.Visible = v_u_29
+		v_u_13.showModel(v_u_7.IconWell.Icon, p_u_34)
+		v_u_7.QuestionLabel.Text = ("Roll away your <b>%*</b> (<font color=\"%*\">%*</font>)?"):format(v36.displayName, v38, v36.rarity)
+		v_u_7.NoteLabel.Text = v_u_22[p35 or "newBest"] or "That\'s a new best!"
+		v_u_8.Lock.Visible = true
+		task.delay(0.75, function()
+			-- upvalues: (ref) v_u_27, (copy) v_u_37, (ref) v_u_8
+			if v_u_27 == v_u_37 then
+				v_u_8.Lock.Visible = false
+			end
+		end)
+		local v41 = workspace:FindFirstChild("Plots")
+		if v41 then
+			local v42 = v_u_5
+			v41 = v41:FindFirstChild((tostring(v42:GetAttribute("PlotNumber"))))
+		end
+		if v41 then
+			v41 = v41:FindFirstChild("RolledSquishy")
+		end
+		if v41 then
+			v_u_30 = v41.ChildRemoved:Connect(function(p43)
+				-- upvalues: (copy) p_u_34, (ref) v_u_27, (copy) v_u_37, (ref) v_u_6, (ref) v_u_25, (ref) v_u_30, (ref) v_u_1
+				if p43.Name == p_u_34 and v_u_27 == v_u_37 then
+					v_u_6.Visible = false
+					v_u_25 = nil
+					v_u_27 = v_u_27 + 1
+					if v_u_30 then
+						v_u_30:Disconnect()
+						v_u_30 = nil
+					end
+					if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_6) then
+						v_u_1.SelectedObject = nil
+					end
+				end
+			end)
+		end
+		v_u_6.Visible = true
+		if v_u_4.GamepadEnabled then
+			v_u_1.SelectedObject = v_u_9
+		end
+	end
+end
+local function v_u_49() -- name: roll
+	-- upvalues: (ref) v_u_25, (ref) v_u_28, (ref) v_u_26, (ref) v_u_29, (copy) v_u_14, (copy) v_u_15, (copy) v_u_6, (ref) v_u_27, (ref) v_u_30, (copy) v_u_1, (copy) v_u_18, (copy) v_u_33
+	local v_u_45 = v_u_25
+	if v_u_45 and (not v_u_28 and os.clock() >= v_u_26) then
+		v_u_28 = true
+		if v_u_29 then
+			v_u_29 = false
+			v_u_14.setMode("RollConfirmMode", "Off")
+			v_u_15.alert("Okay, no more asking! Turn it back on in Settings.")
+		end
+		v_u_6.Visible = false
+		v_u_25 = nil
+		v_u_27 = v_u_27 + 1
+		if v_u_30 then
+			v_u_30:Disconnect()
+			v_u_30 = nil
+		end
+		if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_6) then
+			v_u_1.SelectedObject = nil
+		end
+		local function v46()
+			-- upvalues: (ref) v_u_18, (copy) v_u_45
+			return v_u_18:InvokeServer(v_u_45)
+		end
+		local v47, v48 = pcall(v46)
+		if v47 then
+			if v48 then
+				v_u_33()
+			end
+		else
+			warn((("RollConfirmHandler: answer failed: %*"):format(v48)))
+		end
+		v_u_28 = false
+	end
+end
+local function v_u_50() -- name: keep
+	-- upvalues: (ref) v_u_25, (ref) v_u_29, (copy) v_u_14, (copy) v_u_15, (copy) v_u_6, (ref) v_u_27, (ref) v_u_30, (copy) v_u_1
+	if v_u_25 then
+		if v_u_29 then
+			v_u_29 = false
+			v_u_14.setMode("RollConfirmMode", "Off")
+			v_u_15.alert("Okay, no more asking! Turn it back on in Settings.")
+		end
+		v_u_6.Visible = false
+		v_u_25 = nil
+		v_u_27 = v_u_27 + 1
+		if v_u_30 then
+			v_u_30:Disconnect()
+			v_u_30 = nil
+		end
+		if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_6) then
+			v_u_1.SelectedObject = nil
+		end
+	end
+end
+function v24.init(_) -- name: init
+	-- upvalues: (copy) v_u_6, (copy) v_u_9, (copy) v_u_50, (copy) v_u_19, (copy) v_u_8, (copy) v_u_49, (copy) v_u_10, (ref) v_u_29, (copy) v_u_20, (copy) v_u_21, (copy) v_u_4, (ref) v_u_25, (copy) v_u_14, (copy) v_u_15, (ref) v_u_27, (ref) v_u_30, (copy) v_u_1, (copy) v_u_17, (copy) v_u_44
+	v_u_6.Visible = false
+	v_u_6.Selectable = false
+	local v_u_51 = v_u_50
+	v_u_9.Activated:Connect(function()
+		-- upvalues: (ref) v_u_19, (copy) v_u_51
+		v_u_19:Play()
+		v_u_51()
+	end)
+	local function v_u_52()
+		-- upvalues: (ref) v_u_49
+		task.spawn(v_u_49)
+	end
+	v_u_8.Activated:Connect(function()
+		-- upvalues: (ref) v_u_19, (copy) v_u_52
+		v_u_19:Play()
+		v_u_52()
+	end)
+	local function v_u_55()
+		-- upvalues: (ref) v_u_29, (ref) v_u_10, (ref) v_u_20, (ref) v_u_21
+		v_u_29 = not v_u_29
+		local v53 = v_u_10.Check
+		local v54
+		if v_u_29 then
+			v54 = v_u_20
+		else
+			v54 = v_u_21
+		end
+		v53.BackgroundColor3 = v54
+		v_u_10.Check.Tick.Visible = v_u_29
+	end
+	v_u_10.Activated:Connect(function()
+		-- upvalues: (ref) v_u_19, (copy) v_u_55
+		v_u_19:Play()
+		v_u_55()
+	end)
+	v_u_4.InputBegan:Connect(function(p56)
+		-- upvalues: (ref) v_u_6, (ref) v_u_25, (ref) v_u_29, (ref) v_u_14, (ref) v_u_15, (ref) v_u_27, (ref) v_u_30, (ref) v_u_1
+		if p56.KeyCode == Enum.KeyCode.ButtonB and v_u_6.Visible then
+			if not v_u_25 then
+				return
+			end
+			if v_u_29 then
+				v_u_29 = false
+				v_u_14.setMode("RollConfirmMode", "Off")
+				v_u_15.alert("Okay, no more asking! Turn it back on in Settings.")
+			end
+			v_u_6.Visible = false
+			v_u_25 = nil
+			v_u_27 = v_u_27 + 1
+			if v_u_30 then
+				v_u_30:Disconnect()
+				v_u_30 = nil
+			end
+			if v_u_1.SelectedObject and v_u_1.SelectedObject:IsDescendantOf(v_u_6) then
+				v_u_1.SelectedObject = nil
+			end
+		end
+	end)
+	v_u_17.OnClientEvent:Connect(v_u_44)
+end
+return v24

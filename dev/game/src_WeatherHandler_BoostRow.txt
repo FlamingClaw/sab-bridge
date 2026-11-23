@@ -1,0 +1,223 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = require(v2:WaitForChild("Modules"):WaitForChild("BannerSlot"))
+local v_u_5 = { "TimeSkipGui", "MoneyGamepassButton" }
+local v_u_6 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v_u_7 = {}
+local v_u_8 = nil
+local v_u_9 = nil
+local v_u_10 = nil
+local v_u_11 = nil
+local v_u_12 = nil
+local v_u_13 = {}
+local function v_u_15(p14)
+	return p14
+end
+local v_u_16 = false
+local v_u_17 = 0
+local v_u_18 = nil
+local function v_u_23(p19) -- name: size
+	-- upvalues: (ref) v_u_15, (ref) v_u_16
+	local v20 = v_u_15(v_u_16 and 28 or 40)
+	p19.Icon.Size = UDim2.fromOffset(v20, v20)
+	p19.Icon.TextSize = v20 - 6
+	p19.Line.Padding = UDim.new(0, v_u_15(6))
+	local v21 = p19.Head
+	local v22
+	if v_u_16 then
+		v22 = Enum.FillDirection.Horizontal
+	else
+		v22 = Enum.FillDirection.Vertical
+	end
+	v21.FillDirection = v22
+	p19.Head.Padding = UDim.new(0, not v_u_16 and 0 or v_u_15(6))
+	p19.Title.TextSize = v_u_15(v_u_16 and 16 or 24)
+	p19.Effect.TextSize = v_u_15(v_u_16 and 14 or 19)
+	p19.Left.TextSize = v_u_15(v_u_16 and 12 or 16)
+end
+local function v_u_38(p24) -- name: newCard
+	-- upvalues: (ref) v_u_8, (copy) v_u_23, (ref) v_u_11
+	local v25 = Instance.new("Frame")
+	v25.Name = p24
+	v25.AutomaticSize = Enum.AutomaticSize.XY
+	v25.Size = UDim2.new()
+	v25.BackgroundTransparency = 1
+	local v26 = Instance.new("UIListLayout")
+	v26.FillDirection = Enum.FillDirection.Horizontal
+	v26.VerticalAlignment = Enum.VerticalAlignment.Center
+	v26.SortOrder = Enum.SortOrder.LayoutOrder
+	v26.Parent = v25
+	local v27 = Instance.new("UIScale")
+	v27.Parent = v25
+	local v28 = Instance.new("TextLabel")
+	v28.Name = "Icon"
+	v28.LayoutOrder = 1
+	v28.BackgroundTransparency = 1
+	v28.FontFace = v_u_8.Heading
+	v28.Parent = v25
+	local v29 = Instance.new("Frame")
+	v29.Name = "Text"
+	v29.LayoutOrder = 2
+	v29.AutomaticSize = Enum.AutomaticSize.XY
+	v29.Size = UDim2.new()
+	v29.BackgroundTransparency = 1
+	v29.Parent = v25
+	local v30 = Instance.new("UIListLayout")
+	v30.FillDirection = Enum.FillDirection.Vertical
+	v30.HorizontalAlignment = Enum.HorizontalAlignment.Left
+	v30.Padding = UDim.new(0, 1)
+	v30.SortOrder = Enum.SortOrder.LayoutOrder
+	v30.Parent = v29
+	local v31 = Instance.new("Frame")
+	v31.Name = "Head"
+	v31.LayoutOrder = 1
+	v31.AutomaticSize = Enum.AutomaticSize.XY
+	v31.Size = UDim2.new()
+	v31.BackgroundTransparency = 1
+	v31.Parent = v29
+	local v32 = Instance.new("UIListLayout")
+	v32.HorizontalAlignment = Enum.HorizontalAlignment.Left
+	v32.VerticalAlignment = Enum.VerticalAlignment.Center
+	v32.SortOrder = Enum.SortOrder.LayoutOrder
+	v32.Parent = v31
+	local v33 = v_u_8.Outlined(v31, "Title")
+	v33.LayoutOrder = 1
+	local v34 = v_u_8.Outlined(v31, "Effect")
+	v34.LayoutOrder = 2
+	v34.TextColor3 = v_u_8.EffectText
+	local v35 = v_u_8.Outlined(v29, "Left")
+	v35.LayoutOrder = 2
+	v35.TextColor3 = v_u_8.LeftText
+	for _, v36 in { v33, v34, v35 } do
+		v36.TextXAlignment = Enum.TextXAlignment.Left
+	end
+	local v37 = {
+		["Frame"] = v25,
+		["Line"] = v26,
+		["Head"] = v32,
+		["Scale"] = v27,
+		["Icon"] = v28,
+		["Title"] = v33,
+		["Effect"] = v34,
+		["Left"] = v35
+	}
+	v_u_23(v37)
+	v25.Parent = v_u_11
+	return v37
+end
+local function v_u_51(p39) -- name: rightFor
+	-- upvalues: (ref) v_u_9, (ref) v_u_15, (ref) v_u_10, (copy) v_u_5, (ref) v_u_17
+	local v40 = v_u_9.AbsoluteSize.X - v_u_15(16)
+	local v41 = v_u_10:FindFirstChild("MainGui")
+	if not (v41 and (v41:IsA("ScreenGui") and v41.Enabled)) then
+		return v40
+	end
+	local v42 = v_u_9.AbsolutePosition
+	local v43 = (1 / 0)
+	local v44 = (1 / 0)
+	for _, v45 in v_u_5 do
+		local v46 = v41:FindFirstChild(v45)
+		if not (v46 and (v46:IsA("GuiObject") and v46.Visible)) then
+			continue
+		end
+		for _, v47 in v46:IsA("GuiButton") and { v46 } or v46:GetChildren() do
+			if not (v47:IsA("GuiButton") and v47.Visible) then
+				continue
+			end
+			local v48 = v47.AbsolutePosition.X - v42.X
+			if v48 >= v_u_9.AbsoluteSize.X then
+				continue
+			end
+			v43 = math.min(v43, v48)
+			local v49 = v47.AbsolutePosition.Y - v42.Y
+			v44 = math.min(v44, v49)
+		end
+	end
+	if v44 >= v_u_17 + p39 * 1.15 + v_u_15(18) then
+		return v40
+	end
+	local v50 = v43 - v_u_15(18)
+	return math.min(v40, v50)
+end
+function v_u_7.place(p52) -- name: place
+	-- upvalues: (copy) v_u_51, (ref) v_u_17
+	p52.Position = UDim2.fromOffset(v_u_51(p52.AbsoluteSize.Y), v_u_17)
+end
+function v_u_7.paint() -- name: paint
+	-- upvalues: (copy) v_u_4, (copy) v_u_13, (copy) v_u_38, (ref) v_u_8, (ref) v_u_18, (copy) v_u_3, (copy) v_u_6, (ref) v_u_11, (copy) v_u_7
+	local v53 = v_u_4.All()
+	local v54 = {}
+	for v55, v56 in v53 do
+		local v57 = v_u_13[v56.Key]
+		if not v57 then
+			v57 = v_u_38(v56.Key)
+			v_u_13[v56.Key] = v57
+		end
+		v54[v56.Key] = true
+		local v58 = v56.Entry
+		v57.Frame.LayoutOrder = -v55
+		v57.Icon.Text = v58.Icon
+		v57.Title.Text = v58.Title
+		v57.Title.TextColor3 = v58.Color
+		v57.Effect.Text = v_u_8.Effect(v58)
+		v57.Left.Text = v_u_8.Left(v58)
+	end
+	for v59, v60 in v_u_13 do
+		if v54[v59] then
+			continue
+		end
+		v60.Frame:Destroy()
+		v_u_13[v59] = nil
+	end
+	local v61 = v_u_4.Flashing()
+	if v61 ~= v_u_18 then
+		v_u_18 = v61
+		local v62
+		if v61 then
+			v62 = v_u_13[v61]
+		else
+			v62 = nil
+		end
+		if v62 then
+			v62.Scale.Scale = 1.15
+			v_u_3:Create(v62.Scale, v_u_6, {
+				["Scale"] = 1
+			}):Play()
+		end
+	end
+	v_u_11.Visible = #v53 > 0
+	v_u_7.place(v_u_11)
+	return #v53 > 0
+end
+function v_u_7.layout(p63, p64, p65) -- name: layout
+	-- upvalues: (ref) v_u_15, (ref) v_u_16, (ref) v_u_17, (ref) v_u_12, (copy) v_u_13, (copy) v_u_23
+	v_u_15 = p63
+	v_u_16 = p64
+	v_u_17 = p65
+	v_u_12.Padding = UDim.new(0, v_u_15(24))
+	for _, v66 in v_u_13 do
+		v_u_23(v66)
+	end
+end
+function v_u_7.build(p67, p68) -- name: build
+	-- upvalues: (ref) v_u_9, (ref) v_u_8, (ref) v_u_10, (copy) v_u_1, (ref) v_u_11, (ref) v_u_12
+	v_u_9 = p67
+	v_u_8 = p68
+	v_u_10 = v_u_1.LocalPlayer:WaitForChild("PlayerGui")
+	v_u_11 = Instance.new("Frame")
+	v_u_11.Name = "BoostRow"
+	v_u_11.AnchorPoint = Vector2.new(1, 0)
+	v_u_11.AutomaticSize = Enum.AutomaticSize.XY
+	v_u_11.Size = UDim2.new()
+	v_u_11.BackgroundTransparency = 1
+	v_u_11.Visible = false
+	v_u_11.Parent = v_u_9
+	v_u_12 = Instance.new("UIListLayout")
+	v_u_12.FillDirection = Enum.FillDirection.Horizontal
+	v_u_12.HorizontalAlignment = Enum.HorizontalAlignment.Right
+	v_u_12.VerticalAlignment = Enum.VerticalAlignment.Top
+	v_u_12.SortOrder = Enum.SortOrder.LayoutOrder
+	v_u_12.Parent = v_u_11
+end
+return v_u_7

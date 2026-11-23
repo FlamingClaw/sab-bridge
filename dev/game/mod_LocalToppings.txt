@@ -1,0 +1,147 @@
+-- DATA
+{
+  ATTRIBUTE = "LocalToppings",
+  build = function(function: 0xee039ffe3188eb05),
+  canStrip = function(function: 0x2d9cd38673a2ee43),
+  offsetsOf = function(function: 0x81b7030604e2cf04),
+  restOf = function(function: 0xd4700de1ee93cbd9),
+  strip = function(function: 0xde215cf3ee0bbad4),
+}
+
+-- DECOMPILED
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(script.Parent:WaitForChild("SquishyInfo"))
+local v_u_3 = v1:WaitForChild("Assets"):WaitForChild("Squishies")
+local v_u_4 = {
+	["ATTRIBUTE"] = "LocalToppings"
+}
+local v_u_5 = {
+	["MozzarellaButter"] = true
+}
+local v_u_6 = {}
+function v_u_4.canStrip(p7) -- name: canStrip
+	-- upvalues: (copy) v_u_2, (copy) v_u_5
+	local v8 = v_u_2[p7.Name]
+	local v9 = v8 ~= nil and not v8.squishStyle
+	if v9 then
+		v9 = not v_u_5[p7.Name]
+	end
+	return v9
+end
+function v_u_4.strip(p10) -- name: strip
+	-- upvalues: (copy) v_u_4
+	local v11 = p10:FindFirstChild("Toppings")
+	if not v11 or (not v_u_4.canStrip(p10) or p10:IsDescendantOf(workspace)) then
+		return false
+	end
+	p10:SetAttribute(v_u_4.ATTRIBUTE, true)
+	v11:Destroy()
+	return true
+end
+function v_u_4.restOf(p12) -- name: restOf
+	-- upvalues: (copy) v_u_6, (copy) v_u_3
+	local v13 = v_u_6[p12]
+	if v13 then
+		return v13
+	end
+	local v14 = v_u_3:FindFirstChild(p12)
+	local v15
+	if v14 then
+		v15 = v14:FindFirstChild("Toppings")
+	else
+		v15 = v14
+	end
+	if not (v14 and (v14:IsA("Model") and (v15 and v15:IsA("Model")))) then
+		return nil
+	end
+	local v16 = v14:GetPivot():ToObjectSpace(v15:GetPivot())
+	v_u_6[p12] = v16
+	return v16
+end
+local v_u_17 = {}
+local function v_u_28(p18) -- name: piecesOf
+	-- upvalues: (copy) v_u_17, (copy) v_u_3
+	local v19 = v_u_17[p18]
+	if v19 then
+		return v19
+	end
+	local v20 = v_u_3:FindFirstChild(p18)
+	local v21
+	if v20 then
+		v21 = v20:FindFirstChild("Toppings")
+	else
+		v21 = v20
+	end
+	local v22
+	if v20 then
+		v22 = v20:FindFirstChild("Mesh")
+	else
+		v22 = v20
+	end
+	if not (v20 and (v20:IsA("Model") and (v21 and (v22 and v22:IsA("BasePart"))))) then
+		return nil
+	end
+	local v23 = v20:GetPivot()
+	local v24 = {}
+	for _, v25 in v21:GetChildren() do
+		local v26
+		if v25:IsA("Model") then
+			v26 = v25:GetPivot()
+		else
+			if not v25:IsA("BasePart") then
+				continue
+			end
+			v26 = v25.CFrame
+		end
+		local v27 = {
+			["name"] = v25.Name,
+			["class"] = v25.ClassName,
+			["fromPivot"] = v23:ToObjectSpace(v26),
+			["fromBody"] = v22.CFrame:ToObjectSpace(v26)
+		}
+		table.insert(v24, v27)
+	end
+	v_u_17[p18] = v24
+	return v24
+end
+function v_u_4.offsetsOf(p29, p30, p31) -- name: offsetsOf
+	-- upvalues: (copy) v_u_28
+	local v32 = v_u_28(p29)
+	if not v32 then
+		return nil
+	end
+	local v33 = p30:GetChildren()
+	if #v33 ~= #v32 then
+		return nil
+	end
+	local v34 = {}
+	for v35, v36 in v33 do
+		local v37 = v32[v35]
+		if v36.Name ~= v37.name or v36.ClassName ~= v37.class then
+			return nil
+		end
+		local v38
+		if p31 then
+			v38 = v37.fromBody
+		else
+			v38 = v37.fromPivot
+		end
+		v34[v36] = v38
+	end
+	return v34
+end
+function v_u_4.build(p39) -- name: build
+	-- upvalues: (copy) v_u_3, (copy) v_u_4
+	local v40 = v_u_3:FindFirstChild(p39.Name)
+	if v40 then
+		v40 = v40:FindFirstChild("Toppings")
+	end
+	local v41 = v_u_4.restOf(p39.Name)
+	if not (v40 and v41) then
+		return nil
+	end
+	local v42 = v40:Clone()
+	v42:PivotTo(p39:GetPivot() * v41)
+	return v42
+end
+return v_u_4

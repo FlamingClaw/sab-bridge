@@ -1,0 +1,324 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = require(script.Parent.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_3 = require(script:WaitForChild("Card"))
+local v_u_4 = require(script.Parent:WaitForChild("Theme"))
+return {
+	["new"] = function(p_u_5) -- name: new
+		-- upvalues: (copy) v_u_4, (copy) v_u_3, (copy) v_u_1, (copy) v_u_2
+		local v_u_6 = p_u_5.config
+		local v_u_7 = v_u_6.text
+		local v_u_8 = ("%*Ready"):format(v_u_6.id)
+		local v9 = p_u_5.gui:WaitForChild("PassPage")
+		local v_u_10 = v9:WaitForChild("Progress")
+		local v11 = v9:WaitForChild("Body")
+		local v_u_12 = v9:WaitForChild("Bottom")
+		local v_u_13 = v11:WaitForChild("Labels")
+		local v_u_14 = v11:WaitForChild("Scrolling")
+		local v_u_15 = v11:WaitForChild("Prize")
+		local v_u_16 = v_u_4.seq(v_u_6.theme.track.reached)
+		local v_u_17 = v_u_4.seq(v_u_6.theme.track.later)
+		local v_u_18 = v_u_3.looks(v_u_6.theme.cards)
+		local v_u_19 = #v_u_6.rankCosts
+		local v_u_20 = v_u_19 - 1
+		local v_u_21 = string.upper(v_u_7.currency)
+		local v_u_22 = {}
+		local v_u_23 = nil
+		local v_u_24 = {}
+		local function v_u_30(p25) -- name: proWaiting
+			-- upvalues: (copy) v_u_19
+			local v26 = p25.rank
+			local v27 = v_u_19
+			local v28 = 0
+			for v29 = 1, math.min(v26, v27) do
+				if p25.claimed.premium[tostring(v29)] == true then
+					continue
+				end
+				v28 = v28 + 1
+			end
+			return v28
+		end
+		local function v_u_36(p31) -- name: hintText
+			-- upvalues: (ref) v_u_1, (copy) v_u_8, (copy) v_u_7, (copy) v_u_19, (copy) v_u_6
+			local v32 = v_u_1:GetAttribute(v_u_8) or 0
+			if v32 > 0 then
+				return ("%* prize%* ready!"):format(v32, v32 == 1 and "" or "s")
+			end
+			if not p31.live then
+				return ("%* is over! Thanks for playing."):format(v_u_7.event)
+			end
+			if v_u_19 <= p31.rank then
+				return "Every tier reached! Enjoy your prizes."
+			end
+			if p31.pass then
+				return ("Do %* quests to earn %*!"):format(v_u_7.quests, v_u_7.currency)
+			end
+			local v33 = v_u_7.quests
+			local v34 = v_u_7.currency
+			local v35 = v_u_6.passBonus * 100
+			return ("Do %* quests to earn %*. Pro earns +%*%% %*!"):format(v33, v34, math.floor(v35), v_u_7.currency)
+		end
+		function v_u_22.render(p37) -- name: render
+			-- upvalues: (ref) v_u_23, (copy) v_u_6, (copy) v_u_19, (copy) v_u_10, (copy) v_u_21, (ref) v_u_2, (copy) v_u_13, (copy) v_u_30, (copy) v_u_24, (ref) v_u_3, (copy) v_u_18, (copy) v_u_16, (copy) v_u_17, (copy) v_u_14, (copy) v_u_20, (copy) v_u_12, (ref) v_u_1, (copy) v_u_8, (copy) v_u_36
+			v_u_23 = p37
+			local v38 = p37.rank
+			local v39 = v_u_6.pointsFor(v38)
+			local v40 = v_u_6.pointsFor
+			local v41 = v_u_19
+			local v42 = v38 + 1
+			local v43 = v40((math.min(v41, v42)))
+			local v44 = v_u_10.Bar
+			v_u_10.Amount.Text = tostring(v38)
+			if v_u_19 <= v38 then
+				v44.Fill.Size = UDim2.fromScale(1, 1)
+				v44.XP.Text = ("TOP TIER! %* %*"):format(p37.points, v_u_21)
+			else
+				local v45 = v44.Fill
+				local v46 = UDim2.fromScale
+				local v47 = (p37.points - v39) / (v43 - v39)
+				v45.Size = v46(math.clamp(v47, 0, 1), 1)
+				v44.XP.Text = ("%* / %* %* TO TIER %*"):format(p37.points - v39, v43 - v39, v_u_21, v38 + 1)
+			end
+			v44.Fill.Visible = v44.Fill.Size.X.Scale > 0
+			local v48 = v_u_2.getPrice(v_u_6.passProductId) or ""
+			local v49 = v_u_10.GetPro
+			local v50 = not p37.pass
+			if v50 then
+				v50 = p37.live
+			end
+			v49.Visible = v50
+			v_u_10.GetPro.TextLabel.Text = ("Get Pro %*"):format(v48)
+			local v51 = v_u_13.Pro.Buy
+			local v52 = not p37.pass
+			if v52 then
+				v52 = p37.live
+			end
+			v51.Visible = v52
+			v_u_13.Pro.Buy.TextLabel.Text = v48 == "" and "GET PRO" or v48
+			v_u_13.Pro.Owned.Visible = p37.pass
+			local v53 = v_u_30(p37)
+			local v54 = v_u_13.Pro.Dot
+			local v55 = not p37.pass
+			if v55 then
+				v55 = v53 > 0
+			end
+			v54.Visible = v55
+			v_u_13.Pro.Dot.Count.Text = tostring(v53)
+			for v56, v57 in v_u_24 do
+				local v58 = v_u_6.ranks[v56]
+				local v59 = v56 <= v38
+				v_u_3.paint(v57.free, v58.free, false, p37.claimed.free[tostring(v56)] == true and "Claimed" or (workspace:GetServerTimeNow() >= v_u_6.claimEndsAt and "Closed" or (v56 <= p37.rank and "Ready" or "Locked")), v59, false, v_u_18)
+				v_u_3.paint(v57.premium, v58.premium, true, p37.claimed.premium[tostring(v56)] == true and "Claimed" or (workspace:GetServerTimeNow() >= v_u_6.claimEndsAt and "Closed" or (p37.pass and (v56 <= p37.rank and "Ready" or "Locked") or "NeedPro")), v59, v56 == v_u_19, v_u_18)
+				if not v57.circle then
+					continue
+				end
+				local v60 = v57.circle.UIGradient
+				local v61
+				if v59 then
+					v61 = v_u_16
+				else
+					v61 = v_u_17
+				end
+				v60.Color = v61
+				v57.circle.Size = UDim2.fromScale(1, v56 == v38 and 1 or 0.82)
+				v57.circle.You.Enabled = v56 == v38
+			end
+			local v62 = v_u_14:GetAttribute("Column")
+			local v63 = v_u_14:GetAttribute("Gap")
+			local v64 = v_u_14:GetAttribute("Canvas")
+			local v65 = v_u_20
+			local v66 = math.min(v38, v65)
+			local v67
+			if v66 <= 0 then
+				v67 = 0
+			else
+				local v68 = (v63 + (v66 - 1) * (v62 + v63) + v62 / 2) / v64
+				v67 = math.min(1, v68)
+			end
+			v_u_14.Line.Fill.Size = UDim2.fromScale(v67, 1)
+			v_u_14.Line.ProFill.Size = UDim2.fromScale(not p37.pass and 0 or v67, 1)
+			local v69 = p37.live
+			if v69 then
+				v69 = v38 < v_u_19
+			end
+			v_u_12.Skip.Visible = v69
+			v_u_12.Skip5.Visible = v69
+			v_u_12.Skip.TextLabel.Text = ("+1 TIER %*"):format(v_u_2.getPrice(v_u_6.skipProductId) or "")
+			v_u_12.Skip5.TextLabel.Text = ("+5 TIERS %*"):format(v_u_2.getPrice(v_u_6.skip5ProductId) or "")
+			local v70 = v_u_1:GetAttribute(v_u_8) or 0
+			v_u_12.ClaimAll.Dot.Visible = v70 > 0
+			v_u_12.ClaimAll.Dot.Count.Text = tostring(v70)
+			v_u_12.Hint.Text = v_u_36(p37)
+		end
+		local function v_u_75() -- name: offerPro
+			-- upvalues: (ref) v_u_23, (copy) v_u_30, (ref) v_u_2, (copy) v_u_7, (copy) p_u_5
+			local v71 = v_u_23
+			if v71 and (not v71.pass and v71.live) then
+				local v72 = v_u_30(v71)
+				local v73 = v_u_2.alert
+				local v74
+				if v72 > 0 then
+					v74 = ("Get %*: %* Pro prize%* ready now!"):format(v_u_7.pass, v72, v72 == 1 and "" or "s")
+				else
+					v74 = ("%* prize! Get Pro to unlock the whole Pro row."):format(v_u_7.pass)
+				end
+				v73(v74)
+				p_u_5.act("buyPass")
+			end
+		end
+		local function v_u_84(p76, p77) -- name: tapCard
+			-- upvalues: (ref) v_u_23, (copy) v_u_6, (ref) v_u_2, (copy) p_u_5, (copy) v_u_75, (copy) v_u_7
+			local v78 = v_u_23
+			if v78 then
+				local v79
+				if p77 then
+					v79 = v78.claimed.premium
+				else
+					v79 = v78.claimed.free
+				end
+				local v80 = v79[tostring(p76)] == true and "Claimed" or (workspace:GetServerTimeNow() >= v_u_6.claimEndsAt and "Closed" or (p77 and not v78.pass and "NeedPro" or (p76 <= v78.rank and "Ready" or "Locked")))
+				v_u_2.click()
+				if v80 == "Ready" then
+					p_u_5.act("claim", p76, p77 and "premium" or "free")
+					return
+				elseif v80 == "NeedPro" then
+					v_u_75()
+					return
+				elseif v80 == "Claimed" then
+					v_u_2.alert((("You already claimed this Tier %* prize!"):format(p76)))
+				elseif v80 == "Locked" then
+					local v81 = p76 - v78.rank
+					local v82 = v_u_6.pointsFor(p76) - v78.points
+					local v83 = v81 == 1 and "Just 1 tier away!" or ("Unlocks at Tier %* (%* tiers away)."):format(p76, v81)
+					v_u_2.alert((("%* Earn %* more %*, or skip ahead with +1 Tier!"):format(v83, v82, v_u_7.currency)))
+				end
+			else
+				return
+			end
+		end
+		function v_u_22.showRank(p_u_85) -- name: showRank
+			-- upvalues: (ref) v_u_23, (copy) v_u_22, (copy) v_u_14, (copy) v_u_20
+			if v_u_23 then
+				v_u_22.render(v_u_23)
+			end
+			task.defer(function()
+				-- upvalues: (ref) v_u_14, (copy) p_u_85, (ref) v_u_20
+				local v86 = (v_u_14:GetAttribute("Column") + v_u_14:GetAttribute("Gap")) / v_u_14:GetAttribute("Canvas")
+				local v87 = p_u_85 - 2
+				local v88 = v_u_20 - 1
+				local v89 = math.clamp(v87, 0, v88)
+				local v90 = v_u_14.AbsoluteCanvasSize.X - v_u_14.AbsoluteSize.X
+				local v91 = math.max(0, v90)
+				local v92 = v_u_14
+				local v93 = Vector2.new
+				local v94 = v_u_14.AbsoluteCanvasSize.X * v86 * v89
+				v92.CanvasPosition = v93(math.clamp(v94, 0, v91), 0)
+			end)
+		end
+		local function v_u_98(p95, p_u_96, p_u_97) -- name: bindCard
+			-- upvalues: (copy) v_u_84, (ref) v_u_2, (copy) v_u_75
+			p95.Hit.Activated:Connect(function()
+				-- upvalues: (ref) v_u_84, (copy) p_u_96, (copy) p_u_97
+				v_u_84(p_u_96, p_u_97)
+			end)
+			p95.Claim.Activated:Connect(function()
+				-- upvalues: (ref) v_u_84, (copy) p_u_96, (copy) p_u_97
+				v_u_84(p_u_96, p_u_97)
+			end)
+			if p_u_97 then
+				p95.GetPro.Activated:Connect(function()
+					-- upvalues: (ref) v_u_2, (ref) v_u_75
+					v_u_2.click()
+					v_u_75()
+				end)
+			end
+		end
+		function v_u_22.init() -- name: init
+			-- upvalues: (copy) v_u_14, (copy) v_u_20, (copy) v_u_84, (copy) v_u_98, (copy) v_u_24, (copy) v_u_19, (copy) v_u_15, (ref) v_u_2, (copy) v_u_6, (copy) v_u_10, (copy) v_u_13, (copy) p_u_5, (copy) v_u_12
+			local v99 = {
+				["free"] = v_u_14.Free,
+				["premium"] = v_u_14.Premium,
+				["track"] = v_u_14.Track
+			}
+			for v_u_100 = 1, v_u_20 do
+				local v101 = {}
+				for v102, v103 in v99 do
+					local v104 = v103.Template:Clone()
+					v104.Name = tostring(v_u_100)
+					v104.LayoutOrder = v_u_100
+					v104.Visible = true
+					v104.Parent = v103
+					if v102 == "track" then
+						v104.Circle.Number.Text = tostring(v_u_100)
+						v101.circle = v104.Circle
+					else
+						v101[v102] = v104.Card
+					end
+				end
+				local v105 = v101.free
+				local v_u_106 = false
+				v105.Hit.Activated:Connect(function()
+					-- upvalues: (ref) v_u_84, (copy) v_u_100, (copy) v_u_106
+					v_u_84(v_u_100, v_u_106)
+				end)
+				local v_u_107 = false
+				v105.Claim.Activated:Connect(function()
+					-- upvalues: (ref) v_u_84, (copy) v_u_100, (copy) v_u_107
+					v_u_84(v_u_100, v_u_107)
+				end)
+				v_u_98(v101.premium, v_u_100, true)
+				v_u_24[v_u_100] = v101
+			end
+			v_u_24[v_u_19] = {
+				["free"] = v_u_15.Free.Card,
+				["premium"] = v_u_15.Pro.Card
+			}
+			local v108 = v_u_15.Free.Card
+			local v_u_109 = v_u_19
+			local v_u_110 = false
+			v108.Hit.Activated:Connect(function()
+				-- upvalues: (ref) v_u_84, (copy) v_u_109, (copy) v_u_110
+				v_u_84(v_u_109, v_u_110)
+			end)
+			local v_u_111 = false
+			v108.Claim.Activated:Connect(function()
+				-- upvalues: (ref) v_u_84, (copy) v_u_109, (copy) v_u_111
+				v_u_84(v_u_109, v_u_111)
+			end)
+			v_u_98(v_u_15.Pro.Card, v_u_19, true)
+			local v112 = v_u_19
+			v_u_15.Badge.Number.Text = tostring(v112)
+			task.spawn(function()
+				-- upvalues: (ref) v_u_2, (ref) v_u_6, (ref) v_u_15
+				local v113 = v_u_2.getPrice(v_u_6.paidButterProductId)
+				if v113 then
+					v_u_15.Pro.Card.Worth.Text.Text = ("WORTH %*"):format((v113:gsub(" ", "")))
+				else
+					warn((("%*: couldn\'t read the paid butter\'s price; the WORTH sticker keeps its default"):format(v_u_6.id)))
+				end
+			end)
+			for _, v114 in { v_u_10.GetPro, v_u_13.Pro.Buy } do
+				v114.Activated:Connect(function()
+					-- upvalues: (ref) v_u_2, (ref) p_u_5
+					v_u_2.click()
+					p_u_5.act("buyPass")
+				end)
+			end
+			v_u_12.Skip.Activated:Connect(function()
+				-- upvalues: (ref) v_u_2, (ref) p_u_5
+				v_u_2.click()
+				p_u_5.act("skip")
+			end)
+			v_u_12.Skip5.Activated:Connect(function()
+				-- upvalues: (ref) v_u_2, (ref) p_u_5
+				v_u_2.click()
+				p_u_5.act("skip5")
+			end)
+			v_u_12.ClaimAll.Activated:Connect(function()
+				-- upvalues: (ref) v_u_2, (ref) p_u_5
+				v_u_2.click()
+				p_u_5.act("claimAll")
+			end)
+		end
+		return v_u_22
+	end
+}

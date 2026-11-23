@@ -1,0 +1,318 @@
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("TweenService")
+local v_u_3 = v1.LocalPlayer
+local v_u_4 = require(script.Parent:WaitForChild("Data"))
+local v_u_5 = Color3.fromRGB(255, 247, 232)
+local v_u_6 = Color3.fromRGB(226, 196, 160)
+local v_u_7 = Color3.fromRGB(88, 54, 40)
+local v_u_8 = Color3.fromRGB(140, 104, 80)
+local v_u_9 = Color3.fromRGB(255, 220, 230)
+local v_u_10 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+local v_u_11 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v_u_12 = UDim2.new(0.5, 0, 0, 10)
+local v_u_13 = UDim2.new(0.5, 0, 0, -110)
+local v_u_14 = UDim2.new(1, -36, 0, 3)
+local v_u_15 = UDim2.new(0, 0, 0, 3)
+local v16 = {}
+local v_u_17 = nil
+local v_u_18 = nil
+local v_u_19 = nil
+local v_u_20 = nil
+local v_u_21 = nil
+local v_u_22 = nil
+local v_u_23 = {}
+local v_u_24 = 0
+local v_u_25 = {}
+local v_u_26 = false
+local v_u_27 = (-1 / 0)
+local v_u_28 = nil
+local function v_u_32() -- name: whoText
+	-- upvalues: (ref) v_u_23
+	local v29 = {}
+	for _, v30 in v_u_23 do
+		if table.find(v29, v30.name) then
+			continue
+		end
+		local v31 = v30.name or "Someone"
+		table.insert(v29, v31)
+	end
+	if #v29 == 1 then
+		return v29[1]
+	elseif #v29 == 2 then
+		return ("%* and %*"):format(v29[1], v29[2])
+	else
+		return ("%* players"):format(#v29)
+	end
+end
+local function v_u_39() -- name: subText
+	-- upvalues: (ref) v_u_23
+	local v33 = v_u_23[1].butter
+	local v34 = 0
+	for _, v35 in v_u_23 do
+		local v36 = v35.s
+		v34 = v34 + (tonumber(v36) or 0)
+		if v35.butter == v33 then
+			continue
+		end
+		v33 = nil
+	end
+	local v37 = not v33 and "your butters" or ("your %*"):format(v33)
+	if v34 >= 60 then
+		local v38 = v34 / 60
+		return ("%* min off %*!"):format(math.floor(v38), v37)
+	elseif v34 > 0 then
+		return ("%*s off %*!"):format(v34, v37)
+	else
+		return ("%* wax faster now!"):format(not v33 and "Your butters" or ("Your %*"):format(v33))
+	end
+end
+local function v_u_71() -- name: build
+	-- upvalues: (ref) v_u_17, (copy) v_u_13, (copy) v_u_5, (copy) v_u_6, (ref) v_u_18, (copy) v_u_9, (ref) v_u_19, (copy) v_u_7, (copy) v_u_10, (ref) v_u_20, (copy) v_u_8, (ref) v_u_21, (ref) v_u_22, (copy) v_u_14, (ref) v_u_23, (copy) v_u_4, (ref) v_u_24, (ref) v_u_28, (copy) v_u_3
+	local v40 = Instance.new("ScreenGui")
+	v40.Name = "HelpNoteGui"
+	v40.ResetOnSpawn = false
+	v40.DisplayOrder = 5
+	v_u_17 = Instance.new("Frame")
+	v_u_17.Name = "Card"
+	v_u_17.AnchorPoint = Vector2.new(0.5, 0)
+	v_u_17.Position = v_u_13
+	v_u_17.Size = UDim2.new(0.92, 0, 0, 76)
+	v_u_17.BackgroundColor3 = v_u_5
+	v_u_17.Visible = false
+	v_u_17.Parent = v40
+	local v41 = v_u_17
+	local v42 = UDim.new(0, 18)
+	local v43 = Instance.new("UICorner")
+	v43.CornerRadius = v42
+	v43.Parent = v41
+	local v44 = v_u_17
+	local v45 = Instance.new("UIStroke")
+	v45.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	v45.Color = v_u_6
+	v45.Thickness = 1.5
+	v45.Parent = v44
+	local v46 = Instance.new("UISizeConstraint")
+	v46.MaxSize = Vector2.new(390, 76)
+	v46.Parent = v_u_17
+	v_u_18 = Instance.new("ImageLabel")
+	v_u_18.Name = "Avatar"
+	v_u_18.AnchorPoint = Vector2.new(0, 0.5)
+	v_u_18.Position = UDim2.new(0, 10, 0.5, 0)
+	v_u_18.Size = UDim2.fromOffset(54, 54)
+	v_u_18.BackgroundColor3 = v_u_9
+	v_u_18.Parent = v_u_17
+	local v47 = v_u_18
+	local v48 = UDim.new(0.5, 0)
+	local v49 = Instance.new("UICorner")
+	v49.CornerRadius = v48
+	v49.Parent = v47
+	local v50 = v_u_7
+	local v51 = Instance.new("TextLabel")
+	v51.Name = "Title"
+	v51.BackgroundTransparency = 1
+	v51.FontFace = v_u_10
+	v51.TextColor3 = v50
+	v51.TextScaled = true
+	v51.TextXAlignment = Enum.TextXAlignment.Left
+	v51.Parent = v_u_17
+	local v52 = Instance.new("UITextSizeConstraint")
+	v52.MaxTextSize = 22
+	v52.Parent = v51
+	v_u_19 = v51
+	v_u_19.Position = UDim2.fromOffset(74, 11)
+	v_u_19.Size = UDim2.new(1, -226, 0, 28)
+	local v53 = v_u_8
+	local v54 = Instance.new("TextLabel")
+	v54.Name = "Sub"
+	v54.BackgroundTransparency = 1
+	v54.FontFace = v_u_10
+	v54.TextColor3 = v53
+	v54.TextScaled = true
+	v54.TextXAlignment = Enum.TextXAlignment.Left
+	v54.Parent = v_u_17
+	local v55 = Instance.new("UITextSizeConstraint")
+	v55.MaxTextSize = 16
+	v55.Parent = v54
+	v_u_20 = v54
+	v_u_20.Position = UDim2.fromOffset(74, 40)
+	v_u_20.Size = UDim2.new(1, -226, 0, 22)
+	v_u_21 = Instance.new("TextButton")
+	v_u_21.Name = "ThanksButton"
+	v_u_21.AnchorPoint = Vector2.new(1, 0.5)
+	v_u_21.Position = UDim2.new(1, -30, 0.5, 0)
+	v_u_21.Size = UDim2.fromOffset(110, 46)
+	v_u_21.AutoButtonColor = false
+	v_u_21.BackgroundColor3 = v_u_9
+	v_u_21.FontFace = v_u_10
+	v_u_21.TextColor3 = v_u_7
+	v_u_21.TextScaled = true
+	v_u_21.Text = "Say thanks \240\159\146\155"
+	v_u_21.Parent = v_u_17
+	local v56 = v_u_21
+	local v57 = UDim.new(0.5, 0)
+	local v58 = Instance.new("UICorner")
+	v58.CornerRadius = v57
+	v58.Parent = v56
+	local v59 = v_u_21
+	local v60 = Instance.new("UIStroke")
+	v60.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	v60.Color = v_u_6
+	v60.Thickness = 1.5
+	v60.Parent = v59
+	local v61 = Instance.new("UIPadding")
+	v61.PaddingTop = UDim.new(0.22, 0)
+	v61.PaddingBottom = UDim.new(0.22, 0)
+	v61.PaddingLeft = UDim.new(0.1, 0)
+	v61.PaddingRight = UDim.new(0.1, 0)
+	v61.Parent = v_u_21
+	local v62 = Instance.new("TextButton")
+	v62.Name = "CloseButton"
+	v62.AnchorPoint = Vector2.new(1, 0)
+	v62.Position = UDim2.new(1, -4, 0, 2)
+	v62.Size = UDim2.fromOffset(26, 26)
+	v62.BackgroundTransparency = 1
+	v62.FontFace = v_u_10
+	v62.TextColor3 = v_u_8
+	v62.TextSize = 16
+	v62.Text = "X"
+	v62.Parent = v_u_17
+	v_u_22 = Instance.new("Frame")
+	v_u_22.Name = "TimeBar"
+	v_u_22.Position = UDim2.new(0, 18, 1, -7)
+	v_u_22.Size = v_u_14
+	v_u_22.BackgroundColor3 = v_u_6
+	v_u_22.BorderSizePixel = 0
+	v_u_22.Parent = v_u_17
+	local v63 = v_u_22
+	local v64 = UDim.new(0.5, 0)
+	local v65 = Instance.new("UICorner")
+	v65.CornerRadius = v64
+	v65.Parent = v63
+	v_u_21.Activated:Connect(function()
+		-- upvalues: (ref) v_u_23, (ref) v_u_4, (ref) v_u_24, (ref) v_u_28, (ref) v_u_17, (ref) v_u_13
+		if #v_u_23 ~= 0 then
+			local v66 = {}
+			local v67 = {}
+			for _, v68 in v_u_23 do
+				if not (v68.u and v68.p) then
+					continue
+				end
+				local v69 = {
+					["u"] = v68.u,
+					["p"] = v68.p
+				}
+				table.insert(v66, v69)
+				if table.find(v67, v68.u) then
+					continue
+				end
+				local v70 = v68.u
+				table.insert(v67, v70)
+			end
+			v_u_4.click()
+			if #v_u_23 ~= 0 then
+				table.clear(v_u_23)
+				v_u_24 = v_u_24 + 1
+				if v_u_28 then
+					v_u_28:Cancel()
+				end
+				v_u_17.Visible = false
+				v_u_17.Position = v_u_13
+			end
+			if #v66 > 0 then
+				task.spawn(v_u_4.request, "thankAll", v66)
+				v_u_4.softAlert(#v67 == 1 and "Thanks sent \240\159\146\155" or ("Thanks sent to %* helpers \240\159\146\155"):format(#v67))
+			end
+		end
+	end)
+	v62.Activated:Connect(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_23, (ref) v_u_24, (ref) v_u_28, (ref) v_u_17, (ref) v_u_13
+		v_u_4.click()
+		if #v_u_23 ~= 0 then
+			table.clear(v_u_23)
+			v_u_24 = v_u_24 + 1
+			if v_u_28 then
+				v_u_28:Cancel()
+			end
+			v_u_17.Visible = false
+			v_u_17.Position = v_u_13
+		end
+	end)
+	v40.Parent = v_u_3:WaitForChild("PlayerGui")
+end
+local function v_u_76(p72) -- name: open
+	-- upvalues: (ref) v_u_17, (copy) v_u_71, (ref) v_u_23, (ref) v_u_27, (ref) v_u_18, (ref) v_u_19, (copy) v_u_32, (ref) v_u_20, (copy) v_u_39, (ref) v_u_24, (ref) v_u_28, (ref) v_u_22, (copy) v_u_14, (copy) v_u_2, (copy) v_u_15, (copy) v_u_13, (copy) v_u_11, (copy) v_u_12
+	if not v_u_17 then
+		v_u_71()
+	end
+	v_u_23 = p72
+	v_u_27 = os.clock()
+	local v73 = v_u_23[#v_u_23]
+	v_u_18.Image = not v73.u and "" or ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v73.u)
+	v_u_19.Text = ("%* helped your wax!"):format((v_u_32()))
+	v_u_20.Text = v_u_39()
+	v_u_24 = v_u_24 + 1
+	local v_u_74 = v_u_24
+	if v_u_28 then
+		v_u_28:Cancel()
+	end
+	v_u_22.Size = v_u_14
+	local v75 = {
+		["Size"] = v_u_15
+	}
+	v_u_28 = v_u_2:Create(v_u_22, TweenInfo.new(12, Enum.EasingStyle.Linear), v75)
+	v_u_28:Play()
+	task.delay(12, function()
+		-- upvalues: (ref) v_u_24, (copy) v_u_74, (ref) v_u_23, (ref) v_u_28, (ref) v_u_17, (ref) v_u_13
+		if v_u_24 == v_u_74 then
+			if #v_u_23 == 0 then
+				return
+			end
+			table.clear(v_u_23)
+			v_u_24 = v_u_24 + 1
+			if v_u_28 then
+				v_u_28:Cancel()
+			end
+			v_u_17.Visible = false
+			v_u_17.Position = v_u_13
+		end
+	end)
+	v_u_17.Position = v_u_13
+	v_u_17.Visible = true
+	v_u_2:Create(v_u_17, v_u_11, {
+		["Position"] = v_u_12
+	}):Play()
+end
+function v16.show(p77) -- name: show
+	-- upvalues: (ref) v_u_23, (ref) v_u_18, (ref) v_u_19, (copy) v_u_32, (ref) v_u_20, (copy) v_u_39, (ref) v_u_27, (copy) v_u_76, (ref) v_u_25, (ref) v_u_26
+	if #v_u_23 > 0 then
+		local v78 = v_u_23
+		table.insert(v78, p77)
+		local v79 = v_u_23[#v_u_23]
+		v_u_18.Image = not v79.u and "" or ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v79.u)
+		v_u_19.Text = ("%* helped your wax!"):format((v_u_32()))
+		v_u_20.Text = v_u_39()
+		return
+	else
+		local v80 = v_u_27 + 120 - os.clock()
+		if v80 <= 0 then
+			v_u_76({ p77 })
+			return
+		else
+			local v81 = v_u_25
+			table.insert(v81, p77)
+			if not v_u_26 then
+				v_u_26 = true
+				task.delay(v80, function()
+					-- upvalues: (ref) v_u_26, (ref) v_u_25, (ref) v_u_76
+					v_u_26 = false
+					local v82 = v_u_25
+					v_u_25 = {}
+					if #v82 > 0 then
+						v_u_76(v82)
+					end
+				end)
+			end
+		end
+	end
+end
+return v16

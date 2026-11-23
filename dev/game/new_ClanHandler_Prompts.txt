@@ -1,0 +1,495 @@
+local v_u_1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = game:GetService("UserInputService")
+local v_u_5 = v_u_1.LocalPlayer
+local v_u_6 = require(v2:WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_7 = require(v2.Modules:WaitForChild("PointerUI"))
+local v_u_8 = require(script.Parent:WaitForChild("Data"))
+local v_u_9 = workspace:WaitForChild("Plots")
+local v_u_10 = UDim2.fromScale(12, 3.6)
+local v_u_11 = Color3.fromRGB(255, 247, 232)
+local v_u_12 = Color3.fromRGB(226, 196, 160)
+local v_u_13 = Color3.fromRGB(88, 54, 40)
+local v14 = {}
+local v_u_15 = {}
+local v_u_16 = {}
+local v_u_17 = {}
+local function v_u_20(p18) -- name: helpersOf
+	local v19 = p18:GetAttribute("Helpers")
+	return (typeof(v19) ~= "string" or v19 == "") and {} or string.split(v19, ",")
+end
+local v_u_21 = nil
+local v_u_22 = nil
+local v_u_23 = nil
+local v_u_24 = nil
+local v_u_25 = nil
+local v_u_26 = {}
+local v_u_27 = nil
+local v_u_28 = nil
+local v_u_29 = false
+local function v_u_45() -- name: makeMarker
+	-- upvalues: (copy) v_u_10, (copy) v_u_11, (copy) v_u_4, (copy) v_u_13, (copy) v_u_12, (ref) v_u_27, (ref) v_u_25, (copy) v_u_7, (copy) v_u_8, (copy) v_u_5, (ref) v_u_21, (ref) v_u_22, (ref) v_u_23, (ref) v_u_24
+	local v30 = Instance.new("BillboardGui")
+	v30.Name = "ClanHelpMarker"
+	v30.Size = v_u_10
+	v30.SizeOffset = Vector2.new(0, 0.5)
+	v30.StudsOffset = Vector3.new(0, 10.6, 0)
+	v30.AlwaysOnTop = true
+	v30.LightInfluence = 0
+	v30.ResetOnSpawn = false
+	v30.Enabled = false
+	local v31 = Instance.new("Frame")
+	v31.Size = UDim2.fromScale(1, 1)
+	v31.BackgroundTransparency = 1
+	v31.Parent = v30
+	local v32 = Instance.new("UIScale")
+	v32.Parent = v31
+	local v33 = Instance.new("TextButton")
+	v33.AnchorPoint = Vector2.new(0.5, 0.5)
+	v33.Position = UDim2.fromScale(0.5, 0.5)
+	v33.Size = UDim2.new(1, -6, 1, -6)
+	v33.AutoButtonColor = false
+	v33.BackgroundColor3 = v_u_11
+	v33.BackgroundTransparency = 1
+	v33.Text = v_u_4.TouchEnabled and not v_u_4.KeyboardEnabled and "\240\159\146\155 Tap to help!" or (v_u_4.GamepadEnabled and not v_u_4.KeyboardEnabled and "\240\159\146\155 Help (X)" or "\240\159\146\155 Click to help!")
+	v33.TextTransparency = 1
+	v33.TextScaled = true
+	v33.TextColor3 = v_u_13
+	v33.FontFace = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+	v33.Parent = v31
+	local v34 = Instance.new("UICorner")
+	v34.CornerRadius = UDim.new(0.5, 0)
+	v34.Parent = v33
+	local v35 = Instance.new("UIStroke")
+	v35.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	v35.Color = v_u_12
+	v35.Thickness = 1.5
+	v35.Transparency = 1
+	v35.Parent = v33
+	local v36 = Instance.new("UIPadding")
+	v36.PaddingTop = UDim.new(0.2, 0)
+	v36.PaddingBottom = UDim.new(0.2, 0)
+	v36.PaddingLeft = UDim.new(0.1, 0)
+	v36.PaddingRight = UDim.new(0.1, 0)
+	v36.Parent = v33
+	local v37 = Instance.new("UIScale")
+	v37.Name = "Pulse"
+	v37.Parent = v33
+	v_u_27 = v37
+	local v_u_38 = 0
+	v33.Activated:Connect(function(p39)
+		-- upvalues: (ref) v_u_25, (ref) v_u_38, (ref) v_u_7, (ref) v_u_8
+		local v40 = v_u_25
+		if v40 and os.clock() - v_u_38 >= 0.6 then
+			if v_u_7.isOver(p39.Position) then
+				v_u_38 = os.clock()
+				v_u_8.alert("Close the open window first, then tap Help.")
+			else
+				v_u_38 = os.clock()
+				v_u_8.click()
+				local v41 = v_u_8.request
+				local v42 = v40:GetAttribute("PourOwner")
+				local v43 = v40.Name
+				local v44 = v41("help", v42, (tonumber(v43)))
+				if not (v44.ok or v44.reason) then
+					v_u_8.alert("Couldn\'t help that wax. Try again!")
+				end
+			end
+		else
+			return
+		end
+	end)
+	v30.Parent = v_u_5:WaitForChild("PlayerGui")
+	v_u_21 = v30
+	v_u_22 = v33
+	v_u_23 = v35
+	v_u_24 = v32
+	return v30
+end
+local function v_u_54(p46, p47, p48) -- name: fadeMarker
+	-- upvalues: (ref) v_u_26, (ref) v_u_22, (ref) v_u_23, (copy) v_u_3
+	for _, v49 in v_u_26 do
+		v49:Cancel()
+	end
+	local v50 = v_u_22
+	local v51 = v_u_23
+	if p48 then
+		v50.BackgroundTransparency = p48
+		v50.TextTransparency = p48
+		v51.Transparency = p48
+	end
+	local v52 = TweenInfo.new(p47)
+	v_u_26 = { v_u_3:Create(v50, v52, {
+			["BackgroundTransparency"] = p46,
+			["TextTransparency"] = p46
+		}), v_u_3:Create(v51, v52, {
+			["Transparency"] = p46
+		}) }
+	for _, v53 in v_u_26 do
+		v53:Play()
+	end
+	return v_u_26[1]
+end
+local function v_u_59(p55) -- name: showMarker
+	-- upvalues: (ref) v_u_25, (ref) v_u_21, (copy) v_u_45, (ref) v_u_24, (copy) v_u_3, (copy) v_u_54
+	if p55 == v_u_25 then
+		return
+	else
+		v_u_25 = p55
+		local v_u_56 = v_u_21 or v_u_45()
+		local v57 = v_u_24
+		if p55 then
+			v_u_56.Adornee = p55:FindFirstChild("SquishyPlaceHolder")
+			v_u_56.Enabled = true
+			v57.Scale = 0.6
+			v_u_3:Create(v57, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+				["Scale"] = 1
+			}):Play()
+			v_u_54(0, 0.18, 1)
+		else
+			v_u_3:Create(v57, TweenInfo.new(0.2), {
+				["Scale"] = 0.85
+			}):Play()
+			v_u_54(1, 0.2).Completed:Connect(function(p58)
+				-- upvalues: (ref) v_u_25, (copy) v_u_56
+				if p58 == Enum.PlaybackState.Completed and v_u_25 == nil then
+					v_u_56.Enabled = false
+				end
+			end)
+		end
+	end
+end
+local function v_u_62(p60) -- name: setPulse
+	-- upvalues: (ref) v_u_27, (ref) v_u_28, (copy) v_u_3
+	local v61 = v_u_27
+	if v61 and v_u_28 ~= nil ~= p60 then
+		if v_u_28 then
+			v_u_28:Cancel()
+			v_u_28 = nil
+		end
+		if p60 then
+			v_u_28 = v_u_3:Create(v61, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+				["Scale"] = 1.08
+			})
+			v_u_28:Play()
+		else
+			v61.Scale = 1
+		end
+	else
+		return
+	end
+end
+local function v_u_69() -- name: nearestHelpable
+	-- upvalues: (copy) v_u_5, (copy) v_u_16
+	local v63 = v_u_5.Character
+	if v63 then
+		v63 = v63:FindFirstChild("HumanoidRootPart")
+	end
+	if not v63 then
+		return nil, (1 / 0)
+	end
+	local v64 = (1 / 0)
+	local v65 = nil
+	for v66, v67 in v_u_16 do
+		local v68 = (v67.CFrame:PointToWorldSpace(Vector3.new(0, 1.5, 0)) - v63.Position).Magnitude
+		if v68 > v64 then
+			continue
+		end
+		v65 = v66
+		v64 = v68
+	end
+	return v65, v64
+end
+local function v_u_88(p_u_70, p71) -- name: evaluate
+	-- upvalues: (copy) v_u_20, (copy) v_u_5, (copy) v_u_6, (copy) v_u_15, (copy) v_u_16, (ref) v_u_25, (copy) v_u_59, (copy) v_u_88, (copy) v_u_8, (copy) v_u_1
+	local v72 = p_u_70:GetAttribute("PourOwner")
+	local v73 = p_u_70:GetAttribute("PourEnd")
+	local v74 = v_u_20(p_u_70)
+	local v75
+	if typeof(v72) == "number" and (v72 ~= v_u_5.UserId and (p_u_70:GetAttribute("PourLong") == true and (p_u_70:GetAttribute("PourFull") ~= true and (typeof(v73) == "number" and v73 - workspace:GetServerTimeNow() > v_u_6.help.leftSeconds)))) then
+		local v76 = table.find
+		local v77 = v_u_5.UserId
+		v75 = not v76(v74, (tostring(v77)))
+		if v75 then
+			v75 = #v74 < v_u_6.help.maxHelps
+		end
+	else
+		v75 = false
+	end
+	local v78 = v_u_15[p_u_70]
+	if v75 then
+		if not v78 then
+			local v79 = p_u_70:FindFirstChild("SquishyPlaceHolder")
+			if not v79 then
+				if (p71 or 0) < 6 then
+					task.delay(0.5, v_u_88, p_u_70, (p71 or 0) + 1)
+				end
+				return
+			end
+			local v80 = Instance.new("Attachment")
+			v80.Name = "ClanHelpAttachment"
+			v80.Position = Vector3.new(0, 1.5, 0)
+			v78 = Instance.new("ProximityPrompt")
+			v78.Name = "ClanHelpPrompt"
+			v78.ActionText = "Help"
+			v78.HoldDuration = 0
+			v78.MaxActivationDistance = 14
+			v78.RequiresLineOfSight = false
+			v78.KeyboardKeyCode = Enum.KeyCode.E
+			v78.GamepadKeyCode = Enum.KeyCode.ButtonX
+			v78.Style = Enum.ProximityPromptStyle.Custom
+			v78.Parent = v80
+			v78.Triggered:Connect(function()
+				-- upvalues: (ref) v_u_8, (copy) p_u_70
+				v_u_8.click()
+				local v81 = p_u_70
+				local v82 = v_u_8.request
+				local v83 = v81:GetAttribute("PourOwner")
+				local v84 = v81.Name
+				local v85 = v82("help", v83, (tonumber(v84)))
+				if not (v85.ok or v85.reason) then
+					v_u_8.alert("Couldn\'t help that wax. Try again!")
+				end
+			end)
+			v80.Parent = v79
+			v_u_15[p_u_70] = v78
+		end
+		local v86 = v_u_1:GetPlayerByUserId(v72)
+		v78.ObjectText = ("%*\'s wax"):format(not v86 and "Someone" or v86.DisplayName)
+		v_u_16[p_u_70] = p_u_70:FindFirstChild("SquishyPlaceHolder")
+		local v87 = p_u_70:FindFirstChild("SquishyPlaceHolder")
+		if v87 then
+			v87 = v87:FindFirstChild("FinishWaxAttachment")
+		end
+		if v87 then
+			v87 = v87:FindFirstChild("FinishWaxPrompt")
+		end
+		if v87 then
+			v87.Enabled = false
+		end
+	else
+		v_u_16[p_u_70] = nil
+		if v_u_25 == p_u_70 then
+			v_u_59(nil)
+		end
+		if v78 then
+			v78.Parent:Destroy()
+			v_u_15[p_u_70] = nil
+		end
+	end
+end
+local function v_u_92(p_u_89) -- name: watchStation
+	-- upvalues: (copy) v_u_17, (copy) v_u_88, (copy) v_u_16, (ref) v_u_25, (copy) v_u_59, (copy) v_u_15
+	if p_u_89:IsA("Model") and not v_u_17[p_u_89] then
+		v_u_17[p_u_89] = true
+		for _, v90 in {
+			"PourOwner",
+			"PourLong",
+			"PourEnd",
+			"PourFull",
+			"Helpers",
+			"PourId"
+		} do
+			p_u_89:GetAttributeChangedSignal(v90):Connect(function()
+				-- upvalues: (ref) v_u_88, (copy) p_u_89
+				v_u_88(p_u_89)
+			end)
+		end
+		p_u_89.Destroying:Connect(function()
+			-- upvalues: (copy) p_u_89, (ref) v_u_16, (ref) v_u_25, (ref) v_u_59, (ref) v_u_17, (ref) v_u_15
+			local v91 = p_u_89
+			v_u_16[v91] = nil
+			if v_u_25 == v91 then
+				v_u_59(nil)
+			end
+			v_u_17[p_u_89] = nil
+			v_u_15[p_u_89] = nil
+		end)
+		v_u_88(p_u_89)
+	end
+end
+local function v_u_96(p_u_93) -- name: watchPlot
+	-- upvalues: (copy) v_u_92
+	task.spawn(function()
+		-- upvalues: (copy) p_u_93, (ref) v_u_92
+		local v94 = p_u_93:WaitForChild("WaxStations")
+		for _, v95 in v94:GetChildren() do
+			v_u_92(v95)
+		end
+		v94.ChildAdded:Connect(v_u_92)
+	end)
+end
+function v14.helpFx(p_u_97, _) -- name: helpFx
+	-- upvalues: (copy) v_u_3
+	if p_u_97 then
+		p_u_97 = p_u_97:FindFirstChild("SquishyPlaceHolder")
+	end
+	if p_u_97 then
+		for v_u_98 = 1, 3 do
+			task.delay((v_u_98 - 1) * 0.15, function()
+				-- upvalues: (copy) v_u_98, (copy) p_u_97, (ref) v_u_3
+				local v99 = Instance.new("BillboardGui")
+				v99.Size = UDim2.fromScale(2, 2)
+				local v100 = (v_u_98 - 2) * 1.2
+				v99.StudsOffset = Vector3.new(v100, 4, 0)
+				v99.LightInfluence = 0
+				v99.Adornee = p_u_97
+				local v101 = Instance.new("TextLabel")
+				v101.BackgroundTransparency = 1
+				v101.Size = UDim2.fromScale(1, 1)
+				v101.Text = "\240\159\146\155"
+				v101.TextScaled = true
+				v101.Parent = v99
+				v99.Parent = p_u_97
+				v_u_3:Create(v99, TweenInfo.new(1.2), {
+					["StudsOffset"] = v99.StudsOffset + Vector3.new(0, 3, 0)
+				}):Play()
+				v_u_3:Create(v101, TweenInfo.new(1.2), {
+					["TextTransparency"] = 1
+				}):Play()
+				task.delay(1.3, v99.Destroy, v99)
+			end)
+		end
+	end
+end
+local v_u_102 = nil
+local function v_u_108(p103) -- name: showMadeWith
+	-- upvalues: (ref) v_u_102
+	local v104 = string.split(p103:GetAttribute("MadeWith") or "", ",")
+	if v_u_102 then
+		v_u_102:Destroy()
+	end
+	local v105 = p103:FindFirstChild("Mesh") or p103.PrimaryPart
+	if v105 then
+		local v_u_106 = Instance.new("BillboardGui")
+		v_u_106.Size = UDim2.fromScale(8, 1.4)
+		v_u_106.StudsOffset = Vector3.new(0, 2.5, 0)
+		v_u_106.AlwaysOnTop = true
+		v_u_106.LightInfluence = 0
+		v_u_106.Adornee = v105
+		local v107 = Instance.new("TextLabel")
+		v107.BackgroundTransparency = 1
+		v107.Size = UDim2.fromScale(1, 1)
+		v107.Text = ("Made with %* \240\159\146\155"):format((table.concat(v104, " and ")))
+		v107.TextScaled = true
+		v107.TextColor3 = Color3.new(1, 1, 1)
+		v107.FontFace = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+		v107.TextStrokeTransparency = 0.3
+		v107.TextStrokeColor3 = Color3.fromRGB(88, 54, 40)
+		v107.Parent = v_u_106
+		v_u_106.Parent = v105
+		v_u_102 = v_u_106
+		task.delay(3.5, function()
+			-- upvalues: (ref) v_u_102, (copy) v_u_106
+			if v_u_102 == v_u_106 then
+				v_u_102 = nil
+			end
+			v_u_106:Destroy()
+		end)
+	end
+end
+local function v_u_118(p109) -- name: onTap
+	-- upvalues: (copy) v_u_1, (copy) v_u_108
+	local v110 = workspace.CurrentCamera
+	if v110 then
+		local v111 = v110:ScreenPointToRay(p109.X, p109.Y)
+		local v112 = RaycastParams.new()
+		local v113 = {}
+		for _, v114 in v_u_1:GetPlayers() do
+			if not v114.Character then
+				continue
+			end
+			local v115 = v114.Character
+			table.insert(v113, v115)
+		end
+		v112.FilterDescendantsInstances = v113
+		v112.FilterType = Enum.RaycastFilterType.Exclude
+		local v116 = workspace:Raycast(v111.Origin, v111.Direction * 300, v112)
+		if v116 then
+			v116 = v116.Instance:FindFirstAncestorWhichIsA("Model")
+		end
+		while v116 and not v116:GetAttribute("MadeWith") do
+			local v117 = v116.Parent
+			if v117 then
+				v116 = v116.Parent:FindFirstAncestorWhichIsA("Model")
+			else
+				v116 = v117
+			end
+		end
+		if v116 and (v116.Parent and (v116.Parent.Name == "SquishyStack" and (v116:GetAttribute("MadeWith") or "") ~= "")) then
+			v_u_108(v116)
+		end
+	end
+end
+function v14.init() -- name: init
+	-- upvalues: (copy) v_u_9, (copy) v_u_92, (copy) v_u_96, (copy) v_u_8, (copy) v_u_17, (copy) v_u_88, (copy) v_u_69, (copy) v_u_59, (copy) v_u_62, (ref) v_u_29, (copy) v_u_4, (copy) v_u_7, (copy) v_u_118
+	for _, v_u_119 in v_u_9:GetChildren() do
+		task.spawn(function()
+			-- upvalues: (copy) v_u_119, (ref) v_u_92
+			local v120 = v_u_119:WaitForChild("WaxStations")
+			for _, v121 in v120:GetChildren() do
+				v_u_92(v121)
+			end
+			v120.ChildAdded:Connect(v_u_92)
+		end)
+	end
+	v_u_9.ChildAdded:Connect(v_u_96)
+	v_u_8.onChanged(function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_88
+		for v122 in v_u_17 do
+			v_u_88(v122)
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_69, (ref) v_u_59, (ref) v_u_62, (ref) v_u_29, (ref) v_u_8
+		while true do
+			task.wait(0.15)
+			local v123, v124 = v_u_69()
+			v_u_59(v123)
+			local v125 = v_u_62
+			local v126
+			if v123 == nil then
+				v126 = false
+			else
+				v126 = v124 <= 14
+			end
+			v125(v126)
+			if not v123 or (v124 > 30 or (v_u_29 or v_u_8.state.helpedOnce)) then
+				continue
+			end
+			v_u_29 = true
+			v_u_8.softAlert("Tap Help on other players\' butters to speed up their wax! \240\159\146\155")
+		end
+	end)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_17, (ref) v_u_88
+		while true do
+			task.wait(5)
+			for v127 in v_u_17 do
+				v_u_88(v127)
+			end
+		end
+	end)
+	local v_u_128 = {}
+	v_u_4.InputBegan:Connect(function(p129, p130)
+		-- upvalues: (ref) v_u_7, (copy) v_u_128
+		if not p130 then
+			if (p129.UserInputType == Enum.UserInputType.MouseButton1 or p129.UserInputType == Enum.UserInputType.Touch) and not v_u_7.isOver(p129.Position) then
+				v_u_128[p129] = {
+					["position"] = p129.Position,
+					["at"] = os.clock()
+				}
+			end
+		end
+	end)
+	v_u_4.InputEnded:Connect(function(p131)
+		-- upvalues: (copy) v_u_128, (ref) v_u_118
+		local v132 = v_u_128[p131]
+		v_u_128[p131] = nil
+		if v132 and ((p131.Position - v132.position).Magnitude <= 12 and os.clock() - v132.at <= 0.35) then
+			v_u_118(p131.Position)
+		end
+	end)
+end
+return v14

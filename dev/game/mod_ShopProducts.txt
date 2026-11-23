@@ -1,0 +1,174 @@
+-- DATA
+{
+  AdminKeyboard = 3716053923,
+  AutoRollPass = 2040566271,
+  CheaperLimited = 3718659414,
+  FastWaxPass = 2040614280,
+  FusePass = 2089046959,
+  GiftAutoRoll = 3718889481,
+  GiftFastWax = 3718889478,
+  GiftKeyboard = 3718895870,
+  GiftLuckRoll = 3718895856,
+  GiftMoneyMult = {
+    [1] = 3718895885,
+    [2] = 3718895887,
+    [3] = 3718895889,
+    [4] = 3718895890,
+    [5] = 3718895892,
+    [6] = 3718895894,
+    [7] = 3718895896,
+    [8] = 3718895897,
+    [9] = 3718895900,
+  },
+  GiftMoneyPacks = {
+    [1] = 3718895874,
+    [2] = 3718895879,
+    [3] = 3718895882,
+  },
+  GiftPopIt = 3718895860,
+  GiftStarterPack = 3718895865,
+  GiftSuperFastWax = 3728947792,
+  GiftVip = 3718889477,
+  GoldenPull = 3718659411,
+  PetAdopt = {
+    Common = 3722993382,
+    Epic = 3722993437,
+    Exotic = 3728965123,
+    Legendary = 3722993464,
+    Mythic = 3722993488,
+    Rare = 3722993413,
+  },
+  PetEquipSlot = 3718942242,
+  PetInventory100Pass = 2036078894,
+  PetInventory50Pass = 2037608885,
+  PetRename = 3719426321,
+  PetRestock = 3728950095,
+  PetWish = 3729367184,
+  PetWishRarity = {
+    Common = 3730441002,
+    Epic = 3730441005,
+    Exotic = 3730441020,
+    Legendary = 3730441012,
+    Mythic = 3730441014,
+    Rare = 3730441003,
+  },
+  RobuxCrates = {
+    [1] = {
+      crate = "RoyalCrate",
+      productId = 3724353558,
+    },
+    [2] = {
+      crate = "CelestialCrate",
+      productId = 3724353529,
+    },
+    [3] = {
+      crate = "DivineCrate",
+      productId = 3731280805,
+    },
+    [4] = {
+      crate = "DreamCrate",
+      productId = 3724356496,
+    },
+    [5] = {
+      crate = "SugarRushCrate",
+      productId = 3731280811,
+    },
+    [6] = {
+      crate = "PicnicCrate",
+      productId = 3731335108,
+    },
+  },
+  ServerLuck = 0,
+  StarterPack = 3718659420,
+  SuperFastWaxPass = 2074874836,
+  SuperFastWaxProduct = 3729460883,
+  VipPass = 2037824796,
+}
+
+-- DECOMPILED
+return {
+	["GoldenPull"] = 3718659411,
+	["CheaperLimited"] = 3718659414,
+	["StarterPack"] = 3718659420,
+	["AdminKeyboard"] = 3716053923,
+	["ServerLuck"] = 0,
+	["PetRename"] = 3719426321,
+	["PetAdopt"] = nil,
+	["VipPass"] = 2037824796,
+	["AutoRollPass"] = 2040566271,
+	["FastWaxPass"] = 2040614280,
+	["SuperFastWaxPass"] = 2074874836,
+	["SuperFastWaxProduct"] = 3729460883,
+	["PetEquipSlot"] = 3718942242,
+	["PetRestock"] = 3728950095,
+	["PetWish"] = 3729367184,
+	["PetWishRarity"] = nil,
+	["FusePass"] = 2089046959,
+	["PetInventory50Pass"] = 2037608885,
+	["PetInventory100Pass"] = 2036078894,
+	["RobuxCrates"] = nil,
+	["GiftVip"] = 3718889477,
+	["GiftAutoRoll"] = 3718889481,
+	["GiftFastWax"] = 3718889478,
+	["GiftSuperFastWax"] = 3728947792,
+	["GiftLuckRoll"] = 3718895856,
+	["GiftPopIt"] = 3718895860,
+	["GiftStarterPack"] = 3718895865,
+	["GiftKeyboard"] = 3718895870,
+	["GiftMoneyPacks"] = nil,
+	["GiftMoneyMult"] = nil,
+	["PetAdopt"] = {
+		["Common"] = 3722993382,
+		["Rare"] = 3722993413,
+		["Epic"] = 3722993437,
+		["Legendary"] = 3722993464,
+		["Mythic"] = 3722993488,
+		["Exotic"] = 3728965123
+	},
+	["PetWishRarity"] = {
+		["Common"] = 3730441002,
+		["Rare"] = 3730441003,
+		["Epic"] = 3730441005,
+		["Legendary"] = 3730441012,
+		["Mythic"] = 3730441014,
+		["Exotic"] = 3730441020
+	},
+	["RobuxCrates"] = {
+		{
+			["crate"] = "RoyalCrate",
+			["productId"] = 3724353558
+		},
+		{
+			["crate"] = "CelestialCrate",
+			["productId"] = 3724353529
+		},
+		{
+			["crate"] = "DivineCrate",
+			["productId"] = 3731280805
+		},
+		{
+			["crate"] = "DreamCrate",
+			["productId"] = 3724356496
+		},
+		{
+			["crate"] = "SugarRushCrate",
+			["productId"] = 3731280811
+		},
+		{
+			["crate"] = "PicnicCrate",
+			["productId"] = 3731335108
+		}
+	},
+	["GiftMoneyPacks"] = { 3718895874, 3718895879, 3718895882 },
+	["GiftMoneyMult"] = {
+		3718895885,
+		3718895887,
+		3718895889,
+		3718895890,
+		3718895892,
+		3718895894,
+		3718895896,
+		3718895897,
+		3718895900
+	}
+}

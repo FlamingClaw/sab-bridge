@@ -1,0 +1,1402 @@
+-- DATA
+{
+  DEFAULT = "Classic",
+  PREVIEW_SECONDS = 6,
+  PRICE_MULT = 5,
+  article = function(function: 0x477a18561dcdaa8f),
+  byId = {
+    ApplePie = {
+      blurb = "A red gingham picnic with fresh apple pie, inspired by the Apple Pie Butter!",
+      butter = "ApplePieButter",
+      id = "ApplePie",
+      looks = {
+        Board = {
+          color = Color3(0.658824, 0.172549, 0.164706),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(1, 0.745098, 0.705882),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.909804, 0.643137, 0.329412),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(1, 0.94902, 0.894118),
+          material = EnumItem(Enum.Material.Fabric),
+          texture = {
+            image = "rbxassetid://70978019362525",
+            studs = 12,
+            tint = Color3(0.839216, 0.282353, 0.25098),
+          },
+        },
+        LeverBody = {
+          color = Color3(1, 0.886275, 0.854902),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.839216, 0.54902),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(1, 0.807843, 0.768627),
+        },
+        Plate = {
+          color = Color3(1, 0.94902, 0.894118),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.658824, 0.172549, 0.164706),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.909804, 0.643137, 0.329412),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Apple Pie Picnic",
+      price = 15625000000000000000,
+      rarity = "Picnic",
+    },
+    Celestial = {
+      blurb = "Purple starry skies, inspired by the Ube Butter!",
+      butter = "UbeButter",
+      id = "Celestial",
+      looks = {
+        Board = {
+          color = Color3(0.321569, 0.243137, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.745098, 0.65098, 0.92549),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(1, 0.839216, 0.431373),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(1, 1, 1),
+          material = EnumItem(Enum.Material.WoodPlanks),
+          variant = "BaseSkin_UbeStars",
+        },
+        LeverBody = {
+          color = Color3(0.839216, 0.776471, 0.980392),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.839216, 0.431373),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.768627, 0.690196, 1),
+        },
+        Plate = {
+          color = Color3(0.870588, 0.807843, 1),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.321569, 0.243137, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(1, 0.839216, 0.431373),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Ube Dream",
+      price = 2500000000000,
+      rarity = "Celestial",
+    },
+    Classic = {
+      blurb = "The cozy wooden base you started with.",
+      butter = "",
+      id = "Classic",
+      looks = {},
+      name = "Classic",
+      price = 0,
+      rarity = "",
+    },
+    Divine = {
+      blurb = "Cool mint with chocolate everywhere, inspired by the Mint Choco Butter!",
+      butter = "MintChocoButter",
+      id = "Divine",
+      looks = {
+        Board = {
+          color = Color3(0.156863, 0.509804, 0.392157),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.666667, 0.92549, 0.831373),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.360784, 0.219608, 0.141176),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.360784, 0.784314, 0.643137),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(0.784314, 0.956863, 0.886275),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.839216, 0.392157),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.666667, 0.933333, 0.831373),
+        },
+        Plate = {
+          color = Color3(0.784314, 0.956863, 0.886275),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.156863, 0.509804, 0.392157),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.360784, 0.219608, 0.141176),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Mint Choco Heaven",
+      price = 125000000000000,
+      rarity = "Divine",
+    },
+    Dream = {
+      blurb = "Golden toast dripping with honey under a dreamy moon, inspired by the Honey Toast Butter!",
+      butter = "HoneyToastButter",
+      id = "Dream",
+      looks = {
+        Board = {
+          color = Color3(0.470588, 0.243137, 0.0862745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(1, 0.807843, 0.470588),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.470588, 0.243137, 0.0862745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.921569, 0.647059, 0.27451),
+          material = EnumItem(Enum.Material.WoodPlanks),
+          texture = {
+            image = "rbxassetid://127568304487416",
+            studs = 24,
+          },
+        },
+        LeverBody = {
+          color = Color3(1, 0.909804, 0.721569),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.956863, 0.839216),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(1, 0.870588, 0.588235),
+        },
+        Plate = {
+          color = Color3(1, 0.964706, 0.886275),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.839216, 0.517647, 0.12549),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.470588, 0.243137, 0.0862745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Honey Toast Cafe",
+      price = 6250000000000000,
+      rarity = "Dream",
+    },
+    Epic = {
+      blurb = "Mint and pink macaron treats, inspired by the Macaron Butter!",
+      butter = "MacaronButter",
+      id = "Epic",
+      looks = {
+        Board = {
+          color = Color3(0.180392, 0.509804, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.690196, 0.92549, 0.831373),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(1, 0.588235, 0.745098),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.407843, 0.776471, 0.65098),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(0.839216, 0.964706, 0.909804),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.588235, 0.745098),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.745098, 0.941176, 0.870588),
+        },
+        Plate = {
+          color = Color3(0.839216, 0.964706, 0.909804),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.180392, 0.509804, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(1, 0.588235, 0.745098),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Macaron Cafe",
+      price = 10000000,
+      rarity = "Epic",
+    },
+    Legendary = {
+      blurb = "Soft pink cherry blossoms, inspired by the Blossom Butter!",
+      butter = "BlossomButter",
+      id = "Legendary",
+      looks = {
+        Board = {
+          color = Color3(0.588235, 0.243137, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.964706, 0.768627, 0.862745),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(1, 0.980392, 0.988235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(1, 1, 1),
+          material = EnumItem(Enum.Material.WoodPlanks),
+          variant = "BaseSkin_Blossom",
+        },
+        LeverBody = {
+          color = Color3(0.988235, 0.886275, 0.933333),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.980392, 0.988235),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.980392, 0.823529, 0.901961),
+        },
+        Plate = {
+          color = Color3(0.988235, 0.886275, 0.933333),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.588235, 0.243137, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(1, 0.980392, 0.988235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Blossom Garden",
+      price = 500000000,
+      rarity = "Legendary",
+    },
+    Mythic = {
+      blurb = "Scoops, sprinkles and a cherry on top, inspired by the Ice Cream Butter!",
+      butter = "IcecreamButter",
+      id = "Mythic",
+      looks = {
+        Board = {
+          color = Color3(0.627451, 0.439216, 0.156863),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(1, 0.894118, 0.588235),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.941176, 0.431373, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.894118, 0.729412, 0.384314),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(1, 0.956863, 0.823529),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(0.909804, 0.156863, 0.243137),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(1, 0.92549, 0.705882),
+        },
+        Plate = {
+          color = Color3(1, 0.956863, 0.823529),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.627451, 0.439216, 0.156863),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.941176, 0.431373, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Ice Cream Parlor",
+      price = 50000000000,
+      rarity = "Mythic",
+    },
+    SugarRush = {
+      blurb = "Sky blue candy land with rock candy and a rainbow, inspired by the Cherry Butter!",
+      butter = "CherryButter",
+      id = "SugarRush",
+      looks = {
+        Board = {
+          color = Color3(0.227451, 0.462745, 0.8),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.67451, 0.839216, 1),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.933333, 0.345098, 0.462745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.501961, 0.737255, 0.980392),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(0.807843, 0.901961, 1),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.313726, 0.431373),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.729412, 0.862745, 1),
+        },
+        Plate = {
+          color = Color3(0.839216, 0.917647, 1),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.227451, 0.462745, 0.8),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.933333, 0.345098, 0.462745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Cherry Candy Sky",
+      price = 312500000000000000,
+      rarity = "Sugar Rush",
+    },
+  },
+  canBuy = function(function: 0x934afb9e4c96f4db),
+  canEquip = function(function: 0x9d1eabda8a3072bd),
+  list = {
+    [1] = {
+      blurb = "The cozy wooden base you started with.",
+      butter = "",
+      id = "Classic",
+      looks = {},
+      name = "Classic",
+      price = 0,
+      rarity = "",
+    },
+    [2] = {
+      blurb = "Mint and pink macaron treats, inspired by the Macaron Butter!",
+      butter = "MacaronButter",
+      id = "Epic",
+      looks = {
+        Board = {
+          color = Color3(0.180392, 0.509804, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.690196, 0.92549, 0.831373),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(1, 0.588235, 0.745098),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.407843, 0.776471, 0.65098),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(0.839216, 0.964706, 0.909804),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.588235, 0.745098),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.745098, 0.941176, 0.870588),
+        },
+        Plate = {
+          color = Color3(0.839216, 0.964706, 0.909804),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.180392, 0.509804, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(1, 0.588235, 0.745098),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Macaron Cafe",
+      price = 10000000,
+      rarity = "Epic",
+    },
+    [3] = {
+      blurb = "Soft pink cherry blossoms, inspired by the Blossom Butter!",
+      butter = "BlossomButter",
+      id = "Legendary",
+      looks = {
+        Board = {
+          color = Color3(0.588235, 0.243137, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.964706, 0.768627, 0.862745),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(1, 0.980392, 0.988235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(1, 1, 1),
+          material = EnumItem(Enum.Material.WoodPlanks),
+          variant = "BaseSkin_Blossom",
+        },
+        LeverBody = {
+          color = Color3(0.988235, 0.886275, 0.933333),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.980392, 0.988235),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.980392, 0.823529, 0.901961),
+        },
+        Plate = {
+          color = Color3(0.988235, 0.886275, 0.933333),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.588235, 0.243137, 0.407843),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(1, 0.980392, 0.988235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Blossom Garden",
+      price = 500000000,
+      rarity = "Legendary",
+    },
+    [4] = {
+      blurb = "Scoops, sprinkles and a cherry on top, inspired by the Ice Cream Butter!",
+      butter = "IcecreamButter",
+      id = "Mythic",
+      looks = {
+        Board = {
+          color = Color3(0.627451, 0.439216, 0.156863),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(1, 0.894118, 0.588235),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.941176, 0.431373, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.894118, 0.729412, 0.384314),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(1, 0.956863, 0.823529),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(0.909804, 0.156863, 0.243137),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(1, 0.92549, 0.705882),
+        },
+        Plate = {
+          color = Color3(1, 0.956863, 0.823529),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.627451, 0.439216, 0.156863),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.941176, 0.431373, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Ice Cream Parlor",
+      price = 50000000000,
+      rarity = "Mythic",
+    },
+    [5] = {
+      blurb = "Purple starry skies, inspired by the Ube Butter!",
+      butter = "UbeButter",
+      id = "Celestial",
+      looks = {
+        Board = {
+          color = Color3(0.321569, 0.243137, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.745098, 0.65098, 0.92549),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(1, 0.839216, 0.431373),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(1, 1, 1),
+          material = EnumItem(Enum.Material.WoodPlanks),
+          variant = "BaseSkin_UbeStars",
+        },
+        LeverBody = {
+          color = Color3(0.839216, 0.776471, 0.980392),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.839216, 0.431373),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.768627, 0.690196, 1),
+        },
+        Plate = {
+          color = Color3(0.870588, 0.807843, 1),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.321569, 0.243137, 0.588235),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(1, 0.839216, 0.431373),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Ube Dream",
+      price = 2500000000000,
+      rarity = "Celestial",
+    },
+    [6] = {
+      blurb = "Cool mint with chocolate everywhere, inspired by the Mint Choco Butter!",
+      butter = "MintChocoButter",
+      id = "Divine",
+      looks = {
+        Board = {
+          color = Color3(0.156863, 0.509804, 0.392157),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.666667, 0.92549, 0.831373),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.360784, 0.219608, 0.141176),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.360784, 0.784314, 0.643137),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(0.784314, 0.956863, 0.886275),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.839216, 0.392157),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.666667, 0.933333, 0.831373),
+        },
+        Plate = {
+          color = Color3(0.784314, 0.956863, 0.886275),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.156863, 0.509804, 0.392157),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.360784, 0.219608, 0.141176),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Mint Choco Heaven",
+      price = 125000000000000,
+      rarity = "Divine",
+    },
+    [7] = {
+      blurb = "Golden toast dripping with honey under a dreamy moon, inspired by the Honey Toast Butter!",
+      butter = "HoneyToastButter",
+      id = "Dream",
+      looks = {
+        Board = {
+          color = Color3(0.470588, 0.243137, 0.0862745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(1, 0.807843, 0.470588),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.470588, 0.243137, 0.0862745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.921569, 0.647059, 0.27451),
+          material = EnumItem(Enum.Material.WoodPlanks),
+          texture = {
+            image = "rbxassetid://127568304487416",
+            studs = 24,
+          },
+        },
+        LeverBody = {
+          color = Color3(1, 0.909804, 0.721569),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.956863, 0.839216),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(1, 0.870588, 0.588235),
+        },
+        Plate = {
+          color = Color3(1, 0.964706, 0.886275),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.839216, 0.517647, 0.12549),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.470588, 0.243137, 0.0862745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Honey Toast Cafe",
+      price = 6250000000000000,
+      rarity = "Dream",
+    },
+    [8] = {
+      blurb = "Sky blue candy land with rock candy and a rainbow, inspired by the Cherry Butter!",
+      butter = "CherryButter",
+      id = "SugarRush",
+      looks = {
+        Board = {
+          color = Color3(0.227451, 0.462745, 0.8),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(0.67451, 0.839216, 1),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.933333, 0.345098, 0.462745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(0.501961, 0.737255, 0.980392),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        LeverBody = {
+          color = Color3(0.807843, 0.901961, 1),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.313726, 0.431373),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(0.729412, 0.862745, 1),
+        },
+        Plate = {
+          color = Color3(0.839216, 0.917647, 1),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.227451, 0.462745, 0.8),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.933333, 0.345098, 0.462745),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Cherry Candy Sky",
+      price = 312500000000000000,
+      rarity = "Sugar Rush",
+    },
+    [9] = {
+      blurb = "A red gingham picnic with fresh apple pie, inspired by the Apple Pie Butter!",
+      butter = "ApplePieButter",
+      id = "ApplePie",
+      looks = {
+        Board = {
+          color = Color3(0.658824, 0.172549, 0.164706),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        DeckFloor = {
+          color = Color3(1, 0.745098, 0.705882),
+          material = EnumItem(Enum.Material.WoodPlanks),
+        },
+        DeckTrim = {
+          color = Color3(0.909804, 0.643137, 0.329412),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        Floor = {
+          color = Color3(1, 0.94902, 0.894118),
+          material = EnumItem(Enum.Material.Fabric),
+          texture = {
+            image = "rbxassetid://70978019362525",
+            studs = 12,
+            tint = Color3(0.839216, 0.282353, 0.25098),
+          },
+        },
+        LeverBody = {
+          color = Color3(1, 0.886275, 0.854902),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        LeverKnob = {
+          color = Color3(1, 0.839216, 0.54902),
+          material = EnumItem(Enum.Material.Neon),
+        },
+        Pitcher = {
+          color = Color3(1, 0.807843, 0.768627),
+        },
+        Plate = {
+          color = Color3(1, 0.94902, 0.894118),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailDark = {
+          color = Color3(0.658824, 0.172549, 0.164706),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+        RailLight = {
+          color = Color3(0.909804, 0.643137, 0.329412),
+          material = EnumItem(Enum.Material.SmoothPlastic),
+        },
+      },
+      name = "Apple Pie Picnic",
+      price = 15625000000000000000,
+      rarity = "Picnic",
+    },
+  },
+  rarityFound = function(function: 0xf09894da31d362b5),
+  roles = {
+    [1] = "Floor",
+    [2] = "DeckFloor",
+    [3] = "DeckTrim",
+    [4] = "Deck3Floor",
+    [5] = "Deck3Trim",
+    [6] = "DeckPattern",
+    [7] = "Deck3Pattern",
+    [8] = "RailDark",
+    [9] = "RailLight",
+    [10] = "LeverBody",
+    [11] = "LeverKnob",
+    [12] = "Plate",
+    [13] = "Pitcher",
+    [14] = "Board",
+  },
+}
+
+-- DECOMPILED
+local v1 = script.Parent
+local v_u_2 = require(v1:WaitForChild("SquishyInfo"))
+local v3 = Enum.Material.WoodPlanks
+local v4 = Enum.Material.SmoothPlastic
+local v_u_5 = {
+	["PRICE_MULT"] = 5,
+	["roles"] = {
+		"Floor",
+		"DeckFloor",
+		"DeckTrim",
+		"Deck3Floor",
+		"Deck3Trim",
+		"DeckPattern",
+		"Deck3Pattern",
+		"RailDark",
+		"RailLight",
+		"LeverBody",
+		"LeverKnob",
+		"Plate",
+		"Pitcher",
+		"Board"
+	}
+}
+local v6 = {}
+local v7 = {
+	["id"] = "Epic",
+	["name"] = "Macaron Cafe",
+	["blurb"] = "Mint and pink macaron treats, inspired by the Macaron Butter!",
+	["rarity"] = "Epic",
+	["butter"] = "MacaronButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v8 = {
+	["Floor"] = {
+		["color"] = Color3.fromRGB(104, 198, 166),
+		["material"] = v3
+	},
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(176, 236, 212),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(255, 150, 190),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(46, 130, 104),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(255, 150, 190),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(214, 246, 232),
+		["material"] = v4
+	}
+}
+local v9 = Enum.Material.Neon
+v8.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 150, 190),
+	["material"] = v9
+}
+v8.Plate = {
+	["color"] = Color3.fromRGB(214, 246, 232),
+	["material"] = v4
+}
+v8.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(190, 240, 222)
+}
+v8.Board = {
+	["color"] = Color3.fromRGB(46, 130, 104),
+	["material"] = v4
+}
+v7.looks = v8
+local v10 = {
+	["id"] = "Legendary",
+	["name"] = "Blossom Garden",
+	["blurb"] = "Soft pink cherry blossoms, inspired by the Blossom Butter!",
+	["rarity"] = "Legendary",
+	["butter"] = "BlossomButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v11 = {
+	["Floor"] = {
+		["color"] = nil,
+		["material"] = nil,
+		["variant"] = "BaseSkin_Blossom",
+		["color"] = Color3.fromRGB(255, 255, 255),
+		["material"] = v3
+	},
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(246, 196, 220),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(255, 250, 252),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(150, 62, 104),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(255, 250, 252),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(252, 226, 238),
+		["material"] = v4
+	}
+}
+local v12 = Enum.Material.Neon
+v11.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 250, 252),
+	["material"] = v12
+}
+v11.Plate = {
+	["color"] = Color3.fromRGB(252, 226, 238),
+	["material"] = v4
+}
+v11.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(250, 210, 230)
+}
+v11.Board = {
+	["color"] = Color3.fromRGB(150, 62, 104),
+	["material"] = v4
+}
+v10.looks = v11
+local v13 = {
+	["id"] = "Mythic",
+	["name"] = "Ice Cream Parlor",
+	["blurb"] = "Scoops, sprinkles and a cherry on top, inspired by the Ice Cream Butter!",
+	["rarity"] = "Mythic",
+	["butter"] = "IcecreamButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v14 = {
+	["Floor"] = {
+		["color"] = Color3.fromRGB(228, 186, 98),
+		["material"] = v3
+	},
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(255, 228, 150),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(240, 110, 150),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(160, 112, 40),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(240, 110, 150),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(255, 244, 210),
+		["material"] = v4
+	}
+}
+local v15 = Enum.Material.Neon
+v14.LeverKnob = {
+	["color"] = Color3.fromRGB(232, 40, 62),
+	["material"] = v15
+}
+v14.Plate = {
+	["color"] = Color3.fromRGB(255, 244, 210),
+	["material"] = v4
+}
+v14.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(255, 236, 180)
+}
+v14.Board = {
+	["color"] = Color3.fromRGB(160, 112, 40),
+	["material"] = v4
+}
+v13.looks = v14
+local v16 = {
+	["id"] = "Celestial",
+	["name"] = "Ube Dream",
+	["blurb"] = "Purple starry skies, inspired by the Ube Butter!",
+	["rarity"] = "Celestial",
+	["butter"] = "UbeButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v17 = {
+	["Floor"] = {
+		["color"] = nil,
+		["material"] = nil,
+		["variant"] = "BaseSkin_UbeStars",
+		["color"] = Color3.fromRGB(255, 255, 255),
+		["material"] = v3
+	},
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(190, 166, 236),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(255, 214, 110),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(82, 62, 150),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(255, 214, 110),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(214, 198, 250),
+		["material"] = v4
+	}
+}
+local v18 = Enum.Material.Neon
+v17.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 214, 110),
+	["material"] = v18
+}
+v17.Plate = {
+	["color"] = Color3.fromRGB(222, 206, 255),
+	["material"] = v4
+}
+v17.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(196, 176, 255)
+}
+v17.Board = {
+	["color"] = Color3.fromRGB(82, 62, 150),
+	["material"] = v4
+}
+v16.looks = v17
+local v19 = {
+	["id"] = "Divine",
+	["name"] = "Mint Choco Heaven",
+	["blurb"] = "Cool mint with chocolate everywhere, inspired by the Mint Choco Butter!",
+	["rarity"] = "Divine",
+	["butter"] = "MintChocoButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v20 = {
+	["Floor"] = {
+		["color"] = Color3.fromRGB(92, 200, 164),
+		["material"] = v3
+	},
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(170, 236, 212),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(92, 56, 36),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(40, 130, 100),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(92, 56, 36),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(200, 244, 226),
+		["material"] = v4
+	}
+}
+local v21 = Enum.Material.Neon
+v20.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 214, 100),
+	["material"] = v21
+}
+v20.Plate = {
+	["color"] = Color3.fromRGB(200, 244, 226),
+	["material"] = v4
+}
+v20.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(170, 238, 212)
+}
+v20.Board = {
+	["color"] = Color3.fromRGB(40, 130, 100),
+	["material"] = v4
+}
+v19.looks = v20
+local v22 = {
+	["id"] = "Dream",
+	["name"] = "Honey Toast Cafe",
+	["blurb"] = "Golden toast dripping with honey under a dreamy moon, inspired by the Honey Toast Butter!",
+	["rarity"] = "Dream",
+	["butter"] = "HoneyToastButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v30 = {
+	["Floor"] = (function(p23, p24, p25, p26, p27, p28) -- name: tiled
+		local v29 = {
+			["color"] = Color3.fromRGB(p25, p26, p27),
+			["material"] = p28,
+			["texture"] = {
+				["image"] = p23,
+				["studs"] = p24
+			}
+		}
+		return v29
+	end)("rbxassetid://127568304487416", 24, 235, 165, 70, v3),
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(255, 206, 120),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(120, 62, 22),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(214, 132, 32),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(120, 62, 22),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(255, 232, 184),
+		["material"] = v4
+	}
+}
+local v31 = Enum.Material.Neon
+v30.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 244, 214),
+	["material"] = v31
+}
+v30.Plate = {
+	["color"] = Color3.fromRGB(255, 246, 226),
+	["material"] = v4
+}
+v30.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(255, 222, 150)
+}
+v30.Board = {
+	["color"] = Color3.fromRGB(120, 62, 22),
+	["material"] = v4
+}
+v22.looks = v30
+local v32 = {
+	["id"] = "SugarRush",
+	["name"] = "Cherry Candy Sky",
+	["blurb"] = "Sky blue candy land with rock candy and a rainbow, inspired by the Cherry Butter!",
+	["rarity"] = "Sugar Rush",
+	["butter"] = "CherryButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v33 = {
+	["Floor"] = {
+		["color"] = Color3.fromRGB(128, 188, 250),
+		["material"] = v3
+	},
+	["DeckFloor"] = {
+		["color"] = Color3.fromRGB(172, 214, 255),
+		["material"] = v3
+	},
+	["DeckTrim"] = {
+		["color"] = Color3.fromRGB(238, 88, 118),
+		["material"] = v4
+	},
+	["RailDark"] = {
+		["color"] = Color3.fromRGB(58, 118, 204),
+		["material"] = v4
+	},
+	["RailLight"] = {
+		["color"] = Color3.fromRGB(238, 88, 118),
+		["material"] = v4
+	},
+	["LeverBody"] = {
+		["color"] = Color3.fromRGB(206, 230, 255),
+		["material"] = v4
+	}
+}
+local v34 = Enum.Material.Neon
+v33.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 80, 110),
+	["material"] = v34
+}
+v33.Plate = {
+	["color"] = Color3.fromRGB(214, 234, 255),
+	["material"] = v4
+}
+v33.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(186, 220, 255)
+}
+v33.Board = {
+	["color"] = Color3.fromRGB(58, 118, 204),
+	["material"] = v4
+}
+v32.looks = v33
+local v35 = {
+	["id"] = "ApplePie",
+	["name"] = "Apple Pie Picnic",
+	["blurb"] = "A red gingham picnic with fresh apple pie, inspired by the Apple Pie Butter!",
+	["rarity"] = "Picnic",
+	["butter"] = "ApplePieButter",
+	["price"] = 0,
+	["looks"] = nil
+}
+local v36 = {}
+local v37 = {
+	["color"] = Color3.fromRGB(255, 242, 228),
+	["material"] = Enum.Material.Fabric,
+	["texture"] = {
+		["image"] = "rbxassetid://70978019362525",
+		["studs"] = 12,
+		["tint"] = nil,
+		["tint"] = Color3.fromRGB(214, 72, 64)
+	}
+}
+v36.Floor = v37
+v36.DeckFloor = {
+	["color"] = Color3.fromRGB(255, 190, 180),
+	["material"] = v3
+}
+v36.DeckTrim = {
+	["color"] = Color3.fromRGB(232, 164, 84),
+	["material"] = v4
+}
+v36.RailDark = {
+	["color"] = Color3.fromRGB(168, 44, 42),
+	["material"] = v4
+}
+v36.RailLight = {
+	["color"] = Color3.fromRGB(232, 164, 84),
+	["material"] = v4
+}
+v36.LeverBody = {
+	["color"] = Color3.fromRGB(255, 226, 218),
+	["material"] = v4
+}
+local v38 = Enum.Material.Neon
+v36.LeverKnob = {
+	["color"] = Color3.fromRGB(255, 214, 140),
+	["material"] = v38
+}
+v36.Plate = {
+	["color"] = Color3.fromRGB(255, 242, 228),
+	["material"] = v4
+}
+v36.Pitcher = {
+	["color"] = nil,
+	["material"] = nil,
+	["color"] = Color3.fromRGB(255, 206, 196)
+}
+v36.Board = {
+	["color"] = Color3.fromRGB(168, 44, 42),
+	["material"] = v4
+}
+v35.looks = v36
+__set_list(v6, 1, {{
+	["id"] = "Classic",
+	["name"] = "Classic",
+	["blurb"] = "The cozy wooden base you started with.",
+	["rarity"] = "",
+	["butter"] = "",
+	["price"] = 0,
+	["looks"] = nil,
+	["looks"] = {}
+}, v7, v10, v13, v16, v19, v22, v32, v35})
+v_u_5.list = v6
+v_u_5.byId = {}
+local function v42(p39) -- name: bestPrice
+	-- upvalues: (copy) v_u_2
+	local v40 = 0
+	for _, v41 in v_u_2 do
+		if type(v41) ~= "table" or (v41.rarity ~= p39 or v40 >= v41.price) then
+			continue
+		end
+		v40 = v41.price
+	end
+	return v40
+end
+for _, v43 in v_u_5.list do
+	if v43.rarity ~= "" then
+		v43.price = v_u_5.PRICE_MULT * v42(v43.rarity)
+	end
+	v_u_5.byId[v43.id] = v43
+end
+v_u_5.DEFAULT = "Classic"
+function v_u_5.article(p44) -- name: article
+	if p44:match("^[AEIOU]") then
+		return ("an %*"):format(p44)
+	else
+		return ("a %*"):format(p44)
+	end
+end
+v_u_5.PREVIEW_SECONDS = 6
+function v_u_5.rarityFound(p45, p46) -- name: rarityFound
+	-- upvalues: (copy) v_u_2
+	if p45.rarity == "" then
+		return true
+	end
+	for v47, v48 in p46 do
+		local v49 = v_u_2[v47]
+		if not v48 or (not v49 or v49.rarity ~= p45.rarity) then
+			continue
+		end
+		return true
+	end
+	return false
+end
+function v_u_5.canEquip(p50, p51) -- name: canEquip
+	-- upvalues: (copy) v_u_5
+	return p50.id == v_u_5.DEFAULT and true or p51[p50.id] == true
+end
+function v_u_5.canBuy(p52, p53, p54, p55) -- name: canBuy
+	-- upvalues: (copy) v_u_5
+	if v_u_5.canEquip(p52, p53) then
+		return false, "You already own this skin!"
+	elseif v_u_5.rarityFound(p52, p54) then
+		if p55 < p52.price then
+			return false, "Not enough money!"
+		else
+			return true, nil
+		end
+	else
+		return false, ("Discover %* butter first!"):format((v_u_5.article(p52.rarity)))
+	end
+end
+return v_u_5

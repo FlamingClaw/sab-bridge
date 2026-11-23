@@ -1,0 +1,21 @@
+return {
+	["General"] = {
+		"{name} feels so safe with you",
+		"{name} rests {their} little head in your hand",
+		"{name} closes {their} eyes and finally relaxes",
+		"{name} lets out a soft, happy sigh",
+		"{name} curls up a little closer to you",
+		"{name} gently nuzzles your hand \240\159\146\155",
+		"{name} doesn\'t want this moment to end",
+		"{name} trusts you with {their} whole heart",
+		"{name} gives you a slow, sleepy blink",
+		"With you, {name} feels at home \240\159\143\161",
+		"{name} is so glad you found {them} \226\157\164\239\184\143",
+		"{name} wasn\'t sure about anyone, until you",
+		"{name} leans into you, completely at peace",
+		"{name} drifts off for a moment, safe and warm",
+		"{name} feels loved. Really, truly loved \240\159\146\149"
+	},
+	["BySpecies"] = {},
+	["SPECIES_CHANCE"] = 0
+}

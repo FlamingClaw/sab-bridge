@@ -1,0 +1,226 @@
+local v_u_1 = game:GetService("Players").LocalPlayer
+local v_u_2 = v_u_1:WaitForChild("PlayerGui"):WaitForChild("MainGui")
+local v_u_3 = require(script.Parent:WaitForChild("ShopHandler"):WaitForChild("Util"))
+local v_u_4 = {
+	"OfflineEarnings",
+	"GuildWeek",
+	"GuildAway",
+	"GuildGoal",
+	"Daily",
+	"Gift",
+	"Halloween",
+	"FriendGuild"
+}
+local v_u_5 = {}
+for _, v6 in v_u_4 do
+	v_u_5[v6] = true
+end
+local v_u_7 = {
+	"OfflineEarningsGui",
+	"CrateGui",
+	"TutorialGui",
+	"ClanPopupGui",
+	"GiftRevealGui",
+	"GiftThanksGui",
+	"PetAdoptGui",
+	"PetNameGui",
+	"PetDialogGui",
+	"RollConfirmGui",
+	"NewSquishyGui",
+	"LuckRollRevealGui"
+}
+local v_u_8 = {
+	"ShopGui",
+	"PetsGui",
+	"SquishyIndexGui",
+	"DailyGui",
+	"EditStackGui",
+	"ClansGui",
+	"HalloweenGui",
+	"UpdateLogGui",
+	"BaseSkinsGui",
+	"AutoRollSheet",
+	"PerformancePromptGui",
+	"OfflineInfoGui",
+	"VipOfferGui",
+	"TradeInviteGui"
+}
+local v_u_9 = {}
+local v_u_10 = {}
+local v_u_11 = {}
+local v_u_12 = nil
+local v_u_13 = 0
+local v_u_14 = false
+local v_u_15 = nil
+local v_u_16 = false
+local function v_u_20(p17) -- name: anyVisible
+	-- upvalues: (copy) v_u_2
+	for _, v18 in p17 do
+		local v19 = v_u_2:FindFirstChild(v18)
+		if not (v19 and (v19:IsA("GuiObject") and v19.Visible)) then
+			continue
+		end
+		return true
+	end
+	return false
+end
+function v_u_9.popupShowing() -- name: popupShowing
+	-- upvalues: (copy) v_u_20, (copy) v_u_7
+	return v_u_20(v_u_7)
+end
+function v_u_9.screenBusy() -- name: screenBusy
+	-- upvalues: (copy) v_u_3, (copy) v_u_20, (copy) v_u_7, (copy) v_u_8
+	return v_u_3.blocked() or v_u_3.anyPanelOpen() or (v_u_20(v_u_7) or v_u_20(v_u_8))
+end
+function v_u_9.busy() -- name: busy
+	-- upvalues: (ref) v_u_12, (copy) v_u_10, (copy) v_u_11, (copy) v_u_1
+	return v_u_12 ~= nil and true or (next(v_u_10) ~= nil and true or (next(v_u_11) ~= nil and true or not v_u_1:GetAttribute("Loaded")))
+end
+function v_u_9.isTurn(p21) -- name: isTurn
+	-- upvalues: (ref) v_u_12
+	return v_u_12 == p21
+end
+function v_u_9.request(p22, p23) -- name: request
+	-- upvalues: (copy) v_u_5, (copy) v_u_11, (copy) v_u_10
+	local v24 = v_u_5[p22]
+	local v25 = ("JoinQueue: unknown key %*"):format(p22)
+	assert(v24, v25)
+	v_u_11[p22] = nil
+	v_u_10[p22] = p23
+end
+function v_u_9.expect(p26) -- name: expect
+	-- upvalues: (copy) v_u_5, (copy) v_u_10, (ref) v_u_12, (copy) v_u_11
+	local v27 = v_u_5[p26]
+	local v28 = ("JoinQueue: unknown key %*"):format(p26)
+	assert(v27, v28)
+	if not v_u_10[p26] and v_u_12 ~= p26 then
+		v_u_11[p26] = os.clock()
+	end
+end
+function v_u_9.skip(p29) -- name: skip
+	-- upvalues: (copy) v_u_5, (copy) v_u_11
+	local v30 = v_u_5[p29]
+	local v31 = ("JoinQueue: unknown key %*"):format(p29)
+	assert(v30, v31)
+	v_u_11[p29] = nil
+end
+function v_u_9.done(p32) -- name: done
+	-- upvalues: (copy) v_u_11, (copy) v_u_10, (ref) v_u_12, (ref) v_u_14, (ref) v_u_15, (ref) v_u_16
+	v_u_11[p32] = nil
+	v_u_10[p32] = nil
+	if v_u_12 == p32 then
+		v_u_12 = nil
+		v_u_14 = false
+		v_u_15 = nil
+		v_u_16 = false
+	end
+end
+local function v_u_38(p_u_33, p_u_34) -- name: openTurn
+	-- upvalues: (ref) v_u_13, (copy) v_u_9, (ref) v_u_14, (ref) v_u_15, (ref) v_u_16, (ref) v_u_12
+	if v_u_13 >= 5 then
+		warn((("JoinQueue: %* didn\'t show after %* tries; dropping its turn"):format(p_u_33, 5)))
+		v_u_9.done(p_u_33)
+	else
+		v_u_13 = v_u_13 + 1
+		v_u_14 = false
+		v_u_15 = nil
+		v_u_16 = false
+		task.spawn(function()
+			-- upvalues: (copy) p_u_34, (copy) p_u_33, (ref) v_u_9, (ref) v_u_12, (ref) v_u_14
+			local v35 = p_u_34.open
+			local v36, v37 = pcall(v35)
+			if v36 then
+				if v_u_12 == p_u_33 then
+					v_u_14 = true
+				end
+			else
+				warn((("JoinQueue: %* failed to open: %*"):format(p_u_33, v37)))
+				v_u_9.done(p_u_33)
+			end
+		end)
+	end
+end
+local function v_u_43(p39) -- name: watch
+	-- upvalues: (copy) v_u_10, (copy) v_u_9, (ref) v_u_14, (ref) v_u_15, (ref) v_u_16, (copy) v_u_2, (copy) v_u_1, (copy) v_u_38
+	local v40 = v_u_10[p39]
+	if v40 then
+		if v_u_14 then
+			if v40.shown() then
+				v_u_15 = nil
+				v_u_16 = false
+				return
+			else
+				local v41 = v_u_15 or os.clock()
+				v_u_15 = v41
+				if os.clock() - v41 < 0.75 then
+					return
+				else
+					local v42 = v_u_2.Enabled and not v_u_1:GetAttribute("InTutorial")
+					if v42 then
+						v42 = not v_u_9.screenBusy()
+					end
+					if v42 then
+						if v40.doneOnHide and not v_u_16 then
+							v_u_9.done(p39)
+						else
+							v_u_38(p39, v40)
+						end
+					else
+						v_u_16 = true
+						return
+					end
+				end
+			end
+		else
+			return
+		end
+	else
+		v_u_9.done(p39)
+		return
+	end
+end
+local function v_u_49() -- name: step
+	-- upvalues: (copy) v_u_1, (ref) v_u_12, (copy) v_u_43, (copy) v_u_2, (copy) v_u_9, (copy) v_u_4, (copy) v_u_10, (ref) v_u_13, (copy) v_u_38, (copy) v_u_11
+	if v_u_1:GetAttribute("Loaded") then
+		local v44 = v_u_12
+		if v44 then
+			v_u_43(v44)
+			return
+		else
+			local v45 = v_u_2.Enabled and not v_u_1:GetAttribute("InTutorial")
+			if v45 then
+				v45 = not v_u_9.screenBusy()
+			end
+			if v45 then
+				for _, v46 in v_u_4 do
+					local v47 = v_u_10[v46]
+					if v47 then
+						v_u_12 = v46
+						v_u_13 = 0
+						v_u_38(v46, v47)
+						return
+					end
+					local v48 = v_u_11[v46]
+					if not v48 then
+						continue
+					end
+					if os.clock() - v48 < 60 then
+						return
+					end
+					v_u_11[v46] = nil
+					warn((("JoinQueue: %* was expected but never requested or skipped in %* s; moving on without it"):format(v46, 60)))
+				end
+			end
+		end
+	else
+		return
+	end
+end
+task.spawn(function()
+	-- upvalues: (copy) v_u_49
+	while true do
+		v_u_49()
+		task.wait(0.25)
+	end
+end)
+return v_u_9

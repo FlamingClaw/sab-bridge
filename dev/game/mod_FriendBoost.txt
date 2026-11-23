@@ -1,0 +1,11 @@
+-- DATA
+{
+  maxFriends = 5,
+  percentPerFriend = 5,
+}
+
+-- DECOMPILED
+return {
+	["percentPerFriend"] = 5,
+	["maxFriends"] = 5
+}

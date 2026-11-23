@@ -1,0 +1,31 @@
+-- DATA
+{
+  [1] = {
+    productId = 3717516284,
+    seconds = 600,
+  },
+  [2] = {
+    productId = 3717516292,
+    seconds = 3600,
+  },
+  [3] = {
+    productId = 3717516301,
+    seconds = 36000,
+  },
+}
+
+-- DECOMPILED
+return {
+	{
+		["seconds"] = 600,
+		["productId"] = 3717516284
+	},
+	{
+		["seconds"] = 3600,
+		["productId"] = 3717516292
+	},
+	{
+		["seconds"] = 36000,
+		["productId"] = 3717516301
+	}
+}

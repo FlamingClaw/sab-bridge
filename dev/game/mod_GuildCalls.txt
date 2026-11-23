@@ -1,0 +1,103 @@
+-- DATA
+{
+  byId = {
+    help = {
+      actions = {
+        [1] = "help",
+        [2] = "join",
+      },
+      button = "Need help with a wax",
+      id = "help",
+      row = "Need help with a wax",
+    },
+    join = {
+      actions = {
+        [1] = "join",
+      },
+      button = "Join my server",
+      id = "join",
+      row = "Join my server",
+    },
+    thanks = {
+      actions = {},
+      button = "Thanks for the help",
+      id = "thanks",
+      row = "Thanks for the help",
+    },
+  },
+  configKey = "GuildPresetsEnabled",
+  cooldown = 10,
+  maxPresets = 12,
+  maxRows = 20,
+  presets = {
+    [1] = {
+      actions = {
+        [1] = "help",
+        [2] = "join",
+      },
+      button = "Need help with a wax",
+      id = "help",
+      row = "Need help with a wax",
+    },
+    [2] = {
+      actions = {
+        [1] = "join",
+      },
+      button = "Join my server",
+      id = "join",
+      row = "Join my server",
+    },
+    [3] = {
+      actions = {},
+      button = "Thanks for the help",
+      id = "thanks",
+      row = "Thanks for the help",
+    },
+  },
+  rowLife = 600,
+}
+
+-- DECOMPILED
+local v1 = {
+	["presets"] = {
+		{
+			["id"] = "help",
+			["button"] = "Need help with a wax",
+			["row"] = "Need help with a wax",
+			["actions"] = nil,
+			["actions"] = { "help", "join" }
+		},
+		{
+			["id"] = "join",
+			["button"] = "Join my server",
+			["row"] = "Join my server",
+			["actions"] = nil,
+			["actions"] = { "join" }
+		},
+		{
+			["id"] = "thanks",
+			["button"] = "Thanks for the help",
+			["row"] = "Thanks for the help",
+			["actions"] = nil,
+			["actions"] = {}
+		}
+	},
+	["maxPresets"] = 12,
+	["cooldown"] = 10,
+	["rowLife"] = 600,
+	["maxRows"] = 20,
+	["configKey"] = "GuildPresetsEnabled",
+	["byId"] = {}
+}
+for _, v2 in v1.presets do
+	local v3 = not string.find(v2.button, "[%.!%?]%s*$")
+	if v3 then
+		v3 = not string.find(v2.row, "[%.!%?]%s*$")
+	end
+	local v4 = ("Guild call %*: no end punctuation"):format(v2.id)
+	assert(v3, v4)
+	v1.byId[v2.id] = v2
+end
+local v5 = #v1.presets <= v1.maxPresets
+assert(v5, "Guild calls: at most 12 presets")
+return v1

@@ -1,0 +1,194 @@
+local v_u_1 = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("ClanConfig"))
+local v_u_2 = require(script.Parent:WaitForChild("Data"))
+local v_u_3 = require(script.Parent:WaitForChild("Panel"))
+local v_u_4 = v_u_3.pages:WaitForChild("Tasks")
+local v_u_5 = v_u_4:WaitForChild("Bonus")
+local v_u_6 = v_u_4:WaitForChild("Grid")
+local v_u_7 = v_u_6:WaitForChild("Template")
+local v_u_8 = v_u_5:WaitForChild("RefreshButton")
+local v_u_9 = {
+	["minutes"] = "rbxassetid://138404249318030",
+	["together"] = "rbxassetid://86731861215632",
+	["help"] = "rbxassetid://113954518540268",
+	["stack"] = "rbxassetid://89717751320404",
+	["rare"] = "rbxassetid://94284982597389",
+	["pull"] = "rbxassetid://90529244601029",
+	["buy"] = "rbxassetid://125520554119489"
+}
+local v_u_10 = Color3.fromRGB(110, 196, 84)
+local v_u_11 = Color3.fromRGB(52, 118, 40)
+local v_u_12 = Color3.fromRGB(120, 200, 90)
+local v_u_13 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local v_u_14 = Color3.fromRGB(122, 114, 106)
+local v_u_15 = {
+	["pill"] = v_u_7.Status.BackgroundColor3,
+	["outline"] = v_u_7.Status.Label.UIStroke.Color,
+	["stroke"] = v_u_7.UIStroke.Color
+}
+local v_u_16 = {
+	["face"] = v_u_8.Face.UIGradient.Color,
+	["stroke"] = v_u_8.UIStroke.Color,
+	["text"] = v_u_8.TextLabel.UIStroke.Color,
+	["color"] = v_u_8.BackgroundColor3
+}
+local v17 = {}
+local v_u_18 = 0
+local function v_u_27() -- name: fitDescs
+	-- upvalues: (copy) v_u_4, (copy) v_u_6
+	local v19 = v_u_4
+	local v20 = 1
+	while v19 do
+		local v21 = v19:FindFirstChildOfClass("UIScale")
+		if v21 then
+			v20 = v20 * v21.Scale
+		end
+		v19 = v19.Parent
+	end
+	if v20 > 0 then
+		local v22 = v_u_6.AbsoluteSize.Y * v_u_6.UIGridLayout.CellSize.Y.Scale * 0.092 / v20
+		local v23 = math.floor(v22)
+		local v24 = math.max(1, v23)
+		for _, v25 in v_u_6:GetChildren() do
+			local v26 = v25:FindFirstChild("Desc")
+			if not v26 then
+				continue
+			end
+			v26.UITextSizeConstraint.MaxTextSize = v24
+		end
+	end
+end
+local function v_u_39(p28, p29) -- name: paintCard
+	-- upvalues: (copy) v_u_9, (copy) v_u_2, (copy) v_u_10, (copy) v_u_15, (copy) v_u_11, (copy) v_u_12
+	local v30 = p29.progress
+	local v31 = p29.goal
+	local v32 = math.min(v30, v31)
+	p28.IconBack.Icon.Image = v_u_9[p29.kind] or "rbxassetid://123605622218303"
+	p28.Title.Text = p29.text
+	p28.Desc.Text = p29.desc or ""
+	p28.Xp.Text = ("+%* Guild XP"):format(p29.xp)
+	p28.Points.Text = ("+%* Points"):format(p29.points)
+	p28.Bar.Label.Text = ("%*/%*"):format(v32, p29.goal)
+	v_u_2.fill(p28.Bar, v32 / p29.goal)
+	p28.Status.Label.Text = p29.done and "Done!" or "In progress"
+	local v33 = p28.Status
+	local v34
+	if p29.done then
+		v34 = v_u_10
+	else
+		v34 = v_u_15.pill
+	end
+	v33.BackgroundColor3 = v34
+	local v35 = p28.Status.Label.UIStroke
+	local v36
+	if p29.done then
+		v36 = v_u_11
+	else
+		v36 = v_u_15.outline
+	end
+	v35.Color = v36
+	local v37 = p28.UIStroke
+	local v38
+	if p29.done then
+		v38 = v_u_12
+	else
+		v38 = v_u_15.stroke
+	end
+	v37.Color = v38
+end
+local function v_u_59(p40) -- name: render
+	-- upvalues: (copy) v_u_6, (copy) v_u_7, (copy) v_u_39, (copy) v_u_5, (copy) v_u_2, (ref) v_u_18, (copy) v_u_8, (copy) v_u_16, (copy) v_u_13, (copy) v_u_14, (copy) v_u_27
+	local v41 = p40.tasks
+	if p40.inClan and v41 then
+		local v42 = #v41.list
+		for v43, v44 in v41.list do
+			local v45 = v_u_6:FindFirstChild((("Quest%*"):format(v43)))
+			if not v45 then
+				v45 = v_u_7:Clone()
+				v45.Name = ("Quest%*"):format(v43)
+				v45.LayoutOrder = v43
+				v45.Visible = true
+				v45.Parent = v_u_6
+			end
+			v_u_39(v45, v44)
+		end
+		for _, v46 in v_u_6:GetChildren() do
+			local v47 = string.match
+			local v48 = v46.Name
+			local v49 = tonumber(v47(v48, "^Quest(%d+)$"))
+			if not v49 or v42 >= v49 then
+				continue
+			end
+			v46:Destroy()
+		end
+		v_u_5.Title.Text = v41.bonus and "Bonus Collected!" or "Bonus Reward!"
+		v_u_5.Sub.Text = ("Complete all quests: +%* XP, +%* Points (%*/%*)"):format(v41.bonusXp, v41.bonusPoints, v41.done, v42)
+		v_u_5.Points.Value.Text = ("\226\173\144 %*"):format((v_u_2.short(p40.points or 0)))
+		v_u_18 = v41.resetsAt
+		v_u_5.Resets.Text = ("Quests reset in %*"):format((v_u_2.untilText(v_u_18)))
+		local v50 = v41.done < v42
+		v_u_8.Active = v50
+		v_u_8.AutoButtonColor = v50
+		local v51 = v_u_8.Face.UIGradient
+		local v52
+		if v50 then
+			v52 = v_u_16.face
+		else
+			v52 = v_u_13
+		end
+		v51.Color = v52
+		local v53 = v_u_8.UIStroke
+		local v54
+		if v50 then
+			v54 = v_u_16.stroke
+		else
+			v54 = v_u_14
+		end
+		v53.Color = v54
+		local v55 = v_u_8.TextLabel.UIStroke
+		local v56
+		if v50 then
+			v56 = v_u_16.text
+		else
+			v56 = v_u_14
+		end
+		v55.Color = v56
+		local v57 = v_u_8
+		local v58
+		if v50 then
+			v58 = v_u_16.color
+		else
+			v58 = v_u_14
+		end
+		v57.BackgroundColor3 = v58
+		v_u_27()
+	end
+end
+function v17.init() -- name: init
+	-- upvalues: (copy) v_u_3, (copy) v_u_59, (copy) v_u_2, (copy) v_u_1, (copy) v_u_8, (copy) v_u_6, (copy) v_u_27, (copy) v_u_4, (ref) v_u_18, (copy) v_u_5
+	v_u_3.register("Tasks", v_u_59)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_2, (ref) v_u_1, (ref) v_u_8
+		local v60 = v_u_2.Util.getPrice(v_u_1.refreshProductId)
+		if v60 then
+			v_u_2.setText(v_u_8, (("Refresh \194\183 %*"):format(v60)))
+		end
+	end)
+	v_u_8.Activated:Connect(function()
+		-- upvalues: (ref) v_u_8, (ref) v_u_2
+		if v_u_8.Active then
+			v_u_2.click()
+			v_u_2.request("refresh")
+		end
+	end)
+	v_u_6:GetPropertyChangedSignal("AbsoluteSize"):Connect(v_u_27)
+	task.spawn(function()
+		-- upvalues: (ref) v_u_4, (ref) v_u_18, (ref) v_u_5, (ref) v_u_2
+		while true do
+			repeat
+				task.wait(20)
+			until v_u_4.Visible and v_u_18 > 0
+			v_u_5.Resets.Text = ("Quests reset in %*"):format((v_u_2.untilText(v_u_18)))
+		end
+	end)
+end
+return v17

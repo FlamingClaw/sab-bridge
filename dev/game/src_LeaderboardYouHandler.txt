@@ -1,0 +1,96 @@
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v4 = v2:WaitForChild("Modules")
+local v_u_5 = require(v4:WaitForChild("PrettyNumber"))
+local v_u_6 = require(v4:WaitForChild("Abbreviate"))
+local v_u_9 = {
+	["StackIncome"] = function(p7) -- name: StackIncome
+		-- upvalues: (copy) v_u_6
+		return ("$%*/s"):format((v_u_6(p7)))
+	end,
+	["Money"] = function(p8) -- name: Money
+		-- upvalues: (copy) v_u_5
+		return ("$%*"):format((v_u_5(p8)))
+	end
+}
+local v10 = {}
+local function v_u_29(p_u_11) -- name: setup
+	-- upvalues: (copy) v_u_9, (copy) v_u_3
+	local v_u_12 = p_u_11.Parent.Parent:GetAttribute("Stat")
+	local v_u_13 = v_u_9[v_u_12]
+	if v_u_13 then
+		local v_u_14 = p_u_11:WaitForChild("List")
+		local v_u_15 = v_u_14.Size
+		local v_u_16 = v_u_15 - UDim2.fromOffset(0, 60)
+		local v17 = v_u_14.ScrollBarThickness
+		local v18 = 1 - v_u_14.AnchorPoint.Y
+		local v_u_19 = v_u_14:WaitForChild("Template"):Clone()
+		v_u_19.Name = "YouRow"
+		v_u_19.AnchorPoint = Vector2.new(v_u_14.AnchorPoint.X, 1)
+		v_u_19.Position = UDim2.new(v_u_14.Position.X.Scale, v_u_14.Position.X.Offset - v17 / 2, v_u_14.Position.Y.Scale + v_u_15.Y.Scale * v18, v_u_14.Position.Y.Offset + v_u_15.Y.Offset * v18)
+		v_u_19.Size = UDim2.new(v_u_15.X.Scale, v_u_15.X.Offset - v17, 0, 54)
+		v_u_19.Rank.Text = "#???"
+		v_u_19.BackgroundTransparency = 0.6
+		v_u_19.UIStroke.Transparency = 0.6
+		v_u_19.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v_u_3.UserId)
+		v_u_19.Username.Text = v_u_3.Name
+		v_u_19.Visible = false
+		v_u_19.Parent = p_u_11
+		local function v26() -- name: update
+			-- upvalues: (ref) v_u_3, (copy) v_u_12, (copy) v_u_19, (copy) v_u_13, (copy) v_u_14, (copy) v_u_16, (copy) v_u_15
+			local v20 = v_u_3:GetAttribute((("BoardValue%*"):format(v_u_12)))
+			local v21 = v_u_3:GetAttribute((("BoardRank%*"):format(v_u_12)))
+			local v22 = v_u_3:GetAttribute((("BoardPlace%*"):format(v_u_12)))
+			local v23
+			if typeof(v20) == "number" and v20 > 0 then
+				v23 = v21 == nil
+			else
+				v23 = false
+			end
+			if v23 then
+				v_u_19.Value.Text = v_u_13(v20)
+				v_u_19.Rank.Text = typeof(v22) ~= "number" and "#???" or (v22 == 0 and "1000+" or ("#%*"):format(v22))
+			end
+			v_u_19.Visible = v23
+			local v24 = v_u_14
+			local v25
+			if v23 then
+				v25 = v_u_16
+			else
+				v25 = v_u_15
+			end
+			v24.Size = v25
+		end
+		local v_u_27 = { v_u_3:GetAttributeChangedSignal((("BoardValue%*"):format(v_u_12))):Connect(v26), v_u_3:GetAttributeChangedSignal((("BoardRank%*"):format(v_u_12))):Connect(v26), v_u_3:GetAttributeChangedSignal((("BoardPlace%*"):format(v_u_12))):Connect(v26) }
+		p_u_11.AncestryChanged:Connect(function()
+			-- upvalues: (copy) p_u_11, (copy) v_u_27
+			if not p_u_11:IsDescendantOf(workspace) then
+				for _, v28 in v_u_27 do
+					v28:Disconnect()
+				end
+			end
+		end)
+		v26()
+	else
+		warn((("[LeaderboardYouHandler] No value format for board stat %*"):format(v_u_12)))
+	end
+end
+local function v_u_31(p30) -- name: watch
+	-- upvalues: (copy) v_u_29
+	if p30:IsA("SurfaceGui") and (p30.Parent and p30.Parent.Name == "Screen") then
+		task.spawn(v_u_29, p30)
+	end
+end
+function v10.init(_) -- name: init
+	-- upvalues: (copy) v_u_31, (copy) v_u_29
+	local v32 = workspace:WaitForChild("Leaderboards")
+	v32.DescendantAdded:Connect(v_u_31)
+	for _, v33 in v32:GetDescendants() do
+		if not v33:IsA("SurfaceGui") or (not v33.Parent or v33.Parent.Name ~= "Screen") then
+			continue
+		end
+		task.spawn(v_u_29, v33)
+	end
+end
+return v10
