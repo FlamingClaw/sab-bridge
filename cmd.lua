@@ -1,17 +1,21 @@
---id:1795402295562
+--id:1795402740321
+local url = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua"
+local src, t0 = "", os.clock()
+repeat src = game:HttpGet(url .. "?t=" .. tick()) if #src == 197528 then break end task.wait(15) until os.clock() - t0 > 400
+if #src ~= 197528 then print("old build still served", #src) return end
+loadstring(src)()
+task.wait(25)
 local SAB = getgenv().SAB
-local pen = game:GetService("ReplicatedStorage").PetMeadowSpawns
-print("Wishes", pen:GetAttribute("Wishes"))
-print("WishStacks", pen:GetAttribute("WishStacks"))
-local I = SAB.PX.info()
-local w = SAB.PX.wishes()
-local pick
-for _, n in ipairs({ "Eagle", "Goldfish", "Snail", "Elephant", "Triceratops", "Parrot", "Unicorn", "Capybara", "StarWhale" }) do if w[n] then pick = n break end end
-print("pick", pick, "price next", pick and I.wishPrice(pick, 2), "cash", SAB.PX.money())
-if pick then
-    local r = SAB.PX.call("wish", pick)
-    print("wish again ->", game:GetService("HttpService"):JSONEncode(r or {}))
-    task.wait(1)
-    print("WishStacks after", pen:GetAttribute("WishStacks"))
-    print("Wishes after", pen:GetAttribute("Wishes"))
-end
+local q = 0 for _ in pairs(SAB.PF.quiet) do q = q + 1 end
+print("alive", SAB.S.alive, "running", SAB.S.running, "uiErrs", SAB.S.uiErrs, "quiet conns", q, "boards out", workspace:FindFirstChild("Leaderboards") == nil, "culler frozen", SAB.PF.tc and SAB.PF.tc.old ~= nil)
+task.wait(15)
+print("dropped", SAB.PF.dropped, "queue", #SAB.PF.dropQ - SAB.PF.dropI + 1, "workspace", #workspace:GetDescendants(), "mem", game:GetService("Stats"):GetTotalMemoryUsageMb())
+local FU = SAB.FU
+local t0 = os.clock()
+local plan = FU.dream()
+local t1 = os.clock()
+print(("dream %.2f s (wall)"):format(t1 - t0))
+for _, t in ipairs(FU.dreamTeams or {}) do print(t.team .. ": " .. table.concat(t.names, ", ")) end
+local d = SAB.PX.data()
+for name, g in pairs(plan or {}) do print("  " .. name, SAB.FU.status(name, d)) end
+print("need", FU.need(), FU.needFor("Big"), "slots", FU.slots())
