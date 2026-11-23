@@ -1,0 +1,14 @@
+return {
+	["Name"] = "stationreset",
+	["Description"] = "Undo stationfill / pantryfill (Update 8 C): clears the test pours still waxing and puts the Pantry back.",
+	["Group"] = "Admin",
+	["Args"] = nil,
+	["Args"] = {
+		{
+			["Type"] = "player",
+			["Name"] = "player",
+			["Description"] = "Whose stations (you by default)",
+			["Optional"] = true
+		}
+	}
+}
