@@ -1,0 +1,4 @@
+#1795408791081 OK in 0.01s
+walkers 21 (walking 0, adoptions on the way 0) | PetModels 21 | patched true
+BobaAxolotl=2 Capybara=4 Elephant=2 Goat=2 Kangaroo=3 Parrot=2 Seal=1 Snail=1 Unicorn=4
+players	6
