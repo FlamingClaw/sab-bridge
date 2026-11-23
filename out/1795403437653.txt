@@ -1,0 +1,16 @@
+#1795403437653 OK in 41.22s
+alive	true	running	true	uiErrs	0	quiet conns	7	boards out	true	culler frozen	true
+dropped	0	queue	0	workspace	32646	mem	859.87890625
+weather	nil	seats	nil
+seated	false	nil	boost	nil	| CF	no campfire now (weather events)	| reason	Dotonbori Crate waiting - opening it
+21:10:59 ROLL SushiButter [Dotonbori] = TARGET
+21:11:01 BOUGHT Sushi Butter for $0 via hold
+21:11:02 team: wax - placing a butter
+21:11:05 WAXED Sushi Butter #1 at 7 via hold
+21:11:06 team: farm
+21:11:16 ROLL SushiButter [Dotonbori] = TARGET
+21:11:20 BOUGHT Sushi Butter for $0 via zap
+21:11:20 team: wax - placing a butter
+21:11:21 Dotonbori Crate is waiting on your stand
+21:11:22 WAXED Sushi Butter #2 at 10 via hold
+21:11:22 team: full - every station is busy
