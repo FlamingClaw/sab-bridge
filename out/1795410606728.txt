@@ -1,0 +1,13 @@
+#1795410606728 OK in 20.02s
+AR rules wanted:	adv:;butters:SushiButter;crates:DotonboriCrate
+player AR attrs:	AutoRollStop=Picnic | AutoRollOn=true | AutoRollRules=adv:;butters:SushiButter;crates:DotonboriCrate | AutoRoll=true
+rolls seen	121	->	133
+23:08:00 SOLD Ramen Butter
+23:08:01 OPENED Dotonbori Crate -> Lychee Butter (no window)
+23:08:03 HELPED cason's wax (station 4)
+23:08:04 SOLD Lychee Butter
+23:08:04 ADOPTED Eagle
+23:09:29 Dotonbori Crate is waiting on your stand
+23:09:30 OPENED Dotonbori Crate -> Starfruit Butter (no window)
+23:09:32 ADOPTED Kitsune
+23:09:33 SOLD Starfruit Butter
