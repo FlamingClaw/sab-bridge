@@ -1,31 +1,27 @@
---id:1795410482885
-local B = ...
+--id:1795410514361
 local SAB = getgenv().SAB
 local plr = game.Players.LocalPlayer
-local out = {}
-local function p(s) out[#out + 1] = s end
-p(("place version %s | job %s | uptime %.0f s"):format(tostring(game.PlaceVersion), game.JobId:sub(1, 8), workspace.DistributedGameTime))
-p(("farm alive %s running %s uiErrs %s | reason: %s"):format(tostring(SAB and SAB.S.alive), tostring(SAB and SAB.S.running), tostring(SAB and SAB.S.uiErrs), tostring(SAB and SAB.S.reason)))
--- every name the script refers to: is it anywhere in the game (instance or attribute)?
-local NAMES = {"ALL","ANY","AUTO","About","Activity","Admin","AdminAbuseClient","AdminShow","AdminShowSync","ApplePieButter","Assets","Attachment","AutoBuild","AutoFuse","AutoIndex","AutoRoll","AutoRollAction","AutoRollOn","AutoRollRules","AutoRollStop","AutoStart","Automatic","BIG","BLOCKED","BOUGHT","BUY","BakeryCrate","BasePart","Bases","Beam","BerryCrate","Best","BestCrate","Big","BillboardGui","BoardValueMoney","Body","BreakfastButter","Bulb","Butters","BuyPrompt","BuyPromptAttachment","CHURN","CLEAR","Calm","Campfire","CampfireBoost","CantaloupeButter","Cash","Celestial","CelestialCrate","CheesecakeButter","CherryButter","CinnamonRollButter","ClanBoard","ClanEvent","ClanRequest","ClientEffects","Coins","Collect","Common","Confetti","Config","CoreGui","Countdown","Crate","CrateAction","CrateInfo","CrateStand","CrateUpdate","Crates","CreamPuffButter","Decal","Delta","Discard","Divine","DivineCrate","Dream","DreamCrate","EditStack","EditStackAttachment","Effect","Epic","Every","ExpiresAt","FREE","FairyLights","Farm","FastWax","FinishAllCredits","Fire","FireServer","Fireworks","FpsCap","Frame","Full","FusePass","FusePass4","FusePass5","GetSquishiesDiscovered","Ghost","GhostHelps","GiftReceived","GiftThanks","Glaze","GlazeLead","GoalPoint","GourmetCrate","GraphicsLow","GuiButton","GuiObject","GuiService","GuildUpGlaze","HasSquishy","Heartbeat","Help","HelpGuild","Helpers","Helping","HideBases","HideHud","HideMine","Holder","Home","HttpService","Huge","Humanoid","HumanoidRootPart","Idle","IndexRefresh","IndexRowComplete","Instance","InvokeServer","KEEP","KILL","LOAD","Ladder","Leaderboards","Legendary","Lever","Light","Lighting","Limited","Lite","Live","LocalToppingsHandler","LogSeat","Loop","MONEY","MainGui","MemLimit","Model","Modules","Money","MoneyValue","Mythic","NameBox","NameText","Naming","NewSquishyDiscovered","NightCampfire","NightSeats","NoRender","Normal","OFF","Occupant","Open","Opening","Packages","ParticleEmitter","Performance","Pet","PetBillboard","PetBuy","PetEquipBought","PetInfo","PetInventory100","PetInventory50","PetLongWax","PetMeadowSpawns","PetNameGui","PetRequest","PetSocialWax","PetWaxSpeed","PetWish","PetWishCredits","Pets","PetsData","Picnic","PicnicCrate","PlacePrompt","Plate","PlayerGui","PlayerScripts","Players","PlotNumber","Plots","PostEffect","PourEnd","PourFull","PourId","PourLong","PourOwner","PriceText","ProximityPrompt","Quests","REFRESH","RUNNING","Rare","RarityText","Rejoin","RemoteEvent","RemoteFunction","Remotes","RenderStepped","ReplicatedStorage","RobloxPromptGui","RollConfirmAsk","RolledSquishy","RolledSquishyPlaceHolder","Root","RoyalCrate","Rules","RunService","SAB","SABError","SABFarmGui","SABToggle","SAVE","SET","SOLD","START","STOP","STOPPED","Say","ScreenGui","Scripts","ScrollingFrame","Seat","SellJunk","SellSquishy","SendNotification","Server","Settings","Shower","ShowerClear","ShowerTaken","SkinProps","Smoke","SnackCrate","SnapGlaze","Sparkles","Spot","Squishies","SquishyEquipped","SquishyHandler","SquishyInfo","SquishyPlaceHolder","SquishyRollAnimation","SquishyStack","StackBandScale","StarterGui","Starting","State","Stats","Stepped","Strategy","StrawberryCrepeButter","StrawberryShortcakeButter","SugarRushCrate","SuperFastWax","SurfaceGui","Switch","Systems","TeamFull","TeamGlaze","TeamNormal","TeamWax","Teams","TeleportService","Text","TextBox","TextButton","TextLabel","Texture","TimerGui","TimerLabel","TiramisuButter","TitleLabel","Tool","ToppingCullHandler","Trail","UICorner","UIGradient","UIListLayout","UIPadding","UISizeConstraint","UIStroke","Until","UserInputService","VIP","Variant","ViewportSize","VirtualInputManager","VirtualUser","WAXED","WISH","Wax","WaxGlow","WaxHelpOff","WaxStations","Wheel","When","Wire","WishStacks","Wishes","Workspace"}
-local have = {}
-for _, root in ipairs({ game:GetService("ReplicatedStorage"), workspace, plr.PlayerScripts, plr.PlayerGui, plr, game:GetService("Lighting") }) do
-    for _, d in ipairs(root:GetDescendants()) do have[d.Name] = true end
-    for k in pairs(root:GetAttributes()) do have[k] = true end
-end
-for k in pairs(plr:GetAttributes()) do have[k] = true end
-for _, pl in ipairs(workspace.Plots:GetChildren()) do for k in pairs(pl:GetAttributes()) do have[k] = true end end
-local miss = {}
-for _, n in ipairs(NAMES) do if not have[n] then miss[#miss + 1] = n end end
-p("not found anywhere (" .. #miss .. "): " .. table.concat(miss, " "))
--- the update log's newest entry
-local ok, UL = pcall(function() return require(game:GetService("ReplicatedStorage").Modules.UpdateLog) end)
-if ok and type(UL) == "table" then
-    local e = UL[1] or (UL.entries and UL.entries[1])
-    if type(e) == "table" then
-        p("update: " .. tostring(e.title) .. " " .. tostring(e.date))
-        for _, k in ipairs({ "newContent", "improvements", "fixes" }) do if type(e[k]) == "table" then for _, l in ipairs(e[k]) do p("  - " .. tostring(l)) end end end
-    end
-end
-B.post("health", table.concat(out, "\n"))
-print(table.concat(out, "\n"))
+local RS = game:GetService("ReplicatedStorage")
+local PF, FU, PX, IX, TM = SAB.PF, SAB.FU, SAB.PX, SAB.IX, SAB.TM
+local function cnt(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
+-- our station attributes
+local st = SAB.S.plot.WaxStations:GetChildren()[1]
+local a = {} for k in pairs(st:GetAttributes()) do a[#a + 1] = k end table.sort(a)
+local ph = st:FindFirstChild("SquishyPlaceHolder", true)
+local b = {} if ph then for k in pairs(ph:GetAttributes()) do b[#b + 1] = k end table.sort(b) end
+print("station attrs: " .. table.concat(a, " ") .. " | placeholder: " .. table.concat(b, " "))
+local pen = RS.PetMeadowSpawns
+local pa = {} for k, v in pairs(pen:GetAttributes()) do pa[#pa + 1] = k .. "=" .. tostring(v):sub(1, 120) end
+print("pen attrs: " .. table.concat(pa, " | "))
+local I = PX.info()
+print(("PetInfo: fuseNeed %s HugeCaps %s boostValue %s wishPrice %s maxStacks %s pets %d"):format(type(I.fuseNeed), type(I.HugeCaps), type(I.boostValue), type(I.wishPrice), tostring(I.Wish and I.Wish.maxStacks), cnt(I.Pets)))
+print(("patches: fireworks %s | culler frozen %s | roll reel off %d | walker %s | calmed %d | quiet %d | lights held %d | boards out %s"):format(
+    tostring(PF.ceOld ~= nil), tostring(PF.tc ~= nil and PF.tc.old ~= nil), cnt(PF.reel), tostring(PF.wkOld ~= nil), #PF.calmed, cnt(PF.quiet), cnt(PF.lit), tostring(workspace:FindFirstChild("Leaderboards") == nil)))
+print("need", FU.need(), FU.needFor("Big"), "slots", FU.slots(), "plan", FU.dreamT ~= nil, "| fuse", FU.fuseMsg, "| build", FU.buildMsg)
+print("AR rules:", tostring(IX.rulesNow), "| ix:", IX.msg)
+print("wish:", PX.wishMsg, "| adopt:", PX.buyMsg)
+print("team on:", tostring(TM.current), "| reason:", SAB.S.reason, "| fps", math.floor(PF.fps), "mem", PF.mem)
+local errs = 0
+for _, l in ipairs(SAB.logAll) do if l:find("ERR") or l:find("failed") then errs = errs + 1 print("  !! " .. l) end end
+print("log lines", #SAB.logAll, "errors", errs)
+for i = math.max(1, #SAB.logAll - 25), #SAB.logAll do print(SAB.logAll[i]) end
