@@ -1,0 +1,21 @@
+#1795402861808 OK in 222.85s
+alive	true	running	true	uiErrs	0	quiet conns	7	boards out	true	culler frozen	true
+dropped	0	queue	0	workspace	32131	mem	858.2890625
+farm: Big Capybara, Huge Capybara, Huge Eagle, Huge Goldfish, Huge Kitsune, Huge Star Whale
+full: Big Capybara, Huge Boba Axolotl, Huge Capybara, Huge Elephant, Huge Kangaroo, Huge Snail
+glaze: 2x Huge Unicorn, Big Unicorn, Huge Rainbow Parrot, Rainbow Parrot, Unicorn
+wax: 2x Huge Goat, Huge Capybara, Huge Elephant, Huge Snail, Huge Triceratops
+saved	saved as dotonbori sushi	| pets:	- BobaAxolotl|bw Capybara|bw Eagle|bw Elephant|bw Goat|bw Goldfish|bw Kangaroo|bw Kitsune|bw Parrot|bw Snail|bw StarWhale|bw Triceratops|bw Unicorn|bw
+  Kitsune	Huge 0/1 | 3/9 copies
+  Elephant	Huge 1/1 | 9/9 copies
+  Kangaroo	Huge 0/1 | 6/9 copies
+  Triceratops	Huge 0/1 | 6/9 copies
+  Goat	Huge 0/2 | 9/18 copies | Huge waits: it would weaken the wax team now
+  Unicorn	Huge 1/2 Big 2/1 plain 2/1 | 17/22 copies
+  StarWhale	Huge 0/1 | 3/9 copies
+  Parrot	Huge 0/1 plain 2/1 | 8/10 copies
+  Capybara	Huge 1/1 Big 2/1 | 12/12 copies
+  Snail	Huge 0/1 | 8/9 copies
+  Eagle	Huge 0/1 | 8/9 copies
+  Goldfish	Huge 0/1 | 6/9 copies
+  BobaAxolotl	Huge 0/1 | 6/9 copies
