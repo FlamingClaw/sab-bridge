@@ -1,20 +1,27 @@
---id:1795408421915
+--id:1795408543454
+local B = ...
+local RS = game:GetService("ReplicatedStorage")
 local plr = game.Players.LocalPlayer
-local Wk = require(plr.PlayerScripts.LocalScript.PetHandler.Walker)
-local ups = debug.getupvalues(Wk.destroy)
-local walkers = {}
-for _, u in ipairs(ups) do
-    if type(u) == "table" then
-        for k in pairs(u) do if type(k) == "table" and rawget(k, "model") ~= nil and rawget(k, "position") ~= nil then walkers[k] = true end end
+local out = {}
+for _, r in ipairs(RS:GetDescendants()) do
+    if (r:IsA("RemoteEvent") or r:IsA("RemoteFunction") or r:IsA("ModuleScript")) and r.Name:lower():find("pantr") then out[#out + 1] = "remote/module: " .. r:GetFullName() .. " " .. r.ClassName end
+end
+for k, v in pairs(plr:GetAttributes()) do if tostring(k):lower():find("pantr") then out[#out + 1] = "attr " .. k .. "=" .. tostring(v):sub(1, 300) end end
+local plot = getgenv().SAB.S.plot
+for _, d in ipairs(plot:GetDescendants()) do if d.Name:lower():find("pantr") then out[#out + 1] = "plot: " .. d:GetFullName() .. " " .. d.ClassName end end
+local hits = {}
+for _, root in ipairs({ plr.PlayerScripts, RS }) do
+    for _, s in ipairs(root:GetDescendants()) do
+        if s:IsA("ModuleScript") or s:IsA("LocalScript") then
+            local ok, b = pcall(getscriptbytecode, s)
+            if ok and type(b) == "string" and b:find("Pantry", 1, true) then
+                hits[#hits + 1] = s:GetFullName()
+                local ok2, src = pcall(decompile, s)
+                if ok2 and #hits <= 6 then B.post("pan_" .. s.Name, src) end
+            end
+        end
     end
 end
-local n, moving, adopt, pen = 0, 0, 0, 0
-local sp = game:GetService("ReplicatedStorage").PetMeadowSpawns
-for w in pairs(walkers) do
-    n = n + 1
-    if w.target then moving = moving + 1 end
-    local bb = w.model and w.model:FindFirstChild("Body") and w.model.Body:FindFirstChild("PetBillboard")
-    local tl = bb and bb:FindFirstChild("TimerLabel", true)
-    if tl and tl.Text:find("'s plot!", 1, true) then adopt = adopt + 1 end
-end
-print(("walkers %d | walking %d | adoption walks (\"to X's plot!\") %d | PetModels %d | pen spawns %d"):format(n, moving, adopt, #workspace.PetModels:GetChildren(), #sp:GetChildren()))
+out[#out + 1] = "scripts: " .. table.concat(hits, ", ")
+B.post("pantry", table.concat(out, "\n"))
+print(table.concat(out, "\n"))
