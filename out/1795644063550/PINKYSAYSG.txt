@@ -1,0 +1,5 @@
+#1795644063550 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pullLeft	60	nextAt-now	1795616630	arPaused	true	AR.busy	false	S.busy	false	msg	open: Wax 6 butters 5/6, Pull the lever 60 times 0/60
+pullDue	true
+lever prompt	Workspace.Plots.3.Lever.Wheel.ProximityPrompt	true	wheel	Workspace.Plots.3.Lever.Wheel
+log	14:58:34 QUEST: pulling the lever 60 times (Auto Roll's own pulls do not count)
