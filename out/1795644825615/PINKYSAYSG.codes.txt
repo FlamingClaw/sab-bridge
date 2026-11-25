@@ -1,0 +1,171 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.ShopHandler.Codes
+-- Decompile time: 30.61 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RedeemCode = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("RedeemCode")
+local Util = require(script.Parent:WaitForChild("Util"))
+
+return {
+    init = function(a1, a2)
+        -- Line: 27
+        -- upvalues: ReplicatedStorage (val), Util (val), RedeemCode (val)
+        -- types: a1: userdata, a2: function
+        local v1
+        local CodesCard = a1:WaitForChild("CodesCard")
+        local CodesHeading = a1:WaitForChild("CodesHeading")
+        local TitleLabel = CodesCard:WaitForChild("TitleLabel")
+        local LineLeft = CodesHeading:WaitForChild("LineLeft")
+        local LineRight = CodesHeading:WaitForChild("LineRight")
+        local CodeBox = (CodesCard:WaitForChild("CodeBoxFrame")):WaitForChild("CodeBox")
+        local PlaceholderText = CodeBox.PlaceholderText
+        local u31 = false
+        local u32 = 0
+
+        local function fitLines() -- Line: 39; upvalues: CodesHeading (val), LineLeft (val), LineRight (val)
+            local fromScale, v1
+            local AbsoluteSize = CodesHeading.AbsoluteSize
+
+            if AbsoluteSize.X <= 0 then
+                return
+            end
+
+            local v2 = (math.max(0, (AbsoluteSize.X - CodesHeading.TextBounds.X) / 2 - AbsoluteSize.Y * 0.6))
+                / AbsoluteSize.X
+                - 0.01
+
+            for i, j in {LineLeft, LineRight} do
+                fromScale = UDim2.fromScale
+                v1 = math.max(v2, 0)
+                j.Size = fromScale(v1, j.Size.Y.Scale)
+            end
+        end
+
+        local function say(a1)
+            -- Line: 57
+            -- upvalues: Util (upval), u32 (ref), CodeBox (val), PlaceholderText (val)
+            -- types: a1: string
+            Util.alert(a1)
+
+            u32 = u32 + 1
+            local u7 = u32
+            CodeBox.Text = ""
+            CodeBox.PlaceholderText = a1
+
+            task.delay(
+                3,
+                function() -- Line: 66; upvalues: u32 (upval), u7 (val), CodeBox (upval), PlaceholderText (upval)
+                    if u32 == u7 then
+                        CodeBox.PlaceholderText = PlaceholderText
+                    end
+                end
+            )
+        end
+
+        local function redeem()
+            -- Line: 73
+            -- upvalues: u31 (ref), CodeBox (val), Util (upval), u32 (ref), PlaceholderText (val), RedeemCode (upval)
+            local err, success
+
+            if u31 then
+                return
+            end
+
+            local Text = CodeBox.Text
+
+            if string.match(Text, "^%s*$") then
+                Util.alert("Type a code first!")
+
+                u32 = u32 + 1
+                local u13 = u32
+                CodeBox.Text = ""
+                CodeBox.PlaceholderText = "Type a code first!"
+
+                task.delay(
+                    3,
+                    function() -- Line: 66; upvalues: u32 (upval), u13 (val), CodeBox (upval), PlaceholderText (upval)
+                        if u32 == u13 then
+                            CodeBox.PlaceholderText = PlaceholderText
+                        end
+                    end
+                )
+
+                return
+            end
+
+            u31 = true
+            local v1 = RedeemCode
+            success, err, v1 = pcall(RedeemCode.InvokeServer, v1, Text)
+            u31 = false
+
+            if not success then
+                warn((("Codes: redeem failed: %*"):format(err)))
+                Util.alert("Couldn't reach the server. Try again!")
+
+                u32 = u32 + 1
+                local u45 = u32
+                CodeBox.Text = ""
+                CodeBox.PlaceholderText = "Couldn't reach the server. Try again!"
+
+                task.delay(
+                    3,
+                    function() -- Line: 66; upvalues: u32 (upval), u45 (val), CodeBox (upval), PlaceholderText (upval)
+                        if u32 == u45 then
+                            CodeBox.PlaceholderText = PlaceholderText
+                        end
+                    end
+                )
+
+                return
+            end
+
+            local v2 = if typeof(v1) ~= "string" then
+                if not err then "That didn't work." else "Code redeemed!"
+            else
+                v1
+            Util.alert(v2)
+
+            u32 = u32 + 1
+            local u67 = u32
+            CodeBox.Text = ""
+            CodeBox.PlaceholderText = v2
+
+            task.delay(
+                3,
+                function() -- Line: 66; upvalues: u32 (upval), u67 (val), CodeBox (upval), PlaceholderText (upval)
+                    if u32 == u67 then
+                        CodeBox.PlaceholderText = PlaceholderText
+                    end
+                end
+            )
+        end
+
+        a2(CodesCard, redeem, "RedeemButton")
+
+        CodeBox.FocusLost:Connect(function(a1) -- Line: 100; upvalues: redeem (val); types: a1: boolean
+            if a1 then
+                redeem()
+            end
+        end)
+
+        require(script.Parent:WaitForChild("WaxBoostLine")).start()
+
+        ;(ReplicatedStorage:GetAttributeChangedSignal("CodesActive")):Connect(function()
+            -- Line: 50
+            -- upvalues: ReplicatedStorage (upval), CodesCard (val), CodesHeading (val)
+            local v1
+            CodesCard.Visible = ReplicatedStorage:GetAttribute("CodesActive") == true
+            CodesHeading.Visible = v1
+        end)
+
+        ;(CodesHeading:GetPropertyChangedSignal("TextBounds")):Connect(fitLines)
+        ;(CodesHeading:GetPropertyChangedSignal("AbsoluteSize")):Connect(fitLines)
+
+        TitleLabel.Text = "Join our Community Server for codes!"
+        CodesHeading.Text = "Community Rewards"
+
+        fitLines()
+
+        CodesCard.Visible = ReplicatedStorage:GetAttribute("CodesActive") == true
+        CodesHeading.Visible = v1
+    end,
+}
