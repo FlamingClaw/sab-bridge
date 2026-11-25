@@ -1,0 +1,10 @@
+-- Script path: game:GetService("CorePackages").Workspace.Packages._Index.AuthCommon.AuthCommon.Enums.PasskeyRegistrationSource
+-- Decompile time: 0.12 ms
+
+return {
+    PasskeySilentUpgradeLogin = "passkeySilentUpgradeLogin",
+    PasskeySilentUpgradeSignup = "passkeySilentUpgradeSignup",
+    PasskeyUpsellPostLogin = "passkeyUpsellPostLogin",
+    AccountRecoveryPasswordAndPasskey = "accountRecoveryPasswordAndPasskey",
+    PasskeySignup = "passkeySignup",
+}
