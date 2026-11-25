@@ -1,0 +1,11 @@
+#1795641907863 o_oFlame3 OK in 0.54s
+o_oFlame3	| players:	o_oFlame3,FlamedYou2	| CHURN	true
+pass rank	18	points	3700	bonusReady	false	open:	
+help:	helped 1 waxes here | none to help right now
+log	14:23:58 v28 loaded
+log	14:23:58 catalog: 64 butters in 12 rarities
+log	14:23:58 START
+log	14:23:58 started by itself
+log	14:23:59 HELPED PremiumCurry's wax (station 1)
+log	14:25:02 collect pad: Collector.CollectorPart (score 80)
+log	14:25:13 COLLECTED (CollectorPart) no cash change seen
