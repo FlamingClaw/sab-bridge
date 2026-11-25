@@ -1,0 +1,11 @@
+#1795648640398 o_oFlame3 OK in 0.02s
+o_oFlame3	team v3	main	| mode:	nil	| gifts	1
+  peer	FlamedYou2	fresh	true	free	16	stations	18	holding		seated	false	rank	10	pts	1760
+  peer	Lightning_God121	fresh	true	free	4	stations	6	holding		seated	false	rank	10	pts	1760
+  peer	PINKYSAYSG	fresh	true	free	3	stations	4	holding		seated	false	rank	9	pts	1550
+  log	16:16:35 TEAM: could not give CinnamonRollButter to FlamedYou2
+  log	16:16:44 TEAM: could not give CinnamonRollButter to FlamedYou2
+  log	16:16:54 TEAM: could not give CinnamonRollButter to FlamedYou2
+  log	16:17:03 TEAM: could not give CinnamonRollButter to FlamedYou2
+  log	16:17:13 TEAM: could not give CinnamonRollButter to FlamedYou2
+  log	16:17:22 TEAM: could not give CinnamonRollButter to FlamedYou2
