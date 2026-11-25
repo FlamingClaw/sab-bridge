@@ -1,0 +1,52 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.ShopHandler.WaxBoostLine
+-- Decompile time: 6.77 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u14 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local v1 = {}
+
+local function shortTime(a1) -- Line: 16; types: a1: number
+    local v1 = math.max(0, (math.ceil(a1)))
+
+    if v1 >= 3600 then
+        return (("%*h %*m"):format(v1 // 3600, v1 % 3600 // 60))
+    end
+
+    if v1 >= 60 then
+        return (("%*m"):format((math.ceil(v1 / 60))))
+    end
+
+    return (("%*s"):format(v1))
+end
+
+function v1.start() -- Line: 28; upvalues: u14 (val), LocalPlayer (val)
+    local WaxBoostLabel = (u14:WaitForChild("BoostTimers")):WaitForChild("WaxBoostLabel")
+    local Label = WaxBoostLabel:WaitForChild("Label")
+
+    task.spawn(function() -- Line: 32; upvalues: LocalPlayer (upval), Label (val), WaxBoostLabel (val)
+        local Attribute, v1, v2
+
+        while true do
+            Attribute = LocalPlayer:GetAttribute("WaxBoostEnds")
+            v1 = if typeof(Attribute) ~= "number" then 0 else Attribute - workspace:GetServerTimeNow()
+
+            if not (v1 > 0) then
+                WaxBoostLabel.Visible = false
+            else
+                v2 = math.max(0, (math.ceil(v1)))
+                Label.Text = if v2 >= 3600 then
+                    ("%*h %*m"):format(v2 // 3600, v2 % 3600 // 60)
+                else
+                    if not (v2 >= 60) then
+                        ("%*s"):format(v2)
+                    else
+                        ("%*m"):format((math.ceil(v2 / 60)))
+                WaxBoostLabel.Visible = true
+            end
+
+            task.wait(0.25)
+        end
+    end)
+end
+
+return v1
