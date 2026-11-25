@@ -1,11 +1,7 @@
---id:1795648092007
+--id:1795648147137
 --to:all
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua?t=" .. tick()))() end)
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))() end)
-end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 100 do task.wait(1) end
-print(B.me, G.SAB_ALT_BOOT and "reloaded from dev + settings" or "timeout", "running", G.SAB and G.SAB.S.running)
+local T = getgenv().SAB_TEAM
+if not T then print(B.me, "NO TEAM") return end
+print(B.me, "team v" .. T.version, T.role, "| mode:", T.mode, "| gifts", T.gifts)
+for _, s in ipairs(T.peers()) do print("  peer", s.name, "fresh", s.fresh, "free", s.free, "stations", s.stations, "holding", s.holding, "seated", s.seated, "rank", s.rank, "pts", s.points) end
+for i = math.max(1, #T.log - 5), #T.log do print("  log", T.log[i]) end
