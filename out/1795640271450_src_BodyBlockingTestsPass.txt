@@ -1,0 +1,49 @@
+-- Script path: game:GetService("CorePackages").Packages._Index.UGCValidation.UGCValidation.validationFolders.BodyBlockingTestsPass.BodyBlockingTestsPass
+-- Decompile time: 2.60 ms
+
+local Parent = script.Parent.Parent.Parent
+require(Parent.util.Types)
+
+local ValidationEnums = require(Parent.validationSystem.ValidationEnums)
+local ErrorSourceStrings = require(Parent.validationSystem.ErrorSourceStrings)
+local floatEquals = require(Parent.util.floatEquals)
+local v1 = {
+    categories = {
+        ValidationEnums.UploadCategory.TORSO_AND_LIMBS,
+        ValidationEnums.UploadCategory.DYNAMIC_HEAD,
+        ValidationEnums.UploadCategory.FULL_BODY,
+    },
+    requiredData = {
+        ValidationEnums.SharedDataMember.rootInstance,
+        ValidationEnums.SharedDataMember.renderMeshesData,
+    },
+    expectedFailures = {},
+}
+
+local function validateMeshMin(a1, a2, a3)
+    -- Line: 31
+    -- upvalues: floatEquals (val), ErrorSourceStrings (val)
+    -- types: a2: vector, a3: string
+    local v1 = {}
+
+    for i, j in {"X", "Y", "Z"} do
+        if floatEquals(a2[j], 0, 0.0001) then
+            table.insert(v1, "Size on " .. j .. " axis is zero")
+        end
+    end
+
+    if #v1 > 0 then
+        a1:fail(
+            ErrorSourceStrings.Keys.BodyBlocking_ZeroMeshSize,
+            {meshName = a3, details = table.concat(v1, ". ")}
+        )
+    end
+end
+
+function v1.run(a1, a2) -- Line: 49; upvalues: validateMeshMin (val)
+    for i, j in a2.renderMeshesData do
+        validateMeshMin(a1, j.originalSize, i)
+    end
+end
+
+return v1
