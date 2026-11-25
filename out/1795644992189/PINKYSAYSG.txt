@@ -1,0 +1,11 @@
+#1795644992189 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	996	fps	28
+pass rank	9	points	1550	bonusReady	false	open:	none
+help:	helped 0 waxes here | none to help right now
+log	15:12:41 Gourmet Crate is waiting on your stand
+log	15:13:28 COLLECTED (CollectorPart) +$1.05M
+log	15:14:02 CLAIMED Thanksgiving quest: Pull the lever 60 times (+110)
+log	15:14:28 COLLECTED (CollectorPart) +$1.1M
+log	15:15:28 COLLECTED (CollectorPart) +$1.17M
+log	15:16:28 COLLECTED (CollectorPart) +$1.17M
