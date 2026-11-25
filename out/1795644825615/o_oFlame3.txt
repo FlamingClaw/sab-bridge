@@ -1,0 +1,8 @@
+#1795644825615 o_oFlame3 OK in 0.03s
+o_oFlame3	stations busy	24	? ends 1363s; ? ends 1594s; ? ends 1434s; ? ends 1581s; ? ends 1472s; ? ends 1428s; ? ends 1497s; ? ends 1432s; ? ends 1603s; ? ends 1492s; ? ends 1607s; ? ends 1600s; ? ends 1634s; ? ends 1559s; ? ends 1639s; ? ends 8343s; ? ends 1670s; ? ends 8367s; ? ends 1723s; ? ends 1657s; ? ends 8449s; ? ends 8407s; ? ends 8483s; ? ends 1734s
+log	15:08:04 HELPED Axilomary's wax (station 1)
+log	15:09:02 COLLECTED (CollectorPart) +$7.92Sx
+log	15:10:02 COLLECTED (CollectorPart) +$7.92Sx
+log	15:11:02 COLLECTED (CollectorPart) +$7.92Sx
+log	15:12:02 COLLECTED (CollectorPart) +$7.92Sx
+log	15:13:02 COLLECTED (CollectorPart) +$7.52Sx
