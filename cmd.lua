@@ -1,15 +1,15 @@
---id:1795647665067
+--id:1795647683879
 --to:o_oFlame3
 local SAB = getgenv().SAB
-local L = SAB.logAll
-local c = {}
-local first, last
-for _, l in ipairs(L) do
-  local t = typeof(l) == "table" and (l.t or "") or tostring(l)
-  local n = t:match("ROLL (%w+)")
-  if n then c[n] = (c[n] or 0) + 1 first = first or t:sub(1, 8) last = t:sub(1, 8) end
-end
-local o = {} for k, v in pairs(c) do o[#o+1] = k .. "=" .. v end table.sort(o)
-print(B.me, "rolls seen", first, "->", last, table.concat(o, ", "))
-print("pad now:", SAB.S.plot:FindFirstChild("RolledSquishy") and #SAB.S.plot.RolledSquishy:GetChildren())
-for i = math.max(1, #L - 10), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end
+local T = SAB.CFG.Targets
+for k in pairs(T) do T[k] = nil end
+T.sushi = true
+pcall(SAB.IX.compute); pcall(SAB.IX.sync, true)
+task.wait(5)
+local m = SAB.S.plot:FindFirstChild("RolledSquishy")
+local pad = m and m:GetChildren()[1]
+print(B.me, "targets: sushi only | rules:", game:GetService("Players").LocalPlayer:GetAttribute("AutoRollRules"))
+print("pad:", pad and pad.Name)
+local ws = SAB.S.plot:FindFirstChild("WaxStations")
+local free = 0 for _, st in ipairs(ws:GetChildren()) do if not st:GetAttribute("HasSquishy") then free = free + 1 end end
+print("free stations", free)
