@@ -1,0 +1,23 @@
+#1795648660326 o_oFlame3 OK in 0.01s
+o_oFlame3	holding	SushiButter	| reason	[stopped] holding Sushi Butter - 0 free stations	| mode	nil
+  tlog	16:16:22 TEAM v3: o_oFlame3 as main
+  tlog	16:16:23 TEAM: bought SushiButter for FlamedYou2
+  tlog	16:16:25 TEAM: gave SushiButter to FlamedYou2 (1 given)
+  tlog	16:16:35 TEAM: could not give CinnamonRollButter to FlamedYou2
+  tlog	16:16:44 TEAM: could not give CinnamonRollButter to FlamedYou2
+  tlog	16:16:54 TEAM: could not give CinnamonRollButter to FlamedYou2
+  tlog	16:17:03 TEAM: could not give CinnamonRollButter to FlamedYou2
+  tlog	16:17:13 TEAM: could not give CinnamonRollButter to FlamedYou2
+  tlog	16:17:22 TEAM: could not give CinnamonRollButter to FlamedYou2
+  tlog	16:17:28 TEAM: gave CinnamonRollButter to FlamedYou2 (2 given)
+  tlog	16:17:33 TEAM: bought SushiButter for Lightning_God121
+  tlog	16:17:35 TEAM: gave SushiButter to Lightning_God121 (3 given)
+  tlog	16:17:40 TEAM: bought SushiButter for FlamedYou2
+  log	16:17:22 TEAM: could not give CinnamonRollButter to FlamedYou2
+  log	16:17:24 COLLECTED (CollectorPart) +$8.71Sx
+  log	16:17:28 TEAM: gave CinnamonRollButter to FlamedYou2 (2 given)
+  log	16:17:33 TEAM: bought SushiButter for Lightning_God121
+  log	16:17:35 TEAM: gave SushiButter to Lightning_God121 (3 given)
+  log	16:17:37 ROLL SushiButter [Dotonbori] = TARGET
+  log	16:17:40 TEAM: bought SushiButter for FlamedYou2
+GivePrompt on FlamedYou2:	GivePrompt	true	
