@@ -1,0 +1,11 @@
+#1795648660326 FlamedYou2 OK in 0.01s
+FlamedYou2	holding	nil	| reason	no result on pad (auto-roll running)	| mode	sell (pulls go on), campfire on
+  tlog	16:16:22 TEAM v3: FlamedYou2 as alt
+  log	16:16:22 TEAM v3: FlamedYou2 as alt
+  log	16:16:25 GIFT from Dee: SushiButter - it will not be waxed
+  log	16:16:28 WAXED Sushi Butter #1 at 2 via zap
+  log	16:17:20 COLLECTED (CollectorPart) +$8.33Qa
+  log	16:17:28 GIFT from Dee: CinnamonRollButter - it will not be waxed
+  log	16:17:32 WAXED Cinnamon Roll Butter #2 at 8 via zap
+  log	16:17:39 HELPED Axilomary's wax (station 1)
+my GivePrompt	nil
