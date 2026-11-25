@@ -1,0 +1,10 @@
+#1795639970178 OK in 0.00s
+executor:	Real 3.2.2
+HAVE (38):	getgenv getgc getconnections getnamecallmethod setnamecallmethod hookfunction hookmetamethod newcclosure islclosure restorefunction firesignal firetouchinterest fireproximityprompt setfpscap set_fps_cap setclipboard readfile writefile isfile isfolder makefolder listfiles delfile queue_on_teleport queueonteleport request http_request identifyexecutor getexecutorname WebSocket gethui getrawmetatable setreadonly checkcaller getcallingscript getsenv decompile cloneref
+MISSING (0):	
+getrawmetatable(game):	true
+file io:	true
+mem MB:	670
+workspace fps:	60
+players in server:	1
+SAB running:	false
