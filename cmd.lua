@@ -1,39 +1,12 @@
---id:1795644256235
---to:FlamedYou2,PINKYSAYSG,Lightning_God121
--- alts: keep/wax butters only while a quest needs it (wax / rare / buy); otherwise sell so pulls keep going
-local G = getgenv()
-G.SAB_ALT_LOOP = (G.SAB_ALT_LOOP or 0) + 1
-local me = G.SAB_ALT_LOOP
-local SI = require(game:GetService("ReplicatedStorage").Modules.SquishyInfo)
-local ALL = {}
-for n, v in pairs(SI) do if type(v) == "table" and v.rarity ~= "Limited" then ALL[(n:lower():gsub("butter$", ""))] = true end end
-local r = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction
-G.SAB_ALT_MODE = "?"
-task.spawn(function()
-  while G.SAB_ALT_LOOP == me and G.SAB and G.SAB.S.alive do
-    local ok, st = pcall(function() return r:InvokeServer("state") end)
-    local need, open = false, false
-    if ok and type(st) == "table" and st.live then
-      for _, q in ipairs(st.quests or {}) do
-        if not q.done then open = true end
-        if not q.done and (q.kind == "stack" or q.kind == "rare" or q.kind == "buy") then need = true end
-      end
-    end
-    -- the campfire seat holds every walking job, so it waits until the day's quests are done
-    local C = G.SAB.CFG
-    if open and C.Campfire then
-      C.Campfire = false
-      local hum = game:GetService("Players").LocalPlayer.Character and game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
-      pcall(function() game:GetService("ReplicatedStorage").Remotes.LeaveSeat:FireServer() end)
-      if hum and hum.Sit then hum.Sit = false; hum.Jump = true end
-    elseif not open and ok and not C.Campfire then
-      C.Campfire = true; G.SAB.CF.nextAt = 0
-    end
-    local T = G.SAB.CFG.Targets
-    if need then for k in pairs(ALL) do T[k] = true end else for k in pairs(T) do T[k] = nil end end
-    G.SAB_ALT_MODE = (need and "keep+wax (quest)" or "sell (pulls go on)") .. (open and ", campfire waits" or ", campfire on")
-    task.wait(20)
-  end
-end)
-task.wait(3)
-print(B.me, "alt rule on:", G.SAB_ALT_MODE)
+--id:1795644382318
+--to:all
+local G = getgenv(); local SAB = G.SAB
+local LP = game:GetService("Players").LocalPlayer
+local P = {} for _, p in ipairs(game:GetService("Players"):GetPlayers()) do P[#P+1] = p.Name end
+local tg = select(2, pcall(function() return game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state") end))
+local q = {}
+for _, x in ipairs(type(tg)=="table" and tg.quests or {}) do if not x.claimed then q[#q+1] = ("%s %d/%d%s"):format(x.id, x.progress or 0, x.goal or 0, x.done and " DONE" or "") end end
+print(B.me, "| boost", LP:GetAttribute("FriendBoost"), "| job", game.JobId:sub(1,8), "| players", #P, "| altboot", G.SAB_ALT_BOOT and "yes" or "NO")
+if SAB then print("CHURN running", SAB.S.running, "rejoinBlocked", SAB.S.rejoining, "Help", SAB.CFG.Help, "MemLimit", SAB.CFG.MemLimit, "mem", math.floor(SAB.PF.mem or 0), "fps", math.floor(SAB.PF.fps or 0)) else print("CHURN NOT LOADED") end
+if type(tg)=="table" then print("pass rank", tg.rank, "points", tg.points, "bonusReady", tg.bonusReady, "open:", #q > 0 and table.concat(q, ", ") or "none") end
+if SAB then print("help:", SAB.HX.msg) local L = SAB.logAll for i = math.max(1, #L - 5), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end end
