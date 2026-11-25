@@ -1,0 +1,6 @@
+#1795641419497 FlamedYou2 OK in 0.19s
+FlamedYou2	v3	job	66eee34c	players	2
+pass: rank	7	points	1220	pro	false	bonusReady	false
+quests:	collect10 0/10, stack6 6/6 DONE, help1 0/1, pull25 0/25, pull60 0/60
+money	nil	stations	18	best	Picnic	AutoRoll pass	false	VIP	nil	FastWax	nil	FusePass	nil
+friends with main:	true
