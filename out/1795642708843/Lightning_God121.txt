@@ -1,0 +1,11 @@
+#1795642708843 Lightning_God121 OK in 0.24s
+Lightning_God121	| players:	Lightning_God121,PINKYSAYSG,FlamedYou2,o_oFlame3	| CHURN	true
+pass rank	8	points	1420	bonusReady	false	open:	help3 2/3, pull60 8/60
+help:	paused - phone memory 914 MB (helps load other bases)
+log	14:37:46 BOUGHT Cake Pop Butter for $0 via zap
+log	14:37:47 WAXED Cake Pop Butter #7 at 1 via zap
+log	14:37:50 COLLECTED (CollectorPart) +$199.22T
+log	14:37:52 ROLL CookieButter [Legendary] = TARGET
+log	14:38:05 COLLECTED (CollectorPart) +$159.38T
+log	14:38:07 CLAIMED Thanksgiving quest: Collect your cash 10 times (+70)
+log	14:38:12 HELPED PremiumCurry's wax (station 1)
