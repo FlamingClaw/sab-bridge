@@ -1,0 +1,20 @@
+#1795641613144 FlamedYou2 OK in 0.24s
+FlamedYou2	points	1400	rank	8	bonusReady	false
+collect10 8/10, stack6 6/6 claimed, help1 0/1, pull25 25/25 claimed, pull60 28/60
+running	true	msg	open: Collect your cash 10 times 7/10, Help someone's wax 0/1, Pull the lever 60 times 26/60
+log	14:18:20 QUEST: pulling the lever 60 times (Auto Roll's own pulls do not count)
+log	14:18:20 CLAIMED Thanksgiving quest: Wax 6 butters (+110)
+log	14:18:27 collect pad: Collector.CollectorPart (score 80)
+log	14:18:28 COLLECTED (CollectorPart) +$83.85Qa
+log	14:18:43 COLLECTED (CollectorPart) +$1.9Qa
+log	14:18:58 COLLECTED (CollectorPart) +$1.9Qa
+log	14:19:01 learned the Picnic order from its crate
+log	14:19:01 Picnic Crate is waiting on your stand
+log	14:19:02 OPENED Picnic Crate -> Cinnamon Roll Butter (no window)
+log	14:19:05 SOLD Cinnamon Roll Butter
+log	14:19:14 COLLECTED (CollectorPart) +$1.9Qa
+log	14:19:29 COLLECTED (CollectorPart) +$1.9Qa
+log	14:19:45 COLLECTED (CollectorPart) +$1.9Qa
+log	14:20:00 COLLECTED (CollectorPart) +$1.9Qa
+log	14:20:12 CLAIMED Thanksgiving quest: Pull the lever 25 times (+70)
+log	14:20:15 COLLECTED (CollectorPart) +$2.28Qa
