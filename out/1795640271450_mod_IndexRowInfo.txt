@@ -1,0 +1,10 @@
+-- DATA
+{
+  incomePerRow = 0.01,
+}
+
+-- DECOMPILED
+-- Script path: game:GetService("ReplicatedStorage").Modules.IndexRowInfo
+-- Decompile time: 0.21 ms
+
+return {incomePerRow = 0.01}
