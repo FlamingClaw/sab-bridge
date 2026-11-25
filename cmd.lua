@@ -1,14 +1,13 @@
---id:1795642406236
+--id:1795642450850
 --to:all
-local Players = game:GetService("Players")
-local LP = Players.LocalPlayer
-local MINE = { o_oFlame3 = true, FlamedYou2 = true, PINKYSAYSG = true, Lightning_God121 = true }
-for _, p in ipairs(Players:GetPlayers()) do
-  if p ~= LP and MINE[p.Name] then
+local LP = game:GetService("Players").LocalPlayer
+local id = "?"
+pcall(function() id = (getthreadidentity or getidentity or get_thread_identity)() end)
+local hasRF = pcall(function() return LP.RequestFriendship end)
+print(B.me, "identity", id, "RequestFriendship readable", hasRF)
+for _, p in ipairs(game:GetService("Players"):GetPlayers()) do
+  if p ~= LP then
     local ok, f = pcall(function() return LP:IsFriendsWith(p.UserId) end)
-    if not (ok and f) then
-      local okR, err = pcall(function() LP:RequestFriendship(p) end)
-      print("request ->", p.Name, okR and "sent" or ("failed: " .. tostring(err)))
-    else print("already friends:", p.Name) end
+    print("friends with", p.Name, ok and f)
   end
 end
