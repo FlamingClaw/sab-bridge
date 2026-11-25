@@ -1,0 +1,14 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.ShopHandler.FusePass
+-- Decompile time: 0.72 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ShopProducts = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ShopProducts"))
+local LocalPlayer = Players.LocalPlayer
+
+return {
+    init = function(a1, a2, a3) -- Line: 26; upvalues: ShopProducts (val); types: a1: userdata, a2: userdata, a3: function
+        a3(a1, ShopProducts.FusePass5, "FusePass5", "FusePass")
+        a3(a2, ShopProducts.FusePass, "FusePass")
+    end,
+}
