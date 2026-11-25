@@ -1,12 +1,28 @@
---id:1795644717431
---to:PINKYSAYSG,Lightning_God121
-local G = getgenv(); local SAB = G.SAB
+--id:1795644747308
+--to:o_oFlame3
 local LP = game:GetService("Players").LocalPlayer
-local P = {} for _, p in ipairs(game:GetService("Players"):GetPlayers()) do P[#P+1] = p.Name end
-local tg = select(2, pcall(function() return game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state") end))
-local q = {}
-for _, x in ipairs(type(tg)=="table" and tg.quests or {}) do if not x.claimed then q[#q+1] = ("%s %d/%d%s"):format(x.id, x.progress or 0, x.goal or 0, x.done and " DONE" or "") end end
-print(B.me, "| boost", LP:GetAttribute("FriendBoost"), "| job", game.JobId:sub(1,8), "| players", #P, "| altboot", G.SAB_ALT_BOOT and "yes" or "NO")
-if SAB then print("CHURN running", SAB.S.running, "rejoinBlocked", SAB.S.rejoining, "Help", SAB.CFG.Help, "MemLimit", SAB.CFG.MemLimit, "mem", math.floor(SAB.PF.mem or 0), "fps", math.floor(SAB.PF.fps or 0)) else print("CHURN NOT LOADED") end
-if type(tg)=="table" then print("pass rank", tg.rank, "points", tg.points, "bonusReady", tg.bonusReady, "open:", #q > 0 and table.concat(q, ", ") or "none") end
-if SAB then print("help:", SAB.HX.msg) local L = SAB.logAll for i = math.max(1, #L - 5), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end end
+local hits = {}
+for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
+  if s:IsA("LocalScript") or s:IsA("ModuleScript") then
+    local ok, c = pcall(decompile, s)
+    if ok and c then
+      c = tostring(c)
+      local lines = {}
+      local i = 0
+      for line in c:gmatch("[^\n]+") do
+        i = i + 1
+        if line:find("RedeemCode") or line:find("FinishSquishy") or line:find("FinishCredits") or line:find("FinishWaxOffer")
+          or line:find("Inventory") and (line:find("Fire") or line:find("Invoke")) or line:find("PlotStash") and line:find("Invoke") then
+          lines[#lines+1] = i .. ": " .. line:gsub("^%s+", "")
+        end
+      end
+      if #lines > 0 then hits[#hits+1] = "== " .. s:GetFullName() .. "\n" .. table.concat(lines, "\n", 1, math.min(#lines, 40)) end
+    end
+  end
+end
+local a = LP:GetAttributes()
+local at = {}
+for k, v in pairs(a) do local kl = k:lower() if kl:find("finish") or kl:find("code") or kl:find("inventory") or kl:find("stash") or kl:find("equip") then at[#at+1] = k .. "=" .. tostring(v) end end
+table.sort(at)
+B.post("scan5", table.concat(hits, "\n\n") .. "\n\n== attrs\n" .. table.concat(at, "\n"))
+print("ok", #hits)
