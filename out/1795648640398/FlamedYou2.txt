@@ -1,0 +1,6 @@
+#1795648640398 FlamedYou2 OK in 0.01s
+FlamedYou2	team v3	alt	| mode:	sell (pulls go on), campfire on	| gifts	0
+  peer	Lightning_God121	fresh	true	free	4	stations	6	holding		seated	false	rank	10	pts	1760
+  peer	o_oFlame3	fresh	true	free	0	stations	24	holding	CinnamonRollButter	seated	false	rank	18	pts	3700
+  peer	PINKYSAYSG	fresh	true	free	3	stations	4	holding		seated	false	rank	9	pts	1550
+  log	16:16:22 TEAM v3: FlamedYou2 as alt
