@@ -1,4 +1,4 @@
---id:1795649116228
+--id:1795649184004
 --to:o_oFlame3
 local T = getgenv().SAB_TEAM
 pcall(T.paint)
