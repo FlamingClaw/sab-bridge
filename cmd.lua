@@ -1,14 +1,8 @@
---id:1795642499580
---to:PINKYSAYSG
-local Players = game:GetService("Players")
-local LP = Players.LocalPlayer
-local MINE = { o_oFlame3 = true, FlamedYou2 = true, PINKYSAYSG = true, Lightning_God121 = true }
-for _, p in ipairs(Players:GetPlayers()) do
-  if p ~= LP and MINE[p.Name] then
-    local ok, f = pcall(function() return LP:IsFriendsWith(p.UserId) end)
-    if not (ok and f) then
-      local okR, err = pcall(function() LP:RequestFriendship(p) end)
-      print("request ->", p.Name, okR and "sent" or ("failed: " .. tostring(err)))
-    else print("already friends:", p.Name) end
-  end
-end
+--id:1795642521958
+--to:o_oFlame3,PINKYSAYSG
+local LP = game:GetService("Players").LocalPlayer
+local P = game:GetService("Players")
+local t = B.me == "o_oFlame3" and P:FindFirstChild("PINKYSAYSG") or P:FindFirstChild("o_oFlame3")
+-- IsFriendsWith can be cached; GetFriendStatus asks fresh
+local st = "?" pcall(function() st = tostring(LP:GetFriendStatus(t)) end)
+print(B.me, "->", t and t.Name, "IsFriendsWith", LP:IsFriendsWith(t.UserId), "status", st)
