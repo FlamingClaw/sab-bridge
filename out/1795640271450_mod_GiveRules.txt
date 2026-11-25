@@ -1,0 +1,30 @@
+-- DATA
+{
+  stationsNeeded = function(function: 0xe02216a1f7ddf394),
+}
+
+-- DECOMPILED
+-- Script path: game:GetService("ReplicatedStorage").Modules.GiveRules
+-- Decompile time: 1.51 ms
+
+local SquishyInfo = require(script.Parent:WaitForChild("SquishyInfo"))
+local u8 = {
+    Common = 1,
+    Rare = 1,
+    Epic = 2,
+    Legendary = 3,
+    Mythic = 3,
+    Celestial = 3,
+    Divine = 3,
+    Dream = 3,
+    ["Sugar Rush"] = 3,
+    Picnic = 3,
+    Dotonbori = 3,
+}
+
+return {
+    stationsNeeded = function(a1) -- Line: 27; upvalues: SquishyInfo (val), u8 (val); types: a1: string
+        local v1 = SquishyInfo[a1]
+        return v1 and u8[v1.rarity] or 1
+    end,
+}
