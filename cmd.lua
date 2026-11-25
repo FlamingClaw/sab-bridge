@@ -1,6 +1,3 @@
---id:1795640971367
+--id:1795641019407
 --to:all
-print("upgrading to bridge v3 in 3s")
-task.delay(3, function()
-  loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/bridge.lua?t=" .. tick()))()
-end)
+print(B.me, B.version, game.JobId:sub(1,8), #game:GetService("Players"):GetPlayers(), "players")
