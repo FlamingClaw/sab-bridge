@@ -1,0 +1,10 @@
+#1795648874098 o_oFlame3 OK in 0.01s
+o_oFlame3	team v5	main	| mode:	holding CantaloupeButter, no alt has room	| gifts	1
+  peer	FlamedYou2	fresh	true	free	13	stations	18	holding		seated	false	rank	10	pts	1760
+  peer	Lightning_God121	fresh	true	free	1	stations	6	holding		seated	false	rank	10	pts	1760
+  peer	PINKYSAYSG	fresh	true	free	0	stations	4	holding		seated	false	rank	9	pts	1550
+  log	16:20:42 TEAM v5: o_oFlame3 as main
+  log	16:20:44 TEAM: bought SoupDumplingButter for FlamedYou2
+  log	16:20:49 TEAM: could not give SoupDumplingButter to FlamedYou2
+  log	16:20:58 TEAM: could not give SoupDumplingButter to Lightning_God121
+  log	16:21:04 TEAM: gave SoupDumplingButter to PINKYSAYSG (1 given)
