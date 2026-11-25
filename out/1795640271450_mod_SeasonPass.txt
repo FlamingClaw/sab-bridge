@@ -1,0 +1,128 @@
+-- DATA
+{
+  define = function(function: 0xb6416d866b21dcc2),
+}
+
+-- DECOMPILED
+-- Script path: game:GetService("ReplicatedStorage").Modules.SeasonPass
+-- Decompile time: 5.44 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local v1 = {}
+local u11 = {"collect", "stack", "help"}
+
+function v1.define(a1) -- Line: 19; upvalues: RunService (val), ReplicatedStorage (val), u11 (val)
+    if RunService:IsStudio() then
+        local Attribute, v1
+
+        for i, j in {"startsAt", "endsAt", "claimEndsAt"} do
+            v1 = a1.id .. (j:sub(1, 1):upper()) .. j:sub(2)
+            Attribute = ReplicatedStorage:GetAttribute(v1)
+
+            if typeof(Attribute) == "number" then
+                warn((("%* Season Pass: Studio date override %* = %*"):format(a1.id, v1, Attribute)))
+
+                a1[j] = Attribute
+            end
+        end
+    end
+
+    a1.questById = {}
+
+    for k, n in a1.quests do
+        a1.questById[n.id] = n
+    end
+
+    function a1.day(a1) -- Line: 38; types: a1: number
+        return a1 // 86400
+    end
+
+    function a1.isLive(a1_2) -- Line: 42; upvalues: a1 (val); types: a1_2: number
+        local v1 = false
+
+        if a1.startsAt <= a1_2 then
+            v1 = a1_2 < a1.endsAt
+        end
+
+        return v1
+    end
+
+    function a1.pickQuests(a1_2) -- Line: 48; upvalues: a1 (val), u11 (upval); types: a1_2: number
+        local u3 = Random.new(a1_2)
+        local u4 = {}
+        local u5 = {}
+
+        local function pickFrom(a1_2)
+            -- Line: 53
+            -- upvalues: a1 (upval), u5 (val), u3 (val), u4 (val)
+            -- types: a1_2: string?
+            local v1 = {}
+            local v2 = nil
+            local v3 = nil
+            local v4 = a1_2
+
+            for i, j in a1.quests, v2, v3 do
+                if not u5[j.id] then
+                    if v4 == nil or j.slot == v4 then
+                        table.insert(v1, j.id)
+                    end
+                end
+            end
+
+            if #v1 == 0 then
+                return
+            end
+
+            local v5 = v1[u3:NextInteger(1, #v1)]
+            u5[v5] = true
+
+            table.insert(u4, v5)
+        end
+
+        local v1 = u11
+
+        for i, j in v1 do
+            pickFrom(j)
+        end
+
+        while #u4 < a1.questsPerDay do
+            v1 = #u4
+            pickFrom("any")
+
+            if #u4 == v1 then
+                break
+            end
+        end
+
+        return u4
+    end
+
+    function a1.pointsFor(a1_2) -- Line: 86; upvalues: a1 (val); types: a1_2: number
+        local v1 = 0
+
+        for i = 1, (math.min(a1_2, #a1.rankCosts)) do
+            v1 = v1 + a1.rankCosts[i]
+        end
+
+        return v1
+    end
+
+    function a1.rankOf(a1_2) -- Line: 97; upvalues: a1 (val); types: a1_2: number
+        local v1 = 0
+
+        while v1 < #a1.rankCosts do
+            if not (a1.pointsFor(v1 + 1) <= a1_2) then
+                break
+            end
+
+            v1 = v1 + 1
+        end
+
+        return v1
+    end
+
+    return a1
+end
+
+return v1
