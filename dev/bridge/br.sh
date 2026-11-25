@@ -21,7 +21,7 @@ O=/home/claude/bridge/out/$id; mkdir -p $O
 want=""; [ "$TO" != "all" ] && want=$(echo "$TO" | tr ',' '\n' | sed 's/ //g' | tr 'A-Z' 'a-z' | sort -u)
 end=$((SECONDS + T)); lastn=-1; stable=0
 while [ $SECONDS -lt $end ]; do
-  names=$(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null | grep -E '^[^_]+\.txt$' | sed 's/\.txt$//')
+  names=$(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null | grep -E '^[A-Za-z0-9_]+\.txt$' | sed 's/\.txt$//')
   legacy=0; [ -z "$names" ] && gh api "repos/$REPO/contents/out/$id.txt" >/dev/null 2>&1 && legacy=1
   if [ $legacy = 1 ]; then
     gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id.txt" | tee $O/legacy.txt; exit 0
