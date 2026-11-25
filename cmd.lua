@@ -1,6 +1,13 @@
---id:1795642160835
+--id:1795642366884
 --to:all
-local SAB = getgenv().SAB
-SAB.CFG.MemLimit = 3000
-SAB.HX.nextAt = 0
-print(B.me, "MemLimit", SAB.CFG.MemLimit, "mem now", SAB.PF.mem, "fps", SAB.PF.fps)
+local LP = game:GetService("Players").LocalPlayer
+local id = "?"
+pcall(function() id = (getthreadidentity or getidentity or get_thread_identity)() end)
+local hasRF = pcall(function() return LP.RequestFriendship end)
+print(B.me, "identity", id, "RequestFriendship readable", hasRF)
+for _, p in ipairs(game:GetService("Players"):GetPlayers()) do
+  if p ~= LP then
+    local ok, f = pcall(function() return LP:IsFriendsWith(p.UserId) end)
+    print("friends with", p.Name, ok and f)
+  end
+end
