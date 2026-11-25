@@ -1,11 +1,11 @@
---id:1795644583522
+--id:1795644706629
 --to:PINKYSAYSG,Lightning_God121
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua?t=" .. tick()))() end)
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))() end)
-end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 100 do task.wait(1) end
-print(B.me, G.SAB_ALT_BOOT and "reloaded from dev + settings" or "timeout", "running", G.SAB and G.SAB.S.running)
+local SAB = getgenv().SAB
+local S, QX = SAB.S, SAB.QX
+print(B.me, "reason:", S.reason, "| busy", S.busy, S.busyText, "| mode", getgenv().SAB_ALT_MODE, "| camp", SAB.CFG.Campfire)
+print("pullLeft", QX.pullLeft, "pullDue", QX.pullDue(), "nextAt-now", math.floor((QX.nextAt or 0) - os.clock()), "pulls done by farm", QX.pulls)
+local n = 0
+for k in pairs(SAB.CFG.Targets) do n = n + 1 end
+print("targets", n)
+local L = SAB.logAll
+for i = math.max(1, #L - 14), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end
