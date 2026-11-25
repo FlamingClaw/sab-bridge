@@ -1,0 +1,6 @@
+#1795647594854 Lightning_God121 OK in 7.49s
+715.5 giver holding before: nil
+715.5 pad prompt true  Buy
+716.4 giver holding: CakeButter
+717.4 GivePrompt true true  dist 3
+721.4 giver holding after give: nil
