@@ -1,0 +1,65 @@
+PecanPieButter = {
+  displayName = "Pecan Pie Butter",
+  hiddenAfter = 1796083200,
+  income = 0.95,
+  incomeType = "MultBest",
+  name = "PecanPieButter",
+  price = 500000000000,
+  rarity = "Limited",
+  waxDuration = 15,
+}
+TurkeyButter = {
+  displayName = "Turkey Butter",
+  hiddenAfter = 1796083200,
+  income = 2,
+  incomeType = "MultBest",
+  name = "TurkeyButter",
+  price = 600000000000,
+  rarity = "Limited",
+  waxDuration = 15,
+}
+SushiButter = {
+  displayName = "Sushi Butter",
+  income = 15625000000000000,
+  name = "SushiButter",
+  price = 156250000000000000000,
+  rarity = "Dotonbori",
+  waxDuration = 23400,
+}
+RamenButter = {
+  displayName = "Ramen Butter",
+  income = 7812500000000000,
+  name = "RamenButter",
+  price = 78125000000000000000,
+  rarity = "Dotonbori",
+  squishShape = "Wave",
+  waxDuration = 23400,
+}
+SRC:         incomeType = "MultBest",
+SRC:         incomeType = "MultBest",
+SRC:         incomeType = "MultBest",
+SRC:         income = 0.95,
+SRC:         incomeType = "MultBest",
+SRC:     PecanPieButter = {
+SRC:         displayName = "Pecan Pie Butter",
+SRC:         name = "PecanPieButter",
+SRC:         income = 0.95,
+SRC:         incomeType = "MultBest",
+SRC:     TurkeyButter = {
+SRC:         displayName = "Turkey Butter",
+SRC:         name = "TurkeyButter",
+SRC:         incomeType = "MultBest",
+attr ThanksgivingReady=0
+attr ThanksgivingRank=18
+inst Players.o_oFlame3.PlayerGui.MainGui.GiftRevealGui.Stage.ThanksButton ImageButton
+inst Players.o_oFlame3.PlayerGui.MainGui.GiftThanksGui Frame
+inst Players.o_oFlame3.PlayerGui.MainGui.PerformancePromptGui.Well.NoThanksButton ImageButton
+inst Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Calls.List.Send.Preset_thanks ImageButton
+inst Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Overlay.NoteEdit.Rule_thanks TextButton
+inst Players.o_oFlame3.PlayerGui.MainGui.TradeInviteGui.Well.NoThanksButton ImageButton
+inst Players.o_oFlame3.PlayerGui.MainGui.ThanksgivingGui Frame
+inst Players.o_oFlame3.PlayerGui.MainGui.QuickCallMenu.List.Item_thanks ImageButton
+inst Players.o_oFlame3.PlayerGui.MainGui.ShopGui.List.ThanksgivingFeatured Frame
+inst Players.o_oFlame3.PlayerGui.MainGui.FullPerformancePromptGui.Well.NoThanksButton ImageButton
+inst Players.o_oFlame3.PlayerGui.MainGui.FullPerformanceKeepGui.Well.NoThanksButton ImageButton
+scripts using give/trade/thanksgiving remotes: Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler, Players.o_oFlame3.PlayerScripts.LocalScript.SettingsHandler, Players.o_oFlame3.PlayerScripts.LocalScript.TradeHandler, Players.o_oFlame3.PlayerScripts.LocalScript.TradeHandler.OffToggle
