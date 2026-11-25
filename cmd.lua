@@ -1,6 +1,3 @@
---id:1795648553947
---to:o_oFlame3
-local SAB = getgenv().SAB
-local LP = game:GetService("Players").LocalPlayer
-print(B.me, "reason:", SAB.S.reason, "| paused:", LP:GetAttribute("AutoRollPaused"), "| holding", LP:GetAttribute("SquishyEquipped"), "| seated", LP.Character.Humanoid.Sit, "| camp cfg", SAB.CFG.Campfire)
-local L = SAB.logAll for i = math.max(1, #L - 10), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end
+--id:1795648578933
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/31d7056e52d9c56986a4082593d5ce6800867ed3/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
