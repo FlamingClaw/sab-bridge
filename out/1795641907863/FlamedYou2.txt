@@ -1,0 +1,11 @@
+#1795641907863 FlamedYou2 OK in 1.00s
+FlamedYou2	| players:	FlamedYou2,o_oFlame3	| CHURN	true
+pass rank	10	points	1680	bonusReady	false	open:	help1 0/1
+help:	helped 0 waxes here | none to help right now
+log	14:21:12 SOLD Cantaloupe Butter
+log	14:21:45 COLLECTED (CollectorPart) +$7.22Qa
+log	14:22:28 CLAIMED Thanksgiving quest: Pull the lever 60 times (+110)
+log	14:22:29 CLAIMED Thanksgiving daily quest bonus
+log	14:22:45 COLLECTED (CollectorPart) +$7.6Qa
+log	14:23:46 COLLECTED (CollectorPart) +$7.6Qa
+log	14:24:45 COLLECTED (CollectorPart) +$7.6Qa
