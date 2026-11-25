@@ -1,12 +1,17 @@
---id:1795641419497
---to:all
-local LP = game:GetService("Players").LocalPlayer
-local a = LP:GetAttributes()
-local tg = select(2, pcall(function() return game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state") end))
-local q = {}
-if type(tg) == "table" then for _, x in ipairs(tg.quests or {}) do q[#q+1] = ("%s %d/%d%s"):format(x.id, x.progress or 0, x.goal or 0, x.claimed and " claimed" or (x.done and " DONE" or "")) end end
-print(B.me, "v" .. B.version, "job", game.JobId:sub(1,8), "players", #game:GetService("Players"):GetPlayers())
-print("pass: rank", type(tg)=="table" and tg.rank, "points", type(tg)=="table" and tg.points, "pro", type(tg)=="table" and tg.pass, "bonusReady", type(tg)=="table" and tg.bonusReady)
-print("quests:", table.concat(q, ", "))
-print("money", a.Money, "stations", a.WaxStations, "best", a.BestRarity, "AutoRoll pass", a.AutoRoll, "VIP", a.VIP, "FastWax", a.FastWax, "FusePass", a.FusePass)
-print("friends with main:", pcall(function() return LP:IsFriendsWith(471277440) end) and LP:IsFriendsWith(471277440))
+--id:1795641485880
+--to:FlamedYou2
+local G = getgenv()
+if not G.SAB then
+  task.spawn(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick()))() end)
+end
+local t0 = os.clock()
+while not (G.SAB and G.SAB.S and G.SAB.S.running ~= nil) and os.clock() - t0 < 60 do task.wait(1) end
+local SAB = G.SAB
+if not SAB then print("CHURN did not load in 60s") return end
+SAB.CFG.Help = true
+task.wait(8)
+print(B.me, "CHURN", SAB.S.alive, "running", SAB.S.running, "Help", SAB.CFG.Help, "Quests", SAB.CFG.Quests)
+pcall(SAB.QX.refresh)
+print("quests:", SAB.QX.msg, "pullLeft", SAB.QX.pullLeft, "collectLeft", SAB.QX.collectLeft)
+local L = SAB.logAll and SAB.logAll() or {}
+if type(L) == "table" then for i = math.max(1, #L - 12), #L do print("log", L[i]) end else print("log", tostring(L):sub(-1500)) end
