@@ -1,0 +1,8 @@
+#1795641485880 FlamedYou2 ERROR in 9.73s
+FlamedYou2	CHURN	true	running	true	Help	true	Quests	true
+quests:	open: Collect your cash 10 times 0/10, Help someone's wax 0/1, Pull the lever 25 times 0/25, Pull the lever 60 times 0/60	pullLeft	60	collectLeft	10
+ERROR: cmd1795641485880:16: attempt to call a table value
+loadstring:369
+cmd1795641485880:16
+loadstring:369
+loadstring:369 function runCmd
