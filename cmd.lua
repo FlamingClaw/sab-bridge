@@ -1,10 +1,11 @@
---id:1795647971354
+--id:1795648092007
 --to:all
-pcall(makefolder, "SAB") pcall(makefolder, "SAB/team")
-writefile("SAB/team/" .. B.me .. ".txt", "hello from " .. B.me .. " " .. os.time())
-task.wait(4)
-local seen = {}
-local ok, fs = pcall(listfiles, "SAB/team")
-for _, f in ipairs(ok and fs or {}) do seen[#seen+1] = tostring(f):match("([^/\\]+)$") end
-table.sort(seen)
-print(B.me, "sees:", table.concat(seen, ", "))
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/SAB_Farm.lua?t=" .. tick()))() end)
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 100 do task.wait(1) end
+print(B.me, G.SAB_ALT_BOOT and "reloaded from dev + settings" or "timeout", "running", G.SAB and G.SAB.S.running)
