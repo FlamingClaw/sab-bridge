@@ -1,61 +1,15 @@
---id:1795647594854
---to:Lightning_God121,PINKYSAYSG
-local GIVER, TAKER = "Lightning_God121", "PINKYSAYSG"
-local Players = game:GetService("Players")
-local LP = Players.LocalPlayer
+--id:1795647665067
+--to:o_oFlame3
 local SAB = getgenv().SAB
-local S = SAB.S
-local log = {}
-local function p(...) local t = {} for i = 1, select("#", ...) do t[#t+1] = tostring((select(i, ...))) end log[#log+1] = string.format("%.1f ", os.clock() % 1000) .. table.concat(t, " ") print(log[#log]) end
-S.running = false
-task.wait(1.5)
-if B.me == TAKER then
-  local t0 = os.clock()
-  p("taker holding before:", LP:GetAttribute("SquishyEquipped"))
-  local last = LP:GetAttribute("SquishyEquipped")
-  while os.clock() - t0 < 50 do
-    local now = LP:GetAttribute("SquishyEquipped")
-    if now ~= last then p("taker SquishyEquipped ->", now) last = now end
-    task.wait(0.2)
-  end
-  p("taker holding after:", LP:GetAttribute("SquishyEquipped"))
-  S.running = true
-  return
+local L = SAB.logAll
+local c = {}
+local first, last
+for _, l in ipairs(L) do
+  local t = typeof(l) == "table" and (l.t or "") or tostring(l)
+  local n = t:match("ROLL (%w+)")
+  if n then c[n] = (c[n] or 0) + 1 first = first or t:sub(1, 8) last = t:sub(1, 8) end
 end
--- giver
-local hrp = LP.Character.HumanoidRootPart
-local plot = S.plot
-local h = plot:FindFirstChild("RolledSquishyPlaceHolder")
-local function bp() local a = h and h:FindFirstChild("BuyPromptAttachment") return (a and a:FindFirstChild("BuyPrompt")) or (h and h:FindFirstChild("BuyPrompt", true)) end
-p("giver holding before:", LP:GetAttribute("SquishyEquipped"))
-if not LP:GetAttribute("SquishyEquipped") then
-  local b = bp()
-  if not (b and b.Enabled) then
-    local lp, w = SAB.QX.lever()
-    hrp.CFrame = w.CFrame * CFrame.new(0, 0, -4) task.wait(0.4)
-    fireproximityprompt(lp) p("pulled the lever")
-    local t0 = os.clock()
-    repeat task.wait(0.3) b = bp() until (b and b.Enabled) or os.clock() - t0 > 10
-  end
-  b = bp()
-  p("pad prompt", b and b.Enabled, b and b.ObjectText, b and b.ActionText)
-  if b and b.Enabled then
-    local part = b.Parent:IsA("Attachment") and b.Parent.Parent or b.Parent
-    hrp.CFrame = CFrame.new(part.Position + Vector3.new(0, 2, 3)) task.wait(0.5)
-    fireproximityprompt(b)
-    local t0 = os.clock()
-    repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 5
-  end
-end
-local held = LP:GetAttribute("SquishyEquipped")
-p("giver holding:", held)
-if not held then p("nothing in hand - stop") S.running = true return end
-local tk = Players:FindFirstChild(TAKER)
-local thrp = tk and tk.Character and tk.Character:FindFirstChild("HumanoidRootPart")
-hrp.CFrame = thrp.CFrame * CFrame.new(0, 0, -3) task.wait(1)
-local gp = thrp:FindFirstChild("GivePrompt")
-p("GivePrompt", gp ~= nil, gp and gp.Enabled, gp and gp.ObjectText, "dist", math.floor((hrp.Position - thrp.Position).Magnitude))
-if gp then fireproximityprompt(gp) else game:GetService("ReplicatedStorage").Remotes.GiveSquishy:FireServer(tk) end
-task.wait(4)
-p("giver holding after give:", LP:GetAttribute("SquishyEquipped"))
-S.running = true
+local o = {} for k, v in pairs(c) do o[#o+1] = k .. "=" .. v end table.sort(o)
+print(B.me, "rolls seen", first, "->", last, table.concat(o, ", "))
+print("pad now:", SAB.S.plot:FindFirstChild("RolledSquishy") and #SAB.S.plot.RolledSquishy:GetChildren())
+for i = math.max(1, #L - 10), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end
