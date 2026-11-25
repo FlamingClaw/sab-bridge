@@ -1,0 +1,8 @@
+#1795644825615 PINKYSAYSG OK in 0.04s
+PINKYSAYSG	stations busy	1	? ends 6s
+log	15:11:26 collect pad: Collector.CollectorPart (score 80)
+log	15:11:27 COLLECTED (CollectorPart) +$4.66M
+log	15:12:28 COLLECTED (CollectorPart) +$1.05M
+log	15:12:41 learned the Legendary order from its crate
+log	15:12:41 Gourmet Crate is waiting on your stand
+log	15:13:28 COLLECTED (CollectorPart) +$1.05M
