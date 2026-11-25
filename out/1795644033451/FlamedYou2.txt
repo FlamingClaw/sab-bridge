@@ -1,0 +1,11 @@
+#1795644033451 FlamedYou2 OK in 0.18s
+FlamedYou2	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	629	fps	18
+pass rank	10	points	1760	bonusReady	false	open:	none
+help:	helped 31 waxes here | none to help right now
+log	14:55:49 COLLECTED (CollectorPart) no cash change seen
+log	14:56:49 COLLECTED (CollectorPart) no cash change seen
+log	14:57:49 COLLECTED (CollectorPart) +$8.33Qa
+log	14:58:49 COLLECTED (CollectorPart) +$8.33Qa
+log	14:59:49 COLLECTED (CollectorPart) +$8.33Qa
+log	15:00:04 SAT at the campfire (+100% cash)
