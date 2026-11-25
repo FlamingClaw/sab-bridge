@@ -1,0 +1,5 @@
+#1795642542584 PINKYSAYSG OK in 12.51s
+PINKYSAYSG	CHURN	true	running	true	Help	true	Quests	true
+quests:	open: Collect your cash 25 times 0/25, Wax 6 butters 4/6, Pull the lever 60 times 0/60	pullLeft	60	collectLeft	25
+pass rank	6	points	1030	pro	false
+stations	4	best	Legendary	AutoRoll pass	false
