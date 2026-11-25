@@ -1,0 +1,11 @@
+#1795642074513 FlamedYou2 OK in 0.08s
+FlamedYou2	| players:	FlamedYou2,o_oFlame3	| CHURN	true
+pass rank	10	points	1760	bonusReady	false	open:	
+help:	paused - phone memory 941 MB (helps load other bases)
+log	14:23:46 COLLECTED (CollectorPart) +$7.6Qa
+log	14:24:45 COLLECTED (CollectorPart) +$7.6Qa
+log	14:25:46 COLLECTED (CollectorPart) +$7.6Qa
+log	14:26:36 HELPED Dee's wax (station 1)
+log	14:26:46 COLLECTED (CollectorPart) +$7.6Qa
+log	14:27:03 CLAIMED Thanksgiving quest: Help someone's wax (+80)
+log	14:27:46 COLLECTED (CollectorPart) +$7.6Qa
