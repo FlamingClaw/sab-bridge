@@ -1,3 +1,9 @@
---id:1795648697049
+--id:1795648756696
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/b86262c53d115c7096a48baba8ba64bbf2d3d292/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
+local SAB = getgenv().SAB
+SAB.CFG.Targets.pecanpie = true
+SAB.CFG.Targets.turkey = true
+local LP = game:GetService("Players").LocalPlayer
+local st = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state")
+local n = 0 for _ in pairs(st.claimed and st.claimed.free or {}) do n = n + 1 end
+print(B.me, "keeps Pecan Pie + Turkey | ThanksgivingReady", LP:GetAttribute("ThanksgivingReady"), "| rank", st.rank, "free claimed", n)
