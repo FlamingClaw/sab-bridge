@@ -1,0 +1,197 @@
+== Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler
+3546: Remotes.GiveSquishy:FireServer(a1)
+
+== Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler
+40: local success, err = pcall(EditStack.InvokeServer, EditStack, a1, a2)
+310: local success, err = pcall(EditStack.InvokeServer, EditStack, "Move", v2)
+520: local success, err = pcall(EditStack.InvokeServer, EditStack, "Remove", a1)
+530: local success_2, err_2 = pcall(EditStack.InvokeServer, EditStack, "State", nil)
+608: local success, err = pcall(EditStack.InvokeServer, EditStack, "Store", v2[1])
+671: local success, err = pcall(EditStack.InvokeServer, EditStack, "StoreMany", (itemsFor(v1)))
+737: local success, err = pcall(EditStack.InvokeServer, EditStack, "Place", v2)
+806: local success, err = pcall(EditStack.InvokeServer, EditStack, "SellStored", v2)
+871: local success, err = pcall(EditStack.InvokeServer, EditStack, "Undo", nil)
+916: local success, err = pcall(EditStack.InvokeServer, EditStack, "Sort", a1)
+1102: local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+1154: local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+1396: local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+
+== MODULE PlotStash
+{
+  add = function(function: 0x8efe9e62dd32bcbb),
+  clear = function(function: 0x0db21e7c3b763fac),
+  partsOf = function(function: 0xd18f8a6426cee381),
+  remove = function(function: 0x7ca1dd0ab957348c),
+}
+-- Script path: game:GetService("ReplicatedStorage").Modules.PlotStash
+-- Decompile time: 5.65 ms
+
+local v1 = {}
+local u4 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+function v1.add(a1, a2, a3) -- Line: 13; upvalues: u4 (val); types: a1: userdata, a2: userdata, a3: boolean
+    local v1 = u4[a1] or {}
+    u4[a1] = v1
+    v1[a2] = a3
+end
+
+function v1.remove(a1, a2) -- Line: 19; upvalues: u4 (val); types: a1: userdata, a2: userdata
+    local v1 = u4[a1]
+
+    if v1 then
+        v1[a2] = nil
+    end
+end
+
+function v1.clear(a1) -- Line: 27; upvalues: u4 (val); types: a1: userdata
+    u4[a1] = nil
+end
+
+function v1.partsOf(a1, a2) -- Line: 32; upvalues: u4 (val); types: a1: userdata, a2: boolean?
+    local v1 = {}
+    local v2 = u4[a1]
+
+    if not v2 then
+        return v1
+    end
+
+    local v3 = nil
+    local v4 = nil
+
+    for i, j in v2, v3, v4 do
+        if not a2 then
+            for k, n in i:GetDescendants() do
+                if n:IsA("BasePart") then
+                    table.insert(v1, n)
+                end
+            end
+        elseif j then
+            for m, i5 in i:GetDescendants() do
+                if i5:IsA("BasePart") then
+                    table.insert(v1, i5)
+                end
+            end
+        end
+    end
+
+    return v1
+end
+
+return v1
+
+== MODULE IndexRowInfo
+{
+  incomePerRow = 0.01,
+}
+-- Script path: game:GetService("ReplicatedStorage").Modules.IndexRowInfo
+-- Decompile time: 7.10 ms
+
+return {incomePerRow = 0.01}
+
+== MODULE StackSlots
+{
+  BASE_CAPACITY = 100,
+  MAX_CAPACITY = 150,
+  SLOTS_PER_PACK = 5,
+  getAllowedPacks = function(function: 0xe44cb641cb4567b9),
+  getCapacity = function(function: 0x3fa5423040ff8cd0),
+  getFloorCap = function(function: 0x3bb955d10936ae00),
+  getNextPack = function(function: 0x23121f7d545f5f97),
+  packs = {
+    [1] = {
+      floor = 2,
+      price = 75000000000000,
+    },
+    [2] = {
+      floor = 2,
+      price = 112500000000000,
+    },
+    [3] = {
+      floor = 3,
+      price = 9500000000000000000,
+    },
+    [4] = {
+      floor = 3,
+      price = 14000000000000000000,
+    },
+    [5] = {
+      floor = 3,
+      price = 21000000000000000000,
+    },
+    [6] = {
+      floor = 4,
+      price = 48000000000000000000,
+    },
+    [7] = {
+      floor = 4,
+      price = 72000000000000000000,
+    },
+    [8] = {
+      floor = 4,
+      price = 108000000000000000000,
+    },
+    [9] = {
+      floor = 4,
+      price = 162000000000000000000,
+    },
+    [10] = {
+      floor = 4,
+      price = 243000000000000000000,
+    },
+  },
+}
+-- Script path: game:GetService("ReplicatedStorage").Modules.StackSlots
+-- Decompile time: 7.96 ms
+
+local u0 = {
+    SLOTS_PER_PACK = 5,
+    BASE_CAPACITY = 100,
+    packs = {
+        {floor = 2, price = 75000000000000},
+        {floor = 2, price = 112500000000000},
+        {floor = 3, price = 9.5e+18},
+        {floor = 3, price = 1.4e+19},
+        {floor = 3, price = 2.1e+19},
+        {floor = 4, price = 4.8e+19},
+        {floor = 4, price = 7.2e+19},
+        {floor = 4, price = 1.08e+20},
+        {floor = 4, price = 1.62e+20},
+        {floor = 4, price = 2.43e+20},
+    },
+}
+u0.MAX_CAPACITY = u0.BASE_CAPACITY + #u0.packs * u0.SLOTS_PER_PACK
+
+function u0.getAllowedPacks(a1) -- Line: 74; upvalues: u0 (val); types: a1: number
+    local v1 = 0
+
+    for i, j in u0.packs do
+        if j.floor <= a1 then
+            v1 = v1 + 1
+        end
+    end
+
+    return v1
+end
+
+function u0.getCapacity(a1, a2, a3) -- Line: 87; upvalues: u0 (val); types: a1: number, a2: number, a3: boolean
+    if not a3 then
+        return u0.BASE_CAPACITY
+    end
+
+    return u0.BASE_CAPACITY
+        + (math.clamp(math.floor(a1), 0, (u0.getAllowedPacks(a2))))
+            * u0.SLOTS_PER_PACK
+end
+
+function u0.getNextPack(a1) -- Line: 96; upvalues: u0 (val); types: a1: number
+    return u0.packs[math.floor(a1) + 1]
+end
+
+function u0.getFloorCap(a1) -- Line: 101; upvalues: u0 (val); types: a1: number
+    return u0.BASE_CAPACITY + (u0.getAllowedPacks(a1)) * u0.SLOTS_PER_PACK
+end
+
+return u0
