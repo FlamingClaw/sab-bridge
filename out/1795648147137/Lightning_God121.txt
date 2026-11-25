@@ -1,0 +1,6 @@
+#1795648147137 Lightning_God121 OK in 0.01s
+Lightning_God121	team v1	alt	| mode:	sell (pulls go on), campfire on	| gifts	0
+  peer	FlamedYou2	fresh	true	free	23	stations	18	holding		seated	false	rank	10	pts	1760
+  peer	o_oFlame3	fresh	true	free	0	stations	24	holding		seated	false	rank	18	pts	3700
+  peer	PINKYSAYSG	fresh	true	free	23	stations	4	holding		seated	false	rank	9	pts	1550
+  log	16:08:19 TEAM v1: Lightning_God121 as alt
