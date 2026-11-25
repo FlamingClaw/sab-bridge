@@ -1,0 +1,7 @@
+#1795648336119 o_oFlame3 OK in 0.02s
+o_oFlame3	team v1	main	| mode:	feeding FlamedYou2	| gifts	0
+  peer	FlamedYou2	fresh	true	free	23	stations	18	holding		seated	false	rank	10	pts	1760
+  peer	Lightning_God121	fresh	true	free	22	stations	6	holding		seated	false	rank	10	pts	1760
+  peer	PINKYSAYSG	fresh	true	free	23	stations	4	holding		seated	false	rank	9	pts	1550
+  log	16:09:50 TEAM v1: o_oFlame3 as main
+  log	16:09:50 TEAM: FlamedYou2 has 23 free station(s) - rolling a Sushi for it
