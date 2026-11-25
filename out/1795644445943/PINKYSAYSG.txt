@@ -1,0 +1,4 @@
+#1795644445943 PINKYSAYSG OK in 7.82s
+PINKYSAYSG	pull progress before	0	| dist to lever	4	max	7	hold	0.20000000298023224	enabled	true	| fps	29
+after hold:	0
+after fireproximityprompt (true):	1
