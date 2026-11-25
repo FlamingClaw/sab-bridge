@@ -1,0 +1,61 @@
+-- DATA
+{
+  Order = {
+    [1] = "Partner",
+    [2] = "Artist",
+  },
+  OwnedAttribute = "OwnedRanks",
+  Roles = {
+    Artist = {
+      blurb = "Their art is in the game",
+      chatColor = "#3FE0C5",
+      color = Color3(0.219608, 0.839216, 0.752941),
+      emoji = "🎨",
+      plural = "Artists",
+      title = "Artist",
+    },
+    Partner = {
+      blurb = "Content creators",
+      chatColor = "#C77DFF",
+      color = Color3(0.780392, 0.490196, 1),
+      emoji = "🎥",
+      plural = "Partners",
+      title = "Partner",
+    },
+  },
+  hiddenAttribute = function(function: 0xbf64d89468974ff7),
+  settingKey = function(function: 0xbb69d3daa757c930),
+}
+
+-- DECOMPILED
+-- Script path: game:GetService("ReplicatedStorage").Modules.RoleConfig
+-- Decompile time: 1.15 ms
+
+return {
+    Order = {"Partner", "Artist"},
+    Roles = {
+        Partner = {
+            title = "Partner",
+            plural = "Partners",
+            emoji = "🎥",
+            blurb = "Content creators",
+            chatColor = "#C77DFF",
+            color = Color3.fromHex("c77dff"),
+        },
+        Artist = {
+            title = "Artist",
+            plural = "Artists",
+            emoji = "🎨",
+            blurb = "Their art is in the game",
+            chatColor = "#3FE0C5",
+            color = Color3.fromHex("38d6c0"),
+        },
+    },
+    settingKey = function(a1) -- Line: 35; types: a1: string
+        return (("Show%*Rank"):format(a1))
+    end,
+    hiddenAttribute = function(a1) -- Line: 39; types: a1: string
+        return (("Hide%*Rank"):format(a1))
+    end,
+    OwnedAttribute = "OwnedRanks",
+}
