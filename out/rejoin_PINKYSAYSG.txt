@@ -1,0 +1,1 @@
+TeleportInitFailed Enum.TeleportResult.Unauthorized Can't join private instance through specific joins
