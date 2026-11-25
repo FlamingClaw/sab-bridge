@@ -1,0 +1,11 @@
+#1795644033451 PINKYSAYSG OK in 0.21s
+PINKYSAYSG	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	509	fps	18
+pass rank	7	points	1230	bonusReady	false	open:	stack6 5/6, pull60 0/60
+help:	helped 2 waxes here | none to help right now
+log	14:58:31 HELPED Axilomary's wax (station 6)
+log	14:58:34 QUEST: pulling the lever 60 times (Auto Roll's own pulls do not count)
+log	14:59:25 collect pad: Collector.CollectorPart (score 80)
+log	14:59:26 COLLECTED (CollectorPart) +$4.65M
+log	15:00:06 could not sit at the campfire
+log	15:00:12 SAT at the campfire (+150% cash)
