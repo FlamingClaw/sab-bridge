@@ -1,0 +1,11 @@
+#1795644992189 Lightning_God121 OK in 0.09s
+Lightning_God121	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	820	fps	33
+pass rank	10	points	1760	bonusReady	false	open:	none
+help:	helped 0 waxes here | none to help right now
+log	15:12:54 COLLECTED (CollectorPart) +$925.39T
+log	15:12:56 CLAIMED Thanksgiving quest: Pull the lever 60 times (+110)
+log	15:13:54 COLLECTED (CollectorPart) +$925.39T
+log	15:14:31 INDEX: Cotton Candy Butter is in your Index now
+log	15:14:54 COLLECTED (CollectorPart) +$925.39T
+log	15:15:54 COLLECTED (CollectorPart) +$879.12T
