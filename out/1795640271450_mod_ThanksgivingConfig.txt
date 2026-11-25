@@ -1,0 +1,1476 @@
+-- DATA
+{
+  areaName = "ThanksgivingArea",
+  bonusQuests = 4,
+  claimEndsAt = 1796112000,
+  dailyBonus = 100,
+  dataKey = "thanksgiving",
+  day = function(function: 0x2de99336d867f133),
+  endsAt = 1796083200,
+  freeButter = "PecanPieButter",
+  funnelName = "ThanksgivingSeasonPass",
+  giftKeys = {
+    butter = "Turkey",
+    pass = "ThanksgivingPro",
+  },
+  giftPaidButterProductId = 3733136572,
+  giftPassProductId = 3733136582,
+  guiName = "ThanksgivingGui",
+  icon = 137957829741956,
+  id = "Thanksgiving",
+  isLive = function(function: 0xdf36235ed2df1e3b),
+  paidButter = "TurkeyButter",
+  paidButterProductId = 3733136561,
+  passBonus = 0.5,
+  passProductId = 3733136538,
+  perkText = {
+    glaze = {
+      desc = "+5% chance of a Golden butter",
+      name = "Golden Glaze",
+    },
+    luck = {
+      desc = "An extra roll every 2nd pull",
+      name = "Lucky Pulls",
+    },
+    wax = {
+      desc = "Wax dries 20% faster",
+      name = "Speedy Wax",
+    },
+  },
+  pickQuests = function(function: 0x2f67896b6d0126c5),
+  pointsFor = function(function: 0xe94281da6bc751b6),
+  questById = {
+    buy8 = {
+      goal = 8,
+      how = "Pull the lever, then buy the butter it rolls with your cash.",
+      id = "buy8",
+      kind = "buy",
+      points = 70,
+      slot = "any",
+      text = "Buy 8 butters",
+    },
+    collect10 = {
+      goal = 10,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect10",
+      kind = "collect",
+      points = 70,
+      slot = "collect",
+      text = "Collect your cash 10 times",
+    },
+    collect25 = {
+      goal = 25,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect25",
+      kind = "collect",
+      points = 110,
+      slot = "collect",
+      text = "Collect your cash 25 times",
+    },
+    epic2 = {
+      goal = 2,
+      how = "Roll and buy Epic (or rarer) butters, then wax them on wax stations.",
+      id = "epic2",
+      kind = "rare",
+      minRank = 3,
+      points = 130,
+      slot = "any",
+      text = "Wax 2 Epic or better butters",
+    },
+    help1 = {
+      goal = 1,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help1",
+      kind = "help",
+      points = 80,
+      slot = "help",
+      text = "Help someone's wax",
+    },
+    help3 = {
+      goal = 3,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help3",
+      kind = "help",
+      points = 130,
+      slot = "help",
+      text = "Help 3 players' wax",
+    },
+    legend1 = {
+      goal = 1,
+      how = "Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.",
+      id = "legend1",
+      kind = "rare",
+      minRank = 4,
+      points = 150,
+      slot = "any",
+      text = "Wax a Legendary or better butter",
+    },
+    pull25 = {
+      goal = 25,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull25",
+      kind = "pull",
+      points = 70,
+      slot = "any",
+      text = "Pull the lever 25 times",
+    },
+    pull60 = {
+      goal = 60,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull60",
+      kind = "pull",
+      points = 110,
+      slot = "any",
+      text = "Pull the lever 60 times",
+    },
+    rare1 = {
+      goal = 1,
+      how = "Roll and buy a Rare (or rarer) butter, then wax it on a wax station.",
+      id = "rare1",
+      kind = "rare",
+      minRank = 2,
+      points = 90,
+      slot = "any",
+      text = "Wax a Rare or better butter",
+    },
+    stack3 = {
+      goal = 3,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack3",
+      kind = "stack",
+      points = 70,
+      slot = "stack",
+      text = "Wax 3 butters",
+    },
+    stack6 = {
+      goal = 6,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack6",
+      kind = "stack",
+      points = 110,
+      slot = "stack",
+      text = "Wax 6 butters",
+    },
+  },
+  quests = {
+    [1] = {
+      goal = 10,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect10",
+      kind = "collect",
+      points = 70,
+      slot = "collect",
+      text = "Collect your cash 10 times",
+    },
+    [2] = {
+      goal = 25,
+      how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+      id = "collect25",
+      kind = "collect",
+      points = 110,
+      slot = "collect",
+      text = "Collect your cash 25 times",
+    },
+    [3] = {
+      goal = 3,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack3",
+      kind = "stack",
+      points = 70,
+      slot = "stack",
+      text = "Wax 3 butters",
+    },
+    [4] = {
+      goal = 6,
+      how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+      id = "stack6",
+      kind = "stack",
+      points = 110,
+      slot = "stack",
+      text = "Wax 6 butters",
+    },
+    [5] = {
+      goal = 1,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help1",
+      kind = "help",
+      points = 80,
+      slot = "help",
+      text = "Help someone's wax",
+    },
+    [6] = {
+      goal = 3,
+      how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+      id = "help3",
+      kind = "help",
+      points = 130,
+      slot = "help",
+      text = "Help 3 players' wax",
+    },
+    [7] = {
+      goal = 25,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull25",
+      kind = "pull",
+      points = 70,
+      slot = "any",
+      text = "Pull the lever 25 times",
+    },
+    [8] = {
+      goal = 60,
+      how = "Pull the lever on your plot to roll a new butter.",
+      id = "pull60",
+      kind = "pull",
+      points = 110,
+      slot = "any",
+      text = "Pull the lever 60 times",
+    },
+    [9] = {
+      goal = 8,
+      how = "Pull the lever, then buy the butter it rolls with your cash.",
+      id = "buy8",
+      kind = "buy",
+      points = 70,
+      slot = "any",
+      text = "Buy 8 butters",
+    },
+    [10] = {
+      goal = 1,
+      how = "Roll and buy a Rare (or rarer) butter, then wax it on a wax station.",
+      id = "rare1",
+      kind = "rare",
+      minRank = 2,
+      points = 90,
+      slot = "any",
+      text = "Wax a Rare or better butter",
+    },
+    [11] = {
+      goal = 2,
+      how = "Roll and buy Epic (or rarer) butters, then wax them on wax stations.",
+      id = "epic2",
+      kind = "rare",
+      minRank = 3,
+      points = 130,
+      slot = "any",
+      text = "Wax 2 Epic or better butters",
+    },
+    [12] = {
+      goal = 1,
+      how = "Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.",
+      id = "legend1",
+      kind = "rare",
+      minRank = 4,
+      points = 150,
+      slot = "any",
+      text = "Wax a Legendary or better butter",
+    },
+  },
+  questsPerDay = 5,
+  rankCosts = {
+    [1] = 120,
+    [2] = 130,
+    [3] = 140,
+    [4] = 150,
+    [5] = 160,
+    [6] = 170,
+    [7] = 180,
+    [8] = 190,
+    [9] = 200,
+    [10] = 210,
+    [11] = 220,
+    [12] = 230,
+    [13] = 240,
+    [14] = 250,
+    [15] = 260,
+    [16] = 270,
+    [17] = 280,
+    [18] = 290,
+    [19] = 300,
+    [20] = 310,
+  },
+  rankOf = function(function: 0xd28f91a98ad88237),
+  ranks = {
+    [1] = {
+      free = {
+        kind = "income",
+        seconds = 300,
+      },
+      premium = {
+        count = 2,
+        kind = "goldenpull",
+      },
+    },
+    [2] = {
+      free = {
+        kind = "perk",
+        minutes = 15,
+        perk = "wax",
+      },
+      premium = {
+        kind = "income",
+        seconds = 900,
+      },
+    },
+    [3] = {
+      free = {
+        count = 1,
+        kind = "goldenpull",
+      },
+      premium = {
+        kind = "perk",
+        minutes = 30,
+        perk = "luck",
+      },
+    },
+    [4] = {
+      free = {
+        kind = "perk",
+        minutes = 15,
+        perk = "luck",
+      },
+      premium = {
+        kind = "potion",
+        minutes = 30,
+        mult = 2,
+      },
+    },
+    [5] = {
+      free = {
+        kind = "income",
+        seconds = 600,
+      },
+      premium = {
+        count = 3,
+        kind = "goldenpull",
+      },
+    },
+    [6] = {
+      free = {
+        count = 3,
+        kind = "glaze",
+      },
+      premium = {
+        kind = "perk",
+        minutes = 30,
+        perk = "wax",
+      },
+    },
+    [7] = {
+      free = {
+        kind = "potion",
+        minutes = 15,
+        mult = 2,
+      },
+      premium = {
+        kind = "income",
+        seconds = 1800,
+      },
+    },
+    [8] = {
+      free = {
+        kind = "income",
+        seconds = 900,
+      },
+      premium = {
+        count = 5,
+        kind = "glaze",
+      },
+    },
+    [9] = {
+      free = {
+        kind = "perk",
+        minutes = 30,
+        perk = "wax",
+      },
+      premium = {
+        count = 3,
+        kind = "goldenpull",
+      },
+    },
+    [10] = {
+      free = {
+        count = 2,
+        kind = "goldenpull",
+      },
+      premium = {
+        kind = "potion",
+        minutes = 60,
+        mult = 2,
+      },
+    },
+    [11] = {
+      free = {
+        kind = "perk",
+        minutes = 30,
+        perk = "luck",
+      },
+      premium = {
+        kind = "income",
+        seconds = 2700,
+      },
+    },
+    [12] = {
+      free = {
+        kind = "income",
+        seconds = 1200,
+      },
+      premium = {
+        kind = "perk",
+        minutes = 60,
+        perk = "luck",
+      },
+    },
+    [13] = {
+      free = {
+        count = 5,
+        kind = "glaze",
+      },
+      premium = {
+        count = 4,
+        kind = "goldenpull",
+      },
+    },
+    [14] = {
+      free = {
+        kind = "potion",
+        minutes = 30,
+        mult = 2,
+      },
+      premium = {
+        kind = "perk",
+        minutes = 60,
+        perk = "wax",
+      },
+    },
+    [15] = {
+      free = {
+        count = 3,
+        kind = "goldenpull",
+      },
+      premium = {
+        kind = "income",
+        seconds = 3600,
+      },
+    },
+    [16] = {
+      free = {
+        kind = "income",
+        seconds = 1800,
+      },
+      premium = {
+        count = 10,
+        kind = "glaze",
+      },
+    },
+    [17] = {
+      free = {
+        kind = "perk",
+        minutes = 60,
+        perk = "wax",
+      },
+      premium = {
+        count = 5,
+        kind = "goldenpull",
+      },
+    },
+    [18] = {
+      free = {
+        kind = "perk",
+        minutes = 60,
+        perk = "luck",
+      },
+      premium = {
+        kind = "potion",
+        minutes = 120,
+        mult = 2,
+      },
+    },
+    [19] = {
+      free = {
+        kind = "income",
+        seconds = 3600,
+      },
+      premium = {
+        kind = "income",
+        seconds = 7200,
+      },
+    },
+    [20] = {
+      free = {
+        butter = "PecanPieButter",
+        kind = "butter",
+      },
+      premium = {
+        butter = "TurkeyButter",
+        kind = "butter",
+      },
+    },
+  },
+  skip5ProductId = 3733136555,
+  skipProductId = 3733136543,
+  startsAt = 1794988800,
+  text = {
+    currency = "Acorns",
+    event = "Thanksgiving",
+    pass = "Thanksgiving Pro",
+    quests = "Harvest",
+  },
+  theme = {
+    badge = {
+      [1] = 236,
+      [2] = 130,
+      [3] = 40,
+    },
+    bar = {
+      done = {
+        [1] = {
+          [1] = 255,
+          [2] = 240,
+          [3] = 150,
+        },
+        [2] = {
+          [1] = 226,
+          [2] = 170,
+          [3] = 30,
+        },
+      },
+      going = {
+        [1] = {
+          [1] = 255,
+          [2] = 206,
+          [3] = 100,
+        },
+        [2] = {
+          [1] = 236,
+          [2] = 118,
+          [3] = 24,
+        },
+      },
+      track = {
+        [1] = {
+          [1] = 110,
+          [2] = 68,
+          [3] = 40,
+        },
+        [2] = {
+          [1] = 70,
+          [2] = 40,
+          [3] = 21,
+        },
+      },
+      trackStroke = {
+        [1] = 34,
+        [2] = 18,
+        [3] = 7,
+      },
+    },
+    bonusPanel = {
+      [1] = {
+        [1] = 176,
+        [2] = 104,
+        [3] = 56,
+      },
+      [2] = {
+        [1] = 120,
+        [2] = 64,
+        [3] = 32,
+      },
+    },
+    bottom = {
+      [1] = 34,
+      [2] = 18,
+      [3] = 7,
+    },
+    buttons = {
+      buy = {
+        base = {
+          [1] = 36,
+          [2] = 130,
+          [3] = 44,
+        },
+        face = {
+          [1] = {
+            [1] = 166,
+            [2] = 245,
+            [3] = 122,
+          },
+          [2] = {
+            [1] = 62,
+            [2] = 192,
+            [3] = 64,
+          },
+        },
+        stroke = {
+          [1] = 22,
+          [2] = 78,
+          [3] = 28,
+        },
+      },
+      claim = {
+        base = {
+          [1] = 140,
+          [2] = 30,
+          [3] = 40,
+        },
+        face = {
+          [1] = {
+            [1] = 255,
+            [2] = 178,
+            [3] = 160,
+          },
+          [2] = {
+            [1] = 214,
+            [2] = 72,
+            [3] = 70,
+          },
+        },
+        stroke = {
+          [1] = 104,
+          [2] = 22,
+          [3] = 30,
+        },
+      },
+      gift = {
+        base = {
+          [1] = 170,
+          [2] = 40,
+          [3] = 110,
+        },
+        face = {
+          [1] = {
+            [1] = 255,
+            [2] = 150,
+            [3] = 210,
+          },
+          [2] = {
+            [1] = 226,
+            [2] = 70,
+            [3] = 156,
+          },
+        },
+        stroke = {
+          [1] = 100,
+          [2] = 16,
+          [3] = 64,
+        },
+      },
+      passTab = {
+        base = {
+          [1] = 200,
+          [2] = 100,
+          [3] = 15,
+        },
+        face = {
+          [1] = {
+            [1] = 255,
+            [2] = 214,
+            [3] = 110,
+          },
+          [2] = {
+            [1] = 240,
+            [2] = 135,
+            [3] = 30,
+          },
+        },
+        stroke = {
+          [1] = 100,
+          [2] = 45,
+          [3] = 5,
+        },
+      },
+      questsTab = {
+        base = {
+          [1] = 168,
+          [2] = 112,
+          [3] = 28,
+        },
+        face = {
+          [1] = {
+            [1] = 255,
+            [2] = 238,
+            [3] = 165,
+          },
+          [2] = {
+            [1] = 222,
+            [2] = 168,
+            [3] = 58,
+          },
+        },
+        stroke = {
+          [1] = 96,
+          [2] = 60,
+          [3] = 12,
+        },
+      },
+      shopTab = {
+        base = {
+          [1] = 140,
+          [2] = 24,
+          [3] = 40,
+        },
+        face = {
+          [1] = {
+            [1] = 255,
+            [2] = 150,
+            [3] = 140,
+          },
+          [2] = {
+            [1] = 196,
+            [2] = 40,
+            [3] = 58,
+          },
+        },
+        stroke = {
+          [1] = 80,
+          [2] = 10,
+          [3] = 22,
+        },
+      },
+      skip = {
+        base = {
+          [1] = 150,
+          [2] = 98,
+          [3] = 28,
+        },
+        face = {
+          [1] = {
+            [1] = 255,
+            [2] = 228,
+            [3] = 150,
+          },
+          [2] = {
+            [1] = 214,
+            [2] = 150,
+            [3] = 54,
+          },
+        },
+        stroke = {
+          [1] = 92,
+          [2] = 56,
+          [3] = 14,
+        },
+      },
+    },
+    cards = {
+      butter = {
+        [1] = {
+          [1] = 255,
+          [2] = 244,
+          [3] = 214,
+        },
+        [2] = {
+          [1] = 234,
+          [2] = 160,
+          [3] = 74,
+        },
+      },
+      elite = {
+        [1] = {
+          [1] = 255,
+          [2] = 236,
+          [3] = 140,
+        },
+        [2] = {
+          [1] = 255,
+          [2] = 160,
+          [3] = 30,
+        },
+      },
+      goldenpull = {
+        [1] = {
+          [1] = 236,
+          [2] = 178,
+          [3] = 116,
+        },
+        [2] = {
+          [1] = 140,
+          [2] = 70,
+          [3] = 30,
+        },
+      },
+      income = {
+        [1] = {
+          [1] = 255,
+          [2] = 236,
+          [3] = 150,
+        },
+        [2] = {
+          [1] = 214,
+          [2] = 148,
+          [3] = 30,
+        },
+      },
+      perk = {
+        [1] = {
+          [1] = 255,
+          [2] = 170,
+          [3] = 150,
+        },
+        [2] = {
+          [1] = 176,
+          [2] = 38,
+          [3] = 54,
+        },
+      },
+      potion = {
+        [1] = {
+          [1] = 255,
+          [2] = 204,
+          [3] = 130,
+        },
+        [2] = {
+          [1] = 226,
+          [2] = 104,
+          [3] = 28,
+        },
+      },
+    },
+    chip = {
+      [1] = {
+        [1] = 226,
+        [2] = 216,
+        [3] = 202,
+      },
+      [2] = {
+        [1] = 186,
+        [2] = 172,
+        [3] = 156,
+      },
+    },
+    chipStroke = {
+      [1] = 150,
+      [2] = 132,
+      [3] = 114,
+    },
+    chipText = {
+      [1] = 112,
+      [2] = 92,
+      [3] = 74,
+    },
+    countdown = {
+      [1] = {
+        [1] = 236,
+        [2] = 80,
+        [3] = 80,
+      },
+      [2] = {
+        [1] = 156,
+        [2] = 20,
+        [3] = 40,
+      },
+    },
+    freeLabel = {
+      [1] = {
+        [1] = 255,
+        [2] = 242,
+        [3] = 210,
+      },
+      [2] = {
+        [1] = 230,
+        [2] = 176,
+        [3] = 104,
+      },
+    },
+    gold = {
+      [1] = {
+        [1] = 255,
+        [2] = 229,
+        [3] = 138,
+      },
+      [2] = {
+        [1] = 255,
+        [2] = 154,
+        [3] = 31,
+      },
+    },
+    goldStroke = {
+      [1] = 106,
+      [2] = 44,
+      [3] = 0,
+    },
+    header = {
+      [1] = {
+        [1] = 255,
+        [2] = 200,
+        [3] = 120,
+      },
+      [2] = {
+        [1] = 238,
+        [2] = 140,
+        [3] = 52,
+      },
+      [3] = {
+        [1] = 196,
+        [2] = 92,
+        [3] = 28,
+      },
+    },
+    headerStroke = {
+      [1] = 84,
+      [2] = 40,
+      [3] = 12,
+    },
+    headline = {
+      [1] = {
+        [1] = 255,
+        [2] = 240,
+        [3] = 170,
+      },
+      [2] = {
+        [1] = 250,
+        [2] = 168,
+        [3] = 48,
+      },
+    },
+    outline = {
+      [1] = 64,
+      [2] = 37,
+      [3] = 18,
+    },
+    panel = {
+      [1] = {
+        [1] = 120,
+        [2] = 74,
+        [3] = 44,
+      },
+      [2] = {
+        [1] = 72,
+        [2] = 43,
+        [3] = 24,
+      },
+      [3] = {
+        [1] = 50,
+        [2] = 28,
+        [3] = 14,
+      },
+    },
+    panelStroke = {
+      [1] = 38,
+      [2] = 21,
+      [3] = 10,
+    },
+    pickerEntry = {
+      [1] = {
+        [1] = 255,
+        [2] = 236,
+        [3] = 200,
+      },
+      [2] = {
+        [1] = 236,
+        [2] = 186,
+        [3] = 120,
+      },
+    },
+    pickerStroke = {
+      [1] = 96,
+      [2] = 40,
+      [3] = 20,
+    },
+    pickerTitle = {
+      [1] = {
+        [1] = 255,
+        [2] = 190,
+        [3] = 170,
+      },
+      [2] = {
+        [1] = 204,
+        [2] = 60,
+        [3] = 64,
+      },
+    },
+    prizeColumn = {
+      [1] = {
+        [1] = 196,
+        [2] = 84,
+        [3] = 40,
+      },
+      [2] = {
+        [1] = 96,
+        [2] = 36,
+        [3] = 18,
+      },
+    },
+    questKinds = {
+      buy = {
+        [1] = {
+          [1] = 255,
+          [2] = 244,
+          [3] = 214,
+        },
+        [2] = {
+          [1] = 234,
+          [2] = 160,
+          [3] = 74,
+        },
+      },
+      collect = {
+        [1] = {
+          [1] = 255,
+          [2] = 236,
+          [3] = 150,
+        },
+        [2] = {
+          [1] = 214,
+          [2] = 148,
+          [3] = 30,
+        },
+      },
+      help = {
+        [1] = {
+          [1] = 255,
+          [2] = 170,
+          [3] = 150,
+        },
+        [2] = {
+          [1] = 176,
+          [2] = 38,
+          [3] = 54,
+        },
+      },
+      pull = {
+        [1] = {
+          [1] = 236,
+          [2] = 178,
+          [3] = 116,
+        },
+        [2] = {
+          [1] = 140,
+          [2] = 70,
+          [3] = 30,
+        },
+      },
+      rare = {
+        [1] = {
+          [1] = 255,
+          [2] = 240,
+          [3] = 120,
+        },
+        [2] = {
+          [1] = 255,
+          [2] = 150,
+          [3] = 0,
+        },
+      },
+      stack = {
+        [1] = {
+          [1] = 255,
+          [2] = 204,
+          [3] = 130,
+        },
+        [2] = {
+          [1] = 226,
+          [2] = 104,
+          [3] = 28,
+        },
+      },
+    },
+    reveal = {
+      accent = {
+        [1] = {
+          [1] = 255,
+          [2] = 214,
+          [3] = 170,
+        },
+        [2] = {
+          [1] = 226,
+          [2] = 96,
+          [3] = 60,
+        },
+      },
+      accentStroke = {
+        [1] = 96,
+        [2] = 30,
+        [3] = 14,
+      },
+      backdrop = {
+        [1] = 40,
+        [2] = 18,
+        [3] = 8,
+      },
+    },
+    row = {
+      [1] = {
+        [1] = 255,
+        [2] = 250,
+        [3] = 240,
+      },
+      [2] = {
+        [1] = 240,
+        [2] = 226,
+        [3] = 206,
+      },
+    },
+    rowReady = {
+      [1] = {
+        [1] = 255,
+        [2] = 246,
+        [3] = 200,
+      },
+      [2] = {
+        [1] = 255,
+        [2] = 214,
+        [3] = 120,
+      },
+    },
+    rowStroke = {
+      [1] = 70,
+      [2] = 38,
+      [3] = 18,
+    },
+    rowStrokeReady = {
+      [1] = 236,
+      [2] = 120,
+      [3] = 20,
+    },
+    shopButter = {
+      [1] = {
+        [1] = 255,
+        [2] = 170,
+        [3] = 80,
+      },
+      [2] = {
+        [1] = 168,
+        [2] = 44,
+        [3] = 40,
+      },
+    },
+    timerStroke = {
+      [1] = 196,
+      [2] = 48,
+      [3] = 58,
+    },
+    timerText = {
+      [1] = 255,
+      [2] = 214,
+      [3] = 120,
+    },
+    track = {
+      fill = {
+        [1] = {
+          [1] = 255,
+          [2] = 232,
+          [3] = 170,
+        },
+        [2] = {
+          [1] = 236,
+          [2] = 164,
+          [3] = 70,
+        },
+      },
+      later = {
+        [1] = {
+          [1] = 150,
+          [2] = 105,
+          [3] = 70,
+        },
+        [2] = {
+          [1] = 85,
+          [2] = 52,
+          [3] = 30,
+        },
+      },
+      line = {
+        [1] = 48,
+        [2] = 27,
+        [3] = 14,
+      },
+      proFill = {
+        [1] = {
+          [1] = 255,
+          [2] = 234,
+          [3] = 0,
+        },
+        [2] = {
+          [1] = 255,
+          [2] = 140,
+          [3] = 0,
+        },
+      },
+      reached = {
+        [1] = {
+          [1] = 255,
+          [2] = 214,
+          [3] = 110,
+        },
+        [2] = {
+          [1] = 240,
+          [2] = 140,
+          [3] = 30,
+        },
+      },
+    },
+  },
+}
+
+-- DECOMPILED
+-- Script path: game:GetService("ReplicatedStorage").Modules.ThanksgivingConfig
+-- Decompile time: 10.79 ms
+
+local v1 = {
+    id = "Thanksgiving",
+    dataKey = "thanksgiving",
+    guiName = "ThanksgivingGui",
+    funnelName = "ThanksgivingSeasonPass",
+    text = {event = "Thanksgiving", pass = "Thanksgiving Pro", currency = "Acorns", quests = "Harvest"},
+    startsAt = 1794988800,
+    endsAt = 1796083200,
+    claimEndsAt = 1796112000,
+    areaName = "ThanksgivingArea",
+    freeButter = "PecanPieButter",
+    paidButter = "TurkeyButter",
+    passProductId = 3733136538,
+    skipProductId = 3733136543,
+    skip5ProductId = 3733136555,
+    paidButterProductId = 3733136561,
+    giftPaidButterProductId = 3733136572,
+    giftPassProductId = 3733136582,
+    giftKeys = {butter = "Turkey", pass = "ThanksgivingPro"},
+    icon = 137957829741956,
+    theme = {
+        outline = {64, 37, 18},
+        panel = {{120, 74, 44}, {72, 43, 24}, {50, 28, 14}},
+        panelStroke = {38, 21, 10},
+        header = {{255, 200, 120}, {238, 140, 52}, {196, 92, 28}},
+        headerStroke = {84, 40, 12},
+        timerStroke = {196, 48, 58},
+        timerText = {255, 214, 120},
+        buttons = {
+            passTab = {face = {{255, 214, 110}, {240, 135, 30}}, base = {200, 100, 15}, stroke = {100, 45, 5}},
+            questsTab = {face = {{255, 238, 165}, {222, 168, 58}}, base = {168, 112, 28}, stroke = {96, 60, 12}},
+            shopTab = {face = {{255, 150, 140}, {196, 40, 58}}, base = {140, 24, 40}, stroke = {80, 10, 22}},
+            claim = {face = {{255, 178, 160}, {214, 72, 70}}, base = {140, 30, 40}, stroke = {104, 22, 30}},
+            skip = {face = {{255, 228, 150}, {214, 150, 54}}, base = {150, 98, 28}, stroke = {92, 56, 14}},
+            buy = {face = {{166, 245, 122}, {62, 192, 64}}, base = {36, 130, 44}, stroke = {22, 78, 28}},
+            gift = {face = {{255, 150, 210}, {226, 70, 156}}, base = {170, 40, 110}, stroke = {100, 16, 64}},
+        },
+        bar = {
+            track = {{110, 68, 40}, {70, 40, 21}},
+            trackStroke = {34, 18, 7},
+            going = {{255, 206, 100}, {236, 118, 24}},
+            done = {{255, 240, 150}, {226, 170, 30}},
+        },
+        track = {
+            line = {48, 27, 14},
+            fill = {{255, 232, 170}, {236, 164, 70}},
+            proFill = {{255, 234, 0}, {255, 140, 0}},
+            reached = {{255, 214, 110}, {240, 140, 30}},
+            later = {{150, 105, 70}, {85, 52, 30}},
+        },
+        gold = {{255, 229, 138}, {255, 154, 31}},
+        goldStroke = {106, 44, 0},
+        freeLabel = {{255, 242, 210}, {230, 176, 104}},
+        prizeColumn = {{196, 84, 40}, {96, 36, 18}},
+        bottom = {34, 18, 7},
+        headline = {{255, 240, 170}, {250, 168, 48}},
+        chip = {{226, 216, 202}, {186, 172, 156}},
+        chipStroke = {150, 132, 114},
+        chipText = {112, 92, 74},
+        badge = {236, 130, 40},
+        bonusPanel = {{176, 104, 56}, {120, 64, 32}},
+        shopButter = {{255, 170, 80}, {168, 44, 40}},
+        countdown = {{236, 80, 80}, {156, 20, 40}},
+        pickerTitle = {{255, 190, 170}, {204, 60, 64}},
+        pickerEntry = {{255, 236, 200}, {236, 186, 120}},
+        pickerStroke = {96, 40, 20},
+        reveal = {backdrop = {40, 18, 8}, accent = {{255, 214, 170}, {226, 96, 60}}, accentStroke = {96, 30, 14}},
+        cards = {
+            income = {{255, 236, 150}, {214, 148, 30}},
+            perk = {{255, 170, 150}, {176, 38, 54}},
+            potion = {{255, 204, 130}, {226, 104, 28}},
+            goldenpull = {{236, 178, 116}, {140, 70, 30}},
+            butter = {{255, 244, 214}, {234, 160, 74}},
+            elite = {{255, 236, 140}, {255, 160, 30}},
+        },
+        questKinds = {
+            collect = {{255, 236, 150}, {214, 148, 30}},
+            stack = {{255, 204, 130}, {226, 104, 28}},
+            help = {{255, 170, 150}, {176, 38, 54}},
+            pull = {{236, 178, 116}, {140, 70, 30}},
+            buy = {{255, 244, 214}, {234, 160, 74}},
+            rare = {{255, 240, 120}, {255, 150, 0}},
+        },
+        row = {{255, 250, 240}, {240, 226, 206}},
+        rowReady = {{255, 246, 200}, {255, 214, 120}},
+        rowStroke = {70, 38, 18},
+        rowStrokeReady = {236, 120, 20},
+    },
+    passBonus = 0.5,
+    rankCosts = {},
+}
+v1.rankCosts[1] = 120
+v1.rankCosts[2] = 130
+v1.rankCosts[3] = 140
+v1.rankCosts[4] = 150
+v1.rankCosts[5] = 160
+v1.rankCosts[6] = 170
+v1.rankCosts[7] = 180
+v1.rankCosts[8] = 190
+v1.rankCosts[9] = 200
+v1.rankCosts[10] = 210
+v1.rankCosts[11] = 220
+v1.rankCosts[12] = 230
+v1.rankCosts[13] = 240
+v1.rankCosts[14] = 250
+v1.rankCosts[15] = 260
+v1.rankCosts[16] = 270
+v1.rankCosts[17] = 280
+v1.rankCosts[18] = 290
+v1.rankCosts[19] = 300
+v1.rankCosts[20] = 310
+v1.ranks = {
+    {free = {kind = "income", seconds = 300}, premium = {kind = "goldenpull", count = 2}},
+    {free = {kind = "perk", perk = "wax", minutes = 15}, premium = {kind = "income", seconds = 900}},
+    {free = {kind = "goldenpull", count = 1}, premium = {kind = "perk", perk = "luck", minutes = 30}},
+    {
+        free = {kind = "perk", perk = "luck", minutes = 15},
+        premium = {kind = "potion", minutes = 30, mult = 2},
+    },
+    {free = {kind = "income", seconds = 600}, premium = {kind = "goldenpull", count = 3}},
+    {free = {kind = "glaze", count = 3}, premium = {kind = "perk", perk = "wax", minutes = 30}},
+    {free = {kind = "potion", minutes = 15, mult = 2}, premium = {kind = "income", seconds = 1800}},
+    {free = {kind = "income", seconds = 900}, premium = {kind = "glaze", count = 5}},
+    {free = {kind = "perk", perk = "wax", minutes = 30}, premium = {kind = "goldenpull", count = 3}},
+    {free = {kind = "goldenpull", count = 2}, premium = {kind = "potion", minutes = 60, mult = 2}},
+    {free = {kind = "perk", perk = "luck", minutes = 30}, premium = {kind = "income", seconds = 2700}},
+    {free = {kind = "income", seconds = 1200}, premium = {kind = "perk", perk = "luck", minutes = 60}},
+    {free = {kind = "glaze", count = 5}, premium = {kind = "goldenpull", count = 4}},
+    {
+        free = {kind = "potion", minutes = 30, mult = 2},
+        premium = {kind = "perk", perk = "wax", minutes = 60},
+    },
+    {free = {kind = "goldenpull", count = 3}, premium = {kind = "income", seconds = 3600}},
+    {free = {kind = "income", seconds = 1800}, premium = {kind = "glaze", count = 10}},
+    {free = {kind = "perk", perk = "wax", minutes = 60}, premium = {kind = "goldenpull", count = 5}},
+    {
+        free = {kind = "perk", perk = "luck", minutes = 60},
+        premium = {kind = "potion", minutes = 120, mult = 2},
+    },
+    {free = {kind = "income", seconds = 3600}, premium = {kind = "income", seconds = 7200}},
+    {
+        free = {kind = "butter", butter = v1.freeButter},
+        premium = {kind = "butter", butter = v1.paidButter},
+    },
+}
+v1.perkText = {
+    luck = {name = "Lucky Pulls", desc = "An extra roll every 2nd pull"},
+    wax = {name = "Speedy Wax", desc = "Wax dries 20% faster"},
+    glaze = {name = "Golden Glaze", desc = "+5% chance of a Golden butter"},
+}
+v1.questsPerDay = 5
+v1.dailyBonus = 100
+v1.bonusQuests = 4
+v1.quests = {
+    {
+        id = "collect10",
+        slot = "collect",
+        kind = "collect",
+        goal = 10,
+        points = 70,
+        text = "Collect your cash 10 times",
+        how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+    },
+    {
+        id = "collect25",
+        slot = "collect",
+        kind = "collect",
+        goal = 25,
+        points = 110,
+        text = "Collect your cash 25 times",
+        how = "Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.",
+    },
+    {
+        id = "stack3",
+        slot = "stack",
+        kind = "stack",
+        goal = 3,
+        points = 70,
+        text = "Wax 3 butters",
+        how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+    },
+    {
+        id = "stack6",
+        slot = "stack",
+        kind = "stack",
+        goal = 6,
+        points = 110,
+        text = "Wax 6 butters",
+        how = "Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.",
+    },
+    {
+        id = "help1",
+        slot = "help",
+        kind = "help",
+        goal = 1,
+        points = 80,
+        text = "Help someone's wax",
+        how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+    },
+    {
+        id = "help3",
+        slot = "help",
+        kind = "help",
+        goal = 3,
+        points = 130,
+        text = "Help 3 players' wax",
+        how = "Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.",
+    },
+    {
+        id = "pull25",
+        slot = "any",
+        kind = "pull",
+        goal = 25,
+        points = 70,
+        text = "Pull the lever 25 times",
+        how = "Pull the lever on your plot to roll a new butter.",
+    },
+    {
+        id = "pull60",
+        slot = "any",
+        kind = "pull",
+        goal = 60,
+        points = 110,
+        text = "Pull the lever 60 times",
+        how = "Pull the lever on your plot to roll a new butter.",
+    },
+    {
+        id = "buy8",
+        slot = "any",
+        kind = "buy",
+        goal = 8,
+        points = 70,
+        text = "Buy 8 butters",
+        how = "Pull the lever, then buy the butter it rolls with your cash.",
+    },
+    {
+        id = "rare1",
+        slot = "any",
+        kind = "rare",
+        minRank = 2,
+        goal = 1,
+        points = 90,
+        text = "Wax a Rare or better butter",
+        how = "Roll and buy a Rare (or rarer) butter, then wax it on a wax station.",
+    },
+    {
+        id = "epic2",
+        slot = "any",
+        kind = "rare",
+        minRank = 3,
+        goal = 2,
+        points = 130,
+        text = "Wax 2 Epic or better butters",
+        how = "Roll and buy Epic (or rarer) butters, then wax them on wax stations.",
+    },
+    {
+        id = "legend1",
+        slot = "any",
+        kind = "rare",
+        minRank = 4,
+        goal = 1,
+        points = 150,
+        text = "Wax a Legendary or better butter",
+        how = "Roll and buy a Legendary (or rarer) butter, then wax it on a wax station.",
+    },
+}
+
+return require(script.Parent:WaitForChild("SeasonPass")).define(v1)
