@@ -1,0 +1,11 @@
+#1795644382318 PINKYSAYSG OK in 0.16s
+PINKYSAYSG	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	865	fps	21
+pass rank	7	points	1230	bonusReady	false	open:	stack6 5/6, pull60 0/60
+help:	helped 3 waxes here | none to help right now
+log	15:01:56 COLLECTED (CollectorPart) +$6.14M
+log	15:02:12 HELPED Axilomary's wax (station 1)
+log	15:02:56 COLLECTED (CollectorPart) +$993.21K
+log	15:03:56 COLLECTED (CollectorPart) +$1.05M
+log	15:04:57 COLLECTED (CollectorPart) +$1.1M
+log	15:05:57 COLLECTED (CollectorPart) +$1.05M
