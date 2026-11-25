@@ -1,0 +1,5 @@
+#1795642542584 Lightning_God121 OK in 14.46s
+Lightning_God121	CHURN	true	running	true	Help	true	Quests	true
+quests:	open: Collect your cash 10 times 0/10, Help 3 players' wax 0/3, Pull the lever 60 times 0/60	pullLeft	60	collectLeft	10
+pass rank	8	points	1260	pro	false
+stations	6	best	Dream	AutoRoll pass	false
