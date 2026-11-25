@@ -1,0 +1,13 @@
+#1795644706629 Lightning_God121 OK in 0.00s
+Lightning_God121	reason:	nothing ticked - pick a butter in the BUTTERS tab	| busy	false		| mode	sell (pulls go on), campfire waits	| camp	false
+pullLeft	17	pullDue	false	nextAt-now	1795616684	pulls done by farm	33
+targets	0
+log	15:09:51 v28 loaded
+log	15:09:51 catalog: 64 butters in 12 rarities
+log	15:09:51 START
+log	15:09:51 started by itself
+log	15:09:59 QUEST: pulling the lever 48 times (Auto Roll's own pulls do not count)
+log	15:10:15 learned the Sugar Rush order from its crate
+log	15:10:15 Sugar Rush Crate is waiting on your stand
+log	15:10:51 collect pad: Collector.CollectorPart (score 80)
+log	15:10:52 COLLECTED (CollectorPart) +$1.67Qa
