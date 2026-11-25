@@ -1,0 +1,11 @@
+#1795643866280 o_oFlame3 OK in 0.12s
+o_oFlame3	| boost	15	| job	66eee34c	| players	4	| altboot	NO
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	722	fps	56
+pass rank	18	points	3700	bonusReady	false	open:	none
+help:	helped 8 waxes here | none to help right now
+log	14:53:16 COLLECTED (CollectorPart) +$7.4Sx
+log	14:53:58 health: 16 fps, 697 MB (peak 1119)
+log	14:54:16 COLLECTED (CollectorPart) +$7.58Sx
+log	14:55:16 COLLECTED (CollectorPart) +$7.58Sx
+log	14:56:16 COLLECTED (CollectorPart) +$7.75Sx
+log	14:57:17 COLLECTED (CollectorPart) no cash change seen
