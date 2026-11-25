@@ -1,0 +1,11 @@
+#1795644382318 Lightning_God121 OK in 0.13s
+Lightning_God121	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	854	fps	32
+pass rank	10	points	1650	bonusReady	false	open:	pull60 12/60
+help:	helped 0 waxes here | none to help right now
+log	15:02:00 COLLECTED (CollectorPart) +$5.41Qa
+log	15:02:01 ROLL MuffinButter [Epic] = TARGET
+log	15:03:00 COLLECTED (CollectorPart) +$925.39T
+log	15:04:00 COLLECTED (CollectorPart) +$925.39T
+log	15:05:01 COLLECTED (CollectorPart) +$925.39T
+log	15:06:01 COLLECTED (CollectorPart) +$925.39T
