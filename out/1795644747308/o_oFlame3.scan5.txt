@@ -1,0 +1,63 @@
+== Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.Codes
+4: local RedeemCode = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("RedeemCode")
+9: -- upvalues: ReplicatedStorage (val), Util (val), RedeemCode (val)
+56: -- upvalues: u31 (ref), CodeBox (val), Util (upval), u32 (ref), PlaceholderText (val), RedeemCode (upval)
+79: local v1 = RedeemCode
+80: success, err, v1 = pcall(RedeemCode.InvokeServer, v1, Text)
+
+== Players.o_oFlame3.PlayerScripts.LocalScript.FinishOfferHandler
+8: local FinishWaxOfferGui = u24:WaitForChild("FinishWaxOfferGui")
+9: FinishWaxOfferGui:WaitForChild("Info")
+10: local Finish = FinishWaxOfferGui:WaitForChild("Finish")
+11: local All = FinishWaxOfferGui:WaitForChild("All")
+12: local Close = FinishWaxOfferGui:WaitForChild("Close")
+15: local FinishWaxOffer = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("FinishWaxOffer")
+20: local Position = FinishWaxOfferGui.Position
+32: -- upvalues: u103 (ref), FinishWaxOfferGui (val), u100 (val), TweenService (val), u86 (val), Position (val)
+34: FinishWaxOfferGui.Position = u100
+35: FinishWaxOfferGui.Visible = true
+37: FinishWaxOfferGui,
+44: -- upvalues: u103 (ref), TweenService (val), FinishWaxOfferGui (val), u91 (val), u100 (val)
+50: FinishWaxOfferGui,
+54: v1.Completed:Once(function(a1) -- Line: 82; upvalues: u103 (upval), FinishWaxOfferGui (upval)
+56: FinishWaxOfferGui.Visible = false
+86: -- upvalues: closeCard (val), FinishWaxOffer (val), FinishWaxOfferGui (val), u100 (val), TweenService (val)
+108: FinishWaxOffer:FireServer("TimedOut")
+114: FinishWaxOfferGui.Position = u100
+115: FinishWaxOfferGui.Visible = true
+117: FinishWaxOfferGui,
+127: FinishWaxOffer:FireServer("Shown")
+136: -- upvalues: u73 (val), u102 (ref), u104 (ref), u105 (ref), closeCard (val), FinishWaxOffer (val)
+143: FinishWaxOffer:FireServer(a1)
+147: -- upvalues: FinishWaxOfferGui (val), Finish (val), u102 (ref), u73 (val), u104 (ref), u105 (ref), closeCard (val)
+148: -- upvalues: FinishWaxOffer (val), All (val), Close (val), setOffer (val), tick (val)
+149: FinishWaxOfferGui.Visible = false
+152: -- upvalues: u102 (upval), u73 (upval), u104 (upval), u105 (upval), closeCard (upval), FinishWaxOffer (upval)
+160: FinishWaxOffer:FireServer(v2)
+164: -- upvalues: u73 (upval), u102 (upval), u104 (upval), u105 (upval), closeCard (upval), FinishWaxOffer (upval)
+170: FinishWaxOffer:FireServer("FinishAll")
+174: -- upvalues: u73 (upval), u102 (upval), u104 (upval), u105 (upval), closeCard (upval), FinishWaxOffer (upval)
+180: FinishWaxOffer:FireServer("Closed")
+182: FinishWaxOffer.OnClientEvent:Connect(function(a1, a2)
+
+== Players.o_oFlame3.PlayerScripts.LocalScript.FinishAllPill
+13: local FinishWaxOffer = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("FinishWaxOffer")
+82: local function fire() -- Line: 118; upvalues: u166 (ref), FinishWaxOffer (val)
+87: FinishWaxOffer:FireServer("PillFinishAll")
+89: local function tap() -- Line: 126; upvalues: Sound (val), u165 (ref), u166 (ref), FinishWaxOffer (val)
+98: FinishWaxOffer:FireServer("PillFinishAll")
+116: -- upvalues: u165 (ref), u180 (ref), Sound (val), u166 (ref), FinishWaxOffer (val), Sound_2 (val), u181 (ref)
+136: -- upvalues: HoldDuration (val), Sound_3 (upval), u166 (upval), FinishWaxOffer (upval)
+158: FinishWaxOffer:FireServer("PillFinishAll")
+183: FinishWaxOffer:FireServer("PillFinishAll")
+945: -- upvalues: Sound_2 (val), Sound (val), u166 (ref), FinishWaxOffer (val)
+990: -- upvalues: FinishWaxOffer (upval)
+1026: FinishWaxOffer:FireServer("PillFinishAll")
+
+== attrs
+FinishAllCredits=0
+FinishAllProduct=3729574207
+FinishCredits=0
+PetEquipBought=3
+PetInventory100=true
+PetInventory50=true
