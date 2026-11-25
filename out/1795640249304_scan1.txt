@@ -1,0 +1,135 @@
+== modules (72)
+Abbreviate, AdminMessageTime, AdminShowConfig, AutoRollRules, BannerSlot, BaseDecor, BaseDecor.PadStyle, BaseDecor.Place, BaseSkins, BaseSkins.Custom, BaseSkins.Custom.Decor, BaseSkins.Custom.Saves, BaseSkins.Paint, BaseSkins.Paint.FairyLights, BoardHideConfig, CampfireCall, ClanConfig, CrateInfo, DailyButterPick, DailyRewards, FinishWaxTiers, FloorSides, FriendBoost, GamepadGlyph, GamepassPerks, GiveRules, GlazeOdds, GuildBank, GuildCalls, GuildExtras, GuildGoal, GuildNames, HalloweenConfig, IndexRowInfo, LocalToppings, MoneyMultTiers, NightLook, OfflineEarnings, PantryShapes, PetAnimations, PetInfo, PlotInfo, PlotStash, PointerUI, PrettyNumber, RoleConfig, RollConfirmConfig, SavedSettings, SeasonPass, ServerLuckConfig, ShopProducts, SquishyInfo, SquishyRNG, StackIncome, StackSlots, StarterPack, ThanksgivingConfig, TimeSkipProducts, Unseat, UpdateLog, WaxPrices, WeatherConfig, WeatherConfig.Nighttime, WeatherConfig.Nighttime.Campfire, WeatherConfig.Nighttime.CampfireCash, WeatherConfig.Nighttime.CampfireCash.Visuals, WeatherConfig.Nighttime.Fireflies, WeatherConfig.Nighttime.Layout, WeatherConfig.Nighttime.PlayerGlows, WeatherConfig.Nighttime.SitPrompts, WeatherConfig.PumpkinNight, WeatherConfig.Sunset
+== remotes (73)
+Remote ReplicatedStorage.CmdrClient.CmdrEvent
+Remote ReplicatedStorage.CmdrClient.CmdrFunction
+Remote ReplicatedStorage.Packages.BridgeKet.RemoteEvent.SitService
+Remote ReplicatedStorage.Packages.BridgeKet.RemoteFunction
+Remote ReplicatedStorage.Remotes.AddSquishyToStack
+Remote ReplicatedStorage.Remotes.AdminShow
+Remote ReplicatedStorage.Remotes.AdminShowSync
+Remote ReplicatedStorage.Remotes.AfkRejoin
+Remote ReplicatedStorage.Remotes.AutoRollAction
+Remote ReplicatedStorage.Remotes.BaseSkin
+Remote ReplicatedStorage.Remotes.BoardHideRequest
+Remote ReplicatedStorage.Remotes.BuyFloor
+Remote ReplicatedStorage.Remotes.BuyStackSlots
+Remote ReplicatedStorage.Remotes.BuyWax
+Remote ReplicatedStorage.Remotes.CampfireCall
+Remote ReplicatedStorage.Remotes.CastGlobalVote
+Remote ReplicatedStorage.Remotes.ClaimDaily
+Remote ReplicatedStorage.Remotes.ClaimOfflineEarnings
+Remote ReplicatedStorage.Remotes.ClanEvent
+Remote ReplicatedStorage.Remotes.ClanRequest
+Remote ReplicatedStorage.Remotes.CountSquishyStack
+Remote ReplicatedStorage.Remotes.CrateAction
+Remote ReplicatedStorage.Remotes.CrateUpdate
+Remote ReplicatedStorage.Remotes.CreatorTagToggle
+Remote ReplicatedStorage.Remotes.EditStack
+Remote ReplicatedStorage.Remotes.FinishSquishy
+Remote ReplicatedStorage.Remotes.FinishWaxOffer
+Remote ReplicatedStorage.Remotes.FloorTeleport
+Remote ReplicatedStorage.Remotes.FreecamFocus
+Remote ReplicatedStorage.Remotes.FriendBoostAlert
+Remote ReplicatedStorage.Remotes.GetGlazesDiscovered
+Remote ReplicatedStorage.Remotes.GetSquishiesDiscovered
+Remote ReplicatedStorage.Remotes.GetStats
+Remote ReplicatedStorage.Remotes.GiftReceived
+Remote ReplicatedStorage.Remotes.GiftThanked
+Remote ReplicatedStorage.Remotes.GiftThanks
+Remote ReplicatedStorage.Remotes.GiveSquishy
+Remote ReplicatedStorage.Remotes.HalloweenAction
+Remote ReplicatedStorage.Remotes.HalloweenPush
+Remote ReplicatedStorage.Remotes.IndexRefresh
+Remote ReplicatedStorage.Remotes.IndexRowComplete
+Remote ReplicatedStorage.Remotes.InitPlot
+Remote ReplicatedStorage.Remotes.InitSquishy
+Remote ReplicatedStorage.Remotes.IntroCutscene
+Remote ReplicatedStorage.Remotes.LeaveSeat
+Remote ReplicatedStorage.Remotes.LuckSlider
+Remote ReplicatedStorage.Remotes.NewSquishyDiscovered
+Remote ReplicatedStorage.Remotes.PetEvent
+Remote ReplicatedStorage.Remotes.PetRequest
+Remote ReplicatedStorage.Remotes.PromptDoubleOfflineEarnings
+Remote ReplicatedStorage.Remotes.PromptGift
+Remote ReplicatedStorage.Remotes.PromptLimitedSquishy
+Remote ReplicatedStorage.Remotes.PromptMultMoneyGamepass
+Remote ReplicatedStorage.Remotes.PromptServerLuck
+Remote ReplicatedStorage.Remotes.PromptShopCrate
+Remote ReplicatedStorage.Remotes.PromptTimeSkip
+Remote ReplicatedStorage.Remotes.RedeemCode
+Remote ReplicatedStorage.Remotes.RequestFavoritePrompt
+Remote ReplicatedStorage.Remotes.RollConfirmAnswer
+Remote ReplicatedStorage.Remotes.RollConfirmAsk
+Remote ReplicatedStorage.Remotes.SaveSetting
+Remote ReplicatedStorage.Remotes.SellSquishy
+Remote ReplicatedStorage.Remotes.SocialTest
+Remote ReplicatedStorage.Remotes.SquishyRollAnimation
+Remote ReplicatedStorage.Remotes.StackRelaid
+Remote ReplicatedStorage.Remotes.Stations
+Remote ReplicatedStorage.Remotes.ThanksgivingAction
+Remote ReplicatedStorage.Remotes.ThanksgivingPush
+Remote ReplicatedStorage.Remotes.ThrowSquishy
+Remote ReplicatedStorage.Remotes.ToggleStackSpiral
+Remote ReplicatedStorage.Remotes.TradeEvent
+Remote ReplicatedStorage.Remotes.TradeRequest
+Remote ReplicatedStorage.Remotes.UpdateSquishyStack
+== update log [1] and [2]
+{
+  color = Color3(0.909804, 0.407843, 0.431373),
+  date = "Nov 21",
+  improvements = {
+    [1] = "Store any butter in your Inventory",
+    [2] = "New My Pets look, with sorting",
+    [3] = "Boost timers on screen",
+    [4] = "Smoother squishing",
+    [5] = "Better on controllers",
+    [6] = "Bug fixes and improvements",
+  },
+  newContent = {
+    [1] = "New Dotonbori butters!",
+    [2] = "Dotonbori Crate!",
+    [3] = "New pets: Ostrich, Tiger and Star Whale!",
+    [4] = "Fuse Bigs into Huge pets!",
+    [5] = "Fourth floor, and a taller stack!",
+    [6] = "Stairs mode: walk up your stack!",
+    [7] = "Guild Helpers and Captain's Notes!",
+    [8] = "Pantry, Decor Shop and Butter Jetpack for your base!",
+    [9] = "Freecam: press Shift+P or type /freecam!",
+    [10] = "Full Performance mode: type /fullperformance!",
+  },
+  picture = {
+    kind = "butter",
+    name = "RamenButter",
+  },
+  title = "Update 7",
+}
+{
+  color = Color3(0.870588, 0.517647, 0.376471),
+  date = "Nov 18",
+  improvements = {
+    [1] = "Trade your equipped pets",
+    [2] = "Cozy campfire in every weather",
+    [3] = "Fairy Lights on any base, plus a Day/Night button",
+    [4] = "Fewer buttons around other players",
+    [5] = "Smoother controller cursor",
+    [6] = "Bug fixes and improvements",
+  },
+  newContent = {
+    [1] = "Turkey Butter, a Thanksgiving limited!",
+    [2] = "Pet Index shows your pet chances!",
+    [3] = "Thanksgiving Season Pass!",
+    [4] = "Save your custom base designs!",
+  },
+  picture = {
+    kind = "butter",
+    name = "TurkeyButter",
+  },
+  title = "Mid-Week Update",
+}
+== interesting attributes
+  BestRarity=Dotonbori
+  FusePass=true
+  HalloweenRank=12
+  ThanksgivingRank=18
+  TradeRequestsOff=false
