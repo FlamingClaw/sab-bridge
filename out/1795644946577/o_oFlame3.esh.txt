@@ -1,0 +1,1773 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.EditStackHandler
+-- Decompile time: 245.95 ms
+
+local commit
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local v1 = LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local EditStackGui = v1:WaitForChild("EditStackGui")
+local EditStackToast = v1:WaitForChild("EditStackToast")
+local u44 = EditStackGui:WaitForChild("Panel")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local EditStack = Remotes:WaitForChild("EditStack")
+local View = require(script:WaitForChild("View"))
+local List = require(script:WaitForChild("List"))
+local Detail = require(script:WaitForChild("Detail"))
+local Confirm = require(script:WaitForChild("Confirm"))
+local Prompt = require(script:WaitForChild("Prompt"))
+local Stored = require(script:WaitForChild("Stored"))
+local TabText = require(script:WaitForChild("TabText"))
+local Gamepad = require(script:WaitForChild("Gamepad"))
+local Util = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local SquishyInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("SquishyInfo"))
+local PrettyNumber = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PrettyNumber"))
+local u146 = Color3.fromRGB(196, 100, 92)
+local u147 = {
+    bestToWorst = {
+        "Best at the bottom, worst at the top?",
+        "Limited butters stay at the bottom.\nThis replaces your current order.",
+    },
+    worstToBest = {
+        "Worst at the bottom, best at the top?",
+        "Limited butters stay at the bottom.\nThis replaces your current order.",
+    },
+}
+local v2 = {}
+
+local function invoke(a1, a2) -- Line: 68; upvalues: EditStack (val); types: a1: string
+    local success, err = pcall(EditStack.InvokeServer, EditStack, a1, a2)
+
+    if success then
+        return err
+    end
+
+    warn((("EditStack %* failed: %*"):format(a1, err)))
+
+    return nil
+end
+
+local u156 = nil
+local u157 = "move"
+local u158 = nil
+local u159 = 1
+local u160 = nil
+local u161 = {}
+local u162 = nil
+local u163 = true
+local u164 = nil
+local u165 = false
+local u166 = 0
+local u167 = false
+local u168 = false
+local u169 = false
+local u170 = 0
+local u171 = 0
+local u172 = 0
+local u173 = 0
+local u174 = {}
+
+local function entries() -- Line: 105; upvalues: u156 (ref)
+    if u156 then
+        return u156.entries
+    end
+
+    return {}
+end
+
+local function aimNext(a1) -- Line: 111; upvalues: u156 (ref), u159 (ref); types: a1: number
+    local v1
+    local entries = if not u156 then {} else u156.entries
+    local v2 = if not (u159 > 0) then a1 - 1 else a1 + 1
+    local v3 = if not (u159 > 0) then a1 + 1 else a1 - 1
+
+    if not (if not entries[v2] then if not entries[v3] then nil else v3 else v2) then
+        return nil
+    end
+
+    return {
+        name = entries[v1].name,
+        glaze = entries[v1].glaze,
+        index = if not (a1 < v1) then v1 else v1 - 1,
+        untilTime = os.clock() + 3,
+    }
+end
+
+local function findWanted(a1) -- Line: 128; upvalues: u160 (ref); types: a1: table
+    local index_2
+    local v1 = nil
+    local v2 = nil
+    local v3 = nil
+    local v4 = a1
+
+    for i, j in a1, v2, v3 do
+        if j.name == u160.name and j.glaze == u160.glaze then
+            if not v1 then
+                v1 = i
+            else
+                index_2 = u160.index
+
+                if (math.abs(i - index_2)) < math.abs(v1 - u160.index) then
+                    v1 = i
+                end
+            end
+        end
+    end
+
+    if v1 then
+        return v1
+    end
+
+    if #v4 > 0 then
+        return (math.clamp(u160.index, 1, #v4))
+    end
+
+    return nil
+end
+
+local function hintText() -- Line: 144; upvalues: u156 (ref), u158 (ref), u157 (ref)
+    local entries = if not u156 then {} else u156.entries
+    local v1 = if not u158 then nil else entries[u158]
+
+    if u157 == "stored" then
+        return "Safe here, never replaced"
+    end
+
+    if u157 ~= "move" then
+        return "Your tower, top to bottom"
+    end
+
+    if v1 then
+        if v1.limited then
+            return "Limiteds are never replaced"
+        end
+
+        return "Unpick it to Quick sort"
+    end
+
+    if u156 and u156.stored then
+        local stored = u156.stored
+    end
+
+    for i, j in entries do
+        if j.limited then
+            return "Limiteds are never replaced"
+        end
+    end
+
+    return "Your tower, top to bottom"
+end
+
+local function showInfo(a1)
+    -- Line: 162
+    -- upvalues: u170 (ref), u171 (ref), u44 (val), u146 (val), hintText (val)
+    -- types: a1: string
+    u170 = u170 + 1
+    local u3 = u170
+    u171 = os.clock() + 3
+    u44.HintLabel.Text = a1
+    u44.HintLabel.TextColor3 = u146
+
+    task.delay(
+        3,
+        function() -- Line: 171; upvalues: u170 (upval), u3 (val), u44 (upval), hintText (upval)
+            if u170 == u3 then
+                u44.HintLabel.Text = hintText()
+            end
+        end
+    )
+end
+
+local function showNotice(a1)
+    -- Line: 178
+    -- upvalues: u170 (ref), u171 (ref), u44 (val), View (val), hintText (val), u146 (val)
+    -- types: a1: string
+    u170 = u170 + 1
+    local u3 = u170
+    u171 = os.clock() + 3
+    u44.HintLabel.Text = a1
+    u44.HintLabel.TextColor3 = Color3.fromRGB(205, 62, 64)
+
+    View.playSound("FailedSound")
+
+    task.delay(
+        3,
+        function() -- Line: 188; upvalues: u170 (upval), u3 (val), u44 (upval), hintText (upval), u146 (upval)
+            if u170 == u3 then
+                u44.HintLabel.Text = hintText()
+                u44.HintLabel.TextColor3 = u146
+            end
+        end
+    )
+end
+
+local function setTab(a1, a2) -- Line: 197
+    a1.UIGradient.Color = a2.gradient
+    a1.UIStroke.Color = a2.stroke
+    a1.ImageTransparency = a2.image
+    a1.TextLabel.TextColor3 = a2.text
+    a1.TextLabel.UIStroke.Enabled = a2.outline
+end
+
+local function render()
+    -- Line: 205
+    -- upvalues: u156 (ref), u160 (ref), u157 (ref), u158 (ref), findWanted (val), u161 (ref), u44 (val), View (val)
+    -- upvalues: u171 (ref), hintText (val), u146 (val), u174 (val), Stored (val), List (val), Detail (val)
+    -- upvalues: Gamepad (val)
+    local entries
+    local v1 = #(if not u156 then {} else u156.entries)
+
+    if u160 then
+        if u157 ~= "move" then
+            u160 = nil
+        else
+            local v2 = os.clock()
+
+            if u160.untilTime < v2 then
+                u160 = nil
+            end
+        end
+    end
+
+    if u160 then
+        if not u158
+            or not entries[u158]
+            or entries[u158].name ~= u160.name
+            or entries[u158].glaze ~= u160.glaze then
+            u158 = findWanted(entries)
+        end
+    end
+
+    if u158 and not entries[u158] then
+        u158 = nil
+    end
+
+    local v3 = nil
+    local v4 = nil
+
+    for i in u161, v3, v4 do
+        if not entries[i] or entries[i].limited then
+            u161[i] = nil
+        end
+    end
+
+    local capacity = if not u156 then 100 else u156.capacity
+    local stored = if not u156 then {} else if not u156.stored then {} else u156.stored
+    v4 = 0
+    local v5 = nil
+
+    for j, k in stored, v5 do
+        v4 = v4 + (k.count or 1)
+    end
+
+    u44.CountLabel.Text = ("%*/%* butters"):format(v1, capacity)
+    u44.IncomeLabel.Text = ("%* income"):format((View.perSecond(if not u156 then 0 else u156.incomePerSecond)))
+    local v6 = os.clock()
+
+    if u171 <= v6 then
+        u44.HintLabel.Text = hintText()
+        u44.HintLabel.TextColor3 = u146
+    end
+
+    local ModeBar = u44.ModeBar
+    ModeBar.MoveTab.Size = UDim2.fromScale(0.28, 1)
+    ModeBar.SelectTab.Size = UDim2.fromScale(0.28, 1)
+    ModeBar.SelectTab.Position = UDim2.fromScale(0.3, 0)
+    ModeBar.StoredTab.Size = UDim2.fromScale(0.38, 1)
+    ModeBar.StoredTab.Position = UDim2.fromScale(0.62, 0)
+    ModeBar.StoredTab.Visible = true
+    ModeBar.StoredTab.TextLabel.Text = if not (v4 > 0) then "Inventory" else ("Inventory (%*)"):format(v4)
+    local MoveTab = ModeBar.MoveTab
+    local on = if u157 ~= "move" then u174.off else u174.on
+    MoveTab.UIGradient.Color = on.gradient
+    MoveTab.UIStroke.Color = on.stroke
+    MoveTab.ImageTransparency = on.image
+    MoveTab.TextLabel.TextColor3 = on.text
+    MoveTab.TextLabel.UIStroke.Enabled = on.outline
+    local SelectTab = ModeBar.SelectTab
+    local on_2 = if u157 ~= "select" then u174.off else u174.on
+    SelectTab.UIGradient.Color = on_2.gradient
+    SelectTab.UIStroke.Color = on_2.stroke
+    SelectTab.ImageTransparency = on_2.image
+    SelectTab.TextLabel.TextColor3 = on_2.text
+    SelectTab.TextLabel.UIStroke.Enabled = on_2.outline
+    local StoredTab = ModeBar.StoredTab
+    local on_3 = if u157 ~= "stored" then u174.off else u174.on
+    StoredTab.UIGradient.Color = on_3.gradient
+    StoredTab.UIStroke.Color = on_3.stroke
+    StoredTab.ImageTransparency = on_3.image
+    StoredTab.TextLabel.TextColor3 = on_3.text
+    StoredTab.TextLabel.UIStroke.Enabled = on_3.outline
+
+    Stored.show(u157 == "stored")
+
+    if u157 ~= "stored" then
+        List.render(entries, u157, u158, u161)
+    else
+        Stored.render(stored, capacity - v1)
+    end
+
+    if u157 ~= "stored" then
+        if u157 ~= "move" then
+            v5 = 0
+            local v7 = 0
+
+            for n in u161 do
+                v5 = v5 + 1
+                v7 = v7 + entries[n].refund
+            end
+
+            Detail.renderSelect(v5, v7)
+        else
+            Detail.renderMove(if not u158 then nil else entries[u158], u158, v1)
+        end
+    end
+
+    Detail.setUndo(if not u156 then nil else u156.undo)
+    Gamepad.refresh()
+end
+
+local function applyResult(a1)
+    -- Line: 286
+    -- upvalues: u164 (ref), u165 (ref), u156 (ref), render (val), showNotice (val)
+    if typeof(a1) ~= "table" then
+        return false
+    end
+
+    if a1.state and not u164 and not u165 then
+        u156 = a1.state
+        render()
+    end
+
+    if not a1.ok and a1.message then
+        showNotice(a1.message)
+    end
+
+    return a1.ok == true
+end
+
+function commit()
+    -- Line: 301
+    -- upvalues: u164 (ref), u165 (ref), EditStack (val), u166 (ref), commit (val), u156 (ref), render (val)
+    -- upvalues: showNotice (val)
+    if u164 and not u165 then
+        local v1
+        local v2 = u164
+        u164 = nil
+
+        if v2.item.index == v2.to then
+            return
+        end
+
+        u165 = true
+        local success, err = pcall(EditStack.InvokeServer, EditStack, "Move", v2)
+
+        if success then
+            v1 = err
+        else
+            warn((("EditStack Move failed: %*"):format(err)))
+
+            v1 = nil
+        end
+
+        u165 = false
+
+        if u164 then
+            u166 = u166 + 1
+            task.delay(0.35, commit)
+
+            return
+        end
+
+        if typeof(v1) ~= "table" then
+            return
+        end
+
+        if v1.state and not u164 and not u165 then
+            u156 = v1.state
+            render()
+        end
+
+        if not v1.ok and v1.message then
+            showNotice(v1.message)
+        end
+
+        if v1.ok == true then end
+    end
+end
+
+local function scheduleCommit() -- Line: 324; upvalues: u166 (ref), commit (val)
+    u166 = u166 + 1
+    local u2 = u166
+
+    task.delay(
+        0.35,
+        function() -- Line: 329; upvalues: u166 (upval), u2 (val), commit (upval)
+            if u166 == u2 then
+                commit()
+            end
+        end
+    )
+end
+
+local function flush() -- Line: 337; upvalues: commit (val), u165 (ref)
+    commit()
+
+    while u165 do
+        task.wait()
+    end
+end
+
+local function moveTo(a1)
+    -- Line: 345
+    -- upvalues: u156 (ref), u158 (ref), u167 (ref), Confirm (val), u164 (ref), render (val), List (val), u166 (ref)
+    -- upvalues: commit (val)
+    -- types: a1: number
+    local entries = if not u156 then {} else u156.entries
+    local v1 = u158
+
+    if v1 and not u167 and not Confirm.isOpen() then
+        local v2 = math.clamp(a1, 1, #entries)
+
+        if v2 == v1 then
+            return
+        end
+
+        local v3 = entries[v1]
+
+        if not u164 then
+            u164 = {item = {index = v1, name = v3.name, glaze = v3.glaze}, to = v2}
+        else
+            u164.to = v2
+        end
+
+        table.insert(entries, v2, (table.remove(entries, v1)))
+
+        u158 = v2
+        render()
+        List.scrollTo(v2)
+
+        u166 = u166 + 1
+        local u43 = u166
+
+        task.delay(
+            0.35,
+            function() -- Line: 329; upvalues: u166 (upval), u43 (val), commit (upval)
+                if u166 == u43 then
+                    commit()
+                end
+            end
+        )
+    end
+end
+
+local function tapRow(a1)
+    -- Line: 376
+    -- upvalues: u167 (ref), u156 (ref), u157 (ref), u164 (ref), commit (val), u160 (ref), u158 (ref), u159 (ref)
+    -- upvalues: showNotice (val), u161 (ref), View (val), render (val)
+    -- types: a1: number
+    if u167 then
+        return
+    end
+
+    local v1 = (if not u156 then {} else u156.entries)[a1]
+
+    if not v1 then
+        return
+    end
+
+    if u157 == "move" then
+        if u164 then
+            task.spawn(commit)
+        end
+
+        u160 = nil
+
+        if u158 and u158 ~= a1 then
+            u159 = if not (u158 < a1) then -1 else 1
+        end
+
+        u158 = if u158 ~= a1 then a1 else nil
+    elseif not v1.limited then
+        u161[a1] = if not u161[a1] then true else nil
+    else
+        showNotice("Limiteds can't be removed. Pick one in Move to put it in your Inventory")
+    end
+
+    View.playSound("UIClickSound")
+    render()
+end
+
+local function showToast(a1, a2)
+    -- Line: 405
+    -- upvalues: u172 (ref), u173 (ref), EditStackToast (val), u169 (ref)
+    -- types: a1: string, a2: boolean
+    u172 = u172 + 1
+    local u4 = u172
+    u173 = os.clock() + 10
+    EditStackToast.Text.Text = a1
+    EditStackToast.UndoButton.Visible = a2
+    EditStackToast.Visible = not u169
+
+    task.delay(
+        10,
+        function() -- Line: 416; upvalues: u172 (upval), u4 (val), EditStackToast (upval)
+            if u172 == u4 then
+                EditStackToast.Visible = false
+            end
+        end
+    )
+end
+
+local function itemsFor(a1) -- Line: 423; upvalues: u156 (ref); types: a1: table
+    local entries = if not u156 then {} else u156.entries
+    local v1 = {}
+
+    for i, j in a1 do
+        table.insert(
+            v1,
+            {index = j, name = entries[j].name, glaze = entries[j].glaze}
+        )
+    end
+
+    return v1
+end
+
+local function previewOf(a1) -- Line: 441; upvalues: u156 (ref); types: a1: table
+    local v1
+    local entries = if not u156 then {} else u156.entries
+    local v2 = {}
+    local v3 = 0
+    local v4 = 0
+    local v5 = 0
+    local v6 = 0
+    local v7 = false
+
+    for i, j in a1 do
+        v2[j] = true
+        v3 = v3 + entries[j].refund
+        v4 = v4 + entries[j].perSecond
+    end
+
+    for k, n in entries do
+        if not n.limited then
+            v5 = math.max(v5, n.perSecond)
+
+            if not v2[k] then
+                v6 = math.max(v6, n.perSecond)
+            end
+        elseif not v2[k] then
+            v7 = true
+        end
+    end
+
+    if v6 < v5 and v7 and v5 > 0 then
+        for m, i5 in entries do
+            if i5.limited and not v2[m] then
+                v4 = v4 + i5.perSecond * (1 - v6 / v5)
+            end
+        end
+    end
+
+    return {refund = v3, incomeDrop = v4, lowersBest = v1, lowersLimited = v1 and v7}
+end
+
+local function doRemove(a1, a2)
+    -- Line: 482
+    -- upvalues: u168 (ref), u167 (ref), u156 (ref), u157 (ref), u158 (ref), aimNext (val), u161 (ref), u160 (ref)
+    -- upvalues: render (val), List (val), View (val), showToast (val), EditStack (val), u164 (ref), u165 (ref)
+    -- upvalues: showNotice (val), u172 (ref), u173 (ref), EditStackToast (val)
+    -- types: a1: table
+    local v1
+
+    while u168 do
+        task.wait()
+    end
+
+    u167 = true
+    u168 = true
+    local entries = if not u156 then {} else u156.entries
+    local v2 = {}
+
+    for i, j in a1 do
+        table.insert(v2, j.index)
+    end
+
+    table.sort(
+        v2,
+        function(a1, a2) -- Line: 496
+            return a2 < a1
+        end
+    )
+
+    local v3 = if u157 ~= "move" then nil else if not u158 then nil else aimNext(u158)
+
+    for k, n in v2 do
+        table.remove(entries, n)
+    end
+
+    if u156 then
+        u156.incomePerSecond = math.max((u156.incomePerSecond or 0) - a2.incomeDrop, 0)
+        u156.undo = {count = #a1, name = a1[1].name, refund = a2.refund}
+    end
+
+    u161 = {}
+    u160 = v3
+    u158 = nil
+
+    render()
+
+    if u158 then
+        List.scrollTo(u158)
+    end
+
+    View.playSound("SquishyPopSound")
+    showToast(("Removed %*  +%*"):format(if not (#a1 > 1) then View.displayName(a1[1].name) else ("%* butters"):format(#a1), (View.money(a2.refund))), true)
+
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Remove", a1)
+
+    if success then
+        v3 = err
+    else
+        warn((("EditStack Remove failed: %*"):format(err)))
+
+        v3 = nil
+    end
+
+    u167 = false
+    u168 = false
+
+    if typeof(v3) ~= "table" then
+        local success_2, err_2 = pcall(EditStack.InvokeServer, EditStack, "State", nil)
+
+        if success_2 then
+            v3 = err_2
+        else
+            warn((("EditStack State failed: %*"):format(err_2)))
+
+            v3 = nil
+        end
+    end
+
+    if typeof(v3) == "table" then
+        if v3.state and not u164 and not u165 then
+            u156 = v3.state
+            render()
+        end
+
+        if not v3.ok and v3.message then
+            showNotice(v3.message)
+        end
+
+        v1 = v3.ok == true
+    else
+        v1 = false
+    end
+
+    if not v1 or not v3.removed then
+        u160 = nil
+        u172 = u172 + 1
+        u173 = 0
+        EditStackToast.Visible = false
+    end
+end
+
+local function askRemove(a1)
+    -- Line: 546
+    -- upvalues: u167 (ref), u168 (ref), commit (val), u165 (ref), itemsFor (val), previewOf (val), Confirm (val)
+    -- upvalues: doRemove (val)
+    -- types: a1: table
+    if u167 and not u168 then
+        return
+    end
+
+    if #a1 == 0 then
+        return
+    end
+
+    commit()
+
+    while u165 do
+        task.wait()
+    end
+
+    local u13 = itemsFor(a1)
+    local u16 = previewOf(a1)
+
+    Confirm.open(
+        {
+            name = u13[1].name,
+            count = #u13,
+            glaze = u13[1].glaze,
+            refund = u16.refund,
+            incomeDrop = u16.incomeDrop,
+            lowersBest = u16.lowersBest,
+            lowersLimited = u16.lowersLimited,
+        },
+        function() -- Line: 562; upvalues: doRemove (upval), u13 (val), u16 (val)
+            doRemove(u13, u16)
+        end
+    )
+end
+
+local function storePicked()
+    -- Line: 568
+    -- upvalues: u167 (ref), u158 (ref), Confirm (val), commit (val), u165 (ref), u156 (ref), itemsFor (val)
+    -- upvalues: aimNext (val), EditStack (val), u164 (ref), render (val), showNotice (val), u160 (ref), List (val)
+    -- upvalues: View (val), u170 (ref), u171 (ref), u44 (val), u146 (val), hintText (val)
+    if not u167 and u158 and not Confirm.isOpen() then
+        local v1
+        u167 = true
+
+        commit()
+
+        while u165 do
+            task.wait()
+        end
+
+        local v2 = if not u158 or not (if not u156 then {} else u156.entries)[u158] then
+            nil
+        else
+            itemsFor({u158})
+        local v3 = if not u158 then nil else if not v2 then nil else aimNext(u158)
+        local v4 = v2
+
+        if v4 then
+            local success, err = pcall(EditStack.InvokeServer, EditStack, "Store", v2[1])
+
+            if success then
+                v4 = err
+            else
+                warn((("EditStack Store failed: %*"):format(err)))
+
+                v4 = nil
+            end
+        end
+
+        u167 = false
+
+        if typeof(v4) == "table" then
+            if v4.state and not u164 and not u165 then
+                u156 = v4.state
+                render()
+            end
+
+            if not v4.ok and v4.message then
+                showNotice(v4.message)
+            end
+
+            v1 = v4.ok == true
+        else
+            v1 = false
+        end
+
+        if v1 and v4.stored then
+            u160 = v3
+            u158 = nil
+
+            render()
+
+            if u158 then
+                List.scrollTo(u158)
+            end
+
+            View.playSound("SquishyPopSound")
+
+            u170 = u170 + 1
+            local u95 = u170
+            u171 = os.clock() + 3
+            u44.HintLabel.Text = "In your Inventory"
+            u44.HintLabel.TextColor3 = u146
+
+            task.delay(
+                3,
+                function() -- Line: 171; upvalues: u170 (upval), u95 (val), u44 (upval), hintText (upval)
+                    if u170 == u95 then
+                        u44.HintLabel.Text = hintText()
+                    end
+                end
+            )
+        end
+    end
+end
+
+local function storeTicked()
+    -- Line: 596
+    -- upvalues: u167 (ref), Confirm (val), u161 (ref), commit (val), u165 (ref), itemsFor (val), EditStack (val)
+    -- upvalues: u164 (ref), u156 (ref), render (val), showNotice (val), View (val), u170 (ref), u171 (ref), u44 (val)
+    -- upvalues: u146 (val), hintText (val)
+    if not u167 and not Confirm.isOpen() and next(u161) then
+        u167 = true
+        commit()
+
+        while u165 do
+            task.wait()
+        end
+
+        local v1 = {}
+        local v2 = u161
+        local v3 = nil
+
+        for i in v2, nil, v3 do
+            table.insert(v1, i)
+        end
+
+        table.sort(v1)
+
+        local success, err = pcall(EditStack.InvokeServer, EditStack, "StoreMany", (itemsFor(v1)))
+
+        if success then
+            v2 = err
+        else
+            warn((("EditStack StoreMany failed: %*"):format(err)))
+
+            v2 = nil
+        end
+
+        u167 = false
+        u161 = {}
+
+        if typeof(v2) == "table" then
+            if v2.state and not u164 and not u165 then
+                u156 = v2.state
+                render()
+            end
+
+            if not v2.ok and v2.message then
+                showNotice(v2.message)
+            end
+
+            v1 = v2.ok == true
+        else
+            v1 = false
+        end
+
+        render()
+
+        if v1 and v2.storedCount and 0 < v2.storedCount then
+            View.playSound("SquishyPopSound")
+
+            local v4 = if v2.storedCount ~= 1 then
+                ("%* butters in your Inventory"):format(v2.storedCount)
+            else
+                "1 butter in your Inventory"
+            v3 = if not v2.message then v4 else ("%*. %*"):format(v4, v2.message)
+            u170 = u170 + 1
+            local u100 = u170
+            u171 = os.clock() + 3
+            u44.HintLabel.Text = v3
+            u44.HintLabel.TextColor3 = u146
+
+            task.delay(
+                3,
+                function() -- Line: 171; upvalues: u170 (upval), u100 (val), u44 (upval), hintText (upval)
+                    if u170 == u100 then
+                        u44.HintLabel.Text = hintText()
+                    end
+                end
+            )
+        end
+    end
+end
+
+local function placeStored(a1, a2, a3)
+    -- Line: 630
+    -- upvalues: u167 (ref), commit (val), u165 (ref), EditStack (val), u164 (ref), u156 (ref), render (val)
+    -- upvalues: showNotice (val), View (val), u170 (ref), u171 (ref), u44 (val), u146 (val), hintText (val)
+    -- types: a1: number, a3: number
+    local v1
+
+    if u167 then
+        return
+    end
+
+    u167 = true
+    commit()
+
+    while u165 do
+        task.wait()
+    end
+
+    local v2 = {
+        index = a2.index or a1,
+        name = a2.name,
+        glaze = a2.glaze,
+        unwaxed = a2.unwaxed == true,
+        amount = a3,
+    }
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Place", v2)
+
+    if success then
+        v1 = err
+    else
+        warn((("EditStack Place failed: %*"):format(err)))
+
+        v1 = nil
+    end
+
+    u167 = false
+
+    if typeof(v1) == "table" then
+        if v1.state and not u164 and not u165 then
+            u156 = v1.state
+            render()
+        end
+
+        if not v1.ok and v1.message then
+            showNotice(v1.message)
+        end
+
+        v2 = v1.ok == true
+    else
+        v2 = false
+    end
+
+    if v2 then
+        v2 = v1.placedCount or 1
+        local v3 = if not (v2 > 1) then "Placed" else ("Placed %*"):format(v2)
+        v2 = if v1.placedAt ~= "hands" then
+            if v1.placedAt ~= "top" then
+                ("%* back at the bottom of your tower"):format(v3)
+            else
+                ("%* on top of your tower"):format(v3)
+        else
+            "In your hands: put it on a wax station"
+
+        View.playSound("SatisfyingClick")
+
+        local v4 = if not v1.message then v2 else ("%*. %*"):format(v2, v1.message)
+        u170 = u170 + 1
+        local u107 = u170
+        u171 = os.clock() + 3
+        u44.HintLabel.Text = v4
+        u44.HintLabel.TextColor3 = u146
+
+        task.delay(
+            3,
+            function() -- Line: 171; upvalues: u170 (upval), u107 (val), u44 (upval), hintText (upval)
+                if u170 == u107 then
+                    u44.HintLabel.Text = hintText()
+                end
+            end
+        )
+    end
+end
+
+local function sellStored(a1, a2, a3)
+    -- Line: 661
+    -- upvalues: u167 (ref), commit (val), u165 (ref), EditStack (val), u164 (ref), u156 (ref), render (val)
+    -- upvalues: showNotice (val), View (val), PrettyNumber (val), u170 (ref), u171 (ref), u44 (val), u146 (val)
+    -- upvalues: hintText (val)
+    -- types: a1: number, a3: number
+    local v1
+
+    if u167 then
+        return
+    end
+
+    u167 = true
+    commit()
+
+    while u165 do
+        task.wait()
+    end
+
+    local v2 = {
+        index = a2.index or a1,
+        name = a2.name,
+        glaze = a2.glaze,
+        unwaxed = a2.unwaxed == true,
+        amount = a3,
+    }
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "SellStored", v2)
+
+    if success then
+        v1 = err
+    else
+        warn((("EditStack SellStored failed: %*"):format(err)))
+
+        v1 = nil
+    end
+
+    u167 = false
+
+    if typeof(v1) == "table" then
+        if v1.state and not u164 and not u165 then
+            u156 = v1.state
+            render()
+        end
+
+        if not v1.ok and v1.message then
+            showNotice(v1.message)
+        end
+
+        v2 = v1.ok == true
+    else
+        v2 = false
+    end
+
+    if v2 and v1.sold then
+        View.playSound("SatisfyingClick")
+
+        v2 = ("Sold %* for $%*"):format(v1.sold.count, (PrettyNumber(v1.sold.money)))
+        u170 = u170 + 1
+        local u82 = u170
+        u171 = os.clock() + 3
+        u44.HintLabel.Text = v2
+        u44.HintLabel.TextColor3 = u146
+
+        task.delay(
+            3,
+            function() -- Line: 171; upvalues: u170 (upval), u82 (val), u44 (upval), hintText (upval)
+                if u170 == u82 then
+                    u44.HintLabel.Text = hintText()
+                end
+            end
+        )
+    end
+end
+
+local function bestTowerPrice() -- Line: 684; upvalues: u156 (ref), SquishyInfo (val)
+    local v1
+    local price_2 = 0
+
+    for i, j in if not u156 then {} else u156.entries do
+        v1 = SquishyInfo[j.name]
+
+        if v1 and typeof(v1.price) == "number" and price_2 < v1.price then
+            price_2 = v1.price
+        end
+    end
+
+    return price_2
+end
+
+local function undo()
+    -- Line: 698
+    -- upvalues: u168 (ref), u167 (ref), commit (val), u165 (ref), EditStack (val), u164 (ref), u156 (ref), render (val)
+    -- upvalues: showNotice (val), u172 (ref), u173 (ref), EditStackToast (val), View (val), u169 (ref), showToast (val)
+    local v1, v2
+
+    while u168 do
+        task.wait()
+    end
+
+    if u167 then
+        return
+    end
+
+    u167 = true
+    commit()
+
+    while u165 do
+        task.wait()
+    end
+
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Undo", nil)
+
+    if success then
+        v1 = err
+    else
+        warn((("EditStack Undo failed: %*"):format(err)))
+
+        v1 = nil
+    end
+
+    u167 = false
+
+    if typeof(v1) == "table" then
+        if v1.state and not u164 and not u165 then
+            u156 = v1.state
+            render()
+        end
+
+        if not v1.ok and v1.message then
+            showNotice(v1.message)
+        end
+
+        v2 = v1.ok == true
+    else
+        v2 = false
+    end
+
+    if v2 then
+        u172 = u172 + 1
+        u173 = 0
+        EditStackToast.Visible = false
+
+        View.playSound("SatisfyingClick")
+
+        return
+    end
+
+    if typeof(v1) == "table" and v1.message and not u169 then
+        showToast(v1.message, false)
+    end
+end
+
+local function sortTower(a1)
+    -- Line: 723
+    -- upvalues: u167 (ref), u156 (ref), commit (val), u165 (ref), EditStack (val), u164 (ref), render (val)
+    -- upvalues: showNotice (val), u160 (ref), u158 (ref), u161 (ref), List (val), View (val)
+    -- types: a1: string
+    if not u167 then
+        local v1 = #(if not u156 then {} else u156.entries)
+
+        if not (v1 < 2) then
+            local v2
+            u167 = true
+
+            commit()
+
+            while u165 do
+                task.wait()
+            end
+
+            local success, err = pcall(EditStack.InvokeServer, EditStack, "Sort", a1)
+
+            if success then
+                v1 = err
+            else
+                warn((("EditStack Sort failed: %*"):format(err)))
+
+                v1 = nil
+            end
+
+            u167 = false
+
+            if typeof(v1) == "table" then
+                if v1.state and not u164 and not u165 then
+                    u156 = v1.state
+                    render()
+                end
+
+                if not v1.ok and v1.message then
+                    showNotice(v1.message)
+                end
+
+                v2 = v1.ok == true
+            else
+                v2 = false
+            end
+
+            if v2 then
+                u160 = nil
+                u158 = nil
+                u161 = {}
+
+                render()
+
+                List.scrollTo(
+                    #(if not u156 then {} else u156.entries)
+                )
+
+                View.playSound("UIClickSound")
+            end
+        end
+    end
+end
+
+local function askSort(a1)
+    -- Line: 744
+    -- upvalues: u167 (ref), Confirm (val), List (val), u156 (ref), u147 (val), sortTower (val)
+    -- types: a1: string
+    if not u167 and not Confirm.isOpen() and not List.isDragging() then
+        local v1 = #(if not u156 then {} else u156.entries)
+
+        if not (v1 < 2) then
+            v1 = u147[a1]
+            Confirm.ask(
+                "Sort tower?",
+                v1[1],
+                v1[2],
+                "Sort",
+                function() -- Line: 749; upvalues: sortTower (upval), a1 (val)
+                    task.spawn(sortTower, a1)
+                end
+            )
+        end
+    end
+end
+
+local function stepBack()
+    -- Line: 756
+    -- upvalues: u167 (ref), List (val), u157 (ref), u158 (ref), u164 (ref), commit (val), u160 (ref), View (val)
+    -- upvalues: render (val), u161 (ref), Stored (val)
+    if not u167 and not List.isDragging() then
+        local v1
+
+        if u157 == "move" and u158 then
+            v1 = u158
+
+            if u164 then
+                task.spawn(commit)
+            end
+
+            u158 = nil
+            u160 = nil
+
+            View.playSound("UIClickSound")
+            render()
+
+            return true, List.rowOf(v1)
+        end
+
+        if u157 == "select" and next(u161) then
+            u161 = {}
+            View.playSound("UIClickSound")
+            render()
+
+            return true, nil
+        end
+
+        if u157 == "stored" then
+            v1 = Stored.unpick()
+
+            if v1 then
+                return true, v1
+            end
+        end
+
+        return false, nil
+    end
+
+    return true, nil
+end
+
+local function setMode(a1)
+    -- Line: 791
+    -- upvalues: u157 (ref), commit (val), u160 (ref), u161 (ref), View (val), render (val)
+    -- types: a1: string
+    if u157 == a1 then
+        return
+    end
+
+    task.spawn(commit)
+
+    u160 = nil
+    u157 = a1
+    u161 = {}
+
+    View.playSound("UIClickSound")
+    render()
+end
+
+local function fitToScreen() -- Line: 810; upvalues: EditStackGui (val), u44 (val), Detail (val), View (val)
+    local v1
+    local AbsoluteSize = EditStackGui.AbsoluteSize
+
+    if not (AbsoluteSize.Y < 500) then
+        u44.Size = UDim2.fromScale(0.9, 0.84)
+        u44.Position = UDim2.fromScale(0.5, 0.52)
+        u44.UIAspectRatioConstraint.AspectRatio = 1.42
+    else
+        local v2 = math.min(AbsoluteSize.Y * 0.72, AbsoluteSize.X * 0.75 / 1.6)
+        u44.Size = UDim2.fromOffset(math.floor(v2 * 1.6), (math.floor(v2)))
+        u44.Position = UDim2.fromScale(0.5, 0.54)
+        u44.UIAspectRatioConstraint.AspectRatio = 1.6
+    end
+
+    Detail.setCompact(v1)
+
+    task.defer(function() -- Line: 829; upvalues: View (upval), EditStackGui (upval), u44 (upval)
+        View.squareStuds(EditStackGui, u44.Background)
+    end)
+end
+
+local u205 = {"CountLabel", "IncomeLabel", "HintLabel", "ModeBar", "ListWell", "DetailWell"}
+local u212 = false
+
+local function setLockedView(a1) -- Line: 839; upvalues: u212 (ref), u44 (val), u205 (val); types: a1: boolean
+    local v1
+    u212 = a1
+    u44.LockedPane.Visible = a1
+
+    for i, j in u205 do
+        v1 = u44[j]
+        v1.Visible = not a1
+    end
+end
+
+local function showLockProgress(a1) -- Line: 849; upvalues: LocalPlayer (val), u44 (val); types: a1: number
+    local v1 = LocalPlayer:GetAttribute("EditStackUnlockAt") or 5
+    local Card = u44.LockedPane.Card
+    Card.BodyLabel.Text = ("Stack %* butters on your plate to organize your tower and remove butters."):format(v1)
+    Card.Track.ProgressLabel.Text = ("%*/%* butters"):format(math.min(a1, v1), v1)
+    Card.Track.Fill.Size = UDim2.fromScale(math.clamp(a1 / v1, 0.06, 1), 1)
+end
+
+local function close()
+    -- Line: 858
+    -- upvalues: u169 (ref), Confirm (val), EditStackGui (val), EditStackToast (val), u173 (ref), commit (val)
+    if not u169 then
+        return
+    end
+
+    u169 = false
+    Confirm.close()
+
+    EditStackGui.Visible = false
+    EditStackToast.Visible = os.clock() < u173
+
+    task.spawn(commit)
+end
+
+local function open()
+    -- Line: 868
+    -- upvalues: u169 (ref), Gamepad (val), u212 (ref), u44 (val), u205 (val), u157 (ref), u158 (ref), u160 (ref)
+    -- upvalues: u161 (ref), EditStackToast (val), EditStackGui (val), fitToScreen (val), TweenService (val), View (val)
+    -- upvalues: render (val), EditStack (val), u164 (ref), u165 (ref), u156 (ref), showNotice (val), List (val)
+    local v1
+
+    if u169 then
+        return
+    end
+
+    u169 = true
+    Gamepad.opened()
+
+    u212 = false
+    u44.LockedPane.Visible = false
+
+    for i, j in u205 do
+        v1 = u44[j]
+        v1.Visible = true
+    end
+
+    u157 = "move"
+    u158 = nil
+    u160 = nil
+    u161 = {}
+    EditStackToast.Visible = false
+    EditStackGui.Visible = true
+
+    fitToScreen()
+
+    u44.UIScale.Scale = 0.9
+    TweenService:Create(
+        u44.UIScale,
+        TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+        {Scale = 1}
+    ):Play()
+
+    View.playSound("UIClickSound")
+    render()
+
+    task.spawn(function()
+        -- Line: 886
+        -- upvalues: EditStack (upval), u164 (upval), u165 (upval), u156 (upval), render (upval), showNotice (upval)
+        -- upvalues: List (upval), Gamepad (upval)
+        local v1
+        local v2 = EditStack
+        local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+
+        if success then
+            v1 = err
+        else
+            warn((("EditStack State failed: %*"):format(err)))
+
+            v1 = nil
+        end
+
+        if typeof(v1) == "table" then
+            if v1.state and not u164 and not u165 then
+                u156 = v1.state
+                render()
+            end
+
+            if not v1.ok and v1.message then
+                showNotice(v1.message)
+            end
+
+            if v1.ok == true then end
+        end
+
+        List.scrollToBottom()
+        Gamepad.home(List.rowOf(1))
+    end)
+end
+
+local function openLocked()
+    -- Line: 894
+    -- upvalues: u169 (ref), u212 (ref), u44 (val), u205 (val), EditStackToast (val), EditStackGui (val)
+    -- upvalues: fitToScreen (val), TweenService (val), View (val), showLockProgress (val), u156 (ref), EditStack (val)
+    local v1
+
+    if u169 then
+        return
+    end
+
+    u169 = true
+    u212 = true
+    u44.LockedPane.Visible = true
+
+    for i, j in u205 do
+        v1 = u44[j]
+        v1.Visible = false
+    end
+
+    EditStackToast.Visible = false
+    EditStackGui.Visible = true
+
+    fitToScreen()
+
+    u44.UIScale.Scale = 0.9
+    TweenService:Create(
+        u44.UIScale,
+        TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+        {Scale = 1}
+    ):Play()
+
+    View.playSound("UIClickSound")
+
+    showLockProgress(
+        #(if not u156 then {} else u156.entries)
+    )
+
+    task.spawn(function() -- Line: 907; upvalues: EditStack (upval), u212 (upval), showLockProgress (upval)
+        local v1
+        local v2 = EditStack
+        local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+
+        if success then
+            v1 = err
+        else
+            warn((("EditStack State failed: %*"):format(err)))
+
+            v1 = nil
+        end
+
+        if typeof(v1) == "table" and v1.state and u212 then
+            showLockProgress(#v1.state.entries)
+        end
+    end)
+end
+
+function v2.init(a1)
+    -- Line: 916
+    -- upvalues: u44 (val), u174 (val), EditStackGui (val), EditStackToast (val), Util (val), close (val)
+    -- upvalues: hintText (val), List (val), tapRow (val), u167 (ref), Confirm (val), u164 (ref), u158 (ref)
+    -- upvalues: commit (val), u160 (ref), render (val), moveTo (val), u157 (ref), u156 (ref), u162 (ref), u161 (ref)
+    -- upvalues: u163 (ref), View (val), Gamepad (val), u169 (ref), stepBack (val), Detail (val), askRemove (val)
+    -- upvalues: storePicked (val), storeTicked (val), undo (val), askSort (val), setMode (val), TabText (val)
+    -- upvalues: Stored (val), placeStored (val), sellStored (val), bestTowerPrice (val), UserInputService (val)
+    -- upvalues: GuiService (val), Remotes (val), u165 (ref), EditStack (val), showNotice (val), fitToScreen (val)
+    -- upvalues: LocalPlayer (val), u212 (ref), u173 (ref), open (val), Prompt (val), openLocked (val)
+    local MoveTab = u44.ModeBar.MoveTab
+    local SelectTab = u44.ModeBar.SelectTab
+    u174.on = {
+        outline = true,
+        gradient = MoveTab.UIGradient.Color,
+        stroke = MoveTab.UIStroke.Color,
+        image = MoveTab.ImageTransparency,
+        text = MoveTab.TextLabel.TextColor3,
+    }
+    u174.off = {
+        outline = false,
+        gradient = SelectTab.UIGradient.Color,
+        stroke = SelectTab.UIStroke.Color,
+        image = SelectTab.ImageTransparency,
+        text = SelectTab.TextLabel.TextColor3,
+    }
+    EditStackGui.Visible = false
+    EditStackToast.Visible = false
+
+    Util.registerExclusive(EditStackGui, close)
+
+    u44.HintLabel.Text = hintText()
+    List.setup(
+        u44.ListWell.Scroller,
+        EditStackGui.Templates.Row,
+        EditStackGui,
+        {
+            tap = tapRow,
+            dragStart = function(a1)
+                -- Line: 931
+                -- upvalues: u167 (upval), Confirm (upval), u164 (upval), u158 (upval), commit (upval), u160 (upval)
+                -- upvalues: render (upval)
+                -- types: a1: number
+                if not u167 and not Confirm.isOpen() then
+                    if u164 and u158 ~= a1 then
+                        task.spawn(commit)
+                    end
+
+                    u158 = a1
+                    u160 = nil
+
+                    render()
+                end
+            end,
+            drop = function(a1) -- Line: 942; upvalues: moveTo (upval); types: a1: number
+                moveTo(a1)
+            end,
+            paintStart = function(a1)
+                -- Line: 946
+                -- upvalues: u167 (upval), u157 (upval), Confirm (upval), u156 (upval), u162 (upval), u161 (upval)
+                -- upvalues: u163 (upval), View (upval)
+                -- types: a1: number
+                if not u167
+                    and u157 == "select"
+                    and not Confirm.isOpen()
+                    and (if not u156 then {} else u156.entries)[a1] then
+                    u162 = table.clone(u161)
+                    u163 = not u161[a1]
+
+                    View.playSound("UIClickSound")
+
+                    return true
+                end
+
+                return false
+            end,
+            paintTo = function(a1, a2)
+                -- Line: 955
+                -- upvalues: u162 (upval), u157 (upval), u156 (upval), u161 (upval), u163 (upval), render (upval)
+                -- types: a1: number, a2: number
+                local v1 = u162
+
+                if v1 and u157 == "select" then
+                    local entries = if not u156 then {} else u156.entries
+                    u161 = table.clone(v1)
+
+                    for i = (math.min(a1, a2)), (math.max(a1, a2)) do
+                        if entries[i] and not entries[i].limited then
+                            u161[i] = if not u163 then nil else true
+                        end
+                    end
+
+                    render()
+                end
+            end,
+            paintEnd = function() -- Line: 971; upvalues: u162 (upval)
+                u162 = nil
+            end,
+        }
+    )
+
+    Confirm.setup(u44.Confirm)
+
+    Gamepad.setup(
+        EditStackGui,
+        u44,
+        u44.Confirm,
+        {
+            isOpen = function() -- Line: 977; upvalues: u169 (upval)
+                return u169
+            end,
+            back = stepBack,
+            closeConfirm = Confirm.close,
+            rowOf = List.rowOf,
+        }
+    )
+
+    Detail.setup(
+        u44.DetailWell,
+        {
+            up = function() -- Line: 985; upvalues: u158 (upval), moveTo (upval)
+                if u158 then
+                    moveTo(u158 + 1)
+                end
+            end,
+            down = function() -- Line: 986; upvalues: u158 (upval), moveTo (upval)
+                if u158 then
+                    moveTo(u158 - 1)
+                end
+            end,
+            top = function() -- Line: 987; upvalues: moveTo (upval), u156 (upval)
+                moveTo(
+                    #(if not u156 then {} else u156.entries)
+                )
+            end,
+            bottom = function() -- Line: 988; upvalues: moveTo (upval)
+                moveTo(1)
+            end,
+            remove = function() -- Line: 989; upvalues: u158 (upval), askRemove (upval)
+                if u158 then
+                    task.spawn(
+                        askRemove,
+                        {u158}
+                    )
+                end
+            end,
+            store = function() -- Line: 990; upvalues: storePicked (upval)
+                task.spawn(storePicked)
+            end,
+            storeTicked = function() -- Line: 991; upvalues: storeTicked (upval)
+                task.spawn(storeTicked)
+            end,
+            removeTicked = function() -- Line: 992; upvalues: u161 (upval), askRemove (upval)
+                local v1 = {}
+
+                for i in u161 do
+                    table.insert(v1, i)
+                end
+
+                table.sort(v1)
+                task.spawn(askRemove, v1)
+            end,
+            clear = function() -- Line: 1002; upvalues: u161 (upval), render (upval)
+                u161 = {}
+                render()
+            end,
+            undo = function() -- Line: 1006; upvalues: undo (upval)
+                task.spawn(undo)
+            end,
+            sort = askSort,
+        }
+    )
+
+    u44.CloseButton.Activated:Connect(close)
+
+    MoveTab.Activated:Connect(function() -- Line: 1011; upvalues: setMode (upval)
+        setMode("move")
+    end)
+
+    SelectTab.Activated:Connect(function() -- Line: 1012; upvalues: setMode (upval)
+        setMode("select")
+    end)
+
+    u44.ModeBar.StoredTab.Activated:Connect(function() -- Line: 1013; upvalues: setMode (upval)
+        setMode("stored")
+    end)
+
+    TabText.setup(
+        {
+            u44.ModeBar.MoveTab.TextLabel,
+            u44.ModeBar.SelectTab.TextLabel,
+            u44.ModeBar.StoredTab.TextLabel,
+        },
+        u44.ModeBar.StoredTab.TextLabel
+    )
+
+    Stored.setup(
+        u44.ListWell,
+        u44.DetailWell,
+        EditStackGui.Templates.Row,
+        {
+            place = function(a1, a2, a3) -- Line: 1016; upvalues: placeStored (upval); types: a1: number, a3: number
+                task.spawn(placeStored, a1, a2, a3)
+            end,
+            sell = function(a1, a2, a3) -- Line: 1019; upvalues: sellStored (upval); types: a1: number, a3: number
+                task.spawn(sellStored, a1, a2, a3)
+            end,
+            bestPrice = bestTowerPrice,
+        }
+    )
+
+    EditStackToast.UndoButton.Activated:Connect(function() -- Line: 1024; upvalues: undo (upval)
+        task.spawn(undo)
+    end)
+
+    UserInputService.InputBegan:Connect(function(a1, a2)
+        -- Line: 1028
+        -- upvalues: u169 (upval), u157 (upval), u158 (upval), Confirm (upval), GuiService (upval), moveTo (upval)
+        -- upvalues: askRemove (upval)
+        -- types: a1: userdata, a2: boolean
+        if u169
+            and not a2
+            and u157 == "move"
+            and u158
+            and not Confirm.isOpen()
+            and not GuiService.SelectedObject then
+            if a1.KeyCode == Enum.KeyCode.Up then
+                moveTo(u158 + 1)
+                return
+            end
+
+            if a1.KeyCode == Enum.KeyCode.Down then
+                moveTo(u158 - 1)
+                return
+            end
+
+            if a1.KeyCode == Enum.KeyCode.Delete then
+                task.spawn(
+                    askRemove,
+                    {u158}
+                )
+            end
+        end
+    end)
+
+    ;(Remotes:WaitForChild("UpdateSquishyStack")).OnClientEvent:Connect(function()
+        -- Line: 1041
+        -- upvalues: u169 (upval), u167 (upval), u164 (upval), u165 (upval), List (upval), EditStack (upval)
+        -- upvalues: u156 (upval), render (upval), showNotice (upval)
+        if u169 and not u167 and not u164 and not u165 and not List.isDragging() then
+            task.spawn(function()
+                -- Line: 1043
+                -- upvalues: EditStack (upval), u164 (upval), u165 (upval), u156 (upval), render (upval)
+                -- upvalues: showNotice (upval)
+                local v1
+                local v2 = EditStack
+                local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+
+                if success then
+                    v1 = err
+                else
+                    warn((("EditStack State failed: %*"):format(err)))
+
+                    v1 = nil
+                end
+
+                if typeof(v1) ~= "table" then
+                    return
+                end
+
+                if v1.state and not u164 and not u165 then
+                    u156 = v1.state
+                    render()
+                end
+
+                if not v1.ok and v1.message then
+                    showNotice(v1.message)
+                end
+
+                if v1.ok == true then end
+            end)
+        end
+    end)
+
+    ;(EditStackToast:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 1049
+        -- upvalues: EditStackToast (upval), View (upval)
+        if EditStackToast.Visible then
+            task.defer(View.squareStuds, EditStackToast, EditStackToast.Background)
+        end
+    end)
+
+    ;(EditStackGui:GetPropertyChangedSignal("AbsoluteSize")):Connect(function()
+        -- Line: 1055
+        -- upvalues: u169 (upval), fitToScreen (upval)
+        if u169 then
+            fitToScreen()
+        end
+    end)
+
+    u44.LockedPane.OkButton.Activated:Connect(close)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("EditStackUnlocked")):Connect(function()
+        -- Line: 1064
+        -- upvalues: u169 (upval), u212 (upval), LocalPlayer (upval), Confirm (upval), EditStackGui (upval)
+        -- upvalues: EditStackToast (upval), u173 (upval), commit (upval), open (upval)
+        if u169 and u212 and LocalPlayer:GetAttribute("EditStackUnlocked") then
+            if u169 then
+                u169 = false
+                Confirm.close()
+
+                EditStackGui.Visible = false
+                EditStackToast.Visible = os.clock() < u173
+
+                task.spawn(commit)
+            end
+
+            open()
+        end
+    end)
+
+    Prompt.start(open, close, openLocked)
+end
+
+return v2
