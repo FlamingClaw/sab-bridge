@@ -1,0 +1,12 @@
+#1795644866619 PINKYSAYSG OK in 0.01s
+PetSocialWax	0	
+WaxHelpWasOff	false	
+PetLongWax	0	
+WaxingCount	0	
+PetWaxSpeed	0	
+DailyBoostEndsAt	0	
+FriendBoost	15	
+DailyBoostMult	1	
+WaxHelpOff	false	
+OfflineBoosts		
+WaxStations	4	
