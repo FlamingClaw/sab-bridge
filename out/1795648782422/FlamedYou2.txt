@@ -1,0 +1,2 @@
+#1795648782422 FlamedYou2 OK in 2.24s
+FlamedYou2	claimAll ->	{ [1] = true, [2] = { ok = true, text = "Claimed 3 prizes!", }, n = 2, }	| ready	3	->	0	| free claimed	10	| holding	nil	| goldenpulls	2
