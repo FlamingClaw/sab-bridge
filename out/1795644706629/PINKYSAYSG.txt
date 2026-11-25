@@ -1,0 +1,14 @@
+#1795644706629 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	reason:	nothing ticked - pick a butter in the BUTTERS tab	| busy	true	pulling the lever for a quest...	| mode	sell (pulls go on), campfire waits	| camp	false
+pullLeft	35	pullDue	true	nextAt-now	1795616684	pulls done by farm	24
+targets	0
+log	15:10:26 v28 loaded
+log	15:10:26 catalog: 64 butters in 12 rarities
+log	15:10:26 START
+log	15:10:26 started by itself
+log	15:10:34 CLAIMED Thanksgiving daily quest bonus
+log	15:10:34 QUEST: pulling the lever 57 times (Auto Roll's own pulls do not count)
+log	15:10:40 learned the Epic order from its crate
+log	15:10:40 Bakery Crate is waiting on your stand
+log	15:11:26 collect pad: Collector.CollectorPart (score 80)
+log	15:11:27 COLLECTED (CollectorPart) +$4.66M
