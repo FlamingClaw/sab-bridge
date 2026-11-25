@@ -1,0 +1,11 @@
+#1795641979814 o_oFlame3 OK in 6.86s
+divine targets:	MintChocoButter(9000s), SoufflePancakeButter(9000s), PistachioButter(9000s), PeachButter(9000s), StrawberryDaifukuButter(9000s)
+AutoRollRules now:	adv:;butters:PeachButter,PistachioButter,SoufflePancakeButter,MintChocoButter,StrawberryDaifukuButter,ApplePieButter,SushiButter;crates:PicnicCrate,DotonboriCrate
+AR on:	true
+log	14:25:13 COLLECTED (CollectorPart) no cash change seen
+log	14:26:03 COLLECTED (CollectorPart) +$6.15Sx
+log	14:26:24 auto roll now stops on 7 butters and 2 crates
+log	14:26:25 Dotonbori Crate found waiting on your stand
+log	14:26:26 OPENED Dotonbori Crate -> Ramen Butter (no window)
+log	14:26:30 SOLD Ramen Butter
+log	14:26:30 ROLL SoufflePancakeButter [Divine] = TARGET
