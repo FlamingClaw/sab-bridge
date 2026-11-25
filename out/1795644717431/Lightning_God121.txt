@@ -1,0 +1,11 @@
+#1795644717431 Lightning_God121 OK in 0.12s
+Lightning_God121	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	665	fps	20
+pass rank	10	points	1650	bonusReady	false	open:	pull60 45/60
+help:	helped 0 waxes here | none to help right now
+log	15:09:59 QUEST: pulling the lever 48 times (Auto Roll's own pulls do not count)
+log	15:10:15 learned the Sugar Rush order from its crate
+log	15:10:15 Sugar Rush Crate is waiting on your stand
+log	15:10:51 collect pad: Collector.CollectorPart (score 80)
+log	15:10:52 COLLECTED (CollectorPart) +$1.67Qa
+log	15:11:53 COLLECTED (CollectorPart) +$971.66T
