@@ -1,6 +1,6 @@
---id:1795640430201
-local B = ...
-local r = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction
-local ok, v = pcall(function() return r:InvokeServer("state") end)
-B.post("tgstate", B.ser(ok and v or ("ERR " .. tostring(v)), 6, 200))
-print("ok", ok, type(v))
+--id:1795640971367
+--to:all
+print("upgrading to bridge v3 in 3s")
+task.delay(3, function()
+  loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/bridge.lua?t=" .. tick()))()
+end)
