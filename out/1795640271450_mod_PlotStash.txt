@@ -1,0 +1,67 @@
+-- DATA
+{
+  add = function(function: 0xf123155dd877dd92),
+  clear = function(function: 0x9c152104151fb4ce),
+  partsOf = function(function: 0x5307d315895827fa),
+  remove = function(function: 0xd3b49654943eceee),
+}
+
+-- DECOMPILED
+-- Script path: game:GetService("ReplicatedStorage").Modules.PlotStash
+-- Decompile time: 3.55 ms
+
+local v1 = {}
+local u4 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+function v1.add(a1, a2, a3) -- Line: 13; upvalues: u4 (val); types: a1: userdata, a2: userdata, a3: boolean
+    local v1 = u4[a1] or {}
+    u4[a1] = v1
+    v1[a2] = a3
+end
+
+function v1.remove(a1, a2) -- Line: 19; upvalues: u4 (val); types: a1: userdata, a2: userdata
+    local v1 = u4[a1]
+
+    if v1 then
+        v1[a2] = nil
+    end
+end
+
+function v1.clear(a1) -- Line: 27; upvalues: u4 (val); types: a1: userdata
+    u4[a1] = nil
+end
+
+function v1.partsOf(a1, a2) -- Line: 32; upvalues: u4 (val); types: a1: userdata, a2: boolean?
+    local v1 = {}
+    local v2 = u4[a1]
+
+    if not v2 then
+        return v1
+    end
+
+    local v3 = nil
+    local v4 = nil
+
+    for i, j in v2, v3, v4 do
+        if not a2 then
+            for k, n in i:GetDescendants() do
+                if n:IsA("BasePart") then
+                    table.insert(v1, n)
+                end
+            end
+        elseif j then
+            for m, i5 in i:GetDescendants() do
+                if i5:IsA("BasePart") then
+                    table.insert(v1, i5)
+                end
+            end
+        end
+    end
+
+    return v1
+end
+
+return v1
