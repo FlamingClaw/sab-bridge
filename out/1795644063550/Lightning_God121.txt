@@ -1,0 +1,4 @@
+#1795644063550 Lightning_God121 OK in 0.00s
+Lightning_God121	pullLeft	49	nextAt-now	-2182	arPaused	nil	AR.busy	false	S.busy	false	msg	open: Pull the lever 60 times 11/60
+pullDue	true
+lever prompt	Workspace.Plots.4.Lever.Wheel.ProximityPrompt	true	wheel	Workspace.Plots.4.Lever.Wheel
