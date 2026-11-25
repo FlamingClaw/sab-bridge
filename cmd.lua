@@ -1,17 +1,11 @@
---id:1795641485880
+--id:1795641613144
 --to:FlamedYou2
-local G = getgenv()
-if not G.SAB then
-  task.spawn(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/SAB_Farm.lua?t=" .. tick()))() end)
-end
-local t0 = os.clock()
-while not (G.SAB and G.SAB.S and G.SAB.S.running ~= nil) and os.clock() - t0 < 60 do task.wait(1) end
-local SAB = G.SAB
-if not SAB then print("CHURN did not load in 60s") return end
-SAB.CFG.Help = true
-task.wait(8)
-print(B.me, "CHURN", SAB.S.alive, "running", SAB.S.running, "Help", SAB.CFG.Help, "Quests", SAB.CFG.Quests)
-pcall(SAB.QX.refresh)
-print("quests:", SAB.QX.msg, "pullLeft", SAB.QX.pullLeft, "collectLeft", SAB.QX.collectLeft)
-local L = SAB.logAll and SAB.logAll() or {}
-if type(L) == "table" then for i = math.max(1, #L - 12), #L do print("log", L[i]) end else print("log", tostring(L):sub(-1500)) end
+local SAB = getgenv().SAB
+local tg = select(2, pcall(function() return game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state") end))
+local q = {}
+for _, x in ipairs(type(tg)=="table" and tg.quests or {}) do q[#q+1] = ("%s %d/%d%s"):format(x.id, x.progress or 0, x.goal or 0, x.claimed and " claimed" or (x.done and " DONE" or "")) end
+print(B.me, "points", tg.points, "rank", tg.rank, "bonusReady", tg.bonusReady)
+print(table.concat(q, ", "))
+print("running", SAB.S.running, "msg", SAB.QX.msg)
+local L = SAB.logAll
+for i = math.max(1, #L - 15), #L do print("log", typeof(L[i]) == "table" and (L[i].t or L[i][2] or B.ser(L[i],2)) or L[i]) end
