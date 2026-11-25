@@ -2446,6 +2446,12 @@ S.quest_pull = function() -- a lever quest: Auto Roll paused, the farm pulls, bu
     sim(60)
     expect(W.leverPulls == p0, "and no more pulls")
 end
+S.quest_pull_nohold = function() -- a background PC window: holding the lever does nothing, the trigger works
+    local W, SAB = setup({ holdBroken = true, quests = { tasks = { q("pull50", "pull", 10, 0) } } })
+    start(SAB)
+    sim(80)
+    expect(W.tasks[1].done, "the lever quest got done without holding (" .. W.tasks[1].progress .. "/10, " .. W.leverPulls .. " pulls)")
+end
 S.quest_pull_ask = function() -- the game asks before rolling away a butter: never rolled away
     local W, SAB = setup({ quests = { ask = true, tasks = { q("pull50", "pull", 10, 0) } } })
     W.putOnPad("CookieButter")
