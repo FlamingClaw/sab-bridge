@@ -1,5 +1,5 @@
---id:1795642484072
---to:o_oFlame3
+--id:1795642499580
+--to:PINKYSAYSG
 local Players = game:GetService("Players")
 local LP = Players.LocalPlayer
 local MINE = { o_oFlame3 = true, FlamedYou2 = true, PINKYSAYSG = true, Lightning_God121 = true }
