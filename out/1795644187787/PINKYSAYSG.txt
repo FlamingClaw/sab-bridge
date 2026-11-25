@@ -1,0 +1,12 @@
+#1795644187787 PINKYSAYSG OK in 30.01s
+PINKYSAYSG	Teams	true	AutoBuild	true	AutoFuse	false	PetBuy	false	PetWish	false	Lite	true	Calm	true	| fps	22	mem	726
+teams:		|		|		|	
+log	14:58:31 HELPED Axilomary's wax (station 6)
+log	14:58:34 QUEST: pulling the lever 60 times (Auto Roll's own pulls do not count)
+log	14:59:25 collect pad: Collector.CollectorPart (score 80)
+log	14:59:26 COLLECTED (CollectorPart) +$4.65M
+log	15:00:06 could not sit at the campfire
+log	15:00:12 SAT at the campfire (+150% cash)
+log	15:01:56 COLLECTED (CollectorPart) +$6.14M
+log	15:02:12 HELPED Axilomary's wax (station 1)
+log	15:02:56 COLLECTED (CollectorPart) +$993.21K
