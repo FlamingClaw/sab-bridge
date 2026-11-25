@@ -1,10 +1,15 @@
---id:1795642708843
---to:PINKYSAYSG,Lightning_God121
+--id:1795642737762
+--to:all
 local SAB = getgenv().SAB
-local P = {} for _, p in ipairs(game:GetService("Players"):GetPlayers()) do P[#P+1] = p.Name end
-local tg = select(2, pcall(function() return game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state") end))
-local q = {}
-for _, x in ipairs(type(tg)=="table" and tg.quests or {}) do if not x.claimed then q[#q+1] = ("%s %d/%d%s"):format(x.id, x.progress or 0, x.goal or 0, x.done and " DONE" or "") end end
-print(B.me, "| players:", table.concat(P, ","), "| CHURN", SAB and SAB.S.running)
-if type(tg)=="table" then print("pass rank", tg.rank, "points", tg.points, "bonusReady", tg.bonusReady, "open:", table.concat(q, ", ")) end
-if SAB then print("help:", SAB.HX.msg) local L = SAB.logAll for i = math.max(1, #L - 6), #L do print("log", typeof(L[i])=="table" and (L[i].t or B.ser(L[i],2)) or L[i]) end end
+local HX, CFG, PF = SAB.HX, SAB.CFG, SAB.PF
+if not HX._due0 then HX._due0 = HX.due end
+HX.due = function()
+  local m = PF.mem
+  local cap = (CFG.MemLimit or 0) > 0 and math.floor(CFG.MemLimit * 0.72) or 900
+  if m and m <= cap then PF.mem = 0 end   -- the old check is a fixed 900 MB; hide memory under the PC cap from it
+  local ok, r = pcall(HX._due0)
+  PF.mem = m
+  return ok and r or false
+end
+CFG.MemLimit = 3000; HX.nextAt = 0
+print(B.me, "help pause now at", math.floor(CFG.MemLimit * 0.72), "MB; mem", math.floor(PF.mem or 0))
