@@ -1,0 +1,11 @@
+#1795644992189 FlamedYou2 OK in 0.10s
+FlamedYou2	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	816	fps	33
+pass rank	10	points	1760	bonusReady	false	open:	none
+help:	helped 32 waxes here | none to help right now
+log	15:11:02 COLLECTED (CollectorPart) +$8.33Qa
+log	15:12:02 COLLECTED (CollectorPart) +$7.91Qa
+log	15:13:02 COLLECTED (CollectorPart) +$8.33Qa
+log	15:14:02 COLLECTED (CollectorPart) +$8.33Qa
+log	15:15:02 COLLECTED (CollectorPart) +$8.33Qa
+log	15:16:02 COLLECTED (CollectorPart) +$8.33Qa
