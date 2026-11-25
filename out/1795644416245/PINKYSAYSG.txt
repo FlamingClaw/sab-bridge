@@ -1,0 +1,19 @@
+#1795644416245 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	reason:	no result on pad (auto-roll running)	| busy	false		| mode	keep+wax (quest), campfire waits	| camp	false
+pullLeft	57	pullDue	false	nextAt-now	1795616686	pulls done by farm	110
+targets	58
+log	14:58:24 started by itself
+log	14:58:29 HELPED Axilomary's wax (station 1)
+log	14:58:31 HELPED Axilomary's wax (station 6)
+log	14:58:34 QUEST: pulling the lever 60 times (Auto Roll's own pulls do not count)
+log	14:59:25 collect pad: Collector.CollectorPart (score 80)
+log	14:59:26 COLLECTED (CollectorPart) +$4.65M
+log	15:00:06 could not sit at the campfire
+log	15:00:12 SAT at the campfire (+150% cash)
+log	15:01:56 COLLECTED (CollectorPart) +$6.14M
+log	15:02:12 HELPED Axilomary's wax (station 1)
+log	15:02:56 COLLECTED (CollectorPart) +$993.21K
+log	15:03:56 COLLECTED (CollectorPart) +$1.05M
+log	15:04:57 COLLECTED (CollectorPart) +$1.1M
+log	15:05:57 COLLECTED (CollectorPart) +$1.05M
+log	15:06:58 COLLECTED (CollectorPart) +$1.05M
