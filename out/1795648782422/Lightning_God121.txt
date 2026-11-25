@@ -1,0 +1,2 @@
+#1795648782422 Lightning_God121 OK in 2.28s
+Lightning_God121	claimAll ->	{ [1] = true, [2] = { ok = true, text = "Claimed 3 prizes!", }, n = 2, }	| ready	3	->	0	| free claimed	10	| holding	nil	| goldenpulls	2
