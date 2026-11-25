@@ -1,0 +1,8 @@
+#1795641833851 o_oFlame3 OK in 9.28s
+o_oFlame3	CHURN	true	running	true	Help	true	Quests	true
+quests:	all quests done for today	pullLeft	0	collectLeft	0
+log	14:23:58 v28 loaded
+log	14:23:58 catalog: 64 butters in 12 rarities
+log	14:23:58 START
+log	14:23:58 started by itself
+log	14:23:59 HELPED PremiumCurry's wax (station 1)
