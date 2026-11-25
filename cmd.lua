@@ -1,13 +1,13 @@
---id:1795649016127
---to:all
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/71c17b06face10b250a661839eb872f58ad20a09/SAB_Farm.lua"))() end)
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/71c17b06face10b250a661839eb872f58ad20a09/altboot.lua"))() end)
-end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 100 do task.wait(1) end
-task.wait(6)
-local T = G.SAB_TEAM
-print(B.me, G.SAB_ALT_BOOT and "deployed" or "timeout", "ref", tostring(G.SAB_ALT_REF):sub(1, 8), "| CHURN alt tab", G.SAB and G.SAB.U and G.SAB.U.alt ~= nil, "| team v" .. tostring(T and T.version), T and T.ui.built and "tab drawn" or "tab not drawn", "| mode", T and T.mode)
+--id:1795649054345
+--to:o_oFlame3
+local T = getgenv().SAB_TEAM
+pcall(T.paint)
+local U = getgenv().SAB.U
+local out = {}
+for _, d in ipairs(U.alt:GetDescendants()) do
+  if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Text ~= "" then
+    local vis = true local p = d while p and p ~= U.alt do if p:IsA("GuiObject") and not p.Visible then vis = false break end p = p.Parent end
+    if vis then out[#out+1] = d.Text end
+  end
+end
+print(table.concat(out, "\n"))
