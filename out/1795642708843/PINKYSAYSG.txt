@@ -1,0 +1,11 @@
+#1795642708843 PINKYSAYSG OK in 0.12s
+PINKYSAYSG	| players:	PINKYSAYSG,FlamedYou2,o_oFlame3,Lightning_God121	| CHURN	true
+pass rank	7	points	1120	bonusReady	false	open:	collect25 9/25, stack6 4/6, pull60 0/60
+help:	helped 28 waxes here | none to help right now
+log	14:37:37 COLLECTED (CollectorPart) +$150.34K
+log	14:37:38 HELPED Dee's wax (station 11)
+log	14:37:40 HELPED Dee's wax (station 15)
+log	14:37:42 HELPED Dee's wax (station 21)
+log	14:37:53 COLLECTED (CollectorPart) +$125.28K
+log	14:38:08 COLLECTED (CollectorPart) +$125.28K
+log	14:38:23 COLLECTED (CollectorPart) +$125.28K
