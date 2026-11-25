@@ -1,13 +1,3 @@
---id:1795649054345
---to:o_oFlame3
-local T = getgenv().SAB_TEAM
-pcall(T.paint)
-local U = getgenv().SAB.U
-local out = {}
-for _, d in ipairs(U.alt:GetDescendants()) do
-  if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Text ~= "" then
-    local vis = true local p = d while p and p ~= U.alt do if p:IsA("GuiObject") and not p.Visible then vis = false break end p = p.Parent end
-    if vis then out[#out+1] = d.Text end
-  end
-end
-print(table.concat(out, "\n"))
+--id:1795649087795
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f8754b30b423e978df906aefa5f58e39e1c19d3f/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
