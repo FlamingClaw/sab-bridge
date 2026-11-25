@@ -1,3 +1,7 @@
---id:1795648837687
---to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/8479b1616a5c84166c94574671b901025f90b2f2/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
+--id:1795648874098
+--to:o_oFlame3
+local T = getgenv().SAB_TEAM
+if not T then print(B.me, "NO TEAM") return end
+print(B.me, "team v" .. T.version, T.role, "| mode:", T.mode, "| gifts", T.gifts)
+for _, s in ipairs(T.peers()) do print("  peer", s.name, "fresh", s.fresh, "free", s.free, "stations", s.stations, "holding", s.holding, "seated", s.seated, "rank", s.rank, "pts", s.points) end
+for i = math.max(1, #T.log - 5), #T.log do print("  log", T.log[i]) end
