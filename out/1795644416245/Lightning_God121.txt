@@ -1,0 +1,19 @@
+#1795644416245 Lightning_God121 OK in 0.00s
+Lightning_God121	reason:	nothing ticked - pick a butter in the BUTTERS tab	| busy	true	pulling the lever for a quest...	| mode	sell (pulls go on), campfire waits	| camp	false
+pullLeft	45	pullDue	true	nextAt-now	1795616683	pulls done by farm	72
+targets	0
+log	14:58:24 started by itself
+log	14:59:25 collect pad: Collector.CollectorPart (score 80)
+log	14:59:26 COLLECTED (CollectorPart) +$3.67Qa
+log	15:00:07 could not sit at the campfire
+log	15:00:14 SAT at the campfire (+200% cash)
+log	15:01:55 BOUGHT Strawberry Matcha Butter for $0 via zap
+log	15:01:57 WAXED Strawberry Matcha Butter #1 at 1 via hold
+log	15:01:57 INDEX: Strawberry Matcha Butter is waxing - it counts once it finishes, not buying it again
+log	15:01:57 QUEST: pulling the lever 49 times (Auto Roll's own pulls do not count)
+log	15:02:00 COLLECTED (CollectorPart) +$5.41Qa
+log	15:02:01 ROLL MuffinButter [Epic] = TARGET
+log	15:03:00 COLLECTED (CollectorPart) +$925.39T
+log	15:04:00 COLLECTED (CollectorPart) +$925.39T
+log	15:05:01 COLLECTED (CollectorPart) +$925.39T
+log	15:06:01 COLLECTED (CollectorPart) +$925.39T
