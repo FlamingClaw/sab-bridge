@@ -1,0 +1,18 @@
+#1795641691759 FlamedYou2 OK in 0.07s
+HX msg:	helped 0 waxes here | none to help right now	nextAt in	1795615635
+plot	2	2
+plot	3	3
+plot	4	4
+plot	5	5
+plot	6	6
+plot	1	1
+stations seen	6	with wax attrs	0
+log	14:20:15 COLLECTED (CollectorPart) +$2.28Qa
+log	14:20:30 COLLECTED (CollectorPart) +$1.9Qa
+log	14:20:45 COLLECTED (CollectorPart) +$1.9Qa
+log	14:20:56 CLAIMED Thanksgiving quest: Collect your cash 10 times (+70)
+log	14:21:04 learned the Picnic order from its crate
+log	14:21:04 Picnic Crate is waiting on your stand
+log	14:21:05 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+log	14:21:10 Picnic Crate found waiting on your stand
+log	14:21:12 SOLD Cantaloupe Butter
