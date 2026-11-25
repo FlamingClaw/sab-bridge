@@ -1,0 +1,517 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler
+-- Decompile time: 16.39 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local MainGui = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local TradeRequest = Remotes:WaitForChild("TradeRequest")
+local TradeEvent = Remotes:WaitForChild("TradeEvent")
+local u39 = (ReplicatedStorage:WaitForChild("Assets")):WaitForChild("GivePrompt")
+local u52 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Fx = require((script.Parent:WaitForChild("PetHandler")):WaitForChild("Fx"))
+local Panel = require(script:WaitForChild("Panel"))
+local Result = require(script:WaitForChild("Result"))
+local LeverZone = require(script:WaitForChild("LeverZone"))
+local OffToggle = require(script:WaitForChild("OffToggle"))
+local TradeInviteGui = MainGui:WaitForChild("TradeInviteGui")
+local Well = TradeInviteGui:WaitForChild("Well")
+local Body = Well:WaitForChild("Body")
+local Title = TradeInviteGui:WaitForChild("Title")
+local TextLabel = Title:WaitForChild("TextLabel")
+local HeaderIcon = Title:WaitForChild("HeaderIcon")
+local u121 = Well:WaitForChild("YesButton")
+local NoThanksButton = Well:WaitForChild("NoThanksButton")
+local v1 = {}
+local u127 = {}
+local u128 = false
+local u129 = {}
+local u130 = nil
+local u131 = nil
+
+local function request(a1, ...)
+    -- Line: 74
+    -- upvalues: u128 (ref), TradeRequest (val), Fx (val), u52 (val)
+    -- types: a1: string
+    local v1 = a1 == "cancel"
+
+    if u128 and not v1 then
+        return nil
+    end
+
+    if not v1 then
+        u128 = true
+    end
+
+    local success, err = pcall(TradeRequest.InvokeServer, TradeRequest, a1, ...)
+
+    if not v1 then
+        u128 = false
+    end
+
+    if not success then
+        warn((("[TradeHandler] %* failed: %*"):format(a1, err)))
+        return nil
+    end
+
+    if typeof(err) ~= "table" then
+        return nil
+    end
+
+    if not err.ok and err.reason then
+        Fx.play("FailedSound")
+        u52.alert(err.reason)
+
+        return err
+    end
+
+    if err.ok and err.text then
+        u52.alert(err.text)
+    end
+
+    return err
+end
+
+local function updatePrompts() -- Line: 101; upvalues: LocalPlayer (val), u127 (val)
+    local v1
+    local v2 = false
+
+    if LocalPlayer:GetAttribute("SquishyEquipped") == nil then
+        v2 = false
+
+        if LocalPlayer:GetAttribute("TradingWith") == nil then
+            v2 = not LocalPlayer:GetAttribute("InTutorial")
+                and not LocalPlayer:GetAttribute("TradeRequestsOff")
+                    and not LocalPlayer:GetAttribute("AtOwnLever")
+        end
+    end
+
+    local v3 = nil
+    local v4 = nil
+
+    for i, j in u127, v3, v4 do
+        v1 = v2
+
+        if v1 then
+            v1 = false
+
+            if i:GetAttribute("Loaded") == true then
+                v1 = not i:GetAttribute("InTutorial") and i:GetAttribute("TradingWith") == nil
+            end
+        end
+
+        j.Enabled = v1
+    end
+end
+
+local function attachPrompt(a1, a2)
+    -- Line: 119
+    -- upvalues: u39 (val), u127 (val), LocalPlayer (val), Players (val), request (val), updatePrompts (val)
+    -- types: a1: userdata, a2: userdata
+    if a2:FindFirstChild("TradePrompt") then
+        return
+    end
+
+    local v1 = u39:Clone()
+    v1.Name = "TradePrompt"
+    v1.ActionText = "Trade"
+    v1.ObjectText = ""
+    v1.Parent = a2
+    u127[a1] = v1
+
+    v1.Triggered:Connect(function(a1_2)
+        -- Line: 130
+        -- upvalues: LocalPlayer (upval), a1 (val), Players (upval), request (upval)
+        if a1_2 == LocalPlayer and a1.Parent == Players then
+            request("invite", a1)
+        end
+    end)
+
+    updatePrompts()
+end
+
+local u138 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function onOtherCharacter(a1, a2)
+    -- Line: 141
+    -- upvalues: u138 (val), attachPrompt (val)
+    -- types: a1: userdata, a2: userdata
+    if u138[a2] then
+        return
+    end
+
+    u138[a2] = true
+    local HumanoidRootPart = a2:FindFirstChild("HumanoidRootPart")
+
+    if HumanoidRootPart and HumanoidRootPart:IsA("BasePart") then
+        attachPrompt(a1, HumanoidRootPart)
+    end
+
+    a2.ChildAdded:Connect(function(a1_2) -- Line: 152; upvalues: attachPrompt (upval), a1 (val)
+        if a1_2.Name == "HumanoidRootPart" and a1_2:IsA("BasePart") then
+            attachPrompt(a1, a1_2)
+        end
+    end)
+end
+
+local function onOtherPlayer(a1)
+    -- Line: 159
+    -- upvalues: LocalPlayer (val), onOtherCharacter (val), updatePrompts (val)
+    -- types: a1: userdata
+    if a1 == LocalPlayer then
+        return
+    end
+
+    if a1.Character then
+        onOtherCharacter(a1, a1.Character)
+    end
+
+    a1.CharacterAdded:Connect(function(a1_2) -- Line: 166; upvalues: onOtherCharacter (upval), a1 (val)
+        onOtherCharacter(a1, a1_2)
+    end)
+
+    ;(a1:GetPropertyChangedSignal("Character")):Connect(function()
+        -- Line: 171
+        -- upvalues: a1 (val), onOtherCharacter (upval)
+        if a1.Character then
+            onOtherCharacter(a1, a1.Character)
+        end
+    end)
+
+    for i, j in {"Loaded", "InTutorial", "TradingWith", "TradeRequestsOff"} do
+        (a1:GetAttributeChangedSignal(j)):Connect(updatePrompts)
+    end
+end
+
+local function answer(a1)
+    -- Line: 182
+    -- upvalues: u130 (ref), u131 (ref), u52 (val), TradeInviteGui (val), LocalPlayer (val), request (val)
+    -- types: a1: boolean
+    local v1 = u130
+
+    if not v1 then
+        return
+    end
+
+    u130 = nil
+    u131.close()
+    u52.releaseGamepad(TradeInviteGui)
+
+    if not v1.dropped and not LocalPlayer:GetAttribute("TradeRequestsOff") then
+        request("answer", v1.userId, a1)
+    end
+end
+
+local function dropAll(a1)
+    -- Line: 197
+    -- upvalues: u129 (val), u130 (ref), u131 (ref), u52 (val), TradeInviteGui (val), LocalPlayer (val), request (val)
+    -- types: a1: boolean
+    table.clear(u129)
+
+    local v1 = u130
+
+    if v1 and not v1.dropped then
+        v1.dropped = true
+
+        if a1 then
+            v1 = u130
+
+            if not v1 then
+                return
+            end
+
+            u130 = nil
+            u131.close()
+            u52.releaseGamepad(TradeInviteGui)
+
+            if not v1.dropped then
+                if LocalPlayer:GetAttribute("TradeRequestsOff") then
+                    return
+                end
+
+                request("answer", v1.userId, false)
+            end
+        end
+    end
+end
+
+local function pump()
+    -- Line: 211
+    -- upvalues: u130 (ref), u131 (ref), u129 (val), MainGui (val), u52 (val), LocalPlayer (val), TextLabel (val)
+    -- upvalues: HeaderIcon (val), Body (val), u121 (val)
+    local v1
+
+    while true do
+        task.wait(0.5)
+
+        v1 = os.clock()
+
+        if not u130 then
+            for i = #u129, 1, -1 do
+                if u129[i].expires < v1 then
+                    table.remove(u129, i)
+                end
+            end
+
+            if #u129 > 0
+                and MainGui.Enabled
+                and not u52.blocked()
+                and not u52.anyPanelOpen("TradeInvite")
+                and LocalPlayer:GetAttribute("TradingWith") == nil
+                and not LocalPlayer:GetAttribute("TradeRequestsOff") then
+                v1 = table.remove(u129, 1)
+                u130 = v1
+                TextLabel.Text = v1.name
+                HeaderIcon.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v1.userId)
+                HeaderIcon.Visible = true
+                Body.Text = "Wants to trade pets with you!"
+
+                u131.open()
+                u52.focusGamepad(u121)
+            end
+        elseif u130.expires < v1 then
+            u130 = nil
+            u131.close()
+        end
+    end
+end
+
+local function onInvite(a1, a2, a3) -- Line: 247; upvalues: LocalPlayer (val), u129 (val), u130 (ref)
+    if typeof(a1) == "number" and typeof(a2) == "string" and typeof(a3) == "number" then
+        if LocalPlayer:GetAttribute("TradeRequestsOff") then
+            return
+        end
+
+        for i = #u129, 1, -1 do
+            if u129[i].userId == a1 then
+                table.remove(u129, i)
+            end
+        end
+
+        if u130 and u130.userId == a1 then
+            u130.expires = os.clock() + a3
+            return
+        end
+
+        table.insert(
+            u129,
+            {userId = a1, name = a2, expires = os.clock() + a3}
+        )
+    end
+end
+
+function v1.init(a1)
+    -- Line: 270
+    -- upvalues: u131 (ref), u52 (val), TradeInviteGui (val), Panel (val), request (val), Result (val), u121 (val)
+    -- upvalues: u130 (ref), LocalPlayer (val), NoThanksButton (val), OffToggle (val), u129 (val), TradeEvent (val)
+    -- upvalues: onInvite (val), updatePrompts (val), LeverZone (val), Players (val), onOtherPlayer (val), u127 (val)
+    -- upvalues: pump (val)
+    u131 = u52.newPanel("TradeInvite", TradeInviteGui)
+    Panel.init(request)
+    Result.init()
+
+    u121.Activated:Connect(function()
+        -- Line: 275
+        -- upvalues: u52 (upval), u130 (upval), u131 (upval), TradeInviteGui (upval), LocalPlayer (upval)
+        -- upvalues: request (upval)
+        u52.click()
+
+        local v1 = u130
+
+        if not v1 then
+            return
+        end
+
+        u130 = nil
+        u131.close()
+        u52.releaseGamepad(TradeInviteGui)
+
+        if not v1.dropped then
+            if LocalPlayer:GetAttribute("TradeRequestsOff") then
+                return
+            end
+
+            request("answer", v1.userId, true)
+        end
+    end)
+
+    NoThanksButton.Activated:Connect(function()
+        -- Line: 280
+        -- upvalues: u52 (upval), u130 (upval), u131 (upval), TradeInviteGui (upval), LocalPlayer (upval)
+        -- upvalues: request (upval)
+        u52.click()
+
+        local v1 = u130
+
+        if not v1 then
+            return
+        end
+
+        u130 = nil
+        u131.close()
+        u52.releaseGamepad(TradeInviteGui)
+
+        if not v1.dropped then
+            if LocalPlayer:GetAttribute("TradeRequestsOff") then
+                return
+            end
+
+            request("answer", v1.userId, false)
+        end
+    end)
+
+    OffToggle.init(
+        TradeInviteGui,
+        function()
+            -- Line: 286
+            -- upvalues: u130 (upval), u131 (upval), u52 (upval), TradeInviteGui (upval), LocalPlayer (upval)
+            -- upvalues: request (upval)
+            local v1 = u130
+
+            if not v1 then
+                return
+            end
+
+            u130 = nil
+            u131.close()
+            u52.releaseGamepad(TradeInviteGui)
+
+            if not v1.dropped then
+                if LocalPlayer:GetAttribute("TradeRequestsOff") then
+                    return
+                end
+
+                request("answer", v1.userId, false)
+            end
+        end,
+        function() -- Line: 288; upvalues: u129 (upval), u130 (upval)
+            table.clear(u129)
+
+            local v1 = u130
+
+            if v1 then
+                if v1.dropped then
+                    return
+                end
+
+                v1.dropped = true
+            end
+        end
+    )
+
+    ;(LocalPlayer:GetAttributeChangedSignal("TradeRequestsOff")):Connect(function()
+        -- Line: 293
+        -- upvalues: LocalPlayer (upval), u129 (upval), u130 (upval), u131 (upval), u52 (upval), TradeInviteGui (upval)
+        -- upvalues: request (upval)
+        if LocalPlayer:GetAttribute("TradeRequestsOff") then
+            table.clear(u129)
+
+            local v1 = u130
+
+            if v1 then
+                if v1.dropped then
+                    return
+                end
+
+                v1.dropped = true
+                v1 = u130
+
+                if not v1 then
+                    return
+                end
+
+                u130 = nil
+                u131.close()
+                u52.releaseGamepad(TradeInviteGui)
+
+                if not v1.dropped then
+                    if LocalPlayer:GetAttribute("TradeRequestsOff") then
+                        return
+                    end
+
+                    request("answer", v1.userId, false)
+                end
+            end
+        end
+    end)
+
+    ;(TradeInviteGui:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 300
+        -- upvalues: TradeInviteGui (upval), u130 (upval), u131 (upval), u52 (upval), LocalPlayer (upval)
+        -- upvalues: request (upval)
+        if not TradeInviteGui.Visible and u130 then
+            local v1 = u130
+
+            if not v1 then
+                return
+            end
+
+            u130 = nil
+            u131.close()
+            u52.releaseGamepad(TradeInviteGui)
+
+            if not v1.dropped then
+                if LocalPlayer:GetAttribute("TradeRequestsOff") then
+                    return
+                end
+
+                request("answer", v1.userId, false)
+            end
+        end
+    end)
+
+    TradeEvent.OnClientEvent:Connect(function(a1, a2, a3, a4)
+        -- Line: 306
+        -- upvalues: onInvite (upval), Panel (upval), Result (upval), u52 (upval)
+        if a1 == "invite" then
+            onInvite(a2, a3, a4)
+            return
+        end
+
+        if a1 == "state" and typeof(a2) == "table" then
+            Panel.show(a2)
+            return
+        end
+
+        if a1 ~= "closed" then
+            if a1 == "notice" and typeof(a2) == "string" then
+                u52.alert(a2)
+            end
+
+            return
+        end
+
+        local v1, v2, v3 = Panel.summary()
+        Panel.hide()
+
+        local v4 = if typeof(a4) ~= "table" then {} else a4
+        local show = Result.show
+        local v5 = a3 == true
+
+        show(if typeof(a2) ~= "string" then "Trade cancelled" else a2, v5, v4, v1, v2, v3)
+    end)
+
+    for i, j in {"SquishyEquipped", "TradingWith", "InTutorial", "TradeRequestsOff", "AtOwnLever"} do
+        (LocalPlayer:GetAttributeChangedSignal(j)):Connect(updatePrompts)
+    end
+
+    LeverZone.start()
+
+    for k, n in Players:GetPlayers() do
+        onOtherPlayer(n)
+    end
+
+    Players.PlayerAdded:Connect(onOtherPlayer)
+
+    Players.PlayerRemoving:Connect(function(a1) -- Line: 338; upvalues: u127 (upval)
+        u127[a1] = nil
+    end)
+
+    task.spawn(pump)
+end
+
+return v1
