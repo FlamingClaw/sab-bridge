@@ -1,0 +1,14 @@
+#1795647665067 o_oFlame3 OK in 0.01s
+o_oFlame3	rolls seen	15:38:01	->	15:43:03	MintChocoButter=6, PistachioButter=4, SoufflePancakeButter=3, StrawberryDaifukuButter=1, SushiButter=2
+pad now:	1
+log	15:51:04 COLLECTED (CollectorPart) +$7.92Sx
+log	15:52:04 COLLECTED (CollectorPart) +$7.92Sx
+log	15:53:04 COLLECTED (CollectorPart) +$7.92Sx
+log	15:53:59 health: 28 fps, 776 MB (peak 1119)
+log	15:54:04 COLLECTED (CollectorPart) +$7.92Sx
+log	15:55:04 COLLECTED (CollectorPart) +$7.92Sx
+log	15:56:04 COLLECTED (CollectorPart) +$7.92Sx
+log	15:57:05 COLLECTED (CollectorPart) +$7.92Sx
+log	15:58:05 COLLECTED (CollectorPart) +$7.52Sx
+log	15:59:05 COLLECTED (CollectorPart) +$7.92Sx
+log	16:00:01 SAT at the campfire (+100% cash)
