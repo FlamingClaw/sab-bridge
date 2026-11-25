@@ -1,0 +1,697 @@
+-- Script path: game:GetService("CorePackages").Packages._Index.ServiceContractsProto.ServiceContractsProto.roblox.apppageplatform.shared.v1beta1.game_pass_data
+-- Decompile time: 28.59 ms
+
+local proto = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+local typeRegistry = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
+local u19 = {}
+local timestamp = require(script.Parent.Parent.Parent.Parent.Parent.google.protobuf.timestamp)
+
+require(script.Parent.custom_options)
+
+local u36 = {}
+u36.__index = u36
+
+function u36.new(a1) -- Line: 100; upvalues: u36 (val); types: a1: table?
+    local v1 = {type = if a1 == nil then "" else if a1.type ~= nil then a1.type else ""}
+    v1.amount_in_robux = if a1 == nil then
+        0
+    else
+        if a1.amount_in_robux ~= nil then a1.amount_in_robux else 0
+    v1.percent = if a1 == nil then 0 else if a1.percent ~= nil then a1.percent else 0
+
+    return (setmetatable(v1, u36))
+end
+
+function u36:encode() -- Line: 108; upvalues: proto (val)
+    local v1, v2
+    local v3 = buffer.create(0)
+    local v4 = 0
+
+    if self.type ~= nil and self.type ~= "" then
+        v1, v2 = proto.writeTag(v3, v4, 1, proto.wireTypes.lengthDelimited)
+        v1, v2 = proto.writeString(v1, v2, self.type)
+        v3 = v1
+        v4 = v2
+    end
+
+    if self.amount_in_robux ~= nil and self.amount_in_robux ~= 0 then
+        v1, v2 = proto.writeTag(v3, v4, 2, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.amount_in_robux)
+        v3 = v1
+        v4 = v2
+    end
+
+    if self.percent ~= nil and self.percent ~= 0 then
+        v1, v2 = proto.writeTag(v3, v4, 3, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.percent)
+        v3 = v1
+        v4 = v2
+    end
+
+    v1 = buffer.create(v4)
+    buffer.copy(v1, 0, v3, 0, v4)
+
+    return v1
+end
+
+function u36.decode(a1) -- Line: 132; upvalues: u36 (val), proto (val); types: a1: buffer
+    local v1, v2, v3, v4, v5
+    local v6 = u36.new()
+    local v7 = 0
+    local v8 = a1
+
+    while v7 < buffer.len(v8) do
+        v3, v4, v5 = proto.readTag(v8, v7)
+        v1 = v3
+        v2 = v4
+        v7 = v5
+
+        if v2 ~= proto.wireTypes.varint then
+            if v2 ~= proto.wireTypes.lengthDelimited then
+                if v2 == proto.wireTypes.i32 then
+                    v4, v5 = proto.readFixed32(v8, v7)
+                    v7 = v5
+                elseif v2 ~= proto.wireTypes.i64 then
+                    error("Unsupported wire type: " .. v2)
+                else
+                    v4, v5 = proto.readFixed64(v8, v7)
+                    v7 = v5
+                end
+            elseif v1 ~= 1 then
+                v4, v5 = proto.readVarInt(v8, v7)
+                v7 = v5 + v4
+            else
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+                v6.type = buffer.tostring(v4)
+            end
+        elseif v1 == 2 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.amount_in_robux = v4
+        elseif v1 ~= 3 then
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+        else
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.percent = v4
+        end
+    end
+
+    return v6
+end
+
+function u36:jsonEncode() -- Line: 185
+    local v1 = {}
+
+    if self.type ~= nil and self.type ~= "" then
+        v1.type = self.type
+    end
+
+    if self.amount_in_robux ~= nil and self.amount_in_robux ~= 0 then
+        v1.amountInRobux = self.amount_in_robux
+    end
+
+    if self.percent ~= nil and self.percent ~= 0 then
+        v1.percent = self.percent
+    end
+
+    return v1
+end
+
+function u36.jsonDecode(a1) -- Line: 203; upvalues: u36 (val); types: a1: table
+    local v1 = u36.new()
+
+    if a1.type ~= nil then
+        v1.type = a1.type
+    end
+
+    if a1.amount_in_robux ~= nil then
+        v1.amount_in_robux = a1.amount_in_robux
+    end
+
+    if a1.amountInRobux ~= nil then
+        v1.amount_in_robux = a1.amountInRobux
+    end
+
+    if a1.percent ~= nil then
+        v1.percent = a1.percent
+    end
+
+    return v1
+end
+
+u36.descriptor = {name = "PriceDiscountDetail", fullName = "roblox.apppageplatform.shared.v1beta1.PriceDiscountDetail"}
+u19.PriceDiscountDetail = u36
+
+typeRegistry.default:register(u19.PriceDiscountDetail)
+
+local u48 = {}
+u48.__index = u48
+
+function u48.new(a1) -- Line: 239; upvalues: u48 (val); types: a1: table?
+    local v1 = {id = if a1 == nil then "" else if a1.id ~= nil then a1.id else ""}
+    v1.display_name = if a1 == nil then
+        ""
+    else
+        if a1.display_name ~= nil then a1.display_name else ""
+    v1.price = if a1 == nil then 0 else if a1.price ~= nil then a1.price else 0
+    v1.product_id = if a1 == nil then 0 else if a1.product_id ~= nil then a1.product_id else 0
+    v1.is_owned = if a1 == nil then false else if a1.is_owned ~= nil then a1.is_owned else false
+    v1.display_icon_image_asset_id = if a1 == nil then
+        0
+    else
+        if a1.display_icon_image_asset_id ~= nil then a1.display_icon_image_asset_id else 0
+    v1.display_description = if a1 == nil then
+        ""
+    else
+        if a1.display_description ~= nil then a1.display_description else ""
+    v1.price_discount_details = if a1 == nil then
+        {}
+    else
+        if a1.price_discount_details ~= nil then a1.price_discount_details else {}
+    v1.user_base_price_in_robux = if a1 == nil then
+        0
+    else
+        if a1.user_base_price_in_robux ~= nil then a1.user_base_price_in_robux else 0
+    v1.is_discounted = if a1 == nil then
+        false
+    else
+        if a1.is_discounted ~= nil then a1.is_discounted else false
+    v1.can_configure = if a1 == nil then
+        false
+    else
+        if a1.can_configure ~= nil then a1.can_configure else false
+    v1.created_time = if a1 == nil then
+        nil
+    else
+        if a1.created_time ~= nil then a1.created_time else nil
+    v1.updated_time = if a1 == nil then
+        nil
+    else
+        if a1.updated_time ~= nil then a1.updated_time else nil
+    v1.total_up_votes = if a1 == nil then
+        nil
+    else
+        if a1.total_up_votes ~= nil then a1.total_up_votes else nil
+    v1.total_down_votes = if a1 == nil then
+        nil
+    else
+        if a1.total_down_votes ~= nil then a1.total_down_votes else nil
+    v1.user_vote = if a1 == nil then nil else if a1.user_vote ~= nil then a1.user_vote else nil
+    v1.is_purchasable = if a1 == nil then
+        false
+    else
+        if a1.is_purchasable ~= nil then a1.is_purchasable else false
+
+    return (setmetatable(v1, u48))
+end
+
+function u48:encode() -- Line: 269; upvalues: proto (val)
+    local v1, v2, v3
+    local v4 = buffer.create(0)
+    local v5 = 0
+
+    if self.id ~= nil and self.id ~= "" then
+        v1, v2 = proto.writeTag(v4, v5, 1, proto.wireTypes.lengthDelimited)
+        v1, v2 = proto.writeString(v1, v2, self.id)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.display_name ~= nil and self.display_name ~= "" then
+        v1, v2 = proto.writeTag(v4, v5, 2, proto.wireTypes.lengthDelimited)
+        v1, v2 = proto.writeString(v1, v2, self.display_name)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.price ~= nil and self.price ~= 0 then
+        v1, v2 = proto.writeTag(v4, v5, 3, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.price)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.product_id ~= nil and self.product_id ~= 0 then
+        v1, v2 = proto.writeTag(v4, v5, 4, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.product_id)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.is_owned then
+        v1, v2 = proto.writeTag(v4, v5, 5, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, if not self.is_owned then 0 else 1)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.display_icon_image_asset_id ~= nil and self.display_icon_image_asset_id ~= 0 then
+        v1, v2 = proto.writeTag(v4, v5, 6, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.display_icon_image_asset_id)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.display_description ~= nil and self.display_description ~= "" then
+        v1, v2 = proto.writeTag(v4, v5, 7, proto.wireTypes.lengthDelimited)
+        v1, v2 = proto.writeString(v1, v2, self.display_description)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.price_discount_details ~= nil and #self.price_discount_details > 0 then
+        local v6, v7, v8
+
+        for i, j in self.price_discount_details do
+            v7 = j:encode()
+            v8, v6 = proto.writeTag(v4, v5, 8, proto.wireTypes.lengthDelimited)
+            v8, v6 = proto.writeBuffer(v8, v6, v7, buffer.len(v7))
+            v4 = v8
+            v5 = v6
+        end
+    end
+
+    if self.user_base_price_in_robux ~= nil and self.user_base_price_in_robux ~= 0 then
+        v1, v2 = proto.writeTag(v4, v5, 9, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.user_base_price_in_robux)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.is_discounted then
+        v1, v2 = proto.writeTag(v4, v5, 10, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, if not self.is_discounted then 0 else 1)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.can_configure then
+        v1, v2 = proto.writeTag(v4, v5, 11, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, if not self.can_configure then 0 else 1)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.created_time ~= nil then
+        v1 = self.created_time:encode()
+        v2, v3 = proto.writeTag(v4, v5, 12, proto.wireTypes.lengthDelimited)
+        v2, v3 = proto.writeBuffer(v2, v3, v1, buffer.len(v1))
+        v4 = v2
+        v5 = v3
+    end
+
+    if self.updated_time ~= nil then
+        v1 = self.updated_time:encode()
+        v2, v3 = proto.writeTag(v4, v5, 13, proto.wireTypes.lengthDelimited)
+        v2, v3 = proto.writeBuffer(v2, v3, v1, buffer.len(v1))
+        v4 = v2
+        v5 = v3
+    end
+
+    if self.total_up_votes ~= nil then
+        v1, v2 = proto.writeTag(v4, v5, 14, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.total_up_votes)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.total_down_votes ~= nil then
+        v1, v2 = proto.writeTag(v4, v5, 15, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, self.total_down_votes)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.user_vote ~= nil then
+        v1, v2 = proto.writeTag(v4, v5, 16, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, if not self.user_vote then 0 else 1)
+        v4 = v1
+        v5 = v2
+    end
+
+    if self.is_purchasable then
+        v1, v2 = proto.writeTag(v4, v5, 17, proto.wireTypes.varint)
+        v1, v2 = proto.writeVarInt(v1, v2, if not self.is_purchasable then 0 else 1)
+        v4 = v1
+        v5 = v2
+    end
+
+    v1 = buffer.create(v5)
+    buffer.copy(v1, 0, v4, 0, v5)
+
+    return v1
+end
+
+function u48.decode(a1)
+    -- Line: 368
+    -- upvalues: u48 (val), proto (val), u19 (val), timestamp (val)
+    -- types: a1: buffer
+    local v1, v2, v3, v4, v5
+    local v6 = u48.new()
+    local v7 = 0
+    local v8 = a1
+
+    while v7 < buffer.len(v8) do
+        v3, v4, v5 = proto.readTag(v8, v7)
+        v1 = v3
+        v2 = v4
+        v7 = v5
+
+        if v2 ~= proto.wireTypes.varint then
+            if v2 ~= proto.wireTypes.lengthDelimited then
+                if v2 == proto.wireTypes.i32 then
+                    v4, v5 = proto.readFixed32(v8, v7)
+                    v7 = v5
+                elseif v2 ~= proto.wireTypes.i64 then
+                    error("Unsupported wire type: " .. v2)
+                else
+                    v4, v5 = proto.readFixed64(v8, v7)
+                    v7 = v5
+                end
+            elseif v1 == 1 then
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+                v6.id = buffer.tostring(v4)
+            elseif v1 == 2 then
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+                v6.display_name = buffer.tostring(v4)
+            elseif v1 == 7 then
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+                v6.display_description = buffer.tostring(v4)
+            elseif v1 == 8 then
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+
+                table.insert(v6.price_discount_details, (u19.PriceDiscountDetail.decode(v4)))
+            elseif v1 == 12 then
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+                v6.created_time = timestamp.Timestamp.decode(v4)
+            elseif v1 ~= 13 then
+                v4, v5 = proto.readVarInt(v8, v7)
+                v7 = v5 + v4
+            else
+                v4, v5 = proto.readBuffer(v8, v7)
+                v7 = v5
+                v6.updated_time = timestamp.Timestamp.decode(v4)
+            end
+        elseif v1 == 3 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.price = v4
+        elseif v1 == 4 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.product_id = v4
+        elseif v1 == 5 then
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+            v4 = v4 ~= 0
+            v6.is_owned = v4
+        elseif v1 == 6 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.display_icon_image_asset_id = v4
+        elseif v1 == 9 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.user_base_price_in_robux = v4
+        elseif v1 == 10 then
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+            v4 = v4 ~= 0
+            v6.is_discounted = v4
+        elseif v1 == 11 then
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+            v4 = v4 ~= 0
+            v6.can_configure = v4
+        elseif v1 == 14 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.total_up_votes = v4
+        elseif v1 == 15 then
+            v4, v5 = proto.readVarIntI64(v8, v7)
+            v7 = v5
+            v6.total_down_votes = v4
+        elseif v1 == 16 then
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+            v4 = v4 ~= 0
+            v6.user_vote = v4
+        elseif v1 ~= 17 then
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+        else
+            v4, v5 = proto.readVarInt(v8, v7)
+            v7 = v5
+            v4 = v4 ~= 0
+            v6.is_purchasable = v4
+        end
+    end
+
+    return v6
+end
+
+function u48:jsonEncode() -- Line: 491
+    local v1 = {}
+
+    if self.id ~= nil and self.id ~= "" then
+        v1.id = self.id
+    end
+
+    if self.display_name ~= nil and self.display_name ~= "" then
+        v1.displayName = self.display_name
+    end
+
+    if self.price ~= nil and self.price ~= 0 then
+        v1.price = self.price
+    end
+
+    if self.product_id ~= nil and self.product_id ~= 0 then
+        v1.productId = self.product_id
+    end
+
+    if self.is_owned then
+        v1.isOwned = self.is_owned
+    end
+
+    if self.display_icon_image_asset_id ~= nil and self.display_icon_image_asset_id ~= 0 then
+        v1.displayIconImageAssetId = self.display_icon_image_asset_id
+    end
+
+    if self.display_description ~= nil and self.display_description ~= "" then
+        v1.displayDescription = self.display_description
+    end
+
+    if self.price_discount_details ~= nil then
+        local v2 = #self.price_discount_details
+
+        if v2 > 0 then
+            v2 = {}
+
+            for i, j in self.price_discount_details do
+                table.insert(v2, (j:jsonEncode()))
+            end
+
+            v1.priceDiscountDetails = v2
+        end
+    end
+
+    if self.user_base_price_in_robux ~= nil and self.user_base_price_in_robux ~= 0 then
+        v1.userBasePriceInRobux = self.user_base_price_in_robux
+    end
+
+    if self.is_discounted then
+        v1.isDiscounted = self.is_discounted
+    end
+
+    if self.can_configure then
+        v1.canConfigure = self.can_configure
+    end
+
+    if self.created_time ~= nil then
+        v1.createdTime = self.created_time:jsonEncode()
+    end
+
+    if self.updated_time ~= nil then
+        v1.updatedTime = self.updated_time:jsonEncode()
+    end
+
+    if self.total_up_votes ~= nil then
+        v1.totalUpVotes = self.total_up_votes
+    end
+
+    if self.total_down_votes ~= nil then
+        v1.totalDownVotes = self.total_down_votes
+    end
+
+    if self.user_vote ~= nil then
+        v1.userVote = self.user_vote
+    end
+
+    if self.is_purchasable then
+        v1.isPurchasable = self.is_purchasable
+    end
+
+    return v1
+end
+
+function u48.jsonDecode(a1) -- Line: 569; upvalues: u48 (val), u19 (val), timestamp (val); types: a1: table
+    local v1
+    local v2 = u48.new()
+
+    if a1.id ~= nil then
+        v2.id = a1.id
+    end
+
+    if a1.display_name ~= nil then
+        v2.display_name = a1.display_name
+    end
+
+    if a1.displayName ~= nil then
+        v2.display_name = a1.displayName
+    end
+
+    if a1.price ~= nil then
+        v2.price = a1.price
+    end
+
+    if a1.product_id ~= nil then
+        v2.product_id = a1.product_id
+    end
+
+    if a1.productId ~= nil then
+        v2.product_id = a1.productId
+    end
+
+    if a1.is_owned ~= nil then
+        v2.is_owned = a1.is_owned
+    end
+
+    if a1.isOwned ~= nil then
+        v2.is_owned = a1.isOwned
+    end
+
+    if a1.display_icon_image_asset_id ~= nil then
+        v2.display_icon_image_asset_id = a1.display_icon_image_asset_id
+    end
+
+    if a1.displayIconImageAssetId ~= nil then
+        v2.display_icon_image_asset_id = a1.displayIconImageAssetId
+    end
+
+    if a1.display_description ~= nil then
+        v2.display_description = a1.display_description
+    end
+
+    if a1.displayDescription ~= nil then
+        v2.display_description = a1.displayDescription
+    end
+
+    if a1.price_discount_details ~= nil then
+        v1 = {}
+
+        for i, j in a1.price_discount_details do
+            table.insert(v1, (u19.PriceDiscountDetail.jsonDecode(j)))
+        end
+
+        v2.price_discount_details = v1
+    end
+
+    if a1.priceDiscountDetails ~= nil then
+        v1 = {}
+
+        for k, n in a1.priceDiscountDetails do
+            table.insert(v1, (u19.PriceDiscountDetail.jsonDecode(n)))
+        end
+
+        v2.price_discount_details = v1
+    end
+
+    if a1.user_base_price_in_robux ~= nil then
+        v2.user_base_price_in_robux = a1.user_base_price_in_robux
+    end
+
+    if a1.userBasePriceInRobux ~= nil then
+        v2.user_base_price_in_robux = a1.userBasePriceInRobux
+    end
+
+    if a1.is_discounted ~= nil then
+        v2.is_discounted = a1.is_discounted
+    end
+
+    if a1.isDiscounted ~= nil then
+        v2.is_discounted = a1.isDiscounted
+    end
+
+    if a1.can_configure ~= nil then
+        v2.can_configure = a1.can_configure
+    end
+
+    if a1.canConfigure ~= nil then
+        v2.can_configure = a1.canConfigure
+    end
+
+    if a1.created_time ~= nil then
+        v2.created_time = timestamp.Timestamp.jsonDecode(a1.created_time)
+    end
+
+    if a1.createdTime ~= nil then
+        v2.created_time = timestamp.Timestamp.jsonDecode(a1.createdTime)
+    end
+
+    if a1.updated_time ~= nil then
+        v2.updated_time = timestamp.Timestamp.jsonDecode(a1.updated_time)
+    end
+
+    if a1.updatedTime ~= nil then
+        v2.updated_time = timestamp.Timestamp.jsonDecode(a1.updatedTime)
+    end
+
+    if a1.total_up_votes ~= nil then
+        v2.total_up_votes = a1.total_up_votes
+    end
+
+    if a1.totalUpVotes ~= nil then
+        v2.total_up_votes = a1.totalUpVotes
+    end
+
+    if a1.total_down_votes ~= nil then
+        v2.total_down_votes = a1.total_down_votes
+    end
+
+    if a1.totalDownVotes ~= nil then
+        v2.total_down_votes = a1.totalDownVotes
+    end
+
+    if a1.user_vote ~= nil then
+        v2.user_vote = a1.user_vote
+    end
+
+    if a1.userVote ~= nil then
+        v2.user_vote = a1.userVote
+    end
+
+    if a1.is_purchasable ~= nil then
+        v2.is_purchasable = a1.is_purchasable
+    end
+
+    if a1.isPurchasable ~= nil then
+        v2.is_purchasable = a1.isPurchasable
+    end
+
+    return v2
+end
+
+u48.descriptor = {name = "GamePassData", fullName = "roblox.apppageplatform.shared.v1beta1.GamePassData"}
+u19.GamePassData = u48
+
+typeRegistry.default:register(u19.GamePassData)
+
+return {PriceDiscountDetail = u19.PriceDiscountDetail, GamePassData = u19.GamePassData}
