@@ -1,0 +1,4429 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.SquishyHandler
+-- Decompile time: 221.12 ms
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer.PlayerGui
+local AssetService = game:GetService("AssetService")
+
+game:GetService("CollectionService")
+
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HapticEffect = Instance.new("HapticEffect")
+HapticEffect.Type = Enum.HapticEffectType.UIHover
+HapticEffect.Looped = false
+HapticEffect.Position = Vector3.new(0, 0, 0)
+HapticEffect.Radius = 1
+HapticEffect.Parent = workspace
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Assets = ReplicatedStorage:WaitForChild("Assets")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local StackIncome = require(Modules:WaitForChild("StackIncome"))
+local GiveRules = require(Modules:WaitForChild("GiveRules"))
+local LocalToppings = require(Modules:WaitForChild("LocalToppings"))
+local TweenService = game:GetService("TweenService")
+local PlotHandler = require(script.Parent:WaitForChild("PlotHandler"))
+
+require(Modules:WaitForChild("PrettyNumber"))
+
+local Abbreviate = require(Modules:WaitForChild("Abbreviate"))
+local u110 = require((ReplicatedStorage:WaitForChild("Packages")):WaitForChild("ClientEffects"))
+local u119 = require(script.Parent:WaitForChild("SettingsHandler"))
+local ToppingCullHandler = require(script.Parent:WaitForChild("ToppingCullHandler"))
+local SquishStatus = require(script:WaitForChild("SquishStatus"))
+local SquishDeform = require(script:WaitForChild("SquishDeform"))
+local u142 = 4
+
+local function readSquishVersion() -- Line: 56
+    local Attribute = workspace:GetAttribute("SquishVersion")
+
+    if typeof(Attribute) == "number" then
+        return Attribute
+    end
+
+    return 4
+end
+
+local u144 = nil
+local u145 = nil
+local u147 = Random.new()
+local u149 = OverlapParams.new()
+u149.FilterType = Enum.RaycastFilterType.Include
+
+game:GetService("MarketplaceService")
+
+local u159 = {}
+local u160 = {SquishyStack = {}, InPlateBounds = false, Climbing = false}
+u160.Configs = {
+    PUFF_STRENGTH = Vector3.new(1.7000000476837158, 2, 1),
+    SQUISH_STRENGTH = 5,
+    SQUISH_RADIUS = 8,
+    SQUISH_INTERPOLATION = 0.1,
+    RISE_INTERPOLATION = 0.03,
+}
+u160.PreloadedMeshes = {
+    ButterSquishy = {
+        meshContent = Content.fromAssetId(73903411555951),
+        waxMeshContent = Content.fromAssetId(97506734056168),
+        originalWaxMeshContent = Content.fromAssetId(86004428772179),
+    },
+}
+
+local function preloadMesh(a1) -- Line: 201; upvalues: AssetService (val), u160 (val); types: a1: table
+    local AdjacentFaces, FaceVertices_7, PUFF_STRENGTH, PUFF_STRENGTH_2, SQUISH_RADIUS_2, SQUISH_RADIUS_3,
+        SQUISH_RADIUS_4, SQUISH_STRENGTH, SQUISH_STRENGTH_2, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11
+    a1.originalMesh = AssetService:CreateMeshPartAsync(
+        a1.meshContent,
+        {}
+    )
+    a1.originalWaxMesh = AssetService:CreateMeshPartAsync(
+        a1.originalWaxMeshContent,
+        {}
+    )
+    local v12 = AssetService:CreateEditableMeshAsync(
+        a1.meshContent,
+        {}
+    )
+    local success, err = pcall(function() -- Line: 208; upvalues: AssetService (upval), a1 (val)
+        return AssetService:CreateEditableMeshAsync(
+            a1.waxMeshContent,
+            {}
+        )
+    end)
+
+    if not success then
+        v12:Destroy()
+        error(err)
+    end
+
+    a1.squishedMesh = AssetService:CreateMeshPartAsync(
+        Content.fromObject(v12),
+        {}
+    )
+    a1.squishedWaxMesh = AssetService:CreateMeshPartAsync(
+        Content.fromObject(err),
+        {}
+    )
+    local v13 = v12:GetSize()
+
+    err:GetSize()
+
+    a1.meshSize = v12:GetSize()
+    a1.waxMeshSize = err:GetSize()
+
+    err:MergeVertices(0.0001)
+
+    for i, j in v12:GetVertices() do
+        v11 = v12:GetPosition(j)
+        SQUISH_STRENGTH_2 = u160.Configs.SQUISH_STRENGTH
+        SQUISH_RADIUS_4 = u160.Configs.SQUISH_RADIUS
+        PUFF_STRENGTH_2 = u160.Configs.PUFF_STRENGTH
+        v2 = (math.sin((math.rad(90 - (math.abs(v11.Y)) / (v13.Y / 2) * 90))))
+            * math.sign(v11.X)
+            * (PUFF_STRENGTH_2.X * 0.5)
+        v3 = 0
+
+        if v11.Y < 0 then
+            v3 = math.sin((math.rad(90 - (math.abs(v11.Z)) / (v13.Z / 2) * 90)))
+                * -1
+                * PUFF_STRENGTH_2.Y
+        end
+
+        v11 = v11
+            + Vector3.new(v2, v3, (math.sin((math.rad(90 - (math.abs(v11.Y)) / (v13.Y / 2) * 90)))) * math.sign(v11.Z) * PUFF_STRENGTH_2.Z)
+                * 0.5
+        v11 = v11
+            - (Vector3.new(0, SQUISH_STRENGTH_2 * (1 - (math.clamp(v11.Magnitude / SQUISH_RADIUS_4, 0, 1))), 0))
+
+        v12:SetPosition(j, v11)
+    end
+
+    v12 = err:GetFaces()
+    local v14 = {}
+    local v15 = nil
+    local v16 = nil
+
+    for k, n in v12, v15, v16 do
+        FaceVertices_7 = err:GetFaceVertices(n)
+        v1 = Vector3.new(0, 0, 0)
+
+        for m, i5 in FaceVertices_7 do
+            v1 = v1 + err:GetPosition(i5)
+        end
+
+        if #FaceVertices_7 > 0 then
+            v1 = v1 / #FaceVertices_7
+        end
+
+        v14[tostring(n)] = v1
+    end
+
+    local v17 = {}
+    v16 = nil
+    local v18 = nil
+
+    for i6, i7 in v12, v16, v18 do
+        v1 = Vector3.new(0, 0, 0)
+        AdjacentFaces = err:GetAdjacentFaces(i7)
+        v3 = false
+
+        for i8, i9 in AdjacentFaces do
+            if v17[tostring(i9)] then
+                v8 = tostring(i7)
+                v17[v8] = v17[tostring(i9)]
+                v3 = true
+                break
+            end
+
+            v1 = v1 + v14[tostring(i9)]
+        end
+
+        if not v3 then
+            v1 = if not (#AdjacentFaces > 0) then v14[tostring(i7)] else v1 / #AdjacentFaces
+            v17[tostring(i7)] = v1
+        end
+    end
+
+    v14 = {}
+    v15 = {}
+    v16 = v17
+    v18 = nil
+    local v19 = nil
+
+    for i10, i11 in v16, v18, v19 do
+        v2 = tonumber(i10)
+
+        if v2 then
+            PUFF_STRENGTH = u160.Configs.PUFF_STRENGTH
+            SQUISH_STRENGTH = u160.Configs.SQUISH_STRENGTH
+            SQUISH_RADIUS_3 = u160.Configs.SQUISH_RADIUS
+            v4 = (math.sin((math.rad(90 - (math.abs(i11.Y)) / (v13.Y / 2) * 90))))
+                * math.sign(i11.X)
+                * PUFF_STRENGTH.X
+            v5 = 0
+
+            if i11.Y < 0 then
+                v5 = math.sin((math.rad(90 - (math.abs(i11.Z)) / (v13.Z / 2) * 90)))
+                    * -1
+                    * PUFF_STRENGTH.Y
+            end
+
+            v7 = Vector3.new(v4, v5, (math.sin((math.rad(90 - (math.abs(i11.Y)) / (v13.Y / 2) * 90)))) * math.sign(i11.Z) * PUFF_STRENGTH.Z)
+            v15[tostring(v2)] = v7
+
+            for i12, i13 in err:GetFaceVertices(v2) do
+                v7 = err:GetPosition(i13)
+                v6 = (math.sin((math.rad(90 - (math.abs(v7.Y)) / (v13.Y / 2) * 90))))
+                    * math.sign(v7.X)
+                    * (PUFF_STRENGTH.X * 0.5)
+                v5 = 0
+
+                if v7.Y < 0 then
+                    v5 = math.sin((math.rad(90 - (math.abs(v7.Z)) / (v13.Z / 2) * 90)))
+                        * -1
+                        * PUFF_STRENGTH.Y
+                end
+
+                v4 = (math.sin((math.rad(90 - (math.abs(v7.Y)) / (v13.Y / 2) * 90))))
+                    * math.sign(v7.Z)
+                    * (PUFF_STRENGTH.Z * 2)
+                v10 = tostring(i13)
+                v14[v10] = (Vector3.new(v6, v5, v4))
+            end
+        end
+    end
+
+    local RISE_INTERPOLATION = u160.Configs.RISE_INTERPOLATION
+    local SQUISH_INTERPOLATION = u160.Configs.SQUISH_INTERPOLATION
+    v13 = {}
+    local SQUISH_RADIUS = u160.Configs.SQUISH_RADIUS
+    v19 = nil
+    local v20 = nil
+
+    for i14, i15 in v12, v19, v20 do
+        v16 = v17[tostring(i15)]
+        v16 = Vector3.new(0, 0, 0) + v15[tostring(i15)] * 0.5
+        v3 = u160.Configs.SQUISH_STRENGTH * 0.75
+        SQUISH_RADIUS_2 = u160.Configs.SQUISH_RADIUS
+
+        for i16, i17 in err:GetFaceVertices(i15) do
+            if not v13[i17] then
+                v13[i17] = true
+                v9 = err:GetPosition(i17) + v16 + v14[tostring(i17)] * 0.5 * 0.5
+                v9 = v9
+                    - (Vector3.new(0, v3 * (1 - (math.clamp(v9.Magnitude / SQUISH_RADIUS_2, 0, 1))), 0))
+
+                err:SetPosition(i17, v9)
+            end
+        end
+    end
+end
+
+local u177 = {5, 15, 45}
+
+local function preloadAll() -- Line: 392; upvalues: u160 (val), preloadMesh (val)
+    local err, success
+
+    for i, j in u160.PreloadedMeshes do
+        success, err = pcall(preloadMesh, j)
+
+        if not success then
+            print((("failed to preload squishy meshes, squishing is off for now: %*"):format(err)))
+            return false
+        end
+    end
+
+    return true
+end
+
+local function setEditableMeshesAvailable(a1)
+    -- Line: 405
+    -- upvalues: u160 (val), SquishStatus (val)
+    -- types: a1: boolean
+    u160.EditableMeshesAvailable = a1
+
+    if a1 then
+        SquishStatus.hide()
+        return
+    end
+
+    SquishStatus.show()
+end
+
+u160.EditableMeshesAvailable = false
+
+task.spawn(function() -- Line: 420; upvalues: preloadAll (val), u160 (val), SquishStatus (val), u177 (val)
+    if preloadAll() then
+        u160.EditableMeshesAvailable = true
+        SquishStatus.hide()
+
+        return
+    end
+
+    u160.EditableMeshesAvailable = false
+    SquishStatus.show()
+
+    local v1 = 0
+
+    while not u160.EditableMeshesAvailable do
+        v1 = v1 + 1
+        task.wait(u177[v1] or 60)
+
+        if preloadAll() then
+            u160.EditableMeshesAvailable = true
+            SquishStatus.hide()
+        end
+    end
+end)
+
+local u188 = RaycastParams.new()
+u188.FilterType = Enum.RaycastFilterType.Include
+u188.FilterDescendantsInstances = {}
+local u192 = os.clock()
+local u193 = 0
+local u194 = 10
+local u195 = 0
+local u196 = false
+
+local function buildPending(a1) -- Line: 468; types: a1: table
+    local v1 = false
+
+    if a1.meshRequestedAt ~= nil then
+        v1 = os.clock() - a1.meshRequestedAt < 10
+    end
+
+    return v1
+end
+
+local u201 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function isUnderFoot(a1, a2) -- Line: 487; types: a1: userdata, a2: userdata
+    local v1 = a1.CFrame:PointToObjectSpace(a2.Position)
+    local v2 = false
+
+    if (math.abs(v1.X)) <= a1.Size.X / 2 then
+        v2 = false
+
+        if (math.abs(v1.Z)) <= a1.Size.Z / 2 then
+            v2 = false
+
+            if 0 <= v1.Y then
+                v2 = v1.Y <= a1.Size.Y / 2 + 6
+            end
+        end
+    end
+
+    return v2
+end
+
+local function standBox(a1, a2) -- Line: 498; types: a1: userdata, a2: userdata
+    if a1:FindFirstChild("StepCollider") then
+        return a2.CFrame * CFrame.new(0, 1.5, 0), a2.Size + Vector3.new(0, 3, 0)
+    end
+
+    return a2.CFrame, a2.Size
+end
+
+local u207 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+local u211 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function freeEditableMeshes(a1) -- Line: 515; types: a1: table
+    if a1.editableMesh then
+        a1.editableMesh:Destroy()
+
+        a1.editableMesh = nil
+    end
+
+    if a1.waxData and a1.waxData.editableMesh then
+        a1.waxData.editableMesh:Destroy()
+
+        a1.waxData.editableMesh = nil
+    end
+end
+
+local function removeFromSquishRaycast(a1) -- Line: 527; upvalues: u188 (val); types: a1: userdata
+    local FilterDescendantsInstances = u188.FilterDescendantsInstances
+    local v1 = table.find(FilterDescendantsInstances, a1)
+
+    if v1 then
+        table.remove(FilterDescendantsInstances, v1)
+
+        u188.FilterDescendantsInstances = FilterDescendantsInstances
+    end
+end
+
+local function hookDestroying(a1)
+    -- Line: 537
+    -- upvalues: u207 (val), u211 (val), u159 (val), u160 (val), u188 (val)
+    -- types: a1: userdata
+    if u207[a1] then
+        return
+    end
+
+    u207[a1] = true
+    a1.Destroying:Connect(function()
+        -- Line: 542
+        -- upvalues: u211 (upval), a1 (val), u159 (upval), u160 (upval), u188 (upval)
+        u211[a1] = true
+        local v1 = u159[a1]
+
+        if v1 then
+            if v1.editableMesh then
+                v1.editableMesh:Destroy()
+
+                v1.editableMesh = nil
+            end
+
+            if v1.waxData and v1.waxData.editableMesh then
+                v1.waxData.editableMesh:Destroy()
+
+                v1.waxData.editableMesh = nil
+            end
+
+            local isStacked = v1.isStacked and table.find(u160.SquishyStack, a1)
+
+            if isStacked then
+                table.remove(u160.SquishyStack, isStacked)
+            end
+        end
+
+        u159[a1] = nil
+        local FilterDescendantsInstances = u188.FilterDescendantsInstances
+        local v2 = table.find(FilterDescendantsInstances, a1)
+
+        if v2 then
+            table.remove(FilterDescendantsInstances, v2)
+
+            u188.FilterDescendantsInstances = FilterDescendantsInstances
+        end
+    end)
+end
+
+local u218 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function setUpWhenHitboxArrives(a1, a2, a3)
+    -- Line: 568
+    -- upvalues: u218 (val), u160 (val)
+    -- types: a1: userdata, a2: boolean?, a3: boolean?
+    if u218[a1] then
+        return
+    end
+
+    u218[a1] = true
+    local u7 = nil
+    u7 = (a1.ChildAdded:Connect(function(a1_2)
+        -- Line: 575
+        -- upvalues: u7 (ref), u218 (upval), a1 (val), u160 (upval), a2 (val), a3 (val)
+        -- types: a1_2: userdata
+        if a1_2.Name == "Hitbox" and a1_2:IsA("BasePart") then
+            u7:Disconnect()
+
+            u218[a1] = nil
+            u160:initSquishyMesh(a1, a2, a3)
+        end
+    end))
+end
+
+function u160.initSquishyMesh(a1, a2, a3, a4)
+    -- Line: 585
+    -- upvalues: u159 (val), u188 (val), u218 (val), u160 (val), ToppingCullHandler (val), u207 (val), u211 (val)
+    -- upvalues: u195 (ref), u193 (ref), AssetService (val), u194 (ref), u196 (ref), SquishDeform (val)
+    -- upvalues: LocalToppings (val), Assets (val), Abbreviate (val), SquishyInfo (val), TweenService (val)
+    if not a2:HasTag("Squishy") then
+        a2:AddTag("Squishy")
+    end
+
+    local u14 = u159[a2]
+
+    if not u14 then
+        local FilterDescendantsInstances = u188.FilterDescendantsInstances
+
+        if not table.find(FilterDescendantsInstances, a2) then
+            FilterDescendantsInstances[#u188.FilterDescendantsInstances + 1] = a2
+            u188.FilterDescendantsInstances = FilterDescendantsInstances
+        end
+    end
+
+    task.spawn(function()
+        -- Line: 604
+        -- upvalues: u14 (val), a2 (val), a3 (val), a4 (val), u218 (upval), u160 (upval), ToppingCullHandler (upval)
+        -- upvalues: u207 (upval), u211 (upval), u159 (upval), u188 (upval), u195 (upval), u193 (upval)
+        -- upvalues: AssetService (upval), u194 (upval), u196 (upval), SquishDeform (upval), LocalToppings (upval)
+        -- upvalues: Assets (upval), Abbreviate (upval), SquishyInfo (upval), TweenService (upval)
+        local PUFF_STRENGTH_4, Pivot, Position, X_5, v1, v2, v3, v4, v5
+
+        if not u14 and not a2:FindFirstChild("Hitbox") then
+            local u6 = a2
+            local u7 = a3
+            local u8 = a4
+
+            if u218[u6] then
+                return
+            end
+
+            u218[u6] = true
+            local u13 = nil
+            u13 = (u6.ChildAdded:Connect(function(a1)
+                -- Line: 575
+                -- upvalues: u13 (ref), u218 (upval), u6 (val), u160 (upval), u7 (val), u8 (val)
+                -- types: a1: userdata
+                if a1.Name == "Hitbox" and a1:IsA("BasePart") then
+                    u13:Disconnect()
+
+                    u218[u6] = nil
+                    u160:initSquishyMesh(u6, u7, u8)
+                end
+            end))
+
+            return
+        end
+
+        local v6 = ToppingCullHandler.getPart(a2, "Mesh")
+        local v7 = ToppingCullHandler.getPart(a2, "Wax")
+        local Mesh = v7
+
+        if Mesh then
+            Mesh = v7:WaitForChild("Mesh")
+        end
+
+        v7 = ToppingCullHandler.getPart(a2, "SolidWax")
+        local Mesh_2 = v7 and v7:WaitForChild("Mesh")
+        v7 = {
+            solidify = true,
+            canSquish = true,
+            isStacked = false,
+            mesh = v6,
+            updateStartTime = os.clock(),
+            wantsEditableMesh = not a3,
+        }
+        v7.waxData = {mesh = Mesh, solidMesh = Mesh_2}
+        local u57 = a2
+
+        if not u207[u57] then
+            u207[u57] = true
+            u57.Destroying:Connect(function()
+                -- Line: 542
+                -- upvalues: u211 (upval), u57 (val), u159 (upval), u160 (upval), u188 (upval)
+                u211[u57] = true
+                local v1 = u159[u57]
+
+                if v1 then
+                    if v1.editableMesh then
+                        v1.editableMesh:Destroy()
+
+                        v1.editableMesh = nil
+                    end
+
+                    if v1.waxData and v1.waxData.editableMesh then
+                        v1.waxData.editableMesh:Destroy()
+
+                        v1.waxData.editableMesh = nil
+                    end
+
+                    local isStacked = v1.isStacked and table.find(u160.SquishyStack, u57)
+
+                    if isStacked then
+                        table.remove(u160.SquishyStack, isStacked)
+                    end
+                end
+
+                u159[u57] = nil
+                local FilterDescendantsInstances = u188.FilterDescendantsInstances
+                local v2 = table.find(FilterDescendantsInstances, u57)
+
+                if v2 then
+                    table.remove(FilterDescendantsInstances, v2)
+
+                    u188.FilterDescendantsInstances = FilterDescendantsInstances
+                end
+            end)
+        end
+
+        local u1111 = nil
+        local u1127 = nil
+
+        if not a3 and u160.EditableMeshesAvailable then
+            v5 = os.clock()
+
+            if u195 <= v5 then
+                local err, success, v8
+
+                if not a4 then
+                    v5 = os.clock()
+
+                    if u193 <= v5 then
+                        if u14 ~= nil or a4 then
+                            success, err = pcall(function()
+                                -- Line: 651
+                                -- upvalues: u1111 (ref), AssetService (upval), u160 (upval), Mesh (val), u1127 (ref)
+                                u1111 = AssetService:CreateEditableMeshAsync(
+                                    u160.PreloadedMeshes.ButterSquishy.meshContent,
+                                    {}
+                                )
+
+                                if Mesh then
+                                    u1127 = AssetService:CreateEditableMeshAsync(
+                                        u160.PreloadedMeshes.ButterSquishy.waxMeshContent,
+                                        {}
+                                    )
+                                end
+                            end)
+
+                            if success then
+                                if not u1111 or Mesh and not u1127 then
+                                    success = false
+                                    err = "EditableMesh memory budget"
+                                end
+                            end
+
+                            if success then
+                                u194 = 10
+                            elseif err ~= "EditableMesh memory budget" then
+                                print((("failed to build %*'s squish mesh: %*"):format(a2.Name, err)))
+
+                                u193 = os.clock() + 10
+                            else
+                                v8 = os.clock()
+
+                                if u195 <= v8 then
+                                    u195 = os.clock() + u194
+                                    u194 = math.min(u194 * 2, 120)
+                                end
+
+                                if not u196 then
+                                    u196 = true
+                                    warn((("squish meshes hit this device's EditableMesh memory budget (%*): butters without one keep their plain mesh"):format(a2.Name)))
+                                end
+                            end
+
+                            if not success then
+                                if u1111 then
+                                    u1111:Destroy()
+
+                                    u1111 = nil
+                                end
+
+                                if u1127 then
+                                    u1127:Destroy()
+
+                                    u1127 = nil
+                                end
+                            end
+                        end
+                    end
+                elseif u14 ~= nil or a4 then
+                    success, err = pcall(function()
+                        -- Line: 651
+                        -- upvalues: u1111 (ref), AssetService (upval), u160 (upval), Mesh (val), u1127 (ref)
+                        u1111 = AssetService:CreateEditableMeshAsync(
+                            u160.PreloadedMeshes.ButterSquishy.meshContent,
+                            {}
+                        )
+
+                        if Mesh then
+                            u1127 = AssetService:CreateEditableMeshAsync(
+                                u160.PreloadedMeshes.ButterSquishy.waxMeshContent,
+                                {}
+                            )
+                        end
+                    end)
+
+                    if success then
+                        if not u1111 or Mesh and not u1127 then
+                            success = false
+                            err = "EditableMesh memory budget"
+                        end
+                    end
+
+                    if success then
+                        u194 = 10
+                    elseif err ~= "EditableMesh memory budget" then
+                        print((("failed to build %*'s squish mesh: %*"):format(a2.Name, err)))
+
+                        u193 = os.clock() + 10
+                    else
+                        v8 = os.clock()
+
+                        if u195 <= v8 then
+                            u195 = os.clock() + u194
+                            u194 = math.min(u194 * 2, 120)
+                        end
+
+                        if not u196 then
+                            u196 = true
+                            warn((("squish meshes hit this device's EditableMesh memory budget (%*): butters without one keep their plain mesh"):format(a2.Name)))
+                        end
+                    end
+
+                    if not success then
+                        if u1111 then
+                            u1111:Destroy()
+
+                            u1111 = nil
+                        end
+
+                        if u1127 then
+                            u1127:Destroy()
+
+                            u1127 = nil
+                        end
+                    end
+                end
+            end
+        end
+
+        if u1111 then
+            local PUFF_STRENGTH_3, puffOffsets_2, v9, v10
+            v7.editableMesh = u1111
+            local Attribute = workspace:GetAttribute("SquishVersion")
+            local Vertices = if not (1 <= (if typeof(Attribute) ~= "number" then 4 else Attribute)) then
+                u1111:GetVertices()
+            else
+                {}
+
+            if v5 then
+                v7.fast = SquishDeform.setupBody(u1111, u160.PreloadedMeshes.ButterSquishy.meshSize or v6.Size, u160.Configs.PUFF_STRENGTH)
+            end
+
+            v7.vertices = Vertices
+            v7.originalVertices = {}
+            v7.puffOffsets = {}
+            local v11 = nil
+            local v12 = nil
+
+            for i, j in Vertices, v11, v12 do
+                v5 = u1111:GetPosition(j)
+                v7.originalVertices[tostring(j)] = v5
+                PUFF_STRENGTH_3 = u160.Configs.PUFF_STRENGTH
+                v3 = (math.sin((math.rad(90 - (math.abs(v5.Y)) / (v6.Size.Y / 2) * 90))))
+                    * math.sign(v5.X)
+                    * (PUFF_STRENGTH_3.X * 0.5)
+                v4 = 0
+
+                if v5.Y < 0 then
+                    v4 = math.sin((math.rad(90 - (math.abs(v5.Z)) / (v6.Size.Z / 2) * 90)))
+                        * -1
+                        * PUFF_STRENGTH_3.Y
+                end
+
+                v9 = (math.sin((math.rad(90 - (math.abs(v5.Y)) / (v6.Size.Y / 2) * 90))))
+                    * math.sign(v5.Z)
+                    * PUFF_STRENGTH_3.Z
+                puffOffsets_2 = v7.puffOffsets
+                v10 = tostring(j)
+                puffOffsets_2[v10] = (Vector3.new(v3, v4, v9))
+            end
+
+            local v13 = AssetService
+            v11 = Content.fromObject(u1111)
+            v12 = {
+                CollisionFidelity = Enum.CollisionFidelity.Default,
+                RenderFidelity = Enum.RenderFidelity.Precise,
+            }
+            v13 = v13:CreateMeshPartAsync(v11, v12)
+            v7.mesh.Size = v13.Size
+
+            v7.mesh:ApplyMesh(v13)
+
+            if Mesh and u1127 then
+                local AdjacentFaces, FaceVertices_4, PUFF_STRENGTH, PUFF_STRENGTH_2, fragmentPositions_2,
+                    originalVertices, puffOffsets, v14, v15, v16, v17
+                v7.waxData.editableMesh = u1127
+
+                u1127:MergeVertices(0.0001)
+
+                local Vertices_2 = if not v7.fast then u1127:GetVertices() else {}
+
+                if v7.fast then
+                    local setupWax = SquishDeform.setupWax
+                    local fast = v7.fast
+                    local meshSize_2 = u160.PreloadedMeshes.ButterSquishy.meshSize or v6.Size
+
+                    setupWax(fast, u1127, meshSize_2, u160.Configs.PUFF_STRENGTH)
+                end
+
+                v7.waxData.vertices = Vertices_2
+                v7.waxData.originalVertices = {}
+
+                for k, n in Vertices_2 do
+                    originalVertices = v7.waxData.originalVertices
+                    v3 = tostring(n)
+                    originalVertices[v3] = (u1127:GetPosition(n))
+                end
+
+                local Faces = if not v7.fast then u1127:GetFaces() else {}
+                v7.waxData.faces = Faces
+                v7.waxData.facePositions = {}
+                v11 = nil
+                v12 = nil
+
+                for m, i5 in Faces, v11, v12 do
+                    FaceVertices_4 = u1127:GetFaceVertices(i5)
+                    v3 = Vector3.new(0, 0, 0)
+
+                    for i6, i7 in FaceVertices_4 do
+                        v3 = v3 + u1127:GetPosition(i7)
+                    end
+
+                    if #FaceVertices_4 > 0 then
+                        v3 = v3 / #FaceVertices_4
+                    end
+
+                    v7.waxData.facePositions[tostring(i5)] = v3
+                end
+
+                v7.waxData.fragmentPuffOffsets = {}
+                v7.waxData.puffOffsets = {}
+                v7.waxData.fragmentPositions = {}
+                v11 = nil
+                v12 = nil
+
+                for i8, i9 in v7.waxData.faces, v11, v12 do
+                    v13 = Vector3.new(0, 0, 0)
+                    AdjacentFaces = u1127:GetAdjacentFaces(i9)
+                    v3 = false
+
+                    for i10, i11 in AdjacentFaces do
+                        if v7.waxData.fragmentPositions[tostring(i11)] then
+                            fragmentPositions_2 = v7.waxData.fragmentPositions
+                            v15 = tostring(i9)
+                            fragmentPositions_2[v15] = v7.waxData.fragmentPositions[tostring(i11)]
+                            v3 = true
+                            break
+                        end
+
+                        v13 = v13 + v7.waxData.facePositions[tostring(i11)]
+                    end
+
+                    if not v3 then
+                        v13 = if not (#AdjacentFaces > 0) then
+                            v7.waxData.facePositions[tostring(i9)]
+                        else
+                            v13 / #AdjacentFaces
+                        v7.waxData.fragmentPositions[tostring(i9)] = v13
+                    end
+                end
+
+                v11 = nil
+                v12 = nil
+
+                for i12, i13 in v7.waxData.fragmentPositions, v11, v12 do
+                    v2 = tonumber(i12)
+
+                    if not v2 then
+                        return
+                    end
+
+                    PUFF_STRENGTH = u160.Configs.PUFF_STRENGTH
+                    v4 = (math.sin((math.rad(90 - (math.abs(i13.Y)) / (v6.Size.Y / 2) * 90))))
+                        * math.sign(i13.X)
+                        * PUFF_STRENGTH.X
+                    v9 = 0
+
+                    if i13.Y < 0 then
+                        v9 = math.sin((math.rad(90 - (math.abs(i13.Z)) / (v6.Size.Z / 2) * 90)))
+                            * -1
+                            * PUFF_STRENGTH.Y
+                    end
+
+                    v3 = Vector3.new(v4, v9, (math.sin((math.rad(90 - (math.abs(i13.Y)) / (v6.Size.Y / 2) * 90)))) * math.sign(i13.Z) * PUFF_STRENGTH.Z)
+                    v7.waxData.fragmentPuffOffsets[tostring(v2)] = v3
+
+                    for i14, i15 in u1127:GetFaceVertices(v2) do
+                        v14 = v7.waxData.originalVertices[tostring(i15)]
+                        PUFF_STRENGTH_2 = u160.Configs.PUFF_STRENGTH
+                        v4 = (math.sin((math.rad(90 - (math.abs(v14.Y)) / (v6.Size.Y / 2) * 90))))
+                            * math.sign(v14.X)
+                            * (PUFF_STRENGTH_2.X * 0.5)
+                        v3 = 0
+
+                        if v14.Y < 0 then
+                            v3 = math.sin((math.rad(90 - (math.abs(v14.Z)) / (v6.Size.Z / 2) * 90)))
+                                * -1
+                                * PUFF_STRENGTH_2.Y
+                        end
+
+                        v16 = (math.sin((math.rad(90 - (math.abs(v14.Y)) / (v6.Size.Y / 2) * 90))))
+                            * math.sign(v14.Z)
+                            * (PUFF_STRENGTH_2.Z * 2)
+                        puffOffsets = v7.waxData.puffOffsets
+                        v17 = tostring(i15)
+                        puffOffsets[v17] = (Vector3.new(v4, v3, v16))
+                    end
+                end
+
+                v7.waxData.finalMesh = AssetService:CreateMeshPartAsync(
+                    Content.fromObject(u1127),
+                    {
+                        CollisionFidelity = Enum.CollisionFidelity.Default,
+                        RenderFidelity = Enum.RenderFidelity.Precise,
+                    }
+                )
+                Mesh.Size = Vector3.new(0, 0, 0)
+                Mesh_2.Size = v7.waxData.finalMesh.Size
+
+                v7.waxData.mesh:ApplyMesh(v7.waxData.finalMesh)
+            end
+        end
+
+        if u14 then
+            v7.canSquish = u14.canSquish
+            v7.isStacked = u14.isStacked
+        end
+
+        local v18 = ToppingCullHandler.toppingsOf(a2)
+
+        if u14 then
+            local toppingData = u14.toppingData and u14.toppingData.model
+
+            if toppingData == v18 then
+                if u14 then
+                    v7.toppingData = u14.toppingData
+                end
+            elseif v18 then
+                v7.toppingData = {model = v18, originalCF = {}, puffOffsets = {}}
+                v6 = LocalToppings.offsetsOf(a2.Name, v18, true)
+
+                for i18, i19 in v18:GetChildren() do
+                    Pivot = i19:IsA("Model") and i19:GetPivot() or i19.CFrame
+                    v1 = v6 and v6[i19] or v7.mesh.CFrame:ToObjectSpace(Pivot)
+                    Position = v1.Position
+                    v7.toppingData.originalCF[i19] = v1
+                    PUFF_STRENGTH_4 = u160.Configs.PUFF_STRENGTH
+                    v3 = (math.sin((math.rad(90 - (math.abs(Position.Y)) / (v7.mesh.Size.Y / 2) * 90))))
+                        * math.sign(Position.X)
+                    X_5 = PUFF_STRENGTH_4.X
+                    v2 = v3 * (X_5 * (if a2.Name ~= "MozzarellaButter" then 1 else 7))
+                    v3 = 0
+
+                    if Position.Y < 0 then
+                        v3 = math.sin((math.rad(90 - (math.abs(Position.Z)) / (v7.mesh.Size.Z / 2) * 90)))
+                            * -1
+                            * PUFF_STRENGTH_4.Y
+                    end
+
+                    v4 = (math.sin((math.rad(90 - (math.abs(Position.Y)) / (v7.mesh.Size.Y / 2) * 90))))
+                        * math.sign(Position.Z)
+                        * PUFF_STRENGTH_4.Z
+                    v7.toppingData.puffOffsets[i19] = (Vector3.new(v2, v3, v4))
+                end
+            end
+        elseif v18 then
+            v7.toppingData = {model = v18, originalCF = {}, puffOffsets = {}}
+            v6 = LocalToppings.offsetsOf(a2.Name, v18, true)
+
+            for i16, i17 in v18:GetChildren() do
+                Pivot = i17:IsA("Model") and i17:GetPivot() or i17.CFrame
+                v1 = v6 and v6[i17] or v7.mesh.CFrame:ToObjectSpace(Pivot)
+                Position = v1.Position
+                v7.toppingData.originalCF[i17] = v1
+                PUFF_STRENGTH_4 = u160.Configs.PUFF_STRENGTH
+                v3 = (math.sin((math.rad(90 - (math.abs(Position.Y)) / (v7.mesh.Size.Y / 2) * 90))))
+                    * math.sign(Position.X)
+                X_5 = PUFF_STRENGTH_4.X
+                v2 = v3 * (X_5 * (if a2.Name ~= "MozzarellaButter" then 1 else 7))
+                v3 = 0
+
+                if Position.Y < 0 then
+                    v3 = math.sin((math.rad(90 - (math.abs(Position.Z)) / (v7.mesh.Size.Z / 2) * 90)))
+                        * -1
+                        * PUFF_STRENGTH_4.Y
+                end
+
+                v4 = (math.sin((math.rad(90 - (math.abs(Position.Y)) / (v7.mesh.Size.Y / 2) * 90))))
+                    * math.sign(Position.Z)
+                    * PUFF_STRENGTH_4.Z
+                v7.toppingData.puffOffsets[i17] = (Vector3.new(v2, v3, v4))
+            end
+        end
+
+        if u14 then
+            v7.hitbox = u14.hitbox
+            v7.incomeGui = u14.incomeGui
+            v7.incomeTweenIn = u14.incomeTweenIn
+            v7.incomeTweenOut = u14.incomeTweenOut
+
+            if u211[a2] then
+                if u1111 then
+                    u1111:Destroy()
+                end
+
+                if u1127 then
+                    u1127:Destroy()
+                end
+
+                return
+            end
+
+            v5 = u159[a2]
+
+            if v5 and v5 ~= v7 and v5.editableMesh and v5.editableMesh ~= u1111 then
+                if v5.editableMesh then
+                    v5.editableMesh:Destroy()
+
+                    v5.editableMesh = nil
+                end
+
+                if v5.waxData and v5.waxData.editableMesh then
+                    v5.waxData.editableMesh:Destroy()
+
+                    v5.waxData.editableMesh = nil
+                end
+            end
+
+            u159[a2] = v7
+
+            return
+        end
+
+        v18 = a2:FindFirstChild("Hitbox")
+
+        if not v18 then
+            if u1111 then
+                u1111:Destroy()
+            end
+
+            if u1127 then
+                u1127:Destroy()
+            end
+
+            local u1132 = a2
+            local u1133 = a3
+            local u1134 = a4
+
+            if not u218[u1132] then
+                u218[u1132] = true
+                local u1139 = nil
+                u1139 = (u1132.ChildAdded:Connect(function(a1)
+                    -- Line: 575
+                    -- upvalues: u1139 (ref), u218 (upval), u1132 (val), u160 (upval), u1133 (val), u1134 (val)
+                    -- types: a1: userdata
+                    if a1.Name == "Hitbox" and a1:IsA("BasePart") then
+                        u1139:Disconnect()
+
+                        u218[u1132] = nil
+                        u160:initSquishyMesh(u1132, u1133, u1134)
+                    end
+                end))
+            end
+
+            return
+        end
+
+        v7.hitbox = v18
+        v5 = Assets:WaitForChild("IncomeGui"):Clone()
+        v5.TextLabel.Text = ("+$%*"):format((Abbreviate(SquishyInfo[a2.Name].income)))
+        v5.Parent = v18
+        v7.incomeGui = v5
+        v7.incomeTweenIn = TweenService:Create(
+            v5.TextLabel,
+            TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, 0, false),
+            {TextTransparency = 0}
+        )
+        v7.incomeTweenOut = TweenService:Create(
+            v5.TextLabel,
+            TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, 0, false),
+            {TextTransparency = 1}
+        )
+
+        if u211[a2] then
+            if u1111 then
+                u1111:Destroy()
+            end
+
+            if u1127 then
+                u1127:Destroy()
+            end
+
+            return
+        end
+
+        v5 = u159[a2]
+
+        if v5 and v5 ~= v7 and v5.editableMesh and v5.editableMesh ~= u1111 then
+            if v5.editableMesh then
+                v5.editableMesh:Destroy()
+
+                v5.editableMesh = nil
+            end
+
+            if v5.waxData and v5.waxData.editableMesh then
+                v5.waxData.editableMesh:Destroy()
+
+                v5.waxData.editableMesh = nil
+            end
+        end
+
+        u159[a2] = v7
+    end)
+end
+
+local u222 = os.clock()
+
+local function isWaveButter(a1) -- Line: 1014; upvalues: SquishyInfo (val); types: a1: userdata
+    local v1 = SquishyInfo[a1.Name]
+    local v2 = false
+
+    if v1 ~= nil then
+        v2 = v1.squishShape == "Wave"
+    end
+
+    return v2
+end
+
+local function waveLift(a1, a2, a3) -- Line: 1018; types: a1: number, a2: number, a3: number
+    local v1 = a1 / a2
+    return math.sin(v1 * 3.141592653589793 * 2 * 1.25 - a3 * 7) * 0.45
+        * (math.cos(v1 * 3.141592653589793 * 0.5) * 0.45 + 0.55)
+end
+
+local function getSquishStyle(a1) -- Line: 1023; upvalues: SquishyInfo (val); types: a1: userdata
+    local v1 = SquishyInfo[a1.Name]
+    return v1 and v1.squishStyle
+end
+
+local u226 = {Keycap = 0.1, Pop = 0.15}
+
+local function setBubblePopped(a1, a2) -- Line: 1042; types: a1: userdata, a2: boolean
+    if a1:GetAttribute("Popped") == true == a2 then
+        return
+    end
+
+    local Parent = a1.Parent
+    local Attribute = a1:GetAttribute("BaseColor")
+
+    a1:SetAttribute("Popped", a2)
+
+    local CFrame_2 = a1.CFrame
+    local UpVector = Parent:GetPivot().UpVector
+    a1.CFrame = CFrame_2 + UpVector * (if not a2 then 0.55 else -0.55)
+
+    if typeof(Attribute) == "Color3" then
+        a1.Color = if not a2 then Attribute else Attribute:Lerp(Color3.new(0, 0, 0), 0.3)
+    end
+end
+
+local function popBubblesNearPlayer(a1)
+    -- Line: 1057
+    -- upvalues: LocalPlayer (val), setBubblePopped (val), SFX (val)
+    -- types: a1: userdata
+    local Toppings = a1:FindFirstChild("Toppings")
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if Toppings and HumanoidRootPart and not Toppings:GetAttribute("Resetting") then
+        local v1
+        local u18 = {}
+        local v2 = 0
+        local v3 = true
+
+        for i, j in Toppings:GetDescendants() do
+            if j.Name == "Bubble" and j:IsA("BasePart") then
+                table.insert(u18, j)
+
+                if not j:GetAttribute("Popped") then
+                    v1 = j.Position - HumanoidRootPart.Position
+
+                    if not (Vector2.new(v1.X, v1.Z).Magnitude < 3.5) then
+                        v3 = false
+                    else
+                        setBubblePopped(j, true)
+
+                        v2 = v2 + 1
+                    end
+                end
+            end
+        end
+
+        if v3 and #u18 > 0 then
+            Toppings:SetAttribute("Resetting", true)
+
+            table.sort(
+                u18,
+                function(a1_2, a2) -- Line: 1087; upvalues: a1 (val)
+                    return (a1.Mesh.CFrame:PointToObjectSpace(a1_2.Position)).X
+                        < a1.Mesh.CFrame:PointToObjectSpace(a2.Position).X
+                end
+            )
+
+            task.spawn(function()
+                -- Line: 1091
+                -- upvalues: u18 (val), setBubblePopped (upval), SFX (upval), a1 (val), Toppings (val)
+                local v1
+                task.wait(0.25)
+
+                local v2 = nil
+                local v3 = nil
+
+                for i, j in u18, v2, v3 do
+                    if not j.Parent then
+                        break
+                    end
+
+                    setBubblePopped(j, false)
+
+                    if i % 4 == 0 then
+                        v1 = SFX.SquishyPopSound:Clone()
+                        v1.PlaybackSpeed = 1.2 + i / #u18 * 0.8
+                        v1.Volume = v1.Volume * 0.6
+                        v1.Parent = a1.Mesh
+                        v1.PlayOnRemove = true
+
+                        v1:Destroy()
+                    end
+
+                    task.wait(0.03)
+                end
+
+                Toppings:SetAttribute("Resetting", nil)
+            end)
+        end
+
+        return v2
+    end
+
+    return 0
+end
+
+local function playLimitedClick(a1)
+    -- Line: 1119
+    -- upvalues: SquishyInfo (val), SFX (val), popBubblesNearPlayer (val), u147 (val)
+    -- types: a1: userdata
+    local v1 = SquishyInfo[a1.Name]
+    local squishStyle = v1 and v1.squishStyle
+    local Mesh = a1:FindFirstChild("Mesh")
+
+    if squishStyle and Mesh then
+        local v2 = if squishStyle ~= "Pop" then
+            SFX.SatisfyingClick:Clone()
+        else
+            SFX.SquishyPopSound:Clone()
+
+        if squishStyle ~= "Pop" then
+            v2.PlaybackSpeed = u147:NextNumber() * 0.2 + 0.8
+        elseif not (0 < (popBubblesNearPlayer(a1))) then
+            v2.PlaybackSpeed = u147:NextNumber() * 0.2 + 0.8
+            v2.Volume = v2.Volume * 0.4
+        else
+            v2.PlaybackSpeed = u147:NextNumber() * 0.3 + 1.1
+        end
+
+        v2.Parent = Mesh
+        v2.PlayOnRemove = true
+
+        v2:Destroy()
+    end
+end
+
+function u160.hasSquishyData(a1, a2) -- Line: 1144; upvalues: u159 (val); types: a1: table, a2: userdata
+    return u159[a2] ~= nil
+end
+
+function u160.releaseSquishyMesh(a1, a2)
+    -- Line: 1150
+    -- upvalues: u159 (val), u160 (val), u188 (val)
+    -- types: a1: table, a2: userdata
+    local v1 = u159[a2]
+
+    if v1 and not v1.isStacked then
+        u159[a2] = nil
+
+        if v1.editableMesh then
+            v1.editableMesh:Destroy()
+
+            v1.editableMesh = nil
+            v1.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalMesh)
+
+            v1.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+        end
+
+        if v1.waxData and v1.waxData.editableMesh then
+            v1.waxData.editableMesh:Destroy()
+
+            v1.waxData.editableMesh = nil
+            v1.waxData.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+
+            v1.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+            v1.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+        end
+
+        if v1.toppingData then
+            local v2
+
+            for i, j in v1.toppingData.model:GetChildren() do
+                v2 = v1.toppingData.originalCF[j]
+
+                if v2 then
+                    v2 = v1.mesh.CFrame * (v2.Rotation + v2.Position)
+
+                    if not j:IsA("Model") then
+                        j.CFrame = v2
+                    else
+                        j:PivotTo(v2)
+                    end
+                end
+            end
+        end
+
+        if v1.incomeGui then
+            v1.incomeGui:Destroy()
+        end
+
+        local FilterDescendantsInstances = u188.FilterDescendantsInstances
+        local v3 = table.find(FilterDescendantsInstances, a2)
+
+        if v3 then
+            table.remove(FilterDescendantsInstances, v3)
+
+            u188.FilterDescendantsInstances = FilterDescendantsInstances
+        end
+    end
+end
+
+local function releaseLiveMesh(a1, a2)
+    -- Line: 1196
+    -- upvalues: u160 (val), SquishyInfo (val)
+    -- types: a1: userdata, a2: table
+    if a2.editableMesh then
+        a2.editableMesh:Destroy()
+
+        a2.editableMesh = nil
+        a2.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalMesh)
+
+        a2.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+    end
+
+    if a2.waxData and a2.waxData.editableMesh then
+        a2.waxData.editableMesh:Destroy()
+
+        a2.waxData.editableMesh = nil
+        a2.waxData.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+
+        a2.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+        a2.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+    end
+
+    if a2.toppingData then
+        local v1
+        local v2, v3 = a2, a1
+
+        for i, j in a2.toppingData.model:GetChildren() do
+            v1 = v2.toppingData.originalCF[j]
+
+            if v1 then
+                v1 = v2.mesh.CFrame * (v1.Rotation + v1.Position)
+
+                if not j:IsA("Model") then
+                    j.CFrame = v1
+                else
+                    j:PivotTo(v1)
+                end
+
+                v1 = SquishyInfo[v3.Name]
+
+                if (v1 and v1.squishStyle) == "Keycap" then
+                    j.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+                end
+            end
+        end
+    end
+end
+
+local u233 = {}
+local u234 = nil
+local u235 = 0
+local u236 = 0
+local u237 = nil
+
+local function towerPlateUnder(a1) -- Line: 1252; types: a1: userdata
+    local Plate
+    local Plots = workspace:FindFirstChild("Plots")
+
+    if not Plots then
+        return nil
+    end
+
+    for i, j in Plots:GetChildren() do
+        Plate = j:FindFirstChild("Plate")
+
+        if Plate
+            and ((Vector2.new(a1.Position.X, a1.Position.Z)) - Vector2.new(Plate.Position.X, Plate.Position.Z)).Magnitude
+                < Plate.Size.X * 0.6 then
+            return Plate
+        end
+    end
+
+    return nil
+end
+
+local function closestLiveStacked(a1) -- Line: 1273; upvalues: u159 (val); types: a1: vector
+    local v1 = {}
+
+    for i, j in u159 do
+        if j.isStacked
+            and j.hitbox
+            and (math.abs(j.hitbox.Position.Y - a1.Y)) < 10 then
+            table.insert(
+                v1,
+                {model = i, distance = (j.hitbox.Position - a1).Magnitude}
+            )
+        end
+    end
+
+    table.sort(
+        v1,
+        function(a1, a2) -- Line: 1285
+            return a1.distance < a2.distance
+        end
+    )
+
+    local v2 = {}
+
+    for k = 1, (math.min(3, #v1)) do
+        v2[v1[k].model] = true
+    end
+
+    return v2
+end
+
+local function rebuildCollision(a1, a2, a3)
+    -- Line: 1303
+    -- upvalues: u142 (ref), AssetService (val)
+    -- types: a1: table, a2: boolean, a3: boolean
+    if a2 and not a1.rebuilding then
+        local v1 = if not a3 then if not (u142 >= 3) then 0 else 0.05 else 0.1
+        local editableMesh = a1.editableMesh
+
+        if editableMesh and not (os.clock() - (a1.lastMeshBuild or 0) < v1) then
+            a1.lastMeshBuild = os.clock()
+            a1.rebuilding = true
+
+            task.spawn(function() -- Line: 1314; upvalues: AssetService (upval), editableMesh (val), a1 (val)
+                local success, err = pcall(function()
+                    -- Line: 1315
+                    -- upvalues: AssetService (upval), editableMesh (upval)
+                    return AssetService:CreateMeshPartAsync(
+                        Content.fromObject(editableMesh),
+                        {
+                            CollisionFidelity = Enum.CollisionFidelity.Default,
+                            RenderFidelity = Enum.RenderFidelity.Precise,
+                        }
+                    )
+                end)
+                a1.rebuilding = nil
+
+                if not success then
+                    warn((("squish collision rebuild failed: %*"):format(err)))
+                    return
+                end
+
+                if a1.editableMesh ~= editableMesh then
+                    return
+                end
+
+                a1.mesh.Size = err.Size
+                a1.mesh:ApplyMesh(err)
+            end)
+        end
+    end
+end
+
+local function onRenderStepped(a1)
+    -- Line: 1337
+    -- upvalues: u119 (val), u222 (ref), u142 (ref), u160 (val), LocalPlayer (val), PlotHandler (val), u234 (ref)
+    -- upvalues: u235 (ref), u236 (ref), towerPlateUnder (val), u237 (ref), u233 (ref), u159 (val)
+    -- upvalues: closestLiveStacked (val), u188 (val), u193 (ref), u195 (ref), SquishyInfo (val), releaseLiveMesh (val)
+    -- upvalues: u201 (val), isUnderFoot (val), u149 (val), SquishDeform (val), waveLift (val), rebuildCollision (val)
+    -- upvalues: AssetService (val), u192 (ref), u226 (val), HapticEffect (val), u144 (ref), u145 (ref)
+    -- upvalues: ToppingCullHandler (val), u147 (val), playLimitedClick (val)
+    -- types: a1: number
+    local CFrame_2, Character, FilterDescendantsInstances, Humanoid, HumanoidRootPart, Magnitude, Magnitude_2,
+        PerformanceMode, PlotModel, Position_3, SQUISH_RADIUS, SQUISH_RADIUS_2, SQUISH_STRENGTH, SQUISH_STRENGTH_2,
+        Size, Size_4, Y, editableMesh_2, editableMesh_3, faces, fast, hitbox_2, isStacked, isStacked_2, mesh, mesh_5,
+        solidify, squishStyle, squishStyle_2, squishStyle_3, step, u2742, u3264, v1, v2, v3, v4, v5, v6, v7, v8, v9,
+        v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31,
+        v32, v33, v34, v35, v36, v37, v38, v39, vertices_3, wantsLiveMesh, wantsOffStackMesh
+    local dispatch = 0
+
+    while true do
+        if dispatch < 23 then
+            if dispatch < 11 then
+                if dispatch < 5 then
+                    if dispatch < 2 then
+                        if not (dispatch < 1) then
+                            return
+                        end
+
+                        PerformanceMode = u119.get("PerformanceMode")
+                        dispatch = if not (os.clock() - u222 < 0.015) then 2 else 1
+                    elseif dispatch < 3 then
+                        u222 = os.clock()
+                        v10 = workspace:GetAttribute("SquishVersion")
+                        dispatch = if typeof(v10) ~= "number" then 4 else 3
+                    else
+                        v19 = if dispatch < 4 then v10 else 4
+                        dispatch = 5
+                    end
+                elseif dispatch < 8 then
+                    if dispatch < 6 then
+                        u142 = v19
+                        v37 = u160.Configs.SQUISH_INTERPOLATION
+                        v39 = u160.Configs.RISE_INTERPOLATION
+                        Character = LocalPlayer.Character
+                        dispatch = if Character then 7 else 6
+                    elseif dispatch < 7 then
+                        return
+                    else
+                        HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+                        dispatch = if HumanoidRootPart then 9 else 8
+                    end
+                elseif dispatch < 9 then
+                    return
+                else
+                    if not (dispatch < 10) then
+                        return
+                    end
+
+                    Humanoid = Character:FindFirstChildWhichIsA("Humanoid")
+                    dispatch = if Humanoid then 11 else 10
+                end
+            elseif dispatch < 17 then
+                if dispatch < 14 then
+                    if dispatch < 12 then
+                        u160.InPlateBounds = false
+                        PlotModel = PlotHandler.PlotModel
+                        dispatch = if not PlotModel then 13 else 12
+                    elseif dispatch < 13 then
+                        PlotModel = PlotHandler.PlotModel:FindFirstChild("Plate")
+                        dispatch = 13
+                    else
+                        dispatch = if not PlotModel then 19 else 14
+                    end
+                elseif dispatch < 15 then
+                    dispatch = if ((Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)) - Vector2.new(PlotModel.Position.X, PlotModel.Position.Z)).Magnitude
+                        < PlotModel.Size.X * 0.6 then
+                        16
+                    else
+                        15
+                else
+                    v2 = not (dispatch < 16)
+                    dispatch = 17
+                end
+            elseif dispatch < 20 then
+                if dispatch < 18 then
+                    dispatch = if not v2 then 19 else 18
+                elseif dispatch < 19 then
+                    u160.InPlateBounds = true
+                    dispatch = 19
+                else
+                    v1 = os.clock()
+                    Y = HumanoidRootPart.Position.Y
+                    dispatch = if not u234 then 22 else 20
+                end
+            elseif dispatch < 21 then
+                dispatch = if not (u235 < v1) then 22 else 21
+            elseif dispatch < 22 then
+                u236 = u236 * 0.8 + (math.abs(Y - u234)) / (v1 - u235) * 0.19999999999999996
+                dispatch = 22
+            else
+                u234 = Y
+                u235 = v1
+                v3 = towerPlateUnder(HumanoidRootPart)
+                dispatch = if not v3 then 26 else 23
+            end
+        elseif dispatch < 34 then
+            if dispatch < 28 then
+                if dispatch < 25 then
+                    dispatch = if dispatch < 24 then
+                        if not (v3.Position.Y + 8 < Y) then 26 else 24
+                    else
+                        if not (u236 > 2) then 26 else 25
+                elseif dispatch < 26 then
+                    u237 = u237 or v1
+                    dispatch = 27
+                elseif dispatch < 27 then
+                    u237 = nil
+                    dispatch = 27
+                else
+                    u2742 = false
+                    dispatch = if u237 == nil then 31 else 28
+                end
+            elseif dispatch < 31 then
+                if dispatch < 29 then
+                    dispatch = if 1.2 <= v1 - u237 then 30 else 29
+                else
+                    u2742 = not (dispatch < 30)
+                    dispatch = 31
+                end
+            elseif dispatch < 32 then
+                u160.Climbing = u2742
+                u3264 = nil
+                dispatch = if not u2742 then 33 else 32
+            elseif dispatch < 33 then
+                u233 = {}
+                dispatch = 40
+            else
+                dispatch = if not PerformanceMode then 40 else 34
+            end
+        elseif dispatch < 44 then
+            if dispatch < 41 then
+                if dispatch < 38 then
+                    u233 = {}
+                    v2 = {}
+                    v4 = u159
+                    v5 = nil
+                    v6 = nil
+                    local dispatchExit = nil
+
+                    for i15, i16 in v4, v5, v6 do
+                        local dispatch2 = 35
+
+                        while true do
+                            if not (dispatch2 < 36) then
+                                table.insert(
+                                    v2,
+                                    {
+                                        model = i15,
+                                        distance = (i16.hitbox.Position - HumanoidRootPart.Position).Magnitude,
+                                    }
+                                )
+                                break
+                            end
+
+                            if not i16.isStacked then
+                                break
+                            else
+                                dispatch2 = 36
+                            end
+                        end
+
+                        if dispatchExit then
+                            break
+                        end
+                    end
+
+                    dispatch = 38
+                elseif dispatch < 40 then
+                    table.sort(
+                        v2,
+                        function(a1, a2) -- Line: 1419
+                            return a1.distance < a2.distance
+                        end
+                    )
+
+                    v4 = math.min(2, #v2)
+                    local dispatchExit2 = nil
+
+                    for i17 = 1, v4 do
+                        u233[v2[i17].model] = true
+                    end
+
+                    dispatch = 40
+                else
+                    dispatch = if not PerformanceMode then 42 else 41
+                end
+            elseif dispatch < 42 then
+                u3264 = u233
+                dispatch = 45
+            else
+                dispatch = if dispatch < 43 then
+                    if not (u142 >= 3) then 45 else 43
+                else
+                    if u2742 then 45 else 44
+            end
+        elseif dispatch < 73 then
+            if dispatch < 45 then
+                u3264 = closestLiveStacked(HumanoidRootPart.Position)
+                dispatch = 45
+            elseif dispatch < 72 then
+                function wantsLiveMesh(a1, a2)
+                    -- Line: 1436
+                    -- upvalues: u2742 (val), HumanoidRootPart (val), u160 (upval), u3264 (ref)
+                    -- types: a1: userdata, a2: table
+                    local isStacked = a2.isStacked
+
+                    if isStacked then
+                        isStacked = not u2742
+
+                        if isStacked then
+                            isStacked = false
+
+                            if (math.abs(a2.hitbox.Position.Y - HumanoidRootPart.Position.Y))
+                                < 10 then
+                                isStacked = false
+
+                                if u160.InPlateBounds == true then
+                                    isStacked = not u3264 or u3264[a1] == true
+                                end
+                            end
+                        end
+                    end
+
+                    return isStacked
+                end
+
+                function wantsOffStackMesh(a1)
+                    -- Line: 1442
+                    -- upvalues: u2742 (val), HumanoidRootPart (val)
+                    -- types: a1: table
+                    local v1 = not a1.isStacked
+
+                    if v1 then
+                        v1 = false
+
+                        if a1.wantsEditableMesh == true then
+                            v1 = not u2742
+                                and (a1.hitbox.Position - HumanoidRootPart.Position).Magnitude
+                                    < 30
+                        end
+                    end
+
+                    return v1
+                end
+
+                v5 = false
+                v6 = nil
+                v7 = (1 / 0)
+                v8 = u159
+                v9 = nil
+                v11 = nil
+                local dispatchExit3 = nil
+
+                for i18, i19 in v8, v9, v11 do
+                    local dispatch3 = 46
+
+                    while true do
+                        if dispatch3 < 58 then
+                            if dispatch3 < 52 then
+                                if dispatch3 < 49 then
+                                    if dispatch3 < 47 then
+                                        if i19.editableMesh then
+                                            break
+                                        else
+                                            dispatch3 = 47
+                                        end
+                                    elseif dispatch3 < 48 then
+                                        v12 = false
+                                        dispatch3 = if i19.meshRequestedAt == nil then 51 else 48
+                                    else
+                                        dispatch3 = if os.clock() - i19.meshRequestedAt < 10 then
+                                            50
+                                        else
+                                            49
+                                    end
+                                elseif dispatch3 < 50 then
+                                    v12 = false
+                                    dispatch3 = 51
+                                elseif dispatch3 < 51 then
+                                    v12 = true
+                                    dispatch3 = 51
+                                else
+                                    dispatch3 = if not v12 then 53 else 52
+                                end
+                            elseif dispatch3 < 55 then
+                                if dispatch3 < 53 then
+                                    v5 = true
+                                    break
+                                elseif dispatch3 < 54 then
+                                    v12 = i19.isStacked
+                                    dispatch3 = if not v12 then 61 else 54
+                                else
+                                    v12 = not u2742
+                                    dispatch3 = if not v12 then 61 else 55
+                                end
+                            elseif dispatch3 < 56 then
+                                v12 = false
+                                dispatch3 = if not ((math.abs(i19.hitbox.Position.Y - HumanoidRootPart.Position.Y))
+                                    < 10) then
+                                    61
+                                else
+                                    56
+                            elseif dispatch3 < 57 then
+                                v12 = false
+                                dispatch3 = if u160.InPlateBounds ~= true then 61 else 57
+                            else
+                                v12 = not u3264
+                                dispatch3 = if v12 then 61 else 58
+                            end
+                        elseif dispatch3 < 64 then
+                            if dispatch3 < 61 then
+                                if dispatch3 < 59 then
+                                    dispatch3 = if u3264[i18] == true then 60 else 59
+                                else
+                                    v12 = not (dispatch3 < 60)
+                                    dispatch3 = 61
+                                end
+                            elseif dispatch3 < 62 then
+                                dispatch3 = if v12 then 69 else 62
+                            elseif dispatch3 < 63 then
+                                v12 = not i19.isStacked
+                                dispatch3 = if not v12 then 68 else 63
+                            else
+                                v12 = false
+                                dispatch3 = if i19.wantsEditableMesh ~= true then 68 else 64
+                            end
+                        elseif dispatch3 < 67 then
+                            if dispatch3 < 65 then
+                                v12 = not u2742
+                                dispatch3 = if not v12 then 68 else 65
+                            elseif dispatch3 < 66 then
+                                dispatch3 = if (i19.hitbox.Position - HumanoidRootPart.Position).Magnitude
+                                    < 30 then
+                                    67
+                                else
+                                    66
+                            else
+                                v12 = false
+                                dispatch3 = 68
+                            end
+                        elseif not (dispatch3 < 69) then
+                            if not (dispatch3 < 70) then
+                                v6 = i18
+                                v7 = v12
+                                break
+                            end
+
+                            v12 = (i19.hitbox.Position - HumanoidRootPart.Position).Magnitude
+
+                            if not (v12 < v7) then
+                                break
+                            else
+                                dispatch3 = 70
+                            end
+                        elseif dispatch3 < 68 then
+                            v12 = true
+                            dispatch3 = 68
+                        elseif not v12 then
+                            break
+                        else
+                            dispatch3 = 69
+                        end
+                    end
+
+                    if dispatchExit3 then
+                        break
+                    end
+                end
+
+                dispatch = 72
+            else
+                dispatch = if not v5 then 74 else 73
+            end
+        elseif dispatch < 74 then
+            v6 = nil
+            dispatch = 74
+        else
+            if not (dispatch < 343) then
+                return
+            end
+
+            v8 = u159
+            v9 = nil
+            v11 = nil
+            local dispatchExit4 = nil
+
+            for i20, i21 in v8, v9, v11 do
+                local dispatch4 = 75
+
+                while true do
+                    if dispatch4 < 192 then
+                        if dispatch4 < 142 then
+                            if dispatch4 < 99 then
+                                if dispatch4 < 87 then
+                                    if dispatch4 < 81 then
+                                        if dispatch4 < 78 then
+                                            if dispatch4 < 76 then
+                                                dispatch4 = if i20.Parent then 87 else 76
+                                            elseif dispatch4 < 77 then
+                                                dispatch4 = if not i21.editableMesh then 78 else 77
+                                            else
+                                                i21.editableMesh:Destroy()
+
+                                                i21.editableMesh = nil
+                                                dispatch4 = 78
+                                            end
+                                        elseif dispatch4 < 79 then
+                                            dispatch4 = if not i21.waxData then 81 else 79
+                                        elseif dispatch4 < 80 then
+                                            dispatch4 = if not i21.waxData.editableMesh then 81 else 80
+                                        else
+                                            i21.waxData.editableMesh:Destroy()
+
+                                            i21.waxData.editableMesh = nil
+                                            dispatch4 = 81
+                                        end
+                                    elseif dispatch4 < 84 then
+                                        if dispatch4 < 82 then
+                                            isStacked = i21.isStacked
+                                            dispatch4 = if not isStacked then 83 else 82
+                                        elseif dispatch4 < 83 then
+                                            isStacked = table.find(u160.SquishyStack, i20)
+                                            dispatch4 = 83
+                                        else
+                                            dispatch4 = if not isStacked then 85 else 84
+                                        end
+                                    elseif dispatch4 < 85 then
+                                        table.remove(u160.SquishyStack, isStacked)
+
+                                        dispatch4 = 85
+                                    else
+                                        if not (dispatch4 < 86) then
+                                            table.remove(FilterDescendantsInstances, v5)
+
+                                            u188.FilterDescendantsInstances = FilterDescendantsInstances
+                                            break
+                                        end
+
+                                        u159[i20] = nil
+                                        FilterDescendantsInstances = u188.FilterDescendantsInstances
+                                        v5 = table.find(FilterDescendantsInstances, i20)
+
+                                        if not v5 then
+                                            break
+                                        else
+                                            dispatch4 = 86
+                                        end
+                                    end
+                                elseif dispatch4 < 93 then
+                                    if dispatch4 < 90 then
+                                        if dispatch4 < 88 then
+                                            mesh = i21.mesh
+                                            Magnitude = (i21.hitbox.Position - HumanoidRootPart.Position).Magnitude
+                                            isStacked_2 = i21.isStacked
+                                            dispatch4 = if not isStacked_2 then 95 else 88
+                                        elseif dispatch4 < 89 then
+                                            isStacked_2 = not u2742
+                                            dispatch4 = if not isStacked_2 then 95 else 89
+                                        else
+                                            isStacked_2 = false
+                                            dispatch4 = if not ((math.abs(i21.hitbox.Position.Y - HumanoidRootPart.Position.Y))
+                                                < 10) then
+                                                95
+                                            else
+                                                90
+                                        end
+                                    elseif dispatch4 < 91 then
+                                        isStacked_2 = false
+                                        dispatch4 = if u160.InPlateBounds ~= true then 95 else 91
+                                    elseif dispatch4 < 92 then
+                                        isStacked_2 = not u3264
+                                        dispatch4 = if isStacked_2 then 95 else 92
+                                    else
+                                        dispatch4 = if u3264[i20] == true then 94 else 93
+                                    end
+                                elseif dispatch4 < 96 then
+                                    if dispatch4 < 94 then
+                                        isStacked_2 = false
+                                        dispatch4 = 95
+                                    elseif dispatch4 < 95 then
+                                        isStacked_2 = true
+                                        dispatch4 = 95
+                                    else
+                                        dispatch4 = if not i21.isStacked then 139 else 96
+                                    end
+                                else
+                                    dispatch4 = if dispatch4 < 97 then
+                                        if 1 < os.clock() - i21.updateStartTime then 99 else 97
+                                    else
+                                        if dispatch4 < 98 then
+                                            if not isStacked_2 then 139 else 98
+                                        else
+                                            if i21.editableMesh then 139 else 99
+                                end
+                            elseif dispatch4 < 111 then
+                                if dispatch4 < 105 then
+                                    if dispatch4 < 102 then
+                                        if dispatch4 < 100 then
+                                            i21.updateStartTime = os.clock()
+                                            dispatch4 = if not isStacked_2 then 123 else 100
+                                        else
+                                            dispatch4 = if dispatch4 < 101 then
+                                                if i20 ~= v6 then 139 else 101
+                                            else
+                                                if i21.editableMesh then 139 else 102
+                                        end
+                                    elseif dispatch4 < 103 then
+                                        v13 = false
+                                        dispatch4 = if i21.meshRequestedAt == nil then 106 else 103
+                                    elseif dispatch4 < 104 then
+                                        dispatch4 = if os.clock() - i21.meshRequestedAt < 10 then
+                                            105
+                                        else
+                                            104
+                                    else
+                                        v13 = false
+                                        dispatch4 = 106
+                                    end
+                                elseif dispatch4 < 108 then
+                                    if dispatch4 < 106 then
+                                        v13 = true
+                                        dispatch4 = 106
+                                    else
+                                        dispatch4 = if dispatch4 < 107 then
+                                            if v13 then 139 else 107
+                                        else
+                                            if not u160.EditableMeshesAvailable then 139 else 108
+                                    end
+                                elseif dispatch4 < 109 then
+                                    v13 = os.clock()
+                                    dispatch4 = if not (u193 <= v13) then 139 else 109
+                                elseif dispatch4 < 110 then
+                                    v13 = os.clock()
+                                    dispatch4 = if not (u195 <= v13) then 139 else 110
+                                else
+                                    i21.meshRequestedAt = os.clock()
+                                    u160:initSquishyMesh(i20)
+
+                                    dispatch4 = if not i20:FindFirstChild("Toppings") then 139 else 111
+                                end
+                            elseif dispatch4 < 126 then
+                                if dispatch4 < 123 then
+                                    if dispatch4 < 112 then
+                                        dispatch4 = if not i21.toppingData then 139 else 112
+                                    elseif dispatch4 < 122 then
+                                        local dispatchExit5 = nil
+
+                                        for i22, i23 in i21.toppingData.model:GetChildren() do
+                                            local dispatch5 = 113
+
+                                            while true do
+                                                if dispatch5 < 117 then
+                                                    if dispatch5 < 115 then
+                                                        if dispatch5 < 114 then
+                                                            v18 = i21.toppingData.originalCF[i23]
+
+                                                            if not v18 then
+                                                                break
+                                                            else
+                                                                dispatch5 = 114
+                                                            end
+                                                        else
+                                                            v18 = i21.mesh.CFrame
+                                                                * (v18.Rotation + v18.Position)
+                                                            dispatch5 = if not i23:IsA("Model") then 116 else 115
+                                                        end
+                                                    else
+                                                        if dispatch5 < 116 then
+                                                            i23:PivotTo(v18)
+                                                        else
+                                                            i23.CFrame = v18
+                                                        end
+
+                                                        dispatch5 = 117
+                                                    end
+                                                elseif not (dispatch5 < 119) then
+                                                    if not (dispatch5 < 120) then
+                                                        i23.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+                                                        break
+                                                    end
+
+                                                    if squishStyle ~= "Keycap" then
+                                                        break
+                                                    else
+                                                        dispatch5 = 120
+                                                    end
+                                                elseif dispatch5 < 118 then
+                                                    v18 = SquishyInfo[i20.Name]
+                                                    squishStyle = v18
+                                                    dispatch5 = if not squishStyle then 119 else 118
+                                                else
+                                                    squishStyle = v18.squishStyle
+                                                    dispatch5 = 119
+                                                end
+                                            end
+
+                                            if dispatchExit5 then
+                                                break
+                                            end
+                                        end
+
+                                        dispatch4 = 122
+                                    else
+                                        dispatch4 = 139
+                                    end
+                                elseif dispatch4 < 124 then
+                                    dispatch4 = if not i21.editableMesh then 139 else 124
+                                elseif dispatch4 < 125 then
+                                    i21.editableMesh:Destroy()
+
+                                    i21.editableMesh = nil
+                                    i21.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalMesh)
+
+                                    i21.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+                                    dispatch4 = if not i21.waxData then 127 else 125
+                                else
+                                    dispatch4 = if not i21.waxData.editableMesh then 127 else 126
+                                end
+                            elseif dispatch4 < 129 then
+                                if dispatch4 < 127 then
+                                    i21.waxData.editableMesh:Destroy()
+
+                                    i21.waxData.editableMesh = nil
+                                    i21.waxData.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+
+                                    i21.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+                                    i21.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+                                    dispatch4 = 127
+                                else
+                                    dispatch4 = if dispatch4 < 128 then
+                                        if not i20:FindFirstChild("Toppings") then 139 else 128
+                                    else
+                                        if not i21.toppingData then 139 else 129
+                                end
+                            elseif not (dispatch4 < 140) then
+                                dispatch4 = if dispatch4 < 141 then
+                                    if i20 ~= v6 then 151 else 141
+                                else
+                                    if i21.editableMesh then 151 else 142
+                            elseif dispatch4 < 139 then
+                                local dispatchExit6 = nil
+
+                                for i24, i25 in i21.toppingData.model:GetChildren() do
+                                    local dispatch6 = 130
+
+                                    while true do
+                                        if dispatch6 < 134 then
+                                            if dispatch6 < 132 then
+                                                if dispatch6 < 131 then
+                                                    v18 = i21.toppingData.originalCF[i25]
+
+                                                    if not v18 then
+                                                        break
+                                                    else
+                                                        dispatch6 = 131
+                                                    end
+                                                else
+                                                    v18 = i21.mesh.CFrame
+                                                        * (v18.Rotation + v18.Position)
+                                                    dispatch6 = if not i25:IsA("Model") then 133 else 132
+                                                end
+                                            else
+                                                if dispatch6 < 133 then
+                                                    i25:PivotTo(v18)
+                                                else
+                                                    i25.CFrame = v18
+                                                end
+
+                                                dispatch6 = 134
+                                            end
+                                        elseif not (dispatch6 < 136) then
+                                            if not (dispatch6 < 137) then
+                                                i25.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+                                                break
+                                            end
+
+                                            if squishStyle_2 ~= "Keycap" then
+                                                break
+                                            else
+                                                dispatch6 = 137
+                                            end
+                                        elseif dispatch6 < 135 then
+                                            v18 = SquishyInfo[i20.Name]
+                                            squishStyle_2 = v18
+                                            dispatch6 = if not squishStyle_2 then 136 else 135
+                                        else
+                                            squishStyle_2 = v18.squishStyle
+                                            dispatch6 = 136
+                                        end
+                                    end
+
+                                    if dispatchExit6 then
+                                        break
+                                    end
+                                end
+
+                                if not dispatchExit6 then end
+
+                                dispatch4 = 139
+                            else
+                                dispatch4 = if i21.isStacked then 155 else 140
+                            end
+                        elseif dispatch4 < 167 then
+                            if dispatch4 < 154 then
+                                if dispatch4 < 148 then
+                                    if dispatch4 < 145 then
+                                        if dispatch4 < 143 then
+                                            v13 = false
+                                            dispatch4 = if i21.meshRequestedAt == nil then 146 else 143
+                                        elseif dispatch4 < 144 then
+                                            dispatch4 = if os.clock() - i21.meshRequestedAt
+                                                < 10 then
+                                                145
+                                            else
+                                                144
+                                        else
+                                            v13 = false
+                                            dispatch4 = 146
+                                        end
+                                    elseif dispatch4 < 146 then
+                                        v13 = true
+                                        dispatch4 = 146
+                                    else
+                                        dispatch4 = if dispatch4 < 147 then
+                                            if v13 then 151 else 147
+                                        else
+                                            if not u160.EditableMeshesAvailable then 151 else 148
+                                    end
+                                elseif dispatch4 < 151 then
+                                    if dispatch4 < 149 then
+                                        v13 = os.clock()
+                                        dispatch4 = if not (u193 <= v13) then 151 else 149
+                                    elseif dispatch4 < 150 then
+                                        v13 = os.clock()
+                                        dispatch4 = if not (u195 <= v13) then 151 else 150
+                                    else
+                                        i21.meshRequestedAt = os.clock()
+                                        u160:initSquishyMesh(i20)
+
+                                        dispatch4 = 155
+                                    end
+                                elseif dispatch4 < 152 then
+                                    dispatch4 = if not i21.editableMesh then 155 else 152
+                                elseif dispatch4 < 153 then
+                                    dispatch4 = if not (1 < os.clock() - i21.updateStartTime) then
+                                        155
+                                    else
+                                        153
+                                else
+                                    i21.updateStartTime = os.clock()
+                                    dispatch4 = if not (Magnitude > 45) then 155 else 154
+                                end
+                            elseif dispatch4 < 160 then
+                                if dispatch4 < 157 then
+                                    if dispatch4 < 155 then
+                                        releaseLiveMesh(i20, i21)
+
+                                        dispatch4 = 155
+                                    else
+                                        dispatch4 = if dispatch4 < 156 then
+                                            if not i21.editableMesh then 158 else 156
+                                        else
+                                            if not i21.vertices then 158 else 157
+                                    end
+                                elseif dispatch4 < 158 then
+                                    dispatch4 = if i21.waxData.finalMesh then 174 else 158
+                                elseif dispatch4 < 159 then
+                                    dispatch4 = if not i21.isStacked then 160 else 159
+                                else
+                                    v4 = isStacked_2
+                                    dispatch4 = 161
+                                end
+                            elseif dispatch4 < 163 then
+                                if dispatch4 < 161 then
+                                    v4 = i21.wantsEditableMesh
+                                    dispatch4 = 161
+                                elseif dispatch4 < 162 then
+                                    if not v4 then
+                                        break
+                                    else
+                                        dispatch4 = 162
+                                    end
+                                elseif i21.editableMesh then
+                                    break
+                                else
+                                    dispatch4 = 163
+                                end
+                            elseif dispatch4 < 165 then
+                                if not (dispatch4 < 164) then
+                                    v13 = false
+                                    dispatch4 = if i21.meshRequestedAt == nil then 168 else 165
+                                elseif u2742 then
+                                    break
+                                else
+                                    dispatch4 = 164
+                                end
+                            elseif dispatch4 < 166 then
+                                dispatch4 = if os.clock() - i21.meshRequestedAt < 10 then
+                                    167
+                                else
+                                    166
+                            else
+                                v13 = false
+                                dispatch4 = 168
+                            end
+                        elseif dispatch4 < 179 then
+                            if dispatch4 < 173 then
+                                if dispatch4 < 170 then
+                                    if dispatch4 < 168 then
+                                        v13 = true
+                                        dispatch4 = 168
+                                    elseif dispatch4 < 169 then
+                                        if v13 then
+                                            break
+                                        else
+                                            dispatch4 = 169
+                                        end
+                                    elseif not u160.EditableMeshesAvailable then
+                                        break
+                                    else
+                                        dispatch4 = 170
+                                    end
+                                elseif dispatch4 < 171 then
+                                    v13 = os.clock()
+
+                                    if not (u195 <= v13) then
+                                        break
+                                    else
+                                        dispatch4 = 171
+                                    end
+                                elseif dispatch4 < 172 then
+                                    if not (2 <= os.clock() - (u201[i20] or 0)) then
+                                        break
+                                    else
+                                        dispatch4 = 172
+                                    end
+                                elseif not isUnderFoot(i21.hitbox, HumanoidRootPart) then
+                                    break
+                                else
+                                    dispatch4 = 173
+                                end
+                            elseif dispatch4 < 176 then
+                                if dispatch4 < 174 then
+                                    u201[i20] = (os.clock())
+                                    i21.meshRequestedAt = os.clock()
+
+                                    u160:initSquishyMesh(i20, nil, true)
+                                    break
+                                elseif dispatch4 < 175 then
+                                    Magnitude_2 = ((Vector2.new(i21.hitbox.Position.X, i21.hitbox.Position.Z)) - Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)).Magnitude
+                                    u149.FilterDescendantsInstances = {Character}
+                                    hitbox_2 = i21.hitbox
+                                    dispatch4 = if not i20:FindFirstChild("StepCollider") then 176 else 175
+                                else
+                                    CFrame_2 = hitbox_2.CFrame * CFrame.new(0, 1.5, 0)
+                                    Size = hitbox_2.Size + Vector3.new(0, 3, 0)
+                                    dispatch4 = 177
+                                end
+                            elseif dispatch4 < 177 then
+                                CFrame_2 = hitbox_2.CFrame
+                                Size = hitbox_2.Size
+                                dispatch4 = 177
+                            elseif dispatch4 < 178 then
+                                v12 = workspace:GetPartBoundsInBox(CFrame_2, Size, u149)
+                                Position_3 = i21.hitbox.CFrame:ToObjectSpace(HumanoidRootPart.CFrame).Position
+                                dispatch4 = if not v12[1] then 182 else 178
+                            else
+                                dispatch4 = if not (0 <= Position_3.Y) then 182 else 179
+                            end
+                        elseif dispatch4 < 185 then
+                            if dispatch4 < 182 then
+                                if dispatch4 < 180 then
+                                    dispatch4 = if not i21.canSquish then 182 else 180
+                                elseif dispatch4 < 181 then
+                                    dispatch4 = if u2742 then 182 else 181
+                                else
+                                    v15 = true
+                                    dispatch4 = 183
+                                end
+                            elseif dispatch4 < 183 then
+                                v15 = false
+                                dispatch4 = 183
+                            elseif dispatch4 < 184 then
+                                v12 = v15
+                                fast = i21.fast
+                                dispatch4 = if fast ~= nil then 185 else 184
+                            else
+                                v15 = false
+                                dispatch4 = 186
+                            end
+                        elseif dispatch4 < 188 then
+                            if dispatch4 < 186 then
+                                v15 = true
+                                dispatch4 = 186
+                            elseif dispatch4 < 187 then
+                                dispatch4 = if u142 >= 1 then 188 else 187
+                            else
+                                v16 = false
+                                dispatch4 = 189
+                            end
+                        elseif dispatch4 < 190 then
+                            if dispatch4 < 189 then
+                                v16 = true
+                                dispatch4 = 189
+                            else
+                                dispatch4 = if v15 == v16 then 191 else 190
+                            end
+                        elseif dispatch4 < 191 then
+                            releaseLiveMesh(i20, i21)
+                            break
+                        else
+                            dispatch4 = if not fast then 193 else 192
+                        end
+                    elseif dispatch4 < 242 then
+                        if dispatch4 < 217 then
+                            if dispatch4 < 204 then
+                                if dispatch4 < 198 then
+                                    if dispatch4 < 195 then
+                                        if dispatch4 < 193 then
+                                            v15 = SquishDeform.isRest(fast)
+                                            dispatch4 = 196
+                                        elseif dispatch4 < 194 then
+                                            dispatch4 = if ((i21.editableMesh:GetPosition(i21.vertices[1])) - i21.originalVertices[tostring(i21.vertices[1])]).Magnitude
+                                                < 0.001 then
+                                                195
+                                            else
+                                                194
+                                        else
+                                            v15 = false
+                                            dispatch4 = 196
+                                        end
+                                    elseif dispatch4 < 196 then
+                                        v15 = true
+                                        dispatch4 = 196
+                                    else
+                                        dispatch4 = if dispatch4 < 197 then
+                                            if not v15 then 201 else 197
+                                        else
+                                            if not i21.solidify then 200 else 198
+                                    end
+                                elseif dispatch4 < 201 then
+                                    if dispatch4 < 199 then
+                                        dispatch4 = if not i21.waxData.solidMesh then 200 else 199
+                                    else
+                                        if dispatch4 < 200 then
+                                            i21.waxData.solidMesh.Size = i21.waxData.finalMesh.Size
+                                            i21.waxData.mesh.Size = Vector3.new(0, 0, 0)
+                                        else
+                                            i21.waxData.mesh.Size = i21.waxData.finalMesh.Size
+                                        end
+
+                                        dispatch4 = 201
+                                    end
+                                elseif dispatch4 < 202 then
+                                    v16 = Vector3.new(Position_3.X, i21.hitbox.Size.Y / 2, Position_3.Z)
+                                    v14 = v12
+                                    dispatch4 = if not i21.incomeSquish then 205 else 202
+                                else
+                                    dispatch4 = if dispatch4 < 203 then
+                                        if v14 then 205 else 203
+                                    else
+                                        if PerformanceMode then 205 else 204
+                                end
+                            elseif dispatch4 < 210 then
+                                if not (dispatch4 < 207) then
+                                    dispatch4 = if dispatch4 < 208 then
+                                        if not fast then 223 else 208
+                                    else
+                                        if dispatch4 < 209 then
+                                            if not (u142 >= 2) then 223 else 209
+                                        else
+                                            if not fast.settled then 223 else 210
+                                elseif dispatch4 < 205 then
+                                    v12 = true
+                                    v16 = Vector3.new(0, i21.hitbox.Size.Y / 2, 0)
+                                    dispatch4 = 205
+                                elseif dispatch4 < 206 then
+                                    dispatch4 = if not v15 then 207 else 206
+                                elseif not v12 then
+                                    break
+                                else
+                                    dispatch4 = 207
+                                end
+                            elseif dispatch4 < 213 then
+                                dispatch4 = if dispatch4 < 211 then
+                                    if fast.lastIn ~= v12 then 223 else 211
+                                else
+                                    if dispatch4 < 212 then
+                                        if not fast.lastPoint then 223 else 212
+                                    else
+                                        if not ((v16 - fast.lastPoint).Magnitude < 0.02) then
+                                            223
+                                        else
+                                            213
+                            elseif dispatch4 < 215 then
+                                if dispatch4 < 214 then
+                                    v15 = SquishyInfo[i20.Name]
+                                    v17 = false
+                                    dispatch4 = if v15 == nil then 217 else 214
+                                else
+                                    dispatch4 = if v15.squishShape == "Wave" then 216 else 215
+                                end
+                            else
+                                v17 = not (dispatch4 < 216)
+                                dispatch4 = 217
+                            end
+                        elseif dispatch4 < 229 then
+                            if dispatch4 < 223 then
+                                if dispatch4 < 220 then
+                                    if dispatch4 < 218 then
+                                        dispatch4 = if v17 then 223 else 218
+                                    elseif dispatch4 < 219 then
+                                        v18 = SquishyInfo[i20.Name]
+                                        squishStyle_3 = v18
+                                        dispatch4 = if not squishStyle_3 then 220 else 219
+                                    else
+                                        squishStyle_3 = v18.squishStyle
+                                        dispatch4 = 220
+                                    end
+                                elseif dispatch4 < 221 then
+                                    dispatch4 = if squishStyle_3 then 223 else 221
+                                elseif dispatch4 < 222 then
+                                    if not v14 then
+                                        break
+                                    else
+                                        dispatch4 = 222
+                                    end
+                                elseif not (0 < Humanoid.MoveDirection.Magnitude) then
+                                    break
+                                else
+                                    dispatch4 = 223
+                                end
+                            elseif dispatch4 < 226 then
+                                if dispatch4 < 224 then
+                                    v18 = SquishyInfo[i20.Name]
+                                    v17 = false
+                                    dispatch4 = if v18 == nil then 227 else 224
+                                elseif dispatch4 < 225 then
+                                    dispatch4 = if v18.squishShape == "Wave" then 226 else 225
+                                else
+                                    v17 = false
+                                    dispatch4 = 227
+                                end
+                            elseif dispatch4 < 227 then
+                                v17 = true
+                                dispatch4 = 227
+                            elseif dispatch4 < 228 then
+                                v18 = os.clock()
+                                v20 = i21.mesh.Size.X / 2
+                                v19 = v37
+                                v29 = v39
+                                dispatch4 = if not fast then 232 else 228
+                            else
+                                dispatch4 = if not (u142 >= 4) then 232 else 229
+                            end
+                        elseif dispatch4 < 235 then
+                            if dispatch4 < 232 then
+                                if dispatch4 < 230 then
+                                    dispatch4 = if v14 then 232 else 230
+                                elseif dispatch4 < 231 then
+                                    fast.skipFrame = not fast.skipFrame
+
+                                    if fast.skipFrame then
+                                        break
+                                    else
+                                        dispatch4 = 231
+                                    end
+                                else
+                                    v19 = 1 - (1 - v37) ^ 2
+                                    v29 = 1 - (1 - v39) ^ 2
+                                    dispatch4 = 232
+                                end
+                            elseif dispatch4 < 233 then
+                                v21 = true
+                                dispatch4 = if not fast then 244 else 233
+                            elseif dispatch4 < 234 then
+                                step = SquishDeform.step
+                                editableMesh_2 = i21.editableMesh
+                                editableMesh_3 = i21.waxData.editableMesh
+                                solidify = i21.solidify
+                                SQUISH_STRENGTH = u160.Configs.SQUISH_STRENGTH
+                                SQUISH_RADIUS = u160.Configs.SQUISH_RADIUS
+                                dispatch4 = if not v17 then 235 else 234
+                            else
+                                v34 = waveLift
+                                dispatch4 = 236
+                            end
+                        elseif dispatch4 < 238 then
+                            if dispatch4 < 236 then
+                                v34 = nil
+                                dispatch4 = 236
+                            elseif dispatch4 < 237 then
+                                v23, v24 = step(fast, editableMesh_2, editableMesh_3, v12, v16, solidify, v19, v29, SQUISH_STRENGTH, SQUISH_RADIUS, v34, v20, v18)
+                                v21 = v23
+                                v22 = v24
+                                v23 = false
+                                dispatch4 = if not (u142 >= 2) then 243 else 237
+                            else
+                                dispatch4 = if not (u142 >= 4) then 239 else 238
+                            end
+                        elseif dispatch4 < 240 then
+                            v24 = if dispatch4 < 239 then 0.0001 else 1e-08
+                            dispatch4 = 240
+                        elseif dispatch4 < 241 then
+                            dispatch4 = if v22 < v24 then 242 else 241
+                        else
+                            v23 = false
+                            dispatch4 = 243
+                        end
+                    elseif dispatch4 < 314 then
+                        if dispatch4 < 275 then
+                            if dispatch4 < 255 then
+                                if not (dispatch4 < 252) then
+                                    dispatch4 = if dispatch4 < 253 then
+                                        if not i21.waxData then 283 else 253
+                                    else
+                                        if dispatch4 < 254 then
+                                            if not i21.waxData.editableMesh then 283 else 254
+                                        else
+                                            if not fast then 256 else 255
+                                elseif dispatch4 < 243 then
+                                    v23 = true
+                                    dispatch4 = 243
+                                elseif dispatch4 < 244 then
+                                    fast.settled = v23
+                                    fast.lastIn = v12
+                                    fast.lastPoint = v16
+                                    dispatch4 = 244
+                                else
+                                    vertices_3 = i21.vertices
+                                    v23 = nil
+                                    v24 = nil
+                                    local dispatchExit7 = nil
+
+                                    for i26, i27 in vertices_3, v23, v24 do
+                                        local dispatch7 = 245
+
+                                        while true do
+                                            if dispatch7 < 248 then
+                                                if dispatch7 < 246 then
+                                                    v26 = i21.originalVertices[tostring(i27)]
+                                                    v27 = i21.editableMesh:GetPosition(i27)
+                                                    dispatch7 = if not v12 then 249 else 246
+                                                elseif dispatch7 < 247 then
+                                                    v30 = u160.Configs.SQUISH_STRENGTH
+                                                    v31 = u160.Configs.SQUISH_RADIUS
+                                                    v26 = v26
+                                                        + i21.puffOffsets[tostring(i27)]
+                                                            * ((1
+                                                                - math.clamp(((Vector2.new(v26.X, v26.Z)) - (Vector2.new(v16.X, v16.Z))).Magnitude / v31, 0, 1))
+                                                                * 0.5
+                                                                + 0.5)
+                                                    dispatch7 = if not v17 then 248 else 247
+                                                else
+                                                    v35 = v26.X / v20
+                                                    v26 = v26
+                                                        + Vector3.new(0, math.sin(v35 * 3.141592653589793 * 2 * 1.25 - v18 * 7) * 0.45 * ((math.cos(v35 * 3.141592653589793 * 0.5)) * 0.45 + 0.55), 0)
+                                                    dispatch7 = 248
+                                                end
+                                            else
+                                                if dispatch7 < 249 then
+                                                    v26 = v26
+                                                        - (Vector3.new(0, v30 * (1 - (math.clamp((v26 - v16).Magnitude / v31, 0, 1))), 0))
+                                                    v26 = v27:Lerp(v26, v19)
+                                                else
+                                                    if not (dispatch7 < 250) then
+                                                        i21.editableMesh:SetPosition(i27, v26)
+                                                        break
+                                                    end
+
+                                                    v26 = v27:Lerp(v26, v29)
+                                                end
+
+                                                dispatch7 = 250
+                                            end
+                                        end
+
+                                        if dispatchExit7 then
+                                            break
+                                        end
+                                    end
+
+                                    dispatch4 = 252
+                                end
+                            elseif dispatch4 < 272 then
+                                if dispatch4 < 256 then
+                                    v22 = v21
+                                    dispatch4 = 257
+                                elseif dispatch4 < 257 then
+                                    v22 = true
+                                    dispatch4 = 257
+                                else
+                                    v23 = v29
+                                    v24 = v19
+                                    v25 = {}
+                                    faces = i21.waxData.faces
+                                    v26 = nil
+                                    v27 = nil
+                                    local dispatchExit8 = nil
+
+                                    for i28, i29 in faces, v26, v27 do
+                                        local dispatch8 = 258
+
+                                        while true do
+                                            if dispatch8 < 259 then
+                                                v31 = i21.waxData.fragmentPositions[tostring(i29)]
+                                                v32 = Vector3.new(0, 0, 0)
+                                                SQUISH_STRENGTH_2 = u160.Configs.SQUISH_STRENGTH
+                                                SQUISH_RADIUS_2 = u160.Configs.SQUISH_RADIUS
+                                                dispatch8 = if not v12 then 260 else 259
+                                            else
+                                                if not (dispatch8 < 260) then
+                                                    local dispatchExit9 = nil
+
+                                                    for i30, i31 in i21.waxData.editableMesh:GetFaceVertices(i29) do
+                                                        local dispatch9 = 261
+
+                                                        while true do
+                                                            if dispatch9 < 265 then
+                                                                if dispatch9 < 263 then
+                                                                    if not (dispatch9 < 262) then
+                                                                        v25[i31] = true
+                                                                        v31 = i21.waxData.originalVertices[tostring(i31)]
+                                                                            + v32
+                                                                        dispatch9 = if not v12 then 266 else 263
+                                                                    elseif v25[i31] then
+                                                                        break
+                                                                    else
+                                                                        dispatch9 = 262
+                                                                    end
+                                                                elseif dispatch9 < 264 then
+                                                                    v38 = 1
+                                                                        - math.clamp(((Vector2.new(v31.X, v31.Z)) - (Vector2.new(v16.X, v16.Z))).Magnitude / SQUISH_RADIUS_2, 0, 1)
+                                                                    v31 = v31
+                                                                        + i21.waxData.puffOffsets[tostring(i31)]
+                                                                            * (v38 * 0.5 + 0.5)
+                                                                    dispatch9 = if not v17 then 265 else 264
+                                                                else
+                                                                    v38 = v31.X / v20
+                                                                    v31 = v31
+                                                                        + Vector3.new(0, math.sin(v38 * 3.141592653589793 * 2 * 1.25 - v18 * 7) * 0.45 * ((math.cos(v38 * 3.141592653589793 * 0.5)) * 0.45 + 0.55), 0)
+                                                                    dispatch9 = 265
+                                                                end
+                                                            elseif dispatch9 < 267 then
+                                                                if dispatch9 < 266 then
+                                                                    v31 = v31
+                                                                        - Vector3.new(0, SQUISH_STRENGTH_2 * (1 - (math.clamp((v31 - v16).Magnitude / SQUISH_RADIUS_2, 0, 1))), 0)
+                                                                    v31 = i21.waxData.editableMesh:GetPosition(i31):Lerp(v31, v24)
+
+                                                                    i21.waxData.editableMesh:SetPosition(i31, v31)
+                                                                    break
+                                                                elseif i21.solidify then
+                                                                    break
+                                                                else
+                                                                    dispatch9 = 267
+                                                                end
+                                                            elseif dispatch9 < 268 then
+                                                                dispatch9 = if not (0.1
+                                                                    < (i21.waxData.originalVertices[tostring(i31)] - i21.waxData.editableMesh:GetPosition(i31)).Magnitude) then
+                                                                    269
+                                                                else
+                                                                    268
+                                                            else
+                                                                if not (dispatch9 < 269) then
+                                                                    v31 = i21.waxData.editableMesh:GetPosition(i31):Lerp(v31, v23)
+                                                                    i21.waxData.editableMesh:SetPosition(i31, v31)
+                                                                    break
+                                                                end
+
+                                                                v22 = false
+                                                                dispatch9 = 269
+                                                            end
+                                                        end
+
+                                                        if dispatchExit9 then
+                                                            break
+                                                        end
+                                                    end
+
+                                                    if not dispatchExit9 then end
+
+                                                    break
+                                                end
+
+                                                v22 = false
+                                                v36 = 1
+                                                    - (math.clamp(((Vector2.new(v31.X, v31.Z)) - (Vector2.new(v16.X, v16.Z))).Magnitude / SQUISH_RADIUS_2, 0, 1))
+                                                v32 = v32
+                                                    + i21.waxData.fragmentPuffOffsets[tostring(i29)]
+                                                        * v36
+                                                dispatch8 = 260
+                                            end
+                                        end
+
+                                        if dispatchExit8 then
+                                            break
+                                        end
+                                    end
+
+                                    dispatch4 = 272
+                                end
+                            elseif dispatch4 < 273 then
+                                dispatch4 = if not v22 then 274 else 273
+                            elseif dispatch4 < 274 then
+                                i21.solidify = true
+                                dispatch4 = 277
+                            else
+                                dispatch4 = if not i21.solidify then 277 else 275
+                            end
+                        elseif dispatch4 < 281 then
+                            if dispatch4 < 278 then
+                                if dispatch4 < 276 then
+                                    i21.solidify = false
+                                    i21.waxData.mesh.Size = i21.waxData.finalMesh.Size
+
+                                    i21.waxData.mesh:ApplyMesh(i21.waxData.finalMesh)
+
+                                    dispatch4 = if not i21.waxData.solidMesh then 277 else 276
+                                elseif dispatch4 < 277 then
+                                    i21.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+                                    dispatch4 = 277
+                                else
+                                    dispatch4 = if not i21.solidify then 280 else 278
+                                end
+                            elseif dispatch4 < 279 then
+                                dispatch4 = if not i21.waxData.solidMesh then 280 else 279
+                            else
+                                if dispatch4 < 280 then
+                                    i21.waxData.solidMesh.Size = i21.waxData.solidMesh.Size:Lerp(i21.waxData.finalMesh.Size, v23 * 10)
+                                    mesh_5 = i21.waxData.mesh
+                                    Size_4 = i21.waxData.mesh.Size
+                                    v30 = v23 * 0.01
+                                    mesh_5.Size = Size_4:Lerp(Vector3.new(0, 0, 0), v30)
+                                else
+                                    i21.waxData.mesh.Size = i21.waxData.finalMesh.Size
+                                end
+
+                                dispatch4 = 281
+                            end
+                        elseif dispatch4 < 284 then
+                            if dispatch4 < 282 then
+                                dispatch4 = if not v12 then 283 else 282
+                            elseif dispatch4 < 283 then
+                                i21.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+                                i21.waxData.mesh.Size = i21.waxData.finalMesh.Size
+                                dispatch4 = 283
+                            else
+                                dispatch4 = if not i21.toppingData then 311 else 284
+                            end
+                        elseif dispatch4 < 312 then
+                            if dispatch4 < 311 then
+                                local dispatchExit10 = nil
+
+                                for i32, i33 in i21.toppingData.model:GetChildren() do
+                                    local dispatch10 = 285
+
+                                    while true do
+                                        if dispatch10 < 296 then
+                                            if dispatch10 < 290 then
+                                                if dispatch10 < 287 then
+                                                    if dispatch10 < 286 then
+                                                        v21 = i21.toppingData.originalCF[i33]
+
+                                                        if not v21 then
+                                                            break
+                                                        else
+                                                            dispatch10 = 286
+                                                        end
+                                                    else
+                                                        v13 = v21.Position
+                                                        v26 = v29
+                                                        dispatch10 = if not v12 then 297 else 287
+                                                    end
+                                                elseif dispatch10 < 288 then
+                                                    v27 = u160.Configs.SQUISH_STRENGTH
+                                                    v30 = SquishyInfo[i20.Name]
+                                                    v28 = v30
+                                                    dispatch10 = if not v28 then 289 else 288
+                                                elseif dispatch10 < 289 then
+                                                    v28 = v30.squishStyle
+                                                    dispatch10 = 289
+                                                else
+                                                    dispatch10 = if not v28 then 291 else 290
+                                                end
+                                            elseif dispatch10 < 293 then
+                                                if dispatch10 < 291 then
+                                                    v27 = v27 * 1.25
+                                                    dispatch10 = 291
+                                                elseif dispatch10 < 292 then
+                                                    v28 = u160.Configs.SQUISH_RADIUS
+                                                    v30 = v19
+                                                    v31 = i21.toppingData.puffOffsets[i33]
+                                                    v33 = 1
+                                                        - math.clamp(((Vector2.new(v13.X, v13.Z)) - (Vector2.new(v16.X, v16.Z))).Magnitude / v28, 0, 1)
+                                                    v13 = v13 + (v31 * 0.5 + v31 * 0.5 * v33)
+                                                    dispatch10 = if not v17 then 293 else 292
+                                                else
+                                                    v33 = v13.X / v20
+                                                    v13 = v13
+                                                        + Vector3.new(0, math.sin(v33 * 3.141592653589793 * 2 * 1.25 - v18 * 7) * 0.45 * ((math.cos(v33 * 3.141592653589793 * 0.5)) * 0.45 + 0.55), 0)
+                                                    dispatch10 = 293
+                                                end
+                                            elseif dispatch10 < 294 then
+                                                v13 = v13
+                                                    - Vector3.new(0, v27 * (1 - (math.clamp((v13 - v16).Magnitude / v28, 0, 1))), 0)
+                                                v21 = i21.mesh.CFrame * (v21.Rotation + v13)
+                                                dispatch10 = if not i33:IsA("Model") then 295 else 294
+                                            elseif dispatch10 < 295 then
+                                                v32 = i33:GetPivot()
+                                                dispatch10 = if v32 then 296 else 295
+                                            else
+                                                v32 = i33.CFrame
+                                                dispatch10 = 296
+                                            end
+                                        elseif dispatch10 < 302 then
+                                            if dispatch10 < 299 then
+                                                if dispatch10 < 297 then
+                                                    v21 = v32:Lerp(v21, v30)
+                                                    dispatch10 = 301
+                                                elseif dispatch10 < 298 then
+                                                    v21 = i21.mesh.CFrame * (v21.Rotation + v13)
+                                                    dispatch10 = if not i33:IsA("Model") then 299 else 298
+                                                else
+                                                    v27 = i33:GetPivot()
+                                                    dispatch10 = if v27 then 300 else 299
+                                                end
+                                            elseif dispatch10 < 300 then
+                                                v27 = i33.CFrame
+                                                dispatch10 = 300
+                                            elseif dispatch10 < 301 then
+                                                v21 = v27:Lerp(v21, v26)
+                                                dispatch10 = 301
+                                            else
+                                                v26 = SquishyInfo[i20.Name]
+                                                v27 = v26
+                                                dispatch10 = if not v27 then 303 else 302
+                                            end
+                                        elseif not (dispatch10 < 307) then
+                                            if not (dispatch10 < 308) then
+                                                if not (dispatch10 < 309) then
+                                                    i33.CFrame = v21
+                                                    break
+                                                end
+
+                                                i33:PivotTo(v21)
+                                                break
+                                            end
+
+                                            dispatch10 = if not i33:IsA("Model") then 309 else 308
+                                        elseif dispatch10 < 303 then
+                                            v27 = v26.squishStyle
+                                            dispatch10 = 303
+                                        elseif dispatch10 < 304 then
+                                            dispatch10 = if v27 ~= "Keycap" then 307 else 304
+                                        else
+                                            v13 = i20.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+                                            v27 = i20.Mesh.ButterLabel.Color:Lerp(Color3.fromRGB(90, 90, 90), 0.00025)
+                                            i20.Mesh.ButterLabel.Color = v13
+                                            i20.Wax.Mesh.Color = v27
+                                            i20.SolidWax.Mesh.Color = v27
+                                            local dispatchExit11 = nil
+
+                                            for i34, i35 in i20.Toppings:GetChildren() do
+                                                local dispatch11 = 305
+
+                                                while true do
+                                                    i35.SurfaceGui.Frame.TextLabel.TextColor3 = i35.SurfaceGui.Frame.TextLabel.TextColor3:Lerp(Color3.fromRGB(90, 90, 90), 0.0025)
+                                                    break
+                                                end
+
+                                                if dispatchExit11 then
+                                                    break
+                                                end
+                                            end
+
+                                            if not dispatchExit11 then end
+
+                                            dispatch10 = 307
+                                        end
+                                    end
+
+                                    if dispatchExit10 then
+                                        break
+                                    end
+                                end
+
+                                if not dispatchExit10 then end
+
+                                dispatch4 = 311
+                            elseif not v12 then
+                                break
+                            else
+                                dispatch4 = 312
+                            end
+                        elseif dispatch4 < 313 then
+                            dispatch4 = if not (u142 >= 2) then 314 else 313
+                        else
+                            rebuildCollision(i21, v14, PerformanceMode)
+
+                            dispatch4 = 317
+                        end
+                    elseif dispatch4 < 326 then
+                        if dispatch4 < 320 then
+                            if dispatch4 < 317 then
+                                if dispatch4 < 315 then
+                                    dispatch4 = if not PerformanceMode then 316 else 315
+                                elseif dispatch4 < 316 then
+                                    dispatch4 = if not (0.1
+                                        <= os.clock() - (i21.lastMeshBuild or 0)) then
+                                        317
+                                    else
+                                        316
+                                else
+                                    i21.lastMeshBuild = os.clock()
+                                    v20 = AssetService:CreateMeshPartAsync(
+                                        Content.fromObject(i21.editableMesh),
+                                        {
+                                            CollisionFidelity = Enum.CollisionFidelity.Default,
+                                            RenderFidelity = Enum.RenderFidelity.Precise,
+                                        }
+                                    )
+                                    i21.mesh.Size = v20.Size
+
+                                    i21.mesh:ApplyMesh(v20)
+
+                                    dispatch4 = 317
+                                end
+                            elseif dispatch4 < 318 then
+                                v22 = os.clock() - u192
+                                v25 = u226
+                                v18 = SquishyInfo[i20.Name]
+                                v26 = v18
+                                dispatch4 = if not v26 then 319 else 318
+                            elseif dispatch4 < 319 then
+                                v26 = v18.squishStyle
+                                dispatch4 = 319
+                            elseif not ((v25[v26 or ""] or 0.2) < v22) then
+                                break
+                            else
+                                dispatch4 = 320
+                            end
+                        elseif dispatch4 < 323 then
+                            if dispatch4 < 321 then
+                                if not (0 < Humanoid.MoveDirection.Magnitude) then
+                                    break
+                                else
+                                    dispatch4 = 321
+                                end
+                            elseif not (dispatch4 < 322) then
+                                u192 = os.clock()
+                                dispatch4 = if not u119.get("Vibrations") then 324 else 323
+                            elseif not v14 then
+                                break
+                            else
+                                dispatch4 = 322
+                            end
+                        elseif dispatch4 < 324 then
+                            HapticEffect:Play()
+
+                            dispatch4 = 324
+                        else
+                            dispatch4 = if dispatch4 < 325 then
+                                if not u144 then 334 else 325
+                            else
+                                if not u145 then 334 else 326
+                        end
+                    elseif dispatch4 < 332 then
+                        if dispatch4 < 329 then
+                            if dispatch4 < 327 then
+                                v17 = ToppingCullHandler.getPart(i20, "Wax", 1)
+                                v16 = v17
+                                dispatch4 = if not v16 then 328 else 327
+                            elseif dispatch4 < 328 then
+                                v16 = v17:WaitForChild("Mesh", 1)
+                                dispatch4 = 328
+                            else
+                                dispatch4 = if not i20:GetAttribute("HasWax") then 331 else 329
+                            end
+                        elseif dispatch4 < 330 then
+                            dispatch4 = if not v16 then 332 else 330
+                        elseif dispatch4 < 331 then
+                            dispatch4 = if not (0.7 < v16.Transparency) then 332 else 331
+                        else
+                            v22 = u145[math.random(#u145)]
+                            dispatch4 = 333
+                        end
+                    elseif dispatch4 < 335 then
+                        if dispatch4 < 333 then
+                            v22 = u144[math.random(#u144)]
+                            dispatch4 = 333
+                        elseif dispatch4 < 334 then
+                            v22.PlaybackSpeed = u147:NextNumber() * 0.8 + 1.2
+                            v22:Play()
+                            playLimitedClick(i20)
+
+                            dispatch4 = 334
+                        else
+                            v23 = SquishyInfo[i20.Name]
+                            v22 = v23
+                            dispatch4 = if not v22 then 336 else 335
+                        end
+                    elseif not (dispatch4 < 337) then
+                        if not (dispatch4 < 338) then
+                            local dispatchExit12 = nil
+
+                            for i36, i37 in i20.Toppings:GetChildren() do
+                                local dispatch12 = 339
+
+                                while true do
+                                    if not (dispatch12 < 340) then
+                                        i37.SurfaceGui.Frame.TextLabel.TextColor3 = v22
+                                        break
+                                    end
+
+                                    if not (((Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)) - Vector2.new(i37.Position.X, i37.Position.Z)).Magnitude
+                                        < i37.Size.Magnitude / 2) then
+                                        break
+                                    else
+                                        dispatch12 = 340
+                                    end
+                                end
+
+                                if dispatchExit12 then
+                                    break
+                                end
+                            end
+
+                            if not dispatchExit12 then end
+
+                            break
+                        end
+
+                        v22 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+                        i20.Mesh.ButterLabel.Color = v22
+                        i20.Wax.Mesh.Color = v22
+                        i20.SolidWax.Mesh.Color = v22
+
+                        if not i20:FindFirstChild("Toppings") then
+                            break
+                        else
+                            dispatch4 = 338
+                        end
+                    elseif dispatch4 < 336 then
+                        v22 = v23.squishStyle
+                        dispatch4 = 336
+                    elseif v22 ~= "Keycap" then
+                        break
+                    else
+                        dispatch4 = 337
+                    end
+                end
+
+                if dispatchExit4 then
+                    break
+                end
+            end
+
+            dispatch = 343
+        end
+    end
+end
+
+local function onCharacterAdded(a1)
+    -- Line: 1978
+    -- upvalues: u188 (val), SFX (val), ToppingCullHandler (val), playLimitedClick (val), SquishyInfo (val), u144 (ref)
+    -- upvalues: u145 (ref)
+    -- types: a1: userdata
+    local v1
+    local Humanoid = a1:WaitForChild("Humanoid")
+    local HumanoidRootPart = a1:WaitForChild("HumanoidRootPart")
+
+    Humanoid.Jumping:Connect(function(a1_2)
+        -- Line: 1982
+        -- upvalues: a1 (val), HumanoidRootPart (val), u188 (upval), SFX (upval)
+        if a1_2 and a1:FindFirstChild("HumanoidRootPart") then
+            if workspace:Raycast(HumanoidRootPart.Position, -HumanoidRootPart.CFrame.UpVector * 10, u188) then
+                local v1 = SFX.UnstickSound:Clone()
+                v1.PlayOnRemove = true
+                v1.Looped = false
+                v1.Parent = HumanoidRootPart
+
+                v1:Destroy()
+
+                v1 = SFX.SquishyPopSound:Clone()
+                v1.PlayOnRemove = true
+                v1.Looped = false
+                v1.Parent = HumanoidRootPart
+
+                v1:Destroy()
+            end
+        end
+    end)
+
+    Humanoid.StateChanged:Connect(function(a1_2, a2)
+        -- Line: 2008
+        -- upvalues: a1 (val), HumanoidRootPart (val), u188 (upval), SFX (upval), ToppingCullHandler (upval)
+        -- upvalues: playLimitedClick (upval), SquishyInfo (upval)
+        local CrackLandingSound, Mesh, Parent, SquishLandingSound, v1, v2, v3, v4
+
+        if a2 == Enum.HumanoidStateType.Landed then
+            v1 = workspace:Raycast(HumanoidRootPart.Position, -HumanoidRootPart.CFrame.UpVector * 10, u188)
+
+            if v1 and v1.Instance.Parent and v1.Instance.Parent:HasTag("Squishy") then
+                CrackLandingSound = SFX.CrackLandingSound
+                SquishLandingSound = SFX.SquishLandingSound
+                Mesh = (ToppingCullHandler.getPart(v1.Instance.Parent, "Wax")):WaitForChild("Mesh")
+
+                if v1.Instance.Parent:GetAttribute("HasWax") and Mesh.Transparency < 0.7 then
+                    v2 = CrackLandingSound:Clone()
+                    v2.PlayOnRemove = true
+                    v2.Looped = false
+                    v2.Parent = HumanoidRootPart
+
+                    v2:Destroy()
+                end
+
+                Parent = v1.Instance.Parent
+                playLimitedClick(Parent)
+
+                v2 = SquishyInfo[Parent.Name]
+
+                if (v2 and v2.squishStyle) == "Keycap" then
+                    v4 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+                    Parent.Mesh.ButterLabel.Color = v4
+                    Parent.Wax.Mesh.Color = v4
+                    Parent.SolidWax.Mesh.Color = v4
+
+                    if Parent:FindFirstChild("Toppings") then
+                        for i, j in Parent.Toppings:GetChildren() do
+                            if ((Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)) - Vector2.new(j.Position.X, j.Position.Z)).Magnitude
+                                < j.Size.Magnitude / 2 then
+                                j.SurfaceGui.Frame.TextLabel.TextColor3 = v4
+                            end
+                        end
+                    end
+                end
+
+                v3 = SquishLandingSound:Clone()
+                v3.PlayOnRemove = true
+                v3.Looped = false
+                v3.Parent = HumanoidRootPart
+
+                v3:Destroy()
+            end
+        elseif not a1:FindFirstChild("HumanoidRootPart") then
+            v1 = workspace:Raycast(HumanoidRootPart.Position, -HumanoidRootPart.CFrame.UpVector * 10, u188)
+
+            if v1 and v1.Instance.Parent and v1.Instance.Parent:HasTag("Squishy") then
+                CrackLandingSound = SFX.CrackLandingSound
+                SquishLandingSound = SFX.SquishLandingSound
+                Mesh = (ToppingCullHandler.getPart(v1.Instance.Parent, "Wax")):WaitForChild("Mesh")
+
+                if v1.Instance.Parent:GetAttribute("HasWax") and Mesh.Transparency < 0.7 then
+                    v2 = CrackLandingSound:Clone()
+                    v2.PlayOnRemove = true
+                    v2.Looped = false
+                    v2.Parent = HumanoidRootPart
+
+                    v2:Destroy()
+                end
+
+                Parent = v1.Instance.Parent
+                playLimitedClick(Parent)
+
+                v2 = SquishyInfo[Parent.Name]
+
+                if (v2 and v2.squishStyle) == "Keycap" then
+                    v4 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+                    Parent.Mesh.ButterLabel.Color = v4
+                    Parent.Wax.Mesh.Color = v4
+                    Parent.SolidWax.Mesh.Color = v4
+
+                    if Parent:FindFirstChild("Toppings") then
+                        for k, n in Parent.Toppings:GetChildren() do
+                            if ((Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)) - Vector2.new(n.Position.X, n.Position.Z)).Magnitude
+                                < n.Size.Magnitude / 2 then
+                                n.SurfaceGui.Frame.TextLabel.TextColor3 = v4
+                            end
+                        end
+                    end
+                end
+
+                v3 = SquishLandingSound:Clone()
+                v3.PlayOnRemove = true
+                v3.Looped = false
+                v3.Parent = HumanoidRootPart
+
+                v3:Destroy()
+            end
+        end
+    end)
+
+    task.wait(2)
+
+    local v2 = HumanoidRootPart:FindFirstChild("Running")
+
+    if v2 then
+        v2.Volume = 0
+    end
+
+    u144 = {}
+
+    for i, j in (SFX:WaitForChild("CrackSounds"):GetChildren()) do
+        v1 = j:Clone()
+        j.Looped = false
+        j.PlayOnRemove = false
+
+        table.insert(u144, v1)
+
+        v1.Parent = HumanoidRootPart
+    end
+
+    u145 = {}
+
+    for k, n in (SFX:WaitForChild("SquishySounds"):GetChildren()) do
+        v1 = n:Clone()
+        n.Looped = false
+        n.PlayOnRemove = false
+
+        table.insert(u145, v1)
+
+        v1.Parent = HumanoidRootPart
+    end
+end
+
+local u243 = {}
+local u244 = 0
+
+local function takeIncomeSoundSlot(a1) -- Line: 2109; upvalues: u243 (val), u244 (ref); types: a1: number
+    local v1 = os.clock()
+
+    for i = #u243, 1, -1 do
+        if u243[i] <= v1 then
+            table.remove(u243, i)
+        end
+    end
+
+    if not (v1 < u244) and not (#u243 >= 12) then
+        table.insert(u243, v1 + a1)
+
+        u244 = v1 + a1 / 12
+
+        return true
+    end
+
+    return false
+end
+
+local function countSquishyStack(a1)
+    -- Line: 2126
+    -- upvalues: u160 (val), LocalPlayer (val), StackIncome (val), u159 (val), Abbreviate (val), u149 (val)
+    -- upvalues: ToppingCullHandler (val), SquishyInfo (val), takeIncomeSoundSlot (val), SFX (val)
+    -- upvalues: playLimitedClick (val), PlotHandler (val)
+    if #u160.SquishyStack <= 0 then
+        return
+    end
+
+    task.spawn(function()
+        -- Line: 2129
+        -- upvalues: LocalPlayer (upval), StackIncome (upval), u160 (upval), u159 (upval), Abbreviate (upval)
+        -- upvalues: u149 (upval), ToppingCullHandler (upval), SquishyInfo (upval), takeIncomeSoundSlot (upval)
+        -- upvalues: SFX (upval), playLimitedClick (upval), PlotHandler (upval), a1 (val)
+        local Character = LocalPlayer.Character
+        local HumanoidRootPart = Character
+
+        if HumanoidRootPart then
+            HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+        end
+
+        if Character and HumanoidRootPart then
+            local TextLabel, v1, v2
+            local v3 = StackIncome.getBest(u160.SquishyStack)
+
+            for i = #u160.SquishyStack, 1, -1 do
+                local u24 = u160.SquishyStack[i]
+                local u26 = u159[u24]
+
+                if u26 and u24 then
+                    v2 = (i % 2 - 0.5) * 2
+                    u26.incomeGui.StudsOffset = Vector3.new(v2, 0, 0)
+                    v2 = StackIncome.getButterBase(u24, v3)
+                    TextLabel = u26.incomeGui:FindFirstChild("TextLabel")
+
+                    if TextLabel then
+                        TextLabel.Text = ("+$%*"):format((Abbreviate(v2)))
+                    end
+
+                    task.spawn(function()
+                        -- Line: 2158
+                        -- upvalues: u149 (upval), Character (val), u24 (val), u26 (val), HumanoidRootPart (val)
+                        -- upvalues: ToppingCullHandler (upval), u160 (upval), SquishyInfo (upval), i (val)
+                        -- upvalues: takeIncomeSoundSlot (upval), SFX (upval), playLimitedClick (upval)
+                        local CFrame_2, Size
+                        local v1 = {Character}
+                        u149.FilterDescendantsInstances = v1
+                        local hitbox = u26.hitbox
+
+                        if not u24:FindFirstChild("StepCollider") then
+                            CFrame_2 = hitbox.CFrame
+                            Size = hitbox.Size
+                        else
+                            CFrame_2 = hitbox.CFrame * CFrame.new(0, 1.5, 0)
+                            Size = hitbox.Size + Vector3.new(0, 3, 0)
+                        end
+
+                        local PartBoundsInBox = workspace:GetPartBoundsInBox(CFrame_2, Size, u149)
+                        local Position = (u26.hitbox.CFrame:ToObjectSpace(HumanoidRootPart.CFrame)).Position
+                        local v2 = if not PartBoundsInBox[1] then
+                            false
+                        else
+                            if not (0 <= Position.Y) then false else not not u26.canSquish
+
+                        if HumanoidRootPart then
+                            local Magnitude = ((Vector2.new(u26.hitbox.Position.X, u26.hitbox.Position.Z)) - Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)).Magnitude
+                        end
+
+                        u26.incomeSquish = true
+                        ToppingCullHandler.pulse(u24, true)
+
+                        if not u26.editableMesh then
+                            local v3 = ToppingCullHandler.getPart(u24, "Mesh", 1)
+
+                            if v3
+                                and u160.EditableMeshesAvailable
+                                and u160.PreloadedMeshes.ButterSquishy.squishedMesh then
+                                v3:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.squishedMesh)
+
+                                u26.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+                            end
+
+                            v3 = ToppingCullHandler.getPart(u24, "Wax", 1)
+                            v1 = v3 and v3:WaitForChild("Mesh", 1)
+                            v3 = SquishyInfo[u24.Name]
+
+                            if (v3 and v3.squishStyle) == "Keycap" then
+                                local v4 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+                                u24.Mesh.ButterLabel.Color = v4
+                                u24.Wax.Mesh.Color = v4
+                                u24.SolidWax.Mesh.Color = v4
+                            end
+
+                            if u26.waxData and u160.EditableMeshesAvailable then
+                                u26.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+
+                                if v1
+                                    and u160.EditableMeshesAvailable
+                                    and u160.PreloadedMeshes.ButterSquishy.squishedWaxMesh then
+                                    v1:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.squishedWaxMesh)
+                                end
+                            end
+
+                            if u26.toppingData then
+                                local Position_2, SQUISH_RADIUS, SQUISH_STRENGTH, v5, v6
+
+                                for i2, j in u26.toppingData.model:GetChildren() do
+                                    v1 = u26.toppingData.originalCF[j]
+
+                                    if v1 then
+                                        Position_2 = v1.Position
+                                        SQUISH_STRENGTH = u160.Configs.SQUISH_STRENGTH
+                                        SQUISH_RADIUS = u160.Configs.SQUISH_RADIUS
+                                        v6 = Position_2 + u26.toppingData.puffOffsets[j] * 0.5
+                                        v6 = v6
+                                            - Vector3.new(0, SQUISH_STRENGTH * (1 - (math.clamp(v6.Magnitude / SQUISH_RADIUS, 0, 1))), 0)
+                                        v1 = u26.mesh.CFrame * (v1.Rotation + v6)
+
+                                        if not j:IsA("Model") then
+                                            j.CFrame = v1
+                                        else
+                                            j:PivotTo(v1)
+                                        end
+
+                                        v5 = SquishyInfo[u24.Name]
+
+                                        if (v5 and v5.squishStyle) == "Keycap" then
+                                            j.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromHSV(os.clock() / 2 % 1, 1, 1)
+                                        end
+                                    end
+                                end
+                            end
+                        end
+
+                        v2 = i / 25 + 1
+
+                        if takeIncomeSoundSlot(SFX.SquishLandingSound.TimeLength / v2) then
+                            local v7 = SFX.SquishLandingSound:Clone()
+                            v7.PlayOnRemove = true
+                            v7.Looped = false
+                            v7.PlaybackSpeed = v2
+                            v7.Parent = u26.mesh
+
+                            v7:Destroy()
+                        end
+
+                        playLimitedClick(u24)
+                        u26.incomeTweenIn:Play()
+                    end)
+
+                    task.wait(1 / #u160.SquishyStack)
+                end
+            end
+
+            PlotHandler:playCollectorIncomeAnimation(a1)
+            task.wait(0.5)
+
+            for j = #u160.SquishyStack, 1, -1 do
+                local u101 = u160.SquishyStack[j]
+                local u103 = u159[u101]
+
+                if u103 then
+                    v1 = (j % 2 - 0.5) * 2
+                    u103.incomeGui.StudsOffset = Vector3.new(v1, 0, 0)
+
+                    task.spawn(function()
+                        -- Line: 2300
+                        -- upvalues: u149 (upval), Character (val), u101 (val), u103 (val), HumanoidRootPart (val)
+                        -- upvalues: ToppingCullHandler (upval), u160 (upval), SquishyInfo (upval)
+                        local CFrame_2, Size
+                        local v1 = {Character}
+                        u149.FilterDescendantsInstances = v1
+                        local hitbox = u103.hitbox
+
+                        if not u101:FindFirstChild("StepCollider") then
+                            CFrame_2 = hitbox.CFrame
+                            Size = hitbox.Size
+                        else
+                            CFrame_2 = hitbox.CFrame * CFrame.new(0, 1.5, 0)
+                            Size = hitbox.Size + Vector3.new(0, 3, 0)
+                        end
+
+                        local PartBoundsInBox = workspace:GetPartBoundsInBox(CFrame_2, Size, u149)
+                        local Position = (u103.hitbox.CFrame:ToObjectSpace(HumanoidRootPart.CFrame)).Position
+                        local v2 = if not PartBoundsInBox[1] then
+                            false
+                        else
+                            if not (0 <= Position.Y) then false else not not u103.canSquish
+
+                        if HumanoidRootPart then
+                            local Magnitude = ((Vector2.new(u103.hitbox.Position.X, u103.hitbox.Position.Z)) - Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)).Magnitude
+                        end
+
+                        u103.incomeTweenOut:Play()
+
+                        if HumanoidRootPart then
+                            local Magnitude_2 = ((Vector2.new(u103.hitbox.Position.X, u103.hitbox.Position.Z)) - Vector2.new(HumanoidRootPart.Position.X, HumanoidRootPart.Position.Z)).Magnitude
+                        end
+
+                        u103.incomeSquish = false
+                        ToppingCullHandler.pulse(u101, false)
+
+                        if not u103.editableMesh then
+                            local v3 = ToppingCullHandler.getPart(u101, "Mesh", 1)
+
+                            if v3
+                                and u160.PreloadedMeshes.ButterSquishy.originalMesh
+                                and u160.EditableMeshesAvailable then
+                                v3:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalMesh)
+
+                                u103.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+                            end
+
+                            v3 = ToppingCullHandler.getPart(u101, "Wax", 1)
+                            v1 = v3 and v3:WaitForChild("Mesh", 1)
+                            v3 = SquishyInfo[u101.Name]
+
+                            if (v3 and v3.squishStyle) == "Keycap" then
+                                local v4 = Color3.fromRGB(90, 90, 90)
+                                u101.Mesh.ButterLabel.Color = v4
+                                u101.Wax.Mesh.Color = v4
+                                u101.SolidWax.Mesh.Color = v4
+                            end
+
+                            if v1
+                                and u103.waxData
+                                and u103.mesh
+                                and u103.mesh.Parent
+                                and u160.EditableMeshesAvailable then
+                                v1:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+
+                                u103.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+                            end
+
+                            if u103.toppingData then
+                                for i, j in u103.toppingData.model:GetChildren() do
+                                    v1 = u103.toppingData.originalCF[j]
+
+                                    if v1 then
+                                        v1 = u103.mesh.CFrame * (v1.Rotation + v1.Position)
+
+                                        if not j:IsA("Model") then
+                                            j.CFrame = v1
+                                        else
+                                            j:PivotTo(v1)
+                                        end
+
+                                        v1 = SquishyInfo[u101.Name]
+
+                                        if (v1 and v1.squishStyle) == "Keycap" then
+                                            j.SurfaceGui.Frame.TextLabel.TextColor3 = Color3.fromRGB(90, 90, 90)
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end)
+
+                    task.wait()
+                end
+            end
+        end
+    end)
+end
+
+local function revealCrate(a1, a2, a3, a4, a5)
+    -- Line: 2417
+    -- upvalues: Assets (val), u110 (val)
+    -- types: a1: string, a2: string, a3: userdata, a4: userdata, a5: number?
+    local Scale, v1, v2
+    local v3 = a5 or 1
+    local v4 = Assets:WaitForChild("Crates")[a1]:Clone()
+    local v5 = a4.CFrame * CFrame.Angles(0, 3.141592653589793, 0)
+    Assets.ShadowHighlight:Clone().Parent = v4
+
+    v4:ScaleTo(0.8)
+
+    v4.Parent = a3
+    local v6 = os.clock()
+    local v7, v8, v9 = a3, a2, a4
+
+    while true do
+        if not (os.clock() - v6 < 1 * v3) then
+            break
+        end
+
+        v2 = (os.clock() - v6) / v3
+        Scale = v4:GetScale()
+        v1 = if not (v2 < 0.1) then if not (v2 < 0.6) then 0.4 else 0.05 else 0.1
+
+        v4:ScaleTo(Scale + ((if not (v2 < 0.1) then if not (v2 < 0.6) then 0.001 else 1.3 else 1) - Scale) * v1)
+        v4:PivotTo(v5 + (Vector3.new(0, math.sin((os.clock()) * 5) * 1 + 2, 0)))
+        task.wait()
+    end
+
+    v7:ClearAllChildren()
+
+    v6 = v9:FindFirstChild((("%*Sound"):format(v8)))
+
+    if v6 then
+        v6:Play()
+    end
+
+    if v8 == "Mythic" then
+        u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = v9})
+    end
+end
+
+local function playCelestialReveal(a1) -- Line: 2461; upvalues: u110 (val), Assets (val); types: a1: userdata
+    local MythicSound = a1:WaitForChild("MythicSound")
+    local CelestialSound = a1:WaitForChild("CelestialSound")
+
+    MythicSound:Play()
+    CelestialSound:Play()
+    u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+
+    local CelestialStarfall = Assets:WaitForChild("CelestialStarfall")
+    local v1 = Instance.new("Part")
+    v1.Name = "CelestialStarfall"
+    v1.Anchored = true
+    v1.CanCollide = false
+    v1.CanTouch = false
+    v1.CanQuery = false
+    v1.Transparency = 1
+    v1.Size = Vector3.new(30, 1, 14)
+    v1.CFrame = a1.CFrame + Vector3.new(0, 16, 0)
+    v1.Parent = workspace
+    local v2 = CelestialStarfall:Clone()
+    v2.Parent = v1
+
+    v2:Emit((CelestialStarfall:GetAttribute("EmitCount")) or 45)
+    ;(game:GetService("Debris")):AddItem(v1, 5)
+end
+
+local function playDivineReveal(a1)
+    -- Line: 2496
+    -- upvalues: playCelestialReveal (val), Assets (val), u110 (val)
+    -- types: a1: userdata
+    playCelestialReveal(a1)
+    a1:WaitForChild("DivineSound"):Play()
+
+    local DivineStarfall = Assets:WaitForChild("DivineStarfall")
+    local Part = Instance.new("Part")
+    Part.Name = "DivineStarfall"
+    Part.Anchored = true
+    Part.CanCollide = false
+    Part.CanTouch = false
+    Part.CanQuery = false
+    Part.Transparency = 1
+    Part.Size = Vector3.new(36, 1, 18)
+    Part.CFrame = a1.CFrame + Vector3.new(0, 18, 0)
+    Part.Parent = workspace
+    local v1 = DivineStarfall:Clone()
+    v1.Parent = Part
+
+    v1:Emit((DivineStarfall:GetAttribute("EmitCount")) or 60)
+    ;(game:GetService("Debris")):AddItem(Part, 6)
+
+    task.delay(
+        0.6,
+        function() -- Line: 2521; upvalues: u110 (upval), a1 (val)
+            u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+        end
+    )
+end
+
+local function playDreamReveal(a1) -- Line: 2532; upvalues: u110 (val), Assets (val); types: a1: userdata
+    local MythicSound = a1:WaitForChild("MythicSound")
+    local DreamSound = a1:WaitForChild("DreamSound")
+
+    MythicSound:Play()
+    DreamSound:Play()
+    u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+
+    local DreamStarfall = Assets:WaitForChild("DreamStarfall")
+    local v1 = Instance.new("Part")
+    v1.Name = "DreamStarfall"
+    v1.Anchored = true
+    v1.CanCollide = false
+    v1.CanTouch = false
+    v1.CanQuery = false
+    v1.Transparency = 1
+    v1.Size = Vector3.new(36, 1, 18)
+    v1.CFrame = a1.CFrame + Vector3.new(0, 18, 0)
+    v1.Parent = workspace
+    local v2 = DreamStarfall:Clone()
+    v2.Parent = v1
+
+    v2:Emit((DreamStarfall:GetAttribute("EmitCount")) or 60)
+    ;(game:GetService("Debris")):AddItem(v1, 6)
+end
+
+local function playSugarRushReveal(a1) -- Line: 2567; upvalues: u110 (val), Assets (val); types: a1: userdata
+    local MythicSound = a1:WaitForChild("MythicSound")
+    local v1 = a1:WaitForChild("Sugar RushSound")
+
+    MythicSound:Play()
+    v1:Play()
+    u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+
+    v1 = Assets:WaitForChild("Sugar RushStarfall")
+    local v2 = Instance.new("Part")
+    v2.Name = "SugarRushStarfall"
+    v2.Anchored = true
+    v2.CanCollide = false
+    v2.CanTouch = false
+    v2.CanQuery = false
+    v2.Transparency = 1
+    v2.Size = Vector3.new(36, 1, 18)
+    v2.CFrame = a1.CFrame + Vector3.new(0, 16, 0)
+    v2.Parent = workspace
+    local v3 = v1:Clone()
+    v3.Parent = v2
+
+    v3:Emit((v1:GetAttribute("EmitCount")) or 70)
+    ;(game:GetService("Debris")):AddItem(v2, 6)
+
+    task.delay(
+        0.7,
+        function() -- Line: 2599; upvalues: u110 (upval), a1 (val)
+            u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+        end
+    )
+end
+
+local function playPicnicReveal(a1) -- Line: 2610; upvalues: u110 (val), Assets (val); types: a1: userdata
+    local MythicSound = a1:WaitForChild("MythicSound")
+    local PicnicSound = a1:WaitForChild("PicnicSound")
+
+    MythicSound:Play()
+    PicnicSound:Play()
+    u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+
+    local PicnicStarfall = Assets:WaitForChild("PicnicStarfall")
+    local v1 = Instance.new("Part")
+    v1.Name = "PicnicStarfall"
+    v1.Anchored = true
+    v1.CanCollide = false
+    v1.CanTouch = false
+    v1.CanQuery = false
+    v1.Transparency = 1
+    v1.Size = Vector3.new(36, 1, 18)
+    v1.CFrame = a1.CFrame + Vector3.new(0, 16, 0)
+    v1.Parent = workspace
+    local v2 = PicnicStarfall:Clone()
+    v2.Parent = v1
+
+    v2:Emit((PicnicStarfall:GetAttribute("EmitCount")) or 80)
+    ;(game:GetService("Debris")):AddItem(v1, 6)
+
+    task.delay(
+        0.6,
+        function() -- Line: 2642; upvalues: u110 (upval), a1 (val)
+            u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+        end
+    )
+end
+
+local function playDotonboriReveal(a1) -- Line: 2653; upvalues: u110 (val), Assets (val); types: a1: userdata
+    local MythicSound = a1:WaitForChild("MythicSound")
+    local DotonboriSound = a1:WaitForChild("DotonboriSound")
+
+    MythicSound:Play()
+    DotonboriSound:Play()
+    u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+
+    local DotonboriStarfall = Assets:WaitForChild("DotonboriStarfall")
+    local v1 = Instance.new("Part")
+    v1.Name = "DotonboriStarfall"
+    v1.Anchored = true
+    v1.CanCollide = false
+    v1.CanTouch = false
+    v1.CanQuery = false
+    v1.Transparency = 1
+    v1.Size = Vector3.new(36, 1, 18)
+    v1.CFrame = a1.CFrame + Vector3.new(0, 16, 0)
+    v1.Parent = workspace
+    local v2 = DotonboriStarfall:Clone()
+    v2.Parent = v1
+
+    v2:Emit((DotonboriStarfall:GetAttribute("EmitCount")) or 80)
+    ;(game:GetService("Debris")):AddItem(v1, 6)
+
+    task.delay(
+        0.6,
+        function() -- Line: 2685; upvalues: u110 (upval), a1 (val)
+            u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = a1})
+        end
+    )
+end
+
+local u254 = 0
+
+local function squishyRollAnimation(a1, a2)
+    -- Line: 2697
+    -- upvalues: PlotHandler (val), Assets (val), u254 (ref), LocalPlayer (val), u147 (val), SquishyInfo (val)
+    -- upvalues: revealCrate (val), u110 (val), playCelestialReveal (val), playDivineReveal (val), playDreamReveal (val)
+    -- upvalues: playSugarRushReveal (val), playPicnicReveal (val), playDotonboriReveal (val)
+    local InfoGui, Mesh, NameText, PriceText, RarityText, Scale, v1, v2, v3, v4, v5, v6
+    local PlotModel = PlotHandler.PlotModel
+
+    if not PlotModel then
+        return
+    end
+
+    local Children = Assets:WaitForChild("Squishies"):GetChildren()
+    local SquishyShadows = PlotModel:WaitForChild("SquishyShadows")
+    local RolledSquishyPlaceHolder = PlotModel:FindFirstChild("RolledSquishyPlaceHolder")
+
+    if not RolledSquishyPlaceHolder then
+        return
+    end
+
+    u254 = u254 + 1
+    local u22 = u254
+
+    task.delay(
+        4,
+        function() -- Line: 2717; upvalues: u254 (upval), u22 (val), SquishyShadows (val)
+            if u254 == u22 then
+                SquishyShadows:ClearAllChildren()
+            end
+        end
+    )
+
+    local v7 = nil
+    local Attribute = LocalPlayer:GetAttribute("PetRollSpeed")
+    local v8 = 1 - math.clamp(if typeof(Attribute) ~= "number" then 0 else Attribute, 0, 0.5)
+    local v9 = os.clock()
+    local v10 = 0
+
+    while true do
+        if not (os.clock() - v9 < v8 * 1) then
+            break
+        end
+
+        v10 = v10 + 1
+        v7 = RolledSquishyPlaceHolder:WaitForChild("TickSound", 1)
+
+        if v7 then
+            v7 = v7:Clone()
+            v7.Parent = RolledSquishyPlaceHolder
+
+            v7:Destroy()
+        end
+
+        SquishyShadows:ClearAllChildren()
+
+        v3 = Children[u147:NextInteger(1, #Children)]:Clone()
+        v4 = 0
+
+        while true do
+            if SquishyInfo[v3.Name] == nil then
+                if not (v4 < 50) then
+                    break
+                end
+            elseif SquishyInfo[v3.Name].rarity ~= "Limited" or not (v4 < 50) then
+                break
+            end
+
+            v4 = v4 + 1
+            v3 = Children[u147:NextInteger(1, #Children)]:Clone()
+        end
+
+        InfoGui = (v3:WaitForChild("Hitbox")):WaitForChild("InfoGui")
+        PriceText = InfoGui:WaitForChild("PriceText")
+        NameText = InfoGui:WaitForChild("NameText")
+        RarityText = InfoGui:WaitForChild("RarityText")
+        PriceText.Visible = false
+        NameText.Visible = false
+        RarityText.Visible = true
+        Mesh = v3:WaitForChild("Mesh")
+        Mesh.Transparency = 0
+
+        if v3:FindFirstChild("Toppings") and v3.Name ~= "MozzarellaButter" then
+            for i, j in v3:WaitForChild("Toppings"):GetChildren() do
+                if not j:IsA("Model") then
+                    j.Transparency = 0
+                else
+                    for k, n in j:GetDescendants() do
+                        if n:IsA("BasePart") and not n:GetAttribute("SeeThrough") then
+                            n.Transparency = 0
+                        end
+                    end
+                end
+            end
+        end
+
+        Assets.ShadowHighlight:Clone().Parent = v3
+        v3:ScaleTo(0.8)
+
+        v3.Parent = SquishyShadows
+        v6 = os.clock()
+
+        while true do
+            v6 = os.clock() - v6
+
+            if not (v6 < (v10 * 0.01 + 0.03) * v8) then
+                break
+            end
+
+            v5 = v3:GetScale()
+            v3:ScaleTo(v5 + (1 - v5) * 0.1)
+            v3:PivotTo(RolledSquishyPlaceHolder.CFrame + (Vector3.new(0, math.sin((os.clock()) * 5) * 1 + 2, 0)))
+            task.wait()
+        end
+    end
+
+    if v7 then
+        v7 = v7:Clone()
+        v7.Parent = RolledSquishyPlaceHolder
+
+        v7:Destroy()
+    end
+
+    SquishyShadows:ClearAllChildren()
+
+    if (Assets:WaitForChild("Crates")):FindFirstChild(v1) then
+        revealCrate(v1, v2, SquishyShadows, RolledSquishyPlaceHolder, v8)
+        return
+    end
+
+    v10 = Assets.Squishies:FindFirstChild(v1)
+
+    if not v10 then
+        warn("[SquishyHandler] roll reveal: no Assets.Squishies." .. tostring(v1))
+        return
+    end
+
+    v9 = v10:Clone()
+    local InfoGui_2 = (v9:WaitForChild("Hitbox")):WaitForChild("InfoGui")
+    v7 = InfoGui_2:WaitForChild("PriceText")
+    local v11 = InfoGui_2:WaitForChild("NameText")
+    local RarityText_2 = InfoGui_2:WaitForChild("RarityText")
+    v7.Visible = false
+    v11.Visible = false
+    RarityText_2.Visible = true
+    local Mesh_2 = v9:WaitForChild("Mesh")
+    Mesh_2.Transparency = 0
+
+    if v9:FindFirstChild("Toppings") and v9.Name ~= "MozzarellaButter" then
+        for m, i5 in v9:WaitForChild("Toppings"):GetChildren() do
+            if not i5:IsA("Model") then
+                i5.Transparency = 0
+            else
+                for i6, i7 in i5:GetDescendants() do
+                    if i7:IsA("BasePart") and not i7:GetAttribute("SeeThrough") then
+                        i7.Transparency = 0
+                    end
+                end
+            end
+        end
+    end
+
+    Assets.ShadowHighlight:Clone().Parent = v9
+    v9:ScaleTo(0.8)
+
+    v9.Parent = SquishyShadows
+    v10 = os.clock()
+
+    while true do
+        if not (os.clock() - v10 < v8 * 0.1) then
+            break
+        end
+
+        v7 = v9:GetScale()
+        v9:ScaleTo(v7 + (1 - v7) * 0.1)
+        v9:PivotTo(RolledSquishyPlaceHolder.CFrame + (Vector3.new(0, math.sin((os.clock()) * 5) * 1 + 2, 0)))
+        task.wait()
+    end
+
+    while true do
+        if not (os.clock() - v10 < v8 * 0.6) then
+            break
+        end
+
+        v11 = v9:GetScale()
+        v9:ScaleTo(v11 + (1.3 - v11) * 0.05)
+        v9:PivotTo(RolledSquishyPlaceHolder.CFrame + (Vector3.new(0, math.sin((os.clock()) * 5) * 1 + 2, 0)))
+        task.wait()
+    end
+
+    while true do
+        if not (os.clock() - v10 < v8 * 1) then
+            break
+        end
+
+        Scale = v9:GetScale()
+        v9:ScaleTo(Scale + (0.001 - Scale) * 0.4)
+        v9:PivotTo(RolledSquishyPlaceHolder.CFrame + (Vector3.new(0, math.sin((os.clock()) * 5) * 1 + 2, 0)))
+        task.wait()
+    end
+
+    SquishyShadows:ClearAllChildren()
+
+    if v2 == "Common" then
+        RolledSquishyPlaceHolder:WaitForChild("CommonSound"):Play()
+        return
+    end
+
+    if v2 == "Rare" then
+        RolledSquishyPlaceHolder:WaitForChild("RareSound"):Play()
+        return
+    end
+
+    if v2 == "Epic" then
+        RolledSquishyPlaceHolder:WaitForChild("EpicSound"):Play()
+        return
+    end
+
+    if v2 == "Legendary" then
+        RolledSquishyPlaceHolder:WaitForChild("LegendarySound"):Play()
+        return
+    end
+
+    if v2 == "Mythic" then
+        RolledSquishyPlaceHolder:WaitForChild("MythicSound"):Play()
+        u110.Fireworks.Play({CameraShakeIntensity = 0, SoundVolume = 0.3, Origin = RolledSquishyPlaceHolder})
+
+        return
+    end
+
+    if v2 == "Celestial" then
+        playCelestialReveal(RolledSquishyPlaceHolder)
+        return
+    end
+
+    if v2 == "Divine" then
+        playDivineReveal(RolledSquishyPlaceHolder)
+        return
+    end
+
+    if v2 == "Dream" then
+        playDreamReveal(RolledSquishyPlaceHolder)
+        return
+    end
+
+    if v2 == "Sugar Rush" then
+        playSugarRushReveal(RolledSquishyPlaceHolder)
+        return
+    end
+
+    if v2 == "Picnic" then
+        playPicnicReveal(RolledSquishyPlaceHolder)
+        return
+    end
+
+    if v2 == "Dotonbori" then
+        playDotonboriReveal(RolledSquishyPlaceHolder)
+    end
+end
+
+local function checkRolledSquishyPrice(a1)
+    -- Line: 2956
+    -- upvalues: LocalPlayer (val), SquishyInfo (val)
+    -- types: a1: userdata
+    if a1 and a1:IsA("Model") then
+        local PriceText = (a1:WaitForChild("Hitbox")):WaitForChild("InfoGui"):WaitForChild("PriceText")
+
+        if (LocalPlayer:WaitForChild("MoneyValue")).Value < SquishyInfo[a1.Name].price then
+            PriceText.TextColor3 = Color3.fromRGB(255, 19, 19)
+            return
+        end
+
+        PriceText.TextColor3 = Color3.new(1, 1, 1)
+    end
+end
+
+local function updateGivePrompts() -- Line: 2977; upvalues: LocalPlayer (val), GiveRules (val), Players (val)
+    local Attribute_2, Character, HumanoidRootPart, v1
+    local Attribute = LocalPlayer:GetAttribute("SquishyEquipped")
+    local v2 = Attribute ~= nil
+    local v3 = if typeof(Attribute) ~= "string" then 1 else GiveRules.stationsNeeded(Attribute)
+
+    for i, j in Players:GetPlayers() do
+        Character = j.Character
+        HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+        v1 = HumanoidRootPart and HumanoidRootPart:FindFirstChild("GivePrompt")
+
+        if v1 then
+            Attribute_2 = j:GetAttribute("WaxStations")
+            v1.Enabled = v2 and not LocalPlayer:GetAttribute("AtOwnLever")
+            v1.ObjectText = if typeof(Attribute_2) ~= "number" then
+                ""
+            else
+                if not (Attribute_2 < v3) then "" else ("Needs %* wax stations"):format(v3)
+        end
+    end
+end
+
+local function attachGivePrompt(a1, a2)
+    -- Line: 3002
+    -- upvalues: Assets (val), LocalPlayer (val), updateGivePrompts (val), Players (val), Remotes (val)
+    -- types: a1: userdata, a2: userdata
+    if a2:FindFirstChild("GivePrompt") then
+        return
+    end
+
+    local v1 = Assets.GivePrompt:Clone()
+    v1.Enabled = LocalPlayer:GetAttribute("SquishyEquipped") ~= nil
+    v1.Parent = a2
+
+    updateGivePrompts()
+
+    v1.Triggered:Connect(function(a1_2)
+        -- Line: 3015
+        -- upvalues: LocalPlayer (upval), a1 (val), Players (upval), Remotes (upval)
+        if a1_2 == LocalPlayer and a1 and a1.Parent and a1.Parent == Players then
+            Remotes.GiveSquishy:FireServer(a1)
+        end
+    end)
+end
+
+local u262 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function onOtherCharacterAdded(a1, a2)
+    -- Line: 3024
+    -- upvalues: u262 (val), attachGivePrompt (val)
+    -- types: a1: userdata, a2: userdata
+    if u262[a2] then
+        return
+    end
+
+    u262[a2] = true
+    local HumanoidRootPart = a2:FindFirstChild("HumanoidRootPart")
+
+    if HumanoidRootPart and HumanoidRootPart:IsA("BasePart") then
+        attachGivePrompt(a1, HumanoidRootPart)
+    end
+
+    a2.ChildAdded:Connect(function(a1_2) -- Line: 3034; upvalues: attachGivePrompt (upval), a1 (val)
+        if a1_2.Name == "HumanoidRootPart" and a1_2:IsA("BasePart") then
+            attachGivePrompt(a1, a1_2)
+        end
+    end)
+end
+
+local function onOtherPlayerAdded(a1)
+    -- Line: 3041
+    -- upvalues: LocalPlayer (val), onOtherCharacterAdded (val), updateGivePrompts (val)
+    -- types: a1: userdata
+    if a1 == LocalPlayer then
+        return
+    end
+
+    if a1.Character then
+        onOtherCharacterAdded(a1, a1.Character)
+    end
+
+    ;(a1:GetPropertyChangedSignal("Character")):Connect(function()
+        -- Line: 3049
+        -- upvalues: a1 (val), onOtherCharacterAdded (upval)
+        if a1.Character then
+            onOtherCharacterAdded(a1, a1.Character)
+        end
+    end)
+
+    ;(a1:GetAttributeChangedSignal("WaxStations")):Connect(updateGivePrompts)
+end
+
+local function markStacked(a1, a2) -- Line: 3061; upvalues: u160 (val); types: a1: userdata, a2: table
+    a2.isStacked = true
+
+    if a2.editableMesh then
+        a2.editableMesh:Destroy()
+
+        a2.editableMesh = nil
+
+        if a2.waxData and a2.waxData.editableMesh then
+            a2.waxData.editableMesh:Destroy()
+
+            a2.waxData.editableMesh = nil
+        end
+    end
+
+    if a2.mesh and a2.mesh.Parent and u160.EditableMeshesAvailable then
+        a2.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalMesh)
+
+        a2.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+    end
+
+    if a2.waxData.mesh and a2.waxData.mesh.Parent and u160.EditableMeshesAvailable then
+        a2.waxData.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+
+        a2.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+        a2.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+    end
+end
+
+local function revealIndexEntry(a1) -- Line: 3086; upvalues: PlayerGui (val), SquishyInfo (val); types: a1: string
+    local v1 = (((PlayerGui:WaitForChild("MainGui")):WaitForChild("SquishyIndexGui")):WaitForChild("ScrollingFrame")):WaitForChild(a1)
+    local ViewportFrame = v1:WaitForChild("ViewportFrame")
+    ViewportFrame.ImageColor3 = Color3.new(1, 1, 1)
+    local NameLabel = v1:WaitForChild("NameLabel")
+    NameLabel.Text = SquishyInfo[a1].displayName
+    local IncomeLabel = v1:WaitForChild("IncomeLabel")
+    IncomeLabel.Visible = true
+end
+
+local function u268(a1)
+    -- Line: 3099
+    -- upvalues: SquishyInfo (val), revealIndexEntry (val), u159 (val), markStacked (val)
+    -- types: a1: table
+    local v1
+    local v2 = table.clone(a1)
+    local v3 = {}
+    local v4 = os.clock()
+
+    for i, j in a1 do
+        if not v3[j.Name] and SquishyInfo[j.Name] then
+            v3[j.Name] = true
+            task.spawn(revealIndexEntry, j.Name)
+        end
+    end
+
+    while #v2 > 0 do
+        if not (os.clock() - v4 < 60) then
+            break
+        end
+
+        for k = #v2, 1, -1 do
+            v3 = v2[k]
+            v1 = u159[v3]
+
+            if v1 or not v3.Parent then
+                table.remove(v2, k)
+
+                if v1 then
+                    markStacked(v3, v1)
+                end
+            end
+        end
+
+        if #v2 > 0 then
+            task.wait(0.5)
+        end
+    end
+end
+
+function u160.init(a1)
+    -- Line: 3131
+    -- upvalues: RunService (val), onRenderStepped (val), u160 (val), PlotHandler (val), LocalPlayer (val)
+    -- upvalues: onCharacterAdded (val), Remotes (val), countSquishyStack (val), squishyRollAnimation (val), u268 (ref)
+    -- upvalues: PlayerGui (val), u159 (val), SquishyInfo (val), checkRolledSquishyPrice (val), Assets (val)
+    -- upvalues: Players (val), onOtherPlayerAdded (val), updateGivePrompts (val)
+    RunService.RenderStepped:Connect(onRenderStepped)
+
+    ;(require((script:WaitForChild("Visiting")))).start(
+        u160,
+        function() -- Line: 3136; upvalues: PlotHandler (upval)
+            return PlotHandler.PlotModel
+        end
+    )
+
+    if LocalPlayer.Character then
+        task.spawn(onCharacterAdded, LocalPlayer.Character)
+    end
+
+    LocalPlayer.CharacterAdded:Connect(onCharacterAdded)
+    Remotes:WaitForChild("CountSquishyStack").OnClientEvent:Connect(countSquishyStack)
+    Remotes:WaitForChild("SquishyRollAnimation").OnClientEvent:Connect(squishyRollAnimation)
+
+    ;(Remotes:WaitForChild("InitSquishy")).OnClientEvent:Connect(function(a1, a2) -- Line: 3155; upvalues: u160 (upval)
+        u160:initSquishyMesh(a1, a2)
+    end)
+
+    ;(Remotes:WaitForChild("UpdateSquishyStack")).OnClientEvent:Connect(function(a1, a2, a3)
+        -- Line: 3164
+        -- upvalues: u160 (upval), u268 (upval), PlayerGui (upval), u159 (upval), SquishyInfo (upval)
+        u160.SquishyStack = a1
+
+        if a3 then
+            task.spawn(u268, a1)
+        end
+
+        local MainGui = PlayerGui:FindFirstChild("MainGui")
+        local TeleportGui = MainGui and MainGui:FindFirstChild("TeleportGui")
+        local v1 = TeleportGui and TeleportGui:FindFirstChild("StackButton")
+
+        if v1 then
+            if not (#u160.SquishyStack >= 3) then
+                v1.Visible = false
+            else
+                v1.Visible = true
+            end
+        end
+
+        if a2 then
+            local v2
+
+            repeat
+                task.wait(0.5)
+
+                v2 = u159[a2]
+            until v2
+
+            v2.isStacked = true
+
+            if v2.editableMesh then
+                v2.editableMesh:Destroy()
+
+                v2.editableMesh = nil
+
+                if v2.waxData and v2.waxData.editableMesh then
+                    v2.waxData.editableMesh:Destroy()
+
+                    v2.waxData.editableMesh = nil
+                end
+            end
+
+            if v2.mesh and v2.mesh.Parent and u160.EditableMeshesAvailable then
+                v2.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalMesh)
+
+                v2.mesh.Size = u160.PreloadedMeshes.ButterSquishy.meshSize
+            end
+
+            if v2.waxData.mesh
+                and v2.waxData.mesh.Parent
+                and u160.EditableMeshesAvailable then
+                v2.waxData.mesh:ApplyMesh(u160.PreloadedMeshes.ButterSquishy.originalWaxMesh)
+
+                v2.waxData.mesh.Size = u160.PreloadedMeshes.ButterSquishy.waxMeshSize
+                v2.waxData.solidMesh.Size = Vector3.new(0, 0, 0)
+            end
+
+            task.spawn(function() -- Line: 3216; upvalues: PlayerGui (upval), a2 (val), SquishyInfo (upval)
+                local v1 = (((PlayerGui:WaitForChild("MainGui")):WaitForChild("SquishyIndexGui")):WaitForChild("ScrollingFrame")):WaitForChild(a2.Name)
+                local ViewportFrame = v1:WaitForChild("ViewportFrame")
+                ViewportFrame.ImageColor3 = Color3.new(1, 1, 1)
+                local NameLabel = v1:WaitForChild("NameLabel")
+                NameLabel.Text = SquishyInfo[a2.Name].displayName
+                local IncomeLabel = v1:WaitForChild("IncomeLabel")
+                IncomeLabel.Visible = true
+            end)
+        end
+    end)
+
+    ;(LocalPlayer:WaitForChild("MoneyValue")).Changed:Connect(function(a1)
+        -- Line: 3234
+        -- upvalues: PlotHandler (upval), checkRolledSquishyPrice (upval)
+        local Model = (PlotHandler.PlotModel:WaitForChild("RolledSquishy")):FindFirstChildWhichIsA("Model")
+
+        if not Model then
+            return
+        end
+
+        checkRolledSquishyPrice(Model)
+    end)
+
+    task.spawn(function()
+        -- Line: 3244
+        -- upvalues: PlotHandler (upval), checkRolledSquishyPrice (upval), Assets (upval), u160 (upval)
+        local v1, v2
+
+        while not PlotHandler.PlotModel do
+            task.wait()
+        end
+
+        ;(PlotHandler.PlotModel:WaitForChild("RolledSquishy")).ChildAdded:Connect(checkRolledSquishyPrice)
+
+        for i, j in {"LimitedSquishyPlaceHolder"} do
+            v1 = PlotHandler.PlotModel:WaitForChild(j)
+            v2 = Assets.LimitedSquishy[v1:GetAttribute("LimitedSquishy")]:Clone()
+
+            v2:PivotTo(v1.CFrame)
+
+            v2.Mesh.CanCollide = true
+            v2.Parent = v1
+
+            u160:initSquishyMesh(v2)
+        end
+    end)
+
+    for i, j in Players:GetChildren() do
+        task.spawn(function() -- Line: 3266; upvalues: onOtherPlayerAdded (upval), j (val)
+            onOtherPlayerAdded(j)
+        end)
+    end
+
+    Players.PlayerAdded:Connect(onOtherPlayerAdded)
+    ;(LocalPlayer:GetAttributeChangedSignal("SquishyEquipped")):Connect(updateGivePrompts)
+    ;(LocalPlayer:GetAttributeChangedSignal("AtOwnLever")):Connect(updateGivePrompts)
+end
+
+return u160
