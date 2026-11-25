@@ -59,7 +59,7 @@ The bridge lets you run arbitrary Luau in the person's actual game session and r
   local SAB = getgenv().SAB            -- the running CHURN instance: SAB.CFG, SAB.PF, SAB.FU, SAB.PX, SAB.IX, SAB.TM, SAB.S, SAB.logAll ...
   print("running", SAB.S.alive, SAB.S.running, "fps", SAB.PF.fps)
   ```
-- **Bridge v3 (multi-account, Nov 25):** every account runs the same `bridge.lua`; a command's second line `--to:all` / `--to:name1,name2` picks who runs it. Results land in `out/<id>/<PlayerName>.txt` (posts: `out/<id>/<PlayerName>.<name>.txt`), connects in `out/hello/<PlayerName>.txt`. `br.sh <file> [timeout] [to]` sends and prints every account's answer; `who.sh` lists connected accounts. Inside a command, `B.me` is the account's name.
+- **Bridge v3 (multi-account, Nov 25):** every account runs the same `bridge.lua`; a command's second line `--to:all` / `--to:name1,name2` picks who runs it. Results land in `out/<id>/<PlayerName>.txt` (posts: `out/<id>/<PlayerName>.<name>.txt`). **v4:** a command for several accounts comes back as ONE `out/<id>/ALL.txt` (posts `ALL.<name>.txt`), gathered through the shared executor workspace - GitHub limits how many files a token may create per hour, connects in `out/hello/<PlayerName>.txt`. `br.sh <file> [timeout] [to]` sends and prints every account's answer; `who.sh` lists connected accounts. Inside a command, `B.me` is the account's name.
 - **`get.sh out/<file>`** — read any file from the repo (e.g. `out/hello.txt` shows the connected player + jobId).
 - **`ping.sh [timeout]`** — re-pings until the game answers (use after a rejoin).
 - **`watch.sh <monId> <max>`** — polls an in-game monitor in the background.

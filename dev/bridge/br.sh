@@ -1,7 +1,8 @@
 #!/bin/bash
 # usage: br.sh <file.lua|-> [timeout_seconds] [to]
 #   to = all (default) | name1,name2   -> which accounts run it (bridge v3)
-# prints every account's result. v3 bridges write out/<id>/<Name>.txt; a v2 bridge writes out/<id>.txt
+# prints every account's result. v4: several accounts -> one out/<id>/ALL.txt (posts ALL.<post>.txt, saved
+# under /home/claude/bridge/out/<id>/); v3: out/<id>/<Name>.txt; v2: out/<id>.txt
 REPO=FlamingClaw/sab-bridge; D=/home/claude/sab-bridge
 SRC="$1"; T="${2:-90}"; TO="${3:-all}"
 id=$(date +%s%3N)
@@ -21,7 +22,14 @@ O=/home/claude/bridge/out/$id; mkdir -p $O
 want=""; [ "$TO" != "all" ] && want=$(echo "$TO" | tr ',' '\n' | sed 's/ //g' | tr 'A-Z' 'a-z' | sort -u)
 end=$((SECONDS + T)); lastn=-1; stable=0
 while [ $SECONDS -lt $end ]; do
-  names=$(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null | grep -E '^[A-Za-z0-9_]+\.txt$' | sed 's/\.txt$//')
+  listing=$(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null)
+  if echo "$listing" | grep -qx "ALL.txt"; then   # bridge v4: one combined file for several accounts
+    for f in $(echo "$listing" | grep -E '^ALL(\..+)?\.txt$'); do
+      gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id/$f" > $O/$f 2>/dev/null
+    done
+    cat $O/ALL.txt; echo; exit 0
+  fi
+  names=$(echo "$listing" | grep -E '^[A-Za-z0-9_]+\.txt$' | grep -v '^ALL\.txt$' | sed 's/\.txt$//')
   legacy=0; [ -z "$names" ] && gh api "repos/$REPO/contents/out/$id.txt" >/dev/null 2>&1 && legacy=1
   if [ $legacy = 1 ]; then
     gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id.txt" | tee $O/legacy.txt; exit 0
