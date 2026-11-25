@@ -1,37 +1,33 @@
---id:1795640249304
+--id:1795640271450
 local B = ...
 local RS = game:GetService("ReplicatedStorage")
-local LP = game:GetService("Players").LocalPlayer
-local out = {}
-local function p(...) local t = {} for i = 1, select("#", ...) do t[#t+1] = tostring((select(i, ...))) end out[#out+1] = table.concat(t, " ") end
-
--- 1. module list
-local mods = RS:FindFirstChild("Modules")
-local names = {}
-if mods then for _, m in ipairs(mods:GetDescendants()) do if m:IsA("ModuleScript") then names[#names+1] = m:GetFullName():gsub("^ReplicatedStorage%.Modules%.", "") end end end
-table.sort(names)
-p("== modules (" .. #names .. ")") p(table.concat(names, ", "))
-
--- 2. remotes
-local rem = {}
-for _, d in ipairs(RS:GetDescendants()) do if d:IsA("RemoteEvent") or d:IsA("RemoteFunction") or d:IsA("UnreliableRemoteEvent") then rem[#rem+1] = d.ClassName:sub(1,6) .. " " .. d:GetFullName() end end
-table.sort(rem)
-p("== remotes (" .. #rem .. ")") for _, r in ipairs(rem) do p(r) end
-
--- 3. newest update log entry
-pcall(function()
-  local ul = require(mods:FindFirstChild("UpdateLog", true))
-  p("== update log [1] and [2]")
-  p(B.ser(ul[1], 4)) p(B.ser(ul[2], 4))
-end)
-
--- 4. player attributes with pass/season/battle/trade/tier keywords
-p("== interesting attributes")
-local a = LP:GetAttributes()
-local ks = {} for k in pairs(a) do ks[#ks+1] = k end table.sort(ks)
-for _, k in ipairs(ks) do
-  local kl = k:lower()
-  if kl:find("pass") or kl:find("season") or kl:find("battle") or kl:find("trade") or kl:find("tier") or kl:find("rank") or kl:find("xp") or kl:find("point") or kl:find("event") or kl:find("quest") or kl:find("best") then p("  " .. k .. "=" .. tostring(a[k])) end
+local mods = RS.Modules
+for _, n in ipairs({ "SeasonPass", "ThanksgivingConfig", "GiveRules", "RoleConfig", "PlotStash", "GuildExtras", "IndexRowInfo" }) do
+  local m = mods:FindFirstChild(n)
+  local body = {}
+  if m then
+    local ok, v = pcall(require, m)
+    body[#body+1] = "-- DATA\n" .. (ok and B.ser(v, 7, 400) or ("require failed: " .. tostring(v)))
+    local okd, src = pcall(decompile, m)
+    body[#body+1] = "\n-- DECOMPILED\n" .. (okd and tostring(src) or ("decompile failed: " .. tostring(src)))
+  else body[1] = "missing" end
+  B.post("mod_" .. n, table.concat(body, "\n"))
 end
-B.post("scan1", table.concat(out, "\n"))
-print("posted", #out, "lines")
+-- scripts that touch trade / give / season pass / thanksgiving
+local hits = {}
+for _, s in ipairs(game:GetDescendants()) do
+  if (s:IsA("LocalScript") or s:IsA("ModuleScript")) then
+    local n = s.Name:lower()
+    if n:find("trade") or n:find("give") or n:find("season") or n:find("thanks") or n:find("pass") then hits[#hits+1] = s end
+  end
+end
+local list = {}
+for i, s in ipairs(hits) do
+  list[#list+1] = s:GetFullName()
+  if i <= 12 then
+    local okd, src = pcall(decompile, s)
+    if okd and src then B.post("src_" .. s.Name, tostring(src)) end
+  end
+end
+B.post("scriptlist", table.concat(list, "\n"))
+print("done", #hits, "scripts")
