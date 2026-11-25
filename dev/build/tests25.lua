@@ -1,4 +1,4 @@
-local DIR = "/tmp/claude-0/-home-claude/4cb18603-697b-5ba7-b19a-a9d82f93fb70/scratchpad/"
+local DIR = (arg and arg[0] and arg[0]:match("^(.*[/\\])")) or "./"
 dofile(DIR .. "mock25.lua")
 local SCRIPT = os.getenv("SAB_SCRIPT") or "/home/claude/SAB_Farm_v25_src.lua"
 local name = arg[1]

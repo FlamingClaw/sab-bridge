@@ -1,9 +1,11 @@
 #!/bin/bash
-# usage: br.sh <file.lua|-> [timeout_seconds]   -> sends a command to the game, waits for its output
+# usage: br.sh <file.lua|-> [timeout_seconds] [to]
+#   to = all (default) | name1,name2   -> which accounts run it (bridge v3)
+# prints every account's result. v3 bridges write out/<id>/<Name>.txt; a v2 bridge writes out/<id>.txt
 REPO=FlamingClaw/sab-bridge; D=/home/claude/sab-bridge
-SRC="$1"; T="${2:-90}"
+SRC="$1"; T="${2:-90}"; TO="${3:-all}"
 id=$(date +%s%3N)
-tmp=$(mktemp); { echo "--id:$id"; if [ "$SRC" = "-" ]; then cat; else cat "$SRC"; fi; } > "$tmp"
+tmp=$(mktemp); { echo "--id:$id"; echo "--to:$TO"; if [ "$SRC" = "-" ]; then cat; else cat "$SRC"; fi; } > "$tmp"
 ok=0
 for a in 1 2 3 4; do
   git -C $D fetch -q --depth=1 origin main 2>/dev/null && git -C $D reset -q --hard origin/main
@@ -14,13 +16,33 @@ for a in 1 2 3 4; do
 done
 rm -f "$tmp"
 [ $ok = 1 ] || { echo "push failed"; exit 1; }
-echo "sent #$id, waiting up to ${T}s..." >&2
-mkdir -p /home/claude/bridge/out
-end=$((SECONDS + T))
+echo "sent #$id to $TO, waiting up to ${T}s..." >&2
+O=/home/claude/bridge/out/$id; mkdir -p $O
+want=""; [ "$TO" != "all" ] && want=$(echo "$TO" | tr ',' '\n' | sed 's/ //g' | tr 'A-Z' 'a-z' | sort -u)
+end=$((SECONDS + T)); lastn=-1; stable=0
 while [ $SECONDS -lt $end ]; do
-  if gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id.txt" > /home/claude/bridge/out/$id.txt 2>/dev/null; then
-    cat /home/claude/bridge/out/$id.txt; exit 0
+  names=$(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null | grep -E '^[^_]+\.txt$' | sed 's/\.txt$//')
+  legacy=0; [ -z "$names" ] && gh api "repos/$REPO/contents/out/$id.txt" >/dev/null 2>&1 && legacy=1
+  if [ $legacy = 1 ]; then
+    gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id.txt" | tee $O/legacy.txt; exit 0
+  fi
+  n=$(echo "$names" | grep -c . )
+  done_=0
+  if [ -n "$want" ]; then
+    have=$(echo "$names" | tr 'A-Z' 'a-z' | sort -u)
+    [ -z "$(comm -23 <(echo "$want") <(echo "$have"))" ] && done_=1
+  elif [ $n -gt 0 ]; then
+    if [ $n = $lastn ]; then stable=$((stable+1)); else stable=0; fi
+    [ $stable -ge 3 ] && done_=1   # nobody new for ~9s after the first answer
+  fi
+  lastn=$n
+  if [ $done_ = 1 ]; then
+    for nm in $names; do
+      gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id/$nm.txt" > $O/$nm.txt 2>/dev/null
+      cat $O/$nm.txt; echo
+    done
+    exit 0
   fi
   timeout 3 tail -f /dev/null 2>/dev/null
 done
-echo "TIMEOUT: no output for #$id (is the game open with the bridge running?)"; exit 2
+echo "TIMEOUT after ${T}s. answered: ${names:-nobody}"; for nm in $names; do gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id/$nm.txt"; echo; done; exit 2
