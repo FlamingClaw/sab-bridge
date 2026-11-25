@@ -1,0 +1,2 @@
+#1795648782422 PINKYSAYSG OK in 2.21s
+PINKYSAYSG	claimAll ->	{ [1] = true, [2] = { ok = true, text = "Claimed 3 prizes!", }, n = 2, }	| ready	3	->	0	| free claimed	9	| holding	nil	| goldenpulls	0
