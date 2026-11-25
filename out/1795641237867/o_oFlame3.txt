@@ -1,0 +1,6 @@
+#1795641237867 o_oFlame3 OK in 0.12s
+o_oFlame3	v3	job	66eee34c	players	2
+pass: rank	18	points	3700	pro	false	bonusReady	false
+quests:	collect10 10/10 claimed, stack6 6/6 claimed, help3 3/3 claimed, buy8 8/8 claimed, rare1 1/1 claimed
+money	nil	stations	24	best	Dotonbori	AutoRoll pass	true	VIP	true	FastWax	true	FusePass	true
+friends with main:	false
