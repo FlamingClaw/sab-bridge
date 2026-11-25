@@ -1,0 +1,12 @@
+#1795644187787 Lightning_God121 OK in 30.02s
+Lightning_God121	Teams	true	AutoBuild	true	AutoFuse	false	PetBuy	false	PetWish	false	Lite	true	Calm	true	| fps	23	mem	652
+teams:		|		|		|	
+log	15:00:07 could not sit at the campfire
+log	15:00:14 SAT at the campfire (+200% cash)
+log	15:01:55 BOUGHT Strawberry Matcha Butter for $0 via zap
+log	15:01:57 WAXED Strawberry Matcha Butter #1 at 1 via hold
+log	15:01:57 INDEX: Strawberry Matcha Butter is waxing - it counts once it finishes, not buying it again
+log	15:01:57 QUEST: pulling the lever 49 times (Auto Roll's own pulls do not count)
+log	15:02:00 COLLECTED (CollectorPart) +$5.41Qa
+log	15:02:01 ROLL MuffinButter [Epic] = TARGET
+log	15:03:00 COLLECTED (CollectorPart) +$925.39T
