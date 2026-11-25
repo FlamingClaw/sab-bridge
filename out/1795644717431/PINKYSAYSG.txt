@@ -1,0 +1,11 @@
+#1795644717431 PINKYSAYSG OK in 0.31s
+PINKYSAYSG	| boost	15	| job	66eee34c	| players	4	| altboot	yes
+CHURN running	true	rejoinBlocked	true	Help	true	MemLimit	3000	mem	757	fps	12
+pass rank	9	points	1440	bonusReady	false	open:	pull60 28/60
+help:	helped 0 waxes here | none to help right now
+log	15:10:34 CLAIMED Thanksgiving daily quest bonus
+log	15:10:34 QUEST: pulling the lever 57 times (Auto Roll's own pulls do not count)
+log	15:10:40 learned the Epic order from its crate
+log	15:10:40 Bakery Crate is waiting on your stand
+log	15:11:26 collect pad: Collector.CollectorPart (score 80)
+log	15:11:27 COLLECTED (CollectorPart) +$4.66M
