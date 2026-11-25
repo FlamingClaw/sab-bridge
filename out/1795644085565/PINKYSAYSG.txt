@@ -1,0 +1,15 @@
+#1795644085565 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	reason:	at the campfire: +200% cash (jobs that walk wait)	| matchSince	nil	| noCashUntil-now	-2207
+pad:	empty	price	nil
+leaderstat	Money	$15.824M
+log	14:58:24 v28 loaded
+log	14:58:24 catalog: 64 butters in 12 rarities
+log	14:58:24 START
+log	14:58:24 started by itself
+log	14:58:29 HELPED Axilomary's wax (station 1)
+log	14:58:31 HELPED Axilomary's wax (station 6)
+log	14:58:34 QUEST: pulling the lever 60 times (Auto Roll's own pulls do not count)
+log	14:59:25 collect pad: Collector.CollectorPart (score 80)
+log	14:59:26 COLLECTED (CollectorPart) +$4.65M
+log	15:00:06 could not sit at the campfire
+log	15:00:12 SAT at the campfire (+150% cash)
