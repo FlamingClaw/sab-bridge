@@ -1,0 +1,12 @@
+#1795644187787 o_oFlame3 OK in 30.07s
+o_oFlame3	Teams	true	AutoBuild	true	AutoFuse	true	PetBuy	true	PetWish	true	Lite	true	Calm	true	| fps	15	mem	687
+teams:		|		|		|	
+log	14:53:16 COLLECTED (CollectorPart) +$7.4Sx
+log	14:53:58 health: 16 fps, 697 MB (peak 1119)
+log	14:54:16 COLLECTED (CollectorPart) +$7.58Sx
+log	14:55:16 COLLECTED (CollectorPart) +$7.58Sx
+log	14:56:16 COLLECTED (CollectorPart) +$7.75Sx
+log	14:57:17 COLLECTED (CollectorPart) no cash change seen
+log	14:58:17 COLLECTED (CollectorPart) no cash change seen
+log	14:59:17 COLLECTED (CollectorPart) +$7.92Sx
+log	15:00:02 SAT at the campfire (+50% cash)
