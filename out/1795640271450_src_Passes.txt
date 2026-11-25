@@ -1,0 +1,64 @@
+-- Script path: game:GetService("CorePackages").Packages._Index.Markdown.Markdown.Adapter.Passes
+-- Decompile time: 3.45 ms
+
+local Markdown = script:FindFirstAncestor("Markdown")
+require(script.Parent.Registry)
+
+local RendererNodes = require(script.Parent.RendererNodes)
+require(Markdown.Types)
+
+local u20 = table.freeze({QUOTE = true})
+
+return {
+    isDroppable = function(a1) -- Line: 22; upvalues: u20 (val); types: a1: string
+        return u20[a1] == true
+    end,
+    finish = function(a1, a2, a3) -- Line: 27; upvalues: RendererNodes (val); types: a1: table, a2: table
+        local children, v1, v2, v3, v4
+
+        for i, j in a1 do
+            i.text = table.concat(j)
+        end
+
+        if not a3.dropEmpty then
+            return
+        end
+
+        local v5 = {}
+        local v6 = {}
+
+        for k, n in a2 do
+            if #k.children == 0 then
+                v5[k] = true
+                v6[n] = true
+            end
+        end
+
+        local v7 = nil
+        local v8 = nil
+
+        for m in v6, v7, v8 do
+            children = m.children
+            v1 = 0
+            v2 = #children
+
+            for i5 = 1, v2 do
+                v4 = children[i5]
+
+                if not v5[v4] then
+                    v1 = v1 + 1
+                    children[v1] = v4
+                    v4.index = v1
+                    v4.offset = RendererNodes.offsetAt(m, v4, v1)
+                end
+            end
+
+            v3 = #children
+            v2 = v1 + 1
+
+            for i6 = v3, v2, -1 do
+                children[i6] = nil
+            end
+        end
+    end,
+}
