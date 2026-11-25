@@ -1,7 +1,7 @@
 bridge v2 online
-executor: Delta
+executor: Real
 player: o_oFlame3 (471277440)
-place: 80959592833753  job: 33c0ba79-868e-4581-8b53-1f2fb93156bd
-farm loaded: true
+place: 80959592833753  job: bc697a69-49fc-4a4d-8644-c9bf9cea6952
+farm loaded: false
 b64: executor
-time: 1795410384
+time: 1795639937
