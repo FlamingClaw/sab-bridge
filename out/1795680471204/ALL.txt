@@ -1,0 +1,49 @@
+#1795680471204 FlamedYou2 OK in 0.00s
+FlamedYou2	v8	| stations	22	| floors	4	| packs	3	| stack cap	115	| upgrades	5	saving for station 23 ($1.6e+19)
+  	01:07:08 TEAM UP: wax station 22 for $8e+18 - bought
+  	01:07:02 TEAM UP: wax station 21 for $4e+18 - bought
+  	01:06:55 TEAM UP: wax station 20 for $2e+18 - bought
+  	01:06:49 TEAM UP: wax station 19 for $1e+18 - bought
+  	01:06:34 TEAM: daily reward - table: 0x4943e31fa4d13d49
+  	01:06:32 TEAM UP: floor 4 for $6250000000000000000 - bought
+
+#1795680471204 Lightning_God121 OK in 0.00s
+Lightning_God121	v8	| stations	14	| floors	3	| packs	0	| stack cap	100	| upgrades	10	
+  	01:07:50 TEAM UP: wax station 14 for $1.6e+13 - bought
+  	01:07:44 TEAM UP: wax station 13 for $8e+12 - bought
+  	01:07:32 TEAM UP: floor 3 for $50000000000000 - bought
+  	01:07:26 TEAM UP: wax station 12 for $2e+12 - bought
+  	01:07:19 TEAM UP: wax station 11 for $1e+12 - bought
+  	01:07:09 TEAM UP: wax station 10 for $5e+11 - bought
+  	01:07:02 TEAM UP: wax station 9 for $2.5e+11 - bought
+  	01:06:56 TEAM UP: wax station 8 for $1.25e+11 - bought
+  	01:06:49 TEAM UP: wax station 7 for $6.25e+10 - bought
+  	01:06:37 TEAM: daily reward - table: 0x6b62b56eb1fa2de0
+  	01:06:35 TEAM UP: floor 2 for $31250000000 - bought
+
+#1795680471204 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v8	| stations	13	| floors	3	| packs	0	| stack cap	100	| upgrades	11	
+  	01:07:49 TEAM UP: wax station 13 for $8e+12 - bought
+  	01:07:37 TEAM UP: floor 3 for $50000000000000 - bought
+  	01:07:31 TEAM UP: wax station 12 for $2e+12 - bought
+  	01:07:25 TEAM UP: wax station 11 for $1e+12 - bought
+  	01:07:18 TEAM UP: wax station 10 for $5e+11 - bought
+  	01:07:12 TEAM UP: wax station 9 for $2.5e+11 - bought
+  	01:07:04 TEAM UP: wax station 8 for $1.25e+11 - bought
+  	01:06:57 TEAM UP: wax station 7 for $6.25e+10 - bought
+  	01:06:45 TEAM UP: floor 2 for $31250000000 - bought
+  	01:06:38 TEAM UP: wax station 6 for $1.25e+09 - bought
+  	01:06:32 TEAM: daily reward - table: 0x2f7d12ad8d0cded1
+  	01:06:31 TEAM UP: wax station 5 for $2.5e+07 - bought
+
+#1795680471204 Trashgame6o9o ERROR in 0.01s
+ERROR: cmd1795680471204:5: attempt to index nil with 'version'
+loadstring:454
+cmd1795680471204:5
+loadstring:454
+loadstring:454 function runCmd
+
+
+#1795680471204 o_oFlame3 OK in 0.00s
+o_oFlame3	v8	| stations	24	| floors	4	| packs	10	| stack cap	150	| upgrades	0	all 24 stations
+  	01:06:32 TEAM: daily reward - table: 0xbd27ef77c2ba4538
