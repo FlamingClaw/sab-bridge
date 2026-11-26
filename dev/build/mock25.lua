@@ -841,6 +841,12 @@ function buildWorld(o)
             fromName = from or "PremiumCurry", butter = name, itemName = pretty(name) })
     end
     function W.sendCrate(rar) W.evCrate.OnClientEvent:Fire(CRATES[rar], true) end
+    function W.squishyInfo(t) -- the game's SquishyInfo module (where Limited butters are marked)
+        local rs = game:GetService("ReplicatedStorage")
+        local mods = rs:FindFirstChild("Modules") or mkp("Folder", "Modules", rs)
+        local m = mods:FindFirstChild("SquishyInfo") or mkp("ModuleScript", "SquishyInfo", mods)
+        m._module = t
+    end
     W.buyBP._server = function()
         if (W.ignoreBuys or 0) > 0 then W.ignoreBuys = W.ignoreBuys - 1 W.ignoredBuys = (W.ignoredBuys or 0) + 1 return end
         local item = W.rolled:FindFirstChildWhichIsA("Model")

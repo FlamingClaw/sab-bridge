@@ -271,6 +271,34 @@ S.nowax = function() -- NoWax: a bought target stays in hand, the own stations s
     expect(#W.waxed == 1, "switched back off, it waxes it")
 end
 
+S.limited_alt = function() -- off the main account a Limited is held: never waxed, never sold
+    local W, SAB = setup({})
+    W.squishyInfo({ PecanPieButter = { rarity = "Limited", income = 0.95, incomeType = "MultBest" } })
+    SAB.CFG.MainAccount = "SomeoneElse"
+    SAB.CFG.Targets.pecanpie = true -- even ticked
+    start(SAB)
+    sim(2)
+    W.give("PecanPieButter")
+    sim(30)
+    expect(#W.waxed == 0, "not waxed here (" .. #W.waxed .. ")")
+    expect(#W.sold == 0, "not sold either")
+    local fired = false
+    for _, c in ipairs(SERVER_CALLS) do if c.name == "SellSquishy" then fired = true end end
+    expect(not fired, "no sell remote")
+    expect(has(reason(SAB), "Limited"), "the reason says why: [" .. reason(SAB) .. "]")
+end
+S.limited_main = function() -- on the main a Limited is kept and waxed, ticked or not
+    local W, SAB = setup({})
+    W.squishyInfo({ PecanPieButter = { rarity = "Limited", income = 0.95, incomeType = "MultBest" } })
+    SAB.CFG.Targets = { applepie = true }
+    start(SAB)
+    sim(2)
+    W.give("PecanPieButter")
+    sim(30)
+    expect(#W.sold == 0, "never sold on the main")
+    expect(#W.waxed == 1, "waxed on the main (" .. #W.waxed .. ")")
+end
+
 S.wax_check = function() -- the core promise: what is in hand is checked at the station
     local W, SAB = setup({})
     W.putOnPad("ApplePieButter")
