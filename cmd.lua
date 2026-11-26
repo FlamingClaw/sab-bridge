@@ -1,16 +1,15 @@
---id:1795689710069
---to:o_oFlame3
+--id:1795689725811
+--to:o_oFlame3,FlamedYou2
 local T = getgenv().SAB_TEAM
-local SAB = getgenv().SAB
-local to, ids = T.petsToSend()
-local d = SAB.PX.data()
-local names = {}
-local byId = {} for _, p in ipairs(d.pets or {}) do byId[tostring(p.id)] = p end
-for _, id in ipairs(ids or {}) do local p = byId[tostring(id)] names[#names+1] = p and SAB.PX.nice(p.name, p.variant) or id end
-print(B.me, "would send to", to and to.name or "nobody", ":", table.concat(names, ", "))
-print("plan:", table.concat(T.planList(), ", "))
-local keep = 0 for _, tm in ipairs(d.teams or {}) do keep = keep + #(tm.pets or {}) end
-print("pets", #(d.pets or {}), "| in saved teams (with repeats)", keep, "| petScore", T.petScore())
-for _, s in ipairs(T.peers()) do print("  peer", s.name, "pets", s.pets, "/", s.petMax, "score", s.petScore, "trading", s.trading) end
-local P = 0 for n, w in pairs(SAB.CFG.Pets) do if w.b then P = P + 1 end end
-print("adopt ticks", P, "| buy:", SAB.PX.buyMsg)
+if B.me == "o_oFlame3" then
+  local to, ids = T.petsToSend()
+  local before = #(getgenv().SAB.PX.data().pets or {})
+  local ok = T.tradeTo(to.player, ids)
+  task.wait(3)
+  print(B.me, "trade to", to.name, "ok", ok, "| pets", before, "->", #(getgenv().SAB.PX.data().pets or {}))
+else
+  local before = #(getgenv().SAB.PX.data().pets or {})
+  task.wait(55)
+  print(B.me, "pets", before, "->", #(getgenv().SAB.PX.data().pets or {}), "| got trades", T.pet.got)
+end
+for i = math.max(1, #T.log - 6), #T.log do if T.log[i]:find("TRADE") then print("  ", T.log[i]) end end
