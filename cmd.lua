@@ -1,3 +1,3 @@
---id:1795690528803
+--id:1795690566821
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/acf41969efeddf55bd795b4c7ac488501397ae47/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
+local T = getgenv().SAB_TEAM print(B.me, "team v" .. tostring(T and T.version), "| ref", tostring(getgenv().SAB_ALT_REF):sub(1,10), "| T.money", T and T.money ~= nil)
