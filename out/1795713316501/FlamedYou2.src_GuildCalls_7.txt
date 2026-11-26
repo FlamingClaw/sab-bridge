@@ -1,0 +1,53 @@
+ReplicatedStorage.Modules.GuildCalls
+-- Script path: game:GetService("ReplicatedStorage").Modules.GuildCalls
+-- Decompile time: 0.58 ms
+
+local v1
+local v2 = {
+    presets = {
+        {
+            id = "help",
+            button = "Need help with a wax",
+            row = "Need help with a wax",
+            actions = {"help", "join"},
+        },
+        {id = "join", button = "Join my server", row = "Join my server", actions = {"join"}},
+        {id = "thanks", button = "Thanks for the help", row = "Thanks for the help", actions = {}},
+        {
+            id = "quests",
+            button = "Guild quests are waiting",
+            row = "Guild quests are waiting",
+            leaders = true,
+            cooldown = 21600,
+            only = "questsLeft",
+            actions = {"quests"},
+        },
+        {
+            id = "vote",
+            button = "Pick our next upgrade",
+            row = "Pick our next upgrade",
+            leaders = true,
+            cooldown = 1800,
+            actions = {"vote"},
+        },
+    },
+    maxPresets = 12,
+    cooldown = 10,
+    rowLife = 600,
+    maxRows = 20,
+    configKey = "GuildPresetsEnabled",
+    byId = {},
+}
+local v3 = nil
+local v4 = nil
+
+for i, j in v2.presets, v3, v4 do
+    v1 = ("Guild call %*: no end punctuation"):format(j.id)
+    assert(not string.find(j.button, "[%.!%?]%s*$") and not string.find(j.row, "[%.!%?]%s*$"), v1)
+
+    v2.byId[j.id] = j
+end
+
+assert(#v2.presets <= v2.maxPresets, "Guild calls: at most 12 presets")
+
+return v2
