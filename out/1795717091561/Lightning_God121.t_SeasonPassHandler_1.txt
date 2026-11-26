@@ -1,0 +1,330 @@
+Players.Lightning_God121.PlayerScripts.LocalScript.SeasonPassHandler
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.SeasonPassHandler
+-- Decompile time: 7.35 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local u19 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local u36 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local JoinQueue = require(script.Parent:WaitForChild("JoinQueue"))
+local Pass = require(script:WaitForChild("Pass"))
+local Quests = require(script:WaitForChild("Quests"))
+local Shop = require(script:WaitForChild("Shop"))
+local Theme = require(script:WaitForChild("Theme"))
+local Area = require(script:WaitForChild("Area"))
+local u83 = UDim2.fromScale(0.7, 0.82)
+local u84 = {}
+
+function u84.timeLeft(a1) -- Line: 37; types: a1: number
+    local v1 = math.max(0, (math.floor(a1)))
+    local v2 = v1 // 86400
+    local v3 = v1 % 86400 // 3600
+    local v4 = v1 % 3600 // 60
+
+    if v2 > 0 then
+        return (("%*d %*h"):format(v2, v3))
+    end
+
+    if v3 > 0 then
+        return (("%*h %*m"):format(v3, v4))
+    end
+
+    return (("%*m"):format((math.max(1, v4))))
+end
+
+function u84.new(a1)
+    -- Line: 48
+    -- upvalues: u19 (val), Theme (val), Remotes (val), u36 (val), u84 (val), Pass (val), Quests (val), Shop (val)
+    -- upvalues: LocalPlayer (val), JoinQueue (val), u83 (val), Area (val)
+    local u5 = u19:WaitForChild(a1.guiName)
+    Theme.apply(u5, a1.theme)
+
+    local u19_2 = Remotes:WaitForChild((("%*Action"):format(a1.id)))
+    local u28 = Remotes:WaitForChild((("%*Push"):format(a1.id)))
+    local u33 = ("%*Ready"):format(a1.id)
+    local Tabs = u5:WaitForChild("Tabs")
+    local TitleLabel = (u5:WaitForChild("Header")):WaitForChild("TitleLabel")
+    local TimerLabel = (u5:WaitForChild("TimerPill")):WaitForChild("TimerLabel")
+    local u58 = u36.newPanel(a1.guiName, u5)
+    local BindableEvent = Instance.new("BindableEvent")
+    local u62 = {config = a1, gui = u5, timeLeft = u84.timeLeft, changed = BindableEvent.Event}
+    local u69 = Pass.new(u62)
+    local u73 = Quests.new(u62)
+    local u77 = Shop.new(u62)
+    local u78 = {}
+    u78.Pass = {title = "SEASON PASS", page = u5:WaitForChild("PassPage"), part = u69}
+    u78.Quests = {title = "QUESTS", page = u5:WaitForChild("QuestsPage"), part = u73}
+    u78.Butters = {title = "EVENT SHOP", page = u5:WaitForChild("ButtersPage"), part = u77}
+    local u94 = nil
+    local u95 = false
+
+    function u62.readyCount(a1) -- Line: 86; upvalues: LocalPlayer (upval), u33 (val)
+        return LocalPlayer:GetAttribute(u33) or 0
+    end
+
+    local function updateDots() -- Line: 91; upvalues: Tabs (val), u62 (val), u94 (ref)
+        Tabs.PassTab.Dot.Visible = 0 < (u62:readyCount())
+        local v1 = false
+
+        for i, j in u94 and u94.live and u94.quests or {} do
+            if j.done and not j.claimed then
+                v1 = true
+            end
+        end
+
+        local Dot_2 = Tabs.QuestsTab.Dot
+        local v2 = v1
+
+        if not v2 then
+            v2 = false
+
+            if u94 ~= nil then
+                v2 = u94.bonusReady == true
+            end
+        end
+
+        Dot_2.Visible = v2
+    end
+
+    local function showTab(a1)
+        -- Line: 105
+        -- upvalues: u78 (val), Tabs (val), TitleLabel (val), u94 (ref), u69 (val)
+        -- types: a1: string
+        local v1
+        local v2 = nil
+        local v3 = nil
+        local v4 = a1
+
+        for i, j in u78, v2, v3 do
+            v1 = Tabs[("%*Tab"):format(i)]
+            j.page.Visible = i == v4
+            v1.Picked.Enabled = i == v4
+            v1.UIScale.Scale = if i ~= v4 then 0.94 else 1.06
+        end
+
+        TitleLabel.Text = u78[v4].title
+
+        if u94 then
+            u78[v4].part.render(u94)
+        end
+
+        if v4 == "Pass" then
+            u69.showRank(if not u94 then 1 else u94.rank + 1)
+        end
+    end
+
+    local function render() -- Line: 125; upvalues: u94 (ref), u78 (val), updateDots (val), BindableEvent (val)
+        if not u94 then
+            return
+        end
+
+        for i, j in u78 do
+            if j.page.Visible then
+                j.part.render(u94)
+            end
+        end
+
+        updateDots()
+        BindableEvent:Fire()
+    end
+
+    function u62.act(a1_2, a2, a3)
+        -- Line: 139
+        -- upvalues: u95 (ref), u19_2 (val), a1 (val), u36 (upval)
+        -- types: a1_2: string
+        if u95 then
+            return
+        end
+
+        u95 = true
+        local success, err = pcall(function() -- Line: 144; upvalues: u19_2 (upval), a1_2 (val), a2 (val), a3 (val)
+            return u19_2:InvokeServer(a1_2, a2, a3)
+        end)
+
+        if not success then
+            warn((("%* %* failed: %*"):format(a1.id, a1_2, err)))
+        elseif type(err) == "table" and err.text then
+            u36.alert(err.text)
+        end
+
+        task.wait(0.25)
+
+        u95 = false
+    end
+
+    local function updateTimers()
+        -- Line: 158
+        -- upvalues: a1 (val), TimerLabel (val), u62 (val), u94 (ref), u78 (val), u77 (val)
+        local ServerTimeNow = workspace:GetServerTimeNow()
+        local v1 = if not (ServerTimeNow < a1.endsAt) then
+            ("%* is over!"):format(a1.text.event)
+        else
+            ("Ends in %*"):format((u62.timeLeft(a1.endsAt - ServerTimeNow)))
+        TimerLabel.Text = v1
+
+        if u94 then
+            local v2
+            u78.Quests.page.Reset.Label.Text = if not v2 then
+                ""
+            else
+                ("New quests in %*"):format((u62.timeLeft(u94.resetsAt - ServerTimeNow)))
+
+            u77.tick(ServerTimeNow)
+        end
+    end
+
+    function u62.open(a1_2, a2)
+        -- Line: 172
+        -- upvalues: u36 (upval), JoinQueue (upval), a1 (val), u58 (val), u5 (val), u19 (upval), u83 (upval)
+        -- upvalues: showTab (val), updateTimers (val), u19_2 (val), u94 (ref), u69 (val), render (val)
+        -- types: a1_2: table, a2: string?
+        if not u36.blocked() and not JoinQueue.popupShowing() then
+            if not JoinQueue.isTurn(a1.id) then
+                JoinQueue.done(a1.id)
+            end
+
+            if not u58.isOpen() then
+                u5.Visible = false
+            end
+
+            u19.OfflineInfoGui.Visible = false
+            u5.Size = u83
+
+            showTab(a2 or "Pass")
+            updateTimers()
+            u58.open()
+
+            task.spawn(function()
+                -- Line: 193
+                -- upvalues: u19_2 (upval), a1 (upval), u94 (upval), u69 (upval), render (upval)
+                local success, err = pcall(function() -- Line: 194; upvalues: u19_2 (upval)
+                    return u19_2:InvokeServer("state")
+                end)
+
+                if not success then
+                    warn((("%* state failed: %*"):format(a1.id, err)))
+                    return
+                end
+
+                if type(err) == "table" and err.quests then
+                    u69.showRank(err.rank + 1)
+                    render()
+                end
+            end)
+        end
+    end
+
+    function u62.toggle(a1) -- Line: 208; upvalues: u58 (val), u62 (val)
+        if u58.isOpen() then
+            u58.close()
+            return
+        end
+
+        u62:open()
+    end
+
+    local function autoOpen()
+        -- Line: 218
+        -- upvalues: LocalPlayer (upval), a1 (val), JoinQueue (upval), u19_2 (val), u58 (val), u62 (val), u5 (val)
+        while not LocalPlayer:GetAttribute("Loaded") do
+            task.wait(0.2)
+        end
+
+        if not LocalPlayer:GetAttribute("InTutorial") and a1.isLive(workspace:GetServerTimeNow()) then
+            local u20 = false
+            JoinQueue.request(
+                a1.id,
+                {
+                    doneOnHide = true,
+                    open = function()
+                        -- Line: 231
+                        -- upvalues: u20 (ref), u19_2 (upval), a1 (upval), u58 (upval), JoinQueue (upval), u62 (upval)
+                        if u20 then
+                            u62:open("Pass")
+                            return
+                        end
+
+                        local success, err = pcall(function() -- Line: 233; upvalues: u19_2 (upval)
+                            return u19_2:InvokeServer("autoOpen")
+                        end)
+
+                        if not success then
+                            warn((("%* autoOpen failed: %*"):format(a1.id, err)))
+                        end
+
+                        if success
+                            and type(err) == "table"
+                            and err.ok
+                            and not u58.isOpen() then
+                            u20 = true
+                            u62:open("Pass")
+
+                            return
+                        end
+
+                        JoinQueue.done(a1.id)
+                    end,
+                    shown = function() -- Line: 251; upvalues: u5 (upval)
+                        return u5.Visible
+                    end,
+                }
+            )
+
+            return
+        end
+
+        JoinQueue.skip(a1.id)
+    end
+
+    function u62.init(a1)
+        -- Line: 258
+        -- upvalues: u69 (val), u73 (val), u77 (val), u78 (val), Tabs (val), u36 (upval), showTab (val), u28 (val)
+        -- upvalues: u94 (ref), render (val), LocalPlayer (upval), u33 (val), updateDots (val), BindableEvent (val)
+        -- upvalues: u5 (val), updateTimers (val), autoOpen (val), Area (upval), u62 (val)
+        u69.init()
+        u73.init()
+        u77.init()
+
+        for i in u78 do
+            Tabs[(("%*Tab"):format(i))].Activated:Connect(function()
+                -- Line: 264
+                -- upvalues: u36 (upval), showTab (upval), i (val)
+                u36.click()
+                showTab(i)
+            end)
+        end
+
+        u28.OnClientEvent:Connect(function(a1) -- Line: 270; upvalues: u94 (upval), render (upval)
+            u94 = a1
+            render()
+        end)
+
+        ;(LocalPlayer:GetAttributeChangedSignal(u33)):Connect(function()
+            -- Line: 275
+            -- upvalues: updateDots (upval), BindableEvent (upval)
+            updateDots()
+            BindableEvent:Fire()
+        end)
+
+        ;(LocalPlayer:GetAttributeChangedSignal("SteadyIncomePerSecond")):Connect(render)
+
+        task.spawn(function() -- Line: 283; upvalues: u5 (upval), updateTimers (upval)
+            while true do
+                if u5.Visible then
+                    updateTimers()
+                end
+
+                task.wait(1)
+            end
+        end)
+
+        task.spawn(autoOpen)
+        task.spawn(Area.init, u62)
+    end
+
+    return u62
+end
+
+return u84
