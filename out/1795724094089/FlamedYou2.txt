@@ -1,0 +1,3 @@
+#1795724094089 FlamedYou2 OK in 0.00s
+{"Labels":{"Upgrade":"Upgrade","Off":"Off","NewBest":"New best","Top10":"Top 10"},"isMode":null,"DefaultMode":"NewBest","Descriptions":{"Upgrade":"Asks before you roll away an upgrade","Off":"Never asks before a roll","NewBest":"Asks before you roll away a new best","Top10":"Asks before you roll away a top 10 butter"},"askReason":null,"Modes":["Off","NewBest","Top10","Upgrade"],"TopCount":10,"minRarity":"Rare"}
+saved	{"SoundEffects":false,"PerformanceMode":true,"Music":false,"NightMode":true}
