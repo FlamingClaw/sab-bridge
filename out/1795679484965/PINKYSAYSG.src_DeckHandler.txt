@@ -1,0 +1,1184 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.DeckHandler
+-- Decompile time: 177.76 ms
+
+local v1, v2, v3
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local AssetService = game:GetService("AssetService")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local PlotInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PlotInfo"))
+local u43 = require(script.Parent:WaitForChild("LockedFloorCull"))
+local LocalPlayer = Players.LocalPlayer
+local u45 = {
+    Posts = 0,
+    Floor = 0.25,
+    Lift = 0.35,
+    Trim = 0.45,
+    Rails = 0.6,
+}
+local u48 = Content.fromAssetId(73903411555951)
+local DeckFade = require(script:WaitForChild("DeckFade"))
+local v4 = {}
+local u57 = {}
+local u58 = nil
+local u62 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+local u66 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+local u67 = {}
+local u68 = nil
+
+local function getTopY(a1) -- Line: 142; types: a1: userdata
+    local CFrame_2 = a1.CFrame
+    return CFrame_2.Position.Y
+        + ((math.abs(CFrame_2.RightVector.Y)) * a1.Size.X
+            + (math.abs(CFrame_2.UpVector.Y)) * a1.Size.Y
+            + (math.abs(CFrame_2.LookVector.Y)) * a1.Size.Z)
+            / 2
+end
+
+local function getDeckFloor(a1) -- Line: 150; upvalues: PlotInfo (val); types: a1: userdata
+    for i, j in PlotInfo.floors do
+        if j.deck == a1.Name then
+            return i
+        end
+    end
+
+    return nil
+end
+
+local function getDeckStations(a1, a2) -- Line: 161; upvalues: PlotInfo (val); types: a1: userdata, a2: userdata
+    local WaxStations, v1
+    local v2 = {}
+
+    for i, j in PlotInfo.floors do
+        if j.deck == a2.Name then
+            v1 = i
+            WaxStations = a1:FindFirstChild("WaxStations")
+
+            if v1 and WaxStations then
+                for k, n in WaxStations:GetChildren() do
+                    if PlotInfo.getStationFloor(tonumber(n.Name) or 0) == v1 then
+                        table.insert(v2, n)
+                    end
+                end
+
+                return v2
+            end
+
+            return v2
+        end
+    end
+
+    v1 = nil
+    WaxStations = a1:FindFirstChild("WaxStations")
+
+    if v1 and WaxStations then
+        for m, i5 in WaxStations:GetChildren() do
+            if PlotInfo.getStationFloor(tonumber(i5.Name) or 0) == v1 then
+                table.insert(v2, i5)
+            end
+        end
+
+        return v2
+    end
+
+    return v2
+end
+
+local function getDecks() -- Line: 177; upvalues: PlotInfo (val)
+    local deck, v1, v2
+    local v3 = {}
+    local Plots = workspace:FindFirstChild("Plots")
+
+    if not Plots then
+        return v3
+    end
+
+    for i, j in Plots:GetChildren() do
+        v2 = j:GetAttribute("FloorsUnlocked") or 1
+
+        for k, n in PlotInfo.floors do
+            deck = n.deck
+            v1 = j:FindFirstChild(deck)
+
+            if v1 and v1:IsA("Model") and k <= v2 then
+                table.insert(v3, v1)
+            end
+        end
+    end
+
+    return v3
+end
+
+local function isStandingOn(a1, a2) -- Line: 197; upvalues: getTopY (val); types: a1: userdata, a2: userdata
+    local v1 = a1.CFrame:PointToObjectSpace(a2.Position)
+    local v2 = a2.Position.Y - getTopY(a1)
+    local v3 = false
+
+    if (math.abs(v1.X)) <= a1.Size.X / 2 + 0.5 then
+        v3 = false
+
+        if (math.abs(v1.Z)) <= a1.Size.Z / 2 + 0.5 then
+            v3 = false
+
+            if v2 > 0 then
+                v3 = v2 < 6
+            end
+        end
+    end
+
+    return v3
+end
+
+local function buildPadSquish(a1) -- Line: 204; upvalues: AssetService (val), u48 (val); types: a1: userdata
+    local Size = a1.Size
+    local success, err = pcall(function()
+        -- Line: 207
+        -- upvalues: AssetService (upval), u48 (upval), a1 (val), Size (val)
+        local v1 = AssetService:CreateEditableMeshAsync(
+            u48,
+            {}
+        )
+        a1:ApplyMesh(
+            (AssetService:CreateMeshPartAsync(
+                Content.fromObject(v1),
+                {CollisionFidelity = Enum.CollisionFidelity.Box}
+            ))
+        )
+
+        a1.Size = Size
+        local Vertices = v1:GetVertices()
+        local v2 = {}
+
+        for i, j in Vertices do
+            v2[j] = (v1:GetPosition(j))
+        end
+
+        return {
+            springUntil = 0,
+            settled = true,
+            editableMesh = v1,
+            vertices = Vertices,
+            originalPositions = v2,
+            padSize = Size,
+            nativeSize = v1:GetSize(),
+        }
+    end)
+
+    if success then
+        return err
+    end
+
+    print((("failed to build the bounce pad's squish mesh, it bounces without squishing: %*"):format(err)))
+
+    return nil
+end
+
+local u75 = nil
+
+local function releasePadSquish(a1, a2)
+    -- Line: 247
+    -- upvalues: u57 (val), u75 (ref), AssetService (val), u48 (val)
+    -- types: a1: userdata, a2: table
+    u57[a1] = false
+    task.spawn(function()
+        -- Line: 250
+        -- upvalues: u75 (upval), AssetService (upval), u48 (upval), a1 (val), a2 (val), u57 (upval)
+        local success, err = pcall(function()
+            -- Line: 251
+            -- upvalues: u75 (upval), AssetService (upval), u48 (upval), a1 (upval), a2 (upval)
+            if not u75 then
+                u75 = AssetService:CreateMeshPartAsync(
+                    u48,
+                    {CollisionFidelity = Enum.CollisionFidelity.Box}
+                )
+            end
+
+            if a1.Parent then
+                a1:ApplyMesh(u75)
+
+                a1.Size = a2.padSize
+            end
+        end)
+
+        if not success then
+            warn((("failed to put the bounce pad's plain mesh back: %*"):format(err)))
+        end
+
+        a2.editableMesh:Destroy()
+
+        if u57[a1] == false then
+            u57[a1] = nil
+        end
+    end)
+end
+
+local function updatePadSquish(a1, a2, a3) -- Line: 277; types: a1: userdata, a2: table, a3: vector?
+    local v1, v2, v3, v4, v5, v6
+
+    if not a3 and a2.settled then
+        return
+    end
+
+    local v7 = nil
+
+    if a3 then
+        v5 = a2.padSize / a2.nativeSize
+        v6 = a1.CFrame:PointToObjectSpace(a3) / v5
+        v7 = Vector3.new(v6.X, a2.nativeSize.Y / 2, v6.Z)
+    end
+
+    v5 = if not (os.clock() < a2.springUntil) then 0.03 else 0.25
+    v6 = true
+    local v8 = nil
+    local v9 = nil
+    local v10 = a2
+
+    for i, j in a2.vertices, v8, v9 do
+        v1 = v10.originalPositions[j]
+        v2 = v1
+        v3 = v5
+
+        if v7 then
+            v2 = v1
+                - Vector3.new(0, (1 - (math.clamp((v1 - v7).Magnitude / 8, 0, 1))) * 5, 0)
+            v3 = 0.1
+        end
+
+        v4 = (v10.editableMesh:GetPosition(j)):Lerp(v2, v3)
+
+        if 0.01 < (v4 - v1).Magnitude then
+            v6 = false
+        end
+
+        v10.editableMesh:SetPosition(j, v4)
+    end
+
+    v10.settled = v6 and not v7
+end
+
+local function planThrow(a1, a2, a3, a4, a5, a6)
+    -- Line: 317
+    -- types: a1: vector, a2: vector, a3: vector, a4: number, a5: number, a6: number
+    local v1 = a4 * a6
+    local v2 = a1:Lerp(Vector3.new(a3.X, a1.Y, a3.Z), a6)
+
+    return {
+        bendTime = v1,
+        bendVelocity = if not (v1 > 0) then Vector3.new(0, 0, 0) else (v2 - a1) / v1,
+        flatVelocity = (Vector3.new(a2.X - v2.X, 0, a2.Z - v2.Z)) / (a5 - v1),
+    }
+end
+
+local function isThrowClear(a1, a2, a3, a4, a5)
+    -- Line: 329
+    -- types: a1: table, a2: vector, a3: number, a4: number, a5: userdata
+    local v1, v2, v3
+    local Gravity = workspace.Gravity
+    local v4, v5 = a4, a1
+
+    for i = 1, 40 do
+        v3 = (v4 - 0.06) * i / 40
+        v1 = if not (v3 < v5.bendTime) then
+            v5.bendVelocity * v5.bendTime + v5.flatVelocity * (v3 - v5.bendTime)
+        else
+            v5.bendVelocity * v3
+        v2 = v6 + v1 + Vector3.new(0, v7 * v3 - Gravity * v3 * v3 / 2, 0)
+            + Vector3.new(0, -0.20000000298023224, 0)
+
+        if #workspace:GetPartBoundsInBox(CFrame.new(v2), Vector3.new(2.200000047683716, 5.599999904632568, 2.200000047683716), v8)
+            > 0 then
+            return false
+        end
+    end
+
+    return true
+end
+
+local function launch(a1, a2, a3, a4, a5)
+    -- Line: 348
+    -- upvalues: planThrow (val), isThrowClear (val), u68 (ref), RunService (val)
+    -- types: a1: userdata, a2: userdata, a3: vector, a4: vector, a5: userdata
+    local Gravity = workspace.Gravity
+    local Position = a1.Position
+    local v1 = math.max(Position.Y, a3.Y) + 10
+    local u19 = math.sqrt(2 * Gravity * (v1 - Position.Y))
+    local u27 = u19 / Gravity + math.sqrt((v1 - a3.Y) * 2 / Gravity)
+    local u87 = planThrow(Position, a3, a4, 0, u27, 0)
+    v1 = a3.Y + 1
+
+    if Position.Y < v1 then
+        local v2 = (u19 - math.sqrt(u19 ^ 2 - 2 * Gravity * (v1 - Position.Y)))
+            / Gravity
+        local v3 = OverlapParams.new()
+        v3.FilterType = Enum.RaycastFilterType.Exclude
+        v3.FilterDescendantsInstances = {a1.Parent, a5}
+        v3.RespectCanCollide = true
+        v3.CollisionGroup = a1.CollisionGroup
+
+        for i = 1, 10 do
+            if isThrowClear(u87, Position, u19, u27, v3) then
+                break
+            end
+
+            u87 = planThrow(Position, a3, a4, v2, u27, i / 10)
+        end
+    end
+
+    a2:ChangeState(Enum.HumanoidStateType.Freefall)
+
+    local u98 = 0
+    local u99 = 0
+
+    if u68 then
+        u68:Disconnect()
+    end
+
+    u68 = RunService.PreSimulation:Connect(function(a1_2)
+        -- Line: 387
+        -- upvalues: a1 (val), u68 (upval), u99 (ref), u87 (ref), u98 (ref), u19 (val), u27 (val), a2 (val)
+        -- types: a1_2: number
+        if not a1.Parent then
+            if u68 then
+                u68:Disconnect()
+
+                u68 = nil
+            end
+
+            return
+        end
+
+        u99 = u99 + a1_2
+        local bendVelocity = if not (u99 < u87.bendTime) then
+            u87.flatVelocity
+        else
+            u87.bendVelocity
+
+        if u98 < 3 then
+            u98 = u98 + 1
+            a1.AssemblyLinearVelocity = bendVelocity + Vector3.new(0, u19, 0)
+
+            return
+        end
+
+        local v1 = u99
+
+        if u27 + 0.3 < v1 then
+            if u68 then
+                u68:Disconnect()
+
+                u68 = nil
+            end
+
+            return
+        end
+
+        if u99 > 0.25 and a2.FloorMaterial ~= Enum.Material.Air then
+            if u68 then
+                u68:Disconnect()
+
+                u68 = nil
+            end
+
+            return
+        end
+
+        a1.AssemblyLinearVelocity = Vector3.new(bendVelocity.X, a1.AssemblyLinearVelocity.Y, bendVelocity.Z)
+    end)
+end
+
+local function pickOutSpot(a1, a2, a3, a4, a5)
+    -- Line: 424
+    -- types: a1: userdata, a2: userdata, a3: vector, a4: number, a5: userdata
+    local v1, v2
+    local v3 = {a1.Parent, a2.Parent}
+    local v4 = RaycastParams.new()
+    v4.FilterType = Enum.RaycastFilterType.Exclude
+    v4.FilterDescendantsInstances = v3
+    v4.RespectCanCollide = true
+    local v5 = OverlapParams.new()
+    v5.FilterType = Enum.RaycastFilterType.Exclude
+    v5.FilterDescendantsInstances = v3
+    v5.RespectCanCollide = true
+    v5.CollisionGroup = a1.CollisionGroup
+    v3 = Vector3.new(-a3.Z, 0, a3.X)
+    local RingCenter = a5:FindFirstChild("RingCenter")
+    local Unit = if not RingCenter or not RingCenter:IsA("BasePart") then
+        a3
+    else
+        Vector3.new(RingCenter.Position.X - a2.Position.X, 0, RingCenter.Position.Z - a2.Position.Z).Unit
+    local v6 = {18, 12}
+    local v7 = nil
+    local v8 = nil
+
+    for i, j in v6, v7, v8 do
+        for k, n in {-a3, Unit, v3, -v3, a3} do
+            v2 = (Vector3.new(a2.Position.X, a4, a2.Position.Z)) + n * j
+            v1 = workspace:Raycast(v2 + Vector3.new(0, 6, 0), Vector3.new(0, -12, 0), v4)
+
+            if v1
+                and (math.abs(v1.Position.Y - a4)) <= 2
+                and #workspace:GetPartBoundsInBox(CFrame.new(v2.X, v1.Position.Y + 3, v2.Z), Vector3.new(2.200000047683716, 5.599999904632568, 2.200000047683716), v5)
+                    == 0 then
+                return (Vector3.new(v2.X, v1.Position.Y, v2.Z))
+            end
+        end
+    end
+
+    return nil
+end
+
+local function bounce(a1, a2, a3, a4, a5)
+    -- Line: 456
+    -- upvalues: getTopY (val), u67 (val), pickOutSpot (val), launch (val), u66 (val)
+    -- types: a1: userdata, a2: userdata, a3: userdata, a4: userdata, a5: userdata
+    local v1 = a1.Position.Y - getTopY(a3)
+    local Unit = Vector3.new(a4.Position.X - a1.Position.X, 0, a4.Position.Z - a1.Position.Z).Unit
+    local v2 = os.clock() - (u67[a5] or 0) < 4
+    u67[a5] = nil
+
+    if not v2 then
+        u66[a5] = (os.clock())
+        launch(a1, a2, Vector3.new(a4.Position.X, (getTopY(a4)) - a4.Size.Y + v1, a4.Position.Z), a3.Position, a3.Parent)
+
+        return
+    end
+
+    local v3 = a3.Position.Y - a3.Size.Y / 2
+    local v4 = pickOutSpot(a1, a3, Unit, v3, a5)
+    local v5 = v4 or a3.Position - Unit * 18
+
+    launch(a1, a2, Vector3.new(v5.X, (if not v4 then v3 else v4.Y) + v1, v5.Z), a3.Position, a3.Parent)
+end
+
+local u86 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function getDeckInfo(a1) -- Line: 498; upvalues: u86 (val); types: a1: userdata
+    local v1 = u86[a1]
+
+    if v1 and os.clock() - v1.checkedAt < 1 then
+        return v1
+    end
+
+    local RingCenter = a1:FindFirstChild("RingCenter")
+    local Lift = a1:FindFirstChild("Lift")
+    local BouncePad = Lift and Lift:FindFirstChild("BouncePad")
+    local BounceHitbox = Lift and Lift:FindFirstChild("BounceHitbox")
+    local BounceTarget = Lift and Lift:FindFirstChild("BounceTarget")
+    local v2 = {checkedAt = os.clock()}
+    v2.center = if not RingCenter then nil else if not RingCenter:IsA("BasePart") then nil else RingCenter
+    v2.inner = a1:GetAttribute("InnerRadius") or 0
+    v2.outer = a1:GetAttribute("OuterRadius") or 0
+    v2.openHalfAngle = a1:GetAttribute("OpenHalfAngle") or 0
+    local Parent = a1.Parent and a1.Parent:GetAttribute("LiftMode")
+    v2.liftMode = Parent
+    v2.pad = if not BouncePad then nil else if not BouncePad:IsA("MeshPart") then nil else BouncePad
+    v2.hitbox = if not BounceHitbox then
+        nil
+    else
+        if not BounceHitbox:IsA("BasePart") then nil else BounceHitbox
+    v2.target = if not BounceTarget then
+        nil
+    else
+        if not BounceTarget:IsA("BasePart") then nil else BounceTarget
+    u86[a1] = v2
+
+    return v2
+end
+
+local function isOnFloor(a1, a2) -- Line: 527; upvalues: getDeckInfo (val); types: a1: userdata, a2: userdata
+    local v1 = getDeckInfo(a1)
+    local center = v1.center
+
+    if not center then
+        return false
+    end
+
+    local v2 = a2.Position - center.Position
+    local Magnitude = Vector3.new(v2.X, 0, v2.Z).Magnitude
+    local v3 = false
+
+    if -1 < v2.Y then
+        v3 = false
+
+        if v2.Y < 10 then
+            v3 = false
+
+            if v1.inner - 1 <= Magnitude then
+                v3 = Magnitude <= v1.outer + 1
+            end
+        end
+    end
+
+    return v3
+end
+
+local function getCharacterRoots() -- Line: 540; upvalues: Players (val)
+    local Character
+    local v1 = {}
+
+    for i, j in Players:GetPlayers() do
+        Character = j.Character and j.Character:FindFirstChild("HumanoidRootPart")
+
+        if Character and Character:IsA("BasePart") then
+            table.insert(v1, Character)
+        end
+    end
+
+    return v1
+end
+
+local function updateBouncePads(a1, a2, a3)
+    -- Line: 554
+    -- upvalues: getCharacterRoots (val), u57 (val), u75 (ref), AssetService (val), u48 (val), isOnFloor (val)
+    -- upvalues: u67 (val), getDeckInfo (val), isStandingOn (val), updatePadSquish (val), u68 (ref), u62 (val)
+    -- upvalues: u66 (val), u58 (ref), bounce (val)
+    -- types: a1: table, a2: userdata, a3: userdata
+    local Position, hitbox, liftMode, pad_2, target, v1, v2
+    local CurrentCamera = workspace.CurrentCamera
+    local v3 = getCharacterRoots()
+    local v4 = false
+
+    for i, j in u57 do
+        if j
+            and i.Parent
+            and CurrentCamera
+            and 80 < (CurrentCamera.CFrame.Position - i.Position).Magnitude then
+            u57[i] = false
+            task.spawn(function()
+                -- Line: 250
+                -- upvalues: u75 (upval), AssetService (upval), u48 (upval), i (val), j (val), u57 (upval)
+                local success, err = pcall(function()
+                    -- Line: 251
+                    -- upvalues: u75 (upval), AssetService (upval), u48 (upval), i (upval), j (upval)
+                    if not u75 then
+                        u75 = AssetService:CreateMeshPartAsync(
+                            u48,
+                            {CollisionFidelity = Enum.CollisionFidelity.Box}
+                        )
+                    end
+
+                    if i.Parent then
+                        i:ApplyMesh(u75)
+
+                        i.Size = j.padSize
+                    end
+                end)
+
+                if not success then
+                    warn((("failed to put the bounce pad's plain mesh back: %*"):format(err)))
+                end
+
+                j.editableMesh:Destroy()
+
+                if u57[i] == false then
+                    u57[i] = nil
+                end
+            end)
+        end
+    end
+
+    local v5 = nil
+    local v6 = nil
+    local v7, v8 = a3, a2
+
+    for k, n in a1, v5, v6 do
+        if isOnFloor(n, v8) then
+            u67[n] = (os.clock())
+        end
+
+        v1 = getDeckInfo(n)
+        liftMode = v1.liftMode
+        pad_2 = v1.pad and v1.pad:GetAttribute("LiftMode")
+        v2 = false
+
+        if type(liftMode) == "string" then
+            v2 = false
+
+            if type(pad_2) == "string" then
+                v2 = string.find((",%*,"):format(pad_2), (",%*,"):format(liftMode), 1, true) ~= nil
+            end
+        end
+
+        if liftMode == nil then
+            local pad = v1.pad
+            hitbox = v1.hitbox
+            target = v1.target
+
+            if pad and hitbox and target and pad.Parent ~= nil then
+                v1 = u57[pad]
+
+                if v1 == nil
+                    and CurrentCamera
+                    and (CurrentCamera.CFrame.Position - pad.Position).Magnitude < 60 then
+                    u57[pad] = false
+                    v1 = false
+
+                    task.spawn(function()
+                        -- Line: 593
+                        -- upvalues: u57 (upval), pad (val), AssetService (upval), u48 (upval)
+                        local v1
+                        local v2 = u57
+                        local u2 = pad
+                        local Size = u2.Size
+                        local success, err = pcall(function()
+                            -- Line: 207
+                            -- upvalues: AssetService (upval), u48 (upval), u2 (val), Size (val)
+                            local v1 = AssetService:CreateEditableMeshAsync(
+                                u48,
+                                {}
+                            )
+                            u2:ApplyMesh(
+                                (AssetService:CreateMeshPartAsync(
+                                    Content.fromObject(v1),
+                                    {CollisionFidelity = Enum.CollisionFidelity.Box}
+                                ))
+                            )
+
+                            u2.Size = Size
+                            local Vertices = v1:GetVertices()
+                            local v2 = {}
+
+                            for i, j in Vertices do
+                                v2[j] = (v1:GetPosition(j))
+                            end
+
+                            return {
+                                springUntil = 0,
+                                settled = true,
+                                editableMesh = v1,
+                                vertices = Vertices,
+                                originalPositions = v2,
+                                padSize = Size,
+                                nativeSize = v1:GetSize(),
+                            }
+                        end)
+
+                        if success then
+                            v1 = err
+                        else
+                            print((("failed to build the bounce pad's squish mesh, it bounces without squishing: %*"):format(err)))
+
+                            v1 = nil
+                        end
+
+                        v2[pad] = v1 or false
+                    end)
+                end
+
+                if v1 then
+                    Position = nil
+
+                    for m, i5 in v3 do
+                        if isStandingOn(hitbox, i5) then
+                            Position = i5.Position
+                            break
+                        end
+                    end
+
+                    updatePadSquish(pad, v1, Position)
+                end
+
+                if isStandingOn(hitbox, v8) and v7.FloorMaterial ~= Enum.Material.Air then
+                    v4 = true
+
+                    if u68 == nil
+                        and not (os.clock() - (u62[n] or (-1 / 0)) < 1)
+                        and not (os.clock() - (u66[n] or (-1 / 0)) < 3) then
+                        if not u58 then
+                            u58 = os.clock()
+                        elseif 0.12 <= os.clock() - u58 then
+                            u58 = nil
+                            u62[n] = (os.clock())
+
+                            if v1 then
+                                v1.springUntil = os.clock() + 0.5
+                            end
+
+                            bounce(v8, v7, hitbox, target, n)
+                        end
+                    end
+                end
+            end
+        elseif liftMode == "Pads" then
+            local pad = v1.pad
+            hitbox = v1.hitbox
+            target = v1.target
+
+            if pad and hitbox and target and pad.Parent ~= nil then
+                v1 = u57[pad]
+
+                if v1 == nil
+                    and CurrentCamera
+                    and (CurrentCamera.CFrame.Position - pad.Position).Magnitude < 60 then
+                    u57[pad] = false
+                    v1 = false
+
+                    task.spawn(function()
+                        -- Line: 593
+                        -- upvalues: u57 (upval), pad (val), AssetService (upval), u48 (upval)
+                        local v1
+                        local v2 = u57
+                        local u2 = pad
+                        local Size = u2.Size
+                        local success, err = pcall(function()
+                            -- Line: 207
+                            -- upvalues: AssetService (upval), u48 (upval), u2 (val), Size (val)
+                            local v1 = AssetService:CreateEditableMeshAsync(
+                                u48,
+                                {}
+                            )
+                            u2:ApplyMesh(
+                                (AssetService:CreateMeshPartAsync(
+                                    Content.fromObject(v1),
+                                    {CollisionFidelity = Enum.CollisionFidelity.Box}
+                                ))
+                            )
+
+                            u2.Size = Size
+                            local Vertices = v1:GetVertices()
+                            local v2 = {}
+
+                            for i, j in Vertices do
+                                v2[j] = (v1:GetPosition(j))
+                            end
+
+                            return {
+                                springUntil = 0,
+                                settled = true,
+                                editableMesh = v1,
+                                vertices = Vertices,
+                                originalPositions = v2,
+                                padSize = Size,
+                                nativeSize = v1:GetSize(),
+                            }
+                        end)
+
+                        if success then
+                            v1 = err
+                        else
+                            print((("failed to build the bounce pad's squish mesh, it bounces without squishing: %*"):format(err)))
+
+                            v1 = nil
+                        end
+
+                        v2[pad] = v1 or false
+                    end)
+                end
+
+                if v1 then
+                    Position = nil
+
+                    for i6, i7 in v3 do
+                        if isStandingOn(hitbox, i7) then
+                            Position = i7.Position
+                            break
+                        end
+                    end
+
+                    updatePadSquish(pad, v1, Position)
+                end
+
+                if isStandingOn(hitbox, v8) and v7.FloorMaterial ~= Enum.Material.Air then
+                    v4 = true
+
+                    if u68 == nil
+                        and not (os.clock() - (u62[n] or (-1 / 0)) < 1)
+                        and not (os.clock() - (u66[n] or (-1 / 0)) < 3) then
+                        if not u58 then
+                            u58 = os.clock()
+                        elseif 0.12 <= os.clock() - u58 then
+                            u58 = nil
+                            u62[n] = (os.clock())
+
+                            if v1 then
+                                v1.springUntil = os.clock() + 0.5
+                            end
+
+                            bounce(v8, v7, hitbox, target, n)
+                        end
+                    end
+                end
+            end
+        elseif v2 then
+            local pad = v1.pad
+            hitbox = v1.hitbox
+            target = v1.target
+
+            if pad and hitbox and target and pad.Parent ~= nil then
+                v1 = u57[pad]
+
+                if v1 == nil
+                    and CurrentCamera
+                    and (CurrentCamera.CFrame.Position - pad.Position).Magnitude < 60 then
+                    u57[pad] = false
+                    v1 = false
+
+                    task.spawn(function()
+                        -- Line: 593
+                        -- upvalues: u57 (upval), pad (val), AssetService (upval), u48 (upval)
+                        local v1
+                        local v2 = u57
+                        local u2 = pad
+                        local Size = u2.Size
+                        local success, err = pcall(function()
+                            -- Line: 207
+                            -- upvalues: AssetService (upval), u48 (upval), u2 (val), Size (val)
+                            local v1 = AssetService:CreateEditableMeshAsync(
+                                u48,
+                                {}
+                            )
+                            u2:ApplyMesh(
+                                (AssetService:CreateMeshPartAsync(
+                                    Content.fromObject(v1),
+                                    {CollisionFidelity = Enum.CollisionFidelity.Box}
+                                ))
+                            )
+
+                            u2.Size = Size
+                            local Vertices = v1:GetVertices()
+                            local v2 = {}
+
+                            for i, j in Vertices do
+                                v2[j] = (v1:GetPosition(j))
+                            end
+
+                            return {
+                                springUntil = 0,
+                                settled = true,
+                                editableMesh = v1,
+                                vertices = Vertices,
+                                originalPositions = v2,
+                                padSize = Size,
+                                nativeSize = v1:GetSize(),
+                            }
+                        end)
+
+                        if success then
+                            v1 = err
+                        else
+                            print((("failed to build the bounce pad's squish mesh, it bounces without squishing: %*"):format(err)))
+
+                            v1 = nil
+                        end
+
+                        v2[pad] = v1 or false
+                    end)
+                end
+
+                if v1 then
+                    Position = nil
+
+                    for i8, i9 in v3 do
+                        if isStandingOn(hitbox, i9) then
+                            Position = i9.Position
+                            break
+                        end
+                    end
+
+                    updatePadSquish(pad, v1, Position)
+                end
+
+                if isStandingOn(hitbox, v8) and v7.FloorMaterial ~= Enum.Material.Air then
+                    v4 = true
+
+                    if u68 == nil
+                        and not (os.clock() - (u62[n] or (-1 / 0)) < 1)
+                        and not (os.clock() - (u66[n] or (-1 / 0)) < 3) then
+                        if not u58 then
+                            u58 = os.clock()
+                        elseif 0.12 <= os.clock() - u58 then
+                            u58 = nil
+                            u62[n] = (os.clock())
+
+                            if v1 then
+                                v1.springUntil = os.clock() + 0.5
+                            end
+
+                            bounce(v8, v7, hitbox, target, n)
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    if not v4 then
+        u58 = nil
+
+        if v7.FloorMaterial ~= Enum.Material.Air then
+            for i10, i11 in u67 do
+                if 0.5 < os.clock() - i11 then
+                    u67[i10] = nil
+                end
+            end
+        end
+    end
+
+    v5 = nil
+    v6 = nil
+
+    for i12, i13 in u57, v5, v6 do
+        if not i12.Parent then
+            if i13 then
+                i13.editableMesh:Destroy()
+            end
+
+            u57[i12] = nil
+        end
+    end
+end
+
+local function animateSignExit(a1) -- Line: 658; upvalues: TweenService (val), PlotInfo (val); types: a1: userdata
+    local v1, v2
+
+    for i, j in a1:GetDescendants() do
+        if j:IsA("BasePart") then
+            local CFrame_2 = j.CFrame
+            v1 = TweenInfo.new(PlotInfo.floorSignExitTime * 0.9, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+            v2 = {CFrame = CFrame_2 - Vector3.new(0, 14, 0)}
+
+            TweenService:Create(j, v1, v2):Play()
+
+            task.delay(
+                PlotInfo.floorSignExitTime + 0.5,
+                function() -- Line: 669; upvalues: j (val), CFrame_2 (val)
+                    if j.Parent then
+                        j.CFrame = CFrame_2
+                    end
+                end
+            )
+        end
+    end
+end
+
+local function animateBuild(a1)
+    -- Line: 678
+    -- upvalues: PlotInfo (val), animateSignExit (val), u45 (val), getDeckStations (val), TweenService (val)
+    -- types: a1: userdata
+    local v1 = PlotInfo.floors[a1:GetAttribute("FloorsUnlocked") or 1]
+    local v2 = v1 and a1:FindFirstChild(v1.deck)
+    local u20 = v2
+
+    if u20 then
+        u20 = v2:FindFirstChild("RingCenter")
+    end
+
+    if v2 and u20 and u20:IsA("BasePart") then
+        local v3, v4, v5, v6, v7
+        local FloorSign = v2:FindFirstChild("FloorSign")
+
+        if FloorSign then
+            animateSignExit(FloorSign)
+        end
+
+        local u150 = {}
+
+        local function addPiece(a1, a2, a3)
+            -- Line: 692
+            -- upvalues: u20 (val), u150 (val)
+            -- types: a1: userdata, a2: number, a3: boolean
+            local v1 = u20.CFrame:PointToObjectSpace(a1.Position)
+            v1 = math.clamp((math.deg((math.atan2(v1.X, v1.Z))) % 360 - 40) / 280, 0, 1)
+            a1.LocalTransparencyModifier = 1
+
+            table.insert(
+                u150,
+                {part = a1, delay = a2 + v1 * 2.4, rises = a3}
+            )
+        end
+
+        local v8 = nil
+        local v9 = nil
+
+        for i, j in u45, v8, v9 do
+            v3 = v2:FindFirstChild(i)
+            v4 = if not v3 then {} else v3:GetDescendants()
+            v5 = nil
+            v6 = nil
+
+            for k, n in v4, v5, v6 do
+                if n:IsA("BasePart") then
+                    v7 = false
+
+                    if i == "Posts" then
+                        v7 = n.Name == "Post"
+                    end
+
+                    addPiece(n, j, v7)
+                end
+            end
+        end
+
+        for m, i5 in getDeckStations(a1, v2) do
+            for i6, i7 in i5:GetDescendants() do
+                if i7:IsA("BasePart") then
+                    addPiece(i7, 0.8, false)
+                end
+            end
+        end
+
+        task.delay(
+            PlotInfo.floorSignExitTime,
+            function() -- Line: 726; upvalues: u150 (val), TweenService (upval)
+                for i, j in u150 do
+                    task.delay(
+                        j.delay,
+                        function() -- Line: 728; upvalues: j (val), TweenService (upval)
+                            local part = j.part
+
+                            if not part.Parent then
+                                return
+                            end
+
+                            local CFrame_2 = part.CFrame
+                            part.CFrame = CFrame_2
+                                + Vector3.new(0, if not j.rises then 8 else -8, 0)
+
+                            TweenService:Create(
+                                part,
+                                TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+                                {LocalTransparencyModifier = 0, CFrame = CFrame_2}
+                            ):Play()
+                        end
+                    )
+                end
+            end
+        )
+    end
+end
+
+local function watchPlot(a1) -- Line: 745; upvalues: u43 (val), animateBuild (val); types: a1: userdata
+    if not a1:IsA("Model") then
+        return
+    end
+
+    ;(a1:GetAttributeChangedSignal("FloorBuiltAt")):Connect(function()
+        -- Line: 748
+        -- upvalues: a1 (val), u43 (upval), animateBuild (upval)
+        local Attribute = a1:GetAttribute("FloorBuiltAt")
+
+        if typeof(Attribute) == "number" and workspace:GetServerTimeNow() - Attribute < 3 then
+            u43:restore(a1)
+            animateBuild(a1)
+        end
+    end)
+end
+
+function v4.init(a1)
+    -- Line: 758
+    -- upvalues: u43 (val), animateBuild (val), watchPlot (val), getDeckInfo (val), DeckFade (val)
+    -- upvalues: getDeckStations (val), LocalPlayer (val), RunService (val), getDecks (val), updateBouncePads (val)
+    local Plots = workspace:WaitForChild("Plots")
+
+    for i, j in Plots:GetChildren() do
+        if j:IsA("Model") then
+            (j:GetAttributeChangedSignal("FloorBuiltAt")):Connect(function()
+                -- Line: 748
+                -- upvalues: j (val), u43 (upval), animateBuild (upval)
+                local Attribute = j:GetAttribute("FloorBuiltAt")
+
+                if typeof(Attribute) == "number" and workspace:GetServerTimeNow() - Attribute < 3 then
+                    u43:restore(j)
+                    animateBuild(j)
+                end
+            end)
+        end
+    end
+
+    Plots.ChildAdded:Connect(watchPlot)
+    task.spawn(require(script:WaitForChild("FairyLightsCull")).init)
+
+    local u34 = {}
+    local u35 = (-1 / 0)
+
+    local function isNear(a1, a2) -- Line: 772; upvalues: getDeckInfo (upval); types: a1: userdata, a2: table
+        local v1 = getDeckInfo(a1)
+        local center = v1.center
+
+        if not center then
+            return true
+        end
+
+        local Position = center.Position
+        local v2 = v1.outer + 90
+
+        for i, j in a2 do
+            if Vector2.new(j.X - Position.X, j.Z - Position.Z).Magnitude
+                <= v2 then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    DeckFade.setup(getDeckInfo, getDeckStations)
+
+    local function holdsFloorsSolid() -- Line: 793; upvalues: LocalPlayer (upval)
+        local v1 = true
+
+        if LocalPlayer:GetAttribute("DesigningBase") ~= true then
+            v1 = LocalPlayer:GetAttribute("Freecam") == true
+        end
+
+        return v1
+    end
+
+    RunService.Heartbeat:Connect(function(a1)
+        -- Line: 797
+        -- upvalues: DeckFade (upval), LocalPlayer (upval), u35 (ref), u34 (ref), getDecks (upval), isNear (val)
+        -- upvalues: updateBouncePads (upval)
+        -- types: a1: number
+        DeckFade.step(a1)
+
+        local Character = LocalPlayer.Character
+        local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+        local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+        if HumanoidRootPart and Humanoid and not (Humanoid.Health <= 0) then
+            if 0.5 <= os.clock() - u35 then
+                u35 = os.clock()
+                u34 = getDecks()
+            end
+
+            local CurrentCamera = workspace.CurrentCamera
+            local v1 = {HumanoidRootPart.Position}
+
+            if CurrentCamera then
+                table.insert(v1, CurrentCamera.CFrame.Position)
+            end
+
+            local v2 = {}
+
+            for i, j in u34 do
+                if j.Parent and isNear(j, v1) then
+                    table.insert(v2, j)
+                end
+            end
+
+            updateBouncePads(v2, HumanoidRootPart, Humanoid)
+
+            local update = DeckFade.update
+            local Y = if not CurrentCamera then nil else CurrentCamera.CFrame.Position.Y
+            local v3 = true
+
+            if LocalPlayer:GetAttribute("DesigningBase") ~= true then
+                v3 = LocalPlayer:GetAttribute("Freecam") == true
+            end
+
+            update(v2, HumanoidRootPart, Y, v3)
+        end
+    end)
+end
+
+return v4
