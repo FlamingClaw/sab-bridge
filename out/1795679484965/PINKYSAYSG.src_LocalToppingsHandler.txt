@@ -1,0 +1,368 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.LocalToppingsHandler
+-- Decompile time: 43.65 ms
+
+local watch
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalToppings = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("LocalToppings"))
+local u23 = require(script.Parent:WaitForChild("ToppingCullHandler"))
+local v1 = {}
+local u25 = {}
+local u26 = {}
+
+local function current(a1) -- Line: 33; upvalues: u23 (val); types: a1: userdata
+    return u23.toppingsOf(a1)
+end
+
+local function align(a1, a2) -- Line: 38; upvalues: LocalToppings (val); types: a1: userdata, a2: table
+    local toppings = a2.toppings
+
+    if toppings and toppings.Parent == a1 and toppings:IsA("Model") then
+        local v1
+        local v2 = LocalToppings.restOf(a1.Name)
+
+        if not v2 then
+            return
+        end
+
+        local Pivot = a1:GetPivot()
+        local v3 = Pivot * v2
+        v2 = LocalToppings.offsetsOf(a1.Name, toppings, false)
+
+        if not v2 then
+            if not v3:FuzzyEq(toppings:GetPivot(), 0.001) then
+                toppings:PivotTo(v3)
+            end
+
+            return
+        end
+
+        for i, j in v2 do
+            v1 = Pivot * j
+
+            if not i:IsA("Model") then
+                if not v1:FuzzyEq(i.CFrame, 0.001) then
+                    i.CFrame = v1
+                end
+            elseif not v1:FuzzyEq(i:GetPivot(), 0.001) then
+                i:PivotTo(v1)
+            end
+        end
+
+        if not toppings.PrimaryPart then
+            toppings.WorldPivot = v3
+        end
+    end
+end
+
+local function ensure(a1, a2)
+    -- Line: 82
+    -- upvalues: u23 (val), align (val), LocalToppings (val)
+    -- types: a1: userdata, a2: table
+    local v1 = u23.toppingsOf(a1)
+
+    if v1 then
+        a2.toppings = v1
+        align(a1, a2)
+
+        return
+    end
+
+    if not u23.isCulled(a1) and a1:FindFirstChild("Mesh") then
+        v1 = LocalToppings.build(a1)
+
+        if not v1 then
+            return
+        end
+
+        a2.toppings = v1
+        v1.Parent = a1
+    end
+end
+
+local function inPlace(a1) -- Line: 104; types: a1: userdata
+    local Parent = a1.Parent
+    local v1 = false
+
+    if Parent ~= nil then
+        v1 = true
+
+        if Parent.Name ~= "SquishyStack" then
+            v1 = Parent.Name == "SquishyPlaceHolder"
+        end
+    end
+
+    return v1
+end
+
+local function unwatch(a1) -- Line: 110; upvalues: u26 (val), u25 (val); types: a1: userdata
+    local v1 = u26[a1]
+
+    if v1 then
+        v1:Disconnect()
+
+        u26[a1] = nil
+    end
+
+    v1 = u25[a1]
+
+    if not v1 then
+        return
+    end
+
+    u25[a1] = nil
+
+    for i, j in v1.connections do
+        j:Disconnect()
+    end
+end
+
+function watch(a1)
+    -- Line: 129
+    -- upvalues: u25 (val), LocalToppings (val), u26 (val), watch (val), align (val), ensure (val), u23 (val)
+    -- types: a1: userdata
+    if a1:IsA("Model") and not u25[a1] and LocalToppings.restOf(a1.Name) then
+        if not a1:GetAttribute(LocalToppings.ATTRIBUTE) then
+            if not u26[a1] then
+                u26[a1] = ((a1:GetAttributeChangedSignal(LocalToppings.ATTRIBUTE)):Connect(function()
+                    -- Line: 135
+                    -- upvalues: u26 (upval), a1 (val), watch (upval)
+                    local v1 = u26[a1]
+
+                    if v1 then
+                        v1:Disconnect()
+
+                        u26[a1] = nil
+                    end
+
+                    watch(a1)
+                end))
+            end
+
+            return
+        end
+
+        local u28 = {connections = {}}
+        u25[a1] = u28
+
+        table.insert(
+            u28.connections,
+            ((a1:GetPropertyChangedSignal("WorldPivot")):Connect(function()
+                -- Line: 157
+                -- upvalues: align (upval), a1 (val), u28 (val)
+                align(a1, u28)
+            end))
+        )
+
+        table.insert(
+            u28.connections,
+            (a1.ChildAdded:Connect(function(a1_2)
+                -- Line: 162
+                -- upvalues: u28 (val), align (upval), a1 (val), u25 (upval), ensure (upval)
+                -- types: a1_2: userdata
+                if a1_2 == u28.toppings then
+                    align(a1, u28)
+                    return
+                end
+
+                if a1_2.Name == "Mesh" then
+                    task.defer(function() -- Line: 166; upvalues: u25 (upval), a1 (upval), u28 (upval), ensure (upval)
+                        if u25[a1] == u28 and a1.Parent then
+                            ensure(a1, u28)
+                        end
+                    end)
+                end
+            end))
+        )
+
+        table.insert(
+            u28.connections,
+            (a1.ChildRemoved:Connect(function(a1_2)
+                -- Line: 175
+                -- upvalues: u28 (val), u25 (upval), a1 (val), u23 (upval), ensure (upval)
+                -- types: a1_2: userdata
+                if a1_2 ~= u28.toppings then
+                    return
+                end
+
+                task.defer(function()
+                    -- Line: 178
+                    -- upvalues: u25 (upval), a1 (upval), u28 (upval), u23 (upval), ensure (upval)
+                    if u25[a1] == u28 and a1.Parent then
+                        local v1 = a1
+
+                        if not u23.toppingsOf(v1) then
+                            u28.toppings = nil
+                            ensure(a1, u28)
+                        end
+                    end
+                end)
+            end))
+        )
+
+        task.defer(function() -- Line: 187; upvalues: u25 (upval), a1 (val), u28 (val), ensure (upval)
+            if u25[a1] == u28 and a1.Parent then
+                ensure(a1, u28)
+            end
+        end)
+    end
+end
+
+local function left(a1) -- Line: 195; upvalues: u26 (val), u25 (val); types: a1: userdata
+    task.defer(function() -- Line: 196; upvalues: a1 (val), u26 (upval), u25 (upval)
+        local Parent = a1.Parent
+        local v1 = false
+
+        if Parent ~= nil then
+            v1 = true
+
+            if Parent.Name ~= "SquishyStack" then
+                v1 = Parent.Name == "SquishyPlaceHolder"
+            end
+        end
+
+        if not v1 then
+            v1 = a1
+            local v2 = u26[v1]
+
+            if v2 then
+                v2:Disconnect()
+
+                u26[v1] = nil
+            end
+
+            v2 = u25[v1]
+
+            if not v2 then
+                return
+            end
+
+            u25[v1] = nil
+
+            for i, j in v2.connections do
+                j:Disconnect()
+            end
+        end
+    end)
+end
+
+local function watchStations(a1) -- Line: 203; upvalues: watch (val), u25 (val), u26 (val); types: a1: userdata
+    local Parent, v1
+    local WaxStations = a1:WaitForChild("WaxStations")
+
+    WaxStations.DescendantAdded:Connect(function(a1) -- Line: 206; upvalues: watch (upval); types: a1: userdata
+        if a1:IsA("Model") then
+            local Parent = a1.Parent
+            local v1 = false
+
+            if Parent ~= nil then
+                v1 = true
+
+                if Parent.Name ~= "SquishyStack" then
+                    v1 = Parent.Name == "SquishyPlaceHolder"
+                end
+            end
+
+            if v1 then
+                watch(a1)
+            end
+        end
+    end)
+
+    WaxStations.DescendantRemoving:Connect(function(a1)
+        -- Line: 212
+        -- upvalues: u25 (upval), u26 (upval)
+        -- types: a1: userdata
+        if u25[a1] or u26[a1] then
+            task.defer(function() -- Line: 196; upvalues: a1 (val), u26 (upval), u25 (upval)
+                local Parent = a1.Parent
+                local v1 = false
+
+                if Parent ~= nil then
+                    v1 = true
+
+                    if Parent.Name ~= "SquishyStack" then
+                        v1 = Parent.Name == "SquishyPlaceHolder"
+                    end
+                end
+
+                if not v1 then
+                    v1 = a1
+                    local v2 = u26[v1]
+
+                    if v2 then
+                        v2:Disconnect()
+
+                        u26[v1] = nil
+                    end
+
+                    v2 = u25[v1]
+
+                    if not v2 then
+                        return
+                    end
+
+                    u25[v1] = nil
+
+                    for i, j in v2.connections do
+                        j:Disconnect()
+                    end
+                end
+            end)
+        end
+    end)
+
+    for i, j in WaxStations:GetDescendants() do
+        if j:IsA("Model") then
+            Parent = j.Parent
+            v1 = false
+
+            if Parent ~= nil then
+                v1 = true
+
+                if Parent.Name ~= "SquishyStack" then
+                    v1 = Parent.Name == "SquishyPlaceHolder"
+                end
+            end
+
+            if v1 then
+                watch(j)
+            end
+        end
+    end
+end
+
+local function watchPlot(a1)
+    -- Line: 225
+    -- upvalues: watchStations (val), watch (val), left (val)
+    -- types: a1: userdata
+    task.spawn(watchStations, a1)
+
+    local SquishyStack = a1:WaitForChild("SquishyStack")
+    SquishyStack.ChildAdded:Connect(watch)
+    SquishyStack.ChildRemoved:Connect(left)
+
+    for i, j in SquishyStack:GetChildren() do
+        watch(j)
+    end
+end
+
+function v1.init(a1) -- Line: 238; upvalues: u23 (val), u25 (val), ensure (val), watchPlot (val)
+    local Plots = workspace:WaitForChild("Plots")
+    u23.onToppingsWanted(function(a1) -- Line: 243; upvalues: u25 (upval), ensure (upval); types: a1: userdata
+        local v1 = u25[a1]
+
+        if v1 and a1.Parent then
+            ensure(a1, v1)
+        end
+    end)
+
+    Plots.ChildAdded:Connect(function(a1) -- Line: 251; upvalues: watchPlot (upval); types: a1: userdata
+        task.spawn(watchPlot, a1)
+    end)
+
+    for i, j in Plots:GetChildren() do
+        task.spawn(watchPlot, j)
+    end
+end
+
+return v1
