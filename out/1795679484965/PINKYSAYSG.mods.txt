@@ -1,0 +1,189 @@
+== WaxPrices
+{
+  [2] = 500,
+  [3] = 10000,
+  [4] = 500000,
+  [5] = 25000000,
+  [6] = 1250000000,
+  [7] = 62500000000,
+  [8] = 125000000000,
+  [9] = 250000000000,
+  [10] = 500000000000,
+  [11] = 1000000000000,
+  [12] = 2000000000000,
+  [13] = 8000000000000,
+  [14] = 16000000000000,
+  [15] = 32000000000000,
+  [16] = 64000000000000,
+  [17] = 128000000000000,
+  [18] = 256000000000000,
+  [19] = 1000000000000000000,
+  [20] = 2000000000000000000,
+  [21] = 4000000000000000000,
+  [22] = 8000000000000000000,
+  [23] = 16000000000000000000,
+  [24] = 32000000000000000000,
+}
+
+== DailyRewards
+{
+  [1] = {
+    icon = "rbxassetid://116336617092152",
+    kind = "income",
+    seconds = 600,
+  },
+  [2] = {
+    icon = "rbxassetid://120472243404005",
+    kind = "income",
+    seconds = 900,
+  },
+  [3] = {
+    icon = "rbxassetid://115617927841633",
+    kind = "boost",
+    minutes = 15,
+    mult = 2,
+  },
+  [4] = {
+    icon = "rbxassetid://136142854759938",
+    kind = "income",
+    seconds = 1800,
+  },
+  [5] = {
+    kind = "butter",
+    rank = 3,
+  },
+  [6] = {
+    icon = "rbxassetid://134904982298371",
+    kind = "income",
+    seconds = 3600,
+  },
+  [7] = {
+    big = "x99 Luck Roll",
+    desc = "a great roll around your best butter!",
+    kind = "goldenpull",
+  },
+}
+
+== ServerLuckConfig
+{
+  Ceiling = 1.5,
+  Color = Color3(0.0823529, 1, 0),
+  DurationSeconds = 900,
+  Icon = "🍀",
+  Name = "Server Luck",
+  Owner = "ServerLuck",
+  StateAttribute = "ServerLuck",
+  Value = 1.5,
+}
+
+== DailyButterPick
+function(function: 0xa1b0efc61d87747d)
+
+== StackIncome
+{
+  getBest = function(function: 0x17aa8f80f526f185),
+  getButterBase = function(function: 0x78b29c02c59c6c0b),
+  getGlazeMult = function(function: 0xc8f98bc4f7a81b7c),
+  getStackBase = function(function: 0xdea673321ff72577),
+  getTick = function(function: 0x31bbe132cd4109ce),
+  tickSeconds = 3,
+}
+
+== FloorSides
+{
+  Sides = {
+    [1] = "Left",
+    [2] = "Right",
+  },
+  getFloor = function(function: 0xa102f6c12304f10e),
+  getRingCenter = function(function: 0xe66150411a77f720),
+  getSide = function(function: 0x79652be1ba861e71),
+  getSpot = function(function: 0xa660c0c6885eb991),
+}
+
+== FinishWaxTiers
+{
+  Bands = {
+    [1] = {
+      maxWaxes = 6,
+      product = 3729573529,
+    },
+    [2] = {
+      maxWaxes = 12,
+      product = 3729574186,
+    },
+    [3] = {
+      maxWaxes = 18,
+      product = 3729574207,
+    },
+  },
+  Legacy = {
+    [1] = 3729573532,
+    [2] = 3729574179,
+    [3] = 3729574183,
+    [4] = 3729465075,
+    [5] = 3729573535,
+    [6] = 3729574189,
+    [7] = 3729574193,
+    [8] = 3729574195,
+    [9] = 3729574200,
+    [10] = 3729574204,
+    [11] = 3729574205,
+    [12] = 3729574182,
+    [13] = 3729574191,
+  },
+  productFor = function(function: 0x103cfedca2907908),
+}
+
+== StackSlots
+{
+  BASE_CAPACITY = 100,
+  MAX_CAPACITY = 150,
+  SLOTS_PER_PACK = 5,
+  getAllowedPacks = function(function: 0x3bb98f1ce4647c90),
+  getCapacity = function(function: 0xb9324401b8e0ee13),
+  getFloorCap = function(function: 0xebddc021698805d6),
+  getNextPack = function(function: 0x2f83b8834cb99440),
+  packs = {
+    [1] = {
+      floor = 2,
+      price = 75000000000000,
+    },
+    [2] = {
+      floor = 2,
+      price = 112500000000000,
+    },
+    [3] = {
+      floor = 3,
+      price = 9500000000000000000,
+    },
+    [4] = {
+      floor = 3,
+      price = 14000000000000000000,
+    },
+    [5] = {
+      floor = 3,
+      price = 21000000000000000000,
+    },
+    [6] = {
+      floor = 4,
+      price = 48000000000000000000,
+    },
+    [7] = {
+      floor = 4,
+      price = 72000000000000000000,
+    },
+    [8] = {
+      floor = 4,
+      price = 108000000000000000000,
+    },
+    [9] = {
+      floor = 4,
+      price = 162000000000000000000,
+    },
+    [10] = {
+      floor = 4,
+      price = 243000000000000000000,
+    },
+  },
+}
