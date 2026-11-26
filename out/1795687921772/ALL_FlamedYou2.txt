@@ -1,0 +1,29 @@
+#1795687921772 FlamedYou2 OK in 0.08s
+FlamedYou2	| players	6	job	ee45ec77	| boost	25	| CHURN	true	| team	v8 sell (pulls go on), campfire waits	| robux guard	1
+  cash %.3g	1781323205411854300	| stations	23	| floors	4	| best	Picnic	| up	1 saving for station 24 ($3.2e+19)
+  pass rank	11	pts	1960	| open:	collect25 2/25, help3 1/3, pull60 1/60
+
+#1795687921772 Lightning_God121 OK in 0.06s
+Lightning_God121	| players	6	job	ee45ec77	| boost	25	| CHURN	true	| team	v8 sell (pulls go on), campfire on	| robux guard	0
+  cash %.3g	9374191551914074000	| stations	23	| floors	4	| best	Picnic	| up	1 saving for station 24 ($3.2e+19)
+  pass rank	13	pts	2400	| open:	none
+
+#1795687921772 PINKYSAYSG OK in 0.05s
+PINKYSAYSG	| players	6	job	ee45ec77	| boost	25	| CHURN	true	| team	v8 sell (pulls go on), campfire waits	| robux guard	0
+  cash %.3g	5202937160439927000	| stations	22	| floors	4	| best	Sugar Rush	| up	1 saving for station 23 ($1.6e+19)
+  pass rank	10	pts	1750	| open:	collect25 4/25, help1 0/1, pull60 1/60
+
+#1795687921772 Trashgame6o9o OK in 0.05s
+Trashgame6o9o	| players	6	job	ee45ec77	| boost	25	| CHURN	true	| team	v8 keep+wax (quest), campfire waits	| robux guard	3
+  cash %.3g	125	| stations	3	| floors	1	| best	Rare	| up	1 saving for station 4 ($5e+05)
+  pass rank	0	pts	80	| open:	collect10 3/10, stack6 3/6, epic2 0/2, pull25 2/25
+
+#1795687921772 o_oFlame3 OK in 0.06s
+o_oFlame3	| players	6	job	ee45ec77	| boost	25	| CHURN	true	| team	v8 feeding FlamedYou2	| robux guard	0
+  cash %.3g	1.6191289674041786e+25	| stations	24	| floors	4	| best	Dotonbori	| up	0 all 24 stations
+  pass rank	19	pts	4030	| open:	help3 2/3, buy8 5/8
+
+#1795687921772 trashgame6o9 OK in 0.06s
+trashgame6o9	| players	6	job	ee45ec77	| boost	25	| CHURN	true	| team	v8 keep+wax (quest), campfire waits	| robux guard	2
+  cash %.3g	27235	| stations	3	| floors	1	| best	Epic	| up	2 saving for station 4 ($5e+05)
+  pass rank	2	pts	260	| open:	pull25 10/25, legend1 0/1
