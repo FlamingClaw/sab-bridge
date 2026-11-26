@@ -1,0 +1,100 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript
+-- Decompile time: 74.94 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+
+if require(((game:GetService("ReplicatedStorage")):WaitForChild("Modules")):WaitForChild("GuildExtras")).isHallPlace() then
+    require((script:WaitForChild("ClanHandler")):WaitForChild("HallWorld")).start()
+    return
+end
+
+local PlayerGui = LocalPlayer.PlayerGui
+;(PlayerGui:WaitForChild("MainGui")):WaitForChild("LoadingScreen")
+
+local TimeSkipGui = (PlayerGui:WaitForChild("MainGui")):WaitForChild("TimeSkipGui")
+TimeSkipGui.Visible = false
+
+require(((game:GetService("ReplicatedStorage")):WaitForChild("Packages")):WaitForChild("ExpressivePrompts")).Init()
+require(script:WaitForChild("PromptHighlightHandler")):init()
+require(script:WaitForChild("StudTileHandler")):init()
+require(script:WaitForChild("HudHandler")):init()
+require(script:WaitForChild("PitcherHandler")):init()
+require(script:WaitForChild("WaxTimerHandler")):init()
+require(script:WaitForChild("DeckHandler")):init()
+require(script:WaitForChild("LockedFloorCull")):init()
+require(script:WaitForChild("IdleStationCull")):init()
+require(script:WaitForChild("LocalToppingsHandler")):init()
+require(script:WaitForChild("PotatoModeHandler")):init()
+require(script:WaitForChild("GoldenPullHandler")):init()
+require(script:WaitForChild("AutoRollHandler")):init()
+require(script:WaitForChild("RollConfirmHandler")):init()
+require(script:WaitForChild("PerkHandler")):init()
+require(script:WaitForChild("CreatorTagHandler")):init()
+require(script:WaitForChild("FreecamHandler")):init()
+require(script:WaitForChild("FloorTeleportHandler")):init()
+require(script:WaitForChild("AfkRejoinHandler")):init()
+require(script:WaitForChild("IntroCutsceneHandler")):init()
+
+local DataLoading = (PlayerGui:WaitForChild("MainGui")):WaitForChild("DataLoading")
+local v1 = DataLoading:WaitForChild("Label")
+DataLoading.Visible = not LocalPlayer:GetAttribute("Loaded")
+local v2 = 0
+
+repeat
+    task.wait(0.1)
+
+    v2 = (v2 + 1) % 40
+    v1.Text = ("Loading your data%*"):format((string.rep(".", v2 // 10)))
+until LocalPlayer:GetAttribute("Loaded")
+
+DataLoading.Visible = false
+require(script:WaitForChild("ConveyorHandler")):init()
+require(script:WaitForChild("MusicHandler")):init()
+require(script:WaitForChild("GuiHandler")):init()
+require(script:WaitForChild("FriendBoostHandler")):init()
+require(script:WaitForChild("TimeSkipHandler")):init()
+require(script:WaitForChild("OfflineEarningsHandler")):init()
+require(script:WaitForChild("CrateHandler")):init()
+require(script:WaitForChild("PlotHandler")):init()
+require(script:WaitForChild("TutorialHandler")):init()
+require(script:WaitForChild("DiscoveryHandler")):init()
+require(script:WaitForChild("SquishyHandler")):init()
+require(script:WaitForChild("SquishyThrowHandler")):init()
+require(script:WaitForChild("TopbarHandler")):init()
+require(script:WaitForChild("ShopHandler")):init()
+require(script:WaitForChild("BaseSkinHandler")):init()
+require(script:WaitForChild("VipOfferHandler")):init()
+require(script:WaitForChild("GiftRevealHandler")):init()
+require(script:WaitForChild("NotificationHandler")):init()
+require(script:WaitForChild("FeedbackHandler")):init()
+require(script:WaitForChild("GlobalVoteHandler")):init()
+require(script:WaitForChild("AdminShowHandler")):init()
+require(script:WaitForChild("WeatherHandler")):init()
+require(script:WaitForChild("PumpkinNightHandler")):init()
+require(script:WaitForChild("StackDropHandler")):init()
+require(script:WaitForChild("GlazeHandler")):init()
+require(script:WaitForChild("EditStackHandler")):init()
+require(script:WaitForChild("StackSlotsHandler")):init()
+require(script:WaitForChild("StairsGateHandler")):init()
+require(script:WaitForChild("ServerLuckHandler")):init()
+require(script:WaitForChild("PetHandler")):init()
+require(script:WaitForChild("TradeHandler")):init()
+
+local success, err = pcall(function() -- Line: 279
+    require(script:WaitForChild("AddFriendsHandler")):init()
+end)
+
+if not success then
+    warn((("AddFriendsHandler failed to start: %*"):format(err)))
+end
+
+require(script:WaitForChild("ClanHandler")):init()
+require(script:WaitForChild("BoostNotesHandler")):init()
+require(script:WaitForChild("BoostTimersHandler")):init()
+require(script:WaitForChild("FinishOfferHandler")):init()
+require(script:WaitForChild("FinishAllPill")):init()
+require(script:WaitForChild("StationsHandler")):init()
+require(script:WaitForChild("VirtualCursorHandler")):init()
+require(script:WaitForChild("PanelBlurHandler")):init()
+require(script:WaitForChild("LeaderboardYouHandler")):init()
+require(script:WaitForChild("CmdrHandler")):init()
