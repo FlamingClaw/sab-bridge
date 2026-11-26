@@ -1,0 +1,428 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.AutoRollHandler.LuckSlider
+-- Decompile time: 91.27 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local u24 = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("LuckSlider")
+local RarityTextLabels = (ReplicatedStorage:WaitForChild("Assets")):WaitForChild("RarityTextLabels")
+local SquishyRNG = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("SquishyRNG"))
+local u50 = require(script:WaitForChild("Look"))
+local u54 = table.find(SquishyRNG.Keys, "Legendary")
+local v1 = {}
+
+local function readRange() -- Line: 41; upvalues: LocalPlayer (val)
+    local Attribute = LocalPlayer:GetAttribute("LuckRange")
+
+    if typeof(Attribute) ~= "string" then
+        return nil, 0
+    end
+
+    local v1, v2 = string.match(Attribute, "^(%d+)|(%d+)$")
+
+    return (tonumber(v1)), tonumber(v2) or 0
+end
+
+local u68 = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(205, 205, 212))
+
+local function tickPercent(a1, a2, a3) -- Line: 56; types: a1: number, a2: number, a3: number
+    if not (a2 <= a1) and not (a3 <= 1) then
+        return (math.round((a1 - 1) / (a3 - 1) * 100))
+    end
+
+    return 100
+end
+
+local function tickOf(a1, a2, a3) -- Line: 61; types: a1: number, a2: number, a3: number
+    local v1
+    local v2 = a2
+    local v3 = (1 / 0)
+    local v4, v5, v6 = a2, a3, a1
+
+    for i = 1, a2 do
+        v1 = math.abs((if v4 <= i then 100 else if not (v5 <= 1) then math.round((i - 1) / (v5 - 1) * 100) else 100) - v6)
+
+        if v1 < v3 then
+            v2 = i
+            v3 = v1
+        end
+    end
+
+    return v2
+end
+
+function v1.isUnlocked() -- Line: 76; upvalues: LocalPlayer (val), u54 (val)
+    local v1
+    local Attribute = LocalPlayer:GetAttribute("LuckRange")
+
+    if typeof(Attribute) == "string" then
+        local v2, v3 = string.match(Attribute, "^(%d+)|(%d+)$")
+        tonumber(v2)
+
+        v1 = tonumber(v3) or 0
+    else
+        v1 = 0
+    end
+
+    return u54 <= v1
+end
+
+function v1.init(a1, a2)
+    -- Line: 83
+    -- upvalues: SquishyRNG (val), LocalPlayer (val), u54 (val), u50 (val), tickOf (val), u68 (val), u24 (val)
+    -- upvalues: UserInputService (val), RarityTextLabels (val)
+    -- types: a1: userdata, a2: function
+    local v1, v2
+    local LuckSlider = (a1:WaitForChild("LuckRow")):WaitForChild("LuckSlider")
+    local LuckNote = a1:WaitForChild("LuckNote")
+    local u153 = {}
+    local LuckHeading = a1:WaitForChild("LuckHeading")
+    local LuckHint = a1:WaitForChild("LuckHint")
+    u153[1] = LuckHeading
+    u153[2] = LuckHint
+    u153[3] = a1:WaitForChild("LuckRow")
+    local Range = LuckSlider:WaitForChild("Range")
+    local u130 = {}
+    local Prefix = Range:WaitForChild("Prefix")
+    local Tier = Range:WaitForChild("Tier")
+    u130[1] = Prefix
+    u130[2] = Tier
+    u130[3] = (Range:WaitForChild("Share"))
+    local u140 = u130[2]
+    local Fill = u140:WaitForChild("Fill")
+    local UIGradient = Fill:WaitForChild("UIGradient")
+    local u149 = u130[3]
+    local Scale = Range:WaitForChild("UIListLayout").Padding.Scale
+    local Track = LuckSlider:WaitForChild("Track")
+    local Fill_2 = Track:WaitForChild("Fill")
+    local Knob = Track:WaitForChild("Knob")
+    local Hit = LuckSlider:WaitForChild("Hit")
+    local u76 = {}
+    local Tick1 = Track:WaitForChild("Tick1")
+    local v3 = #SquishyRNG.Keys
+
+    for i = 1, v3 do
+        v1 = Track:FindFirstChild((("Tick%*"):format(i)))
+
+        if not v1 then
+            v2 = Tick1:Clone()
+            v2.Name = ("Tick%*"):format(i)
+            v2.Parent = Track
+            v1 = v2
+        end
+
+        u76[i] = v1
+    end
+
+    local u120 = false
+    local u121 = nil
+
+    local function tickCount() -- Line: 126; upvalues: LocalPlayer (upval), u54 (upval)
+        local v1, v2
+        local Attribute = LocalPlayer:GetAttribute("LuckRange")
+
+        if typeof(Attribute) == "string" then
+            local v3, v4 = string.match(Attribute, "^(%d+)|(%d+)$")
+            v1 = tonumber(v3)
+            v2 = tonumber(v4) or 0
+        else
+            v1 = nil
+            v2 = 0
+        end
+
+        return if not v1 then
+            0
+        else
+            if not (v1 > 1) then 0 else if not (u54 <= v2) then 0 else v2 - 1, v2
+    end
+
+    local function currentPercent() -- Line: 132; upvalues: u121 (ref), LocalPlayer (upval)
+        return u121 or LocalPlayer:GetAttribute("LuckPercent") or 100
+    end
+
+    local function fit() -- Line: 137; upvalues: Range (val), u130 (val), u50 (upval), Scale (val)
+        local AbsoluteSize = Range.AbsoluteSize
+
+        if not (AbsoluteSize.X <= 0) and not (AbsoluteSize.Y <= 0) then
+            local fromScale, v1, v2, v3
+            local v4 = AbsoluteSize.Y / AbsoluteSize.X
+            local v5 = {}
+            local v6 = 0
+            local v7 = 0
+
+            for i, j in u130 do
+                if j.Visible then
+                    v3 = u50.measure(u50.measureKey(j.Text), j.FontFace)
+                    v2 = v3.X / v3.Y * v4
+                    v5[i] = v2 * u50.WIDTH_SLACK
+                    v6 = v6 + v5[i]
+                    v7 = v7 + 1
+                end
+            end
+
+            v4 = 1 - Scale * math.max(v7 - 1, 0)
+            v7 = if not (v4 < v6) then 1 else v4 / v6
+
+            for k, n in u130 do
+                if v5[k] then
+                    fromScale = UDim2.fromScale
+                    v1 = v5[k] * v7
+                    n.Size = fromScale(v1, 1)
+                end
+            end
+        end
+    end
+
+    local function draw()
+        -- Line: 167
+        -- upvalues: LocalPlayer (upval), u54 (upval), tickOf (upval), u121 (ref), LuckSlider (val), u130 (val)
+        -- upvalues: u140 (val), SquishyRNG (upval), Fill (val), UIGradient (val), u68 (upval), u50 (upval), u149 (val)
+        -- upvalues: fit (val), u76 (val), u153 (val), LuckNote (val), Knob (val), Fill_2 (val)
+        local fromScale_2, v1, v2, v3, v4, v5
+        local Attribute = LocalPlayer:GetAttribute("LuckRange")
+
+        if typeof(Attribute) == "string" then
+            local v6
+            v5, v6 = string.match(Attribute, "^(%d+)|(%d+)$")
+            v3 = tonumber(v5)
+            v4 = tonumber(v6) or 0
+        else
+            v3 = nil
+            v4 = 0
+        end
+
+        local v7 = if not v3 then
+            0
+        else
+            if not (v3 > 1) then 0 else if not (u54 <= v4) then 0 else v4 - 1
+        local v8 = v4
+        v3 = if not (v7 > 0) then
+            1
+        else
+            tickOf(u121 or LocalPlayer:GetAttribute("LuckPercent") or 100, v7, v8)
+        local v9 = (if not (v7 > 0) or v7 <= v3 then
+            100
+        else
+            if not (v8 <= 1) then math.round((v3 - 1) / (v8 - 1) * 100) else 100)
+            >= 100
+        local AbsoluteSize = LuckSlider.AbsoluteSize
+        local v10 = if not v9 then "Luck:" else "Luck Reducer:"
+        u130[1].Text = v10
+        u140.Text = if not v9 then SquishyRNG.Keys[v3] else "OFF"
+        Fill.Text = u140.Text
+        UIGradient.Color = if not v9 then u50.gradient(u140.Text) else u68
+        u140.UIStroke.Color = u50.stroke(u140.Text)
+        u140.TextColor3 = u140.UIStroke.Color
+        u149.Text = ("(%*%%)"):format(v4)
+        u149.Visible = not v9
+
+        fit()
+
+        v10 = nil
+        local v11 = nil
+
+        for i, j in u76, v10, v11 do
+            v1 = i <= v7
+            j.Visible = v1
+            fromScale_2 = UDim2.fromScale
+            v2 = if not (v7 > 1) then 1 else (i - 1) / (v7 - 1)
+            j.Position = fromScale_2(v2, 0.5)
+        end
+
+        v9 = u54 <= v8
+
+        for k, n in u153 do
+            n.Visible = v9
+        end
+
+        LuckNote.Visible = v9 and v7 == 0
+        Knob.Position = UDim2.fromScale(if not (v7 > 1) then 1 else (v3 - 1) / (v7 - 1), 0.5)
+        Fill_2.Size = UDim2.fromScale(v5, 1)
+
+        if 0 < AbsoluteSize.X and 0 < AbsoluteSize.Y then
+            LuckSlider.TileSize = UDim2.fromScale(2.25 * AbsoluteSize.Y / AbsoluteSize.X, 2)
+        end
+    end
+
+    local function choose(a1)
+        -- Line: 205
+        -- upvalues: u121 (ref), LocalPlayer (upval), a2 (val), draw (val), u24 (upval)
+        -- types: a1: number
+        if a1 == (u121 or LocalPlayer:GetAttribute("LuckPercent") or 100) then
+            return
+        end
+
+        u121 = a1
+        a2()
+        draw()
+        u24:FireServer(a1)
+    end
+
+    local function chooseAt(a1)
+        -- Line: 214
+        -- upvalues: LocalPlayer (upval), u54 (upval), Track (val), u121 (ref), a2 (val), draw (val), u24 (upval)
+        -- types: a1: number
+        local v1, v2, v3, v4, v5
+        local Attribute = LocalPlayer:GetAttribute("LuckRange")
+
+        if typeof(Attribute) == "string" then
+            v4, v5 = string.match(Attribute, "^(%d+)|(%d+)$")
+            v2 = tonumber(v4)
+            v3 = tonumber(v5) or 0
+        else
+            v2 = nil
+            v3 = 0
+        end
+
+        if (if not v2 then 0 else if not (v2 > 1) then 0 else if not (u54 <= v3) then 0 else v3 - 1)
+            == 0 then
+            return
+        end
+
+        v2 = math.clamp((a1 - Track.AbsolutePosition.X) / Track.AbsoluteSize.X, 0, 1)
+        local Attribute_2 = LocalPlayer:GetAttribute("LuckRange")
+
+        if typeof(Attribute_2) == "string" then
+            local v6, v7 = string.match(Attribute_2, "^(%d+)|(%d+)$")
+            v4 = tonumber(v6)
+            v5 = tonumber(v7) or 0
+        else
+            v4 = nil
+            v5 = 0
+        end
+
+        if v4 and v4 > 1 and u54 <= v5 then
+            v3 = v5 - 1
+        end
+
+        local v8 = v5
+        v5 = math.round(v2 * (v1 - 1)) + 1
+
+        if (if v1 <= v5 then
+            100
+        else
+            if not (v8 <= 1) then math.round((v5 - 1) / (v8 - 1) * 100) else 100)
+            == (u121 or LocalPlayer:GetAttribute("LuckPercent") or 100) then
+            return
+        end
+
+        u121 = v4
+        a2()
+        draw()
+        u24:FireServer(v4)
+    end
+
+    Hit.InputBegan:Connect(function(a1) -- Line: 226; upvalues: u120 (ref), chooseAt (val)
+        if a1.UserInputType ~= Enum.UserInputType.MouseButton1
+            and a1.UserInputType ~= Enum.UserInputType.Touch then
+            return
+        end
+
+        u120 = true
+        chooseAt(a1.Position.X)
+    end)
+
+    UserInputService.InputChanged:Connect(function(a1) -- Line: 235; upvalues: u120 (ref), chooseAt (val)
+        if not u120 then
+            return
+        end
+
+        if a1.UserInputType == Enum.UserInputType.MouseMovement
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            chooseAt(a1.Position.X)
+        end
+    end)
+
+    UserInputService.InputEnded:Connect(function(a1) -- Line: 243; upvalues: u120 (ref)
+        if not u120 then
+            return
+        end
+
+        if a1.UserInputType == Enum.UserInputType.MouseButton1
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            u120 = false
+        end
+    end)
+
+    Hit.Activated:Connect(function(a1)
+        -- Line: 252
+        -- upvalues: LocalPlayer (upval), u54 (upval), tickOf (upval), u121 (ref), a2 (val), draw (val), u24 (upval)
+        local UserInputType = a1 and a1.UserInputType
+
+        if UserInputType ~= Enum.UserInputType.MouseButton1
+            and UserInputType ~= Enum.UserInputType.Touch then
+            local v1, v2, v3
+            local v4 = LocalPlayer:GetAttribute("LuckRange")
+
+            if typeof(v4) == "string" then
+                local v5
+                v5, v3 = string.match(v4, "^(%d+)|(%d+)$")
+                v1 = tonumber(v5)
+                v2 = tonumber(v3) or 0
+            else
+                v1 = nil
+                v2 = 0
+            end
+
+            local v6 = if not v1 then
+                0
+            else
+                if not (v1 > 1) then 0 else if not (u54 <= v2) then 0 else v2 - 1
+            local v7 = v2
+
+            if v6 == 0 then
+                return
+            end
+
+            v3 = tickOf
+            v2 = v3(u121 or LocalPlayer:GetAttribute("LuckPercent") or 100, v6, v7) % v6 + 1
+
+            if (if v6 <= v2 then
+                100
+            else
+                if not (v7 <= 1) then math.round((v2 - 1) / (v7 - 1) * 100) else 100)
+                == (u121 or LocalPlayer:GetAttribute("LuckPercent") or 100) then
+                return
+            end
+
+            u121 = v1
+            a2()
+            draw()
+            u24:FireServer(v1)
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("LuckPercent")):Connect(function()
+        -- Line: 264
+        -- upvalues: u120 (ref), u121 (ref), draw (val)
+        if not u120 then
+            u121 = nil
+        end
+
+        draw()
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("LuckRange")):Connect(draw)
+    ;(Range:GetPropertyChangedSignal("AbsoluteSize")):Connect(draw)
+
+    task.spawn(function()
+        -- Line: 278
+        -- upvalues: u50 (upval), u130 (val), u149 (val), RarityTextLabels (upval), u140 (val), draw (val)
+        for i, j in {"Luck:", "Luck Reducer:", "OFF"} do
+            u50.measure(j, u130[1].FontFace)
+        end
+
+        for k, n in {"(0%)", "(00%)", "(000%)"} do
+            u50.measure(n, u149.FontFace)
+        end
+
+        for m, i5 in RarityTextLabels:GetChildren() do
+            u50.measure(i5.Name, u140.FontFace)
+        end
+
+        draw()
+    end)
+end
+
+return v1
