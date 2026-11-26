@@ -1,0 +1,11 @@
+#1795688313455 trashgame6o9 OK in 0.07s
+trashgame6o9	log lines	11	| 'not buying'	0	| BUY REFUSED	0	| ROBUX logged	0	| hidPurchaseApp	nil	| reason	cash short: have $56.19K, price ~$125K
+  	04:17:22 TEAM v8: trashgame6o9 as alt
+  	04:17:22 TEAM: daily reward - table: 0x1c03cb067d000b32
+  	04:17:24 TEAM v9: trashgame6o9 as alt
+  	04:17:24 TEAM: daily reward - table: 0x0b5b2725974a8107
+  	04:18:07 HELPED PremiumCurry's wax (station 1)
+  	04:18:21 collect pad: Collector.CollectorPart (score 80)
+  	04:18:23 COLLECTED (CollectorPart) +$28.96K
+fetch new build:	true	204091
+compiles:	true	nil
