@@ -1,0 +1,11 @@
+#1795715461743 FlamedYou2 OK in 0.00s
+11:45:37 TEAM v22: FlamedYou2 as alt
+11:45:38 TEAM: daily reward - table: 0x5e47fcc3955e5a1e
+11:50:24 TEAM TRADE with the main: Traded with Dee!
+11:50:53 TEAM: gave IcecreamButter to Trashgame6o9o (1 given)
+11:50:53 TEAM GUILD: passed IcecreamButter to Trashgame6o9o for the guild quest
+idleSince	11.196953300008317	at	-14.058825599990087	gw	-27723.2532412	held	nil
+left	rare	1
+left	giveTo	1
+given	Trashgame6o9o
+pad	nil
