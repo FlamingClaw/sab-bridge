@@ -1,0 +1,10 @@
+#1795690714383 o_oFlame3 OK in 0.13s
+state keys:	capacity,incomePerSecond,stored,entries
+entry 1:	{
+  glaze = "",
+  limited = true,
+  name = "PecanPieButter",
+  perSecond = 2107480000000000000,
+  refund = 50000000000,
+}
+entries	150	| stored	11
