@@ -1,0 +1,107 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Looking
+-- Decompile time: 2.10 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GuildExtras = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GuildExtras"))
+local u23 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local LookPost = Panel.overlay:WaitForChild("LookPost")
+local LookingButton = (Panel.pages:WaitForChild("Join")):WaitForChild("LookingButton")
+local u50 = Color3.fromRGB(255, 214, 110)
+local u55 = Color3.fromRGB(255, 246, 226)
+local v1 = {}
+local u57 = {}
+
+local function paint()
+    -- Line: 25
+    -- upvalues: u23 (val), GuildExtras (val), LookPost (val), u57 (ref), u50 (val), u55 (val), LookingButton (val)
+    local v1
+    local board = u23.state.board or {}
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in GuildExtras.board.styles, v2, v3 do
+        v1 = LookPost[("Style_%*"):format(j.id)]
+        v1.BackgroundColor3 = if not table.find(u57, j.id) then u55 else u50
+    end
+
+    LookPost.Status.Text = if not board.posted then "" else "✓ You're on the board. Leaders can invite you."
+    LookPost.RemoveButton.Visible = board.posted == true
+
+    u23.setText(LookPost.PostButton, if not board.posted then "Post" else "Update")
+    u23.setText(LookingButton, if not board.posted then "📋 Looking for a guild" else "📋 On the board ✓")
+end
+
+function v1.init()
+    -- Line: 38
+    -- upvalues: LookingButton (val), u23 (val), u57 (ref), Panel (val), paint (val), GuildExtras (val), LookPost (val)
+    LookingButton.Activated:Connect(function()
+        -- Line: 39
+        -- upvalues: u23 (upval), u57 (upval), Panel (upval), paint (upval)
+        u23.click()
+
+        u57 = table.clone(
+            u23.state.board and u23.state.board.s or {}
+        )
+        Panel.showOverlay("LookPost")
+        paint()
+    end)
+
+    for i, j in GuildExtras.board.styles do
+        (LookPost:WaitForChild((("Style_%*"):format(j.id)))).Activated:Connect(function()
+            -- Line: 47
+            -- upvalues: u23 (upval), u57 (upval), j (val), paint (upval)
+            u23.click()
+
+            local v1 = table.find(u57, j.id)
+
+            if v1 then
+                table.remove(u57, v1)
+            else
+                if not (#u57 < 2) then
+                    table.remove(u57, 1)
+                end
+
+                table.insert(u57, j.id)
+            end
+
+            paint()
+        end)
+    end
+
+    LookPost.PostButton.Activated:Connect(function() -- Line: 66; upvalues: u23 (upval), u57 (upval)
+        u23.click()
+        u23.requestQuiet("boardPost", u57)
+    end)
+
+    LookPost.RemoveButton.Activated:Connect(function() -- Line: 71; upvalues: u23 (upval)
+        u23.click()
+        u23.requestQuiet("boardUnpost")
+    end)
+
+    LookPost.CloseButton.Activated:Connect(function() -- Line: 76; upvalues: u23 (upval), Panel (upval)
+        u23.click()
+        Panel.hideOverlay()
+    end)
+
+    u23.onChanged(function(a1)
+        -- Line: 81
+        -- upvalues: LookingButton (upval), LookPost (upval), paint (upval), u23 (upval)
+        LookingButton.Visible = not a1.inClan
+
+        if LookPost.Visible then
+            paint()
+            return
+        end
+
+        local setText = u23.setText
+        local v1 = if not a1.board then
+            "📋 Looking for a guild"
+        else
+            if not a1.board.posted then "📋 Looking for a guild" else "📋 On the board ✓"
+
+        setText(LookingButton, v1)
+    end)
+end
+
+return v1
