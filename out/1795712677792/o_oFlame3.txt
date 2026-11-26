@@ -1,0 +1,17 @@
+#1795712677792 o_oFlame3 OK in 0.00s
+held	nil	| feed.on	true	| globalWait	-3	| heldSince	nil	| tr.active	true	main
+  FlamedYou2 fresh=true player=true role=alt st=24 free=16 hold=[] upmax=true wait=7 trading=false
+  Lightning_God121 fresh=true player=true role=alt st=24 free=9 hold=[] upmax=true wait=-9 trading=false
+  PINKYSAYSG fresh=true player=true role=alt st=24 free=10 hold=[] upmax=true wait=15 trading=false
+  trade_FlamedYou2 fresh=false player=false role=nil st=nil free=nil hold=[nil] upmax=nil wait=-24971 trading=nil
+  trashgame6o9 fresh=true player=true role=alt st=24 free=9 hold=[] upmax=true wait=-24971 trading=false
+  Trashgame6o9o fresh=true player=true role=alt st=24 free=12 hold=[] upmax=true wait=-17 trading=false
+  log	11:03:56 TEAM: gave SushiButter to PINKYSAYSG (2 given)
+  log	11:04:00 TEAM FUSE: 3 Boba Axolotl -> Big Boba Axolotl (copies from the team)
+  log	11:04:06 TEAM: could not give BreakfastButter to Lightning_God121
+  log	11:04:10 TEAM FUSE: 3 Boba Axolotl -> Big Boba Axolotl (copies from the team)
+  log	11:04:19 TEAM FUSE: 3 Boba Axolotl -> Big Boba Axolotl (copies from the team)
+  log	11:04:20 TEAM: gave BreakfastButter to Trashgame6o9o (3 given)
+  log	11:04:30 TEAM: could not give SoupDumplingButter to PINKYSAYSG
+  log	11:04:34 TEAM FUSE: 3 Boba Axolotl -> Big Boba Axolotl (copies from the team)
+  log	11:04:44 TEAM: gave SoupDumplingButter to FlamedYou2 (4 given)
