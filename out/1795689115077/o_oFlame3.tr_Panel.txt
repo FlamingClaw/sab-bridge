@@ -1,0 +1,402 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler.Panel
+-- Decompile time: 23.01 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local PetInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PetInfo"))
+local Parent = script.Parent.Parent
+local Util = require((Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Fx = require((Parent:WaitForChild("PetHandler")):WaitForChild("Fx"))
+local u60 = require(script:WaitForChild("MyPets"))
+local PetTip = require(script:WaitForChild("PetTip"))
+local ReadyLook = require(script:WaitForChild("ReadyLook"))
+local TradeGui = v1:WaitForChild("TradeGui")
+local u83 = TradeGui:WaitForChild("YouHead")
+local ThemHead = TradeGui:WaitForChild("ThemHead")
+local YouRow = TradeGui:WaitForChild("YouRow")
+local ThemRow = TradeGui:WaitForChild("ThemRow")
+local StateLabel = TradeGui:WaitForChild("StateLabel")
+local Grid = TradeGui:WaitForChild("Grid")
+local EmptyLabel = TradeGui:WaitForChild("EmptyLabel")
+local ReadyButton = TradeGui:WaitForChild("ReadyButton")
+local u112 = {}
+local u113 = nil
+local u114 = nil
+local u115 = nil
+local u116 = false
+local u117 = false
+local u118 = 0
+local u119 = {[YouRow] = {}}
+u119[ThemRow] = {}
+local title = u60.title
+
+local function headshot(a1) -- Line: 57; types: a1: number
+    return (("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(a1))
+end
+
+local function renderHead(a1, a2, a3, a4) -- Line: 62; types: a1: userdata, a2: number, a3: string, a4: boolean
+    local Avatar = a1:FindFirstChild("Avatar")
+    local v1 = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(a2)
+
+    if Avatar.Image ~= v1 then
+        Avatar.Image = v1
+    end
+
+    Avatar:FindFirstChild("ReadyCheck").Visible = a4
+    a1:FindFirstChild("NameLabel").Text = a3
+end
+
+local function renderRow(a1, a2)
+    -- Line: 74
+    -- upvalues: u119 (val), PetInfo (val), Fx (val), title (val)
+    -- types: a1: userdata, a2: table
+    local Tag, Variant, Viewport, v1, v2, v3, variant_2
+    local v4 = u119[a1]
+    local v5, v6 = a1, a2
+
+    for i = 1, 6 do
+        v3 = v5:FindFirstChild((("Slot%*"):format(i)))
+        Viewport = v3:FindFirstChild("Viewport")
+        Tag = v3:FindFirstChild("Tag")
+        Variant = v3:FindFirstChild("Variant")
+        v3 = v6[i]
+        v1 = v3 and PetInfo.Pets[v3.name]
+        variant_2 = if not v3 then
+            ""
+        else
+            if typeof(v3.variant) ~= "string" then "" else v3.variant
+        Viewport.Visible = v1 ~= nil
+        Tag.Visible = v1 ~= nil
+        v2 = false
+
+        if v1 ~= nil then
+            v2 = variant_2 ~= ""
+        end
+
+        Variant.Visible = v2
+        Variant.Text = string.upper(variant_2)
+
+        if not v3 or not v1 then
+            v4[i] = nil
+        else
+            if v4[i] ~= v3.name then
+                v4[i] = v3.name
+                Fx.showPet(Viewport, v3.name)
+                Fx.applyRarity(Tag, v1.rarity)
+            end
+
+            Tag.Text = title(v3)
+        end
+    end
+end
+
+local function inOffer(a1) -- Line: 106; upvalues: u114 (ref); types: a1: string
+    if not u114 then
+        return false
+    end
+
+    for i, j in u114.mine do
+        if j.id == a1 then
+            return true
+        end
+    end
+
+    return false
+end
+
+local function stateText() -- Line: 116; upvalues: u114 (ref), ReadyLook (val)
+    local partnerName = u114.partnerName
+
+    if u114.problem then
+        return u114.problem
+    end
+
+    if not u114.myReady and ReadyLook.locked(u114) then
+        return "The trade changed! Check it before you press Ready"
+    end
+
+    if u114.myReady and not u114.theirReady then
+        return (("Waiting for %* to press Ready"):format(partnerName))
+    end
+
+    if u114.theirReady and not u114.myReady then
+        return (("%* is ready!"):format(partnerName))
+    end
+
+    return "Both press Ready to trade"
+end
+
+local function runCountdown(a1) -- Line: 127; upvalues: u118 (ref), StateLabel (val); types: a1: number
+    u118 = u118 + 1
+    local u3 = u118
+    local u6 = os.clock() + a1
+
+    task.spawn(function() -- Line: 133; upvalues: u3 (val), u118 (upval), u6 (val), StateLabel (upval)
+        while u3 == u118 do
+            if not (os.clock() < u6) then
+                break
+            end
+
+            StateLabel.Text = ("Trading in %*... any change stops it"):format((math.ceil(u6 - (os.clock()))))
+            task.wait(0.1)
+        end
+    end)
+end
+
+function u112.render()
+    -- Line: 141
+    -- upvalues: u114 (ref), u83 (val), LocalPlayer (val), ThemHead (val), renderRow (val), YouRow (val), ThemRow (val)
+    -- upvalues: u60 (val), PetTip (val), ReadyLook (val), u118 (ref), StateLabel (val), stateText (val)
+    if not u114 then
+        return
+    end
+
+    local v1 = u83
+    local UserId = LocalPlayer.UserId
+    local DisplayName = LocalPlayer.DisplayName
+    local myReady = u114.myReady
+    local Avatar = v1:FindFirstChild("Avatar")
+    local v2 = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(UserId)
+
+    if Avatar.Image ~= v2 then
+        Avatar.Image = v2
+    end
+
+    Avatar:FindFirstChild("ReadyCheck").Visible = myReady
+    v1:FindFirstChild("NameLabel").Text = DisplayName
+    v1 = ThemHead
+    local partnerId = u114.partnerId
+    local partnerName = u114.partnerName
+    local theirReady = u114.theirReady
+    local Avatar_2 = v1:FindFirstChild("Avatar")
+    v2 = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(partnerId)
+
+    if Avatar_2.Image ~= v2 then
+        Avatar_2.Image = v2
+    end
+
+    Avatar_2:FindFirstChild("ReadyCheck").Visible = theirReady
+    v1:FindFirstChild("NameLabel").Text = partnerName
+
+    renderRow(YouRow, u114.mine)
+    renderRow(ThemRow, u114.theirs)
+    u60.render()
+    PetTip.refresh()
+    ReadyLook.render(u114)
+
+    if u114.phase ~= "countdown" then
+        u118 = u118 + 1
+        StateLabel.Text = stateText()
+
+        return
+    end
+
+    local countdown = u114.countdown
+    u118 = u118 + 1
+    local u85 = u118
+    local u88 = os.clock() + countdown
+
+    task.spawn(function() -- Line: 133; upvalues: u85 (val), u118 (upval), u88 (val), StateLabel (upval)
+        while u85 == u118 do
+            if not (os.clock() < u88) then
+                break
+            end
+
+            StateLabel.Text = ("Trading in %*... any change stops it"):format((math.ceil(u88 - (os.clock()))))
+            task.wait(0.1)
+        end
+    end)
+end
+
+function u112.show(a1) -- Line: 162; upvalues: u117 (ref), u114 (ref), u113 (ref), u112 (val)
+    if u117 then
+        return
+    end
+
+    u114 = a1
+
+    if not u113.isOpen() then
+        u113.open()
+    end
+
+    u112.render()
+end
+
+function u112.summary() -- Line: 175; upvalues: u114 (ref), title (val)
+    if not u114 then
+        return nil, nil, {}
+    end
+
+    local v1 = {}
+
+    for i, j in u114.mine do
+        table.insert(v1, (title(j)))
+    end
+
+    return u114.partnerId, u114.partnerName, v1
+end
+
+function u112.hide()
+    -- Line: 188
+    -- upvalues: PetTip (val), ReadyLook (val), u114 (ref), u117 (ref), u118 (ref), u116 (ref), u113 (ref)
+    PetTip.hide()
+    ReadyLook.clear()
+
+    u114 = nil
+    u117 = false
+    u118 = u118 + 1
+    u116 = true
+
+    u113.close()
+
+    u116 = false
+end
+
+function u112.init(a1)
+    -- Line: 199
+    -- upvalues: u115 (ref), u113 (ref), Util (val), TradeGui (val), PetTip (val), ReadyLook (val), u114 (ref)
+    -- upvalues: StateLabel (val), stateText (val), u60 (val), Grid (val), EmptyLabel (val), inOffer (val), YouRow (val)
+    -- upvalues: ThemRow (val), ReadyButton (val), u116 (ref), u117 (ref), u118 (ref), LocalPlayer (val)
+    -- types: a1: function
+    local v1, v2
+    u115 = a1
+    u113 = Util.newPanel("Trade", TradeGui)
+
+    PetTip.init(TradeGui)
+
+    local v3 = TradeGui
+    ReadyLook.init(
+        v3,
+        function() -- Line: 205; upvalues: u114 (upval), StateLabel (upval), stateText (upval)
+            if u114 and u114.phase ~= "countdown" then
+                StateLabel.Text = stateText()
+            end
+        end
+    )
+
+    u60.init(
+        Grid,
+        EmptyLabel,
+        inOffer,
+        function(a1) -- Line: 211; upvalues: u115 (upval), u114 (upval)
+            local v1 = u115
+
+            if u114 then
+                for i, j in u114.mine do
+                    if j.id == a1 then
+                        v1("remove", a1)
+                        return
+                    end
+                end
+            end
+
+            v1("add", a1)
+        end
+    )
+
+    local v4 = {YouRow, ThemRow}
+    v3 = nil
+    local v5 = nil
+
+    for i, j in v4, v3, v5 do
+        for k = 1, 6 do
+            v1 = ("Slot%*"):format(k)
+            v2 = j:WaitForChild(v1)
+
+            v2.Activated:Connect(function()
+                -- Line: 220
+                -- upvalues: u114 (upval), j (val), YouRow (upval), k (val), PetTip (upval), Util (upval), u115 (upval)
+                local v1 = u114
+
+                if v1 then
+                    v1 = false
+
+                    if j == YouRow then
+                        v1 = u114.mine[k]
+                    end
+                end
+
+                if v1 and not PetTip.heldNow() then
+                    Util.click()
+                    u115("remove", v1.id)
+                end
+            end)
+
+            PetTip.bind(
+                v2,
+                function() -- Line: 229; upvalues: u114 (upval), j (val), YouRow (upval), k (val)
+                    if not u114 then
+                        return nil, false
+                    end
+
+                    local mine = if j ~= YouRow then u114.theirs else u114.mine
+                    local v1 = mine[k]
+
+                    return v1, j == YouRow
+                end
+            )
+        end
+    end
+
+    ReadyButton.Activated:Connect(function()
+        -- Line: 240
+        -- upvalues: u114 (upval), ReadyLook (upval), Util (upval), u115 (upval)
+        if not u114 then
+            return
+        end
+
+        if not u114.myReady and ReadyLook.locked(u114) then
+            return
+        end
+
+        Util.click()
+        u115("ready", not u114.myReady, u114.revision)
+    end)
+
+    TradeGui:WaitForChild("ExitButton").Activated:Connect(function()
+        -- Line: 249
+        -- upvalues: u114 (upval), u116 (upval), u117 (upval), u118 (upval), ReadyLook (upval), u115 (upval)
+        if u114 and not u116 then
+            u114 = nil
+            u117 = true
+            u118 = u118 + 1
+
+            ReadyLook.clear()
+            u115("cancel")
+
+            u117 = false
+        end
+    end)
+
+    ;(TradeGui:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 265
+        -- upvalues: TradeGui (upval), u114 (upval), u116 (upval), u117 (upval), u118 (upval), ReadyLook (upval)
+        -- upvalues: u115 (upval)
+        if not TradeGui.Visible and u114 then
+            if u116 then
+                return
+            end
+
+            u114 = nil
+            u117 = true
+            u118 = u118 + 1
+
+            ReadyLook.clear()
+            u115("cancel")
+
+            u117 = false
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("PetsData")):Connect(function()
+        -- Line: 271
+        -- upvalues: u114 (upval), u60 (upval)
+        if u114 then
+            u60.render()
+        end
+    end)
+end
+
+return u112
