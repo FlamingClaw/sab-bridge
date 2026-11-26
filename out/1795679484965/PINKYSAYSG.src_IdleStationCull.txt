@@ -1,0 +1,367 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.IdleStationCull
+-- Decompile time: 42.02 ms
+
+local CollectionService = game:GetService("CollectionService")
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local v1 = {}
+local u12 = {}
+local u13 = true
+local u14 = nil
+
+local function isMine(a1) -- Line: 38; upvalues: LocalPlayer (val); types: a1: userdata
+    local Attribute = LocalPlayer:GetAttribute("PlotNumber")
+    local v1 = true
+
+    if Attribute ~= nil then
+        v1 = a1.Name == tostring(Attribute)
+    end
+
+    return v1
+end
+
+local function isActive(a1) -- Line: 44; types: a1: table
+    local liquid = a1.liquid
+    local v1 = a1.station:HasTag("Pouring")
+
+    if not v1 then
+        v1 = true
+
+        if a1.station:GetAttribute("PourOwner") == nil then
+            v1 = false
+
+            if liquid ~= nil then
+                v1 = liquid.Transparency < 1
+            end
+        end
+    end
+
+    return v1
+end
+
+local function release(a1, a2) -- Line: 50; types: a1: table, a2: userdata
+    local v1 = a1.held[a2]
+
+    if not v1 then
+        return
+    end
+
+    a1.held[a2] = nil
+
+    if v1:IsDescendantOf(game) then
+        a2.Parent = v1
+    end
+end
+
+local function hold(a1, a2) -- Line: 61; types: a1: table, a2: userdata
+    local Parent = a2.Parent
+
+    if not a1.held[a2] and Parent then
+        a1.held[a2] = Parent
+        a2.Parent = nil
+    end
+end
+
+local function locate(a1) -- Line: 70; upvalues: u14 (ref); types: a1: table
+    local station = a1.station
+
+    if not a1.holder then
+        local SquishyPlaceHolder = station:FindFirstChild("SquishyPlaceHolder")
+
+        if SquishyPlaceHolder and SquishyPlaceHolder:IsA("BasePart") then
+            a1.holder = SquishyPlaceHolder
+            SquishyPlaceHolder.Destroying:Connect(function() -- Line: 79; upvalues: a1 (val), SquishyPlaceHolder (val)
+                a1.held[SquishyPlaceHolder] = nil
+
+                if a1.holder == SquishyPlaceHolder then
+                    a1.holder = nil
+                end
+            end)
+        end
+    end
+
+    if not a1.liquid then
+        local Pitcher = station:FindFirstChild("Pitcher")
+        local PouringLiquid = Pitcher
+
+        if PouringLiquid then
+            PouringLiquid = Pitcher:FindFirstChild("PouringLiquid")
+        end
+
+        if PouringLiquid and PouringLiquid:IsA("BasePart") then
+            a1.liquid = PouringLiquid
+            a1.liquidConnection = (PouringLiquid:GetPropertyChangedSignal("Transparency")):Connect(function()
+                -- Line: 97
+                -- upvalues: u14 (upval), a1 (val)
+                u14(a1)
+            end)
+
+            PouringLiquid.Destroying:Connect(function() -- Line: 101; upvalues: a1 (val), PouringLiquid (val)
+                a1.held[PouringLiquid] = nil
+
+                if a1.liquid == PouringLiquid then
+                    a1.liquid = nil
+                end
+            end)
+        end
+    end
+end
+
+function u14(a1) -- Line: 112; upvalues: locate (val), u13 (ref), LocalPlayer (val); types: a1: table
+    local v1
+    locate(a1)
+
+    a1.token = a1.token + 1
+    local token = a1.token
+
+    if u13 then
+        local liquid = a1.liquid
+        local v2 = a1.station:HasTag("Pouring")
+
+        if not v2 then
+            v2 = true
+
+            if a1.station:GetAttribute("PourOwner") == nil then
+                v2 = false
+
+                if liquid ~= nil then
+                    v2 = liquid.Transparency < 1
+                end
+            end
+        end
+
+        if not v2 then
+            local holder = a1.holder
+
+            if holder then
+                local plot = a1.plot
+                local Attribute = LocalPlayer:GetAttribute("PlotNumber")
+                local v3 = true
+
+                if Attribute ~= nil then
+                    v3 = plot.Name == tostring(Attribute)
+                end
+
+                if v3 then
+                    v3 = a1.held[holder]
+
+                    if v3 then
+                        a1.held[holder] = nil
+
+                        if v3:IsDescendantOf(game) then
+                            holder.Parent = v3
+                        end
+                    end
+                end
+            end
+
+            task.delay(
+                3,
+                function() -- Line: 135; upvalues: a1 (val), token (val), u13 (upval), LocalPlayer (upval)
+                    if a1.token == token and u13 then
+                        local liquid = a1.liquid
+                        local v1 = a1.station:HasTag("Pouring")
+
+                        if not v1 then
+                            v1 = true
+
+                            if a1.station:GetAttribute("PourOwner") == nil then
+                                v1 = false
+
+                                if liquid ~= nil then
+                                    v1 = liquid.Transparency < 1
+                                end
+                            end
+                        end
+
+                        if not v1 then
+                            local liquid_2 = a1.liquid
+                            local holder = a1.holder
+
+                            if liquid_2 then
+                                local Parent = liquid_2.Parent
+
+                                if not a1.held[liquid_2] and Parent then
+                                    a1.held[liquid_2] = Parent
+                                    liquid_2.Parent = nil
+                                end
+                            end
+
+                            if holder then
+                                local plot = a1.plot
+                                v1 = LocalPlayer:GetAttribute("PlotNumber")
+                                local v2 = true
+
+                                if v1 ~= nil then
+                                    v2 = plot.Name == tostring(v1)
+                                end
+
+                                if not v2 then
+                                    local Parent_2 = holder.Parent
+
+                                    if not a1.held[holder] then
+                                        if not Parent_2 then
+                                            return
+                                        end
+
+                                        a1.held[holder] = Parent_2
+                                        holder.Parent = nil
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            )
+
+            return
+        end
+    end
+
+    for i in a1.held do
+        v1 = a1.held[i]
+
+        if v1 then
+            a1.held[i] = nil
+
+            if v1:IsDescendantOf(game) then
+                i.Parent = v1
+            end
+        end
+    end
+end
+
+local function forget(a1) -- Line: 151; upvalues: u12 (val); types: a1: table
+    if a1.liquidConnection then
+        a1.liquidConnection:Disconnect()
+    end
+
+    table.clear(a1.held)
+
+    u12[a1.station] = nil
+end
+
+local function track(a1, a2) -- Line: 160; upvalues: u12 (val), u14 (ref); types: a1: userdata, a2: userdata
+    if not u12[a2] and a2:IsA("Model") then
+        local u8 = {token = 0, plot = a1, station = a2}
+        u8.held = {}
+        u12[a2] = u8
+
+        ;(a2:GetAttributeChangedSignal("PourOwner")):Connect(function() -- Line: 175; upvalues: u14 (upval), u8 (val)
+            u14(u8)
+        end)
+
+        a2.DescendantAdded:Connect(function(a1) -- Line: 180; upvalues: u14 (upval), u8 (val)
+            if a1.Name == "SquishyPlaceHolder" or a1.Name == "PouringLiquid" then
+                task.defer(u14, u8)
+            end
+        end)
+
+        a2.Destroying:Connect(function() -- Line: 186; upvalues: u8 (val), u12 (upval)
+            local v1 = u8
+
+            if v1.liquidConnection then
+                v1.liquidConnection:Disconnect()
+            end
+
+            table.clear(v1.held)
+
+            u12[v1.station] = nil
+        end)
+
+        u14(u8)
+    end
+end
+
+local function watchPlot(a1) -- Line: 193; upvalues: track (val); types: a1: userdata
+    task.spawn(function() -- Line: 194; upvalues: a1 (val), track (upval)
+        local WaxStations = a1:WaitForChild("WaxStations")
+
+        for i, j in WaxStations:GetChildren() do
+            track(a1, j)
+        end
+
+        WaxStations.ChildAdded:Connect(function(a1_2) -- Line: 201; upvalues: track (upval), a1 (upval)
+            track(a1, a1_2)
+        end)
+    end)
+end
+
+local function evaluateAll() -- Line: 207; upvalues: u12 (val), u14 (ref)
+    for i, j in u12 do
+        u14(j)
+    end
+end
+
+function v1.init(a1)
+    -- Line: 213
+    -- upvalues: track (val), watchPlot (val), u12 (val), CollectionService (val), u14 (ref), LocalPlayer (val)
+    -- upvalues: evaluateAll (val), u13 (ref)
+    local Plots = workspace:WaitForChild("Plots")
+
+    for i, j in Plots:GetChildren() do
+        task.spawn(function() -- Line: 194; upvalues: j (val), track (upval)
+            local WaxStations = j:WaitForChild("WaxStations")
+
+            for i, j2 in WaxStations:GetChildren() do
+                track(j, j2)
+            end
+
+            WaxStations.ChildAdded:Connect(function(a1) -- Line: 201; upvalues: track (upval), j (upval)
+                track(j, a1)
+            end)
+        end)
+    end
+
+    Plots.ChildAdded:Connect(watchPlot)
+
+    Plots.ChildRemoved:Connect(function(a1) -- Line: 222; upvalues: u12 (upval)
+        local v1 = nil
+        local v2 = nil
+
+        for i, j in u12, v1, v2 do
+            if j.plot == a1 then
+                if j.liquidConnection then
+                    j.liquidConnection:Disconnect()
+                end
+
+                table.clear(j.held)
+
+                u12[j.station] = nil
+            end
+        end
+    end)
+
+    ;(CollectionService:GetInstanceAddedSignal("Pouring")):Connect(function(a1)
+        -- Line: 230
+        -- upvalues: u12 (upval), u14 (upval)
+        local v1 = u12[a1]
+
+        if v1 then
+            u14(v1)
+        end
+    end)
+
+    ;(CollectionService:GetInstanceRemovedSignal("Pouring")):Connect(function(a1)
+        -- Line: 238
+        -- upvalues: u12 (upval), u14 (upval)
+        local v1 = u12[a1]
+
+        if v1 then
+            u14(v1)
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("PlotNumber")):Connect(evaluateAll)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("IdleStationCullOff")):Connect(function()
+        -- Line: 248
+        -- upvalues: u13 (upval), LocalPlayer (upval), u12 (upval), u14 (upval)
+        u13 = LocalPlayer:GetAttribute("IdleStationCullOff") ~= true
+
+        for i, j in u12 do
+            u14(j)
+        end
+    end)
+end
+
+return v1
