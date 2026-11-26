@@ -1,0 +1,108 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler.OffToggle
+-- Decompile time: 6.26 ms
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local Parent = script.Parent.Parent
+local SettingsHandler = require(Parent:WaitForChild("SettingsHandler"))
+local Fx = require((Parent:WaitForChild("PetHandler")):WaitForChild("Fx"))
+local u42 = ColorSequence.new(Color3.fromRGB(255, 122, 112), Color3.fromRGB(214, 52, 52))
+local u54 = ColorSequence.new(Color3.fromRGB(140, 240, 100), Color3.fromRGB(62, 192, 64))
+local u59 = Color3.fromRGB(128, 28, 28)
+local u64 = Color3.fromRGB(36, 110, 40)
+local u69 = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v1 = {}
+local u71 = nil
+local u72 = nil
+local u73 = nil
+local u74 = nil
+local u75 = nil
+local u76 = nil
+local u77 = 0
+local u78 = true
+
+local function draw(a1)
+    -- Line: 43
+    -- upvalues: u71 (ref), u72 (ref), u54 (val), u42 (val), u73 (ref), u64 (val), u59 (val), u74 (ref)
+    -- upvalues: TweenService (val), u69 (val)
+    -- types: a1: boolean
+    u71.Text = if not a1 then "Trade requests: OFF ✓" else "Trade requests: ON ✓"
+    u72.Color = if not a1 then u42 else u54
+    u73.Color = if not a1 then u59 else u64
+    u74.Scale = 1.18
+
+    TweenService:Create(
+        u74,
+        u69,
+        {Scale = 1}
+    ):Play()
+end
+
+local function reset()
+    -- Line: 52
+    -- upvalues: u78 (ref), LocalPlayer (val), u71 (ref), u72 (ref), u75 (ref), u73 (ref), u76 (ref), u74 (ref)
+    u78 = LocalPlayer:GetAttribute("TradeRequestsOff") ~= true
+    u71.Text = "Turn off trade requests"
+    u72.Color = u75
+    u73.Color = u76
+    u74.Scale = 1
+end
+
+function v1.init(a1, a2, a3)
+    -- Line: 62
+    -- upvalues: u71 (ref), u72 (ref), u73 (ref), u74 (ref), u75 (ref), u76 (ref), u78 (ref), SettingsHandler (val)
+    -- upvalues: Fx (val), draw (val), u77 (ref), LocalPlayer (val)
+    -- types: a1: userdata, a2: function, a3: function
+    local OffButton = a1:WaitForChild("OffButton")
+    u71 = OffButton:WaitForChild("TextLabel")
+    u72 = OffButton:WaitForChild("UIGradient")
+    u73 = OffButton:WaitForChild("UIStroke")
+    u74 = OffButton:WaitForChild("UIScale")
+    u75 = u72.Color
+    u76 = u73.Color
+
+    OffButton.Activated:Connect(function()
+        -- Line: 72
+        -- upvalues: u78 (upval), SettingsHandler (upval), a3 (val), Fx (upval), draw (upval), u77 (upval), a2 (val)
+        u78 = not u78
+        SettingsHandler.set("TradeRequests", u78)
+
+        if not u78 then
+            a3()
+        end
+
+        local v1 = if not u78 then 0.85 else 1.15
+        Fx.play("SatisfyingClick", v1, 1)
+        draw(u78)
+
+        u77 = u77 + 1
+        local u26 = u77
+
+        task.delay(
+            0.9,
+            function() -- Line: 86; upvalues: u26 (val), u77 (upval), a2 (upval)
+                if u26 == u77 then
+                    a2()
+                end
+            end
+        )
+    end)
+
+    ;(a1:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 93
+        -- upvalues: u77 (upval), a1 (val), u78 (upval), LocalPlayer (upval), u71 (upval), u72 (upval), u75 (upval)
+        -- upvalues: u73 (upval), u76 (upval), u74 (upval)
+        u77 = u77 + 1
+
+        if a1.Visible then
+            u78 = LocalPlayer:GetAttribute("TradeRequestsOff") ~= true
+            u71.Text = "Turn off trade requests"
+            u72.Color = u75
+            u73.Color = u76
+            u74.Scale = 1
+        end
+    end)
+end
+
+return v1
