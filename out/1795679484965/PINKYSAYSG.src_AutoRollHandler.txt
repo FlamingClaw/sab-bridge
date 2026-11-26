@@ -1,0 +1,477 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.AutoRollHandler
+-- Decompile time: 78.14 ms
+
+local GuiService = game:GetService("GuiService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local u41 = LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local AutoRollGui = u41:WaitForChild("AutoRollGui")
+local ToggleButtonSlot = AutoRollGui:WaitForChild("ToggleButtonSlot")
+local StopButtonSlot = AutoRollGui:WaitForChild("StopButtonSlot")
+local UnlockButtonSlot = AutoRollGui:WaitForChild("UnlockButtonSlot")
+local ToggleButton = ToggleButtonSlot:WaitForChild("ToggleButton")
+local StopButton = StopButtonSlot:WaitForChild("StopButton")
+local UnlockButton = UnlockButtonSlot:WaitForChild("UnlockButton")
+local SquishyRNG = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("SquishyRNG"))
+local AutoRollRules = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("AutoRollRules"))
+local Sheet = require(script:WaitForChild("Sheet"))
+local LuckSlider = require(script:WaitForChild("LuckSlider"))
+local ShopProducts = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ShopProducts"))
+local AutoRollAction = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("AutoRollAction")
+local u132 = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("UIClickSound"):Clone()
+u132.Parent = workspace
+local u139 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local u144 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u149 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local Attribute = AutoRollGui:GetAttribute("ShownY")
+local u160 = UDim2.fromScale(0.5, AutoRollGui:GetAttribute("HiddenY"))
+local u161 = false
+local u162 = false
+local u164 = nil
+local u165 = {}
+u165.On = {
+    text = "Auto Roll: ON",
+    colors = {
+        Color3.fromRGB(131, 255, 124),
+        Color3.fromRGB(41, 255, 55),
+        (Color3.fromRGB(41, 126, 41)),
+    },
+    stroke = Color3.fromRGB(18, 80, 22),
+}
+u165.Off = {
+    text = "Auto Roll: OFF",
+    colors = {
+        Color3.fromRGB(205, 205, 210),
+        Color3.fromRGB(160, 160, 168),
+        (Color3.fromRGB(125, 125, 133)),
+    },
+    stroke = Color3.fromRGB(86, 86, 92),
+}
+u165.Stopped = {
+    text = "Auto Roll: STOPPED",
+    colors = {
+        Color3.fromRGB(255, 228, 140),
+        Color3.fromRGB(255, 176, 46),
+        (Color3.fromRGB(206, 112, 18)),
+    },
+    stroke = Color3.fromRGB(112, 56, 8),
+}
+local u232 = {}
+u232.Rare = {
+    colors = {
+        Color3.fromRGB(130, 200, 255),
+        Color3.fromRGB(56, 162, 255),
+        (Color3.fromRGB(25, 105, 200)),
+    },
+    stroke = Color3.fromRGB(12, 55, 115),
+}
+u232.Epic = {
+    colors = {
+        Color3.fromRGB(222, 145, 255),
+        Color3.fromRGB(191, 41, 255),
+        (Color3.fromRGB(120, 20, 175)),
+    },
+    stroke = Color3.fromRGB(70, 10, 105),
+}
+u232.Legendary = {
+    colors = {
+        Color3.fromRGB(255, 242, 130),
+        Color3.fromRGB(255, 205, 40),
+        (Color3.fromRGB(228, 150, 12)),
+    },
+    stroke = Color3.fromRGB(120, 66, 10),
+}
+u232.Mythic = {
+    colors = {
+        Color3.fromRGB(255, 165, 198),
+        Color3.fromRGB(255, 60, 130),
+        (Color3.fromRGB(171, 0, 60)),
+    },
+    stroke = Color3.fromRGB(100, 0, 35),
+}
+u232.Celestial = {
+    colors = {
+        Color3.fromRGB(228, 232, 255),
+        Color3.fromRGB(150, 160, 255),
+        (Color3.fromRGB(92, 72, 212)),
+    },
+    stroke = Color3.fromRGB(45, 30, 120),
+}
+u232.Divine = {
+    colors = {
+        Color3.fromRGB(255, 248, 215),
+        Color3.fromRGB(255, 200, 110),
+        (Color3.fromRGB(226, 110, 90)),
+    },
+    stroke = Color3.fromRGB(110, 42, 28),
+}
+u232.Dream = {
+    colors = {
+        Color3.fromRGB(255, 252, 240),
+        Color3.fromRGB(240, 206, 140),
+        (Color3.fromRGB(184, 128, 60)),
+    },
+    stroke = Color3.fromRGB(96, 56, 24),
+}
+u232["Sugar Rush"] = {
+    colors = {
+        Color3.fromRGB(255, 240, 248),
+        Color3.fromRGB(242, 150, 206),
+        (Color3.fromRGB(176, 110, 226)),
+    },
+    stroke = Color3.fromRGB(110, 30, 90),
+}
+u232.Picnic = {
+    colors = {
+        Color3.fromRGB(240, 255, 250),
+        Color3.fromRGB(130, 226, 210),
+        (Color3.fromRGB(150, 120, 230)),
+    },
+    stroke = Color3.fromRGB(18, 78, 92),
+}
+u232.Dotonbori = {
+    colors = {
+        Color3.fromRGB(255, 246, 226),
+        Color3.fromRGB(255, 196, 110),
+        (Color3.fromRGB(236, 92, 78)),
+    },
+    stroke = Color3.fromRGB(92, 24, 40),
+}
+local v1 = {}
+
+local function stopChoices() -- Line: 126; upvalues: SquishyRNG (val)
+    local v1 = {}
+
+    for i, j in SquishyRNG.Keys do
+        if i > 1 then
+            table.insert(v1, j)
+        end
+    end
+
+    return v1
+end
+
+local function shownPosition() -- Line: 140; upvalues: Attribute (val), u41 (val), GuiService (val)
+    return UDim2.new(0.5, 0, Attribute, (math.max(0, GuiService.TopbarInset.Max.Y - Attribute * u41.AbsoluteSize.Y)))
+end
+
+local function shouldShow() -- Line: 147; upvalues: u161 (ref), LocalPlayer (val)
+    return u161 and not LocalPlayer:GetAttribute("InTutorial")
+end
+
+local function place(a1)
+    -- Line: 152
+    -- upvalues: u161 (ref), LocalPlayer (val), Attribute (val), u41 (val), GuiService (val), u160 (val)
+    -- upvalues: AutoRollGui (val), TweenService (val), u144 (val), u149 (val)
+    -- types: a1: boolean
+    local u7 = u161
+
+    if u7 then
+        u7 = not LocalPlayer:GetAttribute("InTutorial")
+    end
+
+    local v1 = if not u7 then
+        u160
+    else
+        UDim2.new(0.5, 0, Attribute, (math.max(0, GuiService.TopbarInset.Max.Y - Attribute * u41.AbsoluteSize.Y)))
+
+    if u7 then
+        AutoRollGui.Visible = true
+    end
+
+    if not a1 then
+        AutoRollGui.Position = v1
+        AutoRollGui.Visible = u7
+
+        return
+    end
+
+    local v2 = TweenService:Create(
+        AutoRollGui,
+        if not u7 then u149 else u144,
+        {Position = v1}
+    )
+    v2.Completed:Once(function(a1) -- Line: 170; upvalues: u7 (val), AutoRollGui (upval)
+        if a1 == Enum.PlaybackState.Completed and not u7 then
+            AutoRollGui.Visible = false
+        end
+    end)
+
+    v2:Play()
+end
+
+local function isMyLeverPrompt(a1) -- Line: 180; upvalues: LocalPlayer (val); types: a1: userdata
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = v1 and v1:FindFirstChild("Lever")
+    local v3 = false
+
+    if v2 ~= nil then
+        v3 = a1:IsDescendantOf(v2)
+    end
+
+    return v3
+end
+
+local function u459() -- Line: 189; upvalues: ToggleButton (val), StopButton (val)
+    for i, j in {ToggleButton.ValueLabel, StopButton.ValueLabel} do
+        j.UITextSizeConstraint.MaxTextSize = 100
+    end
+end
+
+local function refresh()
+    -- Line: 195
+    -- upvalues: LocalPlayer (val), ToggleButtonSlot (val), StopButtonSlot (val), UnlockButtonSlot (val), u165 (val)
+    -- upvalues: ToggleButton (val), AutoRollRules (val), StopButton (val), u232 (val), u164 (ref), LuckSlider (val)
+    -- upvalues: u459 (ref)
+    local v1
+    ToggleButtonSlot.Visible = LocalPlayer:GetAttribute("AutoRoll") == true
+    StopButtonSlot.Visible = v1
+    UnlockButtonSlot.Visible = not v1
+    local Off = if LocalPlayer:GetAttribute("AutoRollOn") == true then
+        if not LocalPlayer:GetAttribute("AutoRollPaused") then u165.On else u165.Stopped
+    else
+        u165.Off
+    local ValueLabel = ToggleButton.ValueLabel
+    ToggleButton.UIGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Off.colors[1]),
+        ColorSequenceKeypoint.new(0.5, Off.colors[2]),
+        (ColorSequenceKeypoint.new(1, Off.colors[3])),
+    })
+    ToggleButton.UIStroke.Color = Off.stroke
+    ValueLabel.Text = Off.text
+    ValueLabel.UIStroke.Color = Off.stroke
+    local v2 = LocalPlayer:GetAttribute("AutoRollStop") or "Mythic"
+    local v3 = AutoRollRules.parse(LocalPlayer:GetAttribute("AutoRollRules")) ~= nil
+    StopButton.ValueLabel.Text = if not v3 then ("Stop at %*+"):format(v2) else "Custom"
+    local Celestial = if not v3 then u232[v2] or u232.Legendary else u232.Celestial
+
+    if u164 then
+        u164.setChip(v1, v3, LuckSlider.isUnlocked())
+        u164.refresh()
+    end
+
+    StopButton.UIGradient.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Celestial.colors[1]),
+        ColorSequenceKeypoint.new(0.5, Celestial.colors[2]),
+        (ColorSequenceKeypoint.new(1, Celestial.colors[3])),
+    })
+    StopButton.UIStroke.Color = Celestial.stroke
+    StopButton.ValueLabel.UIStroke.Color = Celestial.stroke
+
+    u459()
+end
+
+local function ownsPass() -- Line: 239; upvalues: LocalPlayer (val)
+    return LocalPlayer:GetAttribute("AutoRoll") == true
+end
+
+local function promptPass()
+    -- Line: 243
+    -- upvalues: u162 (ref), MarketplaceService (val), LocalPlayer (val), ShopProducts (val)
+    u162 = true
+    MarketplaceService:PromptGamePassPurchase(LocalPlayer, ShopProducts.AutoRollPass)
+end
+
+local function bindButton(a1, a2)
+    -- Line: 248
+    -- upvalues: u132 (val), TweenService (val), u139 (val)
+    -- types: a1: userdata, a2: function
+    local UIScale = a1.UIScale
+    a1.Activated:Connect(function() -- Line: 251; upvalues: u132 (upval), a2 (val)
+        u132:Play()
+        a2()
+    end)
+
+    a1.MouseEnter:Connect(function() -- Line: 256; upvalues: TweenService (upval), UIScale (val), u139 (upval)
+        TweenService:Create(
+            UIScale,
+            u139,
+            {Scale = 1.04}
+        ):Play()
+    end)
+
+    a1.MouseLeave:Connect(function() -- Line: 263; upvalues: TweenService (upval), UIScale (val), u139 (upval)
+        TweenService:Create(
+            UIScale,
+            u139,
+            {Scale = 1}
+        ):Play()
+    end)
+end
+
+function v1.init(a1)
+    -- Line: 270
+    -- upvalues: u164 (ref), Sheet (val), AutoRollGui (val), u41 (val), LocalPlayer (val), AutoRollAction (val)
+    -- upvalues: u132 (val), MarketplaceService (val), ShopProducts (val), refresh (val), u161 (ref), Attribute (val)
+    -- upvalues: GuiService (val), u160 (val), LuckSlider (val), u459 (ref), UserInputService (val), place (val)
+    -- upvalues: u162 (ref), ProximityPromptService (val), isMyLeverPrompt (val), bindButton (val), UnlockButton (val)
+    -- upvalues: promptPass (val), ToggleButton (val), StopButton (val), AutoRollRules (val), SquishyRNG (val)
+    local v1
+    u164 = Sheet.new(
+        AutoRollGui,
+        u41,
+        {
+            value = function() -- Line: 272; upvalues: LocalPlayer (upval)
+                return LocalPlayer:GetAttribute("AutoRollRules") or ""
+            end,
+            stop = function() -- Line: 275; upvalues: LocalPlayer (upval)
+                return LocalPlayer:GetAttribute("AutoRollStop") or "Mythic"
+            end,
+            send = function(a1, a2) -- Line: 278; upvalues: AutoRollAction (upval)
+                AutoRollAction:FireServer(a1, a2)
+            end,
+            click = function() -- Line: 281; upvalues: u132 (upval)
+                u132:Play()
+            end,
+            locked = function() -- Line: 285; upvalues: LocalPlayer (upval)
+                return not (LocalPlayer:GetAttribute("AutoRoll") == true)
+            end,
+            promptPass = function() -- Line: 288; upvalues: MarketplaceService (upval), LocalPlayer (upval), ShopProducts (upval)
+                MarketplaceService:PromptGamePassPurchase(LocalPlayer, ShopProducts.AutoRollPass)
+            end,
+        }
+    )
+
+    refresh()
+
+    local v2 = u161 and not LocalPlayer:GetAttribute("InTutorial")
+
+    if not v2 then
+        v1 = u160
+    else
+        local v3 = Attribute * u41.AbsoluteSize.Y
+        v1 = UDim2.new(0.5, 0, Attribute, (math.max(0, GuiService.TopbarInset.Max.Y - v3)))
+    end
+
+    if v2 then
+        AutoRollGui.Visible = true
+    end
+
+    AutoRollGui.Position = v1
+    AutoRollGui.Visible = v2
+
+    LuckSlider.init(
+        (u41:WaitForChild("AutoRollSheet")):WaitForChild("Rows"),
+        function() -- Line: 297; upvalues: u132 (upval)
+            u132:Play()
+        end
+    )
+
+    ;(AutoRollGui:GetPropertyChangedSignal("AbsoluteSize")):Connect(u459)
+
+    ;(u41:GetPropertyChangedSignal("AbsoluteSize")):Connect(function()
+        -- Line: 304
+        -- upvalues: u161 (upval), LocalPlayer (upval), AutoRollGui (upval), Attribute (upval), u41 (upval)
+        -- upvalues: GuiService (upval)
+        local v1 = u161 and not LocalPlayer:GetAttribute("InTutorial")
+
+        if v1 then
+            v1 = AutoRollGui
+            local v2 = Attribute * u41.AbsoluteSize.Y
+            v1.Position = UDim2.new(0.5, 0, Attribute, (math.max(0, GuiService.TopbarInset.Max.Y - v2)))
+        end
+    end)
+
+    for i, j in {"AutoRoll", "AutoRollOn", "AutoRollPaused", "AutoRollStop", "AutoRollRules", "LuckRange"} do
+        (LocalPlayer:GetAttributeChangedSignal(j)):Connect(refresh)
+    end
+
+    local u98 = true
+    LocalPlayer.Idled:Connect(function() -- Line: 319; upvalues: u98 (ref)
+        u98 = true
+    end)
+
+    UserInputService.InputBegan:Connect(function()
+        -- Line: 323
+        -- upvalues: u98 (ref), LocalPlayer (upval), AutoRollAction (upval)
+        if not u98 then
+            return
+        end
+
+        u98 = false
+
+        if LocalPlayer:GetAttribute("AutoRollOn") and LocalPlayer:GetAttribute("AutoRollPaused") then
+            AutoRollAction:FireServer("Back")
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("InTutorial")):Connect(function() -- Line: 334; upvalues: place (upval)
+        place(true)
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("AutoRoll")):Connect(function()
+        -- Line: 339
+        -- upvalues: LocalPlayer (upval), u162 (upval), AutoRollAction (upval)
+        if LocalPlayer:GetAttribute("AutoRoll") == true and u162 then
+            u162 = false
+            AutoRollAction:FireServer("Toggle", true)
+        end
+    end)
+
+    MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(a1, a2, a3)
+        -- Line: 346
+        -- upvalues: LocalPlayer (upval), ShopProducts (upval), u162 (upval)
+        if a1 == LocalPlayer and a2 == ShopProducts.AutoRollPass and not a3 then
+            u162 = false
+        end
+    end)
+
+    ProximityPromptService.PromptShown:Connect(function(a1)
+        -- Line: 353
+        -- upvalues: isMyLeverPrompt (upval), u161 (upval), place (upval)
+        if isMyLeverPrompt(a1) and not u161 then
+            u161 = true
+            place(true)
+        end
+    end)
+
+    ProximityPromptService.PromptHidden:Connect(function(a1)
+        -- Line: 360
+        -- upvalues: isMyLeverPrompt (upval), u161 (upval), place (upval)
+        if isMyLeverPrompt(a1) and u161 then
+            u161 = false
+            place(true)
+        end
+    end)
+
+    bindButton(UnlockButton, promptPass)
+
+    bindButton(
+        ToggleButton,
+        function() -- Line: 369; upvalues: AutoRollAction (upval), LocalPlayer (upval)
+            AutoRollAction:FireServer("Toggle", not (LocalPlayer:GetAttribute("AutoRollOn")))
+        end
+    )
+
+    bindButton(
+        StopButton,
+        function()
+            -- Line: 373
+            -- upvalues: AutoRollRules (upval), LocalPlayer (upval), u164 (upval), SquishyRNG (upval)
+            -- upvalues: AutoRollAction (upval)
+            if AutoRollRules.parse(LocalPlayer:GetAttribute("AutoRollRules")) then
+                u164.toSimple()
+                return
+            end
+
+            local v1 = {}
+
+            for i, j in SquishyRNG.Keys do
+                if i > 1 then
+                    table.insert(v1, j)
+                end
+            end
+
+            local v2 = table.find(v1, (LocalPlayer:GetAttribute("AutoRollStop"))) or #v1
+            AutoRollAction:FireServer("Stop", v1[v2 % #v1 + 1])
+        end
+    )
+end
+
+return v1
