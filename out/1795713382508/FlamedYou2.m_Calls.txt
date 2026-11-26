@@ -1,0 +1,510 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Calls
+-- Decompile time: 10.93 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local GuildCalls = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GuildCalls"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Calls = Panel.pages:WaitForChild("Calls")
+local List = Calls:WaitForChild("List")
+local Send = List:WaitForChild("Send")
+local Templates = Calls:WaitForChild("Templates")
+local CallRow = Templates:WaitForChild("CallRow")
+local EmptyRow = Templates:WaitForChild("EmptyRow")
+local u61 = {}
+local Dot = ((Panel.gui:WaitForChild("Tabs")):WaitForChild("GuildTab")):WaitForChild("Dot")
+local CallButton = (Panel.pages:WaitForChild("Guild")):WaitForChild("CallButton")
+u61[1] = Dot
+u61[2] = CallButton:WaitForChild("Dot")
+local u92 = Color3.fromRGB(205, 240, 190)
+local u104 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local u109 = Color3.fromRGB(122, 114, 106)
+local Preset_help = Send:WaitForChild("Preset_help")
+local u114 = {
+    face = Preset_help.Face.UIGradient.Color,
+    stroke = Preset_help.UIStroke.Color,
+    text = Preset_help.TextLabel.UIStroke.Color,
+    color = Preset_help.BackgroundColor3,
+}
+local u124 = {onIncoming = nil}
+local u126 = {
+    quests = {text = "Quests", page = "Tasks"},
+    hall = {text = "Hall", page = "Hall"},
+    vote = {text = "Pick", page = "Info"},
+}
+u124.OPEN_ACTIONS = u126
+local u130 = {}
+
+function u124.isLeader() -- Line: 80; upvalues: Data (val), Players (val)
+    local clan = Data.state.clan
+    local v1 = clan and Data.member(Players.LocalPlayer.UserId)
+    local v2 = false
+
+    if clan ~= nil then
+        v2 = true
+
+        if clan.myRole ~= "head" then
+            v2 = true
+
+            if clan.myRole ~= "baker" then
+                v2 = false
+
+                if v1 ~= nil then
+                    v2 = v1.el == true
+                end
+            end
+        end
+    end
+
+    return v2
+end
+
+local u132 = {}
+local u133 = 0
+local u134 = nil
+local u135 = 0
+
+local function enabled() -- Line: 94; upvalues: ReplicatedStorage (val), GuildCalls (val)
+    return ReplicatedStorage:GetAttribute(GuildCalls.configKey) ~= false
+end
+
+local function setButton(a1, a2)
+    -- Line: 98
+    -- upvalues: u130 (val), u114 (val), u104 (val), u109 (val)
+    -- types: a1: userdata, a2: boolean
+    local v1 = u130[a1] or u114
+    a1.Active = a2
+    a1.AutoButtonColor = a2
+    a1.Face.UIGradient.Color = if not a2 then u104 else v1.face
+    a1.UIStroke.Color = if not a2 then u109 else v1.stroke
+    a1.TextLabel.UIStroke.Color = if not a2 then u109 else v1.text
+    a1.BackgroundColor3 = if not a2 then u109 else v1.color
+end
+
+local function ago(a1) -- Line: 109; types: a1: number
+    local v1 = math.max(0, (workspace:GetServerTimeNow()) - a1)
+
+    if v1 < 60 then
+        return "just now"
+    end
+
+    return (("%*m ago"):format((math.floor(v1 / 60))))
+end
+
+local function hasAction(a1, a2) -- Line: 115; types: a2: string
+    return table.find(a1.actions, a2) ~= nil
+end
+
+local function joinState(a1) -- Line: 120; upvalues: Players (val), Data (val)
+    if Players:GetPlayerByUserId(a1.u) then
+        return "here"
+    end
+
+    local v1 = Data.member(a1.u)
+
+    if v1 and v1.here then
+        return "here"
+    end
+
+    if v1 and v1.away then
+        return "join"
+    end
+
+    if not a1.here and (workspace:GetServerTimeNow()) - a1.at < 120 then
+        return "join"
+    end
+
+    return "offline"
+end
+
+local function paintButtons()
+    -- Line: 136
+    -- upvalues: ReplicatedStorage (val), GuildCalls (val), u133 (ref), u124 (val), Send (val), u130 (val), u114 (val)
+    -- upvalues: u104 (val), u109 (val), u134 (ref), u135 (ref)
+    local v1, v2, v3
+    local v4 = ReplicatedStorage:GetAttribute(GuildCalls.configKey) ~= false
+    local v5 = math.ceil(u133 - (os.clock()))
+    local v6 = u124.isLeader()
+    local v7 = nil
+    local v8 = nil
+
+    for i, j in GuildCalls.presets, v7, v8 do
+        v2 = Send:FindFirstChild((("Preset_%*"):format(j.id)))
+
+        if v2 then
+            v2.Visible = v4 and (not j.leaders or v6)
+            v3 = v5 <= 0
+            v1 = u130[v2] or u114
+            v2.Active = v3
+            v2.AutoButtonColor = v3
+            v2.Face.UIGradient.Color = if not v3 then u104 else v1.face
+            v2.UIStroke.Color = if not v3 then u109 else v1.stroke
+            v2.TextLabel.UIStroke.Color = if not v3 then u109 else v1.text
+            v2.BackgroundColor3 = if not v3 then u109 else v1.color
+            v2.TextLabel.Text = if not (v5 <= 0) then
+                if v2 ~= u134 then
+                    ("Wait %*s"):format(v5)
+                else
+                    if not (os.clock() < u135) then ("Wait %*s"):format(v5) else "Sent! ✓"
+            else
+                j.button
+        end
+    end
+end
+
+local function render()
+    -- Line: 156
+    -- upvalues: ReplicatedStorage (val), GuildCalls (val), Send (val), paintButtons (val), u132 (val), List (val)
+    -- upvalues: EmptyRow (val), CallRow (val), Data (val), u126 (val), Panel (val), u130 (val), u114 (val), u104 (val)
+    -- upvalues: u109 (val), joinState (val), u92 (val)
+    local Ago, HelpButton_3, JoinButton_2, JoinButton_3, Text_2, at, v1, v2, v3, v4
+    local v5 = ReplicatedStorage:GetAttribute(GuildCalls.configKey) ~= false
+    local ServerTimeNow = workspace:GetServerTimeNow()
+    Send.Paused.Visible = not v5
+
+    paintButtons()
+
+    if not v5 then
+        table.clear(u132)
+    end
+
+    for i = #u132, 1, -1 do
+        if GuildCalls.rowLife < ServerTimeNow - u132[i].at then
+            table.remove(u132, i)
+        end
+    end
+
+    for j, k in List:GetChildren() do
+        if k.Name == "CallRow" or k.Name == "EmptyRow" then
+            k:Destroy()
+        end
+    end
+
+    if #u132 == 0 then
+        local v6 = EmptyRow:Clone()
+        v6.LayoutOrder = 10
+        v6.Visible = true
+        v3 = if not v5 then
+            "Guild calls are paused right now."
+        else
+            "No calls yet. Calls from guildmates show here for 10 minutes."
+        v6.Text.Text = v3
+        v6.Parent = List
+
+        return
+    end
+
+    v3 = nil
+    local v7 = nil
+
+    for n, m in u132, v3, v7 do
+        v5 = GuildCalls.byId[m.p]
+        local u94 = CallRow:Clone()
+        u94.LayoutOrder = n + 10
+        u94.Visible = true
+        Text_2 = u94.Text
+        v4 = if not m.mine then
+            ("%*: %*"):format(Data.withUser(m.n, m.un), m.t)
+        else
+            ("You: %*"):format(v5.button)
+        Text_2.Text = v4
+        Ago = u94.Ago
+        at = m.at
+        v1 = math.max(0, (workspace:GetServerTimeNow()) - at)
+        Ago.Text = if not (v1 < 60) then ("%*m ago"):format((math.floor(v1 / 60))) else "just now"
+        u94.HelpButton.Visible = table.find(v5.actions, "help") ~= nil
+        u94.JoinButton.Visible = table.find(v5.actions, "join") ~= nil
+        local u168 = u126[v5.actions[1] or ""]
+
+        if u168 then
+            u94.HelpButton.Visible = true
+            u94.HelpButton.TextLabel.Text = u168.text
+
+            u94.HelpButton.Activated:Connect(function()
+                -- Line: 209
+                -- upvalues: Data (upval), Panel (upval), u168 (val)
+                Data.click()
+                Panel.show(u168.page)
+            end)
+        end
+
+        if m.mine then
+            HelpButton_3 = u94.HelpButton
+
+            if u130[HelpButton_3] then end
+
+            HelpButton_3.Active = false
+            HelpButton_3.AutoButtonColor = false
+            HelpButton_3.Face.UIGradient.Color = u104
+            HelpButton_3.UIStroke.Color = u109
+            HelpButton_3.TextLabel.UIStroke.Color = u109
+            HelpButton_3.BackgroundColor3 = u109
+            JoinButton_2 = u94.JoinButton
+
+            if u130[JoinButton_2] then end
+
+            JoinButton_2.Active = false
+            JoinButton_2.AutoButtonColor = false
+            JoinButton_2.Face.UIGradient.Color = u104
+            JoinButton_2.UIStroke.Color = u109
+            JoinButton_2.TextLabel.UIStroke.Color = u109
+            JoinButton_2.BackgroundColor3 = u109
+        elseif u94.JoinButton.Visible then
+            v4 = joinState(m)
+            JoinButton_3 = u94.JoinButton
+            v1 = v4 == "join"
+            v2 = u130[JoinButton_3] or u114
+            JoinButton_3.Active = v1
+            JoinButton_3.AutoButtonColor = v1
+            JoinButton_3.Face.UIGradient.Color = if not v1 then u104 else v2.face
+            JoinButton_3.UIStroke.Color = if not v1 then u109 else v2.stroke
+            JoinButton_3.TextLabel.UIStroke.Color = if not v1 then u109 else v2.text
+            JoinButton_3.BackgroundColor3 = if not v1 then u109 else v2.color
+            u94.JoinButton.TextLabel.Text = if v4 ~= "join" then
+                if v4 ~= "here" then "Offline" else "Here"
+            else
+                "Join"
+        end
+
+        if m.mine then
+            u94.Tag.Label.Text = "Your call"
+            u94.Tag.BackgroundColor3 = u92
+        end
+
+        u94.HelpButton.Activated:Connect(function() -- Line: 230; upvalues: u168 (val), Data (upval), m (val)
+            if u168 then
+                return
+            end
+
+            Data.click()
+
+            if m.mine then
+                Data.alert("That's your own call! Your guildmates see it with Help / Join.")
+                return
+            end
+
+            Data.request("callHelp", m.u)
+        end)
+
+        u94.JoinButton.Activated:Connect(function() -- Line: 243; upvalues: m (val), Data (upval), u94 (val)
+            if m.mine then
+                Data.click()
+                Data.alert("That's your own call! Your guildmates see it with Help / Join.")
+
+                return
+            end
+
+            if not u94.JoinButton.Active then
+                return
+            end
+
+            Data.click()
+            Data.request("callJoin", m.u)
+        end)
+
+        u94.Parent = List
+    end
+end
+
+local function setDots(a1) -- Line: 260; upvalues: u61 (val); types: a1: boolean
+    for i, j in u61 do
+        j.Visible = a1
+    end
+end
+
+local function clearDot() -- Line: 266; upvalues: u61 (val)
+    for i, j in u61 do
+        j.Visible = false
+    end
+end
+
+local function onCall(a1)
+    -- Line: 270
+    -- upvalues: GuildCalls (val), ReplicatedStorage (val), u132 (val), u124 (val), Calls (val), Panel (val)
+    -- upvalues: render (val), u61 (val), Data (val)
+    if type(a1) == "table"
+        and GuildCalls.byId[a1.p]
+        and ReplicatedStorage:GetAttribute(GuildCalls.configKey) ~= false then
+        table.insert(u132, 1, a1)
+
+        while true do
+            if not (GuildCalls.maxRows < #u132) then
+                break
+            end
+
+            table.remove(u132)
+        end
+
+        if u124.onIncoming then
+            if not Calls.Visible or not Panel.isOpen() then
+                task.spawn(u124.onIncoming, a1)
+            end
+        end
+
+        if Calls.Visible and Panel.isOpen() then
+            render()
+            return
+        end
+
+        for i, j in u61 do
+            j.Visible = true
+        end
+
+        Panel.extraDot = true
+        Panel.paintDots(Data.state)
+    end
+end
+
+function u124.onEvent(a1) -- Line: 295; upvalues: onCall (val)
+    onCall(a1)
+end
+
+function u124.init()
+    -- Line: 299
+    -- upvalues: Panel (val), render (val), clearDot (val), GuildCalls (val), Send (val), u130 (val), Data (val)
+    -- upvalues: u133 (ref), paintButtons (val), u132 (val), Players (val), u134 (ref), u135 (ref)
+    -- upvalues: ReplicatedStorage (val), u61 (val), Calls (val)
+    Panel.register(
+        "Calls",
+        function() -- Line: 300; upvalues: render (upval)
+            render()
+        end,
+        clearDot
+    )
+
+    for i, j in GuildCalls.presets do
+        local u52 = Send:WaitForChild((("Preset_%*"):format(j.id)))
+        u130[u52] = {
+            face = u52.Face.UIGradient.Color,
+            stroke = u52.UIStroke.Color,
+            text = u52.TextLabel.UIStroke.Color,
+            color = u52.BackgroundColor3,
+        }
+
+        u52.Activated:Connect(function()
+            -- Line: 314
+            -- upvalues: u52 (val), Data (upval), u133 (upval), paintButtons (upval), j (val), u132 (upval)
+            -- upvalues: Players (upval), GuildCalls (upval), u134 (upval), u135 (upval), render (upval)
+            local v1
+
+            if not u52.Active then
+                return
+            end
+
+            Data.click()
+
+            u133 = math.max(u133, (os.clock()) + 1)
+            paintButtons()
+
+            local v2 = Data.request("callSend", j.id)
+
+            if not v2.ok then
+                if not v2.reason then
+                    Data.alert("Couldn't send the call. Try again in a moment.")
+                end
+
+                u133 = 0
+                paintButtons()
+
+                return
+            end
+
+            table.insert(
+                u132,
+                1,
+                {
+                    mine = true,
+                    p = j.id,
+                    u = Players.LocalPlayer.UserId,
+                    at = workspace:GetServerTimeNow(),
+                }
+            )
+
+            while true do
+                v1 = #u132
+
+                if not (GuildCalls.maxRows < v1) then
+                    break
+                end
+
+                table.remove(u132)
+            end
+
+            u133 = os.clock() + GuildCalls.cooldown
+            u134 = u52
+            u135 = os.clock() + 1.5
+
+            render()
+
+            task.spawn(function() -- Line: 354; upvalues: u133 (upval), paintButtons (upval)
+                while os.clock() < u133 do
+                    task.wait(0.25)
+                    paintButtons()
+                end
+
+                paintButtons()
+            end)
+        end)
+    end
+
+    ;(ReplicatedStorage:GetAttributeChangedSignal(GuildCalls.configKey)):Connect(function()
+        -- Line: 365
+        -- upvalues: ReplicatedStorage (upval), GuildCalls (upval), u132 (upval), u61 (upval), Calls (upval)
+        -- upvalues: render (upval)
+        if not (ReplicatedStorage:GetAttribute(GuildCalls.configKey) ~= false) then
+            table.clear(u132)
+
+            for i, j in u61 do
+                j.Visible = false
+            end
+        end
+
+        if Calls.Visible then
+            render()
+        end
+    end)
+
+    local state = Data.state
+
+    if state then
+        state = Data.state.clan
+
+        if state then
+            state = Data.state.clan.id
+        end
+    end
+
+    Data.onChanged(function(a1)
+        -- Line: 379
+        -- upvalues: state (ref), u132 (upval), u61 (upval), Calls (upval), render (upval)
+        local clan = a1.clan and a1.clan.id
+
+        if clan == state then
+            return
+        end
+
+        state = clan
+        table.clear(u132)
+
+        for i, j in u61 do
+            j.Visible = false
+        end
+
+        if Calls.Visible then
+            render()
+        end
+    end)
+
+    task.spawn(function() -- Line: 393; upvalues: Calls (upval), render (upval)
+        while true do
+            task.wait(20)
+
+            if Calls.Visible then
+                render()
+            end
+        end
+    end)
+end
+
+return u124
