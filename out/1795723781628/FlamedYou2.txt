@@ -1,0 +1,22 @@
+#1795723781628 FlamedYou2 OK in 0.13s
+STACK	129/150	keys:	capacity,incomePerSecond,stored,entries
+  	16x SushiButter [Dotonbori], 10x RamenButter [Dotonbori], 1x SoupDumplingButter(Choco) [Dotonbori], 6x SoupDumplingButter [Dotonbori], 10x LycheeButter [Dotonbori], 1x LycheeButter(Golden) [Dotonbori], 4x StarfruitButter [Dotonbori], 2x ApplePieButter [Picnic], 2x BreakfastButter [Picnic], 4x StrawberryShortcakeButter [Picnic], 3x CinnamonRollButter [Picnic], 3x CantaloupeButter [Picnic], 1x StrawberryDaifukuButter [Divine], 1x MintChocoButter [Divine], 2x PistachioButter [Divine], 2x DragonfruitButter [Celestial], 3x StrawberryMatchaButter [Celestial], 1x WatermelonButter [Celestial], 2x RoyalButter [Mythic], 4x MochiButter [Mythic], 3x SpicyButter [Legendary], 3x BobaButter [Mythic], 5x CookieButter [Legendary], 1x CookieButter(Choco) [Legendary], 3x TanghuluButter [Legendary], 1x CottonCandyButter [Mythic], 4x BlossomButter [Legendary], 2x GummyButter [Legendary], 3x MuffinButter [Epic], 1x DubaiButter [Legendary], 10x PopcornButter [Epic], 1x MacaronButter [Epic], 1x CakeButter [Epic], 1x GrapeButter [Epic], 1x OrangeButter [Epic], 1x CakePopButter [Rare], 1x NeedohButter [Rare], 1x MarshmellowButter [Rare], 1x StrawberryButter [Rare], 1x PeanutButter [Common], 3x BlueberryButter [Rare], 1x ChocolateButter [Common], 1x SugarButter [Common], 1x SaltedButter [Common]
+WAXING	24x ? [nil]
+station attrs	PourFull=true HasSquishy=true PourOwner=5507762954 PourId=15d7d629c8f1 Helpers=471277440,4893404409 PourEnd=1795728290.2692308 Unlocked=true PourLong=true
+CASH	5.648287629891723e+21	| income attrs:	nil	nil	5.648287629891723e+21
+ATTRS	AtOwnLever=false AutoRoll=false AutoRollOn=false AutoRollRules= AutoRollStop=Mythic BaseSkin=Classic BestRarity=Dotonbori BoardHideAt=0 BoardHideEver=false BoardHideOn=false BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=5.648287629891723e+21 BoardValueStackIncome=129055991067956350 CampfireBonus=193772181210349370000 CmdrAdmin=false DailyBoostEndsAt=1795681294 DailyBoostMult=2 DailyButter=SushiButter DailyClaimable=false DailyDay=3 DailyWeeks=0 EditStackUnlockAt=5 EditStackUnlocked=true FinishAllCredits=0 FinishAllProduct=3729574207 FinishCredits=0 FriendBoost=25 GoldenPulls=0 GraphicsLow=true GuildPetGifts=socialLuck|4|Dee|Goldfish GuildUpGlaze=0.04 GuildUpMoney=0.08 GuildUpWax=0.04 HalloweenRank=1 HalloweenReady=0 IncomePerSecond=415374450611681700 Loaded=true LuckPercent=100 LuckRange=11|11 MoneyMult=1 MoneyMultLevel=0 MusicOn=false NightMode=true OfflineBoosts= OfflineEarnings=0 OfflineSeconds=7183 PaidRandomRestricted=false PantryCount=0 PantrySize=6 PerfPromptDeclinedAt=0 PetCratePulls=9 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.6 PetIndexRows=Exotic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=266 PetRollSpeed=0 PetSocialWax=0 PetWaxSpeed=0 PetWishCredits=0 PlotNumber=2 SeeCrates=true StackCapacity=150 StackMode=Tower StackPacks=10 StarterPackBought=false SteadyIncomePerSecond=332299560489345340 ThanksgivingRank=13 ThanksgivingReady=0 TradeRequestsOff=false UpdateLogNew=true WaxHelpOff=false WaxHelpWasOff=fal
+CFG AutoIndex	true	Best	4	BestCrate	false	NoWax	false	Targets:	blackkitten,keyboard,pecanpie,popit,sushi,turkey,witchypumpkin
+IX msg	index: 17 to get, 0 waxing | upgrades: 54 butters	| need	17	| stackMin	5	| stackFull	false
+IX need:	cheesecake,cherry,chocolatefountain,churro,creampuff,cremebrulee,honeytoast,icecream,matcha,mozzarella,peach,purin,soufflepancake,strawberrycrepe,strawberrydonut,tiramisu,ube
+TEAM mode	sell (pulls go on), campfire on	| upmax	true	| up msg	all 24 stations	| status	0 free stations (24/24 busy) - waiting for wax
+  log	13:46:18 TEAM TRADE with the main: Traded with Dee!
+  log	13:47:11 TEAM TRADE with the main: Traded with Dee!
+  log	13:49:41 TEAM PETS: sold 1 spare pet(s): 1x Rainbow Parrot
+  log	13:52:56 TEAM TRADE with the main: Traded with Dee!
+  log	13:57:49 TEAM TRADE with the main: Traded with Dee!
+  log	14:00:11 TEAM: daily reward - table: 0xdb01b0fa11916340
+  log	14:00:46 TEAM TRADE with the main: Traded with Dee!
+  log	14:01:55 TEAM TRADE with the main: Traded with Dee!
+  log	14:03:13 TEAM TRADE with the main: Traded with Dee!
+  log	14:05:47 TEAM TRADE with the main: Traded with Dee!
+  log	14:07:10 TEAM TRADE with the main: Traded with Dee!
