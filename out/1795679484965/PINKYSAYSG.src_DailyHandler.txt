@@ -1,0 +1,301 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.DailyHandler
+-- Decompile time: 52.72 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u19 = LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("MainGui"):WaitForChild("DailyGui")
+local Tiles = (u19:WaitForChild("Well")):WaitForChild("Tiles")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local DailyRewards = require(Modules:WaitForChild("DailyRewards"))
+local PrettyNumber = require(Modules:WaitForChild("PrettyNumber"))
+local Abbreviate = require(Modules:WaitForChild("Abbreviate"))
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local u73 = ReplicatedStorage:WaitForChild("Assets")
+local u86 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local JoinQueue = require(script.Parent:WaitForChild("JoinQueue"))
+local PotionBanner = require(script:WaitForChild("PotionBanner"))
+local u108 = SFX:WaitForChild("BuySound"):Clone()
+u108.Parent = workspace
+local u115 = Color3.new(0.478431, 0.329412, 0.243137)
+local u120 = Color3.new(0.839216, 0.729412, 0.596078)
+local u125 = Color3.new(0.92, 0.7, 0.2)
+local u131 = Color3.new(1, 0.984314, 0.941176)
+local u136 = Color3.new(0.988235, 0.917647, 0.8)
+local u142 = Color3.new(0.93, 0.9, 0.84)
+local u147 = Color3.new(0.86, 0.8, 0.7)
+local u153 = Color3.new(1, 0.98, 0.84)
+local u158 = Color3.new(0.99, 0.9, 0.6)
+local u162 = u86.newPanel("DailyGui", u19)
+local BindableEvent = Instance.new("BindableEvent")
+local u166 = {changed = BindableEvent.Event}
+local u168 = false
+local u169 = nil
+
+local function getClaimedDays() -- Line: 54; upvalues: LocalPlayer (val)
+    return LocalPlayer:GetAttribute("DailyDay") or 0
+end
+
+local function hasIncome() -- Line: 58; upvalues: LocalPlayer (val)
+    return 0 < (LocalPlayer:GetAttribute("SteadyIncomePerSecond") or 0)
+end
+
+function u166.isReady(a1) -- Line: 63; upvalues: LocalPlayer (val)
+    local v1 = false
+
+    if LocalPlayer:GetAttribute("DailyClaimable") == true then
+        v1 = 0 < (LocalPlayer:GetAttribute("SteadyIncomePerSecond") or 0)
+    end
+
+    return v1
+end
+
+local function styleTile(a1, a2, a3, a4, a5)
+    -- Line: 67
+    -- types: a1: userdata, a2: userdata, a3: userdata, a4: userdata, a5: number
+    a1.UIGradient.Color = ColorSequence.new(a2, a3)
+    a1.UIStroke.Color = a4
+    a1.UIStroke.Thickness = a5
+end
+
+local function refresh()
+    -- Line: 73
+    -- upvalues: LocalPlayer (val), DailyRewards (val), Tiles (val), PrettyNumber (val), Abbreviate (val)
+    -- upvalues: SquishyInfo (val), u169 (ref), u86 (val), u142 (val), u147 (val), u120 (val), u153 (val), u158 (val)
+    -- upvalues: u125 (val), u131 (val), u136 (val), u115 (val), BindableEvent (val)
+    local Attribute, CurrentCamera, RewardIcon, v1, v2, v3
+    local v4 = LocalPlayer:GetAttribute("DailyDay") or 0
+    local v5 = LocalPlayer:GetAttribute("DailyClaimable") == true
+    local v6 = #DailyRewards * (LocalPlayer:GetAttribute("DailyWeeks") or 0)
+    local v7 = LocalPlayer:GetAttribute("SteadyIncomePerSecond") or 0
+    local v8 = nil
+    local v9 = nil
+
+    for i, j in DailyRewards, v8, v9 do
+        v3 = Tiles[tostring(i)]
+        v3.DayLabel.Text = ("Day %*"):format((PrettyNumber(v6 + i)))
+
+        if j.kind == "income" then
+            v3.Big.Text = if not (v7 > 0) then
+                "Cash"
+            else
+                ("$%*"):format((Abbreviate((math.floor(v7 * j.seconds)))))
+            v3.DescLabel.Visible = false
+        elseif j.kind == "boost" then
+            v3.Big.Text = ("%*x Cash"):format(j.mult)
+            v3.DescLabel.Text = ("%* min"):format(j.minutes)
+            v3.DescLabel.Visible = true
+        elseif j.kind ~= "butter" then
+            v3.Big.Text = j.big
+            v3.DescLabel.Text = j.desc
+            v3.DescLabel.Visible = true
+        else
+            Attribute = LocalPlayer:GetAttribute("DailyButter")
+            v2 = if typeof(Attribute) ~= "string" then
+                nil
+            else
+                if Attribute == "" then nil else Attribute
+            v1 = v2 and SquishyInfo[v2]
+            v3.Big.Text = if not v1 then "+1 Butter" else v1.displayName
+            v3.DescLabel.Text = "FREE"
+            v3.DescLabel.Visible = v1 ~= nil
+
+            if v2 ~= u169 then
+                u169 = v2
+                v1 = v2 and u86.findModel(v2)
+
+                if not v1 then
+                    v3.ButterView:ClearAllChildren()
+                else
+                    u86.showModel(v3.ButterView, v1)
+
+                    CurrentCamera = v3.ButterView.CurrentCamera
+
+                    if CurrentCamera then
+                        CurrentCamera.FieldOfView = 16
+                    end
+                end
+            end
+        end
+
+        RewardIcon = v3:FindFirstChild("RewardIcon")
+
+        if RewardIcon and j.icon then
+            RewardIcon.Image = j.icon
+        end
+
+        v2 = i == v4 + 1 and v5 and 0 < (LocalPlayer:GetAttribute("SteadyIncomePerSecond") or 0)
+        v3.ClaimButton.Visible = v2
+        v3.Hit.Visible = v2
+        v3.StateLabel.Visible = not v2
+
+        if i <= v4 then
+            v3.StateLabel.Text = "Claimed!"
+            v3.UIGradient.Color = ColorSequence.new(u142, u147)
+            v3.UIStroke.Color = u120
+            v3.UIStroke.Thickness = 0.02
+        elseif v2 then
+            v3.UIGradient.Color = ColorSequence.new(u153, u158)
+            v3.UIStroke.Color = u125
+            v3.UIStroke.Thickness = 0.04
+        elseif not v1 then
+            if not v1 then
+                v3.StateLabel.Text = "Soon"
+            else
+                v3.StateLabel.Text = "Tomorrow"
+            end
+
+            v3.UIGradient.Color = ColorSequence.new(u131, u136)
+            v3.UIStroke.Color = u120
+            v3.UIStroke.Thickness = 0.02
+        elseif v5 then
+            v3.StateLabel.Text = "Stack a butter!"
+            v3.UIGradient.Color = ColorSequence.new(u131, u136)
+            v3.UIStroke.Color = u125
+            v3.UIStroke.Thickness = 0.04
+        else
+            if not v1 then
+                v3.StateLabel.Text = "Soon"
+            else
+                v3.StateLabel.Text = "Tomorrow"
+            end
+
+            v3.UIGradient.Color = ColorSequence.new(u131, u136)
+            v3.UIStroke.Color = u120
+            v3.UIStroke.Thickness = 0.02
+        end
+
+        v3.StateLabel.TextColor3 = u115
+    end
+
+    BindableEvent:Fire()
+end
+
+local function claim(a1)
+    -- Line: 165
+    -- upvalues: u168 (ref), u86 (val), Remotes (val), u108 (val), DailyRewards (val), PotionBanner (val)
+    if u168 then
+        return
+    end
+
+    u168 = true
+    local v1 = u86.pending(a1.ClaimButton)
+    local success, err = pcall(function() -- Line: 171; upvalues: Remotes (upval)
+        return Remotes.ClaimDaily:InvokeServer()
+    end)
+
+    v1()
+
+    if not success or typeof(err) ~= "table" then
+        warn((("daily claim failed: %*"):format(err)))
+        u86.alert("Couldn't claim that, try again!")
+    elseif err.ok then
+        u108:Play()
+        u86.alert((("Daily reward claimed! %*"):format(err.text)))
+
+        if DailyRewards[err.day] and DailyRewards[err.day].kind == "boost" then
+            PotionBanner.announce()
+        end
+    elseif err.reason then
+        u86.alert(err.reason)
+    end
+
+    task.wait(0.4)
+
+    u168 = false
+end
+
+function u166.open(a1) -- Line: 195; upvalues: u86 (val), u162 (val), refresh (val), JoinQueue (val)
+    if u86.blocked() then
+        return
+    end
+
+    u162.open()
+    refresh()
+
+    if not JoinQueue.isTurn("Daily") then
+        JoinQueue.done("Daily")
+    end
+end
+
+function u166.toggle(a1) -- Line: 207; upvalues: u162 (val), u166 (val)
+    if u162.isOpen() then
+        u162.close()
+        return
+    end
+
+    u166:open()
+end
+
+local function autoOpen() -- Line: 218; upvalues: LocalPlayer (val), JoinQueue (val), u166 (val), u19 (val)
+    while not LocalPlayer:GetAttribute("Loaded") do
+        task.wait(0.2)
+    end
+
+    if LocalPlayer:GetAttribute("InTutorial") then
+        JoinQueue.skip("Daily")
+        return
+    end
+
+    local v1 = 0
+
+    while not u166:isReady() do
+        if v1 >= 15 then
+            JoinQueue.skip("Daily")
+            return
+        end
+
+        task.wait(0.5)
+
+        v1 = v1 + 0.5
+    end
+
+    JoinQueue.request(
+        "Daily",
+        {
+            doneOnHide = true,
+            open = function() -- Line: 241; upvalues: u166 (upval), JoinQueue (upval)
+                if u166:isReady() then
+                    u166:open()
+                    return
+                end
+
+                JoinQueue.done("Daily")
+            end,
+            shown = function() -- Line: 248; upvalues: u19 (upval)
+                return u19.Visible
+            end,
+        }
+    )
+end
+
+function u166.init(a1)
+    -- Line: 255
+    -- upvalues: DailyRewards (val), Tiles (val), u86 (val), claim (val), u73 (val), LocalPlayer (val), refresh (val)
+    -- upvalues: PotionBanner (val), autoOpen (val)
+    for i in DailyRewards do
+        local u62 = Tiles[tostring(i)]
+        u62.Hit.Activated:Connect(function() -- Line: 259; upvalues: u86 (upval), claim (upval), u62 (val)
+            u86.click()
+            claim(u62)
+        end)
+
+        u62.ClaimButton.Activated:Connect(function() -- Line: 264; upvalues: u86 (upval), claim (upval), u62 (val)
+            u86.click()
+            claim(u62)
+        end)
+    end
+
+    u86.showModel(Tiles["7"].Icon.Viewport, (u73:WaitForChild("Plot")):WaitForChild("Lever"))
+
+    for j, k in {"DailyDay", "DailyWeeks", "DailyClaimable", "SteadyIncomePerSecond", "DailyButter"} do
+        (LocalPlayer:GetAttributeChangedSignal(k)):Connect(refresh)
+    end
+
+    refresh()
+    PotionBanner.start()
+    task.spawn(autoOpen)
+end
+
+return u166
