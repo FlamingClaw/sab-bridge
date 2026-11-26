@@ -1,0 +1,23 @@
+#1795722297322 FlamedYou2 OK in 22.14s
+FlamedYou2	boot	ok	| team v26	| sellOn	true	| running	true	| CHURN		loaded
+FlamedYou2	release file says	nil
+
+#1795722297322 Lightning_God121 OK in 22.14s
+Lightning_God121	boot	ok	| team v26	| sellOn	true	| running	true	| CHURN		loaded
+Lightning_God121	release file says	nil
+
+#1795722297322 PINKYSAYSG OK in 22.20s
+PINKYSAYSG	boot	ok	| team v26	| sellOn	true	| running	true	| CHURN		loaded
+PINKYSAYSG	release file says	nil
+
+#1795722297322 Trashgame6o9o OK in 22.34s
+Trashgame6o9o	boot	ok	| team v26	| sellOn	true	| running	true	| CHURN		loaded
+Trashgame6o9o	release file says	nil
+
+#1795722297322 o_oFlame3 OK in 22.21s
+o_oFlame3	boot	ok	| team v26	| sellOn	true	| running	true	| CHURN		loaded
+o_oFlame3	release file says	nil
+
+#1795722297322 trashgame6o9 OK in 22.20s
+trashgame6o9	boot	ok	| team v26	| sellOn	true	| running	true	| CHURN		loaded
+trashgame6o9	release file says	nil
