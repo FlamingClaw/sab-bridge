@@ -1,0 +1,13 @@
+#1795716265322 FlamedYou2 OK in 0.00s
+11:56:07 TEAM v23: FlamedYou2 as alt
+11:56:07 TEAM: daily reward - table: 0x862f8178f8cd0bbe
+11:59:07 TEAM TRADE with the main: Traded with Dee!
+12:00:38 TEAM TRADE with the main: Traded with Dee!
+12:01:23 TEAM: gave BlossomButter to trashgame6o9 (1 given)
+12:01:23 TEAM GUILD: passed BlossomButter to trashgame6o9 for the guild quest
+12:03:53 TEAM TRADE with the main: Traded with Dee!
+idleSince	184.86313040000095	at	-187.72336489999725	gw	-28527.046837	held	nil
+left	rare	1
+left	giveTo	1
+given	trashgame6o9
+pad	nil
