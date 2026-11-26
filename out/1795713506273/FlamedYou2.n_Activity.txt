@@ -1,0 +1,283 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Activity
+-- Decompile time: 5.16 ms
+
+local Data = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Activity = Panel.pages:WaitForChild("Activity")
+local List = Activity:WaitForChild("List")
+local Templates = Activity:WaitForChild("Templates")
+local u33 = Templates:WaitForChild("LogRow")
+local EmptyRow = Templates:WaitForChild("EmptyRow")
+local u38 = {}
+u38.made = {
+    icon = "🎉",
+    words = function(a1, a2) -- Line: 28
+        return (("%* made the guild"):format(a1))
+    end,
+}
+u38.join = {
+    icon = "👋",
+    words = function(a1, a2) -- Line: 32
+        return (("%* joined"):format(a1))
+    end,
+}
+u38.joinInv = {
+    icon = "👋",
+    words = function(a1, a2) -- Line: 36
+        return (("%* joined (invited by %*)"):format(a1, a2))
+    end,
+}
+u38.leave = {
+    icon = "🚪",
+    words = function(a1, a2) -- Line: 40
+        return (("%* left"):format(a1))
+    end,
+}
+u38.kick = {
+    icon = "🥾",
+    words = function(a1, a2) -- Line: 44
+        return (("%* kicked %*"):format(a1, a2))
+    end,
+}
+u38.invite = {
+    icon = "✉️",
+    words = function(a1, a2) -- Line: 48
+        return (("%* invited %*"):format(a1, a2))
+    end,
+}
+u38.decline = {
+    icon = "🙅",
+    words = function(a1, a2) -- Line: 52
+        return (("%* said no to %*'s invite"):format(a1, a2))
+    end,
+}
+u38.vice = {
+    icon = "⬆️",
+    words = function(a1, a2) -- Line: 56
+        return (("%* made %* a Vice Captain"):format(a1, a2))
+    end,
+}
+u38.unvice = {
+    icon = "⬇️",
+    words = function(a1, a2) -- Line: 60
+        return (("%* made %* a Butterling"):format(a1, a2))
+    end,
+}
+u38.captain = {
+    icon = "👑",
+    words = function(a1, a2) -- Line: 64
+        return (("%* made %* the Captain"):format(a1, a2))
+    end,
+}
+u38.newCaptain = {
+    icon = "👑",
+    words = function(a1, a2) -- Line: 68
+        return (("%* is the Captain now (%* left)"):format(a2, a1))
+    end,
+}
+u38.awayCaptain = {
+    icon = "👑",
+    words = function(a1, a2) -- Line: 72
+        return (("%* is the Captain now (%* was away too long)"):format(a2, a1))
+    end,
+}
+u38.helper = {
+    icon = "⭐",
+    words = function(a1, a2) -- Line: 76
+        return (("%* made %* a Helper"):format(a1, a2))
+    end,
+}
+u38.unhelper = {
+    icon = "⭐",
+    words = function(a1, a2) -- Line: 80
+        return (("%* took %*'s Helper title"):format(a1, a2))
+    end,
+}
+local v1 = {}
+local u68 = nil
+local u69 = false
+local u70 = (-1 / 0)
+local u71 = nil
+
+local function bold(a1) -- Line: 91
+    local v1 = if type(a1) ~= "string" then "Someone" else if a1 == "" then "Someone" else a1
+
+    if utf8.len(v1) and 14 < (utf8.len(v1)) then
+        v1 = (string.sub(v1, 1, (utf8.offset(v1, 14)) - 1)) .. "…"
+    end
+
+    v1 = string.gsub(v1, "&", "&amp;")
+    v1 = string.gsub(v1, "<", "&lt;")
+    v1 = string.gsub(v1, ">", "&gt;")
+
+    return (("<b>%*</b>"):format(v1))
+end
+
+local function inviteList(a1) -- Line: 106; upvalues: bold (val)
+    local v1 = {(bold(a1.t))}
+    local v2 = utf8.len((tostring(a1.t))) or 0
+
+    for i, j in if type(a1.o) ~= "table" then {} else a1.o do
+        v2 = v2 + math.min(utf8.len((tostring(j))) or 0, 14)
+
+        if v2 > 30 then
+            break
+        end
+
+        table.insert(v1, (bold(j)))
+    end
+
+    local n_2 = if type(a1.n) ~= "number" then #v1 else a1.n
+    v2 = n_2 - #v1
+    local v3 = table.concat(v1, ", ")
+
+    if v2 > 0 then
+        return (("%* +%*"):format(v3, v2))
+    end
+
+    return v3
+end
+
+local function ago(a1) -- Line: 124; types: a1: number?
+    if not a1 then
+        return ""
+    end
+
+    local v1 = math.max(0, (workspace:GetServerTimeNow()) - a1)
+
+    if v1 < 60 then
+        return "just now"
+    end
+
+    if v1 < 3600 then
+        return (("%*m ago"):format((math.floor(v1 / 60))))
+    end
+
+    if v1 < 86400 then
+        return (("%*h ago"):format((math.floor(v1 / 3600))))
+    end
+
+    return (("%*d ago"):format((math.floor(v1 / 86400))))
+end
+
+local function draw()
+    -- Line: 140
+    -- upvalues: List (val), u68 (ref), EmptyRow (val), u38 (val), u33 (val), bold (val), inviteList (val), ago (val)
+    local v1, v2
+
+    for i, j in List:GetChildren() do
+        if j.Name == "LogRow" or j.Name == "LogEmpty" then
+            j:Destroy()
+        end
+    end
+
+    if u68 and #u68 ~= 0 then
+        local v3, v4
+        v1 = 0
+        v2 = nil
+        local v5 = nil
+
+        for k, n in u68, v2, v5 do
+            v3 = u38[n.k]
+
+            if v3 then
+                if v1 >= 20 then
+                    break
+                end
+
+                v1 = v1 + 1
+                v4 = u33:Clone()
+                v4.LayoutOrder = 10 + k
+                v4.Visible = true
+                v4.Icon.Text = v3.icon
+                v4.Text.Text = v3.words(bold(n.a), if n.k ~= "invite" then bold(n.t) else inviteList(n))
+                v4.Time.Text = ago(n.at)
+                v4.Parent = List
+            end
+        end
+
+        return
+    end
+
+    v1 = EmptyRow:Clone()
+    v1.Name = "LogEmpty"
+    v1.LayoutOrder = 10
+    v1.Visible = true
+    v2 = if not u68 then
+        "Loading..."
+    else
+        "Nothing yet. Joins, leaves, kicks, invites and role changes show up here."
+    v1.Text.Text = v2
+    v1.Parent = List
+end
+
+local function fetch(a1)
+    -- Line: 180
+    -- upvalues: u69 (ref), u70 (ref), draw (val), Data (val), u68 (ref)
+    -- types: a1: boolean
+    if u69 then
+        draw()
+        return
+    end
+
+    if not a1 and os.clock() - u70 < 5 then
+        draw()
+        return
+    end
+
+    u69 = true
+    u70 = os.clock()
+
+    draw()
+
+    local log = Data.requestQuiet("log")
+    u69 = false
+
+    if not log.ok then
+        if not u68 then
+            u68 = {}
+        end
+    elseif type(log.data) == "table" then
+        u68 = log.data
+    elseif not u68 then
+        u68 = {}
+    end
+
+    draw()
+end
+
+local function render(a1) -- Line: 204; upvalues: u71 (ref), fetch (val), draw (val)
+    if not a1.inClan then
+        return
+    end
+
+    local clan = a1.clan and a1.clan.count
+
+    if clan == u71 then
+        draw()
+        return
+    end
+
+    u71 = clan
+    fetch(false)
+end
+
+function v1.init() -- Line: 217; upvalues: Panel (val), render (val), u71 (ref), Data (val), fetch (val)
+    Panel.register(
+        "Activity",
+        render,
+        function() -- Line: 218; upvalues: u71 (upval), Data (upval), fetch (upval)
+            u71 = Data.state.clan and Data.state.clan.count
+            fetch(true)
+        end
+    )
+
+    ;((Panel.pages:WaitForChild("Guild")):WaitForChild("ActivityButton")).Activated:Connect(function()
+        -- Line: 223
+        -- upvalues: Data (upval), Panel (upval)
+        Data.click()
+        Panel.show("Activity")
+    end)
+end
+
+return v1
