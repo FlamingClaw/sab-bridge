@@ -1,0 +1,74 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.AutoRollHandler.LuckSlider.Look
+-- Decompile time: 11.39 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TextService = game:GetService("TextService")
+local RarityTextLabels = (ReplicatedStorage:WaitForChild("Assets")):WaitForChild("RarityTextLabels")
+local v1 = {}
+local u19 = {}
+u19.Common = Color3.fromRGB(16, 92, 22)
+u19.Rare = Color3.fromRGB(14, 60, 120)
+u19.Epic = Color3.fromRGB(70, 12, 110)
+u19.Legendary = Color3.fromRGB(120, 84, 0)
+u19.Mythic = Color3.fromRGB(110, 10, 50)
+u19.Celestial = Color3.fromRGB(34, 26, 92)
+u19.Divine = Color3.fromRGB(110, 42, 28)
+u19.Dream = Color3.fromRGB(96, 56, 24)
+u19["Sugar Rush"] = Color3.fromRGB(110, 30, 90)
+u19.Picnic = Color3.fromRGB(18, 78, 92)
+u19.Dotonbori = Color3.fromRGB(92, 24, 40)
+local u79 = Color3.fromRGB(86, 86, 92)
+
+function v1.stroke(a1) -- Line: 31; upvalues: u19 (val), u79 (val); types: a1: string
+    return u19[a1] or u79
+end
+
+v1.WIDTH_SLACK = 1.06
+local u82 = {}
+
+function v1.measure(a1, a2) -- Line: 44; upvalues: u82 (val), TextService (val); types: a1: string, a2: userdata
+    local v1 = u82[a1]
+
+    if v1 then
+        return v1
+    end
+
+    local GetTextBoundsParams = Instance.new("GetTextBoundsParams")
+    GetTextBoundsParams.Text = a1
+    GetTextBoundsParams.Font = a2
+    GetTextBoundsParams.Size = 100
+    GetTextBoundsParams.Width = 100000
+    local success, err = pcall(TextService.GetTextBoundsAsync, TextService, GetTextBoundsParams)
+
+    if not success then
+        warn((("LuckSlider couldn't measure \"%*\": %*"):format(a1, err)))
+        return Vector2.new(#a1 * 100 * 0.55, 100)
+    end
+
+    u82[a1] = err
+
+    return err
+end
+
+function v1.measureKey(a1) -- Line: 67; types: a1: string
+    return (string.gsub(a1, "%d", "0"))
+end
+
+function v1.gradient(a1) -- Line: 72; upvalues: RarityTextLabels (val); types: a1: string
+    local v1 = RarityTextLabels:FindFirstChild(a1)
+    local RarityText = v1 and v1:FindFirstChild("RarityText")
+    local TextColor3 = if not RarityText then Color3.new(1, 1, 1) else RarityText.TextColor3
+    local UIGradient = RarityText and RarityText:FindFirstChildOfClass("UIGradient")
+
+    if UIGradient then
+        return UIGradient.Color
+    end
+
+    return ColorSequence.new({
+        ColorSequenceKeypoint.new(0, TextColor3:Lerp(Color3.new(1, 1, 1), 0.55)),
+        ColorSequenceKeypoint.new(0.5, TextColor3),
+        (ColorSequenceKeypoint.new(1, TextColor3:Lerp(Color3.new(0, 0, 0), 0.3))),
+    })
+end
+
+return v1
