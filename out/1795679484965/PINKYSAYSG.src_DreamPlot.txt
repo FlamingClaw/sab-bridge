@@ -1,0 +1,321 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.IntroCutsceneHandler.DreamPlot
+-- Decompile time: 52.83 ms
+
+local v1, v2, v3
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local PlotInfo = require(Modules:WaitForChild("PlotInfo"))
+local BaseSkins = require(Modules:WaitForChild("BaseSkins"))
+local Paint = require(Modules.BaseSkins:WaitForChild("Paint"))
+local u43 = ReplicatedStorage:WaitForChild("Assets")
+local u48 = u43:WaitForChild("Squishies")
+local BaseSkins_2 = u43:WaitForChild("BaseSkins")
+local u54 = PlotInfo.getStackCapacity()
+local u55 = {"Sugar Rush", "Dream", "Divine"}
+local u59 = {"Unicorn", "Kitsune", "MoonRabbit"}
+local v4 = {}
+
+local function butterNames() -- Line: 40; upvalues: SquishyInfo (val), u55 (val), u48 (val)
+    local v1 = {}
+
+    for i, j in SquishyInfo do
+        if table.find(u55, j.rarity) and u48:FindFirstChild(i) then
+            table.insert(v1, i)
+        end
+    end
+
+    table.sort(v1)
+
+    return v1
+end
+
+local function strip(a1) -- Line: 55; upvalues: CollectionService (val); types: a1: userdata
+    for i, j in a1:GetDescendants() do
+        if j:IsA("LuaSourceContainer") or j:IsA("ProximityPrompt") then
+            j:Destroy()
+        elseif j:IsA("BillboardGui") then
+            j.Enabled = false
+        elseif j:IsA("BasePart") then
+            j.Anchored = true
+            j.CanCollide = false
+            j.CanQuery = false
+            j.CanTouch = false
+        end
+    end
+
+    for k, n in a1:GetDescendants() do
+        for m, i5 in CollectionService:GetTags(n) do
+            CollectionService:RemoveTag(n, i5)
+        end
+    end
+end
+
+local function newButter(a1, a2, a3)
+    -- Line: 76
+    -- upvalues: u48 (val), strip (val)
+    -- types: a1: string, a2: boolean, a3: number
+    local Mesh, v1
+    local v2 = u48[a1]:Clone()
+
+    if not a2 then
+        local Toppings = v2:FindFirstChild("Toppings")
+
+        if Toppings then
+            Toppings:Destroy()
+        end
+    end
+
+    strip(v2)
+
+    local v3 = {"Wax", "SolidWax"}
+    local v4 = nil
+    local v5 = nil
+
+    for i, j in v3, v4, v5 do
+        v1 = v2:FindFirstChild(j)
+        Mesh = v1 and v1:FindFirstChild("Mesh")
+
+        if v1 and Mesh then
+            Mesh.Transparency = math.min(v6 + (v1:GetAttribute("Transparency") or 0.3), 1)
+        end
+    end
+
+    return v2
+end
+
+local function buyEverything(a1) -- Line: 109; upvalues: u43 (val); types: a1: userdata
+    local Attribute, v1, v2
+
+    for i, j in a1:GetDescendants() do
+        if j:IsA("BasePart") then
+            Attribute = j:GetAttribute("FloorTransparency")
+
+            if typeof(Attribute) == "number" then
+                j.Transparency = Attribute
+            end
+        end
+    end
+
+    local v3 = u43.Plot.WaxStations["1"]
+
+    for k, n in a1.WaxStations:GetChildren() do
+        for m, i5 in {"Mesh", "Liquid"} do
+            v1 = n:FindFirstChild(i5)
+            v2 = v3:FindFirstChild(i5)
+
+            if v1 and v2 then
+                v1.Transparency = v2.Transparency
+            end
+        end
+    end
+end
+
+local function hideSigns(a1) -- Line: 134; upvalues: PlotInfo (val); types: a1: userdata
+    local FloorSign, v1
+    local v2 = nil
+    local v3 = nil
+    local v4 = a1
+
+    for i, j in PlotInfo.floors, v2, v3 do
+        v1 = v4:FindFirstChild(j.deck)
+        FloorSign = v1 and v1:FindFirstChild("FloorSign")
+
+        if FloorSign then
+            for k, n in FloorSign:GetDescendants() do
+                if n:IsA("BasePart") then
+                    n.Transparency = 1
+                elseif n:IsA("SurfaceGui") then
+                    n.Enabled = false
+                end
+            end
+        end
+    end
+
+    local TutorialStuff = v4:FindFirstChild("TutorialStuff")
+
+    if TutorialStuff then
+        TutorialStuff:Destroy()
+    end
+end
+
+local function pourAll(a1, a2, a3, a4)
+    -- Line: 157
+    -- upvalues: newButter (val)
+    -- types: a1: userdata, a2: userdata, a3: table, a4: userdata
+    local Mesh, Pitcher, PitcherPouring, PouringLiquid, SolidWax, SquishyPlaceHolder, v1, v2
+
+    for i, j in a1.WaxStations:GetChildren() do
+        SquishyPlaceHolder = j:FindFirstChild("SquishyPlaceHolder")
+        Pitcher = j:FindFirstChild("Pitcher")
+        PouringLiquid = Pitcher and Pitcher:FindFirstChild("PouringLiquid")
+        PitcherPouring = SquishyPlaceHolder and SquishyPlaceHolder:FindFirstChild("PitcherPouring")
+
+        if SquishyPlaceHolder and Pitcher and PouringLiquid and PitcherPouring then
+            v2 = #v3
+            v1 = newButter(v3[v4:NextInteger(1, v2)], false, 0.5)
+            SolidWax = v1:FindFirstChild("SolidWax")
+            Mesh = SolidWax and SolidWax:FindFirstChild("Mesh")
+
+            v1:PivotTo(SquishyPlaceHolder.CFrame * ((v1:FindFirstChild("Mesh")).CFrame:ToObjectSpace((v1:GetPivot()))))
+
+            v1.Parent = v5
+            Pitcher:PivotTo(PitcherPouring.WorldCFrame)
+
+            PouringLiquid.Transparency = 0
+
+            if Mesh then
+                PouringLiquid.Color = Mesh.Color
+                PouringLiquid.Material = Mesh.Material
+            end
+        end
+    end
+end
+
+local function addPets(a1, a2)
+    -- Line: 181
+    -- upvalues: u59 (val), u43 (val), strip (val)
+    -- types: a1: userdata, a2: userdata
+    local BoundingBox_2, BoundingBox_3, BoundingBox_4, v1, v2, v3, v4
+
+    for i, j in u59 do
+        v2 = u43.Pets:FindFirstChild(j)
+
+        if v2 then
+            v3 = v2:Clone()
+            _, BoundingBox_2 = v3:GetBoundingBox()
+
+            v3:ScaleTo(v3:GetScale() * 4 / (math.max(BoundingBox_2.Y, 0.1)))
+            strip(v3)
+
+            v1 = i / #u59 * 3.141592653589793 * 2
+            v4 = a2.Position
+                + Vector3.new(math.cos(v1) * 16, 0, (math.sin(v1)) * 16)
+            BoundingBox_3, BoundingBox_4 = v3:GetBoundingBox()
+
+            v3:PivotTo((CFrame.lookAt(v4, (Vector3.new(a2.Position.X, v4.Y, a2.Position.Z)))) * CFrame.new(0, BoundingBox_4.Y / 2, 0) * (BoundingBox_3:ToObjectSpace((v3:GetPivot()))))
+
+            v3.Parent = a1
+        end
+    end
+end
+
+function v4.build(a1)
+    -- Line: 203
+    -- upvalues: u43 (val), strip (val), buyEverything (val), hideSigns (val), BaseSkins (val), Paint (val)
+    -- upvalues: BaseSkins_2 (val), butterNames (val), u54 (val), newButter (val), pourAll (val), addPets (val)
+    -- types: a1: userdata
+    local WorldCFrame, v1, v2, v3
+    local v4 = u43.Plot:Clone()
+    v4.Name = "IntroDreamPlot"
+
+    strip(v4)
+    buyEverything(v4)
+    hideSigns(v4)
+    v4:PivotTo((a1:GetPivot()))
+
+    local SugarRush = BaseSkins.byId.SugarRush
+
+    if not SugarRush then
+        warn("IntroCutscene: base skin SugarRush not found")
+    else
+        Paint.apply(v4, SugarRush, BaseSkins_2)
+    end
+
+    strip(v4)
+
+    local Folder = Instance.new("Folder")
+    Folder.Name = "Extras"
+    Folder.Parent = v4
+    local v5 = butterNames()
+    local v6 = Random.new(7)
+    local Plate = v4.Plate
+    local SquishyPosition = Plate:WaitForChild("SquishyPosition")
+    local v7 = nil
+
+    for i = 1, u54 do
+        v1 = true
+
+        if i > 6 then
+            v1 = u54 - 14 < i
+        end
+
+        v2 = newButter(v5[v6:NextInteger(1, #v5)], v1, 0)
+        v1 = v2:FindFirstChild("Mesh")
+        WorldCFrame = if not v7 then
+            SquishyPosition.WorldCFrame
+        else
+            v7.CFrame + Vector3.new(0, v7.Size.Y / 2 + v1.Size.Y / 2, 0)
+        v3 = if i % 2 ~= 0 then 1 else -1
+
+        v2:PivotTo(WorldCFrame * CFrame.new(v3, 0, v3) * ((v2:FindFirstChild("Mesh")).CFrame:ToObjectSpace((v2:GetPivot()))))
+
+        v2.Parent = v4.SquishyStack
+        v7 = v1
+
+        if i % 10 == 0 then
+            task.wait()
+        end
+    end
+
+    pourAll(v4, Folder, v5, v6)
+    addPets(Folder, Plate)
+
+    local v8 = {model = v4}
+    local Position_2 = if not v7 then
+        Plate.Position
+    else
+        v7.Position + Vector3.new(0, v7.Size.Y / 2, 0)
+    v8.top = Position_2
+    v8.plate = Plate.Position
+
+    return v8
+end
+
+function v4.hideReal(a1) -- Line: 261; types: a1: userdata
+    local u59 = {}
+    local u45 = {}
+
+    for i, j in a1:GetDescendants() do
+        if j:IsA("BasePart") then
+            if j.LocalTransparencyModifier < 1 then
+                j.LocalTransparencyModifier = 1
+                table.insert(u59, j)
+            end
+        elseif not j:IsA("Decal") then
+            if j:IsA("LayerCollector") or j:IsA("Beam") or j:IsA("ParticleEmitter") then
+                if j.Enabled then
+                    j.Enabled = false
+                    table.insert(u45, j)
+                end
+            elseif j:IsA("Highlight") and j.Enabled then
+                j.Enabled = false
+                table.insert(u45, j)
+            end
+        elseif j.LocalTransparencyModifier < 1 then
+            j.LocalTransparencyModifier = 1
+            table.insert(u59, j)
+        end
+    end
+
+    return function() -- Line: 279; upvalues: u59 (val), u45 (val)
+        for i, j in u59 do
+            j.LocalTransparencyModifier = 0
+        end
+
+        for k, n in u45 do
+            if n.Parent then
+                n.Enabled = true
+            end
+        end
+    end
+end
+
+v4.butter = newButter
+
+function v4.place(a1, a2) -- Line: 101; types: a1: userdata, a2: userdata
+    a1:PivotTo(a2 * ((a1:FindFirstChild("Mesh")).CFrame:ToObjectSpace((a1:GetPivot()))))
+end
+
+return v4
