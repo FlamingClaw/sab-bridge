@@ -1,0 +1,989 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.SettingsHandler
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.SettingsHandler
+-- Decompile time: 23.61 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u10 = LocalPlayer:WaitForChild("PlayerGui")
+local SettingsGui = (u10:WaitForChild("SettingsScreen")):WaitForChild("SettingsGui")
+local List = (SettingsGui:WaitForChild("Well")):WaitForChild("List")
+local RowTemplate = List:WaitForChild("RowTemplate")
+local Well = SettingsGui:WaitForChild("Well")
+local Rail = Well:WaitForChild("Rail")
+local TabTemplate = Rail:WaitForChild("TabTemplate")
+local Title = SettingsGui:WaitForChild("Title")
+local UIScale = SettingsGui:FindFirstChildOfClass("UIScale")
+local u51 = {General = true, Sound = true}
+local u56 = Color3.fromRGB(88, 54, 40)
+
+local function makeHeader(a1, a2)
+    -- Line: 47
+    -- upvalues: List (val), RowTemplate (val), u56 (val)
+    -- types: a1: string, a2: number
+    local v1 = ("%*Header"):format(a1)
+    local v2 = nil
+
+    for i, j in List:GetChildren() do
+        if j.Name == v1 then
+            if not v2 then
+                v2 = j
+            else
+                j:Destroy()
+            end
+        end
+    end
+
+    local TextLabel = v2 or Instance.new("TextLabel")
+    TextLabel.Name = v1
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.FontFace = RowTemplate:FindFirstChild("Label").FontFace
+    TextLabel.TextColor3 = u56
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+    TextLabel.TextSize = 18
+    TextLabel.Text = a1
+    TextLabel.LayoutOrder = a2
+    TextLabel.Size = UDim2.new(1, 0, 0, 24)
+    TextLabel.Parent = List
+
+    return TextLabel
+end
+
+local u61 = makeHeader("General", 0)
+local u65 = makeHeader("Gameplay", 900)
+local u74 = List:FindFirstChild("GameGrid")
+
+if not u74 then
+    u74 = Instance.new("Frame")
+end
+
+u74.Name = "GameGrid"
+u74.BackgroundTransparency = 1
+u74.LayoutOrder = 901
+u74.Size = UDim2.new(1, 0, 0, 0)
+local UIGridLayout = u74:FindFirstChildOfClass("UIGridLayout")
+
+if not UIGridLayout then
+    UIGridLayout = Instance.new("UIGridLayout")
+end
+
+UIGridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIGridLayout.Parent = u74
+u74.Parent = List
+local HttpService = game:GetService("HttpService")
+local TextService = game:GetService("TextService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local Music = ReplicatedStorage:WaitForChild("Music")
+local SaveSetting = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("SaveSetting")
+local SavedSettings = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("SavedSettings"))
+local RoleConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("RoleConfig"))
+local RollConfirmConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("RollConfirmConfig"))
+local Show = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("AdminShowConfig")).Show
+local MusicHandler = require(script.Parent:WaitForChild("MusicHandler"))
+local Util = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local RowView = require(script:WaitForChild("RowView"))
+local SlowPrompt = require(script:WaitForChild("SlowPrompt"))
+local FullPerformance = require(script:WaitForChild("FullPerformance"))
+local SoundEffects = require(script:WaitForChild("SoundEffects"))
+local HidePlayers = require(script:WaitForChild("HidePlayers"))
+local BoardHide = require(script:WaitForChild("BoardHide"))
+local ToppingCullHandler = require(script.Parent:WaitForChild("ToppingCullHandler"))
+local UpdateLogHandler = require(script.Parent:WaitForChild("UpdateLogHandler"))
+local StatsHandler = require(script.Parent:WaitForChild("StatsHandler"))
+local State = require((script.Parent:WaitForChild("VirtualCursorHandler")):WaitForChild("State"))
+local u268 = {"MainGui", "WeatherBanner"}
+local u271 = {}
+local u272 = {}
+local u273 = {}
+local u274 = {}
+local u275 = {}
+local u276 = "General"
+local u277 = {}
+local u278 = nil
+local fit = nil
+
+local function setUiVisible(a1) -- Line: 154; upvalues: u268 (val), u10 (val); types: a1: boolean
+    local v1
+
+    for i, j in u268 do
+        v1 = u10:FindFirstChild(j)
+
+        if v1 and v1:IsA("ScreenGui") then
+            v1.Enabled = a1
+        end
+    end
+end
+
+local function showNightNote() -- Line: 184; upvalues: u277 (val), ReplicatedStorage (val), Show (val), u272 (val)
+    local NightMode = u277.NightMode
+
+    if not NightMode then
+        return
+    end
+
+    local v1 = true
+
+    if (ReplicatedStorage:GetAttribute(Show.WeatherAttribute) or "") == "" then
+        v1 = ReplicatedStorage:GetAttribute(Show.SkyAttribute) == true
+    end
+
+    local Description = NightMode:FindFirstChild("Description")
+    Description.Text = if not u272.NightMode then
+        "A cozy starry night sky, just for you"
+    else
+        if not v1 then "A cozy starry night sky, just for you" else "On after this weather ends"
+end
+
+local u287 = {
+    {id = "General", label = "General", icon = "⚙️"},
+    {id = "Sound", label = "Sound", icon = "🎵"},
+    {id = "Gameplay", label = "Gameplay", icon = "🧈"},
+}
+local v1 = {}
+
+for i, j in RollConfirmConfig.Modes do
+    table.insert(v1, RollConfirmConfig.Labels[j])
+end
+
+local u302 = {}
+local v2 = {
+    key = "PerformanceMode",
+    label = "Graphics",
+    tab = "General",
+    description = "High looks best, Low runs smoother",
+    icon = "🎨",
+    default = false,
+    choices = {"High", "Low"},
+    apply = function(a1) -- Line: 169; upvalues: ToppingCullHandler (val), LocalPlayer (val), u277 (val); types: a1: boolean
+        ToppingCullHandler.setFull(false)
+        ToppingCullHandler.setEnabled(a1)
+        LocalPlayer:SetAttribute("GraphicsLow", a1)
+
+        if u277.PerformanceMode then
+            local Description = u277.PerformanceMode:FindFirstChild("Description")
+            Description.Text = "High looks best, Low runs smoother"
+        end
+    end,
+    intercept = function() -- Line: 242; upvalues: ToppingCullHandler (val), FullPerformance (val)
+        if not ToppingCullHandler.isFull() then
+            return false
+        end
+
+        FullPerformance.stop()
+
+        return true
+    end,
+}
+local v3 = {
+    key = "Music",
+    label = "Music",
+    tab = "Sound",
+    description = "The background songs",
+    icon = "🎵",
+    default = true,
+    apply = function(a1) -- Line: 257; upvalues: Music (val), MusicHandler (val), LocalPlayer (val); types: a1: boolean
+        local v1 = if not a1 then 0 else 0.3
+
+        for i, j in Music:GetChildren() do
+            if j:IsA("Sound") then
+                j.Volume = v1
+            end
+        end
+
+        if MusicHandler.currentSong then
+            MusicHandler.currentSong.Volume = v1
+        end
+
+        LocalPlayer:SetAttribute("MusicOn", a1)
+    end,
+}
+local v4 = {
+    key = "SoundEffects",
+    label = "Sound Effects",
+    tab = "Sound",
+    description = "Clicks, pops and rolls",
+    icon = "🔊",
+    default = true,
+    apply = function(a1) -- Line: 283; upvalues: SoundEffects (val); types: a1: boolean
+        SoundEffects.setOn(a1)
+    end,
+}
+local v5 = {
+    key = "UI",
+    label = "Show UI",
+    tab = "General",
+    description = "Hide the buttons for screenshots",
+    icon = "👁️",
+    default = true,
+    apply = function(a1) -- Line: 296; upvalues: setUiVisible (val); types: a1: boolean
+        setUiVisible(a1)
+    end,
+}
+local v6 = {
+    key = "NightMode",
+    label = "Night Mode",
+    tab = "General",
+    description = "A cozy starry night sky, just for you",
+    icon = "🌙",
+    default = false,
+    apply = function(a1)
+        -- Line: 309
+        -- upvalues: LocalPlayer (val), u277 (val), ReplicatedStorage (val), Show (val), u272 (val)
+        -- types: a1: boolean
+        LocalPlayer:SetAttribute("NightMode", a1)
+
+        local NightMode = u277.NightMode
+
+        if not NightMode then
+            return
+        end
+
+        local v1 = true
+
+        if (ReplicatedStorage:GetAttribute(Show.WeatherAttribute) or "") == "" then
+            v1 = ReplicatedStorage:GetAttribute(Show.SkyAttribute) == true
+        end
+
+        local Description = NightMode:FindFirstChild("Description")
+        Description.Text = if not u272.NightMode then
+            "A cozy starry night sky, just for you"
+        else
+            if not v1 then "A cozy starry night sky, just for you" else "On after this weather ends"
+    end,
+}
+local v7 = {
+    key = "Vibrations",
+    label = "Vibrations",
+    tab = "General",
+    description = "Buzz on phones and controllers",
+    icon = "📳",
+    default = true,
+    shown = function() -- Line: 322; upvalues: UserInputService (val)
+        return UserInputService.TouchEnabled or #UserInputService:GetConnectedGamepads() > 0
+    end,
+    apply = function() -- Line: 325
+    end,
+}
+local v8 = {
+    key = "ConsoleCursor",
+    label = "Controller Cursor",
+    tab = "General",
+    description = "Point and press with your controller, like a mouse",
+    icon = "🎮",
+    default = true,
+    shown = function() -- Line: 337; upvalues: UserInputService (val)
+        return UserInputService.GamepadEnabled
+    end,
+    apply = function(a1) -- Line: 340; upvalues: State (val); types: a1: boolean
+        State.setEnabled(a1)
+    end,
+}
+local v9 = {
+    key = "RollConfirmMode",
+    label = "Ask Before Rolling",
+    tab = "Gameplay",
+    icon = "🧈",
+    default = true,
+    description = RollConfirmConfig.Descriptions[RollConfirmConfig.DefaultMode],
+    descriptions = RollConfirmConfig.Descriptions,
+    modes = RollConfirmConfig.Modes,
+    defaultMode = RollConfirmConfig.DefaultMode,
+    choices = v1,
+    apply = function() -- Line: 358
+    end,
+}
+local v10 = {
+    key = "HideOthers",
+    label = "Hide Other Players",
+    tab = "Gameplay",
+    description = "Hides other players, but not your friends",
+    icon = "🙈",
+    default = false,
+    apply = function(a1) -- Line: 381; upvalues: HidePlayers (val); types: a1: boolean
+        HidePlayers.set(a1)
+    end,
+}
+local v11 = {
+    key = "HideFromBoards",
+    label = "Hide From Leaderboards",
+    tab = "Gameplay",
+    description = "Take yourself off Top Stacks and Most Money",
+    icon = "🕶️",
+    default = false,
+    choices = BoardHide.CHOICES,
+    available = BoardHide.available,
+    read = BoardHide.isOn,
+    onTap = BoardHide.tap,
+    apply = function() -- Line: 411
+    end,
+}
+local v12 = {
+    key = "MyStats",
+    label = "My Stats",
+    tab = "Gameplay",
+    description = "Every boost you have, added up",
+    icon = "📊",
+    default = false,
+    choices = {"Open", "Open"},
+    read = function() -- Line: 424
+        return false
+    end,
+    onTap = function() -- Line: 427; upvalues: StatsHandler (val)
+        StatsHandler.open()
+    end,
+    apply = function() -- Line: 430
+    end,
+}
+local v13 = {
+    key = "UpdateLog",
+    label = "Update Log",
+    tab = "Gameplay",
+    description = "See what's new in the game",
+    icon = "📜",
+    default = false,
+    choices = {"Open", "Open"},
+    read = function() -- Line: 443
+        return false
+    end,
+    onTap = function() -- Line: 446; upvalues: UpdateLogHandler (val)
+        UpdateLogHandler.open()
+    end,
+    apply = function() -- Line: 449
+    end,
+}
+u302[1] = v2
+u302[2] = v3
+u302[3] = v4
+u302[4] = v5
+u302[5] = v6
+u302[6] = v7
+u302[7] = v8
+u302[8] = v9
+u302[9] = {
+    key = "WaxHelp",
+    label = "Others Can Help My Wax",
+    tab = "Gameplay",
+    description = "Other players can help finish your wax",
+    icon = "💛",
+    default = true,
+    apply = function() -- Line: 369
+    end,
+}
+u302[10] = v10
+u302[11] = {
+    key = "TradeRequests",
+    label = "Trade Requests",
+    tab = "Gameplay",
+    description = "Let other players invite you to trade pets",
+    icon = "🤝",
+    default = true,
+    apply = function() -- Line: 395
+    end,
+}
+u302[12] = v11
+u302[13] = v12
+u302[14] = v13
+
+local function hasRank(a1) -- Line: 454; upvalues: LocalPlayer (val), RoleConfig (val); types: a1: string
+    local Attribute = LocalPlayer:GetAttribute(RoleConfig.OwnedAttribute)
+    local v1 = false
+
+    if typeof(Attribute) == "string" then
+        v1 = table.find(string.split(Attribute, ","), a1) ~= nil
+    end
+
+    return v1
+end
+
+local u378 = {}
+v2 = #u302 + 1
+
+for k, n in u302 do
+    if n.key == "MyStats" then
+        v2 = k
+        break
+    end
+end
+
+for m, i5 in RoleConfig.Order do
+    v8 = RoleConfig.Roles[i5]
+    v9 = RoleConfig.settingKey(i5)
+    u378[v9] = i5
+
+    table.insert(
+        u302,
+        v2 + m - 1,
+        {
+            tab = "Gameplay",
+            default = true,
+            key = v9,
+            label = ("Show %* Rank"):format(v8.title),
+            description = ("Your %* tag over your head and in chat"):format(v8.title),
+            icon = v8.emoji,
+            available = function() -- Line: 484; upvalues: i5 (val), LocalPlayer (val), RoleConfig (val)
+                local Attribute = LocalPlayer:GetAttribute(RoleConfig.OwnedAttribute)
+                local v1 = false
+
+                if typeof(Attribute) == "string" then
+                    v1 = table.find(string.split(Attribute, ","), i5) ~= nil
+                end
+
+                return v1
+            end,
+            apply = function() -- Line: 488
+            end,
+        }
+    )
+end
+
+function u271.get(a1) -- Line: 494; upvalues: u272 (val); types: a1: string
+    return u272[a1] == true
+end
+
+function u271.set(a1, a2)
+    -- Line: 498
+    -- upvalues: u302 (val), u272 (val), u277 (val), RowView (val), SavedSettings (val), SaveSetting (val)
+    -- types: a1: string, a2: boolean
+    local v1 = nil
+    local v2 = nil
+    local v3, v4 = a1, a2
+
+    for i, j in u302, v1, v2 do
+        if j.key == v3 then
+            u272[v3] = v4
+
+            if u277[v3] then
+                RowView.draw(u277[v3], j.choices, v4)
+            end
+
+            j.apply(v4)
+
+            if table.find(SavedSettings, v3) then
+                SaveSetting:FireServer(v3, v4)
+            end
+        end
+    end
+end
+
+function u271.getMode(a1) -- Line: 517; upvalues: u273 (val); types: a1: string
+    return u273[a1]
+end
+
+function u271.setMode(a1, a2)
+    -- Line: 521
+    -- upvalues: u302 (val), u273 (val), u277 (val), RowView (val), u278 (ref), fit (ref), SavedSettings (val)
+    -- upvalues: SaveSetting (val)
+    -- types: a1: string, a2: string
+    local Description, description, descriptions, v1
+    local v2 = nil
+    local v3 = nil
+    local v4, v5 = a1, a2
+
+    for i, j in u302, v2, v3 do
+        if j.key == v4 and j.modes and j.choices then
+            v1 = table.find(j.modes, v5)
+
+            if not v1 then
+                return
+            end
+
+            u273[v4] = v5
+
+            if u277[v4] then
+                RowView.drawCycle(u277[v4], j.choices, v1)
+
+                Description = u277[v4]:FindFirstChild("Description")
+                descriptions = j.descriptions or {}
+                description = descriptions[v5] or j.description
+                Description.Text = description
+
+                if u278 then
+                    task.spawn(fit)
+                end
+            end
+
+            j.apply(v1 ~= 1)
+
+            if table.find(SavedSettings, v4) then
+                SaveSetting:FireServer(v4, v5)
+            end
+        end
+    end
+end
+
+local function readSaved() -- Line: 549; upvalues: LocalPlayer (val), HttpService (val)
+    local Attribute = LocalPlayer:GetAttribute("SavedSettings")
+
+    if typeof(Attribute) ~= "string" then
+        return {}
+    end
+
+    local success, err = pcall(HttpService.JSONDecode, HttpService, Attribute)
+
+    if success and typeof(err) == "table" then
+        return err
+    end
+
+    warn((("SettingsHandler: couldn't read saved settings: %*"):format(err)))
+
+    return {}
+end
+
+local u426 = Color3.fromRGB(255, 255, 255)
+local u431 = Color3.fromRGB(88, 54, 40)
+local u432 = {}
+
+local function textHeight(a1, a2, a3)
+    -- Line: 579
+    -- upvalues: u432 (val), TextService (val)
+    -- types: a1: userdata, a2: number, a3: number
+    local v1 = ("%*|%*|%*"):format(a1.Text, a2, (math.floor(a3)))
+
+    if u432[v1] then
+        return u432[v1]
+    end
+
+    local GetTextBoundsParams = Instance.new("GetTextBoundsParams")
+    GetTextBoundsParams.Text = a1.Text
+    GetTextBoundsParams.Font = a1.FontFace
+    GetTextBoundsParams.Size = a2
+    GetTextBoundsParams.Width = math.max(a3, 1)
+    local success, err = pcall(TextService.GetTextBoundsAsync, TextService, GetTextBoundsParams)
+
+    if not success then
+        warn((("SettingsHandler: couldn't measure \"%*\": %*"):format(a1.Text, err)))
+        return a2 + 4
+    end
+
+    u432[v1] = (math.ceil(err.Y))
+
+    return u432[v1]
+end
+
+local function layoutRow(a1, a2, a3, a4, a5)
+    -- Line: 605
+    -- upvalues: textHeight (val)
+    -- types: a1: userdata, a2: number, a3: number, a4: boolean, a5: boolean
+    local v1
+    local v2 = a2 < 380
+    local v3 = math.min(a3 - 24, 34)
+    local v4 = v3 + 12 + 12
+    local v5 = if not v2 then Vector2.new(116, 36) else Vector2.new(96, 32)
+    local v6 = if not v2 then Vector2.new(84, 32) else Vector2.new(68, 28)
+    local X = if not a1.Choice.Visible then v6.X else v5.X
+    local v7 = a2 - v4 - X - 12 - 10
+    local v8 = a3 - 8
+    a1.Icon.Visible = true
+    a1.Icon.Position = UDim2.new(0, 12, 0.5, 0)
+    a1.Icon.Size = UDim2.fromOffset(v3, v3)
+    a1.Toggle.Size = UDim2.fromOffset(v6.X, v6.Y)
+    a1.Toggle.Position = UDim2.new(1, -12, 0.5, 0)
+    a1.Choice.Size = UDim2.fromOffset(v5.X, v5.Y)
+    a1.Choice.Position = UDim2.new(1, -12, 0.5, 0)
+    v6 = math.min(textHeight(a1.Label, if not a4 then if not a5 then 24 else 21 else 19, v7), v8)
+    v5 = textHeight(a1.Description, if not a4 then if not a5 then 16 else 14 else 13, v7)
+
+    if v8 < v6 + v5 then
+        v5 = 0
+    end
+
+    v8 = math.floor((a3 - v6 - v5) / 2)
+    a1.Label.TextSize = v2
+    a1.Label.TextWrapped = true
+    a1.Label.TextYAlignment = Enum.TextYAlignment.Center
+    a1.Label.Position = UDim2.fromOffset(v4, v8)
+    a1.Label.Size = UDim2.fromOffset(v7, v6)
+    a1.Description.Visible = v5 > 0
+    a1.Description.TextSize = v1
+    a1.Description.TextWrapped = true
+    a1.Description.TextYAlignment = Enum.TextYAlignment.Top
+    a1.Description.Position = UDim2.fromOffset(v4, v8 + v6)
+    a1.Description.Size = UDim2.fromOffset(v7, v5)
+end
+
+function fit()
+    -- Line: 649
+    -- upvalues: SettingsGui (val), UIScale (val), Title (val), Well (val), Rail (val), List (val), u277 (val)
+    -- upvalues: u74 (val), layoutRow (val), UIGridLayout (val), u65 (val), u61 (val)
+    local v1, v2, v3
+    local v4 = SettingsGui.AbsoluteSize / math.max(UIScale.Scale, 0.01)
+    Title.Size = UDim2.new(1, -32, 0, if not (v4.Y < 340) then 48 else 40)
+    Well.Position = UDim2.new(0.5, 0, 0, v2 + 20)
+    Well.Size = UDim2.new(1, -32, 1, -(v2 + 32))
+    Rail.Visible = false
+    List.Position = UDim2.fromOffset(8, 8)
+    List.Size = UDim2.new(1, -16, 1, -16)
+    v2 = v4.X - 32 - 16 - 4 - 16
+    v4 = if not v1 then 66 else 58
+    local v5 = if not v1 then 88 else 70
+    local v6 = math.floor((v2 - ((if not (v2 >= 488) then 1 else 2) - 1) * 8) / v3)
+    local v7 = 0
+    local v8 = nil
+    local v9 = nil
+
+    for i, j in u277, v8, v9 do
+        if j.Parent ~= u74 then
+            j.Size = UDim2.new(1, 0, 0, v4)
+            layoutRow(j, v2, v4, v1, false)
+        else
+            if j.Visible then
+                v7 = v7 + 1
+            end
+
+            layoutRow(j, v6, v5, v1, true)
+        end
+    end
+
+    v2 = math.ceil(v7 / v3)
+    UIGridLayout.CellSize = UDim2.fromOffset(v6, v5)
+    UIGridLayout.CellPadding = UDim2.fromOffset(8, 8)
+    u74.Size = UDim2.new(1, 0, 0, v2 * v5 + math.max(v2 - 1, 0) * 8)
+    u74.Visible = v7 > 0
+    u65.Visible = v7 > 0
+    local v10 = {u61, u65}
+    v8 = nil
+    v9 = nil
+
+    for k, n in v10, v8, v9 do
+        n.TextSize = if not v1 then 21 else 18
+        n.Size = UDim2.new(1, 0, 0, 26)
+    end
+end
+
+local function showTab(a1)
+    -- Line: 697
+    -- upvalues: u276 (ref), u302 (val), u277 (val), u275 (val), u426 (val), u431 (val), List (val)
+    -- types: a1: string
+    local Edge, Label, UIStroke, v1
+    u276 = a1
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in u302, v2, v3 do
+        v1 = u277[j.key]
+
+        if v1 then
+            v1.Visible = not j.available or j.available()
+        end
+    end
+
+    v2 = nil
+    v3 = nil
+
+    for k, n in u275, v2, v3 do
+        v1 = k == a1
+        Label = n:FindFirstChild("Label")
+        n.BackgroundTransparency = if not v1 then 1 else 0
+        Edge = n:FindFirstChild("Edge")
+        Edge.Transparency = if not v1 then 1 else 0
+        UIStroke = Label:FindFirstChildOfClass("UIStroke")
+        UIStroke.Transparency = if not v1 then 1 else 0
+        Label.TextColor3 = if not v1 then u431 else u426
+    end
+
+    List.CanvasPosition = Vector2.zero
+end
+
+local u454 = Color3.fromRGB(255, 190, 60)
+
+function u271.openAt(a1)
+    -- Line: 727
+    -- upvalues: u278 (ref), fit (ref), u277 (val), showTab (val), u274 (val), List (val), UIScale (val)
+    -- upvalues: RowTemplate (val), u454 (val)
+    -- types: a1: string
+    if not u278 then
+        return
+    end
+
+    task.spawn(fit)
+
+    if not u278.isOpen() then
+        u278.open()
+    end
+
+    local u13 = u277[a1]
+
+    if not u13 then
+        return
+    end
+
+    showTab(u274[a1])
+
+    local function scrollToRow() -- Line: 742; upvalues: List (upval), u13 (val), UIScale (upval)
+        List.CanvasPosition = Vector2.new(0, (math.max((u13.AbsolutePosition.Y - List.AbsolutePosition.Y) / math.max(UIScale.Scale, 0.01) + List.CanvasPosition.Y - 4, 0)))
+    end
+
+    task.delay(0.1, scrollToRow)
+    task.delay(0.35, scrollToRow)
+
+    local UIStroke = u13:FindFirstChildOfClass("UIStroke")
+    local UIStroke_2 = RowTemplate:FindFirstChildOfClass("UIStroke")
+    UIStroke.Color = u454
+    UIStroke.Thickness = UIStroke_2.Thickness * 2.5
+
+    task.delay(
+        1.5,
+        function() -- Line: 754; upvalues: UIStroke (val), UIStroke_2 (val)
+            UIStroke.Color = UIStroke_2.Color
+            UIStroke.Thickness = UIStroke_2.Thickness
+        end
+    )
+end
+
+function u271.toggle() -- Line: 761; upvalues: u278 (ref), fit (ref)
+    if u278.isOpen() then
+        u278.close()
+        return
+    end
+
+    task.spawn(fit)
+    u278.open()
+end
+
+function u271.init(a1)
+    -- Line: 772
+    -- upvalues: u278 (ref), Util (val), SettingsGui (val), List (val), readSaved (val), SoundEffects (val), u302 (val)
+    -- upvalues: u272 (val), RowTemplate (val), u274 (val), u51 (val), u74 (val), u277 (val), u273 (val), RowView (val)
+    -- upvalues: u271 (val), SavedSettings (val), u287 (val), TabTemplate (val), Rail (val), u275 (val), showTab (val)
+    -- upvalues: fit (ref), u276 (ref), BoardHide (val), LocalPlayer (val), RoleConfig (val), u378 (val)
+    -- upvalues: ReplicatedStorage (val), Show (val), showNightNote (val), SlowPrompt (val), FullPerformance (val)
+    -- upvalues: ToppingCullHandler (val)
+    local Description, Description_2, Icon, Icon_2, Label, Label_2, default, defaultMode, description, descriptions,
+        v1, v2
+    u278 = Util.newPanel("SettingsGui", SettingsGui)
+    local UIPadding = List:FindFirstChildOfClass("UIPadding")
+
+    Util.fitCanvas(List)
+
+    local function updateScrollbar() -- Line: 781; upvalues: List (upval), UIPadding (val)
+        local v1
+        local Y = List.AbsoluteCanvasSize.Y
+        local v2 = if not (List.AbsoluteWindowSize.Y + 1 < Y) then 0 else 4
+        List.ScrollBarThickness = v2
+        UIPadding.PaddingRight = UDim.new(0, if not v1 then 2 else 10)
+    end
+
+    ;(List:GetPropertyChangedSignal("AbsoluteCanvasSize")):Connect(updateScrollbar)
+    ;(List:GetPropertyChangedSignal("AbsoluteWindowSize")):Connect(updateScrollbar)
+
+    local v3 = readSaved()
+    SoundEffects.init()
+
+    if v3.SoundEffects == nil and typeof(v3.SfxVolume) == "number" then
+        v3.SoundEffects = 0 < v3.SfxVolume
+    end
+
+    local v4 = nil
+    local v5 = nil
+
+    for i, j in u302, v4, v5 do
+        if not j.shown or j.shown() then
+            v2 = RowTemplate:Clone()
+            v2.Name = j.key
+            v2.LayoutOrder = i
+            Label_2 = v2:FindFirstChild("Label")
+            Label_2.Text = j.label
+            Icon_2 = v2:FindFirstChild("Icon")
+            Icon_2.Text = j.icon
+            Description = v2:FindFirstChild("Description")
+            Description.Text = j.description
+            v2.Visible = not j.available or j.available()
+            u274[j.key] = j.tab
+            v2.Parent = if not u51[j.tab] then u74 else List
+            u277[j.key] = v2
+
+            if not j.modes or not j.choices then
+                default = if not j.read then
+                    if typeof(v3[j.key]) ~= "boolean" then
+                        j.default
+                    else
+                        if not table.find(SavedSettings, j.key) then
+                            j.default
+                        else
+                            v3[j.key]
+                else
+                    j.read()
+                u272[j.key] = default
+
+                RowView.setup(v2, j.choices)
+                RowView.draw(v2, j.choices, default, true)
+                j.apply(default)
+
+                Util.bindTap(
+                    v2,
+                    function() -- Line: 848; upvalues: Util (upval), j (val), u271 (upval), u272 (upval)
+                        Util.click()
+
+                        if j.intercept and j.intercept() then
+                            return
+                        end
+
+                        if j.onTap then
+                            j.onTap()
+                            return
+                        end
+
+                        u271.set(j.key, not u272[j.key])
+                    end
+                )
+            else
+                local modes = j.modes
+                v1 = v3[j.key]
+                defaultMode = if typeof(v1) ~= "string" then
+                    j.defaultMode or modes[1]
+                else
+                    if not table.find(modes, v1) then j.defaultMode or modes[1] else v1
+                v1 = table.find(modes, defaultMode) or 1
+                u273[j.key] = defaultMode
+                Description_2 = v2:FindFirstChild("Description")
+                descriptions = j.descriptions or {}
+                description = descriptions[defaultMode] or j.description
+                Description_2.Text = description
+
+                RowView.setup(v2, j.choices)
+                RowView.drawCycle(v2, j.choices, v1, true)
+                j.apply(v1 ~= 1)
+
+                Util.bindTap(
+                    v2,
+                    function() -- Line: 830; upvalues: Util (upval), u271 (upval), j (val), modes (val), u273 (upval)
+                        Util.click()
+                        u271.setMode(j.key, modes[(table.find(modes, u273[j.key]) or 0) % #modes + 1])
+                    end
+                )
+            end
+        else
+            u272[j.key] = false
+        end
+    end
+
+    for k, n in u287 do
+        v3 = TabTemplate:Clone()
+        v3.Name = n.id
+        v3.LayoutOrder = k
+        Icon = v3:FindFirstChild("Icon")
+        Icon.Text = n.icon
+        Label = v3:FindFirstChild("Label")
+        Label.Text = n.label
+        v3.Visible = true
+        v3.Parent = Rail
+        u275[n.id] = v3
+
+        v3.Activated:Connect(function() -- Line: 872; upvalues: Util (upval), showTab (upval), n (val), fit (upval)
+            Util.click()
+            showTab(n.id)
+            fit()
+        end)
+    end
+
+    showTab(u276)
+    task.spawn(fit)
+
+    BoardHide.init(function()
+        -- Line: 883
+        -- upvalues: u277 (upval), BoardHide (upval), u272 (upval), RowView (upval), fit (upval)
+        local HideFromBoards = u277.HideFromBoards
+
+        if not HideFromBoards then
+            return
+        end
+
+        local Description = HideFromBoards:FindFirstChild("Description")
+        local v1 = BoardHide.description()
+        local v2 = BoardHide.available()
+        u272.HideFromBoards = BoardHide.isOn()
+
+        RowView.draw(HideFromBoards, BoardHide.CHOICES, u272.HideFromBoards)
+
+        if HideFromBoards.Visible ~= v2 or Description.Text ~= v1 then
+            Description.Text = v1
+            HideFromBoards.Visible = v2
+
+            task.spawn(fit)
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal(RoleConfig.OwnedAttribute)):Connect(function()
+        -- Line: 898
+        -- upvalues: u378 (upval), u277 (upval), LocalPlayer (upval), RoleConfig (upval), fit (upval)
+        local Attribute, v1, v2
+        local v3 = nil
+        local v4 = nil
+
+        for i, j in u378, v3, v4 do
+            if u277[i] then
+                v1 = u277[i]
+                Attribute = LocalPlayer:GetAttribute(RoleConfig.OwnedAttribute)
+                v2 = false
+
+                if typeof(Attribute) == "string" then
+                    v2 = table.find(string.split(Attribute, ","), j) ~= nil
+                end
+
+                v1.Visible = v2
+            end
+        end
+
+        task.spawn(fit)
+    end)
+
+    ;(ReplicatedStorage:GetAttributeChangedSignal(Show.WeatherAttribute)):Connect(showNightNote)
+    ;(ReplicatedStorage:GetAttributeChangedSignal(Show.SkyAttribute)):Connect(showNightNote)
+    ;(SettingsGui:GetPropertyChangedSignal("AbsoluteSize")):Connect(fit)
+
+    SlowPrompt.start({
+        isOn = function() -- Line: 912; upvalues: u271 (upval)
+            return u271.get("PerformanceMode")
+        end,
+        turnOn = function() -- Line: 915; upvalues: u271 (upval)
+            u271.set("PerformanceMode", true)
+        end,
+    })
+
+    FullPerformance.start({
+        enter = function()
+            -- Line: 922
+            -- upvalues: ToppingCullHandler (upval), LocalPlayer (upval), u277 (upval), RowView (upval)
+            ToppingCullHandler.setEnabled(false)
+            LocalPlayer:SetAttribute("GraphicsLow", false)
+            ToppingCullHandler.setFull(true)
+
+            if u277.PerformanceMode then
+                local Description = u277.PerformanceMode:FindFirstChild("Description")
+                Description.Text = "Full Performance: every butter at full quality"
+
+                RowView.drawFull(u277.PerformanceMode)
+            end
+        end,
+        leave = function()
+            -- Line: 932
+            -- upvalues: u272 (upval), ToppingCullHandler (upval), LocalPlayer (upval), u277 (upval), RowView (upval)
+            local v1 = u272.PerformanceMode == true
+            ToppingCullHandler.setFull(false)
+            ToppingCullHandler.setEnabled(v1)
+            LocalPlayer:SetAttribute("GraphicsLow", v1)
+
+            if u277.PerformanceMode then
+                local Description = u277.PerformanceMode:FindFirstChild("Description")
+                Description.Text = "High looks best, Low runs smoother"
+            end
+
+            if u277.PerformanceMode then
+                RowView.draw(
+                    u277.PerformanceMode,
+                    {"High", "Low"},
+                    u272.PerformanceMode == true
+                )
+            end
+        end,
+        isFull = ToppingCullHandler.isFull,
+        graphicsName = function() -- Line: 940; upvalues: u272 (upval)
+            if u272.PerformanceMode then
+                return "Low"
+            end
+
+            return "High"
+        end,
+    })
+end
+
+return u271
