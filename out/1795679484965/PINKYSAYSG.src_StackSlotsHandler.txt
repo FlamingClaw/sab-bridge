@@ -1,0 +1,332 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.StackSlotsHandler
+-- Decompile time: 82.53 ms
+
+local refresh
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = LocalPlayer:WaitForChild("PlayerGui")
+local MainGui = v1:WaitForChild("MainGui")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local PlotInfo = require(Modules:WaitForChild("PlotInfo"))
+local StackSlots = require(Modules:WaitForChild("StackSlots"))
+local PrettyNumber = require(Modules:WaitForChild("PrettyNumber"))
+local u50 = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("BuyStackSlots")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local u67 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local State = require((script.Parent:WaitForChild("VirtualCursorHandler")):WaitForChild("State"))
+local StackSlotsGui = MainGui:WaitForChild("StackSlotsGui")
+local v2 = StackSlotsGui:WaitForChild("Well")
+local Body = v2:WaitForChild("Body")
+local NoteLabel = v2:WaitForChild("NoteLabel")
+local PipsLabel = v2:WaitForChild("PipsLabel")
+local Pips = v2:WaitForChild("Pips")
+local BuyButton = v2:WaitForChild("BuyButton")
+local u113 = BuyButton:WaitForChild("PriceLabel")
+local StackSlotsPlateButton = v1:WaitForChild("StackSlotsPlateButton")
+local u145 = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(205, 205, 210)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(160, 160, 168)),
+    (ColorSequenceKeypoint.new(1, Color3.fromRGB(125, 125, 133))),
+})
+local u150 = Color3.fromRGB(86, 86, 92)
+local u162 = ColorSequence.new(Color3.fromRGB(255, 252, 245), Color3.fromRGB(246, 236, 220))
+local u167 = Color3.fromRGB(214, 186, 152)
+local v3 = {}
+local Color = BuyButton:WaitForChild("UIGradient").Color
+local Color_2 = BuyButton:WaitForChild("UIStroke").Color
+local u179 = nil
+local u180 = false
+local u181 = nil
+
+local function myPlot() -- Line: 65; upvalues: LocalPlayer (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+
+    if v1 and v1:IsA("Model") then
+        return v1
+    end
+
+    return nil
+end
+
+local function getFloors() -- Line: 72; upvalues: LocalPlayer (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = if not v1 then nil else if not v1:IsA("Model") then nil else v1
+
+    if v2 then
+        return v2:GetAttribute("FloorsUnlocked") or 1
+    end
+
+    return 1
+end
+
+local function getMoney() -- Line: 78; upvalues: LocalPlayer (val)
+    local MoneyValue = LocalPlayer:FindFirstChild("MoneyValue")
+
+    if MoneyValue and MoneyValue:IsA("NumberValue") then
+        return MoneyValue.Value
+    end
+
+    return 0
+end
+
+local function setBuyLook(a1)
+    -- Line: 84
+    -- upvalues: BuyButton (val), Color (val), u145 (val), Color_2 (val), u150 (val), u113 (val)
+    -- types: a1: boolean
+    local UIGradient = BuyButton:FindFirstChild("UIGradient")
+    UIGradient.Color = if not a1 then u145 else Color
+    local v1 = if not a1 then u150 else Color_2
+    BuyButton:FindFirstChild("UIStroke").Color = v1
+    local UIStroke = u113:FindFirstChildOfClass("UIStroke")
+
+    if UIStroke then
+        UIStroke.Color = v1
+    end
+end
+
+local function refreshPips(a1, a2)
+    -- Line: 99
+    -- upvalues: StackSlots (val), Pips (val), Color (val), u162 (val), u145 (val), Color_2 (val), u167 (val)
+    -- upvalues: u150 (val)
+    -- types: a1: number, a2: number
+    local UIGradient, UIStroke, v1
+    local v2 = #StackSlots.packs
+    local v3, v4 = a1, a2
+
+    for i = 1, v2 do
+        v1 = Pips:FindFirstChild((tostring(i)))
+
+        if v1 then
+            UIGradient = v1:FindFirstChildOfClass("UIGradient")
+            UIStroke = v1:FindFirstChildOfClass("UIStroke")
+            UIGradient.Color = if not (i <= v3) then if not (i <= v4) then u145 else u162 else Color
+            UIStroke.Color = if not (i <= v3) then if not (i <= v4) then u150 else u167 else Color_2
+            v1.BackgroundTransparency = if not (v4 < i) then 0 else 0.55
+            UIStroke.Transparency = if not (v4 < i) then 0 else 0.55
+        end
+    end
+end
+
+local function packsOnFloor(a1) -- Line: 115; upvalues: StackSlots (val); types: a1: number
+    return (StackSlots.getAllowedPacks(a1)) - StackSlots.getAllowedPacks(a1 - 1)
+end
+
+local function refreshCard()
+    -- Line: 120
+    -- upvalues: PlotInfo (val), LocalPlayer (val), StackSlots (val), refreshPips (val), Body (val), PipsLabel (val)
+    -- upvalues: NoteLabel (val), u113 (val), BuyButton (val), u145 (val), u150 (val), PrettyNumber (val), Color (val)
+    -- upvalues: Color_2 (val)
+    local v1 = PlotInfo.getStackCapacity(LocalPlayer)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v2 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v3 = if not v2 then nil else if not v2:IsA("Model") then nil else v2
+    local v4 = v3 and v3:GetAttribute("FloorsUnlocked") or 1
+    v3 = math.floor((tonumber((LocalPlayer:GetAttribute("StackPacks")))) or 0)
+    local v5 = StackSlots.getAllowedPacks(v4)
+    v2 = StackSlots.getNextPack(v3)
+    local v6 = #StackSlots.packs
+
+    refreshPips(v3, v5)
+
+    if not v2 then
+        Body.Text = ("Stack <b>%*</b> slots"):format(v1)
+        PipsLabel.Text = ("All %* packs bought"):format(v6)
+        NoteLabel.Text = "Your stack is maxed out!"
+        u113.Text = "Maxed!"
+        local UIGradient = BuyButton:FindFirstChild("UIGradient")
+        UIGradient.Color = u145
+        BuyButton:FindFirstChild("UIStroke").Color = u150
+        local UIStroke = u113:FindFirstChildOfClass("UIStroke")
+
+        if UIStroke then
+            UIStroke.Color = u150
+        end
+
+        return
+    end
+
+    PipsLabel.Text = ("%* of %* packs bought"):format(math.min(v3, v5), v5)
+
+    if v4 < v2.floor then
+        Body.Text = ("Stack <b>%*</b> slots"):format(v1)
+        local floor = v2.floor
+        local floor_2 = v2.floor
+        NoteLabel.Text = ("Buy Floor %* to unlock %* more packs"):format(floor, (StackSlots.getAllowedPacks(floor_2)) - (StackSlots.getAllowedPacks(floor_2 - 1)))
+        u113.Text = ("Unlock Floor %*"):format(v2.floor)
+        local UIGradient_2 = BuyButton:FindFirstChild("UIGradient")
+        UIGradient_2.Color = u145
+        BuyButton:FindFirstChild("UIStroke").Color = u150
+        v5 = u113:FindFirstChildOfClass("UIStroke")
+
+        if v5 then
+            v5.Color = u150
+        end
+
+        return
+    end
+
+    v4 = LocalPlayer:FindFirstChild("MoneyValue")
+    v3 = v2.price <= (if not v4 then 0 else if not v4:IsA("NumberValue") then 0 else v4.Value)
+    Body.Text = ("Stack <b>%*</b> → <font color=\"#3C9B46\"><b>%*</b></font>"):format(v1, v1 + StackSlots.SLOTS_PER_PACK)
+    NoteLabel.Text = ("Each pack adds +%* slots"):format(StackSlots.SLOTS_PER_PACK)
+    local v7 = if not v3 then
+        ("Need $%*"):format((PrettyNumber(v2.price)))
+    else
+        ("Buy $%*"):format((PrettyNumber(v2.price)))
+    u113.Text = v7
+    local UIGradient_3 = BuyButton:FindFirstChild("UIGradient")
+    UIGradient_3.Color = if not v3 then u145 else Color
+    v2 = if not v3 then u150 else Color_2
+    BuyButton:FindFirstChild("UIStroke").Color = v2
+    v1 = u113:FindFirstChildOfClass("UIStroke")
+
+    if v1 then
+        v1.Color = v2
+    end
+end
+
+function refresh()
+    -- Line: 159
+    -- upvalues: LocalPlayer (val), StackSlots (val), PlotInfo (val), StackSlotsPlateButton (val), u181 (ref)
+    -- upvalues: refresh (val), u179 (ref), StackSlotsGui (val), refreshCard (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = if not v1 then nil else if not v1:IsA("Model") then nil else v1
+    local Plate = v2 and v2:FindFirstChild("Plate")
+    v2 = StackSlots.getNextPack(tonumber((LocalPlayer:GetAttribute("StackPacks"))) or 0) ~= nil
+    v1 = PlotInfo.isStackRaiseLive()
+
+    if v1 then
+        v1 = false
+        local Plots_2 = workspace:FindFirstChild("Plots")
+        local v3 = Plots_2 and Plots_2:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+        local v4 = if not v3 then nil else if not v3:IsA("Model") then nil else v3
+
+        if 2 <= (v4 and v4:GetAttribute("FloorsUnlocked") or 1) then
+            v1 = v2
+        end
+    end
+
+    StackSlotsPlateButton.Adornee = if not Plate then
+        nil
+    else
+        if not Plate:IsA("BasePart") then nil else Plate
+    StackSlotsPlateButton.Enabled = v1 and StackSlotsPlateButton.Adornee ~= nil
+    v2 = Plate and Plate:FindFirstChild("CapacityGui")
+
+    if v2 and v2:IsA("BillboardGui") then
+        StackSlotsPlateButton.StudsOffsetWorldSpace = v2.StudsOffsetWorldSpace
+
+        if v2 ~= u181 then
+            u181 = v2
+            ;(v2:GetPropertyChangedSignal("StudsOffsetWorldSpace")):Connect(refresh)
+        end
+    end
+
+    if not v1 and u179 and u179.isOpen() then
+        u179.close()
+    end
+
+    if StackSlotsGui.Visible then
+        refreshCard()
+    end
+end
+
+local function openCard()
+    -- Line: 188
+    -- upvalues: PlotInfo (val), u67 (val), refreshCard (val), u179 (ref), BuyButton (val)
+    if not PlotInfo.isStackRaiseLive() then
+        return
+    end
+
+    u67.click()
+    refreshCard()
+    u179.open()
+    u67.focusGamepad(BuyButton)
+end
+
+local function buy()
+    -- Line: 197
+    -- upvalues: u180 (ref), u67 (val), BuyButton (val), u50 (val), SFX (val), refreshCard (val)
+    if u180 then
+        return
+    end
+
+    u180 = true
+    local v1 = u67.pending(BuyButton)
+    local success, err, v2 = pcall(u50.InvokeServer, u50)
+    u180 = false
+
+    v1()
+
+    if not success then
+        warn((("BuyStackSlots failed: %*"):format(err)))
+
+        err = false
+        v2 = "Couldn't buy that, try again!"
+    end
+
+    if not err and typeof(v2) == "string" then
+        u67.alert(v2)
+    end
+
+    v2 = (if not err then SFX:WaitForChild("FailedSound") else SFX:WaitForChild("BuySound")):Clone()
+    v2.Parent = workspace
+    v2.PlayOnRemove = true
+
+    v2:Destroy()
+    refreshCard()
+end
+
+local function watchPlot() -- Line: 226; upvalues: LocalPlayer (val), refresh (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = if not v1 then nil else if not v1:IsA("Model") then nil else v1
+
+    if v2 then
+        (v2:GetAttributeChangedSignal("FloorsUnlocked")):Connect(refresh)
+
+        v2.ChildAdded:Connect(function(a1) -- Line: 233; upvalues: refresh (upval); types: a1: userdata
+            if a1.Name == "Plate" then
+                refresh()
+            end
+        end)
+    end
+
+    refresh()
+end
+
+function v3.init(a1)
+    -- Line: 243
+    -- upvalues: StackSlotsGui (val), u179 (ref), u67 (val), StackSlotsPlateButton (val), openCard (val), State (val)
+    -- upvalues: BuyButton (val), buy (val), PlotInfo (val), refresh (val), LocalPlayer (val), watchPlot (val)
+    -- upvalues: refreshCard (val)
+    StackSlotsGui.Visible = false
+    u179 = u67.newPanel("StackSlots", StackSlotsGui)
+
+    StackSlotsPlateButton:WaitForChild("Button").Activated:Connect(openCard)
+    State.worldButton(StackSlotsPlateButton:WaitForChild("Button"), openCard)
+    BuyButton.Activated:Connect(buy)
+    PlotInfo.onStackRaiseChanged(refresh)
+    ;(LocalPlayer:GetAttributeChangedSignal("StackCapacity")):Connect(refresh)
+    ;(LocalPlayer:GetAttributeChangedSignal("StackPacks")):Connect(refresh)
+    ;(LocalPlayer:GetAttributeChangedSignal("StackMode")):Connect(refresh)
+    ;(LocalPlayer:GetAttributeChangedSignal("PlotNumber")):Connect(watchPlot)
+
+    task.spawn(function() -- Line: 257; upvalues: LocalPlayer (upval), StackSlotsGui (upval), refreshCard (upval)
+        (LocalPlayer:WaitForChild("MoneyValue")).Changed:Connect(function()
+            -- Line: 260
+            -- upvalues: StackSlotsGui (upval), refreshCard (upval)
+            if StackSlotsGui.Visible then
+                refreshCard()
+            end
+        end)
+    end)
+
+    watchPlot()
+end
+
+return v3
