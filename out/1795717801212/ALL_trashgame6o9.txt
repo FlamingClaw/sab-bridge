@@ -1,0 +1,17 @@
+#1795717801212 FlamedYou2 OK in 0.00s
+FlamedYou2	team errors	0		| CHURN ERR lines	0	| running	true	| mem	54MB lua	| guard	PromptProductPurchaseRequested
+
+#1795717801212 Lightning_God121 OK in 0.00s
+Lightning_God121	team errors	0		| CHURN ERR lines	0	| running	true	| mem	58MB lua	| guard	
+
+#1795717801212 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team errors	0		| CHURN ERR lines	0	| running	true	| mem	68MB lua	| guard	FinishWaxOffer
+
+#1795717801212 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team errors	0		| CHURN ERR lines	0	| running	true	| mem	53MB lua	| guard	FinishWaxOffer
+
+#1795717801212 o_oFlame3 OK in 0.00s
+o_oFlame3	team errors	0		| CHURN ERR lines	0	| running	true	| mem	87MB lua	| guard	FinishWaxOffer
+
+#1795717801212 trashgame6o9 OK in 0.00s
+trashgame6o9	team errors	0		| CHURN ERR lines	0	| running	true	| mem	61MB lua	| guard	FinishWaxOffer
