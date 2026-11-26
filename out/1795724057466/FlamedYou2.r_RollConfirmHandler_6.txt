@@ -1,0 +1,350 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.RollConfirmHandler
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.RollConfirmHandler
+-- Decompile time: 8.30 ms
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local RollConfirmGui = LocalPlayer.PlayerGui:WaitForChild("MainGui"):WaitForChild("RollConfirmGui")
+local u35 = RollConfirmGui:WaitForChild("Dialog")
+local RollButton = u35:WaitForChild("RollButton")
+local KeepButton = u35:WaitForChild("KeepButton")
+local DontAskButton = u35:WaitForChild("DontAskButton")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local u70 = require((script.Parent:WaitForChild("EditStackHandler")):WaitForChild("View"))
+local SettingsHandler = require(script.Parent:WaitForChild("SettingsHandler"))
+local Util = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local RollConfirmAsk = Remotes:WaitForChild("RollConfirmAsk")
+local RollConfirmAnswer = Remotes:WaitForChild("RollConfirmAnswer")
+local u114 = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("UIClickSound"):Clone()
+u114.Parent = workspace
+local u121 = Color3.fromRGB(240, 96, 90)
+local u126 = Color3.fromRGB(255, 252, 244)
+local u127 = {
+    newBest = "That's a new best!",
+    best = "That's your best butter!",
+    top10 = "That's a top 10 butter on your stack!",
+    upgrade = "That's better than one of yours!",
+}
+local u128 = {
+    Mythic = "#D62A64",
+    Celestial = "#5C48D4",
+    Divine = "#D85A50",
+    Dream = "#B07A30",
+    ["Sugar Rush"] = "#C2449A",
+    Picnic = "#2A9D8F",
+    Dotonbori = "#E0604C",
+    Limited = "#C81EB4",
+}
+local v1 = {}
+local u138 = nil
+local u139 = 0
+local u140 = 0
+local u141 = false
+local u142 = false
+local u143 = nil
+
+local function drawDontAsk() -- Line: 77; upvalues: DontAskButton (val), u142 (ref), u121 (val), u126 (val)
+    local v1 = if not u142 then u126 else u121
+    DontAskButton.Check.BackgroundColor3 = v1
+    DontAskButton.Check.Tick.Visible = u142
+end
+
+local function applyDontAsk() -- Line: 83; upvalues: u142 (ref), SettingsHandler (val), Util (val)
+    if not u142 then
+        return
+    end
+
+    u142 = false
+    SettingsHandler.setMode("RollConfirmMode", "Off")
+    Util.alert("Okay, no more asking! Turn it back on in Settings.")
+end
+
+local function myPlot() -- Line: 91; upvalues: LocalPlayer (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    return Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+end
+
+local function close()
+    -- Line: 97
+    -- upvalues: RollConfirmGui (val), u138 (ref), u140 (ref), u143 (ref), GuiService (val)
+    RollConfirmGui.Visible = false
+    u138 = nil
+    u140 = u140 + 1
+
+    if u143 then
+        u143:Disconnect()
+
+        u143 = nil
+    end
+
+    if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(RollConfirmGui) then
+        GuiService.SelectedObject = nil
+    end
+end
+
+local function pullLever() -- Line: 113; upvalues: LocalPlayer (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local Lever = v1 and v1:FindFirstChild("Lever")
+    v1 = Lever and Lever:FindFirstChild("Wheel")
+    local ProximityPrompt = v1 and v1:FindFirstChildWhichIsA("ProximityPrompt")
+
+    if ProximityPrompt and ProximityPrompt.Enabled then
+        ProximityPrompt:InputHoldBegin()
+        task.wait(ProximityPrompt.HoldDuration + 0.05)
+        ProximityPrompt:InputHoldEnd()
+    end
+end
+
+local function open(a1, a2)
+    -- Line: 126
+    -- upvalues: SquishyInfo (val), u138 (ref), RollConfirmGui (val), u140 (ref), u143 (ref), GuiService (val)
+    -- upvalues: u128 (val), u139 (ref), u142 (ref), DontAskButton (val), u121 (val), u126 (val), u70 (val), u35 (val)
+    -- upvalues: u127 (val), RollButton (val), LocalPlayer (val), Util (val), KeepButton (val)
+    -- types: a1: string, a2: string?
+    local v1 = SquishyInfo[a1]
+
+    if v1 and u138 ~= a1 then
+        RollConfirmGui.Visible = false
+        u138 = nil
+        u140 = u140 + 1
+
+        if u143 then
+            u143:Disconnect()
+
+            u143 = nil
+        end
+
+        if GuiService.SelectedObject then
+            local v2 = RollConfirmGui
+
+            if GuiService.SelectedObject:IsDescendantOf(v2) then
+                GuiService.SelectedObject = nil
+            end
+        end
+
+        u140 = u140 + 1
+        local u28 = u140
+        local v3 = u128[v1.rarity] or "#FFFFFF"
+        u138 = a1
+        u139 = os.clock() + 0.75
+        u142 = false
+        local v4 = if not u142 then u126 else u121
+        DontAskButton.Check.BackgroundColor3 = v4
+        DontAskButton.Check.Tick.Visible = u142
+
+        u70.showModel(u35.IconWell.Icon, a1)
+
+        u35.QuestionLabel.Text = ("Roll away your <b>%*</b> (<font color=\"%*\">%*</font>)?"):format(v1.displayName, v3, v1.rarity)
+        u35.NoteLabel.Text = u127[a2 or "newBest"] or "That's a new best!"
+        RollButton.Lock.Visible = true
+
+        task.delay(
+            0.75,
+            function() -- Line: 146; upvalues: u140 (upval), u28 (val), RollButton (upval)
+                if u140 == u28 then
+                    RollButton.Lock.Visible = false
+                end
+            end
+        )
+
+        v1 = workspace:FindFirstChild("Plots")
+        v3 = v1 and v1:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+        local RolledSquishy = v3 and v3:FindFirstChild("RolledSquishy")
+
+        if RolledSquishy then
+            u143 = RolledSquishy.ChildRemoved:Connect(function(a1_2)
+                -- Line: 157
+                -- upvalues: a1 (val), u140 (upval), u28 (val), RollConfirmGui (upval), u138 (upval), u143 (upval)
+                -- upvalues: GuiService (upval)
+                if a1_2.Name == a1 and u140 == u28 then
+                    RollConfirmGui.Visible = false
+                    u138 = nil
+                    u140 = u140 + 1
+
+                    if u143 then
+                        u143:Disconnect()
+
+                        u143 = nil
+                    end
+
+                    if GuiService.SelectedObject then
+                        local v1 = RollConfirmGui
+
+                        if GuiService.SelectedObject:IsDescendantOf(v1) then
+                            GuiService.SelectedObject = nil
+                        end
+                    end
+                end
+            end)
+        end
+
+        RollConfirmGui.Visible = true
+
+        if Util.steering() then
+            GuiService.SelectedObject = KeepButton
+        end
+    end
+end
+
+local function roll()
+    -- Line: 172
+    -- upvalues: u138 (ref), u141 (ref), u139 (ref), u142 (ref), SettingsHandler (val), Util (val), RollConfirmGui (val)
+    -- upvalues: u140 (ref), u143 (ref), GuiService (val), RollConfirmAnswer (val), pullLever (val)
+    local u0 = u138
+
+    if u0 and not u141 and not (os.clock() < u139) then
+        u141 = true
+
+        if u142 then
+            u142 = false
+            SettingsHandler.setMode("RollConfirmMode", "Off")
+            Util.alert("Okay, no more asking! Turn it back on in Settings.")
+        end
+
+        RollConfirmGui.Visible = false
+        u138 = nil
+        u140 = u140 + 1
+
+        if u143 then
+            u143:Disconnect()
+
+            u143 = nil
+        end
+
+        if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(RollConfirmGui) then
+            GuiService.SelectedObject = nil
+        end
+
+        local success, err = pcall(function() -- Line: 180; upvalues: RollConfirmAnswer (upval), u0 (val)
+            return RollConfirmAnswer:InvokeServer(u0)
+        end)
+
+        if not success then
+            warn((("RollConfirmHandler: answer failed: %*"):format(err)))
+        elseif err then
+            pullLever()
+        end
+
+        u141 = false
+    end
+end
+
+local function keep()
+    -- Line: 193
+    -- upvalues: u138 (ref), u142 (ref), SettingsHandler (val), Util (val), RollConfirmGui (val), u140 (ref), u143 (ref)
+    -- upvalues: GuiService (val)
+    if not u138 then
+        return
+    end
+
+    if u142 then
+        u142 = false
+        SettingsHandler.setMode("RollConfirmMode", "Off")
+        Util.alert("Okay, no more asking! Turn it back on in Settings.")
+    end
+
+    RollConfirmGui.Visible = false
+    u138 = nil
+    u140 = u140 + 1
+
+    if u143 then
+        u143:Disconnect()
+
+        u143 = nil
+    end
+
+    if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(RollConfirmGui) then
+        GuiService.SelectedObject = nil
+    end
+end
+
+local function bindButton(a1, a2) -- Line: 200; upvalues: u114 (val); types: a1: userdata, a2: function
+    a1.Activated:Connect(function() -- Line: 201; upvalues: u114 (upval), a2 (val)
+        u114:Play()
+        a2()
+    end)
+end
+
+function v1.init(a1)
+    -- Line: 207
+    -- upvalues: RollConfirmGui (val), KeepButton (val), keep (val), u114 (val), RollButton (val), roll (val)
+    -- upvalues: DontAskButton (val), u142 (ref), u121 (val), u126 (val), UserInputService (val), u138 (ref)
+    -- upvalues: SettingsHandler (val), Util (val), u140 (ref), u143 (ref), GuiService (val), RollConfirmAsk (val)
+    -- upvalues: open (val)
+    RollConfirmGui.Visible = false
+    RollConfirmGui.Selectable = false
+    local u6 = keep
+
+    KeepButton.Activated:Connect(function() -- Line: 201; upvalues: u114 (upval), u6 (val)
+        u114:Play()
+        u6()
+    end)
+
+    local function u13() -- Line: 214; upvalues: roll (upval)
+        task.spawn(roll)
+    end
+
+    RollButton.Activated:Connect(function() -- Line: 201; upvalues: u114 (upval), u13 (val)
+        u114:Play()
+        u13()
+    end)
+
+    local v1 = DontAskButton
+
+    local function u20() -- Line: 217; upvalues: u142 (upval), DontAskButton (upval), u121 (upval), u126 (upval)
+        u142 = not u142
+        local v1 = if not u142 then u126 else u121
+        DontAskButton.Check.BackgroundColor3 = v1
+        DontAskButton.Check.Tick.Visible = u142
+    end
+
+    v1.Activated:Connect(function() -- Line: 201; upvalues: u114 (upval), u20 (val)
+        u114:Play()
+        u20()
+    end)
+
+    UserInputService.InputBegan:Connect(function(a1)
+        -- Line: 222
+        -- upvalues: RollConfirmGui (upval), u138 (upval), u142 (upval), SettingsHandler (upval), Util (upval)
+        -- upvalues: u140 (upval), u143 (upval), GuiService (upval)
+        if a1.KeyCode == Enum.KeyCode.ButtonB and RollConfirmGui.Visible then
+            if not u138 then
+                return
+            end
+
+            if u142 then
+                u142 = false
+                SettingsHandler.setMode("RollConfirmMode", "Off")
+                Util.alert("Okay, no more asking! Turn it back on in Settings.")
+            end
+
+            RollConfirmGui.Visible = false
+            u138 = nil
+            u140 = u140 + 1
+
+            if u143 then
+                u143:Disconnect()
+
+                u143 = nil
+            end
+
+            if GuiService.SelectedObject then
+                local v1 = RollConfirmGui
+
+                if GuiService.SelectedObject:IsDescendantOf(v1) then
+                    GuiService.SelectedObject = nil
+                end
+            end
+        end
+    end)
+
+    RollConfirmAsk.OnClientEvent:Connect(open)
+end
+
+return v1
