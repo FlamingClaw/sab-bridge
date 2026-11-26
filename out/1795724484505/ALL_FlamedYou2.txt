@@ -1,0 +1,5 @@
+#1795724484505 FlamedYou2 OK in 0.00s
+FlamedYou2	takes	sushi	| targets	blackkitten,keyboard,pecanpie,popit,sushi,turkey,witchypumpkin	| Best	0	| free	nil	| mode	sell (pulls go on), campfire on	| errors	0
+
+#1795724484505 o_oFlame3 OK in 0.00s
+o_oFlame3	takes	nil	| targets	blackkitten,keyboard,pecanpie,popit,sushi,turkey,witchypumpkin	| Best	0	| free	nil	| mode	holding a Sushi for the next free station (32 s)	| errors	0
