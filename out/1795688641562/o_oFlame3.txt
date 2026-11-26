@@ -1,0 +1,398 @@
+#1795688641562 o_oFlame3 OK in 0.00s
+attr	GuildUpMoney	0.08
+attr	GuildUpGlaze	0.04
+GuildExtras:	{
+  activityById = {
+    active = {
+      id = "active",
+      text = "Very active",
+    },
+    any = {
+      id = "any",
+      text = "Anyone welcome",
+    },
+    chill = {
+      id = "chill",
+      text = "Chill",
+    },
+    daily = {
+      id = "daily",
+      text = "Play daily",
+    },
+  },
+  board = {
+    life = 1800,
+    postCooldown = 20,
+    renew = 600,
+    shown = 40,
+    styles = {
+      [1] = {
+        id = "chill",
+        text = "Chill",
+      },
+      [2] = {
+        id = "daily",
+        text = "Play daily",
+      },
+      [3] = {
+        id = "active",
+        text = "Very active",
+      },
+      [4] = {
+        id = "helper",
+        text = "Loves helping",
+      },
+      [5] = {
+        id = "quests",
+        text = "Does quests",
+      },
+    },
+  },
+  captain = {
+    headAwayDays = 21,
+  },
+  chipText = function(function: 0x5e5b6abb67cedaee),
+  elder = {
+    hintSeconds = 108000,
+    max = 10,
+    title = "Helper",
+  },
+  expiryById = {
+    ["1d"] = {
+      id = "1d",
+      secs = 86400,
+      text = "24 h",
+    },
+    ["1w"] = {
+      id = "1w",
+      secs = 604800,
+      text = "1 week",
+    },
+    ["3d"] = {
+      id = "3d",
+      secs = 259200,
+      text = "3 days",
+    },
+    never = {
+      id = "never",
+      secs = 0,
+      text = "Never",
+    },
+  },
+  hall = {
+    floors = {
+      [1] = {
+        level = 1,
+        name = "Ground Floor",
+        unlock = "Guild banner, the Captain's Note and every Bank upgrade you bought",
+      },
+      [2] = {
+        level = 3,
+        name = "Trophy Room",
+        unlock = "A spot for every member, showing off their best butter",
+      },
+      [3] = {
+        level = 6,
+        name = "MVP Balcony",
+        unlock = "Last week's MVPs on the podium",
+      },
+      [4] = {
+        level = 10,
+        name = "Medal Gallery",
+        unlock = "Your guild's Weekly Cash places on the wall",
+      },
+      [5] = {
+        level = 15,
+        name = "Golden Roof",
+        unlock = "A glowing golden butter crown on top",
+      },
+    },
+    medals = 12,
+    open = false,
+    places = {
+      [1] = {
+        hall = 0,
+        main = 80959592833753,
+        name = "live",
+      },
+      [2] = {
+        hall = 97413253604049,
+        main = 96695679533951,
+        name = "test",
+      },
+    },
+    refresh = 60,
+    spots = 30,
+  },
+  hallFloor = function(function: 0x7f37d739928a6188),
+  hallPlaceOf = function(function: 0xd936f3bda698f969),
+  isHallPlace = function(function: 0xc5072c804fb4d39c),
+  mainPlaceOf = function(function: 0x129be53393f801f7),
+  note = {
+    expiry = {
+      [1] = {
+        id = "never",
+        secs = 0,
+        text = "Never",
+      },
+      [2] = {
+        id = "1d",
+        secs = 86400,
+        text = "24 h",
+      },
+      [3] = {
+        id = "3d",
+        secs = 259200,
+        text = "3 days",
+      },
+      [4] = {
+        id = "1w",
+        secs = 604800,
+        text = "1 week",
+      },
+    },
+    planMax = 2,
+    plans = {
+      [1] = {
+        id = "quests",
+        text = "📜 Finish all quests",
+      },
+      [2] = {
+        id = "upgrade",
+        text = "🏦 Save for an upgrade",
+      },
+      [3] = {
+        id = "rare",
+        text = "✨ Find rare butters",
+      },
+      [4] = {
+        id = "help",
+        text = "🤝 Help every wax",
+      },
+      [5] = {
+        id = "chill",
+        text = "🌿 Chill week",
+      },
+    },
+    rules = {
+      [1] = {
+        id = "kind",
+        text = "💛 Be kind",
+      },
+      [2] = {
+        id = "wax",
+        text = "🤝 Help waxes",
+      },
+      [3] = {
+        id = "quests",
+        text = "📜 Do guild quests",
+      },
+      [4] = {
+        id = "thanks",
+        text = "🙏 Say thanks",
+      },
+      [5] = {
+        id = "race",
+        text = "🏁 Join the race",
+      },
+      [6] = {
+        id = "rest",
+        text = "😴 Breaks are OK",
+      },
+    },
+    saveCooldown = 20,
+    vibeMax = 3,
+    vibes = {
+      [1] = {
+        id = "cozy",
+        text = "🌿 Chill & cozy",
+      },
+      [2] = {
+        id = "new",
+        text = "👋 Newbies welcome",
+      },
+      [3] = {
+        id = "daily",
+        text = "📅 Daily stackers",
+      },
+      [4] = {
+        id = "helpers",
+        text = "🤝 Wax helpers",
+      },
+      [5] = {
+        id = "quests",
+        text = "📜 Quest lovers",
+      },
+      [6] = {
+        id = "race",
+        text = "🏆 Race to the top",
+      },
+      [7] = {
+        id = "collect",
+        text = "🧈 Butter collectors",
+      },
+      [8] = {
+        id = "fun",
+        text = "🎉 Just for fun",
+      },
+    },
+    viewCache = 600,
+  },
+  planById = {
+    chill = {
+      id = "chill",
+      text = "🌿 Chill week",
+    },
+    help = {
+      id = "help",
+      text = "🤝 Help every wax",
+    },
+    quests = {
+      id = "quests",
+      text = "📜 Finish all quests",
+    },
+    rare = {
+      id = "rare",
+      text = "✨ Find rare butters",
+    },
+    upgrade = {
+      id = "upgrade",
+      text = "🏦 Save for an upgrade",
+    },
+  },
+  req = {
+    activity = {
+      [1] = {
+        id = "any",
+        text = "Anyone welcome",
+      },
+      [2] = {
+        id = "chill",
+        text = "Chill",
+      },
+      [3] = {
+        id = "daily",
+        text = "Play daily",
+      },
+      [4] = {
+        id = "active",
+        text = "Very active",
+      },
+    },
+    ips = {
+      [1] = 0,
+      [2] = 1,
+      [3] = 10,
+      [4] = 100,
+      [5] = 1000,
+      [6] = 10000,
+      [7] = 100000,
+      [8] = 1000000,
+      [9] = 10000000,
+      [10] = 100000000,
+      [11] = 1000000000,
+      [12] = 10000000000,
+      [13] = 100000000000,
+      [14] = 1000000000000,
+      [15] = 10000000000000,
+      [16] = 100000000000000,
+      [17] = 1000000000000000,
+      [18] = 10000000000000000,
+      [19] = 100000000000000000,
+      [20] = 1000000000000000000,
+      [21] = 10000000000000000000,
+      [22] = 100000000000000000000,
+      [23] = 1e+21,
+      [24] = 1e+22,
+      [25] = 1e+23,
+      [26] = 1e+24,
+    },
+  },
+  ruleById = {
+    kind = {
+      id = "kind",
+      text = "💛 Be kind",
+    },
+    quests = {
+      id = "quests",
+      text = "📜 Do guild quests",
+    },
+    race = {
+      id = "race",
+      text = "🏁 Join the race",
+    },
+    rest = {
+      id = "rest",
+      text = "😴 Breaks are OK",
+    },
+    thanks = {
+      id = "thanks",
+      text = "🙏 Say thanks",
+    },
+    wax = {
+      id = "wax",
+      text = "🤝 Help waxes",
+    },
+  },
+  styleById = {
+    active = {
+      id = "active",
+      text = "Very active",
+    },
+    chill = {
+      id = "chill",
+      text = "Chill",
+    },
+    daily = {
+      id = "daily",
+      text = "Play daily",
+    },
+    helper = {
+      id = "helper",
+      text = "Loves helping",
+    },
+    quests = {
+      id = "quests",
+      text = "Does quests",
+    },
+  },
+  vibeById = {
+    collect = {
+      id = "collect",
+      text = "🧈 Butter collectors",
+    },
+    cozy = {
+      id = "cozy",
+      text = "🌿 Chill & cozy",
+    },
+    daily = {
+      id = "daily",
+      text = "📅 Daily stackers",
+    },
+    fun = {
+      id = "fun",
+      text = "🎉 Just for fun",
+    },
+    helpers = {
+      id = "helpers",
+      text = "🤝 Wax helpers",
+    },
+    new = {
+      id = "new",
+      text = "👋 Newbies welcome",
+    },
+    quests = {
+      id = "quests",
+      text = "📜 Quest lovers",
+    },
+    race = {
+      id = "race",
+      text = "🏆 Race to the top",
+    },
+  },
+  vote = {
+    cooldown = 3,
+    max = 3,
+  },
+}
+main NoWax	true	| team mode	feeding Lightning_God121
