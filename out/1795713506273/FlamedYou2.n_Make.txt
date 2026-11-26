@@ -1,0 +1,542 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Make
+-- Decompile time: 11.65 ms
+
+local UIStroke, v1
+local Modules = game:GetService("ReplicatedStorage"):WaitForChild("Modules")
+local u15 = require(Modules:WaitForChild("ClanConfig"))
+local GuildNames = require(Modules:WaitForChild("GuildNames"))
+local PrettyNumber = require(Modules:WaitForChild("PrettyNumber"))
+local u36 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Make = Panel.pages:WaitForChild("Make")
+local Info = Make:WaitForChild("Info")
+local NameBox = Info:WaitForChild("NameBox")
+local TagBox = Info:WaitForChild("TagBox")
+local Suggestions = Info:WaitForChild("Suggestions")
+local Emblem = Make:WaitForChild("Emblem")
+local IconCard = Make:WaitForChild("IconCard")
+local Icons = IconCard:WaitForChild("Icons")
+local CustomBox = IconCard:WaitForChild("CustomBox")
+local UseButton = IconCard:WaitForChild("UseButton")
+local Settings = Make:WaitForChild("Settings")
+local InviteRow = Make:WaitForChild("InviteRow")
+local u94 = {false, true}
+local u97 = {
+    create = {emblemY = 0.27, emblemH = 0.34, infoY = 0.47, settingsY = 0.662},
+    edit = {emblemY = 0.215, emblemH = 0.26, infoY = 0.37, settingsY = 0.562},
+}
+local u100 = {"anyone", "invite"}
+local u114 = ColorSequence.new(Color3.fromRGB(255, 244, 149), Color3.fromRGB(235, 164, 19))
+local u126 = ColorSequence.new(Color3.fromRGB(255, 250, 238), Color3.fromRGB(240, 224, 198))
+local u131 = Color3.fromRGB(146, 102, 12)
+local u136 = Color3.fromRGB(214, 186, 150)
+local u141 = Color3.fromRGB(235, 164, 19)
+local u146 = Color3.fromRGB(196, 166, 130)
+local u151 = Color3.fromRGB(226, 72, 72)
+local u152 = {8, -8, 6, -6, 3, 0}
+local v2 = {}
+local u160 = "create"
+local u161 = {emblem = 1, setting = "anyone", butterInvite = false}
+local current = nil
+local u163 = {}
+
+for i, j in {NameBox, TagBox} do
+    UIStroke = j:WaitForChild("UIStroke")
+    v1 = {
+        flash = 0,
+        stroke = UIStroke,
+        position = j.Position,
+        strokeColor = UIStroke.Color,
+        strokeThickness = UIStroke.Thickness,
+        placeholder = j.PlaceholderColor3,
+        text = j.TextColor3,
+    }
+    u163[j] = v1
+end
+
+local function restoreBox(a1) -- Line: 91; upvalues: u163 (val); types: a1: userdata
+    local v1 = u163[a1]
+    v1.flash = v1.flash + 1
+    a1.Position = v1.position
+    v1.stroke.Color = v1.strokeColor
+    v1.stroke.Thickness = v1.strokeThickness
+    a1.PlaceholderColor3 = v1.placeholder
+    a1.TextColor3 = v1.text
+end
+
+local function flashBox(a1) -- Line: 102; upvalues: u163 (val), u151 (val), u152 (val); types: a1: userdata
+    local v1 = u163[a1]
+    v1.flash = v1.flash + 1
+    a1.Position = v1.position
+    v1.stroke.Color = v1.strokeColor
+    v1.stroke.Thickness = v1.strokeThickness
+    a1.PlaceholderColor3 = v1.placeholder
+    a1.TextColor3 = v1.text
+    local u13 = u163[a1]
+    local flash = u13.flash
+    u13.stroke.Color = u151
+    u13.stroke.Thickness = u13.strokeThickness * 2
+    a1.PlaceholderColor3 = u151
+    a1.TextColor3 = u151
+
+    task.spawn(function() -- Line: 113; upvalues: u152 (upval), flash (val), u13 (val), a1 (val), u163 (upval)
+        local v1 = nil
+
+        for i, j in u152, v1 do
+            if flash ~= u13.flash then
+                return
+            end
+
+            a1.Position = u13.position + UDim2.fromOffset(j, 0)
+            task.wait(0.04)
+        end
+
+        task.wait(1.5)
+
+        if flash == u13.flash then
+            v1 = u163[a1]
+            v1.flash = v1.flash + 1
+            a1.Position = v1.position
+            v1.stroke.Color = v1.strokeColor
+            v1.stroke.Thickness = v1.strokeThickness
+            a1.PlaceholderColor3 = v1.placeholder
+            a1.TextColor3 = v1.text
+        end
+    end)
+end
+
+local function paint()
+    -- Line: 129
+    -- upvalues: u36 (val), u160 (ref), u15 (val), Icons (val), u161 (val), u141 (val), u146 (val), u100 (val)
+    -- upvalues: Settings (val), u114 (val), u126 (val), u131 (val), u136 (val), u97 (val), Emblem (val), Info (val)
+    -- upvalues: InviteRow (val), u94 (val), UseButton (val), current (ref), Make (val), PrettyNumber (val)
+    local UIStroke, edit, v1, v2, v3, v4
+    local state = u36.state
+    local v5 = u160 == "edit"
+    local v6 = #u15.emblems
+
+    for i = 1, v6 do
+        v2 = Icons:FindFirstChild((("Icon%*"):format(i)))
+        UIStroke = v2 and v2:FindFirstChildOfClass("UIStroke")
+
+        if UIStroke then
+            UIStroke.Color = if i ~= u161.emblem then u146 else u141
+            UIStroke.Thickness = if i ~= u161.emblem then 0.04 else 0.1
+        end
+    end
+
+    local v7 = nil
+    local v8 = nil
+
+    for j, k in u100, v7, v8 do
+        v3 = Settings[("Setting%*"):format(j)]
+        v1 = if not (u161.setting == k) then u126 else u114
+        v3.Face.UIGradient.Color = v1
+        v3.BackgroundColor3 = if not v4 then u136 else u131
+    end
+
+    v6 = v5 and u161.setting == "invite"
+    Emblem.Position = UDim2.fromScale(0.5, (if not v6 then u97.create else u97.edit).emblemY)
+    Emblem.Size = UDim2.fromScale(0.32 * edit.emblemH / 0.34, edit.emblemH)
+    Info.Position = UDim2.fromScale(Info.Position.X.Scale, edit.infoY)
+    Settings.Position = UDim2.fromScale(Settings.Position.X.Scale, edit.settingsY)
+    InviteRow.Visible = v6
+    v2 = nil
+    local v9 = nil
+
+    for n, m in u94, v2, v9 do
+        v7 = InviteRow.Options[("Setting%*"):format(n)]
+        v1 = if not (u161.butterInvite == m) then u126 else u114
+        v7.Face.UIGradient.Color = v1
+        v7.BackgroundColor3 = if not v6 then u136 else u131
+    end
+
+    u36.setText(UseButton, if not (type(u161.emblem) == "string") then "Use" else "✓ Using")
+
+    local clan = state.clan
+    u36.paint(Emblem.Badge, u161.emblem, current().color, v5 and clan and clan.level or 1, false)
+
+    v9 = if not v5 then "Create a guild" else "Guild settings"
+    Make.Title.Text = v9
+    Make.BackButton.Visible = v5
+    Make.SaveButton.Visible = v5
+    Make.CashButton.Visible = not v5
+    Make.RobuxButton.Visible = not v5 and state.createRobux == true
+
+    u36.setText(Make.CashButton, if not (0 < (state.createCredits or 0)) then ("Create · $%*"):format((PrettyNumber(state.createCash or u15.createCash))) else "Create · Free!")
+end
+
+local function showSuggestions(a1) -- Line: 184; upvalues: Suggestions (val), u36 (val); types: a1: table?
+    local v1, v2
+    local v3 = false
+
+    if a1 ~= nil then
+        v3 = #a1 > 0
+    end
+
+    Suggestions.Visible = v3
+    local v4 = a1
+
+    for i = 1, 3 do
+        v1 = Suggestions[("Chip%*"):format(i)]
+        v2 = v4 and v4[i]
+        v1.Visible = v2 ~= nil
+
+        if v2 then
+            u36.setText(v1, v2)
+        end
+    end
+end
+
+local function reset(a1)
+    -- Line: 199
+    -- upvalues: u160 (ref), u36 (val), NameBox (val), TagBox (val), u161 (val), CustomBox (val), u15 (val)
+    -- upvalues: IconCard (val), u163 (val), Suggestions (val), paint (val)
+    -- types: a1: string
+    local clan = u36.state.clan
+
+    if a1 ~= "edit" or not clan then
+        NameBox.Text = ""
+        TagBox.Text = ""
+        CustomBox.Text = ""
+        u161.emblem = math.random(#u15.emblems)
+        u161.setting = "anyone"
+        u161.butterInvite = false
+    else
+        NameBox.Text = clan.name
+        TagBox.Text = clan.tag or ""
+        u161.emblem = clan.emblem
+        u161.setting = if clan.setting ~= "invite" then "anyone" else "invite"
+        u161.butterInvite = clan.butterInvite == true
+        CustomBox.Text = if type(clan.emblem) ~= "string" then
+            ""
+        else
+            string.sub(clan.emblem, 3)
+    end
+
+    IconCard.Visible = false
+    local v1 = u163[NameBox]
+    v1.flash = v1.flash + 1
+    NameBox.Position = v1.position
+    v1.stroke.Color = v1.strokeColor
+    v1.stroke.Thickness = v1.strokeThickness
+    NameBox.PlaceholderColor3 = v1.placeholder
+    NameBox.TextColor3 = v1.text
+    local v2 = u163[TagBox]
+    v2.flash = v2.flash + 1
+    TagBox.Position = v2.position
+    v2.stroke.Color = v2.strokeColor
+    v2.stroke.Thickness = v2.strokeThickness
+    TagBox.PlaceholderColor3 = v2.placeholder
+    TagBox.TextColor3 = v2.text
+    Suggestions.Visible = false
+    local v3 = Suggestions[("Chip%*"):format(1)]
+    v3.Visible = false
+    v3 = Suggestions[("Chip%*"):format(2)]
+    v3.Visible = false
+    v3 = Suggestions[("Chip%*"):format(3)]
+    v3.Visible = false
+
+    paint()
+end
+
+function v2.open(a1) -- Line: 229; upvalues: Panel (val), reset (val); types: a1: string
+    Panel.editing = a1 == "edit"
+    reset(a1)
+    Panel.open("Make")
+end
+
+function current() -- Line: 235; upvalues: u36 (val), NameBox (val), TagBox (val), u161 (val), u160 (ref), u15 (val)
+    local clan = u36.state.clan
+    local v1 = {
+        name = NameBox.Text,
+        tag = string.upper(TagBox.Text),
+        emblem = u161.emblem,
+    }
+    v1.color = if u160 ~= "edit" then
+        if type(u161.emblem) ~= "number" then
+            1
+        else
+            (u161.emblem - 1) % #u15.colors + 1
+    else
+        if clan then
+            clan.color
+        else
+            if type(u161.emblem) ~= "number" then
+                1
+            else
+                (u161.emblem - 1) % #u15.colors + 1
+    v1.setting = u161.setting
+    v1.butterInvite = u161.butterInvite
+
+    return v1
+end
+
+local u215 = false
+
+local function submit(a1, a2)
+    -- Line: 251
+    -- upvalues: u215 (ref), u36 (val), GuildNames (val), NameBox (val), flashBox (val), Make (val), current (ref)
+    -- upvalues: Panel (val), TagBox (val), showSuggestions (val)
+    -- types: a1: string, a2: string?
+    local v1
+
+    if u215 then
+        return
+    end
+
+    u36.click()
+
+    _, v1 = GuildNames.check(NameBox.Text)
+
+    if v1 then
+        u36.Util.alert(v1)
+        flashBox(NameBox)
+
+        return
+    end
+
+    local v2 = (if a1 ~= "edit" then if a2 ~= "robux" then Make.CashButton else Make.RobuxButton else Make.SaveButton):FindFirstChild("TextLabel")
+    local Text = v2.Text
+    u215 = true
+    v2.Text = if a1 ~= "edit" then "Creating..." else "Saving..."
+    local v3 = if a1 ~= "edit" then
+        u36.request("create", current(), a2)
+    else
+        u36.request("edit", current())
+    u215 = false
+
+    if v2.Text == "Saving..." or v2.Text == "Creating..." then
+        v2.Text = Text
+    end
+
+    if v3.ok then
+        if a1 ~= "edit" then
+            return
+        end
+
+        Panel.show("Guild")
+
+        return
+    end
+
+    v1 = string.lower(v3.reason or "")
+
+    if string.find(v1, "code", 1, true) then
+        flashBox(TagBox)
+    elseif typeof(v3.data) == "table" or string.find(v1, "name", 1, true) then
+        flashBox(NameBox)
+    end
+
+    if typeof(v3.data) == "table" then
+        showSuggestions(v3.data)
+    end
+end
+
+function v2.init()
+    -- Line: 302
+    -- upvalues: Panel (val), paint (val), u160 (ref), reset (val), Icons (val), u15 (val), u36 (val), u161 (val)
+    -- upvalues: IconCard (val), Emblem (val), u100 (val), Settings (val), u94 (val), InviteRow (val), Suggestions (val)
+    -- upvalues: NameBox (val), TagBox (val), u163 (val), CustomBox (val), UseButton (val), Info (val)
+    -- upvalues: showSuggestions (val), Make (val), submit (val)
+    local v1
+    Panel.register(
+        "Make",
+        function() -- Line: 303; upvalues: paint (upval)
+            paint()
+        end,
+        function() -- Line: 305; upvalues: Panel (upval), u160 (upval), reset (upval)
+            if not Panel.editing and u160 ~= "create" then
+                reset("create")
+            end
+        end
+    )
+
+    local Template = Icons:WaitForChild("Template")
+
+    for i in u15.emblems do
+        v1 = Template:Clone()
+        v1.Name = ("Icon%*"):format(i)
+        v1.LayoutOrder = i
+        v1.Visible = true
+
+        u36.setEmblem(v1, i)
+
+        v1.Activated:Connect(function()
+            -- Line: 321
+            -- upvalues: u36 (upval), u161 (upval), i (val), IconCard (upval), paint (upval)
+            u36.click()
+
+            u161.emblem = i
+            IconCard.Visible = false
+
+            paint()
+        end)
+
+        v1.Parent = Icons
+    end
+
+    Emblem.Activated:Connect(function() -- Line: 331; upvalues: u36 (upval), IconCard (upval)
+        u36.click()
+
+        IconCard.Visible = true
+    end)
+
+    ;(IconCard:WaitForChild("CloseButton")).Activated:Connect(function()
+        -- Line: 336
+        -- upvalues: u36 (upval), IconCard (upval)
+        u36.click()
+
+        IconCard.Visible = false
+    end)
+
+    for j, k in u100 do
+        (Settings:WaitForChild((("Setting%*"):format(j)))).Activated:Connect(function()
+            -- Line: 342
+            -- upvalues: u36 (upval), u161 (upval), k (val), paint (upval)
+            u36.click()
+
+            u161.setting = k
+            paint()
+        end)
+    end
+
+    for n, m in u94 do
+        (InviteRow.Options:WaitForChild((("Setting%*"):format(n)))).Activated:Connect(function()
+            -- Line: 350
+            -- upvalues: u36 (upval), u161 (upval), m (val), paint (upval)
+            u36.click()
+
+            u161.butterInvite = m
+            paint()
+        end)
+    end
+
+    for i5 = 1, 3 do
+        (Suggestions:WaitForChild((("Chip%*"):format(i5)))).Activated:Connect(function()
+            -- Line: 359
+            -- upvalues: u36 (upval), NameBox (upval), Suggestions (upval), i5 (val)
+            u36.click()
+
+            NameBox.Text = Suggestions[("Chip%*"):format(i5)]:FindFirstChild("TextLabel").Text
+        end)
+    end
+
+    ;(TagBox:GetPropertyChangedSignal("Text")):Connect(function()
+        -- Line: 366
+        -- upvalues: TagBox (upval), u15 (upval), u163 (upval)
+        local v1 = string.sub(string.gsub(string.upper(TagBox.Text), ("[^%*]"):format(u15.tagChars), ""), 1, u15.tagMax)
+        local u18 = 0
+        v1 = string.gsub(
+            v1,
+            "%p",
+            function(a1) -- Line: 371; upvalues: u18 (ref), u15 (upval)
+                u18 = u18 + 1
+                local v1 = u18
+
+                if u15.tagMaxSymbols < v1 then
+                    return ""
+                end
+
+                return a1
+            end
+        )
+
+        if v1 ~= TagBox.Text then
+            TagBox.Text = v1
+        end
+
+        if TagBox.Text ~= "" then
+            local v2 = TagBox
+            v1 = u163[v2]
+            v1.flash = v1.flash + 1
+            v2.Position = v1.position
+            v1.stroke.Color = v1.strokeColor
+            v1.stroke.Thickness = v1.strokeThickness
+            v2.PlaceholderColor3 = v1.placeholder
+            v2.TextColor3 = v1.text
+        end
+    end)
+
+    ;(NameBox:GetPropertyChangedSignal("Text")):Connect(function()
+        -- Line: 387
+        -- upvalues: NameBox (upval), u163 (upval)
+        if NameBox.Text ~= "" then
+            local v1 = NameBox
+            local v2 = u163[v1]
+            v2.flash = v2.flash + 1
+            v1.Position = v2.position
+            v2.stroke.Color = v2.strokeColor
+            v2.stroke.Thickness = v2.strokeThickness
+            v1.PlaceholderColor3 = v2.placeholder
+            v1.TextColor3 = v2.text
+        end
+    end)
+
+    ;(CustomBox:GetPropertyChangedSignal("Text")):Connect(function() -- Line: 394; upvalues: CustomBox (upval)
+        local v1 = string.sub(string.gsub(CustomBox.Text, "%D", ""), 1, 20)
+
+        if v1 ~= CustomBox.Text then
+            CustomBox.Text = v1
+        end
+    end)
+
+    UseButton.Activated:Connect(function()
+        -- Line: 402
+        -- upvalues: CustomBox (upval), u36 (upval), u161 (upval), IconCard (upval), paint (upval)
+        if CustomBox.Text == "" then
+            return
+        end
+
+        u36.click()
+
+        u161.emblem = ("c:%*"):format(CustomBox.Text)
+        IconCard.Visible = false
+
+        paint()
+    end)
+
+    ;(Info:WaitForChild("SuggestButton")).Activated:Connect(function()
+        -- Line: 411
+        -- upvalues: u36 (upval), NameBox (upval), showSuggestions (upval)
+        u36.click()
+
+        local suggest = u36.request("suggest")
+
+        if suggest.ok and typeof(suggest.data) == "table" and suggest.data[1] then
+            NameBox.Text = suggest.data[1]
+            showSuggestions(suggest.data)
+        end
+    end)
+
+    ;(Make:WaitForChild("BackButton")).Activated:Connect(function() -- Line: 422; upvalues: u36 (upval), Panel (upval)
+        u36.click()
+        Panel.show("Guild")
+    end)
+
+    ;(Make:WaitForChild("CashButton")).Activated:Connect(function() -- Line: 427; upvalues: submit (upval)
+        submit("create", "cash")
+    end)
+
+    ;(Make:WaitForChild("RobuxButton")).Activated:Connect(function() -- Line: 431; upvalues: submit (upval)
+        submit("create", "robux")
+    end)
+
+    ;(Make:WaitForChild("SaveButton")).Activated:Connect(function() -- Line: 435; upvalues: submit (upval)
+        submit("edit")
+    end)
+
+    reset("create")
+
+    if u15.createProductId ~= 0 then
+        task.spawn(function() -- Line: 442; upvalues: u36 (upval), u15 (upval), Make (upval)
+            local v1 = u36.Util.getPrice(u15.createProductId)
+
+            if v1 then
+                u36.setText(Make.RobuxButton, (("Create · %*"):format(v1)))
+            end
+        end)
+    end
+end
+
+return v2
