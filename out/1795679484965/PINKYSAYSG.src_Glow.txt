@@ -1,0 +1,212 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Ambience.Glow
+-- Decompile time: 18.64 ms
+
+local Debris = game:GetService("Debris")
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local u20 = {
+    SPARKLE = "rbxasset://textures/particles/sparkles_main.dds",
+    HALO = "rbxasset://textures/particles/smoke_main.dds",
+}
+u20.BLEND_IN = TweenInfo.new(3, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+u20.BLEND_OUT = TweenInfo.new(2.5, Enum.EasingStyle.Sine, Enum.EasingDirection.In)
+u20.NEUTRAL = {Brightness = 0, Contrast = 0, Saturation = 0, TintColor = Color3.new(1, 1, 1)}
+u20.WARM = Color3.fromRGB(255, 196, 120)
+u20.GOLD = ColorSequence.new(Color3.fromRGB(255, 214, 130), Color3.fromRGB(255, 246, 222))
+local u56 = {
+    High = {
+        Stations = 16,
+        StationBurst = 14,
+        TowerBurst = 24,
+        TowerLights = true,
+        Share = 1,
+    },
+    Low = {
+        Stations = 6,
+        StationBurst = 6,
+        TowerBurst = 10,
+        TowerLights = false,
+        Share = 0.5,
+    },
+}
+
+function u20.tier() -- Line: 45; upvalues: Players (val), u56 (val)
+    if Players.LocalPlayer:GetAttribute("GraphicsLow") == true then
+        return u56.Low
+    end
+
+    return u56.High
+end
+
+function u20.ghost(a1, a2) -- Line: 49; types: a1: vector, a2: vector?
+    local Part = Instance.new("Part")
+    Part.Anchored = true
+    Part.CanCollide = false
+    Part.CanQuery = false
+    Part.CanTouch = false
+    Part.CastShadow = false
+    Part.Transparency = 1
+    Part.Size = a2 or Vector3.new(1, 1, 1)
+    Part.CFrame = CFrame.new(a1)
+    Part.Parent = workspace
+
+    return Part
+end
+
+function u20.sparkles(a1, a2) -- Line: 64; upvalues: u20 (val); types: a1: userdata, a2: boolean
+    local ParticleEmitter = Instance.new("ParticleEmitter")
+    ParticleEmitter.Texture = u20.SPARKLE
+    ParticleEmitter.Color = u20.GOLD
+    ParticleEmitter.LightEmission = 1
+    ParticleEmitter.LightInfluence = 0
+    ParticleEmitter.Size = NumberSequence.new(0.45, 0)
+    ParticleEmitter.Transparency = NumberSequence.new(0.1, 1)
+    ParticleEmitter.Lifetime = NumberRange.new(1.6, 2.6)
+    local v1 = if not a2 then NumberRange.new(0.5, 1.5) else NumberRange.new(3, 6)
+    ParticleEmitter.Speed = v1
+    ParticleEmitter.SpreadAngle = Vector2.new(25, 25)
+    ParticleEmitter.Acceleration = Vector3.new(0, 1, 0)
+    ParticleEmitter.Drag = 1.5
+    ParticleEmitter.Rotation = NumberRange.new(0, 360)
+    ParticleEmitter.RotSpeed = NumberRange.new(-40, 40)
+    ParticleEmitter.Rate = 0
+    ParticleEmitter.Parent = a1
+
+    return ParticleEmitter
+end
+
+function u20.halo(a1, a2) -- Line: 85; upvalues: u20 (val); types: a1: userdata, a2: number
+    local ParticleEmitter = Instance.new("ParticleEmitter")
+    ParticleEmitter.Texture = u20.HALO
+    ParticleEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 205, 120))
+    ParticleEmitter.LightEmission = 1
+    ParticleEmitter.LightInfluence = 0
+    ParticleEmitter.Size = NumberSequence.new(a2 * 0.8, a2)
+    ParticleEmitter.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 1),
+        NumberSequenceKeypoint.new(0.4, 0.4),
+        (NumberSequenceKeypoint.new(1, 1)),
+    })
+    ParticleEmitter.Lifetime = NumberRange.new(1.2, 1.6)
+    ParticleEmitter.Speed = NumberRange.new(0, 0)
+    ParticleEmitter.Rotation = NumberRange.new(0, 360)
+    ParticleEmitter.RotSpeed = NumberRange.new(-15, 15)
+    ParticleEmitter.LockedToPart = true
+    ParticleEmitter.Rate = 0
+    ParticleEmitter.Parent = a1
+
+    return ParticleEmitter
+end
+
+function u20.light(a1, a2) -- Line: 107; upvalues: u20 (val); types: a1: userdata, a2: number
+    local PointLight = Instance.new("PointLight")
+    PointLight.Color = u20.WARM
+    PointLight.Range = a2
+    PointLight.Brightness = 0
+    PointLight.Shadows = false
+    PointLight.Parent = a1
+
+    return PointLight
+end
+
+function u20.grade(a1, a2, a3)
+    -- Line: 118
+    -- upvalues: Lighting (val), TweenService (val), u20 (val), Debris (val)
+    -- types: a1: string, a2: table, a3: userdata
+    local ColorCorrectionEffect = Instance.new("ColorCorrectionEffect")
+    ColorCorrectionEffect.Name = a1
+    ColorCorrectionEffect.Parent = Lighting
+
+    TweenService:Create(ColorCorrectionEffect, a3, a2):Play()
+
+    return ColorCorrectionEffect,
+        function()
+            -- Line: 123
+            -- upvalues: TweenService (upval), ColorCorrectionEffect (val), u20 (upval), Debris (upval)
+            TweenService:Create(ColorCorrectionEffect, u20.BLEND_OUT, u20.NEUTRAL):Play()
+            Debris:AddItem(ColorCorrectionEffect, u20.BLEND_OUT.Time)
+        end
+end
+
+local function towerTops() -- Line: 130
+    local Position, SquishyStack, v1, v2, v3, v4
+    local v5 = {}
+    local Plots = workspace:FindFirstChild("Plots")
+    local v6 = if not Plots then {} else Plots:GetChildren()
+    local v7 = nil
+    local v8 = nil
+
+    for i, j in v6, v7, v8 do
+        SquishyStack = j:FindFirstChild("SquishyStack")
+        v3 = nil
+        v4 = if not SquishyStack then {} else SquishyStack:GetChildren()
+        v1 = nil
+        v2 = nil
+
+        for k, n in v4, v1, v2 do
+            if n:IsA("Model") then
+                Position = n:GetPivot().Position
+
+                if not v3 or v3.Y < Position.Y then
+                    v3 = Position
+                end
+            end
+        end
+
+        if v3 then
+            table.insert(v5, v3 + Vector3.new(0, 4, 0))
+        end
+    end
+
+    return v5
+end
+
+function u20.towers(a1, a2)
+    -- Line: 153
+    -- upvalues: towerTops (val), u20 (val), TweenService (val)
+    -- types: a1: number, a2: boolean
+    local v1
+    local v2 = {}
+    local v3, v4 = a1, a2
+
+    for i, j in towerTops() do
+        v1 = u20.ghost(j)
+        u20.sparkles(v1, false).Rate = v3
+
+        if v4 then
+            TweenService:Create(
+                u20.light(v1, 18),
+                u20.BLEND_IN,
+                {Brightness = 1.2}
+            ):Play()
+        end
+
+        table.insert(v2, v1)
+    end
+
+    return v2
+end
+
+function u20.fade(a1) -- Line: 169; upvalues: TweenService (val), u20 (val), Debris (val); types: a1: table
+    local v1 = nil
+    local v2 = nil
+
+    for i, j in a1, v1, v2 do
+        for k, n in j:GetChildren() do
+            if n:IsA("ParticleEmitter") then
+                n.Enabled = false
+            elseif n:IsA("PointLight") then
+                TweenService:Create(
+                    n,
+                    u20.BLEND_OUT,
+                    {Brightness = 0}
+                ):Play()
+            end
+        end
+
+        Debris:AddItem(j, 4)
+    end
+end
+
+return u20
