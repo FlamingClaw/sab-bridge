@@ -1,0 +1,18 @@
+#1795690038901 o_oFlame3 OK in 0.00s
+FlamedYou2 fresh=true st=24 free=15 hold=[] cash=1.36e+19 upmax=false trading=false wait=-28 want=
+Lightning_God121 fresh=true st=23 free=16 hold=[] cash=1.57e+19 upmax=false trading=false wait=-20 want=applepie,breakfast,cantaloupe
+PINKYSAYSG fresh=true st=24 free=15 hold=[] cash=2.67e+19 upmax=false trading=false wait=-14 want=applepie,breakfast
+trashgame6o9 fresh=true st=3 free=0 hold=[LycheeButter] cash=1.8e+05 upmax=false trading=false wait=-2331 want=applepie,breakfast,cantaloupe,lychee,soupdumpling,strawberryshortcake,sushi
+Trashgame6o9o fresh=true st=24 free=6 hold=[] cash=3.13e+18 upmax=false trading=false wait=4 want=breakfast,cantaloupe,cinnamonroll,sushi
+globalWait	-38	| held	nil
+  	04:45:51 TEAM: rolling for Lightning_God121 (16 free station(s), $1.43e+19)
+  	04:46:04 TEAM TRADE: sent 1 pet(s) to Lightning_God121
+  	04:46:17 TEAM: could not give BreakfastButter to FlamedYou2
+  	04:46:21 TEAM: no alt has room - back to the campfire
+  	04:46:29 TEAM TRADE: accepted an invite from PremiumCurry
+  	04:46:35 TEAM: could not give BreakfastButter to Lightning_God121
+  	04:46:37 TEAM TRADE: received - Traded with PremiumCurry!
+  	04:46:48 TEAM: gave BreakfastButter to FlamedYou2 (3 given)
+  	04:46:52 TEAM: rolling for PINKYSAYSG (16 free station(s), $2.67e+19)
+  	04:47:02 TEAM: gave SushiButter to PINKYSAYSG (4 given)
+  	04:47:21 TEAM: gave LycheeButter to Trashgame6o9o (5 given)
