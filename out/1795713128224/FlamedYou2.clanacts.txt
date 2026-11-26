@@ -1,0 +1,36 @@
+Abbreviate
+AbsoluteSize
+Art
+Bank
+Best
+Border
+Calls
+Cards
+ClanConfig
+ClanEvent
+ClanRequest
+Data
+Emblem
+Fill
+Goal
+Guild
+GuildCard
+HelpBackNotice
+Join
+LINE ClanHandler: return ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state")
+LINE Data: local u36 = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("ClanRequest")
+Make
+Modules
+Panel
+Players
+Prompts
+Remotes
+ReplicatedStorage
+Shop
+ShopHandler
+Tasks
+TextLabel
+ThisWeek
+UITextSizeConstraint
+Util
+state
