@@ -1,0 +1,8 @@
+#1795678940695 PINKYSAYSG OK in 11.64s
+PINKYSAYSG	booted	ref	a7574782	| CHURN	true	| team	v7 alt: sell (pulls go on), campfire waits
+
+#1795678940695 Trashgame6o9o OK in 15.69s
+Trashgame6o9o	booted	ref	a7574782	| CHURN	true	| team	v7 alt: keep+wax (quest), campfire waits
+
+#1795678940695 o_oFlame3 OK in 7.85s
+o_oFlame3	booted	ref	a7574782	| CHURN	true	| team	v7 main: campfire
