@@ -1,13 +1,17 @@
---id:1795717048953
---to:all
-local r = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction
-local ok, st = pcall(r.InvokeServer, r, "state")
-local H = game:GetService("HttpService")
-local cl = st.claimed and st.claimed.free or {}
-local c = {} for k in pairs(cl) do c[#c+1] = tostring(k) end table.sort(c, function(a,b) return tonumber(a) < tonumber(b) end)
-local keys = {} for k in pairs(st) do keys[#keys+1] = k end table.sort(keys)
-print(B.me, "rank", st.rank, "points", st.points, "ready", game.Players.LocalPlayer:GetAttribute("ThanksgivingReady"), "| claimed:", table.concat(c, ","), "| held", tostring(game.Players.LocalPlayer:GetAttribute("SquishyEquipped")))
-if B.me == "FlamedYou2" then
-  print("keys", table.concat(keys, ","))
-  for _, k in ipairs(keys) do if k ~= "quests" and k ~= "claimed" then local o, j = pcall(H.JSONEncode, H, st[k]) print(k, (o and j or tostring(st[k])):sub(1, 600)) end end
+--id:1795717091561
+--to:Lightning_God121
+local LP = game:GetService("Players").LocalPlayer
+local n = 0
+for _, root in ipairs({ LP.PlayerScripts, LP.PlayerGui, game:GetService("ReplicatedStorage") }) do
+  for _, s in ipairs(root:GetDescendants()) do
+    if s:IsA("LocalScript") or s:IsA("ModuleScript") then
+      local ok, c = pcall(decompile, s)
+      c = ok and tostring(c) or ""
+      if c:find("ThanksgivingAction") or c:find("PecanPie") or s.Name:find("Thanksgiving") or s.Name:find("Season") then
+        n = n + 1
+        B.post("t_" .. s.Name .. "_" .. n, s:GetFullName() .. "\n" .. c)
+      end
+    end
+  end
 end
+print("posted", n)
