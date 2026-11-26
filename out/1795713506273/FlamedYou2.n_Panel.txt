@@ -1,0 +1,448 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Panel
+-- Decompile time: 8.81 ms
+
+local fitCanvas
+local v1 = (game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local Data = require(script.Parent:WaitForChild("Data"))
+local ClansGui = v1:WaitForChild("ClansGui")
+local ClansButton = v1:WaitForChild("ClansButton")
+local u35 = ClansGui:WaitForChild("Tabs")
+local Pages = ClansGui:WaitForChild("Pages")
+local Overlay = ClansGui:WaitForChild("Overlay")
+local u44 = {
+    Guild = "GuildTab",
+    Calls = "GuildTab",
+    Info = "GuildTab",
+    Hall = "GuildTab",
+    Activity = "GuildTab",
+    Tasks = "TasksTab",
+    Shop = "ShopTab",
+    Bank = "BankTab",
+    Invites = "InvitesTab",
+    Make = "CreateTab",
+    Join = "JoinTab",
+    Best = "BestTab",
+}
+local u45 = {
+    GuildTab = "Guild",
+    InfoTab = "Info",
+    HallTab = "Hall",
+    TasksTab = "Tasks",
+    ShopTab = "Shop",
+    BankTab = "Bank",
+    InvitesTab = "Invites",
+    CreateTab = "Make",
+    JoinTab = "Join",
+    BestTab = "Best",
+}
+local u46 = {
+    GuildTab = true,
+    TasksTab = true,
+    ShopTab = true,
+    BankTab = true,
+    BestTab = true,
+}
+local u47 = {InvitesTab = true, CreateTab = true, JoinTab = true, BestTab = true}
+local u48 = {Invites = true, Make = true, Join = true, Best = true}
+local u53 = Color3.fromRGB(96, 178, 72)
+local u58 = Color3.fromRGB(88, 54, 40)
+local BackgroundTransparency = Overlay.BackgroundTransparency
+local u60 = {
+    gui = ClansGui,
+    pages = Pages,
+    overlay = Overlay,
+    extraDot = false,
+    yes = nil,
+}
+local u63 = nil
+local u64 = "Make"
+local u65 = {}
+
+function u60.register(a1, a2, a3) -- Line: 94; upvalues: u65 (val); types: a1: string, a2: function?, a3: function?
+    u65[a1] = {render = a2, onShow = a3}
+end
+
+function u60.isOpen() -- Line: 101; upvalues: u63 (ref)
+    local v1 = false
+
+    if u63 ~= nil then
+        v1 = u63.isOpen()
+    end
+
+    return v1
+end
+
+local function paintTabs() -- Line: 105; upvalues: u44 (val), u64 (ref), u45 (val), u35 (val), u53 (val), u58 (val)
+    local Icon, TextLabel, UIStroke, v1, v2
+    local v3 = u44[u64]
+    local v4 = nil
+    local v5 = nil
+
+    for i in u45, v4, v5 do
+        v1 = u35[i]
+        v2 = i == v3
+        UIStroke = v1:FindFirstChildOfClass("UIStroke")
+        UIStroke.Color = if not v2 then u58 else u53
+        UIStroke.Thickness = if not v2 then 0.025 else 0.04
+        Icon = v1:FindFirstChild("Icon")
+        Icon.ImageTransparency = if not v2 then 0.35 else 0
+        TextLabel = v1:FindFirstChild("TextLabel")
+        TextLabel.TextTransparency = if not v2 then 0.35 else 0
+    end
+end
+
+function u60.show(a1)
+    -- Line: 120
+    -- upvalues: u64 (ref), u60 (val), Pages (val), paintTabs (val), u65 (val), Data (val)
+    -- types: a1: string
+    local v1
+    u64 = a1
+
+    if a1 ~= "Make" then
+        u60.editing = false
+    end
+
+    local v2 = a1
+
+    for i, j in Pages:GetChildren() do
+        if j:IsA("GuiObject") then
+            v1 = j.Name == v2
+            j.Visible = v1
+        end
+    end
+
+    paintTabs()
+    u60.hideOverlay()
+
+    local v3 = u65[v2]
+
+    if v3 then
+        if v3.onShow then
+            task.spawn(v3.onShow)
+        end
+
+        if v3.render then
+            task.spawn(v3.render, Data.state)
+        end
+    end
+end
+
+function u60.open(a1) -- Line: 149; upvalues: u63 (ref), u60 (val), Data (val); types: a1: string?
+    if not u63 then
+        return
+    end
+
+    if not u63.isOpen() then
+        u63.open()
+    end
+
+    u60.show(a1 or (if not Data.state.inClan then "Make" else "Guild"))
+end
+
+function u60.close() -- Line: 160; upvalues: u63 (ref)
+    if u63 and u63.isOpen() then
+        u63.close()
+    end
+end
+
+function u60.showOverlay(a1) -- Line: 166; upvalues: Overlay (val), BackgroundTransparency (val); types: a1: string
+    local v1
+    local v2 = Overlay:FindFirstChild(a1)
+    Overlay.BackgroundTransparency = if not v2:GetAttribute("NoDim") then BackgroundTransparency else 1
+    Overlay.Visible = true
+
+    for i, j in Overlay:GetChildren() do
+        if j:IsA("GuiObject") then
+            v1 = j.Name == a1
+            j.Visible = v1
+        end
+    end
+
+    return v2
+end
+
+function u60.hideOverlay() -- Line: 181; upvalues: Overlay (val)
+    Overlay.Visible = false
+end
+
+function u60.confirm(a1, a2) -- Line: 186; upvalues: u60 (val); types: a1: string, a2: function
+    u60.showOverlay("Confirm"):FindFirstChild("Text").Text = a1
+    u60.yes = a2
+end
+
+function u60.paintDots(a1) -- Line: 194; upvalues: u35 (val), Pages (val), ClansButton (val), u60 (val)
+    local v1 = not a1.inClan
+
+    if v1 then
+        local invites = a1.invites or {}
+        v1 = #invites > 0
+    end
+
+    u35.InvitesTab.Dot.Visible = v1
+    local inClan = a1.inClan
+
+    if inClan then
+        inClan = false
+
+        if a1.note ~= nil then
+            inClan = a1.note.unread == true
+        end
+    end
+
+    Pages.Guild.InfoButton.Dot.Visible = inClan
+    local Dot = ClansButton.Dot
+    local friend = v1
+
+    if not friend then
+        if a1.help == nil then
+            friend = true
+
+            if u60.extraDot ~= true then
+                friend = inClan
+            end
+        else
+            friend = a1.help.friend
+
+            if not friend then
+                friend = true
+
+                if u60.extraDot ~= true then
+                    friend = inClan
+                end
+            end
+        end
+    end
+
+    Dot.Visible = friend
+end
+
+local function render(a1)
+    -- Line: 211
+    -- upvalues: u35 (val), u46 (val), u47 (val), u48 (val), u64 (ref), u60 (val), u65 (val)
+    local v1
+    local v2 = {}
+    local v3 = a1
+
+    for i, j in u35:GetChildren() do
+        if j:IsA("GuiButton") then
+            v1 = if not v3.inClan then
+                u47[j.Name] == true
+            else
+                u46[j.Name] == true
+            j.Visible = v1
+
+            if j.Visible then
+                table.insert(v2, j)
+            end
+        end
+    end
+
+    local UIListLayout = u35:FindFirstChildWhichIsA("UIListLayout")
+    local v4 = math.min(0.152, (1 - (if not UIListLayout then 0 else UIListLayout.Padding.Scale) * (#v2 - 1)) / (math.max(#v2, 1)))
+
+    for k, n in v2 do
+        n.Size = UDim2.new(n.Size.X, UDim.new(v4, 0))
+    end
+
+    if not v3.inClan or not u48[u64] or u64 == "Best" then
+        if not v3.inClan and not u48[u64] then
+            u64 = "Make"
+
+            if u60.isOpen() then
+                u60.show("Make")
+            end
+        end
+    elseif u64 ~= "Make" or not u60.editing then
+        u64 = "Guild"
+
+        if u60.isOpen() then
+            u60.show("Guild")
+        end
+    elseif not v3.inClan and not u48[u64] then
+        u64 = "Make"
+
+        if u60.isOpen() then
+            u60.show("Make")
+        end
+    end
+
+    u60.paintDots(v3)
+
+    if not u60.isOpen() then
+        return
+    end
+
+    local v5 = u65[u64]
+
+    if v5 and v5.render then
+        v5.render(v3)
+    end
+end
+
+u60.editing = false
+local u78 = {}
+
+local function uiScale(a1) -- Line: 266; types: a1: userdata
+    local UIScale
+    local v1 = 1
+    local Parent = a1.Parent
+
+    while Parent do
+        UIScale = Parent:FindFirstChildOfClass("UIScale")
+
+        if UIScale then
+            v1 = v1 * UIScale.Scale
+        end
+
+        Parent = Parent.Parent
+    end
+
+    if v1 > 0 then
+        return v1
+    end
+
+    return 1
+end
+
+function fitCanvas(a1) -- Line: 283; upvalues: u78 (val), fitCanvas (val), uiScale (val); types: a1: userdata
+    if u78[a1] then
+        return
+    end
+
+    local UIGridStyleLayout = a1:FindFirstChildWhichIsA("UIGridStyleLayout")
+
+    if not UIGridStyleLayout then
+        local u7 = nil
+        u7 = (a1.ChildAdded:Connect(function(a1_2) -- Line: 292; upvalues: u7 (ref), fitCanvas (upval), a1 (val)
+            if a1_2:IsA("UIGridStyleLayout") then
+                u7:Disconnect()
+                fitCanvas(a1)
+            end
+        end))
+
+        return
+    end
+
+    u78[a1] = true
+    local UIPadding = a1:FindFirstChildOfClass("UIPadding")
+    local Scale = if not UIGridStyleLayout:IsA("UIListLayout") then
+        0
+    else
+        UIGridStyleLayout.Padding.Scale
+
+    local function fit()
+        -- Line: 308
+        -- upvalues: uiScale (upval), a1 (val), Scale (val), UIGridStyleLayout (val), UIPadding (val)
+        local v1 = uiScale(a1)
+        local v2 = a1.AbsoluteSize.Y / v1
+        local v3 = 0
+
+        if Scale > 0 then
+            UIGridStyleLayout.Padding = UDim.new(0, (math.floor(Scale * v2)))
+        end
+
+        if UIPadding then
+            v3 = UIPadding.PaddingTop.Offset + UIPadding.PaddingBottom.Offset
+                + (UIPadding.PaddingTop.Scale + UIPadding.PaddingBottom.Scale) * v2
+        end
+
+        a1.CanvasSize = UDim2.fromOffset(0, (math.ceil(UIGridStyleLayout.AbsoluteContentSize.Y / v1 + v3)))
+    end
+
+    a1.AutomaticCanvasSize = Enum.AutomaticSize.None
+
+    ;(UIGridStyleLayout:GetPropertyChangedSignal("AbsoluteContentSize")):Connect(fit)
+    ;(a1:GetPropertyChangedSignal("AbsoluteSize")):Connect(fit)
+    fit()
+end
+
+function u60.init()
+    -- Line: 330
+    -- upvalues: ClansGui (val), fitCanvas (val), u63 (ref), Data (val), ClansButton (val), u60 (val), u45 (val)
+    -- upvalues: u35 (val), Overlay (val), render (val)
+    for i, j in ClansGui:GetDescendants() do
+        if j:IsA("ScrollingFrame") then
+            fitCanvas(j)
+        end
+    end
+
+    ClansGui.DescendantAdded:Connect(function(a1) -- Line: 337; upvalues: fitCanvas (upval)
+        if a1:IsA("ScrollingFrame") then
+            task.defer(fitCanvas, a1)
+        end
+    end)
+
+    u63 = Data.Util.newPanel("Clans", ClansGui)
+    ClansButton.Activated:Connect(function() -- Line: 345; upvalues: Data (upval), u60 (upval), u63 (upval)
+        Data.click()
+
+        u60.extraDot = false
+
+        if u63.isOpen() then
+            u63.close()
+            return
+        end
+
+        u60.open()
+    end)
+
+    for k, n in u45 do
+        (u35:WaitForChild(k)).Activated:Connect(function() -- Line: 357; upvalues: Data (upval), u60 (upval), n (val)
+            Data.click()
+            u60.show(n)
+        end)
+    end
+
+    local Confirm = Overlay:WaitForChild("Confirm")
+    ;(Confirm:WaitForChild("YesButton")).Activated:Connect(function() -- Line: 365; upvalues: Data (upval), u60 (upval)
+        Data.click()
+        u60.hideOverlay()
+
+        local yes = u60.yes
+        u60.yes = nil
+
+        if yes then
+            yes()
+        end
+    end)
+
+    ;(Confirm:WaitForChild("NoButton")).Activated:Connect(function() -- Line: 377; upvalues: Data (upval), u60 (upval)
+        Data.click()
+
+        u60.yes = nil
+        u60.hideOverlay()
+    end)
+
+    ;(ClansGui:WaitForChild("HelpButton")).Activated:Connect(function()
+        -- Line: 384
+        -- upvalues: Data (upval), u60 (upval)
+        Data.click()
+        u60.showOverlay("Help")
+    end)
+
+    ;((Overlay:WaitForChild("Help")):WaitForChild("GotItButton")).Activated:Connect(function()
+        -- Line: 389
+        -- upvalues: Data (upval), u60 (upval)
+        Data.click()
+        u60.hideOverlay()
+    end)
+
+    ;((Overlay:WaitForChild("Picker")):WaitForChild("CloseButton")).Activated:Connect(function()
+        -- Line: 394
+        -- upvalues: Data (upval), u60 (upval)
+        Data.click()
+        u60.hideOverlay()
+    end)
+
+    ;((Overlay:WaitForChild("Menu")):WaitForChild("CancelButton")).Activated:Connect(function()
+        -- Line: 399
+        -- upvalues: Data (upval), u60 (upval)
+        Data.click()
+        u60.hideOverlay()
+    end)
+
+    Data.onChanged(render)
+    render(Data.state)
+end
+
+return u60
