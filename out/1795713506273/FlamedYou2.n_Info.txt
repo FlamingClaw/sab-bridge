@@ -1,0 +1,274 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Info
+-- Decompile time: 6.21 ms
+
+local Modules = game:GetService("ReplicatedStorage"):WaitForChild("Modules")
+local u15 = require(Modules:WaitForChild("GuildExtras"))
+local Abbreviate = require(Modules:WaitForChild("Abbreviate"))
+local u30 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Editors = require(script:WaitForChild("Editors"))
+local Week = require(script:WaitForChild("Week"))
+local Votes = require(script:WaitForChild("Votes"))
+local Recruit = require(script:WaitForChild("Recruit"))
+local List = Panel.pages:WaitForChild("Info"):WaitForChild("List")
+local u80 = List:WaitForChild("NoteCard")
+local ReqCard = List:WaitForChild("ReqCard")
+local u85 = {}
+local u86 = {ratio = 5.2}
+u86.title = {UDim2.fromScale(0.03, 0.1), (UDim2.fromScale(0.5, 0.4))}
+u86.edit = {UDim2.fromScale(0.82, 0.2), (UDim2.fromScale(0.16, 0.6))}
+u86.empty = {UDim2.fromScale(0.03, 0.55), (UDim2.fromScale(0.76, 0.35))}
+
+local function shape(a1) -- Line: 43; upvalues: u80 (val)
+    u80.UIAspectRatioConstraint.AspectRatio = a1.ratio
+    local Title = u80.Title
+    local Title_2 = u80.Title
+    local v1 = a1.title[1]
+    local v2 = a1.title[2]
+    Title.Position = v1
+    Title_2.Size = v2
+    local EditButton = u80.EditButton
+    local EditButton_2 = u80.EditButton
+    v1 = a1.edit[1]
+    v2 = a1.edit[2]
+    EditButton.Position = v1
+    EditButton_2.Size = v2
+    local Empty = u80.Empty
+    local Empty_2 = u80.Empty
+    v1 = a1.empty[1]
+    v2 = a1.empty[2]
+    Empty.Position = v1
+    Empty_2.Size = v2
+end
+
+local function place(a1, a2, a3, a4) -- Line: 63; types: a1: userdata, a2: number, a3: number, a4: number
+    a1.Position = UDim2.new(a1.Position.X, UDim.new(a3 * a2, 0))
+    a1.Size = UDim2.new(a1.Size.X, UDim.new(a4 * a2, 0))
+end
+
+local function stack(a1) -- Line: 68; upvalues: u80 (val), place (val); types: a1: table
+    local v1 = 1 / (0.137 + #a1 * 0.07600000000000001 + math.max(#a1 - 1, 0) * 0.018)
+    u80.UIAspectRatioConstraint.AspectRatio = v1
+
+    place(u80.Title, v1, 0.016, 0.055)
+    place(u80.EditButton, v1, 0.016, 0.055)
+    place(u80.ReadButton, v1, 0.016, 0.055)
+    place(u80.NewTag, v1, 0.024, 0.038)
+    place(u80.By, v1, 0.07500000000000001, 0.032)
+
+    local v2 = 0.115
+    local v3 = nil
+    local v4 = nil
+
+    for i, j in a1, v3, v4 do
+        place(u80[("%*Title"):format(j)], v1, v2, 0.034)
+        place(u80[("%*Text"):format(j)], v1, v2 + 0.034, 0.042)
+
+        if j == "Plans" then
+            place(u80.Expires, v1, v2, 0.034)
+        end
+
+        v2 = v2 + 0.09400000000000001
+    end
+end
+
+local function ago(a1) -- Line: 93; types: a1: number?
+    if not a1 then
+        return ""
+    end
+
+    local v1 = math.max(0, (workspace:GetServerTimeNow()) - a1)
+
+    if v1 < 3600 then
+        return (("%*m ago"):format((math.max(1, (math.floor(v1 / 60))))))
+    end
+
+    if v1 < 86400 then
+        return (("%*h ago"):format((math.floor(v1 / 3600))))
+    end
+
+    return (("%*d ago"):format((math.floor(v1 / 86400))))
+end
+
+local function expiresText(a1) -- Line: 108; upvalues: u30 (val); types: a1: number
+    local v1 = math.max(0, a1 - (workspace:GetServerTimeNow()))
+
+    if v1 >= 86400 then
+        return (("Plans end in %*d %*h"):format(math.floor(v1 / 86400), (math.floor(v1 % 86400 / 3600))))
+    end
+
+    return (("Plans end in %*"):format((u30.untilText(a1))))
+end
+
+local function renderNote(a1)
+    -- Line: 118
+    -- upvalues: u80 (val), u86 (val), u30 (val), ago (val), u15 (val), stack (val), expiresText (val)
+    local v1, v2, v3, v4, v5
+    local note = a1.note or {}
+    u80.Visible = note.has == true or note.canEdit == true
+
+    if not v3 then
+        u80.UIAspectRatioConstraint.AspectRatio = u86.ratio
+        local Title = u80.Title
+        local Title_2 = u80.Title
+        v4 = u86.title[1]
+        v5 = u86.title[2]
+        Title.Position = v4
+        Title_2.Size = v5
+        local EditButton = u80.EditButton
+        local EditButton_2 = u80.EditButton
+        v4 = u86.edit[1]
+        v5 = u86.edit[2]
+        EditButton.Position = v4
+        EditButton_2.Size = v5
+        local Empty = u80.Empty
+        local Empty_2 = u80.Empty
+        v4 = u86.empty[1]
+        v5 = u86.empty[2]
+        Empty.Position = v4
+        Empty_2.Size = v5
+    end
+
+    u80.Empty.Text = "No note yet. Tap Write to pick your vibe, rules and this week's plan."
+    u80.Empty.Visible = not v3
+    u80.EditButton.Visible = note.canEdit == true
+
+    u30.setText(u80.EditButton, if not v3 then "Write" else "Edit")
+
+    u80.ReadButton.Visible = v3 and note.unread == true
+    u80.NewTag.Visible = v3 and note.unread == true
+    u80.By.Text = if not v3 then
+        ""
+    else
+        ("by %* · %*"):format(note.by or "the Captain", (ago(note.at)))
+    local v6 = u15.chipText(note.vb, u15.vibeById)
+    local v7 = u15.chipText(note.pl, u15.planById)
+    local v8 = {}
+    v4 = {}
+    local v9 = {"Rules", u15.chipText(note.ru, u15.ruleById)}
+    local v10 = {"Plans", v7}
+    v4[1] = {"About", v6}
+    v4[2] = v9
+    v4[3] = v10
+    v5 = nil
+    local v11 = nil
+
+    for i, j in v4, v5, v11 do
+        v10 = if not v3 then "" else j[2]
+        v1 = u80[("%*Title"):format(j[1])]
+        v1.Visible = v10 ~= ""
+        v1 = u80[("%*Text"):format(j[1])]
+        v1.Visible = v10 ~= ""
+        v2 = j[1]
+        u80[("%*Text"):format(v2)].Text = v10
+
+        if v10 ~= "" then
+            table.insert(v8, j[1])
+        end
+    end
+
+    if v3 then
+        stack(v8)
+    end
+
+    u80.Expires.Text = if not v3 then
+        ""
+    else
+        if not (0 < (note.pe or 0)) then "" else if v7 == "" then "" else expiresText(note.pe)
+end
+
+function u85.reqText(a1, a2) -- Line: 160; upvalues: Abbreviate (val), u15 (val); types: a1: number?, a2: string?
+    local v1 = {}
+
+    if 0 < (a1 or 0) then
+        table.insert(v1, (("💰 $%*/s or more"):format((Abbreviate(a1)))))
+    end
+
+    local v2 = a2 and u15.activityById[a2]
+
+    if v2 and a2 ~= "any" then
+        table.insert(v1, (("🔥 %*"):format(v2.text)))
+    end
+
+    if #v1 > 0 then
+        return (table.concat(v1, "  ·  "))
+    end
+
+    return "Anyone can join"
+end
+
+local function renderReq(a1) -- Line: 176; upvalues: ReqCard (val), u85 (val)
+    local req = a1.req or {}
+    ReqCard.Value.Text = u85.reqText(req.ips, req.act)
+    local EditButton = ReqCard.EditButton
+    local clan = a1.clan and a1.clan.leader == true
+    EditButton.Visible = clan
+end
+
+local function render(a1)
+    -- Line: 183
+    -- upvalues: renderNote (val), ReqCard (val), u85 (val), Week (val), Votes (val), Recruit (val)
+    if not a1.inClan then
+        return
+    end
+
+    renderNote(a1)
+
+    local req = a1.req or {}
+    ReqCard.Value.Text = u85.reqText(req.ips, req.act)
+    local EditButton = ReqCard.EditButton
+    local clan = a1.clan and a1.clan.leader == true
+    EditButton.Visible = clan
+
+    Week.render(a1)
+    Votes.render(a1)
+    Recruit.render(a1)
+end
+
+function u85.init()
+    -- Line: 193
+    -- upvalues: Editors (val), Week (val), Votes (val), Recruit (val), Panel (val), render (val), u80 (val), u30 (val)
+    -- upvalues: renderNote (val), ReqCard (val)
+    Editors.init()
+    Week.init()
+    Votes.init()
+    Recruit.init()
+
+    Panel.register(
+        "Info",
+        render,
+        function() -- Line: 199; upvalues: Recruit (upval)
+            Recruit.refresh(false)
+        end
+    )
+
+    u80.EditButton.Activated:Connect(function() -- Line: 203; upvalues: u30 (upval), Editors (upval)
+        u30.click()
+
+        Editors.openNote(
+            u30.state.note or {}
+        )
+    end)
+
+    u80.ReadButton.Activated:Connect(function() -- Line: 208; upvalues: u30 (upval), renderNote (upval), Panel (upval)
+        u30.click()
+
+        if u30.state.note then
+            u30.state.note.unread = false
+        end
+
+        renderNote(u30.state)
+        Panel.paintDots(u30.state)
+        u30.requestQuiet("noteRead")
+    end)
+
+    ReqCard.EditButton.Activated:Connect(function() -- Line: 221; upvalues: u30 (upval), Editors (upval)
+        u30.click()
+
+        Editors.openReq(
+            u30.state.req or {}
+        )
+    end)
+end
+
+return u85
