@@ -1,0 +1,10 @@
+#1795689699901 o_oFlame3 OK in 0.01s
+o_oFlame3	would send to	FlamedYou2	:	Big Star Whale, Big Rainbow Parrot, Big Jellyfish
+plan:	BobaAxolotl, Capybara, Eagle, Elephant, Goat, Goldfish, Kangaroo, Kitsune, Parrot, Snail, StarWhale, Triceratops, Unicorn
+pets	49	| in saved teams (with repeats)	24	| petScore	2225
+  peer	FlamedYou2	pets	0	/	60	score	0	trading	false
+  peer	Lightning_God121	pets	0	/	60	score	0	trading	false
+  peer	PINKYSAYSG	pets	0	/	60	score	0	trading	false
+  peer	trashgame6o9	pets	0	/	60	score	0	trading	false
+  peer	Trashgame6o9o	pets	0	/	60	score	0	trading	false
+adopt ticks	13	| buy:	watching the pen (49/210 pets)
