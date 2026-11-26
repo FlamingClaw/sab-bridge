@@ -1,0 +1,2271 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.ToppingCullHandler
+-- Decompile time: 439.90 ms
+
+local watchWax
+local u0 = {High = {mine = {near = 8}, others = {near = 3}}, Low = {mine = {near = 3}, others = {near = -1}}}
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SquishyInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("SquishyInfo"))
+local PlotInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PlotInfo"))
+local Squishies = (ReplicatedStorage:WaitForChild("Assets")):WaitForChild("Squishies")
+local LocalPlayer = Players.LocalPlayer
+local u46 = {"Toppings", "Wax", "SolidWax", "Mesh"}
+local u51 = {Toppings = true, Wax = true, SolidWax = true, Mesh = true}
+local v1 = {}
+local u53 = false
+local u54 = false
+local u55 = nil
+local u56 = {}
+local u57 = {}
+local u58 = {}
+local u59 = nil
+local u60 = nil
+local u61 = nil
+local u62 = nil
+local u63 = 0
+local u64 = false
+local u65 = {}
+local u66 = {}
+local u67 = nil
+local u68 = 0
+local u69 = false
+local u70 = {}
+local u71 = 1
+local u72 = false
+
+local function level(a1) -- Line: 224; upvalues: u53 (ref), u56 (ref); types: a1: userdata
+    if not u53 and u56[a1] then
+        return "High"
+    end
+
+    return "Low"
+end
+
+local function bandScale(a1) -- Line: 232; types: a1: userdata?
+    local Attribute = a1 and a1:GetAttribute("StackBandScale")
+
+    if typeof(Attribute) == "number" and Attribute > 0 then
+        return Attribute
+    end
+
+    return 1
+end
+
+local function targetFor(a1)
+    -- Line: 239
+    -- upvalues: u69 (ref), u64 (ref), u60 (ref), u61 (ref), u65 (val), u62 (ref), u53 (ref), u56 (ref), u0 (val)
+    -- types: a1: table
+    local v1, v2, v3
+
+    if u69 then
+        return 2
+    end
+
+    if u64 then
+        v1 = false
+
+        if a1.plot == u60 then
+            v1 = false
+
+            if u61 ~= nil then
+                v1 = false
+                local band = a1.band
+
+                if u61 - 2 <= band then
+                    v1 = a1.band <= u61 + 1
+                end
+            end
+        end
+
+        if not u65[a1] and not v1 then
+            return 1
+        end
+
+        return 2
+    end
+
+    v1 = u61
+
+    if v1 and u62 and a1.plot ~= u60 then
+        local plot = a1.plot
+        local Attribute = plot and plot:GetAttribute("StackBandScale")
+        v2 = if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute
+        v3 = u60
+        local Attribute_2 = v3 and v3:GetAttribute("StackBandScale")
+
+        if v2
+            ~= (if typeof(Attribute_2) ~= "number" then
+                1
+            else
+                if not (Attribute_2 > 0) then 1 else Attribute_2) then
+            local plot_2 = a1.plot
+            local Attribute_3 = plot_2 and plot_2:GetAttribute("StackBandScale")
+            v1 = math.floor(u62 * (if typeof(Attribute_3) ~= "number" then 1 else if not (Attribute_3 > 0) then 1 else Attribute_3) / 24)
+        end
+    end
+
+    if not v1 then
+        return 2
+    end
+
+    local plot_3 = a1.plot
+    v2 = if u53 then "Low" else if u56[plot_3] then "High" else "Low"
+    local v4 = a1.plot == u60
+    v3 = math.abs(a1.band - v1)
+    local v5 = u0[v2]
+    v2 = if not (v3 <= v5[if not v4 then "others" else "mine"].near) then 1 else 2
+
+    if v4 and v2 < 2 then
+        local band_3 = a1.band
+
+        if v1 - 2 <= band_3 and a1.band <= v1 + 1 then
+            v2 = 2
+        end
+    end
+
+    return v2
+end
+
+local function noteOffset(a1, a2) -- Line: 273; types: a1: table, a2: string
+    local v1 = a1.held[a2]
+
+    if v1 then
+        a1.heldOffsets[a2] = ((a1.model:GetPivot()):ToObjectSpace((v1:GetPivot())))
+    end
+end
+
+local function keepsBody(a1) -- Line: 284; types: a1: table
+    local plot = a1.plot
+    local Attribute = plot and plot:GetAttribute("StackBandScale")
+
+    return (if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute)
+        ~= 1
+end
+
+local function holdPart(a1, a2) -- Line: 288; types: a1: table, a2: string
+    local v1 = a1.refs[a2]
+
+    if v1 and not a1.held[a2] and v1.Parent == a1.model then
+        if a2 == "Mesh" then
+            local plot = a1.plot
+            local Attribute = plot and plot:GetAttribute("StackBandScale")
+
+            if (if typeof(Attribute) ~= "number" then
+                    1
+                else
+                    if not (Attribute > 0) then 1 else Attribute)
+                    ~= 1
+                and v1:IsA("BasePart") then
+                v1.LocalTransparencyModifier = 1
+                return
+            end
+        end
+
+        a1.held[a2] = v1
+        v1.Parent = nil
+        v1 = a1.held[a2]
+
+        if v1 then
+            a1.heldOffsets[a2] = ((a1.model:GetPivot()):ToObjectSpace((v1:GetPivot())))
+        end
+    end
+end
+
+local function realign(a1, a2) -- Line: 310; types: a1: table, a2: string
+    local v1 = a1.held[a2]
+    local v2 = a1.heldOffsets[a2]
+
+    if v1 and v2 then
+        v1:PivotTo((a1.model:GetPivot()) * v2)
+    end
+end
+
+local function anchorOf(a1) -- Line: 320; types: a1: userdata?
+    if not a1 then
+        return nil
+    end
+
+    if a1:IsA("BasePart") then
+        return a1
+    end
+
+    local Mesh = a1:FindFirstChild("Mesh")
+
+    if Mesh and Mesh:IsA("BasePart") then
+        return Mesh
+    end
+
+    return nil
+end
+
+local u81 = {}
+
+local function restOf(a1) -- Line: 336; upvalues: u81 (val), Squishies (val); types: a1: table
+    local Name = a1.model.Name
+    local v1 = u81[Name]
+
+    if v1 then
+        return v1
+    end
+
+    v1 = {}
+    local v2 = Squishies:FindFirstChild(Name)
+
+    if v2 and v2:IsA("Model") then
+        local Mesh, v3, v4
+        local Pivot = v2:GetPivot()
+        local v5 = {"Mesh", "Wax", "SolidWax"}
+        local v6 = nil
+        local v7 = nil
+
+        for i, j in v5, v6, v7 do
+            v4 = v2:FindFirstChild(j)
+
+            if not v4 then
+                v3 = nil
+            elseif not v4:IsA("BasePart") then
+                Mesh = v4:FindFirstChild("Mesh")
+                v3 = if not Mesh then nil else if not Mesh:IsA("BasePart") then nil else Mesh
+            else
+                v3 = v4
+            end
+
+            if v3 then
+                v1[j] = (Pivot:ToObjectSpace(v3.CFrame))
+            end
+        end
+    end
+
+    u81[Name] = v1
+
+    return v1
+end
+
+local function moveBy(a1, a2) -- Line: 364; types: a1: userdata, a2: userdata
+    local v1
+    _, v1 = a2:ToAxisAngle()
+
+    if a2.Position.Magnitude < 0.001 and (math.abs(v1)) < 0.0001 then
+        return
+    end
+
+    a1:PivotTo(a2 * (a1:GetPivot()))
+end
+
+local function snapToRest(a1, a2, a3)
+    -- Line: 374
+    -- upvalues: restOf (val)
+    -- types: a1: table, a2: string, a3: userdata
+    local v1
+    local v2 = restOf(a1)[a2]
+
+    if not a3 then
+        v1 = nil
+    elseif not a3:IsA("BasePart") then
+        local Mesh = a3:FindFirstChild("Mesh")
+        v1 = if not Mesh then nil else if not Mesh:IsA("BasePart") then nil else Mesh
+    else
+        v1 = a3
+    end
+
+    if v2 and v1 then
+        local v3
+        local v4 = a1.model:GetPivot() * v2 * v1.CFrame:Inverse()
+        _, v3 = v4:ToAxisAngle()
+
+        if not (v4.Position.Magnitude < 0.001) or not ((math.abs(v3)) < 0.0001) then
+            a3:PivotTo(v4 * (a3:GetPivot()))
+        end
+
+        return true
+    end
+
+    return false
+end
+
+local function placeHeld(a1) -- Line: 387; upvalues: restOf (val), snapToRest (val); types: a1: table
+    local Pivot_4, Pivot_5, heldOffsets, v1, v2, v3, v4, v5
+    local Mesh = a1.held.Mesh
+
+    if not Mesh then
+        v1 = nil
+    elseif not Mesh:IsA("BasePart") then
+        local Mesh_2 = Mesh:FindFirstChild("Mesh")
+        v1 = if not Mesh_2 then nil else if not Mesh_2:IsA("BasePart") then nil else Mesh_2
+    else
+        v1 = Mesh
+    end
+
+    local Mesh_3 = restOf(a1).Mesh
+    local v6 = if not v1 or not Mesh_3 then
+        nil
+    else
+        a1.model:GetPivot() * Mesh_3 * v1.CFrame:Inverse()
+    local v7 = nil
+    local v8 = nil
+
+    for i, j in a1.held, v7, v8 do
+        if i ~= "Toppings" then
+            if not snapToRest(a1, i, j) then
+                v5 = a1.held[i]
+                v2 = a1.heldOffsets[i]
+
+                if v5 and v2 then
+                    v5:PivotTo((a1.model:GetPivot()) * v2)
+                end
+            end
+        elseif not v6 then
+            v4 = a1.held[i]
+            v1 = a1.heldOffsets[i]
+
+            if v4 and v1 then
+                v4:PivotTo((a1.model:GetPivot()) * v1)
+            end
+        else
+            _, v2 = v6:ToAxisAngle()
+
+            if not (v6.Position.Magnitude < 0.001) or not ((math.abs(v2)) < 0.0001) then
+                v3 = v6 * (j:GetPivot())
+                j:PivotTo(v3)
+            end
+        end
+
+        v5 = a1.held[i]
+
+        if v5 then
+            heldOffsets = a1.heldOffsets
+            Pivot_4 = a1.model:GetPivot()
+            Pivot_5 = v5:GetPivot()
+            heldOffsets[i] = (Pivot_4:ToObjectSpace(Pivot_5))
+        end
+    end
+end
+
+local function releasePart(a1, a2) -- Line: 408; types: a1: table, a2: string
+    local Mesh = a1.refs.Mesh
+
+    if a2 == "Mesh" and Mesh and Mesh:IsA("BasePart") then
+        Mesh.LocalTransparencyModifier = 0
+    end
+
+    local v1 = a1.held[a2]
+
+    if not v1 then
+        return
+    end
+
+    a1.held[a2] = nil
+    a1.heldOffsets[a2] = nil
+
+    if a1.model.Parent == nil then
+        v1:Destroy()
+        return
+    end
+
+    v1.Parent = a1.model
+end
+
+local u87 = {}
+local u88 = false
+
+local function refreshWax(a1) -- Line: 437; types: a1: table
+    local proxy = a1.proxy
+    local proxyWax = a1.proxyWax
+    local Mesh = a1.refs.Mesh
+
+    if proxy and proxyWax and Mesh then
+        local Wax = a1.refs.Wax
+        local Mesh_2 = Wax and Wax:FindFirstChild("Mesh")
+
+        if a1.proxyBody then
+            a1.proxyBody.Color = Mesh.Color
+        end
+
+        if a1.model:GetAttribute("HasWax") == true and Mesh_2 and Mesh_2.Transparency < 0.95 then
+            proxyWax.Color = Mesh.Color:Lerp(Mesh_2.Color, 1 - Mesh_2.Transparency)
+            proxyWax.Transparency = 0
+
+            if a1.waxRelative then
+                proxyWax.CFrame = (a1.model:GetPivot()) * a1.waxRelative
+            end
+
+            proxyWax.Parent = proxy
+
+            return
+        end
+
+        proxyWax.Parent = nil
+    end
+end
+
+local function scheduleWax(a1) -- Line: 465; upvalues: u57 (val), refreshWax (val); types: a1: table
+    if a1.waxPending then
+        return
+    end
+
+    a1.waxPending = true
+    task.delay(
+        0.25,
+        function() -- Line: 470; upvalues: a1 (val), u57 (upval), refreshWax (upval)
+            a1.waxPending = false
+
+            if u57[a1.model] == a1 then
+                refreshWax(a1)
+            end
+        end
+    )
+end
+
+function watchWax(a1) -- Line: 480; upvalues: u57 (val), refreshWax (val), watchWax (val); types: a1: table
+    for i, j in a1.waxConnections do
+        j:Disconnect()
+    end
+
+    table.clear(a1.waxConnections)
+
+    local Wax = a1.refs.Wax
+    local Mesh = Wax and Wax:FindFirstChild("Mesh")
+
+    if Mesh then
+        for k, n in {"Transparency", "Color"} do
+            table.insert(
+                a1.waxConnections,
+                ((Mesh:GetPropertyChangedSignal(n)):Connect(function()
+                    -- Line: 492
+                    -- upvalues: a1 (val), u57 (upval), refreshWax (upval)
+                    local u0 = a1
+
+                    if u0.waxPending then
+                        return
+                    end
+
+                    u0.waxPending = true
+                    task.delay(
+                        0.25,
+                        function() -- Line: 470; upvalues: u0 (val), u57 (upval), refreshWax (upval)
+                            u0.waxPending = false
+
+                            if u57[u0.model] == u0 then
+                                refreshWax(u0)
+                            end
+                        end
+                    )
+                end))
+            )
+        end
+
+        return
+    end
+
+    if Wax then
+        table.insert(
+            a1.waxConnections,
+            (Wax.ChildAdded:Connect(function()
+                -- Line: 498
+                -- upvalues: watchWax (upval), a1 (val), u57 (upval), refreshWax (upval)
+                watchWax(a1)
+
+                local u3 = a1
+
+                if u3.waxPending then
+                    return
+                end
+
+                u3.waxPending = true
+                task.delay(
+                    0.25,
+                    function() -- Line: 470; upvalues: u3 (val), u57 (upval), refreshWax (upval)
+                        u3.waxPending = false
+
+                        if u57[u3.model] == u3 then
+                            refreshWax(u3)
+                        end
+                    end
+                )
+            end))
+        )
+    end
+end
+
+local function setPressed(a1, a2) -- Line: 506; types: a1: table, a2: boolean
+    a1.pressed = a2
+
+    if not a1.proxy then
+        return
+    end
+
+    local Pivot = a1.model:GetPivot()
+
+    if a1.press then
+        local down, part
+        local v1 = nil
+        local v2 = nil
+
+        for i, j in a1.press, v1, v2 do
+            part = j.part
+            down = if not a2 then j.rest else j.down
+            part.CFrame = Pivot * down
+        end
+    end
+
+    if a1.proxyBody and a1.restSize then
+        local proxyBody = a1.proxyBody
+        local restSize = if not a2 then
+            a1.restSize
+        else
+            a1.restSize * Vector3.new(1, 0.8999999761581421, 1)
+        proxyBody.Size = restSize
+    end
+end
+
+local function detachProxy(a1) -- Line: 524; types: a1: table
+    if a1.proxy then
+        a1.proxy:Destroy()
+
+        a1.proxy = nil
+    end
+
+    if a1.proxyWax then
+        a1.proxyWax:Destroy()
+
+        a1.proxyWax = nil
+    end
+
+    a1.proxyBody = nil
+    a1.bodyRelative = nil
+    a1.press = nil
+end
+
+local u94 = {}
+
+local function bareTemplate(a1) -- Line: 545; upvalues: u94 (val), u87 (val); types: a1: string
+    local v1 = u94[a1]
+
+    if v1 then
+        return v1
+    end
+
+    local v2 = u87[a1]
+
+    if not v2 then
+        return nil
+    end
+
+    v1 = v2:Clone()
+    local Toppings = v1:FindFirstChild("Toppings")
+
+    if Toppings then
+        Toppings:Destroy()
+    end
+
+    u94[a1] = v1
+
+    return v1
+end
+
+local function attachProxy(a1, a2)
+    -- Line: 567
+    -- upvalues: u94 (val), u87 (val), refreshWax (val), setPressed (val)
+    -- types: a1: table, a2: boolean
+    local v1
+
+    if a1.proxy and a1.proxy.Parent == a1.model and a1.proxyBare == a2 then
+        return
+    end
+
+    if a1.proxy then
+        a1.proxy:Destroy()
+
+        a1.proxy = nil
+    end
+
+    if a1.proxyWax then
+        a1.proxyWax:Destroy()
+
+        a1.proxyWax = nil
+    end
+
+    a1.proxyBody = nil
+    a1.bodyRelative = nil
+    a1.press = nil
+
+    if not a2 then
+        v1 = u87[a1.model.Name]
+    else
+        local Name = a1.model.Name
+        local v2 = u94[Name]
+
+        if not v2 then
+            local v3 = u87[Name]
+
+            if v3 then
+                v2 = v3:Clone()
+                local Toppings = v2:FindFirstChild("Toppings")
+
+                if Toppings then
+                    Toppings:Destroy()
+                end
+
+                u94[Name] = v2
+                v1 = v2
+            else
+                v1 = nil
+            end
+        else
+            v1 = v2
+        end
+    end
+
+    if v1 and a1.model.Parent ~= nil then
+        local v4, v5
+        a1.proxyBare = a2
+        local v6 = v1:Clone()
+        v1 = a1.model:GetPivot()
+        v6.Name = "Proxy"
+
+        v6:PivotTo(v1)
+
+        local Wax = v6:FindFirstChild("Wax")
+        local Body = v6:FindFirstChild("Body")
+        a1.waxRelative = if not Wax then nil else v1:ToObjectSpace(Wax.CFrame)
+        a1.bodyRelative = if not Body then nil else v1:ToObjectSpace(Body.CFrame)
+        a1.proxyWax = Wax
+        a1.proxyBody = Body
+        a1.restSize = if not Body then nil else Body.Size
+        local v7 = {}
+
+        for i, j in v6:GetDescendants() do
+            if j:IsA("BasePart") and j ~= Wax and j ~= Body then
+                v4 = v1:ToObjectSpace(j.CFrame)
+                v5 = 1
+                    - (math.clamp((v4.Position - Vector3.new(0, 3, 0)).Magnitude / 8, 0, 1))
+
+                table.insert(
+                    v7,
+                    {part = j, rest = v4, down = v4 + Vector3.new(0, v5 * -5, 0)}
+                )
+            end
+        end
+
+        a1.press = v7
+
+        if Wax then
+            Wax.Parent = nil
+        end
+
+        v6.Parent = a1.model
+        a1.proxy = v6
+
+        refreshWax(a1)
+
+        if a1.pressed then
+            setPressed(a1, true)
+        end
+    end
+end
+
+local function moveProxy(a1) -- Line: 626; types: a1: table
+    local proxy = a1.proxy
+    local proxyBody = a1.proxyBody
+    local bodyRelative = a1.bodyRelative
+
+    if not proxy then
+        return
+    end
+
+    if proxyBody and bodyRelative then
+        local v1
+        local v2 = a1.model:GetPivot() * bodyRelative * proxyBody.CFrame:Inverse()
+        _, v1 = v2:ToAxisAngle()
+
+        if v2.Position.Magnitude < 0.01 and (math.abs(v1)) < 0.001 then
+            return
+        end
+
+        proxy:PivotTo(v2 * (proxy:GetPivot()))
+
+        return
+    end
+
+    proxy:PivotTo((a1.model:GetPivot()))
+end
+
+local function syncProxy(a1)
+    -- Line: 648
+    -- upvalues: placeHeld (val), moveProxy (val), refreshWax (val)
+    -- types: a1: table
+    placeHeld(a1)
+
+    if a1.proxy then
+        moveProxy(a1)
+
+        if a1.proxyWax and a1.proxyWax.Parent == nil then
+            refreshWax(a1)
+        end
+    end
+end
+
+local function bodyHere(a1) -- Line: 661; types: a1: table
+    local Mesh = a1.refs.Mesh
+    local v1 = false
+
+    if Mesh ~= nil then
+        v1 = true
+
+        if Mesh.Parent ~= a1.model then
+            v1 = a1.held.Mesh == Mesh
+        end
+    end
+
+    return v1
+end
+
+local function wantedLook(a1, a2) -- Line: 670; upvalues: u54 (ref); types: a1: table, a2: number
+    if u54 and a1.high and a2 == 1 then
+        return 3
+    end
+
+    return a2
+end
+
+local function wantsOut(a1, a2) -- Line: 679; types: a1: number, a2: string
+    if a1 == 4 then
+        return a2 == "Toppings"
+    end
+
+    return a1 ~= 2
+end
+
+local function dropToppings(a1) -- Line: 690; types: a1: table
+    local Toppings = a1.held.Toppings
+
+    if Toppings and a1.model:GetAttribute("LocalToppings") then
+        a1.held.Toppings = nil
+        a1.heldOffsets.Toppings = nil
+
+        if a1.refs.Toppings == Toppings then
+            a1.refs.Toppings = nil
+        end
+
+        Toppings:Destroy()
+    end
+end
+
+local function applyState(a1, a2)
+    -- Line: 705
+    -- upvalues: u54 (ref), u88 (ref), u87 (val), attachProxy (val), placeHeld (val), u46 (val), holdPart (val)
+    -- upvalues: releasePart (val), u55 (ref)
+    -- types: a1: table, a2: number
+    local v1
+    local high = u54 and a1.high
+    local v2 = a2
+
+    if v2 == 2 then
+        local Mesh = a1.refs.Mesh
+        v1 = false
+
+        if Mesh ~= nil then
+            v1 = true
+
+            if Mesh.Parent ~= a1.model then
+                v1 = a1.held.Mesh == Mesh
+            end
+        end
+
+        if not v1 then
+            v2 = 1
+        end
+    end
+
+    if v2 == 1 then
+        if not u88 then
+            v2 = 2
+        elseif u87[a1.model.Name] then
+            attachProxy(a1, high)
+
+            if not a1.proxy then
+                v2 = 2
+                a1.wantProxy = true
+            end
+        else
+            v2 = 2
+        end
+    end
+
+    v1 = high and v2 == 1
+
+    if v1 then
+        v2 = 3
+    end
+
+    if a1.applied == v2 then
+        return
+    end
+
+    a1.applied = v2
+
+    if v2 == 2 or v2 == 4 then
+        placeHeld(a1)
+    end
+
+    local v3 = nil
+    local v4 = nil
+    local v5 = a1
+
+    for i, j in u46, v3, v4 do
+        if not (if v2 ~= 4 then v2 ~= 2 else j == "Toppings") then
+            releasePart(v5, j)
+        else
+            holdPart(v5, j)
+        end
+    end
+
+    if v2 ~= 1 and v2 ~= 3 then
+        if v5.proxy then
+            v5.proxy:Destroy()
+
+            v5.proxy = nil
+        end
+
+        if v5.proxyWax then
+            v5.proxyWax:Destroy()
+
+            v5.proxyWax = nil
+        end
+
+        v5.proxyBody = nil
+        v5.bodyRelative = nil
+        v5.press = nil
+    end
+
+    if not v1 then
+        if v2 == 2 and u55 then
+            task.defer(u55, v5.model)
+        end
+
+        return
+    end
+
+    local Toppings = v5.held.Toppings
+
+    if not Toppings or not v5.model:GetAttribute("LocalToppings") then
+        return
+    end
+
+    v5.held.Toppings = nil
+    v5.heldOffsets.Toppings = nil
+
+    if v5.refs.Toppings == Toppings then
+        v5.refs.Toppings = nil
+    end
+
+    Toppings:Destroy()
+end
+
+local function processCell(a1, a2) -- Line: 769; upvalues: u54 (ref), applyState (val); types: a1: table, a2: number
+    local applied
+    local target = a1.target
+    local butters = a1.butters
+    local v1 = nil
+    local v2 = nil
+    local v3, v4 = a1, a2
+
+    for i, j in butters, v1, v2 do
+        applied = j.applied
+
+        if applied
+            ~= (if not u54 then
+                target
+            else
+                if not j.high then target else if target ~= 1 then target else 3) then
+            applyState(j, target)
+
+            if v4 <= os.clock() then
+                return false
+            end
+        end
+    end
+
+    v3.settled = target
+
+    return true
+end
+
+local function drain() -- Line: 786; upvalues: u72 (ref), u71 (ref), u70 (ref), processCell (val)
+    local v1
+    u72 = true
+
+    while u71 <= #u70 do
+        v1 = os.clock() + 0.004
+
+        while u71 <= #u70 do
+            if not processCell(u70[u71], v1) then
+                break
+            end
+
+            u71 = u71 + 1
+        end
+
+        if u71 <= #u70 then
+            task.wait()
+        end
+    end
+
+    table.clear(u70)
+
+    u71 = 1
+    u72 = false
+end
+
+local function enqueue(a1) -- Line: 810; upvalues: u70 (ref), u72 (ref), drain (val); types: a1: table
+    table.insert(u70, a1)
+
+    if not u72 then
+        task.spawn(drain)
+    end
+end
+
+local function retarget()
+    -- Line: 819
+    -- upvalues: u61 (ref), u58 (val), targetFor (val), u64 (ref), u66 (val), u60 (ref), u70 (ref), u71 (ref), u72 (ref)
+    -- upvalues: drain (val)
+    local u37 = u61 or 0
+    local v1 = {}
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in u58, v2, v3 do
+        for k, n in j do
+            n.target = targetFor(n)
+
+            if n.settled ~= n.target then
+                table.insert(v1, n)
+            end
+        end
+    end
+
+    local function order(a1)
+        -- Line: 834
+        -- upvalues: u64 (upval), u66 (upval), u60 (upval), u37 (val)
+        -- types: a1: table
+        if u64 then
+            return u66[a1] or (1 / 0)
+        end
+
+        return (if a1.plot ~= u60 then 1000 else 0) + math.abs(a1.band - u37)
+    end
+
+    table.sort(
+        v1,
+        function(a1, a2) -- Line: 842; upvalues: u64 (upval), u66 (upval), u60 (upval), u37 (val)
+            return (if not u64 then
+                (if a1.plot ~= u60 then 1000 else 0) + math.abs(a1.band - u37)
+            else
+                u66[a1] or (1 / 0))
+                < (if not u64 then
+                    (if a2.plot ~= u60 then 1000 else 0) + math.abs(a2.band - u37)
+                else
+                    u66[a2] or (1 / 0))
+        end
+    )
+
+    u70 = v1
+    u71 = 1
+
+    if #v1 > 0 and not u72 then
+        task.spawn(drain)
+    end
+end
+
+local function cellCenter(a1) -- Line: 855; types: a1: table
+    local v1 = Vector3.new(0, 0, 0)
+    local v2 = 0
+
+    for i in a1.butters do
+        v1 = v1 + i:GetPivot().Position
+        v2 = v2 + 1
+    end
+
+    if v2 > 0 then
+        return v1 / v2
+    end
+
+    return nil
+end
+
+local function viewBudget() -- Line: 869; upvalues: u53 (ref), u0 (val)
+    local function bands(a1) -- Line: 872; types: a1: number
+        if a1 >= 0 then
+            return a1 * 2 + 1
+        end
+
+        return 0
+    end
+
+    if u53 then
+        local near = u0.Low.mine.near
+        return (if not (near >= 0) then 0 else near * 2 + 1) * 4
+    end
+
+    local near_2 = u0.High.mine.near
+    local v1 = if not (near_2 >= 0) then 0 else near_2 * 2 + 1
+    local near_3 = u0.High.others.near
+
+    return (v1 + (if not (near_3 >= 0) then 0 else near_3 * 2 + 1) * 2) * 4
+end
+
+local function pickView()
+    -- Line: 885
+    -- upvalues: u66 (val), u65 (val), u58 (val), cellCenter (val), u60 (ref), u61 (ref), viewBudget (val), u67 (ref)
+    -- upvalues: u68 (ref)
+    local Magnitude, band, band_2, v1, v2, v3, v4, v5, v6, v7
+    local CurrentCamera = workspace.CurrentCamera
+    local CFrame = CurrentCamera.CFrame
+    local ViewportSize = CurrentCamera.ViewportSize
+    local v8 = math.tan((math.rad(CurrentCamera.FieldOfView)) / 2)
+    local v9 = v8 * ViewportSize.X / math.max(ViewportSize.Y, 1)
+    local v10 = {}
+
+    table.clear(u66)
+    table.clear(u65)
+
+    local v11 = nil
+    local v12 = nil
+
+    for i, j in u58, v11, v12 do
+        v1 = nil
+        v2 = nil
+
+        for k, n in j, v1, v2 do
+            v4 = cellCenter(n)
+
+            if v4 then
+                v5 = CFrame:PointToObjectSpace(v4)
+                Magnitude = v5.Magnitude
+
+                if not (Magnitude > 500) then
+                    v6 = math.max(-v5.Z, 0)
+                    v7 = false
+
+                    if -18 < -v5.Z then
+                        v7 = false
+
+                        if (math.abs(v5.X)) <= v9 * v6 + 18 then
+                            v7 = (math.abs(v5.Y)) <= v8 * v6 + 18
+                        end
+                    end
+
+                    if v7 or Magnitude <= 48 then
+                        u66[n] = Magnitude
+                        table.insert(v10, n)
+                    end
+                end
+            end
+        end
+    end
+
+    table.sort(
+        v10,
+        function(a1, a2) -- Line: 919; upvalues: u66 (upval)
+            return u66[a1] < u66[a2]
+        end
+    )
+
+    local function size(a1) -- Line: 923; types: a1: table
+        local v1 = 0
+
+        for i in a1.butters do
+            v1 = v1 + 1
+        end
+
+        return v1
+    end
+
+    local function kept(a1) -- Line: 933; upvalues: u60 (upval), u61 (upval); types: a1: table
+        local v1 = false
+
+        if a1.plot == u60 then
+            v1 = false
+
+            if u61 ~= nil then
+                v1 = false
+                local band = a1.band
+
+                if u61 - 2 <= band then
+                    v1 = a1.band <= u61 + 1
+                end
+            end
+        end
+
+        return v1
+    end
+
+    local v13 = viewBudget()
+    v12 = nil
+    local v14 = nil
+
+    for m, i5 in u58, v12, v14 do
+        v2 = nil
+        v3 = nil
+
+        for i6, i7 in i5, v2, v3 do
+            v5 = false
+
+            if i7.plot == u60 then
+                v5 = false
+
+                if u61 ~= nil then
+                    v5 = false
+                    band_2 = i7.band
+
+                    if u61 - 2 <= band_2 then
+                        v5 = i7.band <= u61 + 1
+                    end
+                end
+            end
+
+            if v5 then
+                v5 = 0
+
+                for i8 in i7.butters do
+                    v5 = v5 + 1
+                end
+
+                v13 = v13 - v5
+            end
+        end
+    end
+
+    v12 = nil
+    v14 = nil
+
+    for i9, i10 in v10, v12, v14 do
+        if v13 <= 0 then
+            break
+        end
+
+        v1 = false
+
+        if i10.plot == u60 then
+            v1 = false
+
+            if u61 ~= nil then
+                v1 = false
+                band = i10.band
+
+                if u61 - 2 <= band then
+                    v1 = i10.band <= u61 + 1
+                end
+            end
+        end
+
+        if not v1 then
+            v1 = 0
+
+            for i11 in i10.butters do
+                v1 = v1 + 1
+            end
+
+            if v1 <= v13 then
+                u65[i10] = true
+                v13 = v13 - v1
+            end
+        end
+    end
+
+    u67 = CFrame
+    u68 = CurrentCamera.FieldOfView
+end
+
+local function refreshHighPlots() -- Line: 970; upvalues: LocalPlayer (val), PlotInfo (val), u56 (ref), retarget (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = tonumber((LocalPlayer:GetAttribute("PlotNumber")))
+    local plotCount = PlotInfo.plotCount
+    local v2 = {}
+
+    if Plots and v1 then
+        local v3
+        local v4 = {}
+        local v5 = (v1 - 2) % plotCount + 1
+        v4[1] = v1
+        v4[2] = v5
+        v4[3] = v1 % plotCount + 1
+
+        for i, j in v4 do
+            v3 = Plots:FindFirstChild((tostring(j)))
+
+            if v3 then
+                v2[v3] = true
+            end
+        end
+    end
+
+    local v6 = false
+
+    for k in v2 do
+        if not u56[k] then
+            v6 = true
+        end
+    end
+
+    for n in u56 do
+        if not v2[n] then
+            v6 = true
+        end
+    end
+
+    if not v6 then
+        return
+    end
+
+    u56 = v2
+    retarget()
+end
+
+local function removeFromCell(a1) -- Line: 1006; upvalues: u58 (val); types: a1: table
+    local cell = a1.cell
+
+    if not cell then
+        return
+    end
+
+    a1.cell = nil
+    cell.butters[a1.model] = nil
+
+    if next(cell.butters) == nil then
+        local v1 = u58[cell.plot]
+
+        if v1 and v1[cell.band] == cell then
+            v1[cell.band] = nil
+        end
+    end
+end
+
+local function place(a1)
+    -- Line: 1024
+    -- upvalues: u59 (ref), u54 (ref), applyState (val), u58 (val), targetFor (val), u70 (ref), u72 (ref), drain (val)
+    -- types: a1: table
+    local v1
+
+    if not u59 then
+        return
+    end
+
+    local v2 = a1.model:GetPivot().Position.Y - u59
+    local plot = a1.plot
+    local Attribute = plot and plot:GetAttribute("StackBandScale")
+    local v3 = v2
+        * (if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute)
+    v2 = math.floor(v3 / 24)
+    v3 = 100 < math.floor(v3 / 6) + 1 ~= a1.high
+    a1.high = v1
+
+    if a1.cell and a1.cell.band == v2 then
+        if v3 and u54 then
+            applyState(a1, a1.cell.target)
+        end
+
+        return
+    end
+
+    local cell = a1.cell
+
+    if cell then
+        a1.cell = nil
+        cell.butters[a1.model] = nil
+
+        if next(cell.butters) == nil then
+            v3 = u58[cell.plot]
+
+            if v3 and v3[cell.band] == cell then
+                v3[cell.band] = nil
+            end
+        end
+    end
+
+    local v4 = u58[a1.plot]
+
+    if not v4 then
+        u58[a1.plot] = {}
+    end
+
+    local v5 = v4[v2]
+
+    if not v5 then
+        v5 = {target = 2, plot = a1.plot, band = v2, butters = {}}
+        v5.target = targetFor(v5)
+        v4[v2] = v5
+    end
+
+    v5.butters[a1.model] = a1
+    a1.cell = v5
+    local applied = a1.applied
+    local target = v5.target
+
+    if applied
+        ~= (if not u54 then
+            target
+        else
+            if not a1.high then target else if target ~= 1 then target else 3) then
+        v5.settled = nil
+        table.insert(u70, v5)
+
+        if not u72 then
+            task.spawn(drain)
+        end
+    end
+end
+
+local function watchHitbox(a1, a2) -- Line: 1074; types: a1: table, a2: userdata
+    a1.hitbox = a2
+    a1.refs.Hitbox = a2
+end
+
+local function onMoved(a1)
+    -- Line: 1081
+    -- upvalues: moveProxy (val), u57 (val), place (val), placeHeld (val), refreshWax (val)
+    -- types: a1: table
+    moveProxy(a1)
+
+    if a1.movePending then
+        return
+    end
+
+    a1.movePending = true
+    task.delay(
+        0.2,
+        function()
+            -- Line: 1088
+            -- upvalues: a1 (val), u57 (upval), place (upval), placeHeld (upval), moveProxy (upval), refreshWax (upval)
+            a1.movePending = false
+
+            if u57[a1.model] == a1 then
+                place(a1)
+                placeHeld(a1)
+
+                if a1.proxy then
+                    moveProxy(a1)
+
+                    if a1.proxyWax and a1.proxyWax.Parent == nil then
+                        refreshWax(a1)
+                    end
+                end
+            end
+        end
+    )
+end
+
+local function onPart(a1, a2)
+    -- Line: 1099
+    -- upvalues: u51 (val), snapToRest (val), u57 (val), holdPart (val), watchWax (val), refreshWax (val)
+    -- upvalues: applyState (val)
+    -- types: a1: table, a2: userdata
+    if a2 == a1.hitbox then
+        return
+    end
+
+    if a2.Name == "Hitbox" and a2:IsA("BasePart") then
+        local Hitbox = a1.held.Hitbox
+
+        if Hitbox then
+            Hitbox:Destroy()
+
+            a1.held.Hitbox = nil
+        end
+
+        a1.hitbox = a2
+        a1.refs.Hitbox = a2
+
+        return
+    end
+
+    if not u51[a2.Name] then
+        return
+    end
+
+    local Name = a2.Name
+    local v1 = a1.held[Name]
+
+    if v1 and v1 ~= a2 then
+        v1:Destroy()
+
+        a1.held[Name] = nil
+    end
+
+    a1.refs[Name] = a2
+
+    if Name ~= "Toppings" and a2.Parent == a1.model then
+        snapToRest(a1, Name, a2)
+    end
+
+    local applied = a1.applied
+
+    if if applied ~= 4 then applied ~= 2 else Name == "Toppings" then
+        task.defer(function() -- Line: 1137; upvalues: u57 (upval), a1 (val), Name (val), holdPart (upval)
+            if u57[a1.model] == a1 then
+                local applied = a1.applied
+
+                if if applied ~= 4 then applied ~= 2 else Name == "Toppings" then
+                    holdPart(a1, Name)
+
+                    if a1.applied ~= 4 and a1.applied ~= 3 then
+                        return
+                    end
+
+                    local Toppings = a1.held.Toppings
+
+                    if Toppings then
+                        if not a1.model:GetAttribute("LocalToppings") then
+                            return
+                        end
+
+                        a1.held.Toppings = nil
+                        a1.heldOffsets.Toppings = nil
+
+                        if a1.refs.Toppings == Toppings then
+                            a1.refs.Toppings = nil
+                        end
+
+                        Toppings:Destroy()
+                    end
+                end
+            end
+        end)
+    end
+
+    if Name == "Wax" then
+        watchWax(a1)
+
+        if not a1.waxPending then
+            a1.waxPending = true
+            task.delay(
+                0.25,
+                function() -- Line: 470; upvalues: a1 (val), u57 (upval), refreshWax (upval)
+                    a1.waxPending = false
+
+                    if u57[a1.model] == a1 then
+                        refreshWax(a1)
+                    end
+                end
+            )
+        end
+    end
+
+    if Name == "Mesh" then
+        task.defer(function() -- Line: 1157; upvalues: u57 (upval), a1 (val), applyState (upval)
+            if u57[a1.model] == a1 and a1.cell then
+                a1.wantProxy = false
+                applyState(a1, a1.cell.target)
+            end
+        end)
+    end
+end
+
+local function onPartRemoved(a1, a2)
+    -- Line: 1167
+    -- upvalues: u57 (val), applyState (val)
+    -- types: a1: table, a2: userdata
+    if a2 == a1.refs.Mesh and a1.held.Mesh ~= a2 then
+        task.defer(function() -- Line: 1170; upvalues: u57 (upval), a1 (val), applyState (upval)
+            local v1 = u57[a1.model]
+
+            if v1 == a1 and a1.cell then
+                local Mesh = a1.refs.Mesh
+                v1 = false
+
+                if Mesh ~= nil then
+                    v1 = true
+
+                    if Mesh.Parent ~= a1.model then
+                        v1 = a1.held.Mesh == Mesh
+                    end
+                end
+
+                if not v1 then
+                    applyState(a1, a1.cell.target)
+                end
+            end
+        end)
+    end
+end
+
+local function addButter(a1, a2)
+    -- Line: 1177
+    -- upvalues: u57 (val), SquishyInfo (val), u51 (val), watchWax (val), refreshWax (val), onPart (val)
+    -- upvalues: applyState (val), moveProxy (val), place (val), placeHeld (val)
+    -- types: a1: userdata, a2: userdata
+    if a2:IsA("Model") and not u57[a2] then
+        local v1
+        local v2 = SquishyInfo[a2.Name]
+
+        if v2 and v2.squishStyle then
+            return
+        end
+
+        local u12 = {
+            applied = 2,
+            pressed = false,
+            wantProxy = false,
+            waxPending = false,
+            movePending = false,
+            high = false,
+            proxyBare = false,
+            model = a2,
+            plot = a1,
+        }
+        u12.refs = {}
+        u12.held = {}
+        u12.heldOffsets = {}
+        u12.waxConnections = {}
+
+        for i in u51 do
+            v1 = a2:FindFirstChild(i)
+
+            if v1 then
+                u12.refs[i] = v1
+            end
+        end
+
+        u57[a2] = u12
+        watchWax(u12)
+
+        u12.attributeConnection = (a2:GetAttributeChangedSignal("HasWax")):Connect(function()
+            -- Line: 1225
+            -- upvalues: u12 (val), u57 (upval), refreshWax (upval)
+            local u0 = u12
+
+            if u0.waxPending then
+                return
+            end
+
+            u0.waxPending = true
+            task.delay(
+                0.25,
+                function() -- Line: 470; upvalues: u0 (val), u57 (upval), refreshWax (upval)
+                    u0.waxPending = false
+
+                    if u57[u0.model] == u0 then
+                        refreshWax(u0)
+                    end
+                end
+            )
+        end)
+        u12.partConnection = a2.ChildAdded:Connect(function(a1)
+            -- Line: 1229
+            -- upvalues: onPart (upval), u12 (val)
+            -- types: a1: userdata
+            onPart(u12, a1)
+        end)
+        u12.partRemovedConnection = a2.ChildRemoved:Connect(function(a1)
+            -- Line: 1233
+            -- upvalues: u12 (val), u57 (upval), applyState (upval)
+            -- types: a1: userdata
+            local u1 = u12
+
+            if a1 == u1.refs.Mesh then
+                if u1.held.Mesh == a1 then
+                    return
+                end
+
+                task.defer(function() -- Line: 1170; upvalues: u57 (upval), u1 (val), applyState (upval)
+                    local v1 = u57[u1.model]
+
+                    if v1 == u1 and u1.cell then
+                        local Mesh = u1.refs.Mesh
+                        v1 = false
+
+                        if Mesh ~= nil then
+                            v1 = true
+
+                            if Mesh.Parent ~= u1.model then
+                                v1 = u1.held.Mesh == Mesh
+                            end
+                        end
+
+                        if not v1 then
+                            applyState(u1, u1.cell.target)
+                        end
+                    end
+                end)
+            end
+        end)
+        u12.moveConnection = (a2:GetPropertyChangedSignal("WorldPivot")):Connect(function()
+            -- Line: 1237
+            -- upvalues: u12 (val), moveProxy (upval), u57 (upval), place (upval), placeHeld (upval), refreshWax (upval)
+            local u0 = u12
+            moveProxy(u0)
+
+            if u0.movePending then
+                return
+            end
+
+            u0.movePending = true
+            task.delay(
+                0.2,
+                function()
+                    -- Line: 1088
+                    -- upvalues: u0 (val), u57 (upval), place (upval), placeHeld (upval), moveProxy (upval)
+                    -- upvalues: refreshWax (upval)
+                    u0.movePending = false
+
+                    if u57[u0.model] == u0 then
+                        place(u0)
+                        placeHeld(u0)
+
+                        if u0.proxy then
+                            moveProxy(u0)
+
+                            if u0.proxyWax and u0.proxyWax.Parent == nil then
+                                refreshWax(u0)
+                            end
+                        end
+                    end
+                end
+            )
+        end)
+        local Hitbox = a2:FindFirstChild("Hitbox")
+
+        if Hitbox and Hitbox:IsA("BasePart") then
+            u12.hitbox = Hitbox
+            u12.refs.Hitbox = Hitbox
+        end
+
+        place(u12)
+    end
+end
+
+local function removeButter(a1)
+    -- Line: 1251
+    -- upvalues: u57 (val), u58 (val), placeHeld (val), releasePart (val)
+    -- types: a1: userdata
+    local v1 = u57[a1]
+
+    if not v1 then
+        return
+    end
+
+    u57[a1] = nil
+
+    if v1.partConnection then
+        v1.partConnection:Disconnect()
+    end
+
+    if v1.partRemovedConnection then
+        v1.partRemovedConnection:Disconnect()
+    end
+
+    if v1.moveConnection then
+        v1.moveConnection:Disconnect()
+    end
+
+    local cell = v1.cell
+
+    if cell then
+        v1.cell = nil
+        cell.butters[v1.model] = nil
+
+        if next(cell.butters) == nil then
+            local v2 = u58[cell.plot]
+
+            if v2 and v2[cell.band] == cell then
+                v2[cell.band] = nil
+            end
+        end
+    end
+
+    if v1.proxy then
+        v1.proxy:Destroy()
+
+        v1.proxy = nil
+    end
+
+    if v1.proxyWax then
+        v1.proxyWax:Destroy()
+
+        v1.proxyWax = nil
+    end
+
+    v1.proxyBody = nil
+    v1.bodyRelative = nil
+    v1.press = nil
+
+    for i, j in v1.waxConnections do
+        j:Disconnect()
+    end
+
+    if v1.attributeConnection then
+        v1.attributeConnection:Disconnect()
+    end
+
+    placeHeld(v1)
+
+    for k in v1.held do
+        releasePart(v1, k)
+    end
+end
+
+local function isWaxingButter(a1) -- Line: 1289; upvalues: SquishyInfo (val); types: a1: userdata
+    local Parent = a1.Parent
+    local v1 = a1:IsA("Model")
+
+    if v1 then
+        v1 = false
+
+        if Parent ~= nil then
+            v1 = false
+
+            if Parent.Name == "SquishyPlaceHolder" then
+                v1 = SquishyInfo[a1.Name] ~= nil
+            end
+        end
+    end
+
+    return v1
+end
+
+local function watchWaxStations(a1)
+    -- Line: 1297
+    -- upvalues: SquishyInfo (val), addButter (val), u57 (val), removeButter (val)
+    -- types: a1: userdata
+    local Parent, v1
+    local WaxStations = a1:WaitForChild("WaxStations")
+
+    WaxStations.DescendantAdded:Connect(function(a1_2)
+        -- Line: 1300
+        -- upvalues: SquishyInfo (upval), addButter (upval), a1 (val)
+        -- types: a1_2: userdata
+        local Parent = a1_2.Parent
+        local v1 = a1_2:IsA("Model")
+
+        if v1 then
+            v1 = false
+
+            if Parent ~= nil then
+                v1 = false
+
+                if Parent.Name == "SquishyPlaceHolder" then
+                    v1 = SquishyInfo[a1_2.Name] ~= nil
+                end
+            end
+        end
+
+        if v1 then
+            addButter(a1, a1_2)
+        end
+    end)
+
+    WaxStations.DescendantRemoving:Connect(function(a1)
+        -- Line: 1306
+        -- upvalues: u57 (upval), removeButter (upval)
+        -- types: a1: userdata
+        if u57[a1] then
+            removeButter(a1)
+        end
+    end)
+
+    for i, j in WaxStations:GetDescendants() do
+        Parent = j.Parent
+        v1 = j:IsA("Model")
+
+        if v1 then
+            v1 = false
+
+            if Parent ~= nil then
+                v1 = false
+
+                if Parent.Name == "SquishyPlaceHolder" then
+                    v1 = SquishyInfo[j.Name] ~= nil
+                end
+            end
+        end
+
+        if v1 then
+            addButter(a1, j)
+        end
+    end
+end
+
+local function watchPlot(a1)
+    -- Line: 1319
+    -- upvalues: watchWaxStations (val), addButter (val), u57 (val), applyState (val), removeButter (val)
+    -- types: a1: userdata
+    task.spawn(watchWaxStations, a1)
+
+    local SquishyStack = a1:WaitForChild("SquishyStack")
+    SquishyStack.ChildAdded:Connect(function(a1_2)
+        -- Line: 1326
+        -- upvalues: addButter (upval), a1 (val), u57 (upval), applyState (upval)
+        -- types: a1_2: userdata
+        addButter(a1, a1_2)
+
+        local v1 = u57[a1_2]
+
+        if v1 and v1.cell then
+            applyState(v1, v1.cell.target)
+        end
+    end)
+
+    SquishyStack.ChildRemoved:Connect(removeButter)
+
+    for i, j in SquishyStack:GetChildren() do
+        addButter(a1, j)
+    end
+end
+
+local function guardHeld(a1) -- Line: 1347; upvalues: SquishyInfo (val), removeButter (val); types: a1: userdata
+    if a1:IsA("Model") and SquishyInfo[a1.Name] then
+        removeButter(a1)
+
+        local Proxy = a1:FindFirstChild("Proxy")
+
+        if Proxy then
+            Proxy:Destroy()
+        end
+    end
+end
+
+local function watchCharacter(a1)
+    -- Line: 1359
+    -- upvalues: guardHeld (val), SquishyInfo (val), removeButter (val)
+    -- types: a1: userdata
+    local Proxy
+    a1.ChildAdded:Connect(guardHeld)
+
+    for i, j in a1:GetChildren() do
+        if j:IsA("Model") and SquishyInfo[j.Name] then
+            removeButter(j)
+
+            Proxy = j:FindFirstChild("Proxy")
+
+            if Proxy then
+                Proxy:Destroy()
+            end
+        end
+    end
+end
+
+local function watchPlayer(a1)
+    -- Line: 1367
+    -- upvalues: watchCharacter (val), guardHeld (val), SquishyInfo (val), removeButter (val)
+    -- types: a1: userdata
+    a1.CharacterAdded:Connect(watchCharacter)
+
+    if a1.Character then
+        local Proxy
+        local Character = a1.Character
+
+        Character.ChildAdded:Connect(guardHeld)
+
+        for i, j in Character:GetChildren() do
+            if j:IsA("Model") and SquishyInfo[j.Name] then
+                removeButter(j)
+
+                Proxy = j:FindFirstChild("Proxy")
+
+                if Proxy then
+                    Proxy:Destroy()
+                end
+            end
+        end
+    end
+end
+
+local function plotUnderFoot(a1) -- Line: 1376; types: a1: vector
+    local Base, v1
+    local Plots = workspace:FindFirstChild("Plots")
+
+    if not Plots then
+        return nil
+    end
+
+    for i, j in Plots:GetChildren() do
+        Base = j:FindFirstChild("Base")
+
+        if Base then
+            v1 = Base.CFrame:PointToObjectSpace(a1)
+
+            if (math.abs(v1.Y)) <= Base.Size.Y / 2
+                and (math.abs(v1.Z)) <= Base.Size.Z / 2 then
+                return j
+            end
+        end
+    end
+
+    return nil
+end
+
+local function findOrigin() -- Line: 1398
+    local Plate
+    local Plots = workspace:FindFirstChild("Plots")
+
+    if not Plots then
+        return nil
+    end
+
+    for i, j in Plots:GetChildren() do
+        Plate = j:FindFirstChild("Plate")
+
+        if Plate then
+            return Plate.Position.Y
+        end
+    end
+
+    return nil
+end
+
+local function poll()
+    -- Line: 1412
+    -- upvalues: LocalPlayer (val), u59 (ref), findOrigin (val), u57 (val), place (val), plotUnderFoot (val), u60 (ref)
+    -- upvalues: u63 (ref), u61 (ref), u62 (ref), u64 (ref), u67 (ref), u68 (ref), pickView (val), retarget (val)
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if not HumanoidRootPart then
+        return
+    end
+
+    if not u59 then
+        u59 = findOrigin()
+
+        if not u59 then
+            return
+        end
+
+        for i, j in u57 do
+            place(j)
+        end
+    end
+
+    local Position = HumanoidRootPart.Position
+    local v1 = plotUnderFoot(Position)
+
+    if v1 ~= nil or u60 == nil then
+        u63 = 0
+    else
+        u63 = u63 + 1
+
+        if u63 < 3 then
+            v1 = u60
+        end
+    end
+
+    local v2 = Position.Y - u59
+    local Attribute = v1 and v1:GetAttribute("StackBandScale")
+    local v3 = v2
+        * (if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute)
+    local v4 = if v1 ~= u60 then nil else u61
+    u62 = v2
+
+    if not v4 or v3 < v4 * 24 - 6 or (v4 + 1) * 24 + 6 <= v3 then
+        v4 = math.floor(v3 / 24)
+    end
+
+    v2 = false
+
+    if u64 then
+        local CurrentCamera = workspace.CurrentCamera
+        local CFrame = CurrentCamera.CFrame
+
+        if not u67
+            or 4 < (CFrame.Position - u67.Position).Magnitude
+            or (CFrame.LookVector:Dot(u67.LookVector)) < 0.9975640502598242
+            or 3 < (math.abs(CurrentCamera.FieldOfView - u68)) then
+            pickView()
+
+            v2 = true
+        end
+    end
+
+    if v1 ~= u60 or v4 ~= u61 or v2 then
+        u60 = v1
+        u61 = v4
+
+        retarget()
+    end
+end
+
+function v1.setFreecam(a1)
+    -- Line: 1477
+    -- upvalues: u64 (ref), u67 (ref), u65 (val), u66 (val), pickView (val), retarget (val)
+    -- types: a1: boolean
+    if a1 == u64 then
+        return
+    end
+
+    u64 = a1
+    u67 = nil
+
+    table.clear(u65)
+    table.clear(u66)
+
+    if a1 then
+        pickView()
+    end
+
+    retarget()
+end
+
+function v1.toppingsOf(a1) -- Line: 1493; upvalues: u57 (val); types: a1: userdata
+    local v1 = u57[a1]
+    return v1 and v1.held.Toppings or a1:FindFirstChild("Toppings")
+end
+
+function v1.getPart(a1, a2, a3) -- Line: 1501; upvalues: u57 (val); types: a1: userdata, a2: string, a3: number?
+    local v1 = u57[a1]
+    local v2 = v1 and v1.held[a2]
+
+    if v2 then
+        return v2
+    end
+
+    if a3 then
+        return a1:WaitForChild(a2, a3)
+    end
+
+    return a1:WaitForChild(a2)
+end
+
+function v1.isCulled(a1) -- Line: 1515; upvalues: u57 (val); types: a1: userdata
+    local v1 = u57[a1]
+    local v2 = false
+
+    if v1 ~= nil then
+        v2 = v1.applied ~= 2
+    end
+
+    return v2
+end
+
+function v1.pulse(a1, a2) -- Line: 1522; upvalues: u57 (val), setPressed (val); types: a1: userdata, a2: boolean
+    local v1 = u57[a1]
+
+    if v1 then
+        setPressed(v1, a2)
+    end
+end
+
+function v1.setEnabled(a1)
+    -- Line: 1531
+    -- upvalues: u53 (ref), u54 (ref), u58 (val), retarget (val)
+    -- types: a1: boolean
+    if a1 == u53 then
+        return
+    end
+
+    u53 = a1
+    u54 = a1
+    local v1 = nil
+    local v2 = nil
+
+    for i, j in u58, v1, v2 do
+        for k, n in j do
+            n.settled = nil
+        end
+    end
+
+    retarget()
+end
+
+function v1.setFull(a1) -- Line: 1547; upvalues: u69 (ref), u58 (val), retarget (val); types: a1: boolean
+    if a1 == u69 then
+        return
+    end
+
+    u69 = a1
+    local v1 = nil
+    local v2 = nil
+
+    for i, j in u58, v1, v2 do
+        for k, n in j do
+            n.settled = nil
+        end
+    end
+
+    retarget()
+end
+
+function v1.isFull() -- Line: 1561; upvalues: u69 (ref)
+    return u69
+end
+
+function v1.onToppingsWanted(a1) -- Line: 1566; upvalues: u55 (ref); types: a1: function
+    u55 = a1
+end
+
+local function loadProxies()
+    -- Line: 1572
+    -- upvalues: ReplicatedStorage (val), u87 (val), u88 (ref), u57 (val), u54 (ref), applyState (val)
+    local applied
+
+    for i, j in (ReplicatedStorage:WaitForChild("Assets")):WaitForChild("ButterProxies"):GetChildren() do
+        if j:IsA("Model") then
+            u87[j.Name] = j
+        end
+    end
+
+    u88 = true
+    local v1 = nil
+    local v2 = nil
+
+    for k, n in u57, v1, v2 do
+        if n.cell and n.cell.target == 1 then
+            applied = n.applied
+
+            if applied ~= (if not u54 then 1 else if not n.high then 1 else 3) then
+                applyState(n, 1)
+            end
+        end
+    end
+end
+
+local function watchBandScale(a1)
+    -- Line: 1592
+    -- upvalues: u57 (val), place (val), placeHeld (val), releasePart (val), holdPart (val), u60 (ref), u62 (ref)
+    -- upvalues: u61 (ref), retarget (val)
+    -- types: a1: userdata
+    (a1:GetAttributeChangedSignal("StackBandScale")):Connect(function()
+        -- Line: 1593
+        -- upvalues: u57 (upval), a1 (val), place (upval), placeHeld (upval), releasePart (upval), holdPart (upval)
+        -- upvalues: u60 (upval), u62 (upval), u61 (upval), retarget (upval)
+        for i, j in u57 do
+            if j.plot == a1 then
+                place(j)
+
+                if j.applied ~= 2 then
+                    placeHeld(j)
+                    releasePart(j, "Mesh")
+                    holdPart(j, "Mesh")
+                end
+            end
+        end
+
+        if a1 == u60 and u62 then
+            local Attribute = a1 and a1:GetAttribute("StackBandScale")
+            u61 = math.floor(u62 * (if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute) / 24)
+        end
+
+        retarget()
+    end)
+end
+
+task.spawn(function()
+    -- Line: 1615
+    -- upvalues: loadProxies (val), Players (val), watchPlayer (val), watchCharacter (val), guardHeld (val)
+    -- upvalues: SquishyInfo (val), removeButter (val), u57 (val), place (val), placeHeld (val), releasePart (val)
+    -- upvalues: holdPart (val), u60 (ref), u62 (ref), u61 (ref), retarget (val), watchPlot (val)
+    -- upvalues: refreshHighPlots (val), LocalPlayer (val), u63 (ref), poll (val)
+    local Character, Proxy
+    task.spawn(loadProxies)
+    Players.PlayerAdded:Connect(watchPlayer)
+
+    for i, j in Players:GetPlayers() do
+        j.CharacterAdded:Connect(watchCharacter)
+
+        if j.Character then
+            Character = j.Character
+            Character.ChildAdded:Connect(guardHeld)
+
+            for k, n in Character:GetChildren() do
+                if n:IsA("Model") and SquishyInfo[n.Name] then
+                    removeButter(n)
+
+                    Proxy = n:FindFirstChild("Proxy")
+
+                    if Proxy then
+                        Proxy:Destroy()
+                    end
+                end
+            end
+        end
+    end
+
+    local Plots = workspace:WaitForChild("Plots")
+
+    for m, i5 in Plots:GetChildren() do
+        (i5:GetAttributeChangedSignal("StackBandScale")):Connect(function()
+            -- Line: 1593
+            -- upvalues: u57 (upval), i5 (val), place (upval), placeHeld (upval), releasePart (upval), holdPart (upval)
+            -- upvalues: u60 (upval), u62 (upval), u61 (upval), retarget (upval)
+            for i, j in u57 do
+                if j.plot == i5 then
+                    place(j)
+
+                    if j.applied ~= 2 then
+                        placeHeld(j)
+                        releasePart(j, "Mesh")
+                        holdPart(j, "Mesh")
+                    end
+                end
+            end
+
+            if i5 == u60 and u62 then
+                local Attribute = i5 and i5:GetAttribute("StackBandScale")
+                u61 = math.floor(u62 * (if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute) / 24)
+            end
+
+            retarget()
+        end)
+
+        task.spawn(watchPlot, i5)
+    end
+
+    Plots.ChildAdded:Connect(function(a1)
+        -- Line: 1631
+        -- upvalues: u57 (upval), place (upval), placeHeld (upval), releasePart (upval), holdPart (upval), u60 (upval)
+        -- upvalues: u62 (upval), u61 (upval), retarget (upval), watchPlot (upval), refreshHighPlots (upval)
+        -- types: a1: userdata
+        (a1:GetAttributeChangedSignal("StackBandScale")):Connect(function()
+            -- Line: 1593
+            -- upvalues: u57 (upval), a1 (val), place (upval), placeHeld (upval), releasePart (upval), holdPart (upval)
+            -- upvalues: u60 (upval), u62 (upval), u61 (upval), retarget (upval)
+            for i, j in u57 do
+                if j.plot == a1 then
+                    place(j)
+
+                    if j.applied ~= 2 then
+                        placeHeld(j)
+                        releasePart(j, "Mesh")
+                        holdPart(j, "Mesh")
+                    end
+                end
+            end
+
+            if a1 == u60 and u62 then
+                local Attribute = a1 and a1:GetAttribute("StackBandScale")
+                u61 = math.floor(u62 * (if typeof(Attribute) ~= "number" then 1 else if not (Attribute > 0) then 1 else Attribute) / 24)
+            end
+
+            retarget()
+        end)
+
+        task.spawn(watchPlot, a1)
+        refreshHighPlots()
+    end)
+
+    Plots.ChildRemoved:Connect(refreshHighPlots)
+    ;(LocalPlayer:GetAttributeChangedSignal("PlotNumber")):Connect(refreshHighPlots)
+    Players.PlayerAdded:Connect(refreshHighPlots)
+
+    Players.PlayerRemoving:Connect(function() -- Line: 1641; upvalues: refreshHighPlots (upval)
+        task.defer(refreshHighPlots)
+    end)
+
+    refreshHighPlots()
+
+    LocalPlayer.CharacterAdded:Connect(function(a1)
+        -- Line: 1647
+        -- upvalues: u63 (upval), poll (upval)
+        -- types: a1: userdata
+        a1:WaitForChild("HumanoidRootPart")
+
+        u63 = 3
+        poll()
+    end)
+
+    while true do
+        poll()
+        task.wait(0.25)
+    end
+end)
+
+return v1
