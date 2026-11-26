@@ -1,11 +1,3 @@
---id:1795680340263
---to:PINKYSAYSG
-local RS = game:GetService("ReplicatedStorage")
-local PI = require(RS.Modules.PlotInfo)
-local SS = require(RS.Modules.StackSlots)
-local LP = game:GetService("Players").LocalPlayer
-print("PlotInfo:", B.ser(PI, 4, 80))
-print("StackSlots packs:", B.ser(SS.packs, 3, 40))
-print("next pack for", LP:GetAttribute("StackPacks"), ":", B.ser(SS.getNextPack(tonumber(LP:GetAttribute("StackPacks")) or 0), 2))
-for f = 1, 4 do print("allowed packs floor", f, SS.getAllowedPacks(f)) end
-print(B.me, "MoneyValue", LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value, "| plot FloorsUnlocked", getgenv().SAB.S.plot:GetAttribute("FloorsUnlocked"), "| StackPacks", LP:GetAttribute("StackPacks"))
+--id:1795680387330
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f4be1af08496a34873f225a5b660a005bc8dc3d7/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
