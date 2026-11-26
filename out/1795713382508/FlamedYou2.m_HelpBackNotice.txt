@@ -1,0 +1,80 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.HelpBackNotice
+-- Decompile time: 1.66 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u18 = ((LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")):WaitForChild("WaxHelpBackGui")
+local Well = u18:WaitForChild("Well")
+local OffButton = Well:WaitForChild("OffButton")
+local KeepButton = Well:WaitForChild("KeepButton")
+local Parent = script.Parent.Parent
+local Util = require((Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local JoinQueue = require(Parent:WaitForChild("JoinQueue"))
+local SettingsHandler = require(Parent:WaitForChild("SettingsHandler"))
+local v1 = {}
+local u57 = nil
+local u58 = false
+
+local function close() -- Line: 31; upvalues: u57 (ref), Util (val), u18 (val), JoinQueue (val)
+    u57.close()
+    Util.releaseGamepad(u18)
+    JoinQueue.done("WaxHelpBack")
+end
+
+local function queueIfOff()
+    -- Line: 37
+    -- upvalues: u58 (ref), LocalPlayer (val), JoinQueue (val), u57 (ref), Util (val), OffButton (val), u18 (val)
+    if not u58 and LocalPlayer:GetAttribute("WaxHelpWasOff") == true then
+        u58 = true
+        JoinQueue.request(
+            "WaxHelpBack",
+            {
+                doneOnHide = true,
+                open = function()
+                    -- Line: 43
+                    -- upvalues: LocalPlayer (upval), JoinQueue (upval), u57 (upval), Util (upval), OffButton (upval)
+                    if LocalPlayer:GetAttribute("WaxHelpOff") == true then
+                        JoinQueue.done("WaxHelpBack")
+                        return
+                    end
+
+                    u57.open()
+                    Util.focusGamepad(OffButton)
+                end,
+                shown = function() -- Line: 53; upvalues: u18 (upval)
+                    return u18.Visible
+                end,
+            }
+        )
+    end
+end
+
+function v1.init()
+    -- Line: 60
+    -- upvalues: u57 (ref), Util (val), u18 (val), OffButton (val), SettingsHandler (val), JoinQueue (val)
+    -- upvalues: KeepButton (val), queueIfOff (val), LocalPlayer (val)
+    u57 = Util.newPanel("WaxHelpBack", u18)
+    OffButton.Activated:Connect(function()
+        -- Line: 63
+        -- upvalues: Util (upval), SettingsHandler (upval), u57 (upval), u18 (upval), JoinQueue (upval)
+        Util.click()
+        SettingsHandler.set("WaxHelp", false)
+        u57.close()
+        Util.releaseGamepad(u18)
+        JoinQueue.done("WaxHelpBack")
+        Util.alert("Others Can Help My Wax is OFF")
+    end)
+
+    KeepButton.Activated:Connect(function()
+        -- Line: 70
+        -- upvalues: Util (upval), u57 (upval), u18 (upval), JoinQueue (upval)
+        Util.click()
+        u57.close()
+        Util.releaseGamepad(u18)
+        JoinQueue.done("WaxHelpBack")
+    end)
+
+    queueIfOff()
+    ;(LocalPlayer:GetAttributeChangedSignal("WaxHelpWasOff")):Connect(queueIfOff)
+end
+
+return v1
