@@ -1,9 +1,12 @@
---id:1795717801212
---to:all
-local T = getgenv().SAB_TEAM
-local SAB = getgenv().SAB
-local e = {}
-for _, l in ipairs(T.log) do if l:lower():find("error") then e[#e + 1] = l end end
-local c = 0
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then c = c + 1 end end
-print(B.me, "team errors", #e, e[#e] or "", "| CHURN ERR lines", c, "| running", SAB.S.running, "| mem", math.floor(collectgarbage("count") / 1024) .. "MB lua", "| guard", (getgenv().SAB_NOROBUX or {}).last)
+--id:1795717833665
+--to:FlamedYou2
+local G = getgenv()
+local T = G.SAB_TEAM
+local Cn = T.refreshClan()
+local NR = G.SAB_NOROBUX or {}
+local lines = {}
+for _, l in ipairs(T.log) do if l:find("GUILD") or l:find("TRADE") or l:find("gave") or l:find("PETS") then lines[#lines + 1] = l end end
+print(B.me, "guild", Cn.inClan and Cn.name or "none", Cn.done .. "/" .. Cn.n, "pts", Cn.points, "| g:", T.g.msg, "gives", T.g.gives, "buys", T.g.buys, "shop", T.g.bought, "| mode:", T.mode, "| robux blocked", NR.n, NR.last)
+if Cn.open > 0 then print("  open:", table.concat(Cn.texts, "; ")) end
+print("  pets:", T.pet.msg, "trades", T.pet.trades, "fused", T.pet.fused)
+for i = math.max(1, #lines - 6), #lines do print("  ", lines[i]) end
