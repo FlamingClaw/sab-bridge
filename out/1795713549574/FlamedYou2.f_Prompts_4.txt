@@ -1,0 +1,681 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Prompts
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Prompts
+-- Decompile time: 10.96 ms
+
+local evaluate
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local PointerUI = require(ReplicatedStorage.Modules:WaitForChild("PointerUI"))
+local u46 = require(script.Parent:WaitForChild("Data"))
+local Plots = workspace:WaitForChild("Plots")
+local u55 = UDim2.fromScale(12, 3.6)
+local u60 = Color3.fromRGB(255, 247, 232)
+local u65 = Color3.fromRGB(226, 196, 160)
+local u70 = Color3.fromRGB(88, 54, 40)
+local v1 = {}
+local u72 = {}
+local u73 = {}
+local u74 = {}
+
+local function helpersOf(a1) -- Line: 63; types: a1: userdata
+    local Attribute = a1:GetAttribute("Helpers")
+
+    if typeof(Attribute) == "string" and Attribute ~= "" then
+        return string.split(Attribute, ",")
+    end
+
+    return {}
+end
+
+local function finishPrompt(a1) -- Line: 71; types: a1: userdata
+    local SquishyPlaceHolder = a1:FindFirstChild("SquishyPlaceHolder")
+    local FinishWaxAttachment = SquishyPlaceHolder and SquishyPlaceHolder:FindFirstChild("FinishWaxAttachment")
+
+    return FinishWaxAttachment and FinishWaxAttachment:FindFirstChild("FinishWaxPrompt")
+end
+
+local function sendHelp(a1) -- Line: 82; upvalues: u46 (val); types: a1: userdata
+    local v1 = u46.request("help", a1:GetAttribute("PourOwner"), (tonumber(a1.Name)))
+
+    if not v1.ok and not v1.reason then
+        u46.alert("Couldn't help that wax. Try again!")
+    end
+end
+
+local u78 = nil
+local u79 = nil
+local u80 = nil
+local u81 = nil
+local u82 = nil
+local u83 = {}
+local u84 = nil
+local u85 = nil
+local u86 = false
+
+local function markerText() -- Line: 101; upvalues: UserInputService (val)
+    if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
+        return "💛 Tap to help!"
+    end
+
+    if UserInputService.GamepadEnabled and not UserInputService.KeyboardEnabled then
+        return "💛 Help (X)"
+    end
+
+    return "💛 Click to help!"
+end
+
+local function makeMarker()
+    -- Line: 112
+    -- upvalues: u55 (val), u60 (val), UserInputService (val), u70 (val), u65 (val), u84 (ref), u82 (ref)
+    -- upvalues: PointerUI (val), u46 (val), LocalPlayer (val), u78 (ref), u79 (ref), u80 (ref), u81 (ref)
+    local BillboardGui = Instance.new("BillboardGui")
+    BillboardGui.Name = "ClanHelpMarker"
+    BillboardGui.Size = u55
+    BillboardGui.SizeOffset = Vector2.new(0, 0.5)
+    BillboardGui.StudsOffset = Vector3.new(0, 10.600000381469727, 0)
+    BillboardGui.AlwaysOnTop = true
+    BillboardGui.LightInfluence = 0
+    BillboardGui.ResetOnSpawn = false
+    BillboardGui.Enabled = false
+    local Frame = Instance.new("Frame")
+    Frame.Size = UDim2.fromScale(1, 1)
+    Frame.BackgroundTransparency = 1
+    Frame.Parent = BillboardGui
+    local UIScale = Instance.new("UIScale")
+    UIScale.Parent = Frame
+    local TextButton = Instance.new("TextButton")
+    TextButton.AnchorPoint = Vector2.new(0.5, 0.5)
+    TextButton.Position = UDim2.fromScale(0.5, 0.5)
+    TextButton.Size = UDim2.new(1, -6, 1, -6)
+    TextButton.AutoButtonColor = false
+    TextButton.BackgroundColor3 = u60
+    TextButton.BackgroundTransparency = 1
+    TextButton.Text = if not UserInputService.TouchEnabled then
+        if not UserInputService.GamepadEnabled then
+            "💛 Click to help!"
+        else
+            if UserInputService.KeyboardEnabled then "💛 Click to help!" else "💛 Help (X)"
+    else
+        if UserInputService.KeyboardEnabled then
+            if not UserInputService.GamepadEnabled then
+                "💛 Click to help!"
+            else
+                if UserInputService.KeyboardEnabled then "💛 Click to help!" else "💛 Help (X)"
+        else
+            "💛 Tap to help!"
+    TextButton.TextTransparency = 1
+    TextButton.TextScaled = true
+    TextButton.TextColor3 = u70
+    TextButton.FontFace = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+    TextButton.Parent = Frame
+    local v1 = Instance.new("UICorner")
+    v1.CornerRadius = UDim.new(0.5, 0)
+    v1.Parent = TextButton
+    v1 = Instance.new("UIStroke")
+    v1.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    v1.Color = u65
+    v1.Thickness = 1.5
+    v1.Transparency = 1
+    v1.Parent = TextButton
+    local UIPadding = Instance.new("UIPadding")
+    UIPadding.PaddingTop = UDim.new(0.2, 0)
+    UIPadding.PaddingBottom = UDim.new(0.2, 0)
+    UIPadding.PaddingLeft = UDim.new(0.1, 0)
+    UIPadding.PaddingRight = UDim.new(0.1, 0)
+    UIPadding.Parent = TextButton
+    local UIScale_2 = Instance.new("UIScale")
+    UIScale_2.Name = "Pulse"
+    UIScale_2.Parent = TextButton
+    u84 = UIScale_2
+    local u109 = 0
+
+    TextButton.Activated:Connect(function(a1)
+        -- Line: 173
+        -- upvalues: u82 (upval), u109 (ref), PointerUI (upval), u46 (upval)
+        -- types: a1: userdata
+        local v1 = u82
+
+        if v1 then
+            local v2 = os.clock() - u109
+
+            if not (v2 < 0.6) then
+                if PointerUI.isOver(a1.Position) then
+                    u109 = os.clock()
+                    u46.alert("Close the open window first, then tap Help.")
+
+                    return
+                end
+
+                u109 = os.clock()
+                u46.click()
+
+                v2 = u46.request("help", v1:GetAttribute("PourOwner"), (tonumber(v1.Name)))
+
+                if not v2.ok and not v2.reason then
+                    u46.alert("Couldn't help that wax. Try again!")
+                end
+            end
+        end
+    end)
+
+    BillboardGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+    u78 = BillboardGui
+    u79 = TextButton
+    u80 = v1
+    u81 = UIScale
+
+    return BillboardGui
+end
+
+local function fadeMarker(a1, a2, a3)
+    -- Line: 197
+    -- upvalues: u83 (ref), u79 (ref), u80 (ref), TweenService (val)
+    -- types: a1: number, a2: number, a3: number?
+    for i, j in u83 do
+        j:Cancel()
+    end
+
+    local v1 = u79
+    local v2 = u80
+
+    if a3 then
+        v1.BackgroundTransparency = a3
+        v1.TextTransparency = a3
+        v2.Transparency = a3
+    end
+
+    local v3 = TweenInfo.new(a2)
+    u83 = {
+        TweenService:Create(
+            v1,
+            v3,
+            {BackgroundTransparency = a1, TextTransparency = a1}
+        ),
+        TweenService:Create(
+            v2,
+            v3,
+            {Transparency = a1}
+        ),
+    }
+
+    for k, n in u83 do
+        n:Play()
+    end
+
+    return u83[1]
+end
+
+local function showMarker(a1)
+    -- Line: 224
+    -- upvalues: u82 (ref), u78 (ref), makeMarker (val), u81 (ref), TweenService (val), fadeMarker (val)
+    -- types: a1: userdata?
+    if a1 == u82 then
+        return
+    end
+
+    u82 = a1
+    local u4 = u78
+
+    if not u4 then
+        u4 = makeMarker()
+    end
+
+    local v1 = u81
+
+    if not a1 then
+        TweenService:Create(
+            v1,
+            TweenInfo.new(0.2),
+            {Scale = 0.85}
+        ):Play()
+
+        ;(fadeMarker(1, 0.2)).Completed:Connect(function(a1) -- Line: 243; upvalues: u82 (upval), u4 (val)
+            if a1 == Enum.PlaybackState.Completed and u82 == nil then
+                u4.Enabled = false
+            end
+        end)
+
+        return
+    end
+
+    u4.Adornee = a1:FindFirstChild("SquishyPlaceHolder")
+    u4.Enabled = true
+    v1.Scale = 0.6
+
+    TweenService:Create(
+        v1,
+        TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+        {Scale = 1}
+    ):Play()
+
+    fadeMarker(0, 0.18, 1)
+end
+
+local function setPulse(a1) -- Line: 251; upvalues: u84 (ref), u85 (ref), TweenService (val); types: a1: boolean
+    local v1 = u84
+
+    if v1 and u85 ~= nil ~= a1 then
+        if u85 then
+            u85:Cancel()
+
+            u85 = nil
+        end
+
+        if not a1 then
+            v1.Scale = 1
+            return
+        end
+
+        u85 = TweenService:Create(
+            v1,
+            TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+            {Scale = 1.08}
+        )
+        u85:Play()
+    end
+end
+
+local function nearestHelpable() -- Line: 269; upvalues: LocalPlayer (val), u73 (val)
+    local Magnitude
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if not HumanoidRootPart then
+        return nil, (1 / 0)
+    end
+
+    local v1 = nil
+    local v2 = (1 / 0)
+
+    for i, j in u73 do
+        Magnitude = ((j.CFrame:PointToWorldSpace((Vector3.new(0, 1.5, 0)))) - HumanoidRootPart.Position).Magnitude
+
+        if Magnitude <= v2 then
+            v1 = i
+            v2 = Magnitude
+        end
+    end
+
+    return v1, v2
+end
+
+local function forget(a1) -- Line: 287; upvalues: u73 (val), u82 (ref), showMarker (val); types: a1: userdata
+    u73[a1] = nil
+
+    if u82 == a1 then
+        showMarker(nil)
+    end
+end
+
+function evaluate(a1, a2)
+    -- Line: 295
+    -- upvalues: helpersOf (val), LocalPlayer (val), ClanConfig (val), u72 (val), u73 (val), u82 (ref), showMarker (val)
+    -- upvalues: evaluate (val), u46 (val), Players (val)
+    -- types: a1: userdata, a2: number?
+    local Attribute = a1:GetAttribute("PourOwner")
+    local Attribute_2 = a1:GetAttribute("PourEnd")
+    local v1 = helpersOf(a1)
+    local v2 = false
+
+    if typeof(Attribute) == "number" then
+        v2 = false
+
+        if Attribute ~= LocalPlayer.UserId then
+            v2 = false
+
+            if a1:GetAttribute("PourLong") == true then
+                v2 = false
+
+                if a1:GetAttribute("PourFull") ~= true then
+                    v2 = false
+
+                    if typeof(Attribute_2) == "number" then
+                        v2 = false
+
+                        if ClanConfig.help.leftSeconds < Attribute_2 - workspace:GetServerTimeNow() then
+                            v2 = not table.find(v1, (tostring(LocalPlayer.UserId)))
+                                and #v1 < ClanConfig.help.maxHelps
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    v1 = u72[a1]
+
+    if not v2 then
+        u73[a1] = nil
+
+        if u82 == a1 then
+            showMarker(nil)
+        end
+
+        if v1 then
+            v1.Parent:Destroy()
+
+            u72[a1] = nil
+        end
+
+        return
+    end
+
+    if not v1 then
+        local SquishyPlaceHolder = a1:FindFirstChild("SquishyPlaceHolder")
+
+        if not SquishyPlaceHolder then
+            if (a2 or 0) < 6 then
+                task.delay(0.5, evaluate, a1, (a2 or 0) + 1)
+            end
+
+            return
+        end
+
+        local v3 = Instance.new("Attachment")
+        v3.Name = "ClanHelpAttachment"
+        v3.Position = Vector3.new(0, 1.5, 0)
+        local ProximityPrompt = Instance.new("ProximityPrompt")
+        ProximityPrompt.Name = "ClanHelpPrompt"
+        ProximityPrompt.ActionText = "Help"
+        ProximityPrompt.HoldDuration = 0
+        ProximityPrompt.MaxActivationDistance = 14
+        ProximityPrompt.RequiresLineOfSight = false
+        ProximityPrompt.KeyboardKeyCode = Enum.KeyCode.E
+        ProximityPrompt.GamepadKeyCode = Enum.KeyCode.ButtonX
+        ProximityPrompt.Style = Enum.ProximityPromptStyle.Custom
+        ProximityPrompt.Parent = v3
+
+        ProximityPrompt.Triggered:Connect(function() -- Line: 344; upvalues: u46 (upval), a1 (val)
+            u46.click()
+
+            local v1 = u46.request("help", a1:GetAttribute("PourOwner"), (tonumber(a1.Name)))
+
+            if not v1.ok and not v1.reason then
+                u46.alert("Couldn't help that wax. Try again!")
+            end
+        end)
+
+        v3.Parent = SquishyPlaceHolder
+        u72[a1] = ProximityPrompt
+        v1 = ProximityPrompt
+    end
+
+    local PlayerByUserId = Players:GetPlayerByUserId(Attribute)
+    v1.ObjectText = ("%*'s wax"):format(if not PlayerByUserId then "Someone" else PlayerByUserId.DisplayName)
+    u73[a1] = (a1:FindFirstChild("SquishyPlaceHolder"))
+    v1 = a1:FindFirstChild("SquishyPlaceHolder")
+    local v4 = v1 and v1:FindFirstChild("FinishWaxAttachment")
+    local FinishWaxPrompt = v4 and v4:FindFirstChild("FinishWaxPrompt")
+
+    if FinishWaxPrompt then
+        FinishWaxPrompt.Enabled = false
+    end
+end
+
+local function watchStation(a1)
+    -- Line: 367
+    -- upvalues: u74 (val), evaluate (val), u73 (val), u82 (ref), showMarker (val), u72 (val)
+    -- types: a1: userdata
+    if a1:IsA("Model") and not u74[a1] then
+        u74[a1] = true
+
+        for i, j in {"PourOwner", "PourLong", "PourEnd", "PourFull", "Helpers", "PourId"} do
+            (a1:GetAttributeChangedSignal(j)):Connect(function() -- Line: 373; upvalues: evaluate (upval), a1 (val)
+                evaluate(a1)
+            end)
+        end
+
+        a1.Destroying:Connect(function()
+            -- Line: 378
+            -- upvalues: a1 (val), u73 (upval), u82 (upval), showMarker (upval), u74 (upval), u72 (upval)
+            u73[a1] = nil
+
+            if u82 == a1 then
+                showMarker(nil)
+            end
+
+            u74[a1] = nil
+            u72[a1] = nil
+        end)
+
+        evaluate(a1)
+    end
+end
+
+local function watchPlot(a1) -- Line: 387; upvalues: watchStation (val); types: a1: userdata
+    task.spawn(function() -- Line: 388; upvalues: a1 (val), watchStation (upval)
+        local WaxStations = a1:WaitForChild("WaxStations")
+
+        for i, j in WaxStations:GetChildren() do
+            watchStation(j)
+        end
+
+        WaxStations.ChildAdded:Connect(watchStation)
+    end)
+end
+
+function v1.helpFx(a1, a2) -- Line: 400; upvalues: TweenService (val); types: a1: userdata, a2: number
+    local SquishyPlaceHolder = a1
+
+    if SquishyPlaceHolder then
+        SquishyPlaceHolder = a1:FindFirstChild("SquishyPlaceHolder")
+    end
+
+    if not SquishyPlaceHolder then
+        return
+    end
+
+    for i = 1, 3 do
+        task.delay(
+            (i - 1) * 0.15,
+            function() -- Line: 405; upvalues: i (val), SquishyPlaceHolder (val), TweenService (upval)
+                local BillboardGui = Instance.new("BillboardGui")
+                BillboardGui.Size = UDim2.fromScale(2, 2)
+                BillboardGui.StudsOffset = Vector3.new((i - 2) * 1.2, 4, 0)
+                BillboardGui.LightInfluence = 0
+                BillboardGui.Adornee = SquishyPlaceHolder
+                local TextLabel = Instance.new("TextLabel")
+                TextLabel.BackgroundTransparency = 1
+                TextLabel.Size = UDim2.fromScale(1, 1)
+                TextLabel.Text = "💛"
+                TextLabel.TextScaled = true
+                TextLabel.Parent = BillboardGui
+                BillboardGui.Parent = SquishyPlaceHolder
+
+                TweenService:Create(
+                    BillboardGui,
+                    TweenInfo.new(1.2),
+                    {StudsOffset = BillboardGui.StudsOffset + Vector3.new(0, 3, 0)}
+                ):Play()
+
+                TweenService:Create(
+                    TextLabel,
+                    TweenInfo.new(1.2),
+                    {TextTransparency = 1}
+                ):Play()
+
+                task.delay(1.3, BillboardGui.Destroy, BillboardGui)
+            end
+        )
+    end
+end
+
+local u98 = nil
+
+local function showMadeWith(a1) -- Line: 435; upvalues: u98 (ref); types: a1: userdata
+    local v1 = string.split(a1:GetAttribute("MadeWith") or "", ",")
+
+    if u98 then
+        u98:Destroy()
+    end
+
+    local Mesh = a1:FindFirstChild("Mesh") or a1.PrimaryPart
+
+    if not Mesh then
+        return
+    end
+
+    local BillboardGui = Instance.new("BillboardGui")
+    BillboardGui.Size = UDim2.fromScale(8, 1.4)
+    BillboardGui.StudsOffset = Vector3.new(0, 2.5, 0)
+    BillboardGui.AlwaysOnTop = true
+    BillboardGui.LightInfluence = 0
+    BillboardGui.Adornee = Mesh
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.Size = UDim2.fromScale(1, 1)
+    TextLabel.Text = ("Made with %* 💛"):format((table.concat(v1, " and ")))
+    TextLabel.TextScaled = true
+    TextLabel.TextColor3 = Color3.new(1, 1, 1)
+    TextLabel.FontFace = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+    TextLabel.TextStrokeTransparency = 0.3
+    TextLabel.TextStrokeColor3 = Color3.fromRGB(88, 54, 40)
+    TextLabel.Parent = BillboardGui
+    BillboardGui.Parent = Mesh
+    u98 = BillboardGui
+
+    task.delay(
+        3.5,
+        function() -- Line: 466; upvalues: u98 (upval), BillboardGui (val)
+            if u98 == BillboardGui then
+                u98 = nil
+            end
+
+            BillboardGui:Destroy()
+        end
+    )
+end
+
+local function onTap(a1) -- Line: 476; upvalues: Players (val), showMadeWith (val); types: a1: vector
+    local CurrentCamera = workspace.CurrentCamera
+
+    if not CurrentCamera then
+        return
+    end
+
+    local v1 = CurrentCamera:ScreenPointToRay(a1.X, a1.Y)
+    local v2 = RaycastParams.new()
+    local v3 = {}
+
+    for i, j in Players:GetPlayers() do
+        if j.Character then
+            table.insert(v3, j.Character)
+        end
+    end
+
+    v2.FilterDescendantsInstances = v3
+    v2.FilterType = Enum.RaycastFilterType.Exclude
+    v3 = workspace:Raycast(v1.Origin, v1.Direction * 300, v2)
+    v1 = v3 and v3.Instance:FindFirstAncestorWhichIsA("Model")
+
+    while v1 do
+        if v1:GetAttribute("MadeWith") then
+            break
+        end
+
+        v1 = v1.Parent and v1.Parent:FindFirstAncestorWhichIsA("Model")
+    end
+
+    if v1
+        and v1.Parent
+        and v1.Parent.Name == "SquishyStack"
+        and (v1:GetAttribute("MadeWith") or "") ~= "" then
+        showMadeWith(v1)
+    end
+end
+
+function v1.init()
+    -- Line: 506
+    -- upvalues: Plots (val), watchStation (val), watchPlot (val), u46 (val), u74 (val), evaluate (val)
+    -- upvalues: nearestHelpable (val), showMarker (val), setPulse (val), u86 (ref), UserInputService (val)
+    -- upvalues: PointerUI (val), onTap (val)
+    for i, j in Plots:GetChildren() do
+        task.spawn(function() -- Line: 388; upvalues: j (val), watchStation (upval)
+            local WaxStations = j:WaitForChild("WaxStations")
+
+            for i, j2 in WaxStations:GetChildren() do
+                watchStation(j2)
+            end
+
+            WaxStations.ChildAdded:Connect(watchStation)
+        end)
+    end
+
+    Plots.ChildAdded:Connect(watchPlot)
+
+    u46.onChanged(function() -- Line: 514; upvalues: u74 (upval), evaluate (upval)
+        for i in u74 do
+            evaluate(i)
+        end
+    end)
+
+    task.spawn(function()
+        -- Line: 521
+        -- upvalues: nearestHelpable (upval), showMarker (upval), setPulse (upval), u86 (upval), u46 (upval)
+        local v1, v2, v3, v4
+
+        while true do
+            task.wait(0.15)
+
+            v1, v2 = nearestHelpable()
+            showMarker(v1)
+
+            v3 = setPulse
+            v4 = false
+
+            if v1 ~= nil then
+                v4 = v2 <= 14
+            end
+
+            v3(v4)
+
+            if v1 and v2 <= 30 and not u86 and not u46.state.helpedOnce then
+                u86 = true
+                u46.softAlert("Tap Help on other players' butters to speed up their wax! 💛")
+            end
+        end
+    end)
+
+    task.spawn(function() -- Line: 537; upvalues: u74 (upval), evaluate (upval)
+        while true do
+            task.wait(5)
+
+            for i in u74 do
+                evaluate(i)
+            end
+        end
+    end)
+
+    local u29 = {}
+    UserInputService.InputBegan:Connect(function(a1, a2) -- Line: 549; upvalues: PointerUI (upval), u29 (val)
+        if a2 then
+            return
+        end
+
+        if a1.UserInputType == Enum.UserInputType.MouseButton1 then
+            if not PointerUI.isOver(a1.Position) then
+                u29[a1] = {position = a1.Position, at = os.clock()}
+            end
+        elseif a1.UserInputType == Enum.UserInputType.Touch
+            and not PointerUI.isOver(a1.Position) then
+            u29[a1] = {position = a1.Position, at = os.clock()}
+        end
+    end)
+
+    UserInputService.InputEnded:Connect(function(a1) -- Line: 561; upvalues: u29 (val), onTap (upval)
+        local v1 = u29[a1]
+        u29[a1] = nil
+
+        if v1
+            and (a1.Position - v1.position).Magnitude <= 12
+            and os.clock() - v1.at <= 0.35 then
+            onTap(a1.Position)
+        end
+    end)
+end
+
+return v1
