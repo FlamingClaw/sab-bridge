@@ -256,6 +256,21 @@ S.buy_price_unreadable = function() -- a price it cannot read counts as too dear
     expect(W.refused == 0 and #W.bought == 0, "an unreadable price is not bought (" .. #W.bought .. ")")
 end
 
+S.nowax = function() -- NoWax: a bought target stays in hand, the own stations stay empty
+    local W, SAB = setup({})
+    SAB.CFG.NoWax = true
+    W.putOnPad("ApplePieButter")
+    start(SAB)
+    sim(20)
+    expect(#W.bought == 1, "it still buys the target")
+    expect(#W.waxed == 0, "but does not wax it here (" .. #W.waxed .. ")")
+    expect(has(reason(SAB), "no waxing"), "the reason says so: [" .. reason(SAB) .. "]")
+    expect(#W.sold == 0, "and does not sell it either")
+    SAB.CFG.NoWax = false
+    sim(15)
+    expect(#W.waxed == 1, "switched back off, it waxes it")
+end
+
 S.wax_check = function() -- the core promise: what is in hand is checked at the station
     local W, SAB = setup({})
     W.putOnPad("ApplePieButter")
