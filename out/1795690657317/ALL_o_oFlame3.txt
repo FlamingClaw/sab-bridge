@@ -1,0 +1,23 @@
+#1795690657317 FlamedYou2 OK in 0.13s
+FlamedYou2 | CHURN true on pad: Dubai Butter [Legendary] - not ticked | sell (pulls go on), campfire on
+   pass r13 2410 pts (0 open) | cash 3.91e+19 | stations 24 | up 1 'all 24 stations' | gifts 0/0 | pets 13 (farm) | trades sent 0 got 0 | robux blocked 6 | mem 727 fps 14
+
+#1795690657317 Lightning_God121 OK in 0.13s
+Lightning_God121 | CHURN true no result on pad (auto-roll running) | sell (pulls go on), campfire on
+   pass r13 2400 pts (0 open) | cash 3.07e+19 | stations 23 | up 0 'saving for station 24 ($3.2e+19)' | gifts 0/0 | pets 8 (farm) | trades sent 0 got 0 | robux blocked 0 | mem 651 fps 14
+
+#1795690657317 PINKYSAYSG OK in 0.07s
+PINKYSAYSG | CHURN true cash short: have $35.63Qi, price ~$156.25Qi | sell (pulls go on), campfire waits
+   pass r11 2040 pts (1 open) | cash 3.56e+19 | stations 24 | up 0 'all 24 stations' | gifts 0/0 | pets 6 (farm) | trades sent 5 got 0 | robux blocked 0 | mem 732 fps 14
+
+#1795690657317 Trashgame6o9o OK in 0.13s
+Trashgame6o9o | CHURN true on pad: Mochi Butter [Mythic] - not ticked | sell (pulls go on), campfire on
+   pass r4 560 pts (0 open) | cash 5.22e+19 | stations 24 | up 0 'all 24 stations' | gifts 0/0 | pets 5 (farm) | trades sent 6 got 0 | robux blocked 5 | mem 651 fps 14
+
+#1795690657317 o_oFlame3 OK in 0.13s
+o_oFlame3 | CHURN true 0 free stations (24/24 busy) - waiting for wax | feeding FlamedYou2
+   pass r20 4330 pts (0 open) | cash 1.65e+25 | stations 24 | up 0 'all 24 stations' | gifts 3/0 | pets 65 (full) | trades sent 0 got 2 | robux blocked 0 | mem 872 fps 15
+
+#1795690657317 trashgame6o9 OK in 0.13s
+trashgame6o9 | CHURN true no result on pad (auto-roll running) | keep+wax (quest), campfire waits
+   pass r3 430 pts (1 open) | cash 4.88e+18 | stations 18 | up 0 'saving for floor 4 ($6.25e+18)' | gifts 0/0 | pets 12 (farm) | trades sent 0 got 0 | robux blocked 10 | mem 604 fps 15
