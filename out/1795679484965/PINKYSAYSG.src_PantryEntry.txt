@@ -1,0 +1,173 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.StationsHandler.PantryEntry
+-- Decompile time: 31.54 ms
+
+local ContextActionService = game:GetService("ContextActionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local PantryShapes = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PantryShapes"))
+local u36 = v1:WaitForChild("PantryHandButton")
+local u41 = u36:WaitForChild("Label")
+local v2 = {}
+local u43 = nil
+local u44 = false
+
+local function holding() -- Line: 29; upvalues: LocalPlayer (val)
+    return LocalPlayer:GetAttribute("SquishyEquipped") ~= nil
+end
+
+local function counts() -- Line: 33; upvalues: LocalPlayer (val)
+    return LocalPlayer:GetAttribute("PantryCount") or 0, LocalPlayer:GetAttribute("PantrySize") or 6
+end
+
+local function refreshLabel() -- Line: 37; upvalues: LocalPlayer (val), u41 (val), u36 (val)
+    local v1
+    local v2 = LocalPlayer:GetAttribute("PantryCount") or 0
+    local v3 = LocalPlayer:GetAttribute("PantrySize") or 6
+    local v4 = if not (v3 <= v2) then
+        ("+ Pantry %*/%*"):format(v2, v3)
+    else
+        ("Pantry full %*/%*"):format(v2, v3)
+    u41.Text = v4
+    u36.Active = not v1
+    u36.AutoButtonColor = not v1
+    u36.BackgroundTransparency = if not v1 then 0 else 0.45
+end
+
+local function setHandShown(a1)
+    -- Line: 47
+    -- upvalues: u44 (ref), u36 (val), LocalPlayer (val), u41 (val), ContextActionService (val), u43 (ref)
+    -- types: a1: boolean
+    local v1
+
+    if a1 == u44 then
+        return
+    end
+
+    u44 = a1
+    u36.Visible = a1
+
+    if not a1 then
+        ContextActionService:UnbindAction("PantryHandButton")
+        return
+    end
+
+    local v2 = LocalPlayer:GetAttribute("PantryCount") or 0
+    local v3 = LocalPlayer:GetAttribute("PantrySize") or 6
+    local v4 = if not (v3 <= v2) then
+        ("+ Pantry %*/%*"):format(v2, v3)
+    else
+        ("Pantry full %*/%*"):format(v2, v3)
+    u41.Text = v4
+    u36.Active = not v1
+    u36.AutoButtonColor = not v1
+    u36.BackgroundTransparency = if not v1 then 0 else 0.45
+    local DPadDown = Enum.KeyCode.DPadDown
+
+    ContextActionService:BindAction(
+        "PantryHandButton",
+        function(a1, a2) -- Line: 55; upvalues: u36 (upval), u43 (upval)
+            if a2 ~= Enum.UserInputState.Begin then
+                return Enum.ContextActionResult.Pass
+            end
+
+            if u36.Active then
+                u43.pantryAdd(u36)
+            end
+
+            return Enum.ContextActionResult.Sink
+        end,
+        false,
+        DPadDown
+    )
+end
+
+local function setupHandButton()
+    -- Line: 69
+    -- upvalues: u36 (val), u43 (ref), LocalPlayer (val), refreshLabel (val), setHandShown (val)
+    u36.Activated:Connect(function() -- Line: 70; upvalues: u36 (upval), u43 (upval)
+        if u36.Active then
+            u43.pantryAdd(u36)
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("PantryCount")):Connect(refreshLabel)
+    ;(LocalPlayer:GetAttributeChangedSignal("PantrySize")):Connect(refreshLabel)
+
+    task.spawn(function() -- Line: 79; upvalues: setHandShown (upval), LocalPlayer (upval), u43 (upval)
+        while true do
+            task.wait(0.3)
+            setHandShown(LocalPlayer:GetAttribute("SquishyEquipped") ~= nil and not LocalPlayer:GetAttribute("InTutorial") and u43.freeCount() == 0)
+        end
+    end)
+end
+
+local function isMine(a1) -- Line: 88; upvalues: LocalPlayer (val); types: a1: userdata
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = false
+
+    if v1 ~= nil then
+        v2 = a1:IsDescendantOf(v1)
+    end
+
+    return v2
+end
+
+local function setupPrompt(a1) -- Line: 96; upvalues: LocalPlayer (val); types: a1: userdata
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = false
+
+    if v1 ~= nil then
+        v2 = a1:IsDescendantOf(v1)
+    end
+
+    if not v2 then
+        a1.MaxActivationDistance = 0
+        return
+    end
+
+    a1.ActionText = "Put in Pantry"
+    a1.Enabled = LocalPlayer:GetAttribute("SquishyEquipped") ~= nil
+
+    ;(LocalPlayer:GetAttributeChangedSignal("SquishyEquipped")):Connect(function()
+        -- Line: 102
+        -- upvalues: a1 (val), LocalPlayer (upval)
+        a1.ActionText = "Put in Pantry"
+        a1.Enabled = LocalPlayer:GetAttribute("SquishyEquipped") ~= nil
+    end)
+end
+
+local function setupShelf() -- Line: 111; upvalues: setupPrompt (val)
+    local Plots = workspace:WaitForChild("Plots")
+    Plots.DescendantAdded:Connect(function(a1) -- Line: 114; upvalues: setupPrompt (upval)
+        if a1:IsA("ProximityPrompt") and a1.Name == "PantryPrompt" then
+            task.defer(setupPrompt, a1)
+        end
+    end)
+
+    for i, j in Plots:GetDescendants() do
+        if j:IsA("ProximityPrompt") and j.Name == "PantryPrompt" then
+            setupPrompt(j)
+        end
+    end
+end
+
+function v2.init(a1)
+    -- Line: 128
+    -- upvalues: u43 (ref), u36 (val), PantryShapes (val), setupHandButton (val), setupShelf (val)
+    u43 = a1
+    u36.Visible = false
+
+    if PantryShapes.HandButton then
+        setupHandButton()
+    end
+
+    if PantryShapes.Shelf then
+        task.spawn(setupShelf)
+    end
+end
+
+return v2
