@@ -1,0 +1,23 @@
+#1795723926771 FlamedYou2 OK in 0.00s
+FlamedYou2	log since	13:55:06	n	87	| rolls	0	|	
+  cash	5.751092526418114e+21	income	415374450611681700	stack	150
+
+#1795723926771 Lightning_God121 OK in 0.00s
+Lightning_God121	log since	13:50:40	n	84	| rolls	0	|	
+  cash	5.715506202681753e+21	income	298580563537167400	stack	150
+
+#1795723926771 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	log since	13:45:27	n	80	| rolls	0	|	
+  cash	3.8604471766507837e+21	income	233195287735133440	stack	150
+
+#1795723926771 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	log since	13:47:37	n	83	| rolls	0	|	
+  cash	2.0063088320067666e+21	income	132956491129782420	stack	150
+
+#1795723926771 o_oFlame3 OK in 0.00s
+o_oFlame3	log since	13:58:20	n	165	| rolls	481	|	gave CantaloupeButter=2 gave CinnamonRollButter=2 gave LycheeButter=1 gave RamenButter=2 gave SoupDumplingButter=2 gave StarfruitButter=3 gave StrawberryShortcakeButter=1 gave SushiButter=1 roll ApplePieButter=1 roll CinnamonRollButter=2 roll RamenButter=2 roll SoupDumplingButter=2 roll StarfruitButter=3 roll StrawberryShortcakeButter=2 roll SushiButter=1 sold Ramen Butter=1 sold Starfruit Butter=2 sold Strawberry Shortcake Butter=1
+  cash	2.2766554563548877e+25	income	170262200000000000000	stack	150
+
+#1795723926771 trashgame6o9 OK in 0.02s
+trashgame6o9	log since	13:51:06	n	83	| rolls	0	|	
+  cash	1.2305053877554837e+21	income	112162011861867220	stack	150
