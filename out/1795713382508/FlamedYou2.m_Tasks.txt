@@ -1,0 +1,213 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Tasks
+-- Decompile time: 5.33 ms
+
+local ClanConfig = require(((game:GetService("ReplicatedStorage")):WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Tasks = Panel.pages:WaitForChild("Tasks")
+local Bonus = Tasks:WaitForChild("Bonus")
+local Grid = Tasks:WaitForChild("Grid")
+local Template = Grid:WaitForChild("Template")
+local RefreshButton = Bonus:WaitForChild("RefreshButton")
+local u52 = {
+    minutes = "rbxassetid://138404249318030",
+    together = "rbxassetid://86731861215632",
+    help = "rbxassetid://113954518540268",
+    stack = "rbxassetid://89717751320404",
+    rare = "rbxassetid://94284982597389",
+    pull = "rbxassetid://90529244601029",
+    buy = "rbxassetid://125520554119489",
+}
+local u57 = Color3.fromRGB(110, 196, 84)
+local u62 = Color3.fromRGB(52, 118, 40)
+local u67 = Color3.fromRGB(120, 200, 90)
+local u79 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local u84 = Color3.fromRGB(122, 114, 106)
+local u85 = {
+    pill = Template.Status.BackgroundColor3,
+    outline = Template.Status.Label.UIStroke.Color,
+    stroke = Template.UIStroke.Color,
+}
+local u94 = {
+    face = RefreshButton.Face.UIGradient.Color,
+    stroke = RefreshButton.UIStroke.Color,
+    text = RefreshButton.TextLabel.UIStroke.Color,
+    color = RefreshButton.BackgroundColor3,
+}
+local v1 = {}
+local u105 = 0
+
+local function uiScale() -- Line: 56; upvalues: Tasks (val)
+    local UIScale
+    local v1 = 1
+    local Parent = Tasks
+
+    while Parent do
+        UIScale = Parent:FindFirstChildOfClass("UIScale")
+
+        if UIScale then
+            v1 = v1 * UIScale.Scale
+        end
+
+        Parent = Parent.Parent
+    end
+
+    return v1
+end
+
+local function fitDescs() -- Line: 73; upvalues: Tasks (val), Grid (val)
+    local UIScale, v1
+    local v2 = 1
+    local Parent = Tasks
+
+    while Parent do
+        UIScale = Parent:FindFirstChildOfClass("UIScale")
+
+        if UIScale then
+            v2 = v2 * UIScale.Scale
+        end
+
+        Parent = Parent.Parent
+    end
+
+    if v2 <= 0 then
+        return
+    end
+
+    local v3 = math.max(1, (math.floor(Grid.AbsoluteSize.Y * Grid.UIGridLayout.CellSize.Y.Scale * 0.092 / v2)))
+
+    for i, j in Grid:GetChildren() do
+        v1 = j:FindFirstChild("Desc")
+
+        if v1 then
+            v1.UITextSizeConstraint.MaxTextSize = v3
+        end
+    end
+end
+
+local function updateTimer() -- Line: 89; upvalues: Bonus (val), Data (val), u105 (ref)
+    Bonus.Resets.Text = ("Quests reset in %*"):format((Data.untilText(u105)))
+end
+
+local function setRefresh(a1)
+    -- Line: 95
+    -- upvalues: RefreshButton (val), u94 (val), u79 (val), u84 (val)
+    -- types: a1: boolean
+    RefreshButton.Active = a1
+    RefreshButton.AutoButtonColor = a1
+    RefreshButton.Face.UIGradient.Color = if not a1 then u79 else u94.face
+    RefreshButton.UIStroke.Color = if not a1 then u84 else u94.stroke
+    RefreshButton.TextLabel.UIStroke.Color = if not a1 then u84 else u94.text
+    RefreshButton.BackgroundColor3 = if not a1 then u84 else u94.color
+end
+
+local function paintCard(a1, a2)
+    -- Line: 104
+    -- upvalues: u52 (val), Data (val), u57 (val), u85 (val), u62 (val), u67 (val)
+    -- types: a1: userdata
+    local v1 = math.min(a2.progress, a2.goal)
+    a1.IconBack.Icon.Image = u52[a2.kind] or "rbxassetid://123605622218303"
+    a1.Title.Text = a2.text
+    a1.Desc.Text = a2.desc or ""
+    a1.Xp.Text = ("+%* Guild XP"):format(a2.xp)
+    a1.Points.Text = ("+%* Points"):format(a2.points)
+    a1.Bar.Label.Text = ("%*/%*"):format(v1, a2.goal)
+
+    Data.fill(a1.Bar, v1 / a2.goal)
+
+    a1.Status.Label.Text = if not a2.done then "In progress" else "Done!"
+    a1.Status.BackgroundColor3 = if not a2.done then u85.pill else u57
+    a1.Status.Label.UIStroke.Color = if not a2.done then u85.outline else u62
+    a1.UIStroke.Color = if not a2.done then u85.stroke else u67
+end
+
+local function render(a1)
+    -- Line: 121
+    -- upvalues: Grid (val), Template (val), paintCard (val), Bonus (val), Data (val), u105 (ref), RefreshButton (val)
+    -- upvalues: u94 (val), u79 (val), u84 (val), fitDescs (val)
+    local tasks = a1.tasks
+
+    if a1.inClan and tasks then
+        local v1, v2
+        local v3 = #tasks.list
+        local v4 = nil
+        local v5 = nil
+
+        for i, j in tasks.list, v4, v5 do
+            v2 = Grid:FindFirstChild((("Quest%*"):format(i)))
+
+            if not v2 then
+                v2 = Template:Clone()
+                v2.Name = ("Quest%*"):format(i)
+                v2.LayoutOrder = i
+                v2.Visible = true
+                v2.Parent = Grid
+            end
+
+            paintCard(v2, j)
+        end
+
+        for k, n in Grid:GetChildren() do
+            v2 = tonumber((string.match(n.Name, "^Quest(%d+)$")))
+
+            if v2 and v3 < v2 then
+                n:Destroy()
+            end
+        end
+
+        Bonus.Title.Text = if not tasks.bonus then "Bonus Reward!" else "Bonus Collected!"
+        Bonus.Sub.Text = ("Complete all quests: +%* XP, +%* Points (%*/%*)"):format(tasks.bonusXp, tasks.bonusPoints, tasks.done, v3)
+        Bonus.Points.Value.Text = ("⭐ %*"):format((Data.short(v6.points or 0)))
+        u105 = tasks.resetsAt
+        Bonus.Resets.Text = ("Quests reset in %*"):format((Data.untilText(u105)))
+        RefreshButton.Active = tasks.done < v3
+        RefreshButton.AutoButtonColor = v1
+        RefreshButton.Face.UIGradient.Color = if not v1 then u79 else u94.face
+        RefreshButton.UIStroke.Color = if not v1 then u84 else u94.stroke
+        RefreshButton.TextLabel.UIStroke.Color = if not v1 then u84 else u94.text
+        RefreshButton.BackgroundColor3 = if not v1 then u84 else u94.color
+
+        fitDescs()
+    end
+end
+
+function v1.init()
+    -- Line: 158
+    -- upvalues: Panel (val), render (val), Data (val), ClanConfig (val), RefreshButton (val), Grid (val)
+    -- upvalues: fitDescs (val), Tasks (val), u105 (ref), Bonus (val)
+    Panel.register("Tasks", render)
+
+    task.spawn(function() -- Line: 162; upvalues: Data (upval), ClanConfig (upval), RefreshButton (upval)
+        local v1 = Data.Util.getPrice(ClanConfig.refreshProductId)
+
+        if v1 then
+            Data.setText(RefreshButton, (("Refresh · %*"):format(v1)))
+        end
+    end)
+
+    RefreshButton.Activated:Connect(function() -- Line: 170; upvalues: RefreshButton (upval), Data (upval)
+        if not RefreshButton.Active then
+            return
+        end
+
+        Data.click()
+        Data.request("refresh")
+    end)
+
+    ;(Grid:GetPropertyChangedSignal("AbsoluteSize")):Connect(fitDescs)
+
+    task.spawn(function() -- Line: 179; upvalues: Tasks (upval), u105 (upval), Bonus (upval), Data (upval)
+        local v1
+
+        while true do
+            task.wait(20)
+
+            if Tasks.Visible and u105 > 0 then
+                v1 = u105
+                Bonus.Resets.Text = ("Quests reset in %*"):format((Data.untilText(v1)))
+            end
+        end
+    end)
+end
+
+return v1
