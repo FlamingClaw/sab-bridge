@@ -1,0 +1,302 @@
+Players.Lightning_God121.PlayerScripts.LocalScript.PetHandler.Panel.MultiSell
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.PetHandler.Panel.MultiSell
+-- Decompile time: 7.09 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = ReplicatedStorage:WaitForChild("Modules")
+local u22 = require(v1:WaitForChild("PetInfo"))
+local Abbreviate = require(v1:WaitForChild("Abbreviate"))
+local Parent = script.Parent.Parent
+local Util = require((Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Fx = require(Parent:WaitForChild("Fx"))
+local Data = require(Parent:WaitForChild("Data"))
+local u63 = require(script.Parent:WaitForChild("Grid"))
+local SellConfirm = require(script.Parent:WaitForChild("SellConfirm"))
+local Legendary = u22.rarityRank("Legendary")
+local u86 = ColorSequence.new(Color3.fromRGB(205, 200, 195), Color3.fromRGB(150, 145, 140))
+local u91 = Color3.fromRGB(95, 90, 85)
+local u92 = {}
+local u93 = nil
+local u94 = nil
+local u95 = 0
+local u96 = nil
+local u97 = nil
+local u98 = nil
+local u99 = nil
+local u100 = nil
+local u101 = nil
+local u102 = nil
+local u103 = nil
+local u104 = nil
+
+local function refund(a1) -- Line: 60; upvalues: u22 (val)
+    return (math.floor(u22.Pets[a1.name].price * u22.SellShare))
+end
+
+local function canPick(a1, a2) -- Line: 64
+    return table.find(a1.equipped, a2.id) == nil
+end
+
+local function picked(a1) -- Line: 69; upvalues: u104 (ref)
+    local v1 = {}
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in a1.pets, v2, v3 do
+        if u104 and u104[j.id] and table.find(a1.equipped, j.id) == nil then
+            table.insert(v1, j)
+        end
+    end
+
+    return v1
+end
+
+function u92.active() -- Line: 81; upvalues: u104 (ref)
+    return u104 ~= nil
+end
+
+function u92.render(a1)
+    -- Line: 86
+    -- upvalues: u104 (ref), picked (val), u22 (val), u100 (ref), Abbreviate (val), u101 (ref), u102 (ref), u86 (val)
+    -- upvalues: u103 (ref), u91 (val)
+    if not u104 then
+        return
+    end
+
+    local v1 = picked(a1)
+    local v2 = 0
+
+    table.clear(u104)
+
+    for i, j in v1 do
+        u104[j.id] = true
+        v2 = v2 + math.floor(u22.Pets[j.name].price * u22.SellShare)
+    end
+
+    local v3 = 0
+    local v4 = nil
+    local v5 = nil
+
+    for k, n in a1.pets, v4, v5 do
+        if table.find(a1.equipped, n.id) == nil then
+            v3 = v3 + 1
+        end
+    end
+
+    u100.Text = if #v1 ~= 0 then
+        ("<b>%*</b> selected · Sell for <b>$%*</b>"):format(#v1, (Abbreviate(v2)))
+    else
+        "Tap pets to pick them"
+    u101.Text = if not (v3 > 0) then "All" else if #v1 ~= v3 then "All" else "None"
+    local UIGradient = u102:FindFirstChildOfClass("UIGradient")
+    v2 = u102:FindFirstChildOfClass("UIStroke")
+    UIGradient.Color = if #v1 ~= 0 then u103.gradient else u86
+    v2.Color = if #v1 ~= 0 then u103.stroke else u91
+end
+
+local function setActive(a1)
+    -- Line: 116
+    -- upvalues: u104 (ref), u63 (val), u99 (ref), u94 (ref), u95 (ref), u97 (ref), u98 (ref), SellConfirm (val)
+    -- upvalues: u93 (ref)
+    -- types: a1: boolean
+    u104 = if not a1 then nil else {}
+    u63.setPicking(u104)
+
+    u99.Visible = a1
+    u94.Size = UDim2.new(u94.Size.X, UDim.new(if not a1 then u95 else u95 - u99.Size.Y.Scale - 0.01, 0))
+    u97.Visible = not a1
+    u98.Visible = a1
+
+    if not a1 then
+        SellConfirm.close()
+    end
+
+    u93.changed()
+end
+
+function u92.stop() -- Line: 132; upvalues: u104 (ref), setActive (val)
+    if u104 then
+        setActive(false)
+    end
+end
+
+function u92.toggle(a1)
+    -- Line: 139
+    -- upvalues: u104 (ref), Data (val), LocalPlayer (val), Fx (val), u93 (ref)
+    -- types: a1: string
+    if not u104 then
+        return
+    end
+
+    local v1 = Data.get(LocalPlayer)
+    local v2 = Data.find(v1, a1)
+
+    if not v2 then
+        return
+    end
+
+    if not (table.find(v1.equipped, v2.id) == nil) then
+        Fx.play("FailedSound")
+        Fx.alert("Unequip a pet to sell it.")
+
+        return
+    end
+
+    u104[a1] = if not u104[a1] then true else nil
+    u93.changed()
+end
+
+local function pickAll() -- Line: 156; upvalues: u104 (ref), Data (val), LocalPlayer (val), u101 (ref), u93 (ref)
+    if not u104 then
+        return
+    end
+
+    local v1 = Data.get(LocalPlayer)
+    local v2 = u101.Text == "All"
+
+    table.clear(u104)
+
+    if v2 then
+        local v3 = nil
+        local v4 = nil
+
+        for i, j in v1.pets, v3, v4 do
+            if table.find(v1.equipped, j.id) == nil then
+                u104[j.id] = true
+            end
+        end
+    end
+
+    u93.changed()
+end
+
+local function sell()
+    -- Line: 175
+    -- upvalues: u104 (ref), Data (val), LocalPlayer (val), picked (val), Fx (val), u22 (val), Legendary (val)
+    -- upvalues: SellConfirm (val), Abbreviate (val), u93 (ref), setActive (val)
+    if not u104 then
+        return
+    end
+
+    local v1 = Data.get(LocalPlayer)
+    local v2 = picked(v1)
+
+    if #v2 == 0 then
+        Fx.play("FailedSound")
+        Fx.alert("Tap the pets you want to sell first.")
+
+        return
+    end
+
+    local u193 = {}
+    local v3 = 0
+    local v4 = 0
+    local v5 = 0
+    local v6 = 0
+    local v7 = {}
+    local v8 = nil
+    local v9 = nil
+
+    for i, j in v1.teams, v8, v9 do
+        for k, n in j.pets do
+            v7[n] = true
+        end
+    end
+
+    v8 = nil
+    v9 = nil
+
+    for m, i5 in v2, v8, v9 do
+        table.insert(u193, i5.id)
+
+        v3 = v3 + math.floor(u22.Pets[i5.name].price * u22.SellShare)
+        v4 = v4 + (if i5.variant == "" then 0 else 1)
+        v5 = v5
+            + (if not (Legendary <= (u22.rarityRank(u22.Pets[i5.name].rarity))) then
+                0
+            else
+                1)
+        v6 = v6 + (if not v7[i5.id] then 0 else 1)
+    end
+
+    v7 = {}
+
+    if v4 > 0 then
+        table.insert(v7, (("%* Big"):format(v4)))
+    end
+
+    if v5 > 0 then
+        table.insert(v7, (("%* Legendary or rarer"):format(v5)))
+    end
+
+    if v6 > 0 then
+        table.insert(v7, (("%* in saved teams"):format(v6)))
+    end
+
+    v6 = if not (#v7 > 0) then nil else ("Includes %*!"):format((table.concat(v7, ", ")))
+    SellConfirm.askMany(
+        ("Sell %*?"):format(if #v2 ~= 1 then ("%* pets"):format(#v2) else "1 pet"),
+        ("you get $%*"):format((Abbreviate(v3))),
+        v6,
+        function() -- Line: 215; upvalues: u93 (upval), u193 (val), setActive (upval)
+            local v1 = u93.request(
+                "sellMany",
+                {ids = u193}
+            )
+
+            if v1 and v1.ok then
+                setActive(false)
+                return
+            end
+
+            u93.changed()
+        end
+    )
+end
+
+function u92.init(a1, a2)
+    -- Line: 228
+    -- upvalues: u93 (ref), u94 (ref), u95 (ref), u96 (ref), u97 (ref), u98 (ref), u99 (ref), u100 (ref), u101 (ref)
+    -- upvalues: u102 (ref), u103 (ref), Util (val), setActive (val), u104 (ref), pickAll (val), u92 (val), sell (val)
+    -- types: a1: userdata, a2: table
+    u93 = a2
+    u94 = a1:WaitForChild("Grid")
+    u95 = u94.Size.Y.Scale
+    u96 = a1:WaitForChild("SelectButton")
+    u97 = u96:WaitForChild("Icon")
+    u98 = u96:WaitForChild("TextLabel")
+    u99 = a1:WaitForChild("SelectBar")
+    u100 = u99:WaitForChild("InfoLabel")
+    local AllButton = u99:WaitForChild("AllButton")
+    u101 = AllButton:WaitForChild("TextLabel")
+    u102 = u99:WaitForChild("SellButton")
+    u103 = {
+        gradient = u102:FindFirstChildOfClass("UIGradient").Color,
+        stroke = u102:FindFirstChildOfClass("UIStroke").Color,
+    }
+    u99.Visible = false
+
+    u96.Activated:Connect(function() -- Line: 248; upvalues: Util (upval), setActive (upval), u104 (upval)
+        Util.click()
+        setActive(u104 == nil)
+    end)
+
+    AllButton.Activated:Connect(function() -- Line: 253; upvalues: Util (upval), pickAll (upval)
+        Util.click()
+        pickAll()
+    end)
+
+    ;(u99:WaitForChild("CancelButton")).Activated:Connect(function() -- Line: 258; upvalues: Util (upval), u92 (upval)
+        Util.click()
+        u92.stop()
+    end)
+
+    u102.Activated:Connect(function() -- Line: 263; upvalues: Util (upval), sell (upval)
+        Util.click()
+        sell()
+    end)
+end
+
+return u92
