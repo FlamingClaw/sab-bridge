@@ -1,0 +1,894 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Cards
+-- Decompile time: 20.53 ms
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local v1 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local ClanConfig = require(((game:GetService("ReplicatedStorage")):WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local HelpNote = require(script.Parent:WaitForChild("HelpNote"))
+local WeekCard = require(script.Parent:WaitForChild("WeekCard"))
+local JoinQueue = require(script.Parent.Parent:WaitForChild("JoinQueue"))
+local ClanPopupGui = v1:WaitForChild("ClanPopupGui")
+local u84 = ClanPopupGui:WaitForChild("UIAspectRatioConstraint")
+local Content = ClanPopupGui:WaitForChild("Content")
+local Badge = (Content:WaitForChild("BadgeRow")):WaitForChild("Badge")
+local Title = Content:WaitForChild("Title")
+local Body = Content:WaitForChild("Body")
+local Perks = Content:WaitForChild("Perks")
+local Chip = Perks:WaitForChild("Chip")
+local Rows = Content:WaitForChild("Rows")
+local Line = Rows:WaitForChild("Line")
+local Template = Rows:WaitForChild("Template")
+local Buttons = Content:WaitForChild("Buttons")
+local Week = ClanPopupGui:WaitForChild("Week")
+local PrimaryButton = Buttons:WaitForChild("PrimaryButton")
+local SecondaryButton = Buttons:WaitForChild("SecondaryButton")
+local u146 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u147 = {}
+local u148 = {}
+local u149 = nil
+local u150 = false
+local u151 = {lines = {}, thanks = {}}
+local u154 = (-1 / 0)
+local u155 = nil
+local u156 = nil
+local u157 = false
+
+local function arriving() -- Line: 76; upvalues: u150 (ref)
+    return not u150
+end
+
+local function blocked() -- Line: 81; upvalues: Data (val), JoinQueue (val)
+    return Data.Util.blocked() or JoinQueue.busy()
+end
+
+local function named(a1, a2) -- Line: 87; upvalues: Data (val); types: a1: string?, a2: string?
+    return Data.fullName(a1, a2)
+end
+
+local function removedText(a1) -- Line: 93; upvalues: Data (val)
+    local v1 = if not a1.name then
+        nil
+    else
+        ("the guild %*"):format((Data.fullName(a1.name, a1.tag)))
+
+    if a1.why ~= "disbanded" then
+        return (("You were removed from %*"):format(v1 or "your guild"))
+    end
+
+    if v1 then
+        return (("%*%* was deleted (everyone left)"):format(string.upper((string.sub(v1, 1, 1))), (string.sub(v1, 2))))
+    end
+
+    return "Your guild was deleted (everyone left)"
+end
+
+local function clear(a1) -- Line: 103; types: a1: userdata
+    for i, j in a1:GetChildren() do
+        if j:GetAttribute("Filled") then
+            j:Destroy()
+        end
+    end
+end
+
+local function fill(a1, a2) -- Line: 111; types: a1: userdata, a2: number
+    local v1 = a1:Clone()
+    v1.Name = ("%*%*"):format(a1.Name, a2)
+    v1.LayoutOrder = a2
+    v1.Visible = true
+
+    v1:SetAttribute("Filled", true)
+
+    v1.Parent = a1.Parent
+
+    return v1
+end
+
+local function setThanked(a1) -- Line: 123; upvalues: Data (val); types: a1: userdata
+    a1.Active = false
+    Data.setText(a1, "Thanked 💛")
+end
+
+local function addThank(a1, a2) -- Line: 128; upvalues: Template (val), Data (val); types: a1: number
+    local v1 = Template:Clone()
+    v1.Name = ("%*%*"):format(Template.Name, a1)
+    v1.LayoutOrder = a1
+    v1.Visible = true
+
+    v1:SetAttribute("Filled", true)
+
+    v1.Parent = Template.Parent
+    local ThankButton = v1.Inner.ThankButton
+    local Name_2 = v1.Inner:FindFirstChild("Name")
+    Name_2.Text = a2.name
+
+    ThankButton.Activated:Connect(function() -- Line: 133; upvalues: ThankButton (val), Data (upval), a2 (val)
+        if not ThankButton.Active then
+            return
+        end
+
+        Data.click()
+
+        ThankButton.Active = false
+        Data.setText(ThankButton, "Thanked 💛")
+        Data.request("thank", a2.u, a2.p)
+    end)
+
+    return ThankButton
+end
+
+local function addThankAll(a1, a2, a3)
+    -- Line: 146
+    -- upvalues: Template (val), Data (val)
+    -- types: a1: number, a2: table, a3: table
+    local v1 = Template:Clone()
+    v1.Name = ("%*%*"):format(Template.Name, a1)
+    v1.LayoutOrder = a1
+    v1.Visible = true
+
+    v1:SetAttribute("Filled", true)
+
+    v1.Parent = Template.Parent
+    local ThankButton = v1.Inner.ThankButton
+    local Name_2 = v1.Inner:FindFirstChild("Name")
+    Name_2.Text = ("All %* helpers"):format(#a2)
+
+    Data.setText(ThankButton, "Thank all 💛")
+
+    ThankButton.Activated:Connect(function()
+        -- Line: 152
+        -- upvalues: ThankButton (val), a2 (val), Data (upval), a3 (val)
+        if not ThankButton.Active then
+            return
+        end
+
+        local v1 = {}
+
+        for i, j in a2 do
+            table.insert(
+                v1,
+                {u = j.u, p = j.p}
+            )
+        end
+
+        Data.click()
+
+        ThankButton.Active = false
+        Data.setText(ThankButton, "Thanked 💛")
+
+        for k, n in a3 do
+            n.Active = false
+            Data.setText(n, "Thanked 💛")
+        end
+
+        task.spawn(Data.request, "thankAll", v1)
+    end)
+end
+
+local UIListLayout = Rows:WaitForChild("UIListLayout")
+
+local function fitCanvas() -- Line: 179; upvalues: Rows (val), Content (val), UIListLayout (val)
+    local Y = Rows.AbsoluteSize.Y
+    local Y_2 = Content.AbsoluteSize.Y
+    local Y_3 = UIListLayout.AbsoluteContentSize.Y
+
+    if not (Y <= 0) and not (Y_2 <= 0) then
+        Rows.CanvasSize = UDim2.fromScale(0, if not (Y * 1.01 < Y_3) then 0 else (Y_3 + Y * 0.1) / Y_2)
+    end
+end
+
+;(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize")):Connect(fitCanvas)
+;(Rows:GetPropertyChangedSignal("AbsoluteSize")):Connect(fitCanvas)
+
+local function sizeRows() -- Line: 195; upvalues: Rows (val), u84 (val)
+    local UIAspectRatioConstraint
+
+    for i, j in Rows:GetChildren() do
+        UIAspectRatioConstraint = j:IsA("GuiObject") and j:FindFirstChildOfClass("UIAspectRatioConstraint")
+
+        if UIAspectRatioConstraint then
+            UIAspectRatioConstraint.AspectRatio = Rows.Size.X.Scale * j.Size.X.Scale
+                * u84.AspectRatio
+                / 0.13
+        end
+    end
+end
+
+local function fitHeight() -- Line: 206; upvalues: Content (val), u84 (val)
+    local v1 = 0
+
+    for i, j in Content:GetChildren() do
+        if j:IsA("GuiObject") and j.Visible then
+            v1 = v1 + j.Size.Y.Scale
+        end
+    end
+
+    u84.AspectRatio = 1 / math.max(v1, 0.1)
+end
+
+local function popIn() -- Line: 218; upvalues: ClanPopupGui (val), TweenService (val), u146 (val)
+    local UIScale = ClanPopupGui:FindFirstChildOfClass("UIScale")
+    UIScale.Scale = 0.6
+    ClanPopupGui.Visible = true
+
+    TweenService:Create(
+        UIScale,
+        u146,
+        {Scale = 1}
+    ):Play()
+end
+
+local Size = ClanPopupGui.Size
+
+local function display(a1)
+    -- Line: 231
+    -- upvalues: u149 (ref), ClanPopupGui (val), WeekCard (val), Size (val), Content (val), Week (val), u84 (val)
+    -- upvalues: popIn (val), Badge (val), Data (val), Title (val), Body (val), clear (val), Perks (val), Chip (val)
+    -- upvalues: Rows (val), Line (val), addThankAll (val), addThank (val), PrimaryButton (val), SecondaryButton (val)
+    -- upvalues: fitHeight (val), sizeRows (val)
+    local v1, v2
+    u149 = a1
+    ClanPopupGui.Size = if not a1.week then Size else WeekCard.SIZE
+    Content.Visible = a1.week == nil
+    Week.Visible = a1.week ~= nil
+
+    if a1.week then
+        u84.AspectRatio = WeekCard.RATIO
+        popIn()
+        WeekCard.show(a1.week)
+
+        return
+    end
+
+    WeekCard.hide()
+
+    Badge.Parent.Visible = a1.emblem ~= nil
+
+    if a1.emblem ~= nil then
+        Data.paint(Badge, a1.emblem, a1.color, a1.level or 1)
+    end
+
+    Title.Text = a1.title or ""
+    local v3 = string.gsub(Title.Text, "<[^>]+>", "")
+    Title.Size = UDim2.fromScale(Title.Size.X.Scale, if not (24 < (utf8.len(v3) or #v3)) then 0.12 else 0.19)
+    Body.Text = a1.body or ""
+    Body.Visible = Body.Text ~= ""
+
+    clear(Perks)
+
+    for i, j in a1.chips or {} do
+        v1 = Chip:Clone()
+        v1.Name = ("%*%*"):format(Chip.Name, i)
+        v1.LayoutOrder = i
+        v1.Visible = true
+
+        v1:SetAttribute("Filled", true)
+
+        v1.Parent = Chip.Parent
+        v1.Icon.Text = j[1]
+        v1.Word.Text = j[2]
+    end
+
+    local v4 = false
+
+    if a1.chips ~= nil then
+        v4 = #a1.chips > 0
+    end
+
+    Perks.Visible = v4
+    clear(Rows)
+
+    v3 = 0
+
+    for k, n in a1.lines or {} do
+        v3 = v3 + 1
+        v2 = Line:Clone()
+        v2.Name = ("%*%*"):format(Line.Name, v3)
+        v2.LayoutOrder = v3
+        v2.Visible = true
+
+        v2:SetAttribute("Filled", true)
+
+        v2.Parent = Line.Parent
+        v2.Inner.Icon.Text = n[1]
+        v2.Inner.Label.Text = n[2]
+    end
+
+    local thanks = a1.thanks or {}
+    v4 = {}
+
+    if #thanks >= 2 then
+        v3 = v3 + 1
+        addThankAll(v3, thanks, v4)
+    end
+
+    for m, i5 in thanks do
+        v3 = v3 + 1
+        table.insert(v4, (addThank(v3, i5)))
+    end
+
+    Rows.Visible = v3 > 0
+    Rows.Size = UDim2.fromScale(Rows.Size.X.Scale, (if not (v3 > 3) then v3 else 3.4) * 0.13)
+    Rows.CanvasPosition = Vector2.zero
+
+    Data.setText(PrimaryButton, a1.primary or "Yay!")
+
+    SecondaryButton.Visible = a1.secondary ~= nil
+    PrimaryButton.Size = UDim2.fromScale(if not a1.secondary then 1 else 0.44, 1)
+
+    if a1.secondary then
+        Data.setText(SecondaryButton, a1.secondary)
+    end
+
+    fitHeight()
+    sizeRows()
+    popIn()
+end
+
+local function pump() -- Line: 319; upvalues: u149 (ref), u148 (val), Data (val), JoinQueue (val), display (val)
+    if not u149 and #u148 ~= 0 then
+        local v1 = Data.Util.blocked() or JoinQueue.busy()
+
+        if not v1 then
+            display(table.remove(u148, 1))
+        end
+    end
+end
+
+local u194 = nil
+
+local function close(a1)
+    -- Line: 327
+    -- upvalues: u149 (ref), ClanPopupGui (val), JoinQueue (val), Data (val), u194 (ref), pump (val)
+    -- types: a1: string
+    local u1 = u149
+
+    if not u1 then
+        return
+    end
+
+    u149 = nil
+    ClanPopupGui.Visible = false
+
+    if u1.joinKey then
+        JoinQueue.done(u1.joinKey)
+    end
+
+    if u1.joinKey == "GuildWeek" and u1.week then
+        task.spawn(function() -- Line: 341; upvalues: Data (upval), u1 (val), u194 (upval)
+            local v1 = Data.request("cardSeen", u1.week.week)
+
+            if v1.ok and typeof(v1.data) == "table" then
+                u194()
+            end
+        end)
+    end
+
+    local onPrimary = if a1 ~= "primary" then u1.onSecondary else u1.onPrimary
+
+    if onPrimary then
+        task.spawn(onPrimary)
+    end
+
+    task.delay(0.3, pump)
+end
+
+function u147.show(a1) -- Line: 359; upvalues: u148 (val), u149 (ref), Data (val), JoinQueue (val), display (val)
+    table.insert(u148, a1)
+
+    if not u149 and #u148 ~= 0 then
+        local v1 = Data.Util.blocked() or JoinQueue.busy()
+
+        if v1 then
+            return
+        end
+
+        display(table.remove(u148, 1))
+    end
+end
+
+local function showJoinCard(a1, a2) -- Line: 367; upvalues: u149 (ref), u148 (val), display (val); types: a1: string
+    a2.joinKey = a1
+
+    if u149 and u149 ~= a2 and not u149.joinKey then
+        table.insert(u148, 1, u149)
+    end
+
+    display(a2)
+end
+
+local function joinCard(a1, a2)
+    -- Line: 378
+    -- upvalues: JoinQueue (val), u149 (ref), u148 (val), display (val), ClanPopupGui (val)
+    -- types: a1: string
+    JoinQueue.request(
+        a1,
+        {
+            open = function() -- Line: 380; upvalues: a1 (val), a2 (val), u149 (upval), u148 (upval), display (upval)
+                local v1 = a2
+                v1.joinKey = a1
+
+                if u149 and u149 ~= v1 and not u149.joinKey then
+                    table.insert(u148, 1, u149)
+                end
+
+                display(v1)
+            end,
+            shown = function() -- Line: 383; upvalues: ClanPopupGui (upval), u149 (upval), a2 (val)
+                return ClanPopupGui.Visible and u149 == a2
+            end,
+        }
+    )
+end
+
+function u194()
+    -- Line: 391
+    -- upvalues: JoinQueue (val), Data (val), u149 (ref), u148 (val), display (val), ClanPopupGui (val)
+    JoinQueue.request(
+        "GuildWeek",
+        {
+            open = function()
+                -- Line: 393
+                -- upvalues: Data (upval), JoinQueue (upval), u149 (upval), u148 (upval), display (upval)
+                local data_2
+                local weekCard = Data.request("weekCard")
+
+                if not (if not weekCard.ok then
+                    nil
+                else
+                    if typeof(weekCard.data) ~= "table" then nil else weekCard.data) then
+                    JoinQueue.done("GuildWeek")
+                    return
+                end
+
+                local v1 = {week = data_2, joinKey = "GuildWeek"}
+
+                if u149 and u149 ~= v1 and not u149.joinKey then
+                    table.insert(u148, 1, u149)
+                end
+
+                display(v1)
+            end,
+            shown = function() -- Line: 406; upvalues: ClanPopupGui (upval), u149 (upval)
+                local Visible = ClanPopupGui.Visible
+
+                if Visible then
+                    Visible = false
+
+                    if u149 ~= nil then
+                        Visible = u149.joinKey == "GuildWeek"
+                    end
+                end
+
+                return Visible
+            end,
+        }
+    )
+end
+
+local function toast(a1) -- Line: 412; upvalues: Data (val); types: a1: string
+    Data.softAlert(a1)
+end
+
+local function flushAway() -- Line: 418; upvalues: u194 (ref), u151 (ref), joinCard (val), JoinQueue (val)
+    u194()
+
+    if #u151.lines > 0 then
+        joinCard(
+            "GuildAway",
+            {
+                title = "While you were away",
+                primary = "Yay!",
+                emblem = u151.emblem,
+                color = u151.color,
+                lines = u151.lines,
+                thanks = u151.thanks,
+            }
+        )
+    elseif not (#u151.thanks > 0) then
+        JoinQueue.skip("GuildAway")
+    else
+        joinCard(
+            "GuildAway",
+            {
+                title = "While you were away",
+                primary = "Yay!",
+                emblem = u151.emblem,
+                color = u151.color,
+                lines = u151.lines,
+                thanks = u151.thanks,
+            }
+        )
+    end
+
+    u151 = {lines = {}, thanks = {}}
+end
+
+local function offerFriendClan() -- Line: 440; upvalues: u156 (ref), u157 (ref), Data (val), joinCard (val)
+    local u0 = u156
+
+    if u0 and not u157 and not Data.state.inClan then
+        u157 = true
+        joinCard(
+            "FriendGuild",
+            {
+                body = "Join their guild?",
+                primary = "Join",
+                secondary = "Not now",
+                title = ("%* is in %*!"):format(u0.friend, (Data.fullName(u0.name, u0.tag))),
+                emblem = u0.emblem,
+                color = u0.color,
+                onPrimary = function() -- Line: 453; upvalues: Data (upval), u0 (val)
+                    Data.request("join", u0.id)
+                end,
+            }
+        )
+    end
+end
+
+local u203 = nil
+
+local function welcome(a1) -- Line: 463; upvalues: u203 (ref), u147 (val), Data (val)
+    local clan = a1.clan
+    local v1 = ("%*:%*"):format(clan.id, clan.joined or 0)
+
+    if v1 == u203 then
+        return
+    end
+
+    u203 = v1
+    u147.show({
+        primary = "Yes",
+        emblem = clan.emblem,
+        color = clan.color,
+        level = clan.level,
+        title = ("Welcome to %*!"):format((Data.fullName(clan.name, clan.tag))),
+        welcomeFor = clan.id,
+    })
+end
+
+local function dropWelcomes(a1)
+    -- Line: 482
+    -- upvalues: u148 (val), u149 (ref), ClanPopupGui (val), pump (val)
+    -- types: a1: string?
+    local v1
+
+    for i = #u148, 1, -1 do
+        v1 = u148[i]
+
+        if v1.welcomeFor and v1.welcomeFor ~= a1 then
+            table.remove(u148, i)
+        end
+    end
+
+    if u149 and u149.welcomeFor and u149.welcomeFor ~= a1 then
+        u149 = nil
+        ClanPopupGui.Visible = false
+
+        task.delay(0.3, pump)
+    end
+end
+
+local function invite(a1)
+    -- Line: 498
+    -- upvalues: u150 (ref), u154 (ref), u149 (ref), Panel (val), Data (val), u147 (val)
+    local v1 = false
+
+    if a1.fr == true then
+        v1 = not not u150
+
+        if v1 then
+            v1 = false
+
+            if 60 < os.clock() - u154 then
+                v1 = not u149
+            end
+        end
+    end
+
+    if not v1 then
+        Panel.extraDot = true
+        Panel.paintDots(Data.state)
+
+        return
+    end
+
+    u154 = os.clock()
+    u147.show({
+        primary = "Join",
+        secondary = "No thanks",
+        title = ("%* invited you!"):format(a1.f),
+        body = ("Join %*?"):format((Data.fullName(a1.nm, a1.tg))),
+        emblem = a1.em,
+        color = a1.co,
+        onPrimary = function() -- Line: 516; upvalues: Data (upval), a1 (val)
+            Data.request("respond", a1.c, true)
+        end,
+        onSecondary = function() -- Line: 519; upvalues: Data (upval), a1 (val)
+            Data.request("respond", a1.c, false)
+        end,
+    })
+end
+
+function u147.note(a1, a2)
+    -- Line: 526
+    -- upvalues: u150 (ref), flushAway (val), LocalPlayer (val), offerFriendClan (val), u149 (ref), Data (val)
+    -- upvalues: u148 (val), display (val), u194 (ref), invite (val), u156 (ref), u147 (val), joinCard (val)
+    -- upvalues: HelpNote (val), removedText (val), u151 (ref), ClanConfig (val)
+    -- types: a1: string
+    local v1 = a2 or {}
+    local v2 = v1
+
+    if a1 == "arrived" then
+        if u150 then
+            return
+        end
+
+        u150 = true
+        flushAway()
+
+        task.spawn(function() -- Line: 536; upvalues: LocalPlayer (upval), offerFriendClan (upval)
+            while LocalPlayer:GetAttribute("InTutorial") do
+                task.wait(1)
+            end
+
+            offerFriendClan()
+        end)
+
+        return
+    end
+
+    if a1 == "results" then
+        if u149 and u149.joinKey == "GuildWeek" then
+            task.spawn(function() -- Line: 550; upvalues: Data (upval), u149 (upval), u148 (upval), display (upval)
+                local weekCard = Data.request("weekCard")
+
+                if weekCard.ok
+                    and typeof(weekCard.data) == "table"
+                    and u149
+                    and u149.joinKey == "GuildWeek" then
+                    local v1 = {week = weekCard.data, joinKey = "GuildWeek"}
+
+                    if u149 and u149 ~= v1 and not u149.joinKey then
+                        table.insert(u148, 1, u149)
+                    end
+
+                    display(v1)
+                end
+            end)
+            return
+        end
+
+        u194()
+
+        return
+    end
+
+    if a1 == "invite" then
+        invite(v2)
+        return
+    end
+
+    if a1 == "friendClan" then
+        u156 = v2
+        return
+    end
+
+    if a1 == "firstHelp" then
+        Data.state.helpedOnce = true
+        u147.show({
+            title = "You helped someone's butter! 🎉",
+            primary = "Yay!",
+            body = ("%*'s %* waxes faster thanks to you 💛"):format(v2.owner or "Their", v2.butter or "butter"),
+        })
+
+        return
+    end
+
+    if a1 == "goalIntro" then
+        if not v2.nextAt then
+            v1 = {{"✅", (("Done today: +%* points in the Guild Bank"):format(v2.earned or 0))}}
+        else
+            v1 = {
+                {"🎯", (("Today: %*/%* quests"):format(v2.total, v2.nextAt))},
+                {
+                    "⭐",
+                    (("At %*: +%* points in the Guild Bank"):format(v2.nextAt, v2.nextPoints or 0)),
+                },
+            }
+        end
+
+        table.insert(
+            v1,
+            {"🚀", "The bank buys boosts for everyone"}
+        )
+
+        joinCard(
+            "GuildGoal",
+            {
+                title = "Guild Daily Goal 🎯",
+                body = "Every guild quest anyone in your guild finishes counts!",
+                primary = "Got it!",
+                lines = v1,
+            }
+        )
+
+        return
+    end
+
+    if not u150 then
+        v1 = nil
+
+        if a1 == "helped" then
+            HelpNote.show(v2)
+        elseif a1 == "hearts" then
+            v1 = {
+                "💖",
+                (("%* guildmates loved your %*!"):format(v2.count, v2.butter or "news")),
+            }
+        elseif a1 == "finishedBy" then
+            v1 = {"✨", (("%* finished your wax!"):format(v2.name))}
+        elseif a1 == "finishCredit" then
+            v1 = {"🎁", (("%* gave you a free Finish Wax!"):format(v2.name))}
+        elseif a1 == "removed" then
+            v1 = {if v2.why ~= "disbanded" then "👋" else "💔", (removedText(v2))}
+        end
+
+        if v1 then
+            table.insert(u151.lines, v1)
+        end
+
+        return
+    end
+
+    if a1 ~= "finished" and a1 ~= "done" then
+        if a1 == "level" then
+            local clan = Data.state.clan
+            local v3 = ClanConfig.perkLines(v2.level, true)
+
+            u147.show({
+                primary = "Yay!",
+                title = ("Guild Level %*! 🎉"):format(v2.level),
+                body = if not (#v3 > 0) then
+                    "Your guild earns more now!"
+                else
+                    ("Everyone in the guild gets %*!"):format((table.concat(v3, ", "))),
+                emblem = clan and clan.emblem,
+                color = clan and clan.color,
+                level = v2.level,
+            })
+
+            return
+        end
+
+        if a1 == "removed" then
+            u147.show({
+                body = "Find a new guild?",
+                primary = "Join a guild",
+                secondary = "OK",
+                title = removedText(v2),
+                onPrimary = function() -- Line: 652; upvalues: Data (upval)
+                    Data.request("cozy")
+                end,
+            })
+            return
+        end
+
+        if a1 == "helped" then
+            HelpNote.show(v2)
+            return
+        end
+
+        if a1 == "thanks" then
+            v1 = ("💛 %* said thank you!"):format(v2.name)
+            Data.softAlert(v1)
+
+            return
+        end
+
+        if a1 == "hearts" then
+            v1 = ("💖 %* guildmates loved your %*!"):format(v2.count, v2.butter or "news")
+            Data.softAlert(v1)
+
+            return
+        end
+
+        if a1 == "task" then
+            local goal = v2.goal
+            local v4 = ("✅ %*! +%* Guild Points%*"):format(v2.text, v2.points, if typeof(goal) ~= "table" then "" else if not goal.nextAt then " · 🎯 Daily Goal maxed!" else (" · 🎯 Daily Goal %*/%*"):format(goal.total, goal.nextAt))
+
+            Data.softAlert(v4)
+
+            return
+        end
+
+        if a1 == "taskBonus" then
+            v1 = ("🌟 All tasks done! +%* Guild Points"):format(v2.points)
+            Data.softAlert(v1)
+
+            return
+        end
+
+        if a1 == "finishedBy" then
+            v1 = ("✨ %* finished your wax!"):format(v2.name)
+            Data.softAlert(v1)
+
+            return
+        end
+
+        if a1 == "finishCredit" then
+            v1 = ("🎁 %* gave you a free Finish Wax!"):format(v2.name)
+            Data.softAlert(v1)
+        end
+    end
+end
+
+function u147.init()
+    -- Line: 679
+    -- upvalues: WeekCard (val), close (val), PrimaryButton (val), Data (val), SecondaryButton (val), dropWelcomes (val)
+    -- upvalues: u155 (ref), welcome (val), u203 (ref), u150 (ref), JoinQueue (val), u149 (ref), u148 (val)
+    -- upvalues: display (val)
+    WeekCard.init(function() -- Line: 680; upvalues: close (upval)
+        close("primary")
+    end)
+
+    PrimaryButton.Activated:Connect(function() -- Line: 684; upvalues: Data (upval), close (upval)
+        Data.click()
+        close("primary")
+    end)
+
+    SecondaryButton.Activated:Connect(function() -- Line: 689; upvalues: Data (upval), close (upval)
+        Data.click()
+        close("secondary")
+    end)
+
+    Data.onChanged(function(a1)
+        -- Line: 695
+        -- upvalues: dropWelcomes (upval), u155 (upval), welcome (upval), u203 (upval)
+        if not a1.loaded then
+            return
+        end
+
+        dropWelcomes(if not a1.inClan then nil else if not a1.clan then nil else a1.clan.id)
+
+        if u155 ~= false then
+            if u155 == nil and a1.inClan and a1.clan then
+                u203 = ("%*:%*"):format(a1.clan.id, a1.clan.joined or 0)
+            end
+        elseif a1.inClan then
+            welcome(a1)
+        elseif u155 == nil and a1.inClan and a1.clan then
+            u203 = ("%*:%*"):format(a1.clan.id, a1.clan.joined or 0)
+        end
+
+        u155 = a1.inClan == true
+    end)
+
+    if not u150 then
+        JoinQueue.expect("GuildWeek")
+        JoinQueue.expect("GuildAway")
+    end
+
+    task.spawn(function()
+        -- Line: 718
+        -- upvalues: u149 (upval), u148 (upval), Data (upval), JoinQueue (upval), display (upval)
+        local v1
+
+        while true do
+            task.wait(1)
+
+            if not u149 and #u148 ~= 0 then
+                v1 = Data.Util.blocked() or JoinQueue.busy()
+
+                if not v1 then
+                    display(table.remove(u148, 1))
+                end
+            end
+        end
+    end)
+end
+
+return u147
