@@ -1,0 +1,204 @@
+ReplicatedStorage.Modules.GuildExtras
+-- Script path: game:GetService("ReplicatedStorage").Modules.GuildExtras
+-- Decompile time: 2.69 ms
+
+local u0 = {
+    note = {
+        vibeMax = 3,
+        planMax = 2,
+        saveCooldown = 20,
+        viewCache = 600,
+        vibes = {
+            {id = "cozy", text = "🌿 Chill & cozy"},
+            {id = "new", text = "👋 Newbies welcome"},
+            {id = "daily", text = "📅 Daily stackers"},
+            {id = "helpers", text = "🤝 Wax helpers"},
+            {id = "quests", text = "📜 Quest lovers"},
+            {id = "race", text = "🏆 Race to the top"},
+            {id = "collect", text = "🧈 Butter collectors"},
+            {id = "fun", text = "🎉 Just for fun"},
+        },
+        rules = {
+            {id = "kind", text = "💛 Be kind"},
+            {id = "wax", text = "🤝 Help waxes"},
+            {id = "quests", text = "📜 Do guild quests"},
+            {id = "thanks", text = "🙏 Say thanks"},
+            {id = "race", text = "🏁 Join the race"},
+            {id = "rest", text = "😴 Breaks are OK"},
+        },
+        plans = {
+            {id = "quests", text = "📜 Finish all quests"},
+            {id = "upgrade", text = "🏦 Save for an upgrade"},
+            {id = "rare", text = "✨ Find rare butters"},
+            {id = "help", text = "🤝 Help every wax"},
+            {id = "chill", text = "🌿 Chill week"},
+        },
+        expiry = {
+            {id = "never", text = "Never", secs = 0},
+            {id = "1d", text = "24 h", secs = 86400},
+            {id = "3d", text = "3 days", secs = 259200},
+            {id = "1w", text = "1 week", secs = 604800},
+        },
+    },
+    req = {
+        ips = {
+            0,
+            1,
+            10,
+            100,
+            1000,
+            10000,
+            100000,
+            1000000,
+            10000000,
+            100000000,
+            1000000000,
+            10000000000,
+            100000000000,
+            1000000000000,
+            10000000000000,
+            100000000000000,
+            1e+15,
+            1e+16,
+            1e+17,
+            1e+18,
+            1e+19,
+            1e+20,
+            1e+21,
+            1e+22,
+            1e+23,
+            1e+24,
+        },
+        activity = {
+            {id = "any", text = "Anyone welcome"},
+            {id = "chill", text = "Chill"},
+            {id = "daily", text = "Play daily"},
+            {id = "active", text = "Very active"},
+        },
+    },
+    elder = {title = "Helper", max = 10, hintSeconds = 108000},
+    vote = {cooldown = 3, max = 3},
+    captain = {headAwayDays = 21},
+    board = {
+        life = 1800,
+        renew = 600,
+        shown = 40,
+        postCooldown = 20,
+        styles = {
+            {id = "chill", text = "Chill"},
+            {id = "daily", text = "Play daily"},
+            {id = "active", text = "Very active"},
+            {id = "helper", text = "Loves helping"},
+            {id = "quests", text = "Does quests"},
+        },
+    },
+    hall = {
+        open = false,
+        refresh = 60,
+        spots = 30,
+        medals = 12,
+        floors = {
+            {
+                level = 1,
+                name = "Ground Floor",
+                unlock = "Guild banner, the Captain's Note and every Bank upgrade you bought",
+            },
+            {
+                level = 3,
+                name = "Trophy Room",
+                unlock = "A spot for every member, showing off their best butter",
+            },
+            {level = 6, name = "MVP Balcony", unlock = "Last week's MVPs on the podium"},
+            {level = 10, name = "Medal Gallery", unlock = "Your guild's Weekly Cash places on the wall"},
+            {level = 15, name = "Golden Roof", unlock = "A glowing golden butter crown on top"},
+        },
+        places = {
+            {name = "live", main = 80959592833753, hall = 0},
+            {name = "test", main = 96695679533951, hall = 97413253604049},
+        },
+    },
+}
+
+function u0.hallPlaceOf(a1) -- Line: 285; upvalues: u0 (val); types: a1: number
+    for i, j in u0.hall.places do
+        if j.main == a1 and j.hall ~= 0 then
+            return j.hall
+        end
+    end
+
+    return nil
+end
+
+function u0.mainPlaceOf(a1) -- Line: 296; upvalues: u0 (val); types: a1: number
+    for i, j in u0.hall.places do
+        if j.hall == a1 and j.hall ~= 0 then
+            return j.main
+        end
+    end
+
+    return nil
+end
+
+function u0.isHallPlace() -- Line: 307; upvalues: u0 (val)
+    return u0.mainPlaceOf(game.PlaceId) ~= nil
+end
+
+function u0.hallFloor(a1) -- Line: 312; upvalues: u0 (val); types: a1: number
+    local v1 = 1
+
+    for i, j in u0.hall.floors do
+        if j.level <= a1 then
+            v1 = i
+        end
+    end
+
+    return v1
+end
+
+u0.activityById = {}
+u0.styleById = {}
+u0.expiryById = {}
+u0.vibeById = {}
+u0.ruleById = {}
+u0.planById = {}
+
+for i, j in u0.req.activity do
+    u0.activityById[j.id] = j
+end
+
+for k, n in u0.board.styles do
+    u0.styleById[n.id] = n
+end
+
+for m, i5 in u0.note.expiry do
+    u0.expiryById[i5.id] = i5
+end
+
+for i6, i7 in u0.note.vibes do
+    u0.vibeById[i7.id] = i7
+end
+
+for i8, i9 in u0.note.rules do
+    u0.ruleById[i9.id] = i9
+end
+
+for i10, i11 in u0.note.plans do
+    u0.planById[i11.id] = i11
+end
+
+function u0.chipText(a1, a2, a3) -- Line: 356; types: a2: table, a3: string?
+    local v1
+    local v2 = {}
+
+    for i, j in if type(a1) ~= "table" then {} else a1 do
+        v1 = a2[j]
+
+        if v1 then
+            table.insert(v2, v1.text)
+        end
+    end
+
+    return table.concat(v2, a3 or "   ")
+end
+
+return u0
