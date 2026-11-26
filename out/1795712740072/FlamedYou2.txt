@@ -1,0 +1,50 @@
+#1795712740072 FlamedYou2 OK in 0.27s
+MainGui	|	MainGui.PetsGui.FuseOverlay.GiftPicker.Panel.TitleLabel	|	TextLabel	|	Gift to...	| shown	false
+MainGui	|	MainGui.PetsGui.FuseOverlay.GiftPicker.Panel.Confirm.GiftButton.Face.TextLabel	|	TextLabel	|	GIFT	| shown	false
+MainGui	|	MainGui.GiftRevealGui.Stage.From.FromLabel	|	TextLabel	|	From Dee	| shown	false
+MainGui	|	MainGui.GiftRevealGui.Stage.ThanksButton.TextLabel	|	TextLabel	|	Say Thanks ♥	| shown	false
+MainGui	|	MainGui.GiftThanksGui.MessageLabel	|	TextLabel	|	Twoket9 says thank you for the VIP!	| shown	false
+MainGui	|	MainGui.PerformancePromptGui.Well.NoThanksButton.TextLabel	|	TextLabel	|	No thanks	| shown	false
+MainGui	|	MainGui.ClansGui.Pages.Guild.List.Member471277440.Name	|	TextLabel	|	Dee	| shown	false
+MainGui	|	MainGui.ClansGui.Pages.Invites.List.Invite1.Sub	|	TextLabel	|	Dee invited you!	| shown	false
+MainGui	|	MainGui.ClansGui.Pages.Calls.List.Send.Preset_thanks.TextLabel	|	TextLabel	|	Thanks for the help	| shown	false
+MainGui	|	MainGui.ClansGui.Overlay.NoteEdit.Rule_thanks.Label	|	TextLabel	|	🙏 Say thanks	| shown	false
+MainGui	|	MainGui.ClanPopupGui.Content.Rows.Line.Inner.Label	|	TextLabel	|	Mia said thank you!	| shown	false
+MainGui	|	MainGui.ClanPopupGui.Content.Rows.Template.Inner.ThankButton.TextLabel	|	TextLabel	|	💛 Thank	| shown	false
+MainGui	|	MainGui.TradeGui.ThemHead.NameLabel	|	TextLabel	|	Dee	| shown	true
+MainGui	|	MainGui.ThanksgivingGui.ButtersPage.Pro.Title	|	TextLabel	|	Thanksgiving Pro	| shown	false
+MainGui	|	MainGui.ThanksgivingGui.GiftPicker.Panel.TitleLabel	|	TextLabel	|	Gift to...	| shown	false
+MainGui	|	MainGui.TradeResultGui.Well.Body	|	TextLabel	|	You got Big Unicorn, Big Goat, Big Goat, Big Goat, Big Goat 	| shown	false
+MainGui	|	MainGui.QuickCallMenu.List.Item_thanks.TextLabel	|	TextLabel	|	Thanks for the help	| shown	false
+MainGui	|	MainGui.ShopGui.List.CodesCard.RedeemButton.Face.Label	|	TextLabel	|	Redeem	| shown	false
+MainGui	|	MainGui.ShopGui.GiftPicker.Panel.TitleLabel	|	TextLabel	|	Gift to...	| shown	false
+MainGui	|	MainGui.ShopGui.GiftPicker.Panel.Confirm.GiftButton.Face.TextLabel	|	TextLabel	|	GIFT	| shown	false
+AdminShow	|	AdminShow.Credits.Title	|	TextLabel	|	THANK YOU ❤️	| shown	false
+TopbarStandardClipped	|	TopbarStandardClipped.ClippedContainer.Caption.Box.Header	|	TextLabel	|	Thanksgiving	| shown	true
+HelpNoteGui	|	HelpNoteGui.Card.ThanksButton	|	TextButton	|	Say thanks 💛	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	cash $1.8Sx | rolls 1 | gifts 30 | crates 0
+in hands: nothin	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	gifts given 0 | Limited to main 0 | rank rewards 0 | upgrade	| shown	false
+SABFarmGui	|	SABFarmGui.Root.ScrollingFrame.Frame.Frame.TextLabel	|	TextLabel	|	THANKSGIVING PASS	| shown	false
+remote	RemoteEvent	PromptGift
+remote	RemoteEvent	GiftReceived
+remote	RemoteEvent	GiftThanks
+remote	RemoteEvent	GiftThanked
+remote	RemoteFunction	ThanksgivingAction
+remote	RemoteEvent	ThanksgivingPush
