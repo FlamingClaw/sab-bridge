@@ -1,0 +1,388 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.OfflineEarningsHandler
+-- Decompile time: 57.77 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u15 = LocalPlayer.PlayerGui:WaitForChild("MainGui"):WaitForChild("OfflineEarningsGui")
+local Panel = u15:WaitForChild("Panel")
+local EarningsWell = Panel:WaitForChild("EarningsWell")
+local ClaimButton = Panel:WaitForChild("ClaimButton")
+local DoubleButton = Panel:WaitForChild("DoubleButton")
+local CloseButton = Panel:WaitForChild("CloseButton")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local u55 = SFX:WaitForChild("UIClickSound"):Clone()
+u55.Parent = workspace
+local u63 = SFX:WaitForChild("TickSound"):Clone()
+u63.Parent = workspace
+local u71 = SFX:WaitForChild("BuySound"):Clone()
+u71.Parent = workspace
+local v1 = ReplicatedStorage:WaitForChild("Modules")
+
+require((v1:WaitForChild("PrettyNumber")))
+
+local u91 = require(v1:WaitForChild("Abbreviate"))
+local OfflineEarnings = require(v1:WaitForChild("OfflineEarnings"))
+local u106 = require(script.Parent:WaitForChild("JoinQueue"))
+local MarketplaceService = game:GetService("MarketplaceService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local u126 = TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u131 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local u136 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u141 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local u146 = TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local u158 = TweenService:Create(
+    DoubleButton.MultLabel,
+    TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+    {Rotation = 6}
+)
+local u159 = false
+local u160 = false
+local Position = ClaimButton.Position
+local Size = ClaimButton.Size
+local Position_2 = EarningsWell.CurrentLabel.Position
+local Position_3 = EarningsWell.CurrentAmount.Position
+
+local function setIntroLayout(a1)
+    -- Line: 65
+    -- upvalues: DoubleButton (val), EarningsWell (val), Position_2 (val), Position_3 (val), ClaimButton (val)
+    -- upvalues: Position (val), Size (val)
+    -- types: a1: boolean
+    DoubleButton.Visible = not a1
+    EarningsWell.DoubleLabel.Visible = not a1
+    EarningsWell.DoubleAmount.Visible = not a1
+    EarningsWell.Divider.Visible = not a1
+    EarningsWell.CurrentLabel.Position = if not a1 then
+        Position_2
+    else
+        UDim2.fromScale(0.5, Position_2.Y.Scale)
+    EarningsWell.CurrentAmount.Position = if not a1 then
+        Position_3
+    else
+        UDim2.fromScale(0.5, Position_3.Y.Scale)
+    ClaimButton.Position = if not a1 then
+        Position
+    else
+        UDim2.fromScale(0.5, Position.Y.Scale)
+    ClaimButton.Size = if not a1 then Size else DoubleButton.Size
+    local v1 = if not a1 then "Claim" else "Got it!"
+    ClaimButton.TextLabel.Text = v1
+end
+
+local u168 = {}
+local BindableEvent = Instance.new("BindableEvent")
+u168.closed = BindableEvent.Event
+u168.hasClosed = false
+
+local function formatDuration(a1) -- Line: 87; types: a1: number
+    local v1 = math.floor(a1 / 3600)
+    local v2 = math.floor(a1 % 3600 / 60)
+
+    if v1 > 0 then
+        return (("%*h %*m"):format(v1, v2))
+    end
+
+    return (("%*m %*s"):format(v2, (math.floor(a1 % 60))))
+end
+
+local u175 = 0
+local u176 = false
+
+local function setAmounts(a1) -- Line: 102; upvalues: EarningsWell (val), u91 (val); types: a1: number
+    EarningsWell.CurrentAmount.Text = ("$%*"):format((u91((math.floor(a1)))))
+    EarningsWell.DoubleAmount.Text = ("$%*"):format((u91((math.floor(a1 * 2)))))
+end
+
+local function countUp(a1)
+    -- Line: 108
+    -- upvalues: u175 (ref), u176 (ref), EarningsWell (val), u91 (val), u63 (val), RunService (val)
+    -- types: a1: number
+    local v1, v2
+    local v3 = os.clock()
+    local v4 = 0
+    u175 = math.max(u175, a1)
+    u176 = true
+
+    while true do
+        v1 = math.min((os.clock() - v3) / 0.9, 1)
+        v2 = u175 * (1 - (1 - v1) ^ 3)
+        EarningsWell.CurrentAmount.Text = ("$%*"):format((u91((math.floor(v2)))))
+        EarningsWell.DoubleAmount.Text = ("$%*"):format((u91((math.floor(v2 * 2)))))
+
+        if v1 >= 1 then
+            break
+        end
+
+        if 0.07 < os.clock() - v4 then
+            v4 = os.clock()
+            u63.PlaybackSpeed = v1 * 0.5 + 1
+
+            u63:Play()
+        end
+
+        RunService.RenderStepped:Wait()
+    end
+
+    u176 = false
+end
+
+local function playShine() -- Line: 137; upvalues: DoubleButton (val), u159 (ref), TweenService (val), u146 (val)
+    local v1
+    local UIGradient = DoubleButton.Shine.UIGradient
+
+    while u159 do
+        UIGradient.Offset = Vector2.new(-1, 0)
+        v1 = TweenService:Create(
+            UIGradient,
+            u146,
+            {Offset = Vector2.new(1, 0)}
+        )
+
+        v1:Play()
+        v1.Completed:Wait()
+        task.wait(1.6)
+    end
+end
+
+local function updatePrice()
+    -- Line: 155
+    -- upvalues: DoubleButton (val), MarketplaceService (val), OfflineEarnings (val)
+    DoubleButton.PriceLabel.Text = ""
+    local success, err = pcall(function() -- Line: 158; upvalues: MarketplaceService (upval), OfflineEarnings (upval)
+        return MarketplaceService:GetProductInfoAsync(OfflineEarnings.doubleProductId, Enum.InfoType.Product)
+    end)
+
+    if not success then
+        print((("failed to get Double Offline Earnings price: %*"):format(err)))
+        return
+    end
+
+    DoubleButton.PriceLabel.Text = ("%* %*"):format(utf8.char(57346), err.PriceInRobux)
+end
+
+function u168.open(a1, a2, a3, a4)
+    -- Line: 170
+    -- upvalues: u159 (ref), u160 (ref), setIntroLayout (val), LocalPlayer (val), Panel (val), EarningsWell (val)
+    -- upvalues: u91 (val), u15 (val), TweenService (val), u136 (val), u126 (val), u158 (val), countUp (val)
+    -- upvalues: playShine (val)
+    -- types: a1: table, a2: number, a3: number, a4: boolean?
+    local v1
+    u159 = true
+    u160 = a4 == true
+
+    setIntroLayout(u160)
+
+    local Attribute = LocalPlayer:GetAttribute("OfflineBoosts")
+    local v2 = if typeof(Attribute) ~= "string" then
+        ""
+    else
+        if Attribute == "" then "" else (" (%*)"):format(Attribute)
+    local SubtitleLabel = Panel.SubtitleLabel
+
+    if not u160 then
+        local v3 = math.floor(a3 / 3600)
+        local v4 = math.floor(a3 % 3600 / 60)
+        v1 = ("You were away for %* and earned...%*"):format(if not (v3 > 0) then ("%*m %*s"):format(v4, (math.floor(a3 % 60))) else ("%*h %*m"):format(v3, v4), v2)
+    else
+        v1 = "You earn money offline!"
+    end
+
+    SubtitleLabel.Text = v1
+    EarningsWell.CurrentAmount.Text = ("$%*"):format((u91(0)))
+    EarningsWell.DoubleAmount.Text = ("$%*"):format((u91(0)))
+    u15.BackgroundTransparency = 1
+    Panel.UIScale.Scale = 0
+    u15.Visible = true
+
+    TweenService:Create(
+        u15,
+        u136,
+        {BackgroundTransparency = 0.45}
+    ):Play()
+
+    TweenService:Create(
+        Panel.UIScale,
+        u126,
+        {Scale = 1}
+    ):Play()
+
+    if u160 then
+        return
+    end
+
+    u158:Play()
+    task.delay(0.3, countUp, a2)
+    task.delay(1.3, playShine)
+end
+
+function u168.openIntro(a1) -- Line: 206; upvalues: u159 (ref), u106 (val), u168 (val), u15 (val)
+    if u159 then
+        u106.skip("OfflineEarnings")
+        return
+    end
+
+    u106.request(
+        "OfflineEarnings",
+        {
+            open = function() -- Line: 214; upvalues: u159 (upval), u168 (upval)
+                if not u159 then
+                    u168:open(0, 0, true)
+                end
+            end,
+            shown = function() -- Line: 219; upvalues: u15 (upval)
+                return u15.Visible
+            end,
+        }
+    )
+end
+
+function u168.close(a1, a2)
+    -- Line: 226
+    -- upvalues: u159 (ref), u168 (val), BindableEvent (val), u106 (val), u158 (val), TweenService (val), Panel (val)
+    -- upvalues: u131 (val), u15 (val), u136 (val)
+    -- types: a1: table, a2: number
+    u159 = false
+    u168.hasClosed = true
+
+    BindableEvent:Fire()
+    u106.done("OfflineEarnings")
+    u158:Cancel()
+
+    TweenService:Create(
+        Panel.UIScale,
+        u131,
+        {Scale = 0}
+    ):Play()
+
+    task.delay(
+        a2,
+        function() -- Line: 239; upvalues: TweenService (upval), u15 (upval), u136 (upval)
+            local v1 = TweenService:Create(
+                u15,
+                u136,
+                {BackgroundTransparency = 1}
+            )
+            v1.Completed:Once(function(a1) -- Line: 244; upvalues: u15 (upval)
+                if a1 ~= Enum.PlaybackState.Completed then
+                    return
+                end
+
+                u15.Visible = false
+            end)
+
+            v1:Play()
+        end
+    )
+end
+
+function u168.init(a1)
+    -- Line: 254
+    -- upvalues: ClaimButton (val), DoubleButton (val), CloseButton (val), TweenService (val), u141 (val), u159 (ref)
+    -- upvalues: u55 (val), u160 (ref), u71 (val), Remotes (val), u168 (val), LocalPlayer (val), u175 (ref), u176 (ref)
+    -- upvalues: EarningsWell (val), u91 (val), updatePrice (val), u106 (val), u15 (val)
+    for i, j in {ClaimButton, DoubleButton, CloseButton} do
+        j.MouseEnter:Connect(function() -- Line: 256; upvalues: TweenService (upval), j (val), u141 (upval)
+            TweenService:Create(
+                j.UIScale,
+                u141,
+                {Scale = 1.06}
+            ):Play()
+        end)
+
+        j.MouseLeave:Connect(function() -- Line: 262; upvalues: TweenService (upval), j (val), u141 (upval)
+            TweenService:Create(
+                j.UIScale,
+                u141,
+                {Scale = 1}
+            ):Play()
+        end)
+    end
+
+    local function claim()
+        -- Line: 269
+        -- upvalues: u159 (upval), u55 (upval), u160 (upval), u71 (upval), Remotes (upval), u168 (upval)
+        if not u159 then
+            return
+        end
+
+        u55:Play()
+
+        if not u160 then
+            u71:Play()
+            Remotes.ClaimOfflineEarnings:FireServer()
+        end
+
+        u168:close(0.3)
+    end
+
+    ClaimButton.Activated:Connect(claim)
+    CloseButton.Activated:Connect(claim)
+
+    local u27 = false
+    DoubleButton.Activated:Connect(function()
+        -- Line: 289
+        -- upvalues: u159 (upval), u27 (ref), Remotes (upval), u55 (upval)
+        if u159 and not u27 then
+            u27 = true
+            Remotes.PromptDoubleOfflineEarnings:FireServer()
+            u55:Play()
+            task.wait(0.5)
+
+            u27 = false
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("OfflineEarnings")):Connect(function()
+        -- Line: 303
+        -- upvalues: LocalPlayer (upval), u175 (upval), u159 (upval), u160 (upval), u176 (upval), EarningsWell (upval)
+        -- upvalues: u91 (upval), u168 (upval)
+        local v1 = LocalPlayer:GetAttribute("OfflineEarnings") or 0
+
+        if not (v1 > 0) then
+            if not u159 then
+                return
+            end
+
+            u168:close(0.3)
+
+            return
+        end
+
+        u175 = v1
+
+        if u159 and not u160 and not u176 then
+            EarningsWell.CurrentAmount.Text = ("$%*"):format((u91((math.floor(v1)))))
+            EarningsWell.DoubleAmount.Text = ("$%*"):format((u91((math.floor(v1 * 2)))))
+        end
+    end)
+
+    local u48 = LocalPlayer:GetAttribute("OfflineEarnings") or 0
+
+    if not (1 <= (math.floor(u48))) then
+        u106.skip("OfflineEarnings")
+    else
+        task.spawn(updatePrice)
+
+        u106.request(
+            "OfflineEarnings",
+            {
+                open = function()
+                    -- Line: 329
+                    -- upvalues: LocalPlayer (upval), u106 (upval), u168 (upval), u48 (val), u175 (upval)
+                    if (math.floor((LocalPlayer:GetAttribute("OfflineEarnings")) or 0)) < 1 then
+                        u106.done("OfflineEarnings")
+                        return
+                    end
+
+                    u168:open(math.max(u48, u175), (LocalPlayer:GetAttribute("OfflineSeconds")) or 0)
+                end,
+                shown = function() -- Line: 338; upvalues: u15 (upval)
+                    return u15.Visible
+                end,
+            }
+        )
+    end
+end
+
+return u168
