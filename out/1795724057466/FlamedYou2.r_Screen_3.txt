@@ -1,0 +1,145 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.WeatherHandler.Campers.Screen
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.WeatherHandler.Campers.Screen
+-- Decompile time: 3.73 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u20 = require((script.Parent.Parent.Parent:WaitForChild("GlobalVoteHandler")):WaitForChild("PanelCover"))
+local u24 = Vector2.new(0.25, 0.15)
+local u25 = {
+    "StatsGui",
+    "PetNameGui",
+    "PetDialogGui",
+    "PetAdoptGui",
+    "BaseSkinDesigner",
+    "BaseDecorSheet",
+    "CannonPicker",
+    "LuckRollRevealGui",
+    "GiftRevealGui",
+    "OfflineInfoGui",
+    "RollConfirmGui",
+}
+local v1 = {}
+
+local function edges(a1) -- Line: 31; types: a1: userdata
+    local v1 = (1 / 0)
+    local v2 = (-1 / 0)
+
+    for i, j in a1:GetChildren() do
+        if j:IsA("GuiObject") and j.Visible then
+            v1 = math.min(v1, j.AbsolutePosition.Y)
+            v2 = math.max(v2, j.AbsolutePosition.Y + j.AbsoluteSize.Y)
+        end
+    end
+
+    if v1 == (1 / 0) then
+        return nil, nil
+    end
+
+    return v1, v2
+end
+
+function v1.start() -- Line: 45; upvalues: LocalPlayer (val), u20 (val), u25 (val), u24 (val), edges (val)
+    local v1, v2, v3, v4
+    local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+    local MainGui = PlayerGui:WaitForChild("MainGui")
+    local CampfireScreen = PlayerGui:WaitForChild("CampfireScreen")
+    local Content = CampfireScreen:WaitForChild("Content")
+    local AlertGui = MainGui:WaitForChild("AlertGui")
+    local SellButton = MainGui:WaitForChild("SellButton")
+    local UIAspectRatioConstraint = SellButton:WaitForChild("UIAspectRatioConstraint")
+    local AdminShow = PlayerGui:WaitForChild("AdminShow")
+    local Goal = AdminShow:WaitForChild("Goal")
+    local Position = AlertGui.Position
+    local u230 = {}
+    u230[1] = ((PlayerGui:WaitForChild("SettingsScreen")):WaitForChild("SettingsGui"))
+
+    for i, j in MainGui:GetChildren() do
+        if j:IsA("GuiObject") then
+            if u20.isFullPanel(j) or table.find(u25, j.Name) then
+                table.insert(u230, j)
+            end
+        end
+    end
+
+    local function panelOpen() -- Line: 64; upvalues: u230 (val)
+        local v1
+
+        for i, j in u230 do
+            v1 = j:FindFirstAncestorOfClass("ScreenGui")
+
+            if j.Visible and v1 and v1.Enabled then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    local function floor()
+        -- Line: 76
+        -- upvalues: MainGui (val), SellButton (val), u24 (upval), UIAspectRatioConstraint (val), Goal (val)
+        -- upvalues: AdminShow (val)
+        local AbsoluteSize = MainGui.AbsoluteSize
+        local v1 = (1 / 0)
+        local v2 = SellButton.AbsolutePosition.Y + SellButton.AbsoluteSize.Y / 2
+
+        if MainGui.Enabled and v2 < AbsoluteSize.Y then
+            v1 = v2
+                - math.min(u24.Y * AbsoluteSize.Y, u24.X * AbsoluteSize.X / UIAspectRatioConstraint.AspectRatio)
+                    / 2
+        end
+
+        if Goal.Visible and AdminShow.Enabled then
+            v1 = math.min(v1, Goal.AbsolutePosition.Y)
+        end
+
+        return v1
+    end
+
+    local v5 = 0
+    local v6 = 0
+
+    while true do
+        Content.Visible = not panelOpen()
+        v1 = nil
+        v2 = nil
+
+        if Content.Visible and CampfireScreen.Enabled then
+            v3, v4 = edges(Content)
+            v1 = v3
+            v2 = v4
+        end
+
+        v3 = 0
+
+        if v2 then
+            v3 = math.max(0, (math.ceil(v2 + v5 + 6 - (floor()))))
+        end
+
+        if v3 ~= v5 then
+            if v3 == 0 or 3 < (math.abs(v3 - v5)) then
+                if v1 then
+                    v1 = v1 + (v5 - v3)
+                end
+
+                Content.Position = UDim2.fromOffset(0, -v3)
+            end
+        end
+
+        v3 = 0
+
+        if v1 then
+            v3 = math.max(0, (math.ceil(AlertGui.AbsolutePosition.Y + AlertGui.AbsoluteSize.Y + v6 + 6 - v1)))
+        end
+
+        if v3 ~= v6 then
+            if v3 == 0 or 3 < (math.abs(v3 - v6)) then
+                AlertGui.Position = Position - UDim2.fromOffset(0, v3)
+            end
+        end
+
+        task.wait(0.2)
+    end
+end
+
+return v1
