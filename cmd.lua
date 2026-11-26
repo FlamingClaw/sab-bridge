@@ -1,23 +1,15 @@
---id:1795689166009
+--id:1795689330313
 --to:all
-local SAB = getgenv().SAB
-local PX, FU, C = SAB.PX, SAB.FU, SAB.CFG
-local d = PX.data() or {}
-local pets = d.pets or {}
-local I = PX.info()
-local byR, vars, top = {}, {}, {}
-for _, p in ipairs(pets) do
-  local inf = I and I.Pets[p.name]
-  local r = inf and inf.rarity or "?"
-  byR[r] = (byR[r] or 0) + 1
-  local v = (p.variant and p.variant ~= "") and p.variant or "reg"
-  vars[v] = (vars[v] or 0) + 1
-end
-local o = {} for r, n in pairs(byR) do o[#o+1] = r .. "=" .. n end table.sort(o)
-local ov = {} for v, n in pairs(vars) do ov[#ov+1] = v .. "=" .. n end table.sort(ov)
-local need = "?"
-pcall(function() need = FU.needFor("") end)
-print(B.me, "pets", #pets, "/", d.maxOwned, "| slots", d.slots, "| fuse copies", need, "| PetBuy", C.PetBuy, "PetWish", C.PetWish, "AutoFuse", C.AutoFuse, "Teams", C.Teams, "AutoBuild", C.AutoBuild)
-print("  by rarity:", table.concat(o, " "), "| variants:", table.concat(ov, " "))
-print("  buy:", PX.buyMsg, "| fuse:", FU.fuseMsg, "| build:", FU.buildMsg)
-print("  teams:", C.TeamNormal, "|", C.TeamFull, "|", C.TeamGlaze, "|", C.TeamWax)
+local G = getgenv()
+local SAB0 = G.SAB
+local mem0 = SAB0 and SAB0.PF and SAB0.PF.mem
+G.SAB_ALT_BOOT = nil
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/e6c9d7e99d6412984f8ff38a2e031656d948a492/SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/e6c9d7e99d6412984f8ff38a2e031656d948a492/altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not (G.SAB_ALT_BOOT and G.SAB ~= SAB0) and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local C = G.SAB.CFG
+print(B.me, G.SAB_ALT_BOOT and "deployed" or "TIMEOUT", "| autoload", G.SAB.S.autoload, "| file", isfile("SAB/autoload_" .. B.me .. ".txt") and readfile("SAB/autoload_" .. B.me .. ".txt"), "| NoRender", C.NoRender, "FpsCap", C.FpsCap, "| mem", math.floor(mem0 or 0), "->", math.floor(G.SAB.PF.mem or 0), "MB | fps", math.floor(G.SAB.PF.fps or 0))
