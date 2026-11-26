@@ -1,6 +1,13 @@
---id:1795712439761
---to:o_oFlame3
-local T = getgenv().SAB_TEAM
-local d = getgenv().SAB.PX.data()
-print(B.me, "pets", #(d.pets or {}), "/", d.maxOwned, "| fused", T.pet.fused, "| trades", T.pet.trades, "| msg", T.pet.msg)
-for i = math.max(1, #T.log - 14), #T.log do local l = T.log[i] if l:find("FUSE") or l:find("TRADE") or l:find("PETS") then print("  ", l) end end
+--id:1795712530722
+--to:all
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+task.spawn(function() pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/34d608efc80d95adc3b0ba399edbf8c447b8efef/altboot.lua"))() end) end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 60 do task.wait(1) end
+task.wait(25)
+local SAB = G.SAB
+local C, FU, PX = SAB.CFG, SAB.FU, SAB.PX
+local plan = FU.dream()
+local n = 0 for _ in pairs(plan or {}) do n = n + 1 end
+print(B.me, "teams", C.TeamNormal, C.TeamFull, C.TeamGlaze, C.TeamWax, "| current", SAB.TM.current(), "| plan pets", n, "| buy:", PX.buyMsg, "| wish:", PX.wishMsg, "| fuse:", FU.fuseMsg, "| build:", FU.buildMsg)
