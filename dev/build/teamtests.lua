@@ -136,9 +136,13 @@ PETINFO = { Rarities = { "Common", "Rare", "Epic", "Legendary", "Mythic", "Exoti
   Eagle = { rarity = "Exotic", price = 3e14 }, Snail = { rarity = "Exotic", price = 22e13 }, StarWhale = { rarity = "Cosmic", price = 9e17 } } }
 -- one world per test
 local SI = {
-  SushiButter = { rarity = "Dotonbori", price = 1e18 },
-  RamenButter = { rarity = "Dotonbori", price = 5e17 },
-  ApplePieButter = { rarity = "Picnic", price = 4e16 },
+  SushiButter = { rarity = "Dotonbori", price = 1e18, income = 16 },
+  RamenButter = { rarity = "Dotonbori", price = 5e17, income = 8 },
+  SoupDumplingButter = { rarity = "Dotonbori", price = 2.5e17, income = 4 },
+  LycheeButter = { rarity = "Dotonbori", price = 1.2e17, income = 2 },
+  StarfruitButter = { rarity = "Dotonbori", price = 6e16, income = 1 },
+  TiramisuButter = { rarity = "Sugar Rush", price = 6e13, income = 0.006 },
+  ApplePieButter = { rarity = "Picnic", price = 4e16, income = 0.32 },
   CookieButter = { rarity = "Common", price = 100 },
   MangoButter = { rarity = "Sugar Rush", price = 1e12 },
   PecanPieButter = { rarity = "Limited", price = 0 },
@@ -283,7 +287,7 @@ local function world(o)
     local L = { "t=" .. TIME, "role=" .. (p.role or "alt"), "job=", "free=" .. (p.free or 0), "stations=" .. (p.stations or 24),
       "holding=" .. (p.holding or ""), "cash=" .. (p.cash or 1e20), "upmax=" .. tostring(p.upmax ~= false), "trading=false", "want=",
       "plan=" .. (p.plan or ""), "goal=" .. (p.goal or ""), "pets=" .. (p.pets or 0), "petMax=" .. (p.petMax or 60),
-      "gid=" .. (p.gid or ""), "graw=" .. (p.graw or "") }
+      "gid=" .. (p.gid or ""), "graw=" .. (p.graw or ""), "takes=" .. (p.takes or "sushi"), "want=" .. (p.want or "") }
     FS["SAB/team/" .. p.name .. ".txt"] = table.concat(L, "\n")
   end
   game._props.JobId = ""
@@ -918,6 +922,69 @@ S.trade_sends_move_list = function()
   local t = lastTrade()
   local ids = t and table.concat(t.give, ",") or ""
   expect(ids == "f1", "the alt's spare Exotic comes to the main, its team Big stays, the Kangaroo is sold there instead (" .. ids .. ")")
+end
+
+-- Sushi focus
+local function tg(W) local t = {} for k, v in pairs(W.CFG.Targets) do if v then t[#t + 1] = k end end table.sort(t) return table.concat(t, ",") end
+DISC_ALL = { sushi = true, ramen = true, soupdumpling = true, lychee = true, starfruit = true, applepie = true }
+S.alt_sushi_focus = function()
+  local W = world({ stations = 24, busy = 22, noGuild = true })
+  W.SAB.IX.disc = DISC_ALL W.T.altTick()
+  local t = tg(W)
+  expect(t:find("sushi", 1, true) and not t:find("ramen", 1, true), "2 free: Sushi only (" .. t .. ")")
+  expect(W.CFG.Best == 0, "the stack's 'anything better' mode is off on an alt")
+  local W2 = world({ stations = 24, busy = 19, noGuild = true })
+  W2.SAB.IX.disc = DISC_ALL W2.T.altTick()
+  t = tg(W2)
+  expect(t:find("ramen", 1, true) and t:find("soupdumpling", 1, true) and not t:find("lychee", 1, true), "5 free: + Ramen, Soup Dumpling (" .. t .. ")")
+  local W3 = world({ stations = 24, busy = 10, noGuild = true })
+  W3.SAB.IX.disc = DISC_ALL W3.T.altTick()
+  t = tg(W3)
+  expect(t:find("lychee", 1, true) and t:find("starfruit", 1, true), "14 free: + Lychee, Starfruit (" .. t .. ")")
+  expect(not t:find("applepie", 1, true), "never an Apple Pie (" .. t .. ")")
+  expect(W3.T.takes:find("sushi", 1, true) and W3.T.takes:find("lychee", 1, true), "what it takes is published (" .. W3.T.takes .. ")")
+end
+
+S.alt_index_once = function()
+  local W = world({ stations = 24, busy = 22, noGuild = true })
+  W.SAB.IX.disc = { sushi = true, ramen = true, soupdumpling = true, lychee = true, starfruit = true }
+  W.T.altTick()
+  expect(W.CFG.Targets.applepie == true, "a good butter still missing in the index is waxed once, with a station free")
+end
+
+S.main_routes_by_takes = function()
+  local W = world({ me = "o_oFlame3", held = "RamenButter", noGuild = true,
+    peers = { { name = "PINKYSAYSG", free = 9, takes = "sushi" }, { name = "Lightning_God121", free = 5, takes = "sushi,ramen,soupdumpling" } } })
+  W.T.mainTick()
+  expect(W.givenTo and W.givenTo[1] == "Lightning_God121:RamenButter", "a Ramen goes to the alt that takes it, not the one with most room (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  local W2 = world({ me = "o_oFlame3", held = "ApplePieButter", noGuild = true, peers = { { name = "PINKYSAYSG", free = 20, takes = "sushi,ramen" } } })
+  W2.T.mainTick()
+  expect(W2.givenTo == nil, "an Apple Pie goes to nobody (every alt has bought its upgrades)")
+  expect(W2.CFG.Targets.applepie == nil and W2.CFG.Targets.ramen == true and W2.CFG.Targets.sushi == true, "the main keeps (Auto Roll stops on) only what an alt takes")
+end
+
+S.main_brings_index_butter = function()
+  local W = world({ me = "o_oFlame3", noGuild = true, peers = { { name = "FlamedYou2", free = 2, takes = "sushi", want = "tiramisu" } } })
+  W.T.mainTick()
+  expect(W.CFG.Targets.tiramisu == true, "an index butter an alt misses is kept")
+  W.me:SetAttribute("SquishyEquipped", "TiramisuButter")
+  W.T.mainTick()
+  expect(W.givenTo and W.givenTo[1] == "FlamedYou2:TiramisuButter", "and brought to it")
+end
+
+S.selfroll_waits_for_buy = function()
+  local W = world({ stations = 24, busy = 2, pad = "SushiButter", noGuild = true })
+  W.T.up.max = true
+  W.CFG.Targets.sushi = true
+  local did = W.T.selfRoll()
+  expect(not did and W.pulls == 0, "a Sushi on the pad: no pull (CHURN buys it first)")
+  local W2 = world({ stations = 24, busy = 2, pad = "CookieButter", noGuild = true })
+  W2.T.up.max = true
+  did = W2.T.selfRoll()
+  expect(did and W2.pulls == 1, "junk on the pad: it rolls on")
+  local W3 = world({ stations = 24, busy = 22, noGuild = true })
+  W3.T.up.max = true
+  expect(not W3.T.selfRoll(), "3 or fewer free: no own rolling (kept for the main's Sushis)")
 end
 
 -- run
