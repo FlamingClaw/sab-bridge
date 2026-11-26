@@ -1,0 +1,132 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler.GuildCard
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.GuildCard
+-- Decompile time: 3.27 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local GuildExtras = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GuildExtras"))
+local Abbreviate = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Abbreviate"))
+local u43 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Card = Panel.overlay:WaitForChild("Card")
+local List = Card:WaitForChild("List")
+local Template = List:WaitForChild("Template")
+local JoinButton = Card:WaitForChild("JoinButton")
+local CloseButton = Card:WaitForChild("CloseButton")
+local u73 = {}
+local u74 = nil
+local u75 = false
+
+function u73.open(a1) -- Line: 28; upvalues: u75 (ref), u43 (val), u73 (val); types: a1: string
+    if u75 then
+        return
+    end
+
+    u75 = true
+    local v1 = u43.request("card", a1)
+    u75 = false
+
+    if v1.ok and typeof(v1.data) == "table" then
+        u73.show(v1.data)
+    end
+end
+
+function u73.show(a1)
+    -- Line: 42
+    -- upvalues: u74 (ref), Panel (val), u43 (val), Card (val), GuildExtras (val), Abbreviate (val), List (val)
+    -- upvalues: Template (val), ClanConfig (val), JoinButton (val), CloseButton (val)
+    local Name
+    u74 = a1
+
+    Panel.showOverlay("Card")
+    u43.paint(Card.Badge, a1.emblem, a1.color, a1.level, a1.rank == 1)
+
+    Card.Title.Text = u43.fullName(a1.name, a1.tag)
+    Card.Sub.Text = ("Level %* · %* · %*/%*"):format(a1.level, if a1.setting ~= "invite" then if a1.setting ~= "friends" then "Anyone can join" else "Friends only" else "Invite only", a1.count, a1.max)
+    Card.Stats.Text = (("Weekly Cash %*"):format((u43.cash(a1.week or 0))))
+        .. (if not a1.rank then "" else (" · Rank #%*"):format(a1.rank))
+    local v1 = {}
+    local v2 = GuildExtras.chipText(a1.vb, GuildExtras.vibeById, "  ")
+
+    if v2 ~= "" then
+        table.insert(v1, v2)
+    end
+
+    if 0 < (a1.q or 0) then
+        table.insert(v1, (("💰 $%*/s to join"):format((Abbreviate(a1.q)))))
+    end
+
+    local a = a1.a and GuildExtras.activityById[a1.a]
+
+    if a and a1.a ~= "any" then
+        table.insert(v1, (("🔥 %*"):format(a.text)))
+    end
+
+    Card.About.Text = table.concat(v1, "  ")
+
+    for i, j in List:GetChildren() do
+        if j:IsA("Frame") and j ~= Template then
+            j:Destroy()
+        end
+    end
+
+    local members = a1.members or {}
+    local v3 = nil
+    local v4 = nil
+    local v5 = a1
+
+    for k, n in members, v3, v4 do
+        v2 = Template:Clone()
+        v2.Name = ("Member%*"):format(n.u)
+        v2.LayoutOrder = k
+        v2.Visible = true
+        Name = v2:FindFirstChild("Name")
+        Name.Text = n.n or "Player"
+        v2.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(n.u)
+        v2.Avatar.Online.Visible = false
+        v2.Role.Text = if not n.el then
+            ClanConfig.roleNames[n.r] or n.r
+        else
+            if n.r ~= "sprinkle" then ClanConfig.roleNames[n.r] or n.r else "Helper"
+        v2.RoleIcon.Image = ClanConfig.roleImages[n.r] or ""
+        v2.Cash.Text = u43.cash(n.cash or 0)
+        v2.Week.Text = u43.cash(n.week or 0)
+        v2.Parent = List
+    end
+
+    v1 = true
+
+    if v5.setting ~= "anyone" then
+        v1 = false
+
+        if v5.setting == "friends" then
+            v1 = v5.friendIn == true
+        end
+    end
+
+    local v6 = not u43.state.inClan
+        and not v5.mine and v1 and v5.count < v5.max
+    JoinButton.Visible = v6
+    CloseButton.Position = UDim2.fromScale(if not v6 then 0.35 else 0.18, CloseButton.Position.Y.Scale)
+end
+
+function u73.init() -- Line: 100; upvalues: CloseButton (val), u43 (val), Panel (val), JoinButton (val), u74 (ref)
+    CloseButton.Activated:Connect(function() -- Line: 101; upvalues: u43 (upval), Panel (upval)
+        u43.click()
+        Panel.hideOverlay()
+    end)
+
+    JoinButton.Activated:Connect(function() -- Line: 106; upvalues: u74 (upval), u43 (upval), Panel (upval)
+        if not u74 then
+            return
+        end
+
+        u43.click()
+
+        if u43.request("join", u74.id).ok then
+            Panel.hideOverlay()
+        end
+    end)
+end
+
+return u73
