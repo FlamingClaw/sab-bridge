@@ -24,9 +24,19 @@ end=$((SECONDS + T)); lastn=-1; stable=0
 while [ $SECONDS -lt $end ]; do
   listing=$(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null)
   if echo "$listing" | grep -qx "ALL.txt"; then   # bridge v4: one combined file for several accounts
-    for f in $(echo "$listing" | grep -E '^ALL(\..+)?\.txt$'); do
-      gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id/$f" > $O/$f 2>/dev/null
-    done
+    fetchall() { for f in $(gh api "repos/$REPO/contents/out/$id" --jq '.[].name' 2>/dev/null | grep -E '^ALL(\..+)?\.txt$'); do
+      gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/out/$id/$f" > $O/$f 2>/dev/null; done; }
+    fetchall
+    if [ -n "$want" ]; then   # wait for every named account (the collector re-sends when a late one lands)
+      while [ $SECONDS -lt $end ]; do
+        have=$(grep -oE "^#$id [A-Za-z0-9_]+" $O/ALL.txt | awk '{print tolower($2)}' | sort -u)
+        [ -z "$(comm -23 <(echo "$want") <(echo "$have"))" ] && break
+        sleep 4; fetchall
+      done
+    else
+      n1=$(grep -c "^#$id " $O/ALL.txt); sleep 12; fetchall; n2=$(grep -c "^#$id " $O/ALL.txt)
+      while [ "$n2" -gt "$n1" ] && [ $SECONDS -lt $end ]; do n1=$n2; sleep 8; fetchall; n2=$(grep -c "^#$id " $O/ALL.txt); done
+    fi
     cat $O/ALL.txt; echo; exit 0
   fi
   names=$(echo "$listing" | grep -E '^[A-Za-z0-9_]+\.txt$' | grep -v '^ALL\.txt$' | sed 's/\.txt$//')
