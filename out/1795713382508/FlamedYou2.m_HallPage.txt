@@ -1,0 +1,166 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.HallPage
+-- Decompile time: 5.00 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local v1 = require(Modules:WaitForChild("GuildExtras"))
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local u35 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Hall = Panel.pages:WaitForChild("Hall")
+local Header = Hall:WaitForChild("Header")
+local List = Hall:WaitForChild("List")
+local BuildCard = List:WaitForChild("BuildCard")
+local Templates = Hall:WaitForChild("Templates")
+local hall = v1.hall
+local u71 = Color3.fromRGB(255, 236, 180)
+local u76 = Color3.fromRGB(255, 255, 255)
+local v2 = {}
+local u78 = nil
+
+local function flash(a1) -- Line: 38; upvalues: TweenService (val); types: a1: userdata
+    TweenService:Create(
+        a1,
+        TweenInfo.new(0.4, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 3, true),
+        {BackgroundColor3 = Color3.fromRGB(255, 200, 60)}
+    ):Play()
+end
+
+local function butterName(a1) -- Line: 46; upvalues: SquishyInfo (val); types: a1: string?
+    local v1 = a1 and SquishyInfo[a1]
+
+    if v1 then
+        return v1.displayName or a1
+    end
+
+    return "—"
+end
+
+local function render(a1)
+    -- Line: 52
+    -- upvalues: Header (val), hall (val), SquishyInfo (val), u35 (val), BuildCard (val), List (val), u71 (val)
+    -- upvalues: u76 (val), u78 (ref), flash (val), Templates (val)
+    local hall_2 = a1.hall
+
+    if a1.inClan and hall_2 then
+        local Bricks, b, v1, v2, v3, v4, v5
+        local v6 = hall_2.floor or 1
+        local v7 = hall_2.level or 1
+        Header.Bricks.Value.Text = tostring(v7)
+        Header.Floor.Value.Text = ("%*/%*"):format(v6, #hall.floors)
+        local Value_2 = Header.Today.Value
+        local mine = hall_2.mine
+        local v8 = mine and SquishyInfo[mine]
+        Value_2.Text = if not v8 then "—" else v8.displayName or mine
+
+        u35.setText(BuildCard.VisitButton, if not (0 < (hall_2.inHall or 0)) then "Visit the Hall" else ("Visit the Hall · %* there"):format(hall_2.inHall))
+
+        if not hall_2.nextLevel then
+            BuildCard.Next.Text = "Every floor is open! Your Hall is complete."
+            u35.fill(BuildCard.Bar, 1)
+
+            BuildCard.Bar.Label.Text = ("Level %*"):format(v7)
+        else
+            v3 = hall.floors[v6 + 1]
+            v4 = math.max(hall_2.nextLevel - (hall_2.fromLevel or 1), 1)
+            BuildCard.Next.Text = ("Next: %* at Guild Level %* · %*"):format(v3.name, hall_2.nextLevel, v3.unlock)
+
+            u35.fill(BuildCard.Bar, (v7 - (hall_2.fromLevel or 1)) / v4)
+
+            BuildCard.Bar.Label.Text = ("Level %*/%*"):format(v7, hall_2.nextLevel)
+        end
+
+        v4 = nil
+        local v9 = nil
+
+        for i, j in hall.floors, v4, v9 do
+            v7 = List:FindFirstChild((("Floor%*"):format(i)))
+
+            if v7 then
+                v1 = if not (i <= v6) then "🔒" else "✅"
+                v7.Icon.Text = v1
+                v7.NameText.Text = ("%*. %*"):format(i, j.name)
+                v7.Unlock.Text = j.unlock
+                v7.Need.Text = if not v5 then ("Level %*"):format(j.level) else "Open!"
+                v7.BackgroundColor3 = if not v5 then u76 else u71
+
+                if u78 and u78 < i and v5 then
+                    flash(v7)
+                end
+            end
+        end
+
+        u78 = v6
+
+        for k, n in List:GetChildren() do
+            if n.Name == "TopRow" or n.Name == "EmptyRow" then
+                n:Destroy()
+            end
+        end
+
+        local best = hall_2.best or {}
+
+        if #best == 0 then
+            v6 = Templates.EmptyRow:Clone()
+            v6.LayoutOrder = 21
+            v6.Visible = true
+            v6.Text.Text = "Spots fill in as members play: everyone's best butter goes on show."
+            v6.Parent = List
+        end
+
+        local best_2 = hall_2.best or {}
+        v4 = nil
+        v9 = nil
+
+        for m, i5 in best_2, v4, v9 do
+            if m > 12 then
+                break
+            end
+
+            v5 = Templates.TopRow:Clone()
+            v5.LayoutOrder = 20 + m
+            v5.Visible = true
+            v5.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(i5.u)
+            v5.Rank.Text = ("#%*"):format(m)
+            v5.NameText.Text = i5.n or ""
+            Bricks = v5.Bricks
+            b = i5.b
+            v2 = b and SquishyInfo[b]
+            Bricks.Text = ("🧈 %*"):format(if not v2 then "—" else v2.displayName or b)
+            v5.Parent = List
+        end
+
+        v3 = {}
+        v4 = {}
+
+        for i6, i7 in Header:GetChildren() do
+            if i7:IsA("Frame") then
+                table.insert(v3, i7.Caption)
+                table.insert(v4, i7.Value)
+            end
+        end
+
+        u35.evenText(v3)
+        u35.evenText(v4)
+    end
+end
+
+function v2.init() -- Line: 139; upvalues: Panel (val), render (val), BuildCard (val), u35 (val)
+    Panel.register("Hall", render)
+
+    BuildCard.DonateButton.Activated:Connect(function() -- Line: 143; upvalues: u35 (upval), Panel (upval)
+        u35.click()
+        Panel.show("Tasks")
+    end)
+
+    BuildCard.VisitButton.Activated:Connect(function() -- Line: 148; upvalues: u35 (upval), Panel (upval)
+        u35.click()
+
+        if u35.request("hallVisit").ok then
+            Panel.close()
+        end
+    end)
+end
+
+return v2
