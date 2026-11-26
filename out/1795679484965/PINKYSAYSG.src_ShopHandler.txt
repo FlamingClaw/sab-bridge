@@ -1,0 +1,699 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.ShopHandler
+-- Decompile time: 126.51 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local MainGui = LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local u15 = MainGui:WaitForChild("ShopGui")
+local List = u15:WaitForChild("List")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local Assets = ReplicatedStorage:WaitForChild("Assets")
+local MarketplaceService = game:GetService("MarketplaceService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+require(Modules:WaitForChild("PrettyNumber"))
+
+local Abbreviate = require(Modules:WaitForChild("Abbreviate"))
+local ShopProducts = require(Modules:WaitForChild("ShopProducts"))
+local TimeSkipProducts = require(Modules:WaitForChild("TimeSkipProducts"))
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local StarterPack = require(Modules:WaitForChild("StarterPack"))
+local GamepassPerks = require(Modules:WaitForChild("GamepassPerks"))
+local u101 = require(script:WaitForChild("Util"))
+local Gift = require(script:WaitForChild("Gift"))
+local MoneyMult = require(script:WaitForChild("MoneyMult"))
+local FastWax = require(script:WaitForChild("FastWax"))
+local Crates = require(script:WaitForChild("Crates"))
+local Featured = require(script:WaitForChild("Featured"))
+local Codes = require(script:WaitForChild("Codes"))
+local FusePass = require(script:WaitForChild("FusePass"))
+local LuckRollCard = List:WaitForChild("LuckRollCard")
+local PopItCard = List:WaitForChild("PopItCard")
+local StarterPackCard = List:WaitForChild("StarterPackCard")
+local KeyboardCard = List:WaitForChild("KeyboardCard")
+local VipCard = List:WaitForChild("VipCard")
+local UpgradesRow2 = List:WaitForChild("UpgradesRow2")
+local BoostRow = List:WaitForChild("BoostRow")
+local u181 = utf8.char(57346)
+local u192 = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("ShopBellSound"):Clone()
+u192.Parent = workspace
+local u199 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local u204 = TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+local u205 = {}
+local u209 = u101.newPanel("Shop", u15)
+
+function u205.open(a1) -- Line: 65; upvalues: u101 (val), u209 (val)
+    if u101.blocked() then
+        return
+    end
+
+    u209.open()
+end
+
+function u205.close(a1) -- Line: 71; upvalues: u209 (val)
+    u209.close()
+end
+
+function u205.toggle(a1) -- Line: 75; upvalues: u209 (val)
+    u209.toggle()
+end
+
+local function setPriceText(a1, a2) -- Line: 79; types: a1: userdata, a2: string
+    a1.BuyButton.Face.PriceLabel.Text = a2
+end
+
+local function bindBuy(a1, a2, a3)
+    -- Line: 84
+    -- upvalues: u101 (val), TweenService (val), u199 (val)
+    -- types: a1: userdata, a2: function, a3: string?
+    local u4 = a1[a3 or "BuyButton"]
+    local u5 = false
+
+    u101.bindTap(
+        u4,
+        function() -- Line: 88; upvalues: u5 (ref), u101 (upval), a2 (val)
+            if u5 then
+                return
+            end
+
+            u5 = true
+            u101.click()
+            a2()
+
+            task.delay(
+                0.5,
+                function() -- Line: 95; upvalues: u5 (upval)
+                    u5 = false
+                end
+            )
+        end
+    )
+
+    u4.MouseEnter:Connect(function() -- Line: 100; upvalues: TweenService (upval), u4 (val), u199 (upval)
+        TweenService:Create(
+            u4.UIScale,
+            u199,
+            {Scale = 1.06}
+        ):Play()
+    end)
+
+    u4.MouseLeave:Connect(function() -- Line: 106; upvalues: TweenService (upval), u4 (val), u199 (upval)
+        TweenService:Create(
+            u4.UIScale,
+            u199,
+            {Scale = 1}
+        ):Play()
+    end)
+
+    u4.SelectionGained:Connect(function() -- Line: 113; upvalues: TweenService (upval), u4 (val), u199 (upval)
+        TweenService:Create(
+            u4.UIScale,
+            u199,
+            {Scale = 1.06}
+        ):Play()
+    end)
+
+    u4.SelectionLost:Connect(function() -- Line: 119; upvalues: TweenService (upval), u4 (val), u199 (upval)
+        TweenService:Create(
+            u4.UIScale,
+            u199,
+            {Scale = 1}
+        ):Play()
+    end)
+end
+
+local function firstBuyButton() -- Line: 127; upvalues: List (val)
+    local Parent, v1
+
+    for i, j in List:GetDescendants() do
+        if j.Name == "BuyButton" and j:IsA("GuiObject") and j.Selectable then
+            v1 = true
+            Parent = j.Parent
+
+            while Parent do
+                if Parent == List then
+                    break
+                end
+
+                if Parent:IsA("GuiObject") and not Parent.Visible then
+                    v1 = false
+                    break
+                end
+
+                Parent = Parent.Parent
+            end
+
+            if v1 then
+                return j
+            end
+        end
+    end
+
+    return nil
+end
+
+local function comingSoon() -- Line: 149; upvalues: u101 (val)
+    u101.alert("Coming soon!")
+end
+
+local function loadPrice(a1, a2) -- Line: 154; upvalues: u101 (val); types: a1: userdata, a2: number
+    if a2 == 0 then
+        a1.BuyButton.Face.PriceLabel.Text = "Soon"
+        return
+    end
+
+    local v1 = u101.getPrice(a2) or "..."
+    a1.BuyButton.Face.PriceLabel.Text = v1
+end
+
+local function promptProduct(a1)
+    -- Line: 163
+    -- upvalues: u101 (val), MarketplaceService (val), LocalPlayer (val)
+    -- types: a1: number
+    if a1 == 0 then
+        u101.alert("Coming soon!")
+        return
+    end
+
+    MarketplaceService:PromptProductPurchase(LocalPlayer, a1)
+end
+
+local function bindPass(a1, a2, a3, a4)
+    -- Line: 176
+    -- upvalues: LocalPlayer (val), MarketplaceService (val), u181 (val), bindBuy (val), u101 (val)
+    -- types: a1: userdata, a2: number, a3: string, a4: string?
+    local u4 = "soon"
+
+    local function markOwned() -- Line: 179; upvalues: u4 (ref), a1 (val)
+        u4 = "owned"
+        a1.BuyButton.Face.PriceLabel.Text = "Owned"
+    end
+
+    local function ownedByAttribute() -- Line: 184; upvalues: LocalPlayer (upval), a3 (val), a4 (val)
+        local v1 = true
+
+        if LocalPlayer:GetAttribute(a3) ~= true then
+            v1 = false
+
+            if a4 ~= nil then
+                v1 = LocalPlayer:GetAttribute(a4) == true
+            end
+        end
+
+        return v1
+    end
+
+    a1.BuyButton.Face.PriceLabel.Text = "Soon"
+
+    task.spawn(function()
+        -- Line: 188
+        -- upvalues: LocalPlayer (upval), a3 (val), a4 (val), u4 (ref), a1 (val), a2 (val), MarketplaceService (upval)
+        -- upvalues: u181 (upval)
+        local err_2, success_2, v1, v2
+        local v3 = true
+
+        if LocalPlayer:GetAttribute(a3) ~= true then
+            v3 = false
+
+            if a4 ~= nil then
+                v3 = LocalPlayer:GetAttribute(a4) == true
+            end
+        end
+
+        if v3 then
+            u4 = "owned"
+            a1.BuyButton.Face.PriceLabel.Text = "Owned"
+
+            return
+        end
+
+        if a2 == 0 then
+            return
+        end
+
+        local v4 = a2
+        local success, err = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, LocalPlayer.UserId, v4)
+
+        if not success then
+            v1 = a2
+            print((("failed to check gamepass %*: %*"):format(v1, err)))
+
+            success_2, err_2 = pcall(function() -- Line: 205; upvalues: MarketplaceService (upval), a2 (upval)
+                return MarketplaceService:GetProductInfoAsync(a2, Enum.InfoType.GamePass)
+            end)
+
+            if not success_2 then
+                v2 = a2
+                print((("failed to get the price of gamepass %*: %*"):format(v2, err_2)))
+
+                return
+            end
+
+            if u4 == "owned" then
+                return
+            end
+
+            if err_2.IsForSale and err_2.PriceInRobux then
+                u4 = "forSale"
+                v1 = ("%* %*"):format(u181, err_2.PriceInRobux)
+                a1.BuyButton.Face.PriceLabel.Text = v1
+            end
+
+            return
+        end
+
+        if err then
+            u4 = "owned"
+            a1.BuyButton.Face.PriceLabel.Text = "Owned"
+
+            return
+        end
+
+        success_2, err_2 = pcall(function() -- Line: 205; upvalues: MarketplaceService (upval), a2 (upval)
+            return MarketplaceService:GetProductInfoAsync(a2, Enum.InfoType.GamePass)
+        end)
+
+        if not success_2 then
+            v2 = a2
+            print((("failed to get the price of gamepass %*: %*"):format(v2, err_2)))
+
+            return
+        end
+
+        if u4 == "owned" then
+            return
+        end
+
+        if err_2.IsForSale and err_2.PriceInRobux then
+            u4 = "forSale"
+            v1 = ("%* %*"):format(u181, err_2.PriceInRobux)
+            a1.BuyButton.Face.PriceLabel.Text = v1
+        end
+    end)
+
+    bindBuy(
+        a1,
+        function()
+            -- Line: 226
+            -- upvalues: u4 (ref), u101 (upval), MarketplaceService (upval), LocalPlayer (upval), a2 (val)
+            if u4 == "owned" then
+                u101.alert("You already own this!")
+                return
+            end
+
+            if u4 == "forSale" then
+                MarketplaceService:PromptGamePassPurchase(LocalPlayer, a2)
+                return
+            end
+
+            u101.alert("Coming soon!")
+        end
+    )
+
+    MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(a1_2, a2_2, a3)
+        -- Line: 236
+        -- upvalues: LocalPlayer (upval), a2 (val), u4 (ref), a1 (val)
+        if a1_2 == LocalPlayer and a2_2 == a2 and a3 then
+            u4 = "owned"
+            a1.BuyButton.Face.PriceLabel.Text = "Owned"
+        end
+    end)
+
+    local function onAttribute() -- Line: 243; upvalues: LocalPlayer (upval), a3 (val), a4 (val), u4 (ref), a1 (val)
+        local v1 = true
+
+        if LocalPlayer:GetAttribute(a3) ~= true then
+            v1 = false
+
+            if a4 ~= nil then
+                v1 = LocalPlayer:GetAttribute(a4) == true
+            end
+        end
+
+        if v1 then
+            u4 = "owned"
+            a1.BuyButton.Face.PriceLabel.Text = "Owned"
+        end
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal(a3)):Connect(onAttribute)
+
+    if a4 then
+        (LocalPlayer:GetAttributeChangedSignal(a4)):Connect(onAttribute)
+    end
+end
+
+local function updateMoneyBoosts()
+    -- Line: 257
+    -- upvalues: LocalPlayer (val), TimeSkipProducts (val), BoostRow (val), Abbreviate (val)
+    local AmountLabel
+    local v1 = LocalPlayer:GetAttribute("SteadyIncomePerSecond") or 0
+
+    for i, j in TimeSkipProducts do
+        AmountLabel = BoostRow[(("BoostCard%*"):format(i))].AmountLabel
+        AmountLabel.Text = ("+$%*"):format((Abbreviate((math.floor(v1 * j.seconds)))))
+    end
+end
+
+local function formatMoney(a1) -- Line: 266; upvalues: Abbreviate (val); types: a1: number
+    if a1 < 100 and a1 % 1 ~= 0 then
+        return string.format("%.1f", a1)
+    end
+
+    return Abbreviate((math.floor(a1)))
+end
+
+local function formatRate(a1) -- Line: 275; upvalues: Abbreviate (val); types: a1: number
+    if a1 < 100 and a1 % 1 ~= 0 then
+        return string.format("%.1f", a1)
+    end
+
+    return Abbreviate((math.floor(a1)))
+end
+
+local function updateStarterPack()
+    -- Line: 283
+    -- upvalues: LocalPlayer (val), StarterPackCard (val), List (val), SquishyInfo (val), StarterPack (val)
+    -- upvalues: Abbreviate (val)
+    if LocalPlayer:GetAttribute("StarterPackBought") == true then end
+
+    StarterPackCard.Visible = false
+    List.StarterHeading.Visible = false
+    local Items = StarterPackCard.Items
+    local AmountLabel = Items.Butter.AmountLabel
+    local v1 = SquishyInfo[StarterPack.butter].income / 3
+    AmountLabel.Text = ("+$%*/s"):format(if not (v1 < 100) then Abbreviate((math.floor(v1))) else if v1 % 1 == 0 then Abbreviate((math.floor(v1))) else string.format("%.1f", v1))
+    local AmountLabel_2 = Items.Cash.AmountLabel
+    local cash = StarterPack.cash
+    AmountLabel_2.Text = ("+$%*"):format(if not (cash < 100) then Abbreviate((math.floor(cash))) else if cash % 1 == 0 then Abbreviate((math.floor(cash))) else string.format("%.1f", cash))
+end
+
+local function fitCanvas() -- Line: 304; upvalues: u15 (val), List (val)
+    local Scale = u15.UIScale.Scale
+
+    if Scale <= 0 then
+        return
+    end
+
+    local v1 = List.AbsoluteSize.X / Scale
+    local UIPadding = List.UIPadding
+    List.UIListLayout.Padding = UDim.new(0, (math.floor(v1 * 0.018)))
+    UIPadding.PaddingTop = UDim.new(0, (math.floor(v1 * 0.015)))
+    UIPadding.PaddingBottom = UDim.new(0, (math.floor(v1 * 0.025)))
+    List.CanvasSize = UDim2.fromOffset(0, List.UIListLayout.AbsoluteContentSize.Y / Scale + UIPadding.PaddingTop.Offset + UIPadding.PaddingBottom.Offset)
+end
+
+local function playShine() -- Line: 319; upvalues: LuckRollCard (val), u209 (val), TweenService (val), u204 (val)
+    local v1
+    local UIGradient = LuckRollCard.Shine.UIGradient
+
+    while u209.isOpen() do
+        UIGradient.Offset = Vector2.new(-1, 0)
+        v1 = TweenService:Create(
+            UIGradient,
+            u204,
+            {Offset = Vector2.new(1, 0)}
+        )
+
+        v1:Play()
+        v1.Completed:Wait()
+        task.wait(1.6)
+    end
+end
+
+local function showModel(a1, a2) -- Line: 337; upvalues: u101 (val); types: a1: userdata, a2: userdata
+    local Icon = a1:FindFirstChild("Icon")
+
+    if Icon and Icon:IsA("ViewportFrame") then
+        u101.showModel(Icon, a2)
+    end
+end
+
+local function showPictures()
+    -- Line: 345
+    -- upvalues: LuckRollCard (val), Assets (val), u101 (val), PopItCard (val), StarterPackCard (val), StarterPack (val)
+    -- upvalues: KeyboardCard (val), UpgradesRow2 (val)
+    local Lever = Assets.Plot.Lever
+    local Icon = LuckRollCard:FindFirstChild("Icon")
+
+    if Icon and Icon:IsA("ViewportFrame") then
+        u101.showModel(Icon, Lever)
+    end
+
+    local PopItButter = Assets.LimitedSquishy.PopItButter
+    local Icon_2 = PopItCard:FindFirstChild("Icon")
+
+    if Icon_2 and Icon_2:IsA("ViewportFrame") then
+        u101.showModel(Icon_2, PopItButter)
+    end
+
+    local Butter = StarterPackCard.Items.Butter
+    local v1 = Assets.Squishies[StarterPack.butter]
+    local Icon_3 = Butter:FindFirstChild("Icon")
+
+    if Icon_3 and Icon_3:IsA("ViewportFrame") then
+        u101.showModel(Icon_3, v1)
+    end
+
+    local KeyboardButter = Assets.LimitedSquishy.KeyboardButter
+    local Icon_4 = KeyboardCard:FindFirstChild("Icon")
+
+    if Icon_4 and Icon_4:IsA("ViewportFrame") then
+        u101.showModel(Icon_4, KeyboardButter)
+    end
+
+    local AutoRollCard = UpgradesRow2.AutoRollCard
+    local Lever_2 = Assets.Plot.Lever
+    local Icon_5 = AutoRollCard:FindFirstChild("Icon")
+
+    if Icon_5 and Icon_5:IsA("ViewportFrame") then
+        u101.showModel(Icon_5, Lever_2)
+    end
+
+    local FastWaxCard = UpgradesRow2.FastWaxCard
+    local Pitcher = Assets.Plot.WaxStations["1"].Pitcher
+    local Icon_6 = FastWaxCard:FindFirstChild("Icon")
+
+    if Icon_6 and Icon_6:IsA("ViewportFrame") then
+        u101.showModel(Icon_6, Pitcher)
+    end
+end
+
+local function loadPrices()
+    -- Line: 354
+    -- upvalues: LuckRollCard (val), ShopProducts (val), u101 (val), PopItCard (val), KeyboardCard (val)
+    -- upvalues: StarterPackCard (val), TimeSkipProducts (val), BoostRow (val)
+    local productId, v1, v2, v3
+    local GoldenPull = ShopProducts.GoldenPull
+
+    if GoldenPull ~= 0 then
+        v1 = u101.getPrice(GoldenPull) or "..."
+        LuckRollCard.BuyButton.Face.PriceLabel.Text = v1
+    else
+        LuckRollCard.BuyButton.Face.PriceLabel.Text = "Soon"
+    end
+
+    local CheaperLimited = ShopProducts.CheaperLimited
+
+    if CheaperLimited ~= 0 then
+        v1 = u101.getPrice(CheaperLimited) or "..."
+        PopItCard.BuyButton.Face.PriceLabel.Text = v1
+    else
+        PopItCard.BuyButton.Face.PriceLabel.Text = "Soon"
+    end
+
+    local AdminKeyboard = ShopProducts.AdminKeyboard
+
+    if AdminKeyboard ~= 0 then
+        v1 = u101.getPrice(AdminKeyboard) or "..."
+        KeyboardCard.BuyButton.Face.PriceLabel.Text = v1
+    else
+        KeyboardCard.BuyButton.Face.PriceLabel.Text = "Soon"
+    end
+
+    local StarterPack = ShopProducts.StarterPack
+
+    if StarterPack ~= 0 then
+        v1 = u101.getPrice(StarterPack) or "..."
+        StarterPackCard.BuyButton.Face.PriceLabel.Text = v1
+    else
+        StarterPackCard.BuyButton.Face.PriceLabel.Text = "Soon"
+    end
+
+    for i, j in TimeSkipProducts do
+        v2 = BoostRow[("BoostCard%*"):format(i)]
+        productId = j.productId
+
+        if productId ~= 0 then
+            v3 = u101.getPrice(productId) or "..."
+            v2.BuyButton.Face.PriceLabel.Text = v3
+        else
+            v2.BuyButton.Face.PriceLabel.Text = "Soon"
+        end
+    end
+
+    LuckRollCard.Visible = not u101.paidRandomRestricted()
+end
+
+function u205.init(a1)
+    -- Line: 368
+    -- upvalues: MainGui (val), u101 (val), u205 (val), RunService (val), List (val), u15 (val), firstBuyButton (val)
+    -- upvalues: u192 (val), playShine (val), bindBuy (val), LuckRollCard (val), ShopProducts (val)
+    -- upvalues: MarketplaceService (val), LocalPlayer (val), PopItCard (val), Remotes (val), KeyboardCard (val)
+    -- upvalues: StarterPackCard (val), VipCard (val), GamepassPerks (val), bindPass (val), UpgradesRow2 (val)
+    -- upvalues: FastWax (val), FusePass (val), MoneyMult (val), Gift (val), BoostRow (val), TimeSkipProducts (val)
+    -- upvalues: updateMoneyBoosts (val), updateStarterPack (val), fitCanvas (val), showPictures (val), loadPrices (val)
+    -- upvalues: Crates (val), u209 (val), Featured (val), Codes (val)
+    local ShopButton = MainGui:WaitForChild("ShopButton")
+    local Spin = ShopButton:WaitForChild("Spin")
+
+    ShopButton.Activated:Connect(function() -- Line: 372; upvalues: u101 (upval), u205 (upval)
+        u101.click()
+        u205:toggle()
+    end)
+
+    local Size = ShopButton.Size
+    ShopButton.MouseEnter:Connect(function() -- Line: 380; upvalues: ShopButton (val), Size (val)
+        ShopButton:TweenSize(UDim2.fromScale(Size.X.Scale * 1.18, Size.Y.Scale * 1.18), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    ShopButton.MouseLeave:Connect(function() -- Line: 384; upvalues: ShopButton (val), Size (val)
+        ShopButton:TweenSize(Size, Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    RunService.RenderStepped:Connect(function(a1) -- Line: 388; upvalues: ShopButton (val), Spin (val)
+        if not ShopButton.Visible then
+            return
+        end
+
+        Spin.Rotation = (Spin.Rotation + a1 * 30) % 360
+    end)
+
+    List.Selectable = false
+    ;(u15:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 397
+        -- upvalues: u15 (upval), u101 (upval), firstBuyButton (upval), u192 (upval), playShine (upval)
+        if not u15.Visible then
+            u101.releaseGamepad(u15)
+            return
+        end
+
+        u101.focusGamepad((firstBuyButton()))
+        u192:Play()
+        task.spawn(playShine)
+    end)
+
+    bindBuy(
+        LuckRollCard,
+        function()
+            -- Line: 408
+            -- upvalues: ShopProducts (upval), u101 (upval), MarketplaceService (upval), LocalPlayer (upval)
+            local GoldenPull = ShopProducts.GoldenPull
+
+            if GoldenPull == 0 then
+                u101.alert("Coming soon!")
+                return
+            end
+
+            MarketplaceService:PromptProductPurchase(LocalPlayer, GoldenPull)
+        end
+    )
+
+    bindBuy(
+        PopItCard,
+        function() -- Line: 412; upvalues: Remotes (upval)
+            Remotes.PromptLimitedSquishy:FireServer("PopItButter")
+        end
+    )
+
+    bindBuy(
+        KeyboardCard,
+        function() -- Line: 416; upvalues: Remotes (upval)
+            Remotes.PromptLimitedSquishy:FireServer("KeyboardButter")
+        end
+    )
+
+    bindBuy(
+        StarterPackCard,
+        function()
+            -- Line: 420
+            -- upvalues: ShopProducts (upval), u101 (upval), MarketplaceService (upval), LocalPlayer (upval)
+            local StarterPack = ShopProducts.StarterPack
+
+            if StarterPack == 0 then
+                u101.alert("Coming soon!")
+                return
+            end
+
+            MarketplaceService:PromptProductPurchase(LocalPlayer, StarterPack)
+        end
+    )
+
+    VipCard.DescLabel.Text = ("+%*%% money, custom bases, VIP tags + Fairy Lights!"):format((math.round((GamepassPerks.vipMoneyMult - 1) * 100)))
+    bindPass(VipCard, ShopProducts.VipPass, "VIP")
+    bindPass(UpgradesRow2.AutoRollCard, ShopProducts.AutoRollPass, "AutoRoll")
+    FastWax.init(UpgradesRow2.FastWaxCard, bindBuy)
+
+    local FuseRow = List:WaitForChild("FuseRow")
+    FusePass.init(FuseRow:WaitForChild("FusePassCard"), FuseRow:WaitForChild("FusePassProCard"), bindPass)
+    MoneyMult.init(List)
+
+    bindBuy(
+        List.MoneyMultCard,
+        function() -- Line: 437; upvalues: Remotes (upval)
+            Remotes.PromptMultMoneyGamepass:FireServer()
+        end
+    )
+
+    Gift.init(u15)
+
+    for i, j in {
+        [LuckRollCard] = "LuckRoll",
+        [PopItCard] = "PopIt",
+        [StarterPackCard] = "StarterPack",
+        [KeyboardCard] = "Keyboard",
+        [VipCard] = "VIP",
+        [UpgradesRow2.AutoRollCard] = "AutoRoll",
+        [UpgradesRow2.FastWaxCard] = "FastWax",
+        [List.MoneyMultCard] = "MoneyMult",
+        [List.FuseRow.FusePassCard] = "FusePass5",
+        [List.FuseRow.FusePassProCard] = "FusePass",
+        [BoostRow.BoostCard1] = "MoneyPack1",
+        [BoostRow.BoostCard2] = "MoneyPack2",
+        [BoostRow.BoostCard3] = "MoneyPack3",
+    } do
+        bindBuy(
+            i,
+            function() -- Line: 463; upvalues: Gift (upval), j (val)
+                Gift.open(j)
+            end,
+            "GiftButton"
+        )
+    end
+
+    for k in TimeSkipProducts do
+        bindBuy(
+            BoostRow[("BoostCard%*"):format(k)],
+            function() -- Line: 469; upvalues: Remotes (upval), k (val)
+                Remotes.PromptTimeSkip:FireServer(k)
+            end
+        )
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("SteadyIncomePerSecond")):Connect(updateMoneyBoosts)
+    ;(LocalPlayer:GetAttributeChangedSignal("StarterPackBought")):Connect(updateStarterPack)
+    ;(List.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize")):Connect(fitCanvas)
+    ;(List:GetPropertyChangedSignal("AbsoluteSize")):Connect(fitCanvas)
+    fitCanvas()
+    updateMoneyBoosts()
+    updateStarterPack()
+    showPictures()
+    task.spawn(loadPrices)
+    task.spawn(Crates.init, List, bindBuy, u209.close)
+    task.spawn(Featured.init, List, bindBuy)
+    Codes.init(List, bindBuy)
+end
+
+return u205
