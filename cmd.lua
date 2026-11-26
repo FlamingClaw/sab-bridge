@@ -1,5 +1,9 @@
---id:1795717774337
+--id:1795717801212
 --to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-pcall(SAB.QX.refresh)
-print(B.me, "QX:", SAB.QX.msg:sub(1, 200), "| pullLeft", SAB.QX.pullLeft, "| team:", T.mode, "| lim:", T.lim.msg, "| robux", (getgenv().SAB_NOROBUX or {}).last)
+local T = getgenv().SAB_TEAM
+local SAB = getgenv().SAB
+local e = {}
+for _, l in ipairs(T.log) do if l:lower():find("error") then e[#e + 1] = l end end
+local c = 0
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then c = c + 1 end end
+print(B.me, "team errors", #e, e[#e] or "", "| CHURN ERR lines", c, "| running", SAB.S.running, "| mem", math.floor(collectgarbage("count") / 1024) .. "MB lua", "| guard", (getgenv().SAB_NOROBUX or {}).last)
