@@ -1,0 +1,162 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler.Panel.ReadyLook
+-- Decompile time: 7.28 ms
+
+local TweenService = game:GetService("TweenService")
+local u5 = {}
+local u6 = {}
+u6.go = {
+    gradient = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.new(0.803333, 0.95, 0.683333)),
+        ColorSequenceKeypoint.new(0.47, Color3.new(0.621961, 0.867843, 0.523922)),
+        ColorSequenceKeypoint.new(0.5, Color3.new(0.501961, 0.807843, 0.439216)),
+        (ColorSequenceKeypoint.new(1, Color3.new(0.366667, 0.696078, 0.35098))),
+    }),
+    stroke = Color3.fromRGB(36, 96, 40),
+}
+u6.ready = {
+    gradient = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.new(1, 0.683333, 0.65)),
+        ColorSequenceKeypoint.new(0.47, Color3.new(0.967647, 0.489412, 0.458824)),
+        ColorSequenceKeypoint.new(0.5, Color3.new(0.941176, 0.376471, 0.352941)),
+        (ColorSequenceKeypoint.new(1, Color3.new(0.838235, 0.276471, 0.276471))),
+    }),
+    stroke = Color3.fromRGB(122, 44, 44),
+}
+u6.grey = {
+    gradient = ColorSequence.new(Color3.fromRGB(205, 200, 195), Color3.fromRGB(150, 145, 140)),
+    stroke = Color3.fromRGB(95, 90, 85),
+}
+local u111 = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u112 = nil
+local u113 = nil
+local u114 = nil
+local u115 = nil
+local u116 = {}
+local u117 = nil
+
+local function u118() -- Line: 50
+end
+
+local u119 = false
+
+function u5.left(a1) -- Line: 54; upvalues: u117 (ref)
+    local v1 = a1 or u117
+
+    if not v1 then
+        return 0
+    end
+
+    return (math.max(0, (v1.lockedUntil or 0) - (workspace:GetServerTimeNow())))
+end
+
+function u5.locked(a1) -- Line: 61; upvalues: u5 (val)
+    return 0 < (u5.left(a1))
+end
+
+local function paint()
+    -- Line: 65
+    -- upvalues: u117 (ref), u5 (val), u113 (ref), u114 (ref), u6 (val), u115 (ref), u112 (ref), u119 (ref), u118 (ref)
+    local v1
+
+    if not u117 then
+        return
+    end
+
+    local v2 = u5.left()
+
+    if u117.myReady then
+        v1 = "ready"
+        u113.Text = "Unready"
+    elseif not (v2 > 0) then
+        v1 = if not u117.problem then "go" else "grey"
+        u113.Text = "Ready"
+    else
+        v1 = "grey"
+        u113.Text = ("Ready (%*)"):format((math.ceil(v2)))
+    end
+
+    u114.Color = u6[v1].gradient
+    u115.Color = u6[v1].stroke
+    u112.AutoButtonColor = v1 ~= "grey"
+    v1 = v2 > 0
+
+    if u119 and not v1 then
+        u118()
+    end
+
+    u119 = v1
+end
+
+local function stamp(a1, a2)
+    -- Line: 95
+    -- upvalues: u116 (val), TweenService (val), u111 (val)
+    -- types: a1: string, a2: boolean
+    local v1 = u116[a1]
+
+    if v1.Visible == a2 then
+        return
+    end
+
+    v1.Visible = a2
+
+    if a2 then
+        local UIScale = (v1:FindFirstChild("Stamp")):FindFirstChildOfClass("UIScale")
+        UIScale.Scale = 1.4
+
+        TweenService:Create(
+            UIScale,
+            u111,
+            {Scale = 1}
+        ):Play()
+    end
+end
+
+function u5.render(a1) -- Line: 109; upvalues: u117 (ref), stamp (val), paint (val)
+    u117 = a1
+    stamp("You", u117.myReady == true)
+    stamp("Them", u117.theirReady == true)
+    paint()
+end
+
+function u5.clear() -- Line: 116; upvalues: u117 (ref), u119 (ref), u116 (val)
+    u117 = nil
+    u119 = false
+    local You = u116.You
+
+    if You.Visible ~= false then
+        You.Visible = false
+    end
+
+    local Them = u116.Them
+
+    if Them.Visible == false then
+        return
+    end
+
+    Them.Visible = false
+end
+
+function u5.init(a1, a2)
+    -- Line: 124
+    -- upvalues: u112 (ref), u113 (ref), u114 (ref), u115 (ref), u116 (val), u118 (ref), u117 (ref), paint (val)
+    -- types: a1: userdata, a2: function
+    u112 = a1:WaitForChild("ReadyButton")
+    u113 = u112:WaitForChild("TextLabel")
+    u114 = u112:WaitForChild("UIGradient")
+    u115 = u112:WaitForChild("UIStroke")
+    u116.You = a1:WaitForChild("YouReady")
+    u116.Them = a1:WaitForChild("ThemReady")
+    u118 = a2
+
+    task.spawn(function() -- Line: 134; upvalues: u117 (upval), paint (upval)
+        while true do
+            task.wait(0.1)
+
+            if u117 then
+                paint()
+            end
+        end
+    end)
+end
+
+return u5
