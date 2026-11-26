@@ -1,0 +1,40 @@
+ReplicatedStorage.Modules.GuildGoal
+-- Script path: game:GetService("ReplicatedStorage").Modules.GuildGoal
+-- Decompile time: 0.73 ms
+
+local u0 = {
+    tiers = {
+        {quests = 10, points = 60},
+        {quests = 25, points = 90},
+        {quests = 50, points = 150},
+        {quests = 80, points = 180},
+        {quests = 120, points = 240},
+        {quests = 160, points = 240},
+    },
+}
+
+function u0.reached(a1) -- Line: 53; upvalues: u0 (val); types: a1: number
+    local v1 = 0
+
+    for i, j in u0.tiers do
+        if j.quests <= a1 then
+            v1 = i
+        end
+    end
+
+    return v1
+end
+
+function u0.pointsUpTo(a1) -- Line: 66; upvalues: u0 (val); types: a1: number
+    local v1 = 0
+
+    for i = 1, (math.min(a1, #u0.tiers)) do
+        v1 = v1 + u0.tiers[i].points
+    end
+
+    return v1
+end
+
+u0.dailyMax = u0.pointsUpTo(#u0.tiers)
+
+return u0
