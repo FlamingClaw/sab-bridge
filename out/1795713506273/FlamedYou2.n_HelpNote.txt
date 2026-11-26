@@ -1,0 +1,444 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.HelpNote
+-- Decompile time: 8.69 ms
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local u19 = require(script.Parent:WaitForChild("Data"))
+local u24 = Color3.fromRGB(255, 247, 232)
+local u29 = Color3.fromRGB(226, 196, 160)
+local u34 = Color3.fromRGB(88, 54, 40)
+local u39 = Color3.fromRGB(140, 104, 80)
+local u44 = Color3.fromRGB(255, 220, 230)
+local u48 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+local u53 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u59 = UDim2.new(0.5, 0, 0, 10)
+local u65 = UDim2.new(0.5, 0, 0, -110)
+local u71 = UDim2.new(1, -36, 0, 3)
+local u77 = UDim2.new(0, 0, 0, 3)
+local v1 = {}
+local u79 = nil
+local u80 = nil
+local u81 = nil
+local u82 = nil
+local u83 = nil
+local u84 = nil
+local u85 = {}
+local u86 = 0
+local u87 = {}
+local u88 = false
+local u89 = (-1 / 0)
+local u90 = nil
+
+local function corner(a1, a2) -- Line: 49; types: a1: userdata, a2: userdata
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = a2
+    UICorner.Parent = a1
+end
+
+local function edge(a1) -- Line: 55; upvalues: u29 (val); types: a1: userdata
+    local UIStroke = Instance.new("UIStroke")
+    UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke.Color = u29
+    UIStroke.Thickness = 1.5
+    UIStroke.Parent = a1
+end
+
+local function text(a1, a2, a3) -- Line: 63; upvalues: u48 (val), u79 (ref); types: a1: string, a2: number, a3: UDim
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Name = a1
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.FontFace = u48
+    TextLabel.TextColor3 = a3
+    TextLabel.TextScaled = true
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+    TextLabel.Parent = u79
+    local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+    UITextSizeConstraint.MaxTextSize = a2
+    UITextSizeConstraint.Parent = TextLabel
+
+    return TextLabel
+end
+
+local function whoText() -- Line: 81; upvalues: u85 (ref)
+    local v1 = {}
+
+    for i, j in u85 do
+        if not table.find(v1, j.name) then
+            table.insert(v1, j.name or "Someone")
+        end
+    end
+
+    if #v1 == 1 then
+        return v1[1]
+    end
+
+    if #v1 == 2 then
+        return (("%* and %*"):format(v1[1], v1[2]))
+    end
+
+    return (("%* players"):format(#v1))
+end
+
+local function subText() -- Line: 100; upvalues: u85 (ref)
+    local v1 = 0
+    local butter = u85[1].butter
+
+    for i, j in u85 do
+        v1 = v1 + (tonumber(j.s) or 0)
+
+        if j.butter ~= butter then
+            butter = nil
+        end
+    end
+
+    local v2 = if not butter then "your butters" else ("your %*"):format(butter)
+
+    if v1 >= 60 then
+        return (("%* min off %*!"):format(math.floor(v1 / 60), v2))
+    end
+
+    if v1 > 0 then
+        return (("%*s off %*!"):format(v1, v2))
+    end
+
+    return (("%* wax faster now!"):format(if not butter then "Your butters" else ("Your %*"):format(butter)))
+end
+
+local function hide() -- Line: 123; upvalues: u85 (ref), u86 (ref), u90 (ref), u79 (ref), u65 (val)
+    if #u85 == 0 then
+        return
+    end
+
+    table.clear(u85)
+
+    u86 = u86 + 1
+
+    if u90 then
+        u90:Cancel()
+    end
+
+    u79.Visible = false
+    u79.Position = u65
+end
+
+local function build()
+    -- Line: 137
+    -- upvalues: u79 (ref), u65 (val), u24 (val), u29 (val), u80 (ref), u44 (val), u81 (ref), u34 (val), u48 (val)
+    -- upvalues: u82 (ref), u39 (val), u83 (ref), u84 (ref), u71 (val), u85 (ref), u19 (val), u86 (ref), u90 (ref)
+    -- upvalues: LocalPlayer (val)
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.Name = "HelpNoteGui"
+    ScreenGui.ResetOnSpawn = false
+    ScreenGui.DisplayOrder = 5
+    u79 = Instance.new("Frame")
+    u79.Name = "Card"
+    u79.AnchorPoint = Vector2.new(0.5, 0)
+    u79.Position = u65
+    u79.Size = UDim2.new(0.92, 0, 0, 76)
+    u79.BackgroundColor3 = u24
+    u79.Visible = false
+    u79.Parent = ScreenGui
+    local v1 = u79
+    local v2 = UDim.new(0, 18)
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = v2
+    UICorner.Parent = v1
+    v1 = u79
+    local UIStroke = Instance.new("UIStroke")
+    UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke.Color = u29
+    UIStroke.Thickness = 1.5
+    UIStroke.Parent = v1
+    local UISizeConstraint = Instance.new("UISizeConstraint")
+    UISizeConstraint.MaxSize = Vector2.new(390, 76)
+    UISizeConstraint.Parent = u79
+    u80 = Instance.new("ImageLabel")
+    u80.Name = "Avatar"
+    u80.AnchorPoint = Vector2.new(0, 0.5)
+    u80.Position = UDim2.new(0, 10, 0.5, 0)
+    u80.Size = UDim2.fromOffset(54, 54)
+    u80.BackgroundColor3 = u44
+    u80.Parent = u79
+    v2 = u80
+    local v3 = UDim.new(0.5, 0)
+    v1 = Instance.new("UICorner")
+    v1.CornerRadius = v3
+    v1.Parent = v2
+    v2 = Instance.new("TextLabel")
+    v2.Name = "Title"
+    v2.BackgroundTransparency = 1
+    v2.FontFace = u48
+    v2.TextColor3 = u34
+    v2.TextScaled = true
+    v2.TextXAlignment = Enum.TextXAlignment.Left
+    v2.Parent = u79
+    local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+    UITextSizeConstraint.MaxTextSize = 22
+    UITextSizeConstraint.Parent = v2
+    u81 = v2
+    u81.Position = UDim2.fromOffset(74, 11)
+    u81.Size = UDim2.new(1, -226, 0, 28)
+    v2 = Instance.new("TextLabel")
+    v2.Name = "Sub"
+    v2.BackgroundTransparency = 1
+    v2.FontFace = u48
+    v2.TextColor3 = u39
+    v2.TextScaled = true
+    v2.TextXAlignment = Enum.TextXAlignment.Left
+    v2.Parent = u79
+    local UITextSizeConstraint_2 = Instance.new("UITextSizeConstraint")
+    UITextSizeConstraint_2.MaxTextSize = 16
+    UITextSizeConstraint_2.Parent = v2
+    u82 = v2
+    u82.Position = UDim2.fromOffset(74, 40)
+    u82.Size = UDim2.new(1, -226, 0, 22)
+    u83 = Instance.new("TextButton")
+    u83.Name = "ThanksButton"
+    u83.AnchorPoint = Vector2.new(1, 0.5)
+    u83.Position = UDim2.new(1, -30, 0.5, 0)
+    u83.Size = UDim2.fromOffset(110, 46)
+    u83.AutoButtonColor = false
+    u83.BackgroundColor3 = u44
+    u83.FontFace = u48
+    u83.TextColor3 = u34
+    u83.TextScaled = true
+    u83.Text = "Say thanks 💛"
+    u83.Parent = u79
+    v2 = u83
+    v3 = UDim.new(0.5, 0)
+    local UICorner_2 = Instance.new("UICorner")
+    UICorner_2.CornerRadius = v3
+    UICorner_2.Parent = v2
+    v2 = u83
+    local UIStroke_2 = Instance.new("UIStroke")
+    UIStroke_2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke_2.Color = u29
+    UIStroke_2.Thickness = 1.5
+    UIStroke_2.Parent = v2
+    local UIPadding = Instance.new("UIPadding")
+    UIPadding.PaddingTop = UDim.new(0.22, 0)
+    UIPadding.PaddingBottom = UDim.new(0.22, 0)
+    UIPadding.PaddingLeft = UDim.new(0.1, 0)
+    UIPadding.PaddingRight = UDim.new(0.1, 0)
+    UIPadding.Parent = u83
+    local TextButton = Instance.new("TextButton")
+    TextButton.Name = "CloseButton"
+    TextButton.AnchorPoint = Vector2.new(1, 0)
+    TextButton.Position = UDim2.new(1, -4, 0, 2)
+    TextButton.Size = UDim2.fromOffset(26, 26)
+    TextButton.BackgroundTransparency = 1
+    TextButton.FontFace = u48
+    TextButton.TextColor3 = u39
+    TextButton.TextSize = 16
+    TextButton.Text = "X"
+    TextButton.Parent = u79
+    u84 = Instance.new("Frame")
+    u84.Name = "TimeBar"
+    u84.Position = UDim2.new(0, 18, 1, -7)
+    u84.Size = u71
+    u84.BackgroundColor3 = u29
+    u84.BorderSizePixel = 0
+    u84.Parent = u79
+    v3 = u84
+    local v4 = UDim.new(0.5, 0)
+    local UICorner_3 = Instance.new("UICorner")
+    UICorner_3.CornerRadius = v4
+    UICorner_3.Parent = v3
+
+    u83.Activated:Connect(function()
+        -- Line: 219
+        -- upvalues: u85 (upval), u19 (upval), u86 (upval), u90 (upval), u79 (upval), u65 (upval)
+        if #u85 == 0 then
+            return
+        end
+
+        local v1 = {}
+        local v2 = {}
+
+        for i, j in u85 do
+            if j.u and j.p then
+                table.insert(
+                    v1,
+                    {u = j.u, p = j.p}
+                )
+
+                if not table.find(v2, j.u) then
+                    table.insert(v2, j.u)
+                end
+            end
+        end
+
+        u19.click()
+
+        if #u85 ~= 0 then
+            table.clear(u85)
+
+            u86 = u86 + 1
+
+            if u90 then
+                u90:Cancel()
+            end
+
+            u79.Visible = false
+            u79.Position = u65
+        end
+
+        if #v1 > 0 then
+            task.spawn(u19.request, "thankAll", v1)
+            u19.softAlert(if #v2 ~= 1 then ("Thanks sent to %* helpers 💛"):format(#v2) else "Thanks sent 💛")
+        end
+    end)
+
+    TextButton.Activated:Connect(function()
+        -- Line: 247
+        -- upvalues: u19 (upval), u85 (upval), u86 (upval), u90 (upval), u79 (upval), u65 (upval)
+        u19.click()
+
+        if #u85 == 0 then
+            return
+        end
+
+        table.clear(u85)
+
+        u86 = u86 + 1
+
+        if u90 then
+            u90:Cancel()
+        end
+
+        u79.Visible = false
+        u79.Position = u65
+    end)
+
+    ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local function refresh()
+    -- Line: 257
+    -- upvalues: u85 (ref), u80 (ref), u81 (ref), whoText (val), u82 (ref), subText (val)
+    local v1 = u85[#u85]
+    u80.Image = if not v1.u then
+        ""
+    else
+        ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v1.u)
+    u81.Text = ("%* helped your wax!"):format((whoText()))
+    u82.Text = subText()
+end
+
+local function open(a1)
+    -- Line: 266
+    -- upvalues: u79 (ref), build (val), u85 (ref), u89 (ref), u80 (ref), u81 (ref), whoText (val), u82 (ref)
+    -- upvalues: subText (val), u86 (ref), u90 (ref), u84 (ref), u71 (val), TweenService (val), u77 (val), u65 (val)
+    -- upvalues: u53 (val), u59 (val)
+    -- types: a1: table
+    if not u79 then
+        build()
+    end
+
+    u85 = a1
+    u89 = os.clock()
+    local v1 = u85[#u85]
+    u80.Image = if not v1.u then
+        ""
+    else
+        ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v1.u)
+    u81.Text = ("%* helped your wax!"):format((whoText()))
+    u82.Text = subText()
+    u86 = u86 + 1
+    local u33 = u86
+
+    if u90 then
+        u90:Cancel()
+    end
+
+    u84.Size = u71
+    u90 = TweenService:Create(
+        u84,
+        TweenInfo.new(12, Enum.EasingStyle.Linear),
+        {Size = u77}
+    )
+
+    u90:Play()
+
+    task.delay(
+        12,
+        function() -- Line: 287; upvalues: u86 (upval), u33 (val), u85 (upval), u90 (upval), u79 (upval), u65 (upval)
+            if u86 == u33 then
+                if #u85 == 0 then
+                    return
+                end
+
+                table.clear(u85)
+
+                u86 = u86 + 1
+
+                if u90 then
+                    u90:Cancel()
+                end
+
+                u79.Visible = false
+                u79.Position = u65
+            end
+        end
+    )
+
+    u79.Position = u65
+    u79.Visible = true
+
+    TweenService:Create(
+        u79,
+        u53,
+        {Position = u59}
+    ):Play()
+end
+
+function v1.show(a1)
+    -- Line: 299
+    -- upvalues: u85 (ref), u80 (ref), u81 (ref), whoText (val), u82 (ref), subText (val), u89 (ref), open (val)
+    -- upvalues: u87 (ref), u88 (ref)
+    local v1 = #u85
+
+    if v1 > 0 then
+        table.insert(u85, a1)
+
+        v1 = u85[#u85]
+        u80.Image = if not v1.u then
+            ""
+        else
+            ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(v1.u)
+        u81.Text = ("%* helped your wax!"):format((whoText()))
+        u82.Text = subText()
+
+        return
+    end
+
+    v1 = u89 + 120 - os.clock()
+
+    if v1 <= 0 then
+        open({a1})
+        return
+    end
+
+    table.insert(u87, a1)
+
+    if u88 then
+        return
+    end
+
+    u88 = true
+    task.delay(
+        v1,
+        function() -- Line: 320; upvalues: u88 (upval), u87 (upval), open (upval)
+            u88 = false
+            local v1 = u87
+            u87 = {}
+
+            if #v1 > 0 then
+                open(v1)
+            end
+        end
+    )
+end
+
+return v1
