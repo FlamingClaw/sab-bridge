@@ -1,0 +1,9 @@
+#1795715526589 FlamedYou2 OK in 0.00s
+gifts=4
+guild=6/6
+gname=TALK [BAT] lv16
+gpts=586
+gid=7b54abbe6303
+graw=TALK
+goal=BobaAxolotl:0/0/1;Capybara:0/1/1;Eagle:0/0/1;Elephant:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Kangaroo:0/0/1;Kitsune:0/0/1;Parrot:1/0/1;Snail:0/0/1;StarWhale:0/0/1;Triceratops:0/0/1;Unicorn:1/1/2
+FlamedYou2 sees main gid; pops	5	thanks	nil	clan cards	nil
