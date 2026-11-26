@@ -1,17 +1,25 @@
---id:1795688001794
+--id:1795688051633
 --to:all
-local LP = game:GetService("Players").LocalPlayer
-local RS = game:GetService("ReplicatedStorage")
-local SS = require(RS.Modules.StackSlots)
-local SI = require(RS.Modules.SquishyInfo)
-local R = RS.Remotes.EditStack
-local ok, st = pcall(R.InvokeServer, R, "State", nil)
-local items = ok and type(st) == "table" and (st.stack or st.items or st.Stack) or nil
-local n, byR, low = 0, {}, nil
-local function walk(t) for _, v in pairs(t) do if type(v) == "table" and v.name then n = n + 1 local r = SI[v.name] and SI[v.name].rarity or "?" byR[r] = (byR[r] or 0) + 1 end end end
-if items then walk(items) end
-local o = {} for r, c in pairs(byR) do o[#o+1] = r .. "=" .. c end table.sort(o)
-local pk = SS.getNextPack(tonumber(LP:GetAttribute("StackPacks")) or 0)
-local keys = {} if type(st) == "table" then for k in pairs(st) do keys[#keys+1] = tostring(k) end end
-print(B.me, "packs", LP:GetAttribute("StackPacks"), "/10 | cap", LP:GetAttribute("StackCapacity"), "| in stack", n, "| next pack", pk and ("$%.3g floor %d"):format(pk.price, pk.floor) or "none", "| state keys:", table.concat(keys, ","))
-print("  by rarity:", table.concat(o, " "))
+local G = getgenv()
+local MPS = game:GetService("MarketplaceService")
+G.SAB_RLOG = G.SAB_RLOG or {}
+local L = G.SAB_RLOG
+if G.SAB_RLOG_CONNS then for _, c in ipairs(G.SAB_RLOG_CONNS) do pcall(function() c:Disconnect() end) end end
+G.SAB_RLOG_CONNS = {}
+local function add(s) L[#L+1] = os.date("%H:%M:%S ") .. s if #L > 60 then table.remove(L, 1) end end
+for _, ev in ipairs({ "PromptProductPurchaseRequested", "PromptGamePassPurchaseRequested", "PromptPurchaseRequested", "PromptBundlePurchaseRequested", "PromptPremiumPurchaseRequested", "PromptRobloxPurchaseRequested", "PromptProductPurchaseFinished", "PromptGamePassPurchaseFinished", "PromptPurchaseFinished" }) do
+  pcall(function()
+    G.SAB_RLOG_CONNS[#G.SAB_RLOG_CONNS + 1] = MPS[ev]:Connect(function(...)
+      local args = { ... }
+      local t = {} for i = 1, select("#", ...) do t[#t+1] = tostring(args[i]) end
+      local name = ""
+      local id = tonumber(args[2])
+      if id then pcall(function() name = MPS:GetProductInfo(id, ev:find("GamePass") and Enum.InfoType.GamePass or Enum.InfoType.Product).Name end) end
+      add(ev .. "(" .. table.concat(t, ",") .. ") " .. name)
+    end)
+  end)
+end
+-- the guard's own catches, with who called
+local NR = G.SAB_NOROBUX
+print(B.me, "recorder on | guard catches so far", NR and NR.n, NR and NR.last, "| log so far", #L)
+for i = 1, #L do print("  ", L[i]) end
