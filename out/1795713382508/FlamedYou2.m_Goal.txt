@@ -1,0 +1,95 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Goal
+-- Decompile time: 2.02 ms
+
+local ContextActionService = game:GetService("ContextActionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+local Data = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Goal = (Panel.pages:WaitForChild("Tasks")):WaitForChild("Goal")
+local GoalInfo = Panel.overlay:WaitForChild("GoalInfo")
+local DoneSound = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("DoneSound")
+local v1 = {}
+
+local function render(a1) -- Line: 26; upvalues: Goal (val), Data (val)
+    local goal = a1.goal
+
+    if a1.inClan and typeof(goal) == "table" then
+        local v1 = goal.total or 0
+
+        if goal.nextAt then
+            Goal.Bar.Label.Text = ("%*/%* · ⭐ +%*"):format(v1, goal.nextAt, goal.nextPoints)
+            Data.fill(Goal.Bar, v1 / goal.nextAt)
+
+            return
+        end
+
+        Goal.Bar.Label.Text = ("%* · all done! 🎉"):format(v1)
+        Data.fill(Goal.Bar, 1)
+    end
+end
+
+function v1.onEvent() -- Line: 43; upvalues: SoundService (val), DoneSound (val)
+    SoundService:PlayLocalSound(DoneSound)
+end
+
+local function infoUp() -- Line: 47; upvalues: Panel (val), GoalInfo (val)
+    return Panel.gui.Visible and Panel.overlay.Visible and GoalInfo.Visible
+end
+
+local function closeInfo() -- Line: 51; upvalues: GoalInfo (val), Data (val), Panel (val)
+    if GoalInfo.Visible then
+        Data.click()
+        Panel.hideOverlay()
+    end
+end
+
+local function onBack(a1, a2) -- Line: 58; upvalues: Panel (val), GoalInfo (val), Data (val); types: a1: string
+    if a2 == Enum.UserInputState.Begin then
+        local Visible = Panel.gui.Visible
+            and Panel.overlay.Visible and GoalInfo.Visible
+
+        if Visible then
+            if GoalInfo.Visible then
+                Data.click()
+                Panel.hideOverlay()
+            end
+
+            return Enum.ContextActionResult.Sink
+        end
+    end
+
+    return Enum.ContextActionResult.Pass
+end
+
+local function unbindWhenGone() -- Line: 67; upvalues: Panel (val), GoalInfo (val), ContextActionService (val)
+    local Visible = Panel.gui.Visible and Panel.overlay.Visible and GoalInfo.Visible
+
+    if not Visible then
+        ContextActionService:UnbindAction("GuildGoalInfoBack")
+    end
+end
+
+function v1.init()
+    -- Line: 73
+    -- upvalues: Data (val), render (val), Goal (val), Panel (val), ContextActionService (val), onBack (val)
+    -- upvalues: GoalInfo (val), unbindWhenGone (val), closeInfo (val)
+    Data.onChanged(render)
+
+    ;(Goal:WaitForChild("Hit")).Activated:Connect(function()
+        -- Line: 76
+        -- upvalues: Data (upval), Panel (upval), ContextActionService (upval), onBack (upval)
+        Data.click()
+        Panel.showOverlay("GoalInfo")
+        ContextActionService:BindActionAtPriority("GuildGoalInfoBack", onBack, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonB, Enum.KeyCode.B)
+    end)
+
+    for i, j in {Panel.gui, Panel.overlay, GoalInfo} do
+        (j:GetPropertyChangedSignal("Visible")):Connect(unbindWhenGone)
+    end
+
+    GoalInfo:WaitForChild("GotItButton").Activated:Connect(closeInfo)
+    GoalInfo:WaitForChild("Hit").Activated:Connect(closeInfo)
+end
+
+return v1
