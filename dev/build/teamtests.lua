@@ -579,6 +579,30 @@ S.popup_guild_cards = function()
   expect(PRESSED[1] == "Activated", "a news card (one button) is closed with its button")
 end
 
+S.given_survives_reload = function()
+  local W = world({ held = "SushiButter", tasks = { q("giveTo3", "giveTo", 3, 0) },
+    peers = { { name = "Lightning_God121", free = 5 }, { name = "PINKYSAYSG", free = 5 } } })
+  W.T.refreshClan()
+  W.T.guildTick()
+  local first = W.givenTo and W.givenTo[1]
+  expect(FS["SAB/team/given_FlamedYou2.txt"] ~= nil, "written down")
+  -- a reload: the same workspace, a fresh module
+  local keep = FS
+  local W2 = world({ held = "SushiButter", tasks = { q("giveTo3", "giveTo", 3, 1) },
+    peers = { { name = "Lightning_God121", free = 5 }, { name = "PINKYSAYSG", free = 5 } } })
+  for k, v in pairs(keep) do if k:find("given_") then FS[k] = v end end
+  local chunk = loadfile(FILE)
+  W2.T = chunk()
+  W2.T.refreshClan()
+  W2.T.guildTick()
+  local second = W2.givenTo and W2.givenTo[1]
+  expect(first and second and first:match("^[^:]+") ~= second:match("^[^:]+"), "after a reload the next one still goes to someone else (" .. tostring(first) .. " / " .. tostring(second) .. ")")
+  local peers = W2.T.peers()
+  local named = false
+  for _, p in ipairs(peers) do if p.name:find("given_") then named = true end end
+  expect(not named, "the file is not taken for an account")
+end
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
