@@ -1,0 +1,4 @@
+#1795688273733 trashgame6o9 OK in 1.01s
+trashgame6o9	PurchasePromptApp:	ScreenGui	true	| SAB.S.hidPurchaseApp	nil
+set Enabled=false:	true	nil	-> now	false
+purchase/prompt guis:	RobloxPromptGui:ScreenGui, PublishAssetPrompt:Folder, BulkPurchaseApp:Folder, CommercePurchaseApp:Folder, InExperienceDetailsPromptApp:Folder, PurchasePromptApp:ScreenGui, AvatarEditorPromptsApp:Folder
