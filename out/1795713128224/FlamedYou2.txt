@@ -1,0 +1,9 @@
+#1795713128224 FlamedYou2 OK in 2.67s
+FlamedYou2	in guild:	?	| keys:	bank,bar,board,clan,createCash,createCredits,createRobux,goal,hall,help,helpedOnce,history,inClan,invites,invitesOff,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+  task giveTo3 giveTo 0/3 done=false
+  task together45 together 10/30 done=false
+  task play60 minutes 10/30 done=false
+  task rare1 rare 0/1 done=false
+  task stack25 stack 3/6 done=false
+  task help3 help 2/2 done=true
+  bonus	false	done	1
