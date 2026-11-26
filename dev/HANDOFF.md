@@ -129,7 +129,33 @@ The person's phone was crashing (memory ~1 GB → Roblox streams whole bases in/
 
 ---
 
-## 8. Roadmap — the multi-account build (discussed, not started)
+## 8. The multi-account PC setup (built Nov 25-26, LIVE on the `dev` branch)
+
+**Where it runs:** 6 Roblox windows on one Windows PC, executor **Real 3.2.2** (identity 8, every function CHURN needs), one **private server**. Accounts: **o_oFlame3 = MAIN** (all passes, Fuse Pass, Auto Roll, 24 stations, stack 150 all Sushi, in a guild with real players), alts **FlamedYou2, Lightning_God121, PINKYSAYSG, Trashgame6o9o, trashgame6o9** (no passes). All six are friends with each other (+25% friend boost each). The phone (Delta) is no longer used.
+
+**One line per account** (or in Real's autoexec folder): `loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))()`
+`altboot.lua` looks up the newest `dev` commit (GitHub's raw branch links go stale for minutes) and loads, by commit: `bridge.lua`, `SAB_Farm.lua` (CHURN), then `team.lua`. It sets every CFG per role, turns all performance savers on, saves the account's config as `acct_<Name>` and sets it to autoload (autoload is now PER ACCOUNT: `SAB/autoload_<Name>.txt`; the six windows share one executor workspace).
+
+**Things that are true on this setup (learned the hard way):**
+- Scripts cannot teleport into a private server ("Can't join private instance through specific joins"): CHURN's rejoins are OFF and `S.rejoining = true` so its memory watchdog never falls back to a PUBLIC server. A dropped account has to be rejoined by hand.
+- A held ProximityPrompt does not register in a background PC window: quest lever pulls use `fireproximityprompt` first (`quest_pull_nohold`).
+- A buy the server refuses for money opens a Robux "Get Squishy" prompt: CHURN never presses Buy below the price (wallet = `MoneyValue`; unreadable price = short) - `buy_short_never`, `buy_price_unreadable`. The ROBUX GUARD (in CHURN, installed after the crate hook, removed by KILL) drops every MarketplaceService `Prompt*` call and the remotes `Prompt*`/`FinishWaxOffer`, closes server-opened prompts and keeps `CoreGui.PurchasePromptApp` hidden (re-checked every 5 s) - `robux_guard`, `robux_guard_kill`.
+- Limited butters belong to `CFG.MainAccount` (o_oFlame3): anywhere else one in hand is held, never waxed or sold (`limited_alt`), on the main always kept and waxed (`limited_main`). `CFG.NoWax` = hold what it buys, never wax here (the main) (`nowax`).
+- The whole pet side (plan, buying, fusing, building, switching) keys off `TeamNormal/Full/Glaze/Wax` = farm/full/glaze/wax; per-pet adopt/wish ticks live in `CFG.Pets`. The pen marks each spawn per player (`A_<userId>`): every account can adopt every spawn.
+- GitHub limits how many files a token creates per hour: bridge v4 sends one combined `ALL_<collector>.txt` per PC for multi-account commands (parts meet in `SAB/bridge/<id>/`). `br.sh <file> [timeout] [to]`, `who.sh`.
+- Luau's 200-locals-per-function limit is the language's, not the executor's: new CHURN code lives in tables / inner functions (main chunk 176, cap 180 in the lint).
+
+**team.lua (v15) - every account, through the shared executor workspace `SAB/team/<Name>.txt`** (status every 4-6 s: stations/free, holding, cash, pass, guild, index wants, upgrades done, pets, plan, trading):
+- MAIN = feeder: sits at the campfire; stands up when an alt can use a butter, buys the Sushi / Dotonbori / Picnic butter off its pad (Auto Roll stops on Sushi only while some alt has a free station), walks it over and uses the game's Give prompt. Routing: Sushi -> the alt with most free stations (waxed); other good butters -> an alt missing it in its index (waxed) else the poorest alt still buying upgrades (it SELLS it - the user's money trick). The game has a gift cooldown: a refused gift waits 12 s and tries another alt. NoWax on, except while a pass or guild quest asks for waxing, or for a Limited.
+- ALTS: keep/wax what they pull only while a pass quest needs it (else sell, so pulls go on), Sushi always waxed, holding a non-Sushi with no free station for 60 s -> sold; campfire only after the day's quests; a Limited in hand freezes CHURN at once and is walked to the main. An alt that has bought every upgrade becomes a giver too (pulls its own lever, gives to poorer alts) = more gift cooldowns at once.
+- Every account: claims pass rank rewards (`claimAll`), buys the next wax station / floor / stack pack with cash, claims the daily reward and offline earnings.
+- Pets: adopt+wish ticks for its own plan and the main's plan; trades (`TradeRequest` invite/answer/add/ready/cancel, `TradeEvent` invite/state/closed; state has mine/theirs/myReady/theirReady/revision/lockedUntil/partnerId): alts send pets outside their teams that the main's plan uses to the main (Fuse Pass: 3 copies vs 7), the main sends Huges/Bigs beyond its plan (3 a trade) to the alt with the weakest pets. A receiver accepts only from these accounts and readies only while offering nothing.
+- The ALTS tab (rail button 10, drawn by team.lua through `SAB.U`): this account, every account's stations / holding / pass pace, the Sushi feeder switch, the team log.
+
+**Still open:** the Pecan Pie claim lands where? (the main hits rank 20 first - watch its log; alts hand a Limited in hand to the main, but a reward that goes to storage cannot be given). Phase 2 pets: Huges of every Exotic and Cosmic (needs a "stock Huges" mode beside the plan). Guild for the alts (social pets count for guildmates nearby). Promote `dev` to `main` once the user has checked it. team.lua has no offline tests yet (only live runs).
+
+## 9. Roadmap (older notes)
+
 
 The person is switching to a **PC executor** to run **6 accounts in one server**, coordinated. Goals they stated:
 - Each alt rolls butters and **trades/gives them to the main** to fill its base; alts also buy pets and funnel to the main (which has all passes) to fuse into Huges, then redistribute so every account ends up with the best teams.
