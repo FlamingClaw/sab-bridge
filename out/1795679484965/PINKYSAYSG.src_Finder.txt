@@ -1,0 +1,406 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.StationsHandler.Finder
+-- Decompile time: 60.61 ms
+
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local u25 = LocalPlayer:WaitForChild("PlayerGui")
+local v1 = (((ReplicatedStorage:WaitForChild("Assets")):WaitForChild("Plot")):WaitForChild("WaxStations")):WaitForChild("1")
+local Liquid = (v1:WaitForChild("Pitcher")):WaitForChild("Liquid")
+local SquishyPlaceHolder = v1:WaitForChild("SquishyPlaceHolder")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local u64 = require(Modules:WaitForChild("PlotInfo"))
+local v2 = {}
+local u70 = Color3.fromRGB(110, 255, 130)
+local u74 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+local u78 = UDim2.fromScale(10, 3.3)
+local u85 = (v1:GetPivot()):ToObjectSpace(Liquid.CFrame)
+local u98 = CFrame.new(((v1:GetPivot()):ToObjectSpace(SquishyPlaceHolder.CFrame)).Position + Vector3.new(0, 3, 0))
+local u99 = {}
+local u100 = {}
+local u101 = nil
+local u102 = nil
+local u103 = nil
+
+local function myStations() -- Line: 65; upvalues: LocalPlayer (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+
+    return v1 and v1:FindFirstChild("WaxStations")
+end
+
+local function isFree(a1) -- Line: 72; types: a1: userdata
+    local v1 = false
+
+    if a1:GetAttribute("Unlocked") == true then
+        v1 = not a1:GetAttribute("HasSquishy")
+
+        if v1 then
+            v1 = false
+
+            if a1:GetAttribute("PourOwner") == nil then
+                v1 = not a1:HasTag("Pouring")
+            end
+        end
+    end
+
+    return v1
+end
+
+local function newLabel(a1) -- Line: 76; upvalues: u78 (val), u74 (val), u70 (val), u25 (val); types: a1: userdata
+    local BillboardGui = Instance.new("BillboardGui")
+    BillboardGui.Name = "StationFinderLabel"
+    BillboardGui.Adornee = a1
+    BillboardGui.AlwaysOnTop = false
+    BillboardGui.LightInfluence = 0
+    BillboardGui.Size = u78
+    BillboardGui.MaxDistance = 80
+    BillboardGui.Enabled = false
+    BillboardGui.ResetOnSpawn = false
+
+    local function line(a1, a2, a3, a4, a5)
+        -- Line: 87
+        -- upvalues: u74 (upval), BillboardGui (val)
+        -- types: a1: string, a2: string, a3: number, a4: number, a5: userdata
+        local TextLabel = Instance.new("TextLabel")
+        TextLabel.Name = a1
+        TextLabel.BackgroundTransparency = 1
+        TextLabel.Position = UDim2.fromScale(0, a3)
+        TextLabel.Size = UDim2.fromScale(1, a4)
+        TextLabel.FontFace = u74
+        TextLabel.Text = a2
+        TextLabel.TextScaled = true
+        TextLabel.TextColor3 = a5
+        local UIStroke = Instance.new("UIStroke")
+        UIStroke.Color = Color3.fromRGB(70, 40, 20)
+        UIStroke.Thickness = 2.5
+        UIStroke.Parent = TextLabel
+        TextLabel.Parent = BillboardGui
+    end
+
+    line("Title", "WAXING STATION", 0, 0.36, Color3.fromRGB(255, 244, 214))
+    line("Hint", "Bring a butter!", 0.36, 0.64, u70)
+
+    BillboardGui.Parent = u25
+
+    return BillboardGui
+end
+
+local function localPart(a1) -- Line: 113; types: a1: userdata
+    a1.Anchored = true
+    a1.CanCollide = false
+    a1.CanQuery = false
+    a1.CanTouch = false
+    a1.CastShadow = false
+end
+
+local function marker(a1)
+    -- Line: 121
+    -- upvalues: u99 (val), Liquid (val), u85 (val), u98 (val), u101 (ref), newLabel (val), u100 (val)
+    -- types: a1: userdata
+    local v1 = u99[a1]
+
+    if v1 then
+        return v1
+    end
+
+    local Pivot = a1:GetPivot()
+    local u9 = Liquid:Clone()
+    u9.Name = ("Ghost%*"):format(a1.Name)
+
+    u9:ClearAllChildren()
+
+    u9.Anchored = true
+    u9.CanCollide = false
+    u9.CanQuery = false
+    u9.CanTouch = false
+    u9.CastShadow = false
+    u9.Transparency = 0
+    u9.Size = u9.Size - Vector3.new(0.15000000596046448, 0.15000000596046448, 0.15000000596046448)
+    u9.CFrame = Pivot * u85
+    local Part = Instance.new("Part")
+    Part.Name = ("Finder%*"):format(a1.Name)
+    Part.Anchored = true
+    Part.CanCollide = false
+    Part.CanQuery = false
+    Part.CanTouch = false
+    Part.CastShadow = false
+    Part.Transparency = 1
+    Part.Size = Vector3.new(1, 1, 1)
+    Part.CFrame = CFrame.new((Pivot * u98).Position)
+    Part.Parent = u101
+    local u50 = {ghost = u9, anchor = Part}
+    u50.label = newLabel(Part)
+    u99[a1] = u50
+
+    a1.Destroying:Once(function()
+        -- Line: 151
+        -- upvalues: u99 (upval), a1 (val), u100 (upval), u9 (val), Part (val), u50 (val)
+        u99[a1] = nil
+        u100[a1] = nil
+
+        u9:Destroy()
+        Part:Destroy()
+        u50.label:Destroy()
+    end)
+
+    return u50
+end
+
+local function show(a1, a2, a3)
+    -- Line: 162
+    -- upvalues: u100 (val), u102 (ref)
+    -- types: a1: userdata, a2: table, a3: boolean
+    a2.label.Enabled = a3 and not u100[a1]
+    local v1 = if not a3 then nil else u102
+    a2.ghost.Parent = v1
+end
+
+local function rootPosition() -- Line: 167; upvalues: LocalPlayer (val)
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if HumanoidRootPart and HumanoidRootPart:IsA("BasePart") then
+        return HumanoidRootPart.Position
+    end
+
+    return nil
+end
+
+local function onMyBase(a1) -- Line: 175; upvalues: LocalPlayer (val); types: a1: userdata?
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+    local Position = if not HumanoidRootPart then
+        nil
+    else
+        if not HumanoidRootPart:IsA("BasePart") then nil else HumanoidRootPart.Position
+
+    if Position and a1 and a1:IsA("Model") then
+        local v1 = a1:GetPivot():PointToObjectSpace(Position)
+        local v2 = false
+
+        if (math.abs(v1.X)) <= 75 then
+            v2 = (math.abs(v1.Z)) <= 75
+        end
+
+        return v2
+    end
+
+    return false
+end
+
+local function wanted(a1) -- Line: 185; upvalues: onMyBase (val), u64 (val), LocalPlayer (val); types: a1: userdata
+    local v1, v2, v3
+    local v4 = {}
+
+    if not onMyBase(a1.Parent) then
+        return v4
+    end
+
+    local v5 = {}
+    local v6 = {}
+    local v7 = {}
+
+    for i, j in a1:GetChildren() do
+        v1 = tonumber(j.Name)
+
+        if j:IsA("Model") and v1 and j:GetAttribute("Unlocked") == true then
+            v2 = u64.getStationFloor(v1)
+            v5[v2] = (v5[v2] or 0) + 1
+            v3 = false
+
+            if j:GetAttribute("Unlocked") == true then
+                v3 = not j:GetAttribute("HasSquishy")
+
+                if v3 then
+                    v3 = false
+
+                    if j:GetAttribute("PourOwner") == nil then
+                        v3 = not j:HasTag("Pouring")
+                    end
+                end
+            end
+
+            if v3 then
+                v6[v2] = (v6[v2] or 0) + 1
+                table.insert(v7, j)
+            end
+        end
+    end
+
+    if #v7 == 0 then
+        return v4
+    end
+
+    local v8 = (LocalPlayer:GetAttribute("WaxStations") or 0) <= 6
+
+    for k, n in v5 do
+        if (v6[k] or 0) <= n * 0.5 then
+            v8 = true
+        end
+    end
+
+    if v8 then
+        for m, i5 in v7 do
+            v4[i5] = true
+        end
+    end
+
+    return v4
+end
+
+local function update()
+    -- Line: 225
+    -- upvalues: LocalPlayer (val), wanted (val), u103 (ref), u99 (val), marker (val), u100 (val), u102 (ref)
+    local v1
+    local Plots = workspace:FindFirstChild("Plots")
+    local v2 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v3 = v2 and v2:FindFirstChild("WaxStations")
+    local v4 = false
+
+    if v3 ~= nil then
+        v4 = false
+
+        if LocalPlayer:GetAttribute("SquishyEquipped") ~= nil then
+            v4 = not LocalPlayer:GetAttribute("InTutorial")
+        end
+    end
+
+    v2 = if not v4 then {} else wanted(v3)
+    u103.Enabled = next(v2) ~= nil
+
+    for i, j in u99 do
+        if not v2[i] then
+            j.label.Enabled = false
+            j.ghost.Parent = nil
+        end
+    end
+
+    for k in v2 do
+        v1 = marker(k)
+        v1.label.Enabled = not u100[k]
+        v1.ghost.Parent = u102
+    end
+end
+
+local function stationOf(a1) -- Line: 244; types: a1: userdata
+    if a1.Name ~= "PlacePrompt" then
+        return nil
+    end
+
+    local Parent = a1.Parent
+    local Parent_2 = Parent and Parent.Parent
+
+    if Parent_2 and Parent_2:HasTag("WaxStation") then
+        return Parent_2
+    end
+
+    return nil
+end
+
+function v2.freeCount() -- Line: 254; upvalues: LocalPlayer (val)
+    local v1
+    local Plots = workspace:FindFirstChild("Plots")
+    local v2 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v3 = v2 and v2:FindFirstChild("WaxStations")
+    local v4 = 0
+    v2 = if not v3 then {} else v3:GetChildren()
+    local v5 = nil
+    local v6 = nil
+
+    for i, j in v2, v5, v6 do
+        v1 = false
+
+        if j:GetAttribute("Unlocked") == true then
+            v1 = not j:GetAttribute("HasSquishy")
+
+            if v1 then
+                v1 = false
+
+                if j:GetAttribute("PourOwner") == nil then
+                    v1 = not j:HasTag("Pouring")
+                end
+            end
+        end
+
+        if v1 then
+            v4 = v4 + 1
+        end
+    end
+
+    return v4
+end
+
+function v2.init()
+    -- Line: 267
+    -- upvalues: u101 (ref), u102 (ref), u103 (ref), u70 (val), RunService (val), update (val)
+    -- upvalues: ProximityPromptService (val), u100 (val), LocalPlayer (val)
+    u101 = Instance.new("Folder")
+    u101.Name = "StationFinder"
+    u101.Parent = workspace
+    u102 = Instance.new("Model")
+    u102.Name = "Ghosts"
+    u102.Parent = u101
+    u103 = Instance.new("Highlight")
+    u103.Name = "StationFinderOutline"
+    u103.FillColor = u70
+    u103.FillTransparency = 0.8
+    u103.OutlineColor = u70
+    u103.OutlineTransparency = 0
+    u103.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    u103.Enabled = false
+    u103.Adornee = u102
+    u103.Parent = u101
+    local u35 = 0
+
+    RunService.Heartbeat:Connect(function(a1) -- Line: 289; upvalues: u35 (ref), update (upval)
+        u35 = u35 + a1
+
+        if u35 < 0.25 then
+            return
+        end
+
+        u35 = 0
+        update()
+    end)
+
+    ProximityPromptService.PromptShown:Connect(function(a1) -- Line: 298; upvalues: u100 (upval), update (upval)
+        local v1
+
+        if a1.Name == "PlacePrompt" then
+            local Parent = a1.Parent
+            local Parent_2 = Parent and Parent.Parent
+            v1 = if not Parent_2 then nil else if not Parent_2:HasTag("WaxStation") then nil else Parent_2
+        else
+            v1 = nil
+        end
+
+        if v1 then
+            u100[v1] = true
+            update()
+        end
+    end)
+
+    ProximityPromptService.PromptHidden:Connect(function(a1) -- Line: 307; upvalues: u100 (upval), update (upval)
+        local v1
+
+        if a1.Name == "PlacePrompt" then
+            local Parent = a1.Parent
+            local Parent_2 = Parent and Parent.Parent
+            v1 = if not Parent_2 then nil else if not Parent_2:HasTag("WaxStation") then nil else Parent_2
+        else
+            v1 = nil
+        end
+
+        if v1 then
+            u100[v1] = nil
+            update()
+        end
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("SquishyEquipped")):Connect(update)
+end
+
+return v2
