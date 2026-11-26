@@ -1,0 +1,221 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.ThisWeek
+-- Decompile time: 4.67 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local u23 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Look = require(script:WaitForChild("Look"))
+local Week = Panel.overlay:WaitForChild("Week")
+local Body = Week:WaitForChild("Body")
+local WeekInfoButton = (Panel.pages:WaitForChild("Best")):WaitForChild("WeekInfoButton")
+local Top = Body:WaitForChild("Top")
+local Hero = Top:WaitForChild("Hero")
+local NowTitle = Top:WaitForChild("NowTitle")
+local NowValue = Top:WaitForChild("NowValue")
+local Next = Top:WaitForChild("Next")
+local Tiles = Top:WaitForChild("Tiles")
+local Member = Top:WaitForChild("Member")
+local u89 = Body:WaitForChild("Time")
+local BandsTitle = Body:WaitForChild("BandsTitle")
+local Bands = Body:WaitForChild("Bands")
+local u98 = {}
+u98["in"] = {"✅ You're in! Stay in your guild until Weekly Cash closes", Color3.fromRGB(70, 150, 60)}
+u98.out = {
+    "🛡️ Join a guild before Weekly Cash closes to get its reward",
+    Color3.fromRGB(205, 120, 20),
+}
+local u117 = Color3.fromRGB(150, 110, 78)
+local v1 = {}
+local u119 = 0
+local u120 = 0
+
+local function bands() -- Line: 53; upvalues: ClanConfig (val)
+    return ClanConfig.weeklyBands
+end
+
+local function commas(a1) -- Line: 57; types: a1: number
+    local v1, v2
+    local v3 = tostring((math.floor(a1)))
+
+    repeat
+        v1, v2 = string.gsub(v3, "^(-?%d+)(%d%d%d)", "%1,%2")
+        v3 = v1
+    until v2 == 0
+
+    return v3
+end
+
+local function countdown(a1) -- Line: 70; types: a1: number
+    local v1 = math.max(0, (math.floor(a1)))
+    local v2 = v1 // 86400
+    local v3 = v1 % 86400 // 3600
+    local v4 = v1 % 3600 // 60
+
+    if v2 > 0 then
+        return (("%*d %*h %*m"):format(v2, v3, v4))
+    end
+
+    if v3 > 0 then
+        return (("%*h %*m %*s"):format(v3, v4, v1 % 60))
+    end
+
+    return (("%*m %*s"):format(v4, v1 % 60))
+end
+
+local function localTime(a1, a2) -- Line: 86; types: a1: number, a2: string
+    return DateTime.fromUnixTimestamp(a1):FormatLocalTime(a2, "en-us")
+end
+
+local function paintTime() -- Line: 90; upvalues: u119 (ref), u89 (val), u120 (ref)
+    local v1, v2, v3, v4, v5
+    local ServerTimeNow = workspace:GetServerTimeNow()
+    local v6 = u119 - ServerTimeNow
+
+    if v6 > 0 then
+        v2 = math.max(0, (math.floor(v6)))
+        v3 = v2 // 86400
+        v4 = v2 % 86400 // 3600
+        v5 = v2 % 3600 // 60
+        v1 = if v3 > 0 then
+            ("%*d %*h %*m"):format(v3, v4, v5)
+        else
+            if not (v4 > 0) then
+                ("%*m %*s"):format(v5, v2 % 60)
+            else
+                ("%*h %*m %*s"):format(v4, v5, v2 % 60)
+        v3 = u119
+        u89.Text = ("⏰ Closes in %* · %*"):format(v1, (DateTime.fromUnixTimestamp(v3):FormatLocalTime("ddd h:mm A", "en-us")))
+
+        return
+    end
+
+    if not (ServerTimeNow < u120) then
+        u89.Text = "⏰ A new week is starting..."
+        return
+    end
+
+    v2 = math.max(0, (math.floor(u120 - ServerTimeNow)))
+    v3 = v2 // 86400
+    v4 = v2 % 86400 // 3600
+    v5 = v2 % 3600 // 60
+    v1 = if v3 > 0 then
+        ("%*d %*h %*m"):format(v3, v4, v5)
+    else
+        if not (v4 > 0) then
+            ("%*m %*s"):format(v5, v2 % 60)
+        else
+            ("%*h %*m %*s"):format(v4, v5, v2 % 60)
+    v3 = u120
+    u89.Text = ("⏰ Ranks final · new week in %* · %*"):format(v1, (DateTime.fromUnixTimestamp(v3):FormatLocalTime("ddd h:mm A", "en-us")))
+end
+
+local function paintBands(a1, a2, a3)
+    -- Line: 108
+    -- upvalues: ClanConfig (val), u23 (val), Look (val), Bands (val)
+    -- types: a1: number?, a2: boolean, a3: boolean
+    local v1 = #ClanConfig.weeklyBands
+
+    if not a3 then
+        u23.evenText(Look.rows(Bands, nil, "", true))
+        return
+    end
+
+    u23.evenText(Look.rows(Bands, a1 or v1, if not a2 then "You are here" else "You'd be here", a1 == nil))
+end
+
+local function render(a1)
+    -- Line: 119
+    -- upvalues: u119 (ref), u120 (ref), ClanConfig (val), Hero (val), commas (val), NowTitle (val), NowValue (val)
+    -- upvalues: Look (val), Tiles (val), Next (val), BandsTitle (val), u98 (val), Member (val), u117 (val), u89 (val)
+    -- upvalues: paintTime (val), paintBands (val)
+    local v1
+    local v2 = a1.inClan == true
+    local weekly = a1.weekly or {}
+    local rank = if not v2 then nil else weekly.rank
+    local band = if not v2 then nil else weekly.band
+    local v3 = weekly.rules == "old"
+    u119 = weekly.endsAt or 0
+    u120 = if not weekly.week then 0 else ClanConfig.weekStart(weekly.week + 1)
+    Hero.Value.Text = if not rank then
+        if not band then "—" else "#1000+"
+    else
+        ("#%*"):format((commas(rank)))
+
+    if not v3 then
+        NowTitle.Text = "YOUR REWARD RIGHT NOW"
+        NowValue.Text = if not v2 then "Join a guild" else "Nothing yet"
+        NowValue.Visible = not Look.tiles(Tiles, band)
+        Next.Visible = false
+        BandsTitle.Text = "Rewards by rank"
+    else
+        local v4 = ClanConfig.weekStart(ClanConfig.rewardsFromWeek)
+        local v5 = if not (v4 - workspace:GetServerTimeNow() < 604800) then "MMM D" else "dddd"
+        v1 = DateTime.fromUnixTimestamp(v4):FormatLocalTime(v5, "en-us")
+        NowTitle.Text = ("YOU'D GET FROM %*"):format((string.upper(v1)))
+        NowValue.Text = ("Start %*!"):format(v1)
+        NowValue.Visible = not Look.tiles(Tiles, band)
+        Next.Visible = false
+        BandsTitle.Text = ("Rewards from %*"):format(v1)
+    end
+
+    v1 = u98[if not v2 then "out" else "in"]
+
+    if not v3 or not v2 then
+        Member.Text = v1[1]
+        Member.TextColor3 = v1[2]
+    else
+        Member.Text = "🎁 Everyone in the guild when Weekly Cash closes gets one"
+        Member.TextColor3 = u117
+    end
+
+    Member.Visible = true
+    u89.Visible = u119 > 0
+
+    paintTime()
+    paintBands(band, v3, v2)
+end
+
+local function isShowing() -- Line: 169; upvalues: Panel (val), Week (val)
+    return Panel.overlay.Visible and Week.Visible
+end
+
+function v1.init()
+    -- Line: 173
+    -- upvalues: WeekInfoButton (val), u23 (val), Panel (val), render (val), Week (val), u119 (ref), paintTime (val)
+    WeekInfoButton.Activated:Connect(function() -- Line: 174; upvalues: u23 (upval), Panel (upval), render (upval)
+        u23.click()
+        Panel.showOverlay("Week")
+        render(u23.state)
+    end)
+
+    ;(Week:WaitForChild("GotItButton")).Activated:Connect(function() -- Line: 180; upvalues: u23 (upval), Panel (upval)
+        u23.click()
+        Panel.hideOverlay()
+    end)
+
+    u23.onChanged(function(a1) -- Line: 185; upvalues: Panel (upval), Week (upval), render (upval)
+        local Visible = Panel.overlay.Visible and Week.Visible
+
+        if Visible then
+            render(a1)
+        end
+    end)
+
+    WeekInfoButton.Visible = true
+    task.spawn(function() -- Line: 192; upvalues: Panel (upval), Week (upval), u119 (upval), paintTime (upval)
+        local Visible
+
+        while true do
+            task.wait(1)
+
+            Visible = Panel.overlay.Visible and Week.Visible
+
+            if Visible and u119 > 0 then
+                paintTime()
+            end
+        end
+    end)
+end
+
+return v1
