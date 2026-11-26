@@ -1,0 +1,39 @@
+#1795715484783 FlamedYou2 OK in 0.00s
+FlamedYou2 pets 16/60 (r2 B9 H5) | farm team: Big Goldfish, Big Eagle, Big Kitsune | trades 0 fused 0 | teams are already the best your pets allow
+
+#1795715484783 Lightning_God121 OK in 0.00s
+Lightning_God121 pets 14/60 (r4 B5 H5) | farm team: Kitsune, Big Capybara, Huge Capybara | trades 0 fused 0 | teams are already the best your pets allow
+
+#1795715484783 PINKYSAYSG OK in 0.00s
+PINKYSAYSG pets 15/60 (r5 B8 H2) | farm team: Big Capybara, Kitsune, Huge Capybara | trades 0 fused 0 | teams rebuilt 11:50
+
+#1795715484783 Trashgame6o9o OK in 0.00s
+Trashgame6o9o pets 10/60 (r2 B4 H4) | farm team: Big Capybara, Kitsune, Huge Capybara | trades 0 fused 0 | teams are already the best your pets allow
+
+#1795715484783 o_oFlame3 OK in 0.00s
+o_oFlame3 pets 80/210 (r10 B24 H46) | farm team: Huge Capybara, Big Capybara, Huge Kitsune, Huge Eagle, Huge Goldfish, Huge Star Whale | trades 13 fused 18 | teams are already the best your pets allow
+   owes	PINKYSAYSG	1	Huge	Goat
+   owes	Trashgame6o9o	1	Huge	Goat
+   owes	trashgame6o9	1	Huge	Goat
+  	11:48:32 TEAM PETS: owe Trashgame6o9o a Huge Goat for its Bigs
+  	11:48:32 TEAM TRADE with Trashgame6o9o: got 4, gave 1
+  	11:48:35 TEAM FUSE: 3 Big Goat -> Huge Goat (owed to an alt)
+  	11:49:00 TEAM PETS: owe PINKYSAYSG a Huge Goat for its Bigs
+  	11:49:00 TEAM TRADE with PINKYSAYSG: got 4, gave 0
+  	11:49:06 TEAM FUSE: 3 Big Goat -> Huge Goat (owed to an alt)
+  	11:49:31 TEAM PETS: owe PINKYSAYSG a Huge Capybara for its Bigs
+  	11:49:31 TEAM TRADE with PINKYSAYSG: got 4, gave 4
+  	11:49:33 TEAM FUSE: 3 Big Capybara -> Huge Capybara (owed to an alt)
+  	11:49:51 TEAM PETS: owe PINKYSAYSG a Huge Goat for its Bigs
+  	11:49:51 TEAM TRADE with PINKYSAYSG: got 3, gave 2
+  	11:49:59 TEAM FUSE: 3 Big Goat -> Huge Goat (owed to an alt)
+  	11:50:24 TEAM TRADE with FlamedYou2: got 3, gave 0
+  	11:50:31 TEAM FUSE: 3 Big Kangaroo -> Huge Kangaroo (Huge stock)
+  	11:50:49 TEAM TRADE with trashgame6o9: got 2, gave 1
+  	11:51:01 TEAM TRADE with Lightning_God121: got 3, gave 0
+  	11:51:21 TEAM PETS: owe trashgame6o9 a Huge Goat for its Bigs
+  	11:51:21 TEAM TRADE with trashgame6o9: got 3, gave 0
+  	11:51:24 TEAM FUSE: 3 Big Goat -> Huge Goat (owed to an alt)
+
+#1795715484783 trashgame6o9 OK in 0.00s
+trashgame6o9 pets 15/60 (r3 B9 H3) | farm team: Kitsune, Huge Capybara, Big Star Whale | trades 0 fused 0 | teams are already the best your pets allow
