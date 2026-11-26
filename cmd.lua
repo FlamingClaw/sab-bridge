@@ -1,16 +1,14 @@
---id:1795726337664
---to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local H = game:GetService("HttpService")
-local SI = require(RS.Modules.SquishyInfo)
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = v and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
-local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
-print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
-print(table.concat(l, ", "))
-local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
-local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
-local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
-local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
+--id:1795726464618
+--to:all
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/9af4f50d284e780f2faec0b3d7abbb8ac7a62f53/"
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end) -- (kills the running CHURN, starts the new one)
+  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local SAB, T = G.SAB, G.SAB_TEAM
+print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| sellOn", tostring(T.sellOn), "| running", tostring(SAB.S.running), "| CHURN", tostring((SAB.U and SAB.U.title and "") or ""), getgenv().SAB and "loaded" or "")
