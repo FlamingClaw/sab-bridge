@@ -1,3 +1,6 @@
---id:1795724251365
+--id:1795724343199
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/bded5f55955a99004ff6b55e0cafe6fce58df7f2/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local t = {} for k, v in pairs(SAB.CFG.Targets) do if v then t[#t+1] = k end end table.sort(t)
+local e = 0 for _, l in ipairs(T.log) do if l:lower():find("error") then e = e + 1 end end
+print(B.me, "takes", tostring(T.takes), "| targets", table.concat(t, ","), "| Best", SAB.CFG.Best, "| free", tostring(T.peers and nil), "| mode", T.mode, "| errors", e)
