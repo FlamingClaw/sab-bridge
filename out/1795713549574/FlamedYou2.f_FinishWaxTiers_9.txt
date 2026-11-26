@@ -1,0 +1,43 @@
+ReplicatedStorage.Modules.FinishWaxTiers
+-- Script path: game:GetService("ReplicatedStorage").Modules.FinishWaxTiers
+-- Decompile time: 0.57 ms
+
+local u0 = {
+    Bands = {
+        {maxWaxes = 6, product = 3729573529},
+        {maxWaxes = 12, product = 3729574186},
+        {maxWaxes = 18, product = 3729574207},
+    },
+}
+
+function u0.productFor(a1) -- Line: 35; upvalues: u0 (val); types: a1: number
+    if a1 <= 0 then
+        return nil
+    end
+
+    for i, j in u0.Bands do
+        if a1 <= j.maxWaxes then
+            return j.product
+        end
+    end
+
+    return u0.Bands[#u0.Bands].product
+end
+
+u0.Legacy = {
+    3729573532,
+    3729574179,
+    3729574183,
+    3729465075,
+    3729573535,
+    3729574189,
+    3729574193,
+    3729574195,
+    3729574200,
+    3729574204,
+    3729574205,
+    3729574182,
+    3729574191,
+}
+
+return u0
