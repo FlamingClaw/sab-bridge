@@ -1,0 +1,489 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.PetHandler.Meadow
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.PetHandler.Meadow
+-- Decompile time: 11.54 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local PetInfo = require(Modules:WaitForChild("PetInfo"))
+local PrettyNumber = require(Modules:WaitForChild("PrettyNumber"))
+local u36 = ReplicatedStorage:WaitForChild("Assets")
+local Pets = u36:WaitForChild("Pets")
+local PetTemplates = u36:WaitForChild("PetTemplates")
+local PetMeadowSpawns = ReplicatedStorage:WaitForChild("PetMeadowSpawns")
+local PetRequest = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PetRequest")
+local u65 = require(script.Parent:WaitForChild("Panel"))
+local Walker = require(script.Parent:WaitForChild("Walker"))
+local Fx = require(script.Parent:WaitForChild("Fx"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local PlotPets = require(script.Parent:WaitForChild("PlotPets"))
+local Adopt = require(script.Parent:WaitForChild("Adopt"))
+local PetMeadow = workspace:WaitForChild("PetMeadow")
+local SpawnArea = PetMeadow:WaitForChild("SpawnArea")
+local TimerText = (((PetMeadow:WaitForChild("Stall")):WaitForChild("Label")):WaitForChild("Billboard")):WaitForChild("TimerText")
+local u131 = {}
+local u132 = {}
+local u133 = nil
+local u134 = false
+
+local function now() -- Line: 62
+    return workspace:GetServerTimeNow()
+end
+
+local function clock(a1) -- Line: 67; types: a1: number
+    local v1 = math.max(0, (math.floor(a1)))
+    return string.format("%dm %02ds", v1 // 60, v1 % 60)
+end
+
+local function randomPoint() -- Line: 73; upvalues: SpawnArea (val)
+    local Size = SpawnArea.Size
+    return (SpawnArea.CFrame * CFrame.new((Vector3.new((math.random() - 0.5) * Size.X, 0, (math.random() - 0.5) * Size.Z)))).Position
+end
+
+local function spotOf(a1) -- Line: 81
+    return a1.walker.target or a1.walker.position
+end
+
+local function openSpot(a1) -- Line: 86; upvalues: randomPoint (val), u132 (val)
+    local v1, v2, v3, v4
+    local v5 = randomPoint()
+    local v6 = -1
+
+    for i = 1, 12 do
+        v2 = randomPoint()
+        v3 = (1 / 0)
+        v4 = nil
+        v1 = nil
+
+        for j, k in u132, v4, v1 do
+            if k ~= a1 and not k.adopted then
+                v3 = math.min(v3, (((k.walker.target or k.walker.position) - v2) * Vector3.new(1, 0, 1)).Magnitude)
+            end
+        end
+
+        if v3 >= 4.5 then
+            return v2
+        end
+
+        if v6 < v3 then
+            v5 = v2
+            v6 = v3
+        end
+    end
+
+    return v5
+end
+
+local function playerNear(a1) -- Line: 112; upvalues: LocalPlayer (val); types: a1: vector
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+    local v1 = false
+
+    if HumanoidRootPart ~= nil then
+        v1 = ((HumanoidRootPart.Position - a1) * Vector3.new(1, 0, 1)).Magnitude <= 8
+    end
+
+    return v1
+end
+
+function u131.makeModel(a1, a2)
+    -- Line: 120
+    -- upvalues: Pets (val), PetInfo (val), u133 (ref)
+    -- types: a1: string, a2: string
+    local v1 = Pets[a1]:Clone()
+    local v2 = PetInfo.Variants[a2]
+
+    if v2 then
+        v1:ScaleTo((v1:GetScale()) * v2.scale)
+    end
+
+    v1.Parent = u133
+
+    return v1
+end
+
+local function refreshCard(a1)
+    -- Line: 133
+    -- upvalues: u134 (ref), Data (val), LocalPlayer (val), PetInfo (val)
+    -- types: a1: table
+    local near = a1.near and not u134 and not a1.adopted
+
+    if near then
+        local Attribute = a1.spawn:GetAttribute("Pet")
+        local v1 = Data.get(LocalPlayer)
+        local v2 = PetInfo.isMaxedFor(v1, PetInfo.maxedGroups(v1), Attribute, nil)
+        local BoostLabel = (a1.billboard:FindFirstChild("Card")):FindFirstChild("BoostLabel")
+        BoostLabel.Text = (PetInfo.describe(Attribute, a1.spawn:GetAttribute("Variant") or ""))
+            .. (if not v2 then
+                ""
+            else
+                ("\n<font color=\"#FFB25A\">%*</font>"):format((PetInfo.capText(PetInfo.capGroup(Attribute), v1))))
+    end
+
+    a1.billboard.Enabled = near
+end
+
+local function markAdopted(a1) -- Line: 151; upvalues: refreshCard (val); types: a1: table
+    a1.adopted = true
+    a1.prompt.Enabled = false
+
+    refreshCard(a1)
+
+    for i, j in a1.model:GetDescendants() do
+        if j:IsA("BasePart") then
+            j.LocalTransparencyModifier = 1
+        elseif j:IsA("ParticleEmitter") then
+            j.Enabled = false
+        end
+    end
+end
+
+local function adopt(a1)
+    -- Line: 165
+    -- upvalues: u132 (val), Fx (val), PetRequest (val), u65 (val)
+    -- types: a1: string
+    local v1 = u132[a1]
+
+    if v1 and not v1.adopted then
+        v1.prompt.Enabled = false
+        local success, err = pcall(PetRequest.InvokeServer, PetRequest, "adopt", a1)
+
+        if not success then
+            warn((("Pet adopt failed: %*"):format(err)))
+
+            err = nil
+        end
+
+        if typeof(err) ~= "table" or not err.ok then
+            if u132[a1] and not u132[a1].adopted then
+                v1.prompt.Enabled = true
+            end
+
+            Fx.play("FailedSound")
+            Fx.alert(if typeof(err) ~= "table" then "Couldn't adopt, try again!" else if not err.reason then "Couldn't adopt, try again!" else err.reason)
+
+            if typeof(err) == "table" and err.bagFull then
+                u65.promptSpace("owned")
+            end
+        end
+
+        return
+    end
+
+    Fx.alert("You already adopted this one!")
+end
+
+local function wander(a1) -- Line: 199; upvalues: LocalPlayer (val), openSpot (val); types: a1: table
+    local Character, HumanoidRootPart, position, v1
+    task.wait(math.random() * 7)
+
+    local v2 = a1
+
+    while v2.model.Parent do
+        if not v2.walker:isPaused() and not v2.walker:isWalking() then
+            position = v2.walker.position
+            Character = LocalPlayer.Character
+            HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+            v1 = false
+
+            if HumanoidRootPart ~= nil then
+                v1 = ((HumanoidRootPart.Position - position) * Vector3.new(1, 0, 1)).Magnitude
+                    <= 8
+            end
+
+            if not v1 then
+                v2.walker:walkTo(openSpot(v2), 2 + (math.random()) * 0.7999999999999998)
+            end
+        end
+
+        task.wait(7 + math.random() * 5)
+    end
+end
+
+local function addSpawn(a1)
+    -- Line: 211
+    -- upvalues: PetInfo (val), u132 (val), u131 (val), Walker (val), openSpot (val), PetTemplates (val), Fx (val)
+    -- upvalues: PrettyNumber (val), u36 (val), adopt (val), refreshCard (val), LocalPlayer (val), markAdopted (val)
+    -- upvalues: wander (val)
+    -- types: a1: userdata
+    if not a1:IsA("Configuration") then
+        return
+    end
+
+    local Attribute = a1:GetAttribute("Pet")
+    local v1 = a1:GetAttribute("Variant") or ""
+    local v2 = PetInfo.Pets[Attribute]
+
+    if v2 and not u132[a1.Name] then
+        local v3 = u131.makeModel(Attribute, v1)
+        local Body = v3:WaitForChild("Body")
+        local v4 = Walker.new(v3, (openSpot()))
+        local v5 = PetTemplates.PetPenCard:Clone()
+        local Card = v5:WaitForChild("Card")
+        local BoostLabel = Card:WaitForChild("BoostLabel")
+        BoostLabel.Text = PetInfo.describe(Attribute, v1)
+        local v6 = Card:WaitForChild("RarityLabel")
+        local rarity_2 = if v1 == "" then v2.rarity else ("%* %*"):format(v1, v2.rarity)
+        v6.Text = rarity_2
+
+        Fx.applyRarity(v6, v2.rarity)
+
+        local PriceLabel = Card:WaitForChild("PriceLabel")
+        PriceLabel.Text = ("$%*"):format((PrettyNumber(v2.price)))
+        v5.StudsOffsetWorldSpace = Vector3.new(0, v3:GetExtentsSize().Y * 0.5 + 3.4, 0)
+        v5.Adornee = Body
+        v5.Enabled = false
+        v5.Parent = Body
+        local v7 = u36:WaitForChild("FinishWaxPrompt"):Clone()
+        v7.Name = "AdoptPrompt"
+        v7.ActionText = ("Adopt  $%*"):format((PrettyNumber(v2.price)))
+        v7.ObjectText = (if v1 == "" then "" else ("%* "):format(v1)) .. v2.displayName
+        v7.HoldDuration = 0
+        v7.MaxActivationDistance = 9
+        v7.Enabled = true
+        v7.KeyboardKeyCode = Enum.KeyCode.F
+        v7.GamepadKeyCode = Enum.KeyCode.ButtonY
+        v7.Parent = Body
+        v1 = Body:FindFirstChild("PetPrompt")
+
+        if v1 then
+            v1:Destroy()
+        end
+
+        local u141 = {
+            adopted = false,
+            near = false,
+            spawn = a1,
+            model = v3,
+            walker = v4,
+            billboard = v5,
+            prompt = v7,
+        }
+        u132[a1.Name] = u141
+
+        v7.Triggered:Connect(function() -- Line: 274; upvalues: adopt (upval), a1 (val)
+            adopt(a1.Name)
+        end)
+
+        v7.PromptShown:Connect(function() -- Line: 278; upvalues: u141 (val), refreshCard (upval)
+            u141.near = true
+            refreshCard(u141)
+        end)
+
+        v7.PromptHidden:Connect(function() -- Line: 283; upvalues: u141 (val), refreshCard (upval)
+            u141.near = false
+            refreshCard(u141)
+        end)
+
+        if not a1:GetAttribute((("A_%*"):format(LocalPlayer.UserId))) then
+            Fx.sparkle(v4.position + Vector3.new(0, 1, 0), Fx.rarityColor(v2.rarity), 18)
+            v4:jump(1.4, 0.4)
+        else
+            markAdopted(u141)
+        end
+
+        task.spawn(wander, u141)
+    end
+end
+
+local function removeSpawn(a1) -- Line: 298; upvalues: u132 (val), Fx (val); types: a1: userdata
+    local v1 = u132[a1.Name]
+
+    if not v1 then
+        return
+    end
+
+    u132[a1.Name] = nil
+
+    if not v1.adopted then
+        Fx.sparkle(v1.walker.position + Vector3.new(0, 1, 0), Color3.new(1, 1, 1), 12)
+    end
+
+    v1.walker:destroy()
+    v1.model:Destroy()
+end
+
+function u131.onAdopted(a1, a2, a3, a4, a5)
+    -- Line: 313
+    -- upvalues: u132 (val), SpawnArea (val), Players (val), LocalPlayer (val), markAdopted (val), Adopt (val)
+    -- upvalues: Data (val), PlotPets (val), u131 (val), Walker (val), Fx (val), PetInfo (val), PetTemplates (val)
+    -- types: a1: number, a2: string, a3: string, a4: string, a5: string
+    local v1 = u132[a2]
+    local position = if not v1 then SpawnArea.Position else v1.walker.position
+    local PlayerByUserId = Players:GetPlayerByUserId(a1)
+
+    if a1 == LocalPlayer.UserId then
+        if v1 then
+            markAdopted(v1)
+        end
+
+        Adopt.show(a4, a5, a3)
+    end
+
+    v1 = PlayerByUserId and Data.plot(PlayerByUserId)
+    local Plate = v1 and v1:FindFirstChild("Plate")
+
+    if PlayerByUserId and Plate then
+        local Position = PlotPets.homeSpot(PlayerByUserId)
+
+        if not Position then
+            Position = Plate.Position
+        end
+
+        PlotPets.expect(a1, a3)
+
+        local u84 = u131.makeModel(a4, a5)
+        local u95 = Walker.new(u84, position)
+
+        u95:jump(2, 0.5)
+        Fx.sparkle(position + Vector3.new(0, 1.5, 0), Fx.rarityColor(PetInfo.Pets[a4].rarity), 30)
+
+        local u118 = PetTemplates.PetBillboard:Clone()
+        local NameLabel = u118:WaitForChild("NameLabel")
+        NameLabel.Text = PetInfo.Pets[a4].displayName
+        local RarityLabel = u118:WaitForChild("RarityLabel")
+        RarityLabel.Visible = false
+        local TimerLabel = u118:WaitForChild("TimerLabel")
+        TimerLabel.Text = ("to %*'s plot!"):format(PlayerByUserId.DisplayName)
+        local TimerLabel_2 = u118:WaitForChild("TimerLabel")
+        TimerLabel_2.TextColor3 = Color3.new(1, 1, 1)
+        local PriceLabel = u118:WaitForChild("PriceLabel")
+        PriceLabel.Visible = false
+        u118.StudsOffsetWorldSpace = Vector3.new(0, u84:GetExtentsSize().Y * 0.5 + 2.1, 0)
+        u118.MaxDistance = 120
+        u118.Parent = u84:WaitForChild("Body")
+        local u180 = math.max(6, (Position - position).Magnitude / PetInfo.WalkSeconds)
+
+        task.spawn(function() -- Line: 357; upvalues: u84 (val), u95 (val), Fx (upval)
+            while u84.Parent do
+                if not u95:isWalking() then
+                    break
+                end
+
+                Fx.sparkle(u95.position + Vector3.new(0, 0.6000000238418579, 0), Color3.fromRGB(255, 240, 180), 4)
+                task.wait(0.35)
+            end
+        end)
+
+        task.delay(
+            0.5,
+            function()
+                -- Line: 365
+                -- upvalues: u95 (val), Position (val), u180 (val), u118 (val), Fx (upval), PetInfo (upval), a4 (val)
+                -- upvalues: u84 (val), a1 (val), LocalPlayer (upval), a5 (val), PlotPets (upval), a3 (val)
+                u95:travel(
+                    Position,
+                    u180,
+                    function()
+                        -- Line: 366
+                        -- upvalues: u118 (upval), Fx (upval), u95 (upval), PetInfo (upval), a4 (upval), u84 (upval)
+                        -- upvalues: a1 (upval), LocalPlayer (upval), a5 (upval), PlotPets (upval), a3 (upval)
+                        u118:Destroy()
+                        Fx.sparkle(u95.position + Vector3.new(0, 1.5, 0), Fx.rarityColor(PetInfo.Pets[a4].rarity), 26)
+                        Fx.play("SquishyPopSound", 1.2, 0.6, u84:FindFirstChild("Body"))
+                        u95:jump(1.8, 0.45)
+
+                        if a1 == LocalPlayer.UserId then
+                            local alert = Fx.alert
+                            local v1 = a4
+                            local displayName = PetInfo.Pets[v1].displayName
+                            local v2 = a5
+
+                            alert((("Your %* made it home! %*"):format(displayName, (PetInfo.describe(a4, v2)))))
+                        end
+
+                        PlotPets.receive(a1, a3, u84, u95)
+                    end
+                )
+            end
+        )
+    end
+end
+
+function u131.setLabelsHidden(a1)
+    -- Line: 381
+    -- upvalues: u134 (ref), u132 (val), refreshCard (val)
+    -- types: a1: boolean
+    u134 = a1
+
+    for i, j in u132 do
+        refreshCard(j)
+    end
+end
+
+function u131.current() -- Line: 390; upvalues: u132 (val)
+    local v1 = {}
+
+    for i, j in u132 do
+        table.insert(
+            v1,
+            {
+                name = j.spawn:GetAttribute("Pet"),
+                variant = j.spawn:GetAttribute("Variant") or "",
+                adopted = j.adopted,
+            }
+        )
+    end
+
+    return v1
+end
+
+function u131.secondsToNext() -- Line: 404; upvalues: PetMeadowSpawns (val)
+    local Attribute = PetMeadowSpawns:GetAttribute("NextSpawnAt")
+
+    if typeof(Attribute) == "number" then
+        return (math.max(0, Attribute - (workspace:GetServerTimeNow())))
+    end
+
+    return 0
+end
+
+function u131.init()
+    -- Line: 410
+    -- upvalues: u133 (ref), PlotPets (val), u131 (val), PetMeadowSpawns (val), addSpawn (val), removeSpawn (val)
+    -- upvalues: RunService (val), u132 (val), TimerText (val)
+    u133 = Instance.new("Folder")
+    u133.Name = "PetModels"
+    u133.Parent = workspace
+
+    PlotPets.setModelMaker(u131.makeModel)
+
+    for i, j in PetMeadowSpawns:GetChildren() do
+        task.spawn(addSpawn, j)
+    end
+
+    PetMeadowSpawns.ChildAdded:Connect(addSpawn)
+    PetMeadowSpawns.ChildRemoved:Connect(removeSpawn)
+
+    local u37 = 0
+    RunService.Heartbeat:Connect(function()
+        -- Line: 427
+        -- upvalues: u37 (ref), u132 (upval), u131 (upval), TimerText (upval)
+        local Attribute, TimerLabel, v1
+        local v2 = os.clock()
+
+        if v2 < u37 then
+            return
+        end
+
+        u37 = v2 + 0.25
+        local ServerTimeNow = workspace:GetServerTimeNow()
+
+        for i, j in u132 do
+            Attribute = j.spawn:GetAttribute("ExpiresAt")
+            TimerLabel = j.billboard:FindFirstChild("TimerLabel", true)
+
+            if TimerLabel and typeof(Attribute) == "number" then
+                v1 = math.max(0, (math.floor(Attribute - ServerTimeNow)))
+                TimerLabel.Text = ("⏰ %*"):format((string.format("%dm %02ds", v1 // 60, v1 % 60)))
+            end
+        end
+
+        v2 = math.max(0, (math.floor((u131.secondsToNext()))))
+        TimerText.Text = string.format("New pet in %d:%02d", v2 // 60, v2 % 60)
+    end)
+end
+
+return u131
