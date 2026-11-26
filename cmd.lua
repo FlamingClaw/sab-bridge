@@ -1,10 +1,7 @@
---id:1795679406603
---to:FlamedYou2
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-task.spawn(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))() end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 110 do task.wait(1) end
-task.wait(5)
-local T = G.SAB_TEAM
-print(B.me, G.SAB_ALT_BOOT and "booted" or "TIMEOUT", "ref", tostring(G.SAB_ALT_REF):sub(1, 8), "| CHURN", G.SAB and G.SAB.S.running, "| team", T and ("v" .. T.version .. " " .. T.role .. ": " .. tostring(T.mode)))
+--id:1795679459730
+--to:Lightning_God121
+local T = getgenv().SAB_TEAM
+local P = T.refreshPass()
+local st = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state")
+local q = {} for _, x in ipairs(st.quests) do q[#q+1] = ("%s %d/%d%s"):format(x.id, x.progress, x.goal, x.claimed and " c" or (x.done and " D" or "")) end
+print(B.me, "open", P.open, "live", P.live, "points", P.points, "|", table.concat(q, ", "), "| mode", T.mode)
