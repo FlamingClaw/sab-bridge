@@ -1,0 +1,299 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.PitcherHandler
+-- Decompile time: 34.59 ms
+
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local u15 = {"SizzleSound", "GlugSound"}
+local v1 = {}
+local u19 = {}
+local u20 = {}
+
+local function getParts(a1) -- Line: 39; types: a1: userdata
+    local Pitcher = a1:FindFirstChild("Pitcher")
+    local SquishyPlaceHolder = a1:FindFirstChild("SquishyPlaceHolder")
+
+    if Pitcher and Pitcher:IsA("Model") and SquishyPlaceHolder and SquishyPlaceHolder:IsA("BasePart") then
+        return Pitcher, SquishyPlaceHolder
+    end
+
+    return nil, nil
+end
+
+local u25 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function followVolume(a1) -- Line: 51; upvalues: u15 (val), u25 (val); types: a1: userdata
+    if a1:IsA("Sound") and table.find(u15, a1.Name) then
+        local v1 = u25[a1]
+
+        if v1 then
+            v1()
+            return
+        end
+
+        local function apply() -- Line: 62; upvalues: a1 (val)
+            a1.Playing = 0 < a1.Volume
+        end
+
+        u25[a1] = apply
+
+        ;(a1:GetPropertyChangedSignal("Volume")):Connect(apply)
+
+        a1.Playing = 0 < a1.Volume
+    end
+end
+
+local function eachPart(a1, a2) -- Line: 71; upvalues: u20 (val); types: a1: userdata, a2: function
+    local v1
+
+    for i, j in a1:GetDescendants() do
+        v1 = u20[j.Name]
+
+        if v1 and j:IsA("BasePart") then
+            a2(j, v1)
+        end
+    end
+end
+
+local function cancel(a1) -- Line: 81; types: a1: table
+    for i, j in a1.tweens do
+        j:Cancel()
+    end
+
+    table.clear(a1.tweens)
+end
+
+local function nextEnd() -- Line: 90
+    local v1
+    local v2 = workspace:GetServerTimeNow() * 2 % 6.283185307179586
+    local v3 = ((if (if not (0 <= (math.cos(v2))) then -1 else 1) ~= 1 then
+        4.71238898038469
+    else
+        1.5707963267948966)
+        - v2)
+        % 6.283185307179586
+
+    if v3 < 0.2 then
+        v1 = -v1
+        v3 = v3 + 3.141592653589793
+    end
+
+    return v1, v3
+end
+
+local function swing(a1)
+    -- Line: 105
+    -- upvalues: u19 (val), getParts (val), eachPart (val), TweenService (val)
+    -- types: a1: userdata
+    local u2 = u19[a1]
+
+    if not u2 then
+        return
+    end
+
+    u2.queued = false
+
+    for i, j in u2.tweens do
+        j:Cancel()
+    end
+
+    table.clear(u2.tweens)
+
+    local v1, v2 = getParts(a1)
+    local PitcherPouring = v2 and v2:FindFirstChild("PitcherPouring")
+
+    if v1 and v2 and PitcherPouring and PitcherPouring:IsA("Attachment") then
+        local v3
+        local v4 = workspace:GetServerTimeNow() * 2 % 6.283185307179586
+        local v5 = ((if (if not (0 <= (math.cos(v4))) then -1 else 1) ~= 1 then
+            4.71238898038469
+        else
+            1.5707963267948966)
+            - v4)
+            % 6.283185307179586
+
+        if v5 < 0.2 then
+            v3 = -v3
+            v5 = v5 + 3.141592653589793
+        end
+
+        local v6 = v5
+        local Out = if not (v6 <= 1.5707963267948966) then
+            Enum.EasingDirection.InOut
+        else
+            Enum.EasingDirection.Out
+        local u72 = TweenInfo.new(v6 / 2, Enum.EasingStyle.Sine, Out)
+        local WorldCFrame = PitcherPouring.WorldCFrame
+        local u86 = v2.CFrame.RightVector * v3 * 5
+
+        eachPart(
+            v1,
+            function(a1, a2)
+                -- Line: 124
+                -- upvalues: TweenService (upval), u72 (val), WorldCFrame (val), u86 (val), u2 (val)
+                local v1 = TweenService:Create(
+                    a1,
+                    u72,
+                    {CFrame = WorldCFrame * a2 + u86}
+                )
+                table.insert(u2.tweens, v1)
+                v1:Play()
+            end
+        )
+    end
+end
+
+local function queue(a1) -- Line: 132; upvalues: u19 (val), swing (val); types: a1: userdata
+    local v1 = u19[a1]
+
+    if v1 and not v1.queued then
+        v1.queued = true
+        task.defer(swing, a1)
+    end
+end
+
+local function onPouringAdded(a1) -- Line: 140; upvalues: u19 (val), u20 (val), swing (val); types: a1: userdata
+    local v1
+
+    if not u19[a1] then
+        v1 = a1.DescendantAdded:Connect(function(a1_2)
+            -- Line: 143
+            -- upvalues: u20 (upval), a1 (val), u19 (upval), swing (upval)
+            local v1 = a1_2:IsA("BasePart")
+
+            if v1 then
+                v1 = false
+
+                if u20[a1_2.Name] ~= nil then
+                    v1 = a1_2:FindFirstAncestor("Pitcher") ~= nil
+                end
+            end
+
+            if not v1 and a1_2.Name ~= "SquishyPlaceHolder" and a1_2.Name ~= "PitcherPouring" then
+                return
+            end
+
+            local v2 = u19[a1]
+
+            if v2 then
+                if v2.queued then
+                    return
+                end
+
+                v2.queued = true
+                task.defer(swing, a1)
+            end
+        end)
+        u19[a1] = {queued = false, tweens = {}, connection = v1}
+    end
+
+    v1 = u19[a1]
+
+    if v1 then
+        if v1.queued then
+            return
+        end
+
+        v1.queued = true
+        task.defer(swing, a1)
+    end
+end
+
+local function onPouringRemoved(a1)
+    -- Line: 162
+    -- upvalues: u19 (val), getParts (val), eachPart (val)
+    -- types: a1: userdata
+    local v1 = u19[a1]
+
+    if v1 then
+        for i, j in v1.tweens do
+            j:Cancel()
+        end
+
+        table.clear(v1.tweens)
+        v1.connection:Disconnect()
+
+        u19[a1] = nil
+    end
+
+    local v2, v3 = getParts(a1)
+    v1 = v3 and v3:FindFirstChild("PitcherDefault")
+
+    if v2 and v1 and v1:IsA("Attachment") then
+        local WorldCFrame = v1.WorldCFrame
+        eachPart(
+            v2,
+            function(a1, a2) -- Line: 177; upvalues: WorldCFrame (val)
+                a1.CFrame = WorldCFrame * a2
+            end
+        )
+
+        v2.WorldPivot = WorldCFrame
+    end
+end
+
+function v1.init(a1)
+    -- Line: 185
+    -- upvalues: ReplicatedStorage (val), u20 (val), CollectionService (val), onPouringAdded (val)
+    -- upvalues: onPouringRemoved (val), u19 (val), swing (val), followVolume (val)
+    task.spawn(function()
+        -- Line: 187
+        -- upvalues: ReplicatedStorage (upval), u20 (upval), CollectionService (upval), onPouringAdded (upval)
+        -- upvalues: onPouringRemoved (upval), u19 (upval), swing (upval)
+        local v1, v2, v3
+
+        if not game:IsLoaded() then
+            game.Loaded:Wait()
+        end
+
+        local Pitcher = ((((ReplicatedStorage:WaitForChild("Assets")):WaitForChild("Plot")):WaitForChild("WaxStations")):WaitForChild("1")):WaitForChild("Pitcher")
+        local Pivot = Pitcher:GetPivot()
+
+        for i, j in Pitcher:GetDescendants() do
+            if j:IsA("BasePart") then
+                u20[j.Name] = (Pivot:ToObjectSpace(j.CFrame))
+            end
+        end
+
+        for k, n in CollectionService:GetTagged("Pouring") do
+            onPouringAdded(n)
+        end
+
+        ;(CollectionService:GetInstanceAddedSignal("Pouring")):Connect(onPouringAdded)
+        ;(CollectionService:GetInstanceRemovedSignal("Pouring")):Connect(onPouringRemoved)
+
+        while true do
+            v2 = workspace:GetServerTimeNow() * 2 % 6.283185307179586
+            v3 = ((if (if not (0 <= (math.cos(v2))) then -1 else 1) ~= 1 then
+                4.71238898038469
+            else
+                1.5707963267948966)
+                - v2)
+                % 6.283185307179586
+
+            if v3 < 0.2 then
+                v1 = -v1
+                v3 = v3 + 3.141592653589793
+            end
+
+            task.wait(v3 / 2)
+
+            for m in u19 do
+                swing(m)
+            end
+        end
+    end)
+
+    local Plots = workspace:WaitForChild("Plots")
+
+    for i, j in Plots:GetDescendants() do
+        followVolume(j)
+    end
+
+    Plots.DescendantAdded:Connect(followVolume)
+end
+
+return v1
