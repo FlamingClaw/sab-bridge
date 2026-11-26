@@ -1,0 +1,23 @@
+#1795688001794 FlamedYou2 OK in 0.04s
+FlamedYou2	packs	4	/10 | cap	120	| in stack	0	| next pack	$2.1e+19 floor 3	| state keys:	state,ok
+  by rarity:	
+
+#1795688001794 Lightning_God121 OK in 0.04s
+Lightning_God121	packs	3	/10 | cap	115	| in stack	0	| next pack	$1.4e+19 floor 3	| state keys:	state,ok
+  by rarity:	
+
+#1795688001794 PINKYSAYSG OK in 0.04s
+PINKYSAYSG	packs	2	/10 | cap	110	| in stack	0	| next pack	$9.5e+18 floor 3	| state keys:	state,ok
+  by rarity:	
+
+#1795688001794 Trashgame6o9o OK in 0.04s
+Trashgame6o9o	packs	0	/10 | cap	100	| in stack	0	| next pack	$7.5e+13 floor 2	| state keys:	state,ok
+  by rarity:	
+
+#1795688001794 o_oFlame3 OK in 0.05s
+o_oFlame3	packs	10	/10 | cap	150	| in stack	0	| next pack	none	| state keys:	state,ok
+  by rarity:	
+
+#1795688001794 trashgame6o9 OK in 0.05s
+trashgame6o9	packs	0	/10 | cap	100	| in stack	0	| next pack	$7.5e+13 floor 2	| state keys:	state,ok
+  by rarity:	
