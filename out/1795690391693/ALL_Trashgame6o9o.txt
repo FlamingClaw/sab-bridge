@@ -1,0 +1,52 @@
+#1795690391693 FlamedYou2 ERROR in 0.13s
+FlamedYou2 | CHURN true on pad: Dubai Butter [Legendary] - not ticked | sell (pulls go on), campfire on
+ERROR: cmd1795690391693:11: attempt to call a nil value
+loadstring:456
+cmd1795690391693:11
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795690391693 Lightning_God121 ERROR in 0.13s
+Lightning_God121 | CHURN true no result on pad (auto-roll running) | sell (pulls go on), campfire on
+ERROR: cmd1795690391693:11: attempt to call a nil value
+loadstring:456
+cmd1795690391693:11
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795690391693 PINKYSAYSG ERROR in 0.13s
+PINKYSAYSG | CHURN true cash short: have $31.99Qi, price ~$156.25Qi | sell (pulls go on), campfire waits
+ERROR: cmd1795690391693:11: attempt to call a nil value
+loadstring:456
+cmd1795690391693:11
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795690391693 Trashgame6o9o ERROR in 0.13s
+Trashgame6o9o | CHURN true on pad: Mochi Butter [Mythic] - not ticked | sell (pulls go on), campfire on
+ERROR: cmd1795690391693:11: attempt to call a nil value
+loadstring:456
+cmd1795690391693:11
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795690391693 o_oFlame3 ERROR in 0.13s
+o_oFlame3 | CHURN true Dotonbori Crate waiting - opening it | feeding Lightning_God121
+ERROR: cmd1795690391693:11: attempt to call a nil value
+loadstring:456
+cmd1795690391693:11
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795690391693 trashgame6o9 ERROR in 0.13s
+trashgame6o9 | CHURN true no result on pad (auto-roll running) | keep+wax (quest), campfire waits
+ERROR: cmd1795690391693:11: attempt to call a nil value
+loadstring:456
+cmd1795690391693:11
+loadstring:456
+loadstring:456 function runCmd
