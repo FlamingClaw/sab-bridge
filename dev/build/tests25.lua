@@ -197,6 +197,43 @@ S.gift_nosell = function()
     expect(SAB.S.running, "the window and the farm keep running")
 end
 
+S.robux_guard = function() -- no Robux prompt ever reaches Roblox while the farm runs
+    local W, SAB = setup({})
+    start(SAB)
+    sim(2)
+    local plr = game:GetService("Players").LocalPlayer
+    -- the game's own buttons (an empty golden pull, the Auto Roll pass) and its Robux remotes
+    W.mps:PromptProductPurchase(plr, 123)
+    W.mps:PromptGamePassPurchase(plr, 456)
+    W.rTimeSkip:FireServer(1)
+    W.rFinishOffer:FireServer()
+    -- and an ordinary remote still goes through
+    W.evGift:FireServer("x")
+    local robux, other = 0, 0
+    for _, c in ipairs(SERVER_CALLS) do
+        if c.name == "MarketplaceService" or c.name == "PromptTimeSkip" or c.name == "FinishWaxOffer" then robux = robux + 1 end
+        if c.name == "GiftReceived" then other = other + 1 end
+    end
+    expect(robux == 0, "no Robux prompt went out (" .. robux .. " did)")
+    expect(other == 1, "an ordinary remote still went out")
+    sim(7)
+    local logged = false
+    for _, l in ipairs(SAB.logAll) do if has(type(l) == "table" and (l.t or "") or tostring(l), "ROBUX PROMPT BLOCKED") then logged = true end end
+    expect(logged, "the log says a Robux prompt was stopped")
+    expect(SAB.S.running, "and the farm carries on")
+end
+S.robux_guard_kill = function() -- KILL takes the guard away with the rest of the farm
+    local W, SAB = setup({})
+    start(SAB)
+    sim(2)
+    click(SAB.U.killB)
+    sim(5)
+    W.mps:PromptProductPurchase(game:GetService("Players").LocalPlayer, 123)
+    local robux = 0
+    for _, c in ipairs(SERVER_CALLS) do if c.name == "MarketplaceService" then robux = robux + 1 end end
+    expect(robux == 1, "after KILL the game's prompt is its own business again")
+end
+
 S.wax_check = function() -- the core promise: what is in hand is checked at the station
     local W, SAB = setup({})
     W.putOnPad("ApplePieButter")

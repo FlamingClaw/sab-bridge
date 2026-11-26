@@ -454,8 +454,14 @@ function buildWorld(o)
     local terr = mkp("Terrain", "Terrain", ws)
     terr._p.Decoration = true
     W.terrain, W.lighting = terr, light
+    -- Robux prompts: the game's scripts call these through __namecall like any method
+    local mps = mkp("MarketplaceService", "MarketplaceService", game_)
+    for _, m in ipairs({ "PromptProductPurchase", "PromptGamePassPurchase", "PromptPurchase" }) do
+        mps._p[m] = function(self, ...) return VIA_HOOK(m, self, ...) end -- (defined further down)
+    end
+    W.mps = mps
     GAME_SERVICES = { Workspace = ws, ReplicatedStorage = rs, Players = players, UserInputService = uis, VirtualUser = vu,
-        HttpService = http, RunService = runs, Stats = stats, Lighting = light }
+        HttpService = http, RunService = runs, Stats = stats, Lighting = light, MarketplaceService = mps }
     ws._p.FallenPartsDestroyHeight = -500
     task.spawn(function() -- a frame every 0.05 s, for anything tied to Heartbeat
         while true do task.wait(0.05) runs.Heartbeat:Fire(0.05) end
@@ -494,6 +500,8 @@ function buildWorld(o)
     W.evInit = mkp("RemoteEvent", "InitSquishy", remotes)
     W.evCrate = mkp("RemoteEvent", "CrateUpdate", remotes)
     W.evGift = mkp("RemoteEvent", "GiftReceived", remotes)
+    W.rTimeSkip = mkp("RemoteEvent", "PromptTimeSkip", remotes)     -- asks the server for a Robux prompt
+    W.rFinishOffer = mkp("RemoteEvent", "FinishWaxOffer", remotes)
     W.evSell = mkp("RemoteEvent", "SellSquishy", remotes)
     W.evThanks = mkp("RemoteEvent", "GiftThanks", remotes)
     -- AutoRollAction, in one of three plausible designs (o.arProto): "whole" = one message with every
@@ -1160,8 +1168,10 @@ end
 NC = { hook = nil, method = nil, busy = false }
 local function realRemote(m, o, ...)
     SERVER_CALLS[#SERVER_CALLS + 1] = { name = o.Name, method = m, args = { ... }, n = select("#", ...) }
-    if m == "FireServer" and o._fire then return o._fire(...) end
-    if m == "InvokeServer" and o._invoke then return o._invoke(...) end
+    local okF, fire = pcall(function() return o._fire end)     -- a remote with no server side: just recorded
+    local okI, invoke = pcall(function() return o._invoke end)
+    if m == "FireServer" and okF and fire then return fire(...) end
+    if m == "InvokeServer" and okI and invoke then return invoke(...) end
 end
 local function viaHook(m, o, ...)
     if NC.hook and not NC.busy then
@@ -1173,12 +1183,14 @@ local function viaHook(m, o, ...)
     end
     return realRemote(m, o, ...)
 end
+VIA_HOOK = viaHook
 function METHODS.FireServer(o, ...) return viaHook("FireServer", o, ...) end
 function METHODS.InvokeServer(o, ...) return viaHook("InvokeServer", o, ...) end
-function hookmetamethod(obj, name, fn)
+function hookmetamethod(obj, name, fn) -- chains like a real executor: the old hook is what you get back
     if name ~= "__namecall" then return nil end
+    local prev = NC.hook
     NC.hook = fn
-    return function(self, ...) return realRemote(NC.method, self, ...) end
+    return prev or function(self, ...) return realRemote(NC.method, self, ...) end
 end
 function getnamecallmethod() return NC.method end
 function setnamecallmethod(m) NC.method = m end
