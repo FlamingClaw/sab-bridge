@@ -1,0 +1,675 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.GuiHandler
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.GuiHandler
+-- Decompile time: 15.57 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local MainGui = LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local u15 = MainGui:WaitForChild("MoneyStatLabel")
+local TeleportGui = MainGui:WaitForChild("TeleportGui")
+local PlotButton = TeleportGui:WaitForChild("PlotButton")
+local StackButton = TeleportGui:WaitForChild("StackButton")
+local u32 = MainGui:WaitForChild("MoneyGamepassButton")
+local SquishyIndexButton = MainGui:WaitForChild("SquishyIndexButton")
+local SquishyIndexGui = MainGui:WaitForChild("SquishyIndexGui")
+local OfflineInfoGui = MainGui:WaitForChild("OfflineInfoGui")
+local SellButton = MainGui:WaitForChild("SellButton")
+local MoneyValue = LocalPlayer:WaitForChild("MoneyValue")
+local PlotHandler = require(script.Parent:WaitForChild("PlotHandler"))
+local SquishyHandler = require(script.Parent:WaitForChild("SquishyHandler"))
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local u98 = SFX:WaitForChild("UIClickSound"):Clone()
+u98.Parent = workspace
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local PrettyNumber = require(Modules:WaitForChild("PrettyNumber"))
+local Abbreviate = require(Modules:WaitForChild("Abbreviate"))
+local OfflineEarnings = require(Modules:WaitForChild("OfflineEarnings"))
+local GamepassPerks = require(Modules:WaitForChild("GamepassPerks"))
+local Unseat = require(Modules:WaitForChild("Unseat"))
+local SquishyInfo = require(Modules:WaitForChild("SquishyInfo"))
+local PointerUI = require(Modules:WaitForChild("PointerUI"))
+local MoneyMultTiers = require(Modules:WaitForChild("MoneyMultTiers"))
+local u157 = game:GetService("MarketplaceService")
+local Assets = ReplicatedStorage:WaitForChild("Assets")
+
+game:GetService("Lighting")
+
+local u173 = game:GetService("GuiService")
+local u174 = {}
+
+function u174.updateMoneyStatLabel(a1) -- Line: 64; upvalues: u15 (val), PrettyNumber (val), MoneyValue (val)
+    u15.Text = ("$%*"):format((PrettyNumber(MoneyValue.Value)))
+end
+
+function u174.init(a1)
+    -- Line: 68
+    -- upvalues: u174 (val), MoneyValue (val), PlotButton (val), PlotHandler (val), LocalPlayer (val), Unseat (val)
+    -- upvalues: u98 (val), StackButton (val), SquishyHandler (val), Remotes (val), u32 (val), UserInputService (val)
+    -- upvalues: MoneyMultTiers (val), u157 (val), SquishyIndexGui (val), SquishyIndexButton (val), MainGui (val)
+    -- upvalues: SquishyInfo (val), Assets (val), Abbreviate (val), u173 (val), OfflineEarnings (val)
+    -- upvalues: GamepassPerks (val), OfflineInfoGui (val), SellButton (val), PointerUI (val), SFX (val)
+    -- upvalues: RunService (val)
+    u174:updateMoneyStatLabel()
+    MoneyValue.Changed:Connect(u174.updateMoneyStatLabel)
+
+    local u12 = false
+    PlotButton.Activated:Connect(function()
+        -- Line: 75
+        -- upvalues: PlotHandler (upval), LocalPlayer (upval), u12 (ref), Unseat (upval), u98 (upval)
+        if not PlotHandler.PlotModel then
+            return
+        end
+
+        local Character = LocalPlayer.Character
+
+        if not Character then
+            return
+        end
+
+        local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+        if not HumanoidRootPart or u12 then
+            return
+        end
+
+        u12 = true
+        local Spawn = PlotHandler.PlotModel:WaitForChild("Spawn")
+
+        Unseat.release(Character)
+
+        HumanoidRootPart.CFrame = Spawn.CFrame
+        u98:Play()
+        task.wait(0.5)
+
+        u12 = false
+    end)
+
+    PlotButton.MouseEnter:Connect(function() -- Line: 100; upvalues: PlotButton (upval)
+        PlotButton.BackgroundTransparency = 0
+        PlotButton:TweenSize(UDim2.fromScale(0.5, 0.85), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    PlotButton.MouseLeave:Connect(function() -- Line: 105; upvalues: PlotButton (upval)
+        PlotButton.BackgroundTransparency = 0.5
+        PlotButton:TweenSize(UDim2.fromScale(0.4, 0.65), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    local u31 = false
+    local u32_2 = {Tower = "Spiral", Spiral = "Stairs", Stairs = "Stack"}
+
+    local function showStackMode(a1) -- Line: 121; upvalues: StackButton (upval), u32_2 (val)
+        StackButton.TextLabel.Text = u32_2[a1] or "Spiral"
+    end
+
+    local Attribute = LocalPlayer:GetAttribute("StackMode")
+    local TextLabel = StackButton.TextLabel
+    local Tower = u32_2[Attribute] or u32_2.Tower
+    TextLabel.Text = Tower
+
+    ;(LocalPlayer:GetAttributeChangedSignal("StackMode")):Connect(function()
+        -- Line: 126
+        -- upvalues: LocalPlayer (upval), StackButton (upval), u32_2 (val)
+        local Attribute = LocalPlayer:GetAttribute("StackMode")
+        local TextLabel = StackButton.TextLabel
+        local Tower = u32_2[Attribute] or u32_2.Tower
+        TextLabel.Text = Tower
+    end)
+
+    StackButton.Activated:Connect(function()
+        -- Line: 130
+        -- upvalues: PlotHandler (upval), LocalPlayer (upval), SquishyHandler (upval), u31 (ref), Remotes (upval)
+        -- upvalues: StackButton (upval), u32_2 (val), u98 (upval)
+        if not PlotHandler.PlotModel then
+            return
+        end
+
+        local Character = LocalPlayer.Character
+
+        if not Character
+            or not Character:FindFirstChild("HumanoidRootPart")
+            or not SquishyHandler.SquishyStack
+            or u31 then
+            return
+        end
+
+        u31 = true
+        local success, err = pcall(Remotes.ToggleStackSpiral.InvokeServer, Remotes.ToggleStackSpiral)
+
+        if not success then
+            warn((("Stack mode toggle failed: %*"):format(err)))
+
+            u31 = false
+
+            return
+        end
+
+        if err then
+            local TextLabel = StackButton.TextLabel
+            local Tower = u32_2[err] or u32_2.Tower
+            TextLabel.Text = Tower
+        end
+
+        u98:Play()
+        task.wait(0.5)
+
+        u31 = false
+    end)
+
+    StackButton.MouseEnter:Connect(function() -- Line: 165; upvalues: StackButton (upval)
+        StackButton.BackgroundTransparency = 0
+        StackButton:TweenSize(UDim2.fromScale(0.5, 0.85), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    StackButton.MouseLeave:Connect(function() -- Line: 170; upvalues: StackButton (upval)
+        StackButton.BackgroundTransparency = 0.5
+        StackButton:TweenSize(UDim2.fromScale(0.4, 0.65), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    local u74 = false
+    u32.Activated:Connect(function() -- Line: 177; upvalues: u74 (ref), Remotes (upval), u98 (upval)
+        if u74 then
+            return
+        end
+
+        u74 = true
+        Remotes.PromptMultMoneyGamepass:FireServer()
+        u98:Play()
+        task.wait(0.5)
+
+        u74 = false
+    end)
+
+    u32.MouseEnter:Connect(function() -- Line: 191; upvalues: UserInputService (upval), u32 (upval)
+        if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+            return
+        end
+
+        u32.BackgroundTransparency = 0
+        u32:TweenSize(UDim2.fromScale(0.17, 0.1), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    u32.MouseLeave:Connect(function() -- Line: 198; upvalues: u32 (upval)
+        u32.BackgroundTransparency = 0.5
+        u32:TweenSize(UDim2.fromScale(0.15, 0.08), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    local function updateMoneyGamepassButton()
+        -- Line: 203
+        -- upvalues: LocalPlayer (upval), MoneyMultTiers (upval), u32 (upval), u157 (upval)
+        local v1 = (LocalPlayer:GetAttribute("MoneyMultLevel") or 0) + 1
+        local u8 = MoneyMultTiers[v1]
+        u32.Visible = u8 ~= nil
+
+        if not u8 then
+            return
+        end
+
+        u32["2xMoneyLabel"].Text = ("%*x Money"):format(u8.mult)
+        u32.PriceLabel.Text = ""
+        local success, err = pcall(function() -- Line: 216; upvalues: u157 (upval), u8 (val)
+            return u157:GetProductInfoAsync(u8.productId, Enum.InfoType.Product)
+        end)
+
+        if not success then
+            print((("failed to get %*x Money price: %*"):format(u8.mult, err)))
+            return
+        end
+
+        if (LocalPlayer:GetAttribute("MoneyMultLevel") or 0) + 1 ~= v1 then
+            return
+        end
+
+        u32.PriceLabel.Text = ("%* %*"):format(utf8.char(57346), err.PriceInRobux)
+    end
+
+    task.spawn(updateMoneyGamepassButton)
+    ;(LocalPlayer:GetAttributeChangedSignal("MoneyMultLevel")):Connect(updateMoneyGamepassButton)
+
+    local u121 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util")).newPanel("Index", SquishyIndexGui)
+    SquishyIndexButton.Activated:Connect(function() -- Line: 240; upvalues: u98 (upval), u121 (val)
+        u98:Play()
+        u121.toggle()
+    end)
+
+    for i, j in {SquishyIndexButton, (MainGui:WaitForChild("PetsButton"))} do
+        local Size = j.Size
+        j.MouseEnter:Connect(function() -- Line: 252; upvalues: j (val), Size (val)
+            j:TweenSize(UDim2.fromScale(Size.X.Scale * 1.18, Size.Y.Scale * 1.18), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+        end)
+
+        j.MouseLeave:Connect(function() -- Line: 256; upvalues: j (val), Size (val)
+            j:TweenSize(Size, Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+        end)
+    end
+
+    task.spawn(function()
+        -- Line: 263
+        -- upvalues: SquishyInfo (upval), Remotes (upval), Assets (upval), Abbreviate (upval), SquishyIndexGui (upval)
+        local IncomeLabel_3, NameLabel, ViewportFrame_2, v1, v2
+        local Camera = Instance.new("Camera")
+        Camera.CFrame = (CFrame.new(0, 10, 20))
+            * CFrame.fromEulerAnglesYXZ(-0.4363323129985824, 0, -0.4363323129985824)
+        Camera.Focus = CFrame.new(0, 0, 0)
+        local v3 = {}
+
+        for i, j in SquishyInfo do
+            table.insert(v3, j)
+        end
+
+        table.sort(
+            v3,
+            function(a1, a2) -- Line: 275
+                return a1.price < a2.price
+            end
+        )
+
+        local v4 = Remotes.GetSquishiesDiscovered:InvokeServer()
+        local v5 = {}
+        local v6 = nil
+        local v7 = nil
+
+        for k, n in v3, v6, v7 do
+            local u78 = Assets:WaitForChild("SquishyIndexElement"):Clone()
+            u78.NameLabel.Text = "???"
+
+            if n.incomeType ~= "MultBest" then
+                if n.incomeType ~= "MultBest" then
+                    u78.IncomeLabel.Text = ("$%*/squish"):format((Abbreviate(n.income)))
+                else
+                    u78.IncomeLabel.Text = ("%%%*/squish"):format(n.income * 100)
+                end
+            elseif n.income == 1 then
+                u78.IncomeLabel.Text = "= your best"
+            elseif n.incomeType ~= "MultBest" then
+                u78.IncomeLabel.Text = ("$%*/squish"):format((Abbreviate(n.income)))
+            else
+                u78.IncomeLabel.Text = ("%%%*/squish"):format(n.income * 100)
+            end
+
+            u78.IncomeLabel.Visible = false
+            v5[n.rarity] = (v5[n.rarity] or 0) + 1
+            u78.LayoutOrder = v5[n.rarity]
+                + SquishyIndexGui.ScrollingFrame[("%*Label"):format(n.rarity)].LayoutOrder
+            v1 = Assets.Squishies:FindFirstChild(n.name)
+
+            if v1 then
+                v1 = v1:Clone()
+                v1.SolidWax.Mesh.Transparency = v1.SolidWax:GetAttribute("Transparency") or 0.3
+
+                if v1.Name == "MozzarellaButter" then
+                    v1.Toppings.Left.Mesh.Transparency = 0
+                    v1.Toppings.Right.Mesh.Transparency = 0
+                end
+
+                v1:PivotTo((CFrame.new(0, 0, 0)))
+
+                v1.Parent = u78.ViewportFrame
+                u78.ViewportFrame.CurrentCamera = Camera
+            end
+
+            u78.ViewportFrame.ImageColor3 = Color3.new(0, 0, 0)
+
+            if not Assets.RarityTextLabels[n.rarity].RarityText:FindFirstChildWhichIsA("UIGradient") then
+                u78.BackgroundColor = Assets.RarityTextLabels[n.rarity].RarityText.TextColor
+            else
+                Assets.RarityTextLabels[n.rarity].RarityText:FindFirstChildWhichIsA("UIGradient"):Clone().Parent = u78
+            end
+
+            u78.Name = n.name
+
+            if not v4 then
+                if n.hiddenAfter then
+                    local hiddenAfter = n.hiddenAfter
+                    v2 = true
+
+                    if not (workspace:GetServerTimeNow() < hiddenAfter) then
+                        v2 = u78.ViewportFrame.ImageColor3 == Color3.new(1, 1, 1)
+                    end
+
+                    u78.Visible = v2
+                    ;(SquishyIndexGui:GetPropertyChangedSignal("Visible")):Connect(function()
+                        -- Line: 341
+                        -- upvalues: u78 (val), hiddenAfter (val)
+                        local v1 = true
+
+                        if not ((workspace:GetServerTimeNow()) < hiddenAfter) then
+                            v1 = u78.ViewportFrame.ImageColor3 == Color3.new(1, 1, 1)
+                        end
+
+                        u78.Visible = v1
+                    end)
+                end
+            elseif v4[n.name] then
+                ViewportFrame_2 = u78:WaitForChild("ViewportFrame")
+                ViewportFrame_2.ImageColor3 = Color3.new(1, 1, 1)
+                NameLabel = u78:WaitForChild("NameLabel")
+                NameLabel.Text = n.displayName
+                IncomeLabel_3 = u78:WaitForChild("IncomeLabel")
+                IncomeLabel_3.Visible = true
+            elseif n.hiddenAfter then
+                local hiddenAfter = n.hiddenAfter
+                v2 = true
+
+                if not (workspace:GetServerTimeNow() < hiddenAfter) then
+                    v2 = u78.ViewportFrame.ImageColor3 == Color3.new(1, 1, 1)
+                end
+
+                u78.Visible = v2
+                ;(SquishyIndexGui:GetPropertyChangedSignal("Visible")):Connect(function()
+                    -- Line: 341
+                    -- upvalues: u78 (val), hiddenAfter (val)
+                    local v1 = true
+
+                    if not ((workspace:GetServerTimeNow()) < hiddenAfter) then
+                        v1 = u78.ViewportFrame.ImageColor3 == Color3.new(1, 1, 1)
+                    end
+
+                    u78.Visible = v1
+                end)
+            end
+
+            u78.Parent = SquishyIndexGui:WaitForChild("ScrollingFrame")
+        end
+
+        require(script:WaitForChild("IndexRefresh")).init(SquishyIndexGui)
+        require(script:WaitForChild("IndexRows")).init(SquishyIndexGui)
+    end)
+
+    u173.MenuOpened:Connect(function()
+        -- Line: 358
+        -- upvalues: OfflineEarnings (upval), SquishyHandler (upval), LocalPlayer (upval), GamepassPerks (upval)
+        -- upvalues: OfflineInfoGui (upval), Abbreviate (upval)
+        local v1 = OfflineEarnings.getLeaveScreenPayout(SquishyHandler.SquishyStack, (LocalPlayer:GetAttribute("MoneyMult")) * GamepassPerks.getMoneyMult(LocalPlayer) * (LocalPlayer:GetAttribute("PetOfflineMult") or 1))
+        OfflineInfoGui.EarningsLabel.Text = ("Come Back Tomorrow For <font color = 'rgb(40, 255, 29)'>$%*</font> Offline Earnings!"):format((Abbreviate(v1)))
+        OfflineInfoGui.Visible = true
+    end)
+
+    u173.MenuClosed:Connect(function() -- Line: 370; upvalues: OfflineInfoGui (upval)
+        OfflineInfoGui.Visible = false
+    end)
+
+    local u161 = false
+    local u170 = {}
+
+    for k, n in {
+        "CrateGui",
+        "OfflineEarningsGui",
+        "LuckRollRevealGui",
+        "GiftRevealGui",
+        "RollConfirmGui",
+        "PetAdoptGui",
+        "PetDialogGui",
+    } do
+        table.insert(u170, (MainGui:WaitForChild(n)))
+    end
+
+    local function sellBlocked() -- Line: 413; upvalues: u170 (val)
+        for i, j in u170 do
+            if j.Visible then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    local ContextActionService = game:GetService("ContextActionService")
+    local GuiService = game:GetService("GuiService")
+    local ButtonB = Enum.KeyCode.ButtonB
+
+    local function usingGamepad() -- Line: 433; upvalues: UserInputService (upval)
+        return UserInputService:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+    end
+
+    local ImageLabel = Instance.new("ImageLabel")
+    ImageLabel.Name = "PadHint"
+    ImageLabel.BackgroundTransparency = 1
+    ImageLabel.AnchorPoint = Vector2.new(0, 0.5)
+    ImageLabel.Position = UDim2.fromScale(0.04, 0.5)
+    ImageLabel.Size = UDim2.fromScale(0.6, 0.6)
+    ImageLabel.SizeConstraint = Enum.SizeConstraint.RelativeYY
+    ImageLabel.ZIndex = SellButton.ZIndex + 2
+    ImageLabel.Image = UserInputService:GetImageForKeyCode(ButtonB)
+    ImageLabel.Visible = UserInputService:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+    ImageLabel.Parent = SellButton
+    local Frame = Instance.new("Frame")
+    Frame.Name = "HoldFill"
+    Frame.BackgroundColor3 = Color3.new(1, 1, 1)
+    Frame.BackgroundTransparency = 0.5
+    Frame.BorderSizePixel = 0
+    Frame.Size = UDim2.fromScale(0, 1)
+    Frame.ZIndex = 0
+    Frame.Visible = false
+    SellButton.UICorner:Clone().Parent = Frame
+    Frame.Parent = SellButton
+
+    UserInputService.LastInputTypeChanged:Connect(function()
+        -- Line: 461
+        -- upvalues: ImageLabel (val), UserInputService (upval), ButtonB (val)
+        ImageLabel.Visible = UserInputService:GetLastInputType().Name:sub(1, 7) == "Gamepad"
+        ImageLabel.Image = UserInputService:GetImageForKeyCode(ButtonB)
+    end)
+
+    local function trySell(a1)
+        -- Line: 467
+        -- upvalues: u161 (ref), SellButton (upval), u170 (val), PointerUI (upval), u98 (upval), SFX (upval)
+        -- upvalues: Remotes (upval)
+        -- types: a1: boolean
+        if not u161 and SellButton.Visible then
+            local v1
+
+            for i, j in u170 do
+                if j.Visible then
+                    if true then
+                        return
+                    end
+
+                    if a1 and not PointerUI.isTopmost(SellButton) then
+                        return
+                    end
+
+                    u161 = true
+                    u98:Play()
+
+                    v1 = SFX.BuySound:Clone()
+                    v1.Volume = 0.5
+                    v1.PlayOnRemove = true
+                    v1.Parent = workspace
+
+                    v1:Destroy()
+                    Remotes.SellSquishy:FireServer()
+                    task.wait(0.5)
+
+                    u161 = false
+
+                    return
+                end
+            end
+
+            v1 = false
+
+            if not v1 then
+                if a1 and not PointerUI.isTopmost(SellButton) then
+                    return
+                end
+
+                u161 = true
+                u98:Play()
+
+                v1 = SFX.BuySound:Clone()
+                v1.Volume = 0.5
+                v1.PlayOnRemove = true
+                v1.Parent = workspace
+
+                v1:Destroy()
+                Remotes.SellSquishy:FireServer()
+                task.wait(0.5)
+
+                u161 = false
+            end
+        end
+    end
+
+    local u270 = 0
+
+    local function cancelHold() -- Line: 492; upvalues: u270 (ref), Frame (val)
+        u270 = u270 + 1
+        Frame.Visible = false
+        Frame.Size = UDim2.fromScale(0, 1)
+    end
+
+    local function holdToSell()
+        -- Line: 498
+        -- upvalues: u270 (ref), Frame (val), SellButton (upval), GuiService (val), trySell (val), RunService (upval)
+        local v1
+        u270 = u270 + 1
+        local v2 = u270
+        local v3 = os.clock()
+        Frame.Size = UDim2.fromScale(0, 1)
+        Frame.Visible = true
+
+        while u270 == v2 do
+            if SellButton.Visible and GuiService.SelectedObject == nil then
+                v1 = (os.clock() - v3) / 0.5
+
+                if not (v1 >= 1) then
+                    Frame.Size = UDim2.fromScale(v1, 1)
+                    RunService.RenderStepped:Wait()
+                    continue
+                end
+
+                u270 = u270 + 1
+                Frame.Visible = false
+                Frame.Size = UDim2.fromScale(0, 1)
+
+                trySell(false)
+
+                return
+            end
+
+            u270 = u270 + 1
+            Frame.Visible = false
+            Frame.Size = UDim2.fromScale(0, 1)
+
+            return
+        end
+    end
+
+    local function onSellAction(a1, a2)
+        -- Line: 527
+        -- upvalues: u270 (ref), Frame (val), SellButton (upval), GuiService (val), holdToSell (val)
+        -- types: a1: string
+        if a2 ~= Enum.UserInputState.Begin then
+            u270 = u270 + 1
+            Frame.Visible = false
+            Frame.Size = UDim2.fromScale(0, 1)
+
+            return Enum.ContextActionResult.Pass
+        end
+
+        local ViewportSize = workspace.CurrentCamera.ViewportSize
+        local AbsolutePosition = SellButton.AbsolutePosition
+        local v1 = false
+
+        if AbsolutePosition.Y < ViewportSize.Y then
+            v1 = false
+
+            if 0 < AbsolutePosition.Y + SellButton.AbsoluteSize.Y then
+                v1 = false
+
+                if AbsolutePosition.X < ViewportSize.X then
+                    v1 = 0 < AbsolutePosition.X + SellButton.AbsoluteSize.X
+                end
+            end
+        end
+
+        if GuiService.SelectedObject == nil and SellButton.Visible and v1 then
+            task.spawn(holdToSell)
+            return Enum.ContextActionResult.Sink
+        end
+
+        return Enum.ContextActionResult.Pass
+    end
+
+    local function refreshSell()
+        -- Line: 549
+        -- upvalues: LocalPlayer (upval), SquishyInfo (upval), u270 (ref), Frame (val), SellButton (upval), u170 (val)
+        -- upvalues: ContextActionService (val), onSellAction (val), ButtonB (val)
+        local Attribute = LocalPlayer:GetAttribute("SquishyEquipped")
+        local v1 = Attribute and SquishyInfo[Attribute]
+        u270 = u270 + 1
+        Frame.Visible = false
+        Frame.Size = UDim2.fromScale(0, 1)
+        local v2 = SellButton
+        local v3 = false
+
+        if v1 ~= nil then
+            v3 = false
+
+            if v1.rarity ~= "Limited" then
+                for i, j in u170 do
+                    if j.Visible then
+                        v2.Visible = false
+
+                        if SellButton.Visible then
+                            ContextActionService:BindActionAtPriority("SellHeldButter", onSellAction, false, Enum.ContextActionPriority.Low.Value, ButtonB)
+                            return
+                        end
+
+                        ContextActionService:UnbindAction("SellHeldButter")
+
+                        return
+                    end
+                end
+
+                v3 = true
+            end
+        end
+
+        v2.Visible = v3
+
+        if SellButton.Visible then
+            ContextActionService:BindActionAtPriority("SellHeldButter", onSellAction, false, Enum.ContextActionPriority.Low.Value, ButtonB)
+            return
+        end
+
+        ContextActionService:UnbindAction("SellHeldButter")
+    end
+
+    SellButton.MouseEnter:Connect(function() -- Line: 565; upvalues: SellButton (upval)
+        SellButton.BackgroundTransparency = 0
+        SellButton:TweenSize(UDim2.fromScale(0.25, 0.15), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    SellButton.MouseLeave:Connect(function() -- Line: 570; upvalues: SellButton (upval)
+        SellButton.BackgroundTransparency = 0.5
+        SellButton:TweenSize(UDim2.fromScale(0.2, 0.1), Enum.EasingDirection.InOut, Enum.EasingStyle.Quad, 0.25, true)
+    end)
+
+    SellButton.MouseButton1Down:Connect(function() -- Line: 575; upvalues: trySell (val)
+        trySell(true)
+    end)
+
+    SellButton.Activated:Connect(function(a1)
+        -- Line: 581
+        -- upvalues: GuiService (val), SellButton (upval), trySell (val)
+        -- types: a1: userdata?
+        if a1
+            and a1.UserInputType.Name:sub(1, 7) == "Gamepad"
+            and GuiService.SelectedObject == SellButton then
+            trySell(false)
+        end
+    end)
+
+    refreshSell()
+    ;(LocalPlayer:GetAttributeChangedSignal("SquishyEquipped")):Connect(refreshSell)
+
+    for m, i5 in u170 do
+        (i5:GetPropertyChangedSignal("Visible")):Connect(refreshSell)
+    end
+end
+
+return u174
