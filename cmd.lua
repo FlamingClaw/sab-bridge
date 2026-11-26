@@ -1,13 +1,8 @@
---id:1795689993730
---to:all
-local G = getgenv(); local SAB = G.SAB; local T = G.SAB_TEAM
-local LP = game:GetService("Players").LocalPlayer
-local d = SAB.PX.data() or {}
-local st = select(2, pcall(function() return game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction:InvokeServer("state") end))
-local open = 0 for _, q in ipairs(type(st)=="table" and st.quests or {}) do if not q.done then open = open + 1 end end
-local errs = {} for _, l in ipairs(T.log) do if l:find("error") or l:find("ERR") then errs[#errs+1] = l end end
-print(("%s | CHURN %s %s | %s"):format(B.me, tostring(SAB.S.running), SAB.S.reason, tostring(T.mode)))
-print(("   pass r%s %s pts (%d open) | cash %.3g | stations %s | up %d '%s' | gifts %d/%d | pets %d (%s) | trades sent %d got %d | robux blocked %d | mem %d fps %d"):format(
-  tostring(st.rank), tostring(st.points), open, T.money(), tostring(LP:GetAttribute("WaxStations")), T.up.bought, T.up.msg, T.gifts, T.cas and T.cas.gifts or 0,
-  #(d.pets or {}), tostring(SAB.TM.current()), T.pet.sent, T.pet.got, G.SAB_NOROBUX and G.SAB_NOROBUX.n or -1, SAB.PF.mem or 0, SAB.PF.fps or 0))
-for i = math.max(1, #errs - 2), #errs do print("   ERR", errs[i]) end
+--id:1795690038901
+--to:o_oFlame3
+local T = getgenv().SAB_TEAM
+for _, s in ipairs(T.peers()) do
+  print(("%s fresh=%s st=%s free=%s hold=[%s] cash=%.3g upmax=%s trading=%s wait=%d want=%s"):format(s.name, tostring(s.fresh), tostring(s.stations), tostring(s.free), tostring(s.holding), tonumber(s.cash) or -1, tostring(s.upmax), tostring(s.trading), math.floor((T.feed.wait[s.name] or 0) - os.clock()), tostring(s.want)))
+end
+print("globalWait", math.floor((T.feed.globalWait or 0) - os.clock()), "| held", game:GetService("Players").LocalPlayer:GetAttribute("SquishyEquipped"))
+for i = math.max(1, #T.log - 10), #T.log do print("  ", T.log[i]) end
