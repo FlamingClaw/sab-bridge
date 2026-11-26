@@ -1,0 +1,432 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.WeekCard
+-- Decompile time: 10.62 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local u29 = (Players.LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local ClientEffects = require((ReplicatedStorage:WaitForChild("Packages")):WaitForChild("ClientEffects"))
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local PrettyNumber = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PrettyNumber"))
+local u72 = require(script.Parent:WaitForChild("Data"))
+local Week = (u29:WaitForChild("ClanPopupGui")):WaitForChild("Week")
+local Rays = Week:WaitForChild("Rays")
+local Badge = Week:WaitForChild("Badge")
+local GuildName = Week:WaitForChild("GuildName")
+local Hero = Week:WaitForChild("Hero")
+local Caption = Hero:WaitForChild("Caption")
+local Value = Hero:WaitForChild("Value")
+local u109 = Week:WaitForChild("Band")
+local GotLabel = Week:WaitForChild("GotLabel")
+local Rewards = Week:WaitForChild("Rewards")
+local Tile = Rewards:WaitForChild("Tile")
+local ClaimButton = Week:WaitForChild("ClaimButton")
+local v1 = {RATIO = 0.9, SIZE = UDim2.fromScale(0.72, 0.72)}
+local u132 = {"k", "M", "B", "T", "Qa", "Qn", "Sx", "Sp", "Oc", "N"}
+local u143 = {}
+local v2 = Color3.fromRGB(255, 214, 92)
+local v3 = Color3.fromRGB(255, 240, 170)
+local v4 = Color3.fromRGB(140, 214, 110)
+u143[1] = v2
+u143[2] = v3
+u143[3] = v4
+u143[4] = Color3.fromRGB(255, 255, 255)
+local u168 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u173 = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u178 = TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u185 = SFX:WaitForChild("DoneSound"):Clone()
+u185.Volume = 0.6
+u185.Parent = workspace
+local u194 = SFX:WaitForChild("ConfettiSound"):Clone()
+u194.Volume = 0.5
+u194.Parent = workspace
+local u197 = 0
+local u198 = false
+local u199 = false
+
+local function confetti(a1)
+    -- Line: 85
+    -- upvalues: u194 (val), ClientEffects (val), u29 (val), u143 (val)
+    -- types: a1: number
+    u194:Play()
+    ClientEffects.Confetti.Play({Root = u29, Count = a1, Colors = u143})
+end
+
+local function cashOf(a1) -- Line: 95; upvalues: u132 (val); types: a1: string
+    local v1, v2 = string.match(a1, "^%$([%d%.]+)(%a*)$")
+    local v3 = v1 and tonumber(v1)
+
+    if not v3 then
+        return nil
+    end
+
+    if v2 == "" then
+        return v3
+    end
+
+    v1 = table.find(u132, v2)
+
+    if v1 then
+        return v3 * 1000 ^ v1
+    end
+
+    return nil
+end
+
+local function tilesOf(a1) -- Line: 108; upvalues: u132 (val), PrettyNumber (val); types: a1: table
+    local v1, v2, v3, v4
+    local v5 = {}
+    local v6 = 0
+    local v7 = 0
+    local v8 = {}
+    local v9 = {}
+    local v10 = nil
+    local v11 = nil
+
+    for i, j in a1, v10, v11 do
+        v2, v3 = string.match(j, "^%$([%d%.]+)(%a*)$")
+        v4 = v2 and tonumber(v2)
+
+        if not v4 then
+            v1 = nil
+        elseif v3 ~= "" then
+            v2 = table.find(u132, v3)
+            v1 = if not v2 then nil else v4 * 1000 ^ v2
+        else
+            v1 = v4
+        end
+
+        if string.find(j, "Luck Roll", 1, true) then
+            v6 = v6 + (tonumber((string.match(j, "^(%d+) "))) or 1)
+        elseif v1 then
+            v7 = v7 + v1
+        elseif string.sub(j, 1, 1) == "$" then
+            table.insert(
+                v5,
+                {"rbxassetid://134904982298371", nil, (("%* Cash"):format(j))}
+            )
+        elseif not string.find(j, "Potion", 1, true) then
+            table.insert(
+                v5,
+                {nil, "🎁", j}
+            )
+        else
+            if not v8[j] then
+                v8[j] = 0
+                table.insert(v9, j)
+            end
+
+            v8[j] = v8[j] + 1
+        end
+    end
+
+    v10 = nil
+    v11 = nil
+
+    for k, n in v9, v10, v11 do
+        v1 = v8[n]
+        v2 = string.match(n, "^(%d+x) Cash Potion")
+        v3 = string.match(n, "%((%d+) min%)")
+        v4 = n
+
+        if v1 > 1 and v2 then
+            v4 = if not v3 then
+                ("%* Cash Potions (%*)"):format(v1, v2)
+            else
+                ("%* Cash Potions (%*, %* min)"):format(v1, v2, v3)
+        end
+
+        table.insert(
+            v5,
+            k,
+            {"rbxassetid://115617927841633", nil, v4}
+        )
+    end
+
+    if v7 > 0 then
+        table.insert(
+            v5,
+            1,
+            {"rbxassetid://134904982298371", nil, (("$%* Cash"):format((PrettyNumber(v7))))}
+        )
+    end
+
+    if v6 > 0 then
+        table.insert(
+            v5,
+            1,
+            {
+                "rbxassetid://111206957726533",
+                nil,
+                if v6 ~= 1 then ("%* Luck Rolls"):format(v6) else "1 Luck Roll",
+            }
+        )
+    end
+
+    return v5
+end
+
+local function clearTiles() -- Line: 160; upvalues: Rewards (val)
+    for i, j in Rewards:GetChildren() do
+        if j:GetAttribute("Filled") then
+            j:Destroy()
+        end
+    end
+end
+
+local function addTile(a1, a2, a3) -- Line: 168; upvalues: Tile (val), Rewards (val); types: a1: number, a3: number
+    local v1 = Tile:Clone()
+    v1.Name = ("Tile%*"):format(a1)
+    v1.LayoutOrder = a1
+    v1.Size = UDim2.fromScale(a3, v1.Size.Y.Scale)
+    v1.Icon.Image = a2[1] or ""
+    v1.Icon.Visible = a2[1] ~= nil
+    v1.Emoji.Text = a2[2] or ""
+    v1.Emoji.Visible = a2[2] ~= nil
+    v1.Amount.Text = a2[3]
+    v1.UIScale.Scale = 0
+    v1.Visible = true
+
+    v1:SetAttribute("Filled", true)
+
+    v1.Parent = Rewards
+
+    return v1
+end
+
+local function pillText(a1, a2) -- Line: 188; upvalues: ClanConfig (val); types: a2: number?
+    local band_2 = a1.band and ClanConfig.weeklyBands[a1.band]
+
+    if a2 == 1 then
+        return "🏆 #1 reward!"
+    end
+
+    if band_2 and band_2.top then
+        return (("%* reward"):format((ClanConfig.bandName(a1.band))))
+    end
+
+    if band_2 then
+        return "Thanks for earning!"
+    end
+
+    local rewards = a1.rewards or {}
+
+    if #rewards > 0 then
+        return "This week's rewards"
+    end
+
+    return nil
+end
+
+local function fill(a1)
+    -- Line: 205
+    -- upvalues: u72 (val), Badge (val), GuildName (val), Caption (val), Value (val), ClanConfig (val), pillText (val)
+    -- upvalues: u109 (val), clearTiles (val), tilesOf (val), Rewards (val), addTile (val), u198 (ref), GotLabel (val)
+    -- upvalues: ClaimButton (val)
+    local rewards = a1.rewards or {}
+    local rank = a1.rank or a1.best
+    local v1 = {}
+
+    u72.paint(Badge, a1.emblem, a1.color, a1.level or 1)
+
+    GuildName.Text = a1.name or "Your guild"
+    Caption.Text = "YOUR GUILD FINISHED"
+    local v2 = if not rank then ("#%*+"):format(ClanConfig.placesShown) else ("#%*"):format(rank)
+    Value.Text = v2
+    local v3 = pillText(a1, rank)
+    u109.Text = v3 or ""
+    u109.Visible = v3 ~= nil
+    u109.UIScale.Scale = 0
+
+    if v3 then
+        table.insert(v1, u109)
+    end
+
+    clearTiles()
+
+    v3 = tilesOf(rewards)
+    local v4 = math.min(0.3, (1 - Rewards.UIListLayout.Padding.Scale * (#v3 - 1)) / (math.max(#v3, 1)))
+
+    for i, j in v3 do
+        table.insert(v1, (addTile(i, j, v4)))
+    end
+
+    u198 = #v3 > 0
+    Rewards.Visible = u198
+
+    if not u198 then
+        GotLabel.Text = "Earn cash for your guild next week to get a reward!"
+    else
+        GotLabel.Text = if not a1.earlier then
+            "YOU GOT"
+        else
+            ("YOU GOT (%* WEEKS)"):format(a1.earlier + 1)
+    end
+
+    local v5 = if not u198 then "Yay!" else "Collect!"
+    ClaimButton.TextLabel.Text = v5
+
+    return v1
+end
+
+local function spinRays(a1) -- Line: 252; upvalues: RunService (val), u197 (ref), Rays (val); types: a1: number
+    local u1 = nil
+    u1 = (RunService.RenderStepped:Connect(function(a1_2)
+        -- Line: 255
+        -- upvalues: a1 (val), u197 (upval), u1 (ref), Rays (upval)
+        if a1 ~= u197 then
+            u1:Disconnect()
+            return
+        end
+
+        Rays.Rotation = (Rays.Rotation + 20 * a1_2) % 360
+    end))
+end
+
+local function play(a1, a2)
+    -- Line: 266
+    -- upvalues: u197 (ref), Value (val), Badge (val), RunService (val), Rays (val), TweenService (val), u168 (val)
+    -- upvalues: u185 (val), ClanConfig (val), u178 (val), u194 (val), ClientEffects (val), u29 (val), u143 (val)
+    -- types: a2: table
+    u197 = u197 + 1
+    local u4 = u197
+    local rank = a1.rank or a1.best
+    local UIScale_2 = Value.UIScale
+    local UIScale_3 = Badge.UIScale
+    local u11 = nil
+    u11 = (RunService.RenderStepped:Connect(function(a1)
+        -- Line: 255
+        -- upvalues: u4 (val), u197 (upval), u11 (ref), Rays (upval)
+        if u4 ~= u197 then
+            u11:Disconnect()
+            return
+        end
+
+        Rays.Rotation = (Rays.Rotation + 20 * a1) % 360
+    end))
+    UIScale_2.Scale = 0
+    UIScale_3.Scale = 0.6
+
+    TweenService:Create(
+        UIScale_3,
+        u168,
+        {Scale = 1}
+    ):Play()
+
+    task.wait(0.2)
+
+    if u4 ~= u197 then
+        return
+    end
+
+    u185:Play()
+
+    TweenService:Create(
+        UIScale_2,
+        u168,
+        {Scale = 1}
+    ):Play()
+
+    if rank and rank > 1 then
+        local NumberValue = Instance.new("NumberValue")
+        NumberValue.Value = math.min(rank * 3, ClanConfig.placesShown)
+
+        NumberValue.Changed:Connect(function(a1) -- Line: 294; upvalues: u4 (val), u197 (upval), Value (upval)
+            if u4 == u197 then
+                Value.Text = ("#%*"):format((math.floor(a1 + 0.5)))
+            end
+        end)
+
+        local v1 = TweenService:Create(
+            NumberValue,
+            u178,
+            {Value = rank}
+        )
+        v1.Completed:Connect(function() -- Line: 304; upvalues: NumberValue (val)
+            NumberValue:Destroy()
+        end)
+
+        v1:Play()
+    end
+
+    if rank and rank <= 100 then
+        u194:Play()
+        ClientEffects.Confetti.Play({Count = 60, Root = u29, Colors = u143})
+    end
+
+    for i, j in a2 do
+        task.wait(0.09)
+
+        if u4 ~= u197 then
+            return
+        end
+
+        TweenService:Create(
+            j.UIScale,
+            u168,
+            {Scale = 1}
+        ):Play()
+    end
+end
+
+function v1.show(a1) -- Line: 324; upvalues: u199 (ref), fill (val), play (val)
+    u199 = false
+    task.spawn(play, a1, (fill(a1)))
+end
+
+function v1.hide() -- Line: 332; upvalues: u197 (ref)
+    u197 = u197 + 1
+end
+
+function v1.init(a1)
+    -- Line: 337
+    -- upvalues: ClaimButton (val), u199 (ref), u72 (val), TweenService (val), u173 (val), u168 (val), u198 (ref)
+    -- upvalues: u194 (val), ClientEffects (val), u29 (val), u143 (val), u197 (ref)
+    -- types: a1: function
+    ClaimButton.Activated:Connect(function()
+        -- Line: 338
+        -- upvalues: u199 (upval), u72 (upval), ClaimButton (upval), TweenService (upval), u173 (upval), u168 (upval)
+        -- upvalues: u198 (upval), u194 (upval), ClientEffects (upval), u29 (upval), u143 (upval), u197 (upval)
+        -- upvalues: a1 (val)
+        if u199 then
+            return
+        end
+
+        u199 = true
+        u72.click()
+
+        local UIScale = ClaimButton.UIScale
+        local v1 = TweenService:Create(
+            UIScale,
+            u173,
+            {Scale = 0.88}
+        )
+
+        v1.Completed:Connect(function() -- Line: 349; upvalues: TweenService (upval), UIScale (val), u168 (upval)
+            TweenService:Create(
+                UIScale,
+                u168,
+                {Scale = 1}
+            ):Play()
+        end)
+
+        v1:Play()
+
+        if u198 then
+            u194:Play()
+            ClientEffects.Confetti.Play({Count = 90, Root = u29, Colors = u143})
+        end
+
+        task.delay(
+            0.25,
+            function() -- Line: 360; upvalues: u197 (upval), a1 (upval)
+                u197 = u197 + 1
+                a1()
+            end
+        )
+    end)
+end
+
+return v1
