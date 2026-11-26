@@ -1,0 +1,32 @@
+#1795688654474 o_oFlame3 OK in 0.06s
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.showcaseguild
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildtestreset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildcall
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildseekersreset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildseekers
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildme
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildmereset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildpoints
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildpointsreset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildbots
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildbotsreset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildnote
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildnotereset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildreq
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildreqreset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildhall
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildhallreset
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildhallgo
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildlog
+ModuleScript	ReplicatedStorage.CmdrClient.Commands.guildlogreset
+ModuleScript	ReplicatedStorage.CmdrClient.Types.guildquest
+ModuleScript	ReplicatedStorage.CmdrClient.Types.guildrole
+ModuleScript	ReplicatedStorage.CmdrClient.Types.guildactivity
+ModuleScript	ReplicatedStorage.CmdrClient.Types.guildexpiry
+ModuleScript	ReplicatedStorage.CmdrClient.Types.guildcallpreset
+ModuleScript	ReplicatedStorage.Modules.GuildNames
+ModuleScript	ReplicatedStorage.Modules.GuildBank
+ModuleScript	ReplicatedStorage.Modules.GuildCalls
+ModuleScript	ReplicatedStorage.Modules.GuildGoal
+ModuleScript	ReplicatedStorage.Modules.GuildExtras
+GuildExtras keys:	activityById, board, captain, chipText, elder, expiryById, hall, hallFloor, hallPlaceOf, isHallPlace, mainPlaceOf, note, planById, req, ruleById, styleById, vibeById, vote
