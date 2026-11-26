@@ -234,6 +234,28 @@ S.robux_guard_kill = function() -- KILL takes the guard away with the rest of th
     expect(robux == 1, "after KILL the game's prompt is its own business again")
 end
 
+S.buy_short_never = function() -- not enough money: Buy is never pressed (the server would open a Robux prompt)
+    for _, frac in ipairs({ 0.6, 0.99 }) do
+        local W, SAB = setup({ cash = 4.6875e16 * frac, price = 4.6875e16, priceText = "$46.9Qa" })
+        W.putOnPad("ApplePieButter")
+        start(SAB)
+        sim(40)
+        expect(W.refused == 0 and #W.bought == 0, ("at %d%% of the price: no press at all (%d refused, %d bought)"):format(frac * 100, W.refused, #W.bought))
+        expect(has(reason(SAB), "short"), "the reason says cash is short: [" .. reason(SAB) .. "]")
+        W.cash = 4.6875e16 * 2
+        W.player:SetAttribute("BoardValueMoney", W.cash)
+        sim(80)
+        expect(#W.bought == 1, "with the money it buys it after all")
+    end
+end
+S.buy_price_unreadable = function() -- a price it cannot read counts as too dear
+    local W, SAB = setup({ cash = 1e30, priceText = "$46.9Zz" })
+    W.putOnPad("ApplePieButter")
+    start(SAB)
+    sim(30)
+    expect(W.refused == 0 and #W.bought == 0, "an unreadable price is not bought (" .. #W.bought .. ")")
+end
+
 S.wax_check = function() -- the core promise: what is in hand is checked at the station
     local W, SAB = setup({})
     W.putOnPad("ApplePieButter")
