@@ -1,0 +1,282 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler.Panel.PetTip
+-- Decompile time: 16.45 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local u26 = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PetInfo"))
+local Parent = script.Parent.Parent.Parent
+local Fx = require((Parent:WaitForChild("PetHandler")):WaitForChild("Fx"))
+local Data = require((Parent:WaitForChild("PetHandler")):WaitForChild("Data"))
+local u51 = {}
+local u52 = nil
+local u53 = nil
+local u54 = nil
+local u55 = nil
+local u56 = false
+
+local function escape(a1) -- Line: 38; types: a1: string
+    return (((a1:gsub("&", "&amp;")):gsub("<", "&lt;")):gsub(">", "&gt;"))
+end
+
+local function fill(a1, a2)
+    -- Line: 42
+    -- upvalues: u26 (val), Data (val), LocalPlayer (val), u53 (ref), Fx (val)
+    -- types: a2: boolean
+    local v1 = u26.Pets[a1.name]
+
+    if not v1 then
+        return false
+    end
+
+    local variant_2 = if typeof(a1.variant) ~= "string" then "" else a1.variant
+    local v2 = u26.Genders[a1.gender]
+    local v3 = if not v2 then
+        ""
+    else
+        (" <font color=\"#%*\">%*</font>"):format(v2.color:ToHex(), v2.symbol)
+    local displayName = if typeof(a1.nickname) ~= "string" or a1.nickname == "" then
+        v1.displayName
+    else
+        ((a1.nickname:gsub("&", "&amp;")):gsub("<", "&lt;")):gsub(">", "&gt;")
+    local v4 = Data.get(LocalPlayer)
+    local v5 = u26.isMaxedFor(v4, u26.maxedGroups(v4), a1.name, if not a2 then nil else a1.id, variant_2)
+    v4 = u53:FindFirstChild("NameLabel")
+    v4.Text = displayName .. v3
+    local AgeLabel = u53:FindFirstChild("AgeLabel")
+    AgeLabel.Text = ("Age %*"):format((u26.age(a1.ageSeconds)))
+    v4 = u53:FindFirstChild("RarityLabel")
+    local rarity_2 = if variant_2 == "" then v1.rarity else ("%* %*"):format(variant_2, v1.rarity)
+    v4.Text = rarity_2
+
+    Fx.applyRarity(v4, v1.rarity)
+
+    local BoostLabel = u53:FindFirstChild("BoostLabel")
+    local v6 = if not v5 then "" else " <font color=\"#FF9A2E\">MAX</font>"
+    BoostLabel.Text = (((u26.describe(a1.name, if variant_2 == "" then nil else variant_2):gsub("&", "&amp;")):gsub("<", "&lt;")):gsub(">", "&gt;"))
+        .. v6
+
+    return true
+end
+
+local function place(a1) -- Line: 70; upvalues: u52 (ref), u53 (ref); types: a1: userdata
+    local Scale = u52:FindFirstChildOfClass("UIScale").Scale
+    local v1 = (a1.AbsolutePosition - u52.AbsolutePosition) / Scale
+    local v2 = a1.AbsoluteSize / Scale
+    local v3 = u53.AbsoluteSize / Scale
+    local v4 = u52.AbsoluteSize.X / Scale
+    local v5 = math.clamp(v1.X + v2.X / 2, v3.X / 2, (math.max(v3.X / 2, v4 - v3.X / 2)))
+
+    if 0 <= v1.Y - v3.Y - 4 then
+        u53.AnchorPoint = Vector2.new(0.5, 1)
+        u53.Position = UDim2.fromOffset(v5, v1.Y - 4)
+
+        return
+    end
+
+    u53.AnchorPoint = Vector2.new(0.5, 0)
+    u53.Position = UDim2.fromOffset(v5, v1.Y + v2.Y + 4)
+end
+
+function u51.show(a1, a2, a3)
+    -- Line: 87
+    -- upvalues: fill (val), u51 (val), u54 (ref), u53 (ref), place (val)
+    -- types: a1: userdata, a3: boolean
+    if a2 and fill(a2, a3) then
+        u54 = a1
+        u53.Visible = true
+
+        place(a1)
+
+        return
+    end
+
+    u51.hide()
+end
+
+function u51.refresh() -- Line: 99; upvalues: u54 (ref), u55 (ref), u51 (val)
+    local v1 = u54
+    local v2 = u55
+
+    if v1 and v2 then
+        if v1.Parent and v1.Visible then
+            local v3, v4 = v2()
+            u51.show(v1, v3, v4)
+
+            u55 = v2
+
+            return
+        end
+
+        u51.hide()
+    end
+end
+
+function u51.hide(a1) -- Line: 116; upvalues: u54 (ref), u55 (ref), u53 (ref); types: a1: userdata?
+    if a1 and u54 ~= a1 then
+        return
+    end
+
+    u54 = nil
+    u55 = nil
+    u53.Visible = false
+end
+
+function u51.heldNow() -- Line: 125; upvalues: u56 (ref)
+    return u56
+end
+
+local function usingMouse() -- Line: 129; upvalues: UserInputService (val)
+    local LastInputType = UserInputService:GetLastInputType()
+    local v1 = true
+
+    if LastInputType ~= Enum.UserInputType.MouseMovement then
+        v1 = true
+
+        if LastInputType ~= Enum.UserInputType.MouseButton1 then
+            v1 = true
+
+            if LastInputType ~= Enum.UserInputType.MouseButton2 then
+                v1 = LastInputType == Enum.UserInputType.MouseWheel
+            end
+        end
+    end
+
+    return v1
+end
+
+function u51.bind(a1, a2)
+    -- Line: 136
+    -- upvalues: u51 (val), u54 (ref), u55 (ref), UserInputService (val), u56 (ref)
+    -- types: a1: userdata, a2: function
+    a1.MouseEnter:Connect(function()
+        -- Line: 146
+        -- upvalues: UserInputService (upval), a2 (val), u51 (upval), a1 (val), u54 (upval), u55 (upval)
+        local LastInputType = UserInputService:GetLastInputType()
+        local v1 = true
+
+        if LastInputType ~= Enum.UserInputType.MouseMovement then
+            v1 = true
+
+            if LastInputType ~= Enum.UserInputType.MouseButton1 then
+                v1 = true
+
+                if LastInputType ~= Enum.UserInputType.MouseButton2 then
+                    v1 = LastInputType == Enum.UserInputType.MouseWheel
+                end
+            end
+        end
+
+        if v1 then
+            local v2
+            v1, v2 = a2()
+
+            u51.show(a1, v1, v2)
+
+            if u54 == a1 then
+                u55 = a2
+            end
+        end
+    end)
+
+    a1.MouseLeave:Connect(function() -- Line: 150; upvalues: u51 (upval), a1 (val)
+        u51.hide(a1)
+    end)
+
+    a1.SelectionGained:Connect(function()
+        -- Line: 137
+        -- upvalues: a2 (val), u51 (upval), a1 (val), u54 (upval), u55 (upval)
+        local v1, v2 = a2()
+        u51.show(a1, v1, v2)
+
+        if u54 == a1 then
+            u55 = a2
+        end
+    end)
+
+    a1.SelectionLost:Connect(function() -- Line: 156; upvalues: u51 (upval), a1 (val)
+        u51.hide(a1)
+    end)
+
+    local u23 = nil
+    local u24 = Vector3.new(0, 0, 0)
+
+    a1.InputBegan:Connect(function(a1_2)
+        -- Line: 163
+        -- upvalues: u23 (ref), u24 (ref), u56 (upval), a2 (val), u51 (upval), a1 (val), u54 (upval), u55 (upval)
+        if a1_2.UserInputType ~= Enum.UserInputType.Touch then
+            return
+        end
+
+        u23 = a1_2
+        u24 = a1_2.Position
+
+        task.delay(
+            0.4,
+            function()
+                -- Line: 169
+                -- upvalues: u23 (upval), a1_2 (val), u24 (upval), u56 (upval), a2 (upval), u51 (upval), a1 (upval)
+                -- upvalues: u54 (upval), u55 (upval)
+                if u23 == a1_2 and not (12 < (a1_2.Position - u24).Magnitude) then
+                    u56 = true
+                    local v1, v2 = a2()
+
+                    u51.show(a1, v1, v2)
+
+                    if u54 == a1 then
+                        u55 = a2
+                    end
+                end
+            end
+        )
+    end)
+
+    a1.InputChanged:Connect(function(a1_2)
+        -- Line: 178
+        -- upvalues: u23 (ref), u24 (ref), u56 (upval), u51 (upval), a1 (val)
+        if a1_2 == u23 and not ((a1_2.Position - u24).Magnitude <= 12) then
+            u23 = nil
+
+            if u56 then
+                u51.hide(a1)
+            end
+        end
+    end)
+
+    a1.InputEnded:Connect(function(a1_2) -- Line: 188; upvalues: u23 (ref), u56 (upval), u51 (upval), a1 (val)
+        if a1_2 ~= u23 then
+            return
+        end
+
+        u23 = nil
+
+        if u56 then
+            u51.hide(a1)
+
+            task.defer(function() -- Line: 195; upvalues: u56 (upval)
+                u56 = false
+            end)
+        end
+    end)
+end
+
+function u51.init(a1)
+    -- Line: 202
+    -- upvalues: u52 (ref), u53 (ref), UserInputService (val), u56 (ref), u51 (val)
+    -- types: a1: userdata
+    u53 = a1:WaitForChild("PetTip")
+    u53.Visible = false
+
+    UserInputService.TouchEnded:Connect(function() -- Line: 208; upvalues: u56 (upval), u51 (upval)
+        if u56 then
+            u51.hide()
+
+            task.defer(function() -- Line: 211; upvalues: u56 (upval)
+                u56 = false
+            end)
+        end
+    end)
+end
+
+return u51
