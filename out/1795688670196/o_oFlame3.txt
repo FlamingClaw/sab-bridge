@@ -1,0 +1,49 @@
+#1795688670196 o_oFlame3 OK in 0.01s
+GuildGoal:	{
+  dailyMax = 960,
+  pointsUpTo = function(function: 0x1cdea8eceb41cee5),
+  reached = function(function: 0x2653d1f1adc655f6),
+  tiers = {
+    [1] = {
+      points = 60,
+      quests = 10,
+    },
+    [2] = {
+      points = 90,
+      quests = 25,
+    },
+    [3] = {
+      points = 150,
+      quests = 50,
+    },
+    [4] = {
+      points = 180,
+      quests = 80,
+    },
+    [5] = {
+      points = 240,
+      quests = 120,
+    },
+    [6] = {
+      points = 240,
+      quests = 160,
+    },
+  },
+}
+guildquest type src:	-- Script path: game:GetService("ReplicatedStorage").CmdrClient.Types.guildquest
+-- Decompile time: 1.69 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+
+return function(a1) -- Line: 6; upvalues: ClanConfig (val)
+    local v1 = {}
+
+    for i, j in ClanConfig.tasks do
+        table.insert(v1, j.id)
+    end
+
+    a1:RegisterType("guildquest", (a1.Cmdr.Util.MakeEnumType("guildquest", v1)))
+end
+remote	RemoteFunction	ClanRequest
+remote	RemoteEvent	ClanEvent
