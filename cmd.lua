@@ -1,4 +1,4 @@
---id:1795678996928
---to:trashgame6o9
-local G = getgenv() local T = G.SAB_TEAM
-print(B.me, G.SAB_ALT_BOOT and "booted" or "not booted", "| CHURN", G.SAB and G.SAB.S.running, "| team", T and ("v" .. T.version .. " " .. T.role .. ": " .. tostring(T.mode)))
+--id:1795679057271
+--to:all
+task.delay(3, function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/db01fc025cfc39d1a14026dbbf2c25cea846422d/bridge.lua"))() end)
+print(B.me, "upgrading bridge")
