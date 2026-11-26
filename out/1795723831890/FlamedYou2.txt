@@ -1,0 +1,11 @@
+#1795723831890 FlamedYou2 OK in 0.01s
+NEED	Dream	HoneyToastButter(31250000000) CremeBruleeButter(125000000000) ChocolateFountainButter(62500000000) ChurroButter(7812500000) StrawberryDonutButter(15625000000) 
+NEED	Sugar Rush	CreamPuffButter(1562500000000) StrawberryCrepeButter(781250000000) CherryButter(390625000000) TiramisuButter(6250000000000) CheesecakeButter(3125000000000) 
+NEED	Mythic	MatchaButter(1600000) MozzarellaButter(800000) IcecreamButter(200000) 
+NEED	Celestial	PurinButter(40000000) UbeButter(80000000) 
+NEED	Divine	SoufflePancakeButter(625000000) PeachButter(156250000) 
+WAXING:	1x ApplePieButter [Picnic] up to 0.7h left | 1x BreakfastButter [Picnic] up to 3.2h left | 1x SoupDumplingButter [Dotonbori] up to 1.9h left | 1x SushiButter [Dotonbori] up to 1.5h left | 2x CantaloupeButter [Picnic] up to 0.9h left | 2x CinnamonRollButter [Picnic] up to 3.6h left | 2x StrawberryShortcakeButter [Picnic] up to 1.2h left | 4x StarfruitButter [Dotonbori] up to 1.1h left | 5x LycheeButter [Dotonbori] up to 2.6h left | 5x RamenButter [Dotonbori] up to 3.7h left
+MoneyMultTiers	[{"productId":3717502357,"mult":2},{"productId":3717502629,"mult":4},{"productId":3717502631,"mult":7},{"productId":3717502637,"mult":12},{"productId":3717502641,"mult":20},{"productId":3717502644,"mult":32},{"productId":3717502646,"mult":50},{"productId":3717502652,"mult":75},{"productId":3717502657,"mult":100}]
+StackIncome	{"getButterBase":null,"getBest":null,"getTick":null,"getGlazeMult":null,"getStackBase":null,"tickSeconds":3}
+GamepassPerks	{"getWaxDuration":null,"fastWaxMult":0.6666666666666666,"tutorialWaxDuration":6,"waxBoostMult":0.5,"superFastWaxMult":0.5,"getPourDuration":null,"getMoneyMult":null,"getWaxBoostMult":null,"tutorialButter":"SaltedButter","vipMoneyMult":1.5,"quickWaxDuration":10,"getWaxPassMult":null}
+WaxPrices	{"3":10000,"9":250000000000,"21":4000000000000000000,"20":2000000000000000000,"5":25000000,"4":500000,"7":62500000000,"2":500,"8":125000000000,"22":8000000000000000000,"12":2000000000000,"15":32000000000000,"11":1000000000000,"18":256000000000000,"24":32000000000000000000,"23":16000000000000000000,"
