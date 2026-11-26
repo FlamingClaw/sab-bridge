@@ -1,6 +1,6 @@
 local DIR = (arg and arg[0] and arg[0]:match("^(.*[/\\])")) or "./"
 dofile(DIR .. "mock25.lua")
-local SCRIPT = os.getenv("SAB_SCRIPT") or "/home/claude/SAB_Farm_v25_src.lua"
+local SCRIPT = os.getenv("SAB_SCRIPT") or "/home/claude/sab-farm/SAB_Farm_readable.lua"
 local name = arg[1]
 local fails, passes = 0, 0
 local function expect(c, m)
@@ -306,6 +306,55 @@ S.limited_alt = function() -- off the main account a Limited is held: never waxe
     for _, c in ipairs(SERVER_CALLS) do if c.name == "SellSquishy" then fired = true end end
     expect(not fired, "no sell remote")
     expect(has(reason(SAB), "Limited"), "the reason says why: [" .. reason(SAB) .. "]")
+end
+S.limited_alt_every_mode = function() -- AUTO INDEX, BEST/UPGRADES, selling, the manual buttons: none of them touch it
+    local W, SAB = setup({ autoOn = true })
+    W.squishyInfo({ PecanPieButter = { rarity = "Limited", income = 0.95, incomeType = "MultBest" } })
+    SAB.CFG.MainAccount = "SomeoneElse" -- (this player is not the main)
+    SAB.CFG.Targets = { pecanpie = true, applepie = true }
+    SAB.CFG.AutoIndex, SAB.CFG.Best, SAB.CFG.SellJunk = true, 4, true
+    SAB.IX.need.pecanpie = true -- even if the index asked for it
+    start(SAB)
+    sim(2)
+    W.give("PecanPieButter")
+    sim(40)
+    click(SAB.U.plB) -- WAX WHAT I HOLD
+    sim(5)
+    click(SAB.U.sellB) -- SELL WHAT I HOLD
+    sim(5)
+    expect(#W.waxed == 0, "not waxed here (" .. #W.waxed .. ")")
+    expect(#W.sold == 0, "not sold")
+    local fired = false
+    for _, c in ipairs(SERVER_CALLS) do if c.name == "SellSquishy" then fired = true end end
+    expect(not fired, "no sell remote at all")
+    expect(PLAYER:GetAttribute("SquishyEquipped") == "PecanPieButter", "still in hand for the main")
+end
+S.limited_alt_by_name = function() -- the catalogue not read (or not marking it): known by its name
+    local W, SAB = setup({})
+    SAB.CFG.MainAccount = "SomeoneElse" -- (this player is not the main)
+    SAB.CFG.Targets = { pecanpie = true, turkey = true }
+    start(SAB)
+    sim(2)
+    W.give("PecanPieButter")
+    sim(20)
+    expect(#W.waxed == 0 and #W.sold == 0, "Pecan Pie: not waxed, not sold (" .. #W.waxed .. "/" .. #W.sold .. ")")
+    expect(has(reason(SAB), "Limited"), "held for the main: [" .. reason(SAB) .. "]")
+end
+S.limited_alt_event_config = function() -- a new event's free butter (its Config module) counts as Limited too
+    local W, SAB = setup({})
+    local rs = game:GetService("ReplicatedStorage")
+    local mods = rs:FindFirstChild("Modules") or mkp("Folder", "Modules", rs)
+    W.squishyInfo({ SnowGlobeButter = { rarity = "Winter", income = 5 } })
+    mkp("ModuleScript", "WinterConfig", mods)._module = { freeButter = "SnowGlobeButter", paidButter = "YetiButter" }
+    SAB.CFG.MainAccount = "SomeoneElse" -- (this player is not the main)
+    SAB.CFG.Targets = { snowglobe = true }
+    start(SAB)
+    sim(2)
+    SAB.IX.modAt = -1000
+    W.give("SnowGlobeButter")
+    sim(20)
+    expect(SAB.IX.limNames.snowglobe == true and SAB.IX.limNames.yeti == true, "the event's butters are known")
+    expect(#W.waxed == 0 and #W.sold == 0, "the pass butter is held for the main")
 end
 S.limited_main = function() -- on the main a Limited is kept and waxed, ticked or not
     local W, SAB = setup({})

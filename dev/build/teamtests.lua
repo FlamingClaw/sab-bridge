@@ -38,7 +38,12 @@ function Inst.WaitForChild(self, n) return self:FindFirstChild(n) end
 function Inst.GetChildren(self) local t = {} for i, c in ipairs(self._kids) do t[i] = c end return t end
 function Inst.GetDescendants(self) local t = {} for _, c in ipairs(self._kids) do t[#t + 1] = c for _, d in ipairs(c:GetDescendants()) do t[#t + 1] = d end end return t end
 function Inst.GetAttribute(self, k) return self._attrs[k] end
-function Inst.SetAttribute(self, k, v) self._attrs[k] = v end
+function Inst.SetAttribute(self, k, v)
+  local old = self._attrs[k]
+  self._attrs[k] = v
+  local sg = self._asig[k]
+  if sg and old ~= v then for _, f in ipairs(sg._c) do f() end end
+end
 function Inst.GetAttributeChangedSignal(self, k) self._asig[k] = self._asig[k] or sigNew(k) return self._asig[k] end
 function Inst.IsA(self, c)
   local cl = self._props.ClassName
@@ -77,8 +82,13 @@ function firesignal(sig) PRESSED[#PRESSED + 1] = sig and sig._name or "nil" if s
 getconnections = nil
 function fireproximityprompt(p) PROMPTS[#PROMPTS + 1] = p._props.Name local f = p._props._on if f then f() end end
 function require(m) return m._props._mod end
+WAITS = 0
 task = {
-  wait = function(n) CLOCK = CLOCK + (n or 0.03) TIME = TIME + math.floor(n or 0) return n end,
+  wait = function(n)
+    WAITS = WAITS + 1
+    if WAITS > 3000 then error("stand-in: waited too long") end
+    CLOCK = CLOCK + (n or 0.03) TIME = TIME + math.floor(n or 0) return n
+  end,
   spawn = function(f, ...) SPAWNED[#SPAWNED + 1] = { f = f, a = { ... } } end,
   delay = function(n, f) end,
 }
@@ -131,7 +141,7 @@ local SI = {
 }
 local function world(o)
   o = o or {}
-  CALLS, PRESSED, FS, PROMPTS, SPAWNED = {}, {}, {}, {}, {}
+  CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, 1795713000
   GENV = {}
   local W = { o = o }
@@ -162,7 +172,23 @@ local function world(o)
     if a == "respond" then W.responded = (W.responded or "") .. tostring(b) .. ";" return { ok = true } end
     return { ok = false }
   end
-  new("RemoteFunction", "ThanksgivingAction", rem)._invoke = function() return { live = false, quests = {} } end
+  W.pass = o.pass
+  new("RemoteFunction", "ThanksgivingAction", rem)._invoke = function(a, rank)
+    local P = W.pass
+    if not P then return { live = false, quests = {} } end
+    if a == "state" then
+      local cl = {} for _, r in ipairs(P.claimed or {}) do cl[r] = true end
+      return { live = true, rank = P.rank, points = P.points or 0, claimed = { free = cl }, quests = {} }
+    end
+    if a == "claim" then
+      P.claimed = P.claimed or {}
+      P.claimed[#P.claimed + 1] = rank
+      W.claims = (W.claims or "") .. tostring(rank) .. ";"
+      if rank == 20 then W.me:SetAttribute("SquishyEquipped", P.reward or "PecanPieButter") end
+      return { ok = true }
+    end
+    if a == "claimAll" then W.claimAll = true return { ok = true } end
+  end
   new("RemoteEvent", "LeaveSeat", rem)
   new("RemoteEvent", "GiveSquishy", rem)
   new("RemoteFunction", "ClaimDaily", rem)
@@ -170,6 +196,7 @@ local function world(o)
   local me = new("Player", o.me or "FlamedYou2", Players)
   Players._props.LocalPlayer = me
   me:SetAttribute("WaxStations", o.stations or 24)
+  me:SetAttribute("ThanksgivingReady", o.ready or 0)
   me:SetAttribute("SquishyEquipped", o.held)
   me:SetAttribute("WaxingCount", o.waxing or 0)
   local pg = new("PlayerGui", "PlayerGui", me)
@@ -601,6 +628,118 @@ S.given_survives_reload = function()
   local named = false
   for _, p in ipairs(peers) do if p.name:find("given_") then named = true end end
   expect(not named, "the file is not taken for an account")
+end
+
+local function claimedList(n) local t = {} for i = 1, n do t[i] = i end return t end
+local MAINP = function(extra) local p = { name = "o_oFlame3", role = "main", free = 24 } for k, v in pairs(extra or {}) do p[k] = v end return p end
+
+S.pecan_claimed_and_to_main = function()
+  local W = world({ ready = 1, pass = { rank = 20, claimed = claimedList(19) }, peers = { MAINP(), { name = "PINKYSAYSG", free = 10 } } })
+  local loop = SPAWNED[1].f
+  -- one loop round claims (rank 20 only, one by one, never claimAll on an alt)
+  local tw, rounds = task.wait, 0
+  W.T.claimPecan(W.RS.Remotes.ThanksgivingAction)
+  for i = 2, #SPAWNED do pcall(SPAWNED[i].f, table.unpack(SPAWNED[i].a)) end
+  expect(W.claims == "20;", "rank 20 claimed (" .. tostring(W.claims) .. ")")
+  expect(not W.claimAll, "never claimAll on an alt")
+  expect(W.givenTo and W.givenTo[1] == "o_oFlame3:PecanPieButter", "the Pecan Pie went to the main (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  expect(#W.givenTo == 1, "to nobody else")
+  expect(W.SAB.S.running == true, "the farm runs again once it is out of the hands")
+  expect(W.T.toMain == 1, "counted")
+end
+
+S.pecan_claim_waits = function()
+  local cases = {
+    { "no main", { { name = "PINKYSAYSG" } } },
+    { "main's hands full", { MAINP({ holding = "SushiButter" }) } },
+    { "another alt bringing one", { MAINP(), { name = "PINKYSAYSG", holding = "PecanPieButter" } } },
+  }
+  for _, c in ipairs(cases) do
+    local W = world({ ready = 1, pass = { rank = 20, claimed = claimedList(19) }, peers = c[2] })
+    W.T.claimPecan(W.RS.Remotes.ThanksgivingAction)
+    expect(W.claims == nil, "no claim: " .. c[1] .. " (" .. tostring(W.T.lim.msg) .. ")")
+    expect(W.SAB.S.running == true, "the farm goes on: " .. c[1])
+  end
+  local W = world({ ready = 1, held = "CookieButter", pass = { rank = 20, claimed = claimedList(19) }, peers = { MAINP() } })
+  W.T.claimPecan(W.RS.Remotes.ThanksgivingAction)
+  expect(W.claims == nil, "no claim with something in this account's hands")
+end
+
+S.pecan_claim_window = function()
+  local W = world({ ready = 1, pass = { rank = 20, claimed = claimedList(19) }, peers = { MAINP() } })
+  TIME = 1796112000 + 10
+  W.T.claimPecan(W.RS.Remotes.ThanksgivingAction)
+  expect(W.claims == nil, "nothing after the claim window")
+end
+
+S.pecan_ranks_one_by_one = function()
+  local W = world({ ready = 3, pass = { rank = 20, claimed = claimedList(17) }, peers = { MAINP() } })
+  local loop = SPAWNED[1].f
+  local tw = task.wait
+  task.wait = function(n) W.T.alive = false return tw(n) end
+  pcall(loop)
+  task.wait = tw
+  expect(W.claims and W.claims:find("18;19;", 1, true) == 1, "ranks 18 and 19 one by one first (" .. tostring(W.claims) .. ")")
+  expect(not W.claimAll, "no claimAll")
+end
+
+S.limited_held_waits_for_main = function()
+  local W = world({ held = nil, peers = { { name = "PINKYSAYSG", free = 10 }, { name = "Lightning_God121", free = 4 } } })
+  W.me:SetAttribute("SquishyEquipped", "PecanPieButter") -- (a gift, a claim: it is in hand)
+  for i = 2, #SPAWNED do pcall(SPAWNED[i].f, table.unpack(SPAWNED[i].a)) end
+  expect(W.givenTo == nil, "the main is not here: given to nobody")
+  expect(W.SAB.S.running == false, "and the farm stays paused (nothing waxes or sells it)")
+  expect(W.me:GetAttribute("SquishyEquipped") == "PecanPieButter", "still in hand")
+  -- guild and cascade work does not touch it
+  W.tasks = { q("giveTo3", "giveTo", 3, 0) }
+  W.T.refreshClan()
+  expect(W.T.guildTick() == false and W.T.guildPass("PecanPieButter") == false, "a guild give quest never takes it")
+  expect(W.T.cascadeTick() == false, "nor the giving to poorer alts")
+end
+
+S.limited_waits_for_main_hands = function()
+  local W = world({ peers = { MAINP({ holding = "SushiButter" }) } })
+  W.me:SetAttribute("SquishyEquipped", "PecanPieButter")
+  for i = 2, #SPAWNED do pcall(SPAWNED[i].f, table.unpack(SPAWNED[i].a)) end
+  expect(W.givenTo == nil, "not while the main's hands are full")
+  expect(logHas(W, "waiting for the main's hands to be free (SushiButter)"), "and says why")
+end
+
+S.limited_loop_does_nothing_else = function()
+  local W = world({ held = "PecanPieButter", tasks = { q("giveTo3", "giveTo", 3, 0) }, pad = "CookieButter", cash = 1e30,
+    peers = { { name = "PINKYSAYSG", free = 10, cash = 1 } } })
+  local loop = SPAWNED[1].f
+  local tw = task.wait
+  task.wait = function(n) W.T.alive = false return tw(n) end
+  pcall(loop)
+  task.wait = tw
+  expect(W.SAB.S.running == false, "paused")
+  expect(W.pulls == 0 and #PROMPTS == 0, "no lever, no buying, no giving (" .. table.concat(PROMPTS, ",") .. ")")
+  expect(W.T.mode:find("for the main", 1, true) ~= nil, "it says what it is doing (" .. tostring(W.T.mode) .. ")")
+end
+
+S.main_keeps_hands_free = function()
+  local W = world({ me = "o_oFlame3", peers = { { name = "PINKYSAYSG", free = 0, holding = "PecanPieButter" } } })
+  W.T.mainTick()
+  expect(W.SAB.S.running == false, "hands empty: the main's farm is paused until the Limited is in")
+  -- it arrives
+  W.me:SetAttribute("SquishyEquipped", "PecanPieButter")
+  W.T.mainTick()
+  expect(W.SAB.S.running == true, "in: the farm runs")
+  expect(W.CFG.NoWax == false and W.CFG.Targets.pecanpie == true, "and waxes it here")
+end
+
+S.main_empties_hands_for_limited = function()
+  local W = world({ me = "o_oFlame3", held = "SushiButter", peers = { { name = "PINKYSAYSG", free = 0, holding = "PecanPieButter" }, { name = "Lightning_God121", free = 5 } } })
+  W.T.mainTick()
+  expect(W.givenTo and W.givenTo[1] == "Lightning_God121:SushiButter", "its Sushi goes to an alt with room first")
+  local W2 = world({ me = "o_oFlame3", held = "SushiButter", peers = { { name = "PINKYSAYSG", free = 0, holding = "PecanPieButter" } } })
+  W2.T.mainTick()
+  expect(W2.givenTo == nil and W2.CFG.Targets.sushi == true, "nobody has room: kept for a minute")
+  CLOCK = CLOCK + 61
+  W2.T.mainTick()
+  W2.T.mainTick()
+  expect(W2.CFG.Targets.sushi == nil, "then let go (sold) so the Limited can come in")
 end
 
 -- run
