@@ -1,0 +1,17 @@
+#1795723863741 FlamedYou2 OK in 0.00s
+SushiButter [Dotonbori] income 15625000000000000 price 156250000000000000000 wax nil dur 22500
+RamenButter [Dotonbori] income 7812500000000000 price 78125000000000000000 wax nil dur 22500
+SoupDumplingButter [Dotonbori] income 3906250000000000 price 39062500000000000000 wax nil dur 22500
+LycheeButter [Dotonbori] income 1953125000000000 price 19531250000000000000 wax nil dur 22500
+StarfruitButter [Dotonbori] income 976562500000000 price 9765625000000000000 wax nil dur 22500
+ApplePieButter [Picnic] income 312500000000000 price 3125000000000000000 wax nil dur 19038.46153846154
+BreakfastButter [Picnic] income 156250000000000 price 1562500000000000000 wax nil dur 19038.46153846154
+StrawberryShortcakeButter [Picnic] income 78125000000000 price 781250000000000000 wax nil dur 19038.46153846154
+CinnamonRollButter [Picnic] income 39062500000000 price 390625000000000000 wax nil dur 19038.46153846154
+CantaloupeButter [Picnic] income 19531250000000 price 195312500000000000 wax nil dur 19038.46153846154
+TiramisuButter [Sugar Rush] income 6250000000000 price 62500000000000000 wax nil dur 15576.923076923076
+CheesecakeButter [Sugar Rush] income 3125000000000 price 31250000000000000 wax nil dur 15576.923076923076
+CreamPuffButter [Sugar Rush] income 1562500000000 price 15625000000000000 wax nil dur 15576.923076923076
+StrawberryCrepeButter [Sugar Rush] income 781250000000 price 7812500000000000 wax nil dur 15576.923076923076
+CherryButter [Sugar Rush] income 390625000000 price 3906250000000000 wax nil dur 15576.923076923076
+Sushi	{"rarity":"Dotonbori","income":15625000000000000,"price":156250000000000000000,"name":"SushiButter","waxDuration":23400,"displayName":"Sushi Butter"}
