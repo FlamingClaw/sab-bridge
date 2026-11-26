@@ -1,0 +1,495 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.LockedFloorCull
+-- Decompile time: 39.48 ms
+
+local v1
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local PlotInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PlotInfo"))
+local u15 = {}
+local u16 = {}
+local u17 = true
+local u18 = {}
+local u19 = {}
+local u20 = {}
+
+local function letGo(a1) -- Line: 50; upvalues: u16 (val), u18 (val); types: a1: userdata
+    u16[a1] = nil
+    u18[a1] = nil
+end
+
+local function watchGone(a1, a2)
+    -- Line: 55
+    -- upvalues: u20 (val), u16 (val), u18 (val)
+    -- types: a1: userdata, a2: userdata
+    if not u20[a1] then
+        u20[a1] = true
+        a1.Destroying:Connect(function() -- Line: 59; upvalues: u20 (upval), a1 (val), u16 (upval), u18 (upval)
+            u20[a1] = nil
+            u16[a1] = nil
+            u18[a1] = nil
+        end)
+    end
+
+    if not u20[a2] then
+        u20[a2] = true
+        a2.Destroying:Connect(function() -- Line: 68; upvalues: u20 (upval), a2 (val), u16 (upval), u18 (upval)
+            u20[a2] = nil
+
+            for i, j in u16 do
+                if j == a2 then
+                    u16[i] = nil
+                    u18[i] = nil
+
+                    i:Destroy()
+                end
+            end
+        end)
+    end
+end
+
+local function getFloor(a1, a2) -- Line: 83; upvalues: PlotInfo (val); types: a1: userdata, a2: userdata
+    local FloorSign, v1
+    local WaxStations = a1:FindFirstChild("WaxStations")
+
+    if WaxStations and a2 ~= WaxStations and a2:IsDescendantOf(WaxStations) then
+        local Parent = a2
+
+        while Parent.Parent ~= WaxStations do
+            Parent = Parent.Parent
+        end
+
+        local v2 = PlotInfo.getStationFloor(tonumber(Parent.Name) or 0)
+
+        if PlotInfo.allFloors[v2] then
+            return v2
+        end
+
+        return nil
+    end
+
+    for i, j in PlotInfo.allFloors do
+        v1 = a1:FindFirstChild(j.deck)
+
+        if v1 and a2 ~= v1 and a2:IsDescendantOf(v1) then
+            FloorSign = v1:FindFirstChild("FloorSign")
+
+            if not FloorSign then
+                return i
+            end
+
+            if a2 ~= FloorSign and not a2:IsDescendantOf(FloorSign) then
+                return i
+            end
+
+            return nil
+        end
+    end
+
+    return nil
+end
+
+local function isLocked(a1, a2) -- Line: 110; types: a1: userdata, a2: number?
+    local v1 = false
+
+    if a2 ~= nil then
+        v1 = (a1:GetAttribute("FloorsUnlocked") or 1) < a2
+    end
+
+    return v1
+end
+
+local u25 = {
+    Stairs = true,
+    Ramp = true,
+    Teleport = true,
+    Cannon = true,
+    Tube = true,
+    Jetpack = true,
+}
+
+local function isOtherLift(a1, a2) -- Line: 126; upvalues: u25 (val); types: a1: userdata, a2: userdata
+    local Attribute = a2:GetAttribute("LiftMode")
+    local Attribute_2 = a1:GetAttribute("LiftMode")
+    local v1 = if type(Attribute_2) ~= "string" then
+        "Pads"
+    else
+        if not u25[Attribute_2] then "Pads" else Attribute_2
+    local v2 = true
+
+    if Attribute ~= nil then
+        v2 = true
+
+        if Attribute ~= v1 then
+            if Attribute ~= "Open" then
+                v2 = false
+
+                if type(Attribute) == "string" then
+                    v2 = string.find((",%*,"):format(Attribute), (",%*,"):format(v1), 1, true) ~= nil
+                end
+            else
+                v2 = true
+
+                if v1 == "Pads" then
+                    v2 = false
+
+                    if type(Attribute) == "string" then
+                        v2 = string.find((",%*,"):format(Attribute), (",%*,"):format(v1), 1, true)
+                            ~= nil
+                    end
+                end
+            end
+        end
+    end
+
+    return not v2
+end
+
+local function shouldHide(a1, a2, a3)
+    -- Line: 135
+    -- upvalues: getFloor (val), isOtherLift (val)
+    -- types: a1: userdata, a2: userdata, a3: userdata
+    local v1 = getFloor(a1, a3)
+    local v2 = false
+
+    if v1 ~= nil then
+        v2 = (a1:GetAttribute("FloorsUnlocked") or 1) < v1
+    end
+
+    if not v2 then
+        v2 = false
+
+        if getFloor(a1, a3) ~= nil then
+            v2 = isOtherLift(a1, a2)
+        end
+    end
+
+    return v2
+end
+
+local function getSignFloor(a1, a2) -- Line: 140; upvalues: PlotInfo (val); types: a1: userdata, a2: userdata
+    local FloorSign, v1
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in PlotInfo.allFloors, v2, v3 do
+        v1 = a1:FindFirstChild(j.deck)
+        FloorSign = v1 and v1:FindFirstChild("FloorSign")
+
+        if FloorSign and v4:IsDescendantOf(FloorSign) then
+            return i
+        end
+    end
+
+    return nil
+end
+
+local function isForSale(a1, a2) -- Line: 152; upvalues: PlotInfo (val); types: a1: userdata, a2: number
+    local v1 = false
+
+    if PlotInfo.floors[a2] ~= nil then
+        v1 = (a1:GetAttribute("FloorsUnlocked") or 1) == a2 - 1
+    end
+
+    return v1
+end
+
+local function cullSign(a1, a2, a3)
+    -- Line: 156
+    -- upvalues: u17 (ref), u16 (val), PlotInfo (val), u18 (val), watchGone (val)
+    -- types: a1: userdata, a2: userdata, a3: number
+    local Parent = a2.Parent
+
+    if u17
+        and not u16[a2]
+        and Parent
+        and a2.Name ~= "Screen"
+        and not (a2.Transparency < 1) then
+        local v1 = false
+
+        if PlotInfo.floors[a3] ~= nil then
+            v1 = (a1:GetAttribute("FloorsUnlocked") or 1) == a3 - 1
+        end
+
+        if not v1 then
+            u16[a2] = Parent
+            u18[a2] = a3
+            a2.Parent = nil
+
+            watchGone(a2, Parent)
+        end
+    end
+end
+
+local function trackSign(a1, a2)
+    -- Line: 167
+    -- upvalues: getSignFloor (val), u19 (val), u17 (ref), u16 (val), PlotInfo (val), u18 (val), watchGone (val)
+    -- types: a1: userdata, a2: userdata
+    local u5 = getSignFloor(a1, a2)
+
+    if u5 and not u19[a2] then
+        u19[a2] = true
+        ;(a2:GetPropertyChangedSignal("Transparency")):Connect(function()
+            -- Line: 173
+            -- upvalues: a1 (val), a2 (val), u5 (val), u17 (upval), u16 (upval), PlotInfo (upval), u18 (upval)
+            -- upvalues: watchGone (upval)
+            local v1 = a2
+            local v2 = u5
+            local Parent = v1.Parent
+
+            if u17
+                and not u16[v1]
+                and Parent
+                and v1.Name ~= "Screen"
+                and not (v1.Transparency < 1) then
+                local v3 = false
+
+                if PlotInfo.floors[v2] ~= nil then
+                    v3 = (a1:GetAttribute("FloorsUnlocked") or 1) == v2 - 1
+                end
+
+                if v3 then
+                    return
+                end
+
+                u16[v1] = Parent
+                u18[v1] = v2
+                v1.Parent = nil
+
+                watchGone(v1, Parent)
+            end
+        end)
+
+        local Parent = a2.Parent
+
+        if u17
+            and not u16[a2]
+            and Parent
+            and a2.Name ~= "Screen"
+            and not (a2.Transparency < 1) then
+            local v1 = false
+
+            if PlotInfo.floors[u5] ~= nil then
+                v1 = (a1:GetAttribute("FloorsUnlocked") or 1) == u5 - 1
+            end
+
+            if v1 then
+                return
+            end
+
+            u16[a2] = Parent
+            u18[a2] = u5
+            a2.Parent = nil
+
+            watchGone(a2, Parent)
+        end
+    end
+end
+
+local function cull(a1, a2)
+    -- Line: 180
+    -- upvalues: u17 (ref), u16 (val), trackSign (val), getFloor (val), isOtherLift (val), watchGone (val)
+    -- types: a1: userdata, a2: userdata
+    local Parent = a2.Parent
+
+    if u17 and not u16[a2] and Parent and a2:FindFirstAncestor("FloorSign") then
+        trackSign(a1, a2)
+        return
+    end
+
+    if u17 and not u16[a2] and Parent and a2:GetAttribute("FloorTransparency") ~= nil then
+        local v1 = getFloor(a1, Parent)
+        local v2 = false
+
+        if v1 ~= nil then
+            v2 = (a1:GetAttribute("FloorsUnlocked") or 1) < v1
+        end
+
+        if not v2 then
+            v2 = false
+
+            if getFloor(a1, Parent) ~= nil then
+                v2 = isOtherLift(a1, a2)
+            end
+        end
+
+        if v2 then
+            u16[a2] = Parent
+            a2.Parent = nil
+
+            watchGone(a2, Parent)
+        end
+    end
+end
+
+local function scan(a1) -- Line: 196; upvalues: PlotInfo (val), cull (val); types: a1: userdata
+    local v1
+
+    if not a1.Parent then
+        return
+    end
+
+    local v2 = nil
+    local v3 = nil
+    local v4 = a1
+
+    for i, j in PlotInfo.allFloors, v2, v3 do
+        v1 = v4:FindFirstChild(j.deck)
+
+        for k, n in if not v1 then {} else v1:GetDescendants() do
+            if n:IsA("BasePart") then
+                cull(v4, n)
+            end
+        end
+    end
+
+    local WaxStations = v4:FindFirstChild("WaxStations")
+
+    for m, i5 in if not WaxStations then {} else WaxStations:GetDescendants() do
+        if i5:IsA("BasePart") then
+            cull(v4, i5)
+        end
+    end
+end
+
+function u15.restore(a1, a2)
+    -- Line: 219
+    -- upvalues: u16 (val), u18 (val), PlotInfo (val), getFloor (val), isOtherLift (val)
+    -- types: a1: table, a2: userdata
+    local v1, v2, v3
+    local v4 = nil
+    local v5 = nil
+    local v6 = a2
+
+    for i, j in u16, v4, v5 do
+        v1 = u18[i]
+
+        if not v1 then
+            if j:IsDescendantOf(v6) then
+                v3 = getFloor(v6, j)
+                v2 = false
+
+                if v3 ~= nil then
+                    v2 = (v6:GetAttribute("FloorsUnlocked") or 1) < v3
+                end
+
+                if not v2 then
+                    v2 = false
+
+                    if getFloor(v6, j) ~= nil then
+                        v2 = isOtherLift(v6, i)
+                    end
+                end
+
+                if not v2 then
+                    u16[i] = nil
+                    i.Parent = j
+                end
+            end
+        elseif j:IsDescendantOf(v6) then
+            v2 = false
+
+            if PlotInfo.floors[v1] ~= nil then
+                v2 = (v6:GetAttribute("FloorsUnlocked") or 1) == v1 - 1
+            end
+
+            if v2 then
+                u16[i] = nil
+                u18[i] = nil
+                i.Parent = j
+            end
+        end
+    end
+end
+
+local u35 = {}
+
+function u15.setEnabled(a1, a2)
+    -- Line: 242
+    -- upvalues: u17 (ref), u35 (val), scan (val), u16 (val), u18 (val)
+    -- types: a1: table, a2: boolean
+    u17 = a2
+    local v1 = nil
+    local v2 = nil
+
+    for i, j in u35, v1, v2 do
+        if not a2 then
+            for k, n in u16 do
+                if n:IsDescendantOf(j) then
+                    u16[k] = nil
+                    u18[k] = nil
+                    k.Parent = n
+                end
+            end
+        else
+            scan(j)
+        end
+    end
+end
+
+local function watchPlot(a1)
+    -- Line: 260
+    -- upvalues: u35 (val), u15 (val), scan (val), cull (val)
+    -- types: a1: userdata
+    table.insert(u35, a1)
+
+    ;(a1:GetAttributeChangedSignal("FloorsUnlocked")):Connect(function()
+        -- Line: 263
+        -- upvalues: u15 (upval), a1 (val), scan (upval)
+        u15:restore(a1)
+        task.delay(1, scan, a1)
+    end)
+
+    ;(a1:GetAttributeChangedSignal("LiftMode")):Connect(function()
+        -- Line: 269
+        -- upvalues: u15 (upval), a1 (val), scan (upval)
+        u15:restore(a1)
+        task.delay(1, scan, a1)
+    end)
+
+    a1.DescendantAdded:Connect(function(a1_2) -- Line: 275; upvalues: cull (upval), a1 (val)
+        if a1_2:IsA("BasePart") then
+            task.defer(cull, a1, a1_2)
+        end
+    end)
+
+    scan(a1)
+end
+
+function u15.init(a1)
+    -- Line: 284
+    -- upvalues: watchPlot (val), PlotInfo (val), u35 (val), u15 (val), scan (val), u16 (val), u18 (val)
+    local Plots = workspace:WaitForChild("Plots")
+
+    for i, j in Plots:GetChildren() do
+        watchPlot(j)
+    end
+
+    Plots.ChildAdded:Connect(watchPlot)
+
+    PlotInfo.onStackRaiseChanged(function() -- Line: 294; upvalues: u35 (upval), u15 (upval), scan (upval)
+        for i, j in u35 do
+            u15:restore(j)
+            task.delay(1, scan, j)
+        end
+    end)
+
+    Plots.ChildRemoved:Connect(function(a1) -- Line: 301; upvalues: u35 (upval), u16 (upval), u18 (upval)
+        local v1 = table.find(u35, a1)
+
+        if v1 then
+            table.remove(u35, v1)
+        end
+
+        local v2 = nil
+        local v3 = nil
+        local v4 = a1
+
+        for i, j in u16, v2, v3 do
+            if j == v4 or j:IsDescendantOf(v4) then
+                u16[i] = nil
+                u18[i] = nil
+            end
+        end
+    end)
+end
+
+return u15
