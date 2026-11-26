@@ -1,0 +1,104 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler.LeverZone
+-- Decompile time: 4.41 ms
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local Util = require((script.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local v1 = {}
+
+local function leverPrompt() -- Line: 27; upvalues: LocalPlayer (val)
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = v1 and v1:FindFirstChild("Lever")
+    local Wheel = v2 and v2:FindFirstChild("Wheel")
+
+    return Wheel and Wheel:FindFirstChildOfClass("ProximityPrompt")
+end
+
+local function atLever() -- Line: 35; upvalues: LocalPlayer (val), leverPrompt (val)
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+    local v1 = leverPrompt()
+    local Parent = v1 and v1.Parent
+
+    if HumanoidRootPart
+        and HumanoidRootPart:IsA("BasePart")
+        and v1
+        and Parent
+        and Parent:IsA("BasePart") then
+        return (HumanoidRootPart.Position - Parent.Position).Magnitude
+            <= v1.MaxActivationDistance + 1
+    end
+
+    return false
+end
+
+local function giveBlockedByLever() -- Line: 48; upvalues: LocalPlayer (val), Players (val)
+    if LocalPlayer:GetAttribute("SquishyEquipped") ~= nil and not LocalPlayer:GetAttribute("InTutorial") then
+        local Character = LocalPlayer.Character
+        local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+        if HumanoidRootPart and HumanoidRootPart:IsA("BasePart") then
+            local Character_2, HumanoidRootPart_2, v1
+
+            for i, j in Players:GetPlayers() do
+                Character_2 = false
+
+                if j ~= LocalPlayer then
+                    Character_2 = j.Character
+                end
+
+                HumanoidRootPart_2 = Character_2 and Character_2:FindFirstChild("HumanoidRootPart")
+
+                if HumanoidRootPart_2 and HumanoidRootPart_2:IsA("BasePart") then
+                    v1 = HumanoidRootPart_2:FindFirstChild("GivePrompt")
+
+                    if v1
+                        and v1:IsA("ProximityPrompt")
+                        and 0 < v1.MaxActivationDistance
+                        and (HumanoidRootPart_2.Position - HumanoidRootPart.Position).Magnitude
+                            <= v1.MaxActivationDistance then
+                        return true
+                    end
+                end
+            end
+
+            return false
+        end
+
+        return false
+    end
+
+    return false
+end
+
+function v1.start() -- Line: 66; upvalues: atLever (val), LocalPlayer (val), giveBlockedByLever (val), Util (val)
+    task.spawn(function()
+        -- Line: 67
+        -- upvalues: atLever (upval), LocalPlayer (upval), giveBlockedByLever (upval), Util (upval)
+        local v1
+        local v2 = true
+        local v3 = (-1 / 0)
+
+        while true do
+            v1 = atLever()
+
+            if LocalPlayer:GetAttribute("AtOwnLever") ~= v1 then
+                LocalPlayer:SetAttribute("AtOwnLever", v1)
+            end
+
+            if not v1 or not giveBlockedByLever() then
+                v2 = true
+            elseif v2 and 30 <= os.clock() - v3 then
+                v2 = false
+                v3 = os.clock()
+
+                Util.alert("Step away from your lever to give!")
+            end
+
+            task.wait(0.15)
+        end
+    end)
+end
+
+return v1
