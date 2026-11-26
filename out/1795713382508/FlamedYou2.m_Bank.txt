@@ -1,0 +1,923 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Bank
+-- Decompile time: 22.07 ms
+
+local v1, v2
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+local Players = game:GetService("Players")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local ClanConfig = require(Modules:WaitForChild("ClanConfig"))
+local GuildBank = require(Modules:WaitForChild("GuildBank"))
+local u44 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Bank = Panel.pages:WaitForChild("Bank")
+local Header = Bank:WaitForChild("Header")
+local List = Bank:WaitForChild("List")
+local Goal = List:WaitForChild("Goal")
+local Templates = Bank:WaitForChild("Templates")
+local Row = Templates:WaitForChild("Row")
+local Card = Templates:WaitForChild("Card")
+local LogRow = Templates:WaitForChild("LogRow")
+local DonorRow = Templates:WaitForChild("DonorRow")
+local u94 = List:WaitForChild("BuysTitle")
+local Donate = Panel.overlay:WaitForChild("Donate")
+local notification = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("notification")
+local u112 = Goal:WaitForChild("DonateAmount")
+local DonateCustom = Goal:WaitForChild("DonateCustom")
+local Rules = Goal:WaitForChild("Rules")
+local Text = Rules.Text
+local u122 = 0
+
+local function showThanks(a1) -- Line: 54; upvalues: u122 (ref), Rules (val), Text (val); types: a1: string
+    u122 = u122 + 1
+    local u3 = u122
+    Rules.Text = a1
+
+    task.delay(
+        4,
+        function() -- Line: 60; upvalues: u122 (upval), u3 (val), Rules (upval), Text (upval)
+            if u122 == u3 then
+                Rules.Text = Text
+            end
+        end
+    )
+end
+
+local u124 = {Donate50 = 50, Donate250 = 250, DonateAll = "all"}
+local u129 = Color3.fromRGB(214, 96, 80)
+local u141 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local u146 = Color3.fromRGB(122, 114, 106)
+local u151 = Color3.fromRGB(86, 170, 62)
+local u156 = Color3.fromRGB(240, 170, 30)
+local u168 = ColorSequence.new(Color3.fromRGB(255, 246, 214), Color3.fromRGB(255, 222, 140))
+local u169 = nil
+local u170 = ""
+local u171 = false
+local u172 = (-1 / 0)
+local u173 = {}
+local NumberValue = Instance.new("NumberValue")
+local u177 = nil
+local u178 = nil
+local u179 = nil
+local u180 = {
+    cardStroke = Card.UIStroke.Color,
+    cardThickness = Card.UIStroke.Thickness,
+    cardFill = Card.UIGradient.Color,
+    req = Card.Req.TextColor3,
+    sub = Card.Sub.TextColor3,
+    buyFace = Card.BuyButton.Face.UIGradient.Color,
+    buyStroke = Card.BuyButton.UIStroke.Color,
+    buyText = Card.BuyButton.TextLabel.UIStroke.Color,
+    buyColor = Card.BuyButton.BackgroundColor3,
+}
+local u204 = {}
+local u205 = nil
+
+local function commas(a1) -- Line: 124; types: a1: number
+    local v1, v2
+    local v3 = tostring((math.floor(a1)))
+
+    repeat
+        v1, v2 = string.gsub(v3, "^(-?%d+)(%d%d%d)", "%1,%2")
+        v3 = v1
+    until v2 == 0
+
+    return v3
+end
+
+local function setButton(a1, a2, a3)
+    -- Line: 137
+    -- upvalues: u44 (val), u180 (val), u141 (val), u146 (val)
+    -- types: a1: userdata, a2: boolean, a3: string
+    u44.setText(a1, a3)
+
+    a1.Active = a2
+    a1.AutoButtonColor = a2
+    a1.Face.UIGradient.Color = if not a2 then u141 else u180.buyFace
+    a1.UIStroke.Color = if not a2 then u146 else u180.buyStroke
+    a1.TextLabel.UIStroke.Color = if not a2 then u146 else u180.buyText
+    a1.BackgroundColor3 = if not a2 then u146 else u180.buyColor
+end
+
+local function arrowText(a1, a2)
+    -- Line: 148
+    -- upvalues: GuildBank (val), ClanConfig (val)
+    -- types: a1: string, a2: number
+    if GuildBank.maxLevel(a1) <= a2 then
+        return (("%* (max)"):format((GuildBank.upgradeText(a1, a2))))
+    end
+
+    local v1 = a2 + 1
+
+    if a1 == "members" then
+        return (("%* → %* members"):format(ClanConfig.maxMembers + a2, ClanConfig.maxMembers + v1))
+    end
+
+    if a1 == "vices" then
+        return (("%* → %* Vice Captains"):format(ClanConfig.maxBakers + a2, ClanConfig.maxBakers + v1))
+    end
+
+    if a1 == "luck" then
+        local luckEvery = GuildBank.luckEvery
+
+        if a2 == 0 then
+            return (("None → +1 roll / %* pulls"):format(luckEvery[1]))
+        end
+
+        return (("+1 roll / %* → %* pulls"):format(luckEvery[a2], luckEvery[v1]))
+    end
+
+    local glazeStep = GuildBank.glazeStep
+    local v2 = "Golden chance"
+
+    if a1 == "money" then
+        glazeStep = GuildBank.moneyStep
+        v2 = "income"
+    elseif a1 == "wax" then
+        glazeStep = GuildBank.waxStep
+        v2 = "wax speed"
+    end
+
+    return (("+%*%% → +%*%% %*"):format(math.round(a2 * glazeStep * 100), math.round(v1 * glazeStep * 100), v2))
+end
+
+local function ago(a1) -- Line: 176; types: a1: number
+    local v1 = math.max(0, (workspace:GetServerTimeNow()) - (a1 or 0))
+
+    if v1 < 60 then
+        return "just now"
+    end
+
+    if v1 < 3600 then
+        return (("%*m ago"):format((math.floor(v1 / 60))))
+    end
+
+    if v1 < 86400 then
+        return (("%*h ago"):format((math.floor(v1 / 3600))))
+    end
+
+    return (("%*d ago"):format((math.floor(v1 / 86400))))
+end
+
+local function hasBuy(a1, a2) -- Line: 187; upvalues: GuildBank (val)
+    if a2.kind ~= "boost" then
+        return a2.level <= (GuildBank.level(
+            {up = a1.up},
+            a2.id
+        ))
+    end
+
+    local v1 = a1.boosts[a2.id] or 0
+
+    return workspace:GetServerTimeNow() < v1
+end
+
+local function shownBank(a1)
+    -- Line: 196
+    -- upvalues: u169 (ref), u173 (val), hasBuy (val), GuildBank (val), Players (val)
+    local v1
+
+    if not a1 then
+        return a1
+    end
+
+    local ServerTimeNow = workspace:GetServerTimeNow()
+    local v2 = table.clone(a1)
+    v2.up = table.clone(a1.up)
+    v2.boosts = table.clone(a1.boosts)
+    v2.log = table.clone(a1.log)
+
+    if u169 ~= nil then
+        v2.goal = if u169 ~= "" then u169 else nil
+    end
+
+    for i = #u173, 1, -1 do
+        v1 = u173[i]
+
+        if hasBuy(a1, v1) then
+            table.remove(u173, i)
+        elseif not v1.done or not (15 < os.clock() - v1.at) then
+            v2.bank = v2.bank - v1.cost
+
+            if v1.kind ~= "boost" then
+                v2.up[v1.id] = v1.level
+
+                if v2.goal == v1.cardId
+                    and GuildBank.nextBuy(
+                        v1.cardId,
+                        {up = v2.up}
+                    ).maxed then
+                    v2.goal = nil
+                end
+            else
+                v2.boosts[v1.id] = ServerTimeNow + GuildBank.boostMinutes * 60
+            end
+
+            table.insert(
+                v2.log,
+                1,
+                {
+                    k = "b",
+                    n = Players.LocalPlayer.DisplayName,
+                    un = Players.LocalPlayer.Name,
+                    x = v1.name,
+                    a = v1.cost,
+                    t = ServerTimeNow,
+                }
+            )
+        else
+            table.remove(u173, i)
+        end
+    end
+
+    return v2
+end
+
+local function paintBank(a1)
+    -- Line: 244
+    -- upvalues: Header (val), u44 (val), u179 (ref), Goal (val), commas (val)
+    -- types: a1: number
+    local v1 = math.max(0, (math.floor(a1 + 0.5)))
+    Header.Bank.Value.Text = ("⭐ %*"):format((u44.short(v1)))
+
+    if u179 then
+        Goal.Bar.Label.Text = ("⭐ %* / %*"):format(commas((math.min(v1, u179))), (commas(u179)))
+        u44.fill(Goal.Bar, v1 / u179)
+
+        return
+    end
+
+    Goal.Bar.Label.Text = ("⭐ %* in the bank"):format((commas(v1)))
+    u44.fill(Goal.Bar, 0)
+end
+
+local function setBank(a1)
+    -- Line: 258
+    -- upvalues: u177 (ref), paintBank (val), NumberValue (val), u178 (ref), Bank (val), TweenService (val)
+    -- types: a1: number
+    if u177 == a1 then
+        paintBank(NumberValue.Value)
+        return
+    end
+
+    local v1 = u177 == nil
+    u177 = a1
+
+    if u178 then
+        u178:Cancel()
+
+        u178 = nil
+    end
+
+    if not v1 and Bank.Visible then
+        u178 = TweenService:Create(
+            NumberValue,
+            TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+            {Value = a1}
+        )
+        u178:Play()
+
+        return
+    end
+
+    NumberValue.Value = a1
+    paintBank(a1)
+end
+
+NumberValue.Changed:Connect(paintBank)
+
+local function heldText(a1) -- Line: 289; upvalues: Players (val); types: a1: string
+    local Attribute = Players.LocalPlayer:GetAttribute((("GuildHeld%*%*"):format(string.upper((string.sub(a1, 1, 1))), (string.sub(a1, 2)))))
+
+    if typeof(Attribute) == "number" and Attribute > 0 then
+        local v1 = math.ceil(Attribute / 60)
+
+        if a1 == "potion" then
+            return (("Next for you: %*m"):format(v1))
+        end
+
+        return (("Next: your own %*m"):format(v1))
+    end
+
+    if a1 == "potion" then
+        return "Waits for your potion"
+    end
+
+    return "Pauses your own"
+end
+
+local function paintCard(a1, a2, a3, a4, a5, a6)
+    -- Line: 301
+    -- upvalues: GuildBank (val), commas (val), u44 (val), u156 (val), u180 (val), u168 (val), u151 (val)
+    -- upvalues: heldText (val), arrowText (val), u129 (val), setButton (val)
+    -- types: a1: userdata, a2: string, a3: string, a6: number
+    local v1
+    local v2 = {up = a5.up}
+    local v3 = GuildBank.nextBuy(a2, v2)
+    local v4 = a5.goal == a2
+    local v5 = nil
+    local v6 = nil
+    local v7 = ("⭐ %*\nOnly the Captain can buy this"):format((commas(v3.cost)))
+    a1.ArtBack.Art.Image = a4.art
+    a1.Title.Text = a4.text
+    a1.Goal.Visible = v4
+    local PinButton = a1.PinButton
+    local captain = a5.captain and not v3.maxed and not v4
+    PinButton.Visible = captain
+
+    u44.setText(a1.PinButton, "Set as goal")
+
+    a1.UIStroke.Color = if not v4 then u180.cardStroke else u156
+    local UIStroke_2 = a1.UIStroke
+    local cardThickness = if not v4 then u180.cardThickness else u180.cardThickness * 2.5
+    UIStroke_2.Thickness = cardThickness
+    a1.UIGradient.Color = if not v4 then u180.cardFill else u168
+
+    if a3 ~= "boost" then
+        v1 = GuildBank.level(v2, a4.id)
+        a1.Type.Label.Text = ("Lv %*/%*"):format(v1, (GuildBank.maxLevel(a4.id)))
+        a1.Sub.Text = arrowText(a4.id, v1)
+        a1.Sub.TextColor3 = u180.sub
+
+        if not v3.maxed then
+            v1 = a6 < v3.gate
+            a1.Req.Text = ("Needs Guild Lv %*"):format(v3.gate)
+            a1.Req.TextColor3 = if not v1 then u180.req else u129
+
+            if v1 then
+                v5 = false
+                v6 = ("🔒 ⭐ %*"):format((commas(v3.cost)))
+            end
+        else
+            a1.Req.Text = if a4.id ~= "members" then
+                "Maxed!"
+            else
+                ("Max: %* members"):format((GuildBank.maxMembers(v2)))
+            a1.Req.TextColor3 = u180.req
+            v5 = false
+            v6 = "Maxed"
+            v7 = "Maxed!"
+        end
+    else
+        v4 = a5.boosts[a4.id] or 0
+        v1 = workspace:GetServerTimeNow() < v4
+        a1.Type.Label.Text = "Boost"
+        local Sub = a1.Sub
+        local v8 = if not v1 then
+            ("%*, %* min"):format(GuildBank.boostText(a4.id), GuildBank.boostMinutes)
+        else
+            ("Running! %* left"):format((u44.untilText(v4)))
+        Sub.Text = v8
+        a1.Sub.TextColor3 = if not v1 then u180.sub else u151
+        a1.Req.Text = heldText(a4.id)
+        a1.Req.TextColor3 = u180.req
+
+        if v1 then
+            v5 = false
+            v6 = "Running"
+        end
+    end
+
+    if v6 == nil then
+        v2 = v3.cost - a5.bank
+
+        if not (v2 > 0) then
+            v5 = true
+            v6 = ("Buy ⭐ %*"):format((commas(v3.cost)))
+        else
+            v5 = false
+            v6 = ("Need ⭐ %* more"):format((u44.short(v2)))
+        end
+    end
+
+    a1.BuyButton.Visible = a5.captain
+    a1.CaptainOnly.Visible = not a5.captain
+    a1.CaptainOnly.Text = v7
+
+    setButton(a1.BuyButton, v5, v6)
+end
+
+local function rowAt(a1, a2) -- Line: 373; upvalues: List (val), Row (val); types: a1: string, a2: number
+    local v1 = List:FindFirstChild(a1)
+
+    if not v1 then
+        v1 = Row:Clone()
+        v1.Name = a1
+        v1.LayoutOrder = a2
+        v1.Visible = true
+        v1.Parent = List
+    end
+
+    return v1
+end
+
+local function fillRows(a1, a2, a3, a4, a5, a6)
+    -- Line: 388
+    -- upvalues: List (val), Row (val), Card (val), u44 (val), shownBank (val), GuildBank (val), Panel (val)
+    -- upvalues: commas (val), u204 (val), u169 (ref), u170 (ref), u171 (ref), paintCard (val)
+    -- types: a1: string, a2: number, a3: string, a4: table, a6: number
+    local v1, v2, v3
+    local v4 = nil
+    local v5 = nil
+    local v6, v7, v8 = a3, a1, a2
+
+    for i, j in a4, v4, v5 do
+        local u22 = ("%*:%*"):format(v6, j.id)
+        v2 = ("%*%*"):format(v7, (math.ceil(i / 4)))
+        v3 = v8 + math.ceil(i / 4) - 1
+        v1 = List:FindFirstChild(v2)
+
+        if not v1 then
+            v1 = Row:Clone()
+            v1.Name = v2
+            v1.LayoutOrder = v3
+            v1.Visible = true
+            v1.Parent = List
+        end
+
+        local u61 = v1:FindFirstChild(u22)
+
+        if not u61 then
+            u61 = Card:Clone()
+            u61.Name = u22
+            u61.LayoutOrder = i
+            u61.Visible = true
+
+            u61.BuyButton.Activated:Connect(function()
+                -- Line: 400
+                -- upvalues: u61 (ref), u44 (upval), shownBank (upval), GuildBank (upval), u22 (val), Panel (upval)
+                -- upvalues: commas (upval), u204 (upval)
+                if not u61.BuyButton.Active then
+                    return
+                end
+
+                u44.click()
+
+                local v1 = shownBank(u44.state.bank)
+                local cost = (GuildBank.nextBuy(
+                    u22,
+                    {up = v1.up}
+                )).cost
+
+                Panel.confirm(
+                    ("Spend ⭐ %* of the guild bank on %*?"):format(
+                        commas(cost),
+                        (GuildBank.buyName(
+                            u22,
+                            {up = v1.up}
+                        ))
+                    ),
+                    function() -- Line: 408; upvalues: u204 (upval), u22 (upval)
+                        u204.buy(u22)
+                    end
+                )
+            end)
+
+            u61.PinButton.Activated:Connect(function()
+                -- Line: 413
+                -- upvalues: u44 (upval), u169 (upval), u170 (upval), u22 (val), u204 (upval), u171 (upval)
+                local bank = u44.state.bank
+
+                if not bank then
+                    return
+                end
+
+                u44.click()
+
+                if u169 == nil then
+                    u170 = bank.goal or ""
+                end
+
+                u169 = if (if u169 == nil then bank.goal or "" else u169) ~= u22 then u22 else ""
+                u204.render(u44.state)
+
+                if not u171 then
+                    task.spawn(u204.sendGoal)
+                end
+            end)
+
+            u61.Parent = v1
+        end
+
+        paintCard(u61, u22, v6, j, v9, v10)
+    end
+end
+
+local function renderGoal(a1, a2)
+    -- Line: 441
+    -- upvalues: GuildBank (val), Goal (val), u179 (ref), paintBank (val), NumberValue (val), commas (val), u124 (val)
+    -- upvalues: setButton (val), u112 (val), DonateCustom (val)
+    local v1, v2
+    local v3 = {up = a2.up}
+    local v4 = GuildBank.parse(a2.goal) and GuildBank.nextBuy(a2.goal, v3)
+
+    if not v4 or v4.maxed or not (0 < v4.cost) then
+        Goal.Title.Text = if not a2.captain then "Guild Bank" else "Tip: tap Set as goal on a card"
+        u179 = nil
+    else
+        Goal.Title.Text = ("Saving for: %*"):format((GuildBank.buyName(a2.goal, v3)))
+        u179 = v4.cost
+    end
+
+    paintBank(NumberValue.Value)
+
+    v4 = math.floor(a1.points or 0)
+    Goal.DonateTitle.Text = ("Donate · you have ⭐ %*"):format((commas(v4)))
+    local v5 = nil
+    local v6 = nil
+
+    for i, j in u124, v5, v6 do
+        v2 = Goal:FindFirstChild(i)
+        v1 = if j ~= "all" then ("⭐ %*"):format(j) else "All"
+
+        setButton(v2, if j ~= "all" then j <= v4 else v4 > 0, v1)
+    end
+
+    local v7 = tonumber(u112.Text)
+    local v8 = false
+
+    if v7 ~= nil then
+        v8 = false
+
+        if v7 > 0 then
+            v8 = v7 <= v4
+        end
+    end
+
+    setButton(DonateCustom, v8, "Donate")
+end
+
+local u228 = Color3.fromRGB(190, 86, 70)
+
+local function addRow(a1, a2, a3, a4, a5, a6)
+    -- Line: 481
+    -- upvalues: DonorRow (val), List (val)
+    -- types: a1: number, a2: number?, a3: string, a4: string, a5: string, a6: userdata?
+    local v1 = DonorRow:Clone()
+    v1.Name = "LogRow"
+    v1.LayoutOrder = a1
+    v1.Visible = true
+    v1.Avatar.Image = if not a2 then "" else ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(a2)
+    v1:FindFirstChild("Name").Text = a3
+    v1.Info.Text = a4
+    v1.Total.Text = a5
+
+    if a6 then
+        v1.Total.TextColor3 = a6
+    end
+
+    v1.Parent = List
+end
+
+local function addText(a1, a2) -- Line: 500; upvalues: LogRow (val), List (val); types: a1: number, a2: string
+    local v1 = LogRow:Clone()
+    v1.LayoutOrder = a1
+    v1.Visible = true
+    v1.Text.Text = a2
+    v1.Parent = List
+end
+
+local function renderLog(a1)
+    -- Line: 512
+    -- upvalues: List (val), LogRow (val), commas (val), ago (val), u44 (val), DonorRow (val), addRow (val), u228 (val)
+    -- upvalues: u94 (val)
+    local u_2, v1, v2, v3, v4, v5
+
+    for i, j in List:GetChildren() do
+        if j.Name == "LogRow" then
+            j:Destroy()
+        end
+    end
+
+    local donors = a1.donors or {}
+
+    if #donors == 0 then
+        local v6 = LogRow:Clone()
+        v6.LayoutOrder = 101
+        v6.Visible = true
+        v6.Text.Text = "No donations yet. Be the first to chip in!"
+        v6.Parent = List
+    end
+
+    local v7 = nil
+    local v8 = nil
+
+    for k, n in donors, v7, v8 do
+        v3 = n.c or 1
+        v4 = if not (v3 > 1) then
+            ("1 donation · %*"):format((ago(n.t)))
+        else
+            ("%* donations · last ⭐ %* · %*"):format(v3, commas(n.l or 0), (ago(n.t)))
+        v5 = 100 + k
+        u_2 = n.u
+        v1 = u44.withUser(n.n, n.un)
+        v2 = ("⭐ %*"):format((commas(n.a or 0)))
+        v3 = DonorRow:Clone()
+        v3.Name = "LogRow"
+        v3.LayoutOrder = v5
+        v3.Visible = true
+        v3.Avatar.Image = if not u_2 then
+            ""
+        else
+            ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(u_2)
+        v3:FindFirstChild("Name").Text = v1
+        v3.Info.Text = v4
+        v3.Total.Text = v2
+        v3.Parent = List
+    end
+
+    local v9 = 0
+
+    for m, i5 in a1.log or {} do
+        if v9 >= 6 then
+            break
+        end
+
+        if i5.k == "b" then
+            v9 = v9 + 1
+            addRow(v9 + 310, i5.u, u44.withUser(i5.n, i5.un), ("bought %* · %*"):format(i5.x, (ago(i5.t))), ("-⭐ %*"):format((commas(i5.a or 0))), u228)
+        end
+    end
+
+    u94.Visible = v9 > 0
+end
+
+local function render(a1)
+    -- Line: 549
+    -- upvalues: shownBank (val), Header (val), u44 (val), renderGoal (val), setBank (val), fillRows (val)
+    -- upvalues: GuildBank (val), renderLog (val)
+    local bank = a1.bank
+
+    if a1.inClan and bank then
+        local v1 = shownBank(bank)
+        local level = a1.clan.level
+        Header.Points.Value.Text = ("⭐ %*"):format((u44.short(a1.points or 0)))
+        Header.Level.Value.Text = ("Lv %*"):format(level)
+
+        renderGoal(a1, v1)
+        setBank(v1.bank)
+        fillRows("BoostRow", 4, "boost", GuildBank.boosts, v1, level)
+        fillRows("UpRow", 6, "up", GuildBank.upgrades, v1, level)
+        renderLog(v1)
+    end
+end
+
+u204.render = render
+
+function u204.sendGoal()
+    -- Line: 571
+    -- upvalues: u171 (ref), u169 (ref), u172 (ref), u170 (ref), u44 (val), render (val)
+    local v1, v2
+    u171 = true
+
+    while u169 ~= nil do
+        v1 = 2.2 - (os.clock() - u172)
+
+        if v1 > 0 then
+            task.wait(v1)
+        end
+
+        v1 = u169
+
+        if v1 == nil then
+            break
+        end
+
+        if v1 == u170 then
+            u169 = nil
+            break
+        end
+
+        u172 = os.clock()
+        v2 = u44.request("bankPin", v1)
+
+        if v2.ok then
+            u170 = v1
+        end
+
+        if u169 == v1 then
+            u169 = nil
+
+            if not v2.ok and not v2.reason then
+                u44.alert("Couldn't set the goal. Try again in a moment.")
+            end
+        end
+    end
+
+    if u44.state.bank then
+        u44.state.bank.goal = if u170 ~= "" then u170 else nil
+        render(u44.state)
+    end
+
+    u171 = false
+end
+
+function u204.buy(a1)
+    -- Line: 617
+    -- upvalues: shownBank (val), u44 (val), GuildBank (val), u173 (val), render (val)
+    -- types: a1: string
+    local v1 = shownBank(u44.state.bank)
+    local v2, v3 = GuildBank.parse(a1)
+
+    if v1 and v2 then
+        local v4 = {up = v1.up}
+        local u13 = {cardId = a1, kind = v2, id = v3.id}
+        u13.cost = GuildBank.nextBuy(a1, v4).cost
+        u13.level = GuildBank.level(v4, v3.id) + 1
+        u13.name = GuildBank.buyName(a1, v4)
+        u13.at = os.clock()
+
+        table.insert(u173, u13)
+        render(u44.state)
+
+        task.spawn(function() -- Line: 638; upvalues: u44 (upval), a1 (val), u13 (val), u173 (upval), render (upval)
+            local v1 = u44.request("bankBuy", a1)
+
+            if v1.ok then
+                u13.done = true
+                u13.at = os.clock()
+
+                return
+            end
+
+            local v2 = table.find(u173, u13)
+
+            if v2 then
+                table.remove(u173, v2)
+            end
+
+            if not v1.reason then
+                u44.alert("Couldn't buy that. Try again in a moment.")
+            end
+
+            render(u44.state)
+        end)
+    end
+end
+
+local function openDonate(a1)
+    -- Line: 661
+    -- upvalues: u44 (val), u112 (val), u205 (ref), Panel (val), Donate (val), commas (val)
+    local state = u44.state
+    local v1 = math.floor(state.points or 0)
+    local v2 = if a1 == "all" then
+        v1
+    else
+        if a1 ~= "custom" then a1 else tonumber(u112.Text) or 0
+    local v3 = state.clan and u44.fullName(state.clan.name, state.clan.tag)
+        or "your guild"
+
+    if not (v2 <= 0) and not (v1 < v2) then
+        u205 = {choice = a1, amount = v2}
+        Panel.showOverlay("Donate")
+
+        Donate.Text.Text = ("Donate ⭐ %* to %*?"):format(commas(v2), v3)
+        Donate.Note.Text = "Donations can't be taken back."
+
+        u44.setText(Donate.YesButton, (("Donate ⭐ %*"):format((commas(v2)))))
+    end
+end
+
+function u204.onEvent(a1) -- Line: 683; upvalues: SoundService (val), notification (val); types: a1: string
+    if a1 == "bought" then
+        SoundService:PlayLocalSound(notification)
+    end
+end
+
+function u204.init()
+    -- Line: 689
+    -- upvalues: Panel (val), render (val), u124 (val), Goal (val), u44 (val), openDonate (val), u112 (val)
+    -- upvalues: renderGoal (val), shownBank (val), DonateCustom (val), commas (val), Donate (val), u205 (ref)
+    -- upvalues: u122 (ref), Rules (val), Text (val), Bank (val)
+    Panel.register("Bank", render)
+
+    for i, j in u124 do
+        local u57 = Goal:WaitForChild(i)
+        u57.Activated:Connect(function() -- Line: 695; upvalues: u57 (val), u44 (upval), openDonate (upval), j (val)
+            if not u57.Active then
+                return
+            end
+
+            u44.click()
+            openDonate(j)
+        end)
+    end
+
+    ;(u112:GetPropertyChangedSignal("Text")):Connect(function()
+        -- Line: 704
+        -- upvalues: u112 (upval), u44 (upval), renderGoal (upval), shownBank (upval)
+        local v1 = string.sub(string.gsub(string.gsub(u112.Text, "%D", ""), "^0+", ""), 1, 12)
+
+        if v1 ~= u112.Text then
+            u112.Text = v1
+            return
+        end
+
+        if u44.state.bank then
+            renderGoal(u44.state, (shownBank(u44.state.bank)))
+        end
+    end)
+
+    DonateCustom.Activated:Connect(function()
+        -- Line: 719
+        -- upvalues: u112 (upval), u44 (upval), commas (upval), openDonate (upval)
+        local v1 = tonumber(u112.Text)
+        local v2 = math.floor(u44.state.points or 0)
+
+        u44.click()
+
+        if v1 and not (v1 <= 0) then
+            if v2 < v1 then
+                u44.alert((("You have ⭐ %*, not enough for ⭐ %*."):format(commas(v2), (commas(v1)))))
+                return
+            end
+
+            openDonate("custom")
+
+            return
+        end
+
+        u44.alert("Type how many Guild Points to donate.")
+    end)
+
+    ;(Donate:WaitForChild("YesButton")).Activated:Connect(function()
+        -- Line: 734
+        -- upvalues: u44 (upval), Panel (upval), u205 (upval), render (upval), u122 (upval), Rules (upval), Text (upval)
+        -- upvalues: u112 (upval)
+        u44.click()
+        Panel.hideOverlay()
+
+        local v1 = u205
+        u205 = nil
+
+        if v1 then
+            local state = u44.state
+            state.points = (state.points or 0) - v1.amount
+
+            if state.bank then
+                local bank = state.bank
+                bank.bank = bank.bank + v1.amount
+                state.bank.pending = (state.bank.pending or 0) + v1.amount
+            end
+
+            render(state)
+
+            local v2 = u44.requestQuiet("bankDonate", v1.choice, v1.amount)
+
+            if v2.ok and v2.text then
+                local text = v2.text
+                u122 = u122 + 1
+                local u41 = u122
+                Rules.Text = text
+
+                task.delay(
+                    4,
+                    function() -- Line: 60; upvalues: u122 (upval), u41 (val), Rules (upval), Text (upval)
+                        if u122 == u41 then
+                            Rules.Text = Text
+                        end
+                    end
+                )
+            end
+
+            if v2.ok and v1.choice == "custom" then
+                u112.Text = ""
+            end
+
+            if not v2.ok and u44.state == state then
+                state.points = state.points + v1.amount
+
+                if state.bank then
+                    local bank_3 = state.bank
+                    bank_3.bank = bank_3.bank - v1.amount
+                    local bank_4 = state.bank
+                    bank_4.pending = bank_4.pending - v1.amount
+                end
+
+                render(state)
+            end
+        end
+    end)
+
+    ;(Donate:WaitForChild("NoButton")).Activated:Connect(function()
+        -- Line: 778
+        -- upvalues: u44 (upval), u205 (upval), Panel (upval)
+        u44.click()
+
+        u205 = nil
+        Panel.hideOverlay()
+    end)
+
+    task.spawn(function() -- Line: 785; upvalues: Bank (upval), u44 (upval), render (upval)
+        while true do
+            task.wait(20)
+
+            if Bank.Visible and u44.state.bank then
+                render(u44.state)
+            end
+        end
+    end)
+end
+
+return u204
