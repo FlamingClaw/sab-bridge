@@ -1,0 +1,49 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.StationsHandler
+-- Decompile time: 8.15 ms
+
+local Stations = (game:GetService("ReplicatedStorage"):WaitForChild("Remotes")):WaitForChild("Stations")
+local u25 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Finder = require(script:WaitForChild("Finder"))
+local PantryEntry = require(script:WaitForChild("PantryEntry"))
+local v1 = {}
+local u41 = false
+
+local function pantryAdd(a1) -- Line: 22; upvalues: u41 (ref), u25 (val), Stations (val); types: a1: userdata?
+    if u41 then
+        return
+    end
+
+    u41 = true
+    local v1 = if not a1 then
+        function() -- Line: 27
+        end
+    else
+        u25.pending(a1)
+    local success, err, v2 = pcall(Stations.InvokeServer, Stations, "pantryAdd")
+    u41 = false
+
+    v1()
+
+    if not success then
+        warn((("Pantry add failed: %*"):format(err)))
+        u25.alert("Couldn't do that, try again!")
+
+        return
+    end
+
+    if err == true then
+        u25.alert("In your Pantry: it waxes as soon as a station is free")
+        return
+    end
+
+    if type(v2) == "string" then
+        u25.alert(v2)
+    end
+end
+
+function v1.init(a1) -- Line: 46; upvalues: Finder (val), PantryEntry (val), pantryAdd (val)
+    Finder.init()
+    PantryEntry.init({pantryAdd = pantryAdd, freeCount = Finder.freeCount})
+end
+
+return v1
