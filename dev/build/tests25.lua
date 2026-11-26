@@ -266,6 +266,7 @@ S.nowax = function() -- NoWax: a bought target stays in hand, the own stations s
     expect(#W.waxed == 0, "but does not wax it here (" .. #W.waxed .. ")")
     expect(has(reason(SAB), "no waxing"), "the reason says so: [" .. reason(SAB) .. "]")
     expect(#W.sold == 0, "and does not sell it either")
+    expect(not SAB.TM.aboutToPlace(), "and the wax team is not put on for it")
     SAB.CFG.NoWax = false
     sim(15)
     expect(#W.waxed == 1, "switched back off, it waxes it")
