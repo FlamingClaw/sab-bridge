@@ -1,0 +1,18 @@
+ReplicatedStorage.Modules.SavedSettings
+-- Script path: game:GetService("ReplicatedStorage").Modules.SavedSettings
+-- Decompile time: 0.08 ms
+
+return {
+    "Music",
+    "SoundEffects",
+    "Vibrations",
+    "PerformanceMode",
+    "ConsoleCursor",
+    "NightMode",
+    "RollConfirmMode",
+    "WaxHelp",
+    "TradeRequests",
+    "PetSort",
+    "ShowPartnerRank",
+    "ShowArtistRank",
+}
