@@ -1,0 +1,210 @@
+Players.Lightning_God121.PlayerScripts.LocalScript.PetHandler.Panel.Detail
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.PetHandler.Panel.Detail
+-- Decompile time: 5.32 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = ReplicatedStorage:WaitForChild("Modules")
+local u22 = require(v1:WaitForChild("PetInfo"))
+
+require(v1:WaitForChild("PrettyNumber"))
+
+local Abbreviate = require(v1:WaitForChild("Abbreviate"))
+local Parent = script.Parent.Parent
+local Util = require((Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Fx = require(Parent:WaitForChild("Fx"))
+local Data = require(Parent:WaitForChild("Data"))
+local Naming = require(Parent:WaitForChild("Naming"))
+local Grid = require(script.Parent:WaitForChild("Grid"))
+local SellConfirm = require(script.Parent:WaitForChild("SellConfirm"))
+local Love = require((Parent:WaitForChild("Petting")):WaitForChild("Love"))
+local u105 = ColorSequence.new(Color3.fromRGB(205, 200, 195), Color3.fromRGB(150, 145, 140))
+local u110 = Color3.fromRGB(95, 90, 85)
+local v2 = {}
+local u112 = nil
+local u113 = nil
+local u114 = nil
+local u115 = nil
+local u116 = nil
+local u117 = nil
+
+function v2.render(a1, a2)
+    -- Line: 55
+    -- upvalues: Data (val), u112 (ref), Love (val), u22 (val), u114 (ref), Fx (val), Grid (val), Naming (val)
+    -- upvalues: Abbreviate (val), u115 (ref), u105 (val), u117 (ref), u116 (ref), u110 (val)
+    -- types: a2: string?
+    local v1
+    local v2 = if not a2 then nil else Data.find(a1, a2)
+    local PickLabel = u112:FindFirstChild("PickLabel")
+    local v3 = a1
+
+    for i, j in u112:GetChildren() do
+        if j:IsA("GuiObject") and j ~= PickLabel then
+            v1 = v2 ~= nil
+            j.Visible = v1
+        end
+    end
+
+    PickLabel.Visible = v2 == nil
+    Love.renderBar(u112:WaitForChild("LoveBar"), if not v2 then nil else v2.id)
+
+    if not v2 then
+        return
+    end
+
+    local v4 = u22.Pets[v2.name]
+    local v5 = table.find(v3.equipped, v2.id) ~= nil
+    local v6 = table.find(v3.arriving, v2.id) ~= nil
+
+    if u114 ~= v2.id then
+        u114 = v2.id
+        Fx.showPet(u112:FindFirstChild("Viewport"), v2.name)
+
+        local RarityLabel = u112:FindFirstChild("RarityLabel")
+        RarityLabel.Text = v4.rarity
+
+        Fx.applyRarity(RarityLabel, v4.rarity)
+    end
+
+    local NameLabel = u112:FindFirstChild("NameLabel")
+    NameLabel.Text = Grid.title(v2)
+    local SubLabel = u112:FindFirstChild("SubLabel")
+    SubLabel.Text = ("%* · Age %*"):format(Naming.speciesLine(v2.name, v2.gender), (u22.age(v2.ageSeconds)))
+    local BoostLabel = u112:FindFirstChild("BoostLabel")
+    local v7 = if v2.variant ~= "Huge" then nil else u22.hugeLine(v2.name)
+    BoostLabel.Text = (u22.describe(v2.name, v2.variant))
+        .. (if not v7 then "" else ("\n%*"):format(v7)) .. (if not v6 then "" else "\n(on the way!)")
+    BoostLabel.Size = UDim2.fromScale(0.92, if not (#BoostLabel.Text > 30) then 0.075 else 0.12)
+    BoostLabel.Position = UDim2.fromScale(0.5, if not v7 then 0.66 else 0.667)
+    v7 = u22.capGroup(v2.name)
+    local v8 = u112:FindFirstChild("MaxLabel")
+    v8.Visible = u22.isMaxedFor(v3, u22.maxedGroups(v3), v2.name, v2.id)
+    v8.Text = u22.capText(v7, v3)
+    local TextLabel = (u112:FindFirstChild("EquipButton")):FindFirstChild("TextLabel")
+    TextLabel.Text = if not v5 then "Equip" else "Unequip"
+    local TextLabel_2 = (u112:FindFirstChild("RenameButton")):FindFirstChild("TextLabel")
+    TextLabel_2.Text = if not v2.named then "Name it" else "Rename"
+    local TextLabel_3 = (u112:FindFirstChild("SellButton")):FindFirstChild("TextLabel")
+    v8 = math.floor(v4.price * u22.SellShare)
+    TextLabel_3.Text = if not v5 then ("Sell $%*"):format((Abbreviate(v8))) else "Equipped"
+    u115.Color = if not v5 then u117.gradient else u105
+    u116.Color = if not v5 then u117.stroke else u110
+end
+
+function v2.disarm() -- Line: 113; upvalues: SellConfirm (val)
+    SellConfirm.close()
+end
+
+function v2.init(a1, a2)
+    -- Line: 117
+    -- upvalues: u112 (ref), u113 (ref), u115 (ref), u116 (ref), u117 (ref), SellConfirm (val), Util (val), Data (val)
+    -- upvalues: LocalPlayer (val), u22 (val), Fx (val), Naming (val), Grid (val), Abbreviate (val)
+    -- types: a1: userdata, a2: table
+    u112 = a1
+    u113 = a2
+    local SellButton = u112:WaitForChild("SellButton")
+    u115 = SellButton:FindFirstChildOfClass("UIGradient")
+    u116 = SellButton:FindFirstChildOfClass("UIStroke")
+    u117 = {gradient = u115.Color, stroke = u116.Color}
+
+    SellConfirm.init(u112.Parent)
+
+    ;(u112:WaitForChild("EquipButton")).Activated:Connect(function()
+        -- Line: 131
+        -- upvalues: u113 (upval), Util (upval), Data (upval), LocalPlayer (upval), u22 (upval), Fx (upval)
+        local v1 = u113.selected()
+
+        if not v1 then
+            return
+        end
+
+        Util.click()
+
+        local v2 = Data.get(LocalPlayer)
+        local v3 = table.find(v2.equipped, v1) ~= nil
+        local v4 = Data.find(v2, v1)
+        local v5 = v4 and u22.capGroup(v4.name)
+        local v6 = not v3
+
+        if v6 then
+            v6 = false
+
+            if v5 ~= nil then
+                v6 = false
+
+                if #v2.equipped < v2.slots then
+                    v6 = u22.isMaxedFor(v2, u22.maxedGroups(v2), v4.name, v4.id)
+                end
+            end
+        end
+
+        local v7 = if not v3 then "equip" else "unequip"
+        u113.request(v7, v1)
+        u113.changed()
+
+        if v6 and v5 then
+            Fx.alert((("%*! This one won't add more."):format((u22.capText(v5, v2)))))
+        end
+    end)
+
+    ;(u112:WaitForChild("RenameButton")).Activated:Connect(function()
+        -- Line: 152
+        -- upvalues: u113 (upval), Util (upval), Naming (upval)
+        local v1 = u113.selected()
+
+        if not v1 then
+            return
+        end
+
+        Util.click()
+        Naming.open(v1)
+    end)
+
+    ;(u112:WaitForChild("SellButton")).Activated:Connect(function()
+        -- Line: 160
+        -- upvalues: u113 (upval), Util (upval), Data (upval), LocalPlayer (upval), Fx (upval), Grid (upval)
+        -- upvalues: u22 (upval), Abbreviate (upval), SellConfirm (upval)
+        local u2 = u113.selected()
+
+        if not u2 then
+            return
+        end
+
+        Util.click()
+
+        local v1 = Data.get(LocalPlayer)
+        local v2 = Data.find(v1, u2)
+
+        if not v2 then
+            return
+        end
+
+        if table.find(v1.equipped, u2) then
+            Fx.play("FailedSound")
+            Fx.alert((("Unequip %* first to sell it."):format((Grid.title(v2)))))
+
+            return
+        end
+
+        v1 = u22.Pets[v2.name]
+        local rarity_2 = if v2.variant == "" then
+            v1.rarity
+        else
+            ("%* %*"):format(v2.variant, v1.rarity)
+        local v3 = ("$%*"):format((Abbreviate((math.floor(v1.price * u22.SellShare)))))
+
+        SellConfirm.ask(
+            Grid.title(v2),
+            rarity_2,
+            Fx.rarityColor(v1.rarity),
+            v3,
+            function() -- Line: 181; upvalues: u113 (upval), u2 (val)
+                u113.request("sell", u2)
+                u113.changed()
+            end
+        )
+    end)
+end
+
+return v2
