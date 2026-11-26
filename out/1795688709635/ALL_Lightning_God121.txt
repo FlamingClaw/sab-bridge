@@ -1,0 +1,48 @@
+#1795688709635 FlamedYou2 ERROR in 0.06s
+ERROR: cmd1795688709635:6: attempt to index nil with 'bonus'
+loadstring:456
+cmd1795688709635:6
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795688709635 Lightning_God121 ERROR in 0.05s
+ERROR: cmd1795688709635:6: attempt to index nil with 'bonus'
+loadstring:456
+cmd1795688709635:6
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795688709635 PINKYSAYSG ERROR in 0.07s
+ERROR: cmd1795688709635:6: attempt to index nil with 'bonus'
+loadstring:456
+cmd1795688709635:6
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795688709635 Trashgame6o9o ERROR in 0.06s
+ERROR: cmd1795688709635:6: attempt to index nil with 'bonus'
+loadstring:456
+cmd1795688709635:6
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795688709635 o_oFlame3 OK in 0.05s
+bonus	false	done	4	bonusPoints	75
+  pull150 kind=pull 25/25 done=true claimed=nil pts=52 | Pull the lever 25 times
+  play120 kind=minutes 40/60 done=false claimed=nil pts=60 | Play for 1 hour
+  rare3 kind=rare 3/3 done=true claimed=nil pts=60 | Stack 3 Sugar Rush butters or rarer
+  help3 kind=help 2/2 done=true claimed=nil pts=38 | Help 2 waxes
+  stack10 kind=stack 3/3 done=true claimed=nil pts=30 | Add 3 butters to your stack
+  buy30 kind=buy 22/30 done=false claimed=nil pts=98 | Buy 30 butters
+task keys	resetsAt,bonusPoints,list,done,bonus,bonusXp
+
+#1795688709635 trashgame6o9 ERROR in 0.07s
+ERROR: cmd1795688709635:6: attempt to index nil with 'bonus'
+loadstring:456
+cmd1795688709635:6
+loadstring:456
+loadstring:456 function runCmd
