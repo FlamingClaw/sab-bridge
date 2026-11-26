@@ -1,15 +1,7 @@
---id:1795689725811
---to:o_oFlame3,FlamedYou2
-local T = getgenv().SAB_TEAM
-if B.me == "o_oFlame3" then
-  local to, ids = T.petsToSend()
-  local before = #(getgenv().SAB.PX.data().pets or {})
-  local ok = T.tradeTo(to.player, ids)
-  task.wait(3)
-  print(B.me, "trade to", to.name, "ok", ok, "| pets", before, "->", #(getgenv().SAB.PX.data().pets or {}))
-else
-  local before = #(getgenv().SAB.PX.data().pets or {})
-  task.wait(55)
-  print(B.me, "pets", before, "->", #(getgenv().SAB.PX.data().pets or {}), "| got trades", T.pet.got)
-end
-for i = math.max(1, #T.log - 6), #T.log do if T.log[i]:find("TRADE") then print("  ", T.log[i]) end end
+--id:1795689829214
+--to:trashgame6o9,FlamedYou2
+local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
+local d = SAB.PX.data()
+local n = {} for _, p in ipairs(d.pets or {}) do n[#n+1] = SAB.PX.nice(p.name, p.variant) end
+local t = {} for _, tm in ipairs(d.teams or {}) do t[#t+1] = tm.name .. "(" .. #(tm.pets or {}) .. ")" end
+print(B.me, "pets:", table.concat(n, ", "), "| teams:", table.concat(t, ", "), "| wearing", SAB.TM.current(), #(d.equipped or {}), "| build:", SAB.FU.buildMsg, "| got", T.pet.got)
