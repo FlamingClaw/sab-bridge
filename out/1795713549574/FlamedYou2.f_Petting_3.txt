@@ -1,0 +1,353 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.PetHandler.Petting
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.PetHandler.Petting
+-- Decompile time: 6.61 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+local LocalPlayer = Players.LocalPlayer
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local PetInfo = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PetInfo"))
+local PointerUI = require(ReplicatedStorage.Modules:WaitForChild("PointerUI"))
+local PetRequest = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PetRequest")
+local Pat = require(script.Parent:WaitForChild("Pat"))
+local Util = require((script.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local PetHeart = ((ReplicatedStorage:WaitForChild("Assets")):WaitForChild("PetTemplates")):WaitForChild("PetHeart")
+local FinishWaxPrompt = (ReplicatedStorage:WaitForChild("Assets")):WaitForChild("FinishWaxPrompt")
+local u98 = require(script:WaitForChild("Notes"))
+local Love = require(script:WaitForChild("Love"))
+local PromptGate = require(script:WaitForChild("PromptGate"))
+local u113 = {}
+local u117 = math.random(2, 4)
+local u121 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+local u122 = {}
+local u123 = nil
+
+local function drawLine(a1) -- Line: 52; upvalues: u122 (val), u123 (ref); types: a1: table
+    local v1, v2, v3, v4, v5, v6
+    local v7 = u122[a1]
+
+    if not v7 then
+        v7 = table.clone(a1)
+
+        for i = #v7, 2, -1 do
+            v4 = math.random(i)
+            v5 = v7[v4]
+            v6 = v7[i]
+            v7[i] = v5
+            v7[v4] = v6
+        end
+
+        if #v7 > 1 then
+            v1 = v7[#v7]
+
+            if v1 == u123 then
+                v1 = #v7
+                v2 = v7[1]
+                v3 = v7[#v7]
+                v7[v1] = v2
+                v7[1] = v3
+            end
+        end
+
+        u122[a1] = v7
+    elseif #v7 == 0 then
+        v7 = table.clone(a1)
+
+        for j = #v7, 2, -1 do
+            v4 = math.random(j)
+            v5 = v7[v4]
+            v6 = v7[j]
+            v7[j] = v5
+            v7[v4] = v6
+        end
+
+        if #v7 > 1 then
+            v1 = v7[#v7]
+
+            if v1 == u123 then
+                v1 = #v7
+                v2 = v7[1]
+                v3 = v7[#v7]
+                v7[v1] = v2
+                v7[1] = v3
+            end
+        end
+
+        u122[a1] = v7
+    end
+
+    v1 = table.remove(v7)
+    u123 = v1
+
+    return v1
+end
+
+local function faceTarget(a1) -- Line: 78; upvalues: LocalPlayer (val); types: a1: vector
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+    local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+    if HumanoidRootPart and Humanoid and not (0.1 < Humanoid.MoveDirection.Magnitude) then
+        local v1 = Vector3.new(a1.X, HumanoidRootPart.Position.Y, a1.Z)
+
+        if 0.2 < (v1 - HumanoidRootPart.Position).Magnitude then
+            HumanoidRootPart.CFrame = CFrame.lookAt(HumanoidRootPart.Position, v1)
+        end
+    end
+end
+
+local function lovingNote(a1)
+    -- Line: 93
+    -- upvalues: LocalPlayer (val), PetInfo (val), u98 (val), drawLine (val), Util (val)
+    -- types: a1: userdata
+    if (a1:GetAttribute("OwnerId")) ~= LocalPlayer.UserId then
+        return
+    end
+
+    local Attribute_2 = a1:GetAttribute("Nickname")
+    local Attribute_3 = a1:GetAttribute("Pet")
+    local v1 = false
+
+    if typeof(Attribute_3) == "string" then
+        v1 = PetInfo.Pets[Attribute_3]
+    end
+
+    local v2 = if typeof(Attribute_2) ~= "string" then
+        if not v1 then "Your pet" else ("Your %*"):format(v1.displayName)
+    else
+        if Attribute_2 ~= "" then
+            Attribute_2
+        else
+            if not v1 then "Your pet" else ("Your %*"):format(v1.displayName)
+    v1 = PetInfo.Genders[a1:GetAttribute("Gender")]
+    local u45 = {name = v2}
+    u45.they = if not v1 then "they" else v1.they
+    u45.them = if not v1 then "them" else v1.them
+    u45.their = if not v1 then "their" else v1.their
+    v2 = false
+
+    if typeof(Attribute_3) == "string" then
+        v2 = u98.BySpecies[Attribute_3]
+    end
+
+    v2 = drawLine(if not v2 then u98.General else if not (math.random() < u98.SPECIES_CHANCE) then u98.General else v2)
+    Util.softAlert(
+        (v2:gsub(
+            "{(%a+)}",
+            function(a1) -- Line: 114; upvalues: u45 (val)
+                return u45[a1] or ""
+            end
+        ))
+    )
+end
+
+function u113.showPat(a1) -- Line: 122; upvalues: Players (val), LocalPlayer (val), Pat (val); types: a1: number
+    local PlayerByUserId = Players:GetPlayerByUserId(a1)
+
+    if PlayerByUserId and PlayerByUserId ~= LocalPlayer and PlayerByUserId.Character then
+        Pat.play(PlayerByUserId.Character)
+    end
+end
+
+local function playSound(a1, a2, a3, a4)
+    -- Line: 129
+    -- upvalues: SFX (val), Debris (val)
+    -- types: a1: string, a2: userdata, a3: number?, a4: number?
+    local v1 = SFX:FindFirstChild(a1)
+
+    if not v1 then
+        return
+    end
+
+    local v2 = v1:Clone()
+    v2.PlaybackSpeed = (a4 or v1.PlaybackSpeed) * (0.94 + math.random() * 0.12)
+
+    if a3 then
+        v2.Volume = a3
+    end
+
+    v2.Parent = a2
+    v2:Play()
+    Debris:AddItem(v2, 4)
+end
+
+local function floatHeart(a1, a2)
+    -- Line: 146
+    -- upvalues: PetHeart (val), TweenService (val), Debris (val)
+    -- types: a1: userdata, a2: number
+    local v1 = PetHeart:Clone()
+    v1.Adornee = a1
+    v1.StudsOffsetWorldSpace = Vector3.new((math.random() - 0.5) * 0.6, a2, 0)
+    v1.Parent = a1
+    local Heart = v1:FindFirstChild("Heart")
+    local UIStroke = Heart:FindFirstChildOfClass("UIStroke")
+
+    TweenService:Create(
+        v1,
+        TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+        {
+            StudsOffsetWorldSpace = v1.StudsOffsetWorldSpace + Vector3.new(0, 1.600000023841858, 0),
+        }
+    ):Play()
+
+    task.delay(
+        0.6,
+        function() -- Line: 159; upvalues: TweenService (upval), Heart (val), UIStroke (val)
+            TweenService:Create(
+                Heart,
+                TweenInfo.new(0.8),
+                {TextTransparency = 1}
+            ):Play()
+
+            if UIStroke then
+                TweenService:Create(
+                    UIStroke,
+                    TweenInfo.new(0.8),
+                    {Transparency = 1}
+                ):Play()
+            end
+        end
+    )
+
+    Debris:AddItem(v1, 1.5)
+end
+
+local function wiggle(a1, a2) -- Line: 171; types: a2: number
+    local v1
+    local v2 = os.clock()
+
+    while true do
+        if not (os.clock() - v2 < 0.9) or not a1.model.Parent or a1.spinning then
+            break
+        end
+
+        v1 = (os.clock() - v2) / 0.9
+        a1.yaw = a2 + math.sin(v1 * 3.141592653589793 * 4) * 0.22 * (1 - v1)
+
+        task.wait()
+    end
+
+    if not a1.spinning then
+        a1.yaw = a2
+    end
+end
+
+function u113.pet(a1)
+    -- Line: 188
+    -- upvalues: u121 (val), LocalPlayer (val), faceTarget (val), Pat (val), PetRequest (val), PetInfo (val), Love (val)
+    -- upvalues: lovingNote (val), u117 (ref), floatHeart (val), playSound (val), wiggle (val)
+    local v1 = os.clock()
+
+    if v1 < (u121[a1] or 0) then
+        return
+    end
+
+    u121[a1] = v1 + 1.2
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+    local Body = a1.model:FindFirstChild("Body")
+
+    if not Body then
+        return
+    end
+
+    if not a1.busy then
+        a1:stop()
+    end
+
+    local busy = a1.busy and a1:isWalking()
+
+    if HumanoidRootPart and not busy then
+        a1:face(HumanoidRootPart.Position)
+    end
+
+    a1:jump(0.5, 0.35)
+
+    a1.pausedUntil = v1 + 2.5
+    faceTarget(Body.Position)
+
+    if Character then
+        Pat.play(Character)
+    end
+
+    task.spawn(function() -- Line: 223; upvalues: PetRequest (upval)
+        local v1 = PetRequest
+        local success, err = pcall(PetRequest.InvokeServer, v1, "pat")
+
+        if not success then
+            warn((("[PetHandler.Petting] couldn't share the pat: %*"):format(err)))
+        end
+    end)
+
+    if not PetInfo.LoveEnabled then
+        if (a1.model:GetAttribute("OwnerId")) == LocalPlayer.UserId then
+            u117 = u117 - 1
+
+            if u117 <= 0 then
+                u117 = math.random(2, 4)
+                lovingNote(a1.model)
+            end
+        end
+    elseif Love.claim(a1) then
+        lovingNote(a1.model)
+        task.spawn(Love.pat, a1, Body)
+    end
+
+    floatHeart(Body, a1.model:GetExtentsSize().Y * 0.6 + 0.4)
+    playSound("PetPurr", Body)
+    playSound("SquishyPopSound", Body, 0.15, 1.4)
+
+    if not busy then
+        task.spawn(wiggle, a1, a1.yaw)
+    end
+end
+
+function u113.attach(a1)
+    -- Line: 258
+    -- upvalues: Love (val), PointerUI (val), u113 (val), FinishWaxPrompt (val), PromptGate (val)
+    Love.track(a1)
+
+    local Body = a1.model:FindFirstChild("Body")
+
+    if Body and not Body:FindFirstChild("PetPrompt") then
+        Body.CanQuery = true
+        local ClickDetector = Instance.new("ClickDetector")
+        ClickDetector.Name = "PetClick"
+        ClickDetector.MaxActivationDistance = 14
+        ClickDetector.Parent = Body
+
+        ClickDetector.MouseClick:Connect(function() -- Line: 272; upvalues: PointerUI (upval), u113 (upval), a1 (val)
+            if PointerUI.isMouseOver() then
+                return
+            end
+
+            u113.pet(a1)
+        end)
+
+        local v1 = FinishWaxPrompt:Clone()
+        v1.Name = "PetPrompt"
+        v1.ActionText = "Pet"
+        v1.ObjectText = ""
+        v1.HoldDuration = 0
+        v1.MaxActivationDistance = 7
+        v1.KeyboardKeyCode = Enum.KeyCode.Q
+        v1.GamepadKeyCode = Enum.KeyCode.ButtonX
+        v1.RequiresLineOfSight = false
+        v1.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
+        v1.Enabled = true
+        v1.Parent = Body
+
+        v1.Triggered:Connect(function() -- Line: 294; upvalues: u113 (upval), a1 (val)
+            u113.pet(a1)
+        end)
+
+        PromptGate.add(v1, ClickDetector)
+    end
+end
+
+return u113
