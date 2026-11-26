@@ -1,10 +1,16 @@
---id:1795688273733
+--id:1795688296115
 --to:trashgame6o9
-local cg = game:GetService("CoreGui")
-local pp = cg:FindFirstChild("PurchasePromptApp")
-print(B.me, "PurchasePromptApp:", pp and pp.ClassName, pp and pp.Enabled, "| SAB.S.hidPurchaseApp", getgenv().SAB.S.hidPurchaseApp)
-local ok, e = pcall(function() pp.Enabled = false end)
-task.wait(1)
-print("set Enabled=false:", ok, e, "-> now", pp and pp.Enabled)
-local kids = {} for _, c in ipairs(cg:GetChildren()) do if c.Name:lower():find("purchase") or c.Name:lower():find("prompt") then kids[#kids+1] = c.Name .. ":" .. c.ClassName end end
-print("purchase/prompt guis:", table.concat(kids, ", "))
+local S = {}
+local ok, err = pcall(function()
+  local cg = game:GetService("CoreGui")
+  local function hide(g)
+    if g and g.Name == "PurchasePromptApp" and g:IsA("ScreenGui") and g.Enabled then g.Enabled = false S.hid = g end
+  end
+  local pp = cg:FindFirstChild("PurchasePromptApp")
+  pp.Enabled = true
+  hide(pp)
+end)
+print(B.me, "ok", ok, err, "hid", S.hid)
+-- is the guard function even reaching that point in CHURN? look for the closer connections
+local NR = getgenv().SAB_NOROBUX
+print("guard n", NR and NR.n)
