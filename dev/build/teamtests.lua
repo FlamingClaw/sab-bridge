@@ -130,6 +130,10 @@ end
 function HttpService.JSONDecode(_, s) return jdecode(s) end
 function HttpService.JSONEncode() return "{}" end
 
+PETINFO = { Rarities = { "Common", "Rare", "Epic", "Legendary", "Mythic", "Exotic", "Cosmic" }, Pets = {
+  Kangaroo = { rarity = "Rare", price = 22e6 }, Goat = { rarity = "Epic", price = 55e7 }, Capybara = { rarity = "Epic", price = 35e7 },
+  BobaAxolotl = { rarity = "Legendary", price = 7e9 }, Unicorn = { rarity = "Mythic", price = 8e10 }, Kitsune = { rarity = "Mythic", price = 16e10 },
+  Eagle = { rarity = "Exotic", price = 3e14 }, Snail = { rarity = "Exotic", price = 22e13 }, StarWhale = { rarity = "Cosmic", price = 9e17 } } }
 -- one world per test
 local SI = {
   SushiButter = { rarity = "Dotonbori", price = 1e18 },
@@ -226,17 +230,38 @@ local function world(o)
   W.pulls = 0
   W.leverPrompt._on = function() W.pulls = W.pulls + 1 end
   -- CHURN, as much of it as the module reads
-  W.CFG = { Pets = {}, Targets = {}, Best = 0, NoWax = false, AutoIndex = true, Campfire = o.campfire or false, HelpGuild = false }
+  W.myPets = o.myPets or { pets = {}, maxOwned = 60 }
+  W.CFG = { Pets = o.cfgPets or {}, Targets = {}, Best = 0, NoWax = false, AutoIndex = true, Campfire = o.campfire or false, HelpGuild = false }
   W.SAB = {
     S = { alive = true, running = true, plot = plot, reason = "" },
     CFG = W.CFG,
     CF = { nextAt = 0 },
     IX = { fetch = function() end, disc = {}, scanWax = function() end, waxing = {}, compute = function() end, sync = function() end },
     QX = { lever = function() return W.leverPrompt, wheel end },
-    PX = { data = function() return o.myPets or { pets = {}, maxOwned = 60 } end, info = function() return { Pets = {} } end,
-      call = function() return { ok = false } end, nice = function(n, v) return (v or "") .. " " .. n end },
-    FU = { needFor = function() return 3 end, goal = function(n) return o.goals and o.goals[n] or nil end,
-      dream = function() return o.dream or {} end, score = function() return 0 end },
+    PX = { data = function() return W.myPets end, info = function() return PETINFO end,
+      call = function(a, arg)
+        W.petCalls = W.petCalls or {}
+        W.petCalls[#W.petCalls + 1] = { a = a, arg = arg }
+        if a == "sellMany" then
+          local gone = {} for _, id in ipairs(arg.ids) do gone[tostring(id)] = true end
+          local keep = {} for _, p in ipairs(W.myPets.pets) do if not gone[tostring(p.id)] then keep[#keep + 1] = p end end
+          W.myPets.pets = keep
+          W.soldIds = W.soldIds or {} for _, id in ipairs(arg.ids) do W.soldIds[#W.soldIds + 1] = tostring(id) end
+          return { ok = true }
+        end
+        if a == "fuse" then W.fused = W.fused or {} W.fused[#W.fused + 1] = table.concat(arg.ids, ",") return { ok = true } end
+        return { ok = false }
+      end, nice = function(n, v) return ((v or "") ~= "" and (v .. " ") or "") .. n end },
+    FU = { needFor = function() return o.me == "o_oFlame3" and 3 or 7 end, goal = function(n) return o.goals and o.goals[n] or nil end,
+      dream = function() return o.goals or o.dream or {} end, score = function() return 0 end, slots = function() return o.me == "o_oFlame3" and 6 or 3 end,
+      -- the best team: the pets whose name|variant is in o.pick, in list order
+      best = function(role, pets, slots)
+        local ids = {}
+        for _, p in ipairs(pets) do
+          if #ids < slots and o.pick and o.pick[p.name .. "|" .. (p.variant or "")] then ids[#ids + 1] = p.id end
+        end
+        return ids, #ids
+      end },
     TM = {},
     logAll = {},
   }
@@ -487,26 +512,28 @@ end
 local function lastTrade() for i = #SPAWNED, 1, -1 do local a = SPAWNED[i].a[1] if type(a) == "table" and a.alt then return a end end end
 
 S.pet_trade_fullest_first = function()
-  local full = { { "1", "Goat" }, { "2", "Goat" } }
+  local full = { { "1", "Eagle" }, { "2", "Eagle" } }
   for i = 3, 60 do full[#full + 1] = { tostring(i), "Rock" .. i } end
   local half = {}
-  for i = 1, 5 do half[#half + 1] = { "h" .. i, "Goat" } end
-  local W = world({ me = "o_oFlame3", dream = { Goat = true }, myPets = { pets = {}, maxOwned = 210 },
-    peers = { { name = "FlamedYou2", plan = "Goat", pets = 5, petsJson = petsJ(half) },
-              { name = "PINKYSAYSG", plan = "Goat", pets = 60, petMax = 60, petsJson = petsJ(full) } } })
+  for i = 1, 5 do half[#half + 1] = { "h" .. i, "Eagle" } end
+  local W = world({ me = "o_oFlame3", dream = { Eagle = true }, myPets = { pets = {}, maxOwned = 210 },
+    peers = { { name = "FlamedYou2", plan = "Eagle", pets = 5, petsJson = petsJ(half) },
+              { name = "PINKYSAYSG", plan = "Eagle", pets = 60, petMax = 60, petsJson = petsJ(full) } } })
+  W.T.econ = W.T.econCompute()
   W.T.pet.nextAt = 0
   W.T.petTick()
   local t = lastTrade()
   expect(t and t.alt.name == "PINKYSAYSG", "the alt at its pet limit trades first, though the other has more spares (" .. tostring(t and t.alt.name) .. ")")
-  expect(t and #t.give == 2, "its 2 spare Goats go")
+  expect(t and #t.give == 2, "its 2 spare Eagles go")
 end
 
 S.pet_trade_biggest_otherwise = function()
   local a, b = {}, {}
-  for i = 1, 2 do a[#a + 1] = { "a" .. i, "Goat" } end
-  for i = 1, 5 do b[#b + 1] = { "b" .. i, "Goat" } end
-  local W = world({ me = "o_oFlame3", dream = { Goat = true }, myPets = { pets = {}, maxOwned = 210 },
-    peers = { { name = "FlamedYou2", plan = "Goat", pets = 40, petsJson = petsJ(a) }, { name = "PINKYSAYSG", plan = "Goat", pets = 20, petsJson = petsJ(b) } } })
+  for i = 1, 2 do a[#a + 1] = { "a" .. i, "Eagle" } end
+  for i = 1, 5 do b[#b + 1] = { "b" .. i, "Eagle" } end
+  local W = world({ me = "o_oFlame3", dream = { Eagle = true }, myPets = { pets = {}, maxOwned = 210 },
+    peers = { { name = "FlamedYou2", plan = "Eagle", pets = 40, petsJson = petsJ(a) }, { name = "PINKYSAYSG", plan = "Eagle", pets = 20, petsJson = petsJ(b) } } })
+  W.T.econ = W.T.econCompute()
   W.T.pet.nextAt = 0
   W.T.petTick()
   local t = lastTrade()
@@ -516,8 +543,9 @@ end
 S.pet_spare_bigs_off_plan_go_to_main = function()
   -- FlamedYou2's plan is Goat only; it holds a spare Big Eagle (a target: the main's plan) and a team Big Eagle
   local W = world({ me = "o_oFlame3", dream = { Eagle = true }, myPets = { pets = {}, maxOwned = 210 },
-    peers = { { name = "FlamedYou2", plan = "Goat", goal = "Goat:0/2/0", pets = 3,
-      petsJson = petsJ({ { "e1", "Eagle", "Big" }, { "e2", "Eagle", "Big" }, { "g1", "Goat", "Big" } }, { { "e2", "g1" } }) } } })
+    peers = { { name = "FlamedYou2", plan = "Eagle", goal = "Goat:0/2/0", pets = 3,
+      petsJson = petsJ({ { "e1", "Eagle", "Big" }, { "e2", "Eagle", "Big" }, { "g1", "Eagle", "Big" } }, { { "e2", "g1" } }) } } })
+  W.T.econ = W.T.econCompute()
   W.T.pet.nextAt = 0
   W.T.petTick()
   local t = lastTrade()
@@ -526,8 +554,9 @@ S.pet_spare_bigs_off_plan_go_to_main = function()
 end
 
 S.pet_team_never_traded = function()
-  local W = world({ me = "o_oFlame3", dream = { Goat = true }, myPets = { pets = {}, maxOwned = 210 },
-    peers = { { name = "FlamedYou2", plan = "Goat", pets = 2, petsJson = petsJ({ { "g1", "Goat" }, { "g2", "Goat" } }, { { "g1", "g2" } }) } } })
+  local W = world({ me = "o_oFlame3", dream = { Eagle = true }, myPets = { pets = {}, maxOwned = 210 },
+    peers = { { name = "FlamedYou2", plan = "Eagle", pets = 2, petsJson = petsJ({ { "g1", "Eagle" }, { "g2", "Eagle" } }, { { "g1", "g2" } }) } } })
+  W.T.econ = W.T.econCompute()
   W.T.pet.nextAt = 0
   W.T.petTick()
   expect(lastTrade() == nil, "pets in a saved team are never traded")
@@ -740,6 +769,155 @@ S.main_empties_hands_for_limited = function()
   W2.T.mainTick()
   W2.T.mainTick()
   expect(W2.CFG.Targets.sushi == nil, "then let go (sold) so the Limited can come in")
+end
+
+-- the team's pet store
+local function P(id, name, v) return { id = id, name = name, variant = v or "" } end
+local function mainPets(list, teams) return { pets = list, teams = teams or {}, equipped = {}, maxOwned = 210 } end
+local function soldSet(W) local t = {} for _, id in ipairs(W.soldIds or {}) do t[id] = true end return t end
+
+S.econ_sells_low_spares = function()
+  -- the main: a Huge Kangaroo in its team (its plan wants 1), 3 more Huge + a Big spare; 2 Huge Goats in team
+  -- (plan 2) and 4 spare Bigs; a spare Big Eagle (Exotic). An alt: a plain Kangaroo nobody plans.
+  local W = world({ me = "o_oFlame3",
+    myPets = mainPets({ P("k1", "Kangaroo", "Huge"), P("k2", "Kangaroo", "Huge"), P("k3", "Kangaroo", "Huge"), P("k4", "Kangaroo", "Huge"), P("k5", "Kangaroo", "Big"),
+      P("g1", "Goat", "Huge"), P("g2", "Goat", "Huge"), P("g3", "Goat", "Big"), P("g4", "Goat", "Big"), P("g5", "Goat", "Big"), P("g6", "Goat", "Big"),
+      P("e1", "Eagle", "Big") }, { { name = "full", pets = { "k1", "g1", "g2" } } }),
+    goals = { Kangaroo = { [""] = 0, Big = 0, Huge = 1 }, Goat = { [""] = 0, Big = 0, Huge = 2 } },
+    peers = { { name = "PINKYSAYSG", goal = "Goat:0/0/2", pets = 3, petsJson = petsJ({ { "a1", "Kangaroo" }, { "a2", "Goat", "Huge" }, { "a3", "Goat", "Huge" } }, { { "a2", "a3" } }) } } })
+  local e = W.T.econCompute()
+  W.T.econ = e
+  local ms = {} for _, id in ipairs(e.sell["o_oFlame3"] or {}) do ms[id] = true end
+  expect(ms.k2 and ms.k3 and ms.k4 and ms.k5, "the main's spare Kangaroos are sold")
+  expect(not ms.k1 and not ms.g1 and not ms.g2, "never the ones in its team")
+  expect(ms.g3 and ms.g4 and ms.g5 and ms.g6, "spare Goat Bigs nobody's plan needs are sold")
+  expect(not ms.e1, "an Exotic is never sold")
+  expect(e.sell["PINKYSAYSG"] and e.sell["PINKYSAYSG"][1] == "a1", "the alt's plain Kangaroo is on its own list")
+  expect(e.wanted.Eagle and not e.wanted.Kangaroo and not e.wanted.Goat, "adopting: the Exotic yes, the covered ones no")
+  -- the main sells its own
+  W.T.sellTick()
+  local sold = soldSet(W)
+  expect(sold.k2 and sold.k5 and sold.g3 and not sold.k1 and not sold.e1, "sold through the game's multi-sell (" .. table.concat(W.soldIds or {}, ",") .. ")")
+end
+
+S.econ_keeps_material = function()
+  -- two alts each lack a Huge Boba; the main has 4 spare Big Bobas, each alt 2 spare + 1 in its team
+  local alt = function(nm, ids) return { name = nm, goal = "BobaAxolotl:0/0/1", pets = 3,
+    petsJson = petsJ({ { ids[1], "BobaAxolotl", "Big" }, { ids[2], "BobaAxolotl", "Big" }, { ids[3], "BobaAxolotl", "Big" } }, { { ids[1] } }) } end
+  local W = world({ me = "o_oFlame3",
+    myPets = mainPets({ P("b1", "BobaAxolotl", "Big"), P("b2", "BobaAxolotl", "Big"), P("b3", "BobaAxolotl", "Big"), P("b4", "BobaAxolotl", "Big"),
+      P("bh", "BobaAxolotl", "Huge") }, { { name = "full", pets = { "bh" } } }),
+    goals = { BobaAxolotl = { [""] = 0, Big = 0, Huge = 1 } },
+    peers = { alt("FlamedYou2", { "f1", "f2", "f3" }), alt("PINKYSAYSG", { "p1", "p2", "p3" }) } })
+  local e = W.T.econCompute()
+  W.T.econ = e
+  -- 2 Huges missing = 18 copies; spare: main 4 Bigs (12) + alts 4 Bigs (12) = 24 -> 6 copies (2 Bigs) too many
+  local sellN = 0 for _, l in pairs(e.sell) do sellN = sellN + #l end
+  expect(sellN == 2, "only what is past the shortfall is sold (" .. sellN .. ")")
+  expect(not (e.sell["o_oFlame3"] and #e.sell["o_oFlame3"] > 0), "the main's own Bigs are kept first (material)")
+  expect(e.short.BobaAxolotl and e.short.BobaAxolotl.FlamedYou2.H == 1, "the shortfall is known")
+  expect(not e.wanted.BobaAxolotl, "enough is there: no more adopting")
+  expect(e.move.FlamedYou2 or e.move.PINKYSAYSG, "alts' material is sent to the main")
+  -- the main fuses a Huge for them, and hands it to one
+  W.T.mainFuse()
+  expect(W.fused and #W.fused == 1, "the main fuses a Huge from its spare Bigs (" .. tostring(W.fused and W.fused[1]) .. ")")
+end
+
+S.econ_wanted_when_short = function()
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge") }, { { name = "farm", pets = { "t1" } } }),
+    goals = { Kitsune = { [""] = 0, Big = 0, Huge = 1 } },
+    peers = { { name = "FlamedYou2", goal = "Kitsune:0/0/1", pets = 1, petsJson = petsJ({ { "f1", "Kitsune", "Big" } }, { { "f1" } }) } } })
+  local e = W.T.econCompute()
+  expect(e.wanted.Kitsune, "a shortfall with nothing spare: adopted")
+end
+
+S.econ_useful_goes_to_alt = function()
+  -- a plain Unicorn the main does not need, which would go in an alt's glaze team
+  local W = world({ me = "o_oFlame3", pick = { ["Unicorn|"] = true, ["Eagle|Huge"] = true },
+    myPets = mainPets({ P("h1", "Eagle", "Huge"), P("h2", "Eagle", "Huge"), P("h3", "Eagle", "Huge"), P("h4", "Eagle", "Huge"), P("h5", "Eagle", "Huge"), P("h6", "Eagle", "Huge"),
+      P("u1", "Unicorn"), P("u2", "Unicorn") }, { { name = "glaze", pets = { "u1" } } }),
+    goals = { Unicorn = { [""] = 1, Big = 0, Huge = 0 } },
+    peers = { { name = "FlamedYou2", goal = "", pets = 2, petScore = 1, petsJson = petsJ({ { "f1", "Goat", "Huge" } }) } } })
+  local e = W.T.econCompute()
+  W.T.econ = e
+  -- (the main's own best team would take both: here only u1 is in its best)
+  expect(e.useful.u2 == "FlamedYou2", "the spare Unicorn goes to the alt whose team it betters")
+  expect(not (e.sell["o_oFlame3"] and #e.sell["o_oFlame3"] > 0), "and is not sold")
+end
+
+S.econ_own_best_kept = function()
+  -- a spare pet that this account's own best team would take (just came, not saved yet) is never sold
+  local W = world({ me = "o_oFlame3", pick = { ["Goat|Huge"] = true },
+    myPets = mainPets({ P("g1", "Goat", "Huge"), P("g2", "Goat", "Huge"), P("g3", "Goat", "Huge") }, {}),
+    goals = { Goat = { [""] = 0, Big = 0, Huge = 0 } } })
+  local e = W.T.econCompute()
+  local ms = {} for _, id in ipairs(e.sell["o_oFlame3"] or {}) do ms[id] = true end
+  expect(not ms.g1 and not ms.g2 and not ms.g3, "the ones its own best team takes stay")
+end
+
+S.sell_rechecks_on_alt = function()
+  local W = world({ myPets = { pets = { P("x1", "Kangaroo"), P("x2", "Kangaroo"), P("x3", "Eagle"), P("x4", "Goat", "Huge") }, teams = { { name = "wax", pets = { "x2" } } }, equipped = {}, maxOwned = 60 } })
+  FS["SAB/team/econ.txt"] = "t=" .. TIME .. "\nwanted=Eagle\nsell_FlamedYou2=x1,x2,x3,x9"
+  W.T.sellTick()
+  local sold = soldSet(W)
+  expect(sold.x1, "a spare Kangaroo on its list is sold")
+  expect(not sold.x2, "not one that is in a team now")
+  expect(not sold.x3, "never an Exotic, whatever the list says")
+  expect(not sold.x4, "nothing that is not on the list")
+end
+
+S.sell_old_list_ignored = function()
+  local W = world({ myPets = { pets = { P("x1", "Kangaroo") }, teams = {}, equipped = {}, maxOwned = 60 } })
+  FS["SAB/team/econ.txt"] = "t=" .. (TIME - 1000) .. "\nsell_FlamedYou2=x1"
+  W.T.sellTick()
+  expect(not W.soldIds, "a list older than 5 min is not used")
+end
+
+S.pet_ticks_follow_wanted = function()
+  local W = world({ cfgPets = { Kangaroo = { b = true, w = true }, Goat = { b = true, w = true, f = -1 } } })
+  FS["SAB/team/econ.txt"] = "t=" .. TIME .. "\nwanted=Eagle,StarWhale,Kitsune"
+  W.T.petTicks()
+  local P0 = W.CFG.Pets
+  expect(not P0.Kangaroo, "Kangaroo: adopting off")
+  expect(P0.Goat and P0.Goat.b, "a pet the user marked KEEP is left alone")
+  expect(P0.Eagle and P0.Eagle.b and P0.Eagle.w and P0.Eagle.s, "Exotic: adopt + wish, for good (stock)")
+  expect(P0.StarWhale and P0.StarWhale.s, "Cosmic too")
+  expect(P0.Kitsune and P0.Kitsune.b and not P0.Kitsune.s, "a wanted lower pet: adopt, only up to the need")
+end
+
+S.fuse_high_stock_not_low = function()
+  local W = world({ me = "o_oFlame3",
+    myPets = mainPets({ P("k1", "Kangaroo", "Big"), P("k2", "Kangaroo", "Big"), P("k3", "Kangaroo", "Big"), P("e1", "Eagle", "Big"), P("e2", "Eagle", "Big"), P("e3", "Eagle", "Big") }) })
+  W.T.econ = W.T.econCompute()
+  W.T.mainFuse()
+  expect(W.fused and W.fused[1]:find("e", 1, true) == 1, "Exotic Bigs go on to a Huge (" .. tostring(W.fused and W.fused[1]) .. ")")
+  W.fused = nil
+  W.T.econ.short = {}
+  W.myPets.pets = { P("k1", "Kangaroo", "Big"), P("k2", "Kangaroo", "Big"), P("k3", "Kangaroo", "Big") }
+  W.T.mainFuse()
+  expect(not W.fused, "Kangaroo Bigs nobody needs are not fused on")
+end
+
+S.designate_shortfall_huge = function()
+  local W = world({ me = "o_oFlame3",
+    myPets = mainPets({ P("bh1", "BobaAxolotl", "Huge"), P("bh2", "BobaAxolotl", "Huge") }, { { name = "full", pets = { "bh1" } } }),
+    goals = { BobaAxolotl = { [""] = 0, Big = 0, Huge = 1 } },
+    peers = { { name = "FlamedYou2", goal = "BobaAxolotl:0/0/1", pets = 1, petsJson = petsJ({ { "f1", "BobaAxolotl", "Big" } }, { { "f1" } }) },
+              { name = "PINKYSAYSG", goal = "Goat:0/0/1", pets = 1, petsJson = petsJ({ { "p1", "Goat", "Huge" } }) } } })
+  W.T.econ = W.T.econCompute()
+  local d = W.T.designate(W.T.inventory(W.myPets), {})
+  expect(#d == 1 and d[1].alt == "FlamedYou2" and d[1].id == "bh2", "the spare Huge Boba goes to the alt that lacks one")
+end
+
+S.trade_sends_move_list = function()
+  local W = world({ me = "o_oFlame3", myPets = mainPets({}),
+    peers = { { name = "FlamedYou2", goal = "", pets = 3, petsJson = petsJ({ { "f1", "Eagle" }, { "f2", "Eagle", "Big" }, { "f3", "Kangaroo" } }, { { "f2" } }) } } })
+  W.T.econ = W.T.econCompute()
+  W.T.pet.nextAt = 0
+  W.T.petTick()
+  local t = lastTrade()
+  local ids = t and table.concat(t.give, ",") or ""
+  expect(ids == "f1", "the alt's spare Exotic comes to the main, its team Big stays, the Kangaroo is sold there instead (" .. ids .. ")")
 end
 
 -- run
