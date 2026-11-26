@@ -1,0 +1,9 @@
+#1795688820004 o_oFlame3 OK in 0.01s
+FlamedYou2 fresh=false player=true role=alt stations=23 free=19 holding=[] cash=nil upmax=nil want=[nil] wait=-1111
+Lightning_God121 fresh=false player=true role=alt stations=23 free=20 holding=[] cash=nil upmax=nil want=[nil] wait=-1111
+PINKYSAYSG fresh=false player=true role=alt stations=23 free=20 holding=[] cash=nil upmax=nil want=[nil] wait=-1111
+trashgame6o9 fresh=false player=true role=alt stations=3 free=3 holding=[] cash=nil upmax=nil want=[nil] wait=-1111
+Trashgame6o9o fresh=false player=true role=alt stations=3 free=3 holding=[] cash=nil upmax=nil want=[nil] wait=-1111
+globalWait	-1111	| mode	holding RamenButter, no alt has room
+  	04:26:03 TEAM v11: o_oFlame3 as main
+  	04:26:04 TEAM: daily reward - table: 0x9ea95800cadff448
