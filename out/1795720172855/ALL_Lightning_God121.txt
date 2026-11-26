@@ -1,0 +1,100 @@
+#1795720172855 FlamedYou2 OK in 0.00s
+FlamedYou2	pets	16	/	60	slots	3	need	7	7
+BobaAxolotl(Legendary) have 0/3/0 spare 0/2/0 plan 0/0/1
+Capybara(Epic) have 0/1/2 spare 0/0/1 plan 0/1/1
+Eagle(Exotic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Goat(Epic) have 0/0/3 spare 0/0/1 plan 0/0/2
+Goldfish(Exotic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Kitsune(Mythic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Parrot(Mythic) have 2/0/0 spare 0/0/0 plan -
+Triceratops(Exotic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Unicorn(Mythic) have 0/1/0 spare 0/0/0 plan 0/0/3
+TEAMS	farm: Big Goldfish, Big Eagle, Big Kitsune | full: Huge Capybara, Big Capybara, Big Boba Axolotl | glaze: Big Unicorn, Rainbow Parrot, Rainbow Parrot | wax: Big Triceratops, Huge Goat, Huge Goat
+ticks	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
+
+#1795720172855 Lightning_God121 OK in 0.00s
+Lightning_God121	pets	17	/	60	slots	3	need	7	7
+BobaAxolotl(Legendary) have 0/3/0 spare 0/2/0 plan 0/0/1
+Capybara(Epic) have 0/1/2 spare 0/0/1 plan 0/1/1
+Eagle(Exotic) have 0/0/0 spare 0/0/0 plan 0/0/1
+Goat(Epic) have 0/0/3 spare 0/0/1 plan 0/0/2
+Goldfish(Exotic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Kangaroo(Rare) have 1/0/0 spare 1/0/0 plan -
+Kitsune(Mythic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Parrot(Mythic) have 2/0/0 spare 0/0/0 plan -
+PolarBear(Legendary) have 0/1/0 spare 0/1/0 plan -
+Triceratops(Exotic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Unicorn(Mythic) have 1/0/0 spare 0/0/0 plan 0/0/3
+TEAMS	farm: Huge Capybara, Big Kitsune, Goldfish | full: Big Capybara, Huge Capybara, Big Boba Axolotl | glaze: Unicorn, Rainbow Parrot, Rainbow Parrot | wax: Huge Goat, Huge Goat, Triceratops
+ticks	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
+
+#1795720172855 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pets	16	/	60	slots	3	need	7	7
+BobaAxolotl(Legendary) have 0/3/0 spare 0/2/0 plan 0/0/1
+Capybara(Epic) have 0/2/1 spare 0/1/0 plan 0/1/1
+Eagle(Exotic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Goat(Epic) have 0/0/3 spare 0/0/1 plan 0/0/2
+Goldfish(Exotic) have 0/0/0 spare 0/0/0 plan 0/0/1
+Kangaroo(Rare) have 1/0/0 spare 1/0/0 plan -
+Kitsune(Mythic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Parrot(Mythic) have 2/0/0 spare 0/0/0 plan -
+Triceratops(Exotic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Unicorn(Mythic) have 1/0/0 spare 0/0/0 plan 0/0/3
+TEAMS	farm: Huge Capybara, Big Kitsune, Big Eagle | full: Big Capybara, Huge Capybara, Big Boba Axolotl | glaze: Unicorn, Rainbow Parrot, Rainbow Parrot | wax: Huge Goat, Huge Goat, Triceratops
+ticks	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
+
+#1795720172855 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pets	14	/	60	slots	3	need	7	7
+BobaAxolotl(Legendary) have 0/3/0 spare 0/2/0 plan 0/0/1
+Capybara(Epic) have 0/1/2 spare 0/0/1 plan 0/1/1
+Eagle(Exotic) have 0/0/0 spare 0/0/0 plan 0/0/1
+Goat(Epic) have 0/0/3 spare 0/0/1 plan 0/0/2
+Goldfish(Exotic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Kangaroo(Rare) have 1/0/0 spare 1/0/0 plan -
+Kitsune(Mythic) have 0/1/0 spare 0/0/0 plan 0/0/1
+Parrot(Mythic) have 1/0/0 spare 0/0/0 plan -
+Triceratops(Exotic) have 0/0/0 spare 0/0/0 plan 0/0/1
+Unicorn(Mythic) have 1/0/0 spare 0/0/0 plan 0/0/3
+TEAMS	farm: Huge Capybara, Big Kitsune, Big Goldfish | full: Big Capybara, Huge Capybara, Big Boba Axolotl | glaze: Huge Capybara, Unicorn, Rainbow Parrot | wax: Huge Capybara, Huge Goat, Huge Goat
+ticks	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
+
+#1795720172855 o_oFlame3 OK in 0.00s
+RARITY	Common	Bunny,Chicken,Frog,Hamster
+RARITY	Cosmic	StarWhale
+RARITY	Epic	Capybara,Goat,GoldenRetriever,Owl,Seal
+RARITY	Exotic	Eagle,Elephant,Goldfish,Snail,Triceratops
+RARITY	Legendary	Bat,BobaAxolotl,Jellyfish,Llama,PolarBear,Pony,Tiger
+RARITY	Mythic	Kitsune,MoonRabbit,Parrot,Unicorn
+RARITY	Rare	Cat,Cow,Giraffe,GuineaPig,Kangaroo,Koala,Ostrich,Turtle
+PetInfo keys	AgeFirstSeconds,AgeGrowth,CappedKinds,Caps,CosmicCaps,EquipSlots,FuseNeed,Genders,HeadStartShare,HugeCaps,HugeRecipe,HugeRecipes,LongWaxSeconds,LoveEnabled,MaxAge,MaxOwned,NameMaxLength,Order,Pets,Rarities,RenameCash,Restock,Rigs,SellShare,Slots,SpacePasses,Spawn,StillBones,Variants,WalkSeconds,Wish,activeWish,age,applyCap,boostValue,cap,capGroup,capKey,capLine,capText,crateBonus,describe,equipBought,equippedHugeKeys,fuseNeed,fuseResult,hugeKeys,hugeLine,isMaxedFor,maxEquipped,maxOwned,maxedGroups,nextSpacePass,rarityRank,socialGiver,spawnOdds,wishMult,wishPrice
+o_oFlame3	pets	112	/	210	slots	6	need	3	3
+BobaAxolotl(Legendary) have 1/7/1 spare 1/7/0 plan 0/0/1
+Capybara(Epic) have 0/3/1 spare 0/2/0 plan 0/1/1
+Eagle(Exotic) have 2/0/1 spare 2/0/0 plan 0/0/1
+Elephant(Exotic) have 2/0/3 spare 2/0/2 plan 0/0/1
+Goat(Epic) have 1/15/2 spare 1/15/0 plan 0/0/2
+Goldfish(Exotic) have 1/0/1 spare 1/0/0 plan 0/0/1
+Kangaroo(Rare) have 1/1/49 spare 1/1/48 plan 0/0/1
+Kitsune(Mythic) have 1/0/1 spare 1/0/0 plan 0/0/1
+Parrot(Mythic) have 3/0/1 spare 2/0/0 plan 1/0/1
+Snail(Exotic) have 0/1/1 spare 0/1/0 plan 0/0/1
+StarWhale(Cosmic) have 0/2/1 spare 0/2/0 plan 0/0/1
+Triceratops(Exotic) have 2/0/1 spare 2/0/0 plan 0/0/1
+Unicorn(Mythic) have 3/1/2 spare 2/0/0 plan 1/1/2
+TEAMS	farm: Huge Capybara, Big Capybara, Huge Kitsune, Huge Eagle, Huge Goldfish, Huge Star Whale | wax: Huge Capybara, Huge Triceratops, Huge Goat, Huge Goat, Huge Elephant, Huge Snail | glaze: Huge Unicorn, Huge Unicorn, Big Unicorn, Huge Rainbow Parrot, Unicorn, Rainbow Parrot | full: Huge Capybara, Big Capybara, Huge Boba Axolotl, Huge Elephant, Huge Kangaroo, Huge Snail
+ticks	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
+
+#1795720172855 trashgame6o9 OK in 0.00s
+trashgame6o9	pets	17	/	60	slots	3	need	7	7
+BobaAxolotl(Legendary) have 0/3/0 spare 0/2/0 plan 0/0/1
+Capybara(Epic) have 0/3/1 spare 0/2/0 plan 0/1/1
+Eagle(Exotic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Goat(Epic) have 0/0/3 spare 0/0/1 plan 0/0/2
+Goldfish(Exotic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Jellyfish(Legendary) have 0/1/0 spare 0/0/0 plan -
+Kitsune(Mythic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Parrot(Mythic) have 0/1/0 spare 0/0/0 plan -
+Triceratops(Exotic) have 1/0/0 spare 0/0/0 plan 0/0/1
+Unicorn(Mythic) have 1/0/0 spare 0/0/0 plan 0/0/3
+TEAMS	farm: Kitsune, Eagle, Goldfish | full: Huge Capybara, Big Capybara, Big Boba Axolotl | glaze: Unicorn, Big Jellyfish, Big Rainbow Parrot | wax: Huge Goat, Huge Goat, Triceratops
+ticks	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
