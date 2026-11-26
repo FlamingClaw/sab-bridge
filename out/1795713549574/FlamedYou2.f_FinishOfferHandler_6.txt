@@ -1,0 +1,254 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.FinishOfferHandler
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.FinishOfferHandler
+-- Decompile time: 4.97 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local u24 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local FinishWaxOfferGui = u24:WaitForChild("FinishWaxOfferGui")
+
+FinishWaxOfferGui:WaitForChild("Info")
+
+local Finish = FinishWaxOfferGui:WaitForChild("Finish")
+local All = FinishWaxOfferGui:WaitForChild("All")
+local Close = FinishWaxOfferGui:WaitForChild("Close")
+local TextLabel = Finish:WaitForChild("TextLabel")
+local TextLabel_2 = All:WaitForChild("TextLabel")
+local FinishWaxOffer = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("FinishWaxOffer")
+local u73 = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local JoinQueue = require(script.Parent:WaitForChild("JoinQueue"))
+local u86 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u91 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local Position = FinishWaxOfferGui.Position
+local u100 = UDim2.new(Position.X.Scale, Position.X.Offset, 0, -80)
+local v1 = {}
+local u102 = nil
+local u103 = false
+local u104 = false
+local u105 = 0
+
+local function price(a1) -- Line: 59; upvalues: u73 (val); types: a1: number
+    return u73.getPrice(a1) or ""
+end
+
+local function openCard()
+    -- Line: 63
+    -- upvalues: u103 (ref), FinishWaxOfferGui (val), u100 (val), TweenService (val), u86 (val), Position (val)
+    u103 = true
+    FinishWaxOfferGui.Position = u100
+    FinishWaxOfferGui.Visible = true
+
+    TweenService:Create(
+        FinishWaxOfferGui,
+        u86,
+        {Position = Position}
+    ):Play()
+end
+
+local function closeCard()
+    -- Line: 73
+    -- upvalues: u103 (ref), TweenService (val), FinishWaxOfferGui (val), u91 (val), u100 (val)
+    if not u103 then
+        return
+    end
+
+    u103 = false
+    local v1 = TweenService:Create(
+        FinishWaxOfferGui,
+        u91,
+        {Position = u100}
+    )
+
+    v1.Completed:Once(function(a1) -- Line: 82; upvalues: u103 (upval), FinishWaxOfferGui (upval)
+        if a1 == Enum.PlaybackState.Completed and not u103 then
+            FinishWaxOfferGui.Visible = false
+        end
+    end)
+
+    v1:Play()
+end
+
+local function setOffer(a1)
+    -- Line: 91
+    -- upvalues: u102 (ref), u104 (ref), u105 (ref), TextLabel (val), u73 (val), TextLabel_2 (val)
+    -- types: a1: table?
+    u102 = a1
+    u104 = false
+    u105 = 0
+
+    if a1 then
+        TextLabel.Text = if not a1.free then
+            ("Finish 1 %*"):format((u73.getPrice(3708335310)) or "")
+        else
+            "Finish 1 FREE"
+        local v1 = a1.allProduct or 0
+        TextLabel_2.Text = if not (v1 > 0) then
+            "Finish all"
+        else
+            ("Finish all %*"):format((u73.getPrice(v1)) or "")
+    end
+end
+
+local function panelOpen() -- Line: 105; upvalues: JoinQueue (val)
+    return JoinQueue.busy() or JoinQueue.screenBusy()
+end
+
+local function tick()
+    -- Line: 110
+    -- upvalues: u102 (ref), u24 (val), LocalPlayer (val), JoinQueue (val), u103 (ref), u105 (ref), u104 (ref)
+    -- upvalues: closeCard (val), FinishWaxOffer (val), FinishWaxOfferGui (val), u100 (val), TweenService (val)
+    -- upvalues: u86 (val), Position (val), u73 (val), Finish (val)
+    local v1 = u102
+    local Enabled = false
+
+    if v1 ~= nil then
+        Enabled = u24.Enabled
+
+        if Enabled then
+            Enabled = not LocalPlayer:GetAttribute("InTutorial")
+
+            if Enabled then
+                local v2 = JoinQueue.busy() or JoinQueue.screenBusy()
+                Enabled = not v2
+            end
+        end
+    end
+
+    if v1 and Enabled then
+        if u103 then
+            u105 = u105 + 0.5
+
+            if u105 >= 30 then
+                u102 = nil
+                u104 = false
+                u105 = 0
+
+                closeCard()
+                FinishWaxOffer:FireServer("TimedOut")
+
+                return
+            end
+        end
+
+        if not u103 then
+            u103 = true
+            FinishWaxOfferGui.Position = u100
+            FinishWaxOfferGui.Visible = true
+
+            TweenService:Create(
+                FinishWaxOfferGui,
+                u86,
+                {Position = Position}
+            ):Play()
+
+            u73.focusGamepad(Finish)
+        end
+
+        if u104 then
+            return
+        end
+
+        u104 = true
+        FinishWaxOffer:FireServer("Shown")
+
+        return
+    end
+
+    if u103 then
+        closeCard()
+    end
+end
+
+local function buy(a1)
+    -- Line: 140
+    -- upvalues: u73 (val), u102 (ref), u104 (ref), u105 (ref), closeCard (val), FinishWaxOffer (val)
+    -- types: a1: string
+    u73.click()
+
+    u102 = nil
+    u104 = false
+    u105 = 0
+
+    closeCard()
+    FinishWaxOffer:FireServer(a1)
+end
+
+function v1.init(a1)
+    -- Line: 147
+    -- upvalues: FinishWaxOfferGui (val), Finish (val), u102 (ref), u73 (val), u104 (ref), u105 (ref), closeCard (val)
+    -- upvalues: FinishWaxOffer (val), All (val), Close (val), setOffer (val), tick (val)
+    FinishWaxOfferGui.Visible = false
+    Finish.Activated:Connect(function()
+        -- Line: 150
+        -- upvalues: u102 (upval), u73 (upval), u104 (upval), u105 (upval), closeCard (upval), FinishWaxOffer (upval)
+        local v1 = u102
+        local v2 = if not v1 then "FinishNow" else if not v1.free then "FinishNow" else "Free"
+
+        u73.click()
+
+        u102 = nil
+        u104 = false
+        u105 = 0
+
+        closeCard()
+        FinishWaxOffer:FireServer(v2)
+    end)
+
+    All.Activated:Connect(function()
+        -- Line: 156
+        -- upvalues: u73 (upval), u102 (upval), u104 (upval), u105 (upval), closeCard (upval), FinishWaxOffer (upval)
+        u73.click()
+
+        u102 = nil
+        u104 = false
+        u105 = 0
+
+        closeCard()
+        FinishWaxOffer:FireServer("FinishAll")
+    end)
+
+    Close.Activated:Connect(function()
+        -- Line: 160
+        -- upvalues: u73 (upval), u102 (upval), u104 (upval), u105 (upval), closeCard (upval), FinishWaxOffer (upval)
+        u73.click()
+
+        u102 = nil
+        u104 = false
+        u105 = 0
+
+        closeCard()
+        FinishWaxOffer:FireServer("Closed")
+    end)
+
+    FinishWaxOffer.OnClientEvent:Connect(function(a1, a2)
+        -- Line: 167
+        -- upvalues: setOffer (upval), tick (upval), u102 (upval), u104 (upval), u105 (upval), closeCard (upval)
+        -- types: a1: string
+        if a1 == "Offer" and type(a2) == "table" then
+            task.spawn(function() -- Line: 169; upvalues: setOffer (upval), a2 (val), tick (upval)
+                setOffer(a2)
+                tick()
+            end)
+            return
+        end
+
+        if a1 == "Hide" then
+            u102 = nil
+            u104 = false
+            u105 = 0
+
+            closeCard()
+        end
+    end)
+
+    task.spawn(function() -- Line: 179; upvalues: tick (upval)
+        while true do
+            tick()
+            task.wait(0.5)
+        end
+    end)
+end
+
+return v1
