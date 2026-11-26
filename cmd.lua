@@ -1,9 +1,13 @@
---id:1795716283997
+--id:1795717048953
 --to:all
-local T = getgenv().SAB_TEAM
-local SAB = getgenv().SAB
-local e = {}
-for _, l in ipairs(T.log) do if l:lower():find("error") then e[#e + 1] = l end end
-local c = 0
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then c = c + 1 end end
-print(B.me, "team errors", #e, e[#e] or "", "| CHURN ERR lines", c, "| running", SAB.S.running, "| mem", math.floor(collectgarbage("count") / 1024) .. "MB lua", "| guard", (getgenv().SAB_NOROBUX or {}).last)
+local r = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction
+local ok, st = pcall(r.InvokeServer, r, "state")
+local H = game:GetService("HttpService")
+local cl = st.claimed and st.claimed.free or {}
+local c = {} for k in pairs(cl) do c[#c+1] = tostring(k) end table.sort(c, function(a,b) return tonumber(a) < tonumber(b) end)
+local keys = {} for k in pairs(st) do keys[#keys+1] = k end table.sort(keys)
+print(B.me, "rank", st.rank, "points", st.points, "ready", game.Players.LocalPlayer:GetAttribute("ThanksgivingReady"), "| claimed:", table.concat(c, ","), "| held", tostring(game.Players.LocalPlayer:GetAttribute("SquishyEquipped")))
+if B.me == "FlamedYou2" then
+  print("keys", table.concat(keys, ","))
+  for _, k in ipairs(keys) do if k ~= "quests" and k ~= "claimed" then local o, j = pcall(H.JSONEncode, H, st[k]) print(k, (o and j or tostring(st[k])):sub(1, 600)) end end
+end
