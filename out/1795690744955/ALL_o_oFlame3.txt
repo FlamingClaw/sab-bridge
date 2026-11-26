@@ -1,0 +1,17 @@
+#1795690744955 FlamedYou2 OK in 8.13s
+FlamedYou2	team v16	sell (pulls go on), campfire on
+
+#1795690744955 Lightning_God121 OK in 8.13s
+Lightning_God121	team v16	sell (pulls go on), campfire on
+
+#1795690744955 PINKYSAYSG OK in 8.13s
+PINKYSAYSG	team v16	sell (pulls go on), campfire waits
+
+#1795690744955 Trashgame6o9o OK in 8.20s
+Trashgame6o9o	team v16	sell (pulls go on), campfire on
+
+#1795690744955 o_oFlame3 OK in 8.33s
+o_oFlame3	team v16	feeding Lightning_God121
+
+#1795690744955 trashgame6o9 OK in 8.13s
+trashgame6o9	team v16	keep+wax (quest), campfire waits
