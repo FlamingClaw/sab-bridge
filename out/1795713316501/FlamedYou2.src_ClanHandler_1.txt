@@ -1,0 +1,135 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler
+-- Decompile time: 3.07 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ClanEvent = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("ClanEvent")
+local Data = require(script:WaitForChild("Data"))
+local Panel = require(script:WaitForChild("Panel"))
+local Guild = require(script:WaitForChild("Guild"))
+local Join = require(script:WaitForChild("Join"))
+local Make = require(script:WaitForChild("Make"))
+local Best = require(script:WaitForChild("Best"))
+local Cards = require(script:WaitForChild("Cards"))
+local Prompts = require(script:WaitForChild("Prompts"))
+local Tasks = require(script:WaitForChild("Tasks"))
+local Shop = require(script:WaitForChild("Shop"))
+local Bank = require(script:WaitForChild("Bank"))
+local Calls = require(script:WaitForChild("Calls"))
+local ThisWeek = require(script:WaitForChild("ThisWeek"))
+local GuildCard = require(script:WaitForChild("GuildCard"))
+local Goal = require(script:WaitForChild("Goal"))
+local HelpBackNotice = require(script:WaitForChild("HelpBackNotice"))
+local u125 = {"Info", "HallPage", "QuickCall", "Looking", "Activity"}
+local v1 = {}
+
+local function route(a1, ...)
+    -- Line: 58
+    -- upvalues: Data (val), Cards (val), Prompts (val), Bank (val), Calls (val), Goal (val)
+    -- types: a1: string
+    if a1 == "state" then
+        Data.set(...)
+        return
+    end
+
+    if a1 == "note" then
+        Cards.note(...)
+        return
+    end
+
+    if a1 == "helpFx" then
+        Prompts.helpFx(...)
+        return
+    end
+
+    if a1 == "bank" then
+        Bank.onEvent(...)
+        return
+    end
+
+    if a1 == "call" then
+        Calls.onEvent(...)
+        return
+    end
+
+    if a1 == "goal" then
+        Goal.onEvent()
+    end
+end
+
+function v1.init(a1)
+    -- Line: 74
+    -- upvalues: ClanEvent (val), route (val), Panel (val), GuildCard (val), Guild (val), ThisWeek (val), Join (val)
+    -- upvalues: Make (val), Best (val), Cards (val), Prompts (val), Tasks (val), Shop (val), Bank (val), Calls (val)
+    -- upvalues: Goal (val), HelpBackNotice (val), u125 (val), ReplicatedStorage (val), Data (val)
+    local n, v1
+    local u1 = {}
+
+    ClanEvent.OnClientEvent:Connect(function(...) -- Line: 81; upvalues: u1 (ref), route (upval)
+        if u1 then
+            table.insert(u1, (table.pack(...)))
+            return
+        end
+
+        route(...)
+    end)
+
+    Panel.init()
+    GuildCard.init()
+    Guild.init()
+    ThisWeek.init()
+    Join.init()
+    Make.init()
+    Best.init()
+    Cards.init()
+    Prompts.init()
+    Tasks.init()
+    Shop.init()
+    Bank.init()
+    Calls.init()
+    Goal.init()
+    HelpBackNotice.init()
+
+    for i, j in u125 do
+        task.spawn(function() -- Line: 107; upvalues: j (val)
+            local success, err = pcall(function() -- Line: 108; upvalues: j (upval)
+                require(script:WaitForChild(j)).init()
+            end)
+
+            if not success then
+                local v1 = j
+                warn((("Clans: %* failed to start: %*"):format(v1, err)))
+            end
+        end)
+    end
+
+    local v2 = u1 or {}
+    u1 = nil
+
+    for k, n2 in v2 do
+        v1 = route
+        n = n2.n
+
+        v1(table.unpack(n2, 1, n))
+    end
+
+    task.spawn(function() -- Line: 127; upvalues: ReplicatedStorage (upval), Data (upval)
+        local success, err = pcall(function() -- Line: 128; upvalues: ReplicatedStorage (upval)
+            return ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state")
+        end)
+
+        if not success then
+            warn((("Clans: first state request failed: %*"):format(err)))
+            return
+        end
+
+        if typeof(err) == "table"
+            and err.ok
+            and typeof(err.data) == "table"
+            and err.data.loaded then
+            Data.set(err.data)
+        end
+    end)
+end
+
+return v1
