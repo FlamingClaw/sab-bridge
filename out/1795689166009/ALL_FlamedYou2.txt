@@ -1,0 +1,35 @@
+#1795689166009 FlamedYou2 OK in 0.00s
+FlamedYou2	pets	0	/	60	| slots	3	| fuse copies	7	| PetBuy	false	PetWish	false	AutoFuse	false	Teams	true	AutoBuild	true
+  by rarity:		| variants:	
+  buy:	auto adopt is off	| fuse:		| build:	teams are already the best your pets allow
+  teams:		|		|		|	
+
+#1795689166009 Lightning_God121 OK in 0.00s
+Lightning_God121	pets	0	/	60	| slots	3	| fuse copies	7	| PetBuy	false	PetWish	false	AutoFuse	false	Teams	true	AutoBuild	true
+  by rarity:		| variants:	
+  buy:	auto adopt is off	| fuse:		| build:	teams are already the best your pets allow
+  teams:		|		|		|	
+
+#1795689166009 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pets	0	/	60	| slots	3	| fuse copies	7	| PetBuy	false	PetWish	false	AutoFuse	false	Teams	true	AutoBuild	true
+  by rarity:		| variants:	
+  buy:	auto adopt is off	| fuse:		| build:	teams are already the best your pets allow
+  teams:		|		|		|	
+
+#1795689166009 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pets	0	/	60	| slots	3	| fuse copies	7	| PetBuy	false	PetWish	false	AutoFuse	false	Teams	true	AutoBuild	true
+  by rarity:		| variants:	
+  buy:	auto adopt is off	| fuse:		| build:	teams are already the best your pets allow
+  teams:		|		|		|	
+
+#1795689166009 o_oFlame3 OK in 0.00s
+o_oFlame3	pets	49	/	210	| slots	6	| fuse copies	3	| PetBuy	true	PetWish	true	AutoFuse	true	Teams	true	AutoBuild	true
+  by rarity:	Cosmic=4 Epic=6 Exotic=18 Legendary=6 Mythic=14 Rare=1	| variants:	Big=9 Huge=15 reg=25
+  buy:	watching the pen (49/210 pets)	| fuse:		| build:	teams are already the best your pets allow
+  teams:		|		|		|	
+
+#1795689166009 trashgame6o9 OK in 0.00s
+trashgame6o9	pets	0	/	60	| slots	3	| fuse copies	7	| PetBuy	false	PetWish	false	AutoFuse	false	Teams	true	AutoBuild	true
+  by rarity:		| variants:	
+  buy:	auto adopt is off	| fuse:		| build:	teams are already the best your pets allow
+  teams:		|		|		|	
