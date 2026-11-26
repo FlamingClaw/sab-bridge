@@ -1,0 +1,1137 @@
+ReplicatedStorage.Modules.ClanConfig
+-- Script path: game:GetService("ReplicatedStorage").Modules.ClanConfig
+-- Decompile time: 12.23 ms
+
+local v1
+local u0 = {
+    maxMembers = 20,
+    maxBakers = 5,
+    nameMin = 3,
+    nameMax = 24,
+    createCash = 5000000,
+    createProductId = 3721866019,
+    finishItProductId = 3721866024,
+    removedBlock = 86400,
+    inviteGap = 60,
+    declinesToBlock = 2,
+    declineBlock = 604800,
+    inviteLife = 259200,
+    nextHeadActiveDays = 7,
+    settings = {"anyone", "friends", "invite"},
+    settingNames = {anyone = "Anyone", friends = "Friends only", invite = "Only people I invite"},
+}
+u0.podiumColors = {
+    Color3.fromRGB(255, 196, 46),
+    Color3.fromRGB(200, 210, 224),
+    (Color3.fromRGB(222, 140, 82)),
+}
+u0.roleNames = {head = "Captain", baker = "Vice Captain", sprinkle = "Butterling"}
+u0.roleInfo = {
+    head = "Runs the guild: invites, kicks anyone, promotes, changes Settings, can pick a new Captain and is the only one who spends the Guild Bank",
+    sprinkle = "Invites friends. In invite-only guilds, only if the Captain allows it",
+    baker = ("Invites and kicks Butterlings. A guild can have up to %* (up to 8 with Vice Captain Slots from the Bank tab)"):format(u0.maxBakers),
+}
+u0.leaveInfo = "If the Captain leaves, the longest-serving Vice Captain takes over (or Butterling if there are none)"
+u0.roleImages = {
+    head = "rbxassetid://70421877288372",
+    baker = "rbxassetid://130035443926930",
+    sprinkle = "rbxassetid://128635508558315",
+}
+u0.roleIcons = {head = "👑", baker = "🧁", sprinkle = "✨"}
+u0.emblems = {
+    "rbxassetid://119426629551299",
+    "rbxassetid://119840398253219",
+    "rbxassetid://124420588342401",
+    "rbxassetid://95669769009437",
+    "rbxassetid://103492241714915",
+    "rbxassetid://79457529675378",
+    "rbxassetid://84620565344263",
+    "rbxassetid://131717699183251",
+    "rbxassetid://134528190478521",
+    "rbxassetid://112127137388468",
+    "rbxassetid://130311302533558",
+    "rbxassetid://91800811301273",
+}
+u0.colors = {
+    Color3.fromRGB(255, 214, 102),
+    Color3.fromRGB(255, 160, 190),
+    Color3.fromRGB(160, 210, 120),
+    Color3.fromRGB(135, 195, 255),
+    Color3.fromRGB(195, 165, 255),
+    Color3.fromRGB(255, 185, 135),
+    Color3.fromRGB(130, 225, 200),
+    (Color3.fromRGB(190, 140, 105)),
+}
+u0.bar = {
+    total = 100,
+    wax = 50,
+    help = 30,
+    together = 20,
+    perMinute = 2,
+    helpPoints = 10,
+    activeWindow = 300,
+    togetherWindow = 600,
+    maxDays = 2,
+}
+u0.help = {
+    minSeconds = 600,
+    inServer = 0.1,
+    remote = 0.05,
+    maxHelps = 6,
+    maxShare = 0.3,
+    range = 18,
+    helperIncomeSeconds = 60,
+    madeWithMax = 3,
+    leftSeconds = 60,
+}
+u0.levels = {
+    {xp = 0, border = 1},
+    {xp = 2000, income = 2},
+    {xp = 6000, offline = 5},
+    {xp = 12000, luckEvery = 10},
+    {xp = 20000, income = 4, border = 2},
+    {xp = 32000, offline = 15},
+    {xp = 48000, income = 7},
+    {xp = 70000, luckEvery = 5, border = 3},
+    {xp = 100000, income = 10},
+    {xp = 140000, luckEvery = 1, border = 4},
+    {xp = 192000, offline = 25},
+    {xp = 260000, income = 13},
+    {xp = 348000, luckRolls = 1},
+    {xp = 463000, income = 16},
+    {xp = 613000, offline = 35, border = 5},
+    {xp = 808000, income = 20},
+    {xp = 1058000, luckRolls = 2},
+    {xp = 1378000, income = 24},
+    {xp = 1788000, offline = 50},
+    {xp = 2308000, luckRolls = 3, border = 6},
+}
+u0.switchWeek = 2966
+u0.rewardsFromWeek = u0.switchWeek
+u0.keptSeconds = 259200
+u0.weeklyBands = {
+    {top = 1, luckRolls = 3, income = 3600, potion = {minutes = 30, mult = 2}},
+    {top = 10, luckRolls = 1, income = 2700, potion = {minutes = 30, mult = 2}},
+    {top = 100, income = 1800, potion = {minutes = 30, mult = 2}},
+    {top = 1000, income = 900, potion = {minutes = 30, mult = 2}},
+    {income = 300},
+}
+u0.jarPerMember = {70, 200, 350, 500, 650}
+u0.jarRewards = {
+    {kind = "income", seconds = 600},
+    {kind = "potion", minutes = 30, mult = 2},
+    {kind = "income", seconds = 1800},
+    {kind = "goldenpull", count = 1},
+    {kind = "income", seconds = 3600},
+}
+u0.rewardMinPoints = 100
+u0.weekLength = 604800
+u0.nyWeek = u0.switchWeek
+u0.entryCloses = 172800
+u0.joinCutoff = 417600
+u0.raceEnds = 590400
+u0.resultsGrace = 300
+u0.maxCounted = 8
+u0.activePoints = 100
+u0.leagues = {"Cookie", "Cupcake", "Pudding", "Honey", "Golden"}
+u0.bracketSize = 10
+u0.moveShare = 0.3
+u0.firstNeedsTier = 2
+u0.safeTier = 3
+u0.sleepWeeksDrop = 2
+u0.raceRewards = {3600, 1800, 1800}
+u0.bestShown = 100
+u0.placesShown = 1000
+u0.overheadShown = 150
+u0.bestRewardRank = 10
+u0.newsMax = 30
+u0.newsRarity = "Legendary"
+u0.tagMin = 3
+u0.tagMax = 5
+u0.tagChars = "%u%d%p"
+u0.tagMaxSymbols = 2
+u0.kindGroups = {give = "social", giveTo = "social"}
+u0.tasksPerDay = 6
+u0.tasks = {
+    {
+        id = "play30",
+        text = "Play 15 Minutes",
+        desc = "Play for 15 minutes",
+        kind = "minutes",
+        goal = 15,
+        xp = 150,
+        points = 22,
+    },
+    {
+        id = "play60",
+        text = "Play 30 Minutes",
+        desc = "Play for 30 minutes",
+        kind = "minutes",
+        goal = 30,
+        xp = 250,
+        points = 38,
+    },
+    {
+        id = "play120",
+        text = "Play 1 Hour",
+        desc = "Play for 1 hour",
+        kind = "minutes",
+        goal = 60,
+        xp = 400,
+        points = 60,
+    },
+    {
+        id = "together15",
+        text = "Bake Together",
+        desc = "Play for 10 minutes with a guild member",
+        kind = "together",
+        goal = 10,
+        xp = 250,
+        points = 38,
+    },
+    {
+        id = "together30",
+        text = "Best Buddies",
+        desc = "Play for 15 minutes with a guild member",
+        kind = "together",
+        goal = 15,
+        xp = 350,
+        points = 52,
+    },
+    {
+        id = "help3",
+        text = "Helping Hands",
+        desc = "Help 2 waxes",
+        kind = "help",
+        goal = 2,
+        xp = 250,
+        points = 38,
+    },
+    {
+        id = "help6",
+        text = "Super Helper",
+        desc = "Help 4 waxes",
+        kind = "help",
+        goal = 4,
+        xp = 400,
+        points = 60,
+    },
+    {
+        id = "stack10",
+        text = "Stack 3 Butters",
+        desc = "Add 3 butters to your stack",
+        kind = "stack",
+        goal = 3,
+        xp = 200,
+        points = 30,
+    },
+    {
+        id = "stack25",
+        text = "Stack 6 Butters",
+        desc = "Add 6 butters to your stack",
+        kind = "stack",
+        goal = 6,
+        xp = 350,
+        points = 52,
+    },
+    {
+        id = "stack50",
+        text = "Stack 10 Butters",
+        desc = "Add 10 butters to your stack",
+        kind = "stack",
+        goal = 10,
+        xp = 500,
+        points = 75,
+    },
+    {
+        id = "rare1",
+        text = "Something Special",
+        desc = "Stack a {rarity} butter or rarer",
+        kind = "rare",
+        goal = 1,
+        drop = 1,
+        xp = 200,
+        points = 30,
+    },
+    {
+        id = "rare3",
+        text = "Rare Collector",
+        desc = "Stack 3 {rarity} butters or rarer",
+        kind = "rare",
+        goal = 3,
+        drop = 2,
+        xp = 400,
+        points = 60,
+    },
+    {
+        id = "pull50",
+        text = "Pull 10 Times",
+        desc = "Pull the lever 10 times",
+        kind = "pull",
+        goal = 10,
+        xp = 200,
+        points = 30,
+    },
+    {
+        id = "pull150",
+        text = "Pull 25 Times",
+        desc = "Pull the lever 25 times",
+        kind = "pull",
+        goal = 25,
+        xp = 350,
+        points = 52,
+    },
+    {
+        id = "buy20",
+        text = "Buy 5 Butters",
+        desc = "Buy 5 butters",
+        kind = "buy",
+        goal = 5,
+        xp = 200,
+        points = 30,
+    },
+    {
+        id = "buy50",
+        text = "Buy 15 Butters",
+        desc = "Buy 15 butters",
+        kind = "buy",
+        goal = 15,
+        xp = 350,
+        points = 52,
+    },
+    {
+        id = "play90",
+        text = "Marathon Baker",
+        desc = "Play for 1 hour 30 minutes",
+        kind = "minutes",
+        goal = 90,
+        xp = 600,
+        points = 90,
+    },
+    {
+        id = "together45",
+        text = "Inseparable",
+        desc = "Play for 30 minutes with a guild member",
+        kind = "together",
+        goal = 30,
+        xp = 600,
+        points = 90,
+    },
+    {
+        id = "help10",
+        text = "Wax Hero",
+        desc = "Help 8 waxes",
+        kind = "help",
+        goal = 8,
+        xp = 650,
+        points = 98,
+    },
+    {
+        id = "stack20",
+        text = "Tower Builder",
+        desc = "Add 20 butters to your stack",
+        kind = "stack",
+        goal = 20,
+        xp = 800,
+        points = 120,
+    },
+    {
+        id = "rare5",
+        text = "Treasure Hunter",
+        desc = "Stack 5 {rarity} butters or rarer",
+        kind = "rare",
+        goal = 5,
+        drop = 2,
+        xp = 650,
+        points = 98,
+    },
+    {
+        id = "rareTop",
+        text = "Top Shelf",
+        desc = "Stack 2 {rarity} butters or rarer",
+        kind = "rare",
+        goal = 2,
+        drop = 1,
+        xp = 800,
+        points = 120,
+    },
+    {
+        id = "pull60",
+        text = "Lever Legend",
+        desc = "Pull the lever 60 times",
+        kind = "pull",
+        goal = 60,
+        xp = 650,
+        points = 98,
+    },
+    {
+        id = "buy30",
+        text = "Big Spender",
+        desc = "Buy 30 butters",
+        kind = "buy",
+        goal = 30,
+        xp = 650,
+        points = 98,
+    },
+    {
+        id = "give1",
+        text = "Sharing Is Caring",
+        desc = "Hold a butter and Give it to another player",
+        kind = "give",
+        goal = 1,
+        xp = 250,
+        points = 38,
+    },
+    {
+        id = "giveRare",
+        text = "Big Heart",
+        desc = "Give someone a {rarity} butter or rarer",
+        kind = "give",
+        goal = 1,
+        drop = 2,
+        xp = 500,
+        points = 75,
+    },
+    {
+        id = "giveTo3",
+        text = "Generous Baker",
+        desc = "Give butters to 3 different players",
+        kind = "giveTo",
+        goal = 3,
+        xp = 600,
+        points = 90,
+    },
+}
+u0.taskBonus = {xp = 500, points = 75}
+u0.refreshProductId = 3721915434
+u0.taskRareRarity = "Epic"
+u0.milestones = {
+    {
+        key = "butters10",
+        text = "10 butters in the Index",
+        xp = 100,
+        kind = "butters",
+        at = 10,
+    },
+    {
+        key = "butters20",
+        text = "20 butters in the Index",
+        xp = 150,
+        kind = "butters",
+        at = 20,
+    },
+    {
+        key = "butters30",
+        text = "30 butters in the Index",
+        xp = 250,
+        kind = "butters",
+        at = 30,
+    },
+    {
+        key = "rarityRare",
+        text = "first Rare",
+        xp = 100,
+        kind = "rarity",
+        at = "Rare",
+    },
+    {
+        key = "rarityEpic",
+        text = "first Epic",
+        xp = 150,
+        kind = "rarity",
+        at = "Epic",
+    },
+    {
+        key = "rarityLegendary",
+        text = "first Legendary",
+        xp = 300,
+        kind = "rarity",
+        at = "Legendary",
+    },
+    {
+        key = "rarityMythic",
+        text = "first Mythic",
+        xp = 400,
+        kind = "rarity",
+        at = "Mythic",
+    },
+    {
+        key = "rarityCelestial",
+        text = "first Celestial",
+        xp = 600,
+        kind = "rarity",
+        at = "Celestial",
+    },
+    {
+        key = "rarityDivine",
+        text = "first Divine",
+        xp = 800,
+        kind = "rarity",
+        at = "Divine",
+    },
+    {
+        key = "rarityDream",
+        text = "first Dream",
+        xp = 1000,
+        kind = "rarity",
+        at = "Dream",
+    },
+    {
+        key = "raritySugarRush",
+        text = "first Sugar Rush",
+        xp = 1200,
+        kind = "rarity",
+        at = "Sugar Rush",
+    },
+    {
+        key = "money1K",
+        text = "$1K in your pocket",
+        xp = 50,
+        kind = "money",
+        at = 1000,
+    },
+    {
+        key = "money1M",
+        text = "$1M in your pocket",
+        xp = 150,
+        kind = "money",
+        at = 1000000,
+    },
+    {
+        key = "money1B",
+        text = "$1B in your pocket",
+        xp = 250,
+        kind = "money",
+        at = 1000000000,
+    },
+    {
+        key = "money1T",
+        text = "$1T in your pocket",
+        xp = 350,
+        kind = "money",
+        at = 1000000000000,
+    },
+    {
+        key = "floor2",
+        text = "second floor unlocked",
+        xp = 400,
+        kind = "floors",
+        at = 2,
+    },
+    {
+        key = "stations3",
+        text = "3 wax stations",
+        xp = 100,
+        kind = "stations",
+        at = 3,
+    },
+    {
+        key = "stations6",
+        text = "6 wax stations",
+        xp = 150,
+        kind = "stations",
+        at = 6,
+    },
+    {
+        key = "stations12",
+        text = "all 12 wax stations",
+        xp = 300,
+        kind = "stations",
+        at = 12,
+    },
+    {
+        key = "pets3",
+        text = "3 pet kinds adopted",
+        xp = 100,
+        kind = "pets",
+        at = 3,
+    },
+    {
+        key = "pets10",
+        text = "10 pet kinds adopted",
+        xp = 200,
+        kind = "pets",
+        at = 10,
+    },
+    {
+        key = "pets20",
+        text = "20 pet kinds adopted",
+        xp = 300,
+        kind = "pets",
+        at = 20,
+    },
+    {
+        key = "glaze1",
+        text = "first glaze found",
+        xp = 200,
+        kind = "glazes",
+        at = 1,
+    },
+    {
+        key = "skin1",
+        text = "first base skin",
+        xp = 150,
+        kind = "skins",
+        at = 1,
+    },
+    {
+        key = "skin3",
+        text = "3 base skins",
+        xp = 250,
+        kind = "skins",
+        at = 3,
+    },
+}
+u0.shop = {
+    {
+        id = "cash1",
+        text = "Pocket Cash",
+        level = 1,
+        price = 60,
+        kind = "income",
+        seconds = 60,
+    },
+    {
+        id = "finish",
+        text = "Free Finish Wax",
+        level = 1,
+        price = 150,
+        kind = "finish",
+        count = 1,
+    },
+    {
+        id = "xp300",
+        text = "Guild XP Gift",
+        level = 2,
+        price = 200,
+        kind = "xp",
+        amount = 300,
+    },
+    {
+        id = "wax10",
+        text = "Speedy Wax",
+        level = 3,
+        price = 250,
+        kind = "perk",
+        perk = "wax",
+        minutes = 10,
+    },
+    {
+        id = "potion3",
+        text = "Mini Cash Potion",
+        level = 4,
+        price = 250,
+        kind = "potion",
+        minutes = 3,
+        mult = 2,
+    },
+    {
+        id = "luck10",
+        text = "Lucky Pulls",
+        level = 5,
+        price = 300,
+        kind = "perk",
+        perk = "luck",
+        minutes = 10,
+    },
+    {
+        id = "glaze10",
+        text = "Golden Touch",
+        level = 6,
+        price = 300,
+        kind = "perk",
+        perk = "glaze",
+        minutes = 10,
+    },
+    {
+        id = "xp1000",
+        text = "Big Guild XP Gift",
+        level = 7,
+        price = 600,
+        kind = "xp",
+        amount = 1000,
+    },
+    {
+        id = "waxParty",
+        text = "Wax Party",
+        level = 8,
+        price = 900,
+        kind = "perk",
+        perk = "wax",
+        minutes = 10,
+        party = true,
+        exclusive = true,
+    },
+    {
+        id = "luckParty",
+        text = "Lucky Party",
+        level = 9,
+        price = 1100,
+        kind = "perk",
+        perk = "luck",
+        minutes = 10,
+        party = true,
+        exclusive = true,
+    },
+    {
+        id = "glazeParty",
+        text = "Golden Party",
+        level = 10,
+        price = 900,
+        kind = "perk",
+        perk = "glaze",
+        minutes = 10,
+        party = true,
+        exclusive = true,
+    },
+}
+u0.shopDaily = {
+    {
+        {
+            id = "d_cash2",
+            text = "Pocket Cash",
+            level = 1,
+            price = 120,
+            kind = "income",
+            seconds = 120,
+        },
+        {
+            id = "d_finish",
+            text = "Free Finish Wax",
+            level = 1,
+            price = 120,
+            kind = "finish",
+            count = 1,
+        },
+    },
+    {
+        {
+            id = "d_wax15",
+            text = "Speedy Wax",
+            level = 2,
+            price = 300,
+            kind = "perk",
+            perk = "wax",
+            minutes = 15,
+        },
+        {
+            id = "d_potion5",
+            text = "Mini Cash Potion",
+            level = 3,
+            price = 300,
+            kind = "potion",
+            minutes = 5,
+            mult = 2,
+        },
+    },
+    {
+        {
+            id = "d_luck15",
+            text = "Lucky Pulls",
+            level = 4,
+            price = 400,
+            kind = "perk",
+            perk = "luck",
+            minutes = 15,
+        },
+        {
+            id = "d_glaze15",
+            text = "Golden Touch",
+            level = 5,
+            price = 400,
+            kind = "perk",
+            perk = "glaze",
+            minutes = 15,
+        },
+    },
+    {
+        {
+            id = "d_xp600",
+            text = "Guild XP Gift",
+            level = 6,
+            price = 350,
+            kind = "xp",
+            amount = 600,
+        },
+        {
+            id = "d_luckParty",
+            text = "Lucky Party",
+            level = 8,
+            price = 1000,
+            kind = "perk",
+            perk = "luck",
+            minutes = 10,
+            party = true,
+        },
+    },
+}
+u0.perks = {luck = {every = 2}, wax = {speed = 0.2}, glaze = {chance = 0.05}}
+u0.achievements = {
+    {
+        id = "level2",
+        text = "Reach Guild Level 2",
+        stat = "level",
+        goal = 2,
+        points = 100,
+    },
+    {
+        id = "level5",
+        text = "Reach Guild Level 5",
+        stat = "level",
+        goal = 5,
+        points = 250,
+    },
+    {
+        id = "level10",
+        text = "Reach Guild Level 10",
+        stat = "level",
+        goal = 10,
+        points = 600,
+    },
+    {
+        id = "level15",
+        text = "Reach Guild Level 15",
+        stat = "level",
+        goal = 15,
+        points = 900,
+    },
+    {
+        id = "level20",
+        text = "Reach Guild Level 20",
+        stat = "level",
+        goal = 20,
+        points = 1300,
+    },
+    {
+        id = "members10",
+        text = "Have 10 members",
+        stat = "members",
+        goal = 10,
+        points = 150,
+    },
+    {
+        id = "helps100",
+        text = "Help wax 100 times",
+        stat = "helps",
+        goal = 100,
+        points = 200,
+    },
+    {
+        id = "helps1000",
+        text = "Help wax 1,000 times",
+        stat = "helps",
+        goal = 1000,
+        points = 500,
+    },
+    {
+        id = "rare25",
+        text = "Stack 25 Legendary or rarer butters",
+        stat = "rare",
+        goal = 25,
+        points = 250,
+    },
+    {
+        id = "top1000",
+        text = "Finish a week in the top 1000",
+        stat = "top1000",
+        goal = 1,
+        points = 200,
+    },
+    {
+        id = "top100",
+        text = "Finish a week in the top 100",
+        stat = "top100",
+        goal = 1,
+        points = 300,
+    },
+    {
+        id = "best1",
+        text = "Be a #1 Best Guild",
+        stat = "times1",
+        goal = 1,
+        points = 500,
+    },
+}
+
+function u0.emblemImage(a1) -- Line: 807; upvalues: u0 (val)
+    if type(a1) == "string" then
+        local v1 = string.match(a1, "^c:(%d+)$")
+
+        if v1 then
+            return (("rbxthumb://type=Asset&id=%*&w=150&h=150"):format(v1))
+        end
+    end
+
+    return u0.emblems[tonumber(a1) or 1] or u0.emblems[1]
+end
+
+u0.taskById = {}
+
+for i, j in u0.tasks do
+    u0.taskById[j.id] = j
+end
+
+function u0.pickTasks(a1, a2, a3) -- Line: 826; upvalues: u0 (val); types: a1: number, a2: number, a3: table?
+    local kind, v1, v2, v3
+    local v4 = {}
+
+    for i in u0.tasks do
+        table.insert(v4, i)
+    end
+
+    local v5 = Random.new(a1)
+
+    for j = #v4, 2, -1 do
+        v2 = v5:NextInteger(1, j)
+        v3 = v4[v2]
+        v1 = v4[j]
+        v4[j] = v3
+        v4[v2] = v1
+    end
+
+    local v6 = {}
+    local v7 = {}
+
+    for k in a3 or {} do
+        v7[u0.kindGroups[k] or k] = true
+    end
+
+    v2 = nil
+    v3 = nil
+
+    for n, m in v4, v2, v3 do
+        v5 = u0.tasks[m]
+        kind = u0.kindGroups[v5.kind] or v5.kind
+
+        if #v6 < v8 and not v7[kind] then
+            v7[kind] = true
+            table.insert(v6, v5.id)
+        end
+    end
+
+    return v6
+end
+
+local u296 = {}
+
+local function nthSunday(a1, a2, a3, a4) -- Line: 871; types: a1: number, a2: number, a3: number, a4: number
+    local v1 = 1
+        + (8
+            - os.date("!*t", (DateTime.fromUniversalTime(a1, a2, 1)).UnixTimestamp).wday)
+            % 7
+        + (a3 - 1) * 7
+    return DateTime.fromUniversalTime(a1, a2, v1, a4).UnixTimestamp
+end
+
+local function newYorkSummer(a1) -- Line: 879; upvalues: u296 (val), nthSunday (val); types: a1: number
+    local year = os.date("!*t", a1).year
+    local v1 = u296[year]
+
+    if not v1 then
+        u296[year] = {nthSunday(year, 3, 2, 7), (nthSunday(year, 11, 1, 6))}
+    end
+
+    local v2 = false
+
+    if v1[1] <= a1 then
+        v2 = a1 < v1[2]
+    end
+
+    return v2
+end
+
+function u0.weekId(a1) -- Line: 891; upvalues: u0 (val); types: a1: number
+    if not (u0.weekStart(u0.nyWeek) <= a1) then
+        return (a1 - 345600) // u0.weekLength
+    end
+
+    local v1 = (a1 - 172800 - 21600) // u0.weekLength
+
+    if u0.weekStart(v1 + 1) <= a1 then
+        v1 = v1 + 1
+    end
+
+    return v1
+end
+
+function u0.weekStart(a1) -- Line: 907; upvalues: u0 (val), newYorkSummer (val); types: a1: number
+    if not (u0.nyWeek <= a1) then
+        return a1 * u0.weekLength + 345600
+    end
+
+    local v1 = a1 * u0.weekLength + 172800 + 21600
+
+    if newYorkSummer(v1) then
+        return v1 - 3600
+    end
+
+    return v1
+end
+
+function u0.raceEndAt(a1) -- Line: 919; upvalues: u0 (val); types: a1: number
+    return (u0.weekStart(a1 + 1)) - (u0.weekLength - u0.raceEnds)
+end
+
+function u0.joinCutoffAt(a1) -- Line: 924; upvalues: u0 (val); types: a1: number
+    return (math.min((u0.weekStart(a1)) + u0.joinCutoff, (u0.raceEndAt(a1))))
+end
+
+function u0.rewardCutoffAt(a1) -- Line: 930; upvalues: u0 (val); types: a1: number
+    if a1 < u0.rewardsFromWeek then
+        return u0.joinCutoffAt(a1)
+    end
+
+    return u0.weekStart(a1 + 1) - 86400
+end
+
+function u0.bandOf(a1) -- Line: 939; upvalues: u0 (val); types: a1: number?
+    local weeklyBands = u0.weeklyBands
+
+    for i, j in weeklyBands do
+        if a1 and j.top and a1 <= j.top then
+            return i
+        end
+    end
+
+    return #weeklyBands
+end
+
+function u0.bandName(a1) -- Line: 951; upvalues: u0 (val); types: a1: number
+    local v1 = u0.weeklyBands[a1]
+
+    if v1 and v1.top then
+        if v1.top == 1 then
+            return "#1"
+        end
+
+        return (("Top %*"):format(v1.top))
+    end
+
+    local v2 = u0.weeklyBands[a1 - 1]
+
+    if v2 and v2.top then
+        return (("Below %*"):format(v2.top))
+    end
+
+    return "Everyone"
+end
+
+function u0.incomeWords(a1) -- Line: 965; types: a1: number
+    if a1 >= 3600 then
+        return (("%* h of cash"):format(a1 // 3600))
+    end
+
+    return (("%* min of cash"):format(a1 // 60))
+end
+
+function u0.bandRewardWords(a1) -- Line: 970; upvalues: u0 (val); types: a1: number
+    local v1 = u0.weeklyBands[a1]
+    local v2 = {}
+
+    if not v1 then
+        return v2
+    end
+
+    if v1.luckRolls then
+        table.insert(v2, if v1.luckRolls ~= 1 then ("%* x99 Luck Rolls"):format(v1.luckRolls) else "x99 Luck Roll")
+    end
+
+    if v1.income then
+        table.insert(v2, (u0.incomeWords(v1.income)))
+    end
+
+    if v1.potion then
+        table.insert(v2, (("%*x Cash Potion (%* min)"):format(v1.potion.mult, v1.potion.minutes)))
+    end
+
+    return v2
+end
+
+function u0.day(a1) -- Line: 991; types: a1: number
+    return a1 // 86400
+end
+
+function u0.levelOf(a1) -- Line: 997; upvalues: u0 (val); types: a1: number
+    local v1 = 1
+
+    for i, j in u0.levels do
+        if j.xp <= a1 then
+            v1 = i
+        end
+    end
+
+    return v1
+end
+
+function u0.perksOf(a1) -- Line: 1009; upvalues: u0 (val); types: a1: number
+    local v1
+    local v2 = {
+        income = 0,
+        offline = 0,
+        luckEvery = 0,
+        luckRolls = 0,
+        border = 1,
+    }
+
+    for i = 1, (math.min(a1, #u0.levels)) do
+        v1 = u0.levels[i]
+
+        for j in v2 do
+            if v1[j] then
+                v2[j] = v1[j]
+            end
+        end
+    end
+
+    return v2
+end
+
+function u0.ordinal(a1) -- Line: 1032; types: a1: number
+    local v1 = a1 % 10
+    return (("%*%*"):format(a1, if not (11 <= a1 % 100) then if v1 ~= 1 then if v1 ~= 2 then if v1 ~= 3 then "th" else "rd" else "nd" else "st" else if not (a1 % 100 <= 13) then if v1 ~= 1 then if v1 ~= 2 then if v1 ~= 3 then "th" else "rd" else "nd" else "st" else "th"))
+end
+
+function u0.perkLines(a1, a2) -- Line: 1041; upvalues: u0 (val); types: a1: number, a2: boolean?
+    local v1 = u0.perksOf(a1)
+    local v2 = if not a2 then v1 else u0.levels[a1]
+    local v3 = {}
+
+    if not v2 then
+        return v3
+    end
+
+    if 0 < (v2.income or 0) then
+        table.insert(v3, (("+%*%% money"):format(v2.income)))
+    end
+
+    if 0 < (v2.offline or 0) then
+        table.insert(v3, (("+%*%% money while away"):format(v2.offline)))
+    end
+
+    if not (0 < (v2.luckEvery or 0)) and not (0 < (v2.luckRolls or 0)) then
+        return v3
+    end
+
+    if v1.luckEvery == 1 then
+        table.insert(v3, (("+%* Luck every pull"):format(1 + v1.luckRolls)))
+        return v3
+    end
+
+    table.insert(v3, (("+1 Luck every %* pull"):format((u0.ordinal(v1.luckEvery)))))
+
+    return v3
+end
+
+function u0.jarTier(a1, a2) -- Line: 1069; upvalues: u0 (val); types: a1: number, a2: number
+    local v1 = 0
+
+    for i, j in u0.jarPerMember do
+        if j * math.max(a2, 1) <= a1 then
+            v1 = i
+        end
+    end
+
+    return v1
+end
+
+return u0
