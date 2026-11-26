@@ -1,0 +1,231 @@
+ReplicatedStorage.Modules.GuildBank
+-- Script path: game:GetService("ReplicatedStorage").Modules.GuildBank
+-- Decompile time: 3.14 ms
+
+local ClanConfig = require(script.Parent:WaitForChild("ClanConfig"))
+local u8 = {}
+local v1 = {
+    boostMinutes = 30,
+    boostCost = 1500,
+    potionMult = 1.25,
+    moneyStep = 0.02,
+    waxStep = 0.02,
+    glazeStep = 0.01,
+    donateAmounts = {50, 250},
+    memberCosts = {3000, 3750, 4700, 5850, 7300, 9150, 11450, 14300, 17850, 22300},
+    memberGates = {5, 6, 7, 8, 9, 10, 11, 12, 13, 14},
+    viceCosts = {8000, 16000, 32000},
+    viceGates = {8, 12, 16},
+    trackCosts = {3000, 6000, 12000, 24000, 48000},
+    trackGates = {4, 8, 12, 16, 20},
+    luckEvery = {10, 8, 6, 4, 2},
+}
+u8.tuning = v1
+u8.donateAmounts = v1.donateAmounts
+u8.logMax = 20
+u8.idsMax = 100
+u8.boostMinutes = v1.boostMinutes
+u8.boostCost = v1.boostCost
+u8.potionMult = v1.potionMult
+u8.boosts = {
+    {id = "wax", text = "Speedy Wax", art = "rbxassetid://116561700607683"},
+    {id = "luck", text = "Lucky Pulls", art = "rbxassetid://90529244601029"},
+    {id = "glaze", text = "Golden Touch", art = "rbxassetid://125276345739641"},
+    {id = "potion", text = "Mini Cash Potion", art = "rbxassetid://115617927841633"},
+}
+local trackGates = v1.trackGates
+local trackCosts = v1.trackCosts
+u8.luckEvery = v1.luckEvery
+u8.moneyStep = v1.moneyStep
+u8.waxStep = v1.waxStep
+u8.glazeStep = v1.glazeStep
+u8.upgrades = {
+    {
+        id = "members",
+        text = "Member Slots",
+        art = "rbxassetid://107815822450104",
+        gates = v1.memberGates,
+        costs = v1.memberCosts,
+    },
+    {
+        id = "vices",
+        text = "Vice Captain Slots",
+        art = "rbxassetid://125059924665258",
+        gates = v1.viceGates,
+        costs = v1.viceCosts,
+    },
+    {
+        id = "luck",
+        text = "Guild Luck",
+        art = "rbxassetid://90529244601029",
+        gates = trackGates,
+        costs = trackCosts,
+    },
+    {
+        id = "money",
+        text = "Guild Money",
+        art = "rbxassetid://116336617092152",
+        gates = trackGates,
+        costs = trackCosts,
+    },
+    {
+        id = "wax",
+        text = "Guild Wax",
+        art = "rbxassetid://116561700607683",
+        gates = trackGates,
+        costs = trackCosts,
+    },
+    {
+        id = "glaze",
+        text = "Guild Glaze",
+        art = "rbxassetid://125276345739641",
+        gates = trackGates,
+        costs = trackCosts,
+    },
+}
+u8.boostById = {}
+u8.upgradeById = {}
+
+for i, j in u8.boosts do
+    u8.boostById[j.id] = j
+end
+
+for k, n in u8.upgrades do
+    u8.upgradeById[n.id] = n
+end
+
+function u8.level(a1, a2) -- Line: 143; types: a2: string
+    local up = false
+
+    if type(a1) == "table" then
+        up = a1.up
+    end
+
+    local v1 = false
+
+    if type(up) == "table" then
+        v1 = up[a2]
+    end
+
+    if type(v1) == "number" then
+        return v1
+    end
+
+    return 0
+end
+
+function u8.maxLevel(a1) -- Line: 150; upvalues: u8 (val); types: a1: string
+    return #u8.upgradeById[a1].costs
+end
+
+function u8.maxMembers(a1) -- Line: 155; upvalues: ClanConfig (val), u8 (val)
+    return ClanConfig.maxMembers + u8.level(a1, "members")
+end
+
+function u8.maxVices(a1) -- Line: 159; upvalues: ClanConfig (val), u8 (val)
+    return ClanConfig.maxBakers + u8.level(a1, "vices")
+end
+
+function u8.parse(a1) -- Line: 164; upvalues: u8 (val)
+    if type(a1) ~= "string" then
+        return nil, nil
+    end
+
+    local v1, v2 = string.match(a1, "^(%a+):(%a+)$")
+
+    if v1 == "boost" and u8.boostById[v2] then
+        return "boost", u8.boostById[v2]
+    end
+
+    if v1 == "up" and u8.upgradeById[v2] then
+        return "up", u8.upgradeById[v2]
+    end
+
+    return nil, nil
+end
+
+function u8.boostText(a1) -- Line: 179; upvalues: ClanConfig (val), u8 (val); types: a1: string
+    if a1 == "wax" then
+        return (("Wax %*%% faster"):format((math.round(ClanConfig.perks.wax.speed * 100))))
+    end
+
+    if a1 == "luck" then
+        return (("+1 roll every %* pulls"):format(ClanConfig.perks.luck.every))
+    end
+
+    if a1 == "glaze" then
+        return (("+%*%% Golden butters"):format((math.round(ClanConfig.perks.glaze.chance * 100))))
+    end
+
+    return (("+%*%% cash"):format((math.round((u8.potionMult - 1) * 100))))
+end
+
+function u8.upgradeText(a1, a2) -- Line: 192; upvalues: ClanConfig (val), u8 (val); types: a1: string, a2: number
+    if a1 == "members" then
+        return (("%* members"):format(ClanConfig.maxMembers + a2))
+    end
+
+    if a1 == "vices" then
+        return (("%* Vice Captains"):format(ClanConfig.maxBakers + a2))
+    end
+
+    if a2 <= 0 then
+        return "Nothing yet"
+    end
+
+    if a1 == "luck" then
+        return (("+1 roll every %* pulls"):format(u8.luckEvery[a2]))
+    end
+
+    if a1 == "money" then
+        return (("+%*%% income"):format((math.round(a2 * u8.moneyStep * 100))))
+    end
+
+    if a1 == "wax" then
+        return (("Wax %*%% faster"):format((math.round(a2 * u8.waxStep * 100))))
+    end
+
+    return (("+%*%% Golden chance"):format((math.round(a2 * u8.glazeStep * 100))))
+end
+
+function u8.buyName(a1, a2) -- Line: 211; upvalues: u8 (val), ClanConfig (val); types: a1: string
+    local v1, v2 = u8.parse(a1)
+
+    if v1 == "boost" then
+        return (("%* boost"):format(v2.text))
+    end
+
+    if v1 ~= "up" then
+        return ""
+    end
+
+    local v3 = u8.level(a2, v2.id) + 1
+
+    if v2.id == "members" then
+        return (("Member Slot %*"):format(ClanConfig.maxMembers + v3))
+    end
+
+    if v2.id == "vices" then
+        return (("Vice Captain Slot %*"):format(ClanConfig.maxBakers + v3))
+    end
+
+    return (("%* %*"):format(v2.text, v3))
+end
+
+function u8.nextBuy(a1, a2) -- Line: 232; upvalues: u8 (val); types: a1: string
+    local v1, v2 = u8.parse(a1)
+
+    if v1 == "boost" then
+        return {gate = 0, maxed = false, cost = u8.boostCost}
+    end
+
+    v1 = u8.level(a2, v2.id) + 1
+
+    return {
+        cost = v2.costs[v1] or 0,
+        gate = v2.gates[v1] or 0,
+        maxed = #v2.costs < v1,
+    }
+end
+
+return u8
