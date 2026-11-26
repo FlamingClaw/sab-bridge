@@ -1,0 +1,344 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.QuickCall
+-- Decompile time: 6.39 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local GuildCalls = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GuildCalls"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Calls = require(script.Parent:WaitForChild("Calls"))
+local GamepadFocus = require((script.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("GamepadFocus"))
+local MainGui = (Players.LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local u80 = MainGui:WaitForChild("QuickCallButton")
+local QuickCallMenu = MainGui:WaitForChild("QuickCallMenu")
+local List = QuickCallMenu:WaitForChild("List")
+local ItemTemplate = QuickCallMenu:WaitForChild("ItemTemplate")
+local CallBanner = MainGui:WaitForChild("CallBanner")
+local u109 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local Position = CallBanner.Position
+local u118 = UDim2.new(Position.X.Scale, Position.X.Offset, -0.15, 0)
+local u119 = {}
+local u120 = 0
+local u121 = nil
+local u122 = 0
+local u123 = {}
+local Color = ItemTemplate.Face.UIGradient.Color
+
+local function enabled() -- Line: 46; upvalues: ReplicatedStorage (val), GuildCalls (val)
+    return ReplicatedStorage:GetAttribute(GuildCalls.configKey) ~= false
+end
+
+local function paintMenu()
+    -- Line: 50
+    -- upvalues: Calls (val), u120 (ref), GuildCalls (val), u123 (val), Color (val), u109 (val)
+    local TextLabel, button_2, v1
+    local v2 = Calls.isLeader()
+    local v3 = math.ceil(u120 - (os.clock()))
+    local v4 = nil
+    local v5 = nil
+
+    for i, j in GuildCalls.presets, v4, v5 do
+        v1 = u123[j.id]
+        v1.Visible = not j.leaders or v2
+        v1.Active = v3 <= 0
+        v1.Face.UIGradient.Color = if not (v3 <= 0) then u109 else Color
+        TextLabel = v1.TextLabel
+        button_2 = if not (v3 <= 0) then ("%* (%*s)"):format(j.button, v3) else j.button
+        TextLabel.Text = button_2
+    end
+end
+
+local function setMenu(a1) -- Line: 64; upvalues: QuickCallMenu (val), paintMenu (val); types: a1: boolean
+    QuickCallMenu.Visible = a1
+
+    if a1 then
+        paintMenu()
+    end
+end
+
+local function refreshHud(a1) -- Line: 72; upvalues: u80 (val), QuickCallMenu (val)
+    u80.Visible = false
+    QuickCallMenu.Visible = false
+end
+
+local function send(a1)
+    -- Line: 83
+    -- upvalues: u120 (ref), Data (val), paintMenu (val), GuildCalls (val), QuickCallMenu (val)
+    if os.clock() < u120 then
+        return
+    end
+
+    Data.click()
+
+    u120 = os.clock() + 1
+    paintMenu()
+
+    if not Data.request("callSend", a1.id).ok then
+        u120 = 0
+        paintMenu()
+
+        return
+    end
+
+    u120 = os.clock() + GuildCalls.cooldown
+    QuickCallMenu.Visible = false
+
+    task.spawn(function() -- Line: 101; upvalues: u120 (upval), QuickCallMenu (upval), paintMenu (upval)
+        while os.clock() < u120 do
+            task.wait(0.5)
+
+            if QuickCallMenu.Visible then
+                paintMenu()
+            end
+        end
+    end)
+end
+
+local function hideBanner(a1)
+    -- Line: 114
+    -- upvalues: u122 (ref), CallBanner (val), TweenService (val), u118 (val)
+    -- types: a1: number
+    if a1 == u122 and CallBanner.Visible then
+        local v1 = TweenService:Create(
+            CallBanner,
+            TweenInfo.new(0.25),
+            {Position = u118}
+        )
+        v1:Play()
+        v1.Completed:Wait()
+
+        if a1 == u122 then
+            CallBanner.Visible = false
+        end
+    end
+end
+
+local function actionOf(a1) -- Line: 130; upvalues: Calls (val)
+    local v1 = a1.actions[1]
+
+    if v1 == "help" then
+        return "help", "Help"
+    end
+
+    if v1 == "join" then
+        return "join", "Join"
+    end
+
+    local v2 = v1 and Calls.OPEN_ACTIONS[v1]
+
+    if v2 then
+        return v1, v2.text
+    end
+
+    return nil, nil
+end
+
+function u119.banner(a1)
+    -- Line: 143
+    -- upvalues: GuildCalls (val), u122 (ref), u121 (ref), Calls (val), CallBanner (val), Data (val), u118 (val)
+    -- upvalues: TweenService (val), Position (val), hideBanner (val)
+    local text, v1, v2
+    local v3 = GuildCalls.byId[a1.p]
+
+    if not v3 then
+        return
+    end
+
+    u122 = u122 + 1
+    u121 = a1
+    local v4 = v3.actions[1]
+
+    if v4 == "help" then
+        v1 = "help"
+        text = "Help"
+    elseif v4 ~= "join" then
+        v2 = v4 and Calls.OPEN_ACTIONS[v4]
+
+        if not v2 then
+            v1 = nil
+            text = nil
+        else
+            v1 = v4
+            text = v2.text
+        end
+    else
+        v1 = "join"
+        text = "Join"
+    end
+
+    CallBanner.Text.Text = ("%*: %*"):format(Data.withUser(a1.n, a1.un), a1.t)
+    local ActionButton = CallBanner.ActionButton
+    v2 = false
+
+    if v1 ~= nil then
+        local here = false
+
+        if v1 == "join" then
+            here = a1.here
+        end
+
+        v2 = not here
+    end
+
+    ActionButton.Visible = v2
+    Data.setText(CallBanner.ActionButton, text or "")
+
+    CallBanner.Position = u118
+    CallBanner.Visible = true
+
+    TweenService:Create(
+        CallBanner,
+        TweenInfo.new(0.3, Enum.EasingStyle.Back),
+        {Position = Position}
+    ):Play()
+
+    task.delay(7, hideBanner, u122)
+end
+
+local function onAction()
+    -- Line: 165
+    -- upvalues: u121 (ref), GuildCalls (val), Calls (val), Data (val), hideBanner (val), u122 (ref), Panel (val)
+    local v1
+    local v2 = u121
+    local v3 = v2 and GuildCalls.byId[v2.p]
+
+    if not v3 then
+        return
+    end
+
+    local v4 = v3.actions[1]
+
+    if v4 == "help" then
+        v1 = "help"
+    elseif v4 ~= "join" then
+        local v5 = v4 and Calls.OPEN_ACTIONS[v4]
+
+        if not v5 then
+            v1 = nil
+        else
+            v1 = v4
+            local text = v5.text
+        end
+    else
+        v1 = "join"
+    end
+
+    Data.click()
+    task.spawn(hideBanner, u122)
+
+    if v1 == "help" then
+        Data.request("callHelp", v2.u)
+        return
+    end
+
+    if v1 == "join" then
+        Data.request("callJoin", v2.u)
+        return
+    end
+
+    if v1 and Calls.OPEN_ACTIONS[v1] then
+        Panel.open(Calls.OPEN_ACTIONS[v1].page)
+    end
+end
+
+function u119.init()
+    -- Line: 184
+    -- upvalues: GuildCalls (val), ItemTemplate (val), send (val), List (val), u123 (val), u80 (val), Data (val)
+    -- upvalues: QuickCallMenu (val), paintMenu (val), GamepadFocus (val), UserInputService (val), CallBanner (val)
+    -- upvalues: onAction (val), hideBanner (val), u122 (ref), Panel (val), Calls (val), u119 (val)
+    -- upvalues: ReplicatedStorage (val), refreshHud (val)
+    local v1
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in GuildCalls.presets, v2, v3 do
+        v1 = ItemTemplate:Clone()
+        v1.Name = ("Item_%*"):format(j.id)
+        v1.LayoutOrder = i
+        v1.Visible = true
+        v1.TextLabel.Text = j.button
+
+        if j.leaders then
+            v1.Face.UIGradient.Color = ColorSequence.new(Color3.fromRGB(255, 226, 140), Color3.fromRGB(235, 170, 50))
+        end
+
+        v1.Activated:Connect(function() -- Line: 197; upvalues: send (upval), j (val)
+            send(j)
+        end)
+
+        v1.Parent = List
+        u123[j.id] = v1
+    end
+
+    u80.Activated:Connect(function() -- Line: 205; upvalues: Data (upval), QuickCallMenu (upval), paintMenu (upval)
+        Data.click()
+
+        local v1 = not QuickCallMenu.Visible
+        QuickCallMenu.Visible = v1
+
+        if v1 then
+            paintMenu()
+        end
+    end)
+
+    GamepadFocus.watch(
+        QuickCallMenu,
+        function() -- Line: 212; upvalues: QuickCallMenu (upval)
+            QuickCallMenu.Visible = false
+        end
+    )
+
+    UserInputService.InputBegan:Connect(function(a1, a2) -- Line: 217; upvalues: QuickCallMenu (upval)
+        if not a2 and QuickCallMenu.Visible then
+            if a1.UserInputType == Enum.UserInputType.MouseButton1
+                or a1.UserInputType == Enum.UserInputType.Touch then
+                QuickCallMenu.Visible = false
+            end
+        end
+    end)
+
+    CallBanner.ActionButton.Activated:Connect(onAction)
+
+    CallBanner.OpenButton.Activated:Connect(function()
+        -- Line: 227
+        -- upvalues: Data (upval), hideBanner (upval), u122 (upval), Panel (upval)
+        Data.click()
+        task.spawn(hideBanner, u122)
+        Panel.open("Calls")
+    end)
+
+    CallBanner.Hit.Activated:Connect(function()
+        -- Line: 233
+        -- upvalues: Data (upval), hideBanner (upval), u122 (upval), Panel (upval)
+        Data.click()
+        task.spawn(hideBanner, u122)
+        Panel.open("Calls")
+    end)
+
+    Calls.onIncoming = u119.banner
+    ;(ReplicatedStorage:GetAttributeChangedSignal(GuildCalls.configKey)):Connect(function()
+        -- Line: 241
+        -- upvalues: Data (upval), u80 (upval), QuickCallMenu (upval)
+        local state = Data.state
+        u80.Visible = false
+        QuickCallMenu.Visible = false
+    end)
+
+    Data.onChanged(refreshHud)
+
+    ;(Panel.gui:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 247
+        -- upvalues: Data (upval), u80 (upval), QuickCallMenu (upval)
+        local state = Data.state
+        u80.Visible = false
+        QuickCallMenu.Visible = false
+    end)
+
+    local state = Data.state
+    u80.Visible = false
+    QuickCallMenu.Visible = false
+end
+
+return u119
