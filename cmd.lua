@@ -1,6 +1,10 @@
---id:1795680471204
---to:all
-local T = getgenv().SAB_TEAM
-local LP = game:GetService("Players").LocalPlayer
-print(B.me, "v" .. T.version, "| stations", LP:GetAttribute("WaxStations"), "| floors", getgenv().SAB.S.plot:GetAttribute("FloorsUnlocked"), "| packs", LP:GetAttribute("StackPacks"), "| stack cap", LP:GetAttribute("StackCapacity"), "| upgrades", T.up.bought, T.up.msg)
-for i = #T.log, math.max(1, #T.log - 30), -1 do if T.log[i]:find("UP") or T.log[i]:find("daily") then print("  ", T.log[i]) end end
+--id:1795680507177
+--to:Trashgame6o9o,trashgame6o9
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+task.spawn(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))() end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 110 do task.wait(1) end
+task.wait(5)
+local T = G.SAB_TEAM
+print(B.me, G.SAB_ALT_BOOT and "booted" or "TIMEOUT", "ref", tostring(G.SAB_ALT_REF):sub(1, 8), "| CHURN", G.SAB and G.SAB.S.running, "| team", T and ("v" .. T.version .. " " .. T.role .. ": " .. tostring(T.mode)))
