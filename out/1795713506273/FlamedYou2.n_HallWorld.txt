@@ -1,0 +1,101 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.HallWorld
+-- Decompile time: 1.33 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local u16 = Color3.fromRGB(92, 58, 38)
+local u21 = Color3.fromRGB(255, 214, 110)
+local u25 = Font.new("rbxasset://fonts/families/ComicNeueAngular.json", Enum.FontWeight.Bold)
+local v1 = {}
+
+local function backButton(a1)
+    -- Line: 27
+    -- upvalues: u21 (val), u25 (val), u16 (val), LocalPlayer (val)
+    -- types: a1: userdata
+    local ScreenGui = Instance.new("ScreenGui")
+    ScreenGui.Name = "GuildHallHud"
+    ScreenGui.ResetOnSpawn = false
+    local TextButton = Instance.new("TextButton")
+    TextButton.Name = "BackButton"
+    TextButton.AnchorPoint = Vector2.new(0.5, 1)
+    TextButton.Position = UDim2.new(0.5, 0, 1, -18)
+    TextButton.Size = UDim2.fromScale(0.2, 0.075)
+    TextButton.BackgroundColor3 = u21
+    TextButton.FontFace = u25
+    TextButton.TextColor3 = u16
+    TextButton.TextScaled = true
+    TextButton.Text = "⬅ Back to game"
+    local UISizeConstraint = Instance.new("UISizeConstraint")
+    UISizeConstraint.MinSize = Vector2.new(170, 44)
+    UISizeConstraint.MaxSize = Vector2.new(320, 64)
+    UISizeConstraint.Parent = TextButton
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = UDim.new(0.3, 0)
+    UICorner.Parent = TextButton
+    local UIStroke = Instance.new("UIStroke")
+    UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    UIStroke.Color = u16
+    UIStroke.Thickness = 3
+    UIStroke.Parent = TextButton
+    local UIPadding = Instance.new("UIPadding")
+    UIPadding.PaddingTop = UDim.new(0.16, 0)
+    UIPadding.PaddingBottom = UDim.new(0.16, 0)
+    UIPadding.PaddingLeft = UDim.new(0.06, 0)
+    UIPadding.PaddingRight = UDim.new(0.06, 0)
+    UIPadding.Parent = TextButton
+    local u72 = false
+
+    TextButton.Activated:Connect(function() -- Line: 73; upvalues: u72 (ref), TextButton (val), a1 (val)
+        if u72 then
+            return
+        end
+
+        u72 = true
+        TextButton.Text = "Going back..."
+
+        a1:FireServer("leave")
+
+        task.delay(
+            8,
+            function() -- Line: 80; upvalues: u72 (upval), TextButton (upval)
+                u72 = false
+                TextButton.Text = "⬅ Back to game"
+            end
+        )
+    end)
+
+    TextButton.Parent = ScreenGui
+    ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local function starOwn(a1) -- Line: 91; upvalues: LocalPlayer (val); types: a1: userdata
+    local Label
+
+    for i, j in a1.Floors.Floor2.Spots:GetDescendants() do
+        if j.Name == "SpotTag" and (j:GetAttribute("Owner")) == LocalPlayer.UserId then
+            Label = j.Label
+
+            if string.sub(Label.Text, 1, 4) ~= "⭐ " then
+                Label.Text = "⭐ " .. Label.Text
+            end
+        end
+    end
+end
+
+function v1.start()
+    -- Line: 103
+    -- upvalues: backButton (val), ReplicatedStorage (val), LocalPlayer (val), starOwn (val)
+    local GuildHall = workspace:WaitForChild("GuildHall")
+    backButton(ReplicatedStorage:WaitForChild("GuildHallRemote"))
+    LocalPlayer:SetAttribute("HallReady", true)
+
+    task.spawn(function() -- Line: 109; upvalues: starOwn (upval), GuildHall (val)
+        while true do
+            starOwn(GuildHall)
+            task.wait(2)
+        end
+    end)
+end
+
+return v1
