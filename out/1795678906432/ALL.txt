@@ -1,0 +1,24 @@
+#1795678906432 Lightning_God121 OK in 0.62s
+Lightning_God121	v4	| boost	25	| altboot	NO	| team	NO
+CHURN	nil	| money	$242.464Qa	| stations	6	| best	Picnic	| stack	nil	| AutoRoll pass	false	| luck	6|11
+pass rank	10	points	1760	ready	0	| quests:	collect25 0/25, stack3 3/3 DONE, help1 0/1, epic2 2/2 DONE, legend1 1/1 DONE
+
+#1795678906432 PINKYSAYSG OK in 0.58s
+PINKYSAYSG	v4	| boost	25	| altboot	NO	| team	NO
+CHURN	nil	| money	$198.157M	| stations	4	| best	Mythic	| stack	nil	| AutoRoll pass	false	| luck	3|11
+pass rank	9	points	1550	ready	0	| quests:	collect25 0/25, stack3 3/3 DONE, help1 0/1, pull60 0/60, epic2 2/2 DONE
+
+#1795678906432 Trashgame6o9o OK in 0.30s
+Trashgame6o9o	v4	| boost	25	| altboot	NO	| team	NO
+CHURN	nil	| money	$100	| stations	1	| best	Common	| stack	nil	| AutoRoll pass	false	| luck	nil
+pass rank	0	points	0	ready	0	| quests:	collect10 0/10, stack6 0/6, help1 0/1, epic2 0/2, pull25 0/25
+
+#1795678906432 o_oFlame3 OK in 0.17s
+o_oFlame3	v4	| boost	25	| altboot	NO	| team	NO
+CHURN	nil	| money	$15.114Sp	| stations	24	| best	Dotonbori	| stack	nil	| AutoRoll pass	true	| luck	15|11
+pass rank	18	points	3700	ready	0	| quests:	collect25 0/25, stack6 6/6 DONE, help3 0/3, pull60 0/60, buy8 0/8
+
+#1795678906432 trashgame6o9 OK in 0.34s
+trashgame6o9	v4	| boost	25	| altboot	NO	| team	NO
+CHURN	nil	| money	$100	| stations	1	| best	Common	| stack	nil	| AutoRoll pass	false	| luck	nil
+pass rank	0	points	0	ready	0	| quests:	collect10 0/10, stack6 0/6, help1 0/1, pull25 0/25, legend1 0/1
