@@ -1,25 +1,14 @@
---id:1795688051633
+--id:1795688236483
 --to:all
 local G = getgenv()
-local MPS = game:GetService("MarketplaceService")
-G.SAB_RLOG = G.SAB_RLOG or {}
-local L = G.SAB_RLOG
-if G.SAB_RLOG_CONNS then for _, c in ipairs(G.SAB_RLOG_CONNS) do pcall(function() c:Disconnect() end) end end
-G.SAB_RLOG_CONNS = {}
-local function add(s) L[#L+1] = os.date("%H:%M:%S ") .. s if #L > 60 then table.remove(L, 1) end end
-for _, ev in ipairs({ "PromptProductPurchaseRequested", "PromptGamePassPurchaseRequested", "PromptPurchaseRequested", "PromptBundlePurchaseRequested", "PromptPremiumPurchaseRequested", "PromptRobloxPurchaseRequested", "PromptProductPurchaseFinished", "PromptGamePassPurchaseFinished", "PromptPurchaseFinished" }) do
-  pcall(function()
-    G.SAB_RLOG_CONNS[#G.SAB_RLOG_CONNS + 1] = MPS[ev]:Connect(function(...)
-      local args = { ... }
-      local t = {} for i = 1, select("#", ...) do t[#t+1] = tostring(args[i]) end
-      local name = ""
-      local id = tonumber(args[2])
-      if id then pcall(function() name = MPS:GetProductInfo(id, ev:find("GamePass") and Enum.InfoType.GamePass or Enum.InfoType.Product).Name end) end
-      add(ev .. "(" .. table.concat(t, ",") .. ") " .. name)
-    end)
-  end)
-end
--- the guard's own catches, with who called
-local NR = G.SAB_NOROBUX
-print(B.me, "recorder on | guard catches so far", NR and NR.n, NR and NR.last, "| log so far", #L)
-for i = 1, #L do print("  ", L[i]) end
+G.SAB_ALT_BOOT = nil
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/91612035e920e228730138b99b9cb5bed823e3a5/SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/91612035e920e228730138b99b9cb5bed823e3a5/altboot.lua"))() end)
+  task.wait(2)
+  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/91612035e920e228730138b99b9cb5bed823e3a5/team.lua"))() end)
+end)
+local t0 = os.clock()
+while not (G.SAB_ALT_BOOT and G.SAB_TEAM and G.SAB_TEAM.version >= 9) and os.clock() - t0 < 120 do task.wait(1) end
+local pa = pcall(function() return game:GetService("CoreGui").PurchasePromptApp.Enabled end) and game:GetService("CoreGui").PurchasePromptApp.Enabled
+print(B.me, G.SAB_ALT_BOOT and "deployed" or "TIMEOUT", "| team v" .. tostring(G.SAB_TEAM and G.SAB_TEAM.version), "| purchase window shown:", pa)
