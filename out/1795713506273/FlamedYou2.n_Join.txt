@@ -1,0 +1,360 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Join
+-- Decompile time: 8.38 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u14 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local GuildCard = require(script.Parent:WaitForChild("GuildCard"))
+local Join = Panel.pages:WaitForChild("Join")
+local List = Join:WaitForChild("List")
+local Row = List:WaitForChild("Row")
+local List_2 = Panel.pages:WaitForChild("Invites"):WaitForChild("List")
+local u57 = List_2:WaitForChild("InviteRow")
+local Empty = List:WaitForChild("Empty")
+local Title = Join:WaitForChild("Title")
+local SearchBox = Join:WaitForChild("SearchBox")
+local Text = Title.Text
+local Text_2 = Empty.Text
+local u72 = {invite = "Invite only", friends = "Friends only"}
+local u84 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local u89 = Color3.fromRGB(122, 114, 106)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local GuildExtras = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GuildExtras"))
+local Abbreviate = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Abbreviate"))
+
+local function reqText(a1) -- Line: 42; upvalues: Abbreviate (val), GuildExtras (val)
+    local v1 = {}
+
+    if 0 < (a1.q or 0) then
+        table.insert(v1, (("💰 $%*/s"):format((Abbreviate(a1.q)))))
+    end
+
+    local a = a1.a and GuildExtras.activityById[a1.a]
+
+    if a and a1.a ~= "any" then
+        table.insert(v1, (("🔥 %*"):format(a.text)))
+    end
+
+    if #v1 > 0 then
+        return " · " .. table.concat(v1, " · ")
+    end
+
+    return ""
+end
+
+local function setOff(a1) -- Line: 58; upvalues: u84 (val), u89 (val); types: a1: userdata
+    a1.Active = false
+    a1.AutoButtonColor = false
+    a1.Face.UIGradient.Color = u84
+    a1.UIStroke.Color = u89
+    a1.TextLabel.UIStroke.Color = u89
+    a1.BackgroundColor3 = u89
+end
+
+local v1 = {}
+local u118 = {}
+local u119 = (-1 / 0)
+local u120 = nil
+local u121 = ""
+
+local function resultRow(a1, a2)
+    -- Line: 80
+    -- upvalues: Row (val), u72 (val), u14 (val), reqText (val), u84 (val), u89 (val), GuildCard (val), List (val)
+    -- types: a2: number
+    local v1
+    local u5 = Row:Clone()
+    local v2 = false
+
+    if a1.count ~= nil then
+        v2 = a1.max <= a1.count
+    end
+
+    local v3 = u72[a1.setting]
+    local v4 = {}
+
+    if a1.count then
+        table.insert(v4, (("%*/%* members"):format(a1.count, a1.max)))
+    end
+
+    if a1.level then
+        table.insert(v4, (("Level %*"):format(a1.level)))
+    end
+
+    u5.Name = ("Result%*"):format(a2)
+    u5.LayoutOrder = a2
+    u5.Visible = true
+
+    u14.paint(u5.Badge, a1.emblem, a1.color, a1.level or 1, false)
+
+    local Name = u5:FindFirstChild("Name")
+    Name.Text = u14.fullName(a1.name, a1.tag)
+    u5.Sub.Text = (table.concat(v4, " · ")) .. reqText(a1)
+
+    if #v4 == 0 then
+        Name.Position = UDim2.fromScale(Name.Position.X.Scale, 0.275)
+    end
+
+    local u100 = a1.setting == nil
+
+    if not u100 then
+        u100 = false
+
+        if a1.setting == "friends" then
+            u100 = not v2
+        end
+    end
+
+    local v5 = if not v1 then if not v2 then v3 or "Join" else "Full" else "View"
+    u14.setText(u5.JoinButton, v5)
+
+    if not u100 then
+        if v3 or v2 then
+            local JoinButton_2 = u5.JoinButton
+            JoinButton_2.Active = false
+            JoinButton_2.AutoButtonColor = false
+            JoinButton_2.Face.UIGradient.Color = u84
+            JoinButton_2.UIStroke.Color = u89
+            JoinButton_2.TextLabel.UIStroke.Color = u89
+            JoinButton_2.BackgroundColor3 = u89
+        end
+    end
+
+    u5.JoinButton.Activated:Connect(function()
+        -- Line: 116
+        -- upvalues: u5 (val), u14 (upval), u100 (val), GuildCard (upval), a1 (val)
+        if not u5.JoinButton.Active then
+            return
+        end
+
+        u14.click()
+
+        if u100 then
+            GuildCard.open(a1.id)
+            return
+        end
+
+        u14.request("join", a1.id)
+    end)
+
+    u5.Open.Activated:Connect(function() -- Line: 127; upvalues: u14 (upval), GuildCard (upval), a1 (val)
+        u14.click()
+        GuildCard.open(a1.id)
+    end)
+
+    u5.Parent = List
+end
+
+local function render(a1)
+    -- Line: 134
+    -- upvalues: List (val), Row (val), u120 (ref), Title (val), u121 (ref), Empty (val), resultRow (val), Text (val)
+    -- upvalues: Text_2 (val), u118 (ref), u14 (val), reqText (val), u84 (val), u89 (val), GuildCard (val)
+    local JoinButton_2, Name, Sub, count, v1, v2
+
+    for i, j in List:GetChildren() do
+        if j:IsA("Frame") and j ~= Row then
+            j:Destroy()
+        end
+    end
+
+    if u120 then
+        Title.Text = ("Results for \"%*\""):format(u121)
+        Empty.Text = "No guilds found. Check the tag or name!"
+
+        for m, i5 in u120 do
+            resultRow(i5, m)
+        end
+
+        Empty.Visible = #u120 == 0
+        List.CanvasPosition = Vector2.zero
+
+        return
+    end
+
+    Title.Text = Text
+    Empty.Text = Text_2
+    local v3 = 0
+    local v4 = nil
+    local v5 = nil
+
+    for k, n in u118, v4, v5 do
+        v3 = v3 + 1
+        local u71 = Row:Clone()
+        count = n.count
+        v2 = n.max <= count
+        u71.Name = ("Guild%*"):format(v3)
+        u71.LayoutOrder = v3
+        u71.Visible = true
+
+        u14.paint(u71.Badge, n.emblem, n.color, n.level, false)
+
+        Name = u71:FindFirstChild("Name")
+        Name.Text = u14.fullName(n.name, n.tag)
+        Sub = u71.Sub
+        v1 = if not n.friend then
+            ("%*/%* members · Level %*"):format(n.count, n.max, n.level)
+        else
+            ("%*'s guild · %*/%* · Level %*"):format(n.friend, n.count, n.max, n.level)
+        Sub.Text = v1 .. reqText(n)
+
+        u14.setText(u71.JoinButton, if not v2 then if n.setting ~= "invite" then "Join" else "Invite only" else "Full")
+
+        if v2 or n.setting == "invite" then
+            JoinButton_2 = u71.JoinButton
+            JoinButton_2.Active = false
+            JoinButton_2.AutoButtonColor = false
+            JoinButton_2.Face.UIGradient.Color = u84
+            JoinButton_2.UIStroke.Color = u89
+            JoinButton_2.TextLabel.UIStroke.Color = u89
+            JoinButton_2.BackgroundColor3 = u89
+        end
+
+        u71.JoinButton.Activated:Connect(function() -- Line: 179; upvalues: u71 (val), u14 (upval), n (val)
+            if not u71.JoinButton.Active then
+                return
+            end
+
+            u14.click()
+            u14.request("join", n.id)
+        end)
+
+        u71.Open.Activated:Connect(function() -- Line: 186; upvalues: u14 (upval), GuildCard (upval), n (val)
+            u14.click()
+            GuildCard.open(n.id)
+        end)
+
+        u71.Parent = List
+    end
+
+    Empty.Visible = v3 == 0
+end
+
+local function renderInvites(a1) -- Line: 196; upvalues: List_2 (val), u57 (val), u14 (val)
+    local Name, v1
+
+    for i, j in List_2:GetChildren() do
+        if j:IsA("Frame") and j ~= u57 then
+            j:Destroy()
+        end
+    end
+
+    local v2 = 0
+
+    for k, n in a1.invites or {} do
+        v2 = v2 + 1
+        v1 = u57:Clone()
+        v1.Name = ("Invite%*"):format(v2)
+        v1.LayoutOrder = v2
+        v1.Visible = true
+
+        u14.paint(v1.Badge, n.emblem, n.color, 1, false)
+
+        Name = v1:FindFirstChild("Name")
+        Name.Text = n.name or ""
+        v1.Sub.Text = ("%* invited you!"):format(n.from)
+
+        v1.JoinButton.Activated:Connect(function() -- Line: 216; upvalues: u14 (upval), n (val)
+            u14.click()
+            u14.request("respond", n.id, true)
+        end)
+
+        v1.NoButton.Activated:Connect(function() -- Line: 220; upvalues: u14 (upval), n (val)
+            u14.click()
+            u14.request("respond", n.id, false)
+        end)
+
+        v1.Parent = List_2
+    end
+
+    List_2.Empty.Visible = v2 == 0
+end
+
+local function fetch() -- Line: 230; upvalues: u119 (ref), LocalPlayer (val), u14 (val), u118 (ref), render (val)
+    u119 = os.clock()
+    local v1 = {}
+    local success, err = pcall(function() -- Line: 234; upvalues: LocalPlayer (upval)
+        return LocalPlayer:GetFriendsOnline(50)
+    end)
+
+    if not success then
+        print((("Clans: couldn't read online friends: %*"):format(err)))
+    else
+        local DisplayName, v2
+        local v3 = nil
+        local v4 = nil
+
+        for i, j in err, v3, v4 do
+            v2 = {id = j.VisitorId}
+            DisplayName = j.DisplayName or j.UserName
+            v2.name = DisplayName
+
+            table.insert(v1, v2)
+        end
+    end
+
+    local v5 = u14.request("joinable", v1)
+    u118 = if not v5.ok then {} else if typeof(v5.data) ~= "table" then {} else v5.data
+
+    render(u14.state)
+end
+
+function v1.init()
+    -- Line: 255
+    -- upvalues: Panel (val), renderInvites (val), render (val), u119 (ref), fetch (val), Join (val), u14 (val)
+    -- upvalues: SearchBox (val), u120 (ref), u121 (ref)
+    Panel.register("Invites", renderInvites)
+
+    Panel.register(
+        "Join",
+        render,
+        function() -- Line: 257; upvalues: u119 (upval), fetch (upval)
+            if 30 < os.clock() - u119 then
+                fetch()
+            end
+        end
+    )
+
+    ;(Join:WaitForChild("JoinButton")).Activated:Connect(function() -- Line: 263; upvalues: u14 (upval)
+        u14.click()
+        u14.request("cozy")
+    end)
+
+    local function find()
+        -- Line: 269
+        -- upvalues: SearchBox (upval), u14 (upval), u120 (upval), u121 (upval), render (upval)
+        local v1 = string.gsub(string.gsub(SearchBox.Text, "^%s+", ""), "%s+$", "")
+
+        if v1 == "" then
+            return
+        end
+
+        u14.click()
+
+        local v2 = u14.request("search", v1)
+
+        if v2.ok and typeof(v2.data) == "table" then
+            u120 = v2.data
+            u121 = v1
+
+            render(u14.state)
+        end
+    end
+
+    ;(SearchBox:GetPropertyChangedSignal("Text")):Connect(function()
+        -- Line: 285
+        -- upvalues: u120 (upval), SearchBox (upval), render (upval), u14 (upval)
+        if u120 and string.match(SearchBox.Text, "^%s*$") then
+            u120 = nil
+            render(u14.state)
+        end
+    end)
+
+    Join:WaitForChild("SearchButton").Activated:Connect(find)
+
+    SearchBox.FocusLost:Connect(function(a1) -- Line: 293; upvalues: find (val)
+        if a1 then
+            find()
+        end
+    end)
+end
+
+return v1
