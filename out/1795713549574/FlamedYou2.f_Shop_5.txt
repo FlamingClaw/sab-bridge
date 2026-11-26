@@ -1,0 +1,441 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Shop
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Shop
+-- Decompile time: 10.43 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = ReplicatedStorage:WaitForChild("Modules")
+local u22 = require(v1:WaitForChild("Abbreviate"))
+local ClanConfig = require(v1:WaitForChild("ClanConfig"))
+local u37 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Shop = Panel.pages:WaitForChild("Shop")
+local Header = Shop:WaitForChild("Header")
+local List = Shop:WaitForChild("List")
+local Templates = Shop:WaitForChild("Templates")
+local Row = Templates:WaitForChild("Row")
+local Card = Templates:WaitForChild("Card")
+local u71 = {
+    income = "Cash",
+    potion = "Potion",
+    finish = "Finish Wax",
+    xp = "Guild XP",
+    perk = "Perk",
+}
+local u72 = {}
+u72.wax = ("Wax %*%% faster"):format((math.round(ClanConfig.perks.wax.speed * 100)))
+u72.luck = ("+1 roll every %* pulls"):format(ClanConfig.perks.luck.every)
+u72.glaze = ("+%*%% Golden butters"):format((math.round(ClanConfig.perks.glaze.chance * 100)))
+local u100 = {
+    potion = "rbxassetid://115617927841633",
+    finish = "rbxassetid://113954518540268",
+    xp = "rbxassetid://117506659237320",
+}
+local u101 = {
+    wax = "rbxassetid://116561700607683",
+    luck = "rbxassetid://90529244601029",
+    glaze = "rbxassetid://125276345739641",
+}
+local u113 = ColorSequence.new(Color3.fromRGB(255, 246, 212), Color3.fromRGB(255, 222, 140))
+local u118 = Color3.fromRGB(230, 168, 56)
+local u123 = Color3.fromRGB(214, 96, 80)
+local u135 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local u140 = Color3.fromRGB(122, 114, 106)
+local u145 = Color3.fromRGB(86, 170, 62)
+local u146 = {
+    face = Card.UIGradient.Color,
+    stroke = Card.UIStroke.Color,
+    req = Card.Req.TextColor3,
+    sub = Card.Sub.TextColor3,
+    buyFace = Card.BuyButton.Face.UIGradient.Color,
+    buyStroke = Card.BuyButton.UIStroke.Color,
+    buyText = Card.BuyButton.TextLabel.UIStroke.Color,
+    buyColor = Card.BuyButton.BackgroundColor3,
+}
+local v2 = {}
+local u169 = 0
+
+local function perkLeft(a1) -- Line: 79; upvalues: LocalPlayer (val); types: a1: string
+    local Attribute = LocalPlayer:GetAttribute((("GuildPerk%*%*"):format(string.upper((string.sub(a1, 1, 1))), (string.sub(a1, 2)))))
+
+    if typeof(Attribute) == "number" then
+        return (math.max(0, Attribute - (workspace:GetServerTimeNow())))
+    end
+
+    return 0
+end
+
+local function guildLeft(a1) -- Line: 86; upvalues: LocalPlayer (val); types: a1: string
+    local Attribute = LocalPlayer:GetAttribute((("GuildBoost%*%*"):format(string.upper((string.sub(a1, 1, 1))), (string.sub(a1, 2)))))
+
+    if typeof(Attribute) == "number" then
+        return (math.max(0, Attribute - (workspace:GetServerTimeNow())))
+    end
+
+    return 0
+end
+
+local function heldLeft(a1) -- Line: 93; upvalues: LocalPlayer (val); types: a1: string
+    local Attribute = LocalPlayer:GetAttribute((("GuildHeld%*%*"):format(string.upper((string.sub(a1, 1, 1))), (string.sub(a1, 2)))))
+
+    if typeof(Attribute) == "number" then
+        return Attribute
+    end
+
+    return 0
+end
+
+local function guildRunning(a1) -- Line: 100; upvalues: LocalPlayer (val), guildLeft (val), perkLeft (val)
+    if a1.kind == "potion" then
+        local Attribute = LocalPlayer:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+        return (if typeof(Attribute) ~= "number" then
+            0
+        else
+            math.max(0, Attribute - (workspace:GetServerTimeNow())))
+            > 0
+    end
+
+    if a1.kind ~= "perk" then
+        return false
+    end
+
+    local v1 = guildLeft(a1.perk)
+    local v2 = false
+
+    if v1 > 0 then
+        v2 = perkLeft(a1.perk) - 1 <= v1
+    end
+
+    return v2
+end
+
+local function subText(a1)
+    -- Line: 109
+    -- upvalues: LocalPlayer (val), guildLeft (val), perkLeft (val), u22 (val), u72 (val)
+    local v1, v2
+
+    if a1.kind == "potion" then
+        local Attribute = LocalPlayer:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+        v1 = (if typeof(Attribute) ~= "number" then
+            0
+        else
+            math.max(0, Attribute - (workspace:GetServerTimeNow())))
+            > 0
+    elseif a1.kind == "perk" then
+        v2 = guildLeft(a1.perk)
+        v1 = false
+
+        if v2 > 0 then
+            v1 = perkLeft(a1.perk) - 1 <= v2
+        end
+    else
+        v1 = false
+    end
+
+    if v1 then
+        if a1.kind ~= "potion" then
+            v1 = guildLeft(a1.perk)
+        else
+            local Attribute_2 = LocalPlayer:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+            v1 = if typeof(Attribute_2) ~= "number" then
+                0
+            else
+                math.max(0, Attribute_2 - (workspace:GetServerTimeNow()))
+        end
+
+        if a1.kind ~= "perk" then
+            v2 = 0
+        else
+            local perk = a1.perk
+            local Attribute_3 = LocalPlayer:GetAttribute((("GuildHeld%*%*"):format(string.upper((string.sub(perk, 1, 1))), (string.sub(perk, 2)))))
+            v2 = if typeof(Attribute_3) ~= "number" then 0 else Attribute_3
+        end
+
+        if v2 > 0 then
+            return (("Guild Boost: %*m · next: %*m"):format(math.ceil(v1 / 60), (math.ceil(v2 / 60))))
+        end
+
+        return (("Guild Boost: %*m"):format((math.ceil(v1 / 60))))
+    end
+
+    if a1.kind == "income" then
+        return (("+$%*"):format((u22((math.floor((LocalPlayer:GetAttribute("IncomePerSecond") or 0) * a1.seconds))))))
+    end
+
+    if a1.kind == "potion" then
+        return (("%*x cash for %* min"):format(a1.mult, a1.minutes))
+    end
+
+    if a1.kind == "finish" then
+        if 1 < (a1.count or 1) then
+            return (("Finishes %* waxes"):format(a1.count))
+        end
+
+        return "Finishes a wax"
+    end
+
+    if a1.kind == "xp" then
+        return (("+%* XP for your guild"):format(a1.amount))
+    end
+
+    if a1.kind ~= "perk" then
+        return ""
+    end
+
+    v1 = perkLeft(a1.perk)
+
+    if v1 > 0 then
+        return (("Active! %*m left"):format((math.ceil(v1 / 60))))
+    end
+
+    return (("%*, %* min"):format(u72[a1.perk] or "", a1.minutes))
+end
+
+local function paintArt(a1, a2) -- Line: 145; upvalues: u101 (val), u100 (val); types: a1: userdata
+    a1.ArtBack.Art.Image = if a2.kind ~= "income" then
+        if a2.kind ~= "perk" then u100[a2.kind] or "" else u101[a2.perk] or ""
+    else
+        "rbxassetid://116336617092152"
+end
+
+local function setButton(a1, a2, a3)
+    -- Line: 149
+    -- upvalues: u37 (val), u146 (val), u135 (val), u140 (val)
+    -- types: a1: userdata, a2: boolean, a3: string
+    u37.setText(a1, a3)
+
+    a1.Active = a2
+    a1.AutoButtonColor = a2
+    a1.Face.UIGradient.Color = if not a2 then u135 else u146.buyFace
+    a1.UIStroke.Color = if not a2 then u140 else u146.buyStroke
+    a1.TextLabel.UIStroke.Color = if not a2 then u140 else u146.buyText
+    a1.BackgroundColor3 = if not a2 then u140 else u146.buyColor
+end
+
+local function paintCard(a1, a2)
+    -- Line: 159
+    -- upvalues: u71 (val), u113 (val), u146 (val), u118 (val), subText (val), perkLeft (val), LocalPlayer (val)
+    -- upvalues: guildLeft (val), u145 (val), u123 (val), setButton (val)
+    -- types: a1: userdata
+    local Attribute, sub, v1, v2, v3
+    a1.Type.Label.Text = if not a2.party then u71[a2.kind] or "Reward" else "Whole Guild"
+    a1.Exclusive.Visible = a2.exclusive
+    a1.UIGradient.Color = if not a2.exclusive then u146.face else u113
+    a1.UIStroke.Color = if not a2.exclusive then u146.stroke else u118
+    a1.Title.Text = a2.text
+    a1.Sub.Text = subText(a2)
+    local Sub = a1.Sub
+
+    if a2.kind ~= "perk" then
+        if a2.kind == "potion" then
+            Attribute = LocalPlayer:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+            v2 = (if typeof(Attribute) ~= "number" then
+                0
+            else
+                math.max(0, Attribute - (workspace:GetServerTimeNow())))
+                > 0
+        elseif a2.kind == "perk" then
+            v3 = guildLeft(a2.perk)
+            v2 = false
+
+            if v3 > 0 then
+                v2 = perkLeft(a2.perk) - 1 <= v3
+            end
+        else
+            v2 = false
+        end
+
+        sub = if not v2 then u146.sub else u145
+    else
+        v2 = perkLeft(a2.perk)
+
+        if v2 > 0 then
+            sub = u145
+        else
+            if a2.kind == "potion" then
+                Attribute = LocalPlayer:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+                v2 = (if typeof(Attribute) ~= "number" then
+                    0
+                else
+                    math.max(0, Attribute - (workspace:GetServerTimeNow())))
+                    > 0
+            elseif a2.kind == "perk" then
+                v3 = guildLeft(a2.perk)
+                v2 = false
+
+                if v3 > 0 then
+                    v2 = perkLeft(a2.perk) - 1 <= v3
+                end
+            else
+                v2 = false
+            end
+
+            sub = if not v2 then u146.sub else u145
+        end
+    end
+
+    Sub.TextColor3 = sub
+    local GuildIcon = a1.GuildIcon
+
+    if a2.kind == "potion" then
+        local Attribute_2 = LocalPlayer:GetAttribute((("GuildBoost%*otion"):format((string.upper("p")))))
+        v1 = (if typeof(Attribute_2) ~= "number" then
+            0
+        else
+            math.max(0, Attribute_2 - (workspace:GetServerTimeNow())))
+            > 0
+    elseif a2.kind == "perk" then
+        v2 = guildLeft(a2.perk)
+        v1 = false
+
+        if v2 > 0 then
+            v1 = perkLeft(a2.perk) - 1 <= v2
+        end
+    else
+        v1 = false
+    end
+
+    GuildIcon.Visible = v1
+    a1.Req.Text = ("Req: Guild Lv %*"):format(a2.level)
+    a1.Req.TextColor3 = if not a2.locked then u146.req else u123
+    a1.ArtBack.Art.ImageTransparency = if not a2.locked then 0 else 0.35
+
+    if a2.locked then
+        setButton(a1.BuyButton, false, (("🔒 ⭐ %*"):format(a2.price)))
+        return
+    end
+
+    if a2.bought then
+        setButton(a1.BuyButton, false, "Sold out")
+        return
+    end
+
+    setButton(a1.BuyButton, true, (("⭐ %*"):format(a2.price)))
+end
+
+local function rowAt(a1, a2) -- Line: 181; upvalues: List (val), Row (val); types: a1: string, a2: number
+    local v1 = List:FindFirstChild(a1)
+
+    if not v1 then
+        v1 = Row:Clone()
+        v1.Name = a1
+        v1.LayoutOrder = a2
+        v1.Visible = true
+        v1.Parent = List
+    end
+
+    return v1
+end
+
+local function fillRows(a1, a2, a3)
+    -- Line: 197
+    -- upvalues: List (val), Row (val), Card (val), u101 (val), u100 (val), u37 (val), paintCard (val)
+    -- types: a1: string, a2: number, a3: table
+    local v1, v2, v3, v4
+    local v5 = math.max(1, (math.ceil(#a3 / 4)))
+    local v6 = {}
+    local v7 = nil
+    local v8 = nil
+    local v9, v10 = a1, a2
+
+    for i, j in a3, v7, v8 do
+        v1 = math.ceil(i / 4)
+        v3 = ("%*%*"):format(v9, v1)
+        v4 = v10 + v1 - 1
+        v2 = List:FindFirstChild(v3)
+
+        if not v2 then
+            v2 = Row:Clone()
+            v2.Name = v3
+            v2.LayoutOrder = v4
+            v2.Visible = true
+            v2.Parent = List
+        end
+
+        v1 = v2:FindFirstChild(j.id)
+
+        if not v1 then
+            v1 = Card:Clone()
+            v1.Name = j.id
+            v1.Visible = true
+            v1.ArtBack.Art.Image = if j.kind ~= "income" then
+                if j.kind ~= "perk" then u100[j.kind] or "" else u101[j.perk] or ""
+            else
+                "rbxassetid://116336617092152"
+            local BuyButton = v1.BuyButton
+            local id = j.id
+
+            BuyButton.Activated:Connect(function() -- Line: 215; upvalues: BuyButton (val), u37 (upval), id (val)
+                if not BuyButton.Active then
+                    return
+                end
+
+                u37.click()
+                u37.request("buy", id)
+            end)
+
+            v1.Parent = v2
+        end
+
+        v1.LayoutOrder = i
+        v6[v1] = true
+
+        paintCard(v1, j)
+    end
+
+    for k, n in List:GetChildren() do
+        v1 = tonumber((string.match(n.Name, (("^%*(%%d+)$"):format(v9)))))
+
+        if v1 then
+            if not (v5 < v1) then
+                for m, i5 in n:GetChildren() do
+                    if i5:IsA("Frame") and not v6[i5] then
+                        i5:Destroy()
+                    end
+                end
+            else
+                n:Destroy()
+            end
+        end
+    end
+end
+
+local function updateTimer() -- Line: 247; upvalues: Header (val), u37 (val), u169 (ref)
+    Header.Restock.Value.Text = u37.untilText(u169)
+end
+
+local function render(a1) -- Line: 251; upvalues: Header (val), u37 (val), u169 (ref), fillRows (val)
+    local shop = a1.shop
+
+    if a1.inClan and shop then
+        Header.Level.Value.Text = ("Lv %*"):format(a1.clan.level)
+        Header.Points.Value.Text = ("⭐ %*"):format((u37.short(a1.points or 0)))
+        u169 = shop.restocksAt
+        Header.Restock.Value.Text = u37.untilText(u169)
+
+        fillRows(
+            "DailyRow",
+            2,
+            shop.daily or {}
+        )
+
+        fillRows("RewardsRow", 4, shop.list)
+    end
+end
+
+function v2.init() -- Line: 264; upvalues: Panel (val), render (val), Shop (val), u169 (ref), u37 (val)
+    Panel.register("Shop", render)
+
+    task.spawn(function() -- Line: 267; upvalues: Shop (upval), u169 (upval), render (upval), u37 (upval)
+        while true do
+            task.wait(20)
+
+            if Shop.Visible and u169 > 0 then
+                render(u37.state)
+            end
+        end
+    end)
+end
+
+return v2
