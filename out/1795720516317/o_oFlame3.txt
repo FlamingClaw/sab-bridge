@@ -1,0 +1,12 @@
+#1795720516317 o_oFlame3 OK in 0.00s
+Rarities	["Common","Rare","Epic","Legendary","Mythic","Exotic","Cosmic"]
+HugeRecipe	"Ladder"
+HugeRecipes	{"Trio":{"scale":1.6,"mult":2,"need":3},"Grand":{"scale":1.9,"mult":3,"need":10},"Ladder":{"scale":1.7,"mult":1.75}}
+SellShare	0.1
+MaxOwned	60
+FuseNeed	{"regular":5,"base":7,"pro":3}
+Variants	{"Huge":{"chance":0,"mult":1.75,"minAdd":2,"scale":1.7},"Big":{"chance":0.05,"mult":1.5,"minAdd":1,"scale":1.35}}
+CosmicCaps	{"StarWhale":0.1}
+SpacePasses	[{"owned":50,"attribute":"PetInventory50","product":"PetInventory50Pass"},{"owned":100,"attribute":"PetInventory100","product":"PetInventory100Pass"}]
+StarWhale	{"spawnWeight":0.04,"quote":"It swims through the stars! One swish of its tail and your lever spins like crazy.","rarity":"Cosmic","description":"Rolls spin 35% faster","price":900000000000000000,"boost":{"value":0.35,"kind":"rollSpeed"},"height":3,"displayName":"Star Whale"}
+Kangaroo	{"spawnWeight":6,"quote":"Hops over with something in its pouch. It's money! Every single time!","rarity":"Rare","description":"Every 5 min, brings you 15s of money","price":22000000,"boost":{"value":15,"kind":"cashGift","every":300},"height":3,"displayName":"Kangaroo"}
