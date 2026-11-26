@@ -1,0 +1,301 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Data
+-- Decompile time: 7.73 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = ReplicatedStorage:WaitForChild("Modules")
+local ClanConfig = require(v1:WaitForChild("ClanConfig"))
+local Abbreviate = require(v1:WaitForChild("Abbreviate"))
+local u36 = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("ClanRequest")
+local u50 = require((script.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local u51 = {}
+local v2 = Color3.fromRGB(110, 70, 44)
+local v3 = Color3.fromRGB(205, 215, 230)
+local v4 = Color3.fromRGB(255, 200, 60)
+local v5 = Color3.fromRGB(255, 140, 200)
+local v6 = Color3.fromRGB(90, 220, 255)
+u51[1] = v2
+u51[2] = v3
+u51[3] = v4
+u51[4] = v5
+u51[5] = v6
+u51[6] = Color3.fromRGB(175, 110, 255)
+local u82 = {0.06, 0.08, 0.1, 0.12, 0.13, 0.14}
+local u89 = {state = {loaded = false, inClan = false}}
+local u91 = {}
+local u92 = {}
+
+function u89.onChanged(a1) -- Line: 39; upvalues: u91 (val); types: a1: function
+    table.insert(u91, a1)
+end
+
+function u89.set(a1) -- Line: 43; upvalues: u89 (val), u91 (val)
+    if typeof(a1) ~= "table" then
+        return
+    end
+
+    u89.state = a1
+
+    for i, j in u91 do
+        task.spawn(j, a1)
+    end
+end
+
+local function send(a1, a2, ...) -- Line: 54; upvalues: u36 (val), u50 (val); types: a1: string, a2: boolean
+    local success, err = pcall(u36.InvokeServer, u36, a1, ...)
+
+    if not success then
+        warn((("Clans: request %* failed: %*"):format(a1, err)))
+        return {ok = false}
+    end
+
+    if typeof(err) ~= "table" then
+        return {ok = false}
+    end
+
+    if not err.ok and err.reason then
+        u50.alert(err.reason)
+        return err
+    end
+
+    if err.ok and err.text and not a2 then
+        u50.softAlert(err.text)
+    end
+
+    return err
+end
+
+function u89.request(a1, ...) -- Line: 75; upvalues: send (val); types: a1: string
+    return send(a1, false, ...)
+end
+
+function u89.requestQuiet(a1, ...) -- Line: 80; upvalues: send (val); types: a1: string
+    return send(a1, true, ...)
+end
+
+function u89.paint(a1, a2, a3, a4)
+    -- Line: 85
+    -- upvalues: ClanConfig (val), u89 (val), u51 (val), u82 (val)
+    -- types: a1: userdata, a3: number?, a4: number?
+    local v1
+    local border = ClanConfig.perksOf(a4 or 1).border
+    local Border = a1:FindFirstChild("Border")
+    local v2 = ClanConfig.colors[a3 or 1] or ClanConfig.colors[1]
+    a1.BackgroundColor3 = v2
+
+    u89.setEmblem(a1, a2)
+
+    v2 = u51[border] or u51[1]
+    Border.Color = v2
+    v2 = u82[border] or u82[1]
+    Border.Thickness = v2
+    a1.BackgroundTransparency = if not (type(a2) == "string") then 0 else 1
+    Border.Enabled = not v1
+end
+
+function u89.setEmblem(a1, a2) -- Line: 102; upvalues: ClanConfig (val); types: a1: userdata
+    local v1 = ClanConfig.emblemImage(a2)
+    local v2 = true
+
+    if string.sub(v1, 1, 13) ~= "rbxassetid://" then
+        v2 = string.sub(v1, 1, 11) == "rbxthumb://"
+    end
+
+    local Art = a1:FindFirstChild("Art")
+    local Emblem = a1:FindFirstChild("Emblem") or a1:FindFirstChild("TextLabel")
+
+    if Art then
+        Art.Image = if not v2 then "" else v1
+    end
+
+    if Emblem then
+        Emblem.Text = if not v2 then v1 else ""
+    end
+end
+
+function u89.fullName(a1, a2) -- Line: 118; types: a1: string?, a2: string?
+    if a2 and a2 ~= "" then
+        return (("[%*] %*"):format(a2, a1 or ""))
+    end
+
+    return a1 or ""
+end
+
+local u101 = {}
+local u102 = {}
+
+function u89.evenText(a1) -- Line: 133; upvalues: u101 (val), u89 (val), u102 (val); types: a1: table
+    local u1 = a1[1]
+
+    if not u1 then
+        return
+    end
+
+    if not u101[u1] then
+        (u1:GetPropertyChangedSignal("AbsoluteSize")):Connect(function()
+            -- Line: 138
+            -- upvalues: u89 (upval), u101 (upval), u1 (val)
+            u89.evenText(u101[u1])
+        end)
+    end
+
+    u101[u1] = a1
+
+    if u102[u1] then
+        return
+    end
+
+    u102[u1] = true
+    task.defer(function() -- Line: 149; upvalues: u102 (upval), u1 (val), a1 (val)
+        local UITextSizeConstraint_2
+        u102[u1] = nil
+
+        for i, j in a1 do
+            UITextSizeConstraint_2 = j:FindFirstChildOfClass("UITextSizeConstraint")
+
+            if UITextSizeConstraint_2 then
+                UITextSizeConstraint_2.MaxTextSize = 100
+            end
+        end
+
+        task.wait()
+
+        local v1 = (1 / 0)
+        local v2 = nil
+        local v3 = nil
+
+        for k, n in a1, v2, v3 do
+            v1 = math.min(v1, n.TextBounds.Y)
+        end
+
+        if not (v1 < 4) and v1 ~= (1 / 0) then
+            local UITextSizeConstraint
+            v2 = nil
+            v3 = nil
+
+            for m, i5 in a1, v2, v3 do
+                UITextSizeConstraint = i5:FindFirstChildOfClass("UITextSizeConstraint")
+                    or Instance.new("UITextSizeConstraint")
+                UITextSizeConstraint.MaxTextSize = math.floor(v1)
+                UITextSizeConstraint.Parent = i5
+            end
+        end
+    end)
+end
+
+function u89.cash(a1) -- Line: 181; upvalues: Abbreviate (val); types: a1: number
+    return (("$%*"):format((Abbreviate((math.floor(a1 or 0))))))
+end
+
+function u89.short(a1) -- Line: 186; types: a1: number
+    local v1 = math.floor(a1 or 0)
+
+    if v1 >= 1000000 then
+        return string.format("%.1fM", v1 / 1000000)
+    end
+
+    if v1 >= 10000 then
+        return string.format("%.1fK", v1 / 1000)
+    end
+
+    return (tostring(v1))
+end
+
+function u89.untilText(a1) -- Line: 199; types: a1: number
+    local v1 = math.max(0, a1 - (workspace:GetServerTimeNow()))
+
+    if v1 >= 3600 then
+        return (("%*h %*m"):format(math.floor(v1 / 3600), (math.floor(v1 % 3600 / 60))))
+    end
+
+    return (("%*m"):format((math.max(1, (math.ceil(v1 / 60))))))
+end
+
+function u89.setText(a1, a2) -- Line: 209; types: a1: userdata, a2: string
+    a1:FindFirstChild("TextLabel").Text = a2
+end
+
+function u89.withUser(a1, a2) -- Line: 214; types: a1: string?, a2: string?
+    local v1 = a1 or "Player"
+
+    if type(a2) == "string" and a2 ~= "" and (string.lower(a2)) ~= string.lower(v1) then
+        return (("%* (@%*)"):format(v1, a2))
+    end
+
+    return v1
+end
+
+function u89.fill(a1, a2) -- Line: 224; types: a1: userdata, a2: number
+    local Fill = a1:FindFirstChild("Fill")
+    Fill.Size = UDim2.fromScale(math.clamp(a2, 0, 1), 1)
+    Fill.Visible = a2 > 0
+end
+
+function u89.ordinal(a1) -- Line: 231; types: a1: number
+    local v1 = "th"
+
+    if a1 % 100 < 11 or 13 < a1 % 100 then
+        local v2 = {"st", "nd", "rd"}
+        v1 = v2[a1 % 10] or "th"
+    end
+
+    return (("%*%*"):format(a1, v1))
+end
+
+function u89.rewardText(a1) -- Line: 242
+    if not a1 then
+        return ""
+    end
+
+    if a1.kind == "income" then
+        if 3600 <= a1.seconds then
+            return (("%* h of cash"):format(a1.seconds // 3600))
+        end
+
+        return (("%* min of cash"):format(a1.seconds // 60))
+    end
+
+    if a1.kind == "potion" then
+        return (("%*x Cash Potion"):format(a1.mult))
+    end
+
+    if a1.kind == "goldenpull" then
+        return "x99 Luck Roll"
+    end
+
+    return ""
+end
+
+function u89.isFriend(a1) -- Line: 257; upvalues: u92 (val), LocalPlayer (val); types: a1: number
+    if u92[a1] == nil then
+        local success, err = pcall(function() -- Line: 259; upvalues: LocalPlayer (upval), a1 (val)
+            return LocalPlayer:IsFriendsWith(a1)
+        end)
+
+        if not success then
+            print((("Clans: friend check failed: %*"):format(err)))
+        end
+
+        u92[a1] = success and err == true
+    end
+
+    return u92[a1]
+end
+
+function u89.member(a1) -- Line: 273; upvalues: u89 (val); types: a1: number
+    for i, j in u89.state.members or {} do
+        if j.u == a1 then
+            return j
+        end
+    end
+
+    return nil
+end
+
+u89.click = u50.click
+u89.alert = u50.alert
+u89.softAlert = u50.softAlert
+u89.Util = u50
+
+return u89
