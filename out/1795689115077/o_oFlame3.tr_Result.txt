@@ -1,0 +1,115 @@
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.TradeHandler.Result
+-- Decompile time: 7.74 ms
+
+local v1 = (game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local Parent = script.Parent.Parent
+local Util = require((Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Fx = require((Parent:WaitForChild("PetHandler")):WaitForChild("Fx"))
+local u42 = v1:WaitForChild("TradeResultGui")
+v1 = u42:WaitForChild("Title")
+local TextLabel = v1:WaitForChild("TextLabel")
+local HeaderIcon = v1:WaitForChild("HeaderIcon")
+v1 = u42:WaitForChild("Well")
+local Body = v1:WaitForChild("Body")
+local OkButton = v1:WaitForChild("OkButton")
+v1 = {}
+local u70 = nil
+
+local function list(a1) -- Line: 36; types: a1: table
+    if #a1 <= 1 then
+        return a1[1] or ""
+    end
+
+    return (("%* and %*"):format(table.concat(a1, ", ", 1, #a1 - 1), a1[#a1]))
+end
+
+local function open(a1, a2, a3)
+    -- Line: 42
+    -- upvalues: TextLabel (val), Body (val), HeaderIcon (val), u70 (ref), Util (val), OkButton (val)
+    -- types: a1: string, a2: string, a3: number?
+    TextLabel.Text = a1
+    Body.Text = a2
+    HeaderIcon.Visible = a3 ~= nil
+    HeaderIcon.Image = if not a3 then "" else ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(a3)
+
+    u70.open()
+    Util.focusGamepad(OkButton)
+end
+
+function v1.show(a1, a2, a3, a4, a5, a6)
+    -- Line: 53
+    -- upvalues: Fx (val), TextLabel (val), Body (val), HeaderIcon (val), u70 (ref), Util (val), OkButton (val)
+    -- types: a1: string, a2: boolean, a3: table, a4: number?, a5: string?, a6: table
+    local v1
+    local v2 = a5 or "them"
+
+    if not a2 then
+        local v3
+
+        if a1 == "Trade cancelled" then
+            Util.alert(a1)
+            return
+        end
+
+        v1, v3 = string.gsub(a1, "^Trade cancelled: ", "")
+
+        if v3 > 0 then
+            v1 = (string.upper((string.sub(v1, 1, 1)))) .. string.sub(v1, 2)
+        end
+
+        if not string.find(v1, "Nothing changed hands.", 1, true)
+            and not string.find(v1, "went wrong", 1, true) then
+            v1 = if not string.match(v1, "[%.!]$") then
+                ("%*. Nothing changed hands."):format(v1)
+            else
+                ("%* Nothing changed hands."):format(v1)
+        end
+
+        Fx.play("FailedSound")
+
+        TextLabel.Text = "Trade Cancelled"
+        Body.Text = v1
+        HeaderIcon.Visible = a4 ~= nil
+        HeaderIcon.Image = if not a4 then "" else ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(a4)
+
+        u70.open()
+        Util.focusGamepad(OkButton)
+
+        return
+    end
+
+    Fx.play("SquishyPopSound", 1.2, 0.3)
+    Fx.play("ConfettiSound", 1, 0.2)
+
+    if #a3 > 0 then
+        v1 = ("You got %* from %*!"):format(if not (#a3 <= 1) then ("%* and %*"):format(table.concat(a3, ", ", 1, #a3 - 1), a3[#a3]) else a3[1] or "", v2)
+    elseif not (#a6 > 0) then
+        v1 = a1
+    else
+        v1 = ("You gave %* to %*."):format(if not (#a6 <= 1) then ("%* and %*"):format(table.concat(a6, ", ", 1, #a6 - 1), a6[#a6]) else a6[1] or "", v2)
+    end
+
+    TextLabel.Text = "✅ Trade Complete!"
+    Body.Text = v1
+    HeaderIcon.Visible = a4 ~= nil
+    HeaderIcon.Image = if not a4 then "" else ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(a4)
+
+    u70.open()
+    Util.focusGamepad(OkButton)
+end
+
+function v1.init() -- Line: 90; upvalues: u70 (ref), Util (val), u42 (val), OkButton (val)
+    u70 = Util.newPanel("TradeResult", u42)
+    OkButton.Activated:Connect(function() -- Line: 93; upvalues: Util (upval), u70 (upval)
+        Util.click()
+        u70.close()
+    end)
+
+    ;(u42:GetPropertyChangedSignal("Visible")):Connect(function() -- Line: 98; upvalues: u42 (upval), Util (upval)
+        if not u42.Visible then
+            Util.releaseGamepad(u42)
+        end
+    end)
+end
+
+return v1
