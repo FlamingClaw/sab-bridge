@@ -802,7 +802,7 @@ S.cfg_autoload = function()
     sim(0.3)
     click(SAB.U.cfgAuto)
     sim(0.3)
-    expect(FS["SAB/autoload.txt"] == "mine", "it remembered which config to load")
+    expect(FS["SAB/autoload_o_oFlame3.txt"] == "mine", "it remembered which config to load")
     expect(has(SAB.U.cfgAuto.Text, "mine"), "the button says so: [" .. SAB.U.cfgAuto.Text .. "]")
     click(SAB.U.killB)
     sim(1)
@@ -815,7 +815,38 @@ S.cfg_autoload = function()
     expect(SAB2.S.autoload == "mine", "and knows which one it was")
     click(SAB2.U.cfgAuto) -- turning it off again
     sim(0.3)
-    expect(FS["SAB/autoload.txt"] == nil or FS["SAB/autoload.txt"] == "", "it can be switched off")
+    expect(FS["SAB/autoload_o_oFlame3.txt"] == nil or FS["SAB/autoload_o_oFlame3.txt"] == "", "it can be switched off")
+end
+
+S.cfg_autoload_accounts = function() -- six accounts, one executor workspace: each loads its own config
+    FS = {}
+    FS["SAB/configs/mainc.txt"] = "V|1\nN|Every|11\nT|-\nT|cherry"
+    FS["SAB/configs/altc.txt"] = "V|1\nN|Every|22\nT|-\nT|applepie"
+    FS["SAB/autoload_o_oFlame3.txt"] = "mainc"
+    FS["SAB/autoload_SomeAlt.txt"] = "altc"
+    FS["SAB/autoload.txt"] = "altc" -- the old shared file: an account with its own file ignores it
+    local W = buildWorld({})
+    local SAB = runScript(SCRIPT)
+    sim(1)
+    expect(SAB.S.autoload == "mainc" and SAB.CFG.Every == 11, "this account loaded its own config (" .. tostring(SAB.S.autoload) .. ")")
+    click(SAB.U.cfgAuto) -- off for this account only
+    sim(0.3)
+    expect(FS["SAB/autoload_SomeAlt.txt"] == "altc", "the other account's choice is untouched")
+    click(SAB.U.killB)
+    sim(1)
+    local W2 = buildWorld({})
+    local SAB2 = runScript(SCRIPT)
+    sim(1)
+    expect(SAB2.S.autoload == nil, "switched off stays off - the old shared file does not take over")
+end
+S.cfg_autoload_legacy = function() -- an account with no file of its own still reads the old shared one
+    FS = {}
+    FS["SAB/configs/old.txt"] = "V|1\nN|Every|33\nT|-\nT|cherry"
+    FS["SAB/autoload.txt"] = "old"
+    local W = buildWorld({})
+    local SAB = runScript(SCRIPT)
+    sim(1)
+    expect(SAB.S.autoload == "old" and SAB.CFG.Every == 33, "the old shared autoload still works")
 end
 
 S.autoexec = function()
