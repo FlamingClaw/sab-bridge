@@ -1,14 +1,11 @@
---id:1795688599682
---to:all
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f438e7c35395539798dadc99967c9493af74e989/SAB_Farm.lua"))() end)
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f438e7c35395539798dadc99967c9493af74e989/altboot.lua"))() end)
-  task.wait(2)
-  pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f438e7c35395539798dadc99967c9493af74e989/team.lua"))() end)
-end)
-local t0 = os.clock()
-while not (G.SAB_ALT_BOOT and G.SAB_TEAM and G.SAB_TEAM.version >= 10) and os.clock() - t0 < 120 do task.wait(1) end
-local pa = pcall(function() return game:GetService("CoreGui").PurchasePromptApp.Enabled end) and game:GetService("CoreGui").PurchasePromptApp.Enabled
-print(B.me, G.SAB_ALT_BOOT and "deployed" or "TIMEOUT", "| team v" .. tostring(G.SAB_TEAM and G.SAB_TEAM.version), "| purchase window shown:", pa)
+--id:1795688641562
+--to:o_oFlame3
+local LP = game:GetService("Players").LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+for k, v in pairs(LP:GetAttributes()) do if tostring(k):lower():find("guild") then print("attr", k, v) end end
+local m = RS.Modules:FindFirstChild("GuildExtras")
+local ok, v = pcall(require, m)
+print("GuildExtras:", ok and B.ser(v, 4, 120) or v)
+for _, r in ipairs(RS.Remotes:GetChildren()) do if r.Name:lower():find("guild") then print("remote", r.ClassName, r.Name) end end
+local SAB = getgenv().SAB
+print("main NoWax", SAB.CFG.NoWax, "| team mode", getgenv().SAB_TEAM.mode)
