@@ -1,0 +1,65 @@
+#1795724057466 FlamedYou2 OK in 4.02s
+LocalScript	require(script:WaitForChild("RollConfirmHandler")):init()
+GuiHandler	local success, err = pcall(Remotes.ToggleStackSpiral.InvokeServer, Remotes.ToggleStackSpiral)
+GuiHandler	Remotes.PromptMultMoneyGamepass:FireServer()
+GuiHandler	local v4 = Remotes.GetSquishiesDiscovered:InvokeServer()
+GuiHandler	"RollConfirmGui",
+GuiHandler	Remotes.SellSquishy:FireServer()
+GuiHandler	Remotes.SellSquishy:FireServer()
+Screen	"RollConfirmGui",
+SettingsHandler	local RollConfirmConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("RollConfirmConfig"))
+SettingsHandler	for i, j in RollConfirmConfig.Modes do
+SettingsHandler	table.insert(v1, RollConfirmConfig.Labels[j])
+SettingsHandler	key = "RollConfirmMode",
+SettingsHandler	description = RollConfirmConfig.Descriptions[RollConfirmConfig.DefaultMode],
+SettingsHandler	descriptions = RollConfirmConfig.Descriptions,
+SettingsHandler	modes = RollConfirmConfig.Modes,
+SettingsHandler	defaultMode = RollConfirmConfig.DefaultMode,
+SettingsHandler	SaveSetting:FireServer(v3, v4)
+SettingsHandler	SaveSetting:FireServer(v4, v5)
+JoinQueue	"RollConfirmGui",
+RollConfirmHandler	-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.RollConfirmHandler
+RollConfirmHandler	local RollConfirmGui = LocalPlayer.PlayerGui:WaitForChild("MainGui"):WaitForChild("RollConfirmGui")
+RollConfirmHandler	local u35 = RollConfirmGui:WaitForChild("Dialog")
+RollConfirmHandler	local RollConfirmAsk = Remotes:WaitForChild("RollConfirmAsk")
+RollConfirmHandler	local RollConfirmAnswer = Remotes:WaitForChild("RollConfirmAnswer")
+RollConfirmHandler	SettingsHandler.setMode("RollConfirmMode", "Off")
+RollConfirmHandler	-- upvalues: RollConfirmGui (val), u138 (ref), u140 (ref), u143 (ref), GuiService (val)
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(RollConfirmGui) then
+RollConfirmHandler	-- upvalues: SquishyInfo (val), u138 (ref), RollConfirmGui (val), u140 (ref), u143 (ref), GuiService (val)
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	local v2 = RollConfirmGui
+RollConfirmHandler	-- upvalues: a1 (val), u140 (upval), u28 (val), RollConfirmGui (upval), u138 (upval), u143 (upval)
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	local v1 = RollConfirmGui
+RollConfirmHandler	RollConfirmGui.Visible = true
+RollConfirmHandler	-- upvalues: u138 (ref), u141 (ref), u139 (ref), u142 (ref), SettingsHandler (val), Util (val), RollConfirmGui (val)
+RollConfirmHandler	-- upvalues: u140 (ref), u143 (ref), GuiService (val), RollConfirmAnswer (val), pullLever (val)
+RollConfirmHandler	SettingsHandler.setMode("RollConfirmMode", "Off")
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(RollConfirmGui) then
+RollConfirmHandler	local success, err = pcall(function() -- Line: 180; upvalues: RollConfirmAnswer (upval), u0 (val)
+RollConfirmHandler	return RollConfirmAnswer:InvokeServer(u0)
+RollConfirmHandler	warn((("RollConfirmHandler: answer failed: %*"):format(err)))
+RollConfirmHandler	-- upvalues: u138 (ref), u142 (ref), SettingsHandler (val), Util (val), RollConfirmGui (val), u140 (ref), u143 (ref)
+RollConfirmHandler	SettingsHandler.setMode("RollConfirmMode", "Off")
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(RollConfirmGui) then
+RollConfirmHandler	-- upvalues: RollConfirmGui (val), KeepButton (val), keep (val), u114 (val), RollButton (val), roll (val)
+RollConfirmHandler	-- upvalues: SettingsHandler (val), Util (val), u140 (ref), u143 (ref), GuiService (val), RollConfirmAsk (val)
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	RollConfirmGui.Selectable = false
+RollConfirmHandler	-- upvalues: RollConfirmGui (upval), u138 (upval), u142 (upval), SettingsHandler (upval), Util (upval)
+RollConfirmHandler	if a1.KeyCode == Enum.KeyCode.ButtonB and RollConfirmGui.Visible then
+RollConfirmHandler	SettingsHandler.setMode("RollConfirmMode", "Off")
+RollConfirmHandler	RollConfirmGui.Visible = false
+RollConfirmHandler	local v1 = RollConfirmGui
+RollConfirmHandler	RollConfirmAsk.OnClientEvent:Connect(open)
+SavedSettings	"RollConfirmMode",
+RollConfirmConfig	-- Script path: game:GetService("ReplicatedStorage").Modules.RollConfirmConfig
+scripts	8
+remote	SquishyRollAnimation	RemoteEvent
+remote	AutoRollAction	RemoteEvent
+remote	RollConfirmAsk	RemoteEvent
+remote	RollConfirmAnswer	RemoteFunction
