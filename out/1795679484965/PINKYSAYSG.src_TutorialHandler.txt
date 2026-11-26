@@ -1,0 +1,282 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.TutorialHandler
+-- Decompile time: 38.69 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local MainGui = LocalPlayer.PlayerGui:WaitForChild("MainGui")
+local u15 = MainGui:WaitForChild("TutorialGui")
+local InstructionLabel = u15:WaitForChild("InstructionLabel")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Assets = ReplicatedStorage:WaitForChild("Assets")
+local SFX = ReplicatedStorage:WaitForChild("SFX")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local u49 = SFX:WaitForChild("SquishyPopSound"):Clone()
+u49.Parent = workspace
+local u57 = SFX:WaitForChild("ConfettiSound"):Clone()
+u57.Parent = workspace
+local u69 = require((ReplicatedStorage:WaitForChild("Packages")):WaitForChild("ClientEffects"))
+local u78 = require(script.Parent:WaitForChild("OfflineEarningsHandler"))
+local JoinQueue = require(script.Parent:WaitForChild("JoinQueue"))
+local u87 = {}
+local v1 = Color3.fromRGB(255, 225, 110)
+local v2 = Color3.fromRGB(130, 225, 150)
+local v3 = Color3.fromRGB(120, 195, 255)
+local v4 = Color3.fromRGB(255, 170, 120)
+u87[1] = v1
+u87[2] = v2
+u87[3] = v3
+u87[4] = v4
+u87[5] = Color3.fromRGB(255, 255, 255)
+local u113 = {}
+u113.Roll = {
+    text = "Pull the lever to roll a squishy!",
+    beamTarget = "Roll",
+    getHighlightTarget = function(a1) -- Line: 43; types: a1: userdata
+        return a1:FindFirstChild("Lever")
+    end,
+}
+u113.Buy = {
+    text = "Buy your squishy!",
+    beamTarget = "Buy",
+    getHighlightTarget = function(a1) -- Line: 50; types: a1: userdata
+        local RolledSquishy = a1:FindFirstChild("RolledSquishy")
+        return RolledSquishy and RolledSquishy:FindFirstChildWhichIsA("Model")
+    end,
+}
+u113.Wax = {
+    text = "Take it to the wax station!",
+    beamTarget = "Wax",
+    getHighlightTarget = function(a1) -- Line: 58; types: a1: userdata
+        local WaxStations = a1:FindFirstChild("WaxStations")
+        return WaxStations and WaxStations:FindFirstChild("1")
+    end,
+}
+u113.WaitWax = {text = "Wait for the wax to set!"}
+u113.Collect = {
+    text = "Collect your money!",
+    beamTarget = "Collect",
+    getHighlightTarget = function(a1) -- Line: 69; types: a1: userdata
+        return a1:FindFirstChild("Collector")
+    end,
+}
+local u127 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u134 = Assets:WaitForChild("TutorialHighlight"):Clone()
+u134.Parent = workspace
+local u137 = os.clock()
+
+RunService.RenderStepped:Connect(function() -- Line: 92; upvalues: u134 (val), u137 (ref)
+    if not u134.Enabled then
+        return
+    end
+
+    local v1 = (1 - math.cos(((os.clock()) - u137) * 2 * 3.141592653589793 / 3)) / 2
+    u134.FillTransparency = v1 * -0.35 + 1
+    u134.OutlineTransparency = v1 * -0.5 + 0.5
+end)
+
+local u143 = nil
+local u144 = false
+local u145 = {}
+
+local function getPlot() -- Line: 106; upvalues: LocalPlayer (val)
+    local Attribute = LocalPlayer:GetAttribute("PlotNumber")
+    local Plots = workspace:FindFirstChild("Plots")
+
+    return Attribute and Plots and Plots:FindFirstChild((tostring(Attribute)))
+end
+
+local function getBeam() -- Line: 114; upvalues: LocalPlayer (val), Assets (val)
+    local Character = LocalPlayer.Character
+    local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid")
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if Humanoid and HumanoidRootPart then
+        local v1 = HumanoidRootPart:FindFirstChild("GuideBeam")
+
+        if v1 then
+            return v1
+        end
+
+        local Attachment = Instance.new("Attachment")
+        Attachment.Name = "GuideAttachment"
+        Attachment.Position = Vector3.new(0, 1 - Humanoid.HipHeight - HumanoidRootPart.Size.Y / 2, 0)
+        Attachment.Parent = HumanoidRootPart
+        v1 = Assets.GuideBeam:Clone()
+        v1.Attachment1 = Attachment
+        v1.Enabled = false
+        v1.Parent = HumanoidRootPart
+
+        return v1
+    end
+
+    return nil
+end
+
+local function clearBeam() -- Line: 137; upvalues: LocalPlayer (val)
+    local v1
+    local Character = LocalPlayer.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if not HumanoidRootPart then
+        return
+    end
+
+    for i, j in {"GuideBeam", "GuideAttachment"} do
+        v1 = HumanoidRootPart:FindFirstChild(j)
+
+        if v1 then
+            v1:Destroy()
+        end
+    end
+end
+
+local function showInstruction(a1)
+    -- Line: 151
+    -- upvalues: InstructionLabel (val), TweenService (val), u127 (val)
+    -- types: a1: string
+    InstructionLabel.Text = a1
+    InstructionLabel.UIScale.Scale = 0.8
+
+    TweenService:Create(
+        InstructionLabel.UIScale,
+        u127,
+        {Scale = 1}
+    ):Play()
+end
+
+function u145.update(a1)
+    -- Line: 160
+    -- upvalues: LocalPlayer (val), u113 (val), u15 (val), u144 (ref), u134 (val), clearBeam (val), u143 (ref)
+    -- upvalues: u49 (val), InstructionLabel (val), TweenService (val), u127 (val), getBeam (val), u137 (ref)
+    local Attribute = if not LocalPlayer:GetAttribute("IntroPlaying") then
+        LocalPlayer:GetAttribute("TutorialStep")
+    else
+        nil
+    local v1 = Attribute and u113[Attribute]
+    local Attribute_2 = LocalPlayer:GetAttribute("PlotNumber")
+    local Plots = workspace:FindFirstChild("Plots")
+    local v2 = Attribute_2 and Plots and Plots:FindFirstChild((tostring(Attribute_2)))
+
+    if v1 and v2 then
+        if Attribute ~= u143 then
+            if u143 then
+                u49:Play()
+            end
+
+            u143 = Attribute
+            InstructionLabel.Text = v1.text
+            InstructionLabel.UIScale.Scale = 0.8
+
+            TweenService:Create(
+                InstructionLabel.UIScale,
+                u127,
+                {Scale = 1}
+            ):Play()
+        end
+
+        u15.Visible = true
+        local v3 = v2:FindFirstChild("TutorialStuff")
+        local beamTarget = v1.beamTarget and v3 and v3:FindFirstChild(v1.beamTarget)
+        v3 = getBeam()
+
+        if v3 then
+            v3.Attachment0 = beamTarget
+            v3.Enabled = beamTarget ~= nil
+        end
+
+        v3 = if not (LocalPlayer:GetAttribute("TutorialReady") == true) then
+            nil
+        else
+            if not v1.getHighlightTarget then nil else v1.getHighlightTarget(v2)
+
+        if u134.Adornee ~= v3 then
+            u134.Adornee = v3
+            u137 = os.clock()
+        end
+
+        u134.Enabled = v3 ~= nil
+
+        return
+    end
+
+    u15.Visible = u144
+    u134.Adornee = nil
+    u134.Enabled = false
+
+    clearBeam()
+
+    u143 = nil
+end
+
+local function celebrate()
+    -- Line: 208
+    -- upvalues: u144 (ref), u69 (val), MainGui (val), u87 (val), u57 (val), JoinQueue (val), u78 (val)
+    -- upvalues: InstructionLabel (val), TweenService (val), u127 (val), u15 (val), u145 (val)
+    u144 = true
+    u69.Confetti.Play({Count = 250, Root = MainGui, Colors = u87})
+    u57:Play()
+    JoinQueue.expect("OfflineEarnings")
+
+    task.delay(
+        5,
+        function() -- Line: 222; upvalues: u78 (upval)
+            u78:openIntro()
+        end
+    )
+
+    InstructionLabel.Text = "You're all set!"
+    InstructionLabel.UIScale.Scale = 0.8
+
+    TweenService:Create(
+        InstructionLabel.UIScale,
+        u127,
+        {Scale = 1}
+    ):Play()
+
+    u15.Visible = true
+    task.delay(
+        3,
+        function() -- Line: 229; upvalues: u144 (upval), u145 (upval)
+            u144 = false
+            u145:update()
+        end
+    )
+end
+
+function u145.init(a1) -- Line: 235; upvalues: LocalPlayer (val), celebrate (val), u145 (val)
+    local u7 = LocalPlayer:GetAttribute("InTutorial") == true
+    ;(LocalPlayer:GetAttributeChangedSignal("InTutorial")):Connect(function()
+        -- Line: 238
+        -- upvalues: LocalPlayer (upval), u7 (ref), celebrate (upval)
+        local v1 = LocalPlayer:GetAttribute("InTutorial") == true
+
+        if u7 and not v1 then
+            celebrate()
+        end
+
+        u7 = v1
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("TutorialReady")):Connect(function() -- Line: 248; upvalues: u145 (upval)
+        u145:update()
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("TutorialStep")):Connect(function() -- Line: 252; upvalues: u145 (upval)
+        u145:update()
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("IntroPlaying")):Connect(function() -- Line: 256; upvalues: u145 (upval)
+        u145:update()
+    end)
+
+    task.spawn(function() -- Line: 261; upvalues: LocalPlayer (upval), u145 (upval)
+        while LocalPlayer:GetAttribute("InTutorial") do
+            u145:update()
+            task.wait(0.5)
+        end
+
+        u145:update()
+    end)
+end
+
+return u145
