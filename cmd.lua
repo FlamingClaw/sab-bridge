@@ -1,10 +1,4 @@
---id:1795678940695
---to:all
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-task.spawn(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/altboot.lua?t=" .. tick()))() end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 110 do task.wait(1) end
-task.wait(5)
-local T = G.SAB_TEAM
-print(B.me, G.SAB_ALT_BOOT and "booted" or "TIMEOUT", "ref", tostring(G.SAB_ALT_REF):sub(1, 8), "| CHURN", G.SAB and G.SAB.S.running, "| team", T and ("v" .. T.version .. " " .. T.role .. ": " .. tostring(T.mode)))
+--id:1795678986007
+--to:Lightning_God121
+local G = getgenv() local T = G.SAB_TEAM
+print(B.me, G.SAB_ALT_BOOT and "booted" or "not booted", "| CHURN", G.SAB and G.SAB.S.running, "| team", T and ("v" .. T.version .. " " .. T.role .. ": " .. tostring(T.mode)))
