@@ -1,0 +1,263 @@
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Best
+-- Decompile time: 7.52 ms
+
+local load, v1
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local u23 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local GuildCard = require(script.Parent:WaitForChild("GuildCard"))
+local Best = Panel.pages:WaitForChild("Best")
+local List = Best:WaitForChild("List")
+local Template = List:WaitForChild("Template")
+local Empty = List:WaitForChild("Empty")
+local Columns = Best:WaitForChild("Columns")
+local YourRow = Best:WaitForChild("YourRow")
+local Mine = Best:WaitForChild("Mine")
+local podiumColors = ClanConfig.podiumColors
+local u82 = ColorSequence.new(Color3.fromRGB(255, 244, 149), Color3.fromRGB(235, 164, 19))
+local u94 = ColorSequence.new(Color3.fromRGB(255, 250, 238), Color3.fromRGB(240, 224, 198))
+local u99 = Color3.fromRGB(146, 102, 12)
+local u104 = Color3.fromRGB(214, 186, 150)
+local u105 = {
+    cash = {
+        button = "ModeCash",
+        action = "best",
+        column = "Weekly Cash",
+        empty = "No guilds yet this week. Be the first!",
+    },
+    level = {button = "ModeLevel", action = "levels", column = "Level", empty = "No guilds yet!"},
+}
+local v2 = {}
+local u109 = "cash"
+local u110 = false
+local u111 = {}
+local u112 = false
+local u113 = {}
+local u114 = {}
+local u115 = {}
+
+local function paintModes()
+    -- Line: 59
+    -- upvalues: u105 (val), Best (val), u109 (ref), u82 (val), u94 (val), u99 (val), u104 (val), Columns (val)
+    local v1, v2, v3
+    local v4 = nil
+    local v5 = nil
+
+    for i, j in u105, v4, v5 do
+        v1 = Best[j.button]
+        v3 = if not (i == u109) then u94 else u82
+        v1.Face.UIGradient.Color = v3
+        v1.BackgroundColor3 = if not v2 then u104 else u99
+    end
+
+    Columns.Value.Text = u105[u109].column
+end
+
+local function paintYourRow()
+    -- Line: 74
+    -- upvalues: u23 (val), YourRow (val), u114 (val), u109 (ref), podiumColors (val)
+    local clan = u23.state.clan
+    local v1 = false
+
+    if u23.state.inClan == true then
+        v1 = clan ~= nil
+    end
+
+    YourRow.Visible = v1
+
+    if not YourRow.Visible then
+        return
+    end
+
+    local v2 = u114[u109]
+    YourRow.Rank.Text = if not v2 then "—" else ("#%*"):format(v2)
+    local Rank_2 = YourRow.Rank
+    local v3 = podiumColors[v2 or 0] or Color3.new(1, 1, 1)
+    Rank_2.TextColor3 = v3
+
+    u23.paint(YourRow.Badge, clan.emblem, clan.color, clan.level)
+
+    local Name = YourRow:FindFirstChild("Name")
+    Name.Text = u23.fullName(clan.name, clan.tag)
+    YourRow.Members.Text = ("%*/%*"):format(clan.count, clan.max)
+    local Level = YourRow.Level
+    v3 = if u109 ~= "cash" then
+        ("Lv %* · %* XP"):format(clan.level, (u23.short(clan.xp or 0)))
+    else
+        u23.cash(u23.state.stats and u23.state.stats.week or 0)
+    Level.Text = v3
+end
+
+local function show(a1, a2)
+    -- Line: 90
+    -- upvalues: List (val), Template (val), u23 (val), podiumColors (val), GuildCard (val), Empty (val), u105 (val)
+    -- upvalues: u114 (val), u115 (val), paintYourRow (val)
+    -- types: a1: string, a2: table
+    local Badge, Level, Name, Rank_2, co, em, lv, paint, v1, v2, v3
+
+    for i, j in List:GetChildren() do
+        if j:IsA("Frame") and j ~= Template then
+            j:Destroy()
+        end
+    end
+
+    local clan = u23.state.clan and u23.state.clan.id
+    local rank_3 = nil
+    local v4 = nil
+    local v5 = nil
+
+    for k, n in a2, v4, v5 do
+        v3 = Template:Clone()
+        v3.Name = ("Rank%*"):format(n.rank)
+        v3.LayoutOrder = n.rank
+        v3.Visible = true
+        v3.Rank.Text = ("#%*"):format(n.rank)
+        Rank_2 = v3.Rank
+        v1 = podiumColors[n.rank] or Color3.new(1, 1, 1)
+        Rank_2.TextColor3 = v1
+        paint = u23.paint
+        Badge = v3.Badge
+        em = n.em
+        co = n.co
+        lv = n.lv
+        v2 = false
+
+        if v6 == "cash" then
+            v2 = n.rank == 1
+        end
+
+        paint(Badge, em, co, lv, v2)
+
+        Name = v3:FindFirstChild("Name")
+        Name.Text = u23.fullName(n.nm, n.tg)
+        v3.Members.Text = ("%*/%*"):format(n.c or 1, n.x or math.max(20, n.c or 1))
+        Level = v3.Level
+        v1 = if v6 ~= "cash" then
+            ("Lv %* · %* XP"):format(n.lv or 1, (u23.short(n.xp or 0)))
+        else
+            u23.cash(n.b or 0)
+        Level.Text = v1
+
+        v3.Open.Activated:Connect(function() -- Line: 113; upvalues: u23 (upval), GuildCard (upval), n (val)
+            u23.click()
+            GuildCard.open(n.id)
+        end)
+
+        v3.Parent = List
+
+        if n.id == clan then
+            rank_3 = n.rank
+        end
+    end
+
+    Empty.Visible = #a2 == 0
+    Empty.Text = u105[v6].empty
+    v4 = rank_3 or u115[v6]
+    u114[v6] = v4
+
+    paintYourRow()
+end
+
+function load()
+    -- Line: 130
+    -- upvalues: u111 (val), u109 (ref), show (val), Empty (val), u110 (ref), u112 (ref), u23 (val), u105 (val)
+    -- upvalues: u115 (val), u113 (val), load (ref)
+    if not u111[u109] then
+        show(
+            u109,
+            {}
+        )
+
+        Empty.Text = "Loading..."
+    else
+        show(u109, u111[u109])
+    end
+
+    if u110 then
+        u112 = true
+        return
+    end
+
+    u110 = true
+    local v1 = u109
+    local v2 = u23.request(u105[v1].action)
+    u110 = false
+
+    if v2.ok and v2.data then
+        u111[v1] = v2.data.rows or v2.data
+        u115[v1] = v2.data.mine
+        local nextAt = v2.data.nextAt or os.time() + 60
+        u113[v1] = nextAt
+    end
+
+    if v1 == u109 and u111[v1] then
+        show(v1, u111[v1])
+    end
+
+    if u112 or v1 ~= u109 then
+        u112 = false
+        load()
+    end
+end
+
+function v2.init()
+    -- Line: 168
+    -- upvalues: Panel (val), paintYourRow (val), paintModes (val), load (ref), Best (val), u113 (val), u109 (ref)
+    -- upvalues: Mine (val), u105 (val), u23 (val)
+    Panel.register(
+        "Best",
+        function() -- Line: 169; upvalues: paintYourRow (upval)
+            paintYourRow()
+        end,
+        function() -- Line: 171; upvalues: paintModes (upval), load (upval)
+            paintModes()
+            load()
+        end
+    )
+
+    task.spawn(function()
+        -- Line: 177
+        -- upvalues: Best (upval), Panel (upval), u113 (upval), u109 (upval), Mine (upval), load (upval)
+        local v1
+
+        while true do
+            task.wait(1)
+
+            if Best.Visible and Panel.isOpen() then
+                v1 = math.ceil((u113[u109] or 0) - (workspace:GetServerTimeNow()))
+
+                if not u113[u109] then
+                    if u113[u109] then
+                        Mine.Text = string.format("Updates in %d:%02d", v1 // 60, v1 % 60)
+                    end
+                elseif v1 <= 0 then
+                    Mine.Text = "Updating..."
+                    u113[u109] = nil
+
+                    task.delay(2, load)
+                elseif u113[u109] then
+                    Mine.Text = string.format("Updates in %d:%02d", v1 // 60, v1 % 60)
+                end
+            end
+        end
+    end)
+
+    for i, j in u105 do
+        (Best:WaitForChild(j.button)).Activated:Connect(function()
+            -- Line: 196
+            -- upvalues: u109 (upval), i (val), u23 (upval), paintModes (upval), load (upval)
+            if u109 == i then
+                return
+            end
+
+            u23.click()
+
+            u109 = i
+            paintModes()
+            load()
+        end)
+    end
+end
+
+return v2
