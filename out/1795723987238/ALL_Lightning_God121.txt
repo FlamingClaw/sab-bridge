@@ -1,0 +1,23 @@
+#1795723987238 FlamedYou2 OK in 0.00s
+FlamedYou2	Help	true	GhostHelps	false	HelpGuild	true	| helped	11	| msg:	helped 11 waxes here | none to help right now	| fails	0	| seated	false	| campfire cfg	true
+
+#1795723987238 Lightning_God121 OK in 0.02s
+Lightning_God121	Help	true	GhostHelps	false	HelpGuild	false	| helped	15	| msg:	helped 15 waxes here | none to help right now	| fails	0	| seated	false	| campfire cfg	true
+
+#1795723987238 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	Help	true	GhostHelps	false	HelpGuild	false	| helped	14	| msg:	helped 14 waxes here | none to help right now	| fails	0	| seated	false	| campfire cfg	true
+
+#1795723987238 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	Help	true	GhostHelps	false	HelpGuild	false	| helped	16	| msg:	helped 16 waxes here | none to help right now	| fails	0	| seated	false	| campfire cfg	true
+
+#1795723987238 o_oFlame3 OK in 0.01s
+PLOT	FlamedYou2	waxes	24	| at the 30% cap	24	| short (not helpable)	0	| <10 min	0	| helpable now	0	|	3helps:24
+PLOT	trashgame6o9	waxes	24	| at the 30% cap	24	| short (not helpable)	0	| <10 min	0	| helpable now	0	|	3helps:24
+PLOT	PINKYSAYSG	waxes	24	| at the 30% cap	24	| short (not helpable)	0	| <10 min	2	| helpable now	0	|	3helps:24
+PLOT	Trashgame6o9o	waxes	24	| at the 30% cap	24	| short (not helpable)	0	| <10 min	0	| helpable now	0	|	3helps:24
+PLOT	Lightning_God121	waxes	24	| at the 30% cap	24	| short (not helpable)	0	| <10 min	0	| helpable now	0	|	3helps:24
+PLOT	o_oFlame3	waxes	1	| at the 30% cap	1	| short (not helpable)	0	| <10 min	0	| helpable now	0	|	3helps:1
+o_oFlame3	Help	true	GhostHelps	true	HelpGuild	false	| helped	14	| msg:	helped 14 waxes here | none to help right now	| fails	0	| seated	false	| campfire cfg	true
+
+#1795723987238 trashgame6o9 OK in 0.00s
+trashgame6o9	Help	true	GhostHelps	false	HelpGuild	false	| helped	11	| msg:	helped 11 waxes here | none to help right now	| fails	0	| seated	false	| campfire cfg	true
