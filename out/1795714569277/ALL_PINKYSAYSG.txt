@@ -1,0 +1,37 @@
+#1795714569277 FlamedYou2 OK in 0.13s
+FlamedYou2	guild	TALK [BAT] lv16	4/6	pts	218	| g:	guild give: waiting for a butter to pass on	gives	0	buys	0	shop	0	| mode:	sell (pulls go on), campfire waits	| robux blocked	6	PromptProductPurchaseRequested
+  open:	Give butters to 3 different players 0/3; Stack a Picnic butter or rarer 0/1
+  pets:		trades	0	fused	0
+
+#1795714569277 Lightning_God121 OK in 0.13s
+Lightning_God121	guild	none	0/0	pts	0	| g:		gives	0	buys	0	shop	0	| mode:	sell (pulls go on), campfire on	| robux blocked	0	
+  pets:		trades	0	fused	0
+  	11:34:58 TEAM TRADE with the main: Traded with Dee!
+
+#1795714569277 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	guild	none	0/0	pts	0	| g:		gives	0	buys	0	shop	0	| mode:	sell (pulls go on), campfire on	| robux blocked	0	
+  pets:		trades	0	fused	0
+
+#1795714569277 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	guild	none	0/0	pts	0	| g:		gives	0	buys	0	shop	0	| mode:	sell (pulls go on), campfire on	| robux blocked	5	FinishWaxOffer
+  pets:		trades	0	fused	0
+  	11:33:20 TEAM TRADE with the main: Traded with Dee!
+  	11:34:01 TEAM TRADE with the main: Traded with Dee!
+  	11:34:29 TEAM TRADE with the main: Traded with Dee!
+  	11:35:27 TEAM TRADE with the main: Traded with Dee!
+
+#1795714569277 o_oFlame3 OK in 0.13s
+o_oFlame3	guild	TALK [BAT] lv16	6/6	pts	586	| g:		gives	0	buys	0	shop	0	| mode:	holding SoupDumplingButter, no alt has room	| robux blocked	2	FinishWaxOffer
+  pets:	trading with trashgame6o9 (gets 0, gives 6)	trades	6	fused	13
+  	11:33:56 TEAM: gave RamenButter to Trashgame6o9o (3 given)
+  	11:34:01 TEAM TRADE with Trashgame6o9o: got 6, gave 6
+  	11:34:30 TEAM TRADE with Trashgame6o9o: got 6, gave 1
+  	11:34:58 TEAM TRADE with Lightning_God121: got 6, gave 1
+  	11:35:28 TEAM TRADE with Trashgame6o9o: got 6, gave 0
+  	11:35:32 TEAM: gave LycheeButter to FlamedYou2 (4 given)
+  	11:35:58 TEAM TRADE with trashgame6o9: got 6, gave 0
+
+#1795714569277 trashgame6o9 OK in 0.06s
+trashgame6o9	guild	none	0/0	pts	0	| g:		gives	0	buys	0	shop	0	| mode:	sell (pulls go on), campfire on	| robux blocked	10	FinishWaxOffer
+  pets:		trades	0	fused	0
+  	11:35:58 TEAM TRADE with the main: Traded with Dee!
