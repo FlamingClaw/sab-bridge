@@ -222,6 +222,25 @@ S.robux_guard = function() -- no Robux prompt ever reaches Roblox while the farm
     expect(logged, "the log says a Robux prompt was stopped")
     expect(SAB.S.running, "and the farm carries on")
 end
+S.robux_guard_guild = function() -- the guild's paid buttons (quest Refresh, a Robux guild) never reach the server
+    local W, SAB = setup({ quests = { tasks = {} } })
+    start(SAB)
+    sim(2)
+    local n0 = #SERVER_CALLS
+    W.clanReq:InvokeServer("refresh")
+    W.clanReq:InvokeServer("create", { name = "x" }, "robux")
+    W.clanReq:InvokeServer("create", { name = "x" }, "cash")
+    W.clanReq:InvokeServer("state")
+    local sent = {}
+    for i = n0 + 1, #SERVER_CALLS do
+        local c = SERVER_CALLS[i]
+        if c.name == "ClanRequest" then sent[#sent + 1] = tostring(c.args[1]) .. ":" .. tostring(c.args[3]) end
+    end
+    local txt = table.concat(sent, ",")
+    expect(not has(txt, "refresh"), "the paid quest Refresh was not sent (" .. txt .. ")")
+    expect(not has(txt, "robux"), "a Robux guild was not asked for")
+    expect(has(txt, "create:cash") and has(txt, "state"), "the free ones still go out (" .. txt .. ")")
+end
 S.robux_guard_kill = function() -- KILL takes the guard away with the rest of the farm
     local W, SAB = setup({})
     start(SAB)

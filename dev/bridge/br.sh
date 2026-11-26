@@ -3,7 +3,11 @@
 #   to = all (default) | name1,name2   -> which accounts run it (bridge v3)
 # prints every account's result. v4: several accounts -> one out/<id>/ALL.txt (posts ALL.<post>.txt, saved
 # under /home/claude/bridge/out/<id>/); v3: out/<id>/<Name>.txt; v2: out/<id>.txt
-REPO=FlamingClaw/sab-bridge; D=/home/claude/sab-bridge
+REPO=FlamingClaw/sab-bridge
+# its own clone: every send hard-resets it to origin/main (this one used to be the working copy, and
+# uncommitted dev/ work was lost to it - Nov 26)
+D=/home/claude/sab-bridge-chan
+[ -d $D/.git ] || git clone -q --depth=1 https://github.com/$REPO.git $D
 SRC="$1"; T="${2:-90}"; TO="${3:-all}"
 id=$(date +%s%3N)
 tmp=$(mktemp); { echo "--id:$id"; echo "--to:$TO"; if [ "$SRC" = "-" ]; then cat; else cat "$SRC"; fi; } > "$tmp"

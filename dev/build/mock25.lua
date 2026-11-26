@@ -1456,7 +1456,8 @@ function setupCampfire(W, o) -- Nov 22: the logs are Parts run by SitService (Oc
     end
     W.endEvent = function() W.standUp() folder.Parent = nil end
 end
--- quests (read Nov 19): guild tasks come with ClanRequest("state"), event quests with <Event>Action
+-- quests (read Nov 19, reply shape Nov 26): guild tasks come with ClanRequest("state") as { ok, data = { tasks } },
+-- event quests with <Event>Action
 -- ("state" / "claimQuest" / "claimBonus"). Auto Roll's pulls do not count for "pull" quests.
 function setupQuests(W, o)
     o = o or {}
@@ -1468,7 +1469,7 @@ function setupQuests(W, o)
     W.quests = o.quests or {}
     W.bonusReady, W.claims, W.bonusClaims, W.leverPulls = o.bonusReady or false, {}, 0, 0
     cr._invoke = function(action, ...)
-        if action == "state" then return { inClan = true, tasks = { list = W.tasks, done = 0 } } end
+        if action == "state" then return { ok = true, data = { loaded = true, inClan = true, tasks = { list = W.tasks, done = 0 } } } end
         if prev then return prev(action, ...) end
         return { ok = false }
     end
