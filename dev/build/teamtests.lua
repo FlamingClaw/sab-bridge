@@ -987,6 +987,16 @@ S.selfroll_waits_for_buy = function()
   expect(not W3.T.selfRoll(), "3 or fewer free: no own rolling (kept for the main's Sushis)")
 end
 
+S.main_never_sells_sushi = function()
+  local W = world({ me = "o_oFlame3", held = "SushiButter", noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  for _ = 1, 10 do W.T.mainTick() CLOCK = CLOCK + 60 end
+  expect(W.CFG.Targets.sushi == true and not W.givenTo, "no room for 10 min: the Sushi is still kept (never sold)")
+  expect(W.T.mode:find("holding a Sushi", 1, true) ~= nil, "and it says so (" .. tostring(W.T.mode) .. ")")
+  W2 = world({ me = "o_oFlame3", held = "RamenButter", noGuild = true, peers = { { name = "PINKYSAYSG", free = 0, takes = "sushi" } } })
+  for _ = 1, 3 do W2.T.mainTick() CLOCK = CLOCK + 60 end
+  expect(W2.CFG.Targets.ramen == nil, "a Ramen nobody takes is let go")
+end
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
