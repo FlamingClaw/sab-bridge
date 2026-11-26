@@ -1,30 +1,11 @@
---id:1795679484965
---to:PINKYSAYSG
-local LP = game:GetService("Players").LocalPlayer
+--id:1795679604451
+--to:trashgame6o9
 local RS = game:GetService("ReplicatedStorage")
-local want = { "BuyFloor", "BuyStackSlots", "BuyWax", "ClaimDaily", "ClaimOfflineEarnings", "LuckSlider", "Stations" }
-local out = {}
-for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
-  if s:IsA("LocalScript") or s:IsA("ModuleScript") then
-    local ok, c = pcall(decompile, s)
-    if ok and c then
-      c = tostring(c)
-      local hit = false
-      for _, w in ipairs(want) do if c:find(w, 1, true) then hit = true break end end
-      if hit then B.post("src_" .. s.Name, c) out[#out+1] = s:GetFullName() end
-    end
-  end
-end
-local mods = {}
-for _, m in ipairs(RS.Modules:GetChildren()) do
-  local n = m.Name:lower()
-  if n:find("floor") or n:find("station") or n:find("stack") or n:find("luck") or n:find("price") or n:find("cost") or n:find("upgrade") or n:find("daily") or n:find("wax") then
-    local ok, v = pcall(require, m)
-    mods[#mods+1] = "== " .. m.Name .. "\n" .. (ok and B.ser(v, 5, 300) or "?")
-  end
-end
-B.post("mods", table.concat(mods, "\n\n"))
-local a = LP:GetAttributes()
-local at = {} for k, v in pairs(a) do at[#at+1] = k .. "=" .. tostring(v) end table.sort(at)
-B.post("attrs", table.concat(at, "\n"))
-print("scripts:", table.concat(out, ", "))
+local PI = require(RS.Modules.PlotInfo)
+local SS = require(RS.Modules.StackSlots)
+local LP = game:GetService("Players").LocalPlayer
+print("PlotInfo:", B.ser(PI, 4, 80))
+print("StackSlots packs:", B.ser(SS.packs, 3, 40))
+print("next pack for", LP:GetAttribute("StackPacks"), ":", B.ser(SS.getNextPack(tonumber(LP:GetAttribute("StackPacks")) or 0), 2))
+for f = 1, 4 do print("allowed packs floor", f, SS.getAllowedPacks(f)) end
+print(B.me, "MoneyValue", LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value, "| plot FloorsUnlocked", getgenv().SAB.S.plot:GetAttribute("FloorsUnlocked"), "| StackPacks", LP:GetAttribute("StackPacks"))
