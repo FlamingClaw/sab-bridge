@@ -1,0 +1,36 @@
+#1795711990500 FlamedYou2 OK in 8.13s
+FlamedYou2	team v17	loaded	true
+  goal:	BobaAxolotl:0/0/1;Capybara:0/1/1;Eagle:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Kitsune:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3
+
+#1795711990500 Lightning_God121 OK in 8.13s
+Lightning_God121	team v17	loaded	true
+  goal:	BobaAxolotl:0/0/1;Capybara:0/1/1;Eagle:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Kitsune:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3
+
+#1795711990500 PINKYSAYSG OK in 8.26s
+PINKYSAYSG	team v17	loaded	true
+  goal:	BobaAxolotl:0/0/1;Capybara:0/1/1;Eagle:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Kitsune:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3
+
+#1795711990500 Trashgame6o9o OK in 8.26s
+Trashgame6o9o	team v17	loaded	true
+  goal:	BobaAxolotl:0/0/1;Capybara:0/1/1;Eagle:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Kitsune:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3
+
+#1795711990500 o_oFlame3 OK in 8.15s
+o_oFlame3	team v17	loaded	true
+targets:	BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Triceratops,Unicorn
+  main BobaAxolotl: all r17 b0 h1 | spare r17 b0 h0 | goal 0/0/1
+  main Capybara: all r21 b1 h1 | spare r21 b0 h0 | goal 0/1/1
+  main Eagle: all r3 b0 h1 | spare r3 b0 h0 | goal 0/0/1
+  main Elephant: all r2 b0 h1 | spare r2 b0 h0 | goal 0/0/1
+  main Goat: all r37 b0 h2 | spare r37 b0 h0 | goal 0/0/2
+  main Goldfish: all r3 b0 h1 | spare r3 b0 h0 | goal 0/0/1
+  main Kangaroo: all r94 b0 h1 | spare r94 b0 h0 | goal 0/0/1
+  main Kitsune: all r3 b0 h1 | spare r3 b0 h0 | goal 0/0/1
+  main Parrot: all r1 b0 h1 | spare r0 b0 h0 | goal 1/0/1
+  main Snail: all r3 b0 h1 | spare r3 b0 h0 | goal 0/0/1
+  main StarWhale: all r2 b0 h1 | spare r2 b0 h0 | goal 0/0/1
+  main Triceratops: all r3 b0 h1 | spare r3 b0 h0 | goal 0/0/1
+  main Unicorn: all r4 b1 h2 | spare r3 b0 h0 | goal 1/1/2
+
+#1795711990500 trashgame6o9 OK in 8.12s
+trashgame6o9	team v17	loaded	true
+  goal:	BobaAxolotl:0/0/1;Capybara:0/1/1;Eagle:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Kitsune:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3
