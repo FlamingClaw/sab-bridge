@@ -1,0 +1,9 @@
+#1795712777231 o_oFlame3 OK in 0.00s
+o_oFlame3	pets	61	/	210	| fused	5	| trades	2	| msg	trading with FlamedYou2 (gets 3, gives 6)
+  	11:05:04 TEAM FUSE: 3 Goat -> Big Goat (copies from the team)
+  	11:05:26 TEAM TRADE with FlamedYou2: got 6, gave 6
+  	11:05:28 TEAM FUSE: 3 Goat -> Big Goat (copies from the team)
+  	11:05:38 TEAM FUSE: 3 Goat -> Big Goat (copies from the team)
+  	11:05:58 TEAM TRADE with FlamedYou2: got 6, gave 6
+  	11:06:00 TEAM FUSE: 3 Goat -> Big Goat (copies from the team)
+  	11:06:10 TEAM FUSE: 3 Goat -> Big Goat (copies from the team)
