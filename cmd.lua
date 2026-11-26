@@ -1,23 +1,13 @@
---id:1795713316501
+--id:1795713382508
 --to:FlamedYou2
 local LP = game:GetService("Players").LocalPlayer
+local CH = LP.PlayerScripts:FindFirstChild("ClanHandler", true)
 local n = 0
-for _, root in ipairs({ LP.PlayerScripts, LP.PlayerGui, game:GetService("ReplicatedStorage") }) do
-  for _, s in ipairs(root:GetDescendants()) do
-    if (s:IsA("LocalScript") or s:IsA("ModuleScript")) and (s.Name:find("Clan") or s.Name:find("Guild")) then
-      local ok, c = pcall(decompile, s)
-      if ok and c then n = n + 1 B.post("src_" .. s.Name .. "_" .. n, s:GetFullName() .. "\n" .. tostring(c)) end
-    end
+for _, s in ipairs(CH:GetChildren()) do
+  if s:IsA("ModuleScript") and ({Data=1,Tasks=1,Shop=1,Bank=1,Goal=1,Calls=1,Prompts=1,Best=1,HallPage=1,Cards=1,ThisWeek=1,QuickCall=1,HelpBackNotice=1})[s.Name] then
+    local ok, c = pcall(decompile, s)
+    if ok and c then n = n + 1 B.post("m_" .. s.Name, tostring(c)) end
   end
 end
-local R = game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local ok, v = pcall(R.InvokeServer, R, "state")
-local top = {} for k in pairs(v or {}) do top[#top+1] = k end
-print("top keys", table.concat(top, ","))
-local d = v.data
-local H = game:GetService("HttpService")
-local function enc(x) local o, r = pcall(H.JSONEncode, H, x) return o and r or tostring(x) end
-for _, k in ipairs({ "goal", "weekly", "week", "bank", "bar", "help", "points", "stats", "req", "clan", "shop", "votes", "board", "hall", "lastWeek", "helpedOnce", "note" }) do
-  print(k, enc(d[k]):sub(1, 900))
-end
-print("scripts posted", n)
+local kids = {} for _, s in ipairs(CH:GetChildren()) do kids[#kids+1] = s.Name end
+print("children:", table.concat(kids, ","), "posted", n)
