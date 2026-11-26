@@ -1,0 +1,971 @@
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.PetHandler.PlotPets
+-- Decompile time: 155.69 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local PetInfo = require(Modules:WaitForChild("PetInfo"))
+local PlotInfo = require(Modules:WaitForChild("PlotInfo"))
+local Abbreviate = require(Modules:WaitForChild("Abbreviate"))
+local u44 = ((ReplicatedStorage:WaitForChild("Assets")):WaitForChild("PetTemplates")):WaitForChild("PetNameTag")
+local u53 = require(script.Parent:WaitForChild("Walker"))
+local Fx = require(script.Parent:WaitForChild("Fx"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local HoverCard = require(script.Parent:WaitForChild("HoverCard"))
+local u78 = {}
+local u79 = {}
+local u80 = {}
+local u81 = {}
+local u82 = nil
+
+function u78.setModelMaker(a1) -- Line: 80; upvalues: u82 (ref); types: a1: function
+    u82 = a1
+end
+
+local function plate(a1) -- Line: 84; upvalues: Data (val); types: a1: userdata
+    local v1 = Data.plot(a1)
+    return v1 and v1:FindFirstChild("Plate")
+end
+
+local function area(a1) -- Line: 90; upvalues: Data (val); types: a1: userdata
+    local v1 = Data.plot(a1)
+    local Plate = v1 and v1:FindFirstChild("Plate")
+    local Lever = v1 and v1:FindFirstChild("Lever")
+
+    if Plate and Lever then
+        v1 = (Lever:GetPivot().Position - Plate.Position) * Vector3.new(1, 0, 1)
+        local Magnitude = v1.Magnitude
+
+        if Magnitude < 1 then
+            return nil, Vector3.new(0, 0, 0), Vector3.new(0, 0, 0), 0, 0
+        end
+
+        local Unit = v1.Unit
+        v1 = Unit:Cross((Vector3.new(0, 1, 0)))
+
+        return Plate.Position, Unit, v1, Magnitude * 0.5, Magnitude * 0.7
+    end
+
+    return nil, Vector3.new(0, 0, 0), Vector3.new(0, 0, 0), 0, 0
+end
+
+local function spotOf(a1) -- Line: 108
+    return a1.walker.target or a1.walker.position
+end
+
+local function areaSpot(a1, a2) -- Line: 113; upvalues: area (val); types: a1: userdata, a2: table?
+    local v1, v2
+    local v3, v4, v5, v6, v7 = area(a1)
+
+    if not v3 then
+        return nil
+    end
+
+    local v8 = nil
+    local v9 = -1
+
+    for i = 1, 10 do
+        v1 = v3 + v4 * (v6 + math.random() * (v7 - v6))
+            + v5 * ((math.random() * 2 - 1) * 14)
+        v2 = (1 / 0)
+
+        for j, k in a2 or {} do
+            v2 = math.min(v2, ((k - v1) * Vector3.new(1, 0, 1)).Magnitude)
+        end
+
+        if v2 >= 3.5 then
+            return v1
+        end
+
+        if v9 < v2 then
+            v8 = v1
+            v9 = v2
+        end
+    end
+
+    return v8
+end
+
+function u78.homeSpot(a1) -- Line: 140; upvalues: u79 (val), areaSpot (val); types: a1: userdata
+    local v1 = u79[a1]
+    local v2 = {}
+
+    if v1 then
+        local v3 = nil
+        local v4 = nil
+
+        for i, j in v1.pets, v3, v4 do
+            table.insert(v2, j.walker.target or j.walker.position)
+        end
+    end
+
+    return (areaSpot(a1, v2))
+end
+
+local function otherSpots(a1, a2) -- Line: 153; types: a1: table
+    local v1 = {}
+    local v2 = nil
+    local v3 = nil
+
+    for i, j in a1.pets, v2, v3 do
+        if j ~= a2 then
+            table.insert(v1, j.walker.target or j.walker.position)
+        end
+    end
+
+    return v1
+end
+
+local function wander(a1, a2)
+    -- Line: 165
+    -- upvalues: areaSpot (val), otherSpots (val)
+    -- types: a1: userdata, a2: table
+    local v1
+    task.wait(math.random() * 3)
+
+    local v2, v3 = a2, a1
+
+    while v2.model.Parent do
+        if not v2.owner.anchor
+            and not v2.busy
+            and not v2.walker:isPaused()
+            and not v2.walker:isWalking() then
+            v1 = areaSpot(v3, (otherSpots(v2.owner, v2)))
+
+            if v1 then
+                v2.walker:walkTo(v1, 4)
+            end
+        end
+
+        task.wait(4 + math.random() * 5)
+    end
+end
+
+local function faceOwner(a1, a2) -- Line: 181; types: a1: userdata, a2: table
+    local Character = a1.Character
+    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+    if HumanoidRootPart then
+        a2.walker:face(HumanoidRootPart.Position)
+    end
+end
+
+local function gather(a1, a2, a3)
+    -- Line: 192
+    -- upvalues: Players (val), Data (val)
+    -- types: a1: userdata, a2: table, a3: userdata
+    local Magnitude, Unit_2, Unit_4, Unit_5, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10
+    local Position = a3.Position
+    a2.anchor = Position
+    local CurrentCamera = workspace.CurrentCamera
+    local LookVector = if a1 ~= Players.LocalPlayer then
+        a3.CFrame.LookVector
+    else
+        if not CurrentCamera then a3.CFrame.LookVector else CurrentCamera.CFrame.LookVector
+    local v11 = LookVector * Vector3.new(1, 0, 1)
+    local Unit = if not (0.1 < v11.Magnitude) then Vector3.new(0, 0, -1) else v11.Unit
+    local v12 = math.atan2(Unit.X, Unit.Z)
+    local v13 = {}
+    local v14 = nil
+
+    for i, j in a2.pets, nil, v14 do
+        table.insert(v13, j)
+    end
+
+    table.sort(
+        v13,
+        function(a1, a2) -- Line: 207
+            return a1.id < a2.id
+        end
+    )
+
+    local v15 = Data.plot(a1)
+    local u192 = v15
+
+    if u192 then
+        u192 = v15:FindFirstChild("Plate")
+    end
+
+    local u193 = if not u192 then 0 else u192.Size.X / 2 + 3
+
+    local function offTower(a1) -- Line: 215; upvalues: u192 (val), u193 (val), Unit (ref); types: a1: vector
+        if not u192 then
+            return a1
+        end
+
+        local v1 = (a1 - u192.Position) * Vector3.new(1, 0, 1)
+
+        if u193 <= v1.Magnitude then
+            return a1
+        end
+
+        local Unit_2 = if not (0.01 < v1.Magnitude) then Unit else v1.Unit
+
+        return (Vector3.new(u192.Position.X, a1.Y, u192.Position.Z))
+            + Unit_2 * u193
+    end
+
+    local v16 = {}
+    local v17 = 5
+    local v18 = 0
+    local v19 = #v13
+
+    for k = 1, v19 do
+        v1 = 4.5 / v17
+        v2 = v18 // 2 * v1 + 0.6108652381980153
+
+        if v2 > 2.6179938779914944 then
+            v17 = v17 + 4.5
+            v18 = 0
+            v1 = 4.5 / v17
+            v2 = 0.6108652381980153
+        end
+
+        v3 = v12 + (if v18 % 2 ~= 0 then -1 else 1) * v2
+        v6 = Position + Vector3.new(math.sin(v3), 0, (math.cos(v3))) * v17
+
+        if u192 then
+            v2 = (v6 - u192.Position) * Vector3.new(1, 0, 1)
+
+            if not (u193 <= v2.Magnitude) then
+                Unit_2 = if not (0.01 < v2.Magnitude) then Unit else v2.Unit
+                v5 = (Vector3.new(u192.Position.X, v6.Y, u192.Position.Z))
+                    + Unit_2 * u193
+            else
+                v5 = v6
+            end
+        else
+            v5 = v6
+        end
+
+        table.insert(v16, v5)
+
+        v18 = v18 + 1
+    end
+
+    for n = 1, 8 do
+        v18 = false
+        v1 = #v16
+
+        for m = 1, v1 do
+            v5 = m + 1
+            v4 = #v16
+
+            for i5 = v5, v4 do
+                v17 = (v16[i5] - v16[m]) * Vector3.new(1, 0, 1)
+                Magnitude = v17.Magnitude
+
+                if Magnitude < 4.5 then
+                    v6 = (if not (Magnitude > 0.01) then
+                        Vector3.new(math.cos(m + i5), 0, (math.sin(m + i5)))
+                    else
+                        v17.Unit)
+                        * ((4.5 - Magnitude) / 2)
+                    v8 = v16[m] - v6
+
+                    if u192 then
+                        v10 = (v8 - u192.Position) * Vector3.new(1, 0, 1)
+
+                        if not (u193 <= v10.Magnitude) then
+                            Unit_4 = if not (0.01 < v10.Magnitude) then Unit else v10.Unit
+                            v7 = (Vector3.new(u192.Position.X, v8.Y, u192.Position.Z))
+                                + Unit_4 * u193
+                        else
+                            v7 = v8
+                        end
+                    else
+                        v7 = v8
+                    end
+
+                    v16[m] = v7
+                    v8 = v16[i5] + v6
+
+                    if u192 then
+                        v9 = (v8 - u192.Position) * Vector3.new(1, 0, 1)
+
+                        if not (u193 <= v9.Magnitude) then
+                            Unit_5 = if not (0.01 < v9.Magnitude) then Unit else v9.Unit
+                            v7 = (Vector3.new(u192.Position.X, v8.Y, u192.Position.Z))
+                                + Unit_5 * u193
+                        else
+                            v7 = v8
+                        end
+                    else
+                        v7 = v8
+                    end
+
+                    v16[i5] = v7
+                    v18 = true
+                end
+            end
+        end
+
+        if not v18 then
+            break
+        end
+    end
+
+    for i6, i7 in v13 do
+        v14 = v16[i6]
+        i7.slot = v14
+
+        if not i7.busy then
+            i7.walker:walkTo(
+                v14,
+                4,
+                function() -- Line: 277; upvalues: a1 (val), i7 (val)
+                    local Character = a1.Character
+                    local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+                    if HumanoidRootPart then
+                        i7.walker:face(HumanoidRootPart.Position)
+                    end
+                end
+            )
+        end
+    end
+end
+
+local function release(a1) -- Line: 284; types: a1: table
+    a1.anchor = nil
+
+    for i, j in a1.pets do
+        j.slot = nil
+    end
+end
+
+local function gatherLoop() -- Line: 292; upvalues: u79 (val), gather (val)
+    local Character, HumanoidRootPart, Position, v1, v2
+
+    while true do
+        task.wait(0.25)
+
+        v1 = nil
+        v2 = nil
+
+        for i, j in u79, v1, v2 do
+            Character = i.Character
+            HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+            if not HumanoidRootPart then
+                if j.anchor then
+                    j.anchor = nil
+
+                    for k, n in j.pets do
+                        n.slot = nil
+                    end
+                end
+            elseif next(j.pets) ~= nil then
+                Position = HumanoidRootPart.Position
+
+                if j.anchor
+                    and 10 < ((Position - j.anchor) * Vector3.new(1, 0, 1)).Magnitude then
+                    j.anchor = nil
+
+                    for m, i5 in j.pets do
+                        i5.slot = nil
+                    end
+                end
+
+                if not j.anchor then
+                    for i6, i7 in j.pets do
+                        if ((i7.walker.position - Position) * Vector3.new(1, 0, 1)).Magnitude
+                            <= 8 then
+                            gather(i, j, HumanoidRootPart)
+                            break
+                        end
+                    end
+                end
+            elseif j.anchor then
+                j.anchor = nil
+
+                for i8, i9 in j.pets do
+                    i9.slot = nil
+                end
+            end
+        end
+    end
+end
+
+local function removePet(a1, a2, a3) -- Line: 327; upvalues: Fx (val); types: a1: table, a2: string, a3: boolean
+    local v1 = a1.pets[a2]
+
+    if not v1 then
+        return
+    end
+
+    a1.pets[a2] = nil
+
+    if a3 then
+        Fx.sparkle(v1.walker.position + Vector3.new(0, 1, 0), Color3.new(1, 1, 1), 8)
+    end
+
+    v1.walker:destroy()
+    v1.model:Destroy()
+end
+
+local function cheer(a1) -- Line: 342; types: a1: table
+    for i, j in a1.pets do
+        task.delay(
+            math.random() * 0.25,
+            function() -- Line: 344; upvalues: j (val)
+                if j.busy then
+                    return
+                end
+
+                j.walker:jump(1.2, 0.4)
+            end
+        )
+    end
+end
+
+local function watchStack(a1, a2) -- Line: 352; upvalues: Data (val), cheer (val); types: a1: userdata, a2: table
+    local v1 = Data.plot(a1)
+    local SquishyStack = v1 and v1:FindFirstChild("SquishyStack")
+
+    if SquishyStack == a2.stackFolder then
+        return
+    end
+
+    if a2.stackConnection then
+        a2.stackConnection:Disconnect()
+
+        a2.stackConnection = nil
+    end
+
+    a2.stackFolder = SquishyStack
+
+    if SquishyStack then
+        a2.stackConnection = SquishyStack.ChildAdded:Connect(function()
+            -- Line: 366
+            -- upvalues: cheer (upval), a2 (val)
+            cheer(a2)
+        end)
+    end
+end
+
+local function label(a1, a2, a3)
+    -- Line: 373
+    -- upvalues: PetInfo (val), u44 (val), HoverCard (val)
+    -- types: a1: userdata, a2: table
+    local v1
+    local nickname_2 = if typeof(a3.nickname) ~= "string" then
+        nil
+    else
+        if a3.nickname == "" then nil else a3.nickname
+
+    a2.model:SetAttribute("OwnerId", a1.UserId)
+    a2.model:SetAttribute("PetId", a2.id)
+    a2.model:SetAttribute("Pet", a3.name)
+    a2.model:SetAttribute("Nickname", nickname_2)
+    a2.model:SetAttribute("Gender", a3.gender)
+    a2.model:SetAttribute("Variant", a3.variant)
+    a2.model:SetAttribute("Age", (PetInfo.age(a3.ageSeconds)))
+
+    local Body = a2.model:FindFirstChild("Body")
+
+    if not Body then
+        return
+    end
+
+    local PetNameTag = Body:FindFirstChild("PetNameTag")
+
+    if not nickname_2 then
+        if PetNameTag then
+            PetNameTag:Destroy()
+        end
+
+        return
+    end
+
+    if not PetNameTag then
+        v1 = u44:Clone()
+        v1.Adornee = Body
+        v1.StudsOffsetWorldSpace = Vector3.new(0, a2.model:GetExtentsSize().Y + 0.6, 0)
+        v1.Parent = Body
+        PetNameTag = v1
+    end
+
+    local v2 = PetInfo.Genders[a3.gender]
+    v1 = if not v2 then
+        ""
+    else
+        (" <font color=\"#%*\">%*</font>"):format(v2.color:ToHex(), v2.symbol)
+    v2 = PetNameTag:FindFirstChild("NameLabel")
+    v2.Text = (HoverCard.escape(nickname_2)) .. v1
+end
+
+local function refresh(a1)
+    -- Line: 411
+    -- upvalues: u79 (val), Data (val), removePet (val), watchStack (val), PetInfo (val), label (val), u80 (val)
+    -- upvalues: u81 (val), u82 (ref), u53 (val), areaSpot (val), otherSpots (val), gather (val), wander (val)
+    -- types: a1: userdata
+    local Character, model, v1, v2, v3, v4, v5, walker
+    local v6 = u79[a1]
+
+    if not v6 then
+        return
+    end
+
+    local v7 = Data.plot(a1)
+    local v8 = v7 and v7:FindFirstChild("Plate")
+    v7 = Data.get(a1)
+    local v9 = {}
+
+    if v8 then
+        for i, j in v7.equipped do
+            if not table.find(v7.arriving, j) then
+                v9[j] = true
+            end
+        end
+    end
+
+    for k in v6.pets do
+        if not v9[k] then
+            removePet(v6, k, true)
+        end
+    end
+
+    if not v8 then
+        return
+    end
+
+    watchStack(a1, v6)
+
+    local v10 = nil
+    local v11 = nil
+    local v12 = a1
+
+    for n in v9, v10, v11 do
+        v1 = Data.find(v7, n)
+
+        if v1 and PetInfo.Pets[v1.name] then
+            v2 = v6.pets[n]
+
+            if not v2 then
+                v2 = ("%*:%*"):format(v12.UserId, n)
+                v3 = u80[v2]
+
+                if v3 then
+                    if not v3 then
+                        walker = u53.new(u82(v1.name, v1.variant), areaSpot(v12, (otherSpots(v6, nil))) or v8.Position)
+                    else
+                        u80[v2] = nil
+                        model = v3.model
+                        walker = v3.walker
+                    end
+
+                    v3 = {
+                        busy = false,
+                        id = n,
+                        name = v1.name,
+                        model = model,
+                        walker = walker,
+                        owner = v6,
+                    }
+                    v6.pets[n] = v3
+
+                    label(v12, v3, v1)
+
+                    if v6.anchor then
+                        Character = v12.Character
+                        v4 = Character and Character:FindFirstChild("HumanoidRootPart")
+
+                        if v4 then
+                            gather(v12, v6, v4)
+                        end
+                    end
+
+                    task.spawn(wander, v12, v3)
+                else
+                    v5 = u81[v2] or 0
+
+                    if not (os.clock() < v5) then
+                        if not v3 then
+                            walker = u53.new(u82(v1.name, v1.variant), areaSpot(v12, (otherSpots(v6, nil))) or v8.Position)
+                        else
+                            u80[v2] = nil
+                            model = v3.model
+                            walker = v3.walker
+                        end
+
+                        v3 = {
+                            busy = false,
+                            id = n,
+                            name = v1.name,
+                            model = model,
+                            walker = walker,
+                            owner = v6,
+                        }
+                        v6.pets[n] = v3
+
+                        label(v12, v3, v1)
+
+                        if v6.anchor then
+                            Character = v12.Character
+                            v4 = Character and Character:FindFirstChild("HumanoidRootPart")
+
+                            if v4 then
+                                gather(v12, v6, v4)
+                            end
+                        end
+
+                        task.spawn(wander, v12, v3)
+                    end
+                end
+            else
+                label(v12, v2, v1)
+            end
+        end
+    end
+end
+
+function u78.expect(a1, a2) -- Line: 492; upvalues: u81 (val); types: a1: number, a2: string
+    local v1 = ("%*:%*"):format(a1, a2)
+    u81[v1] = os.clock() + 20
+end
+
+function u78.receive(a1, a2, a3, a4)
+    -- Line: 497
+    -- upvalues: u81 (val), u80 (val), Players (val), refresh (val), Fx (val)
+    -- types: a1: number, a2: string, a3: userdata
+    local u9 = ("%*:%*"):format(a1, a2)
+    u81[u9] = nil
+    u80[u9] = {model = a3, walker = a4}
+    local PlayerByUserId = Players:GetPlayerByUserId(a1)
+
+    if PlayerByUserId then
+        refresh(PlayerByUserId)
+    end
+
+    task.delay(
+        6,
+        function() -- Line: 514; upvalues: u80 (upval), u9 (val), Fx (upval)
+            local v1 = u80[u9]
+
+            if not v1 then
+                return
+            end
+
+            u80[u9] = nil
+            Fx.sparkle(v1.walker.position + Vector3.new(0, 1, 0), Color3.new(1, 1, 1), 8)
+            v1.walker:destroy()
+            v1.model:Destroy()
+        end
+    )
+end
+
+local function findPet(a1, a2) -- Line: 525; upvalues: Players (val), u79 (val); types: a1: number, a2: function
+    local PlayerByUserId = Players:GetPlayerByUserId(a1)
+    local v1 = PlayerByUserId and u79[PlayerByUserId]
+
+    if not v1 then
+        return PlayerByUserId, nil
+    end
+
+    for i, j in v1.pets do
+        if a2(j.name) and not j.busy then
+            return PlayerByUserId, j
+        end
+    end
+
+    return PlayerByUserId, nil
+end
+
+local function errand(a1, a2, a3) -- Line: 541; types: a1: table, a2: vector, a3: function
+    a1.busy = true
+    a1.walker.busy = true
+
+    local function done() -- Line: 545; upvalues: a1 (val)
+        if not a1.busy then
+            return
+        end
+
+        a1.busy = false
+        a1.walker.busy = false
+
+        if a1.slot and a1.owner.anchor then
+            a1.walker:walkTo(a1.slot, 4)
+        end
+    end
+
+    a1.walker:walkTo(
+        a2,
+        11,
+        function() -- Line: 556; upvalues: a1 (val), a3 (val), done (val)
+            a1.walker:jump(1.2, 0.4)
+            a3()
+            task.delay(1.2, done)
+        end
+    )
+
+    task.delay(8, done)
+end
+
+local function stationHolder(a1, a2) -- Line: 567; upvalues: Data (val); types: a1: userdata?, a2: number
+    local v1 = a1 and Data.plot(a1)
+    local WaxStations = v1 and v1:FindFirstChild("WaxStations")
+    v1 = WaxStations and WaxStations:FindFirstChild((tostring(a2)))
+
+    return v1 and v1:FindFirstChild("SquishyPlaceHolder")
+end
+
+function u78.onStir(a1, a2, a3, a4, a5)
+    -- Line: 576
+    -- upvalues: Players (val), u79 (val), Data (val), Fx (val), findPet (val), PetInfo (val), PlotInfo (val)
+    -- upvalues: errand (val)
+    -- types: a1: number, a2: string?, a3: number, a4: number, a5: string?
+    local v1
+    local PlayerByUserId = Players:GetPlayerByUserId(a1)
+    local v2 = PlayerByUserId and u79[PlayerByUserId]
+    local v3 = PlayerByUserId and Data.plot(PlayerByUserId)
+    local WaxStations = v3 and v3:FindFirstChild("WaxStations")
+    v3 = WaxStations and WaxStations:FindFirstChild((tostring(a3)))
+    local u43 = v3
+
+    if u43 then
+        u43 = v3:FindFirstChild("SquishyPlaceHolder")
+    end
+
+    if not u43 then
+        return
+    end
+
+    local function show() -- Line: 583; upvalues: Fx (upval), u43 (val), a5 (val), a4 (val)
+        Fx.sparkle(u43.Position + Vector3.new(0, 1.5, 0), Color3.fromRGB(150, 220, 255), 8)
+
+        local floatText = Fx.floatText
+        local v1 = u43.Position + Vector3.new(0, 3, 0)
+        local v2 = Color3.fromRGB(150, 230, 255)
+
+        floatText(v1, a5 or ("-%*s"):format(a4), v2, 4)
+        Fx.play("SatisfyingClick", 1.3, 0.6, u43)
+    end
+
+    local v4 = nil
+
+    if not v2 then
+        if not a2 then
+            _, v1 = findPet(
+                a1,
+                function(a1) -- Line: 594; upvalues: PetInfo (upval)
+                    local kind = PetInfo.Pets[a1].boost.kind
+                    local v1 = true
+
+                    if kind ~= "headStart" then
+                        v1 = kind == "socialHeadStart"
+                    end
+
+                    return v1
+                end
+            )
+            v4 = v1
+        end
+    elseif a2 then
+        v4 = v2.pets[a2]
+    elseif not a2 then
+        _, v1 = findPet(
+            a1,
+            function(a1) -- Line: 594; upvalues: PetInfo (upval)
+                local kind = PetInfo.Pets[a1].boost.kind
+                local v1 = true
+
+                if kind ~= "headStart" then
+                    v1 = kind == "socialHeadStart"
+                end
+
+                return v1
+            end
+        )
+        v4 = v1
+    end
+
+    if v4 and not v4.busy and not (PlotInfo.groundWaxStationCount < a3) then
+        local v5 = Data.plot(PlayerByUserId)
+        v2 = v5 and v5:FindFirstChild("Plate")
+        local v6 = if not v2 then
+            Vector3.new(0, 0, 0)
+        else
+            (v2.Position - u43.Position).Unit * 3
+
+        errand(v4, u43.Position + Vector3.new(v6.X, 0, v6.Z), show)
+
+        return
+    end
+
+    show()
+end
+
+function u78.onHeadStart(a1, a2, a3) -- Line: 616; upvalues: u78 (val); types: a1: number, a2: number, a3: number
+    u78.onStir(a1, nil, a2, a3, "Head start!")
+end
+
+function u78.onGift(a1, a2, a3)
+    -- Line: 621
+    -- upvalues: Players (val), u79 (val), Fx (val), Abbreviate (val)
+    -- types: a1: number, a2: string, a3: number
+    local PlayerByUserId = Players:GetPlayerByUserId(a1)
+    local v1 = PlayerByUserId and u79[PlayerByUserId]
+    local v2 = v1 and v1.pets[a2]
+
+    if not v2 then
+        return
+    end
+
+    v2.walker:jump(1, 0.4)
+    Fx.sparkle(v2.walker.position + Vector3.new(0, 2, 0), Color3.fromRGB(140, 230, 120), 8)
+    Fx.floatText(v2.walker.position + Vector3.new(0, 4, 0), ("+$%*"):format((Abbreviate(a3))), Color3.fromRGB(150, 240, 130), 4)
+
+    if PlayerByUserId == Players.LocalPlayer then
+        Fx.play("SatisfyingClick", 1.2, 0.6)
+    end
+end
+
+function u78.onLucky(a1, a2)
+    -- Line: 638
+    -- upvalues: findPet (val), PetInfo (val), Data (val), Fx (val), errand (val)
+    -- types: a1: number, a2: number
+    local v1, v2 = findPet(
+        a1,
+        function(a1) -- Line: 639; upvalues: PetInfo (upval)
+            return PetInfo.Pets[a1].boost.kind == "luckyPull"
+        end
+    )
+    local v3 = v1 and Data.plot(v1)
+    local u18 = v3
+
+    if u18 then
+        u18 = v3:FindFirstChild("Lever")
+    end
+
+    if not u18 then
+        return
+    end
+
+    local Position = u18:GetPivot().Position
+
+    local function show() -- Line: 650; upvalues: Fx (upval), Position (val), a2 (val), u18 (val)
+        Fx.sparkle(Position + Vector3.new(0, 3, 0), Color3.fromRGB(255, 220, 90), 8)
+
+        local floatText = Fx.floatText
+        local v1 = ("Lucky pull! +%* chance%*"):format(a2, if a2 ~= 1 then "s" else "")
+        local v2 = Color3.fromRGB(255, 235, 150)
+
+        floatText(Position + Vector3.new(0, 6, 0), v1, v2, 5)
+        Fx.play("SatisfyingClick", 1.1, 0.8, u18.PrimaryPart)
+    end
+
+    if v2 then
+        errand(v2, Position + Vector3.new(2.5, 0, 0), show)
+        return
+    end
+
+    show()
+end
+
+function u78.onGlazed(a1, a2)
+    -- Line: 664
+    -- upvalues: findPet (val), PetInfo (val), Fx (val)
+    -- types: a1: number, a2: string?
+    local v1
+    _, v1 = findPet(
+        a1,
+        function(a1) -- Line: 665; upvalues: PetInfo (upval), a2 (val)
+            return PetInfo.Pets[a1].boost.kind == (a2 or "glaze")
+        end
+    )
+
+    if not v1 then
+        return
+    end
+
+    v1.walker:jump(1, 0.4)
+    Fx.sparkle(v1.walker.position + Vector3.new(0, 2, 0), Color3.fromRGB(255, 215, 80), 8)
+end
+
+local function track(a1) -- Line: 675; upvalues: u79 (val), refresh (val); types: a1: userdata
+    if u79[a1] then
+        return
+    end
+
+    u79[a1] = {pets = {}}
+    ;(a1:GetAttributeChangedSignal("PetsData")):Connect(function() -- Line: 683; upvalues: refresh (upval), a1 (val)
+        refresh(a1)
+    end)
+
+    ;(a1:GetAttributeChangedSignal("PlotNumber")):Connect(function()
+        -- Line: 687
+        -- upvalues: u79 (upval), a1 (val), refresh (upval)
+        local v1 = u79[a1]
+
+        if v1 then
+            local v2
+            v1.anchor = nil
+
+            for i, j in v1.pets do
+                j.slot = nil
+            end
+
+            for k in v1.pets do
+                v2 = v1.pets[k]
+
+                if v2 then
+                    v1.pets[k] = nil
+                    v2.walker:destroy()
+                    v2.model:Destroy()
+                end
+            end
+        end
+
+        refresh(a1)
+    end)
+
+    refresh(a1)
+end
+
+function u78.init() -- Line: 704; upvalues: Players (val), track (val), u79 (val), gatherLoop (val), refresh (val)
+    for i, j in Players:GetPlayers() do
+        task.spawn(track, j)
+    end
+
+    Players.PlayerAdded:Connect(track)
+
+    Players.PlayerRemoving:Connect(function(a1) -- Line: 711; upvalues: u79 (upval)
+        local v1
+        local v2 = u79[a1]
+
+        if not v2 then
+            return
+        end
+
+        u79[a1] = nil
+
+        if v2.stackConnection then
+            v2.stackConnection:Disconnect()
+        end
+
+        for i in v2.pets do
+            v1 = v2.pets[i]
+
+            if v1 then
+                v2.pets[i] = nil
+                v1.walker:destroy()
+                v1.model:Destroy()
+            end
+        end
+    end)
+
+    task.spawn(gatherLoop)
+
+    task.spawn(function() -- Line: 729; upvalues: u79 (upval), refresh (upval)
+        while true do
+            task.wait(3)
+
+            for i in u79 do
+                refresh(i)
+            end
+        end
+    end)
+end
+
+return u78
