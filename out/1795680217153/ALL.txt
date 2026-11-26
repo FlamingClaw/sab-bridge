@@ -1,0 +1,11 @@
+#1795680217153 FlamedYou2 OK in 33.15s
+FlamedYou2	deployed	ref	db01fc02	| CHURN alt tab	true	| team v7	tab drawn	| mode	sell (pulls go on), campfire waits
+
+#1795680217153 Lightning_God121 OK in 29.47s
+Lightning_God121	deployed	ref	a7574782	| CHURN alt tab	true	| team v7	tab drawn	| mode	sell (pulls go on), campfire on
+
+#1795680217153 PINKYSAYSG OK in 28.23s
+PINKYSAYSG	deployed	ref	a7574782	| CHURN alt tab	true	| team v7	tab not drawn	| mode	nil
+
+#1795680217153 o_oFlame3 OK in 35.40s
+o_oFlame3	deployed	ref	a7574782	| CHURN alt tab	true	| team v7	tab not drawn	| mode	nil
