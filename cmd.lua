@@ -1,13 +1,10 @@
---id:1795688683493
+--id:1795688696806
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local CC = require(RS.Modules.ClanConfig)
-local t = {}
-for _, j in pairs(CC.tasks) do t[#t+1] = ("%s kind=%s goal=%s pts=%s %s"):format(tostring(j.id), tostring(j.kind), tostring(j.goal or j.count), tostring(j.points), tostring(j.text or j.label or "")) end
-table.sort(t) print("clan tasks:\n  " .. table.concat(t, "\n  "))
-local ks = {} for k in pairs(CC) do ks[#ks+1] = k end table.sort(ks) print("ClanConfig keys:", table.concat(ks, ", "))
-local R = RS.Remotes.ClanRequest
-for _, a in ipairs({ "state", "mine", "me", "quests", "tasks" }) do
-  local ok, v = pcall(R.InvokeServer, R, a)
-  if ok and v ~= nil then print("ClanRequest", a, B.ser(v, 4, 50):sub(1, 1800)) end
+local R = game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local ok, v = pcall(R.InvokeServer, R, "state")
+local d = v.data
+local ks = {} for k in pairs(d) do ks[#ks+1] = k end table.sort(ks) print("state.data keys:", table.concat(ks, ", "))
+for _, k in ipairs(ks) do
+  local kl = k:lower()
+  if kl:find("task") or kl:find("quest") or kl:find("me") or kl:find("day") or kl:find("my") then print(k, B.ser(d[k], 4, 40):sub(1, 1500)) end
 end
