@@ -1,0 +1,284 @@
+Players.Lightning_God121.PlayerScripts.LocalScript.PetHandler.Panel
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.PetHandler.Panel
+-- Decompile time: 5.81 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LocalPlayer = Players.LocalPlayer
+local v1 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local PetRequest = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PetRequest")
+local u41 = require((script.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Fx = require(script.Parent:WaitForChild("Fx"))
+local Data = require(script.Parent:WaitForChild("Data"))
+local Grid = require(script:WaitForChild("Grid"))
+local Detail = require(script:WaitForChild("Detail"))
+local Space = require(script:WaitForChild("Space"))
+local Teams = require(script:WaitForChild("Teams"))
+local Fuse = require(script:WaitForChild("Fuse"))
+local MultiSell = require(script:WaitForChild("MultiSell"))
+local Sort = require(script:WaitForChild("Sort"))
+local PetsGui = v1:WaitForChild("PetsGui")
+local Grid_2 = PetsGui:WaitForChild("Grid")
+local MoreSpace = (Grid_2:WaitForChild("EquippedRow")):WaitForChild("MoreSpace")
+local EmptyLabel = PetsGui:WaitForChild("EmptyLabel")
+local Detail_2 = PetsGui:WaitForChild("Detail")
+local BagPill = PetsGui:WaitForChild("BagPill")
+local CountLabel = BagPill:WaitForChild("CountLabel")
+local MoreBagButton = BagPill:WaitForChild("MoreBagButton")
+local u147 = Grid_2:WaitForChild("EquippedLabel")
+local EquipBestButton = PetsGui:WaitForChild("EquipBestButton")
+local TeamsButton = PetsGui:WaitForChild("TeamsButton")
+local TextLabel = TeamsButton:WaitForChild("TextLabel")
+local FuseButton = PetsGui:WaitForChild("FuseButton")
+local PetsButton = v1:WaitForChild("PetsButton")
+local u168 = {}
+local u169 = nil
+local u170 = nil
+local u171 = false
+
+local function u172() -- Line: 60
+    return nil
+end
+
+local function request(a1, a2)
+    -- Line: 64
+    -- upvalues: u171 (ref), u172 (ref), u41 (val), PetRequest (val), Fx (val)
+    -- types: a1: string
+    if u171 then
+        return nil
+    end
+
+    u171 = true
+    local v1 = u172()
+    local v2 = if not v1 then
+        function() -- Line: 69
+        end
+    else
+        u41.pending(v1)
+    local success, err = pcall(PetRequest.InvokeServer, PetRequest, a1, a2)
+    u171 = false
+
+    v2()
+
+    if not success then
+        warn((("Pet %* failed: %*"):format(a1, err)))
+
+        err = {ok = false, reason = "Couldn't do that, try again!"}
+    end
+
+    if typeof(err) == "table" and err.ok then
+        if err.text then
+            Fx.alert(err.text)
+        end
+
+        return err
+    end
+
+    Fx.play("FailedSound")
+
+    if typeof(err) == "table" and err.reason then
+        Fx.alert(err.reason)
+    end
+
+    if typeof(err) == "table" then
+        return err
+    end
+
+    return nil
+end
+
+local function renderCounts(a1)
+    -- Line: 103
+    -- upvalues: MoreSpace (val), Space (val), u147 (val), Teams (val), TextLabel (val), CountLabel (val)
+    -- upvalues: MoreBagButton (val)
+    local v1
+    MoreSpace.Visible = Space.canBuyEquip()
+    u147.Text = ("Equipped (%*/%*)"):format(#a1.equipped, a1.slots)
+    _, v1 = Teams.current(a1)
+    TextLabel.Text = v1 or "Teams"
+    CountLabel.Text = ("Pets %*/%*"):format(#a1.pets, a1.maxOwned)
+    MoreBagButton.Visible = Space.canBuyBag()
+end
+
+u168.promptSpace = Space.prompt
+
+local function select(a1)
+    -- Line: 116
+    -- upvalues: MultiSell (val), u170 (ref), Detail (val), Grid (val), Data (val), LocalPlayer (val)
+    -- types: a1: string
+    if MultiSell.active() then
+        MultiSell.toggle(a1)
+        return
+    end
+
+    if a1 == u170 then
+        return
+    end
+
+    u170 = a1
+    Detail.disarm()
+    Grid.paint(u170)
+    Detail.render(Data.get(LocalPlayer), u170)
+end
+
+function u168.render()
+    -- Line: 132
+    -- upvalues: u169 (ref), Data (val), LocalPlayer (val), u170 (ref), renderCounts (val), MultiSell (val), Grid (val)
+    -- upvalues: Detail (val), Teams (val), Fuse (val)
+    if u169 and u169.isOpen() then
+        local v1 = Data.get(LocalPlayer)
+
+        if u170 and not Data.find(v1, u170) then
+            u170 = nil
+        end
+
+        renderCounts(v1)
+        MultiSell.render(v1)
+        Grid.render(v1, u170)
+        Detail.render(v1, u170)
+        Teams.render(v1)
+        Fuse.render(v1)
+    end
+end
+
+function u168.open() -- Line: 152; upvalues: u169 (ref), u168 (val)
+    if u169 and not u169.isOpen() then
+        u169.open()
+        u168.render()
+    end
+end
+
+function u168.init()
+    -- Line: 159
+    -- upvalues: u169 (ref), u41 (val), PetsGui (val), u172 (ref), Grid (val), Grid_2 (val), EmptyLabel (val)
+    -- upvalues: select (val), Sort (val), u168 (val), Space (val), Teams (val), request (val), Detail (val)
+    -- upvalues: Detail_2 (val), u170 (ref), MultiSell (val), Fuse (val), PetsButton (val), Data (val)
+    -- upvalues: LocalPlayer (val), EquipBestButton (val), TeamsButton (val), FuseButton (val), MoreSpace (val)
+    -- upvalues: MoreBagButton (val), CountLabel (val)
+    u169 = u41.newPanel("Pets", PetsGui)
+    u172 = u41.pressTracker(PetsGui)
+
+    Grid.init(Grid_2, EmptyLabel, select)
+    Sort.init(PetsGui:WaitForChild("SortButton"), u168.render)
+    Space.init()
+
+    Teams.init(
+        PetsGui,
+        {
+            request = request,
+            changed = function() -- Line: 168; upvalues: u168 (upval)
+                u168.render()
+            end,
+        }
+    )
+
+    Detail.init(
+        Detail_2,
+        {
+            selected = function() -- Line: 173; upvalues: u170 (upval)
+                return u170
+            end,
+            request = request,
+            changed = u168.render,
+        }
+    )
+
+    MultiSell.init(
+        PetsGui,
+        {
+            request = request,
+            changed = function() -- Line: 181; upvalues: u168 (upval)
+                u168.render()
+            end,
+        }
+    )
+
+    Fuse.init(
+        PetsGui,
+        {
+            request = request,
+            select = function(a1) -- Line: 187; upvalues: select (upval), u168 (upval); types: a1: string
+                select(a1)
+                u168.render()
+            end,
+        }
+    )
+
+    require(script:WaitForChild("Gamepad")).init(PetsGui)
+
+    PetsButton.Activated:Connect(function() -- Line: 195; upvalues: u41 (upval), u169 (upval), u168 (upval)
+        u41.click()
+        u169.toggle()
+        u168.render()
+    end)
+
+    ;(PetsGui:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 201
+        -- upvalues: PetsGui (upval), Detail (upval), u170 (upval), Data (upval), LocalPlayer (upval), u168 (upval)
+        -- upvalues: MultiSell (upval)
+        if not PetsGui.Visible then
+            MultiSell.stop()
+            return
+        end
+
+        Detail.disarm()
+
+        if not u170 then
+            local v1 = Data.get(LocalPlayer)
+            u170 = if not (#v1.pets > 0) then
+                nil
+            else
+                v1.equipped[1] or v1.pets[1].id
+        end
+
+        u168.render()
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal("PetsData")):Connect(function() -- Line: 217; upvalues: u168 (upval)
+        u168.render()
+    end)
+
+    EquipBestButton.Activated:Connect(function() -- Line: 221; upvalues: u41 (upval), request (upval), u168 (upval)
+        u41.click()
+        request("equipBest")
+        u168.render()
+    end)
+
+    TeamsButton.Activated:Connect(function()
+        -- Line: 227
+        -- upvalues: u41 (upval), Detail (upval), MultiSell (upval), Teams (upval)
+        u41.click()
+        Detail.disarm()
+        MultiSell.stop()
+        Teams.open()
+    end)
+
+    FuseButton.Activated:Connect(function()
+        -- Line: 234
+        -- upvalues: u41 (upval), Detail (upval), MultiSell (upval), Fuse (upval)
+        u41.click()
+        Detail.disarm()
+        MultiSell.stop()
+        Fuse.open()
+    end)
+
+    MoreSpace.Activated:Connect(function() -- Line: 242; upvalues: u41 (upval), u168 (upval)
+        u41.click()
+        u168.promptSpace("equip")
+    end)
+
+    MoreBagButton.Activated:Connect(function() -- Line: 247; upvalues: u41 (upval), u168 (upval)
+        u41.click()
+        u168.promptSpace("owned")
+    end)
+
+    u41.bindTap(
+        CountLabel,
+        function() -- Line: 252; upvalues: u41 (upval), u168 (upval)
+            u41.click()
+            u168.promptSpace("owned")
+        end
+    )
+end
+
+return u168
