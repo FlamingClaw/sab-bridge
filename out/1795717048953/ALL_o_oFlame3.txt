@@ -1,0 +1,27 @@
+#1795717048953 FlamedYou2 OK in 0.13s
+FlamedYou2	rank	13	points	2410	ready	0	| claimed:	1,2,3,4,5,6,7,8,9,10,11,12,13	| held	CantaloupeButter
+keys	bonus,bonusPoints,bonusQuests,bonusReady,claimed,live,pass,points,quests,rank,resetsAt
+bonus	true
+bonusPoints	100
+bonusQuests	4
+bonusReady	false
+live	true
+pass	false
+points	2410
+rank	13
+resetsAt	1795737600
+
+#1795717048953 Lightning_God121 OK in 0.13s
+Lightning_God121	rank	13	points	2400	ready	0	| claimed:	1,2,3,4,5,6,7,8,9,10,11,12,13	| held	nil
+
+#1795717048953 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	rank	12	points	2150	ready	0	| claimed:	1,2,3,4,5,6,7,8,9,10,11,12	| held	nil
+
+#1795717048953 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	rank	4	points	560	ready	0	| claimed:	1,2,3,4	| held	nil
+
+#1795717048953 o_oFlame3 OK in 0.13s
+o_oFlame3	rank	20	points	4330	ready	0	| claimed:	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20	| held	LycheeButter
+
+#1795717048953 trashgame6o9 OK in 0.13s
+trashgame6o9	rank	4	points	580	ready	0	| claimed:	1,2,3,4	| held	nil
