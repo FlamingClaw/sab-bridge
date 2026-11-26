@@ -1,0 +1,17 @@
+#1795689886908 FlamedYou2 OK in 8.21s
+FlamedYou2	team v14	sell (pulls go on), campfire on
+
+#1795689886908 Lightning_God121 OK in 8.13s
+Lightning_God121	team v14	sell (pulls go on), campfire on
+
+#1795689886908 PINKYSAYSG OK in 8.14s
+PINKYSAYSG	team v14	sell (pulls go on), campfire waits
+
+#1795689886908 Trashgame6o9o OK in 8.13s
+Trashgame6o9o	team v14	sell (pulls go on), campfire waits
+
+#1795689886908 o_oFlame3 OK in 8.13s
+o_oFlame3	team v14	feeding FlamedYou2
+
+#1795689886908 trashgame6o9 OK in 8.13s
+trashgame6o9	team v14	keep+wax (quest), gift to wax, campfire waits
