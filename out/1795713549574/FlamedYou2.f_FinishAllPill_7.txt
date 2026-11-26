@@ -1,0 +1,1254 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.FinishAllPill
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.FinishAllPill
+-- Decompile time: 29.56 ms
+
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local TextService = game:GetService("TextService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local u45 = LocalPlayer:WaitForChild("PlayerGui")
+local FinishWaxOffer = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("FinishWaxOffer")
+local PointerUI = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PointerUI"))
+
+require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+
+local GamepadGlyph = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GamepadGlyph"))
+local GothamBold = Enum.Font.GothamBold
+local FredokaOne = Enum.Font.FredokaOne
+local u92 = Color3.fromRGB(96, 52, 8)
+local F = Enum.KeyCode.F
+local ButtonY = Enum.KeyCode.ButtonY
+local u121 = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 226, 110)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(248, 186, 38)),
+    (ColorSequenceKeypoint.new(1, Color3.fromRGB(232, 148, 20))),
+})
+local u126 = Color3.fromRGB(92, 52, 6)
+local u131 = Color3.new(1, 1, 1)
+local u136 = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local u141 = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v1 = {}
+
+local function newSound(a1, a2, a3, a4)
+    -- Line: 87
+    -- upvalues: SoundService (val)
+    -- types: a1: string, a2: string, a3: number, a4: boolean
+    local Sound = Instance.new("Sound")
+    Sound.Name = a1
+    Sound.SoundId = a2
+    Sound.Volume = a3
+    Sound.Looped = a4
+    Sound.Parent = SoundService
+
+    return Sound
+end
+
+local Sound = Instance.new("Sound")
+Sound.Name = "FinishAllClick"
+Sound.SoundId = "rbxassetid://10128760939"
+Sound.Volume = 0.35
+Sound.Looped = false
+Sound.Parent = SoundService
+local Sound_2 = Instance.new("Sound")
+Sound_2.Name = "FinishAllHold"
+Sound_2.SoundId = "rbxassetid://421058925"
+Sound_2.Volume = 0.2
+Sound_2.Looped = true
+Sound_2.Parent = SoundService
+local Sound_3 = Instance.new("Sound")
+Sound_3.Name = "FinishAllTrigger"
+Sound_3.SoundId = "rbxassetid://10128766965"
+Sound_3.Volume = 0.35
+Sound_3.Looped = false
+Sound_3.Parent = SoundService
+local u165 = nil
+local u166 = 0
+local u167 = 0
+local u172 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+local u176 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function isMine(a1) -- Line: 110; upvalues: LocalPlayer (val); types: a1: userdata
+    local Plots = workspace:FindFirstChild("Plots")
+    local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+    local v2 = false
+
+    if v1 ~= nil then
+        v2 = a1:IsDescendantOf(v1)
+    end
+
+    return v2
+end
+
+local function fire() -- Line: 118; upvalues: u166 (ref), FinishWaxOffer (val)
+    if os.clock() - u166 < 0.4 then
+        return
+    end
+
+    u166 = os.clock()
+    FinishWaxOffer:FireServer("PillFinishAll")
+end
+
+local function tap() -- Line: 126; upvalues: Sound (val), u165 (ref), u166 (ref), FinishWaxOffer (val)
+    Sound:Play()
+
+    if u165 and u165.view then
+        u165.view.tap(u165.inputType ~= Enum.ProximityPromptInputType.Touch)
+    end
+
+    if os.clock() - u166 < 0.4 then
+        return
+    end
+
+    u166 = os.clock()
+    FinishWaxOffer:FireServer("PillFinishAll")
+end
+
+local u180 = nil
+local u181 = nil
+
+local function endHold() -- Line: 139; upvalues: u180 (ref), u181 (ref), Sound_2 (val), u165 (ref)
+    u180 = nil
+
+    if u181 then
+        u181:Disconnect()
+
+        u181 = nil
+    end
+
+    Sound_2:Stop()
+
+    if u165 and u165.view then
+        u165.view.held(false, false)
+        u165.view.bar(0)
+    end
+end
+
+local function beginHold(a1, a2)
+    -- Line: 156
+    -- upvalues: u165 (ref), u180 (ref), Sound (val), u166 (ref), FinishWaxOffer (val), Sound_2 (val), u181 (ref)
+    -- upvalues: RunService (val), Sound_3 (val)
+    -- types: a1: userdata, a2: boolean
+    local u2 = u165
+
+    if not u180 and u2 and u2.view then
+        local HoldDuration = u2.prompt.HoldDuration
+
+        if not (HoldDuration <= 0) then
+            Sound:Play()
+
+            Sound_2.PlaybackSpeed = 0.5
+            Sound_2:Play()
+            u2.view.held(true, a2)
+
+            local u54 = os.clock()
+            u180 = {
+                kind = a1.UserInputType,
+                input = a1,
+                key = if a1.KeyCode == Enum.KeyCode.Unknown then nil else a1.KeyCode,
+            }
+            u181 = RunService.RenderStepped:Connect(function()
+                -- Line: 181
+                -- upvalues: u2 (val), u165 (upval), u180 (upval), u181 (upval), Sound_2 (upval), u54 (val)
+                -- upvalues: HoldDuration (val), Sound_3 (upval), u166 (upval), FinishWaxOffer (upval)
+                local view = u2.view
+
+                if u165 == u2 and view then
+                    local v1 = os.clock() - u54
+                    Sound_2.PlaybackSpeed = 0.5 + v1
+
+                    view.bar((math.min(v1 / HoldDuration, 1)))
+
+                    if HoldDuration <= v1 then
+                        u180 = nil
+
+                        if u181 then
+                            u181:Disconnect()
+
+                            u181 = nil
+                        end
+
+                        Sound_2:Stop()
+
+                        if u165 and u165.view then
+                            u165.view.held(false, false)
+                            u165.view.bar(0)
+                        end
+
+                        Sound_3:Play()
+
+                        if os.clock() - u166 < 0.4 then
+                            return
+                        end
+
+                        u166 = os.clock()
+                        FinishWaxOffer:FireServer("PillFinishAll")
+                    end
+
+                    return
+                end
+
+                u180 = nil
+
+                if u181 then
+                    u181:Disconnect()
+
+                    u181 = nil
+                end
+
+                Sound_2:Stop()
+
+                if u165 and u165.view then
+                    u165.view.held(false, false)
+                    u165.view.bar(0)
+                end
+            end)
+
+            return
+        end
+
+        Sound:Play()
+
+        if u165 and u165.view then
+            u165.view.tap(u165.inputType ~= Enum.ProximityPromptInputType.Touch)
+        end
+
+        if os.clock() - u166 < 0.4 then
+            return
+        end
+
+        u166 = os.clock()
+        FinishWaxOffer:FireServer("PillFinishAll")
+    end
+end
+
+local function releases(a1) -- Line: 203; upvalues: u180 (ref); types: a1: userdata
+    local v1 = u180
+
+    if not v1 then
+        return false
+    end
+
+    if v1.key then
+        return a1.KeyCode == v1.key
+    end
+
+    if v1.kind == Enum.UserInputType.Touch then
+        return a1 == v1.input
+    end
+
+    return a1.UserInputType == v1.kind
+end
+
+local function wanted() -- Line: 213; upvalues: LocalPlayer (val), u165 (ref)
+    local Attribute = LocalPlayer:GetAttribute("WaxingCount")
+    local v1 = u165
+
+    if v1 and string.find(v1.prompt.ActionText, "^Free") then
+        return false
+    end
+
+    local v2 = false
+
+    if typeof(Attribute) == "number" then
+        v2 = Attribute >= 3
+    end
+
+    return v2
+end
+
+local function rounded(a1, a2) -- Line: 223; types: a1: userdata, a2: number
+    local UICorner = Instance.new("UICorner")
+    UICorner.CornerRadius = UDim.new(0, a2)
+    UICorner.Parent = a1
+end
+
+local function build(a1, a2)
+    -- Line: 229
+    -- upvalues: u167 (ref), TextService (val), FredokaOne (val), u176 (val), u131 (val), u121 (val), GamepadGlyph (val)
+    -- upvalues: ButtonY (val), u126 (val), GothamBold (val), UserInputService (val), F (val), u92 (val)
+    -- upvalues: PointerUI (val), beginHold (val), TweenService (val), u136 (val), RunService (val), u141 (val)
+    -- types: a1: userdata
+    local v1, v2
+    u167 = u167 + 1
+    local u4 = u167
+    local u26 = (if not (a2 == Enum.ProximityPromptInputType.Touch) then 28 else 10)
+        + (TextService:GetTextSize("All", 17, FredokaOne, (Vector2.new((1 / 0), (1 / 0)))).X + 2.8)
+        + 6
+    local u27 = {}
+    local u28 = {}
+
+    local function fade(a1, a2) -- Line: 240; upvalues: u27 (val); types: a2: string
+        table.insert(
+            u27,
+            {item = a1, property = a2, rest = a1[a2]}
+        )
+
+        a1[a2] = 1
+    end
+
+    local CanvasGroup = a1:FindFirstChildWhichIsA("CanvasGroup")
+    local UICorner = CanvasGroup and CanvasGroup:FindFirstChildWhichIsA("UICorner")
+    local Offset = if not UICorner then 16 else UICorner.CornerRadius.Offset
+    local v3 = u176[a1] or {size = a1.Size, offset = a1.SizeOffset}
+    u176[a1] = v3
+    local size = v3.size
+    local offset = v3.offset
+    local Offset_2 = size.X.Offset
+    local v4 = u26 - 18 + 8
+    a1.Size = UDim2.fromOffset(Offset_2 + v4, size.Y.Offset)
+    a1.SizeOffset = Vector2.new(offset.X + v4 / 2 / (Offset_2 + v4), offset.Y)
+
+    if CanvasGroup then
+        local Frame = Instance.new("Frame")
+        Frame.Name = "FinishAllBacking"
+        Frame.Size = UDim2.fromScale(1, 1)
+        Frame.BackgroundColor3 = CanvasGroup.BackgroundColor3
+        Frame.BackgroundTransparency = if not (CanvasGroup.BackgroundTransparency < 1) then
+            0.5
+        else
+            CanvasGroup.BackgroundTransparency
+        Frame.BorderSizePixel = 0
+        Frame.ZIndex = 0
+        local UICorner_2 = Instance.new("UICorner")
+        UICorner_2.CornerRadius = UDim.new(0, Offset)
+        UICorner_2.Parent = Frame
+        Frame.Parent = a1
+
+        table.insert(
+            u27,
+            {
+                property = "BackgroundTransparency",
+                item = Frame,
+                rest = Frame.BackgroundTransparency,
+            }
+        )
+
+        Frame.BackgroundTransparency = 1
+        table.insert(u28, Frame)
+
+        CanvasGroup.BackgroundTransparency = 1
+    end
+
+    local u131_2 = Instance.new("Frame")
+    u131_2.Name = "FinishAllPill"
+    u131_2.AnchorPoint = Vector2.new(0, 0.5)
+    u131_2.Position = UDim2.new(0, Offset_2 - 18, 0.5, 0)
+    u131_2.Size = UDim2.fromOffset(u26, 40)
+    u131_2.BackgroundColor3 = u131
+    u131_2.BorderSizePixel = 0
+    u131_2.ZIndex = 2
+    v3 = Instance.new("UICorner")
+    v3.CornerRadius = UDim.new(0, 4)
+    v3.Parent = u131_2
+
+    table.insert(u28, u131_2)
+
+    local UIGradient = Instance.new("UIGradient")
+    UIGradient.Rotation = 90
+    UIGradient.Color = u121
+    UIGradient.Parent = u131_2
+
+    table.insert(
+        u27,
+        {
+            property = "BackgroundTransparency",
+            item = u131_2,
+            rest = u131_2.BackgroundTransparency,
+        }
+    )
+
+    u131_2.BackgroundTransparency = 1
+    local Frame_2 = Instance.new("Frame")
+    Frame_2.Name = "Shine"
+    Frame_2.Position = UDim2.fromOffset(8, 3)
+    Frame_2.Size = UDim2.new(1, -16, 0, 2)
+    Frame_2.BackgroundColor3 = u131
+    Frame_2.BackgroundTransparency = 0.55
+    Frame_2.BorderSizePixel = 0
+    Frame_2.ZIndex = 1
+    Frame_2.Parent = u131_2
+    local UICorner_3 = Instance.new("UICorner")
+    UICorner_3.CornerRadius = UDim.new(0, 2)
+    UICorner_3.Parent = Frame_2
+
+    table.insert(
+        u27,
+        {
+            property = "BackgroundTransparency",
+            item = Frame_2,
+            rest = Frame_2.BackgroundTransparency,
+        }
+    )
+
+    Frame_2.BackgroundTransparency = 1
+
+    if not v1 then
+        local Frame_3 = Instance.new("Frame")
+        Frame_3.Name = "Cap"
+        Frame_3.Size = UDim2.new(0, 28, 1, 0)
+        Frame_3.BackgroundTransparency = 1
+        Frame_3.ZIndex = 1
+        Frame_3.Parent = u131_2
+        local v5 = GamepadGlyph.image(ButtonY)
+
+        if a2 ~= Enum.ProximityPromptInputType.Gamepad or not v5 then
+            local ImageLabel_2 = Instance.new("ImageLabel")
+            ImageLabel_2.Name = "Key"
+            ImageLabel_2.AnchorPoint = Vector2.new(0.5, 0.5)
+            ImageLabel_2.Position = UDim2.fromScale(0.5, 0.5)
+            ImageLabel_2.Size = UDim2.fromOffset(18, 20)
+            ImageLabel_2.BackgroundTransparency = 1
+            ImageLabel_2.Image = "rbxasset://textures/ui/Controls/key_single.png"
+            ImageLabel_2.ImageColor3 = u126
+            ImageLabel_2.ZIndex = 2
+            ImageLabel_2.Parent = Frame_3
+            local TextLabel = Instance.new("TextLabel")
+            TextLabel.Name = "ButtonText"
+            TextLabel.Size = UDim2.fromScale(1, 1)
+            TextLabel.BackgroundTransparency = 1
+            TextLabel.Font = GothamBold
+            TextLabel.TextSize = 11
+            TextLabel.TextColor3 = u126
+            TextLabel.Text = UserInputService:GetStringForKeyCode(F)
+            TextLabel.ZIndex = 3
+            TextLabel.Parent = ImageLabel_2
+
+            table.insert(
+                u27,
+                {
+                    property = "ImageTransparency",
+                    item = ImageLabel_2,
+                    rest = ImageLabel_2.ImageTransparency,
+                }
+            )
+
+            ImageLabel_2.ImageTransparency = 1
+            table.insert(
+                u27,
+                {
+                    property = "TextTransparency",
+                    item = TextLabel,
+                    rest = TextLabel.TextTransparency,
+                }
+            )
+
+            TextLabel.TextTransparency = 1
+        else
+            local ImageLabel = Instance.new("ImageLabel")
+            ImageLabel.Name = "ButtonImage"
+            ImageLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+            ImageLabel.Position = UDim2.fromScale(0.5, 0.5)
+            ImageLabel.Size = UDim2.fromOffset(18, 18)
+            ImageLabel.BackgroundTransparency = 1
+            ImageLabel.Image = v5
+            ImageLabel.ImageColor3 = u126
+            ImageLabel.ZIndex = 2
+            ImageLabel.Parent = Frame_3
+
+            table.insert(
+                u27,
+                {
+                    property = "ImageTransparency",
+                    item = ImageLabel,
+                    rest = ImageLabel.ImageTransparency,
+                }
+            )
+
+            ImageLabel.ImageTransparency = 1
+        end
+    end
+
+    v1 = Instance.new("TextLabel")
+    v1.Name = "Title"
+    v1.Position = UDim2.fromOffset(v2 + 1.4, 0)
+    v1.Size = UDim2.new(1, -v2 - 1.4, 1, 0)
+    v1.BackgroundTransparency = 1
+    v1.Font = FredokaOne
+    v1.TextSize = 17
+    v1.TextColor3 = u131
+    v1.Text = "All"
+    v1.TextXAlignment = Enum.TextXAlignment.Left
+    v1.ZIndex = 2
+    v1.Parent = u131_2
+    v2 = Instance.new("UIStroke")
+    v2.Color = u92
+    v2.Thickness = 1.4
+    v2.LineJoinMode = Enum.LineJoinMode.Round
+    v2.Parent = v1
+
+    table.insert(
+        u27,
+        {property = "TextTransparency", item = v1, rest = v1.TextTransparency}
+    )
+
+    v1.TextTransparency = 1
+    table.insert(
+        u27,
+        {property = "Transparency", item = v2, rest = v2.Transparency}
+    )
+
+    v2.Transparency = 1
+    local v6 = Instance.new("TextButton")
+    v6.Name = "Hit"
+    v6.Size = UDim2.fromScale(1, 1)
+    v6.BackgroundTransparency = 1
+    v6.Text = ""
+    v6.ZIndex = 10
+    v6.Parent = u131_2
+
+    v6.InputBegan:Connect(function(a1)
+        -- Line: 403
+        -- upvalues: PointerUI (upval), beginHold (upval), a2 (val)
+        -- types: a1: userdata
+        if a1.UserInputState == Enum.UserInputState.Begin
+            and not PointerUI.isOver(a1.Position) then
+            if a1.UserInputType == Enum.UserInputType.MouseButton1
+                or a1.UserInputType == Enum.UserInputType.Touch then
+                local v1 = beginHold
+                local v2 = false
+
+                if a1.UserInputType ~= Enum.UserInputType.Touch then
+                    v2 = a2 ~= Enum.ProximityPromptInputType.Touch
+                end
+
+                v1(a1, v2)
+            end
+        end
+    end)
+
+    local u391 = Instance.new("Frame")
+    u391.Name = "ProgressTrack"
+    u391.AnchorPoint = Vector2.new(0, 1)
+    u391.Position = UDim2.new(0, 4, 1, 0)
+    u391.Size = UDim2.new(1, -8, 0.1, 0)
+    u391.BackgroundTransparency = 1
+    u391.Visible = false
+    u391.ZIndex = 1
+    u391.Parent = u131_2
+    local u415 = Instance.new("Frame")
+    u415.Name = "ProgressBar"
+    u415.Size = UDim2.fromScale(0, 1)
+    u415.BackgroundColor3 = u131
+    u415.BackgroundTransparency = 0.5
+    u415.BorderSizePixel = 0
+    u415.ZIndex = 1
+    u415.Parent = u391
+    v1 = Instance.new("Frame")
+    v1.Name = "Sheen"
+    v1.Size = UDim2.fromScale(1, 1)
+    v1.BackgroundColor3 = u131
+    v1.BackgroundTransparency = 0.35
+    v1.BorderSizePixel = 0
+    v1.ZIndex = 1
+    v1.Parent = u131_2
+    local UICorner_4 = Instance.new("UICorner")
+    UICorner_4.CornerRadius = UDim.new(0, 4)
+    UICorner_4.Parent = v1
+    local UIGradient_2 = Instance.new("UIGradient")
+    UIGradient_2.Rotation = 45
+    UIGradient_2.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 1),
+        NumberSequenceKeypoint.new(0.38, 1),
+        NumberSequenceKeypoint.new(0.5, 0),
+        NumberSequenceKeypoint.new(0.62, 1),
+        (NumberSequenceKeypoint.new(1, 1)),
+    })
+    UIGradient_2.Offset = Vector2.new(-1, 0)
+    UIGradient_2.Parent = v1
+    u131_2.Parent = a1
+
+    TweenService:Create(
+        UIGradient_2,
+        TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+        {Offset = Vector2.new(1, 0)}
+    ):Play()
+
+    local function play(a1, a2)
+        -- Line: 465
+        -- upvalues: u27 (val), TweenService (upval)
+        -- types: a1: userdata, a2: boolean
+        local item, property, v1, v2
+        local v3 = nil
+        local v4 = nil
+        local v5, v6 = a1, a2
+
+        for i, j in u27, v3, v4 do
+            v2 = TweenService
+            item = j.item
+            v1 = {}
+            property = j.property
+            v1[property] = if not v6 then j.rest else 1
+
+            v2:Create(item, v5, v1):Play()
+        end
+    end
+
+    play(u136, false)
+
+    local u502 = {x = 1, v = 0}
+    local u503 = {x = 0, v = 0}
+    local u504 = 0
+    local u505 = false
+    local u506 = true
+    local u520 = nil
+
+    local function step(a1, a2, a3, a4, a5)
+        -- Line: 490
+        -- types: a1: table, a2: number, a3: number, a4: number, a5: number
+        a1.v = a1.v
+            + (-a3 * a3 * (a1.x - a2) - a4 * 2 * a3 * a1.v) * a5
+        a1.x = a1.x + a1.v * a5
+    end
+
+    local function run()
+        -- Line: 495
+        -- upvalues: u520 (ref), RunService (upval), u505 (ref), u504 (ref), u502 (val), u506 (ref), u503 (val)
+        -- upvalues: u131_2 (val), u26 (val)
+        if u520 then
+            return
+        end
+
+        u520 = RunService.RenderStepped:Connect(function(a1)
+            -- Line: 498
+            -- upvalues: u505 (upval), u504 (upval), u502 (upval), u506 (upval), u503 (upval), u131_2 (upval)
+            -- upvalues: u26 (upval), u520 (upval)
+            -- types: a1: number
+            local v1, v2
+            local v3 = u505 or u504 > 0
+            u504 = math.max(u504 - 1, 0)
+            local v4 = a1
+
+            for i = 1, 4 do
+                v1 = u502
+                v2 = v4 / 4
+                v1.v = v1.v
+                    + ((v1.x - (if not v3 then 1 else if not u506 then 1 else 0.5)) * -400
+                        - v1.v * 16)
+                        * v2
+                v1.x = v1.x + v1.v * v2
+                v1 = u503
+                v2 = v4 / 4
+                v1.v = v1.v
+                    + ((v1.x - (if not v3 then 0 else -5)) * -900 - v1.v * 6) * v2
+                v1.x = v1.x + v1.v * v2
+            end
+
+            local v5 = not v3
+
+            if v5 then
+                v5 = false
+
+                if (math.abs(u502.x - 1)) < 0.002 then
+                    v5 = false
+
+                    if (math.abs(u502.v)) < 0.02 then
+                        v5 = false
+
+                        if (math.abs(u503.x)) < 0.02 then
+                            v5 = (math.abs(u503.v)) < 0.2
+                        end
+                    end
+                end
+            end
+
+            if v5 then
+                local v6 = u502
+                v1 = u503
+                local v7 = u503
+                u502.x = 1
+                v6.v = 0
+                v1.x = 0
+                v7.v = 0
+            end
+
+            u131_2.Size = UDim2.fromOffset(u26 * u502.x, 40)
+            u131_2.Rotation = u503.x
+
+            if v5 and u520 then
+                u520:Disconnect()
+
+                u520 = nil
+            end
+        end)
+    end
+
+    u503.x = 5
+    u131_2.Rotation = u503.x
+
+    if not u520 then
+        u520 = RunService.RenderStepped:Connect(function(a1)
+            -- Line: 498
+            -- upvalues: u505 (ref), u504 (ref), u502 (val), u506 (ref), u503 (val), u131_2 (val), u26 (val), u520 (ref)
+            -- types: a1: number
+            local v1, v2
+            local v3 = u505 or u504 > 0
+            u504 = math.max(u504 - 1, 0)
+            local v4 = a1
+
+            for i = 1, 4 do
+                v1 = u502
+                v2 = v4 / 4
+                v1.v = v1.v
+                    + ((v1.x - (if not v3 then 1 else if not u506 then 1 else 0.5)) * -400
+                        - v1.v * 16)
+                        * v2
+                v1.x = v1.x + v1.v * v2
+                v1 = u503
+                v2 = v4 / 4
+                v1.v = v1.v
+                    + ((v1.x - (if not v3 then 0 else -5)) * -900 - v1.v * 6) * v2
+                v1.x = v1.x + v1.v * v2
+            end
+
+            local v5 = not v3
+
+            if v5 then
+                v5 = false
+
+                if (math.abs(u502.x - 1)) < 0.002 then
+                    v5 = false
+
+                    if (math.abs(u502.v)) < 0.02 then
+                        v5 = false
+
+                        if (math.abs(u503.x)) < 0.02 then
+                            v5 = (math.abs(u503.v)) < 0.2
+                        end
+                    end
+                end
+            end
+
+            if v5 then
+                u502.x = 1
+                u502.v = 0
+                u503.x = 0
+                u503.v = 0
+            end
+
+            u131_2.Size = UDim2.fromOffset(u26 * u502.x, 40)
+            u131_2.Rotation = u503.x
+
+            if v5 and u520 then
+                u520:Disconnect()
+
+                u520 = nil
+            end
+        end)
+    end
+
+    local v7 = {
+        tap = function(a1)
+            -- Line: 530
+            -- upvalues: u506 (ref), u504 (ref), u520 (ref), RunService (upval), u505 (ref), u502 (val), u503 (val)
+            -- upvalues: u131_2 (val), u26 (val)
+            -- types: a1: boolean
+            u506 = a1
+            u504 = 1
+
+            if u520 then
+                return
+            end
+
+            u520 = RunService.RenderStepped:Connect(function(a1)
+                -- Line: 498
+                -- upvalues: u505 (upval), u504 (upval), u502 (upval), u506 (upval), u503 (upval), u131_2 (upval)
+                -- upvalues: u26 (upval), u520 (upval)
+                -- types: a1: number
+                local v1, v2
+                local v3 = u505 or u504 > 0
+                u504 = math.max(u504 - 1, 0)
+                local v4 = a1
+
+                for i = 1, 4 do
+                    v1 = u502
+                    v2 = v4 / 4
+                    v1.v = v1.v
+                        + ((v1.x - (if not v3 then 1 else if not u506 then 1 else 0.5)) * -400
+                            - v1.v * 16)
+                            * v2
+                    v1.x = v1.x + v1.v * v2
+                    v1 = u503
+                    v2 = v4 / 4
+                    v1.v = v1.v
+                        + ((v1.x - (if not v3 then 0 else -5)) * -900 - v1.v * 6) * v2
+                    v1.x = v1.x + v1.v * v2
+                end
+
+                local v5 = not v3
+
+                if v5 then
+                    v5 = false
+
+                    if (math.abs(u502.x - 1)) < 0.002 then
+                        v5 = false
+
+                        if (math.abs(u502.v)) < 0.02 then
+                            v5 = false
+
+                            if (math.abs(u503.x)) < 0.02 then
+                                v5 = (math.abs(u503.v)) < 0.2
+                            end
+                        end
+                    end
+                end
+
+                if v5 then
+                    local v6 = u502
+                    v1 = u503
+                    local v7 = u503
+                    u502.x = 1
+                    v6.v = 0
+                    v1.x = 0
+                    v7.v = 0
+                end
+
+                u131_2.Size = UDim2.fromOffset(u26 * u502.x, 40)
+                u131_2.Rotation = u503.x
+
+                if v5 and u520 then
+                    u520:Disconnect()
+
+                    u520 = nil
+                end
+            end)
+        end,
+        held = function(a1, a2)
+            -- Line: 535
+            -- upvalues: u505 (ref), u506 (ref), u520 (ref), RunService (upval), u504 (ref), u502 (val), u503 (val)
+            -- upvalues: u131_2 (val), u26 (val)
+            -- types: a1: boolean, a2: boolean
+            u505 = a1
+
+            if a1 then
+                u506 = a2
+            end
+
+            if u520 then
+                return
+            end
+
+            u520 = RunService.RenderStepped:Connect(function(a1)
+                -- Line: 498
+                -- upvalues: u505 (upval), u504 (upval), u502 (upval), u506 (upval), u503 (upval), u131_2 (upval)
+                -- upvalues: u26 (upval), u520 (upval)
+                -- types: a1: number
+                local v1, v2
+                local v3 = u505 or u504 > 0
+                u504 = math.max(u504 - 1, 0)
+                local v4 = a1
+
+                for i = 1, 4 do
+                    v1 = u502
+                    v2 = v4 / 4
+                    v1.v = v1.v
+                        + ((v1.x - (if not v3 then 1 else if not u506 then 1 else 0.5)) * -400
+                            - v1.v * 16)
+                            * v2
+                    v1.x = v1.x + v1.v * v2
+                    v1 = u503
+                    v2 = v4 / 4
+                    v1.v = v1.v
+                        + ((v1.x - (if not v3 then 0 else -5)) * -900 - v1.v * 6) * v2
+                    v1.x = v1.x + v1.v * v2
+                end
+
+                local v5 = not v3
+
+                if v5 then
+                    v5 = false
+
+                    if (math.abs(u502.x - 1)) < 0.002 then
+                        v5 = false
+
+                        if (math.abs(u502.v)) < 0.02 then
+                            v5 = false
+
+                            if (math.abs(u503.x)) < 0.02 then
+                                v5 = (math.abs(u503.v)) < 0.2
+                            end
+                        end
+                    end
+                end
+
+                if v5 then
+                    local v6 = u502
+                    v1 = u503
+                    local v7 = u503
+                    u502.x = 1
+                    v6.v = 0
+                    v1.x = 0
+                    v7.v = 0
+                end
+
+                u131_2.Size = UDim2.fromOffset(u26 * u502.x, 40)
+                u131_2.Rotation = u503.x
+
+                if v5 and u520 then
+                    u520:Disconnect()
+
+                    u520 = nil
+                end
+            end)
+        end,
+        bar = function(a1) -- Line: 544; upvalues: u415 (val), u391 (val); types: a1: number
+            u415.Size = UDim2.fromScale(a1, 1)
+            u391.Visible = a1 > 0
+        end,
+    }
+
+    return function()
+        -- Line: 550
+        -- upvalues: u520 (ref), play (val), u141 (upval), u28 (val), u167 (upval), u4 (val), a1 (val), size (val)
+        -- upvalues: offset (val), CanvasGroup (val)
+        if u520 then
+            u520:Disconnect()
+
+            u520 = nil
+        end
+
+        play(u141, true)
+
+        task.delay(
+            u141.Time,
+            function()
+                -- Line: 558
+                -- upvalues: u28 (upval), u167 (upval), u4 (upval), a1 (upval), size (upval), offset (upval)
+                -- upvalues: CanvasGroup (upval)
+                for i, j in u28 do
+                    j:Destroy()
+                end
+
+                if u167 == u4 and a1.Parent then
+                    a1.Size = size
+                    a1.SizeOffset = offset
+
+                    if CanvasGroup then
+                        CanvasGroup.BackgroundTransparency = 0.5
+                    end
+                end
+            end
+        )
+    end, v7
+end
+
+local u188 = nil
+
+local function sync()
+    -- Line: 582
+    -- upvalues: u165 (ref), LocalPlayer (val), build (val), u180 (ref), u181 (ref), Sound_2 (val)
+    local v1
+    local v2 = u165
+
+    if not v2 then
+        return
+    end
+
+    local Attribute = LocalPlayer:GetAttribute("WaxingCount")
+    local v3 = u165
+
+    if not v3 or not string.find(v3.prompt.ActionText, "^Free") then
+        v1 = false
+
+        if typeof(Attribute) == "number" then
+            v1 = Attribute >= 3
+        end
+    else
+        v1 = false
+    end
+
+    if v1 and not v2.hide then
+        local v4
+        v1, v4 = build(v2.billboard, v2.inputType)
+        v2.hide = v1
+        v2.view = v4
+
+        return
+    end
+
+    local Attribute_2 = LocalPlayer:GetAttribute("WaxingCount")
+    v3 = u165
+
+    if not v3 or not string.find(v3.prompt.ActionText, "^Free") then
+        v1 = false
+
+        if typeof(Attribute_2) == "number" then
+            v1 = Attribute_2 >= 3
+        end
+    else
+        v1 = false
+    end
+
+    if not v1 and v2.hide then
+        local hide = v2.hide
+        v2.hide = nil
+        v2.view = nil
+        u180 = nil
+
+        if u181 then
+            u181:Disconnect()
+
+            u181 = nil
+        end
+
+        Sound_2:Stop()
+
+        if u165 and u165.view then
+            u165.view.held(false, false)
+            u165.view.bar(0)
+        end
+
+        hide()
+    end
+end
+
+local function findBillboard(a1) -- Line: 600; upvalues: u45 (val), u172 (val); types: a1: userdata
+    local v1
+    local ExpressivePromptsGui = u45:WaitForChild("ExpressivePromptsGui")
+    local v2 = ("Prompt_%*"):format((a1:GetFullName()))
+
+    task.wait()
+
+    for i = 1, 10 do
+        v1 = nil
+
+        for j, k in ExpressivePromptsGui:GetChildren() do
+            if k.Name == v2 and k:IsA("BillboardGui") and not u172[k] then
+                v1 = k
+            end
+        end
+
+        if v1 then
+            return v1
+        end
+
+        task.wait()
+    end
+
+    return nil
+end
+
+local function onPromptShown(a1, a2)
+    -- Line: 624
+    -- upvalues: LocalPlayer (val), u165 (ref), u180 (ref), u181 (ref), Sound_2 (val), findBillboard (val), u188 (ref)
+    -- upvalues: sync (val)
+    -- types: a1: userdata
+    if a1.Name == "FinishWaxPrompt" then
+        local Plots = workspace:FindFirstChild("Plots")
+        local v1 = Plots and Plots:FindFirstChild((tostring((LocalPlayer:GetAttribute("PlotNumber")))))
+        local v2 = false
+
+        if v1 ~= nil then
+            v2 = a1:IsDescendantOf(v1)
+        end
+
+        if v2 then
+            v2 = u165
+            u165 = nil
+            u180 = nil
+
+            if u181 then
+                u181:Disconnect()
+
+                u181 = nil
+            end
+
+            Sound_2:Stop()
+
+            if u165 and u165.view then
+                u165.view.held(false, false)
+                u165.view.bar(0)
+            end
+
+            if v2 and v2.hide then
+                v2.hide()
+            end
+
+            v2 = findBillboard(a1)
+
+            if v2 and u165 == nil then
+                u165 = {prompt = a1, inputType = a2, billboard = v2}
+
+                if u188 then
+                    u188:Disconnect()
+                end
+
+                u188 = (a1:GetPropertyChangedSignal("ActionText")):Connect(sync)
+                sync()
+            end
+        end
+    end
+end
+
+local function onPromptHidden(a1)
+    -- Line: 655
+    -- upvalues: u45 (val), u172 (val), u165 (ref), u180 (ref), u181 (ref), Sound_2 (val), u188 (ref)
+    -- types: a1: userdata
+    if a1.Name ~= "FinishWaxPrompt" then
+        return
+    end
+
+    local ExpressivePromptsGui = u45:FindFirstChild("ExpressivePromptsGui")
+
+    if ExpressivePromptsGui then
+        for i, j in ExpressivePromptsGui:GetChildren() do
+            if j.Name == ("Prompt_%*"):format((a1:GetFullName())) then
+                u172[j] = true
+            end
+        end
+    end
+
+    local v1 = u165
+
+    if v1 and v1.prompt == a1 then
+        u165 = nil
+        u180 = nil
+
+        if u181 then
+            u181:Disconnect()
+
+            u181 = nil
+        end
+
+        Sound_2:Stop()
+
+        if u165 and u165.view then
+            u165.view.held(false, false)
+            u165.view.bar(0)
+        end
+
+        if u188 then
+            u188:Disconnect()
+
+            u188 = nil
+        end
+
+        if v1.hide then
+            v1.hide()
+        end
+    end
+end
+
+function v1.init(a1)
+    -- Line: 688
+    -- upvalues: ProximityPromptService (val), onPromptShown (val), onPromptHidden (val), LocalPlayer (val), sync (val)
+    -- upvalues: UserInputService (val), u165 (ref), F (val), ButtonY (val), beginHold (val), u180 (ref), u181 (ref)
+    -- upvalues: Sound_2 (val), Sound (val), u166 (ref), FinishWaxOffer (val)
+    ProximityPromptService.PromptShown:Connect(onPromptShown)
+    ProximityPromptService.PromptHidden:Connect(onPromptHidden)
+    ;(LocalPlayer:GetAttributeChangedSignal("WaxingCount")):Connect(sync)
+
+    local u22 = {}
+    local u23 = nil
+
+    ProximityPromptService.PromptShown:Connect(function(a1) -- Line: 701; upvalues: u22 (val); types: a1: userdata
+        if a1.Name == "FloorSignPrompt" then
+            u22[a1] = true
+        end
+    end)
+
+    ProximityPromptService.PromptHidden:Connect(function(a1) -- Line: 707; upvalues: u22 (val); types: a1: userdata
+        u22[a1] = nil
+    end)
+
+    ProximityPromptService.PromptTriggered:Connect(function(a1)
+        -- Line: 711
+        -- upvalues: u23 (ref)
+        -- types: a1: userdata
+        if a1.Name == "FloorSignPrompt" then
+            u23 = nil
+        end
+    end)
+
+    UserInputService.InputBegan:Connect(function(a1)
+        -- Line: 717
+        -- upvalues: UserInputService (upval), u165 (upval), F (upval), ButtonY (upval), u22 (val), beginHold (upval)
+        -- upvalues: u23 (ref)
+        -- types: a1: userdata
+        if not UserInputService:GetFocusedTextBox() and u165 and u165.hide then
+            if a1.KeyCode ~= F and a1.KeyCode ~= ButtonY then
+                return
+            end
+
+            local v1 = (1 / 0)
+
+            for i in u22 do
+                v1 = math.min(v1, i.HoldDuration)
+            end
+
+            if v1 == (1 / 0) then
+                beginHold(a1, u165.inputType ~= Enum.ProximityPromptInputType.Touch)
+                return
+            end
+
+            u23 = {key = a1.KeyCode, started = os.clock(), hold = v1}
+        end
+    end)
+
+    UserInputService.InputEnded:Connect(function(a1)
+        -- Line: 738
+        -- upvalues: u180 (upval), u181 (upval), Sound_2 (upval), u165 (upval), u23 (ref), Sound (upval), u166 (upval)
+        -- upvalues: FinishWaxOffer (upval)
+        -- types: a1: userdata
+        local v1 = u180
+
+        if if v1 then
+            if not v1.key then
+                if v1.kind ~= Enum.UserInputType.Touch then
+                    a1.UserInputType == v1.kind
+                else
+                    a1 == v1.input
+            else
+                a1.KeyCode == v1.key
+        else
+            false then
+            u180 = nil
+
+            if u181 then
+                u181:Disconnect()
+
+                u181 = nil
+            end
+
+            Sound_2:Stop()
+
+            if u165 and u165.view then
+                u165.view.held(false, false)
+                u165.view.bar(0)
+            end
+        end
+
+        local v2 = u23
+
+        if v2 and a1.KeyCode == v2.key then
+            u23 = nil
+
+            if os.clock() - v2.started < v2.hold and u165 and u165.hide then
+                Sound:Play()
+
+                if u165 and u165.view then
+                    u165.view.tap(u165.inputType ~= Enum.ProximityPromptInputType.Touch)
+                end
+
+                if os.clock() - u166 < 0.4 then
+                    return
+                end
+
+                u166 = os.clock()
+                FinishWaxOffer:FireServer("PillFinishAll")
+            end
+        end
+    end)
+end
+
+return v1
