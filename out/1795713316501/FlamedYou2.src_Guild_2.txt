@@ -1,0 +1,548 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Guild
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Guild
+-- Decompile time: 13.39 ms
+
+local v1
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ClanConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("ClanConfig"))
+local GuildExtras = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GuildExtras"))
+local u33 = require(script.Parent:WaitForChild("Data"))
+local Panel = require(script.Parent:WaitForChild("Panel"))
+local Make = require(script.Parent:WaitForChild("Make"))
+local Roles = require(script:WaitForChild("Roles"))
+local MenuFit = require(script:WaitForChild("MenuFit"))
+local Invite = require(script:WaitForChild("Invite"))
+local Stats = require(script:WaitForChild("Stats"))
+local GoalStrip = require(script:WaitForChild("GoalStrip"))
+local Guild = Panel.pages:WaitForChild("Guild")
+local Head = Guild:WaitForChild("Head")
+local List = Guild:WaitForChild("List")
+local Template = List:WaitForChild("Template")
+local Menu = Panel.overlay:WaitForChild("Menu")
+local u107 = {}
+u107[1] = (Guild:WaitForChild("InviteButton"))
+u107[2] = Guild:WaitForChild("CallButton")
+local u116 = {}
+local InfoButton = Guild:WaitForChild("InfoButton")
+local ActivityButton = Guild:WaitForChild("ActivityButton")
+local HallButton = Guild:WaitForChild("HallButton")
+local SettingsButton = Guild:WaitForChild("SettingsButton")
+u116[1] = InfoButton
+u116[2] = ActivityButton
+u116[3] = HallButton
+u116[4] = SettingsButton
+u116[5] = Guild:WaitForChild("LeaveButton")
+local u137 = {}
+
+local function placeActions() -- Line: 44; upvalues: u116 (val), u107 (val), Guild (val)
+    local u0 = 0
+
+    local function place(a1, a2) -- Line: 46; upvalues: u0 (ref); types: a1: userdata, a2: number
+        a1.Position = UDim2.fromScale(u0, a1.Position.Y.Scale)
+        a1.Size = UDim2.fromScale(a2, a1.Size.Y.Scale)
+        u0 = u0 + (a2 + 0.015)
+    end
+
+    local function shown(a1) -- Line: 52; types: a1: table
+        local v1 = {}
+
+        for i, j in a1 do
+            if j.Visible then
+                table.insert(v1, j)
+            end
+        end
+
+        return v1
+    end
+
+    local v1 = {}
+
+    for i, j in u116 do
+        if j.Visible then
+            table.insert(v1, j)
+        end
+    end
+
+    local v2 = {}
+
+    for k, n in u107 do
+        if n.Visible then
+            table.insert(v2, n)
+        end
+    end
+
+    local AbsoluteSize = Guild.AbsoluteSize
+    local v3 = if not (0 < AbsoluteSize.X) then
+        0.06
+    else
+        u116[1].Size.Y.Scale * AbsoluteSize.Y / AbsoluteSize.X
+    local v4 = math.min((1 - #v1 * (v3 + 0.015) - (#v2 - 1) * 0.015) / math.max(#v2, 1), 0.36)
+    u0 = (1 - (#v2 * v4 + #v1 * v3 + math.max(#v2 + #v1 - 1, 0) * 0.015)) / 2
+
+    for m, i5 in v2 do
+        i5.Position = UDim2.fromScale(u0, i5.Position.Y.Scale)
+        i5.Size = UDim2.fromScale(v4, i5.Size.Y.Scale)
+        u0 = u0 + (v4 + 0.015)
+    end
+
+    for i6, i7 in v1 do
+        i7.Position = UDim2.fromScale(u0, i7.Position.Y.Scale)
+        i7.Size = UDim2.fromScale(v3, i7.Size.Y.Scale)
+        u0 = u0 + (v3 + 0.015)
+    end
+end
+
+local u139 = {}
+local u140 = nil
+
+function u137.mvpText(a1, a2) -- Line: 88; types: a2: number
+    local v1 = {}
+
+    for i, j in a1.lastWeek and a1.lastWeek.mvp or {} do
+        if j.u == a2 then
+            table.insert(v1, j.title)
+        end
+    end
+
+    if #v1 > 0 then
+        return (("⭐ Last week's MVP: %*"):format((table.concat(v1, ", "))))
+    end
+
+    return nil
+end
+
+local u153 = ColorSequence.new(Color3.fromRGB(222, 216, 208), Color3.fromRGB(176, 168, 158))
+local u158 = Color3.fromRGB(122, 114, 106)
+local u159 = {}
+
+local function paintJoin(a1, a2, a3, a4)
+    -- Line: 106
+    -- upvalues: u159 (val), u153 (val), u158 (val), u33 (val)
+    -- types: a3: string, a4: string
+    local v1
+    local v2 = u159[a1]
+
+    if not v2 then
+        v2 = {
+            face = a1.Face.UIGradient.Color,
+            stroke = a1.UIStroke.Color,
+            text = a1.TextLabel.UIStroke.Color,
+            back = a1.BackgroundColor3,
+        }
+        u159[a1] = v2
+
+        a1.Destroying:Connect(function() -- Line: 117; upvalues: u159 (upval), a1 (val)
+            u159[a1] = nil
+        end)
+    end
+
+    a1.Active = a2.away == true
+    a1.AutoButtonColor = v1
+    a1.Face.UIGradient.Color = if not v1 then u153 else v2.face
+    a1.UIStroke.Color = if not v1 then u158 else v2.stroke
+    a1.TextLabel.UIStroke.Color = if not v1 then u158 else v2.text
+    a1.BackgroundColor3 = if not v1 then u158 else v2.back
+
+    u33.setText(a1, if not v1 then if not a2.here then "Offline" else a4 else a3)
+end
+
+local function canManage(a1, a2) -- Line: 133; types: a1: string?
+    if a2.me then
+        return false
+    end
+
+    local v1 = true
+
+    if a1 ~= "head" then
+        v1 = false
+
+        if a1 == "baker" then
+            v1 = a2.r == "sprinkle"
+        end
+    end
+
+    return v1
+end
+
+local function openMenu(a1)
+    -- Line: 139
+    -- upvalues: u33 (val), u140 (ref), Panel (val), Menu (val), paintJoin (val), MenuFit (val)
+    local clan = u33.state.clan and u33.state.clan.myRole
+    u140 = a1
+
+    Panel.showOverlay("Menu")
+
+    Menu.Title.Text = u33.withUser(a1.n, a1.un)
+    local BakerButton = Menu.BakerButton
+    local v1 = false
+
+    if clan == "head" then
+        v1 = a1.r == "sprinkle"
+    end
+
+    BakerButton.Visible = v1
+    local SprinkleButton = Menu.SprinkleButton
+    v1 = false
+
+    if clan == "head" then
+        v1 = a1.r == "baker"
+    end
+
+    SprinkleButton.Visible = v1
+    Menu.HeadButton.Visible = clan == "head"
+    local ElderButton = Menu.ElderButton
+
+    if clan == "head" then
+        v1 = false
+
+        if a1.r == "sprinkle" then
+            v1 = not a1.me
+        end
+    else
+        v1 = false
+
+        if clan == "baker" then
+            v1 = false
+
+            if a1.r == "sprinkle" then
+                v1 = not a1.me
+            end
+        end
+    end
+
+    ElderButton.Visible = v1
+    u33.setText(Menu.ElderButton, if not a1.el then "Make Helper" else "Remove Helper")
+
+    local RemoveButton = Menu.RemoveButton
+
+    if not a1.me then
+        v1 = true
+
+        if clan ~= "head" then
+            v1 = false
+
+            if clan == "baker" then
+                v1 = a1.r == "sprinkle"
+            end
+        end
+    else
+        v1 = false
+    end
+
+    RemoveButton.Visible = v1
+    Menu.JoinButton.Visible = not a1.me
+
+    paintJoin(Menu.JoinButton, a1, "Join their server", "In your server")
+    MenuFit.fit(Menu)
+end
+
+local function render(a1)
+    -- Line: 157
+    -- upvalues: u33 (val), Head (val), Guild (val), GuildExtras (val), Invite (val), GoalStrip (val)
+    -- upvalues: placeActions (val), u139 (val), Template (val), openMenu (val), Stats (val), u137 (val), List (val)
+    -- upvalues: ClanConfig (val), paintJoin (val)
+    local ManageButton_2, Name_2, lastWeek, showTip, v1, v2
+
+    if not a1.inClan then
+        return
+    end
+
+    local clan = a1.clan
+    local stats = a1.stats or {}
+    local myRole = clan.myRole
+
+    u33.paint(Head.Badge, clan.emblem, clan.color, clan.level)
+
+    local Name = Head:FindFirstChild("Name")
+    Name.Text = u33.fullName(clan.name, clan.tag)
+    Head.Level.Text = ("Level %*"):format(clan.level)
+
+    u33.fill(Head.LevelBar, if not clan.xpTo then 1 else (clan.xp - clan.xpFrom) / math.max(clan.xpTo - clan.xpFrom, 1))
+
+    Head.LevelBar.Label.Text = if not clan.xpTo then
+        "Max level!"
+    else
+        ("%*/%* XP"):format(u33.short(clan.xp), (u33.short(clan.xpTo)))
+    Head.Stats.Week.Value.Text = u33.cash(stats.week or 0)
+    Head.Stats.Total.Value.Text = u33.cash(stats.total or 0)
+    Head.Stats.Members.Value.Text = ("%*/%*"):format(clan.count, clan.max)
+    Head.Stats.Rank.Value.Text = if not stats.bestRank then "—" else ("#%*"):format(stats.bestRank)
+    Guild.SettingsButton.Visible = myRole == "head"
+    Guild.HallButton.Visible = GuildExtras.hall.open == true
+
+    Invite.render(clan)
+    GoalStrip.render(a1)
+    placeActions()
+
+    Guild.MembersCount.Text = ("%*/%*"):format(clan.count, clan.max)
+    local v3 = {}
+    local v4 = {}
+
+    for i, j in Head.Stats:GetChildren() do
+        if j:IsA("Frame") then
+            table.insert(v3, j.Title)
+            table.insert(v4, j.Value)
+        end
+    end
+
+    u33.evenText(v3)
+    u33.evenText(v4)
+
+    v4 = {}
+    local members = a1.members or {}
+    local v5 = nil
+    local v6 = nil
+
+    for k, n2 in members, v5, v6 do
+        v4[n2.u] = true
+        local u230 = u139[n2.u]
+
+        if not u230 then
+            local u = n2.u
+            u230 = Template:Clone()
+            u230.Name = ("Member%*"):format(u)
+            u230.Visible = true
+            u230.Avatar.Image = ("rbxthumb://type=AvatarHeadShot&id=%*&w=150&h=150"):format(u)
+
+            u230.ManageButton.Activated:Connect(function()
+                -- Line: 207
+                -- upvalues: u33 (upval), u (val), openMenu (upval)
+                local v1 = u33.member(u)
+
+                if v1 then
+                    u33.click()
+                    openMenu(v1)
+                end
+            end)
+
+            u230.JoinButton.Activated:Connect(function() -- Line: 215; upvalues: u230 (ref), u33 (upval), u (val)
+                if not u230.JoinButton.Active then
+                    return
+                end
+
+                u33.click()
+                u33.request("joinFriend", u)
+            end)
+
+            u230.StatsHit.Activated:Connect(function()
+                -- Line: 221
+                -- upvalues: u33 (upval), u230 (ref), Stats (upval), u (val)
+                u33.click()
+
+                u230.MvpTip.Visible = false
+                Stats.openMember(u)
+            end)
+
+            function showTip(a1)
+                -- Line: 228
+                -- upvalues: u230 (ref), u137 (upval), u33 (upval), u (val)
+                -- types: a1: boolean
+                u230.MvpTip.Visible = a1 and u137.mvpText(u33.state, u) ~= nil
+            end
+
+            u230.StatsHit.MouseEnter:Connect(function()
+                -- Line: 232
+                -- upvalues: u230 (ref), u137 (upval), u33 (upval), u (val)
+                u230.MvpTip.Visible = u137.mvpText(u33.state, u) ~= nil
+            end)
+
+            u230.StatsHit.MouseLeave:Connect(function() -- Line: 235; upvalues: u230 (ref)
+                u230.MvpTip.Visible = false
+            end)
+
+            u230.StatsHit.SelectionGained:Connect(function()
+                -- Line: 238
+                -- upvalues: u230 (ref), u137 (upval), u33 (upval), u (val)
+                u230.MvpTip.Visible = u137.mvpText(u33.state, u) ~= nil
+            end)
+
+            u230.StatsHit.SelectionLost:Connect(function() -- Line: 241; upvalues: u230 (ref)
+                u230.MvpTip.Visible = false
+            end)
+
+            u230.Parent = List
+            u139[u] = u230
+        end
+
+        u230.LayoutOrder = k
+        lastWeek = v7.lastWeek
+            and v7.lastWeek.ids and v7.lastWeek.ids[tostring(n2.u)]
+        v1 = if not lastWeek then "" else "⭐ "
+        Name_2 = u230:FindFirstChild("Name")
+        v2 = if not n2.me then
+            ("%*%*"):format(v1, n2.n)
+        else
+            ("%*%* (you)"):format(v1, n2.n)
+        Name_2.Text = v2
+        u230.MvpTip.Text.Text = u137.mvpText(v7, n2.u) or ""
+        u230.Role.Text = if not n2.el then
+            ClanConfig.roleNames[n2.r] or n2.r
+        else
+            if n2.r ~= "sprinkle" then
+                ClanConfig.roleNames[n2.r] or n2.r
+            else
+                "Helper"
+        u230.RoleIcon.Image = ClanConfig.roleImages[n2.r] or ""
+        u230.Cash.Text = u33.cash(n2.cash or 0)
+        u230.Week.Text = u33.cash(n2.week or 0)
+        u230.Avatar.Online.Visible = n2.online == true
+        ManageButton_2 = u230.ManageButton
+
+        if not n2.me then
+            v2 = true
+
+            if myRole ~= "head" then
+                v2 = false
+
+                if myRole == "baker" then
+                    v2 = n2.r == "sprinkle"
+                end
+            end
+        else
+            v2 = false
+        end
+
+        if not v2 then
+            v2 = false
+
+            if myRole == "head" then
+                v2 = not n2.me
+            end
+        end
+
+        ManageButton_2.Visible = v2
+        u230.JoinButton.Visible = not n2.me and not u230.ManageButton.Visible
+
+        paintJoin(u230.JoinButton, n2, "Join", "Here")
+    end
+
+    for m, i5 in u139 do
+        if not v4[m] then
+            i5:Destroy()
+
+            u139[m] = nil
+        end
+    end
+end
+
+function u137.init()
+    -- Line: 274
+    -- upvalues: Roles (val), Stats (val), GoalStrip (val), Invite (val), Panel (val), render (val), Guild (val)
+    -- upvalues: placeActions (val), u33 (val), Make (val), Menu (val), u140 (ref)
+    Roles.init()
+    Stats.init()
+    GoalStrip.init()
+    Invite.init()
+    Panel.register("Guild", render)
+    ;(Guild:GetPropertyChangedSignal("AbsoluteSize")):Connect(placeActions)
+
+    ;(Guild:WaitForChild("CallButton")).Activated:Connect(function() -- Line: 283; upvalues: u33 (upval), Panel (upval)
+        u33.click()
+        Panel.show("Calls")
+    end)
+
+    ;(Guild:WaitForChild("InfoButton")).Activated:Connect(function() -- Line: 288; upvalues: u33 (upval), Panel (upval)
+        u33.click()
+        Panel.show("Info")
+    end)
+
+    ;(Guild:WaitForChild("HallButton")).Activated:Connect(function() -- Line: 293; upvalues: u33 (upval), Panel (upval)
+        u33.click()
+        Panel.show("Hall")
+    end)
+
+    ;(Guild:WaitForChild("SettingsButton")).Activated:Connect(function()
+        -- Line: 298
+        -- upvalues: u33 (upval), Make (upval)
+        u33.click()
+        Make.open("edit")
+    end)
+
+    ;(Guild:WaitForChild("LeaveButton")).Activated:Connect(function()
+        -- Line: 303
+        -- upvalues: u33 (upval), Panel (upval)
+        u33.click()
+
+        local clan = u33.state.clan
+        Panel.confirm(
+            ("Leave %*?"):format(clan and clan.name or "your guild"),
+            function() -- Line: 308; upvalues: u33 (upval)
+                u33.request("leave")
+            end
+        )
+    end)
+
+    ;(Menu:WaitForChild("BakerButton")).Activated:Connect(function()
+        -- Line: 313
+        -- upvalues: u33 (upval), Panel (upval), u140 (upval)
+        u33.click()
+        Panel.hideOverlay()
+        u33.request("role", u140.u, "baker")
+    end)
+
+    ;(Menu:WaitForChild("SprinkleButton")).Activated:Connect(function()
+        -- Line: 319
+        -- upvalues: u33 (upval), Panel (upval), u140 (upval)
+        u33.click()
+        Panel.hideOverlay()
+        u33.request("role", u140.u, "sprinkle")
+    end)
+
+    ;(Menu:WaitForChild("HeadButton")).Activated:Connect(function()
+        -- Line: 326
+        -- upvalues: u140 (upval), u33 (upval), Panel (upval)
+        local u0 = u140
+        u33.click()
+
+        Panel.confirm(
+            ("Make %* the Captain? You'll be a Vice Captain."):format((u33.withUser(u0.n, u0.un))),
+            function() -- Line: 330; upvalues: Panel (upval), u33 (upval), u0 (val)
+                task.defer(function() -- Line: 331; upvalues: Panel (upval), u33 (upval), u0 (upval)
+                    Panel.confirm(
+                        "Are you really sure?",
+                        function() -- Line: 332; upvalues: u33 (upval), u0 (upval)
+                            u33.request("role", u0.u, "head")
+                        end
+                    )
+                end)
+            end
+        )
+    end)
+
+    ;(Menu:WaitForChild("ElderButton")).Activated:Connect(function()
+        -- Line: 339
+        -- upvalues: u140 (upval), u33 (upval), Panel (upval)
+        local v1 = u140
+        u33.click()
+        Panel.hideOverlay()
+        u33.request("elder", v1.u, not v1.el)
+    end)
+
+    ;(Menu:WaitForChild("JoinButton")).Activated:Connect(function()
+        -- Line: 347
+        -- upvalues: Menu (upval), u33 (upval), Panel (upval), u140 (upval)
+        if not Menu.JoinButton.Active then
+            return
+        end
+
+        u33.click()
+        Panel.hideOverlay()
+        u33.request("joinFriend", u140.u)
+    end)
+
+    ;(Menu:WaitForChild("RemoveButton")).Activated:Connect(function()
+        -- Line: 355
+        -- upvalues: u140 (upval), u33 (upval), Panel (upval)
+        local u0 = u140
+        u33.click()
+
+        Panel.confirm(
+            ("Kick %* from the guild?"):format((u33.withUser(u0.n, u0.un))),
+            function() -- Line: 359; upvalues: u33 (upval), u0 (val)
+                u33.request("remove", u0.u)
+            end
+        )
+    end)
+end
+
+return u137
