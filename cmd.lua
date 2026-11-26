@@ -1,49 +1,35 @@
---id:1795723781628
+--id:1795723831890
 --to:FlamedYou2
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
 local RS = game:GetService("ReplicatedStorage")
+local H = game:GetService("HttpService")
+local SAB = getgenv().SAB
 local SI = require(RS.Modules.SquishyInfo)
-local C, IX = SAB.CFG, SAB.IX
--- stack
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = ok and v and v.state or {}
-local cnt, byName, lo, hi = 0, {}, nil, nil
-for _, e in ipairs(st.entries or {}) do
-  cnt = cnt + 1
-  local k = tostring(e.name) .. ((e.glaze and e.glaze ~= "") and ("(" .. e.glaze .. ")") or "")
-  byName[k] = (byName[k] or 0) + 1
+local need = {}
+for k in pairs(SAB.IX.need or {}) do need[k] = true end
+local byR = {}
+for n, v in pairs(SI) do
+  local k = n:lower():gsub("butter$", "")
+  if need[k] and type(v) == "table" then byR[v.rarity] = (byR[v.rarity] or "") .. n .. "(" .. tostring(v.income) .. ") " end
 end
-local list = {} for k, c in pairs(byName) do local r = SI[k:gsub("%(.*", "")] list[#list+1] = { k = k, c = c, r = r and r.rarity or "?", inc = r and r.income or 0 } end
-table.sort(list, function(a, b) return (tonumber(a.inc) or 0) > (tonumber(b.inc) or 0) end)
-local parts = {} for _, x in ipairs(list) do parts[#parts+1] = x.c .. "x " .. x.k .. " [" .. x.r .. "]" end
-local stKeys = {} for k in pairs(st) do stKeys[#stKeys+1] = k end
-print("STACK", cnt .. "/" .. tostring(st.capacity), "keys:", table.concat(stKeys, ","))
-print("  ", table.concat(parts, ", "))
--- stations
-local plot = SAB.S.plot
-local ws = plot and plot:FindFirstChild("WaxStations")
-local wax = {}
-for _, s in ipairs(ws and ws:GetChildren() or {}) do
+for r, l in pairs(byR) do print("NEED", r, l) end
+-- what each station waxes: the model on it
+local ws = SAB.S.plot:FindFirstChild("WaxStations")
+local wax, ends = {}, {}
+for _, s in ipairs(ws:GetChildren()) do
   if s:GetAttribute("HasSquishy") then
-    local n = s:GetAttribute("PourName") or s:GetAttribute("SquishyName") or s:GetAttribute("Squishy") or "?"
-    wax[tostring(n)] = (wax[tostring(n)] or 0) + 1
+    local nm
+    for _, d in ipairs(s:GetDescendants()) do if d:IsA("Model") and SI[d.Name] then nm = d.Name break end end
+    nm = nm or "?"
+    wax[nm] = (wax[nm] or 0) + 1
+    local left = (s:GetAttribute("PourEnd") or 0) - workspace:GetServerTimeNow()
+    ends[nm] = math.max(ends[nm] or 0, left)
   end
 end
-local wl = {} for n, c in pairs(wax) do wl[#wl+1] = c .. "x " .. n .. " [" .. tostring(SI[n] and SI[n].rarity) .. "]" end table.sort(wl)
-print("WAXING", table.concat(wl, ", "))
--- a station's attributes, to know the name key
-for _, s in ipairs(ws and ws:GetChildren() or {}) do if s:GetAttribute("HasSquishy") then local a = {} for k, val in pairs(s:GetAttributes()) do a[#a+1] = k .. "=" .. tostring(val):sub(1, 20) end print("station attrs", table.concat(a, " ")) break end end
--- money
-local mv = LP:FindFirstChild("MoneyValue")
-print("CASH", mv and mv.Value, "| income attrs:", tostring(LP:GetAttribute("Income")), tostring(LP:GetAttribute("MoneyPerSecond")), tostring(LP:GetAttribute("BoardValueMoney")))
-local at = {} for k, val in pairs(LP:GetAttributes()) do if type(val) ~= "string" or #val < 40 then at[#at+1] = k .. "=" .. tostring(val) end end table.sort(at)
-print("ATTRS", table.concat(at, " "):sub(1, 1500))
--- config / index
-local tg = {} for k in pairs(C.Targets) do tg[#tg+1] = k end table.sort(tg)
-print("CFG AutoIndex", C.AutoIndex, "Best", C.Best, "BestCrate", C.BestCrate, "NoWax", C.NoWax, "Targets:", table.concat(tg, ","))
-print("IX msg", IX.msg, "| need", IX.nNeed, "| stackMin", IX.stackMin, "| stackFull", tostring(IX.stackFull))
-local nd = {} for k in pairs(IX.need or {}) do nd[#nd+1] = k end table.sort(nd)
-print("IX need:", table.concat(nd, ","))
-print("TEAM mode", T.mode, "| upmax", tostring(T.up.max), "| up msg", T.up.msg, "| status", SAB.S.reason)
-local n = #T.log for i = math.max(1, n - 10), n do print("  log", T.log[i]) end
+local wl = {} for n, c in pairs(wax) do wl[#wl+1] = ("%dx %s [%s] up to %.1fh left"):format(c, n, tostring(SI[n] and SI[n].rarity), ends[n] / 3600) end table.sort(wl)
+print("WAXING:", table.concat(wl, " | "))
+local M = RS:FindFirstChild("Modules")
+for _, n in ipairs({ "MoneyMultTiers", "StackIncome", "GamepassPerks" }) do
+  local m = M:FindFirstChild(n)
+  if m then local ok, v = pcall(require, m) local o, j = pcall(H.JSONEncode, H, v) print(n, (o and j or tostring(v)):sub(1, 900)) end
+end
+print("WaxPrices", (function() local ok, v = pcall(require, M.WaxPrices) local o, j = pcall(H.JSONEncode, H, v) return (o and j or "?"):sub(1, 300) end)())
