@@ -291,6 +291,20 @@ S.nowax = function() -- NoWax: a bought target stays in hand, the own stations s
     expect(#W.waxed == 1, "switched back off, it waxes it")
 end
 
+S.nowax_waxok = function() -- NoWax with an exception list: those are waxed here, the rest is held
+    local W, SAB = setup({})
+    SAB.CFG.NoWax = true
+    SAB.CFG.WaxOk = { applepie = true }
+    W.putOnPad("ApplePieButter")
+    start(SAB)
+    sim(20)
+    expect(#W.waxed == 1, "the excepted butter is waxed (" .. #W.waxed .. ")")
+    SAB.CFG.Targets.breakfast = true
+    W.putOnPad("BreakfastButter")
+    sim(20)
+    expect(#W.waxed == 1 and #W.sold == 0, "another target is held, not waxed (" .. #W.waxed .. ")")
+    expect(has(reason(SAB), "no waxing"), "the reason: [" .. reason(SAB) .. "]")
+end
 S.limited_alt = function() -- off the main account a Limited is held: never waxed, never sold
     local W, SAB = setup({})
     W.squishyInfo({ PecanPieButter = { rarity = "Limited", income = 0.95, incomeType = "MultBest" } })

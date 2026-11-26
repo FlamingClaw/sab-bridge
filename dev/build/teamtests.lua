@@ -988,13 +988,35 @@ S.selfroll_waits_for_buy = function()
 end
 
 S.main_never_sells_sushi = function()
-  local W = world({ me = "o_oFlame3", held = "SushiButter", noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  local W = world({ me = "o_oFlame3", held = "SushiButter", busy = 24, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
   for _ = 1, 10 do W.T.mainTick() CLOCK = CLOCK + 60 end
   expect(W.CFG.Targets.sushi == true and not W.givenTo, "no room for 10 min: the Sushi is still kept (never sold)")
   expect(W.T.mode:find("holding a Sushi", 1, true) ~= nil, "and it says so (" .. tostring(W.T.mode) .. ")")
   W2 = world({ me = "o_oFlame3", held = "RamenButter", noGuild = true, peers = { { name = "PINKYSAYSG", free = 0, takes = "sushi" } } })
   for _ = 1, 3 do W2.T.mainTick() CLOCK = CLOCK + 60 end
   expect(W2.CFG.Targets.ramen == nil, "a Ramen nobody takes is let go")
+end
+
+S.main_waxes_sushi_when_alts_full = function()
+  local W = world({ me = "o_oFlame3", held = "SushiButter", busy = 10, campfire = true, seated = true, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W.T.mainTick()
+  expect(W.CFG.WaxOk and W.CFG.WaxOk.sushi, "every alt full: the main may wax its Sushi")
+  expect(W.CFG.Campfire == false, "off the campfire to place it")
+  expect(W.T.mode:find("waxing a Sushi here", 1, true) ~= nil, "it says so (" .. tostring(W.T.mode) .. ")")
+  expect(not W.givenTo, "nothing given")
+  local W2 = world({ me = "o_oFlame3", held = "SushiButter", busy = 10, noGuild = true, peers = { { name = "PINKYSAYSG", free = 2 } } })
+  W2.T.mainTick()
+  expect(W2.CFG.WaxOk == nil and W2.givenTo and W2.givenTo[1] == "PINKYSAYSG:SushiButter", "an alt with room: it goes there (the alts first)")
+end
+
+S.main_farms_itself_when_alts_full = function()
+  local W = world({ me = "o_oFlame3", busy = 4, campfire = true, seated = true, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W.T.mainTick()
+  expect(W.CFG.Campfire == false, "stations of its own free: no campfire, it farms")
+  expect(W.T.mode:find("farming here", 1, true) ~= nil, "mode (" .. tostring(W.T.mode) .. ")")
+  local W2 = world({ me = "o_oFlame3", busy = 24, campfire = false, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W2.T.mainTick()
+  expect(W2.CFG.Campfire == true, "everything busy everywhere: the campfire")
 end
 
 -- run
