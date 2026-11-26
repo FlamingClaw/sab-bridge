@@ -1,0 +1,288 @@
+Players.FlamedYou2.PlayerScripts.LocalScript.JoinQueue
+-- Script path: game:GetService("Players").FlamedYou2.PlayerScripts.LocalScript.JoinQueue
+-- Decompile time: 4.21 ms
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local u14 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local Util = require((script.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local u27 = {
+    "OfflineEarnings",
+    "GuildWeek",
+    "GuildAway",
+    "GuildGoal",
+    "Daily",
+    "Gift",
+    "Halloween",
+    "Thanksgiving",
+    "FriendGuild",
+    "UpdateLog",
+    "WaxHelpBack",
+}
+local u39 = {}
+
+for i, j in u27 do
+    u39[j] = true
+end
+
+local u50 = {
+    "OfflineEarningsGui",
+    "CrateGui",
+    "TutorialGui",
+    "ClanPopupGui",
+    "GiftRevealGui",
+    "GiftThanksGui",
+    "PetAdoptGui",
+    "PetNameGui",
+    "PetDialogGui",
+    "RollConfirmGui",
+    "NewSquishyGui",
+    "LuckRollRevealGui",
+}
+local u63 = {
+    "ShopGui",
+    "PetsGui",
+    "SquishyIndexGui",
+    "DailyGui",
+    "EditStackGui",
+    "ClansGui",
+    "HalloweenGui",
+    "ThanksgivingGui",
+    "UpdateLogGui",
+    "BaseSkinsGui",
+    "AutoRollSheet",
+    "PerformancePromptGui",
+    "OfflineInfoGui",
+    "VipOfferGui",
+    "TradeInviteGui",
+}
+local u79 = {}
+local u80 = {}
+local u81 = {}
+local u82 = nil
+local u83 = 0
+local u84 = false
+local u85 = nil
+local u86 = false
+
+local function check(a1) -- Line: 94; upvalues: u39 (val); types: a1: string
+    assert(u39[a1], (("JoinQueue: unknown key %*"):format(a1)))
+end
+
+local function anyVisible(a1) -- Line: 98; upvalues: u14 (val); types: a1: table
+    local v1
+
+    for i, j in a1 do
+        v1 = u14:FindFirstChild(j)
+
+        if v1 and v1:IsA("GuiObject") and v1.Visible then
+            return true
+        end
+    end
+
+    return false
+end
+
+function u79.popupShowing() -- Line: 109; upvalues: anyVisible (val), u50 (val)
+    return (anyVisible(u50))
+end
+
+function u79.screenBusy() -- Line: 114; upvalues: Util (val), anyVisible (val), u50 (val), u63 (val)
+    return Util.blocked()
+        or Util.anyPanelOpen() or anyVisible(u50) or anyVisible(u63)
+end
+
+local function screenFree() -- Line: 118; upvalues: u14 (val), LocalPlayer (val), u79 (val)
+    return u14.Enabled
+        and not LocalPlayer:GetAttribute("InTutorial") and not u79.screenBusy()
+end
+
+function u79.busy() -- Line: 124; upvalues: u82 (ref), u80 (val), u81 (val), LocalPlayer (val)
+    local v1 = true
+
+    if u82 == nil then
+        v1 = true
+
+        if next(u80) == nil then
+            v1 = true
+
+            if next(u81) == nil then
+                v1 = not LocalPlayer:GetAttribute("Loaded")
+            end
+        end
+    end
+
+    return v1
+end
+
+function u79.isTurn(a1) -- Line: 128; upvalues: u82 (ref); types: a1: string
+    return u82 == a1
+end
+
+function u79.request(a1, a2) -- Line: 132; upvalues: u39 (val), u81 (val), u80 (val); types: a1: string, a2: table
+    assert(u39[a1], (("JoinQueue: unknown key %*"):format(a1)))
+
+    u81[a1] = nil
+    u80[a1] = a2
+end
+
+function u79.expect(a1) -- Line: 139; upvalues: u39 (val), u80 (val), u82 (ref), u81 (val); types: a1: string
+    assert(u39[a1], (("JoinQueue: unknown key %*"):format(a1)))
+
+    if not u80[a1] and u82 ~= a1 then
+        u81[a1] = (os.clock())
+    end
+end
+
+function u79.skip(a1) -- Line: 147; upvalues: u39 (val), u81 (val); types: a1: string
+    assert(u39[a1], (("JoinQueue: unknown key %*"):format(a1)))
+
+    u81[a1] = nil
+end
+
+function u79.done(a1)
+    -- Line: 153
+    -- upvalues: u81 (val), u80 (val), u82 (ref), u84 (ref), u85 (ref), u86 (ref)
+    -- types: a1: string
+    u81[a1] = nil
+    u80[a1] = nil
+
+    if u82 == a1 then
+        u82 = nil
+        u84 = false
+        u85 = nil
+        u86 = false
+    end
+end
+
+local function openTurn(a1, a2)
+    -- Line: 165
+    -- upvalues: u83 (ref), u79 (val), u84 (ref), u85 (ref), u86 (ref), u82 (ref)
+    -- types: a1: string, a2: table
+    if u83 >= 5 then
+        warn((("JoinQueue: %* didn't show after %* tries; dropping its turn"):format(a1, 5)))
+        u79.done(a1)
+
+        return
+    end
+
+    u83 = u83 + 1
+    u84 = false
+    u85 = nil
+    u86 = false
+
+    task.spawn(function() -- Line: 177; upvalues: a2 (val), a1 (val), u79 (upval), u82 (upval), u84 (upval)
+        local success, err = pcall(a2.open)
+
+        if not success then
+            warn((("JoinQueue: %* failed to open: %*"):format(a1, err)))
+            u79.done(a1)
+
+            return
+        end
+
+        if u82 == a1 then
+            u84 = true
+        end
+    end)
+end
+
+local function watch(a1)
+    -- Line: 193
+    -- upvalues: u80 (val), u79 (val), u84 (ref), u85 (ref), u86 (ref), u14 (val), LocalPlayer (val), openTurn (val)
+    -- types: a1: string
+    local v1 = u80[a1]
+
+    if not v1 then
+        u79.done(a1)
+        return
+    end
+
+    if not u84 then
+        return
+    end
+
+    if v1.shown() then
+        u85 = nil
+        u86 = false
+
+        return
+    end
+
+    local v2 = u85 or os.clock()
+    u85 = v2
+
+    if os.clock() - v2 < 0.75 then
+        return
+    end
+
+    local Enabled = u14.Enabled
+        and not LocalPlayer:GetAttribute("InTutorial") and not u79.screenBusy()
+
+    if not Enabled then
+        u86 = true
+        return
+    end
+
+    if v1.doneOnHide and not u86 then
+        u79.done(a1)
+        return
+    end
+
+    openTurn(a1, v1)
+end
+
+local function step()
+    -- Line: 226
+    -- upvalues: LocalPlayer (val), u82 (ref), watch (val), u14 (val), u79 (val), u27 (val), u80 (val), u83 (ref)
+    -- upvalues: openTurn (val), u81 (val)
+    if not LocalPlayer:GetAttribute("Loaded") then
+        return
+    end
+
+    local v1 = u82
+
+    if v1 then
+        watch(v1)
+        return
+    end
+
+    local Enabled = u14.Enabled
+        and not LocalPlayer:GetAttribute("InTutorial") and not u79.screenBusy()
+
+    if not Enabled then
+        return
+    end
+
+    for i, j in u27 do
+        v1 = u80[j]
+
+        if v1 then
+            u82 = j
+            u83 = 0
+
+            openTurn(j, v1)
+
+            return
+        end
+
+        v1 = u81[j]
+
+        if v1 then
+            if os.clock() - v1 < 60 then
+                return
+            end
+
+            u81[j] = nil
+            warn((("JoinQueue: %* was expected but never requested or skipped in %* s; moving on without it"):format(j, 60)))
+        end
+    end
+end
+
+task.spawn(function() -- Line: 259; upvalues: step (val)
+    while true do
+        step()
+        task.wait(0.25)
+    end
+end)
+
+return u79
