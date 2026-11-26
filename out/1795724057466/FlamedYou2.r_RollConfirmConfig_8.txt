@@ -1,0 +1,205 @@
+ReplicatedStorage.Modules.RollConfirmConfig
+-- Script path: game:GetService("ReplicatedStorage").Modules.RollConfirmConfig
+-- Decompile time: 3.58 ms
+
+local Parent = script.Parent
+local SquishyInfo = require(Parent:WaitForChild("SquishyInfo"))
+local SquishyRNG = require(Parent:WaitForChild("SquishyRNG"))
+local u14 = {
+    minRarity = "Rare",
+    DefaultMode = "NewBest",
+    TopCount = 10,
+    Modes = {"Off", "NewBest", "Top10", "Upgrade"},
+    Labels = {Off = "Off", NewBest = "New best", Top10 = "Top 10", Upgrade = "Upgrade"},
+    Descriptions = {
+        Off = "Never asks before a roll",
+        NewBest = "Asks before you roll away a new best",
+        Top10 = "Asks before you roll away a top 10 butter",
+        Upgrade = "Asks before you roll away an upgrade",
+    },
+}
+
+function u14.isMode(a1) -- Line: 50; upvalues: u14 (val)
+    local v1 = false
+
+    if type(a1) == "string" then
+        v1 = table.find(u14.Modes, a1) ~= nil
+    end
+
+    return v1
+end
+
+local function rankOf(a1) -- Line: 54; upvalues: SquishyRNG (val); types: a1: string
+    return table.find(SquishyRNG.Keys, a1) or 0
+end
+
+local function isBetter(a1, a2)
+    -- Line: 59
+    -- upvalues: SquishyInfo (val), SquishyRNG (val)
+    -- types: a1: string, a2: string
+    local v1 = SquishyInfo[a1]
+    local v2 = SquishyInfo[a2]
+
+    if v1 and v2 then
+        local v3 = table.find(SquishyRNG.Keys, v1.rarity) or 0
+        local v4 = table.find(SquishyRNG.Keys, v2.rarity) or 0
+
+        if v3 ~= v4 then
+            return v4 < v3
+        end
+
+        return v2.price < v1.price
+    end
+
+    return false
+end
+
+local function stackReason(a1, a2, a3)
+    -- Line: 72
+    -- upvalues: SquishyInfo (val), SquishyRNG (val), u14 (val)
+    -- types: a1: string, a2: table, a3: string
+    local v1, v2, v3, v4, v5, v6
+    local v7 = 0
+    local v8 = 0
+    local v9 = false
+    local v10 = false
+    local v11 = nil
+    local v12 = nil
+    local v13, v14 = a3, a1
+
+    for i, j in a2, v11, v12 do
+        v1 = SquishyInfo[j]
+
+        if v1 and (table.find(SquishyRNG.Keys, v1.rarity) or 0) ~= 0 then
+            v7 = v7 + 1
+            v3 = SquishyInfo[j]
+            v4 = SquishyInfo[v14]
+
+            if not v3 then
+                v2 = false
+            elseif v4 then
+                v5 = table.find(SquishyRNG.Keys, v3.rarity) or 0
+                v6 = table.find(SquishyRNG.Keys, v4.rarity) or 0
+                v2 = if v5 == v6 then v4.price < v3.price else v6 < v5
+            else
+                v2 = false
+            end
+
+            if v2 then
+                v8 = v8 + 1
+            elseif j ~= v14 then
+                v3 = SquishyInfo[v14]
+                v4 = SquishyInfo[j]
+
+                if not v3 then
+                    v2 = false
+                elseif v4 then
+                    v5 = table.find(SquishyRNG.Keys, v3.rarity) or 0
+                    v6 = table.find(SquishyRNG.Keys, v4.rarity) or 0
+                    v2 = if v5 == v6 then v4.price < v3.price else v6 < v5
+                else
+                    v2 = false
+                end
+
+                if v2 then
+                    v9 = true
+                end
+            else
+                v10 = true
+            end
+        end
+    end
+
+    if v7 == 0 then
+        return nil
+    end
+
+    if v8 == 0 then
+        if v10 then
+            return "best"
+        end
+
+        return "newBest"
+    end
+
+    if v13 == "Top10" then
+        if v8 < u14.TopCount then
+            return "top10"
+        end
+
+        return nil
+    end
+
+    if v9 then
+        return "upgrade"
+    end
+
+    return nil
+end
+
+function u14.askReason(a1, a2, a3)
+    -- Line: 105
+    -- upvalues: SquishyInfo (val), SquishyRNG (val), stackReason (val), u14 (val)
+    -- types: a1: string, a2: table, a3: string
+    if a3 == "Off" then
+        return nil
+    end
+
+    local v1 = SquishyInfo[a1]
+
+    if not v1 then
+        return nil
+    end
+
+    local v2 = table.find(SquishyRNG.Keys, v1.rarity) or 0
+
+    if v2 == 0 then
+        return nil
+    end
+
+    if a3 ~= "Top10" and a3 ~= "Upgrade" then
+        local v3, v4, v5, v6, v7
+
+        if v2 < (table.find(SquishyRNG.Keys, u14.minRarity) or 0) then
+            return nil
+        end
+
+        v2 = false
+        local v8 = nil
+        local v9 = nil
+        local v10 = a1
+
+        for i, j in a2, v8, v9 do
+            v4 = SquishyInfo[j]
+            v5 = SquishyInfo[v10]
+
+            if not v4 then
+                v3 = false
+            elseif v5 then
+                v6 = table.find(SquishyRNG.Keys, v4.rarity) or 0
+                v7 = table.find(SquishyRNG.Keys, v5.rarity) or 0
+                v3 = if v6 == v7 then v5.price < v4.price else v7 < v6
+            else
+                v3 = false
+            end
+
+            if v3 then
+                return nil
+            end
+
+            if j == v10 then
+                v2 = true
+            end
+        end
+
+        if v2 then
+            return "best"
+        end
+
+        return "newBest"
+    end
+
+    return (stackReason(a1, a2, a3))
+end
+
+return u14
