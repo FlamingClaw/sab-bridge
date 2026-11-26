@@ -1,0 +1,58 @@
+#1795717527658 FlamedYou2 ERROR in 26.13s
+FlamedYou2	teams	farm	full	glaze	wax	| current	full	| plan pets	8	| buy:	watching the pen (17/60 pets)	| wish:	11 running, the next one ends in 16m	| fuse:		| build:	teams are already the best your pets allow
+ERROR: cmd1795717527658:18: invalid argument #1 to 'pairs' (table expected, got nil)
+loadstring:456
+cmd1795717527658:18
+cmd1795717527658:18
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795717527658 Lightning_God121 ERROR in 26.07s
+Lightning_God121	teams	farm	full	glaze	wax	| current	full	| plan pets	8	| buy:	watching the pen (14/60 pets)	| wish:	11 running, the next one ends in 16m	| fuse:		| build:	teams are already the best your pets allow
+ERROR: cmd1795717527658:18: invalid argument #1 to 'pairs' (table expected, got nil)
+loadstring:456
+cmd1795717527658:18
+cmd1795717527658:18
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795717527658 PINKYSAYSG ERROR in 26.13s
+PINKYSAYSG	teams	farm	full	glaze	wax	| current	glaze	| plan pets	8	| buy:	watching the pen (14/60 pets)	| wish:	11 running, the next one ends in 16m	| fuse:		| build:	teams are already the best your pets allow
+ERROR: cmd1795717527658:18: invalid argument #1 to 'pairs' (table expected, got nil)
+loadstring:456
+cmd1795717527658:18
+cmd1795717527658:18
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795717527658 Trashgame6o9o ERROR in 26.07s
+Trashgame6o9o	teams	farm	full	glaze	wax	| current	full	| plan pets	8	| buy:	watching the pen (13/60 pets)	| wish:	11 running, the next one ends in 16m	| fuse:		| build:	teams are already the best your pets allow
+ERROR: cmd1795717527658:18: invalid argument #1 to 'pairs' (table expected, got nil)
+loadstring:456
+cmd1795717527658:18
+cmd1795717527658:18
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795717527658 o_oFlame3 ERROR in 26.07s
+o_oFlame3	teams	farm	full	glaze	wax	| current	farm	| plan pets	13	| buy:	watching the pen (90/210 pets)	| wish:	11 running, the next one ends in 16m	| fuse:		| build:	teams are already the best your pets allow
+ERROR: cmd1795717527658:18: invalid argument #1 to 'pairs' (table expected, got nil)
+loadstring:456
+cmd1795717527658:18
+cmd1795717527658:18
+loadstring:456
+loadstring:456 function runCmd
+
+
+#1795717527658 trashgame6o9 ERROR in 26.07s
+trashgame6o9	teams	farm	full	glaze	wax	| current	glaze	| plan pets	8	| buy:	watching the pen (17/60 pets)	| wish:	11 running, the next one ends in 16m	| fuse:		| build:	teams are already the best your pets allow
+ERROR: cmd1795717527658:18: invalid argument #1 to 'pairs' (table expected, got nil)
+loadstring:456
+cmd1795717527658:18
+cmd1795717527658:18
+loadstring:456
+loadstring:456 function runCmd
