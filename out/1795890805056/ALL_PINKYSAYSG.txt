@@ -1,0 +1,5 @@
+#1795890805056 FlamedYou2 OK in 0.00s
+FlamedYou2	blocked	2	last	FinishWaxOffer		| log:	12:24:29 ROBUX PROMPT BLOCKED (FinishWaxOffer) - 1 so far || 12:25:04 ROBUX PROMPT BLOCKED (FinishWaxOffer) - 2 so far
+
+#1795890805056 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	blocked	2	last	FinishWaxOffer		| log:	12:29:08 ROBUX PROMPT BLOCKED (FinishWaxOffer) - 1 so far || 12:29:43 ROBUX PROMPT BLOCKED (FinishWaxOffer) - 2 so far
