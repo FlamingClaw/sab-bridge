@@ -1,0 +1,9 @@
+#1795862216604 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	ranks in config	20	maxRank	nil	| rank	13	2580	| quests:	collect Collect your cash 10 times 10/10 done ; stack Wax 6 butters 6/6 done ; help Help someone's wax 1/1 done ; pull Pull the lever 60 times 32/60 ; buy Buy 8 butters 8/8 done
+  guild open:		| QX:	open: Pull the lever 60 times 32/60
+  targets:	blackkitten,keyboard,lychee,pecanpie,popit,ramen,soupdumpling,starfruit,sushi,turkey,witchypumpkin	| Best	0	AutoIndex	true
+
+#1795862216604 o_oFlame3 OK in 0.13s
+o_oFlame3	ranks in config	20	maxRank	nil	| rank	20	4530	| quests:	collect Collect your cash 25 times 14/25 ; stack Wax 6 butters 0/6 ; help Help 3 players' wax 3/3 done ; rare Wax a Legendary or better butter 0/1 ; rare Wax 2 Epic or better butters 0/2
+  guild open:	Buy 30 butters 24/30 ; Add 6 butters to your stack 0/6 ; Play for 1 hour 30 minutes 3/90	| QX:	open: Big Spender 18/30, Stack 6 Butters 0/6, Marathon Baker 2/90, Collect your cash 25 times 9/25, Wax 6 butters 0/6, Wax a Legendary or better butter 0/1, Wax 2 Epic or better butters 0/2
+  targets:	blackkitten,cakepop,cheesecake,cherry,chocolatefountain,churro,cottoncandy,creampuff,cremebrulee,dragonfruit,honeytoast,keyboard,lychee,peach,pecanpie,pistachio,popit,ramen,soufflepancake,soupdumpling,starfruit,strawberrycrepe,strawberrydaifuku,sushi,tiramisu,turkey,watermelon,witchypumpkin	| Best	0	AutoIndex	false
