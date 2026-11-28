@@ -1,0 +1,17 @@
+#1795889785367 FlamedYou2 OK in 0.00s
+FlamedYou2	pad	StrawberryDonutButter	| IX.want	false	| need	nil	| Target	nil	| free	1	| self.at	-2368.6350634	pulls	139	| reason	on pad: Strawberry Donut Butter [Dream] - not ticked	| held	nil
+
+#1795889785367 Lightning_God121 OK in 0.00s
+Lightning_God121	pad	DubaiButter	| IX.want	false	| need	nil	| Target	nil	| free	2	| self.at	-2361.7714410999997	pulls	180	| reason	on pad: Dubai Butter [Legendary] - not ticked	| held	nil
+
+#1795889785367 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pad	nil	| IX.want	nil	| need	nil	| Target	nil	| free	2	| self.at	-2431.0387797	pulls	167	| reason	no result on pad (auto-roll running)	| held	nil
+
+#1795889785367 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pad	MozzarellaButter	| IX.want	false	| need	nil	| Target	nil	| free	2	| self.at	-277.12810759999957	pulls	214	| reason	on pad: Mozzarella Butter [Mythic] - not ticked	| held	nil
+
+#1795889785367 o_oFlame3 OK in 0.00s
+o_oFlame3	pad	BobaButter	| IX.want	false	| need	nil	| Target	nil	| free	24	| self.at	-3980.3555208	pulls	0	| reason	rolled Boba Butter [Mythic] - not ticked (sold out)	| held	nil
+
+#1795889785367 trashgame6o9 OK in 0.00s
+trashgame6o9	pad	SoupDumplingButter	| IX.want	false	| need	nil	| Target	nil	| free	2	| self.at	-489.5881139999997	pulls	210	| reason	on pad: Soup Dumpling Butter [Dotonbori] - not ticked	| held	nil
