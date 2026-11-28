@@ -1,16 +1,5 @@
---id:1795888208436
+--id:1795888215193
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local H = game:GetService("HttpService")
-local SI = require(RS.Modules.SquishyInfo)
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = v and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
-local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
-print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
-print(table.concat(l, ", "))
-local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
-local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
-local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
-local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
+local LP = game.Players.LocalPlayer
+local a = {} for k, v in pairs(LP:GetAttributes()) do if tostring(k):find("Mult") or tostring(k):find("Boost") or tostring(k):find("Campfire") or tostring(k):find("Friend") or tostring(k):find("Income") then a[#a+1] = k .. "=" .. tostring(v) end end table.sort(a)
+print(table.concat(a, " "))
