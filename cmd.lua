@@ -1,5 +1,11 @@
---id:1795888215193
---to:o_oFlame3
-local LP = game.Players.LocalPlayer
-local a = {} for k, v in pairs(LP:GetAttributes()) do if tostring(k):find("Mult") or tostring(k):find("Boost") or tostring(k):find("Campfire") or tostring(k):find("Friend") or tostring(k):find("Income") then a[#a+1] = k .. "=" .. tostring(v) end end table.sort(a)
-print(table.concat(a, " "))
+--id:1795889748255
+--to:all
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
