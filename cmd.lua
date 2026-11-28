@@ -1,11 +1,11 @@
---id:1795890805056
---to:FlamedYou2,PINKYSAYSG
-local NR = getgenv().SAB_NOROBUX or {}
-local last = tostring(NR.last)
-local id = tonumber(last:match("#(%d+)"))
-local info = ""
-if id then local ok, i = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(id, Enum.InfoType.Product) end) info = ok and i and (tostring(i.Name) .. " / " .. tostring(i.PriceInRobux) .. " R$") or "?" end
-local SAB = getgenv().SAB
-local lines = {}
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ROBUX") then lines[#lines+1] = t end end
-print(B.me, "blocked", NR.n, "last", last, info, "| log:", table.concat(lines, " || "):sub(1, 400))
+--id:1795891704956
+--to:all
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
