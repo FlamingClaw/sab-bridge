@@ -1,9 +1,11 @@
---id:1795728698205
---to:o_oFlame3
-local out = {}
-for _, p in ipairs({ "autoexec/SAB_autoload.lua", "autoexec" }) do
-  local okf, f = pcall(isfile, p) local okd, d = pcall(isfolder, p)
-  out[#out+1] = p .. " file=" .. tostring(okf and f) .. " folder=" .. tostring(okd and d)
-end
-local ok, l = pcall(listfiles, "autoexec")
-print(B.me, table.concat(out, " | "), "| autoexec list:", ok and table.concat(l, ", ") or tostring(l), "| exec:", identifyexecutor and identifyexecutor() or "?")
+--id:1795862132629
+--to:all
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
