@@ -1,21 +1,13 @@
---id:1795862169266
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local SI = require(game:GetService("ReplicatedStorage").Modules.SquishyInfo)
-local C = SAB.CFG
-local ws = SAB.S.plot:FindFirstChild("WaxStations")
-local wax = {}
-for _, s in ipairs(ws:GetChildren()) do
-  if s:GetAttribute("HasSquishy") then
-    local nm = "?"
-    for _, d in ipairs(s:GetDescendants()) do if d:IsA("Model") and SI[d.Name] then nm = d.Name:gsub("Butter$", "") break end end
-    wax[nm] = (wax[nm] or 0) + 1
-  end
-end
-local wl = {} for n, c in pairs(wax) do wl[#wl+1] = c .. " " .. n end table.sort(wl)
-local P, Cn = T.pass, T.clan
-local df = SI.DragonfruitButter
-print(B.me, "mode:", T.mode, "| NoWax", tostring(C.NoWax), "WaxOk", tostring(C.WaxOk and "sushi"), "| inc", LP:GetAttribute("IncomePerSecond"), "| cash", LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value,
-  "| pass r" .. tostring(P.rank) .. " " .. tostring(P.points) .. " open " .. tostring(P.open), "| guild", Cn.inClan and (Cn.done .. "/" .. Cn.n) or "none", "| waxing:", table.concat(wl, ", "),
-  B.me == "o_oFlame3" and ("| Dragonfruit " .. tostring(df and df.rarity) .. " " .. tostring(df and df.income)) or "", "| pets:", T.pet.msg, "| lim:", T.lim.msg)
+--id:1795862216604
+--to:o_oFlame3,PINKYSAYSG
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local cfg = require(game:GetService("ReplicatedStorage").Modules.ThanksgivingConfig)
+local n = 0 for _ in pairs(cfg.ranks or {}) do n = n + 1 end
+local r = game:GetService("ReplicatedStorage").Remotes.ThanksgivingAction
+local ok, st = pcall(r.InvokeServer, r, "state")
+local q = {}
+for _, x in ipairs(st.quests or {}) do q[#q+1] = ("%s %s %s/%s%s"):format(tostring(x.kind), tostring(x.text or x.desc or x.id), tostring(x.progress), tostring(x.goal), x.done and " done" or "") end
+print(B.me, "ranks in config", n, "maxRank", tostring(cfg.maxRank), "| rank", st.rank, st.points, "| quests:", table.concat(q, " ; "))
+print("  guild open:", table.concat(T.clan.texts or {}, " ; "), "| QX:", tostring(SAB.QX.msg):sub(1, 200))
+local tg = {} for k, v in pairs(SAB.CFG.Targets) do if v then tg[#tg+1] = k end end table.sort(tg)
+print("  targets:", table.concat(tg, ","), "| Best", SAB.CFG.Best, "AutoIndex", tostring(SAB.CFG.AutoIndex))
