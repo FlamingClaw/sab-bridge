@@ -1,21 +1,16 @@
---id:1795888171966
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local SI = require(game:GetService("ReplicatedStorage").Modules.SquishyInfo)
-local C = SAB.CFG
-local ws = SAB.S.plot:FindFirstChild("WaxStations")
-local wax = {}
-for _, s in ipairs(ws:GetChildren()) do
-  if s:GetAttribute("HasSquishy") then
-    local nm = "?"
-    for _, d in ipairs(s:GetDescendants()) do if d:IsA("Model") and SI[d.Name] then nm = d.Name:gsub("Butter$", "") break end end
-    wax[nm] = (wax[nm] or 0) + 1
-  end
-end
-local wl = {} for n, c in pairs(wax) do wl[#wl+1] = c .. " " .. n end table.sort(wl)
-local P, Cn = T.pass, T.clan
-local df = SI.DragonfruitButter
-print(B.me, "mode:", T.mode, "| NoWax", tostring(C.NoWax), "WaxOk", tostring(C.WaxOk and "sushi"), "| inc", LP:GetAttribute("IncomePerSecond"), "| cash", LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value,
-  "| pass r" .. tostring(P.rank) .. " " .. tostring(P.points) .. " open " .. tostring(P.open), "| guild", Cn.inClan and (Cn.done .. "/" .. Cn.n) or "none", "| waxing:", table.concat(wl, ", "),
-  B.me == "o_oFlame3" and ("| Dragonfruit " .. tostring(df and df.rarity) .. " " .. tostring(df and df.income)) or "", "| pets:", T.pet.msg, "| lim:", T.lim.msg)
+--id:1795888208436
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local H = game:GetService("HttpService")
+local SI = require(RS.Modules.SquishyInfo)
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = v and v.state or {}
+local by = {}
+for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
+local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
+print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
+print(table.concat(l, ", "))
+local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
+local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
+local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
+local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
