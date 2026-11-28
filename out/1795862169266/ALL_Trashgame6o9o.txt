@@ -1,0 +1,17 @@
+#1795862169266 FlamedYou2 OK in 0.00s
+FlamedYou2	mode:	sell (pulls go on), campfire waits	| NoWax	false	WaxOk	nil	| inc	674084864619654300	| cash	9.926844355272713e+21	| pass r15 2870 open 0	| guild	4/6	| waxing:	1 Churro, 1 Icecream, 1 Lychee, 1 Royal, 1 SoufflePancake, 1 Sushi, 2 Mozzarella, 2 SoupDumpling		| pets:		| lim:	
+
+#1795862169266 Lightning_God121 OK in 0.00s
+Lightning_God121	mode:	sell (pulls go on), campfire on	| NoWax	false	WaxOk	nil	| inc	565355896302975740	| cash	7.765293119523735e+21	| pass r15 3030 open 0	| guild	none	| waxing:	1 Ramen, 1 SoufflePancake, 1 Ube, 1 Watermelon, 3 Sushi		| pets:		| lim:	
+
+#1795862169266 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	mode:	sell (pulls go on), campfire waits	| NoWax	false	WaxOk	nil	| inc	354323560522748300	| cash	5.514766507785338e+21	| pass r13 2410 open 1	| guild	none	| waxing:	1 Boba, 1 Cookie, 1 Dubai, 1 Mochi, 1 Mozzarella, 1 Orange, 1 Pistachio, 1 Ramen, 1 StrawberryMatcha, 1 Ube, 3 Watermelon		| pets:		| lim:	
+
+#1795862169266 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	mode:	sell (pulls go on), campfire waits	| NoWax	false	WaxOk	nil	| inc	272549219638299550	| cash	3.203441503845486e+21	| pass r7 1090 open 1	| guild	none	| waxing:	1 Boba, 1 Grape, 1 Marshmellow, 1 Ube		| pets:		| lim:	
+
+#1795862169266 o_oFlame3 OK in 0.00s
+o_oFlame3	mode:	feeding Lightning_God121	| NoWax	false	WaxOk	nil	| inc	291318400000000000000	| cash	2.515056969568869e+25	| pass r20 4530 open 4	| guild	3/6	| waxing:	1 Boba, 1 CottonCandy, 1 Dragonfruit, 1 HoneyToast, 1 Lychee, 1 MintChoco, 1 Ramen, 1 Starfruit, 1 Ube, 2 Pistachio, 2 Purin, 2 StrawberryMatcha, 4 Sushi	| Dragonfruit Celestial 20000000	| pets:	nothing to trade	| lim:	
+
+#1795862169266 trashgame6o9 OK in 0.00s
+trashgame6o9	mode:	sell (pulls go on), campfire waits	| NoWax	false	WaxOk	nil	| inc	109952261851240830	| cash	2.1656439115139887e+21	| pass r6 970 open 2	| guild	none	| waxing:	1 Cake, 1 Dragonfruit, 1 HoneyToast, 1 MintChoco, 1 Pistachio, 1 SoupDumpling, 1 Sushi		| pets:		| lim:	
