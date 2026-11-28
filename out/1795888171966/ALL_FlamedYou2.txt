@@ -1,0 +1,17 @@
+#1795888171966 FlamedYou2 OK in 0.01s
+FlamedYou2	mode:	sell (pulls go on), campfire on	| NoWax	false	WaxOk	nil	| inc	900386354166666800	| cash	2.5491931858536002e+22	| pass r15 2870 open 0	| guild	6/6	| waxing:	1 Lychee, 1 Starfruit, 11 Sushi, 2 Ramen, 7 SoupDumpling		| pets:		| lim:	
+
+#1795888171966 Lightning_God121 OK in 0.01s
+Lightning_God121	mode:	sell (pulls go on), campfire on	| NoWax	false	WaxOk	nil	| inc	494509561372859400	| cash	1.286347776565826e+22	| pass r15 3030 open 0	| guild	none	| waxing:	10 Sushi, 3 Ramen, 4 SoupDumpling, 5 Lychee		| pets:		| lim:	
+
+#1795888171966 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	mode:	sell (pulls go on), campfire on	| NoWax	false	WaxOk	nil	| inc	267903448901613470	| cash	6.89135593153231e+21	| pass r14 2690 open 0	| guild	none	| waxing:	1 Cherry, 3 Ramen, 3 SoupDumpling, 4 Lychee, 4 Starfruit, 7 Sushi		| pets:		| lim:	
+
+#1795888171966 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	mode:	sell (pulls go on), campfire on	| NoWax	false	WaxOk	nil	| inc	481855919227417600	| cash	7.836952499613729e+21	| pass r7 1200 open 0	| guild	none	| waxing:	14 Sushi, 3 Ramen, 5 SoupDumpling		| pets:		| lim:	
+
+#1795888171966 o_oFlame3 OK in 0.00s
+o_oFlame3	mode:	feeding FlamedYou2	| NoWax	true	WaxOk	nil	| inc	147169600000000000000	| cash	2.8977812718992153e+25	| pass r20 5130 open 0	| guild	6/6	| waxing:		| Dragonfruit Celestial 20000000	| pets:	nothing to trade	| lim:	
+
+#1795888171966 trashgame6o9 OK in 0.01s
+trashgame6o9	mode:	sell (pulls go on), campfire on	| NoWax	false	WaxOk	nil	| inc	486565720228024260	| cash	6.566613283773441e+21	| pass r8 1290 open 0	| guild	none	| waxing:	1 Ramen, 18 Sushi, 3 SoupDumpling		| pets:		| lim:	
