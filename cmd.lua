@@ -1,16 +1,11 @@
---id:1795890795924
---to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local H = game:GetService("HttpService")
-local SI = require(RS.Modules.SquishyInfo)
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = v and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
-local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
-print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
-print(table.concat(l, ", "))
-local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
-local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
-local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
-local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
+--id:1795890805056
+--to:FlamedYou2,PINKYSAYSG
+local NR = getgenv().SAB_NOROBUX or {}
+local last = tostring(NR.last)
+local id = tonumber(last:match("#(%d+)"))
+local info = ""
+if id then local ok, i = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(id, Enum.InfoType.Product) end) info = ok and i and (tostring(i.Name) .. " / " .. tostring(i.PriceInRobux) .. " R$") or "?" end
+local SAB = getgenv().SAB
+local lines = {}
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ROBUX") then lines[#lines+1] = t end end
+print(B.me, "blocked", NR.n, "last", last, info, "| log:", table.concat(lines, " || "):sub(1, 400))
