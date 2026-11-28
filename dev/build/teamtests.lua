@@ -186,7 +186,7 @@ local function world(o)
     if not P then return { live = false, quests = {} } end
     if a == "state" then
       local cl = {} for _, r in ipairs(P.claimed or {}) do cl[r] = true end
-      return { live = true, rank = P.rank, points = P.points or 0, claimed = { free = cl }, quests = {} }
+      return { live = true, rank = P.rank, points = P.points or 0, claimed = { free = cl }, quests = P.quests or {} }
     end
     if a == "claim" then
       P.claimed = P.claimed or {}
@@ -1017,6 +1017,18 @@ S.main_farms_itself_when_alts_full = function()
   local W2 = world({ me = "o_oFlame3", busy = 24, campfire = false, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
   W2.T.mainTick()
   expect(W2.CFG.Campfire == true, "everything busy everywhere: the campfire")
+end
+
+S.main_no_wax_for_pass_at_top = function()
+  local stackQ = { { kind = "stack", done = false, goal = 6, progress = 0 } }
+  local W = world({ me = "o_oFlame3", noGuild = true, pass = { rank = 20, claimed = claimedList(20), quests = stackQ }, busy = 24, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W.T.refreshPass()
+  W.T.mainTick()
+  expect(W.CFG.NoWax == true, "at the pass's top rank a pass quest is no reason to wax on the main")
+  local W2 = world({ me = "o_oFlame3", noGuild = true, pass = { rank = 12, claimed = claimedList(12), quests = stackQ }, busy = 24, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W2.T.refreshPass()
+  W2.T.mainTick()
+  expect(W2.CFG.NoWax == false, "below it, it is")
 end
 
 -- run
