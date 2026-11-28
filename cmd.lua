@@ -1,11 +1,16 @@
---id:1795890765321
---to:all
-local G = getgenv()
-local SAB, T = G.SAB, G.SAB_TEAM
-local errs, churnErr = 0, 0
-for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local last = ""
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
-local d = SAB.PX.data()
-print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
-  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
+--id:1795890795924
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local H = game:GetService("HttpService")
+local SI = require(RS.Modules.SquishyInfo)
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = v and v.state or {}
+local by = {}
+for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
+local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
+print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
+print(table.concat(l, ", "))
+local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
+local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
+local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
+local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
