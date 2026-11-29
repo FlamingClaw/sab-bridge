@@ -153,7 +153,7 @@ local function world(o)
   o = o or {}
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, 1795713000
-  GENV = {}
+  GENV = { SAB_TEAM_BESTONLY = o.best == true }
   local W = { o = o }
   local game = new("DataModel", "game")
   local Players = new("Players", "Players", game)
@@ -168,6 +168,10 @@ local function world(o)
   new("ModuleScript", "PlotInfo", mods)._mod = { stationsPerFloor = 6, floors = {} }
   new("ModuleScript", "StackSlots", mods)._mod = { getNextPack = function() return nil end }
   local rem = new("Folder", "Remotes", RS)
+  if o.stack then
+    local es = new("RemoteFunction", "EditStack", rem)
+    es._invoke = function() return { state = o.stack } end
+  end
   W.clan = new("RemoteFunction", "ClanRequest", rem)
   W.tasks = o.tasks or {}
   W.points = o.points or 0
@@ -1051,6 +1055,86 @@ S.bakery_is_top = function()
   local W4 = world({ me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, peers = { { name = "PINKYSAYSG", free = 2 } } })
   W4.T.mainTick()
   expect(W4.givenTo and W4.givenTo[1] == "PINKYSAYSG:CroissantButter", "an alt with room: it goes there")
+end
+
+-- best only (team v32): in this stand-in the best butter is the Croissant (income 48)
+local function stackOf(n, name, cap)
+  local e = {}
+  for i = 1, n do e[i] = { name = name, glaze = "" } end
+  return { entries = e, capacity = cap or 150 }
+end
+S.best_only_alt = function()
+  local W = world({ best = true, stations = 24, busy = 10, noGuild = true })
+  W.T.altTick()
+  expect(W.T.BEST == "croissant", "the best butter is the one earning most (" .. tostring(W.T.BEST) .. ")")
+  expect(W.CFG.Targets.croissant == true and W.T.takes == "croissant", "an alt takes the best butter (" .. tostring(W.T.takes) .. ")")
+  expect(not W.CFG.Targets.sushi and not W.CFG.Targets.ramen and not W.CFG.Targets.applepie, "and nothing else: no Sushi, no Ramen")
+  expect(W.CFG.Targets.pecanpie == true, "Limiteds still kept (they go to the main)")
+  local stackQ = { { kind = "stack", done = false, goal = 6, progress = 0 } }
+  local W2 = world({ best = true, stations = 24, busy = 10, noGuild = true, pass = { rank = 8, claimed = claimedList(8), quests = stackQ } })
+  W2.T.refreshPass()
+  W2.T.altTick()
+  expect(not W2.CFG.Targets.cookie and not W2.CFG.Targets.sushi, "a pass stack quest waits for the best butter too")
+  expect(W2.T.mode:find("best only", 1, true) ~= nil, "mode says so (" .. tostring(W2.T.mode) .. ")")
+end
+S.best_only_main_first = function()
+  local W = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(40, "SushiButter"),
+    peers = { { name = "FlamedYou2", free = 6 }, { name = "PINKYSAYSG", free = 9 } } })
+  W.T.mainTick()
+  expect(not W.givenTo, "the main's stack is not full of the best yet: it keeps it")
+  expect(W.CFG.WaxOk and W.CFG.WaxOk.croissant, "and waxes it here")
+  expect(W.T.mode:find("waxing the", 1, true) ~= nil, "mode (" .. tostring(W.T.mode) .. ")")
+  local W2 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 24, noGuild = true, stack = stackOf(40, "SushiButter"),
+    peers = { { name = "PINKYSAYSG", free = 9 }, { name = "FlamedYou2", free = 2 } } })
+  W2.T.mainTick()
+  expect(W2.givenTo and W2.givenTo[1] == "FlamedYou2:CroissantButter", "the main's stations all busy: FlamedYou2 first, before an alt with more room")
+end
+S.best_only_main_full = function()
+  local W = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 9 }, { name = "FlamedYou2", free = 3 } } })
+  W.T.mainTick()
+  expect(not (W.CFG.WaxOk and W.CFG.WaxOk.croissant), "the main's stack is full of the best: not waxed here")
+  expect(W.givenTo and W.givenTo[1] == "FlamedYou2:CroissantButter", "it goes to FlamedYou2")
+  local W2 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 9 }, { name = "FlamedYou2", free = 0 } } })
+  W2.T.mainTick()
+  expect(W2.givenTo and W2.givenTo[1] == "PINKYSAYSG:CroissantButter", "FlamedYou2 full: the next account")
+  local W3 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 0 }, { name = "FlamedYou2", free = 0 } } })
+  W3.T.mainTick()
+  expect(W3.CFG.WaxOk and W3.CFG.WaxOk.croissant and not W3.givenTo, "nobody has room: waxed here (a glaze upgrade)")
+  local W4 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 24, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 0 }, { name = "FlamedYou2", free = 0 } } })
+  for _ = 1, 10 do W4.T.mainTick() CLOCK = CLOCK + 60 end
+  expect(W4.CFG.Targets.croissant == true and not W4.givenTo, "no room anywhere for 10 min: still kept, never sold")
+end
+S.best_only_main_drops_rest = function()
+  local W = world({ best = true, me = "o_oFlame3", busy = 10, noGuild = true, stack = stackOf(40, "SushiButter"), peers = { { name = "PINKYSAYSG", free = 3 } } })
+  W.CFG.Targets.sushi, W.CFG.Targets.ramen = true, true
+  W.T.mainTick()
+  expect(W.CFG.Targets.croissant == true and not W.CFG.Targets.sushi and not W.CFG.Targets.ramen, "the main keeps the best only (Sushi / Ramen ticks gone)")
+  expect(W.CFG.Targets.pecanpie == true, "Limiteds kept")
+  local W2 = world({ best = true, me = "o_oFlame3", held = "SushiButter", busy = 10, noGuild = true, stack = stackOf(40, "SushiButter"), peers = { { name = "PINKYSAYSG", free = 3 } } })
+  W2.T.mainTick()
+  expect(not W2.givenTo, "a Sushi is not handed to an alt any more")
+  local stackQ = { { kind = "stack", done = false, goal = 6, progress = 0 } }
+  local W3 = world({ best = true, me = "o_oFlame3", held = "CookieButter", noGuild = true, stack = stackOf(40, "SushiButter"), busy = 10, pass = { rank = 12, claimed = claimedList(12), quests = stackQ }, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W3.T.refreshPass()
+  W3.T.mainTick()
+  expect(W3.CFG.NoWax == true and not (W3.CFG.WaxOk and W3.CFG.WaxOk.cookie), "a pass quest does not make the main wax junk")
+end
+S.best_only_guild = function()
+  local W = world({ best = true, held = "CookieButter", tasks = { q("giveTo3", "giveTo", 3, 0) }, peers = { { name = "PINKYSAYSG", free = 4, cash = 1 } } })
+  W.T.refreshClan()
+  expect(not W.T.guildPass("CookieButter"), "junk is not passed on for a guild give quest")
+  local did = W.T.guildTick()
+  expect(not did and not W.givenTo, "nor given by the guild tick")
+  local W2 = world({ best = true, me = "Trashgame6o9o", tasks = { q("giveTo3", "giveTo", 3, 0) }, peers = { { name = "PINKYSAYSG", free = 4 }, { name = "FlamedYou2", free = 1 } } })
+  W2.T.refreshClan()
+  W2.me:SetAttribute("SquishyEquipped", "CroissantButter")
+  expect(W2.T.guildPass("CroissantButter"), "the best butter is")
+  W2.T.guildTick(true)
+  expect(W2.givenTo and W2.givenTo[1] == "FlamedYou2:CroissantButter", "to FlamedYou2 first (" .. tostring(W2.givenTo and W2.givenTo[1]) .. ")")
 end
 
 -- run
