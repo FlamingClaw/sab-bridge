@@ -1,0 +1,13 @@
+#1795988509737 o_oFlame3 OK in 0.01s
+FlamedYou2 t-2s fill=171/150 free=3/24 hold= rank=17 open=0 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 171/150, none waxed here), campfire on
+Lightning_God121 t-4s fill=96/150 free=0/24 hold=BlueberryPieButter rank=17 open=0 ready=0 seated=false mode=best only: blueberrypie, gift to wax, campfire waits
+PINKYSAYSG t-6s fill=111/150 free=0/24 hold= rank=16 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire waits
+Trashgame6o9o t-4s fill=106/150 free=0/24 hold=BlueberryPieButter rank=11 open=0 ready=0 seated=false mode=best only: blueberrypie, gift to wax, campfire waits
+econ t-86s fill=nil/nil free=nil/nil hold=nil rank=nil open=nil ready=nil seated=nil mode=nil
+o_oFlame3 t-2s fill=157/150 free=17/24 hold= rank=20 open=0 ready=0 seated=false mode=farming here: rolling for blueberrypie (17 of my stations free)
+trashgame6o9 t-1s fill=105/150 free=0/24 hold= rank=11 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire on
+-- main log:
+15:40:27 TEAM v43: o_oFlame3 as main
+15:40:27 TEAM: daily reward - table: 0xf4d67468ccabb192
+15:40:29 TEAM: gave BlueberryPieButter to Lightning_God121 (1 given)
+15:40:33 TEAM: farming here (17 station(s) free)
