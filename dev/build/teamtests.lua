@@ -293,7 +293,8 @@ local function world(o)
     local L = { "t=" .. TIME, "role=" .. (p.role or "alt"), "job=", "free=" .. (p.free or 0), "stations=" .. (p.stations or 24),
       "holding=" .. (p.holding or ""), "cash=" .. (p.cash or 1e20), "upmax=" .. tostring(p.upmax ~= false), "trading=false", "want=",
       "plan=" .. (p.plan or ""), "goal=" .. (p.goal or ""), "pets=" .. (p.pets or 0), "petMax=" .. (p.petMax or 60),
-      "gid=" .. (p.gid or ""), "graw=" .. (p.graw or ""), "takes=" .. (p.takes or "sushi"), "want=" .. (p.want or "") }
+      "gid=" .. (p.gid or ""), "graw=" .. (p.graw or ""), "takes=" .. (p.takes or "sushi"), "want=" .. (p.want or ""),
+      "fill=" .. (p.fill or ""), "fcap=" .. (p.fcap or 150) }
     FS["SAB/team/" .. p.name .. ".txt"] = table.concat(L, "\n")
   end
   game._props.JobId = ""
@@ -1257,9 +1258,9 @@ S.best_only_main_full = function()
   W2.T.mainTick()
   expect(W2.givenTo and W2.givenTo[1] == "PINKYSAYSG:CroissantButter", "FlamedYou2 full: the next account")
   local W3 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
-    peers = { { name = "PINKYSAYSG", free = 0 }, { name = "FlamedYou2", free = 0 } } })
+    peers = { { name = "PINKYSAYSG", free = 0, fill = 150 }, { name = "FlamedYou2", free = 0, fill = 150 } } })
   W3.T.mainTick()
-  expect(W3.CFG.WaxOk and W3.CFG.WaxOk.croissant and not W3.givenTo, "nobody has room: waxed here (a glaze upgrade)")
+  expect(W3.CFG.WaxOk and W3.CFG.WaxOk.croissant and not W3.givenTo, "every alt full of them: waxed here (a glaze upgrade)")
   local W4 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 24, noGuild = true, stack = stackOf(150, "CroissantButter"),
     peers = { { name = "PINKYSAYSG", free = 0 }, { name = "FlamedYou2", free = 0 } } })
   for _ = 1, 10 do W4.T.mainTick() CLOCK = CLOCK + 60 end
@@ -1292,6 +1293,116 @@ S.best_only_guild = function()
   expect(W2.T.guildPass("CroissantButter"), "the best butter is")
   W2.T.guildTick(true)
   expect(W2.givenTo and W2.givenTo[1] == "FlamedYou2:CroissantButter", "to FlamedYou2 first (" .. tostring(W2.givenTo and W2.givenTo[1]) .. ")")
+end
+
+-- v42 (the user, Nov 29): "do not try to farm glaze on any alts" - the alts get full stacks of the best
+-- butter first, then the main farms glazes; a full alt keeps rolling and passes what it rolls on
+S.fill_alt_full_no_wax = function()
+  local W = world({ best = true, stations = 24, busy = 4, noGuild = true, stack = stackOf(150, "CroissantButter") })
+  W.T.altTick()
+  expect(W.T.full == true, "150 of 150 best: full")
+  expect(W.CFG.NoWax == true and not (W.CFG.WaxOk and W.CFG.WaxOk.croissant), "a full alt waxes no more of them (no glaze farm on alts)")
+  expect(W.CFG.Targets.croissant == true, "but keeps them (never sold)")
+  expect(not tostring(W.T.takes):find("croissant", 1, true), "and does not say it takes them (" .. tostring(W.T.takes) .. ")")
+  expect(W.T.mode:find("full", 1, true) ~= nil, "mode says so (" .. tostring(W.T.mode) .. ")")
+  local W2 = world({ best = true, stations = 24, busy = 4, noGuild = true, stack = stackOf(120, "CroissantButter") })
+  W2.T.altTick()
+  expect(not W2.T.full and W2.CFG.NoWax == false and W2.T.takes == "croissant", "120 of 150: it still waxes them")
+end
+S.fill_status_line = function()
+  local W = world({ best = true, stations = 24, busy = 0, noGuild = true, stack = stackOf(97, "CroissantButter") })
+  W.T.altTick()
+  W.T.writeMe()
+  local body = FS["SAB/team/FlamedYou2.txt"] or ""
+  expect(body:find("fill=97", 1, true) and body:find("fcap=150", 1, true), "the status line carries the fill (" .. body:sub(1, 0) .. ")")
+end
+S.fill_main_skips_full_alt = function()
+  local W = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "FlamedYou2", free = 6, fill = 173 }, { name = "PINKYSAYSG", free = 2, fill = 108 } } })
+  W.T.mainTick()
+  expect(W.givenTo and W.givenTo[1] == "PINKYSAYSG:CroissantButter", "FlamedYou2 is full of them: the next alt (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+end
+S.fill_main_waits_for_alts = function()
+  local W = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "FlamedYou2", free = 6, fill = 150 }, { name = "PINKYSAYSG", free = 0, fill = 108 } } })
+  for _ = 1, 5 do W.T.mainTick() CLOCK = CLOCK + 60 end
+  expect(not W.givenTo, "nobody with a free station needs it: not given")
+  expect(not (W.CFG.WaxOk and W.CFG.WaxOk.croissant), "an alt is still short of them: the main does not farm glazes yet")
+  expect(W.CFG.Targets.croissant == true, "kept")
+  expect(W.T.mode:find("holding", 1, true) ~= nil, "mode (" .. tostring(W.T.mode) .. ")")
+  local W2 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "FlamedYou2", free = 0, fill = 160 }, { name = "PINKYSAYSG", free = 0, fill = 150 } } })
+  W2.T.mainTick()
+  expect(W2.CFG.WaxOk and W2.CFG.WaxOk.croissant and not W2.givenTo, "every alt full (waxing ones counted): the main farms glazes for itself")
+end
+S.fill_full_alt_passes_on = function()
+  local function main(free, holding) return { name = "o_oFlame3", role = "main", free = free, holding = holding } end
+  local W = world({ best = true, stations = 24, busy = 4, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { main(3), { name = "Lightning_God121", free = 0, fill = 92 }, { name = "PINKYSAYSG", free = 2, fill = 108 } } })
+  W.T.altTick()
+  local did = W.T.bestPass()
+  expect(did and W.givenTo and W.givenTo[1] == "PINKYSAYSG:CroissantButter", "a full alt passes it to an alt short of them with a station (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  local W2 = world({ best = true, stations = 24, busy = 4, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { main(3), { name = "PINKYSAYSG", free = 2, fill = 150 } } })
+  W2.T.altTick()
+  W2.T.bestPass()
+  expect(W2.givenTo and W2.givenTo[1] == "o_oFlame3:CroissantButter", "every alt full: to the main (its glaze farm)")
+  local W3 = world({ best = true, stations = 24, busy = 4, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { main(3), { name = "PINKYSAYSG", free = 0, fill = 120 } } })
+  W3.T.altTick()
+  W3.T.bestPass()
+  expect(not W3.givenTo, "an alt still short of them (stations busy): not to the main, it waits")
+  local W4 = world({ best = true, stations = 24, busy = 4, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { main(0), { name = "PINKYSAYSG", free = 0, fill = 150 } } })
+  W4.T.altTick()
+  W4.T.bestPass()
+  expect(not W4.givenTo and W4.CFG.Targets.croissant == true, "the main has no free station either: held, never sold")
+  local W5 = world({ best = true, stations = 24, busy = 4, noGuild = true, held = "CroissantButter", stack = stackOf(100, "CroissantButter"),
+    peers = { main(3), { name = "PINKYSAYSG", free = 2, fill = 90 } } })
+  W5.T.altTick()
+  expect(not W5.T.bestPass() and not W5.givenTo, "an alt still short of them keeps and waxes its own")
+end
+S.fill_pad_waits = function()
+  local W = world({ best = true, stations = 24, busy = 4, noGuild = true, pad = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0 }, { name = "PINKYSAYSG", free = 3, fill = 150 } } })
+  W.T.altTick()
+  W.T.bestPass()
+  expect(W.T.bp.held == true and (W.SAB.S.lastBuyAt or 0) > os.clock(), "nobody can take it: CHURN's buy is held off (it stays on the pad)")
+  expect(W.T.mode:find("pad", 1, true) ~= nil, "mode (" .. tostring(W.T.mode) .. ")")
+  FS["SAB/team/o_oFlame3.txt"] = FS["SAB/team/o_oFlame3.txt"]:gsub("free=0", "free=2")
+  W.T.bestPass()
+  expect(W.T.bp.held == false and W.SAB.S.lastBuyAt == 0, "the main has a free station now: CHURN buys it")
+  -- every station of this alt busy: CHURN would not buy, so it is bought here and passed on
+  local W2 = world({ best = true, stations = 6, busy = 6, noGuild = true, pad = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0 }, { name = "PINKYSAYSG", free = 3, fill = 100 } } })
+  W2.T.altTick()
+  expect(W2.T.bestPass() and W2.me:GetAttribute("SquishyEquipped") == "CroissantButter", "bought off the pad with no station of its own free")
+  CLOCK = CLOCK + 30
+  W2.T.bestPass()
+  expect(W2.givenTo and W2.givenTo[1] == "PINKYSAYSG:CroissantButter", "then passed on (" .. tostring(W2.givenTo and W2.givenTo[1]) .. ")")
+  local W3 = world({ best = true, stations = 6, busy = 6, noGuild = true, pad = "CroissantButter", cash = 1e18, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 3, fill = 100 } } })
+  W3.T.altTick()
+  W3.T.bestPass()
+  expect(W3.me:GetAttribute("SquishyEquipped") == nil, "never bought without the money")
+end
+S.fill_full_alt_rolls = function()
+  local W = world({ best = true, stations = 6, busy = 6, noGuild = true, stack = stackOf(150, "CroissantButter") })
+  W.T.up.max = true
+  W.T.altTick()
+  expect(W.T.selfRoll(), "a full alt rolls with every station busy too (what it rolls is passed on)")
+  local W2 = world({ best = true, stations = 6, busy = 6, noGuild = true, stack = stackOf(120, "CroissantButter") })
+  W2.T.up.max = true
+  W2.T.altTick()
+  expect(not W2.T.selfRoll(), "one still short of them with no station free waits")
+end
+S.fill_guild_skips_full = function()
+  local W = world({ best = true, me = "Trashgame6o9o", tasks = { q("giveTo3", "giveTo", 3, 0) },
+    peers = { { name = "FlamedYou2", free = 3, fill = 173 }, { name = "PINKYSAYSG", free = 1, fill = 40 } } })
+  W.T.refreshClan()
+  W.me:SetAttribute("SquishyEquipped", "CroissantButter")
+  W.T.guildTick(true)
+  expect(W.givenTo and W.givenTo[1] == "PINKYSAYSG:CroissantButter", "the guild give skips an alt full of them (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
 end
 
 S.best_only_crate_gate = function()
