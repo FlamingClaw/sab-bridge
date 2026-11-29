@@ -1,0 +1,17 @@
+#1795970433831 FlamedYou2 OK in 0.01s
+FlamedYou2	total	995	| lua KB	90006	| ws parts	20783	| tags	Internal=5124,Instances=70,Signals=26,LuaHeap=251,BaseParts=106,GraphicsParts=27,GraphicsTexture=128,Sounds=68,Gui=114	| PF.mem	991.3046875	| logs	150	41	| teams loaded	nil	| players	6
+
+#1795970433831 Lightning_God121 OK in 0.01s
+Lightning_God121	total	924	| lua KB	78525	| ws parts	22336	| tags	Internal=2785,Instances=65,Signals=23,LuaHeap=271,BaseParts=98,GraphicsParts=23,GraphicsTexture=129,Sounds=69,Gui=111	| PF.mem	920.85546875	| logs	150	28	| teams loaded	nil	| players	6
+
+#1795970433831 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	total	906	| lua KB	99085	| ws parts	22602	| tags	Internal=2856,Instances=58,Signals=24,LuaHeap=257,BaseParts=97,GraphicsParts=24,GraphicsTexture=129,Sounds=65,Gui=109	| PF.mem	898.4609375	| logs	150	27	| teams loaded	nil	| players	6
+
+#1795970433831 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	total	796	| lua KB	80311	| ws parts	22260	| tags	Internal=2700,Instances=69,Signals=25,LuaHeap=263,BaseParts=122,GraphicsParts=24,GraphicsTexture=125,Sounds=68,Gui=118	| PF.mem	794.17578125	| logs	149	25	| teams loaded	nil	| players	6
+
+#1795970433831 o_oFlame3 OK in 0.01s
+o_oFlame3	total	942	| lua KB	88154	| ws parts	26140	| tags	Internal=2825,Instances=115,Signals=25,LuaHeap=265,BaseParts=108,GraphicsParticles=20,GraphicsParts=26,GraphicsTexture=161,Sounds=67,Gui=194	| PF.mem	938.10546875	| logs	150	80	| teams loaded	nil	| players	6
+
+#1795970433831 trashgame6o9 OK in 0.02s
+trashgame6o9	total	788	| lua KB	104176	| ws parts	22582	| tags	Internal=2675,Instances=63,Signals=20,LuaHeap=259,BaseParts=98,GraphicsParts=24,GraphicsTexture=122,Sounds=83,Gui=114	| PF.mem	766.34765625	| logs	150	25	| teams loaded	nil	| players	6
