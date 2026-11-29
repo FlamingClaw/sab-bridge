@@ -1,0 +1,22 @@
+#1795977389965 FlamedYou2 OK in 0.13s
+FlamedYou2	in	true	guild	TALK	[BAT]	members	20/25	role	sprinkle	| derbyOn	false	startsAt	1796450400	league	Cookie	mine	0	cap	1200	| now	1795977395
+
+#1795977389965 Lightning_God121 OK in 0.13s
+Lightning_God121	in	false	guild	nil	[nil]	members	nil/nil	role	nil	| derbyOn	nil	startsAt	nil	league	nil	mine	nil	cap	nil	| now	1795977394
+
+#1795977389965 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	in	false	guild	nil	[nil]	members	nil/nil	role	nil	| derbyOn	nil	startsAt	nil	league	nil	mine	nil	cap	nil	| now	1795977393
+
+#1795977389965 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	in	false	guild	nil	[nil]	members	nil/nil	role	nil	| derbyOn	nil	startsAt	nil	league	nil	mine	nil	cap	nil	| now	1795977395
+
+#1795977389965 o_oFlame3 OK in 0.16s
+o_oFlame3	in	true	guild	TALK	[BAT]	members	20/25	role	baker	| derbyOn	false	startsAt	1796450400	league	Cookie	mine	0	cap	1200	| now	1795977395
+DerbyPage source	15207	chars:	-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.ClanHandler.DerbyPage
+-- Decompile time: 19.68 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = g
+
+#1795977389965 trashgame6o9 OK in 0.13s
+trashgame6o9	in	false	guild	nil	[nil]	members	nil/nil	role	nil	| derbyOn	nil	startsAt	nil	league	nil	mine	nil	cap	nil	| now	1795977393
