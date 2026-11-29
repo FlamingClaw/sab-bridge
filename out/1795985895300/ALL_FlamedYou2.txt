@@ -10,5 +10,8 @@ PINKYSAYSG	HugeFirst live | teams to rebuild:	full(3)	| rebuilt:	true	teams rebu
 #1795985895300 Trashgame6o9o OK in 4.13s
 Trashgame6o9o	HugeFirst live | teams to rebuild:	full(3)	| rebuilt:	true	teams rebuilt 14:58
 
+#1795985895300 o_oFlame3 OK in 13.40s
+o_oFlame3	HugeFirst live | teams to rebuild:	farm(6),full(6),glaze(6)	| rebuilt:	true	teams rebuilt 14:58
+
 #1795985895300 trashgame6o9 OK in 4.20s
 trashgame6o9	HugeFirst live | teams to rebuild:	full(3)	| rebuilt:	true	teams rebuilt 14:58
