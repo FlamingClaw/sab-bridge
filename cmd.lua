@@ -1,19 +1,26 @@
---id:1795925775438
+--id:1795925800447
 --to:o_oFlame3
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local Cn = T.clan or {}
-local parts = {}
-local raw = Cn.raw or {}
-local tasks = raw.tasks or (raw.data and raw.data.tasks) or {}
-for i, t in ipairs(tasks.list or {}) do
-  local s = {}
-  for k, v in pairs(t) do if type(v) ~= "table" then s[#s + 1] = k .. "=" .. tostring(v) end end
-  table.sort(s)
-  parts[#parts + 1] = i .. "{" .. table.concat(s, ",") .. "}"
+local RS = game:GetService("ReplicatedStorage")
+local SI = require(RS.Modules.SquishyInfo)
+local out = {}
+for name, v in pairs(SI) do
+  if type(v) == "table" and (v.rarity == "Bakery" or v.rarity == "Night Market" or v.rarity == "Picnic" or v.rarity == "Sugar Rush") then
+    local f = {}
+    for k, x in pairs(v) do if type(x) ~= "table" and type(x) ~= "function" and type(x) ~= "userdata" then f[#f + 1] = k .. "=" .. tostring(x) end end
+    table.sort(f)
+    out[#out + 1] = name .. "{" .. table.concat(f, ",") .. "}"
+  end
 end
-local left = {} for k, v in pairs(Cn.left or {}) do left[#left + 1] = k .. "=" .. tostring(v) end
-local P = T.pass or {}
-local L = {}
-for i = math.max(1, #T.log - 8), #T.log do L[#L + 1] = T.log[i] end
-print(B.me, "| guild", tostring(Cn.name), "need", tostring(Cn.need), "| left", table.concat(left, ","), "| tasks", table.concat(parts, " "):sub(1, 900),
-  "| pass live", tostring(P.live), "need", tostring(P.need), "rank", tostring(P.rank), "top", tostring(T.PASS_TOP), "| NoWax", tostring(SAB.CFG.NoWax), "| log:", table.concat(L, " / "):sub(1, 700))
+table.sort(out)
+local ro = {}
+for _, m in ipairs(RS:GetDescendants()) do
+  if m:IsA("ModuleScript") and (m.Name:lower():find("rarit")) then
+    local ok, c = pcall(require, m)
+    if ok and type(c) == "table" then
+      local s = {}
+      for k, x in pairs(c) do s[#s + 1] = tostring(k) .. "=" .. (type(x) == "table" and (tostring(x.order or x.Order or x.rank or x[1] or "t")) or tostring(x)) end
+      ro[#ro + 1] = m:GetFullName() .. "[" .. table.concat(s, ","):sub(1, 400) .. "]"
+    end
+  end
+end
+print(table.concat(out, " "):sub(1, 3500), "| RARITY MODULES:", table.concat(ro, " "):sub(1, 1500))
