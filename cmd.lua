@@ -1,24 +1,15 @@
---id:1795959662471
---to:FlamedYou2
-local LP = game.Players.LocalPlayer
+--id:1795959682756
+--to:all
 local SAB = getgenv().SAB
-local mine = SAB.S.plot
-local p = mine or workspace.Plots:FindFirstChild("4")
-local rows = {}
-local function walk(o, depth, path)
-  for _, c in ipairs(o:GetChildren()) do
-    local n = #c:GetDescendants()
-    if n > 1500 then
-      rows[#rows + 1] = path .. c.Name .. "(" .. c.ClassName .. ",kids " .. #c:GetChildren() .. ")=" .. n
-      if depth < 3 then walk(c, depth + 1, path .. c.Name .. "/") end
-    end
-  end
-end
-walk(p, 1, "")
--- what do the many children look like (names counted)
-local big
-for _, c in ipairs(p:GetDescendants()) do if #c:GetChildren() > 300 then big = c break end end
-local names = {}
-if big then for _, c in ipairs(big:GetChildren()) do names[c.Name] = (names[c.Name] or 0) + 1 end end
-local nl = {} for k, v in pairs(names) do nl[#nl + 1] = k .. "x" .. v end table.sort(nl)
-print(B.me, "plot", p.Name, "mine", tostring(mine and mine.Name), "total", #p:GetDescendants(), "|", table.concat(rows, " | "):sub(1, 900), "| big:", big and big:GetFullName() or "-", table.concat(nl, ","):sub(1, 400))
+local p = SAB.S.plot
+local st = p:FindFirstChild("SquishyStack")
+local e = st and st:GetChildren()
+local cls, n = {}, 0
+local sample = e and e[#e]
+if sample then for _, d in ipairs(sample:GetDescendants()) do n = n + 1 cls[d.ClassName .. ":" .. d.Name] = (cls[d.ClassName .. ":" .. d.Name] or 0) + 1 end end
+local cl = {} for k, v in pairs(cls) do cl[#cl + 1] = { k = k, v = v } end
+table.sort(cl, function(a, b) return a.v > b.v end)
+local out = {} for i = 1, math.min(10, #cl) do out[#out + 1] = cl[i].k .. "x" .. cl[i].v end
+local attrs = {} for k, v in pairs(sample and sample:GetAttributes() or {}) do attrs[#attrs + 1] = k .. "=" .. tostring(v) end
+print(B.me, "stack", st and #st:GetChildren(), "all", st and #st:GetDescendants(), "| entry", sample and sample.Name, n, "|", table.concat(out, ","):sub(1, 600), "| attrs", table.concat(attrs, ","):sub(1, 300),
+  "| PF calm", tostring(SAB.PF.calmOn), tostring(SAB.CFG.Calm), "| culler", tostring(SAB.PF.cullFrozen))
