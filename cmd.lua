@@ -1,11 +1,14 @@
---id:1795959827047
+--id:1795959833907
 --to:FlamedYou2
-local SAB = getgenv().SAB
-local st = SAB.S.plot:FindFirstChild("SquishyStack")
-local e = st:GetChildren()
-local s = e[#e]
-local kids = {}
-for _, c in ipairs(s:GetChildren()) do kids[#kids + 1] = c.Name .. "(" .. c.ClassName .. "," .. #c:GetDescendants() .. ")" end
-local withTop = 0
-for _, x in ipairs(e) do if #x:GetDescendants() > 60 then withTop = withTop + 1 end end
-print(B.me, "entry kids:", table.concat(kids, ", "):sub(1, 700), "| entries with toppings", withTop, "of", #e)
+local St = game:GetService("Stats")
+local tags = {}
+for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
+  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
+  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
+end
+local inst = 0
+pcall(function() inst = #workspace:GetDescendants() end)
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
+  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
+  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
