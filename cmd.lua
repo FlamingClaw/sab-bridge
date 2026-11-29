@@ -1,4 +1,4 @@
---id:1795987964358
+--id:1795988373119
 --to:o_oFlame3
 local out = {}
 local T = getgenv().SAB_TEAM
@@ -9,7 +9,7 @@ for _, f in ipairs(ok and fs or {}) do
     local b = readfile(f)
     local s = {}
     for k, v in b:gmatch("(%w+)=([^\n]*)") do s[k] = v end
-    out[#out + 1] = ("%s t-%ds fill=%s/%s free=%s/%s hold=%s mode=%s"):format(name, os.time() - (tonumber(s.t) or 0), tostring(s.fill), tostring(s.fcap), tostring(s.free), tostring(s.stations), tostring(s.holding), tostring(s.mode))
+    out[#out + 1] = ("%s t-%ds fill=%s/%s free=%s/%s hold=%s rank=%s open=%s ready=%s seated=%s mode=%s"):format(name, os.time() - (tonumber(s.t) or 0), tostring(s.fill), tostring(s.fcap), tostring(s.free), tostring(s.stations), tostring(s.holding), tostring(s.rank), tostring(s.open), tostring(s.ready), tostring(s.seated), tostring(s.mode))
   end
 end
 table.sort(out)
