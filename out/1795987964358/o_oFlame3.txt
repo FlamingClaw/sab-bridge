@@ -1,0 +1,12 @@
+#1795987964358 o_oFlame3 OK in 0.01s
+FlamedYou2 t-4s fill=174/150 free=0/24 hold= mode=best only: blueberrypie (my stack is full of them: 174/150, none waxed here), campfire on
+Lightning_God121 t-3s fill=94/150 free=0/24 hold=BlueberryPieButter mode=best only: blueberrypie, gift to wax, campfire waits
+PINKYSAYSG t-1s fill=110/150 free=0/24 hold= mode=best only: blueberrypie, campfire waits
+Trashgame6o9o t-4s fill=105/150 free=0/24 hold= mode=best only: blueberrypie, campfire waits
+econ t-17s fill=nil/nil free=nil/nil hold=nil mode=nil
+o_oFlame3 t-0s fill=157/150 free=17/24 hold=BlueberryPieButter mode=holding the BlueberryPieButter for an alt still short of them (their stations are busy, 110 s)
+trashgame6o9 t-3s fill=104/150 free=0/24 hold= mode=best only: blueberrypie, campfire on
+-- main log:
+15:30:49 TEAM v42: o_oFlame3 as main
+15:30:49 TEAM: daily reward - table: 0xf33d582dff0e8e30
+15:30:50 TEAM: farming here (17 station(s) free)
