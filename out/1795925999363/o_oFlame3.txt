@@ -1,0 +1,7 @@
+#1795925999363 o_oFlame3 OK in 0.13s
+entries	150	cap	150	income/s	172924280000000000000
+1x PecanPieButter|, 20x SushiButter|Choco, 2x SushiButter|Brûlée, 41x SushiButter|Golden, 86x SushiButter|
+stored	[{"unwaxed":false,"count":202,"name":"SushiButter","index":1,"limited":false,"glaze":""},{"unwaxed":false,"count":1,"name":"BobaButter","index":29,"limited":false,"glaze":""},{"unwaxed":false,"count":2,"name":"CottonCandyButter","index":30,"limited":false,"glaze":""},{"unwaxed":false,"count":1,"name":"StrawberryMatchaButter","index":31,"limited":false,"glaze":"Golden"},{"unwaxed":false,"count":1,"name":"StrawberryMatchaButter","index":32,"limited":false,"glaze":"Choco"},{"unwaxed":false,"count":1,"name":"PurinButter","index":33,"limited":false,"glaze":"Choco"},{"unwaxed":false,"count":1,"name"
+entry1	{"refund":50000000000,"perSecond":2107479999999967300,"name":"PecanPieButter","limited":true,"glaze":""}
+PecanPie info	{"hiddenAfter":1796342400,"incomeType":"MultBest","rarity":"Limited","income":0.95,"price":500000000000,"name":"PecanPieButter","waxDuration":15,"displayName":"Pecan Pie Butter"}
+reply keys	state,ok
