@@ -425,18 +425,39 @@ S.buy_quest_short_cash = function()
   expect(W.pulls == 1, "it rolls the lever instead")
 end
 
-S.shop_alt_wax = function()
+S.shop_alt_xp_only = function()
   local W = world({ waxing = 4, points = 420, tasks = { q("pull50", "pull", 10, 0) },
     shop = { daily = { { id = "d_finish", kind = "finish", price = 120 }, { id = "d_wax15", kind = "perk", perk = "wax", minutes = 15, price = 300 } },
-      list = { { id = "cash1", kind = "income", price = 60 }, { id = "xp300", kind = "xp", price = 200 } } } })
+      list = { { id = "cash1", kind = "income", price = 60 }, { id = "xp300", kind = "xp", amount = 300, price = 200 } } } })
   W.T.refreshClan()
   W.T.guildShop()
-  expect(W.bought == "d_wax15", "Speedy Wax while 4 waxes run (" .. tostring(W.bought) .. ")")
-  W.bought = nil
-  CLOCK = CLOCK + 100
-  W.T.guildShop()
-  expect(W.bought == nil, "not again while it lasts, and no Guild XP under 300 left over")
+  expect(W.bought == "xp300", "an alt spends its points on Guild XP only, not Speedy Wax (" .. tostring(W.bought) .. ")")
   expect(not called("ClanRequest", "refresh"), "never the paid Refresh")
+end
+S.shop_alt_best_xp_first = function()
+  local W = world({ points = 900, tasks = {},
+    shop = { daily = {}, list = { { id = "xp300", kind = "xp", amount = 300, price = 200 }, { id = "xp1000", kind = "xp", amount = 1000, price = 600 } } } })
+  W.T.refreshClan()
+  W.T.guildShop()
+  expect(W.bought == "xp1000", "the Big Guild XP Gift first (more XP a point) (" .. tostring(W.bought) .. ")")
+end
+S.shop_choice_file = function()
+  local W = world({ waxing = 4, points = 900, tasks = {},
+    shop = { daily = { { id = "d_wax15", kind = "perk", perk = "wax", minutes = 15, price = 300 } },
+      list = { { id = "xp300", kind = "xp", amount = 300, price = 200 }, { id = "luckParty", kind = "perk", perk = "luck", party = true, price = 800 }, { id = "luck10", kind = "perk", perk = "luck", price = 300 } } } })
+  FS["SAB/team/shop_FlamedYou2.txt"] = "wax"
+  W.T.refreshClan()
+  W.T.guildShop()
+  expect(W.bought == "d_wax15", "a choice file: only what it names (" .. tostring(W.bought) .. ")")
+  FS["SAB/team/shop_FlamedYou2.txt"] = "none"
+  W.bought = nil CLOCK = CLOCK + 100
+  W.T.guildShop()
+  expect(W.bought == nil, "\"none\": nothing")
+  FS["SAB/team/shop_FlamedYou2.txt"] = "luck"
+  W.bought = nil CLOCK = CLOCK + 100
+  W.T.guildShop()
+  expect(W.bought == "luck10", "\"luck\": the plain Lucky Pulls, not the party (" .. tostring(W.bought) .. ")")
+  FS["SAB/team/shop_FlamedYou2.txt"] = nil
 end
 
 S.shop_alt_xp_and_never_finish = function()
@@ -444,7 +465,7 @@ S.shop_alt_xp_and_never_finish = function()
     shop = { daily = { { id = "d_finish", kind = "finish", price = 120 }, { id = "d_xp600", kind = "xp", price = 350 } }, list = { { id = "waxParty", kind = "perk", perk = "wax", price = 900, party = true, exclusive = true } } } })
   W.T.refreshClan()
   W.T.guildShop()
-  expect(W.bought == "d_xp600", "Guild XP with what is over 300 (" .. tostring(W.bought) .. ")")
+  expect(W.bought == "d_xp600", "Guild XP (" .. tostring(W.bought) .. ")")
   expect(not called("ClanRequest", "finish"), "no Free Finish (it would need the blocked wax-offer remote)")
 end
 
