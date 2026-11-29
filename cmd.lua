@@ -1,10 +1,11 @@
---id:1795927917287
+--id:1795927952316
 --to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local C = SAB.CFG
-local F = T.bestFill and T.bestFill() or {}
-local w = {} for k in pairs(C.WaxOk or {}) do w[#w + 1] = k end table.sort(w)
-local n = {} for k in pairs(SAB.IX and SAB.IX.need or {}) do n[#n + 1] = k end table.sort(n)
-local L = {} for i = math.max(1, #T.log - 6), #T.log do L[#L + 1] = T.log[i] end
-print(B.me, "best", tostring(T.BEST), "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "entries", tostring(F.entries), "| NoWax", tostring(C.NoWax), "| WaxOk", table.concat(w, ","),
-  "| AutoIndex", tostring(C.AutoIndex), "| need", table.concat(n, ","), "| status", tostring(SAB.S.reason):sub(1, 70), "| mode", tostring(T.mode), "| log:", table.concat(L, " / "):sub(1, 900))
+local NR = getgenv().SAB_NOROBUX or {}
+local last = tostring(NR.last)
+local id = tonumber(last:match("#(%d+)"))
+local info = ""
+if id then local ok, i = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(id, Enum.InfoType.Product) end) info = ok and i and (tostring(i.Name) .. " / " .. tostring(i.PriceInRobux) .. " R$") or "?" end
+local SAB = getgenv().SAB
+local lines = {}
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ROBUX") then lines[#lines+1] = t end end
+print(B.me, "blocked", NR.n, "last", last, info, "| log:", table.concat(lines, " || "):sub(1, 400))
