@@ -1,0 +1,6 @@
+#1795959589085 FlamedYou2 ERROR in 3.08s
+ERROR: cmd1795959589085:8: missing argument #1 to 'collectgarbage' (string expected)
+loadstring:456
+cmd1795959589085:8
+loadstring:456
+loadstring:456 function runCmd
