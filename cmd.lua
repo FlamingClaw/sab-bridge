@@ -1,5 +1,17 @@
---id:1795977199875
---to:o_oFlame3
-local G = getgenv().SAB_GIVEBACK or {}
+--id:1795977211048
+--to:all
 local T = getgenv().SAB_TEAM
-print(B.me, "giveback:", tostring(G.msg), "done", tostring(G.done), "| trade active", tostring(T.tr.active), "| pet auto", tostring(T.pet.auto))
+local SAB = getgenv().SAB
+local d = SAB.PX.data()
+local team = {}
+for _, tm in ipairs(d.teams or {}) do for _, id in ipairs(tm.pets or {}) do team[tostring(id)] = true end end
+for _, id in ipairs(d.equipped or {}) do team[tostring(id)] = true end
+local c, ct = {}, {}
+for _, p in ipairs(d.pets or {}) do
+  if p.variant == "Huge" and T.isHigh(p.name) then
+    c[p.name] = (c[p.name] or 0) + 1
+    if team[tostring(p.id)] then ct[p.name] = (ct[p.name] or 0) + 1 end
+  end
+end
+local l = {} for n, k in pairs(c) do l[#l + 1] = n .. "=" .. k .. "(team " .. (ct[n] or 0) .. ")" end table.sort(l)
+print(B.me, "pets", #(d.pets or {}), "/", d.maxOwned, "| trade active", tostring(T.tr.active), "| Exotic/Cosmic Huges:", table.concat(l, ", "))
