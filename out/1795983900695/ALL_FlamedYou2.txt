@@ -1,0 +1,17 @@
+#1795983900695 FlamedYou2 OK in 0.00s
+FlamedYou2	HideHud	false	NoRender	true	| guis:	TopbarCentered=10,MainGui=0,ServerGui=-1,AdminShow=3,SettingsScreen=1,IntroCutscene=50(off),BoardHideScreen=50,CampfireScreen=2,VirtualCursorGui=1000,PlayerFreecam=60,Cmdr=1000,PlotStash=0(off),SABFarmGui=999,SABToggle=1000,ExpressivePromptsGui=0,WeatherBanner=-1,TopbarCenteredClipped=11,TopbarStandardClipped=11,TopbarStandard=10,HelpNoteGui=5,SABBlack=998
+
+#1795983900695 Lightning_God121 OK in 0.00s
+Lightning_God121	HideHud	false	NoRender	true	| guis:	TopbarCentered=10,MainGui=0,ServerGui=-1,AdminShow=3,SettingsScreen=1,IntroCutscene=50(off),BoardHideScreen=50,CampfireScreen=2,VirtualCursorGui=1000,PlayerFreecam=60,Cmdr=1000,PlotStash=0(off),ExpressivePromptsGui=0,SABFarmGui=999,SABToggle=1000,WeatherBanner=-1,TopbarCenteredClipped=11,TopbarStandardClipped=11,TopbarStandard=10,SABBlack=998,HelpNoteGui=5
+
+#1795983900695 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	HideHud	false	NoRender	true	| guis:	TopbarCentered=10,MainGui=0,ServerGui=-1,AdminShow=3,SettingsScreen=1,IntroCutscene=50(off),BoardHideScreen=50,CampfireScreen=2,VirtualCursorGui=1000,PlayerFreecam=60,Cmdr=1000,PlotStash=0(off),ExpressivePromptsGui=0,SABFarmGui=999,SABToggle=1000,WeatherBanner=-1,TopbarCenteredClipped=11,TopbarStandardClipped=11,TopbarStandard=10,HelpNoteGui=5,SABBlack=998
+
+#1795983900695 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	HideHud	false	NoRender	true	| guis:	TopbarCentered=10,MainGui=0,ServerGui=-1,AdminShow=3,SettingsScreen=1,IntroCutscene=50(off),BoardHideScreen=50,CampfireScreen=2,VirtualCursorGui=1000,PlayerFreecam=60,Cmdr=1000,PlotStash=0(off),ExpressivePromptsGui=0,SABFarmGui=999,SABToggle=1000,WeatherBanner=-1,TopbarCenteredClipped=11,TopbarStandardClipped=11,TopbarStandard=10,HelpNoteGui=5,SABBlack=998
+
+#1795983900695 o_oFlame3 OK in 0.00s
+o_oFlame3	HideHud	false	NoRender	true	| guis:	TopbarCentered=10,MainGui=0,ServerGui=-1,AdminShow=3,SettingsScreen=1,IntroCutscene=50(off),BoardHideScreen=50,CampfireScreen=2,VirtualCursorGui=1000,PlayerFreecam=60,Cmdr=1000,PlotStash=0(off),SABFarmGui=999,SABToggle=1000,ExpressivePromptsGui=0,WeatherBanner=-1,TopbarCenteredClipped=11,TopbarStandardClipped=11,TopbarStandard=10,SABBlack=998
+
+#1795983900695 trashgame6o9 OK in 0.00s
+trashgame6o9	HideHud	false	NoRender	true	| guis:	SABToggle=1000,MainGui=0,ServerGui=-1,AdminShow=3,SettingsScreen=1,IntroCutscene=50(off),BoardHideScreen=50,CampfireScreen=2,VirtualCursorGui=1000,PlayerFreecam=60,Cmdr=1000,PlotStash=0(off),ExpressivePromptsGui=0,WeatherBanner=-1,TopbarCenteredClipped=11,TopbarStandardClipped=11,TopbarStandard=10,TopbarCentered=10,SABFarmGui=999,HelpNoteGui=5,SABBlack=998
