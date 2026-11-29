@@ -1137,6 +1137,21 @@ S.best_only_guild = function()
   expect(W2.givenTo and W2.givenTo[1] == "FlamedYou2:CroissantButter", "to FlamedYou2 first (" .. tostring(W2.givenTo and W2.givenTo[1]) .. ")")
 end
 
+S.best_only_crate_gate = function()
+  -- (no CrateInfo in this stand-in: a crate costs 0 here, the best butter - the Croissant - 5e18)
+  local W = world({ best = true, cash = 1e18, noGuild = true })
+  expect(not W.T.crateOk("BakeShopCrate"), "short of the best butter's price: no crate is opened")
+  local W2 = world({ best = true, cash = 6e18, noGuild = true })
+  expect(W2.T.crateOk("BakeShopCrate"), "with it: crates open")
+  W.SAB.CR = { wanted = function(n) return n == "BakeShopCrate" end }
+  W.T.crateGate()
+  expect(W.SAB.CR.wanted("BakeShopCrate") == false and W.SAB.CR._teamOrig ~= nil, "CHURN's crate check is held by it")
+  W.T.stop()
+  expect(W.SAB.CR.wanted("BakeShopCrate") == true and W.SAB.CR._teamOrig == nil, "a stop puts CHURN's own back")
+  local W3 = world({ cash = 1e18, noGuild = true })
+  expect(W3.T.crateOk("BakeShopCrate"), "the old rules: no gate")
+end
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
