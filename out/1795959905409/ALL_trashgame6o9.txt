@@ -1,0 +1,17 @@
+#1795959905409 FlamedYou2 OK in 0.05s
+FlamedYou2	polls	3	retargets	1	| floors	-1000	| cached tc	true	same as first	true
+
+#1795959905409 Lightning_God121 OK in 0.09s
+Lightning_God121	polls	3	retargets	1	| floors	-1000	| cached tc	true	same as first	true
+
+#1795959905409 PINKYSAYSG OK in 0.10s
+PINKYSAYSG	polls	3	retargets	1	| floors	-1000	| cached tc	true	same as first	true
+
+#1795959905409 Trashgame6o9o OK in 0.04s
+Trashgame6o9o	polls	3	retargets	1	| floors	-1000	| cached tc	true	same as first	true
+
+#1795959905409 o_oFlame3 OK in 0.05s
+o_oFlame3	polls	3	retargets	1	| floors	-1000	| cached tc	true	same as first	true
+
+#1795959905409 trashgame6o9 OK in 0.07s
+trashgame6o9	polls	3	retargets	1	| floors	-1000	| cached tc	true	same as first	true
