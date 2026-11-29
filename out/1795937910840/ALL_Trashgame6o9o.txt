@@ -1,0 +1,17 @@
+#1795937910840 FlamedYou2 OK in 0.00s
+FlamedYou2	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	12/70	| stations	24	| fps	15	| mem	795.6015625	| robux blocked	2
+
+#1795937910840 Lightning_God121 OK in 0.00s
+Lightning_God121	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Dragonfruit Butter [Celestial] - not ticked (sold out	| pets	12/70	| stations	24	| fps	15	| mem	816.51953125	| robux blocked	2
+
+#1795937910840 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v33	| team err	0	| CHURN ERR	0		| running	false	| status:	on pad: Cinnamon Roll Butter [Picnic] - not ticked	| pets	12/70	| stations	24	| fps	15	| mem	609.11328125	| robux blocked	0
+
+#1795937910840 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $1.4Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	14	| mem	759.0546875	| robux blocked	0
+
+#1795937910840 o_oFlame3 OK in 0.00s
+o_oFlame3	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	97/240	| stations	24	| fps	15	| mem	906.72265625	| robux blocked	2
+
+#1795937910840 trashgame6o9 OK in 0.00s
+trashgame6o9	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $5.81Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	15	| mem	683.17578125	| robux blocked	2
