@@ -1,0 +1,17 @@
+#1795927087375 FlamedYou2 OK in 0.14s
+FlamedYou2	best	blueberrypie	| fill	0/150	entries	150	| NoWax	false	| WaxOk		| AutoIndex	true	| need	blueberrypie,brownie,pizza	| status	on pad: Mochi Butter [Mythic] - not ticked	| mode	best only: blueberrypie, campfire on	| log:	22:36:33 TEAM v32: FlamedYou2 as alt / 22:36:33 TEAM: daily reward - table: 0x1524b207dd9b8f32
+
+#1795927087375 Lightning_God121 OK in 0.13s
+Lightning_God121	best	blueberrypie	| fill	0/150	entries	150	| NoWax	false	| WaxOk		| AutoIndex	true	| need	blueberrypie,brownie,cupcake,pizza	| status	on pad: Blossom Butter [Legendary] - not ticked	| mode	best only: blueberrypie, campfire on	| log:	22:36:33 TEAM v32: Lightning_God121 as alt / 22:36:33 TEAM: daily reward - table: 0x343d77e4959ea345
+
+#1795927087375 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	best	blueberrypie	| fill	1/150	entries	150	| NoWax	false	| WaxOk		| AutoIndex	true	| need	cupcake,pizza	| status	on pad: Crème Brûlée Butter [Dream] - not ticked	| mode	best only: blueberrypie, campfire on	| log:	22:36:34 TEAM v32: PINKYSAYSG as alt / 22:36:34 TEAM: daily reward - table: 0xcadc8236e3608387
+
+#1795927087375 Trashgame6o9o OK in 0.14s
+Trashgame6o9o	best	blueberrypie	| fill	0/150	entries	150	| NoWax	false	| WaxOk		| AutoIndex	true	| need	blueberrypie,brownie,pizza	| status	on pad: Mint Choco Butter [Divine] - not ticked	| mode	best only: blueberrypie, campfire on	| log:	22:36:34 TEAM v32: Trashgame6o9o as alt / 22:36:34 TEAM: daily reward - table: 0xa872903b35a26176
+
+#1795927087375 o_oFlame3 OK in 0.00s
+o_oFlame3	best	blueberrypie	| fill	1/150	entries	150	| NoWax	true	| WaxOk	blueberrypie,brownie,cupcake,pizza	| AutoIndex	false	| need	blueberrypie,brownie,cupcake,pizza	| status	0 free stations (24/24 busy) - waiting for wax	| mode	feeding FlamedYou2	| log:	22:36:33 TEAM v32: o_oFlame3 as main / 22:36:33 TEAM: daily reward - table: 0x65c2f6e116743dfe / 22:36:33 TEAM: rolling for FlamedYou2 (1 free station(s), $4.6e+22)
+
+#1795927087375 trashgame6o9 OK in 0.13s
+trashgame6o9	best	blueberrypie	| fill	0/150	entries	150	| NoWax	false	| WaxOk		| AutoIndex	true	| need	blueberrypie,brownie,cupcake	| status	on pad: Strawberry Croissant Butter [Bakery] - not ticked	| mode	best only: blueberrypie, campfire on	| log:	22:36:33 TEAM v32: trashgame6o9 as alt / 22:36:33 TEAM: daily reward - table: 0xeecc8390113e75eb
