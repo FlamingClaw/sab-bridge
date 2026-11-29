@@ -1,3 +1,7 @@
---id:1795932037070
+--id:1795932094813
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/93a6f25a26941a087eb3c90033076c73c6469881/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local CR = SAB.CR
+local w = CR and CR.wanted and CR.wanted("BakeShopCrate")
+print(B.me, "gate", tostring(CR and CR._teamOrig ~= nil), "| BakeShop wanted now", tostring(w), "| crateOk", tostring(T.crateOk("BakeShopCrate")),
+  "| price", T.cratePrice("BakeShopCrate"), "| cash", T.money(), "| status", tostring(SAB.S.reason):sub(1, 60))
