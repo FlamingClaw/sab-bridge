@@ -153,7 +153,7 @@ local function world(o)
   o = o or {}
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, 1795713000
-  GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {} }
+  GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow }
   local W = { o = o }
   local game = new("DataModel", "game")
   local Players = new("Players", "Players", game)
@@ -959,7 +959,7 @@ local function bigAlt(nm, n, extra) -- an alt with n pets (of 60) and some of it
   return { name = nm, goal = "", pets = n, petsJson = petsJ(l) }
 end
 S.mainstock_exotic_huges_flamed_first = function()
-  local W = world({ me = "o_oFlame3",
+  local W = world({ flow = "alts", me = "o_oFlame3",
     myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("e3", "Snail", "Huge"), P("w1", "StarWhale", "Huge"), P("w2", "StarWhale", "Huge") }),
     peers = { bigAlt("PINKYSAYSG", 5), bigAlt("FlamedYou2", 20) } })
   W.T.econ = W.T.econCompute()
@@ -969,14 +969,14 @@ S.mainstock_exotic_huges_flamed_first = function()
   expect(not to.w1 and not to.w2, "the Huge Star Whales stay on the main")
 end
 S.mainstock_flamed_full_then_others = function()
-  local W = world({ me = "o_oFlame3",
+  local W = world({ flow = "alts", me = "o_oFlame3",
     myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge") }),
     peers = { bigAlt("FlamedYou2", 54), bigAlt("PINKYSAYSG", 10) } })
   W.T.econ = W.T.econCompute()
   local d = W.T.designate(W.T.inventory(W.myPets), {})
   local to = {} for _, x in ipairs(d) do to[x.id] = x.alt end
   expect(to.e1 == "PINKYSAYSG" and to.e2 == "PINKYSAYSG", "FlamedYou2 full (it keeps 5 free): the next alt")
-  local W2 = world({ me = "o_oFlame3", myPets = mainPets({ P("e1", "Eagle", "Huge") }), peers = { bigAlt("FlamedYou2", 55), bigAlt("PINKYSAYSG", 56) } })
+  local W2 = world({ flow = "alts", me = "o_oFlame3", myPets = mainPets({ P("e1", "Eagle", "Huge") }), peers = { bigAlt("FlamedYou2", 55), bigAlt("PINKYSAYSG", 56) } })
   W2.T.econ = W2.T.econCompute()
   local d2 = W2.T.designate(W2.T.inventory(W2.myPets), {})
   expect(#d2 == 0, "every alt full: the Exotic Huge stays on the main")
@@ -998,18 +998,38 @@ S.mainstock_kept_on_main = function()
   expect(mv:find("fu1", 1, true) ~= nil, "an alt's spare Unicorn Big comes to the main for its 15 (" .. mv .. ")")
 end
 S.mainstock_keeps_what_it_had = function()
-  local W = world({ me = "o_oFlame3", mainkeep = { Eagle = 2 },
+  local W = world({ flow = "alts", me = "o_oFlame3", mainkeep = { Eagle = 2 },
     myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("e3", "Eagle", "Huge") }),
     peers = { bigAlt("FlamedYou2", 10) } })
   W.T.econ = W.T.econCompute()
   local d = W.T.designate(W.T.inventory(W.myPets), {})
   expect(#d == 1 and d[1].alt == "FlamedYou2", "the main keeps the 2 Huge Eagles it had; only the new one goes (" .. #d .. ")")
-  local W2 = world({ me = "o_oFlame3", mainkeep = { Eagle = 2 }, myPets = mainPets({ P("e1", "Eagle", "Huge") }), peers = { bigAlt("FlamedYou2", 10) } })
+  local W2 = world({ flow = "alts", me = "o_oFlame3", mainkeep = { Eagle = 2 }, myPets = mainPets({ P("e1", "Eagle", "Huge") }), peers = { bigAlt("FlamedYou2", 10) } })
   W2.T.econ = W2.T.econCompute()
   expect(#W2.T.designate(W2.T.inventory(W2.myPets), {}) == 0, "below what it had: nothing goes")
 end
+S.exotic_flow_main = function()
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("s1", "Snail", "Huge") }),
+    peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Huge" } }), bigAlt("PINKYSAYSG", 5) } })
+  W.T.econ = W.T.econCompute()
+  local mv = {} for _, id in ipairs(W.T.econ.move.FlamedYou2 or {}) do mv[id] = true end
+  expect(mv.fe and mv.fb and mv.fw, "flip: an alt's spare Exotic Huge, Exotic Big and Star Whale all come to the main")
+  local d = W.T.designate(W.T.inventory(W.myPets), {})
+  expect(#d == 0, "and the main's Exotic Huges stay on the main (" .. #d .. " handed out)")
+end
+S.exotic_flow_main_full = function()
+  local list = {}
+  for i = 1, 205 do list[#list + 1] = P("r" .. i, "Eagle", "Huge") end
+  local mp = mainPets(list) mp.maxOwned = 210
+  local W = world({ me = "o_oFlame3", myPets = mp, peers = { bigAlt("FlamedYou2", 10, { { "fb", "Eagle", "Big" } }) } })
+  W.T.econ = W.T.econCompute()
+  W.T.pet.nextAt = 0
+  W.T.petTick()
+  local t = lastTrade()
+  expect(not t or #t.give == 0, "the main full: nothing more comes in (it stays on the alts)")
+end
 S.mainstock_alt_moves = function()
-  local W = world({ me = "o_oFlame3", myPets = mainPets({}),
+  local W = world({ flow = "alts", me = "o_oFlame3", myPets = mainPets({}),
     peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Huge" } }) } })
   W.T.econ = W.T.econCompute()
   local mv = {} for _, id in ipairs(W.T.econ.move.FlamedYou2 or {}) do mv[id] = true end
@@ -1022,7 +1042,7 @@ S.mainstock_full_main_still_hands_out = function()
   for i = 1, 205 do list[#list + 1] = P("r" .. i, "Kangaroo") end
   list[#list + 1] = P("e1", "Eagle", "Huge")
   local mp = mainPets(list) mp.maxOwned = 210
-  local W = world({ me = "o_oFlame3", myPets = mp, peers = { bigAlt("FlamedYou2", 10, { { "fb", "Eagle", "Big" } }) } })
+  local W = world({ flow = "alts", me = "o_oFlame3", myPets = mp, peers = { bigAlt("FlamedYou2", 10, { { "fb", "Eagle", "Big" } }) } })
   W.T.econ = W.T.econCompute()
   W.T.pet.nextAt = 0
   W.T.petTick()

@@ -2811,6 +2811,23 @@ S.build_teams = function()
     sim(60)
     expect(W.equipCalls == calls, "no churn: nothing rebuilt again when nothing changed")
 end
+S.build_huge_over_big = function() -- a capped boost: 2 Huge Capybara score no better than Huge + Big, the Huge still goes in
+    local W, SAB = fuseWorld()
+    W.pd.pets = { { id = "h1", name = "Capybara", variant = "Huge", gender = "F", ageSeconds = 0 },
+        { id = "h2", name = "Capybara", variant = "Huge", gender = "F", ageSeconds = 0 },
+        { id = "b1", name = "Capybara", variant = "Big", gender = "F", ageSeconds = 0 } }
+    W.pd.slots = 2
+    W.pd.teams = { { name = "full", pets = { "h1", "b1" } } }
+    W.player:SetAttribute("PetsData", JSON.enc(W.pd))
+    local function fullChange()
+        for _, ch in ipairs(SAB.FU.plan()) do if ch.team == "full" then return table.concat(ch.ids, ",") end end
+    end
+    local c = fullChange()
+    expect(c and c:find("h2", 1, true) and c:find("h1", 1, true) and not c:find("b1", 1, true), "the full team is rebuilt with both Huges (" .. tostring(c) .. ")")
+    SAB.CFG.HugeFirst = false
+    expect(fullChange() == nil, "HugeFirst off: a tie keeps the Big worn (as before)")
+    SAB.CFG.HugeFirst = true
+end
 S.fuse_plan = function() -- the plan: the best teams with every pet in every size
     local W, SAB = fuseWorld()
     W.player:SetAttribute("FusePass", true)
