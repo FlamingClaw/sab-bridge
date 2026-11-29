@@ -1,21 +1,34 @@
---id:1795925714277
---to:all
+--id:1795925768512
+--to:o_oFlame3
 local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local SI = require(game:GetService("ReplicatedStorage").Modules.SquishyInfo)
-local C = SAB.CFG
-local ws = SAB.S.plot:FindFirstChild("WaxStations")
-local wax = {}
-for _, s in ipairs(ws:GetChildren()) do
-  if s:GetAttribute("HasSquishy") then
-    local nm = "?"
-    for _, d in ipairs(s:GetDescendants()) do if d:IsA("Model") and SI[d.Name] then nm = d.Name:gsub("Butter$", "") break end end
-    wax[nm] = (wax[nm] or 0) + 1
+local RS = game:GetService("ReplicatedStorage")
+local SI = require(RS.Modules.SquishyInfo)
+local known = { Common=1, Rare=1, Epic=1, Legendary=1, Mythic=1, Celestial=1, Divine=1, Dream=1, ["Sugar Rush"]=1, Picnic=1, Dotonbori=1, Limited=1 }
+local rc, newr = {}, {}
+local n = 0
+for name, v in pairs(SI) do
+  if type(v) == "table" then
+    n = n + 1
+    local r = tostring(v.rarity)
+    rc[r] = (rc[r] or 0) + 1
+    if not known[r] then newr[#newr + 1] = name .. "=" .. r end
   end
 end
-local wl = {} for n, c in pairs(wax) do wl[#wl+1] = c .. " " .. n end table.sort(wl)
-local P, Cn = T.pass, T.clan
-local df = SI.DragonfruitButter
-print(B.me, "mode:", T.mode, "| NoWax", tostring(C.NoWax), "WaxOk", tostring(C.WaxOk and "sushi"), "| inc", LP:GetAttribute("IncomePerSecond"), "| cash", LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value,
-  "| pass r" .. tostring(P.rank) .. " " .. tostring(P.points) .. " open " .. tostring(P.open), "| guild", Cn.inClan and (Cn.done .. "/" .. Cn.n) or "none", "| waxing:", table.concat(wl, ", "),
-  B.me == "o_oFlame3" and ("| Dragonfruit " .. tostring(df and df.rarity) .. " " .. tostring(df and df.income)) or "", "| pets:", T.pet.msg, "| lim:", T.lim.msg)
+local rl = {} for r, c in pairs(rc) do rl[#rl + 1] = r .. ":" .. c end table.sort(rl)
+local lim = {}
+for k in pairs(SAB.IX and SAB.IX.limNames or {}) do lim[#lim + 1] = k end
+for k in pairs(T.LIMITED or {}) do lim[#lim + 1] = "T:" .. k end
+table.sort(lim)
+local cfg = {}
+for _, m in ipairs(RS.Modules:GetDescendants()) do
+  if m:IsA("ModuleScript") and m.Name:match("^%u%a+Config$") then
+    local ok, c = pcall(require, m)
+    if ok and type(c) == "table" and (c.freeButter or c.paidButter) then
+      cfg[#cfg + 1] = m.Name .. "{free=" .. tostring(c.freeButter) .. ",paid=" .. tostring(c.paidButter) .. "}"
+    end
+  end
+end
+local limSI = {}
+for name, v in pairs(SI) do if type(v) == "table" and (v.rarity == "Limited" or v.limited) then limSI[#limSI + 1] = name end end
+print(B.me, "| SI count", n, "| rarities", table.concat(rl, " "), "| NEW rarities:", #newr > 0 and table.concat(newr, ","):sub(1, 400) or "none",
+  "| limNames", table.concat(lim, ","), "| cfg", table.concat(cfg, " "), "| SI limited", table.concat(limSI, ","))
