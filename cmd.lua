@@ -1,14 +1,14 @@
---id:1795960031079
+--id:1795960044857
 --to:FlamedYou2
-local St = game:GetService("Stats")
-local tags = {}
-for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
-  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
-  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
+local rows = {}
+for _, c in ipairs(workspace:GetChildren()) do
+  local n = #c:GetDescendants()
+  if n > 500 then
+    local sub = {}
+    for _, s in ipairs(c:GetChildren()) do local m = #s:GetDescendants() if m > 1500 then sub[#sub + 1] = s.Name .. "=" .. m end end
+    rows[#rows + 1] = { n = n, t = c.Name .. "(" .. c.ClassName .. ")=" .. n .. (#sub > 0 and (" [" .. table.concat(sub, ","):sub(1, 300) .. "]") or "") }
+  end
 end
-local inst = 0
-pcall(function() inst = #workspace:GetDescendants() end)
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
-  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
-  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
+table.sort(rows, function(a, b) return a.n > b.n end)
+local out = {} for i = 1, math.min(8, #rows) do out[#out + 1] = rows[i].t end
+print(B.me, "total", #workspace:GetDescendants(), "|", table.concat(out, " | "))
