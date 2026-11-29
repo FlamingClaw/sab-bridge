@@ -2811,6 +2811,15 @@ S.fuse_plan = function() -- the plan: the best teams with every pet in every siz
     local hugeAny = false
     for _, g in pairs(plan or {}) do if g.Huge > 0 then hugeAny = true end end
     expect(hugeAny, "it plans Huges")
+    local small = 0
+    for _, g in pairs(plan or {}) do small = small + (g[""] or 0) + (g.Big or 0) end
+    expect(small == 0, "every team is Huges only (DreamAllHuge, the user Nov 29): no regular or Big in the plan (" .. small .. ")")
+    SAB.CFG.DreamAllHuge = false
+    local plan2 = SAB.FU.dream()
+    local small2 = 0
+    for _, g in pairs(plan2 or {}) do small2 = small2 + (g[""] or 0) + (g.Big or 0) end
+    expect(small2 > 0, "switched off: the thrifty plan (Bigs where a Huge adds nothing) as before (" .. small2 .. ")")
+    SAB.CFG.DreamAllHuge = true
     expect(SAB.FU.need() == 3 and SAB.FU.unit("Huge") == 9, "Fuse Pass: 3 a fuse, a Huge is 9 copies")
     W.player:SetAttribute("FusePass", false)
     expect(SAB.FU.need() == 7 and SAB.FU.unit("Huge") == 49, "without it: 7, a Huge is 49")
