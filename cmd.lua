@@ -1,6 +1,10 @@
---id:1795927046410
+--id:1795927087375
 --to:all
-local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
-local t = {} for k, v in pairs(SAB.CFG.Targets) do if v then t[#t+1] = k end end table.sort(t)
-local e = 0 for _, l in ipairs(T.log) do if l:lower():find("error") then e = e + 1 end end
-print(B.me, "takes", tostring(T.takes), "| targets", table.concat(t, ","), "| Best", SAB.CFG.Best, "| free", tostring(T.peers and nil), "| mode", T.mode, "| errors", e)
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local C = SAB.CFG
+local F = T.bestFill and T.bestFill() or {}
+local w = {} for k in pairs(C.WaxOk or {}) do w[#w + 1] = k end table.sort(w)
+local n = {} for k in pairs(SAB.IX and SAB.IX.need or {}) do n[#n + 1] = k end table.sort(n)
+local L = {} for i = math.max(1, #T.log - 6), #T.log do L[#L + 1] = T.log[i] end
+print(B.me, "best", tostring(T.BEST), "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "entries", tostring(F.entries), "| NoWax", tostring(C.NoWax), "| WaxOk", table.concat(w, ","),
+  "| AutoIndex", tostring(C.AutoIndex), "| need", table.concat(n, ","), "| status", tostring(SAB.S.reason):sub(1, 70), "| mode", tostring(T.mode), "| log:", table.concat(L, " / "):sub(1, 900))
