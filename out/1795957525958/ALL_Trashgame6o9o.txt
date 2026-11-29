@@ -1,0 +1,17 @@
+#1795957525958 FlamedYou2 OK in 0.00s
+FlamedYou2	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	12/70	| stations	24	| fps	14	| mem	970.48046875	| robux blocked	2
+
+#1795957525958 Lightning_God121 OK in 0.00s
+Lightning_God121	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	buy did not go through - have $9.82Sx, again in 3s	| pets	12/70	| stations	24	| fps	15	| mem	856.91796875	| robux blocked	0
+
+#1795957525958 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $3.65Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	14	| mem	651.4921875	| robux blocked	0
+
+#1795957525958 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Boba Butter [Mythic] - not ticked	| pets	12/70	| stations	24	| fps	15	| mem	757.390625	| robux blocked	0
+
+#1795957525958 o_oFlame3 OK in 0.00s
+o_oFlame3	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Breakfast Butter [Picnic] - not ticked (sold out)	| pets	123/240	| stations	24	| fps	14	| mem	810.55078125	| robux blocked	2
+
+#1795957525958 trashgame6o9 OK in 0.00s
+trashgame6o9	team v34	| team err	0	| CHURN ERR	0		| running	false	| status:	on pad: Cotton Candy Butter [Mythic] - not ticked	| pets	12/70	| stations	24	| fps	14	| mem	659.75	| robux blocked	0
