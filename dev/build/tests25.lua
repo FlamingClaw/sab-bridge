@@ -2167,10 +2167,19 @@ S.perf_hud = function()
 end
 S.perf_render_fps = function()
     local W, SAB = perfWorld()
+    local pg = W.player:FindFirstChild("PlayerGui")
     click(SAB.U.pfRender)
     expect(W.render3d == false, "STOP 3D stops the 3D view")
+    local bl = pg:FindFirstChild("SABBlack")
+    expect(bl and bl.DisplayOrder < 999 and bl:FindFirstChild("Black"), "and shows black (under CHURN's window) instead of Roblox's white")
     click(SAB.U.pfRender)
     expect(W.render3d == true, "and starts it again")
+    expect(pg:FindFirstChild("SABBlack") == nil, "the black goes with it")
+    SAB.CFG.RenderBlack = false
+    click(SAB.U.pfRender)
+    expect(W.render3d == false and pg:FindFirstChild("SABBlack") == nil, "RenderBlack off: the white view as before")
+    click(SAB.U.pfRender)
+    SAB.CFG.RenderBlack = true
     local seen = {}
     for _ = 1, 4 do click(SAB.U.pfFps) seen[#seen + 1] = tostring(FPS_CAP) end
     expect(table.concat(seen, ",") == "30,15,10,60", "FPS CAP steps 30, 15, 10, back to the game's 60: " .. table.concat(seen, ","))
@@ -2218,6 +2227,7 @@ S.perf_kill = function()
     sim(1)
     expect(W.bb1.Enabled and W.mainGui.Enabled and W.render3d and FPS_CAP == 60 and W.blur.Enabled,
         "KILL puts the game back exactly as it was")
+    expect(W.player:FindFirstChild("PlayerGui"):FindFirstChild("SABBlack") == nil, "KILL takes the black screen away too")
 end
 
 S.team_full = function() -- every station busy: the FULL team (money + stir); a free station: NORMAL again
