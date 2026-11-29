@@ -1,9 +1,17 @@
---id:1795976995133
---to:o_oFlame3
+--id:1795977045171
+--to:all
 local T = getgenv().SAB_TEAM
-T.pet.auto = false
-T.pet.nextAt = os.clock() + 1e9
-local d = getgenv().SAB.PX.data()
-local L = {}
-for i = math.max(1, #T.log - 12), #T.log do if tostring(T.log[i]):find("TRADE", 1, true) or tostring(T.log[i]):find("FUSE", 1, true) then L[#L + 1] = T.log[i] end end
-print(B.me, "pet trading OFF | trade active", tostring(T.tr.active), "| main pets", #(d.pets or {}), "| log:", table.concat(L, " / "):sub(1, 1500))
+local SAB = getgenv().SAB
+local d = SAB.PX.data()
+local team = {}
+for _, tm in ipairs(d.teams or {}) do for _, id in ipairs(tm.pets or {}) do team[tostring(id)] = true end end
+for _, id in ipairs(d.equipped or {}) do team[tostring(id)] = true end
+local c, ct = {}, {}
+for _, p in ipairs(d.pets or {}) do
+  if p.variant == "Huge" and T.isHigh(p.name) then
+    c[p.name] = (c[p.name] or 0) + 1
+    if team[tostring(p.id)] then ct[p.name] = (ct[p.name] or 0) + 1 end
+  end
+end
+local l = {} for n, k in pairs(c) do l[#l + 1] = n .. "=" .. k .. "(team " .. (ct[n] or 0) .. ")" end table.sort(l)
+print(B.me, "pets", #(d.pets or {}), "/", d.maxOwned, "| trade active", tostring(T.tr.active), "| Exotic/Cosmic Huges:", table.concat(l, ", "))
