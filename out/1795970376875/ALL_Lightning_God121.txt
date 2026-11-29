@@ -1,0 +1,17 @@
+#1795970376875 FlamedYou2 OK in 0.00s
+FlamedYou2	team v36	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Strawberry Daifuku Butter [Divine] - not ticked	| pets	12/70	| stations	24	| fps	15	| mem	789.8984375	| robux blocked	2
+
+#1795970376875 Lightning_God121 OK in 0.00s
+Lightning_God121	team v36	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $6.43Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	14	| mem	785.8984375	| robux blocked	0
+
+#1795970376875 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v36	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Dragonfruit Butter [Celestial] - not ticked	| pets	12/70	| stations	24	| fps	15	| mem	696.18359375	| robux blocked	0
+
+#1795970376875 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v36	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Mochi Butter [Mythic] - not ticked (sold out)	| pets	12/70	| stations	24	| fps	14	| mem	704.640625	| robux blocked	0
+
+#1795970376875 o_oFlame3 OK in 0.00s
+o_oFlame3	team v36	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Ramen Butter [Night Market] - not ticked	| pets	147/240	| stations	24	| fps	14	| mem	790.828125	| robux blocked	2
+
+#1795970376875 trashgame6o9 OK in 0.00s
+trashgame6o9	team v36	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $7.57Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	15	| mem	692.375	| robux blocked	0
