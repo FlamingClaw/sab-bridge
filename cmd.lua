@@ -1,10 +1,16 @@
---id:1795929894338
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local C = SAB.CFG
-local F = T.bestFill and T.bestFill() or {}
-local w = {} for k in pairs(C.WaxOk or {}) do w[#w + 1] = k end table.sort(w)
-local n = {} for k in pairs(SAB.IX and SAB.IX.need or {}) do n[#n + 1] = k end table.sort(n)
-local L = {} for i = math.max(1, #T.log - 6), #T.log do L[#L + 1] = T.log[i] end
-print(B.me, "best", tostring(T.BEST), "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "entries", tostring(F.entries), "| NoWax", tostring(C.NoWax), "| WaxOk", table.concat(w, ","),
-  "| AutoIndex", tostring(C.AutoIndex), "| need", table.concat(n, ","), "| status", tostring(SAB.S.reason):sub(1, 70), "| mode", tostring(T.mode), "| log:", table.concat(L, " / "):sub(1, 900))
+--id:1795929921555
+--to:o_oFlame3
+local SAB = getgenv().SAB
+local LP = game.Players.LocalPlayer
+local lines, n = {}, 0
+for _, l in ipairs(SAB.logAll or {}) do
+  local t = type(l) == "table" and (l.t or "") or tostring(l)
+  if t:lower():find("crate") then n = n + 1 lines[#lines + 1] = t end
+end
+local last = {}
+for i = math.max(1, #lines - 25), #lines do last[#last + 1] = lines[i] end
+print(B.me, "crate lines", n, "of", #(SAB.logAll or {}), "| PetCratePulls", LP:GetAttribute("PetCratePulls"), "| ServerLuck", tostring(workspace:GetAttribute("ServerLuck")), "| crate stand:", tostring(SAB.CR and SAB.CR.msg))
+print(table.concat(last, "\n"))
+local ca = {}
+for k, v in pairs(LP:GetAttributes()) do if k:lower():find("crate") or k:lower():find("pull") then ca[#ca + 1] = k .. "=" .. tostring(v) end end
+print("attrs:", table.concat(ca, ","))
