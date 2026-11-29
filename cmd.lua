@@ -1,14 +1,3 @@
---id:1795962431533
+--id:1795962489584
 --to:all
-local St = game:GetService("Stats")
-local tags = {}
-for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
-  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
-  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
-end
-local inst = 0
-pcall(function() inst = #workspace:GetDescendants() end)
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
-  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
-  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/0fd080cce18f6a1a85bd3ae9d2024c3f44388ae1/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
