@@ -212,3 +212,22 @@ Honest risks to keep on the table: coordinated multi-account alting + funnelling
 - Nov 29 team v39 (dev f0f8671): GUILD SHOP choice per account - `T.shopChoice()` = SAB/team/shop_<Name>.txt (words, "none") > getgenv().SAB_TEAM_SHOP[name or role] > `T.SHOP_DEFAULT` {alt = {"xp"}, main = {}}; words match an item's id / kind / perk ("party" for party perks); XP gifts bought best XP-per-point first (xp1000 1000/600, xp300 300/200, daily XP), no reserve. The main buys nothing (the user spends its points). CHURN v32: SABBlack DisplayOrder -1000 (the game's UI over it; its lowest is -1). All 6 alts showed in a guild at 14:28.
 - Nov 29 15:00 CHURN v33 (dev b611601) `CFG.HugeFirst`: in FU.bestKinds (real teams, not the thrifty plan) +3e-7 per size step (Huge 2, Big 1) beats the 1e-7 keep tie-break; FU.plan rebuilds when the new team's size sum is bigger at an equal score (capped boosts: 2 Huge Capybara = Huge + Big). Live via dev/probes/hugefirst.lua (+ rebuild): every team on all 6 is Huge only. team v40 `T.EXOTIC_FLOW = "main"` (the user's flip): every spare Exotic / Star Whale of any size moves to the main and stays (designate hands none out); a full main takes none in ("alts" = the 12:13 rule). The main then had Eagle 17, Elephant 26, Goldfish 20, Snail 27, Star Whale 6, Triceratops 21 Huge; alts only their team ones.
 - Nov 29 15:10 team v41 (dev e4e3c13): `T.MAIN_CAP` 200 - `mainRoomOf(d)` = (200 - whales) - non-whales; econCompute moves an alt's Exotic Huge to the main only while that room > 0 (copies / Bigs / whales always); designate hands the main's spare Exotic Huges out (FlamedYou2 first, then others, 5 kept free) only for the overflow past it. Whales (MAINALL) never leave and may fill 200..234. MAINKEEP only applies in the "alts" flow. At load: main 150 pets, 8 whales, room 50.
+
+## Nov 29 15:35 - team v42: no glaze farming on alts (sab-farm dev 4e85c39, live on all 6)
+User: "do not try to farm glaze on any alts ... get all alts all blueberry butters and then farm glaze on
+main account only"; "if the alts have all stations full and will reach 150 after the stations are done,
+then the main should also farm"; full alts keep rolling, a BP nobody can take "can just sit on the alt's pad".
+(PremiumCurry = FlamedYou2's display name: the main's BP gifts all went to FlamedYou2, already past 150.)
+- Status line: fill= (best in stack + waxing, from bestFill, every 60 s, re-read when a BP leaves the hands), fcap=.
+- needsBest(s) = fill < fcap (no fill = short). pickAlt(BEST) and guildTo only to alts short of them.
+- Alt full (T.full): NoWax, WaxOk = index needs only (never BEST), Targets[BEST] kept, takes without BEST.
+  bestPass (alt loop, before guildTick): held BP -> bestTaker (needy alt w/ free station by prio; else, no
+  needy alt at all, the main with a free station); pad BP with no taker -> padHold (S.lastBuyAt = tick+20:
+  CHURN "cooldown after last buy"); pad BP + taker + 0 own free stations -> bought by hand (cash >= price).
+  selfRoll runs on a full alt even with every station busy.
+- Main: W[BEST] only if mainFirst or not (sushiRoom or altsNeed); holds the BP while an alt is short of
+  them (no timeout), mode "holding the ... for an alt still short of them".
+- feed.wait after a good give 20 s in best only (stack count re-read before the next one).
+- Live at 15:33: every alt 24/24 stations busy; fills FlamedYou2 174, LG 94, PINKY 110, Trashgame6o9o 105,
+  trashgame6o9 104, main 157. Main holding a BP (17 own stations idle) until an alt station frees.
+- teamtests 247/247 (fill_* tests).
