@@ -1,0 +1,17 @@
+#1795947764428 FlamedYou2 OK in 0.00s
+FlamedYou2	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	12/70	| stations	24	| fps	15	| mem	763.44140625	| robux blocked	2
+
+#1795947764428 Lightning_God121 OK in 0.00s
+Lightning_God121	team v34	| team err	0	| CHURN ERR	0		| running	false	| status:	on pad: Apple Pie Butter [Picnic] - not ticked	| pets	12/70	| stations	24	| fps	14	| mem	798.6875	| robux blocked	2
+
+#1795947764428 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Muffin Butter [Epic] - not ticked	| pets	12/70	| stations	24	| fps	14	| mem	625.01953125	| robux blocked	0
+
+#1795947764428 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v34	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] on pad: Tanghulu Butter [Legendary] - not ticked	| pets	12/70	| stations	24	| fps	14	| mem	752.4375	| robux blocked	0
+
+#1795947764428 o_oFlame3 OK in 0.00s
+o_oFlame3	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Strawberry Shortcake Butter [Picnic] - not ticked	| pets	113/240	| stations	24	| fps	14	| mem	781.2421875	| robux blocked	2
+
+#1795947764428 trashgame6o9 OK in 0.00s
+trashgame6o9	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Strawberry Matcha Butter [Celestial] - not ticked	| pets	12/70	| stations	24	| fps	14	| mem	647.92578125	| robux blocked	2
