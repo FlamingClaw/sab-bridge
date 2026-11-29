@@ -11,7 +11,7 @@ function PF.blackOn(on)
   if not on then if g then g:Destroy() end return end
   if g then return end
   g = Instance.new("ScreenGui")
-  g.Name, g.ResetOnSpawn, g.IgnoreGuiInset, g.DisplayOrder = "SABBlack", false, true, 998
+  g.Name, g.ResetOnSpawn, g.IgnoreGuiInset, g.DisplayOrder = "SABBlack", false, true, -1000
   local f = Instance.new("Frame")
   f.Name, f.Size, f.BorderSizePixel = "Black", UDim2.fromScale(1, 1), 0
   f.BackgroundColor3, f.BackgroundTransparency = Color3.new(0, 0, 0), 0
@@ -31,3 +31,6 @@ end
 if CFG.NoRender then PF.render(true) end
 local g = plr.PlayerGui:FindFirstChild("SABBlack")
 print(B.me, "STOP 3D", tostring(CFG.NoRender), "| black screen", tostring(g ~= nil), "| enabled", tostring(g and g.Enabled))
+local g2 = plr.PlayerGui:FindFirstChild("SABBlack")
+if g2 then g2.DisplayOrder = -1000 end
+print(B.me, "black DisplayOrder", g2 and g2.DisplayOrder)
