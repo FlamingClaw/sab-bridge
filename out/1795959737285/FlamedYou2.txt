@@ -1,0 +1,2 @@
+#1795959737285 FlamedYou2 OK in 4.08s
+FlamedYou2	tc	true	hooked	true	|	re-applied true nil	| stack parts	40561	->	40561	| mem	1023
