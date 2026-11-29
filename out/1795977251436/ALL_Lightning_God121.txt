@@ -1,0 +1,17 @@
+#1795977251436 FlamedYou2 OK in 8.14s
+FlamedYou2	team v38	best only: blueberrypie, campfire on	| pet auto	true
+
+#1795977251436 Lightning_God121 OK in 8.47s
+Lightning_God121	team v38	best only: blueberrypie, campfire on	| pet auto	true
+
+#1795977251436 PINKYSAYSG OK in 8.13s
+PINKYSAYSG	team v38	best only: blueberrypie, campfire on	| pet auto	true
+
+#1795977251436 Trashgame6o9o OK in 8.15s
+Trashgame6o9o	team v38	best only: blueberrypie, campfire on	| pet auto	true
+
+#1795977251436 o_oFlame3 OK in 8.13s
+o_oFlame3	team v38	feeding PINKYSAYSG	| pet auto	false
+
+#1795977251436 trashgame6o9 OK in 8.13s
+trashgame6o9	team v38	best only: blueberrypie, campfire on	| pet auto	true
