@@ -1,17 +1,7 @@
---id:1795977211048
+--id:1795977251436
 --to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/737c2a4d42dd1b59b25da63697e4a44159010da0/team.lua"))() end)
 local T = getgenv().SAB_TEAM
-local SAB = getgenv().SAB
-local d = SAB.PX.data()
-local team = {}
-for _, tm in ipairs(d.teams or {}) do for _, id in ipairs(tm.pets or {}) do team[tostring(id)] = true end end
-for _, id in ipairs(d.equipped or {}) do team[tostring(id)] = true end
-local c, ct = {}, {}
-for _, p in ipairs(d.pets or {}) do
-  if p.variant == "Huge" and T.isHigh(p.name) then
-    c[p.name] = (c[p.name] or 0) + 1
-    if team[tostring(p.id)] then ct[p.name] = (ct[p.name] or 0) + 1 end
-  end
-end
-local l = {} for n, k in pairs(c) do l[#l + 1] = n .. "=" .. k .. "(team " .. (ct[n] or 0) .. ")" end table.sort(l)
-print(B.me, "pets", #(d.pets or {}), "/", d.maxOwned, "| trade active", tostring(T.tr.active), "| Exotic/Cosmic Huges:", table.concat(l, ", "))
+if B.me == "o_oFlame3" then T.pet.auto = false end
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
