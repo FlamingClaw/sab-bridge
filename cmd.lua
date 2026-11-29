@@ -1,14 +1,11 @@
---id:1795964471335
+--id:1795966406121
 --to:all
-local St = game:GetService("Stats")
-local tags = {}
-for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
-  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
-  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
-end
-local inst = 0
-pcall(function() inst = #workspace:GetDescendants() end)
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
-  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
-  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
