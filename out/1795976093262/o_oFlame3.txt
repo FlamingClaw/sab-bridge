@@ -1,0 +1,8 @@
+#1795976093262 o_oFlame3 OK in 0.00s
+Parrot	{boost={kind=glazeUp,value=0.25},description=25% of glazes come out one rarer,displayName=Rainbow Parrot,height=2.4,price=140000000000,quote=Squawks at plain glazes until they get fancier. Golden? Make it Matcha!,rarity=Mythic,spawnWeight=0.25}
+Unicorn	{boost={kind=glaze,value=0.05},description=+5% chance of any glaze,displayName=Unicorn,height=3.6,price=80000000000,quote=A sprinkle of magic on your wax. Golden, Choco, even Brûlée!,rarity=Mythic,spawnWeight=0.25}
+StarWhale	{boost={kind=rollSpeed,value=0.35},description=Rolls spin 35% faster,displayName=Star Whale,height=3,price=900000000000000000,quote=It swims through the stars! One swish of its tail and your lever spins like crazy.,rarity=Cosmic,spawnWeight=0.04}
+Kitsune	{boost={kind=luck,value=2},description=+2 Luck: 2 extra butters per pull, keeps the best,displayName=Kitsune,height=3.4,price=160000000000,quote=A spirit fox! Every pull rolls two extra butters and keeps the best. I've only seen one twice.,rarity=Mythic,spawnWeight=0.25}
+Eagle	{boost={kind=newFind,value=1},description=2x chance of the rarest butter in your highest rarity,displayName=Eagle,height=2.6,price=300000000000000,quote=Eagle eyes! It spots your rarest butter from way up high.,rarity=Exotic,spawnWeight=0.1}
+Snail	{boost={kind=longWax,value=0.2},description=Waxes of 1 h+ dry 20% faster,displayName=Snail,height=2.4,price=220000000000000,quote=Slow and steady wins the wax! The longer the wait, the more it helps.,rarity=Exotic,spawnWeight=0.1}
+teams	1:farm[285,299,379,357,400,413] 2:wax[285,319,1693,405,328,363] 3:glaze[376,311,1849,372,341,371] 4:full[285,299,333,319,1693,336]
