@@ -1,35 +1,21 @@
---id:1795983246213
+--id:1795983849229
 --to:all
--- live: STOP 3D shows black (CHURN v31 PF.blackOn), until the next CHURN load
-local SAB = getgenv().SAB
-local PF, CFG = SAB.PF, SAB.CFG
-local plr = game.Players.LocalPlayer
-CFG.RenderBlack = true
-PF.MINE = PF.MINE or {}
-PF.MINE.SABBlack = true
-function PF.blackOn(on)
-  local pgui = plr:FindFirstChildOfClass("PlayerGui")
-  local g = pgui and pgui:FindFirstChild("SABBlack")
-  if not on then if g then g:Destroy() end return end
-  if g then return end
-  g = Instance.new("ScreenGui")
-  g.Name, g.ResetOnSpawn, g.IgnoreGuiInset, g.DisplayOrder = "SABBlack", false, true, 998
-  local f = Instance.new("Frame")
-  f.Name, f.Size, f.BorderSizePixel = "Black", UDim2.fromScale(1, 1), 0
-  f.BackgroundColor3, f.BackgroundTransparency = Color3.new(0, 0, 0), 0
-  f.Parent = g
-  g.Parent = pgui
+local RS = game:GetService("ReplicatedStorage")
+local function dump(t, d)
+  d = d or 0
+  if type(t) ~= "table" then return tostring(t) end
+  if d > 4 then return "{..}" end
+  local s = {}
+  for k, v in pairs(t) do s[#s + 1] = tostring(k) .. "=" .. (type(v) == "function" and "fn" or dump(v, d + 1)) end
+  table.sort(s)
+  return "{" .. table.concat(s, ",") .. "}"
 end
-function PF.render(off)
-  CFG.NoRender = off
-  pcall(function() game:GetService("RunService"):Set3dRenderingEnabled(not off) end)
-  pcall(PF.blackOn, off and CFG.RenderBlack ~= false)
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local data = ok and type(st) == "table" and (st.data or st) or {}
+print(B.me, "points", tostring(data.points), "| shop", dump(data.shop):sub(1, 3000))
+if B.me == "o_oFlame3" then
+  local cc = require(RS.Modules.ClanConfig)
+  print("ClanConfig.shop", dump(cc.shop or cc.Shop or cc.shopItems):sub(1, 4000))
+  local keys = {} for k in pairs(cc) do keys[#keys + 1] = tostring(k) end table.sort(keys)
+  print("ClanConfig keys", table.concat(keys, ","))
 end
-if not PF._blackRestore then
-  local r = PF.restoreAll
-  PF._blackRestore = r
-  PF.restoreAll = function(...) pcall(PF.blackOn, false) return r(...) end
-end
-if CFG.NoRender then PF.render(true) end
-local g = plr.PlayerGui:FindFirstChild("SABBlack")
-print(B.me, "STOP 3D", tostring(CFG.NoRender), "| black screen", tostring(g ~= nil), "| enabled", tostring(g and g.Enabled))
