@@ -1,0 +1,17 @@
+#1795943791857 FlamedYou2 OK in 0.00s
+FlamedYou2	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Tanghulu Butter [Legendary] - not ticked	| pets	12/70	| stations	24	| fps	14	| mem	816.06640625	| robux blocked	2
+
+#1795943791857 Lightning_God121 OK in 0.00s
+Lightning_God121	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Apple Pie Butter [Picnic] - not ticked	| pets	13/70	| stations	24	| fps	14	| mem	741.7578125	| robux blocked	2
+
+#1795943791857 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	[stopped] on pad: Grape Butter [Epic] - not ticked	| pets	13/70	| stations	24	| fps	14	| mem	674.89453125	| robux blocked	0
+
+#1795943791857 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $3.38Sx, price ~$7.81Sx	| pets	13/70	| stations	24	| fps	15	| mem	655.91015625	| robux blocked	0
+
+#1795943791857 o_oFlame3 OK in 0.00s
+o_oFlame3	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Mochi Butter [Mythic] - not ticked	| pets	109/240	| stations	24	| fps	15	| mem	820.8984375	| robux blocked	2
+
+#1795943791857 trashgame6o9 OK in 0.00s
+trashgame6o9	team v33	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Spicy Butter [Legendary] - not ticked	| pets	13/70	| stations	24	| fps	15	| mem	640.81640625	| robux blocked	2
