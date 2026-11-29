@@ -1,27 +1,14 @@
---id:1795959947027
+--id:1795960031079
 --to:FlamedYou2
-local SAB = getgenv().SAB
-local PF = SAB.PF
 local St = game:GetService("Stats")
-local ss = SAB.S.plot:FindFirstChild("SquishyStack")
-local off = 0
-local function quiet(sig)
-  local ok, list = pcall(getconnections, sig)
-  for _, c in ipairs(ok and list or {}) do
-    local src = ""
-    pcall(function() src = debug.info(c.Function, "s") end)
-    local fn = c.Function
-    if fn and type(src) == "string" and src:find("LocalToppingsHandler", 1, true) and not PF.quiet[fn] then
-      if pcall(function() c:Disable() end) then PF.quiet[fn] = c off = off + 1 end
-    end
-  end
+local tags = {}
+for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
+  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
+  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
 end
-quiet(ss.ChildAdded)
-for _, e in ipairs(ss:GetChildren()) do quiet(e.ChildRemoved) quiet(e.ChildAdded) end
-local n = 0
-for _, e in ipairs(ss:GetChildren()) do local t = e:FindFirstChild("Toppings") if t then t:Destroy() n = n + 1 end end
-task.wait(8)
-pcall(collectgarbage, "collect")
-local left = 0
-for _, e in ipairs(ss:GetChildren()) do if e:FindFirstChild("Toppings") then left = left + 1 end end
-print(B.me, "listeners off", off, "| stripped", n, "| toppings back on", left, "| stack parts", #ss:GetDescendants(), "| mem", math.floor(St:GetTotalMemoryUsageMb()))
+local inst = 0
+pcall(function() inst = #workspace:GetDescendants() end)
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
+  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
+  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
