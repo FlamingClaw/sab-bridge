@@ -1,24 +1,20 @@
---id:1795962174093
---to:FlamedYou2
-local LP = game.Players.LocalPlayer
+--id:1795962191193
+--to:all
 local SAB = getgenv().SAB
-local mine = SAB.S.plot
-local p = mine or workspace.Plots:FindFirstChild("4")
-local rows = {}
-local function walk(o, depth, path)
-  for _, c in ipairs(o:GetChildren()) do
-    local n = #c:GetDescendants()
-    if n > 1500 then
-      rows[#rows + 1] = path .. c.Name .. "(" .. c.ClassName .. ",kids " .. #c:GetChildren() .. ")=" .. n
-      if depth < 3 then walk(c, depth + 1, path .. c.Name .. "/") end
-    end
+local function br(p)
+  local r = {}
+  for _, c in ipairs(p:GetChildren()) do local n = #c:GetDescendants() if n > 200 then r[#r + 1] = c.Name .. "=" .. n end end
+  return table.concat(r, ",")
+end
+local out = {}
+for _, p in ipairs(workspace.Plots:GetChildren()) do
+  if p ~= SAB.S.plot then
+    local ss = p:FindFirstChild("SquishyStack")
+    local e = ss and ss:GetChildren()[1]
+    local kids = {}
+    if e then for _, c in ipairs(e:GetChildren()) do kids[#kids + 1] = c.Name .. ":" .. #c:GetDescendants() end end
+    out[#out + 1] = p.Name .. "{" .. br(p) .. " | entry: " .. table.concat(kids, ",") .. "}"
+    if #out >= 2 then break end
   end
 end
-walk(p, 1, "")
--- what do the many children look like (names counted)
-local big
-for _, c in ipairs(p:GetDescendants()) do if #c:GetChildren() > 300 then big = c break end end
-local names = {}
-if big then for _, c in ipairs(big:GetChildren()) do names[c.Name] = (names[c.Name] or 0) + 1 end end
-local nl = {} for k, v in pairs(names) do nl[#nl + 1] = k .. "x" .. v end table.sort(nl)
-print(B.me, "plot", p.Name, "mine", tostring(mine and mine.Name), "total", #p:GetDescendants(), "|", table.concat(rows, " | "):sub(1, 900), "| big:", big and big:GetFullName() or "-", table.concat(nl, ","):sub(1, 400))
+print(B.me, table.concat(out, " "):sub(1, 900))
