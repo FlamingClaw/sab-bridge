@@ -1,4 +1,4 @@
---id:1795987948803
+--id:1795987964358
 --to:o_oFlame3
 local out = {}
 local T = getgenv().SAB_TEAM
@@ -16,4 +16,4 @@ table.sort(out)
 local L = T and T.log or {}
 local tail = {}
 for i = math.max(1, #L - 8), #L do tail[#tail + 1] = tostring(L[i]) end
-return table.concat(out, "\n") .. "\n-- main log:\n" .. table.concat(tail, "\n")
+print(table.concat(out, "\n") .. "\n-- main log:\n" .. table.concat(tail, "\n"))
