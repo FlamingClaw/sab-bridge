@@ -1,0 +1,17 @@
+#1795959497980 FlamedYou2 OK in 0.00s
+FlamedYou2	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	13/70	| stations	24	| fps	14	| mem	1022.41015625	| robux blocked	2
+
+#1795959497980 Lightning_God121 OK in 0.00s
+Lightning_God121	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Macaron Butter [Epic] - not ticked	| pets	13/70	| stations	24	| fps	15	| mem	828.359375	| robux blocked	0
+
+#1795959497980 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v34	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] on pad: Matcha Butter [Mythic] - not ticked	| pets	13/70	| stations	24	| fps	15	| mem	685.82421875	| robux blocked	0
+
+#1795959497980 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Mochi Butter [Mythic] - not ticked	| pets	13/70	| stations	24	| fps	15	| mem	785.140625	| robux blocked	0
+
+#1795959497980 o_oFlame3 OK in 0.00s
+o_oFlame3	team v34	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Ube Butter [Celestial] - not ticked (sold out)	| pets	126/240	| stations	24	| fps	14	| mem	889.10546875	| robux blocked	2
+
+#1795959497980 trashgame6o9 OK in 0.00s
+trashgame6o9	team v34	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] rolled Strawberry Donut Butter [Dream] - not ticke	| pets	13/70	| stations	24	| fps	15	| mem	761.5234375	| robux blocked	0
