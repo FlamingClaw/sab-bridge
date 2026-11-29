@@ -1,0 +1,200 @@
+#1795977325542 o_oFlame3 OK in 0.27s
+MODULE ReplicatedStorage.CmdrClient.Types.guildquest = function: 0x2324d6d16be639b3
+MODULE ReplicatedStorage.CmdrClient.Types.guildrole = function: 0xe7d41294c9f293b0
+MODULE ReplicatedStorage.CmdrClient.Types.guildactivity = function: 0xf0e5711c11e06708
+MODULE ReplicatedStorage.CmdrClient.Types.guildexpiry = function: 0xa348a5fbb35d7d1c
+MODULE ReplicatedStorage.CmdrClient.Types.guildcallpreset = function: 0xc861dafc8490f8f7
+MODULE ReplicatedStorage.CmdrClient.Commands.showcaseguild = {Args={1={Description=Guild Level 1-20 (default 20),Name=level,Optional=true,Type=integer},2={Description=Guild Points in the bank (default 200000),Name=bank,Optional=true,Type=integer},3={Description=Your role: captain (default), vice or member,Name=role,Optional=true,Type=showcaseRole},4={Description=Whose save (you by default; admins only),Name=player,Optional=true,Type=player}},Description=Test Place/Studio, admins: like showcase guild with your own numbers: a test guild (never on live) at this Guild Level with this much in the bank, you as captain, vice or member. Undo: showcase restore.,Group=Admin,Name=showcaseguild}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildtestreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): undoes every guild test command at once.,Group=Admin,Name=guildtestreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildcall = {Args={1={Description=help (default), join, thanks, quests, hall, vote,Name=preset,Optional=true,Type=guildcallpreset},2={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): sends you a guild call from a bot, to see the banner and the row. Clears itself; guildtestreset covers it.,Group=Admin,Name=guildcall}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildseekersreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): removes the fake posts and your own post.,Group=Admin,Name=guildseekersreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildseekers = {Args={1={Description=How many (1-10, default 5),Name=count,Optional=true,Type=integer},2={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): posts fake players on the Looking-for-a-guild board (10 min). Undo: guildseekersreset.,Group=Admin,Name=guildseekers}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildme = {Args={1={Description=Guild Level 1-20 (default 10),Name=level,Optional=true,Type=integer},2={Description=captain (default), vice, elder or member,Name=role,Optional=true,Type=guildrole},3={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): puts you in a guild (makes a Test Guild if you have none) at Guild Level N, as captain / vice / elder / member. Undo: guildmereset.,Group=Admin,Name=guildme}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildmereset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): your role and guild level back (a Test Guild guildme made is left and closed).,Group=Admin,Name=guildmereset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildpoints = {Args={1={Description=Guild Points to add (default 5000),Name=points,Optional=true,Type=integer},2={Description=Guild Bank balance (default 50000),Name=bank,Optional=true,Type=integer},3={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): gives you Guild Points and sets the Guild Bank (to vote, buy, donate). Undo: guildpointsreset.,Group=Admin,Name=guildpoints}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildpointsreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): takes the test Guild Points back and puts the bank back.,Group=Admin,Name=guildpointsreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildbots = {Args={1={Description=How many bots (1-15, default 8),Name=count,Optional=true,Type=integer},2={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): adds bot members with last week's cash/time/quest points (MVPs, Last week), best butters (Hall Trophy Room), votes and Hall bricks. Undo: guildbotsreset.,Group=Admin,Name=guildbots}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildbotsreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): removes the bots and everything they added.,Group=Admin,Name=guildbotsreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildnote = {Args={1={Description=true = written by the bot (default), false = by you,Name=frombot,Optional=true,Type=boolean},2={Description=When Plans end: never, 1d (default), 3d, 1w,Name=plansend,Optional=true,Type=guildexpiry},3={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): sets a sample Captain's Note. By the bot Captain by default, so it shows NEW and lights the dots. Undo: guildnotereset.,Group=Admin,Name=guildnote}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildnotereset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): puts the Captain's Note back how it was.,Group=Admin,Name=guildnotereset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildreq = {Args={1={Description=Min income per second (default 1000000),Name=ips,Optional=true,Type=number},2={Description=any, chill, daily (default), active,Name=activity,Optional=true,Type=guildactivity},3={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): sets join requirements (min $/s, activity) and opens the guild to anyone so it shows on Join. Undo: guildreqreset.,Group=Admin,Name=guildreq}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildreqreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): puts requirements and the join setting back.,Group=Admin,Name=guildreqreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildhall = {Args={1={Description=Floor 1-5 (default 5),Name=stage,Optional=true,Type=integer},2={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): opens the Guild Hall to floor 1-5 by setting the Guild Level that opens it. Undo: guildhallreset.,Group=Admin,Name=guildhall}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildhallreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): puts the Guild Hall back how it was.,Group=Admin,Name=guildhallreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildhallgo = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Update 8 G, Studio/Test Place only): teleports you to your guild's Hall place, like the Hall tab's Visit button (not in Studio: teleports only work in the published game). Back: the arch or the Back button there.,Group=Admin,Name=guildhallgo}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildlog = {Args={1={Description=How many fake entries (default 20, up to 60),Name=count,Optional=true,Type=integer},2={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Studio/Test Place only): fills the guild's Activity log with fake entries of every kind (joins, kicks, invites, roles), 1 min to 13 days old. Undo: guildlogreset.,Group=Admin,Name=guildlog}
+MODULE ReplicatedStorage.CmdrClient.Commands.guildlogreset = {Args={1={Description=Who (you by default),Name=player,Optional=true,Type=player}},Description=Guild test (Studio/Test Place only): takes the fake Activity log entries out (real ones stay).,Group=Admin,Name=guildlogreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbybots = {Args={1={Description=Points (default 3000),Name=total,Optional=true,Type=integer}},Description=P10 test: pretend guildmates add N Derby points (flags, lanes). Undo: derbybotsreset.,Group=Admin,Name=derbybots}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbywin = {Args={},Description=P10 test: your guild holds last week's heat win (trophy on the tag). Undo: derbywinreset.,Group=Admin,Name=derbywin}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbybotsreset = {Args={},Description=P10 test: pretend guildmates' Derby points removed.,Group=Admin,Name=derbybotsreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbywinreset = {Args={},Description=P10 test: trophy back to before the tests.,Group=Admin,Name=derbywinreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyplay = {Args={1={Description=pull / buy / stack / rare / help / giveTo / minutes,Name=kind,Optional=true,Type=string},2={Description=Plays (default 1),Name=count,Optional=true,Type=integer}},Description=P10 test: N real plays through the Derby counter (pull, buy, stack, rare, help, giveTo, minutes). Undo: derbyplayreset + derbypointsreset.,Group=Admin,Name=derbyplay}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyplayreset = {Args={},Description=P10 test: new-butter credits back to 0.,Group=Admin,Name=derbyplayreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyleaguereset = {Args={},Description=P10 test: league back to before the tests.,Group=Admin,Name=derbyleaguereset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbystart = {Args={1={Description=now (default) or next,Name=mode,Optional=true,Type=string}},Description=P10 test: the Guild Derby runs THIS week (mode now) or from next week (next, the real rule). Undo: derbystartreset.,Group=Admin,Name=derbystart}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbystartreset = {Args={},Description=P10 test: Guild Derby back to starting next week.,Group=Admin,Name=derbystartreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyheat = {Args={1={Description=Rivals 1-9 (default 7),Name=count,Optional=true,Type=integer},2={Description=Every rival has your score,Name=tie,Optional=true,Type=boolean}},Description=P10 test: N pretend rival guilds in your Derby heat (lanes, gap, zones); tie = all tied with you. Undo: derbyheatreset.,Group=Admin,Name=derbyheat}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyheatreset = {Args={},Description=P10 test: removes the pretend rival guilds.,Group=Admin,Name=derbyheatreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbypoints = {Args={1={Description=Points (default 500),Name=points,Optional=true,Type=integer}},Description=P10 test: adds N of your own Derby points (capped per account) and enters your heat. Undo: derbypointsreset.,Group=Admin,Name=derbypoints}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbypointsreset = {Args={},Description=P10 test: your Derby points back to before derbypoints.,Group=Admin,Name=derbypointsreset}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyleague = {Args={1={Description=1-5 (default 5),Name=league,Optional=true,Type=integer}},Description=P10 test: your guild's league now (1-5, the tag shield). Undo: derbyleaguereset.,Group=Admin,Name=derbyleague}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyend = {Args={},Description=P10 test: this week's Derby ends now: settle, flags, league move, trophy, result card (repeat = no second payout). Undo: derbyendreset.,Group=Admin,Name=derbyend}
+MODULE ReplicatedStorage.CmdrClient.Commands.derbyendreset = {Args={},Description=P10 test: un-settles this week (result, medals, league, trophy back).,Group=Admin,Name=derbyendreset}
+RemoteFunction ReplicatedStorage.Remotes.ClanRequest
+RemoteEvent ReplicatedStorage.Remotes.ClanEvent
+MODULE ReplicatedStorage.Modules.ClanConfig = {achievements={10={goal=1,id=top1000,points=200,stat=top1000,text=Finish a week in the top 1000},11={goal=1,id=top100,points=300,stat=top100,text=Finish a week in the top 100},12={goal=1,id=best1,points=500,stat=times1,text=Be a #1 Best Guild},1={goal=2,id=level2,points=100,stat=level,text=Reach Guild Level 2},2={goal=5,id=level5,points=250,stat=level,text=Reach Guild Level 5},3={goal=10,id=level10,points=600,stat=level,text=Reach Guild Level 10},4={goal=15,id=level15,points=900,stat=level,text=Reach Guild Level 15},5={goal=20,id=level20,points=1300,stat=level,text=Reach Guild Level 20},6={goal=10,id=members10,points=150,stat=members,text=Have 10 members},7={goal=100,id=helps100,points=200,stat=helps,text=Help wax 100 times},8={goal=1000,id=helps1000,points=500,stat=helps,text=Help wax 1,000 times},9={goal=25,id=rare25,points=250,stat=rare,text=Stack 25 Legendary or rarer butters}},activePoints=100,bandName=fn,bandOf=fn,bandRewardWords=fn,bar={activeWindow=300,help=30,helpPoints=10,maxDays=2,perMinute=2,together=20,togetherWindow=600,total=100,wax=50},bestRewardRank=10,bestShown=100,bracketSize=10,colors={1=1, 0.839216, 0.4,2=1, 0.627451, 0.745098,3=0.627451, 0.823529, 0.470588,4=0.529412, 0.764706, 1,5=0.764706, 0.647059, 1,6=1, 0.72549, 0.529412,7=0.509804, 0.882353, 0.784314,8=0.745098, 0.54902, 0.411765},createCash=5000000,createProductId=3721866019,day=fn,declineBlock=604800,declinesToBlock=2,elderlingInfo=A Butterling picked by the Captain or a Vice Captain. Can always invite, even in invite-only guilds, and send leader calls,emblemImage=fn,emblems={10=rbxassetid://112127137388468,11=rbxassetid://130311302533558,12=rbxassetid://91800811301273,1=rbxassetid://119426629551299,2=rbxassetid://119840398253219,3=rbxassetid://124420588342401,4=rbxassetid://95669769009437,5=rbxassetid://103492241714915,6=rbxassetid://79457529675378,7=rbxassetid://84620565344263,8=rbxassetid://131717699183251,9=rbxassetid://134528190478521},entryCloses=172800,finishItProductId=3721866024,firstNeedsTier=2,help={helperIncomeSeconds=60,inServer=0.1,leftSeconds=60,madeWithMax=3,maxHelps=6,maxShare=0.3,minSeconds=600,range=18,remote=0.05},incomeWords=fn,inviteGap=60,inviteLife=259200,jarPerMember={1=70,2=200,3=350,4=500,5=650},jarRewards={1={kind=income,seconds=600},2={kind=potion,minutes=30,mult=2},3={kind=income,seconds=1800},4={count=1,kind=goldenpull},5={kind=income,seconds=3600}},jarTier=fn,joinCutoff=417600,joinCutoffAt=fn,keptSeconds=259200,kindGroups={give=social,giveTo=social},leagues={1=Cookie,2=Cupcake,3=Pudding,4=Honey,5=Golden},leaveInfo=If the Captain leaves, the longest-serving Vice Captain takes over (or a Butterling if there are none),levelOf=fn,levels={10={border=4,luckEvery=1,xp=140000},11={offline=25,xp=192000},12={income=13,xp=260000},13={luckRolls=1,xp=348000},14={income=16,xp=463000},15={border=5,offline=35,xp=613000},16={income=20,xp=808000},17={luckRolls=2,xp=1058000},18={income=24,xp=1378000},19={offline=50,xp=1788000},1={border=1,xp=0},20={border=6,luckRolls=3,xp=2308000},2={income=2,xp=2000},3={offline=5,xp=6000},4={luckEvery=10,xp=12000},5={border=2,income=4,xp=20000},6={offline=15,xp=32000},7={income=7,xp=48000},8={border=3,luckEvery=5,xp=70000},9={income=10,xp=100000}},maxBakers=5,maxCounted=8,maxMembers=20,milestones={10={at=Dream,key=rarityDream,kind=rarity,text=first Dream,xp=1000},11={at=Sugar Rush,key=raritySugarRush,kind=rarity,text=first Sugar Rush,xp=1200},12={at=1000,key=money1K,kind=money,text=$1K in your pocket,xp=50},13={at=1000000,key=money1M,kind=money,text=$1M in your pocket,xp=150},14={at=1000000000,key=money1B,kind=money,text=$1B in your pocket,xp=250},15={at=1000000000000,key=money1T,kind=money,text=$1T in your pocket,xp=350},16={at=2,key=floor2,kind=floors,text=second floor unlocked,xp=400},17={at=3,key=stations3,kind=stations,text=3 wax stations,xp=100},18={at=6,key=stations6,kind=stations,text=6 wax stations,xp=150},19={at=12,key=stations12,kind=stations,text=all 12 wax stations,xp=300},1={at=10,key=butters10,kind=butters,text=10 butters in the Index,xp=100},20={at=3,key=pets3,kind=pets,text=3 pet kinds adopted,xp=100},21={at=10,key=pets10,kind=pets,text=10 pet kinds adopted,xp=200},22={at=20,key=pets20,kind=pets,text=20 pet kinds adopted,xp=300},23={at=1,key=glaze1,kind=glazes,text=first glaze found,xp=200},24={at=1,key=skin1,kind=skins,text=first base skin,xp=150},25={at=3,key=skin3,kind=skins,text=3 base skins,xp=250},2={at=20,key=butters20,kind=butters,text=20 butters in the Index,xp=150},3={at=30,key=butters30,kind=butters,text=30 butters in the Index,xp=250},4={at=Rare,key=rarityRare,kind=rarity,text=first Rare,xp=100},5={at=Epic,key=rarityEpic,kind=rarity,text=first Epic,xp=150},6={at=Legendary,key=rarityLegendary,kind=rarity,text=first Legendary,xp=300},7={at=Mythic,key=rarityMythic,kind=rarity,text=first Mythic,xp=400},8={at=Celestial,key=rarityCelestial,kind=rarity,text=first Celestial,xp=600},9={at=Divine,key=rarityDivine,kind=rarity,text=first Divine,xp=800}},moveShare=0.3,nameMax=24,nameMin=3,newsMax=30,newsRarity=Legendary,nextHeadActiveDays=7,nyWeek=2966,ordinal=fn,overheadShown=150,perkLines=fn,perks={glaze={chance=0.05},luck={every=2},wax={speed=0.2}},perksOf=fn,pickTasks=fn,placesShown=1000,podiumColors={1=1, 0.768627, 0.180392,2=0.784314, 0.823529, 0.878431,3=0.870588, 0.54902, 0.321569},raceEndAt=fn,raceEnds=590400,raceRewards={1=3600,2=1800,3=1800},refreshProductId=3721915434,removedBlock=86400,resultsGrace=300,rewardCutoffAt=fn,rewardMinPoints=100,rewardsFromWeek=2966,roleIcons={baker=🧁,head=👑,sprinkle=✨},roleImages={baker=rbxassetid://130035443926930,head=rbxassetid://70421877288372,sprinkle=rbxassetid://128635508558315},roleInfo={baker=Invites and kicks Butterlings. Up to 5 per guild (8 with Vice Captain Slots from the Bank tab),head=Runs the guild: invites, kicks anyone, promotes and changes Settings. The only one who spends the Guild Bank,sprinkle=Invites friends. In invite-only guilds, only if the Captain allows it},roleNames={
+MODULE ReplicatedStorage.Modules.GuildNames = {check=fn,clean=fn,idea=fn,ideaMax=20,patterns={1={treat} {team},2={treat} {team},3=The {adj} {crew},4={adj} {crew},5={treat} {place},6=Team {treat},7={title} of {flavor},8={adj} {treat} {team}},problem=fn,special={10=Spread the Love,11=Cream of the Crop,12=Toast of the Town,13=Milk & Cookies,14=Honey & Toast,15=Berries & Cream,16=Jam & Toast,17=Sweet Dreams Club,18=Sweet Tooth Society,19=Golden Stackers,1=Butter Together,20=The Butterflies,21=Oh Crumbs!,22=Rolling Pins,23=Sprinkle Squad,24=Waffle Wizards,25=Pancake Patrol,26=Butter Brigade,27=Cupcake Crew,28=Muffin Mates,29=Melty Mob,2=Whisk Takers,30=Toastally Awesome,3=Smart Cookies,4=Tough Cookies,5=Donut Worry,6=Stack Attack,7=Sugar Rush,8=Batter Up,9=Melt Masters},suggest=fn,words={adj={10=Velvet,11=Starry,12=Brave,13=Jolly,14=Toasty,15=Dreamy,16=Cosmic,17=Swirly,18=Super,19=Epic,1=Golden,20=Magic,21=Happy,22=Bouncy,23=Shiny,24=Sweet,2=Cozy,3=Mighty,4=Sparkly,5=Melty,6=Fluffy,7=Royal,8=Lucky,9=Sunny},crew={10=Foxes,11=Owls,12=Penguins,13=Wizards,14=Pirates,15=Heroes,16=Chefs,17=Stackers,18=Dreamers,19=Champions,1=Bakers,20=Royals,21=Ducklings,22=Koalas,23=Llamas,24=Otters,2=Knights,3=Unicorns,4=Dragons,5=Pandas,6=Bunnies,7=Bears,8=Kittens,9=Puppies},flavor={10=Custard,11=Sprinkles,12=Waffles,13=Pancakes,14=Cupcakes,15=Toast,16=Marshmallow,1=Honey,2=Caramel,3=Butter,4=Sugar,5=Maple,6=Cinnamon,7=Vanilla,8=Cocoa,9=Toffee},place={10=Cottage,11=Garden,12=Valley,13=Harbor,14=Hollow,1=Palace,2=Castle,3=Kingdom,4=Island,5=Meadow,6=Bakery,7=Village,8=Galaxy,9=Kitchen},team={10=Kingdom,11=Society,12=Family,13=Knights,14=Heroes,15=Rangers,16=Stars,17=Champions,18=Express,19=Mates,1=Squad,20=Masters,21=Wizards,22=Pals,23=Buddies,24=Bakers,2=Crew,3=Club,4=Patrol,5=Brigade,6=Bunch,7=Party,8=Alliance,9=Legends},title={10=Masters,1=Knights,2=Keepers,3=Guardians,4=Heroes,5=House,6=Kingdom,7=Legends,8=Wizards,9=Friends},treat={10=Toast,11=Biscuit,12=Sprinkle,13=Marshmallow,14=Cinnamon,15=Maple,16=Custard,17=Brownie,18=Strawberry,19=Vanilla,1=Butter,20=Cocoa,21=Jelly,22=Donut,23=Mochi,24=Macaron,25=Toffee,26=Blueberry,27=Sugar,28=Crumble,29=Gingerbread,2=Honey,30=Lollipop,3=Pancake,4=Waffle,5=Cupcake,6=Caramel,7=Muffin,8=Cookie,9=Pudding}}}
+MODULE ReplicatedStorage.Modules.GuildBank = {boostById={glaze={..},luck={..},potion={..},wax={..}},boostCost=1500,boostMinutes=30,boostText=fn,boosts={1={art=rbxassetid://116561700607683,id=wax,text=Speedy Wax},2={art=rbxassetid://90529244601029,id=luck,text=Lucky Pulls},3={art=rbxassetid://125276345739641,id=glaze,text=Golden Touch},4={art=rbxassetid://115617927841633,id=potion,text=Mini Cash Potion}},buyName=fn,donateAmounts={..},glazeStep=0.01,idsMax=100,level=fn,logMax=20,luckEvery={1=10,2=8,3=6,4=4,5=2},maxLevel=fn,maxMembers=fn,maxVices=fn,moneyStep=0.02,nextBuy=fn,parse=fn,potionMult=1.25,tuning={boostCost=1500,boostMinutes=30,donateAmounts={1=50,2=250},glazeStep=0.01,luckEvery={..},memberCosts={10=22300,1=3000,2=3750,3=4700,4=5850,5=7300,6=9150,7=11450,8=14300,9=17850},memberGates={10=14,1=5,2=6,3=7,4=8,5=9,6=10,7=11,8=12,9=13},moneyStep=0.02,potionMult=1.25,trackCosts={1=3000,2=6000,3=12000,4=24000,5=48000},trackGates={1=4,2=8,3=12,4=16,5=20},viceCosts={1=8000,2=16000,3=32000},viceGates={1=8,2=12,3=16},waxStep=0.02},upgradeById={glaze={art=rbxassetid://125276345739641,costs={..},gates={..},id=glaze,text=Guild Glaze},luck={art=rbxassetid://90529244601029,costs={..},gates={..},id=luck,text=Guild Luck},members={art=rbxassetid://107815822450104,costs={..},gates={..},id=members,text=Member Slots},money={art=rbxassetid://116336617092152,costs={..},gates={..},id=money,text=Guild Money},vices={art=rbxassetid://125059924665258,costs={..},gates={..},id=vices,text=Vice Captain Slots},wax={art=rbxassetid://116561700607683,costs={..},gates={..},id=wax,text=Guild Wax}},upgradeText=fn,upgrades={1={..},2={..},3={..},4={..},5={..},6={..}},waxStep=0.02}
+MODULE ReplicatedStorage.Modules.GuildCalls = {byId={donate={..},help={..},join={..},quests={..},thanks={..},vote={..}},configKey=GuildPresetsEnabled,cooldown=10,maxPresets=12,maxRows=20,presets={1={actions={1=help,2=join},button=Need help with a wax,id=help,row=Need help with a wax},2={actions={1=join},button=Join my server,id=join,row=Join my server},3={actions={},button=Thanks for the help,id=thanks,row=Thanks for the help},4={actions={1=quests},button=Guild quests are waiting,cooldown=21600,id=quests,leaders=true,only=questsLeft,row=Guild quests are waiting},5={actions={1=vote},button=Pick our next upgrade,cooldown=1800,id=vote,leaders=true,row=Pick our next upgrade},6={actions={1=bank},button=Donate guild points,cooldown=1800,id=donate,leaders=true,row=Donate guild points}},rowLife=600}
+MODULE ReplicatedStorage.Modules.GuildGoal = {dailyMax=960,pointsUpTo=fn,reached=fn,tiers={1={points=60,quests=10},2={points=90,quests=25},3={points=150,quests=50},4={points=180,quests=80},5={points=240,quests=120},6={points=240,quests=160}}}
+MODULE ReplicatedStorage.Modules.GuildExtras = {activityById={active={id=active,text=Very active},any={id=any,text=Anyone welcome},chill={id=chill,text=Chill},daily={id=daily,text=Play daily}},board={life=1800,postCooldown=20,renew=600,shown=40,styles={1={..},2={..},3={..},4={..},5={..}}},captain={headAwayDays=21},chipText=fn,elder={hintSeconds=108000,max=10,title=Elderling},expiryById={1d={..},1w={..},3d={..},never={..}},hall={floors={1={level=1,name=Ground Floor,unlock=Guild banner, the Captain's Note and every Bank upgrade you bought},2={level=3,name=Trophy Room,unlock=A spot for every member, showing off their best butter},3={level=6,name=MVP Balcony,unlock=Last week's MVPs on the podium},4={level=10,name=Medal Gallery,unlock=Your guild's Weekly Cash places on the wall},5={level=15,name=Golden Roof,unlock=A glowing golden butter crown on top}},medals=12,open=false,places={1={hall=0,main=80959592833753,name=live},2={hall=97413253604049,main=96695679533951,name=test}},refresh=60,spots=30},hallFloor=fn,hallPlaceOf=fn,isHallPlace=fn,mainPlaceOf=fn,note={expiry={1={id=never,secs=0,text=Never},2={id=1d,secs=86400,text=24 h},3={id=3d,secs=259200,text=3 days},4={id=1w,secs=604800,text=1 week}},planMax=2,plans={1={id=quests,text=📜 Finish all quests},2={id=upgrade,text=🏦 Save for an upgrade},3={id=rare,text=✨ Find rare butters},4={id=help,text=🤝 Help every wax},5={id=chill,text=🌿 Chill week}},rules={1={id=kind,text=💛 Be kind},2={id=wax,text=🤝 Help waxes},3={id=quests,text=📜 Do guild quests},4={id=thanks,text=🙏 Say thanks},5={id=race,text=🏁 Join the race},6={id=rest,text=😴 Breaks are OK}},saveCooldown=20,vibeMax=3,vibes={1={id=cozy,text=🌿 Chill & cozy},2={id=new,text=👋 Newbies welcome},3={id=daily,text=📅 Daily stackers},4={id=helpers,text=🤝 Wax helpers},5={id=quests,text=📜 Quest lovers},6={id=race,text=🏆 Race to the top},7={id=collect,text=🧈 Butter collectors},8={id=fun,text=🎉 Just for fun}},viewCache=600},planById={chill={..},help={..},quests={..},rare={..},upgrade={..}},req={activity={1={..},2={..},3={..},4={..}},ips={10=100000000,11=1000000000,12=10000000000,13=100000000000,14=1000000000000,15=10000000000000,16=100000000000000,17=1000000000000000,18=10000000000000000,19=100000000000000000,1=0,20=1000000000000000000,21=10000000000000000000,22=100000000000000000000,23=1e+21,24=1e+22,25=1e+23,26=1e+24,2=1,3=10,4=100,5=1000,6=10000,7=100000,8=1000000,9=10000000}},ruleById={kind={..},quests={..},race={..},rest={..},thanks={..},wax={..}},styleById={active={id=active,text=Very active},chill={id=chill,text=Chill},daily={id=daily,text=Play daily},helper={id=helper,text=Loves helping},quests={id=quests,text=Does quests}},vibeById={collect={..},cozy={..},daily={..},fun={..},helpers={..},new={..},quests={..},race={..}},vote={cooldown=3,max=3}}
+MODULE ReplicatedStorage.Modules.GuildWeekly = {asks={cooldown=14400,giverPoints=25,life=86400,max=20},bandOf=fn,boost={productId=0},derby={bands={1={name=Small,upTo=4},2={name=Medium,upTo=10},3={name=Big,upTo=inf}},down=2,flags={1={icon=💵,per=150,reward={income=600,points=50}},2={icon=🧪,per=400,reward={income=1200,points=100,potion={minutes=15,mult=2}}},3={icon=🍀,per=800,reward={income=1800,luckRolls=1,points=150}}},golden={refresh=120,shown=10},heatSize=8,historyKeep=8,leagueColors={1=0.690196, 0.439216, 0.25098,2=0.768627, 0.807843, 0.870588,3=0.352941, 0.690196, 0.941176,4=0.666667, 0.431373, 0.941176,5=1, 0.768627, 0.156863},leagues={1=Cookie,2=Cupcake,3=Pudding,4=Honey,5=Golden},medalIcons={1=🥇,2=🥈,3=🥉},memberCap=1200,newBank=10,noDropBelow=5,points={giveTo=6,help=6,pull=1,rare=4,stack=3},rareRank=3,rewards={place={1={income=3600,luckRolls=2,points=200},2={income=2700,luckRolls=1,points=150},3={income=1800,points=100}}},settleGrace=900,standingsRefresh=120,up=2,weeksKept=3,winIcon=🏆},flagTargets=fn,flagsReached=fn,placeOf=fn,rewardWords=fn}
+BillboardGui ReplicatedStorage.Assets.ClanTag
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.StarterCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BerryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeryCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.GourmetCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.RoyalCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.CelestialCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DivineCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DreamCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.SugarRushCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.PicnicCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.DotonboriCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+Part ReplicatedStorage.Assets.Crates.BakeShopCrate.Box.Brace
+MODULE ReplicatedStorage.Packages.Seam.Modules.CreateDeepTraceback = function: 0xc595759c76324118
+CLAN STATE KEYS:	asks,bank,bar,board,clan,createCash,createCredits,createRobux,goal,gw,hall,help,helpedOnce,history,inClan,invites,invitesOff,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+ATTRS:	
+WORKSPACE ATTRS:	PlaytestLock=QA ONLY (Orchestrator): no builder Play. Stay in Edit, send your QA test list to the Orchestrator.
