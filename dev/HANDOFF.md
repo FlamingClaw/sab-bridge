@@ -183,3 +183,9 @@ Confirmed by the person (no need to re-test): **giving pets via in-game trading 
 Honest risks to keep on the table: coordinated multi-account alting + funnelling to a main is the pattern Roblox's anti-alt detection targets, and the main is the account carrying all the paid passes (single point of failure). Verify what trading actually supports before building around it.
 
 (Separately, the person asked about cleanly removing a PC executor afterward — that's a different project with its own handoff, `PC_CLEANUP_HANDOFF.md`.)
+
+## Nov 28 update (Admin Abuse) - team v31 (dev 29a70b3)
+- The game renamed Dotonbori to **Night Market** (Sushi - shown as "Onigiri Butter" - Ramen, Soup Dumpling, Lychee, Starfruit; wax 23,400 s) and added **Bakery** above it (wax 27,000 s): Strawberry Croissant 4.88e16/s (3x Sushi, $4.9e20), Cupcake 9.8e16, Brownie 1.95e17, Pizza 3.9e17, Blueberry Pie 7.8e17 (50x Sushi, $7.8e21).
+- team v31: GOOD_RAR and RANKS know both; `T.TOP` = Sushi plus every butter earning at least a Sushi (all Bakery) - handled everywhere the old code said "sushi" (always taken by alts, never sold, held for a station, given first, main `WaxOk`). The rest is still weighed against a Sushi (RES_HI / RES_LO).
+- New Limiteds in SquishyInfo: Keyboard, PopIt (plus Black Kitten / Witchy Pumpkin from HalloweenConfig) - caught by rarity == "Limited" in both CHURN and team.
+- The bridge went silent 12:33-21:13 local (old bridge, 401 most likely); the accounts came back in a new server (job 3642ece3).
