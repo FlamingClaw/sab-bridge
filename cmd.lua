@@ -1,16 +1,33 @@
---id:1795925999363
+--id:1795926474074
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
-local H = game:GetService("HttpService")
-local SI = require(RS.Modules.SquishyInfo)
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = v and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
-local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
-print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
-print(table.concat(l, ", "))
-local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
-local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
-local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
-local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
+local out = {}
+local function dump(t, d, seen)
+  d = d or 0 seen = seen or {}
+  if type(t) ~= "table" then return tostring(t) end
+  if seen[t] or d > 3 then return "{..}" end
+  seen[t] = true
+  local s, n = {}, 0
+  for k, v in pairs(t) do
+    n = n + 1 if n > 25 then s[#s + 1] = "..." break end
+    if type(v) ~= "function" then s[#s + 1] = tostring(k) .. "=" .. dump(v, d + 1, seen) end
+  end
+  return "{" .. table.concat(s, ",") .. "}"
+end
+local names = {}
+for _, m in ipairs(RS:GetDescendants()) do
+  if m:IsA("ModuleScript") then
+    local n = m.Name:lower()
+    names[#names + 1] = m.Name
+    if n:find("crate") or n:find("roll") or n:find("odds") or n:find("chance") or n:find("luck") or n:find("bakery") then
+      local ok, c = pcall(require, m)
+      out[#out + 1] = m:GetFullName() .. " = " .. (ok and dump(c):sub(1, 1800) or ("ERR " .. tostring(c)))
+    end
+  end
+end
+local SAB = getgenv().SAB
+local cr = {}
+pcall(function() for k, v in pairs(SAB.CR and SAB.CR.list or {}) do cr[#cr + 1] = tostring(k) .. ":" .. dump(v):sub(1, 120) end end)
+print("MODULES:", table.concat(names, ","):sub(1, 2500))
+print("CHURN CR.list:", table.concat(cr, " | "):sub(1, 1500))
+for _, l in ipairs(out) do print(l) end
