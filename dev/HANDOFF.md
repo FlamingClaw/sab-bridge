@@ -231,3 +231,14 @@ then the main should also farm"; full alts keep rolling, a BP nobody can take "c
 - Live at 15:33: every alt 24/24 stations busy; fills FlamedYou2 174, LG 94, PINKY 110, Trashgame6o9o 105,
   trashgame6o9 104, main 157. Main holding a BP (17 own stations idle) until an alt station frees.
 - teamtests 247/247 (fill_* tests).
+
+## Nov 29 15:42 - team v43: main glaze-farms while the alts are busy (sab-farm dev 7aa7d1b, live)
+User: "when all alts are busy then main glaze-farms in the meantime" / "choose whats the most effective".
+- pickAlt(BEST): alt short of them with a free station (prio) -> else one short of them with EMPTY HANDS
+  holds it for its next free station (24 stations x 7.5 h = one frees every ~19 min per alt), skipping
+  claimwait=true (a rank 20 Pecan claim waiting for empty hands; status field, 90 s) -> else nobody.
+- Main: W[BEST] = mainFirst or not sushiRoom again (the v42 hold is gone): with every short alt holding
+  one, the main waxes the rest itself. bestTaker (full alts' rolls): same pickAlt, else the main with a
+  free station, else left on the pad.
+- Live 15:41: main gave a BP into LG's hands and is rolling again (17 free stations); FlamedYou2 171/150
+  with 3 stations free, not re-waxing BP. teamtests 251/251.
