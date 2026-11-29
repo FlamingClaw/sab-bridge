@@ -1,6 +1,19 @@
---id:1795987843961
---to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/4e85c391f8bd389070f8e1648f8fba482c184c60/team.lua"))() end)
+--id:1795987948803
+--to:o_oFlame3
+local out = {}
 local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local ok, fs = pcall(listfiles, "SAB/team")
+for _, f in ipairs(ok and fs or {}) do
+  local name = tostring(f):match("([^/\\]+)%.txt$")
+  if name and not name:find("^trade_") and not name:find("^given_") and name ~= "owed" and not name:find("^shop_") then
+    local b = readfile(f)
+    local s = {}
+    for k, v in b:gmatch("(%w+)=([^\n]*)") do s[k] = v end
+    out[#out + 1] = ("%s t-%ds fill=%s/%s free=%s/%s hold=%s mode=%s"):format(name, os.time() - (tonumber(s.t) or 0), tostring(s.fill), tostring(s.fcap), tostring(s.free), tostring(s.stations), tostring(s.holding), tostring(s.mode))
+  end
+end
+table.sort(out)
+local L = T and T.log or {}
+local tail = {}
+for i = math.max(1, #L - 8), #L do tail[#tail + 1] = tostring(L[i]) end
+return table.concat(out, "\n") .. "\n-- main log:\n" .. table.concat(tail, "\n")
