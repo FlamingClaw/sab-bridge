@@ -1,11 +1,14 @@
---id:1795959760285
+--id:1795959782239
 --to:FlamedYou2
 local SAB = getgenv().SAB
+local St = game:GetService("Stats")
+local m0 = math.floor(St:GetTotalMemoryUsageMb())
 local st = SAB.S.plot:FindFirstChild("SquishyStack")
-local e = st:GetChildren()
-local s = e[#e]
-local kids = {}
-for _, c in ipairs(s:GetChildren()) do kids[#kids + 1] = c.Name .. "(" .. c.ClassName .. "," .. #c:GetDescendants() .. ")" end
-local withTop = 0
-for _, x in ipairs(e) do if #x:GetDescendants() > 60 then withTop = withTop + 1 end end
-print(B.me, "entry kids:", table.concat(kids, ", "):sub(1, 700), "| entries with toppings", withTop, "of", #e)
+local n = 0
+for _, e in ipairs(st:GetChildren()) do
+  local t = e:FindFirstChild("Toppings")
+  if t then t:Destroy() n = n + 1 end
+end
+task.wait(5)
+pcall(collectgarbage, "collect")
+print(B.me, "stripped", n, "| stack parts now", #st:GetDescendants(), "| mem", m0, "->", math.floor(St:GetTotalMemoryUsageMb()))
