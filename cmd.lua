@@ -1,16 +1,14 @@
---id:1795929921555
---to:o_oFlame3
-local SAB = getgenv().SAB
-local LP = game.Players.LocalPlayer
-local lines, n = {}, 0
-for _, l in ipairs(SAB.logAll or {}) do
-  local t = type(l) == "table" and (l.t or "") or tostring(l)
-  if t:lower():find("crate") then n = n + 1 lines[#lines + 1] = t end
+--id:1795929944967
+--to:all
+local St = game:GetService("Stats")
+local tags = {}
+for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
+  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
+  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
 end
-local last = {}
-for i = math.max(1, #lines - 25), #lines do last[#last + 1] = lines[i] end
-print(B.me, "crate lines", n, "of", #(SAB.logAll or {}), "| PetCratePulls", LP:GetAttribute("PetCratePulls"), "| ServerLuck", tostring(workspace:GetAttribute("ServerLuck")), "| crate stand:", tostring(SAB.CR and SAB.CR.msg))
-print(table.concat(last, "\n"))
-local ca = {}
-for k, v in pairs(LP:GetAttributes()) do if k:lower():find("crate") or k:lower():find("pull") then ca[#ca + 1] = k .. "=" .. tostring(v) end end
-print("attrs:", table.concat(ca, ","))
+local inst = 0
+pcall(function() inst = #workspace:GetDescendants() end)
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
+  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
+  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
