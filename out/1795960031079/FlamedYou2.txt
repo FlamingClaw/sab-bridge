@@ -1,0 +1,2 @@
+#1795960031079 FlamedYou2 OK in 0.02s
+FlamedYou2	total	851	| lua KB	65344	| ws parts	41658	| tags	Internal=3874,Instances=61,Signals=28,LuaHeap=250,BaseParts=142,GraphicsParts=53,GraphicsTexture=121,Sounds=57,Gui=105	| PF.mem	833.64453125	| logs	118	44	| teams loaded	nil	| players	6
