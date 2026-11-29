@@ -1,14 +1,16 @@
---id:1795959564435
---to:FlamedYou2
-local St = game:GetService("Stats")
-local tags = {}
-for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
-  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
-  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
-end
-local inst = 0
-pcall(function() inst = #workspace:GetDescendants() end)
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
-  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
-  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
+--id:1795959571122
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local H = game:GetService("HttpService")
+local SI = require(RS.Modules.SquishyInfo)
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = v and v.state or {}
+local by = {}
+for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
+local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
+print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
+print(table.concat(l, ", "))
+local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
+local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
+local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
+local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
