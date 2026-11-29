@@ -1,0 +1,18 @@
+#1795988373119 o_oFlame3 OK in 0.01s
+FlamedYou2 t-3s fill=173/150 free=1/24 hold= rank=17 open=0 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 173/150, none waxed here), campfire on
+Lightning_God121 t-4s fill=96/150 free=0/24 hold= rank=17 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire waits
+PINKYSAYSG t-2s fill=111/150 free=0/24 hold= rank=16 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire waits
+Trashgame6o9o t-0s fill=105/150 free=0/24 hold= rank=11 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire waits
+econ t-30s fill=nil/nil free=nil/nil hold=nil rank=nil open=nil ready=nil seated=nil mode=nil
+o_oFlame3 t-0s fill=157/150 free=17/24 hold=BlueberryPieButter rank=20 open=0 ready=0 seated=false mode=holding the BlueberryPieButter for an alt still short of them (their stations are busy, 24 s)
+trashgame6o9 t-1s fill=105/150 free=0/24 hold= rank=11 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire on
+-- main log:
+15:34:33 TEAM TRADE with FlamedYou2: got 1, gave 0
+15:34:44 TEAM TRADE with Lightning_God121: got 1, gave 0
+15:34:48 TEAM FUSE: 3 Rainbow Parrot -> Big Rainbow Parrot (copies from the team)
+15:35:05 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+15:35:18 TEAM TRADE with trashgame6o9: got 1, gave 0
+15:35:30 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+15:35:33 TEAM FUSE: 3 Rainbow Parrot -> Big Rainbow Parrot (copies from the team)
+15:35:41 TEAM FUSE: 3 Big Rainbow Parrot -> Huge Rainbow Parrot (for an account's plan)
+15:39:08 TEAM: gave BlueberryPieButter to Lightning_God121 (2 given)
