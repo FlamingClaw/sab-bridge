@@ -1,0 +1,17 @@
+#1795986522943 FlamedYou2 OK in 8.12s
+FlamedYou2	team v41	best only: blueberrypie, campfire on	| pet auto	true
+
+#1795986522943 Lightning_God121 OK in 8.13s
+Lightning_God121	team v41	best only: blueberrypie, campfire waits	| pet auto	true
+
+#1795986522943 PINKYSAYSG OK in 8.13s
+PINKYSAYSG	team v41	best only: blueberrypie, campfire waits	| pet auto	true
+
+#1795986522943 Trashgame6o9o OK in 8.13s
+Trashgame6o9o	team v41	best only: blueberrypie, campfire waits	| pet auto	true
+
+#1795986522943 o_oFlame3 OK in 8.26s
+o_oFlame3	team v41	nil	| pet auto	false
+
+#1795986522943 trashgame6o9 OK in 8.13s
+trashgame6o9	team v41	best only: blueberrypie, campfire on	| pet auto	true
