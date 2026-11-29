@@ -1,0 +1,17 @@
+#1795925714277 FlamedYou2 OK in 0.00s
+FlamedYou2	mode:	keep+wax (quest), campfire waits	| NoWax	false	WaxOk	nil	| inc	1175906249999999700	| cash	4.775634687081469e+22	| pass r15 3000 open 4	| guild	2/6	| waxing:	1 Breakfast, 1 Cantaloupe, 1 ChocolateFountain, 1 CottonCandy, 1 Croissant, 1 Gummy, 1 HoneyToast, 1 Icecream, 1 Lychee, 1 Mochi, 1 Orange, 1 Ube, 2 Dubai, 2 Mozzarella		| pets:		| lim:	
+
+#1795925714277 Lightning_God121 OK in 0.00s
+Lightning_God121	mode:	keep+wax (quest), campfire waits	| NoWax	false	WaxOk	nil	| inc	1316389674479166700	| cash	1.6263835731827838e+22	| pass r17 3500 open 1	| guild	none	| waxing:	1 Boba, 1 Cookie, 1 CottonCandy, 1 Mochi, 1 Pistachio, 1 SoupDumpling, 2 Royal, 3 Icecream, 3 Mozzarella, 3 Spicy, 4 Croissant		| pets:		| lim:	
+
+#1795925714277 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	mode:	keep+wax (quest), campfire waits	| NoWax	false	WaxOk	nil	| inc	425843514958249660	| cash	1.3557585305012235e+22	| pass r14 2840 open 3	| guild	none	| waxing:	1 Blossom, 1 ChocolateFountain, 1 HoneyToast, 1 Icecream, 1 Matcha, 1 SoufflePancake, 1 Spicy, 1 StrawberryShortcake, 1 Ube, 2 Cookie, 2 Muffin, 3 Mozzarella		| pets:		| lim:	
+
+#1795925714277 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	mode:	keep+wax (quest), campfire waits	| NoWax	false	WaxOk	nil	| inc	1377530134244791300	| cash	2.094469363737973e+22	| pass r8 1330 open 4	| guild	none	| waxing:	1 Boba, 1 Croissant, 1 Macaron, 1 Pistachio, 1 Spicy, 2 Royal		| pets:		| lim:	
+
+#1795925714277 o_oFlame3 OK in 0.00s
+o_oFlame3	mode:	guild quest: pulling the lever	| NoWax	false	WaxOk	nil	| inc	147169600000000000000	| cash	3.189953979842521e+25	| pass r20 5330 open 3	| guild	1/6	| waxing:	1 CinnamonRoll, 1 StrawberryShortcake, 1 Sushi, 9 Croissant	| Dragonfruit Celestial 20000000	| pets:	nothing to trade	| lim:	
+
+#1795925714277 trashgame6o9 OK in 0.00s
+trashgame6o9	mode:	keep+wax (quest), campfire waits	| NoWax	false	WaxOk	nil	| inc	1478876464843749600	| cash	2.0614712827490874e+22	| pass r8 1420 open 4	| guild	none	| waxing:	1 CreamPuff, 1 Croissant, 1 SoupDumpling		| pets:		| lim:	
