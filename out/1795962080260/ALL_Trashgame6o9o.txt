@@ -1,0 +1,17 @@
+#1795962080260 FlamedYou2 OK in 0.00s
+FlamedYou2	team v35	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	12/70	| stations	24	| fps	15	| mem	815.48828125	| robux blocked	2
+
+#1795962080260 Lightning_God121 OK in 0.00s
+Lightning_God121	team v35	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $3.02Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	14	| mem	718.78515625	| robux blocked	0
+
+#1795962080260 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v35	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $5.54Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	15	| mem	681.984375	| robux blocked	0
+
+#1795962080260 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v35	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $6.61Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	15	| mem	676.65625	| robux blocked	0
+
+#1795962080260 o_oFlame3 OK in 0.00s
+o_oFlame3	team v35	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Tanghulu Butter [Legendary] - not ticked (sold out)	| pets	133/240	| stations	24	| fps	15	| mem	774.6875	| robux blocked	2
+
+#1795962080260 trashgame6o9 OK in 0.00s
+trashgame6o9	team v35	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $6.74Sx, price ~$7.81Sx	| pets	12/70	| stations	24	| fps	15	| mem	663.0703125	| robux blocked	0
