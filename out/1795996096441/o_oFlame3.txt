@@ -1,0 +1,18 @@
+#1795996096441 o_oFlame3 OK in 0.01s
+FlamedYou2 t-6s fill=156/150 free=18/24 hold= rank=17 open=0 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 156/150, none waxed here), campfire on
+Lightning_God121 t-0s fill=118/150 free=0/24 hold=BlueberryPieButter rank=17 open=0 ready=0 seated=false mode=best only: blueberrypie, gift to wax, campfire waits
+PINKYSAYSG t-7s fill=135/150 free=0/24 hold= rank=16 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire waits
+Trashgame6o9o t-3s fill=131/150 free=0/24 hold= rank=11 open=0 ready=0 seated=false mode=best only: blueberrypie, campfire on
+econ t-30s fill=nil/nil free=nil/nil hold=nil rank=nil open=nil ready=nil seated=nil mode=nil
+o_oFlame3 t-4s fill=166/150 free=8/24 hold= rank=20 open=0 ready=0 seated=false mode=farming here: rolling for blueberrypie (8 of my stations free)
+trashgame6o9 t-3s fill=129/150 free=0/24 hold=BlueberryPieButter rank=11 open=0 ready=0 seated=false mode=best only: blueberrypie, gift to wax, campfire waits
+-- main log:
+17:45:22 TEAM TRADE with Lightning_God121: got 1, gave 0
+17:45:35 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+17:45:47 TEAM TRADE with trashgame6o9: got 1, gave 0
+17:45:51 TEAM FUSE: 3 Triceratops -> Big Triceratops (copies from the team)
+17:46:08 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+17:46:33 TEAM: gave BlueberryPieButter to Trashgame6o9o (75 given)
+17:46:37 TEAM: no alt has room - farming here
+17:46:37 TEAM: farming here (8 station(s) free)
+17:47:57 TEAM: gave BlueberryPieButter to Lightning_God121 (76 given)
