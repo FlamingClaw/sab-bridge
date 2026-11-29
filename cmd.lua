@@ -1,10 +1,16 @@
---id:1795927087375
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local C = SAB.CFG
-local F = T.bestFill and T.bestFill() or {}
-local w = {} for k in pairs(C.WaxOk or {}) do w[#w + 1] = k end table.sort(w)
-local n = {} for k in pairs(SAB.IX and SAB.IX.need or {}) do n[#n + 1] = k end table.sort(n)
-local L = {} for i = math.max(1, #T.log - 6), #T.log do L[#L + 1] = T.log[i] end
-print(B.me, "best", tostring(T.BEST), "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "entries", tostring(F.entries), "| NoWax", tostring(C.NoWax), "| WaxOk", table.concat(w, ","),
-  "| AutoIndex", tostring(C.AutoIndex), "| need", table.concat(n, ","), "| status", tostring(SAB.S.reason):sub(1, 70), "| mode", tostring(T.mode), "| log:", table.concat(L, " / "):sub(1, 900))
+--id:1795927121580
+--to:PINKYSAYSG
+local RS = game:GetService("ReplicatedStorage")
+local H = game:GetService("HttpService")
+local SI = require(RS.Modules.SquishyInfo)
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = v and v.state or {}
+local by = {}
+for _, e in ipairs(st.entries or {}) do local k = tostring(e.name) .. "|" .. tostring(e.glaze or "") by[k] = (by[k] or 0) + 1 end
+local l = {} for k, c in pairs(by) do l[#l+1] = c .. "x " .. k end table.sort(l)
+print("entries", #(st.entries or {}), "cap", st.capacity, "income/s", st.incomePerSecond)
+print(table.concat(l, ", "))
+local o, j = pcall(H.JSONEncode, H, st.stored) print("stored", (o and j or tostring(st.stored)):sub(1, 600))
+local e1 = st.entries and st.entries[1] local o2, j2 = pcall(H.JSONEncode, H, e1) print("entry1", j2)
+local o3, j3 = pcall(H.JSONEncode, H, SI.PecanPieButter) print("PecanPie info", j3)
+local keys = {} for k in pairs(v or {}) do keys[#keys+1] = k end print("reply keys", table.concat(keys, ","))
