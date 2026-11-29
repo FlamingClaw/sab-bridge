@@ -141,6 +141,8 @@ local SI = {
   SoupDumplingButter = { rarity = "Dotonbori", price = 2.5e17, income = 4 },
   LycheeButter = { rarity = "Dotonbori", price = 1.2e17, income = 2 },
   StarfruitButter = { rarity = "Dotonbori", price = 6e16, income = 1 },
+  OnigiriTestButter = { rarity = "Night Market", price = 3e16, income = 0.5 },
+  CroissantButter = { rarity = "Bakery", price = 5e18, income = 48 },
   TiramisuButter = { rarity = "Sugar Rush", price = 6e13, income = 0.006 },
   ApplePieButter = { rarity = "Picnic", price = 4e16, income = 0.32 },
   CookieButter = { rarity = "Common", price = 100 },
@@ -1029,6 +1031,26 @@ S.main_no_wax_for_pass_at_top = function()
   W2.T.refreshPass()
   W2.T.mainTick()
   expect(W2.CFG.NoWax == false, "below it, it is")
+end
+
+S.bakery_is_top = function()
+  local W = world({ noGuild = true })
+  expect(W.T.isTop("CroissantButter") and W.T.isTop("SushiButter"), "Bakery (more than a Sushi) and Sushi are top")
+  expect(not W.T.isTop("RamenButter") and not W.T.isTop("ApplePieButter"), "Ramen / Apple Pie are not")
+  expect(W.T.altTakes("croissant", 1) and W.T.altTakes("sushi", 1), "an alt always takes a top butter")
+  expect(W.T.altTakes("ramen", 4) and not W.T.altTakes("ramen", 3), "a Ramen still weighed against a Sushi (as before)")
+  expect(W.T.GOOD.onigiritest and W.T.GOOD.croissant, "Night Market and Bakery butters are good ones")
+  expect(W.T.RANK["Bakery"] > W.T.RANK["Night Market"] and W.T.RANK["Night Market"] > W.T.RANK["Picnic"], "rarity order: Picnic < Night Market < Bakery")
+  local W2 = world({ me = "o_oFlame3", held = "CroissantButter", busy = 10, campfire = true, seated = true, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W2.T.mainTick()
+  expect(W2.CFG.WaxOk and W2.CFG.WaxOk.croissant and W2.CFG.WaxOk.sushi, "every alt full: the main may wax a Croissant too")
+  expect(W2.CFG.Targets.croissant == true and not W2.givenTo, "kept, nothing given")
+  local W3 = world({ me = "o_oFlame3", held = "CroissantButter", busy = 24, noGuild = true, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  for _ = 1, 10 do W3.T.mainTick() CLOCK = CLOCK + 60 end
+  expect(W3.CFG.Targets.croissant == true, "no room anywhere for 10 min: still kept (never sold)")
+  local W4 = world({ me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, peers = { { name = "PINKYSAYSG", free = 2 } } })
+  W4.T.mainTick()
+  expect(W4.givenTo and W4.givenTo[1] == "PINKYSAYSG:CroissantButter", "an alt with room: it goes there")
 end
 
 -- run
