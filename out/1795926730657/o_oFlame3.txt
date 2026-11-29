@@ -1,0 +1,17 @@
+#1795926730657 o_oFlame3 OK in 0.00s
+o_oFlame3	crate lines	14	of	200	| PetCratePulls	9	| ServerLuck	nil	| crate stand:	nil
+22:20:32 Night Market Crate is waiting on your stand
+22:22:46 Night Market Crate is waiting on your stand
+22:22:46 Night Market Crate is not ticked - leaving it to the game
+22:24:46 Night Market Crate is waiting on your stand
+22:24:46 Night Market Crate is not ticked - leaving it to the game
+22:26:13 auto roll now stops on 8 butters and 2 crates
+22:26:47 Night Market Crate is waiting on your stand
+22:26:47 Night Market Crate is not ticked - leaving it to the game
+22:28:46 Picnic Crate is waiting on your stand
+22:28:47 OPENED Picnic Crate -> Cantaloupe Butter (no window)
+22:30:47 Night Market Crate is waiting on your stand
+22:30:47 Night Market Crate is not ticked - leaving it to the game
+22:31:43 auto roll now stops on 10 butters and 2 crates
+22:31:51 auto roll now stops on 8 butters and 2 crates
+attrs:	SeeCrates=true,PetCratePulls=9,PetPullCount=112708,GoldenPulls=0
