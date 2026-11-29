@@ -1,26 +1,3 @@
---id:1795925800447
---to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local SI = require(RS.Modules.SquishyInfo)
-local out = {}
-for name, v in pairs(SI) do
-  if type(v) == "table" and (v.rarity == "Bakery" or v.rarity == "Night Market" or v.rarity == "Picnic" or v.rarity == "Sugar Rush") then
-    local f = {}
-    for k, x in pairs(v) do if type(x) ~= "table" and type(x) ~= "function" and type(x) ~= "userdata" then f[#f + 1] = k .. "=" .. tostring(x) end end
-    table.sort(f)
-    out[#out + 1] = name .. "{" .. table.concat(f, ",") .. "}"
-  end
-end
-table.sort(out)
-local ro = {}
-for _, m in ipairs(RS:GetDescendants()) do
-  if m:IsA("ModuleScript") and (m.Name:lower():find("rarit")) then
-    local ok, c = pcall(require, m)
-    if ok and type(c) == "table" then
-      local s = {}
-      for k, x in pairs(c) do s[#s + 1] = tostring(k) .. "=" .. (type(x) == "table" and (tostring(x.order or x.Order or x.rank or x[1] or "t")) or tostring(x)) end
-      ro[#ro + 1] = m:GetFullName() .. "[" .. table.concat(s, ","):sub(1, 400) .. "]"
-    end
-  end
-end
-print(table.concat(out, " "):sub(1, 3500), "| RARITY MODULES:", table.concat(ro, " "):sub(1, 1500))
+--id:1795925930251
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/29a70b3434173f1d5009cd4d39ad068dfafc2cc3/team.lua"))() end) task.wait(8) print(B.me, "team v" .. getgenv().SAB_TEAM.version, getgenv().SAB_TEAM.mode)
