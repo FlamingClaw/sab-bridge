@@ -153,7 +153,7 @@ local function world(o)
   o = o or {}
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, 1795713000
-  GENV = { SAB_TEAM_BESTONLY = o.best == true }
+  GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {} }
   local W = { o = o }
   local game = new("DataModel", "game")
   local Players = new("Players", "Players", game)
@@ -975,6 +975,17 @@ S.mainstock_kept_on_main = function()
   W2.T.econ = W2.T.econCompute()
   local mv = table.concat(W2.T.econ.move.FlamedYou2 or {}, ",")
   expect(mv:find("fu1", 1, true) ~= nil, "an alt's spare Unicorn Big comes to the main for its 15 (" .. mv .. ")")
+end
+S.mainstock_keeps_what_it_had = function()
+  local W = world({ me = "o_oFlame3", mainkeep = { Eagle = 2 },
+    myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("e3", "Eagle", "Huge") }),
+    peers = { bigAlt("FlamedYou2", 10) } })
+  W.T.econ = W.T.econCompute()
+  local d = W.T.designate(W.T.inventory(W.myPets), {})
+  expect(#d == 1 and d[1].alt == "FlamedYou2", "the main keeps the 2 Huge Eagles it had; only the new one goes (" .. #d .. ")")
+  local W2 = world({ me = "o_oFlame3", mainkeep = { Eagle = 2 }, myPets = mainPets({ P("e1", "Eagle", "Huge") }), peers = { bigAlt("FlamedYou2", 10) } })
+  W2.T.econ = W2.T.econCompute()
+  expect(#W2.T.designate(W2.T.inventory(W2.myPets), {}) == 0, "below what it had: nothing goes")
 end
 S.mainstock_alt_moves = function()
   local W = world({ me = "o_oFlame3", myPets = mainPets({}),
