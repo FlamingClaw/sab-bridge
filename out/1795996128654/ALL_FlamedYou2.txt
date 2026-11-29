@@ -1,0 +1,17 @@
+#1795996128654 FlamedYou2 OK in 0.12s
+FlamedYou2	| stack	150/150	|	138x BlueberryPieButter(g:), 11x BlueberryPieButter(g:Golden), 1x BlueberryPieButter(g:Choco)	| waxing	0	(BP 0)	| income	nil	| fields:	glaze=Choco limited=false perSecond=2232500000000000300 refund=78125000000000010000
+
+#1795996128654 Lightning_God121 OK in 0.12s
+Lightning_God121	| stack	150/150	|	90x BlueberryPieButter(g:), 28x SushiButter(g:), 17x CroissantButter(g:), 6x SushiButter(g:Golden), 3x BlueberryPieButter(g:Golden), 2x CroissantButter(g:Golden), 1x CupcakeButter(g:), 1x PizzaButter(g:), 1x BrownieButter(g:), 1x BlueberryPieButter(g:Brûlée)	| waxing	0	(BP 0)	| income	nil	| fields:	glaze= limited=false perSecond=35720000000000000 refund=15625000000000000000
+
+#1795996128654 PINKYSAYSG OK in 0.05s
+PINKYSAYSG	| stack	150/150	|	106x BlueberryPieButter(g:), 21x SushiButter(g:), 8x CroissantButter(g:), 6x SushiButter(g:Golden), 5x BlueberryPieButter(g:Golden), 1x PizzaButter(g:), 1x BrownieButter(g:), 1x CroissantButter(g:Golden), 1x CupcakeButter(g:)	| waxing	0	(BP 0)	| income	nil	| fields:	glaze= limited=false perSecond=1786000000000000000 refund=78125000000000010000
+
+#1795996128654 Trashgame6o9o OK in 0.12s
+Trashgame6o9o	| stack	150/150	|	102x BlueberryPieButter(g:), 19x SushiButter(g:), 10x CroissantButter(g:), 8x SushiButter(g:Golden), 4x BlueberryPieButter(g:Golden), 1x SushiButter(g:Brûlée), 1x CupcakeButter(g:), 1x BlueberryPieButter(g:Choco), 1x CroissantButter(g:Golden), 1x BrownieButter(g:), 1x PizzaButter(g:), 1x SushiButter(g:Choco)	| waxing	0	(BP 0)	| income	nil	| fields:	glaze= limited=false perSecond=893000000000000000 refund=78125000000000010000
+
+#1795996128654 o_oFlame3 OK in 0.13s
+o_oFlame3	| stack	150/150	|	135x BlueberryPieButter(g:), 6x BlueberryPieButter(g:Golden), 6x BlueberryPieButter(g:Choco), 2x BlueberryPieButter(g:Brûlée), 1x PecanPieButter(g:)	| waxing	0	(BP 0)	| income	nil	| fields:	glaze= limited=true perSecond=10626699999999898000 refund=50000000000
+
+#1795996128654 trashgame6o9 OK in 0.19s
+trashgame6o9	| stack	150/150	|	99x BlueberryPieButter(g:), 15x SushiButter(g:), 13x SushiButter(g:Golden), 8x CroissantButter(g:), 5x BlueberryPieButter(g:Golden), 3x CroissantButter(g:Golden), 2x SushiButter(g:Choco), 1x BlueberryPieButter(g:Brûlée), 1x BrownieButter(g:), 1x PizzaButter(g:), 1x SushiButter(g:Matcha), 1x CupcakeButter(g:)	| waxing	0	(BP 0)	| income	nil	| fields:	glaze= limited=false perSecond=1786000000000000000 refund=78125000000000010000
