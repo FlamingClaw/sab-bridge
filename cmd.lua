@@ -1,15 +1,9 @@
---id:1796148202555
+--id:1796148216078
 --to:o_oFlame3
 local out = {}
-for _, plot in ipairs(workspace.Plots:GetChildren()) do
-  local ws = plot:FindFirstChild("WaxStations")
-  for _, w in ipairs(ws and ws:GetChildren() or {}) do
-    for _, d in ipairs(w:GetDescendants()) do
-      if d:IsA("Model") and d.Name == "PecanPieButter" then
-        local o = plot:GetAttribute("Owner") or plot:GetAttribute("OwnerName") or plot.Name
-        out[#out + 1] = tostring(o) .. ":" .. w.Name
-      end
-    end
-  end
+for _, d in ipairs(workspace.Plots:GetDescendants()) do
+  if d.Name:find("Pecan") then out[#out + 1] = d:GetFullName():gsub("Workspace.Plots.", "") .. "(" .. d.ClassName .. ")" end
 end
-print(B.me, "pecan on stations:", table.concat(out, ", "))
+local p = workspace.Plots:GetChildren()[1]
+local a = {} for k, v in pairs(p and p:GetAttributes() or {}) do a[#a + 1] = k .. "=" .. tostring(v) end
+print(B.me, #out, table.concat(out, ", "):sub(1, 1500), "| plot attrs:", table.concat(a, " "):sub(1, 300))
