@@ -1,0 +1,85 @@
+#1796148350511 o_oFlame3 OK in 3.57s
+o_oFlame3	461	scripts
+Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler (56368)
+   if u157 ~= "stored" and u157 ~= "pantry" then
+   local v6 = u157 == "pantry"
+   ("Your Pantry %*/%*"):format(v7, pantry.size or 6)
+   u44.PantryButton.TextLabel.Text = ("Pantry (%*)"):format(v7)
+   if u157 ~= "stored" and u157 ~= "pantry" then
+   if u157 ~= "pantry" then
+   if u157 ~= "pantry" then
+   local u212 = {"CountLabel", "IncomeLabel", "HintLabel", "ModeBar", "ListWell", "DetailWell", "PantryButton"}
+   setMode("pantry")
+   "PantryTake",
+   "PantryMove",
+   "PantryAdd",
+   "In your Pantry"
+Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler.Detail (12062)
+   
+Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler.Stored (18666)
+   local Pantry = require(script:WaitForChild("Pantry"))
+   return "Your Pantry waxes butters on the next free station. Only butters that aren't waxed yet go in: hold one by the stations to add it."
+   return "Your Pantry waxes butters on the next free station. Tap an unwaxed butter to add it."
+   return "Your Pantry waxes these in order. Tap one to move it or take it out."
+   return "Your Pantry waxes butters on the next free station. Only butters that aren't waxed yet go in: hold one by the stations to add it."
+   return "Your Pantry waxes butters on the next free station. Tap an unwaxed butter to add it."
+   return "Your Pantry waxes these in order. Tap one to move it or take it out."
+   ("In your Pantry · #%* in line"):format(a2)
+   "In your Pantry · waxes next"
+   u87.PlaceButton.TextLabel.Text = "Remove from Pantry"
+   local v4 = if not v3 then "Add to Pantry" else "Pantry is full"
+   v4 = if not v3 then "It joins the line by value, best first" else "Remove one from your Pantry first"
+   "Your Pantry waxes these in order. Tap one to move it or take it out."
+   "Your Pantry waxes butters on the next free station. Tap an unwaxed butter to add it."
+   "Your Pantry waxes these in order. Tap one to move it or take it out."
+   "Your Pantry waxes butters on the next free station. Tap an unwaxed butter to add it."
+   v7 = "Your Pantry waxes butters on the next free station. Only butters that aren't waxed yet go in: hold one by the stations to add it."
+   u89.pantryMove(v2, v1, if not (j < 0) then "down" else "up")
+Players.o_oFlame3.PlayerScripts.LocalScript.EditStackHandler.Stored.Pantry (6801)
+   -- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.EditStackHandler.Stored.Pantry
+   local v1 = ("Pantry%*"):format(a1)
+   u74 = lineRow("PantryTop", -1000)
+   u75 = lineRow("PantryAddLine", 0)
+   u74.NameLabel.Text = if #u77 ~= 0 then "Top one waxes next" else "Nothing in your Pantry yet"
+   v2 = ("Pantry%*"):format(i)
+Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler (4015)
+   local PantryEntry = require(script:WaitForChild("PantryEntry"))
+   local success, err, v2 = pcall(Stations.InvokeServer, Stations, "pantryAdd")
+   warn((("Pantry add failed: %*"):format(err)))
+   Util.alert("In your Pantry: it waxes as soon as a station is free")
+   warn((("Pantry list failed: %*"):format(err)))
+   local pantry = not (type(err) ~= "table") and err.pantry or {}
+   Util.alert("Your Pantry is empty. Hold a butter here, or use Edit Stack > Pantry")
+   table.insert(v2, (("+%* more"):format(#pantry - 4)))
+   Util.alert((("Pantry %*/%*: %*. All of it: Edit Stack > Pantry"):format(#pantry, err.pantrySize or 6, (table.concat(v2, ", ")))))
+   local u9 = "PantryEntry"
+Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler.PantryEntry (6331)
+   -- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.StationsHandler.PantryEntry
+   local PantryShapes = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PantryShapes"))
+   local u36 = v1:WaitForChild("PantryHandButton")
+   return LocalPlayer:GetAttribute("PantryCount") or 0, LocalPlayer:GetAttribute("PantrySize") or 6
+   local v2 = LocalPlayer:GetAttribute("PantryCount") or 0
+   local v3 = LocalPlayer:GetAttribute("PantrySize") or 6
+   ("+ Pantry %*/%*"):format(v2, v3)
+   ("Pantry full %*/%*"):format(v2, v3)
+   ContextActionService:UnbindAction("PantryHandButton")
+   local v2 = LocalPlayer:GetAttribute("PantryCount") or 0
+   local v3 = LocalPlayer:GetAttribute("PantrySize") or 6
+   ("+ Pantry %*/%*"):format(v2, v3)
+   ("Pantry full %*/%*"):format(v2, v3)
+   "PantryHandButton",
+   ;(LocalPlayer:GetAttributeChangedSignal("PantryCount")):Connect(refreshLabel)
+   ;(LocalPlayer:GetAttributeChangedSignal("PantrySize")):Connect(refreshLabel)
+   local v1 = LocalPlayer:GetAttribute("PantrySize") or 6
+   "See Pantry"
+   "Put in Pantry"
+   a1.ObjectText = ("Pantry %*/%*"):format(LocalPlayer:GetAttribute("PantryCount") or 0, v1)
+   v1 = LocalPlayer:GetAttribute("PantrySize") or 6
+   "See Pantry"
+   "Put in Pantry"
+   a1.ObjectText = ("Pantry %*/%*"):format(LocalPlayer:GetAttribute("PantryCount") or 0, v1)
+   ;(LocalPlayer:GetAttributeChangedSignal("PantryCount")):Connect(refresh)
+ReplicatedStorage.Modules.UpdateLog (8394)
+   "Pantry, Decor Shop and Butter Jetpack for your base!",
+ReplicatedStorage.Modules.PantryShapes (156)
+   -- Script path: game:GetService("ReplicatedStorage").Modules.PantryShapes
