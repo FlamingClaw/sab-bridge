@@ -1,0 +1,13 @@
+#1796148327773 o_oFlame3 OK in 0.71s
+o_oFlame3	ReplicatedStorage.CmdrClient.Commands.pantryfill(ModuleScript)
+ReplicatedStorage.CmdrClient.Commands.p7pantry(ModuleScript)
+ReplicatedStorage.Modules.PantryShapes(ModuleScript)
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.ListWell.StoredScroller.PantryTop
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.ListWell.StoredScroller.PantryAddLine
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.ListWell.StoredScroller.Pantry1
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.DetailWell.StoredPane.PantryUpButton
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.DetailWell.StoredPane.PantryDownButton
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.PantryButton
+GUI Players.o_oFlame3.PlayerGui.MainGui.EditStackGui.Panel.PantryBack
+GUI Players.o_oFlame3.PlayerGui.MainGui.PantryHandButton	
+WS:	
