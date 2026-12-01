@@ -728,9 +728,16 @@ end
 
 S.pecan_claim_window = function()
   local W = world({ ready = 1, pass = { rank = 20, claimed = claimedList(19) }, peers = { MAINP() } })
-  TIME = 1796112000 + 10
+  TIME = W.T.passClaimEnd + 10
   W.T.claimPecan(W.RS.Remotes.ThanksgivingAction)
   expect(W.claims == nil, "nothing after the claim window")
+  -- v44: the game moved claimEndsAt from Dec 1 to Dec 4: Dec 1 10:00 UTC still claims
+  local W2 = world({ ready = 1, pass = { rank = 20, claimed = claimedList(19) }, peers = { MAINP() } })
+  TIME = 1796112000 + 7200
+  FS["SAB/team/o_oFlame3.txt"] = FS["SAB/team/o_oFlame3.txt"]:gsub("t=%d+", "t=" .. TIME)
+  expect(W2.T.passClaimEnd >= 1796371200, "window read from the config (" .. tostring(W2.T.passClaimEnd) .. ")")
+  W2.T.claimPecan(W2.RS.Remotes.ThanksgivingAction)
+  expect(W2.claims ~= nil, "claimed inside the moved window (" .. tostring(W2.T.lim.msg) .. ")")
 end
 
 S.pecan_ranks_one_by_one = function()
