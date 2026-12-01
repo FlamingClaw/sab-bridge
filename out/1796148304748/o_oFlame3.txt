@@ -1,0 +1,13 @@
+#1796148304748 o_oFlame3 OK in 0.01s
+FlamedYou2 t-4s fill=150/150 free=24/24 hold= rank=20 open=3 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+Lightning_God121 t-6s fill=150/150 free=24/24 hold= rank=20 open=2 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+PINKYSAYSG t-6s fill=150/150 free=24/24 hold=BlueberryPieButter rank=19 open=2 ready=0 seated=false mode=holding the BlueberryPieButter for an account that needs it (my stack is full of them)
+Trashgame6o9o t-4s fill=150/150 free=24/24 hold= rank=14 open=2 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+econ t-36s fill=nil/nil free=nil/nil hold=nil rank=nil open=nil ready=nil seated=nil mode=nil
+o_oFlame3 t-4s fill=174/150 free=0/24 hold=PecanPieButter rank=20 open=0 ready=0 seated=false mode=campfire
+trashgame6o9 t-4s fill=150/150 free=24/24 hold= rank=14 open=2 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+-- main log:
+12:04:31 TEAM v44: o_oFlame3 as main
+12:04:32 TEAM: daily reward - table: 0xa4e70676376abd75
+12:04:32 TEAM LIMITED: hands kept free for Lightning_God121's PecanPieButter (farm paused)
+12:04:36 TEAM LIMITED: PecanPieButter is in - waxing it here (farm on)
