@@ -242,3 +242,14 @@ User: "when all alts are busy then main glaze-farms in the meantime" / "choose w
   free station, else left on the pad.
 - Live 15:41: main gave a BP into LG's hands and is rolling again (17 free stations); FlamedYou2 171/150
   with 3 stations free, not re-waxing BP. teamtests 251/251.
+
+## Dec 1 12:10 - team v44: Pecan claim window read live (sab-farm dev 65affac, live on all 6)
+- The game moved ThanksgivingConfig.claimEndsAt to 1796371200 (Dec 4 08:00 UTC; pass endsAt Dec 4 00:00 UTC).
+  team.lua had the old Dec 1 date fixed, so alts at rank 20 stopped claiming. T.passClaimEnd = config value.
+- Tested on FlamedYou2 alone first: claimed rank 20 -> limitedToMain -> main took it (one retry) and it went
+  into the main's stack. Then all accounts: Lightning_God121 claimed and gave its Pecan to the main too; the
+  main's stations were all busy, the user put it in the main's Pantry by hand.
+- All five alts reached 150/150 Blueberry Pie (12:03). PINKYSAYSG rank 19, Trashgame6o9o/trashgame6o9 rank 14:
+  they claim the same way if they reach 20 before Dec 4 01:00 Edmonton.
+- Pantry (game feature, Stations:InvokeServer("pantryAdd") adds the held butter; PantryCount/PantrySize
+  attributes, size 6): NOT used by the script - the user: it breaks the pet-switch timing at wax start.
