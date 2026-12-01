@@ -1,20 +1,9 @@
---id:1796148154676
---to:all
+--id:1796148185344
+--to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
-local LP = game:GetService("Players").LocalPlayer
 local T = getgenv().SAB_TEAM
-local cfg = {} pcall(function() cfg = require(RS.Modules.ThanksgivingConfig) end)
-local r = RS.Remotes:FindFirstChild("ThanksgivingAction")
-local ok, st = pcall(function() return r:InvokeServer("state") end)
-local c20 = "?"
-local ks = {}
-if ok and type(st) == "table" then
-  local cl = st.claimed and st.claimed.free or {}
-  c20 = tostring(cl[20] or cl["20"] or false)
-  for k, v in pairs(st) do if type(v) ~= "table" then ks[#ks + 1] = k .. "=" .. tostring(v) end end
-end
-local cks = {} for k, v in pairs(cfg) do if type(v) ~= "table" and type(v) ~= "function" then cks[#cks + 1] = k .. "=" .. tostring(v) end end
-table.sort(ks) table.sort(cks)
-print(B.me, "| now", os.time(), "srv", math.floor(workspace:GetServerTimeNow()), "| rank", tostring(ok and st.rank), "claimed20", c20, "| ready", tostring(LP:GetAttribute("ThanksgivingReady")),
-  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| lim", tostring(T and T.lim and T.lim.msg), "| team v", tostring(T and T.version),
-  "| st:", table.concat(ks, " "), "| cfg:", table.concat(cks, " "))
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local n = 0
+for _, e in ipairs(ok and v.state and v.state.entries or {}) do if tostring(e.name):find("Pecan") then n = n + 1 end end
+local L = {} for i = math.max(1, #T.log - 6), #T.log do L[#L + 1] = T.log[i] end
+print(B.me, "held", tostring(game.Players.LocalPlayer:GetAttribute("SquishyEquipped")), "| pecan in stack", n, "| status", tostring(getgenv().SAB.S.reason):sub(1, 90), "| mode", tostring(T.mode), "|", table.concat(L, " / "))
