@@ -1,11 +1,26 @@
---id:1796239197574
---to:all
-local G = getgenv()
-local SAB, T = G.SAB, G.SAB_TEAM
-local errs, churnErr = 0, 0
-for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local last = ""
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
-local d = SAB.PX.data()
-print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
-  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
+--id:1796239233730
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local SI = require(RS.Modules.SquishyInfo)
+local out = {}
+for name, v in pairs(SI) do
+  if type(v) == "table" and (v.rarity == "Bakery" or v.rarity == "Night Market" or v.rarity == "Picnic" or v.rarity == "Sugar Rush") then
+    local f = {}
+    for k, x in pairs(v) do if type(x) ~= "table" and type(x) ~= "function" and type(x) ~= "userdata" then f[#f + 1] = k .. "=" .. tostring(x) end end
+    table.sort(f)
+    out[#out + 1] = name .. "{" .. table.concat(f, ",") .. "}"
+  end
+end
+table.sort(out)
+local ro = {}
+for _, m in ipairs(RS:GetDescendants()) do
+  if m:IsA("ModuleScript") and (m.Name:lower():find("rarit")) then
+    local ok, c = pcall(require, m)
+    if ok and type(c) == "table" then
+      local s = {}
+      for k, x in pairs(c) do s[#s + 1] = tostring(k) .. "=" .. (type(x) == "table" and (tostring(x.order or x.Order or x.rank or x[1] or "t")) or tostring(x)) end
+      ro[#ro + 1] = m:GetFullName() .. "[" .. table.concat(s, ","):sub(1, 400) .. "]"
+    end
+  end
+end
+print(table.concat(out, " "):sub(1, 3500), "| RARITY MODULES:", table.concat(ro, " "):sub(1, 1500))
