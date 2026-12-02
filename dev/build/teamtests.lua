@@ -1056,6 +1056,33 @@ S.main_cap_overflow = function()
   W2.T.econ = W2.T.econCompute()
   expect(#W2.T.designate(W2.T.inventory(W2.myPets), {}) == 0, "under 200: nothing goes")
 end
+S.main_cap_unicorns_215 = function()
+  -- v45 (the user, Dec 2): 30 Huge Unicorns, the cap 215 - the 15 more only for Huge Unicorns
+  local function withU(rocks, exo, whales, hu, su)
+    local mp = mainWith(rocks, exo, whales)
+    for i = 1, hu do table.insert(mp.pets, P("u" .. i, "Unicorn", "Huge")) end
+    for i = 1, su or 0 do table.insert(mp.pets, P("s" .. i, "Unicorn", "")) end
+    return mp
+  end
+  local W = world({ me = "o_oFlame3" })
+  expect(W.T.MAINSTOCK.Unicorn == 30, "30 Huge Unicorns kept")
+  local room = W.T.mainRoomOf(withU(170, 0, 15, 15))
+  expect(room == 0, "200 (15 Huge Unicorns): no room for others (" .. room .. ")")
+  room = W.T.mainRoomOf(withU(170, 0, 15, 30))
+  expect(room == 0, "215 with 30 Huge Unicorns: still no room, none too many (" .. room .. ")")
+  room = W.T.mainRoomOf(withU(170, 0, 15, 20, 12))
+  expect(room == 0, "Unicorn copies on their way to Huge take none of the 200 (" .. room .. ")")
+  room = W.T.mainRoomOf(withU(170, 0, 15, 32))
+  expect(room == -2, "past 30 Huge Unicorns they count again (" .. room .. ")")
+  room = W.T.mainRoomOf(withU(160, 0, 15, 30))
+  expect(room == 10, "the 15 more are not room for Exotics: 10 free only from 10 fewer others (" .. room .. ")")
+  local W2 = world({ me = "o_oFlame3", myPets = withU(160, 20, 10, 25), peers = { bigAlt("FlamedYou2", 20) } })
+  W2.T.econ = W2.T.econCompute()
+  local d = W2.T.designate(W2.T.inventory(W2.myPets), {})
+  local exo, uni = 0, 0
+  for _, x in ipairs(d) do if x.name == "Eagle" then exo = exo + 1 elseif x.name == "Unicorn" then uni = uni + 1 end end
+  expect(exo == 5 and uni == 0, "215 total with 25 Huge Unicorns: 5 Exotic Huges past the 200 go out, no Unicorn (" .. exo .. "/" .. uni .. ")")
+end
 S.main_cap_whales_past_200 = function()
   -- 200 others + 20 whales: the whales stay past 200, the others make room: 20 Exotic Huges out
   local W = world({ me = "o_oFlame3", myPets = mainWith(170, 30, 20), peers = { bigAlt("FlamedYou2", 10), bigAlt("PINKYSAYSG", 10) } })
