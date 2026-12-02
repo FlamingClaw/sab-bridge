@@ -1,0 +1,17 @@
+#1796239197574 FlamedYou2 OK in 0.00s
+FlamedYou2	team v44	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] on pad: Tiramisu Butter [Sugar Rush] - not ticked	| pets	62/70	| stations	24	| fps	15	| mem	753.5859375	| robux blocked	0
+
+#1796239197574 Lightning_God121 OK in 0.00s
+Lightning_God121	team v44	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Muffin Butter [Epic] - not ticked	| pets	22/70	| stations	24	| fps	15	| mem	747.1484375	| robux blocked	0
+
+#1796239197574 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v44	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Mochi Butter [Mythic] - not ticked	| pets	12/70	| stations	24	| fps	15	| mem	820.96875	| robux blocked	0
+
+#1796239197574 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v44	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] on pad: Cream Puff Butter [Sugar Rush] - not ticke	| pets	12/70	| stations	24	| fps	15	| mem	754.4921875	| robux blocked	0
+
+#1796239197574 o_oFlame3 OK in 0.00s
+o_oFlame3	team v44	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Spicy Butter [Legendary] - not ticked (sold out)	| pets	200/240	| stations	24	| fps	14	| mem	670.609375	| robux blocked	0
+
+#1796239197574 trashgame6o9 OK in 0.00s
+trashgame6o9	team v44	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Blossom Butter [Legendary] - not ticked	| pets	13/70	| stations	24	| fps	14	| mem	741.125	| robux blocked	0
