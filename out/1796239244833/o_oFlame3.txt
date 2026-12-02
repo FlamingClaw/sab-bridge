@@ -1,0 +1,18 @@
+#1796239244833 o_oFlame3 OK in 0.00s
+FlamedYou2 t-5s fill=150/150 free=24/24 hold= rank=20 open=2 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+Lightning_God121 t-6s fill=150/150 free=24/24 hold= rank=20 open=3 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+PINKYSAYSG t-7s fill=150/150 free=24/24 hold= rank=19 open=3 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+Trashgame6o9o t-8s fill=150/150 free=24/24 hold= rank=15 open=2 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+econ t-26s fill=nil/nil free=nil/nil hold=nil rank=nil open=nil ready=nil seated=nil mode=nil
+o_oFlame3 t-1s fill=173/150 free=1/24 hold= rank=20 open=0 ready=0 seated=false mode=farming here: rolling for blueberrypie (1 of my stations free)
+trashgame6o9 t-5s fill=150/150 free=24/24 hold= rank=15 open=2 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+-- main log:
+13:13:25 TEAM FUSE: 3 Goldfish -> Big Goldfish (copies from the team)
+13:13:43 TEAM TRADE with PINKYSAYSG: got 2, gave 0
+13:13:56 TEAM TRADE with trashgame6o9: got 2, gave 0
+13:13:59 TEAM FUSE: 3 Star Whale -> Big Star Whale (copies from the team)
+13:14:17 TEAM TRADE with Trashgame6o9o: got 2, gave 0
+13:14:19 TEAM FUSE: 3 Goldfish -> Big Goldfish (copies from the team)
+13:14:37 TEAM TRADE with FlamedYou2: got 0, gave 1
+13:20:21 TEAM TRADE with FlamedYou2: got 0, gave 1
+13:20:46 TEAM TRADE with FlamedYou2: got 1, gave 0
