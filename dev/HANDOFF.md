@@ -253,3 +253,12 @@ User: "when all alts are busy then main glaze-farms in the meantime" / "choose w
   they claim the same way if they reach 20 before Dec 4 01:00 Edmonton.
 - Pantry (game feature, Stations:InvokeServer("pantryAdd") adds the held butter; PantryCount/PantrySize
   attributes, size 6): NOT used by the script - the user: it breaks the pet-switch timing at wax start.
+
+## Dec 2 13:35 - team v45: 30 Huge Unicorns, main cap 215 (sab-farm dev 46f3c86, live)
+User: 30 Huge Unicorns in total; cap 215/240, the 15 more only for Huge Unicorns; whales past that; other
+overflow to the alts as before. MAINSTOCK.Unicorn = 30; T.MAIN_EXTRA {Unicorn=15}: in mainRoomOf, Huge
+Unicorns 16..30 and (while short of 30) the Unicorn copies/Bigs being fused take none of the 200.
+Health check before (13:20): all 6 rejoined 13:10 in one job, team/CHURN errors 0, robux blocked 0,
+memory 500-610 MB, ~18k parts; all alts 150/150 BP, main 173 (glaze farm); main pets 200/240
+(Huge: Unicorn 15, Parrot 10, StarWhale 15, Trice 45, Goldfish 40, Snail 40, Elephant 11 ...).
+Deployed with hold: petplan2 = short Unicorn 15H, wanted +Unicorn, nothing designated -> petgo.
