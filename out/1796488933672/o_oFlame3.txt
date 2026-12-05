@@ -1,0 +1,18 @@
+#1796488933672 o_oFlame3 OK in 0.00s
+FlamedYou2 t-7s fill=150/150 free=24/24 hold= rank=20 open=5 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire on
+Lightning_God121 t-23s fill=150/150 free=24/24 hold= rank=20 open=5 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+PINKYSAYSG t-6s fill=150/150 free=24/24 hold= rank=20 open=5 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+Trashgame6o9o t-2s fill=150/150 free=24/24 hold= rank=15 open=5 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+econ t-67s fill=nil/nil free=nil/nil hold=nil rank=nil open=nil ready=nil seated=nil mode=nil
+o_oFlame3 t-2s fill=163/150 free=11/24 hold= rank=20 open=5 ready=0 seated=false mode=farming here: rolling for blueberrypie (11 of my stations free)
+trashgame6o9 t-1s fill=150/150 free=24/24 hold= rank=15 open=5 ready=0 seated=false mode=best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire waits
+-- main log:
+10:38:11 TEAM TRADE with Lightning_God121: got 1, gave 0
+10:38:14 TEAM FUSE: 3 Big Goldfish -> Huge Goldfish (Huge stock)
+10:38:31 TEAM TRADE with FlamedYou2: got 1, gave 0
+10:38:43 TEAM TRADE with trashgame6o9: got 1, gave 0
+10:38:56 TEAM TRADE with FlamedYou2: got 0, gave 1
+10:39:08 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+10:39:11 TEAM FUSE: 3 Big Goldfish -> Huge Goldfish (Huge stock)
+10:39:29 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+10:41:59 TEAM: daily reward - table: 0xfb22283ef4d59107
