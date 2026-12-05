@@ -1,0 +1,81 @@
+#1796502645139 FlamedYou2 OK in 0.00s
+FlamedYou2	
+222:         j.UITextSizeConstraint.MaxTextSize = 100
+223:     end
+224: end
+225: local function refresh()
+226:     -- Line: 210
+227:     -- upvalues: LocalPlayer (val), ToggleButtonSlot (val), StopButtonSlot (val), UnlockButtonSlot (val), u169 (val)
+228:     -- upvalues: ToggleButton (val), AutoRollRules (val), StopButton (val), u236 (val), u168 (ref), LuckSlider (val)
+229:     -- upvalues: PickStopsChip (val), u507 (ref)
+230:     local v1
+231:     local v2 = not (LocalPlayer:GetAttribute("AutoRoll") == true)
+232:         and LocalPlayer:GetAttribute("AutoRollFree") == true
+233:     ToggleButtonSlot.Visible = v1 or v2
+234:     StopButtonSlot.Visible = v1 or v2
+235:     UnlockButtonSlot.Visible = not v1 and not v2
+236:     local Off = if LocalPlayer:GetAttribute("AutoRollOn") == true then
+237:         if not LocalPlayer:GetAttribute("AutoRollPaused") then u169.On else u169.Stopped
+238:     else
+239:         u169.Off
+240:     local ValueLabel = ToggleButton.ValueLabel
+386:     LocalPlayer.Idled:Connect(function() -- Line: 345; upvalues: u99 (ref)
+387:         u99 = true
+388:     end)
+389:     UserInputService.InputBegan:Connect(function()
+390:         -- Line: 349
+391:         -- upvalues: u99 (ref), LocalPlayer (upval), AutoRollAction (upval)
+392:         if not u99 then
+393:             return
+394:         end
+395:         u99 = false
+396:         if LocalPlayer:GetAttribute("AutoRollOn") and LocalPlayer:GetAttribute("AutoRollPaused") then
+397:             AutoRollAction:FireServer("Back")
+398:         end
+399:     end)
+400:     ;(LocalPlayer:GetAttributeChangedSignal("InTutorial")):Connect(function() -- Line: 360; upvalues: place (upval)
+401:         place(true)
+402:     end)
+403:     ;(LocalPlayer:GetAttributeChangedSignal("AutoRoll")):Connect(function()
+404:         -- Line: 365
+405:         -- upvalues: LocalPlayer (upval), u166 (upval), AutoRollAction (upval)
+406:         if LocalPlayer:GetAttribute("AutoRoll") == true and u166 then
+407:             u166 = false
+408:             AutoRollAction:FireServer("Toggle", true)
+409:         end
+410:     end)
+411:     MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(a1, a2, a3)
+412:         -- Line: 372
+413:         -- upvalues: LocalPlayer (upval), ShopProducts (upval), u166 (upval)
+414:         if a1 == LocalPlayer and a2 == ShopProducts.AutoRollPass and not a3 then
+415:             u166 = false
+416:         end
+417:     end)
+418:     ProximityPromptService.PromptShown:Connect(function(a1)
+419:         -- Line: 379
+420:         -- upvalues: isMyLeverPrompt (upval), u165 (upval), place (upval)
+421:         if isMyLeverPrompt(a1) and not u165 then
+422:             u165 = true
+423:             place(true)
+424:         end
+425:     end)
+426:     ProximityPromptService.PromptHidden:Connect(function(a1)
+427:         -- Line: 386
+428:         -- upvalues: isMyLeverPrompt (upval), u165 (upval), place (upval)
+429:         if isMyLeverPrompt(a1) and u165 then
+430:             u165 = false
+431:             place(true)
+432:         end
+433:     end)
+434:     bindButton(UnlockButton, promptPass)
+435:     bindButton(
+436:         ToggleButton,
+437:         function() -- Line: 395; upvalues: AutoRollAction (upval), LocalPlayer (upval)
+438:             AutoRollAction:FireServer("Toggle", not (LocalPlayer:GetAttribute("AutoRollOn")))
+439:         end
+440:     )
+441:     bindButton(
+442:         StopButton,
+443:         function()
+444:             -- Line: 399
+445:             -- upvalues: LocalPlayer (upval), AutoRollRules (upval), u168 (upval), SquishyRNG (upval)
