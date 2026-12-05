@@ -1,0 +1,17 @@
+#1796488791224 FlamedYou2 OK in 0.00s
+FlamedYou2	team v45	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Boba Butter [Mythic] - not ticked	| pets	63/70	| stations	24	| fps	15	| mem	747.40625	| robux blocked	0
+
+#1796488791224 Lightning_God121 OK in 0.00s
+Lightning_God121	team v45	| team err	0	| CHURN ERR	0		| running	false	| status:	no result on pad (auto-roll running)	| pets	24/70	| stations	24	| fps	15	| mem	798.12890625	| robux blocked	0
+
+#1796488791224 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v45	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Tanghulu Butter [Legendary] - not ticked	| pets	12/70	| stations	24	| fps	15	| mem	932.80078125	| robux blocked	0
+
+#1796488791224 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v45	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Mozzarella Butter [Mythic] - not ticked (sold out)	| pets	12/70	| stations	24	| fps	15	| mem	884.484375	| robux blocked	0
+
+#1796488791224 o_oFlame3 OK in 0.00s
+o_oFlame3	team v45	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Dragonfruit Butter [Celestial] - not ticked (sold out	| pets	200/240	| stations	24	| fps	14	| mem	837.1875	| robux blocked	0
+
+#1796488791224 trashgame6o9 OK in 0.00s
+trashgame6o9	team v45	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] no result on pad (auto-roll running)	| pets	12/70	| stations	24	| fps	15	| mem	784.265625	| robux blocked	0
