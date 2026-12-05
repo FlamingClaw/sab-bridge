@@ -1,0 +1,16 @@
+#1796502478977 FlamedYou2 OK in 2.56s
+FlamedYou2	LocalScript.AutoRollHandler (17487)
+  25: local AutoRollAction = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("AutoRollAction")
+  232: and LocalPlayer:GetAttribute("AutoRollFree") == true
+  313: -- upvalues: u168 (ref), Sheet (val), AutoRollGui (val), u41 (val), LocalPlayer (val), AutoRollAction (val)
+  329: send = function(a1, a2) -- Line: 304; upvalues: AutoRollAction (upval)
+  330: AutoRollAction:FireServer(a1, a2)
+  376: "AutoRollFree",
+  391: -- upvalues: u99 (ref), LocalPlayer (upval), AutoRollAction (upval)
+  397: AutoRollAction:FireServer("Back")
+  405: -- upvalues: LocalPlayer (upval), u166 (upval), AutoRollAction (upval)
+  408: AutoRollAction:FireServer("Toggle", true)
+  437: function() -- Line: 395; upvalues: AutoRollAction (upval), LocalPlayer (upval)
+  438: AutoRollAction:FireServer("Toggle", not (LocalPlayer:GetAttribute("AutoRollOn")))
+  446: -- upvalues: AutoRollAction (upval)
+  459: AutoRollAction:FireServer("Stop", v1[v2 % #v1 + 1])
