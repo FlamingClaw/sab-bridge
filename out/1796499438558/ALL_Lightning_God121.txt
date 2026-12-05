@@ -1,0 +1,17 @@
+#1796499438558 FlamedYou2 OK in 0.13s
+FlamedYou2	mine	524	| t	1796499443	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	no result on pad (auto-roll running)	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), gift to sell	| campfire	false	| helps	true	| self	nil
+
+#1796499438558 Lightning_God121 OK in 0.13s
+Lightning_God121	mine	337	| t	1796499443	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	on pad: Strawberry Matcha Butter [Celestial] - not ticked	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire wai	| campfire	false	| helps	true	| self	nil
+
+#1796499438558 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	mine	453	| t	1796499443	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	rolled Macaron Butter [Epic] - not ticked (sold out)	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire wai	| campfire	false	| helps	true	| self	nil
+
+#1796499438558 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	mine	428	| t	1796499443	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	on pad: Tanghulu Butter [Legendary] - not ticked	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire on	| campfire	true	| helps	true	| self	nil
+
+#1796499438558 o_oFlame3 OK in 0.13s
+o_oFlame3	mine	1200	| t	1796499444	| running	true	| AutoRoll	true	true	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter: stations kept free for the new butters (one of each)	| campfire	false	| helps	true	| self	nil
+
+#1796499438558 trashgame6o9 OK in 0.13s
+trashgame6o9	mine	511	| t	1796499443	| running	true	| AutoRoll	false	false	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter for an account that needs it (my stack is full of them)	| campfire	false	| helps	true	| self	nil
