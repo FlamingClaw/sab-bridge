@@ -1,7 +1,6 @@
---id:1796502223547
+--id:1796502301209
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/fb0db519ec4a8ff2d7cd886a743ca2d76bed0ff6/team.lua"))() end)
 local T = getgenv().SAB_TEAM
-if B.me == "o_oFlame3" then T.pet.auto = false end
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local L = {} for i = 1, #T.log do if tostring(T.log[i]):find("ADVENT") then L[#L + 1] = tostring(T.log[i]):sub(10, 90) end end
+local st = game.ReplicatedStorage.Remotes.AdventAction:InvokeServer("state")
+print(B.me, "opened", tostring(st.openedCount), "today", tostring(st.today), "| ready attr", tostring(game.Players.LocalPlayer:GetAttribute("AdventReady")), "| pet auto", tostring(T.pet.auto), "|", table.concat(L, " / "):sub(1, 400))
