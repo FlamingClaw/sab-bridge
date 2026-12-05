@@ -1,8 +1,13 @@
---id:1796502611046
+--id:1796502618088
 --to:FlamedYou2
-local SAB = getgenv().SAB
+local RS = game:GetService("ReplicatedStorage")
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+local dd = (d.gw or {}).derby or {}
 local LP = game.Players.LocalPlayer
-local AR = SAB.AR
-local L = AR and AR.learned
-local a = {} for k, v in pairs(LP:GetAttributes()) do if k:find("AutoRoll") then a[#a + 1] = k .. "=" .. tostring(v):sub(1, 40) end end table.sort(a)
-print(B.me, "attrs:", table.concat(a, " "), "| AR learned", tostring(L ~= nil), L and tostring(L.on and #L.on or (L.seq and #L.seq)) or "", "| AR.msg", tostring(AR and AR.msg), "| CFG.AutoRoll", tostring(SAB.CFG.AutoRoll), "| FreeAutoRoll", tostring(game.ReplicatedStorage:GetAttribute("FreeAutoRoll")))
+local S = SAB and SAB.S or {}
+local pad = "?"
+pcall(function() pad = tostring(T and T.padName and T.padName() or "") end)
+print(B.me, "mine", tostring(dd.mine), "| t", os.time(), "| running", tostring(S.running), "| AutoRoll", tostring(LP:GetAttribute("AutoRollOn")), tostring(LP:GetAttribute("AutoRoll")), "free", tostring(LP:GetAttribute("AutoRollFree")),
+  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| status", tostring(S.reason):sub(1, 70), "| mode", tostring(T and T.mode):sub(1, 90), "| campfire", tostring(SAB.CFG.Campfire), "| helps", tostring(SAB.CFG.HelpGuild or SAB.CFG.Help), "| self", tostring(T and T.self and T.self.n))
