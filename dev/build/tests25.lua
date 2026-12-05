@@ -222,6 +222,17 @@ S.robux_guard = function() -- no Robux prompt ever reaches Roblox while the farm
     expect(logged, "the log says a Robux prompt was stopped")
     expect(SAB.S.running, "and the farm carries on")
 end
+S.no_hook_default = function() -- v35 (Dec 5): no __namecall hook unless asked; Robux prompts still closed
+    GENV.SAB_NCHOOK = nil
+    NC.hook = nil
+    local W, SAB = setup({})
+    start(SAB)
+    sim(2)
+    expect(NC.hook == nil, "no __namecall hook on the game (it froze Real after 30-70 min)")
+    expect(SAB.CFG.NcHook == false, "NcHook off")
+    expect(GENV.SAB_NOROBUX ~= nil and SAB.S.running, "the Robux guard table is there and the farm runs")
+    GENV.SAB_NCHOOK = true
+end
 S.robux_guard_guild = function() -- the guild's paid buttons (quest Refresh, a Robux guild) never reach the server
     local W, SAB = setup({ quests = { tasks = {} } })
     start(SAB)

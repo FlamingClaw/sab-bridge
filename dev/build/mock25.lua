@@ -354,7 +354,7 @@ fireproximityprompt = function(p) trigger(p) end
 TOUCHES = {}
 firetouchinterest = function(a, b, c) TOUCHES[#TOUCHES + 1] = { b.Name, c } end
 
-GENV = {}
+GENV = { SAB_NCHOOK = true } -- (CHURN v35: the __namecall hook is off unless asked; these tests cover it)
 getgenv = function() return GENV end
 setclipboard = function(s) CLIPBOARD = s end
 
