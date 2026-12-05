@@ -1,7 +1,8 @@
---id:1796502572200
+--id:1796502611046
 --to:FlamedYou2
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/8fca69c628eaf938b3105146b6b0d981611fa5e9/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-if B.me == "o_oFlame3" then T.pet.auto = false end
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local SAB = getgenv().SAB
+local LP = game.Players.LocalPlayer
+local AR = SAB.AR
+local L = AR and AR.learned
+local a = {} for k, v in pairs(LP:GetAttributes()) do if k:find("AutoRoll") then a[#a + 1] = k .. "=" .. tostring(v):sub(1, 40) end end table.sort(a)
+print(B.me, "attrs:", table.concat(a, " "), "| AR learned", tostring(L ~= nil), L and tostring(L.on and #L.on or (L.seq and #L.seq)) or "", "| AR.msg", tostring(AR and AR.msg), "| CFG.AutoRoll", tostring(SAB.CFG.AutoRoll), "| FreeAutoRoll", tostring(game.ReplicatedStorage:GetAttribute("FreeAutoRoll")))
