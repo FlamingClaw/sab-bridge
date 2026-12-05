@@ -1,0 +1,2 @@
+#1796502611046 FlamedYou2 OK in 0.00s
+FlamedYou2	attrs:	AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Mythic	| AR learned	false		| AR.msg		| CFG.AutoRoll	false	| FreeAutoRoll	true
