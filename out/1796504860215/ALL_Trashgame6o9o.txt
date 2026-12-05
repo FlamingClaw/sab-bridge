@@ -1,0 +1,17 @@
+#1796504860215 FlamedYou2 OK in 0.13s
+FlamedYou2	on	true	paused	nil	stop	Carnival	rules		| derby	1104	| status	on pad: Royal Butter [Mythic] - not ticked	| campfire	true
+
+#1796504860215 Lightning_God121 OK in 0.13s
+Lightning_God121	on	true	paused	Auto Roll stopped: Candy Apple Butter is Carnival, and you stop at Carnival+!	stop	Carnival	rules		| derby	1178	| status	on pad: Candy Apple Butter [Carnival] - not ticked	| campfire	false
+
+#1796504860215 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	on	true	paused	nil	stop	Carnival	rules		| derby	1200	| status	rolled Blossom Butter [Legendary] - not ticked (sold out)	| campfire	true
+
+#1796504860215 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	on	true	paused	nil	stop	Carnival	rules		| derby	1200	| status	on pad: Honey Toast Butter [Dream] - not ticked	| campfire	true
+
+#1796504860215 o_oFlame3 OK in 0.07s
+o_oFlame3	on	true	paused	nil	stop	Picnic	rules	adv:;butters:FunnelCakeButter;crates:PicnicCrate,CarnivalCra	| derby	1200	| status	on pad: Dragonfruit Butter [Celestial] - not ticked	| campfire	false
+
+#1796504860215 trashgame6o9 OK in 0.13s
+trashgame6o9	on	true	paused	nil	stop	Carnival	rules		| derby	1200	| status	[stopped] on pad: Watermelon Butter [Celestial] - not ticked	| campfire	false
