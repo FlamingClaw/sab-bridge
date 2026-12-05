@@ -1,0 +1,6 @@
+#1796491249059 o_oFlame3 ERROR in 0.00s
+ERROR: loadstring:1485: C stack overflow
+loadstring:456
+cmd1796491249059:4
+loadstring:456
+loadstring:456 function runCmd
