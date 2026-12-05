@@ -1,0 +1,30 @@
+#1796490489349 o_oFlame3 OK in 0.00s
+o_oFlame3	t	1796490494	| fps	60	PF.fps	15.001930000499577	| mem	962	| running	true	| status	0 free stations (24/24 busy) - waiting for wax	| mode	campfire	| tr	true	nil	| held	nil	| pet auto	true	
+TEAM:
+11:07:35 TEAM error: loadstring:930: C stack overflow
+11:07:39 TEAM UP error: loadstring:224: C stack overflow
+11:07:39 TEAM error: loadstring:930: C stack overflow
+11:07:51 TEAM UP error: loadstring:224: C stack overflow
+11:07:51 TEAM error: loadstring:930: C stack overflow
+11:07:55 TEAM error: loadstring:930: C stack overflow
+11:07:59 TEAM PETS error: loadstring:1160: C stack overflow
+11:07:59 TEAM error: loadstring:930: C stack overflow
+11:08:03 TEAM UP error: loadstring:224: C stack overflow
+11:08:03 TEAM PETS error: loadstring:1160: C stack overflow
+11:08:03 TEAM error: loadstring:930: C stack overflow
+11:08:07 TEAM PETS error: loadstring:1160: C stack overflow
+11:08:07 TEAM error: loadstring:930: C stack overflow
+11:08:11 TEAM PETS error: loadstring:1160: C stack overflow
+11:08:11 TEAM error: loadstring:930: C stack overflow
+CHURN:
+11:08:12 FUSE ERR loadstring:423: C stack overflow
+11:08:12 LOOP ERR loadstring:943: C stack overflow
+11:08:12 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 LOOP ERR loadstring:943: C stack overflow
+11:08:13 TEAM ERR loadstring:481: C stack overflow
