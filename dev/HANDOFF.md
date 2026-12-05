@@ -288,3 +288,17 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Alts: full of BP, all 24 stations free, AutoIndex on, WaxOk = index needs: they wax the new ones.
 - After the update (accounts rejoin, team reloads with the new SquishyInfo): run dev/probes/newinfo.lua
   (rarity order, new butters, BEST, pause, index missing/waxing per account). teamtests 273/273.
+
+## Dec 5 11:40 - CHURN v34: one __namecall hook (sab-farm dev 85d1e9e) - the freeze
+- 11:05 the main froze (then LG, Trashgame6o9o): every game script's method call (camera, controls,
+  PetHandler.Animator/Walker, sounds) and CHURN/team loops failed "C stack overflow" at loadstring:1485 =
+  CHURN's Robux-guard __namecall hook (`return old(self, ...)`). ~110 errors/s, game UI $0, "own plot not found".
+- Proof on the main: SAB_KILL (hooks off) -> 0 errors; one test hook -> 0; two stacked -> 5037 in 10 s.
+  Real (executor) apparently changed: stacked __namecall hooks (and/or restoring one) overflow. CHURN had
+  two (CRATE/AR recorder + NR guard) and every reload/kill added layers. FlamedYou2/PINKY/trashgame6o9 (v33,
+  untouched) still fine.
+- v34: S.ncInstall hooks __namecall ONCE per session (getgenv().SAB_NC = {old, h, BLOCK}), never unhooked;
+  the hook calls SAB_NC.h (recorder S.ncRec + Robux guard), BLOCK = drop the call; reload swaps h, KILL
+  clears it. Tests 813 + 273. A live reboot on the already-layered main still overflowed: needs a fresh join
+  (asked the user to rejoin main, LG, Trashgame6o9o; altboot loads dev = v34). Never test-hook namecall again
+  on a live account (each test layer stays).
