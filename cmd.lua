@@ -1,12 +1,11 @@
---id:1796497834773
---to:all
-local function f(n) if n == 0 then local x = game:FindFirstChild("Workspace") return true end local ok, e = pcall(f, n - 1) if not ok then error(e, 0) end return e end
-local lo, hi = 0, 260
-while lo < hi do local mid = math.floor((lo + hi + 1) / 2) if pcall(f, mid) then lo = mid else hi = mid - 1 end end
-local function g(n) if n == 0 then return true end local ok, e = pcall(g, n - 1) if not ok then error(e, 0) end return e end
-local lo2, hi2 = 0, 260
-while lo2 < hi2 do local mid = math.floor((lo2 + hi2 + 1) / 2) if pcall(g, mid) then lo2 = mid else hi2 = mid - 1 end end
-local RunS = game:GetService("RunService")
-local sm = 0
-pcall(function() for _, c in ipairs(getconnections(RunS.RenderStepped)) do local ok, sc = pcall(function() return getfenv(c.Function).script end) if ok and sc and sc.Name == "StateManager" then sm = sm + 1 end end end)
-print(B.me, "max depth: method", lo, "plain", lo2, "| StateManager conns", sm, "| t", os.time())
+--id:1796497873970
+--to:trashgame6o9
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local L = {} for i = math.max(1, #T.log - 15), #T.log do L[#L + 1] = tostring(T.log[i]):sub(1, 140) end
+local C = {} for i = math.max(1, #(SAB.logAll or {}) - 12), #(SAB.logAll or {}) do C[#C + 1] = tostring(SAB.logAll[i]):sub(1, 140) end
+local h = game:GetService("LogService"):GetLogHistory()
+local first
+for i, e in ipairs(h) do if tostring(e.message):find("stack overflow") then first = i break end end
+local pre = {}
+if first then for i = math.max(1, first - 8), first do pre[#pre + 1] = tostring(h[i].message):sub(1, 160) end end
+print(B.me, "mode", tostring(T.mode), "| status", tostring(SAB.S.reason), "\nTEAM:\n" .. table.concat(L, "\n") .. "\nCHURN:\n" .. table.concat(C, "\n") .. "\nBEFORE FIRST OVERFLOW (" .. tostring(first) .. "/" .. #h .. "):\n" .. table.concat(pre, "\n"))
