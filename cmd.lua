@@ -1,11 +1,19 @@
---id:1796490985808
---to:all
-local LP = game.Players.LocalPlayer
-local RS = game:GetService("ReplicatedStorage")
-local mv = LP:FindFirstChild("MoneyValue")
-local t0 = os.clock()
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local dt = os.clock() - t0
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-print(B.me, "Loaded", tostring(LP:GetAttribute("Loaded")), "| money", mv and tostring(mv.Value) or "no MoneyValue", "| inc", tostring(LP:GetAttribute("IncomePerSecond")), "| stack call", tostring(ok), ok and type(v) == "table" and v.state and #(v.state.entries or {}) or tostring(v), ("%.1fs"):format(dt),
-  "| SAB", type(SAB), SAB and tostring(SAB.S.running) or "", SAB and tostring(SAB.S.reason):sub(1, 60) or "", "| team", T and tostring(T.version) or "none", "| ping", math.floor(LP:GetNetworkPing() * 1000), "ms | in game", math.floor(workspace.DistributedGameTime), "s")
+--id:1796491023755
+--to:o_oFlame3
+local LS = game:GetService("LogService")
+local h = LS:GetLogHistory()
+local errs, cnt = {}, {}
+for _, e in ipairs(h) do
+  if e.messageType == Enum.MessageType.MessageError or e.messageType == Enum.MessageType.MessageWarning then
+    local m = tostring(e.message):gsub("%d+", "#"):sub(1, 150)
+    if not cnt[m] then cnt[m] = 0 errs[#errs + 1] = m end
+    cnt[m] = cnt[m] + 1
+  end
+end
+local o = {} for _, m in ipairs(errs) do o[#o + 1] = cnt[m] .. "x " .. m end
+local plots = {}
+for _, p in ipairs(workspace:FindFirstChild("Plots") and workspace.Plots:GetChildren() or {}) do
+  local a = {} for k, v in pairs(p:GetAttributes()) do a[#a + 1] = k .. "=" .. tostring(v) end
+  plots[#plots + 1] = p.Name .. "{" .. table.concat(a, ","):sub(1, 80) .. "}"
+end
+print(B.me, "log", #h, "| PlotNumber", tostring(game.Players.LocalPlayer:GetAttribute("PlotNumber")), "| plots:", table.concat(plots, " "), "\n" .. table.concat(o, "\n"):sub(1, 3500))
