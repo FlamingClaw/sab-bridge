@@ -1,8 +1,18 @@
---id:1796488869157
---to:o_oFlame3
+--id:1796488891101
+--to:all
 local RS = game:GetService("ReplicatedStorage")
-local a = {} for k, v in pairs(RS.AdminAbuseClient:GetAttributes()) do a[#a + 1] = k .. "=" .. tostring(v) end table.sort(a)
-local src = readfile("SAB/dec_AdminAbuseClient.txt")
-local w = {} for k, v in pairs(workspace:GetAttributes()) do w[#w + 1] = k .. "=" .. tostring(v):sub(1, 30) end
-local l = {} for k, v in pairs(game:GetService("Lighting"):GetAttributes()) do l[#l + 1] = k .. "=" .. tostring(v):sub(1, 30) end
-print(B.me, "now", os.time(), "| AA attrs:", table.concat(a, " "), "| Lighting attrs:", table.concat(l, " "), "\nSRC:\n" .. src)
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local data = ok and type(st) == "table" and (st.data or st) or {}
+local c = data.clan or {}
+local gw = data.gw or {}
+local dd = gw.derby or {}
+local function flat(t, p, o, d)
+  o = o or {} d = d or 0
+  for k, v in pairs(t or {}) do
+    if type(v) == "table" then if d < 2 then flat(v, (p or "") .. k .. ".", o, d + 1) end
+    else o[#o + 1] = (p or "") .. k .. "=" .. tostring(v):sub(1, 30) end
+  end
+  return o
+end
+local f = flat(dd) table.sort(f)
+print(B.me, "guild", tostring(c.name), "| derbyOn", tostring(gw.derbyOn), "| " .. table.concat(f, " "):sub(1, 1800))
