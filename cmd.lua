@@ -1,9 +1,7 @@
---id:1796499259499
+--id:1796499309214
 --to:o_oFlame3
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/bd779f4da9805fbf5e0f64dcb6f0939cfb51ef08/team.lua"))() end)
 local T = getgenv().SAB_TEAM
-T.pet.auto = false
-T.pet.nextAt = os.clock() + 1e9
-local d = getgenv().SAB.PX.data()
-local L = {}
-for i = math.max(1, #T.log - 12), #T.log do if tostring(T.log[i]):find("TRADE", 1, true) or tostring(T.log[i]):find("FUSE", 1, true) then L[#L + 1] = T.log[i] end end
-print(B.me, "pet trading OFF | trade active", tostring(T.tr.active), "| main pets", #(d.pets or {}), "| log:", table.concat(L, " / "):sub(1, 1500))
+if B.me == "o_oFlame3" then T.pet.auto = false end
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
