@@ -328,3 +328,15 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   funnelcake, toastertart are waxing); a spare Candy Apple nobody needed was sold after its minute.
 - The user allows a public server now (pick the lowest-player one so all 6 fit) - none needed here.
 - Check-in scheduled 15:06 (trig_016HuN9e5hMkfXWUw1T2BVyf).
+
+## Dec 5 14:35 - team v49: Advent calendar (sab-farm dev, live on all 6)
+- AdventConfig: 25 doors, startsAt 1796083200, endsAt 1799020800 (Dec 31), launchDoors 5, one more a day;
+  rewards income / perk (luck, wax, glaze) / potion 2x / glaze count / goldenpull / decor; butterAt 20 =
+  GingerbreadHouseButter (Limited, ChristmasLimiteds.freeButter), cakeAt 25. AdventAction: "state" ->
+  {today, opened{}, openedCount, butterReady, butter, cakeReady, cake, revealed, reachable, nextAt},
+  "open", i, "butter". Player attr AdventReady = doors waiting. No Robux in it.
+- T.adventTick every 300 s on every account: opens doors 1..today not opened (refused ones skipped until a
+  reload). 20-door butter: main claims; alt only after SAB/team/advent_hand.txt says the main's came into
+  the hand, then with the Pecan guards -> limitedToMain. Cake (25): not handled yet (action unknown).
+- 14:34 all 6 opened doors 1-5 ($, Lucky Pulls 15 min, +5% golden glaze x3, 1 Golden Pull, Lamp Posts).
+- Golden Pulls (advent doors 4, 9, 16, 23, 25) are not used by the script yet.
