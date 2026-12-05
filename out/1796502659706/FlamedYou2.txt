@@ -1,0 +1,2 @@
+#1796502659706 FlamedYou2 OK in 3.67s
+FlamedYou2	lever	true	| AutoRollOn after Toggle near the lever:	true	| paused	nil	| AutoRollFree	true	| RS FreeAutoRoll	true
