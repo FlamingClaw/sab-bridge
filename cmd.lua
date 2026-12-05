@@ -1,11 +1,13 @@
---id:1796497873970
---to:trashgame6o9
+--id:1796497898226
+--to:all
+local RS = game:GetService("ReplicatedStorage")
 local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
-local L = {} for i = math.max(1, #T.log - 15), #T.log do L[#L + 1] = tostring(T.log[i]):sub(1, 140) end
-local C = {} for i = math.max(1, #(SAB.logAll or {}) - 12), #(SAB.logAll or {}) do C[#C + 1] = tostring(SAB.logAll[i]):sub(1, 140) end
-local h = game:GetService("LogService"):GetLogHistory()
-local first
-for i, e in ipairs(h) do if tostring(e.message):find("stack overflow") then first = i break end end
-local pre = {}
-if first then for i = math.max(1, first - 8), first do pre[#pre + 1] = tostring(h[i].message):sub(1, 160) end end
-print(B.me, "mode", tostring(T.mode), "| status", tostring(SAB.S.reason), "\nTEAM:\n" .. table.concat(L, "\n") .. "\nCHURN:\n" .. table.concat(C, "\n") .. "\nBEFORE FIRST OVERFLOW (" .. tostring(first) .. "/" .. #h .. "):\n" .. table.concat(pre, "\n"))
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+local dd = (d.gw or {}).derby or {}
+local LP = game.Players.LocalPlayer
+local S = SAB and SAB.S or {}
+local pad = "?"
+pcall(function() pad = tostring(T and T.padName and T.padName() or "") end)
+print(B.me, "mine", tostring(dd.mine), "| t", os.time(), "| running", tostring(S.running), "| AutoRoll", tostring(LP:GetAttribute("AutoRollOn")), tostring(LP:GetAttribute("AutoRoll")), "free", tostring(LP:GetAttribute("AutoRollFree")),
+  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| status", tostring(S.reason):sub(1, 70), "| mode", tostring(T and T.mode):sub(1, 90), "| campfire", tostring(SAB.CFG.Campfire), "| helps", tostring(SAB.CFG.HelpGuild or SAB.CFG.Help), "| self", tostring(T and T.self and T.self.n))
