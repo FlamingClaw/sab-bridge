@@ -1,21 +1,22 @@
---id:1796507179092
---to:all
+--id:1796507548251
+--to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
 local LP = game.Players.LocalPlayer
-local T = getgenv().SAB_TEAM
-local SI = require(RS.Modules.SquishyInfo)
-local inc = LP:GetAttribute("IncomePerSecond") or LP:GetAttribute("SteadyIncomePerSecond")
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = ok and type(v) == "table" and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local r = SI[e.name] and SI[e.name].rarity or "?" local k = tostring(e.name):gsub("Butter$", "") by[k] = (by[k] or 0) + 1 end
-local L = {} for k, n in pairs(by) do L[#L + 1] = n .. " " .. k end table.sort(L, function(a, b) return tonumber(a:match("^%d+")) > tonumber(b:match("^%d+")) end)
-local okC, cs = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = okC and type(cs) == "table" and (cs.data or cs) or {}
-local dd = (d.gw or {}).derby or {}
-local heat = {}
-local function flat(t, p, o, dep) o = o or {} for k, x in pairs(t or {}) do if type(x) == "table" then if dep < 3 then flat(x, (p or "") .. k .. ".", o, dep + 1) end else o[#o + 1] = (p or "") .. k .. "=" .. tostring(x):sub(1, 24) end end return o end
-local hf = flat(dd, "", {}, 0) table.sort(hf)
-local F = T.fill or {}
-local mv = LP:FindFirstChild("MoneyValue")
-print(B.me, "INC", tostring(inc), "| cash", mv and ("%.3g"):format(mv.Value) or "?", "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "| stack", #(st.entries or {}) .. "/" .. tostring(st.capacity), table.concat(L, ", "):sub(1, 260), "| waxing", tostring(LP:GetAttribute("WaxingCount")), B.me == "o_oFlame3" and ("\nDERBY: " .. table.concat(hf, " "):sub(1, 2500)) or "")
+local function dump(t, d, seen)
+  d = d or 0 seen = seen or {}
+  if type(t) ~= "table" or seen[t] or d > 3 then return tostring(t) end
+  seen[t] = true
+  local o = {}
+  for k, x in pairs(t) do o[#o + 1] = tostring(k) .. "=" .. (type(x) == "table" and ("{" .. dump(x, d + 1, seen) .. "}") or tostring(x)) end
+  table.sort(o) return table.concat(o, " ")
+end
+local out = {}
+for _, m in ipairs(RS.Modules:GetChildren()) do
+  local n = m.Name:lower()
+  if m:IsA("ModuleScript") and (n:find("mult") or n:find("money") or n:find("upgrade") or n:find("rebirth") or n:find("shopproduct") or n:find("prestige")) then
+    local ok, v = pcall(require, m)
+    out[#out + 1] = m.Name .. ": " .. (ok and dump(v):sub(1, 1500) or "ERR")
+  end
+end
+local a = {} for k, v in pairs(LP:GetAttributes()) do local kl = k:lower() if kl:find("mult") or kl:find("money") or kl:find("rebirth") or kl:find("vip") or kl:find("level") then a[#a + 1] = k .. "=" .. tostring(v):sub(1, 30) end end table.sort(a)
+print(B.me, "ATTRS:", table.concat(a, " "), "\n" .. table.concat(out, "\n"))
