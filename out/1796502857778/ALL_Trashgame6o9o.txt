@@ -1,0 +1,17 @@
+#1796502857778 FlamedYou2 OK in 8.20s
+FlamedYou2	team v50	best only: funnelcake, campfire on	| pet auto	false
+
+#1796502857778 Lightning_God121 OK in 8.20s
+Lightning_God121	team v50	best only: funnelcake, campfire waits	| pet auto	false
+
+#1796502857778 PINKYSAYSG OK in 8.20s
+PINKYSAYSG	team v50	best only: funnelcake, campfire waits	| pet auto	false
+
+#1796502857778 Trashgame6o9o OK in 8.33s
+Trashgame6o9o	team v50	best only: funnelcake, campfire on	| pet auto	false
+
+#1796502857778 o_oFlame3 OK in 8.13s
+o_oFlame3	team v50	feeding FlamedYou2	| pet auto	false
+
+#1796502857778 trashgame6o9 OK in 8.20s
+trashgame6o9	team v50	best only: funnelcake, campfire waits	| pet auto	false
