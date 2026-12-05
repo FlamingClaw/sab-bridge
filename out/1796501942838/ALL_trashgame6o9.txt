@@ -1,0 +1,17 @@
+#1796501942838 FlamedYou2 OK in 0.00s
+FlamedYou2	cash	2.3e+25	| FunnelCake price	3.91e+23	| BEST	FunnelCakeButter	fill	0/150	| free	24	| missing	dango,fruitjelly,funnelcake	| waxing	toastertart	| held	nil	| mode	best only: funnelcake, campfire on
+
+#1796501942838 Lightning_God121 OK in 0.00s
+Lightning_God121	cash	1.94e+25	| FunnelCake price	3.91e+23	| BEST	FunnelCakeButter	fill	0/150	| free	24	| missing	dango,fruitjelly,funnelcake,toastertart	| waxing	candyapple	| held	nil	| mode	best only: funnelcake, campfire waits
+
+#1796501942838 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	cash	1.98e+25	| FunnelCake price	3.91e+23	| BEST	FunnelCakeButter	fill	0/150	| free	24	| missing	dango,fruitjelly,funnelcake	| waxing	toastertart	| held	nil	| mode	best only: funnelcake, campfire waits
+
+#1796501942838 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	cash	9.36e+24	| FunnelCake price	3.91e+23	| BEST	FunnelCakeButter	fill	0/150	| free	24	| missing	dango,fruitjelly,funnelcake,toastertart	| waxing	candyapple	| held	nil	| mode	best only: funnelcake, campfire on
+
+#1796501942838 o_oFlame3 OK in 0.00s
+o_oFlame3	cash	1.27e+27	| FunnelCake price	3.91e+23	| BEST	FunnelCakeButter	fill	5/150	| free	24	| missing	dango,fruitjelly,funnelcake,toastertart	| waxing	blueberrypie,candyapple	| held	CandyAppleButter	| mode	farming here: rolling for funnelcake (22 of my stations free)
+
+#1796501942838 trashgame6o9 OK in 0.00s
+trashgame6o9	cash	1.98e+25	| FunnelCake price	3.91e+23	| BEST	FunnelCakeButter	fill	0/150	| free	24	| missing	dango,fruitjelly,funnelcake,toastertart	| waxing	candyapple	| held	nil	| mode	best only: funnelcake, campfire waits
