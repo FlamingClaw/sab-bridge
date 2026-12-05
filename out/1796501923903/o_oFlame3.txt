@@ -1,0 +1,6 @@
+#1796501923903 o_oFlame3 OK in 0.00s
+o_oFlame3	team v48	| BEST	FunnelCakeButter	| paused	true	done	nil	| new	5	candyapple,dango,fruitjelly,funnelcake,toastertart	| index missing	4	dango,fruitjelly,funnelcake,toastertart	| waxing	blueberrypie,candyapple
+RARITIES weakest up:	Common(4, top PeanutButter 40/s) | Rare(5, top CakePopButter 400/s) | Epic(6, top MuffinButter 1e+04/s) | Legendary(6, top SpicyButter 1.6e+05/s) | Mythic(7, top MatchaButter 1.6e+06/s) | Celestial(5, top UbeButter 8e+07/s) | Divine(5, top StrawberryDaifukuButter 2.5e+09/s) | Dream(5, top CremeBruleeButter 1.25e+11/s) | Sugar Rush(5, top TiramisuButter 6.25e+12/s) | Picnic(5, top ApplePieButter 3.12e+14/s) | Night Market(5, top SushiButter 1.56e+16/s) | Bakery(5, top BlueberryPieButter 7.81e+17/s) | Carnival(5, top FunnelCakeButter 3.91e+19/s) | Limited(12, top ChristmasPartyButter 5/s) [not ranked]
+  Carnival:	CandyApple, Dango, FruitJelly, FunnelCake, ToasterTart	(* = not in Auto Roll)
+  Bakery:	BlueberryPie, Brownie, Croissant, Cupcake, Pizza	(* = not in Auto Roll)
+CRATES:	BakeShopCrate, BakeryCrate, BerryCrate, CarnivalCrate, CelestialCrate, DivineCrate, DotonboriCrate, DreamCrate, GourmetCrate, PicnicCrate, RoyalCrate, StarterCrate, SugarRushCrate
