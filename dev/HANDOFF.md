@@ -302,3 +302,18 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   clears it. Tests 813 + 273. A live reboot on the already-layered main still overflowed: needs a fresh join
   (asked the user to rejoin main, LG, Trashgame6o9o; altboot loads dev = v34). Never test-hook namecall again
   on a live account (each test layer stays).
+
+## Dec 5 13:55 - CHURN v35: NO __namecall hook; team v47/v48 (sab-farm dev e6d50c4)
+- v34 (one hook) still froze trashgame6o9 (after 8 trades, ~70 min) and FlamedYou2. FlamedYou2: removing
+  the single hook -> overflow 807 -> 6 per 10 s. Real: ANY __namecall hook degrades the VM over time.
+  (Before breaking: the game's Seam StateManager RenderStepped connections climb 43 -> 100-277.)
+- v35: CFG.NcHook = getgenv().SAB_NCHOOK == true (off). Robux: closer (Prompt*PurchaseRequested ->
+  SignalPrompt*Finished false) + hidden CoreGui PurchasePromptApp. Crate/AR replay from saved LEARN.
+  The user approved removing the hook. (The auto-mode classifier refused a live unhook probe on all
+  accounts: rejoin instead.) Tests 817 + 278; tests use GENV.SAB_NCHOOK = true (mock25.lua:357).
+- team v47: the main publishes pause=; a full alt with the main paused drops Targets[BEST] (rolls on,
+  a held one is sold) - the user: alts kept holding a BP and their Derby points stalled.
+- team v48: pet trading off while SAB/team/pets_off.txt exists (written 13:55; the user paused trades
+  until the admin abuse / update are over - delete the file + petgo to resume).
+- Admin abuse: StartsAt 1796500800 = 14:00 Edmonton (not 13:00), EndsAt +25 min.
+- Derby 13:37: main 1200 (cap), FY2 524, trashgame6o9 511, PINKY 453, Trashgame6o9o 428, LG 337.
