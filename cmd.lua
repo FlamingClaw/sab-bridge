@@ -1,14 +1,26 @@
---id:1796488984122
---to:all
-local St = game:GetService("Stats")
-local tags = {}
-for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
-  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
-  if ok and v and v > 20 then tags[#tags + 1] = t.Name .. "=" .. math.floor(v) end
+--id:1796489068963
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local out = {}
+for _, d in ipairs(RS:GetDescendants()) do
+  local n = d.Name:lower()
+  if d:IsA("ModuleScript") and (n:find("rarit") or n:find("update") or n:find("log") or n:find("index") or n:find("upcoming") or n:find("season")) then out[#out + 1] = d:GetFullName():gsub("ReplicatedStorage%.", "") end
 end
-local inst = 0
-pcall(function() inst = #workspace:GetDescendants() end)
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-print(B.me, "total", math.floor(St:GetTotalMemoryUsageMb()), "| lua KB", math.floor(collectgarbage("count")), "| ws parts", inst,
-  "| tags", table.concat(tags, ","), "| PF.mem", tostring(SAB.PF and SAB.PF.mem), "| logs", #(SAB.logAll or {}), #(T.log or {}),
-  "| teams loaded", tostring(getgenv().SAB_TEAM_N), "| players", #game.Players:GetPlayers())
+local function dump(t, d, seen)
+  d = d or 0 seen = seen or {}
+  if type(t) ~= "table" or seen[t] or d > 3 then return tostring(t) end
+  seen[t] = true
+  local o = {}
+  for k, v in pairs(t) do o[#o + 1] = tostring(k) .. "=" .. (type(v) == "table" and ("{" .. dump(v, d + 1, seen) .. "}") or tostring(v)) end
+  table.sort(o) return table.concat(o, " ")
+end
+local res = {}
+for _, path in ipairs(out) do
+  local m = RS
+  for part in path:gmatch("[^%.]+") do m = m and m:FindFirstChild(part) end
+  if m and not path:find("Packages") and not path:find("Cmdr") then
+    local ok, v = pcall(require, m)
+    res[#res + 1] = path .. ": " .. (ok and dump(v):sub(1, 1200) or "ERR")
+  end
+end
+print(B.me, "modules:", table.concat(out, ", "), "\n" .. table.concat(res, "\n"))
