@@ -1,5 +1,5 @@
---id:1796497758076
---to:trashgame6o9
+--id:1796497783743
+--to:all
 local LS = game:GetService("LogService")
 local function count(sec)
   local n = 0
@@ -8,10 +8,10 @@ local function count(sec)
 end
 local PF = getgenv().SAB.PF
 local CFG = getgenv().SAB.CFG
-local a = count(6)
-pcall(PF.calm, false)
+local a = count(4)
+--
 task.wait(1)
-local b = count(6)
+local b = 0
 local r = {}
 -- every RenderStepped/Heartbeat connection's source with the most connections
 local RunS = game:GetService("RunService")
@@ -28,4 +28,4 @@ for _, nm in ipairs({ "RenderStepped", "Heartbeat", "Stepped" }) do
   r[#r + 1] = nm .. "(" .. #(ok and cs or {}) .. "): " .. table.concat(L, ", ")
 end
 print(B.me, "before", a, "| calm off", b, "\n" .. table.concat(r, "\n"))
-pcall(PF.calm, true)
+
