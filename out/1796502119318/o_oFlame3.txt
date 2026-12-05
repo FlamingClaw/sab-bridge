@@ -1,0 +1,14 @@
+#1796502119318 o_oFlame3 OK in 0.00s
+o_oFlame3	15: local AdventAction = Remotes:WaitForChild("AdventAction")
+16: local AdventPush = Remotes:WaitForChild("AdventPush")
+173: -- upvalues: u86 (ref), u83 (ref), Util (val), AdventAction (val), Doors (val), AdventGui (val)
+185: local success, err = pcall(function() -- Line: 130; upvalues: AdventAction (upval), a1 (val), a2 (val)
+186: return AdventAction:InvokeServer(a1, a2)
+195: if err.ok and a1 == "open" then
+205: -- upvalues: u85 (ref), defaultPick (val), render (val), updateTimer (val), AdventAction (val), u84 (ref)
+225: -- upvalues: AdventAction (upval), u84 (upval), u85 (upval), defaultPick (upval), render (upval)
+226: local success, err = pcall(function() -- Line: 166; upvalues: AdventAction (upval)
+227: return AdventAction:InvokeServer("state")
+251: -- upvalues: act (val), AdventButton (val), u81 (val), AdventPush (val), u84 (ref), Tower (val), updateButton (val)
+268: act("open", u85)
+278: AdventPush.OnClientEvent:Connect(function(a1)
