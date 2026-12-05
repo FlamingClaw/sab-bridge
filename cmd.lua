@@ -1,8 +1,6 @@
---id:1796502629655
+--id:1796502645139
 --to:FlamedYou2
-local T = getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local L = {} for i = 1, #T.log do if tostring(T.log[i]):find("Auto Roll") then L[#L + 1] = T.log[i] end end
-local ok, r = pcall(T.freeAutoRoll)
-task.wait(3)
-print(B.me, "log:", table.concat(L, " / "), "| call", tostring(ok), tostring(r), "| top", tostring(T.RANKS[#T.RANKS]), "| on", tostring(LP:GetAttribute("AutoRollOn")), "stop", tostring(LP:GetAttribute("AutoRollStop")), "rules", tostring(LP:GetAttribute("AutoRollRules")):sub(1, 80))
+local s = readfile("SAB/dec_AutoRollHandler.txt")
+local L, i = {}, 0
+for line in s:gmatch("[^\n]+") do i = i + 1 if (i >= 222 and i <= 240) or (i >= 386 and i <= 445) then L[#L + 1] = i .. ": " .. line:sub(1, 150) end end
+print(B.me, "\n" .. table.concat(L, "\n"))
