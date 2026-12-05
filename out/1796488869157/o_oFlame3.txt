@@ -1,0 +1,35 @@
+#1796488869157 o_oFlame3 OK in 0.00s
+o_oFlame3	now	1796488872	| AA attrs:	EndsAt=1796502300 EventId=launch-a48bf1769f Kind=both NextKind=both NextStartsAt=1796500800 Phase=Countdown Revision=2 Script=Variant1 StartsAt=1796500800	| Lighting attrs:	RBX_LightingTechnologyUnifiedMigration=true	
+SRC:
+-- Script path: game:GetService("ReplicatedStorage").AdminAbuseClient
+-- Decompile time: 1.77 ms
+
+return {
+    Changed = script:GetAttributeChangedSignal("Revision"),
+    GetState = function(a1) -- Line: 24
+        return {
+            Phase = script:GetAttribute("Phase") or "Idle",
+            EventId = script:GetAttribute("EventId") or "",
+            Kind = script:GetAttribute("Kind") or "",
+            Script = script:GetAttribute("Script") or "",
+            StartsAt = script:GetAttribute("StartsAt") or 0,
+            EndsAt = script:GetAttribute("EndsAt") or 0,
+            NextStartsAt = script:GetAttribute("NextStartsAt") or 0,
+            NextKind = script:GetAttribute("NextKind") or "",
+        }
+    end,
+    SecondsUntil = function(a1, a2) -- Line: 38; types: a1: table, a2: number
+        return (math.max(0, a2 - (workspace:GetServerTimeNow())))
+    end,
+    FormatClock = function(a1, a2) -- Line: 43; types: a1: table, a2: number
+        local v1 = math.max(0, (math.floor(a2)))
+        local v2 = v1 // 3600
+        local v3 = v1 // 60 % 60
+
+        if v2 > 0 then
+            return string.format("%d:%02d:%02d", v2, v3, v1 % 60)
+        end
+
+        return string.format("%d:%02d", v3, v1 % 60)
+    end,
+}
