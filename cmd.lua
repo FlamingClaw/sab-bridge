@@ -1,10 +1,7 @@
---id:1796489136504
+--id:1796489148876
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local m = require(RS.Modules.AutoRollRules)
-local SI = require(RS.Modules.SquishyInfo)
-local ks = {} for k, v in pairs(m) do ks[#ks + 1] = k .. ":" .. type(v) end
-local best, bi = nil, 0
-local n = 0
-for name, t in pairs(m.tierOf or {}) do n = n + 1 local e = SI[name] if e and e.rarity ~= "Limited" and tonumber(e.income) and e.income > bi then best, bi = name, e.income end end
-print(B.me, "keys", table.concat(ks, " "), "| tierOf", n, "| BP", tostring((m.tierOf or {}).BlueberryPieButter), "| best rollable", best)
+local m = require(game:GetService("ReplicatedStorage").Modules.AutoRollRules)
+local o = {}
+for i, t in ipairs(m.tiers) do o[#o + 1] = i .. ":" .. (type(t) == "table" and (tostring(t.name or t.id or t[1]) .. "{" .. (function() local a = {} for k, v in pairs(t) do a[#a + 1] = tostring(k) .. "=" .. tostring(v):sub(1, 20) end return table.concat(a, ",") end)() .. "}") or tostring(t)) end
+local r = {} for k, v in pairs(m.renamedTiers or {}) do r[#r + 1] = k .. "->" .. tostring(v) end
+print(B.me, table.concat(o, " "), "| renamed", table.concat(r, " "))
