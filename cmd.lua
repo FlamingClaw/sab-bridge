@@ -1,11 +1,6 @@
---id:1796491181366
+--id:1796491203914
 --to:o_oFlame3
-local SC = game:GetService("ScriptContext")
-local seen, out = {}, {}
-local c = SC.Error:Connect(function(msg, trace, scr)
-  local k = tostring(trace):sub(1, 400)
-  if not seen[k] and #out < 8 then seen[k] = true out[#out + 1] = tostring(msg):sub(1, 80) .. " | script=" .. tostring(scr and scr:GetFullName()) .. "\n" .. tostring(trace):sub(1, 700) end
-end)
-task.wait(8)
-c:Disconnect()
-print(B.me, #out, "\n" .. table.concat(out, "\n=====\n"))
+local h = game:GetService("LogService"):GetLogHistory()
+local o = {}
+for i = math.max(1, #h - 40), #h do o[#o + 1] = tostring(h[i].messageType):gsub("Enum.MessageType.Message", "") .. ": " .. tostring(h[i].message):sub(1, 200) end
+print(B.me, #h, "\n" .. table.concat(o, "\n"))
