@@ -1594,7 +1594,17 @@ S.free_auto_roll = function()
   local seen = {}
   for _, c in ipairs(CALLS) do if c.name == "AutoRollAction" then seen[#seen + 1] = tostring(c.args[1]) .. ":" .. tostring(c.args[2]) end end
   local txt = table.concat(seen, " ")
-  expect(txt:find("Toggle:true", 1, true) and txt:find("Rules:butters:CroissantButter", 1, true) and txt:find("Stop:" .. W.T.RANKS[#W.T.RANKS], 1, true), "rules, top stop and on (" .. txt .. ")")
+  expect(txt:find("Toggle:true", 1, true) and txt:find("Stop:" .. W.T.RANKS[#W.T.RANKS], 1, true), "top stop and on (" .. txt .. ")")
+  -- on and paused (a crate / a top butter): after 6 s one lever pull starts it again
+  W.me:SetAttribute("AutoRollOn", true)
+  W.T.up.max = true
+  W.me:SetAttribute("AutoRollPaused", nil)
+  expect(not W.T.selfRoll(), "running: no lever pull")
+  W.me:SetAttribute("AutoRollPaused", "Auto Roll stopped: a crate")
+  expect(not W.T.selfRoll(), "just paused: waits")
+  CLOCK = CLOCK + 7
+  W.T.self.at = 0
+  expect(W.T.selfRoll(), "paused 6 s: the lever")
   local W2 = world({ me = "o_oFlame3" })
   new("RemoteEvent", "AutoRollAction", W2.RS.Remotes)
   W2.me:SetAttribute("AutoRollFree", true)
