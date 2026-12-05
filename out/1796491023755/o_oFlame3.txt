@@ -1,0 +1,17 @@
+#1796491023755 o_oFlame3 OK in 0.01s
+o_oFlame3	log	512	| PlotNumber	1	| plots:	2{BaseSkin=Classic,LiftMode=Pads,FloorsUnlocked=4} 3{BaseSkin=Classic,LiftMode=Pads,FloorsUnlocked=4} 1{BaseSkinLights=true,BaseSkin=Legendary,LiftMode=Teleport,FloorsUnlocked=4} 4{BaseSkin=Classic,LiftMode=Pads,FloorsUnlocked=4} 6{BaseSkin=Classic,LiftMode=Pads,FloorsUnlocked=4} 5{BaseSkin=Classic,LiftMode=Pads,FloorsUnlocked=4}	
+171x RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:#: C stack overflow
+86x loadstring:#: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame#.PlayerScripts.LocalScript.PetHandler.Animator', Line #
+    Stack End
+85x loadstring:#: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame#.PlayerScripts.RbxCharacterSounds', Line #
+    Script 'Players.o_oFlame#.P
+85x loadstring:#: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame#.PlayerScripts.PlayerModule.ControlModule', Line # - function calculateRaw
+85x loadstring:#: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame#.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line # - function
