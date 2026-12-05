@@ -1,0 +1,17 @@
+#1796497898226 FlamedYou2 OK in 0.13s
+FlamedYou2	mine	524	| t	1796497903	| running	true	| AutoRoll	false	false	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter for an account that needs it (my stack is full of them)	| campfire	false	| helps	true	| self	nil
+
+#1796497898226 Lightning_God121 OK in 0.13s
+Lightning_God121	mine	326	| t	1796497903	| running	true	| AutoRoll	false	false	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter for an account that needs it (my stack is full of them)	| campfire	false	| helps	true	| self	nil
+
+#1796497898226 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	mine	444	| t	1796497903	| running	true	| AutoRoll	false	false	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter for an account that needs it (my stack is full of them)	| campfire	false	| helps	true	| self	nil
+
+#1796497898226 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	mine	421	| t	1796497903	| running	true	| AutoRoll	false	false	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter for an account that needs it (my stack is full of them)	| campfire	false	| helps	true	| self	nil
+
+#1796497898226 o_oFlame3 OK in 0.13s
+o_oFlame3	mine	1200	| t	1796497903	| running	true	| AutoRoll	true	true	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter: stations kept free for the new butters (one of each)	| campfire	false	| helps	true	| self	nil
+
+#1796497898226 trashgame6o9 OK in 0.13s
+trashgame6o9	mine	511	| t	1796497903	| running	true	| AutoRoll	false	false	free	false	| held	BlueberryPieButter	| status	holding Blueberry Pie Butter - no waxing on this account (it is given 	| mode	holding the BlueberryPieButter for an account that needs it (my stack is full of them)	| campfire	false	| helps	true	| self	nil
