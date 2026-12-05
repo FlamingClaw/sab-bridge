@@ -1,11 +1,7 @@
---id:1796504832944
+--id:1796504860215
 --to:all
-local SI = require(game.ReplicatedStorage.Modules.SquishyInfo)
 local LP = game.Players.LocalPlayer
-local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
-local mv = LP:FindFirstChild("MoneyValue")
-local IX = SAB.IX
-local need = {} for k in pairs(IX.need or {}) do need[#need + 1] = k end table.sort(need)
-local wax = {} for k in pairs(IX.waxing or {}) do wax[#wax + 1] = k end table.sort(wax)
-local F = T.fill or {}
-print(B.me, "cash", mv and ("%.3g"):format(mv.Value) or "?", "| FunnelCake price", ("%.3g"):format(SI.FunnelCakeButter.price or 0), "| BEST", tostring(T.BESTNAME), "fill", tostring(F.best) .. "/" .. tostring(F.cap), "| free", tostring(LP:GetAttribute("WaxStations")), "| missing", table.concat(need, ","), "| waxing", table.concat(wax, ","), "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| mode", tostring(T.mode):sub(1, 100))
+local SAB = getgenv().SAB
+local ok, st = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+print(B.me, "on", tostring(LP:GetAttribute("AutoRollOn")), "paused", tostring(LP:GetAttribute("AutoRollPaused")), "stop", tostring(LP:GetAttribute("AutoRollStop")), "rules", tostring(LP:GetAttribute("AutoRollRules")):sub(1, 60), "| derby", tostring(((d.gw or {}).derby or {}).mine), "| status", tostring(SAB.S.reason):sub(1, 70), "| campfire", tostring(SAB.CFG.Campfire))
