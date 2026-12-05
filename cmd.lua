@@ -1,14 +1,11 @@
---id:1796490641166
---to:o_oFlame3
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/ad33998d5a472d51cc58997746615229ac210093/"
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-end)
+--id:1796490985808
+--to:all
+local LP = game.Players.LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+local mv = LP:FindFirstChild("MoneyValue")
 local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
-task.wait(20)
-local SAB, T = G.SAB, G.SAB_TEAM
-print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local dt = os.clock() - t0
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+print(B.me, "Loaded", tostring(LP:GetAttribute("Loaded")), "| money", mv and tostring(mv.Value) or "no MoneyValue", "| inc", tostring(LP:GetAttribute("IncomePerSecond")), "| stack call", tostring(ok), ok and type(v) == "table" and v.state and #(v.state.entries or {}) or tostring(v), ("%.1fs"):format(dt),
+  "| SAB", type(SAB), SAB and tostring(SAB.S.running) or "", SAB and tostring(SAB.S.reason):sub(1, 60) or "", "| team", T and tostring(T.version) or "none", "| ping", math.floor(LP:GetNetworkPing() * 1000), "ms | in game", math.floor(workspace.DistributedGameTime), "s")
