@@ -1,6 +1,4 @@
---id:1796497661644
---to:trashgame6o9
-local h = game:GetService("LogService"):GetLogHistory()
-local o = {}
-for i = math.max(1, #h - 40), #h do o[#o + 1] = tostring(h[i].messageType):gsub("Enum.MessageType.Message", "") .. ": " .. tostring(h[i].message):sub(1, 200) end
-print(B.me, #h, "\n" .. table.concat(o, "\n"))
+--id:1796497672119
+--to:o_oFlame3
+local a = {} for k, v in pairs(game.ReplicatedStorage.AdminAbuseClient:GetAttributes()) do a[#a + 1] = k .. "=" .. tostring(v) end table.sort(a)
+print(B.me, "now", os.time(), table.concat(a, " "))
