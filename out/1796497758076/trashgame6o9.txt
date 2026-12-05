@@ -1,0 +1,5 @@
+#1796497758076 trashgame6o9 OK in 13.14s
+trashgame6o9	before	731	| calm off	1050	
+RenderStepped(124): 108x ReplicatedStorage.Packages.Seam.Modules.StateManager, 4x fn:[C]
+Heartbeat(51): 39x fn:[C]
+Stepped(7): 6x RbxCharacterSounds
