@@ -1,18 +1,19 @@
---id:1796488891101
---to:all
-local RS = game:GetService("ReplicatedStorage")
-local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local data = ok and type(st) == "table" and (st.data or st) or {}
-local c = data.clan or {}
-local gw = data.gw or {}
-local dd = gw.derby or {}
-local function flat(t, p, o, d)
-  o = o or {} d = d or 0
-  for k, v in pairs(t or {}) do
-    if type(v) == "table" then if d < 2 then flat(v, (p or "") .. k .. ".", o, d + 1) end
-    else o[#o + 1] = (p or "") .. k .. "=" .. tostring(v):sub(1, 30) end
+--id:1796488933672
+--to:o_oFlame3
+local out = {}
+local T = getgenv().SAB_TEAM
+local ok, fs = pcall(listfiles, "SAB/team")
+for _, f in ipairs(ok and fs or {}) do
+  local name = tostring(f):match("([^/\\]+)%.txt$")
+  if name and not name:find("^trade_") and not name:find("^given_") and name ~= "owed" and not name:find("^shop_") then
+    local b = readfile(f)
+    local s = {}
+    for k, v in b:gmatch("(%w+)=([^\n]*)") do s[k] = v end
+    out[#out + 1] = ("%s t-%ds fill=%s/%s free=%s/%s hold=%s rank=%s open=%s ready=%s seated=%s mode=%s"):format(name, os.time() - (tonumber(s.t) or 0), tostring(s.fill), tostring(s.fcap), tostring(s.free), tostring(s.stations), tostring(s.holding), tostring(s.rank), tostring(s.open), tostring(s.ready), tostring(s.seated), tostring(s.mode))
   end
-  return o
 end
-local f = flat(dd) table.sort(f)
-print(B.me, "guild", tostring(c.name), "| derbyOn", tostring(gw.derbyOn), "| " .. table.concat(f, " "):sub(1, 1800))
+table.sort(out)
+local L = T and T.log or {}
+local tail = {}
+for i = math.max(1, #L - 8), #L do tail[#tail + 1] = tostring(L[i]) end
+print(table.concat(out, "\n") .. "\n-- main log:\n" .. table.concat(tail, "\n"))
