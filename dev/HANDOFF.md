@@ -317,3 +317,14 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   until the admin abuse / update are over - delete the file + petgo to resume).
 - Admin abuse: StartsAt 1796500800 = 14:00 Edmonton (not 13:00), EndsAt +25 min.
 - Derby 13:37: main 1200 (cap), FY2 524, trashgame6o9 511, PINKY 453, Trashgame6o9o 428, LG 337.
+
+## Dec 5 14:20 - update landed: Carnival rarity; accounts in a PUBLIC server
+- ~13:54 the admin abuse reset moved all 6 into a public server (job d012d3ca, only our 6 players);
+  they loaded CHURN v35 (no hook) + team v48 by themselves. overflow 0 on all at 14:17.
+- New rarity Carnival above Bakery: CandyApple, Dango, FruitJelly, FunnelCake, ToasterTart (all rollable;
+  CarnivalCrate). BEST = FunnelCakeButter 3.91e19/s, price 3.91e23 (alts' cash ~1e25). New Limiteds:
+  ChristmasParty, GingerbreadCake/Cookie/House, Nutcracker, StrawberrySanta (main Targets via isLimited).
+- Every account waxing its first Carnival butters (index); main paused (done when dango, fruitjelly,
+  funnelcake, toastertart are waxing); a spare Candy Apple nobody needed was sold after its minute.
+- The user allows a public server now (pick the lowest-player one so all 6 fit) - none needed here.
+- Check-in scheduled 15:06 (trig_016HuN9e5hMkfXWUw1T2BVyf).
