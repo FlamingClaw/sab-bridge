@@ -1,19 +1,10 @@
---id:1796491023755
+--id:1796491037566
 --to:o_oFlame3
-local LS = game:GetService("LogService")
-local h = LS:GetLogHistory()
-local errs, cnt = {}, {}
-for _, e in ipairs(h) do
-  if e.messageType == Enum.MessageType.MessageError or e.messageType == Enum.MessageType.MessageWarning then
-    local m = tostring(e.message):gsub("%d+", "#"):sub(1, 150)
-    if not cnt[m] then cnt[m] = 0 errs[#errs + 1] = m end
-    cnt[m] = cnt[m] + 1
-  end
+local h = game:GetService("LogService"):GetLogHistory()
+local seen, o = {}, {}
+for i = #h, 1, -1 do
+  local m = tostring(h[i].message)
+  local ln = m:match("loadstring:(%d+)")
+  if ln and not seen[ln] then seen[ln] = true o[#o + 1] = m:sub(1, 300) end
 end
-local o = {} for _, m in ipairs(errs) do o[#o + 1] = cnt[m] .. "x " .. m end
-local plots = {}
-for _, p in ipairs(workspace:FindFirstChild("Plots") and workspace.Plots:GetChildren() or {}) do
-  local a = {} for k, v in pairs(p:GetAttributes()) do a[#a + 1] = k .. "=" .. tostring(v) end
-  plots[#plots + 1] = p.Name .. "{" .. table.concat(a, ","):sub(1, 80) .. "}"
-end
-print(B.me, "log", #h, "| PlotNumber", tostring(game.Players.LocalPlayer:GetAttribute("PlotNumber")), "| plots:", table.concat(plots, " "), "\n" .. table.concat(o, "\n"):sub(1, 3500))
+print(B.me, table.concat(o, "\n---\n"):sub(1, 3000))
