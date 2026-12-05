@@ -204,6 +204,29 @@ local function world(o)
     end
     if a == "claimAll" then W.claimAll = true return { ok = true } end
   end
+  W.adv = o.advent
+  new("RemoteFunction", "AdventAction", rem)._invoke = function(a, i)
+    local A = W.adv
+    if not A then return nil end
+    if a == "state" then
+      local op = {} for d in pairs(A.opened or {}) do op[#op + 1] = d end
+      local n = #op
+      return { revealed = true, reachable = true, today = A.today, opened = op, openedCount = n,
+        butterReady = n >= 20, butter = A.butter == true, cake = false, cakeReady = false, missed = 0 }
+    end
+    if a == "open" then
+      W.opens = (W.opens or "") .. tostring(i) .. ";"
+      if i > A.today or (A.refuse and A.refuse[i]) then return { ok = false, text = "not yet" } end
+      A.opened = A.opened or {} A.opened[i] = true
+      return { ok = true, text = "door " .. i }
+    end
+    if a == "butter" then
+      W.butterClaims = (W.butterClaims or 0) + 1
+      A.butter = true
+      W.me:SetAttribute("SquishyEquipped", A.reward or "PecanPieButter")
+      return { ok = true }
+    end
+  end
   new("RemoteEvent", "LeaveSeat", rem)
   new("RemoteEvent", "GiveSquishy", rem)
   new("RemoteFunction", "ClaimDaily", rem)
@@ -1521,6 +1544,41 @@ S.pause_alts_roll_on = function()
   W4.T.mainTick()
   W4.T.writeMe()
   expect((FS["SAB/team/o_oFlame3.txt"] or ""):find("pause=true", 1, true), "the main says it is paused")
+end
+
+S.advent_doors = function()
+  -- v49 (Dec 5): every door the account can open is opened; refused ones are not asked again
+  local W = world({ me = "o_oFlame3", advent = { today = 5, opened = { [2] = true }, refuse = { [4] = true } } })
+  W.T.adventTick()
+  expect(W.opens == "1;3;4;5;", "doors 1, 3, 4, 5 tried, 2 was open (" .. tostring(W.opens) .. ")")
+  expect(W.adv.opened[1] and W.adv.opened[3] and W.adv.opened[5] and not W.adv.opened[4], "opened all but the refused one")
+  CLOCK = CLOCK + 400
+  W.opens = nil
+  W.T.adventTick()
+  expect(W.opens == nil, "nothing asked again (" .. tostring(W.opens) .. ")")
+end
+S.advent_butter_main_first = function()
+  -- the 20-door Limited: the main claims its own; an alt only once the main's came into the hand,
+  -- and then only with the main here, hands empty - straight to the main
+  local twenty = {} for i = 1, 20 do twenty[i] = true end
+  local Wa = world({ advent = { today = 20, opened = twenty }, peers = { MAINP() } })
+  Wa.T.adventTick()
+  expect(not Wa.butterClaims, "an alt does not claim before the main did")
+  local Wm = world({ me = "o_oFlame3", advent = { today = 20, opened = twenty } })
+  Wm.T.adventTick()
+  expect(Wm.butterClaims == 1 and Wm.me:GetAttribute("SquishyEquipped") == "PecanPieButter", "the main claims its own")
+  expect((FS["SAB/team/advent_hand.txt"] or ""):find("hand", 1, true) == 1, "and notes it came into the hand")
+  local hand = FS["SAB/team/advent_hand.txt"]
+  local Wa2 = world({ advent = { today = 20, opened = twenty }, peers = { MAINP() }, fs = { ["SAB/team/advent_hand.txt"] = hand } })
+  Wa2.T.adventTick()
+  expect(Wa2.butterClaims == 1, "then an alt claims")
+  expect(Wa2.givenTo and Wa2.givenTo[1]:find("^o_oFlame3:") ~= nil, "and takes it straight to the main (" .. tostring(Wa2.givenTo and Wa2.givenTo[1]) .. ")")
+  local Wa3 = world({ held = "CroissantButter", advent = { today = 20, opened = twenty }, peers = { MAINP() }, fs = { ["SAB/team/advent_hand.txt"] = hand } })
+  Wa3.T.adventTick()
+  expect(not Wa3.butterClaims, "hands full: waits")
+  local Wa4 = world({ advent = { today = 20, opened = twenty }, fs = { ["SAB/team/advent_hand.txt"] = hand } })
+  Wa4.T.adventTick()
+  expect(not Wa4.butterClaims, "the main not here: waits")
 end
 
 S.best_only_crate_gate = function()
