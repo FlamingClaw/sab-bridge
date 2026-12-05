@@ -152,7 +152,8 @@ local SI = {
 local function world(o)
   o = o or {}
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
-  CLOCK, TIME = 1000, 1795713000
+  CLOCK, TIME = 1000, o.time or 1795713000
+  for k, v in pairs(o.fs or {}) do FS[k] = v end
   GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -1458,6 +1459,45 @@ S.fill_queue_in_hand = function()
   local W2 = world({ best = true, held = "CroissantButter", stations = 24, busy = 24, noGuild = true, stack = stackOf(110, "CroissantButter") })
   for _ = 1, 3 do W2.T.altTick() CLOCK = CLOCK + 60 end
   expect(W2.CFG.Targets.croissant == true and W2.CFG.NoWax == false, "the alt keeps it for its next station (never sold)")
+end
+
+S.pause_main_for_new_rarity = function()
+  -- v46 (the user, Dec 5): from 12:00 the main waxes no more of the best, so its stations are free for
+  -- one of each new butter; the index still waxes; it ends once the new ones are all waxing / indexed
+  local full = { { name = "FlamedYou2", free = 24, fill = 150 }, { name = "PINKYSAYSG", free = 24, fill = 150 } }
+  local W0 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"), peers = full })
+  W0.T.mainTick()
+  expect(W0.CFG.WaxOk and W0.CFG.WaxOk.croissant, "before 12:00: waxed as before")
+  expect(FS["SAB/team/si_known.txt"] and FS["SAB/team/si_known.txt"]:find("CroissantButter", 1, true), "the butters known before the update are written down")
+  local W = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"), peers = full, time = 1796493600 + 60 })
+  W.SAB.IX.need = { ramen = true }
+  W.T.mainTick()
+  expect(not (W.CFG.WaxOk and W.CFG.WaxOk.croissant), "from 12:00: no more of the best waxed on the main")
+  expect(W.CFG.WaxOk and W.CFG.WaxOk.ramen, "its index still waxes")
+  expect(W.CFG.Targets.croissant == true and not W.givenTo, "the held one is kept, never sold")
+  expect(W.T.mode:find("kept free", 1, true) ~= nil, "mode (" .. tostring(W.T.mode) .. ")")
+  -- after the update: a butter not in the list is new; once it is waxing the pause ends
+  local known = {}
+  for n in pairs({ CroissantButter = 1, SushiButter = 1, CookieButter = 1, MangoButter = 1, TiramisuButter = 1, ApplePieButter = 1, StarfruitButter = 1, LycheeButter = 1, SoupDumplingButter = 1, OnigiriTestButter = 1 }) do known[#known + 1] = n end
+  local W2 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"), peers = full,
+    time = 1796493600 + 7200, fs = { ["SAB/team/si_known.txt"] = table.concat(known, "\n") } })
+  expect(W2.T.newButters.ramen == "RamenButter", "a butter the list misses is new (" .. tostring(W2.T.newButters.ramen) .. ")")
+  W2.SAB.IX.need = { ramen = true }
+  W2.T.mainTick()
+  expect(not (W2.CFG.WaxOk and W2.CFG.WaxOk.croissant), "a new one not waxing yet: still paused")
+  W2.SAB.IX.need = {}
+  W2.T.mainTick()
+  expect(W2.CFG.WaxOk and W2.CFG.WaxOk.croissant and W2.T.pauseDone, "every new one waxing: the best is waxed again")
+  expect(FS["SAB/team/si_known.txt"]:find("RamenButter", 1, true), "and the list now has them")
+  local W3 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"), peers = full, time = 1796515200 + 1 })
+  W3.T.mainTick()
+  expect(W3.CFG.WaxOk and W3.CFG.WaxOk.croissant, "18:00 at the latest: waxed again")
+end
+S.ranks_follow_the_game = function()
+  local W = world({})
+  expect(W.T.RANK.Bakery and W.T.RANK["Night Market"] and W.T.RANK.Bakery > W.T.RANK["Night Market"], "Bakery above Night Market")
+  local n = 0 for _ in pairs(W.T.RANK) do n = n + 1 end
+  expect(n >= 12, "every rarity ranked (" .. n .. ")")
 end
 
 S.best_only_crate_gate = function()
