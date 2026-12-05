@@ -295,7 +295,7 @@ local function world(o)
       "holding=" .. (p.holding or ""), "cash=" .. (p.cash or 1e20), "upmax=" .. tostring(p.upmax ~= false), "trading=false", "want=",
       "plan=" .. (p.plan or ""), "goal=" .. (p.goal or ""), "pets=" .. (p.pets or 0), "petMax=" .. (p.petMax or 60),
       "gid=" .. (p.gid or ""), "graw=" .. (p.graw or ""), "takes=" .. (p.takes or "sushi"), "want=" .. (p.want or ""),
-      "fill=" .. (p.fill or ""), "fcap=" .. (p.fcap or 150), "claimwait=" .. tostring(p.claimwait == true) }
+      "fill=" .. (p.fill or ""), "fcap=" .. (p.fcap or 150), "claimwait=" .. tostring(p.claimwait == true), "pause=" .. tostring(p.pause == true) }
     FS["SAB/team/" .. p.name .. ".txt"] = table.concat(L, "\n")
   end
   game._props.JobId = ""
@@ -1498,6 +1498,29 @@ S.ranks_follow_the_game = function()
   expect(W.T.RANK.Bakery and W.T.RANK["Night Market"] and W.T.RANK.Bakery > W.T.RANK["Night Market"], "Bakery above Night Market")
   local n = 0 for _ in pairs(W.T.RANK) do n = n + 1 end
   expect(n >= 12, "every rarity ranked (" .. n .. ")")
+end
+
+S.pause_alts_roll_on = function()
+  -- v47 (the user, Dec 5): while the main's wax pause runs, a full alt neither keeps nor waits for the
+  -- best butter (one in hand is sold, rolls go on) - its Derby points do not stall
+  local W = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 10, pause = true }, { name = "PINKYSAYSG", free = 24, fill = 150 } } })
+  W.T.altTick()
+  expect(W.T.dropBest == true and W.CFG.Targets.croissant == nil, "main paused: the best is not kept on a full alt")
+  expect(not W.T.bestPass() and not W.givenTo and W.T.bp.held == false, "not passed, no pad hold")
+  local W2 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 10 }, { name = "PINKYSAYSG", free = 24, fill = 150 } } })
+  W2.T.altTick()
+  expect(not W2.T.dropBest and W2.CFG.Targets.croissant == true, "no pause: kept as before")
+  local W3 = world({ best = true, stations = 24, busy = 0, noGuild = true, stack = stackOf(100, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 10, pause = true } } })
+  W3.T.altTick()
+  expect(W3.CFG.Targets.croissant == true, "an alt still short of them keeps waxing them")
+  local W4 = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 10, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 24, fill = 150 } }, time = 1796493600 + 60 })
+  W4.T.mainTick()
+  W4.T.writeMe()
+  expect((FS["SAB/team/o_oFlame3.txt"] or ""):find("pause=true", 1, true), "the main says it is paused")
 end
 
 S.best_only_crate_gate = function()
