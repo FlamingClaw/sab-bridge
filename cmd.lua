@@ -1,16 +1,7 @@
---id:1796502478977
+--id:1796502572200
 --to:FlamedYou2
-local LP = game.Players.LocalPlayer
-local out = {}
-for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
-  if s:IsA("ModuleScript") or s:IsA("LocalScript") then
-    local ok, src = pcall(decompile, s)
-    if ok and type(src) == "string" and src:find("AutoRollAction", 1, true) then
-      local L, i = {}, 0
-      for line in src:gmatch("[^\n]+") do i = i + 1 if line:find("AutoRollAction") or line:find("AutoRollFree") or line:find("FreeAutoRoll") or line:find('"toggle') or line:find('"start') or line:find('"stop') or line:find('"rules') or line:find('"set') then L[#L + 1] = i .. ": " .. line:gsub("^%s+", ""):sub(1, 150) end end
-      out[#out + 1] = s:GetFullName():gsub("Players%.%w+%.PlayerScripts%.", "") .. " (" .. #src .. ")\n  " .. table.concat(L, "\n  ")
-      writefile("SAB/dec_" .. s.Name .. ".txt", src)
-    end
-  end
-end
-print(B.me, table.concat(out, "\n"))
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/8fca69c628eaf938b3105146b6b0d981611fa5e9/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+if B.me == "o_oFlame3" then T.pet.auto = false end
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
