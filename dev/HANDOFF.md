@@ -273,3 +273,18 @@ Deployed with hold: petplan2 = short Unicorn 15H, wanted +Unicorn, nothing desig
   Golden/Matcha glaze, PowerMoney 2.5), ServerLuckConfig (1.5x, 900 s), Remotes.PromptServerLuck (Robux
   product: the NR guard closes every Prompt*PurchaseRequested).
 - Pecan: PINKYSAYSG claimed rank 20; main stack has 4 Pecan Pies. Alts 150/150 BP, main 163 (11 free stations).
+
+## Dec 5 11:05 - team v46: ready for the new rarity (sab-farm dev ad33998, live on all 6)
+User: a new rarity/new butters after today's admin abuse (13:00-13:25 Edmonton). One of each new butter
+waxed for the index on every account, then only the best again; the main need not chase the alts'
+index (its Auto Roll may stop on them and it gives lucky ones to the alts - already: alts publish want=,
+the main ticks them via T.feed.idx); the best stays on the main while it has a free station (mainFirst).
+- No info on the new rarity in the game yet (UpdateLog ends at Nov 28 "Update 8").
+- BEST = highest-income butter in AutoRollRules.tierOf (never event/crate-only); RANKS from
+  AutoRollRules.tiers (+ renamedTiers, + income fallback for any rarity missing).
+- Main wax pause: T.PAUSE_FROM 1796493600 (12:00) .. T.PAUSE_UNTIL 1796515200 (18:00) or earlier once
+  every new butter (not in SAB/team/si_known.txt - written at this load, 59 rollable names) is waxing /
+  indexed on the main (T.pauseDone, list rewritten). In the pause: no BEST in WaxOk, held BEST kept.
+- Alts: full of BP, all 24 stations free, AutoIndex on, WaxOk = index needs: they wax the new ones.
+- After the update (accounts rejoin, team reloads with the new SquishyInfo): run dev/probes/newinfo.lua
+  (rarity order, new butters, BEST, pause, index missing/waxing per account). teamtests 273/273.
