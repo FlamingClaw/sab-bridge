@@ -1,13 +1,19 @@
---id:1796502091787
+--id:1796502104723
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
 local LP = game.Players.LocalPlayer
-local hits = {}
-for _, root in ipairs({ RS, LP.PlayerScripts, LP.PlayerGui }) do
-  for _, d in ipairs(root:GetDescendants()) do
-    local n = d.Name:lower()
-    if (n:find("advent") or n:find("calendar") or n:find("christmas") or n:find("xmas") or n:find("gift")) and #hits < 50 then hits[#hits + 1] = d:GetFullName():gsub("^ReplicatedStorage%.", "RS."):gsub("^Players%.%w+%.", "") .. "(" .. d.ClassName .. ")" end
-  end
+local function dump(t, d, seen)
+  d = d or 0 seen = seen or {}
+  if type(t) ~= "table" or seen[t] or d > 4 then return tostring(t) end
+  seen[t] = true
+  local o = {}
+  for k, x in pairs(t) do o[#o + 1] = tostring(k) .. "=" .. (type(x) == "table" and ("{" .. dump(x, d + 1, seen) .. "}") or tostring(x)) end
+  table.sort(o) return table.concat(o, " ")
 end
-local a = {} for k, v in pairs(LP:GetAttributes()) do local kl = k:lower() if kl:find("advent") or kl:find("calendar") or kl:find("xmas") or kl:find("christmas") then a[#a + 1] = k .. "=" .. tostring(v) end end
-print(B.me, table.concat(hits, ", "), "\nATTRS:", table.concat(a, " "))
+local ok, cfg = pcall(require, RS.Modules.AdventConfig)
+local ok2, cl = pcall(require, RS.Modules.ChristmasLimiteds)
+local okS, src = pcall(decompile, LP.PlayerScripts.LocalScript.AdventHandler)
+if okS then writefile("SAB/dec_AdventHandler.txt", src) end
+local okS2, src2 = pcall(decompile, LP.PlayerScripts.LocalScript.ChristmasLimitedsHandler)
+if okS2 then writefile("SAB/dec_ChristmasLimitedsHandler.txt", src2) end
+print(B.me, "ADVENT CFG:", ok and dump(cfg):sub(1, 3500) or tostring(cfg), "\nXMAS LIMITEDS:", ok2 and dump(cl):sub(1, 2000) or tostring(cl), "\nsrc", okS and #src, okS2 and #src2)
