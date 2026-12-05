@@ -1,0 +1,36 @@
+#1796497783743 FlamedYou2 OK in 5.07s
+FlamedYou2	before	0	| calm off	0	
+RenderStepped(62): 46x ReplicatedStorage.Packages.Seam.Modules.StateManager, 4x fn:[C]
+Heartbeat(50): 38x fn:[C]
+Stepped(7): 6x Players.FlamedYou2.PlayerScripts.RbxCharacterSounds
+
+#1796497783743 Lightning_God121 OK in 5.07s
+Lightning_God121	before	0	| calm off	0	
+RenderStepped(61): 43x ReplicatedStorage.Packages.Seam.Modules.StateManager, 6x fn:[C]
+Heartbeat(50): 38x fn:[C]
+Stepped(7): 6x Players.Lightning_God121.PlayerScripts.RbxCharacterSounds
+
+#1796497783743 PINKYSAYSG OK in 5.07s
+PINKYSAYSG	before	0	| calm off	0	
+RenderStepped(60): 43x ReplicatedStorage.Packages.Seam.Modules.StateManager, 4x fn:[C]
+Heartbeat(50): 38x fn:[C]
+Stepped(7): 6x Players.PINKYSAYSG.PlayerScripts.RbxCharacterSounds
+
+#1796497783743 Trashgame6o9o OK in 5.07s
+Trashgame6o9o	before	0	| calm off	0	
+RenderStepped(59): 43x ReplicatedStorage.Packages.Seam.Modules.StateManager, 4x fn:[C]
+Heartbeat(50): 38x fn:[C]
+Stepped(7): 6x Players.Trashgame6o9o.PlayerScripts.RbxCharacterSounds
+
+#1796497783743 o_oFlame3 OK in 5.07s
+o_oFlame3	before	0	| calm off	0	
+RenderStepped(59): 43x ReplicatedStorage.Packages.Seam.Modules.StateManager, 4x fn:[C]
+Heartbeat(51): 39x fn:[C]
+Stepped(7): 6x Players.o_oFlame3.PlayerScripts.RbxCharacterSounds
+
+#1796497783743 trashgame6o9 ERROR in 5.00s
+ERROR: cmd1796497783743:17: C stack overflow
+loadstring:456
+cmd1796497783743:17
+loadstring:456
+loadstring:456 function runCmd
