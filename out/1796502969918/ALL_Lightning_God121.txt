@@ -1,0 +1,17 @@
+#1796502969918 FlamedYou2 OK in 0.13s
+FlamedYou2	on	true	paused	nil	stop	Carnival	rules		| derby	823	| status	on pad: Royal Butter [Mythic] - not ticked	| campfire	true
+
+#1796502969918 Lightning_God121 OK in 0.14s
+Lightning_God121	on	true	paused	nil	stop	Carnival	rules		| derby	838	| status	rolled Brownie Butter [Bakery] - not ticked (sold out)	| campfire	false
+
+#1796502969918 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	on	true	paused	nil	stop	Carnival	rules		| derby	967	| status	[stopped] rolled Mozzarella Butter [Mythic] - not ticked (sold out)	| campfire	false
+
+#1796502969918 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	on	true	paused	nil	stop	Carnival	rules		| derby	948	| status	on pad: Dragonfruit Butter [Celestial] - not ticked	| campfire	true
+
+#1796502969918 o_oFlame3 OK in 0.13s
+o_oFlame3	on	true	paused	nil	stop	Picnic	rules	adv:;butters:ToasterTartButter,FruitJellyButter,DangoButter,	| derby	1200	| status	rolled Tanghulu Butter [Legendary] - not ticked (sold out)	| campfire	false
+
+#1796502969918 trashgame6o9 OK in 0.13s
+trashgame6o9	on	true	paused	nil	stop	Carnival	rules		| derby	880	| status	[stopped] no result on pad (auto-roll running)	| campfire	false
