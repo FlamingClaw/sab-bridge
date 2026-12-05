@@ -1,7 +1,7 @@
---id:1796502857778
+--id:1796502969918
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/be4357f562a5e17c303093e8cc924137803728c5/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-if B.me == "o_oFlame3" then T.pet.auto = false end
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local LP = game.Players.LocalPlayer
+local SAB = getgenv().SAB
+local ok, st = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+print(B.me, "on", tostring(LP:GetAttribute("AutoRollOn")), "paused", tostring(LP:GetAttribute("AutoRollPaused")), "stop", tostring(LP:GetAttribute("AutoRollStop")), "rules", tostring(LP:GetAttribute("AutoRollRules")):sub(1, 60), "| derby", tostring(((d.gw or {}).derby or {}).mine), "| status", tostring(SAB.S.reason):sub(1, 70), "| campfire", tostring(SAB.CFG.Campfire))
