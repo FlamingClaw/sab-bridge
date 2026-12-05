@@ -1,0 +1,17 @@
+#1796501870053 FlamedYou2 OK in 10.00s
+FlamedYou2	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v48	| running	true	on pad: Matcha Butter [Mythic] - not ticked	| mem	819	| AA	Live	both
+
+#1796501870053 Lightning_God121 OK in 10.00s
+Lightning_God121	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v48	| running	true	on pad: Mochi Butter [Mythic] - not ticked	| mem	866	| AA	Live	both
+
+#1796501870053 PINKYSAYSG OK in 10.00s
+PINKYSAYSG	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v48	| running	false	no result on pad (auto-roll running)	| mem	712	| AA	Live	both
+
+#1796501870053 Trashgame6o9o OK in 10.07s
+Trashgame6o9o	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v48	| running	true	at the campfire: +50% cash (jobs that walk wait)	| mem	670	| AA	Live	both
+
+#1796501870053 o_oFlame3 OK in 10.01s
+o_oFlame3	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v48	| running	true	holding Candy Apple Butter - no waxing on this account 	| mem	707	| AA	Live	both
+
+#1796501870053 trashgame6o9 OK in 10.00s
+trashgame6o9	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v48	| running	true	on pad: Ube Butter [Celestial] - not ticked	| mem	762	| AA	Live	both
