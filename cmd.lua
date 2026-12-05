@@ -1,19 +1,20 @@
---id:1796488933672
---to:o_oFlame3
-local out = {}
+--id:1796488945136
+--to:PINKYSAYSG
+local RS = game:GetService("ReplicatedStorage")
+local LP = game:GetService("Players").LocalPlayer
 local T = getgenv().SAB_TEAM
-local ok, fs = pcall(listfiles, "SAB/team")
-for _, f in ipairs(ok and fs or {}) do
-  local name = tostring(f):match("([^/\\]+)%.txt$")
-  if name and not name:find("^trade_") and not name:find("^given_") and name ~= "owed" and not name:find("^shop_") then
-    local b = readfile(f)
-    local s = {}
-    for k, v in b:gmatch("(%w+)=([^\n]*)") do s[k] = v end
-    out[#out + 1] = ("%s t-%ds fill=%s/%s free=%s/%s hold=%s rank=%s open=%s ready=%s seated=%s mode=%s"):format(name, os.time() - (tonumber(s.t) or 0), tostring(s.fill), tostring(s.fcap), tostring(s.free), tostring(s.stations), tostring(s.holding), tostring(s.rank), tostring(s.open), tostring(s.ready), tostring(s.seated), tostring(s.mode))
-  end
+local cfg = {} pcall(function() cfg = require(RS.Modules.ThanksgivingConfig) end)
+local r = RS.Remotes:FindFirstChild("ThanksgivingAction")
+local ok, st = pcall(function() return r:InvokeServer("state") end)
+local c20 = "?"
+local ks = {}
+if ok and type(st) == "table" then
+  local cl = st.claimed and st.claimed.free or {}
+  c20 = tostring(cl[20] or cl["20"] or false)
+  for k, v in pairs(st) do if type(v) ~= "table" then ks[#ks + 1] = k .. "=" .. tostring(v) end end
 end
-table.sort(out)
-local L = T and T.log or {}
-local tail = {}
-for i = math.max(1, #L - 8), #L do tail[#tail + 1] = tostring(L[i]) end
-print(table.concat(out, "\n") .. "\n-- main log:\n" .. table.concat(tail, "\n"))
+local cks = {} for k, v in pairs(cfg) do if type(v) ~= "table" and type(v) ~= "function" then cks[#cks + 1] = k .. "=" .. tostring(v) end end
+table.sort(ks) table.sort(cks)
+print(B.me, "| now", os.time(), "srv", math.floor(workspace:GetServerTimeNow()), "| rank", tostring(ok and st.rank), "claimed20", c20, "| ready", tostring(LP:GetAttribute("ThanksgivingReady")),
+  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| lim", tostring(T and T.lim and T.lim.msg), "| team v", tostring(T and T.version),
+  "| st:", table.concat(ks, " "), "| cfg:", table.concat(cks, " "))
