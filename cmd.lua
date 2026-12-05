@@ -1,5 +1,5 @@
---id:1796499580051
---to:Lightning_God121
+--id:1796499618912
+--to:PINKYSAYSG
 local RunS = game:GetService("RunService")
 local function cnt()
   local sm, srcs = 0, {}
