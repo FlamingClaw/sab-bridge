@@ -262,3 +262,14 @@ Health check before (13:20): all 6 rejoined 13:10 in one job, team/CHURN errors 
 memory 500-610 MB, ~18k parts; all alts 150/150 BP, main 173 (glaze farm); main pets 200/240
 (Huge: Unicorn 15, Parrot 10, StarWhale 15, Trice 45, Goldfish 40, Snail 40, Elephant 11 ...).
 Deployed with hold: petplan2 = short Unicorn 15H, wanted +Unicorn, nothing designated -> petgo.
+
+## Dec 5 10:45 - check: Derby live, admin abuse countdown (no code change)
+- All 6 rejoined ~10:28 (main OfflineSeconds 119378: offline ~33 h before). team v45, errors 0, mem 594-799 MB.
+- Derby live: TALK 1st in its Cookie heat (1175 vs 90; 8 guilds, top 2 up); ends 1797040800 (Dec 12 06:00 UTC).
+  Ours (cap 1200 each): main 517, trashgame6o9 169, FlamedYou2 160, LG 155, Trashgame6o9o 114, PINKY 61.
+  Guild flags at 2700 / 7200 / 14400 (cash / potion / luck).
+- Admin abuse: RS.AdminAbuseClient attributes (Phase Countdown, Kind both, StartsAt 1796500800 = 13:00
+  Edmonton, EndsAt +25 min) - it reaches the private server. Modules AdminShowConfig (weathers incl.
+  Golden/Matcha glaze, PowerMoney 2.5), ServerLuckConfig (1.5x, 900 s), Remotes.PromptServerLuck (Robux
+  product: the NR guard closes every Prompt*PurchaseRequested).
+- Pecan: PINKYSAYSG claimed rank 20; main stack has 4 Pecan Pies. Alts 150/150 BP, main 163 (11 free stations).
