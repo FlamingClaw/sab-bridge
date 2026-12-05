@@ -1,9 +1,7 @@
---id:1796499511624
+--id:1796499545329
 --to:all
-local T = getgenv().SAB_TEAM
-local p = T.pops or {}
-local LS = game:GetService("LogService")
-local h = LS:GetLogHistory()
-local first
-for i, e in ipairs(h) do if tostring(e.message):find("stack overflow") then first = i break end end
-print(B.me, "pops n", tostring(p.n), "thanks", tostring(p.thanks), "clan", tostring(p.clan), "| firesignal", type(firesignal), "| first overflow msg", tostring(first), "/", #h)
+local RunS = game:GetService("RunService")
+local sm = 0
+local ok, cs = pcall(getconnections, RunS.RenderStepped)
+for _, c in ipairs(ok and cs or {}) do local ok2, sc = pcall(function() return getfenv(c.Function).script end) if ok2 and sc and sc.Name == "StateManager" then sm = sm + 1 end end
+print(B.me, "StateManager RenderStepped conns", sm, "of", #(ok and cs or {}))
