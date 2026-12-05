@@ -1,17 +1,7 @@
---id:1796502659706
+--id:1796502718305
 --to:FlamedYou2
-local SAB = getgenv().SAB
 local LP = game.Players.LocalPlayer
-local r = game.ReplicatedStorage.Remotes.AutoRollAction
-local lp, w = SAB.QX.lever()
-SAB.S.running = false
-pcall(function() if LP.Character.Humanoid.Sit then LP.Character.Humanoid.Sit = false LP.Character.Humanoid.Jump = true end end)
-task.wait(0.5)
-local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-if hrp and w then hrp.CFrame = w.CFrame * CFrame.new(0, 0, -4) end
-task.wait(1)
-r:FireServer("Toggle", true)
-task.wait(2)
-local on1 = LP:GetAttribute("AutoRollOn")
-SAB.S.running = true
-print(B.me, "lever", tostring(lp ~= nil), "| AutoRollOn after Toggle near the lever:", tostring(on1), "| paused", tostring(LP:GetAttribute("AutoRollPaused")), "| AutoRollFree", tostring(LP:GetAttribute("AutoRollFree")), "| RS FreeAutoRoll", tostring(game.ReplicatedStorage:GetAttribute("FreeAutoRoll")))
+local SAB = getgenv().SAB
+local ok, st = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+print(B.me, "on", tostring(LP:GetAttribute("AutoRollOn")), "paused", tostring(LP:GetAttribute("AutoRollPaused")), "stop", tostring(LP:GetAttribute("AutoRollStop")), "rules", tostring(LP:GetAttribute("AutoRollRules")):sub(1, 60), "| derby", tostring(((d.gw or {}).derby or {}).mine), "| status", tostring(SAB.S.reason):sub(1, 70), "| campfire", tostring(SAB.CFG.Campfire))
