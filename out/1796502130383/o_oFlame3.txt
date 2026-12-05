@@ -1,0 +1,133 @@
+#1796502130383 o_oFlame3 OK in 0.07s
+o_oFlame3	STATE:	{butter=false butterReady=false cake=false cakeReady=false missed=0 nextAt=1796515200 opened={} openedCount=0 reachable=true revealed=true today=5}	
+170: end
+171: local function act(a1, a2)
+172:     -- Line: 123
+173:     -- upvalues: u86 (ref), u83 (ref), Util (val), AdventAction (val), Doors (val), AdventGui (val)
+174:     -- types: a1: string
+175:     if u86 then
+176:         return
+177:     end
+178:     u86 = true
+179:     local v1 = u83()
+180:     local v2 = if not v1 then
+181:         function() -- Line: 129
+182:         end
+183:     else
+184:         Util.pending(v1)
+185:     local success, err = pcall(function() -- Line: 130; upvalues: AdventAction (upval), a1 (val), a2 (val)
+186:         return AdventAction:InvokeServer(a1, a2)
+187:     end)
+188:     v2()
+189:     if not success then
+190:         warn((("Advent %* failed: %*"):format(a1, err)))
+191:     elseif type(err) == "table" then
+192:         if err.text then
+193:             Util.alert(err.text)
+194:         end
+195:         if err.ok and a1 == "open" then
+196:             Doors.pop(AdventGui.Detail)
+197:         end
+198:     end
+199:     task.wait(0.25)
+200:     u86 = false
+201: end
+202: function u81.open(a1)
+203:     -- Line: 152
+204:     -- upvalues: ReplicatedStorage (val), AdventConfig (val), Util (val), u82 (ref), AdventGui (val), u24 (val)
+205:     -- upvalues: u85 (ref), defaultPick (val), render (val), updateTimer (val), AdventAction (val), u84 (ref)
+206:     local Attribute = ReplicatedStorage:GetAttribute("ChristmasReveal")
+207:     local v1 = false
+208:     if typeof(Attribute) == "number" then
+209:         v1 = false
+210:         if AdventConfig.revealStage <= Attribute then
+211:             v1 = (workspace:GetServerTimeNow()) < AdventConfig.endsAt
+212:         end
+213:     end
+214:     if v1 and not Util.blocked() then
+215:         if not u82.isOpen() then
+216:             AdventGui.Visible = false
+217:         end
+218:         u24.OfflineInfoGui.Visible = false
+219:         u85 = u85 or defaultPick()
+220:         render()
+221:         updateTimer()
+222:         u82.open()
+223:         task.spawn(function()
+224:             -- Line: 165
+225:             -- upvalues: AdventAction (upval), u84 (upval), u85 (upval), defaultPick (upval), render (upval)
+226:             local success, err = pcall(function() -- Line: 166; upvalues: AdventAction (upval)
+227:                 return AdventAction:InvokeServer("state")
+228:             end)
+229:             if not success then
+230:                 warn((("Advent state failed: %*"):format(err)))
+231:                 return
+232:             end
+233:             if type(err) == "table" and err.opened then
+234:                 u84 = err
+235:                 u85 = defaultPick()
+236:                 render()
+237:             end
+238:         end)
+239:     end
+240: end
+241: function u81.toggle(a1) -- Line: 180; upvalues: u82 (ref), u81 (val)
+242:     if u82.isOpen() then
+243:         u82.close()
+244:         return
+245:     end
+246:     u81:open()
+247: end
+248: function u81.init(a1)
+249:     -- Line: 188
+250:     -- upvalues: AdventGui (val), u82 (ref), Util (val), u83 (ref), AdventConfig (val), u85 (ref), render (val)
+251:     -- upvalues: act (val), AdventButton (val), u81 (val), AdventPush (val), u84 (ref), Tower (val), updateButton (val)
+252:     -- upvalues: LocalPlayer (val), ReplicatedStorage (val), RunService (val), updateTimer (val)
+253:     AdventGui.Visible = false
+254:     u82 = Util.newPanel("AdventGui", AdventGui)
+255:     u83 = Util.pressTracker(AdventGui)
+256:     local doors = AdventConfig.doors
+257:     for i = 1, doors do
+258:         AdventGui.Doors[(("Door%*"):format(i))].Activated:Connect(function()
+259:             -- Line: 195
+260:             -- upvalues: Util (upval), u85 (upval), i (val), render (upval)
+261:             Util.click()
+262:             u85 = i
+263:             render()
+264:         end)
+265:     end
+266:     AdventGui.Detail.OpenButton.Activated:Connect(function() -- Line: 202; upvalues: u85 (upval), act (upval)
+267:         if u85 then
+268:             act("open", u85)
+269:         end
+270:     end)
+271:     AdventGui.Butter.ClaimButton.Activated:Connect(function() -- Line: 208; upvalues: act (upval)
+272:         act("butter")
+273:     end)
+274:     AdventButton.Activated:Connect(function() -- Line: 212; upvalues: Util (upval), u81 (upval)
+275:         Util.click()
+276:         u81:toggle()
+277:     end)
+278:     AdventPush.OnClientEvent:Connect(function(a1)
+279:         -- Line: 217
+280:         -- upvalues: u84 (upval), Tower (upval), render (upval), updateButton (upval)
+281:         u84 = a1
+282:         Tower.setOpened(a1.opened)
+283:         render()
+284:         updateButton()
+285:     end)
+286:     ;(LocalPlayer:GetAttributeChangedSignal("AdventReady")):Connect(updateButton)
+287:     ;(LocalPlayer:GetAttributeChangedSignal("InTutorial")):Connect(updateButton)
+288:     ;(ReplicatedStorage:GetAttributeChangedSignal("ChristmasReveal")):Connect(updateButton)
+289:     ;(AdventGui:GetPropertyChangedSignal("Visible")):Connect(updateButton)
+290:     ;(LocalPlayer:GetAttributeChangedSignal("SteadyIncomePerSecond")):Connect(function()
+291:         -- Line: 229
+292:         -- upvalues: AdventGui (upval), render (upval)
+293:         if AdventGui.Visible then
+294:             render()
+295:         end
+296:     end)
+297:     Tower.init(function() -- Line: 235; upvalues: u81 (upval)
+298:         u81:open()
+299:     end)
+300:     RunService.RenderStepped:Connect(function()
