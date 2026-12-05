@@ -340,3 +340,15 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   the hand, then with the Pecan guards -> limitedToMain. Cake (25): not handled yet (action unknown).
 - 14:34 all 6 opened doors 1-5 ($, Lucky Pulls 15 min, +5% golden glaze x3, 1 Golden Pull, Lamp Posts).
 - Golden Pulls (advent doors 4, 9, 16, 23, 25) are not used by the script yet.
+
+## Dec 5 14:50 - team v50: alts on the game's FREE Auto Roll (live on all 6)
+- Update: RS FreeAutoRoll=true, FreeAutoRollWait=4; player attr AutoRollFree=true on accounts without the
+  pass. Free mode = Toggle + one stop rarity only (Rules need the pass - AutoRollHandler.lua:447).
+- Live findings (FlamedYou2): AutoRollAction "Toggle", true is taken only at the account's lever; "Stop",
+  rarity works anywhere; it pauses (AutoRollPaused = message) on a crate / butter of the stop rarity, and
+  "Back" does not resume it - one lever pull does.
+- T.freeAutoRoll (alts, each loop): Stop = top rank (Carnival); not on -> walk to the lever, Toggle (60 s
+  retry). selfRoll with Auto Roll on: nothing while it runs; paused >= 6 s -> one lever pull.
+- 14:49 all 5 alts on, stop Carnival; Derby jumped (PINKY 453 -> 967, Trashgame6o9o 428 -> 948, LG 337 -> 838,
+  trashgame6o9 511 -> 880, FlamedYou2 824). Caveat: a wanted butter below Carnival does not stop it.
+- Admin abuse ended 14:30 (EndsAt 1796502600). RS attrs seen: CodesActive=true, StackRaiseLive=true.
