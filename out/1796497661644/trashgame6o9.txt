@@ -1,0 +1,130 @@
+#1796497661644 trashgame6o9 OK in 0.01s
+trashgame6o9	512	
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.DeckHandler:802: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.DeckHandler', Line 802
+    Stack End
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.StationsHandler.Finder:66: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.StationsHandler.Finder', Line 66 -
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.StairsGateHandler:164: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.StairsGateHandler', Line 164 - functio
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler:106: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler', Line 106 - function getStandin
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.DeckHandler:802: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.DeckHandler', Line 802
+    Stack End
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.StairsGateHandler:164: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.StairsGateHandler', Line 164 - functio
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler:106: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler', Line 106 - function getStandin
+Error: Players.trashgame6o9.PlayerScripts.PlayerModule.ControlModule:429: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: Players.trashgame6o9.PlayerScripts.PlayerModule.ControlModule:429: C stack overflow
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.VirtualCursorHandler:77: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.VirtualCursorHandler', Line 77 - fun
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: Players.trashgame6o9.PlayerScripts.LocalScript.VirtualCursorHandler:77: C stack overflow
+Error: Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule.ClassicCamera:96: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule.ClassicCamera',
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule.ClassicCamera:96: C stack overflow
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.AdminShowHandler.Shower:80: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.AdminShowHandler.Shower', Line 80
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler:607: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler', Line 607 - function faceBuyPro
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PetHandler.Animator:234: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    S
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.RbxCharacterSounds:138: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.trashgame6o
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.DeckHandler:802: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.DeckHandler', Line 802
+    Stack End
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.StationsHandler.Finder:66: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.StationsHandler.Finder', Line 66 -
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.StairsGateHandler:164: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.StairsGateHandler', Line 164 - functio
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler:106: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler', Line 106 - function getStandin
+Error: Players.trashgame6o9.PlayerScripts.PlayerModule.ControlModule:429: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: Players.trashgame6o9.PlayerScripts.PlayerModule.ControlModule:429: C stack overflow
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.VirtualCursorHandler:77: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.VirtualCursorHandler', Line 77 - fun
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: Players.trashgame6o9.PlayerScripts.LocalScript.VirtualCursorHandler:77: C stack overflow
+Error: Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule.ClassicCamera:96: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule.ClassicCamera',
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule.ClassicCamera:96: C stack overflow
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.AdminShowHandler.Shower:80: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.AdminShowHandler.Shower', Line 80
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler:607: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PlotHandler', Line 607 - function faceBuyPro
+Error: Players.trashgame6o9.PlayerScripts.LocalScript.PetHandler.Animator:234: C stack overflow
+    Stack Begin
+    Script 'Players.trashgame6o9.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    S
