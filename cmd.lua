@@ -1,10 +1,17 @@
---id:1796491037566
+--id:1796491104322
 --to:o_oFlame3
-local h = game:GetService("LogService"):GetLogHistory()
-local seen, o = {}, {}
-for i = #h, 1, -1 do
-  local m = tostring(h[i].message)
-  local ln = m:match("loadstring:(%d+)")
-  if ln and not seen[ln] then seen[ln] = true o[#o + 1] = m:sub(1, 300) end
+local SAB = getgenv().SAB
+local LS = game:GetService("LogService")
+local function count(sec)
+  local n, other = 0, 0
+  local c = LS.MessageOut:Connect(function(m) if tostring(m):find("stack overflow") then n = n + 1 end end)
+  task.wait(sec)
+  c:Disconnect()
+  return n
 end
-print(B.me, table.concat(o, "\n---\n"):sub(1, 3000))
+local before = count(20)
+local was = SAB.CFG.Calm
+pcall(SAB.PF.calm, false)
+task.wait(3)
+local after = count(40)
+print(B.me, "Calm was", tostring(was), "| overflow msgs in 20 s before:", before, "| in 40 s after Calm off:", after, "| running", tostring(SAB.S.running), tostring(SAB.S.reason):sub(1, 60))
