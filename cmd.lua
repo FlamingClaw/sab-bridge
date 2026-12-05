@@ -1,13 +1,9 @@
---id:1796497898226
---to:all
-local RS = game:GetService("ReplicatedStorage")
-local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
-local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(st) == "table" and (st.data or st) or {}
-local dd = (d.gw or {}).derby or {}
-local LP = game.Players.LocalPlayer
-local S = SAB and SAB.S or {}
-local pad = "?"
-pcall(function() pad = tostring(T and T.padName and T.padName() or "") end)
-print(B.me, "mine", tostring(dd.mine), "| t", os.time(), "| running", tostring(S.running), "| AutoRoll", tostring(LP:GetAttribute("AutoRollOn")), tostring(LP:GetAttribute("AutoRoll")), "free", tostring(LP:GetAttribute("AutoRollFree")),
-  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| status", tostring(S.reason):sub(1, 70), "| mode", tostring(T and T.mode):sub(1, 90), "| campfire", tostring(SAB.CFG.Campfire), "| helps", tostring(SAB.CFG.HelpGuild or SAB.CFG.Help), "| self", tostring(T and T.self and T.self.n))
+--id:1796499259499
+--to:o_oFlame3
+local T = getgenv().SAB_TEAM
+T.pet.auto = false
+T.pet.nextAt = os.clock() + 1e9
+local d = getgenv().SAB.PX.data()
+local L = {}
+for i = math.max(1, #T.log - 12), #T.log do if tostring(T.log[i]):find("TRADE", 1, true) or tostring(T.log[i]):find("FUSE", 1, true) then L[#L + 1] = T.log[i] end end
+print(B.me, "pet trading OFF | trade active", tostring(T.tr.active), "| main pets", #(d.pets or {}), "| log:", table.concat(L, " / "):sub(1, 1500))
