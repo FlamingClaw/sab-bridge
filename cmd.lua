@@ -1,7 +1,13 @@
---id:1796499373864
---to:Trashgame6o9o
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/bd779f4da9805fbf5e0f64dcb6f0939cfb51ef08/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-if B.me == "o_oFlame3" then T.pet.auto = false end
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+--id:1796499438558
+--to:all
+local RS = game:GetService("ReplicatedStorage")
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+local dd = (d.gw or {}).derby or {}
+local LP = game.Players.LocalPlayer
+local S = SAB and SAB.S or {}
+local pad = "?"
+pcall(function() pad = tostring(T and T.padName and T.padName() or "") end)
+print(B.me, "mine", tostring(dd.mine), "| t", os.time(), "| running", tostring(S.running), "| AutoRoll", tostring(LP:GetAttribute("AutoRollOn")), tostring(LP:GetAttribute("AutoRoll")), "free", tostring(LP:GetAttribute("AutoRollFree")),
+  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| status", tostring(S.reason):sub(1, 70), "| mode", tostring(T and T.mode):sub(1, 90), "| campfire", tostring(SAB.CFG.Campfire), "| helps", tostring(SAB.CFG.HelpGuild or SAB.CFG.Help), "| self", tostring(T and T.self and T.self.n))
