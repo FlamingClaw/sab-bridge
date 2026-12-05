@@ -1,11 +1,12 @@
---id:1796490578590
---to:all
-local function f(n) if n == 0 then local x = game:FindFirstChild("Workspace") return true end local ok, e = pcall(f, n - 1) if not ok then error(e, 0) end return e end
-local lo = 0
-for _, n in ipairs({ 5, 10, 20, 40, 60, 80, 100, 120, 150, 180 }) do
-  local ok = pcall(f, n)
-  if ok then lo = n else break end
+--id:1796490620608
+--to:o_oFlame3
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local function around(list, label)
+  local first
+  for i, l in ipairs(list) do if tostring(l):find("stack overflow") then first = i break end end
+  if not first then return label .. ": none of " .. #list end
+  local o = {}
+  for i = math.max(1, first - 12), math.min(#list, first + 2) do o[#o + 1] = tostring(list[i]):sub(1, 160) end
+  return label .. " (first at " .. first .. "/" .. #list .. "):\n  " .. table.concat(o, "\n  ")
 end
-local h = 0
-pcall(function() if getgenv().SAB_NOROBUX then h = getgenv().SAB_NOROBUX.n end end)
-print(B.me, "max pcall depth with a method call:", lo, "| SAB loaded", tostring(getgenv().SAB_LOADS or "?"), "| SAB_KILL", type(getgenv().SAB_KILL))
+print(B.me, "\n" .. around(T.log, "TEAM") .. "\n" .. around(SAB.logAll or {}, "CHURN"))
