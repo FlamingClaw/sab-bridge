@@ -1,31 +1,12 @@
---id:1796497783743
+--id:1796497834773
 --to:all
-local LS = game:GetService("LogService")
-local function count(sec)
-  local n = 0
-  local c = LS.MessageOut:Connect(function(m) if tostring(m):find("stack overflow") then n = n + 1 end end)
-  task.wait(sec) c:Disconnect() return n
-end
-local PF = getgenv().SAB.PF
-local CFG = getgenv().SAB.CFG
-local a = count(4)
---
-task.wait(1)
-local b = 0
-local r = {}
--- every RenderStepped/Heartbeat connection's source with the most connections
+local function f(n) if n == 0 then local x = game:FindFirstChild("Workspace") return true end local ok, e = pcall(f, n - 1) if not ok then error(e, 0) end return e end
+local lo, hi = 0, 260
+while lo < hi do local mid = math.floor((lo + hi + 1) / 2) if pcall(f, mid) then lo = mid else hi = mid - 1 end end
+local function g(n) if n == 0 then return true end local ok, e = pcall(g, n - 1) if not ok then error(e, 0) end return e end
+local lo2, hi2 = 0, 260
+while lo2 < hi2 do local mid = math.floor((lo2 + hi2 + 1) / 2) if pcall(g, mid) then lo2 = mid else hi2 = mid - 1 end end
 local RunS = game:GetService("RunService")
-for _, nm in ipairs({ "RenderStepped", "Heartbeat", "Stepped" }) do
-  local ok, cs = pcall(getconnections, RunS[nm])
-  local by = {}
-  for _, c in ipairs(ok and cs or {}) do
-    local src = "?"
-    pcall(function() local sc = getfenv(c.Function).script src = sc and sc:GetFullName() or "nil" end)
-    if src == "?" or src == "nil" then pcall(function() src = "fn:" .. tostring(debug.info(c.Function, "s")) end) end
-    by[src] = (by[src] or 0) + 1
-  end
-  local L = {} for k, v in pairs(by) do if v > 2 then L[#L + 1] = v .. "x " .. k:gsub("Players%.trashgame6o9%.PlayerScripts%.", "") end end
-  r[#r + 1] = nm .. "(" .. #(ok and cs or {}) .. "): " .. table.concat(L, ", ")
-end
-print(B.me, "before", a, "| calm off", b, "\n" .. table.concat(r, "\n"))
-
+local sm = 0
+pcall(function() for _, c in ipairs(getconnections(RunS.RenderStepped)) do local ok, sc = pcall(function() return getfenv(c.Function).script end) if ok and sc and sc.Name == "StateManager" then sm = sm + 1 end end end)
+print(B.me, "max depth: method", lo, "plain", lo2, "| StateManager conns", sm, "| t", os.time())
