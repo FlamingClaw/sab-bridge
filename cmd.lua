@@ -1,5 +1,5 @@
---id:1796499358821
---to:PINKYSAYSG
+--id:1796499373864
+--to:Trashgame6o9o
 pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/bd779f4da9805fbf5e0f64dcb6f0939cfb51ef08/team.lua"))() end)
 local T = getgenv().SAB_TEAM
 if B.me == "o_oFlame3" then T.pet.auto = false end
