@@ -1,13 +1,12 @@
---id:1796499438558
+--id:1796499465550
 --to:all
-local RS = game:GetService("ReplicatedStorage")
-local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
-local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(st) == "table" and (st.data or st) or {}
-local dd = (d.gw or {}).derby or {}
+local LS = game:GetService("LogService")
+local n = 0
+local c = LS.MessageOut:Connect(function(m) if tostring(m):find("stack overflow") then n = n + 1 end end)
+task.wait(10) c:Disconnect()
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
 local LP = game.Players.LocalPlayer
-local S = SAB and SAB.S or {}
-local pad = "?"
-pcall(function() pad = tostring(T and T.padName and T.padName() or "") end)
-print(B.me, "mine", tostring(dd.mine), "| t", os.time(), "| running", tostring(S.running), "| AutoRoll", tostring(LP:GetAttribute("AutoRollOn")), tostring(LP:GetAttribute("AutoRoll")), "free", tostring(LP:GetAttribute("AutoRollFree")),
-  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| status", tostring(S.reason):sub(1, 70), "| mode", tostring(T and T.mode):sub(1, 90), "| campfire", tostring(SAB.CFG.Campfire), "| helps", tostring(SAB.CFG.HelpGuild or SAB.CFG.Help), "| self", tostring(T and T.self and T.self.n))
+local ver = "?"
+pcall(function() for _, d in ipairs(LP.PlayerGui.SABFarmGui:GetDescendants()) do if d:IsA("TextLabel") and tostring(d.Text):find("CHURN v") then ver = d.Text:match("CHURN v%d+") break end end end)
+print(B.me, "overflow/10s", n, "| CHURN", ver, "| NC", type(G.SAB_NC), "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running), tostring(SAB and SAB.S.reason):sub(1, 55), "| mem", math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()), "| AA", tostring(game.ReplicatedStorage.AdminAbuseClient:GetAttribute("Phase")), tostring(game.ReplicatedStorage.AdminAbuseClient:GetAttribute("Kind")))
