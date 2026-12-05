@@ -1,0 +1,21 @@
+#1796502790359 FlamedYou2 OK in 0.00s
+FlamedYou2	paused now	Auto Roll stopped: the Carnival Crate can have Carnival+ butters!	| status	no result on pad (auto-roll running)	
+445:             -- upvalues: LocalPlayer (upval), AutoRollRules (upval), u168 (upval), SquishyRNG (upval)
+446:             -- upvalues: AutoRollAction (upval)
+447:             if LocalPlayer:GetAttribute("AutoRoll") == true
+448:                 and AutoRollRules.parse(LocalPlayer:GetAttribute("AutoRollRules")) then
+449:                 u168.toSimple()
+450:                 return
+451:             end
+452:             local v1 = {}
+453:             for i, j in SquishyRNG.Keys do
+454:                 if i > 1 then
+455:                     table.insert(v1, j)
+456:                 end
+457:             end
+458:             local v2 = table.find(v1, (LocalPlayer:GetAttribute("AutoRollStop"))) or #v1
+459:             AutoRollAction:FireServer("Stop", v1[v2 % #v1 + 1])
+460:         end
+461:     )
+462: end
+463: return v1
