@@ -1581,6 +1581,29 @@ S.advent_butter_main_first = function()
   expect(not Wa4.butterClaims, "the main not here: waits")
 end
 
+S.free_auto_roll = function()
+  -- v50: the update made Auto Roll free; an alt without the pass switches it on (top rarity as its stop)
+  local W = world({})
+  new("RemoteEvent", "AutoRollAction", W.RS.Remotes)
+  W.me:SetAttribute("AutoRollFree", true)
+  W.me:SetAttribute("AutoRoll", false)
+  W.me:SetAttribute("AutoRollStop", "Mythic")
+  W.SAB.IX.rulesNow = function() return "butters:CroissantButter" end
+  W.SAB.IX.canon = function(x) return x end
+  W.T.freeAutoRoll()
+  local seen = {}
+  for _, c in ipairs(CALLS) do if c.name == "AutoRollAction" then seen[#seen + 1] = tostring(c.args[1]) .. ":" .. tostring(c.args[2]) end end
+  local txt = table.concat(seen, " ")
+  expect(txt:find("Toggle:true", 1, true) and txt:find("Rules:butters:CroissantButter", 1, true) and txt:find("Stop:" .. W.T.RANKS[#W.T.RANKS], 1, true), "rules, top stop and on (" .. txt .. ")")
+  local W2 = world({ me = "o_oFlame3" })
+  new("RemoteEvent", "AutoRollAction", W2.RS.Remotes)
+  W2.me:SetAttribute("AutoRollFree", true)
+  expect(not W2.T.freeAutoRoll(), "not the main (it has the pass)")
+  local W3 = world({})
+  W3.me:SetAttribute("AutoRollFree", false)
+  expect(not W3.T.freeAutoRoll(), "nothing without the free one")
+end
+
 S.best_only_crate_gate = function()
   -- (no CrateInfo in this stand-in: a crate costs 0 here, the best butter - the Croissant - 5e18)
   local W = world({ best = true, cash = 1e18, noGuild = true })
