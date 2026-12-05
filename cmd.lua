@@ -1,17 +1,11 @@
---id:1796491104322
+--id:1796491181366
 --to:o_oFlame3
-local SAB = getgenv().SAB
-local LS = game:GetService("LogService")
-local function count(sec)
-  local n, other = 0, 0
-  local c = LS.MessageOut:Connect(function(m) if tostring(m):find("stack overflow") then n = n + 1 end end)
-  task.wait(sec)
-  c:Disconnect()
-  return n
-end
-local before = count(20)
-local was = SAB.CFG.Calm
-pcall(SAB.PF.calm, false)
-task.wait(3)
-local after = count(40)
-print(B.me, "Calm was", tostring(was), "| overflow msgs in 20 s before:", before, "| in 40 s after Calm off:", after, "| running", tostring(SAB.S.running), tostring(SAB.S.reason):sub(1, 60))
+local SC = game:GetService("ScriptContext")
+local seen, out = {}, {}
+local c = SC.Error:Connect(function(msg, trace, scr)
+  local k = tostring(trace):sub(1, 400)
+  if not seen[k] and #out < 8 then seen[k] = true out[#out + 1] = tostring(msg):sub(1, 80) .. " | script=" .. tostring(scr and scr:GetFullName()) .. "\n" .. tostring(trace):sub(1, 700) end
+end)
+task.wait(8)
+c:Disconnect()
+print(B.me, #out, "\n" .. table.concat(out, "\n=====\n"))
