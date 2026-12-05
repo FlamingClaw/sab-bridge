@@ -1,14 +1,13 @@
---id:1796499618912
---to:PINKYSAYSG
-local RunS = game:GetService("RunService")
-local function cnt()
-  local sm, srcs = 0, {}
-  local ok, cs = pcall(getconnections, RunS.RenderStepped)
-  for _, c in ipairs(ok and cs or {}) do local ok2, sc = pcall(function() return getfenv(c.Function).script end) if ok2 and sc and sc.Name == "StateManager" then sm = sm + 1 end end
-  return sm
+--id:1796499673024
+--to:FlamedYou2
+local LS = game:GetService("LogService")
+local function count(sec)
+  local n = 0
+  local c = LS.MessageOut:Connect(function(m) if tostring(m):find("stack overflow") then n = n + 1 end end)
+  task.wait(sec) c:Disconnect() return n
 end
-local a = cnt() task.wait(30) local b = cnt()
--- which game guis are visible (an animating one leaks)
-local vis = {}
-pcall(function() for _, g in ipairs(game.Players.LocalPlayer.PlayerGui:GetDescendants()) do if g:IsA("GuiObject") and g.Visible and g.Parent and g.Parent:IsA("ScreenGui") then vis[#vis + 1] = g.Parent.Name .. "." .. g.Name end end end)
-print(B.me, "StateManager conns", a, "->", b, "in 30 s | top-level visible:", table.concat(vis, ", "):sub(1, 700))
+local NC = getgenv().SAB_NC
+local a = count(6)
+local ok = pcall(function() hookmetamethod(game, "__namecall", NC.old) end)
+local b = count(10)
+print(B.me, "with our hook", a, "| hook removed (" .. tostring(ok) .. ")", b)
