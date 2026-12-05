@@ -1,0 +1,17 @@
+#1796489637354 FlamedYou2 OK in 0.14s
+FlamedYou2	mine	270	| t	1796489640	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	rolled Boba Butter [Mythic] - not ticked (sold out)	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire on	| campfire	true	| helps	true	| self	nil
+
+#1796489637354 Lightning_God121 OK in 0.13s
+Lightning_God121	mine	193	| t	1796489641	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	on pad: Dubai Butter [Legendary] - not ticked	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire wai	| campfire	false	| helps	true	| self	nil
+
+#1796489637354 PINKYSAYSG OK in 0.40s
+PINKYSAYSG	mine	185	| t	1796489641	| running	false	| AutoRoll	false	false	free	false	| held	nil	| status	on pad: Dragonfruit Butter [Celestial] - not ticked	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire wai	| campfire	false	| helps	true	| self	nil
+
+#1796489637354 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	mine	195	| t	1796489641	| running	true	| AutoRoll	false	false	free	false	| held	nil	| status	on pad: Blossom Butter [Legendary] - not ticked	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire wai	| campfire	false	| helps	true	| self	nil
+
+#1796489637354 o_oFlame3 OK in 0.13s
+o_oFlame3	mine	1033	| t	1796489641	| running	true	| AutoRoll	true	true	free	false	| held	nil	| status	rolled Spicy Butter [Legendary] - not ticked (sold out)	| mode	farming here: rolling for blueberrypie (3 of my stations free)	| campfire	false	| helps	true	| self	nil
+
+#1796489637354 trashgame6o9 OK in 0.13s
+trashgame6o9	mine	292	| t	1796489641	| running	false	| AutoRoll	false	false	free	false	| held	nil	| status	on pad: Spicy Butter [Legendary] - not ticked	| mode	best only: blueberrypie (my stack is full of them: 150/150, none waxed here), campfire wai	| campfire	false	| helps	true	| self	nil
