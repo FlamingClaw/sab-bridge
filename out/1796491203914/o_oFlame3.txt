@@ -1,0 +1,135 @@
+#1796491203914 o_oFlame3 OK in 0.00s
+o_oFlame3	512	
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 383
+  
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker', Line 299
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calculateRawMoveVector
+    Script 'Players.o_oFlame3.Play
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line 96 - function Update
+    Script 'Players.o_oFlame3.PlayerSc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 383
+  
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker', Line 299
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calculateRawMoveVector
+    Script 'Players.o_oFlame3.Play
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line 96 - function Update
+    Script 'Players.o_oFlame3.PlayerSc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker', Line 299
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calculateRawMoveVector
+    Script 'Players.o_oFlame3.Play
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line 96 - function Update
+    Script 'Players.o_oFlame3.PlayerSc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 383
+  
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker', Line 299
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calculateRawMoveVector
+    Script 'Players.o_oFlame3.Play
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line 96 - function Update
+    Script 'Players.o_oFlame3.PlayerSc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 383
+  
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker', Line 299
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calculateRawMoveVector
+    Script 'Players.o_oFlame3.Play
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line 96 - function Update
+    Script 'Players.o_oFlame3.PlayerSc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 138
+    Script 'Players.o_oFlame3.PlayerScripts.RbxCharacterSounds', Line 383
+  
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Walker', Line 299
+    Stack End
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.ControlModule', Line 429 - function calculateRawMoveVector
+    Script 'Players.o_oFlame3.Play
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule.ClassicCamera', Line 96 - function Update
+    Script 'Players.o_oFlame3.PlayerSc
+Error: RunService:fireRenderStepEarlyFunctions unexpected error while invoking callback: loadstring:1485: C stack overflow
+Error: loadstring:1485: C stack overflow
+    Stack Begin
+    Script 'Players.o_oFlame3.PlayerScripts.LocalScript.PetHandler.Animator', Line 234
+    Stack End
