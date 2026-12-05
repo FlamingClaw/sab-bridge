@@ -1,9 +1,8 @@
---id:1796502421209
---to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
+--id:1796502439782
+--to:all
+local SAB = getgenv().SAB
 local LP = game.Players.LocalPlayer
-local a = {} for k, v in pairs(RS.AdminAbuseClient:GetAttributes()) do a[#a + 1] = k .. "=" .. tostring(v) end table.sort(a)
-local w = {} for k, v in pairs(workspace:GetAttributes()) do w[#w + 1] = k .. "=" .. tostring(v):sub(1, 25) end table.sort(w)
-local r = {} for k, v in pairs(RS:GetAttributes()) do r[#r + 1] = k .. "=" .. tostring(v):sub(1, 25) end table.sort(r)
-local p = {} for k, v in pairs(LP:GetAttributes()) do local kl = k:lower() if kl:find("luck") or kl:find("boost") or kl:find("potion") or kl:find("perk") or kl:find("weather") or kl:find("golden") or kl:find("mult") then p[#p + 1] = k .. "=" .. tostring(v):sub(1, 25) end end table.sort(p)
-print(B.me, "now", os.time(), "| AA:", table.concat(a, " "), "\nWS:", table.concat(w, " "), "\nRS:", table.concat(r, " "), "\nLP:", table.concat(p, " "))
+local AR = SAB.AR
+local L = AR and AR.learned
+local a = {} for k, v in pairs(LP:GetAttributes()) do if k:find("AutoRoll") then a[#a + 1] = k .. "=" .. tostring(v):sub(1, 40) end end table.sort(a)
+print(B.me, "attrs:", table.concat(a, " "), "| AR learned", tostring(L ~= nil), L and tostring(L.on and #L.on or (L.seq and #L.seq)) or "", "| AR.msg", tostring(AR and AR.msg), "| CFG.AutoRoll", tostring(SAB.CFG.AutoRoll), "| FreeAutoRoll", tostring(game.ReplicatedStorage:GetAttribute("FreeAutoRoll")))
