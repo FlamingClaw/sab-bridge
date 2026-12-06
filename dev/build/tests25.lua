@@ -2864,6 +2864,25 @@ S.fuse_plan = function() -- the plan: the best teams with every pet in every siz
     W.player:SetAttribute("FusePass5", true)
     expect(SAB.FU.need() == 5, "Fuse Pass 5: 5")
 end
+S.fuse_farm_speed = function() -- v36 (Dec 5): FarmSpeed 1 (the alts) puts a Huge Snail in the farm team
+    local W, SAB = fuseWorld()
+    W.player:SetAttribute("FusePass", true)
+    W.player:SetAttribute("PetEquipBought", 0)
+    sim(2)
+    local function farm()
+        SAB.FU.dreamSig = nil
+        SAB.FU.dream()
+        for _, t in ipairs(SAB.FU.dreamTeams or {}) do if t.team == "farm" or t.role == "farm" then return table.concat(t.names, ",") end end
+        local all = {} for _, t in ipairs(SAB.FU.dreamTeams or {}) do all[#all + 1] = tostring(t.team) .. ":" .. table.concat(t.names, ",") end
+        return table.concat(all, " | ")
+    end
+    local a = farm()
+    SAB.CFG.FarmSpeed = 1
+    local b = farm()
+    SAB.CFG.FarmSpeed = 0.1
+    expect(not a:find("Snail", 1, true), "luck first: no Snail in the farm team (" .. a .. ")")
+    expect(b:find("Snail", 1, true) ~= nil, "FarmSpeed 1: a Snail in it (" .. b .. ")")
+end
 S.fuse_score_huge = function() -- a Huge raises its kind's limit (the game's HugeCaps)
     local W, SAB = fuseWorld()
     local FU = SAB.FU
