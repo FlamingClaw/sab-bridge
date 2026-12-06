@@ -1,21 +1,8 @@
---id:1796519650569
---to:all
-local RS = game:GetService("ReplicatedStorage")
-local LP = game.Players.LocalPlayer
-local T = getgenv().SAB_TEAM
-local SI = require(RS.Modules.SquishyInfo)
-local inc = LP:GetAttribute("IncomePerSecond") or LP:GetAttribute("SteadyIncomePerSecond")
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = ok and type(v) == "table" and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local r = SI[e.name] and SI[e.name].rarity or "?" local k = tostring(e.name):gsub("Butter$", "") by[k] = (by[k] or 0) + 1 end
-local L = {} for k, n in pairs(by) do L[#L + 1] = n .. " " .. k end table.sort(L, function(a, b) return tonumber(a:match("^%d+")) > tonumber(b:match("^%d+")) end)
-local okC, cs = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = okC and type(cs) == "table" and (cs.data or cs) or {}
-local dd = (d.gw or {}).derby or {}
-local heat = {}
-local function flat(t, p, o, dep) o = o or {} for k, x in pairs(t or {}) do if type(x) == "table" then if dep < 3 then flat(x, (p or "") .. k .. ".", o, dep + 1) end else o[#o + 1] = (p or "") .. k .. "=" .. tostring(x):sub(1, 24) end end return o end
-local hf = flat(dd, "", {}, 0) table.sort(hf)
-local F = T.fill or {}
-local mv = LP:FindFirstChild("MoneyValue")
-print(B.me, "INC", tostring(inc), "| cash", mv and ("%.3g"):format(mv.Value) or "?", "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "| stack", #(st.entries or {}) .. "/" .. tostring(st.capacity), table.concat(L, ", "):sub(1, 260), "| waxing", tostring(LP:GetAttribute("WaxingCount")), B.me == "o_oFlame3" and ("\nDERBY: " .. table.concat(hf, " "):sub(1, 2500)) or "")
+--id:1796519681375
+--to:o_oFlame3
+local SI = require(game.ReplicatedStorage.Modules.SquishyInfo)
+local e = SI.CandyAppleButter or {}
+local n = 0 for _ in pairs(SI) do n = n + 1 end
+local others = {}
+for _, p in ipairs(game.Players:GetPlayers()) do others[#others + 1] = p.Name end
+print(B.me, "PrivateServerId", tostring(game.PrivateServerId ~= "" and "yes" or "no (public)"), "owner", tostring(game.PrivateServerOwnerId), "| players", #others, table.concat(others, ","), "| SI count", n, "| CandyApple rarity", tostring(e.rarity), "income", tostring(e.income), "price", tostring(e.price))
