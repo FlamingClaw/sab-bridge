@@ -1,10 +1,7 @@
---id:1796520596666
+--id:1796520786291
 --to:o_oFlame3
-local SAB = getgenv().SAB
-local d = SAB.PX and (type(SAB.PX.data) == "function" and SAB.PX.data() or SAB.PX.data)
-local byId = {} for _, p in ipairs(d and d.pets or {}) do byId[p.id] = (p.variant ~= "" and p.variant .. " " or "") .. p.name end
-local o = {}
-for i, t in pairs(d and d.teams or {}) do local n = {} for _, id in ipairs(type(t) == "table" and (t.pets or t) or {}) do n[#n + 1] = byId[tostring(id)] or tostring(id) end o[#o + 1] = "T" .. tostring(i) .. ": " .. table.concat(n, ", ") end
-local eq = {} for _, id in ipairs(d and d.equipped or {}) do eq[#eq + 1] = byId[tostring(id)] or tostring(id) end
-table.sort(o)
-print(B.me, "EQUIPPED:", table.concat(eq, ", "), "\n" .. table.concat(o, "\n"))
+pcall(delfile, "SAB/team/pets_off.txt")
+local T = getgenv().SAB_TEAM
+T.pet.auto = true
+T.pet.nextAt = 0
+print(B.me, "pets_off removed:", tostring(not pcall(readfile, "SAB/team/pets_off.txt") or readfile("SAB/team/pets_off.txt") == ""), "| pet auto", tostring(T.pet.auto))
