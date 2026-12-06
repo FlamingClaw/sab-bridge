@@ -1,25 +1,14 @@
---id:1796520555976
+--id:1796520573248
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local PI = require(RS.Modules.PetInfo)
-local SAB = getgenv().SAB
-local LP = game.Players.LocalPlayer
-local d = SAB.PX and SAB.PX.data() or {}
-local g = {}
-local f0
-for _, p in ipairs(d.pets or {}) do
-  if not f0 then local s = {} for k, v in pairs(p) do s[#s + 1] = k .. "=" .. tostring(v) end f0 = table.concat(s, ",") end
-  local info = PI.Pets and PI.Pets[p.name] or {}
-  local k = tostring(p.size or p.tier or "") .. " " .. tostring(p.variant or p.mutation or "") .. " " .. tostring(p.name) .. " [" .. tostring(info.rarity) .. "]"
-  g[k] = g[k] or { n = 0, eq = 0 }
-  g[k].n = g[k].n + 1
-  if p.equipped or p.eq then g[k].eq = g[k].eq + 1 end
-end
-local rows = {}
-for k, v in pairs(g) do rows[#rows + 1] = k .. " x" .. v.n .. (v.eq > 0 and (" (eq " .. v.eq .. ")") or "") end
-table.sort(rows)
-local dk = {} for k, v in pairs(d) do if type(v) ~= "table" then dk[#dk + 1] = k .. "=" .. tostring(v) end end
-local at = {} for k, v in pairs(LP:GetAttributes()) do if k:lower():find("pet") or k:lower():find("equip") then at[#at + 1] = k .. "=" .. tostring(v) end end
-local vk = {} for k in pairs(PI.Variants or PI.Mutations or {}) do vk[#vk + 1] = tostring(k) end
-print(B.me, "pets", #(d.pets or {}), "| data", table.concat(dk, ","), "| attrs", table.concat(at, ","), "| variants", table.concat(vk, ","), "| sample", f0)
-print(table.concat(rows, " | "))
+local T = getgenv().SAB_TEAM
+local e = T.econNow()
+local d = T.petD and T.petD() or getgenv().SAB.PX.data()
+local des = T.designate(T.inventory(d), T.owedRead())
+local by = {}
+for _, x in ipairs(des) do local k = x.alt .. ":" .. tostring(x.v) .. " " .. tostring(x.name) by[k] = (by[k] or 0) + 1 end
+local l = {} for k, c in pairs(by) do l[#l + 1] = c .. "x " .. k end table.sort(l)
+local sh = {} for n, t in pairs(e and e.short or {}) do for who, v in pairs(t) do sh[#sh + 1] = n .. "/" .. who .. ":" .. v.H .. "H" .. v.B .. "B" end end
+local w = {} for n in pairs(e and e.wanted or {}) do w[#w + 1] = n end table.sort(w)
+local mv = {} for who, ids in pairs(e and e.move or {}) do mv[#mv + 1] = who .. "=" .. #ids end
+local sl = {} for who, ids in pairs(e and e.sell or {}) do sl[#sl + 1] = who .. "=" .. #ids end
+print(B.me, "v" .. tostring(T.version), "| main pets", #(d.pets or {}), "/", d.maxOwned, "| designated:", table.concat(l, ", "), "| short:", table.concat(sh, ","), "| wanted:", table.concat(w, ","), "| move:", table.concat(mv, ","), "| sell:", table.concat(sl, ","), "| pet msg", tostring(T.pet.msg))
