@@ -1,0 +1,17 @@
+#1796521471273 o_oFlame3 OK in 0.00s
+o_oFlame3	FunnelCake:	displayName=Funnel Cake Butter income=39062500000000010000 name=FunnelCakeButter price=3.90625e+23 rarity=Carnival waxDuration=30600	
+ATTRS:	FastWax=true GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=30 PetEquipBought=3 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.6 PetInventory100=true PetInventory50=true PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=179890 PetRollSpeed=0 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0 PetWishCredits=0 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=30600 WaxStations=24 WaxingCount=24	
+LOG:
+19:40:51 TEAM FUSE: 3 Unicorn -> Big Unicorn (copies from the team)
+19:40:59 TEAM FUSE: 3 Big Unicorn -> Huge Unicorn (for an account's plan)
+19:41:18 TEAM TRADE with Lightning_God121: got 0, gave 4
+19:41:28 TEAM TRADE with PINKYSAYSG: got 4, gave 0
+19:41:34 TEAM FUSE: 3 Unicorn -> Big Unicorn (copies from the team)
+19:41:51 TEAM TRADE with Trashgame6o9o: got 4, gave 0
+19:41:54 TEAM FUSE: 3 Unicorn -> Big Unicorn (copies from the team)
+19:42:02 TEAM FUSE: 3 Unicorn -> Big Unicorn (copies from the team)
+19:42:13 TEAM FUSE: 3 Big Unicorn -> Huge Unicorn (for an account's plan)
+19:42:31 TEAM TRADE with FlamedYou2: got 1, gave 0
+19:42:42 TEAM TRADE with trashgame6o9: got 1, gave 0
+19:42:45 TEAM FUSE: 3 Snail -> Big Snail (copies from the team)
+19:44:13 team: wax - placing a butter
