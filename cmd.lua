@@ -1,6 +1,6 @@
---id:1796521175887
+--id:1796521283715
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/d79937adc9f7a06770d62d1685548836ef963757/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local o = {} for n, w in pairs(SAB.CFG.Pets or {}) do if w.b or w.w or w.s then o[#o + 1] = n .. (w.s and "(stock)" or "") end end table.sort(o)
+local wl = {} pcall(function() local W = SAB.PX.wishes() for n in pairs(W or {}) do wl[#wl + 1] = n end end)
+print(B.me, "adopt/wish on:", table.concat(o, ","), "| wishes running:", table.concat(wl, ","), "| pet auto", tostring(T.pet.auto))
