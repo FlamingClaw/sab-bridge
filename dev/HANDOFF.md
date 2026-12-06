@@ -361,3 +361,15 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   getgenv().SAB_TEAM_LOWFIRST = false turns it off. teamtests econ_low_first (298).
 - Plan 19:44: main 210/240; short Huge Seal x3 (PINKY, LG, Trashgame6o9o) + Unicorn 12H (main); wanted =
   Unicorn only; designated 1 Huge Eagle + 5 Huge Goldfish to LG (exotic overflow); petgo.
+
+## Dec 5 20:10 - CHURN v36 + team v51-53: pets & alts' wax speed (sab-farm dev b6c3943+, live)
+- v52: targets() with no fresh econ (>10 min) -> {} (adopt/wish nothing; used to want every Exotic/Cosmic).
+- Wax times (the user asked about 3 h waxes): Funnel Cake waxDuration 30600 s. Main has the FastWax pass
+  (longest 1h41m), alts don't (3-4 h). Head starts (Goat/Triceratops) are rolled at placement; wax SPEED
+  follows the pets worn now - alts wore the luck farm team (Kitsune/Eagle/Goldfish) between placements.
+- CHURN v36: CFG.FarmSpeed (farm-role weight of log(speed), default 0.1, in the dream sig). team v53 sets
+  T.ALT_FARM_SPEED = 2 on alts (1 kept Kitsune + Goldfish - tried on FlamedYou2). Alts' farm teams now:
+  Eagle, Kitsune + Huge Snail (PINKY, Trashgame6o9o, trashgame6o9: PetLongWax 0.35) or + Huge Elephant
+  (FlamedYou2, LG: social wax, same speed). CHURN rebooted on the 5 alts (no hooks: safe); main still v35.
+  tests: fuse_farm_speed (820) + teamtests 298.
+- Pets 20:05: Huge Seals done for all alts; main short Unicorn 9H; wanted = Unicorn only; main 207/240.
