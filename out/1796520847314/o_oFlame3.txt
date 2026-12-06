@@ -1,0 +1,9 @@
+#1796520847314 o_oFlame3 OK in 0.00s
+o_oFlame3	t=1796520839
+wanted=Eagle,Elephant,Goldfish,Snail,StarWhale,Triceratops,Unicorn
+short=Seal:PINKYSAYSG:1:0,Seal:Trashgame6o9o:1:0,Seal:Lightning_God121:1:0,Seal:trashgame6o9:1:0,Unicorn:o_oFlame3:13:0
+sell_trashgame6o9=721,714,755
+move_PINKYSAYSG=640,681,682,659,657,664,684,639,695,658,638,686,676,660,641,667
+move_Trashgame6o9o=711,752,730,753,728,710,735,755,766,709,729,712,738,731,747,757
+move_Lightning_God121=763,782,780,762,787,761,781,790,783,764,799
+move_trashgame6o9=709,701,705,703,747,724,748,754,736,756,722,730,750,708,706,707,723,733,725,710,742,702,752,700,704
