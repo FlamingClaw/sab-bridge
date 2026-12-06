@@ -1,17 +1,9 @@
---id:1796521508937
+--id:1796521550639
 --to:all
+local LP = game.Players.LocalPlayer
 local SAB = getgenv().SAB
-local TM = SAB.TM
-local CFG = SAB.CFG
-local ws = SAB.S.plot and SAB.S.plot:FindFirstChild("WaxStations")
-local L = {}
-for _, st in ipairs(ws and ws:GetChildren() or {}) do
-  local left = TM.left(st)
-  local nm = "?"
-  for _, d in ipairs(st:GetDescendants()) do if d:IsA("Model") and d.Name:find("Butter$") then nm = d.Name:gsub("Butter$", "") break end end
-  L[#L + 1] = { n = tonumber(st.Name:match("%d+")) or 0, s = ("%s %s %s"):format(st.Name:match("%d+") or st.Name, nm, left and ("%dh%02dm"):format(left // 3600, (left % 3600) // 60) or "-") }
-end
-table.sort(L, function(a, b) return a.n < b.n end)
-local o = {} for _, x in ipairs(L) do o[#o + 1] = x.s end
-local mx = 0 for _, x in ipairs(L) do local h, m = x.s:match("(%d+)h(%d+)m") if h then mx = math.max(mx, h * 60 + m) end end
-print(B.me, "longest", mx .. " min", "team now:", tostring(TM.current and TM.current()), "| TeamWax", tostring(CFG.TeamWax), "TeamMoney", tostring(CFG.TeamMoney or CFG.TeamIncome), "TeamGlaze", tostring(CFG.TeamGlaze), "| msg", tostring(TM.msg), "\n" .. table.concat(o, " | "))
+local d = SAB.PX and (type(SAB.PX.data) == "function" and SAB.PX.data() or SAB.PX.data)
+local byId = {} for _, p in ipairs(d and d.pets or {}) do byId[p.id] = (p.variant ~= "" and p.variant .. " " or "") .. p.name end
+local tm = {}
+for i, t in pairs(d and d.teams or {}) do local n = {} for _, id in ipairs(type(t) == "table" and (t.pets or t) or {}) do n[#n + 1] = byId[tostring(id)] or tostring(id) end tm[#tm + 1] = tostring(t.name or i) .. "=[" .. table.concat(n, ",") .. "]" end
+print(B.me, "FastWax", tostring(LP:GetAttribute("FastWax")), "SuperFastWax", tostring(LP:GetAttribute("SuperFastWax")), "| social", tostring(LP:GetAttribute("PetSocialWax")), "long", tostring(LP:GetAttribute("PetLongWax")), "speed", tostring(LP:GetAttribute("PetWaxSpeed")), "guild", tostring(LP:GetAttribute("GuildUpWax")), "| teams:", table.concat(tm, " "))
