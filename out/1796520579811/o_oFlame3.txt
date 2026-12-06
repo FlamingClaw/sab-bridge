@@ -1,0 +1,6 @@
+#1796520579811 o_oFlame3 ERROR in 0.00s
+ERROR: cmd1796520579811:5: attempt to index function with 'pets'
+loadstring:456
+cmd1796520579811:5
+loadstring:456
+loadstring:456 function runCmd
