@@ -1,9 +1,14 @@
---id:1796521913171
---to:FlamedYou2
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-T.ALT_FARM_SPEED = 2
-SAB.CFG.FarmSpeed = 2
-SAB.FU.dreamSig, SAB.FU.rsCache, SAB.FU.rsN = nil, {}, 0
-SAB.FU.dream()
-local o = {} for _, t in ipairs(SAB.FU.dreamTeams or {}) do o[#o + 1] = tostring(t.team or t.role) .. ":" .. table.concat(t.names, ",") end
-print(B.me, "FarmSpeed 2 dream:", table.concat(o, " | "))
+--id:1796521930197
+--to:Lightning_God121
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/921b0a7a22311e232d75ed30d480ff4530d1c56c/"
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local SAB, T = G.SAB, G.SAB_TEAM
+print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
