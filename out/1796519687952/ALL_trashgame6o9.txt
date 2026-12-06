@@ -1,0 +1,17 @@
+#1796519687952 FlamedYou2 OK in 10.09s
+FlamedYou2	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v50	| running	true	0 free stations (24/24 busy) - waiting for wax	| mem	1070	| AA	Idle	
+
+#1796519687952 Lightning_God121 OK in 10.06s
+Lightning_God121	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v50	| running	true	on pad: Chocolate Fountain Butter [Dream] - not ticked	| mem	1013	| AA	Idle	
+
+#1796519687952 PINKYSAYSG OK in 10.07s
+PINKYSAYSG	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v50	| running	true	on pad: Spicy Butter [Legendary] - not ticked	| mem	925	| AA	Idle	
+
+#1796519687952 Trashgame6o9o OK in 10.07s
+Trashgame6o9o	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v50	| running	true	on pad: Fruit Jelly Butter [Carnival] - not ticked	| mem	914	| AA	Idle	
+
+#1796519687952 o_oFlame3 OK in 10.07s
+o_oFlame3	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v50	| running	true	rolled Fruit Jelly Butter [Carnival] - not ticked (sold	| mem	1019	| AA	Idle	
+
+#1796519687952 trashgame6o9 OK in 10.01s
+trashgame6o9	overflow/10s	0	| CHURN	CHURN v35	| NC	nil	| team v50	| running	true	on pad: Purin Butter [Celestial] - not ticked	| mem	1070	| AA	Idle	
