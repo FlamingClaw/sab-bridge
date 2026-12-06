@@ -1,3 +1,6 @@
---id:1796526843653
---to:o_oFlame3
-print(B.me, readfile("SAB/configs/acct_o_oFlame3.txt"), "\n----\n", readfile("SAB/configs/acct_trashgame6o9.txt"), "\n---- autoload:", readfile("SAB/autoload_o_oFlame3.txt"), "| SAB_order.txt", #readfile("SAB_order.txt"))
+--id:1796526889728
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/a702e5ee49ddca70a09554b32c6e0a674981bc25/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
