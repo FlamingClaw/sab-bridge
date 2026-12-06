@@ -1635,6 +1635,20 @@ S.free_auto_roll = function()
   expect(not W3.T.freeAutoRoll(), "nothing without the free one")
 end
 
+S.housekeep = function()
+  -- v54: memory limit 1600 on every account, its config saved (so the next join loads today's choices)
+  local W = world({})
+  local saved
+  W.SAB.saveConfig = function(n) saved = n end
+  W.SAB.CFG.MemLimit = 1200
+  W.T.housekeep()
+  expect(W.SAB.CFG.MemLimit == 1600, "memory limit 1600")
+  expect(saved == nil, "not saved in the first 2 min")
+  CLOCK = CLOCK + 200
+  W.T.housekeep()
+  expect(saved == "acct_FlamedYou2", "then saved as its own config (" .. tostring(saved) .. ")")
+end
+
 S.best_only_crate_gate = function()
   -- (no CrateInfo in this stand-in: a crate costs 0 here, the best butter - the Croissant - 5e18)
   local W = world({ best = true, cash = 1e18, noGuild = true })
