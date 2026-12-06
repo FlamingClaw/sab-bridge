@@ -1,0 +1,17 @@
+#1796522152107 FlamedYou2 OK in 5.01s
+FlamedYou2	CHURN	v36	FarmSpeed	2	team v53	| farm plan:	Huge Eagle,Huge Kitsune,Huge Snail	| overflow	0	| running	false
+
+#1796522152107 Lightning_God121 OK in 5.07s
+Lightning_God121	CHURN	v36	FarmSpeed	2	team v53	| farm plan:	Huge Eagle,Huge Kitsune,Huge Snail	| overflow	0	| running	true
+
+#1796522152107 PINKYSAYSG OK in 5.01s
+PINKYSAYSG	CHURN	v36	FarmSpeed	2	team v53	| farm plan:	Huge Eagle,Huge Kitsune,Huge Snail	| overflow	0	| running	true
+
+#1796522152107 Trashgame6o9o OK in 5.02s
+Trashgame6o9o	CHURN	v36	FarmSpeed	2	team v53	| farm plan:	Huge Eagle,Huge Kitsune,Huge Snail	| overflow	0	| running	true
+
+#1796522152107 o_oFlame3 OK in 5.00s
+o_oFlame3	CHURN	old	FarmSpeed	nil	team v53	| farm plan:	2x Huge Capybara,Huge Eagle,Huge Goldfish,Huge Kitsune,Huge Star Whale	| overflow	0	| running	true
+
+#1796522152107 trashgame6o9 OK in 5.00s
+trashgame6o9	CHURN	v36	FarmSpeed	2	team v53	| farm plan:	Huge Eagle,Huge Kitsune,Huge Snail	| overflow	0	| running	true
