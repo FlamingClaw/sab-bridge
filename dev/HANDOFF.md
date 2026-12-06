@@ -373,3 +373,11 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   (FlamedYou2, LG: social wax, same speed). CHURN rebooted on the 5 alts (no hooks: safe); main still v35.
   tests: fuse_farm_speed (820) + teamtests 298.
 - Pets 20:05: Huge Seals done for all alts; main short Unicorn 9H; wanted = Unicorn only; main 207/240.
+
+## Dec 5 21:25 - team v54: memory 1600, configs saved, cleanup (live on all 6)
+- MemLimit 1600 (altboot + team T.MEMLIMIT; helps pause at 1440). Note altboot sets S.rejoining = true:
+  the limit only pauses helps, it never rejoins.
+- T.housekeep: saveConfig("acct_<name>") every 30 min (saved files had stale ticks blueberrypie/sushi,
+  old AR rules, adopt+wish "bw" on 13 pets; now Unicorn only + funnelcake + the Limiteds);
+  main: deletes SAB/bridge/<ms>/ older than 2 h (bridge.lua never cleans: 225 -> 10) and SAB/dec_*.txt,
+  derbypage.txt every hour. Files kept: autoload_*, configs/acct_*, team/*, SAB_order.txt, the token.
