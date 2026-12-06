@@ -1,8 +1,14 @@
---id:1796522239306
---to:all
-local SAB = getgenv().SAB
-local LP = game.Players.LocalPlayer
-local d = SAB.PX and (type(SAB.PX.data) == "function" and SAB.PX.data() or SAB.PX.data)
-local byId, sn = {}, 0 for _, p in ipairs(d and d.pets or {}) do byId[p.id] = (p.variant ~= "" and p.variant .. " " or "") .. p.name if p.name == "Snail" and p.variant == "Huge" then sn = sn + 1 end end
-local tm = {} for i, t in pairs(d and d.teams or {}) do if tostring(t.name) == "farm" then for _, id in ipairs(t.pets or {}) do tm[#tm + 1] = byId[tostring(id)] or id end end end
-print(B.me, "Huge Snails owned", sn, "| saved farm team:", table.concat(tm, ","), "| wearing:", tostring(SAB.TM.current()), "| PetLongWax", tostring(LP:GetAttribute("PetLongWax")))
+--id:1796526801701
+--to:o_oFlame3
+local function walk(dir, out, depth)
+  local ok, fs = pcall(listfiles, dir)
+  for _, f in ipairs(ok and fs or {}) do
+    local isF = pcall(isfolder, f) and isfolder(f)
+    if isF then if depth < 2 then walk(f, out, depth + 1) else out[#out + 1] = f .. "/ (folder)" end
+    else local okR, t = pcall(readfile, f) out[#out + 1] = f:gsub("\\", "/") .. " " .. (okR and #t or "?") end
+  end
+end
+local out = {}
+walk("SAB", out, 0)
+table.sort(out)
+print(B.me, #out, "\n" .. table.concat(out, "\n"))
