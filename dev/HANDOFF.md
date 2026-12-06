@@ -352,3 +352,12 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - 14:49 all 5 alts on, stop Carnival; Derby jumped (PINKY 453 -> 967, Trashgame6o9o 428 -> 948, LG 337 -> 838,
   trashgame6o9 511 -> 880, FlamedYou2 824). Caveat: a wanted butter below Carnival does not stop it.
 - Admin abuse ended 14:30 (EndsAt 1796502600). RS attrs seen: CodesActive=true, StackRaiseLive=true.
+
+## Dec 5 19:45 - pets back on; team v51 low first (sab-farm dev, live)
+- The user: pet trading back on (pets_off.txt deleted, petgo). First run sold the spares (main 19: extra
+  Boba/Capybara/Goat/Jellyfish/Big Kangaroo...; alts ~70 extra Seals beyond the 4 Huge Seals' material).
+- team v51: while a pet below Exotic is short anywhere, e.wanted keeps no Exotic/Cosmic (econ line
+  lowfirst=1); sellTick applies petTicks first (the main had wished 5x for a Jellyfish it just sold).
+  getgenv().SAB_TEAM_LOWFIRST = false turns it off. teamtests econ_low_first (298).
+- Plan 19:44: main 210/240; short Huge Seal x3 (PINKY, LG, Trashgame6o9o) + Unicorn 12H (main); wanted =
+  Unicorn only; designated 1 Huge Eagle + 5 Huge Goldfish to LG (exotic overflow); petgo.
