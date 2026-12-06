@@ -154,7 +154,8 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow }
+  GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+    SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
   local Players = new("Players", "Players", game)
@@ -846,7 +847,7 @@ S.econ_sells_low_spares = function()
     myPets = mainPets({ P("k1", "Kangaroo", "Huge"), P("k2", "Kangaroo", "Huge"), P("k3", "Kangaroo", "Huge"), P("k4", "Kangaroo", "Huge"), P("k5", "Kangaroo", "Big"),
       P("g1", "Goat", "Huge"), P("g2", "Goat", "Huge"), P("g3", "Goat", "Big"), P("g4", "Goat", "Big"), P("g5", "Goat", "Big"), P("g6", "Goat", "Big"),
       P("e1", "Eagle", "Big") }, { { name = "full", pets = { "k1", "g1", "g2" } } }),
-    goals = { Kangaroo = { [""] = 0, Big = 0, Huge = 1 }, Goat = { [""] = 0, Big = 0, Huge = 2 } },
+    goals = { Kangaroo = { [""] = 0, Big = 0, Huge = 1 }, Goat = { [""] = 0, Big = 0, Huge = 2 } }, mainstock = {},
     peers = { { name = "PINKYSAYSG", goal = "Goat:0/0/2", pets = 3, petsJson = petsJ({ { "a1", "Kangaroo" }, { "a2", "Goat", "Huge" }, { "a3", "Goat", "Huge" } }, { { "a2", "a3" } }) } } })
   local e = W.T.econCompute()
   W.T.econ = e
@@ -892,6 +893,26 @@ S.econ_wanted_when_short = function()
     peers = { { name = "FlamedYou2", goal = "Kitsune:0/0/1", pets = 1, petsJson = petsJ({ { "f1", "Kitsune", "Big" } }, { { "f1" } }) } } })
   local e = W.T.econCompute()
   expect(e.wanted.Kitsune, "a shortfall with nothing spare: adopted")
+end
+
+S.econ_low_first = function()
+  -- v51: while a pet below Exotic is short anywhere, no Exotic / Cosmic is wanted (adopted / wished)
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge") }, { { name = "farm", pets = { "t1" } } }),
+    goals = { Kitsune = { [""] = 0, Big = 0, Huge = 1 } },
+    peers = { { name = "FlamedYou2", goal = "Kitsune:0/0/1", pets = 1, petsJson = petsJ({ { "f1", "Kitsune", "Big" } }, { { "f1" } }) } } })
+  local e = W.T.econCompute()
+  expect(e.wanted.Kitsune and e.lowFirst, "a Mythic short: it is wanted, low first on")
+  local hi = 0 for n in pairs(e.wanted) do if W.T.isHigh and W.T.isHigh(n) then hi = hi + 1 end end
+  expect(not e.wanted.Goldfish and not e.wanted.StarWhale and not e.wanted.Eagle, "no Exotic / Cosmic wanted meanwhile")
+  local W2 = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge"), P("e1", "Eagle", "Big") }, { { name = "farm", pets = { "t1" } } }),
+    goals = { Kitsune = { [""] = 0, Big = 0, Huge = 1 } }, mainstock = {} })
+  local e2 = W2.T.econCompute()
+  local wl, sl = {}, {} for n in pairs(e2.wanted) do wl[#wl + 1] = n end for n in pairs(e2.short) do sl[#sl + 1] = n end
+  expect(not e2.lowFirst and e2.wanted.Eagle, "nothing low short: Exotics wanted again (wanted " .. table.concat(wl, ",") .. " short " .. table.concat(sl, ",") .. ")")
+  local W3 = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge"), P("e1", "Eagle", "Big") }, { { name = "farm", pets = { "t1" } } }),
+    goals = { Kitsune = { [""] = 0, Big = 0, Huge = 1 } }, mainstock = { Unicorn = 30 } })
+  local e3 = W3.T.econCompute()
+  expect(e3.lowFirst and e3.wanted.Unicorn and not e3.wanted.Eagle, "the main's 30 Huge Unicorns first (Mythic), then Exotics")
 end
 
 S.econ_useful_goes_to_alt = function()
