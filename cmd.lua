@@ -1,7 +1,9 @@
---id:1796521896483
+--id:1796521913171
 --to:FlamedYou2
-local SAB = getgenv().SAB
-local plan = SAB.FU.dream()
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+T.ALT_FARM_SPEED = 2
+SAB.CFG.FarmSpeed = 2
+SAB.FU.dreamSig, SAB.FU.rsCache, SAB.FU.rsN = nil, {}, 0
+SAB.FU.dream()
 local o = {} for _, t in ipairs(SAB.FU.dreamTeams or {}) do o[#o + 1] = tostring(t.team or t.role) .. ":" .. table.concat(t.names, ",") end
-local LP = game.Players.LocalPlayer
-print(B.me, "FarmSpeed", tostring(SAB.CFG.FarmSpeed), "| overflow-free", "| dream:", table.concat(o, " | "), "| long", tostring(LP:GetAttribute("PetLongWax")))
+print(B.me, "FarmSpeed 2 dream:", table.concat(o, " | "))
