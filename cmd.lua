@@ -1,5 +1,5 @@
---id:1796521497517
---to:o_oFlame3
+--id:1796521508937
+--to:all
 local SAB = getgenv().SAB
 local TM = SAB.TM
 local CFG = SAB.CFG
@@ -13,4 +13,5 @@ for _, st in ipairs(ws and ws:GetChildren() or {}) do
 end
 table.sort(L, function(a, b) return a.n < b.n end)
 local o = {} for _, x in ipairs(L) do o[#o + 1] = x.s end
-print(B.me, "team now:", tostring(TM.current and TM.current()), "| TeamWax", tostring(CFG.TeamWax), "TeamMoney", tostring(CFG.TeamMoney or CFG.TeamIncome), "TeamGlaze", tostring(CFG.TeamGlaze), "| msg", tostring(TM.msg), "\n" .. table.concat(o, " | "))
+local mx = 0 for _, x in ipairs(L) do local h, m = x.s:match("(%d+)h(%d+)m") if h then mx = math.max(mx, h * 60 + m) end end
+print(B.me, "longest", mx .. " min", "team now:", tostring(TM.current and TM.current()), "| TeamWax", tostring(CFG.TeamWax), "TeamMoney", tostring(CFG.TeamMoney or CFG.TeamIncome), "TeamGlaze", tostring(CFG.TeamGlaze), "| msg", tostring(TM.msg), "\n" .. table.concat(o, " | "))
