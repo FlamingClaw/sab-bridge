@@ -1,0 +1,17 @@
+#1796521550639 FlamedYou2 OK in 0.00s
+FlamedYou2	FastWax	nil	SuperFastWax	nil	| social	0.35000000000000003	long	0	speed	0	guild	0.04	| teams:	farm=[Huge Kitsune,Huge Eagle,Huge Goldfish] full=[Huge Capybara,Huge BobaAxolotl,Huge Capybara] glaze=[Huge Unicorn,Huge Unicorn,Huge Unicorn] wax=[Huge Triceratops,Huge Goat,Huge Goat]
+
+#1796521550639 Lightning_God121 OK in 0.00s
+Lightning_God121	FastWax	nil	SuperFastWax	nil	| social	0.35000000000000003	long	0	speed	0	guild	0.04	| teams:	farm=[Huge Eagle,Huge Kitsune,Huge Goldfish] full=[Huge Capybara,Huge Capybara,Huge BobaAxolotl] glaze=[Huge Unicorn,Huge Unicorn,Huge Unicorn] wax=[Huge Triceratops,Huge Goat,Huge Goat]
+
+#1796521550639 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	FastWax	nil	SuperFastWax	nil	| social	0.35000000000000003	long	0	speed	0	guild	0.04	| teams:	farm=[Huge Kitsune,Huge Goldfish,Huge Eagle] full=[Huge Capybara,Huge Capybara,Huge BobaAxolotl] glaze=[Huge Unicorn,Huge Unicorn,Huge Unicorn] wax=[Huge Triceratops,Huge Goat,Huge Goat]
+
+#1796521550639 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	FastWax	nil	SuperFastWax	nil	| social	0.35000000000000003	long	0	speed	0	guild	0.04	| teams:	farm=[Huge Kitsune,Huge Eagle,Huge Goldfish] full=[Huge Capybara,Huge Capybara,Huge BobaAxolotl] glaze=[Huge Unicorn,Huge Unicorn,Huge Unicorn] wax=[Huge Triceratops,Huge Goat,Huge Goat]
+
+#1796521550639 o_oFlame3 OK in 0.00s
+o_oFlame3	FastWax	true	SuperFastWax	nil	| social	0.35000000000000003	long	0.35000000000000003	speed	0	guild	0.04	| teams:	farm=[Huge Capybara,Huge Kitsune,Huge Eagle,Huge Goldfish,Huge Capybara,Huge StarWhale] wax=[Huge Capybara,Huge Elephant,Huge Snail,Huge Triceratops,Huge Goat,Huge Goat] glaze=[Huge Unicorn,Huge Unicorn,Huge Unicorn,Huge Parrot,Huge Unicorn,Huge Parrot] full=[Huge Capybara,Huge Capybara,Huge BobaAxolotl,Huge Elephant,Huge Snail,Huge Kangaroo]
+
+#1796521550639 trashgame6o9 OK in 0.00s
+trashgame6o9	FastWax	nil	SuperFastWax	nil	| social	0.35000000000000003	long	0	speed	0	guild	0.04	| teams:	farm=[Huge Eagle,Huge Kitsune,Huge Goldfish] full=[Huge Capybara,Huge Capybara,Huge BobaAxolotl] glaze=[Huge Unicorn,Huge Unicorn,Huge Unicorn] wax=[Huge Triceratops,Huge Goat,Huge Goat]
