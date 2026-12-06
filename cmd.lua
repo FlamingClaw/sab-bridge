@@ -1,12 +1,16 @@
---id:1796521471273
+--id:1796521497517
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local LP = game.Players.LocalPlayer
 local SAB = getgenv().SAB
-local SI = require(RS.Modules.SquishyInfo)
-local fc = SI.FunnelCakeButter or {}
-local fk = {} for k, v in pairs(fc) do if type(v) ~= "table" then fk[#fk + 1] = k .. "=" .. tostring(v) end end table.sort(fk)
-local a = {} for k, v in pairs(LP:GetAttributes()) do if k:find("^Pet") or k:find("Wax") then if type(v) ~= "string" or #v < 40 then a[#a + 1] = k .. "=" .. tostring(v) end end end table.sort(a)
-local L = {} for _, l in ipairs(SAB.logAll or {}) do local s = tostring(l) if s:lower():find("team") and (s:lower():find("wax") or s:find("TEAM ")) and not s:find("TEAM PETS") then L[#L + 1] = s:sub(1, 120) end end
-local t = {} for i = math.max(1, #L - 12), #L do t[#t + 1] = L[i] end
-print(B.me, "FunnelCake:", table.concat(fk, " "), "\nATTRS:", table.concat(a, " "), "\nLOG:\n" .. table.concat(t, "\n"))
+local TM = SAB.TM
+local CFG = SAB.CFG
+local ws = SAB.S.plot and SAB.S.plot:FindFirstChild("WaxStations")
+local L = {}
+for _, st in ipairs(ws and ws:GetChildren() or {}) do
+  local left = TM.left(st)
+  local nm = "?"
+  for _, d in ipairs(st:GetDescendants()) do if d:IsA("Model") and d.Name:find("Butter$") then nm = d.Name:gsub("Butter$", "") break end end
+  L[#L + 1] = { n = tonumber(st.Name:match("%d+")) or 0, s = ("%s %s %s"):format(st.Name:match("%d+") or st.Name, nm, left and ("%dh%02dm"):format(left // 3600, (left % 3600) // 60) or "-") }
+end
+table.sort(L, function(a, b) return a.n < b.n end)
+local o = {} for _, x in ipairs(L) do o[#o + 1] = x.s end
+print(B.me, "team now:", tostring(TM.current and TM.current()), "| TeamWax", tostring(CFG.TeamWax), "TeamMoney", tostring(CFG.TeamMoney or CFG.TeamIncome), "TeamGlaze", tostring(CFG.TeamGlaze), "| msg", tostring(TM.msg), "\n" .. table.concat(o, " | "))
