@@ -1,0 +1,6 @@
+#1796665432436 o_oFlame3 OK in 0.00s
+o_oFlame3	pad	nil	| held	nil	| AR on	true	paused	nil	| rules	adv:;butters:FunnelCakeButter;crates:PicnicCrate,CarnivalCrate	stop	Picnic	| status	rolled Tanghulu Butter [Legendary] - not ticked (sold out)	| running	true	
+11:43:12 Carnival Crate is waiting on your stand
+11:43:12 auto roll now stops on 2 butters and 2 crates
+11:43:13 OPENED Carnival Crate -> Candy Apple Butter (no window)
+11:43:16 auto roll now stops on 1 butters and 2 crates
