@@ -1,0 +1,17 @@
+#1796632416773 FlamedYou2 OK in 0.13s
+FlamedYou2	mine	2466	| t	1796632422	| running	true	| AutoRoll	true	false	free	true	| held	nil	| status	on pad: Royal Butter [Mythic] - not ticked	| mode	best only: funnelcake, campfire waits	| campfire	false	| helps	true	| self	nil
+
+#1796632416773 Lightning_God121 OK in 0.13s
+Lightning_God121	mine	2334	| t	1796632423	| running	false	| AutoRoll	true	false	free	true	| held	nil	| status	[stopped] no result on pad (auto-roll running)	| mode	best only: funnelcake, campfire on	| campfire	true	| helps	true	| self	nil
+
+#1796632416773 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	mine	2408	| t	1796632421	| running	true	| AutoRoll	true	false	free	true	| held	nil	| status	on pad: Royal Butter [Mythic] - not ticked	| mode	best only: funnelcake, campfire on	| campfire	true	| helps	true	| self	nil
+
+#1796632416773 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	mine	2332	| t	1796632421	| running	true	| AutoRoll	true	false	free	true	| held	nil	| status	rolled Royal Butter [Mythic] - not ticked (sold out)	| mode	best only: funnelcake, campfire on	| campfire	true	| helps	true	| self	nil
+
+#1796632416773 o_oFlame3 OK in 0.13s
+o_oFlame3	mine	5602	| t	1796632421	| running	true	| AutoRoll	true	true	free	false	| held	nil	| status	rolled Icecream Butter [Mythic] - not ticked (sold out)	| mode	feeding FlamedYou2	| campfire	false	| helps	true	| self	nil
+
+#1796632416773 trashgame6o9 OK in 0.14s
+trashgame6o9	mine	2371	| t	1796632421	| running	true	| AutoRoll	true	false	free	true	| held	nil	| status	on pad: Macaron Butter [Epic] - not ticked	| mode	best only: funnelcake, campfire on	| campfire	true	| helps	true	| self	nil
