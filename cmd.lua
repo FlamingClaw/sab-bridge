@@ -1,8 +1,5 @@
---id:1796665918550
+--id:1796665934114
 --to:trashgame6o9
 local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local ok, e = pcall(T.housekeep)
-local ct = {} for k, v in pairs(SAB.CFG.CrateTicks or {}) do if v then ct[#ct + 1] = k end end
-local okL, list = pcall(SAB.CR.list)
-local cr = {} for _, a in ipairs(okL and list or {}) do cr[#cr + 1] = tostring(a.k) .. "=" .. tostring(a.rar) end
-print(B.me, "hk", ok, tostring(e), "best", tostring(T.BEST), "ticks", table.concat(ct, ","), "| crates", table.concat(cr, " "), "| stopped", tostring(T.stopped), "| log#", #T.log)
+local LP = game.Players.LocalPlayer
+print(B.me, "alive", tostring(T.alive), "Salive", tostring(SAB.S and SAB.S.alive), "running", tostring(SAB.S and SAB.S.running), "held", tostring(LP:GetAttribute("SquishyEquipped")), "| mode", tostring(T.mode), "| status", tostring(SAB.S and SAB.S.status), "| cash", tostring(LP:GetAttribute("Money") or (LP.leaderstats and LP.leaderstats:FindFirstChildWhichIsA("ValueBase") and LP.leaderstats:FindFirstChildWhichIsA("ValueBase").Value)), "| log", tostring(T.log[1]), tostring(T.log[2]))
