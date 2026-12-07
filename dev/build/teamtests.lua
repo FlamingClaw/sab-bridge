@@ -1665,6 +1665,46 @@ S.housekeep = function()
   expect(saved == "acct_FlamedYou2", "then saved as its own config (" .. tostring(saved) .. ")")
 end
 
+S.ar_unstick = function()
+  -- v56 (the user, Dec 7): Auto Roll stopped after a crate with a butter nobody wants on the pad ->
+  -- one lever pull; never over a wanted one, with full hands, or more than every 15 s
+  local W = world({ me = "o_oFlame3", pad = "SushiButter", noGuild = true })
+  W.me:SetAttribute("AutoRollOn", true)
+  W.SAB.CFG.Targets = {}
+  W.T.arUnstick()
+  expect(W.T.unstick.pulls == 0, "a fresh pad: waits")
+  CLOCK = CLOCK + 21
+  expect(W.T.arUnstick() and W.T.unstick.pulls == 1, "the same unwanted butter 20 s: pulled")
+  W.me:SetAttribute("AutoRollPaused", "Auto Roll stopped: a crate")
+  W.T.arUnstick()
+  CLOCK = CLOCK + 9
+  expect(not W.T.arUnstick(), "not again within 15 s")
+  CLOCK = CLOCK + 10
+  expect(W.T.arUnstick() and W.T.unstick.pulls == 2, "stopped 8 s+: pulled")
+  local W2 = world({ me = "o_oFlame3", pad = "CroissantButter", noGuild = true })
+  W2.me:SetAttribute("AutoRollOn", true)
+  W2.SAB.CFG.Targets = { croissant = true }
+  W2.me:SetAttribute("AutoRollPaused", "stopped")
+  W2.T.arUnstick() CLOCK = CLOCK + 30
+  expect(not W2.T.arUnstick(), "a wanted butter on the pad: never pulled (CHURN buys it)")
+  local W3 = world({ me = "o_oFlame3", pad = "SushiButter", held = "CookieButter", noGuild = true })
+  W3.me:SetAttribute("AutoRollOn", true)
+  W3.SAB.CFG.Targets = {}
+  W3.T.arUnstick() CLOCK = CLOCK + 30
+  expect(not W3.T.arUnstick(), "full hands: not pulled")
+end
+S.crate_ticks_cleared = function()
+  -- v56: a crate ticked below the best butter's rarity is cleared (PicnicCrate stuck from long ago)
+  local W = world({ best = true, me = "o_oFlame3" })
+  local bestRar = SI[W.T.BESTNAME] and SI[W.T.BESTNAME].rarity
+  W.SAB.CFG.CrateTicks = { lowcrate = true, topcrate = true }
+  W.SAB.CR = W.SAB.CR or {}
+  W.SAB.CR.list = function() return { { k = "lowcrate", rar = "Common" }, { k = "topcrate", rar = bestRar } } end
+  W.T.housekeep()
+  expect(W.SAB.CFG.CrateTicks.lowcrate == nil, "a Common crate tick cleared")
+  expect(W.SAB.CFG.CrateTicks.topcrate == true, "the best rarity's crate kept (" .. tostring(bestRar) .. ")")
+end
+
 S.best_only_crate_gate = function()
   -- (no CrateInfo in this stand-in: a crate costs 0 here, the best butter - the Croissant - 5e18)
   local W = world({ best = true, cash = 1e18, noGuild = true })

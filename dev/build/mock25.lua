@@ -915,6 +915,11 @@ function runScript(path)
     assert(f, e)
     local ok, err = pcall(f)
     if not ok then print("SCRIPT LOAD ERROR: " .. tostring(err)) THREAD_ERRORS[#THREAD_ERRORS + 1] = tostring(err) end
+    -- (CHURN v38 ticks no crate by default; the crate tests were written with Picnic ticked)
+    local S0 = GENV.SAB
+    if S0 and S0.CFG and type(S0.CFG.CrateTicks) == "table" and next(S0.CFG.CrateTicks) == nil and not GENV.SAB_TEST_NOTICK then
+        S0.CFG.CrateTicks.picniccrate = true
+    end
     return GENV.SAB
 end
 function findGui(W) return W.player:FindFirstChild("PlayerGui"):FindFirstChild("SABFarmGui") end

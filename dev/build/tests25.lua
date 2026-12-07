@@ -124,6 +124,8 @@ local function setup(o)
     if o.index then setupIndex(W, o.index) end
     local SAB = runScript(SCRIPT)
     if LEGACY[name] and SAB and SAB.CRATE then SAB.CRATE.nearFails = 3 end
+    -- (CHURN v38 ticks no crate by default; these tests were written with Picnic ticked)
+    if SAB and SAB.CFG and o.crateTick ~= false and next(SAB.CFG.CrateTicks) == nil then SAB.CFG.CrateTicks.picniccrate = true end
     return W, SAB
 end
 local function reason(SAB) return SAB.U.reason.Text end
@@ -1442,7 +1444,9 @@ end
 -- ---------------------------------------------------------------- the CRATES tab
 S.crate_menu = function()
     FS = {}
-    local W, SAB = setup({})
+    GENV.SAB_TEST_NOTICK = true
+    local W, SAB = setup({ crateTick = false })
+    GENV.SAB_TEST_NOTICK = nil
     sim(1)
     click(SAB.U.tabCrt)
     sim(0.5)
@@ -1453,7 +1457,7 @@ S.crate_menu = function()
     end
     expect(#titles == 10, "all ten crates are listed (" .. #titles .. ")")
     expect(titles[1] == "Snack Crate" and titles[#titles] == "Picnic Crate", "worst first, best last: " .. tostring(titles[1]) .. " ... " .. tostring(titles[#titles]))
-    expect(SAB.CFG.CrateTicks.picniccrate == true, "Picnic Crate is ticked by default")
+    expect(next(SAB.CFG.CrateTicks) == nil, "no crate ticked by default (v38: BEST CRATE picks the best one)")
     -- tap Sugar Rush Crate's row
     local row
     for _, d in ipairs(SAB.U.crt:GetDescendants()) do
