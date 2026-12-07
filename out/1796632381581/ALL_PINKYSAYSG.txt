@@ -1,0 +1,18 @@
+#1796632381581 FlamedYou2 OK in 0.27s
+FlamedYou2	INC	4.799273437499997e+21	| cash	1.16e+26	| fill	108/150	| stack	150/150	93 FunnelCake, 53 BlueberryPie, 1 FruitJelly, 1 ToasterTart, 1 CandyApple, 1 Dango	| waxing	15	
+
+#1796632381581 Lightning_God121 OK in 0.27s
+Lightning_God121	INC	3.019109375000003e+21	| cash	6.66e+25	| fill	63/150	| stack	150/150	87 BlueberryPie, 58 FunnelCake, 2 FruitJelly, 1 ToasterTart, 1 CandyApple, 1 Dango	| waxing	6	
+
+#1796632381581 PINKYSAYSG OK in 0.27s
+PINKYSAYSG	INC	3.7379192708333426e+21	| cash	8.13e+25	| fill	79/150	| stack	150/150	73 BlueberryPie, 73 FunnelCake, 1 FruitJelly, 1 ToasterTart, 1 CandyApple, 1 Dango	| waxing	6	
+
+#1796632381581 Trashgame6o9o OK in 0.27s
+Trashgame6o9o	INC	1.5657369791666732e+21	| cash	2.8e+25	| fill	65/150	| stack	150/150	85 BlueberryPie, 61 FunnelCake, 1 FruitJelly, 1 ToasterTart, 1 CandyApple, 1 Dango	| waxing	4	
+
+#1796632381581 o_oFlame3 OK in 0.27s
+o_oFlame3	INC	1.5022650000000012e+23	| cash	5.23e+27	| fill	128/150	| stack	150/150	99 FunnelCake, 42 BlueberryPie, 4 PecanPie, 1 Dango, 1 ToasterTart, 1 Keyboard, 1 CandyApple, 1 FruitJelly	| waxing	24	
+DERBY: crown=false down=2 endsAt=1797040800 flags.1.at=2700 flags.1.got=true flags.1.icon=💵 flags.2.at=7200 flags.2.got=true flags.2.icon=🧪 flags.3.at=14400 flags.3.got=true flags.3.icon=🍀 heat=true league=1 leagueName=Cookie mine=5583 over=false points.1.d=6888 points.1.u=8693860399 points.10.d=310 points.10.u=1169794782 points.11.d=206 points.11.u=8415307762 points.12.d=191 points.12.u=300490415 points.13.d=140 points.13.u=8173562162 points.2.d=5583 points.2.u=471277440 points.3.d=5130 points.3.u=2870715234 points.4.d=2462 points.4.u=5507762954 points.5.d=2404 points.5.u=4893404409 points.6.d=2367 points.6.u=8024437793 points.7.d=2331 points.7.u=720728579 points.8.d=2327 points.8.u=8027318236 points.9.d=1200 points.9.u=2266163736 racers=13 score=31539 standings.1.co=1 standings.1.em=c:77612656060182 standings.1.id=7b54abbe6303 standings.1.lv=17 standings.1.me=true standings.1.nm=TALK standings.1.s=31539 standings.1.tg=BAT standings.2.co=3 standings.2.em=c:121005230607499 standings.2.id=7571c35675e1 standings.2.lv=9 standings.2.nm=мσσηʟɪɢʜᴛႦ� standings.2.s=6054 standings.2.tg=MNLBM standings.3.co=1 standings.3.em=c:80498207769646 standings.3.id=7afb5d3f0a92 standings.3.lv=10 standings.3.nm=sweet eyekons standings.3.s=778 standings.3.tg=M.I.A standings.4.co=4 standings.4.em=4 standings.4.id=1a337449a4f5 standings.4.lv=9 standings.4.nm=Zmbieunicornz standings.4.s=687 standings.4.tg=<33 standings.5.co=3 standings.5.em=11 standings.5.id=33d41c910575 standings.5.lv=9 standings.5.nm=morena standings.5.s=484 standings.5.tg=THAYL standings.6.co=1 standings.6.em=1 standings.6.id=58618ffca0ad standings.6.lv=11 standings.6.nm=Lucky butters standings.6.s=289 standings.6.tg=LB9 standings.7.co=1 standings.7.em=9 standings.7.id=063bf3f7c909 standings.7.lv=7 standings.7.nm=Toast of the Town standings.7.s=251 standings.7.tg=TOWN standings.8.co=1 standings.8.em=9 standings.8.id=2c6b97d991eb standings.8.lv=8 standings.8.nm=los firulais standings.8.s=156 standings.8.tg=XD. up=2 win=false
+
+#1796632381581 trashgame6o9 OK in 0.27s
+trashgame6o9	INC	3.272588541666678e+21	| cash	7.08e+25	| fill	65/150	| stack	150/150	84 BlueberryPie, 62 FunnelCake, 1 FruitJelly, 1 ToasterTart, 1 CandyApple, 1 Dango	| waxing	3	
