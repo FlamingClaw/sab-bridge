@@ -1,5 +1,12 @@
---id:1796665934114
+--id:1796665954856
 --to:trashgame6o9
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-print(B.me, "alive", tostring(T.alive), "Salive", tostring(SAB.S and SAB.S.alive), "running", tostring(SAB.S and SAB.S.running), "held", tostring(LP:GetAttribute("SquishyEquipped")), "| mode", tostring(T.mode), "| status", tostring(SAB.S and SAB.S.status), "| cash", tostring(LP:GetAttribute("Money") or (LP.leaderstats and LP.leaderstats:FindFirstChildWhichIsA("ValueBase") and LP.leaderstats:FindFirstChildWhichIsA("ValueBase").Value)), "| log", tostring(T.log[1]), tostring(T.log[2]))
+local RS = game:GetService("ReplicatedStorage")
+local res = {}
+for _, n in ipairs({ "ThanksgivingAction", "ClanRequest", "AdventAction" }) do
+  local r = RS.Remotes:FindFirstChild(n)
+  local done = false
+  task.spawn(function() local ok, v = pcall(function() return r:InvokeServer("state") end) done = ok and type(v) or ("err " .. tostring(v)) end)
+  local t0 = os.clock() while not done and os.clock() - t0 < 8 do task.wait(0.2) end
+  res[#res + 1] = n .. "=" .. tostring(done)
+end
+print(B.me, "ping", math.floor(game.Players.LocalPlayer:GetNetworkPing() * 1000), "| ", table.concat(res, " "), "| time", os.date("%H:%M:%S"))
