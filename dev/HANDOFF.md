@@ -388,3 +388,10 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   "GUILD XP BUYS". team guildShop drops every XP item/word unless CFG.GuildXpBuy == true (an older CHURN
   without it = off). CHURN rebooted on all 6 (v37), configs saved: B|GuildXpBuy|0, MemLimit 1600; autoload
   -> acct_<name>. tests 820 + 303.
+
+## Dec 7 - team v56 / CHURN v38: stuck Auto Roll pad, Picnic Crate tick (sab-farm dev 36b0ace)
+- The user found the main idle: a Carnival Crate result that wasn't the best butter sat on the pad; the game's Auto Roll stays stopped after a crate or stop-rarity butter until the lever is pulled, and nothing pulled it.
+- team v56 `T.arUnstick`: pad unchanged 20 s with an unwanted butter, or AutoRollPaused 8 s -> walk to the lever and pull it (never over a Limited / index want / Target, never with full hands, 15 s cooldown, note "TEAM: Auto Roll was stuck"). Live: pulls 1 on FlamedYou2 and PINKYSAYSG in the first minutes.
+- PicnicCrate tick came from CHURN's old default `CrateTicks = { picniccrate = true }` saved as K|picniccrate. CHURN v38 default {}; team v56 housekeep clears any crate tick ranked below the best butter's rarity, IX.sync(true), saves the config. Main's AutoRollStop forced to the top rarity (Carnival). Verified: main rules "butters:FunnelCakeButter;crates:CarnivalCrate", stop Carnival, saved K|- on all.
+- trashgame6o9 sat alone in a dead server (job a1d2c8ec, every RemoteFunction hangs, teleport fails with "Http error... close the client"): its team loop is blocked on an InvokeServer. Needs a manual close + rejoin into the team's public server (d2904674, 5/6).
+- CHURN v38 loads at the next rejoin (only the fresh-config default changed).
