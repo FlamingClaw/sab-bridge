@@ -381,3 +381,10 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   old AR rules, adopt+wish "bw" on 13 pets; now Unicorn only + funnelcake + the Limiteds);
   main: deletes SAB/bridge/<ms>/ older than 2 h (bridge.lua never cleans: 225 -> 10) and SAB/dec_*.txt,
   derbypage.txt every hour. Files kept: autoload_*, configs/acct_*, team/*, SAB_order.txt, the token.
+
+## Dec 7 02:05 - CHURN v37 + team v55: GUILD XP BUYS switch, off (sab-farm dev, live on all 6)
+- The user: alts stop buying Guild XP gifts from the guild shop; a toggle, off on every alt for now; saved
+  for rejoin/autoload. CFG.GuildXpBuy (default false, in the saved B| list), switch Server > Helping
+  "GUILD XP BUYS". team guildShop drops every XP item/word unless CFG.GuildXpBuy == true (an older CHURN
+  without it = off). CHURN rebooted on all 6 (v37), configs saved: B|GuildXpBuy|0, MemLimit 1600; autoload
+  -> acct_<name>. tests 820 + 303.
