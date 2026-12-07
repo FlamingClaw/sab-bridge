@@ -1,6 +1,8 @@
---id:1796665902093
+--id:1796665918550
 --to:trashgame6o9
 local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local n = #T.log local L = {} for i = math.max(1, n - 5), n do L[#L + 1] = tostring(T.log[i]):sub(1, 80) end
-print(B.me, "team", tostring(T.version), "hk", tostring(T.hkAt or (T.housekeepAt)), "arOn", tostring(LP:GetAttribute("AutoRollOn")), "unstick", tostring(T.unstick and T.unstick.pulls), "| place", game.PlaceId, "| log:", table.concat(L, " / "))
+local ok, e = pcall(T.housekeep)
+local ct = {} for k, v in pairs(SAB.CFG.CrateTicks or {}) do if v then ct[#ct + 1] = k end end
+local okL, list = pcall(SAB.CR.list)
+local cr = {} for _, a in ipairs(okL and list or {}) do cr[#cr + 1] = tostring(a.k) .. "=" .. tostring(a.rar) end
+print(B.me, "hk", ok, tostring(e), "best", tostring(T.BEST), "ticks", table.concat(ct, ","), "| crates", table.concat(cr, " "), "| stopped", tostring(T.stopped), "| log#", #T.log)
