@@ -1,21 +1,13 @@
---id:1796632381581
+--id:1796632416773
 --to:all
 local RS = game:GetService("ReplicatedStorage")
-local LP = game.Players.LocalPlayer
-local T = getgenv().SAB_TEAM
-local SI = require(RS.Modules.SquishyInfo)
-local inc = LP:GetAttribute("IncomePerSecond") or LP:GetAttribute("SteadyIncomePerSecond")
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = ok and type(v) == "table" and v.state or {}
-local by = {}
-for _, e in ipairs(st.entries or {}) do local r = SI[e.name] and SI[e.name].rarity or "?" local k = tostring(e.name):gsub("Butter$", "") by[k] = (by[k] or 0) + 1 end
-local L = {} for k, n in pairs(by) do L[#L + 1] = n .. " " .. k end table.sort(L, function(a, b) return tonumber(a:match("^%d+")) > tonumber(b:match("^%d+")) end)
-local okC, cs = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = okC and type(cs) == "table" and (cs.data or cs) or {}
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
 local dd = (d.gw or {}).derby or {}
-local heat = {}
-local function flat(t, p, o, dep) o = o or {} for k, x in pairs(t or {}) do if type(x) == "table" then if dep < 3 then flat(x, (p or "") .. k .. ".", o, dep + 1) end else o[#o + 1] = (p or "") .. k .. "=" .. tostring(x):sub(1, 24) end end return o end
-local hf = flat(dd, "", {}, 0) table.sort(hf)
-local F = T.fill or {}
-local mv = LP:FindFirstChild("MoneyValue")
-print(B.me, "INC", tostring(inc), "| cash", mv and ("%.3g"):format(mv.Value) or "?", "| fill", tostring(F.best) .. "/" .. tostring(F.cap), "| stack", #(st.entries or {}) .. "/" .. tostring(st.capacity), table.concat(L, ", "):sub(1, 260), "| waxing", tostring(LP:GetAttribute("WaxingCount")), B.me == "o_oFlame3" and ("\nDERBY: " .. table.concat(hf, " "):sub(1, 2500)) or "")
+local LP = game.Players.LocalPlayer
+local S = SAB and SAB.S or {}
+local pad = "?"
+pcall(function() pad = tostring(T and T.padName and T.padName() or "") end)
+print(B.me, "mine", tostring(dd.mine), "| t", os.time(), "| running", tostring(S.running), "| AutoRoll", tostring(LP:GetAttribute("AutoRollOn")), tostring(LP:GetAttribute("AutoRoll")), "free", tostring(LP:GetAttribute("AutoRollFree")),
+  "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| status", tostring(S.reason):sub(1, 70), "| mode", tostring(T and T.mode):sub(1, 90), "| campfire", tostring(SAB.CFG.Campfire), "| helps", tostring(SAB.CFG.HelpGuild or SAB.CFG.Help), "| self", tostring(T and T.self and T.self.n))
