@@ -456,6 +456,7 @@ S.shop_alt_xp_only = function()
     shop = { daily = { { id = "d_finish", kind = "finish", price = 120 }, { id = "d_wax15", kind = "perk", perk = "wax", minutes = 15, price = 300 } },
       list = { { id = "cash1", kind = "income", price = 60 }, { id = "xp300", kind = "xp", amount = 300, price = 200 } } } })
   W.T.refreshClan()
+  W.SAB.CFG.GuildXpBuy = true -- (v55: the switch on)
   W.T.guildShop()
   expect(W.bought == "xp300", "an alt spends its points on Guild XP only, not Speedy Wax (" .. tostring(W.bought) .. ")")
   expect(not called("ClanRequest", "refresh"), "never the paid Refresh")
@@ -464,8 +465,22 @@ S.shop_alt_best_xp_first = function()
   local W = world({ points = 900, tasks = {},
     shop = { daily = {}, list = { { id = "xp300", kind = "xp", amount = 300, price = 200 }, { id = "xp1000", kind = "xp", amount = 1000, price = 600 } } } })
   W.T.refreshClan()
+  W.SAB.CFG.GuildXpBuy = true -- (v55: the switch on)
   W.T.guildShop()
   expect(W.bought == "xp1000", "the Big Guild XP Gift first (more XP a point) (" .. tostring(W.bought) .. ")")
+end
+S.shop_xp_switch_off = function()
+  -- v55 (the user, Dec 7): the alts stop buying Guild XP gifts unless CHURN's GUILD XP BUYS switch is on
+  local W = world({ points = 900, tasks = {},
+    shop = { daily = {}, list = { { id = "xp300", kind = "xp", amount = 300, price = 200 }, { id = "xp1000", kind = "xp", amount = 1000, price = 600 } } } })
+  W.T.refreshClan()
+  W.SAB.CFG.GuildXpBuy = nil
+  W.T.guildShop()
+  expect(W.bought == nil, "switch off (or an older CHURN): no Guild XP bought (" .. tostring(W.bought) .. ")")
+  W.SAB.CFG.GuildXpBuy = true
+  W.T.g.shopAt = 0
+  W.T.guildShop()
+  expect(W.bought == "xp1000", "switch on: bought as before")
 end
 S.shop_choice_file = function()
   local W = world({ waxing = 4, points = 900, tasks = {},
@@ -490,6 +505,7 @@ S.shop_alt_xp_and_never_finish = function()
   local W = world({ waxing = 0, points = 900, tasks = {},
     shop = { daily = { { id = "d_finish", kind = "finish", price = 120 }, { id = "d_xp600", kind = "xp", price = 350 } }, list = { { id = "waxParty", kind = "perk", perk = "wax", price = 900, party = true, exclusive = true } } } })
   W.T.refreshClan()
+  W.SAB.CFG.GuildXpBuy = true -- (v55: the switch on)
   W.T.guildShop()
   expect(W.bought == "d_xp600", "Guild XP (" .. tostring(W.bought) .. ")")
   expect(not called("ClanRequest", "finish"), "no Free Finish (it would need the blocked wax-offer remote)")
