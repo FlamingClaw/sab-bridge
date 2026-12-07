@@ -1,14 +1,11 @@
---id:1796630595997
---to:o_oFlame3
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/d8d5d1bafc7e6d58ca660de90adbf6157bb71a69/"
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
-task.wait(20)
-local SAB, T = G.SAB, G.SAB_TEAM
-print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
+--id:1796630629295
+--to:all
+local SAB = getgenv().SAB
+local LP = game.Players.LocalPlayer
+SAB.CFG.GuildXpBuy = false
+pcall(SAB.saveConfig, "acct_" .. LP.Name)
+local txt = readfile("SAB/configs/acct_" .. LP.Name .. ".txt")
+local auto = readfile("SAB/autoload_" .. LP.Name .. ".txt")
+local LS = game:GetService("LogService")
+local n = 0 local c = LS.MessageOut:Connect(function(m) if tostring(m):find("stack overflow") then n = n + 1 end end) task.wait(4) c:Disconnect()
+print(B.me, "CHURN", tostring(SAB.CFG.FarmSpeed ~= nil and SAB.CFG.GuildXpBuy ~= nil and "v37" or "?"), "| switch", tostring(SAB.U and SAB.U.gxpT and SAB.U.gxpT.Text), "| saved", txt:match("B|GuildXpBuy|%d") or "missing", txt:match("N|MemLimit|%d+"), "| autoload ->", auto, "| overflow", n)
