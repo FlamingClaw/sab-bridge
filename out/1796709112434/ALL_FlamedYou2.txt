@@ -1,0 +1,17 @@
+#1796709112434 FlamedYou2 COMPILE ERROR
+cmd1796709112434:14: Expected '(', '{' or <string> when parsing function call, got 'and'
+
+#1796709112434 Lightning_God121 COMPILE ERROR
+cmd1796709112434:14: Expected '(', '{' or <string> when parsing function call, got 'and'
+
+#1796709112434 PINKYSAYSG COMPILE ERROR
+cmd1796709112434:14: Expected '(', '{' or <string> when parsing function call, got 'and'
+
+#1796709112434 Trashgame6o9o COMPILE ERROR
+cmd1796709112434:14: Expected '(', '{' or <string> when parsing function call, got 'and'
+
+#1796709112434 o_oFlame3 COMPILE ERROR
+cmd1796709112434:14: Expected '(', '{' or <string> when parsing function call, got 'and'
+
+#1796709112434 trashgame6o9 COMPILE ERROR
+cmd1796709112434:14: Expected '(', '{' or <string> when parsing function call, got 'and'
