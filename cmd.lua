@@ -1,11 +1,7 @@
---id:1796710728937
---to:o_oFlame3,FlamedYou2
+--id:1796710758407
+--to:all
+local T, SAB = getgenv().SAB_TEAM, getgenv().SAB
 local LP = game.Players.LocalPlayer
-local SAB = getgenv().SAB
-local d = SAB.PX.data()
-local by = {} for _, p in ipairs(d.pets or {}) do by[tostring(p.id)] = (p.variant or "") .. p.name end
-local tm = {} for i, id in pairs(d.equipped or {}) do tm[#tm+1] = by[tostring(id)] or ("?" .. tostring(id)) end
-local a = {}
-for k, v in pairs(LP:GetAttributes()) do if k:find("^Pet") then a[#a+1] = k .. "=" .. tostring(v) end end
-table.sort(a)
-print(B.me, "worn:", table.concat(tm, ", "), "|", table.concat(a, " "), "| FU msg", tostring(SAB.FU.msg):sub(1, 120))
+local errs = 0 for i = 1, #T.log do if tostring(T.log[i]):find("error") then errs = errs + 1 end end
+local n = 0 for i = 1, #T.log do if tostring(T.log[i]):find("stuck") then n = n + 1 end end
+print(B.me, "dp pulls", T.dp.pulls, "asked", T.dp.asked, "| errors", errs, "stuck", n, "| held", tostring(LP:GetAttribute("SquishyEquipped")), "drop", tostring(T.dropBest), "| AR", tostring(LP:GetAttribute("AutoRollOn")), "| mode", tostring(T.mode):sub(1, 70))
