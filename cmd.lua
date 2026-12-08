@@ -1,4 +1,4 @@
---id:1796708771057
+--id:1796708863649
 --to:FlamedYou2,PINKYSAYSG,Lightning_God121
 local me = B.me
 local RING = { "FlamedYou2", "PINKYSAYSG", "Lightning_God121" }
@@ -12,7 +12,16 @@ SAB.S.running = false
 local ok, e = pcall(function()
   task.wait(1)
   local held0 = LP:GetAttribute("SquishyEquipped")
-  if me == "FlamedYou2" and held0 then add("start with " .. held0) end
+  if me == "FlamedYou2" and not held0 then
+    local p = SAB.S.plot
+    local ph = p and p:FindFirstChild("RolledSquishyPlaceHolder")
+    local a = ph and ph:FindFirstChild("BuyPromptAttachment")
+    local b = (a and a:FindFirstChild("BuyPrompt")) or (ph and ph:FindFirstChild("BuyPrompt", true))
+    local mv = LP.MoneyValue.Value
+    if b then LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0) task.wait(0.5) pcall(fireproximityprompt, b) end
+    local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
+    add(("bought %s for %.3g"):format(tostring(LP:GetAttribute("SquishyEquipped")), mv - LP.MoneyValue.Value))
+  end
   local last = {}
   while os.clock() - t00 < 70 do
     local held = LP:GetAttribute("SquishyEquipped")
