@@ -1,0 +1,2 @@
+#1796709266616 FlamedYou2 OK in 44.93s
+FlamedYou2	AR off=false | 40s: prompts 22 padchanges 30 derby +27 | ok true nil AR on=true
