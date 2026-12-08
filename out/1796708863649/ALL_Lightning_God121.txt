@@ -1,0 +1,8 @@
+#1796708863649 FlamedYou2 OK in 70.20s
+FlamedYou2	1.8 bought RoyalButter for 0 | 2.3 gave->PINKYSAYSG | 5.9 no->PINKYSAYSG | 6.4 gave->Lightning_God121 | 9.8 no->PINKYSAYSG | 11.8 no->Lightning_God121 | 15.3 no->PINKYSAYSG | 17.3 no->Lightning_God121 | 20.9 no->PINKYSAYSG | 22.9 no->Lightning_God121 | 26.4 no->PINKYSAYSG | 28.4 no->Lightning_God121 | 31.9 no->PINKYSAYSG | 33.9 no->Lightning_God121 | 36.0 gave->PINKYSAYSG | 70.2 end ok=true nil held nil
+
+#1796708863649 Lightning_God121 OK in 70.20s
+Lightning_God121	8.6 gave->FlamedYou2 | 70.2 end ok=true nil held nil
+
+#1796708863649 PINKYSAYSG OK in 70.00s
+PINKYSAYSG	3.3 gave->FlamedYou2 | 70.0 end ok=true nil held nil
