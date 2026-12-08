@@ -1,9 +1,6 @@
---id:1796712065535
---to:all
+--id:1796712098577
+--to:trashgame6o9
 local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local d = SAB.PX.data()
-local by = {} local wh = 0 for _, p in ipairs(d.pets or {}) do by[tostring(p.id)] = (p.variant or "") .. p.name if p.name == "StarWhale" then wh = wh + 1 end end
-local tm = {} for _, id in pairs(d.equipped or {}) do tm[#tm + 1] = by[tostring(id)] or "?" end
-local n = #T.log local L = {} for i = math.max(1, n - 2), n do L[#L + 1] = tostring(T.log[i]):sub(1, 80) end
-print(B.me, "whales", wh, "| worn", table.concat(tm, ","), "| roll", LP:GetAttribute("PetRollSpeed"), "inc", LP:GetAttribute("PetIncomeMult"), "| ", table.concat(L, " / "))
+local FU = SAB.FU
+local p = {} pcall(function() for _, c in ipairs(FU.plan()) do p[#p + 1] = c.team .. ":" .. c.role .. " gain " .. ("%.3f"):format(c.gain) end end)
+print(B.me, "full", tostring(T.full), "teamOn", tostring(T.derbyTeamOn()), "AutoBuild", tostring(SAB.CFG.AutoBuild), "Teams", tostring(SAB.CFG.Teams), "| buildMsg", tostring(FU.buildMsg), "| plan", table.concat(p, " ; "), "| editing", tostring(SAB.TM.editing), "quiet", tostring(FU.quiet()))
