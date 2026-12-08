@@ -1,8 +1,11 @@
---id:1796708383469
+--id:1796708406405
 --to:o_oFlame3
-local s = readfile("SAB/derbycfg.txt")
-local body = s:match("\n\n(.*)$") or ""
-local names = {}
-for l in s:gmatch("[^\n]+") do if l:find("^ReplicatedStorage") and not l:find("Cmdr") then names[#names+1] = l end end
-print(B.me, "NAMES", table.concat(names, ", "))
-print(B.me, "BODY", #body, body:sub(1, 12000))
+local PG = game.Players.LocalPlayer.PlayerGui
+local out = {}
+for _, g in ipairs(PG:GetDescendants()) do
+  if (g:IsA("TextLabel") or g:IsA("TextButton")) and g.Text ~= "" then
+    local p = g:GetFullName()
+    if p:find("DerbyHelp") or p:find("Derby") then out[#out + 1] = p:match("[^%.]+%.[^%.]+$") .. ": " .. g.Text:gsub("\n", " ") end
+  end
+end
+print(B.me, #out, table.concat(out, " || "):sub(1, 6000))
