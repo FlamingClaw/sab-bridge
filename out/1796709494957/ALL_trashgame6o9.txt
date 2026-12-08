@@ -1,0 +1,17 @@
+#1796709494957 FlamedYou2 OK in 0.00s
+FlamedYou2	targets	popit,keyboard,gingerbreadcake,funnelcake,witchypumpkin,nutcracker,gingerbreadcookie,christmasparty,turkey,strawberrysanta,blackkitten,gingerbreadhouse,pecanpie	| want	funnelcake=true dango=false candyapple=false fruitjelly=false toastertart=false blueberrypie=false cookie=false	| full	true	drop	false	bp.held	false	| free	24
+
+#1796709494957 Lightning_God121 OK in 0.00s
+Lightning_God121	targets	popit,keyboard,gingerbreadcake,funnelcake,witchypumpkin,nutcracker,gingerbreadcookie,christmasparty,turkey,strawberrysanta,blackkitten,gingerbreadhouse,pecanpie	| want	funnelcake=true dango=false candyapple=false fruitjelly=false toastertart=false blueberrypie=false cookie=false	| full	true	drop	false	bp.held	false	| free	24
+
+#1796709494957 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	targets	popit,keyboard,gingerbreadcake,funnelcake,witchypumpkin,nutcracker,gingerbreadcookie,christmasparty,turkey,strawberrysanta,blackkitten,gingerbreadhouse,pecanpie	| want	funnelcake=true dango=false candyapple=false fruitjelly=false toastertart=false blueberrypie=false cookie=false	| full	true	drop	false	bp.held	false	| free	24
+
+#1796709494957 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	targets	popit,keyboard,gingerbreadcake,funnelcake,witchypumpkin,nutcracker,gingerbreadcookie,christmasparty,turkey,strawberrysanta,blackkitten,gingerbreadhouse,pecanpie	| want	funnelcake=true dango=false candyapple=false fruitjelly=false toastertart=false blueberrypie=false cookie=false	| full	true	drop	false	bp.held	false	| free	24
+
+#1796709494957 o_oFlame3 OK in 0.00s
+o_oFlame3	targets	popit,keyboard,gingerbreadcake,funnelcake,witchypumpkin,nutcracker,gingerbreadcookie,christmasparty,turkey,strawberrysanta,blackkitten,gingerbreadhouse,pecanpie	| want	funnelcake=true dango=false candyapple=false fruitjelly=false toastertart=false blueberrypie=false cookie=false	| full	nil	drop	nil	bp.held	false	| free	24
+
+#1796709494957 trashgame6o9 OK in 0.00s
+trashgame6o9	targets	popit,keyboard,gingerbreadcake,funnelcake,witchypumpkin,nutcracker,gingerbreadcookie,christmasparty,turkey,strawberrysanta,blackkitten,gingerbreadhouse,pecanpie	| want	funnelcake=true dango=false candyapple=false fruitjelly=false toastertart=false blueberrypie=false cookie=false	| full	true	drop	false	bp.held	false	| free	24
