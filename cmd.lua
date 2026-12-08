@@ -1,4 +1,4 @@
---id:1796708528578
+--id:1796708552597
 --to:FlamedYou2
 local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
 local LP, RS = game.Players.LocalPlayer, game:GetService("ReplicatedStorage")
@@ -12,18 +12,13 @@ local pad = SAB.padInfo and SAB.padInfo()
 local held = LP:GetAttribute("SquishyEquipped")
 add("held0=" .. tostring(held))
 if not held then
-  local h = workspace.Plots:FindFirstChild(tostring(LP:GetAttribute("Plot") or "")) 
-  -- find my plot via team helper path
-  local b
-  for _, p in ipairs(workspace.Plots:GetChildren()) do
-    if p:GetAttribute("Owner") == LP.UserId or p:GetAttribute("OwnerId") == LP.UserId or (p:FindFirstChild("Owner") and p.Owner.Value == LP) then
-      local ph = p:FindFirstChild("RolledSquishyPlaceHolder")
-      b = ph and ph:FindFirstChild("BuyPrompt", true)
-      local rs = p:FindFirstChild("RolledSquishy")
-      add("pad=" .. tostring(rs and rs:GetChildren()[1] and rs:GetChildren()[1].Name))
-      if b then LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0) task.wait(0.4) pcall(fireproximityprompt, b) end
-    end
-  end
+  local p, b = SAB.S.plot, nil
+  local ph = p and p:FindFirstChild("RolledSquishyPlaceHolder")
+  local a = ph and ph:FindFirstChild("BuyPromptAttachment")
+  b = (a and a:FindFirstChild("BuyPrompt")) or (ph and ph:FindFirstChild("BuyPrompt", true))
+  local rs = p and p:FindFirstChild("RolledSquishy")
+  add("pad=" .. tostring(rs and rs:GetChildren()[1] and rs:GetChildren()[1].Name))
+  if b then LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0) task.wait(0.5) pcall(fireproximityprompt, b) end
   local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
   held = LP:GetAttribute("SquishyEquipped")
   add("bought=" .. tostring(held) .. " prompt=" .. tostring(b ~= nil))
