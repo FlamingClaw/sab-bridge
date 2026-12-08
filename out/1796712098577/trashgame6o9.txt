@@ -1,0 +1,2 @@
+#1796712098577 trashgame6o9 OK in 0.20s
+trashgame6o9	full	true	teamOn	true	AutoBuild	true	Teams	true	| buildMsg	a wax finishes soon - rebuilding the teams after it	| plan	farm:farm gain 0.574 ; full:full gain 0.389	| editing	nil	quiet	false
