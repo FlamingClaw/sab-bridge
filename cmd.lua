@@ -1,3 +1,3 @@
---id:1796708701246
+--id:1796708719367
 --to:FlamedYou2,PINKYSAYSG
-print(B.me, "running", tostring(getgenv().SAB.S.running), "held", tostring(game.Players.LocalPlayer:GetAttribute("SquishyEquipped")))
+getgenv().SAB.S.running = true print(B.me, "running", tostring(getgenv().SAB.S.running))
