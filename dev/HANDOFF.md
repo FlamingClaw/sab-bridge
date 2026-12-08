@@ -405,3 +405,9 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Result: alts ~18-21 Derby points/min each (were ~8). Main: paid Auto Roll, 44/min while its team had roll speed; in its "full" income team (Capybaras, PetIncomeMult 1.6, PetRollSpeed 0) ~18/min - left as is (income first).
 - Ideas not done: rollSpeed pets (Ostrich 0.15, Star Whale 0.35, cap 0.4) for alts; full alts wear the "farm" (luck) team though luck no longer buys them anything - an income team would raise their income.
 - teamtests 335 (derby_pull, unstick_wanted_stale, pause_alts_roll_on W5/W6).
+
+## Dec 8 00:45 - team v58: a Huge Star Whale per alt, full alts wear roll speed + income (sab-farm dev ae2b5a5, live)
+- The user: "give the alts huge whale + some luck or whatever makes most sense". T.ALTGIVE {StarWhale=1}: an alt's goal= asks for 1 Huge Star Whale; designate hands MAINALL pets only up to that (main had 21 Huge + 1 Big, now 17 + Big after 5 out). petplan2 before petgo: exactly 5 whales designated, no moves/sells.
+- FU.score wrapped on alts (T.derbyTeamOn = T.full and Derby pulls; roles farm/full, not while FU.dreaming): log(1+rollSpeed) + 0.5 log(money) + 0.05 log(luck*newFind) -> Huge Star Whale + 2 Huge Capybara (PetRollSpeed 0.6 = Huge cap 0.5 + Cosmic share 0.1, PetIncomeMult 1.6, was 1.0).
+- Live: alts ~38 Derby points / 50 s (~45 a minute; ~19 with v57, ~8 on the free Auto Roll). trashgame6o9's team rebuild waited for a wax to finish (FU.quiet).
+- teamtests 344 (alt_star_whale, derby_team_score).
