@@ -6,3 +6,6 @@ PINKYSAYSG	3.9 gave->hub mine 9041->9041 | 3.9 end true nil
 
 #1796708999989 Trashgame6o9o OK in 7.27s
 Trashgame6o9o	7.3 gave->hub mine 8918->8918 | 7.3 end true nil
+
+#1796708999989 trashgame6o9 OK in 70.13s
+trashgame6o9	70.1 end true nil
