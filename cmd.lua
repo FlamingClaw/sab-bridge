@@ -1,11 +1,11 @@
---id:1796708406405
---to:o_oFlame3
-local PG = game.Players.LocalPlayer.PlayerGui
-local out = {}
-for _, g in ipairs(PG:GetDescendants()) do
-  if (g:IsA("TextLabel") or g:IsA("TextButton")) and g.Text ~= "" then
-    local p = g:GetFullName()
-    if p:find("DerbyHelp") or p:find("Derby") then out[#out + 1] = p:match("[^%.]+%.[^%.]+$") .. ": " .. g.Text:gsub("\n", " ") end
-  end
-end
-print(B.me, #out, table.concat(out, " || "):sub(1, 6000))
+--id:1796708461702
+--to:all
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game.Players.LocalPlayer
+local C, S, HX = SAB.CFG, SAB.S, SAB.HX
+local ok, st = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(st) == "table" and (st.data or st) or {}
+local dd = (d.gw or {}).derby or {}
+local cl = d.clan or {}
+print(B.me, "t", os.time(), "mine", tostring(dd.mine), "cap", tostring(dd.cap), "| guild", tostring(cl.name), "| Help", tostring(C.Help), "HelpGuild", tostring(C.HelpGuild), "Ghost", tostring(C.Ghost), tostring(C.GhostHelps), "Camp", tostring(C.Campfire), "Quests", tostring(C.Quests),
+  "| HX n", tostring(HX and HX.n), "calls", tostring(HX and HX.calls), "msg", tostring(HX and HX.msg):sub(1, 70), "| rolls", tostring(S.rolls), "placed", tostring(S.placed), "gifts", tostring(T.gifts), "| mem", tostring(SAB.PF and SAB.PF.mem), "| reason", tostring(S.reason):sub(1, 60))
