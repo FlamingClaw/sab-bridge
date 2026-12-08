@@ -1,0 +1,17 @@
+#1796711599493 FlamedYou2 OK in 0.00s
+FlamedYou2	slots	3	|	2 HugeCapybara	|	
+
+#1796711599493 Lightning_God121 OK in 0.00s
+Lightning_God121	slots	3	|	2 HugeCapybara	|	
+
+#1796711599493 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	slots	3	|	2 HugeCapybara	|	
+
+#1796711599493 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	slots	3	|	2 HugeCapybara	|	
+
+#1796711599493 o_oFlame3 OK in 0.00s
+o_oFlame3	slots	6	|	1 BigStarWhale, 2 HugeCapybara, 21 HugeStarWhale	|	StarWhale{value=0.35,kind=rollSpeed r=Cosmic} Capybara{value=0.2,kind=income r=Epic} Ostrich{value=0.15,kind=rollSpeed r=Rare} Kitsune{value=2,kind=luck r=Mythic} Eagle{value=1,kind=newFind r=Exotic} | HugeCaps waxSpeed=0.3 cashGiftPerMinute=11 newFind=2.5 price=0.3 luck=4 glazeUp=0.6 glaze=0.3 digPerMinute=36 headStart=0.5 income=0.6 waxStirPerMinute=36 rollSpeed=0.5 offline=1.25 cratePulls=3 longWax=0.4 | Caps waxSpeed=0.25 cashGiftPerMinute=9 newFind=2 price=0.25 luck=3 glazeUp=0.5 glaze=0.25 digPerMinute=30 headStart=0.4 income=0.5 waxStirPerMinute=30 rollSpeed=0.4 offline=1 cratePulls=4 longWax=0.3 | variants Huge=1.75 Big=1.5
+
+#1796711599493 trashgame6o9 OK in 0.00s
+trashgame6o9	slots	3	|	2 HugeCapybara	|	
