@@ -1,5 +1,5 @@
---id:1796707118576
---to:all
+--id:1796707152815
+--to:trashgame6o9
 local RS = game:GetService("ReplicatedStorage")
 local LP = game.Players.LocalPlayer
 local T = getgenv().SAB_TEAM
