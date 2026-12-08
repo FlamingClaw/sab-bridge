@@ -1572,6 +1572,15 @@ S.pause_alts_roll_on = function()
     peers = { { name = "o_oFlame3", role = "main", free = 10 }, { name = "PINKYSAYSG", free = 24, fill = 150 } } })
   W2.T.altTick()
   expect(not W2.T.dropBest and W2.CFG.Targets.croissant == true, "no pause: kept as before")
+  -- v57 (Dec 8): every account full of the best, the main too: nobody will take it - rolled past, sold
+  local W5 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 24, fill = 150, fcap = 150 } } })
+  W5.T.altTick()
+  expect(W5.T.dropBest == true and W5.CFG.Targets.croissant == nil, "everyone full: the best is not kept on a full alt")
+  local W6 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 24, fill = 120, fcap = 150 } } })
+  W6.T.altTick()
+  expect(not W6.T.dropBest and W6.CFG.Targets.croissant == true, "an alt still short: kept for it")
   local W3 = world({ best = true, stations = 24, busy = 0, noGuild = true, stack = stackOf(100, "CroissantButter"),
     peers = { { name = "o_oFlame3", role = "main", free = 10, pause = true } } })
   W3.T.altTick()
