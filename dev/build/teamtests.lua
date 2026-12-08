@@ -1077,6 +1077,47 @@ S.mainstock_keeps_what_it_had = function()
   W2.T.econ = W2.T.econCompute()
   expect(#W2.T.designate(W2.T.inventory(W2.myPets), {}) == 0, "below what it had: nothing goes")
 end
+local function goalAlt(t, g) t.goal = g return t end
+S.alt_star_whale = function()
+  -- v58 (the user, Dec 8: "give the alts huge whale + some luck or whatever makes most sense"): each alt
+  -- keeps one Huge Star Whale from the main's stock; never more, the rest stay on the main
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("w1", "StarWhale", "Huge"), P("w2", "StarWhale", "Huge"), P("w3", "StarWhale", "Huge"), P("w4", "StarWhale", "Big") }),
+    peers = { goalAlt(bigAlt("FlamedYou2", 10), "StarWhale:0/0/1"), goalAlt(bigAlt("PINKYSAYSG", 10), "StarWhale:0/0/2"),
+      goalAlt(bigAlt("Lightning_God121", 10, { { "lw", "StarWhale", "Huge" } }), "StarWhale:0/0/1") } })
+  W.T.econ = W.T.econCompute()
+  local d = W.T.designate(W.T.inventory(W.myPets), {})
+  local n = {} for _, x in ipairs(d) do if x.name == "StarWhale" then n[x.alt] = (n[x.alt] or 0) + 1 expect(x.v == "Huge", "a Huge one (" .. tostring(x.id) .. ")") end end
+  expect(n.FlamedYou2 == 1 and n.PINKYSAYSG == 1, "one Huge Star Whale each (FY2 " .. tostring(n.FlamedYou2) .. ", PINKY " .. tostring(n.PINKYSAYSG) .. ")")
+  expect(not n.Lightning_God121, "an alt that has its one: none")
+  local mv = {} for _, id in ipairs(W.T.econ.move.Lightning_God121 or {}) do mv[id] = true end
+  expect(not mv.lw, "and its own one is not called back to the main")
+  -- an alt says so in its goal
+  local Wa = world({})
+  expect(Wa.T.goalText():find("StarWhale:0/0/1", 1, true), "an alt's goal asks for one Huge Star Whale (" .. Wa.T.goalText() .. ")")
+end
+S.derby_team_score = function()
+  -- v58: a full alt wears roll speed first, then income, a little luck
+  local W = world({})
+  local V = { StarWhale = { "rollSpeed", 0.6125 }, Capybara = { "income", 0.35 }, Kitsune = { "luck", 3.5 }, Eagle = { "newFind", 1.75 }, Elephant = { "socialWax", 0.35 } }
+  local FU = { caps = function() return { rollSpeed = 0.4, income = 0.5, luck = 3, newFind = 2 } end,
+    hcaps = function() return { rollSpeed = 0.5, income = 0.6, luck = 4, newFind = 2.5 } end,
+    cosmic = function() return { StarWhale = 0.1 } end,
+    stats = function(list)
+      local st, soc, hk, cos = {}, {}, {}, {}
+      for _, p in ipairs(list) do
+        local k, v = V[p.name][1], V[p.name][2]
+        hk[k] = true
+        if k:sub(1, 6) == "social" then soc[k] = math.max(soc[k] or 0, v) else st[k] = (st[k] or 0) + v end
+        if p.name == "StarWhale" then cos[k] = cos[k] or {} cos[k][p.name] = (cos[k][p.name] or 0) + v end
+      end
+      return st, soc, hk, cos
+    end }
+  local function sc(a, b, c) return W.T.derbyScore(FU, { { name = a, variant = "Huge" }, { name = b, variant = "Huge" }, { name = c, variant = "Huge" } }) end
+  local best = sc("StarWhale", "Capybara", "Capybara")
+  expect(best > sc("StarWhale", "Capybara", "Kitsune"), "whale + 2 income over whale + income + luck")
+  expect(sc("StarWhale", "Capybara", "Kitsune") > sc("Kitsune", "Eagle", "Elephant"), "over the old luck team")
+  expect(sc("Capybara", "Capybara", "Kitsune") < best, "the whale counts")
+end
 S.exotic_flow_main = function()
   local W = world({ me = "o_oFlame3", myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("s1", "Snail", "Huge") }),
     peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Huge" } }), bigAlt("PINKYSAYSG", 5) } })
