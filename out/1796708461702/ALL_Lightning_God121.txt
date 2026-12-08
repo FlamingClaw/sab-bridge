@@ -1,0 +1,17 @@
+#1796708461702 FlamedYou2 OK in 0.13s
+FlamedYou2	t	1796708466	mine	9189	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	true	Quests	true	| HX n	43	calls	0	msg	helped 43 waxes here | none to help right now	| rolls	469	placed	0	gifts	6	| mem	571.40625	| reason	on pad: Cookie Butter [Legendary] - not ticked
+
+#1796708461702 Lightning_God121 OK in 0.14s
+Lightning_God121	t	1796708466	mine	8857	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	true	Quests	true	| HX n	49	calls	0	msg	helped 49 waxes here | none to help right now	| rolls	567	placed	1	gifts	3	| mem	611.29296875	| reason	on pad: Icecream Butter [Mythic] - not ticked
+
+#1796708461702 PINKYSAYSG OK in 0.14s
+PINKYSAYSG	t	1796708467	mine	8972	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	true	Quests	true	| HX n	48	calls	0	msg	helped 48 waxes here | none to help right now	| rolls	473	placed	0	gifts	8	| mem	599.5234375	| reason	on pad: Mozzarella Butter [Mythic] - not ticked
+
+#1796708461702 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	t	1796708466	mine	8808	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	false	Quests	true	| HX n	18	calls	0	msg	helped 18 waxes here | none to help right now	| rolls	700	placed	15	gifts	6	| mem	484.546875	| reason	on pad: Cookie Butter [Legendary] - not ticked
+
+#1796708461702 o_oFlame3 OK in 0.13s
+o_oFlame3	t	1796708466	mine	12778	cap	nil	| guild	TALK	| Help	true	HelpGuild	false	Ghost	false	true	Camp	false	Quests	true	| HX n	18	calls	0	msg	helped 18 waxes here | none to help right now	| rolls	2379	placed	30	gifts	12	| mem	773.58984375	| reason	rolled Icecream Butter [Mythic] - not ticked (sold out)
+
+#1796708461702 trashgame6o9 OK in 0.13s
+trashgame6o9	t	1796708467	mine	7777	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	false	Quests	true	| HX n	1	calls	0	msg	helped 1 waxes here | none to help right now	| rolls	148	placed	13	gifts	0	| mem	578.34765625	| reason	on pad: Matcha Butter [Mythic] - not ticked
