@@ -1,0 +1,5 @@
+#1796708682885 FlamedYou2 OK in 0.13s
+FlamedYou2	t	1796708688	mine	9228	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	false	Quests	true	| HX n	44	calls	0	msg	helped 44 waxes here	| rolls	496	placed	0	gifts	6	| mem	524.05859375	| reason	[stopped] selling Fruit Jelly Butter (gift)
+
+#1796708682885 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	t	1796708688	mine	9005	cap	nil	| guild	TALK	| Help	true	HelpGuild	true	Ghost	false	false	Camp	true	Quests	true	| HX n	48	calls	0	msg	helped 48 waxes here | none to help right now	| rolls	500	placed	0	gifts	9	| mem	473.00390625	| reason	[stopped] on pad: Strawberry Donut Butter [Dream] - not tick
