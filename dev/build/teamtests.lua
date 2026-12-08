@@ -1693,6 +1693,100 @@ S.ar_unstick = function()
   W3.T.arUnstick() CLOCK = CLOCK + 30
   expect(not W3.T.arUnstick(), "full hands: not pulled")
 end
+S.derby_pull = function()
+  -- v57 (the user, Dec 7: the fastest Derby points on every account): an alt in a guild pulls its lever
+  -- by hand (~40 rolls a minute) instead of the free Auto Roll (~8); the main keeps its paid one
+  local W = world({})
+  W.T.clan.inClan = true
+  expect(W.T.derbyPullOn(), "an alt in a guild: on")
+  GENV.SAB_TEAM_DERBYPULL = false
+  expect(not W.T.derbyPullOn(), "getgenv off switch")
+  GENV.SAB_TEAM_DERBYPULL = nil
+  local Wm = world({ me = "o_oFlame3" })
+  Wm.T.clan.inClan = true
+  expect(not Wm.T.derbyPullOn(), "not the main (paid Auto Roll, as fast)")
+  local Wn = world({ noGuild = true })
+  expect(not Wn.T.derbyPullOn(), "not outside a guild")
+  -- the free Auto Roll is switched off at the lever
+  W = world({})
+  W.T.clan.inClan = true
+  new("RemoteEvent", "AutoRollAction", W.RS.Remotes)
+  W.me:SetAttribute("AutoRollFree", true)
+  W.me:SetAttribute("AutoRoll", false)
+  W.me:SetAttribute("AutoRollOn", true)
+  CALLS = {}
+  W.T.freeAutoRoll()
+  local seen = {}
+  for _, c in ipairs(CALLS) do if c.name == "AutoRollAction" then seen[#seen + 1] = tostring(c.args[1]) .. ":" .. tostring(c.args[2]) end end
+  expect(table.concat(seen, " "):find("Toggle:false", 1, true), "free Auto Roll switched off (" .. table.concat(seen, " ") .. ")")
+  expect(not table.concat(seen, " "):find("Toggle:true", 1, true), "and not on again")
+  W.me:SetAttribute("AutoRollOn", false)
+  -- due: nothing else to do
+  W.SAB.CFG.Help, W.SAB.CFG.Collect = false, false
+  expect(W.T.derbyDue(), "due with empty hands and the Auto Roll off")
+  W.me:SetAttribute("SquishyEquipped", "CookieButter")
+  expect(not W.T.derbyDue(), "not with full hands")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  W.SAB.CFG.Help = true
+  W.SAB.HX = { nextAt = 0 }
+  expect(not W.T.derbyDue(), "a help round is due: CHURN helps first (6 points)")
+  W.SAB.HX.nextAt = os.clock() + 60
+  expect(W.T.derbyDue(), "help not due: pulls")
+  W.SAB.S.running = false
+  expect(not W.T.derbyDue(), "not while the farm is held")
+  W.SAB.S.running = true
+  -- the pull
+  W.pulls = 0
+  W.T.derbyPull()
+  expect(W.pulls == 1 and W.T.dp.pulls == 1, "the lever pulled")
+  W.leverPrompt._props.Enabled = false
+  W.T.dp.nextAt = 0
+  W.T.derbyPull()
+  expect(W.pulls == 1, "not while the last roll lands (prompt off)")
+  W.leverPrompt._props.Enabled = true
+  -- the hooks: CHURN's step asks QX.pullDue / QX.pull / CF.due
+  local origPulls, origCF = 0, 0
+  W.SAB.QX.pullDue = function() return false end
+  W.SAB.QX.pull = function() origPulls = origPulls + 1 end
+  W.SAB.QX.pullLeft = 0
+  W.SAB.CF.due = function() origCF = origCF + 1 return true end
+  W.SAB.CFG.Quests = true
+  W.T.derbyHooks()
+  W.T.dp.nextAt = 0
+  expect(W.SAB.QX.pullDue() == true, "pullDue says yes for the Derby")
+  W.SAB.QX.pull()
+  expect(origPulls == 0 and W.pulls == 2, "a Derby pull, not CHURN's quest pull")
+  W.SAB.QX.pullLeft = 3
+  W.SAB.QX.pull()
+  expect(origPulls == 1, "a lever quest open: CHURN's own pull")
+  expect(W.SAB.CF.due() == false and origCF == 0, "campfire skipped")
+  -- a reloaded team.lua wraps the originals again, not the last wrapper
+  W.SAB.QX._dpT = nil
+  W.T.derbyHooks()
+  W.SAB.QX.pullLeft = 3
+  W.SAB.QX.pull()
+  expect(origPulls == 2, "the original still reached after a second install")
+  GENV.SAB_TEAM_DERBYPULL = false
+  expect(W.SAB.CF.due() == true and origCF == 1, "off: the campfire again")
+  GENV.SAB_TEAM_DERBYPULL = nil
+end
+S.unstick_wanted_stale = function()
+  -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
+  -- with the Derby pulls (Auto Roll off); a Limited never
+  local W = world({ pad = "CroissantButter" })
+  W.T.clan.inClan = true
+  W.SAB.CFG.Targets = { croissant = true }
+  W.T.arUnstick()
+  CLOCK = CLOCK + 30
+  expect(not W.T.arUnstick(), "wanted, 30 s: waits for CHURN to buy it")
+  CLOCK = CLOCK + 31
+  expect(W.T.arUnstick() and W.T.unstick.pulls == 1, "wanted but not bought in 60 s: pulled")
+  local W2 = world({ pad = "PecanPieButter" })
+  W2.T.clan.inClan = true
+  W2.T.arUnstick()
+  CLOCK = CLOCK + 120
+  expect(not W2.T.arUnstick(), "a Limited on the pad: never rolled away")
+end
 S.crate_ticks_cleared = function()
   -- v56: a crate ticked below the best butter's rarity is cleared (PicnicCrate stuck from long ago)
   local W = world({ best = true, me = "o_oFlame3" })
