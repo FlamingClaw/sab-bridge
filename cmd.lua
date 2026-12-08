@@ -1,13 +1,11 @@
---id:1796710713304
---to:o_oFlame3
+--id:1796710728937
+--to:o_oFlame3,FlamedYou2
 local LP = game.Players.LocalPlayer
 local SAB = getgenv().SAB
 local d = SAB.PX.data()
-local eq, keys = {}, {}
-for _, p in ipairs(d.pets or {}) do
-  for k, v in pairs(p) do keys[k] = true end
-  if p.equipped or p.eq or p.worn or p.on then eq[#eq+1] = (p.variant or "") .. p.name end
-end
-local ks = {} for k in pairs(keys) do ks[#ks+1] = k end
-local tm = {} pcall(function() for k, v in pairs(d.equipped or d.team or {}) do tm[#tm+1] = tostring(k) .. "=" .. tostring(v) end end)
-print(B.me, "PetRollSpeed", LP:GetAttribute("PetRollSpeed"), "PetExtraRolls", LP:GetAttribute("PetExtraRolls"), "| keys", table.concat(ks, ","), "| eq", table.concat(eq, ","), "| team", table.concat(tm, " "):sub(1, 300), "| FU role", tostring(SAB.FU.role or SAB.FU.cur))
+local by = {} for _, p in ipairs(d.pets or {}) do by[tostring(p.id)] = (p.variant or "") .. p.name end
+local tm = {} for i, id in pairs(d.equipped or {}) do tm[#tm+1] = by[tostring(id)] or ("?" .. tostring(id)) end
+local a = {}
+for k, v in pairs(LP:GetAttributes()) do if k:find("^Pet") then a[#a+1] = k .. "=" .. tostring(v) end end
+table.sort(a)
+print(B.me, "worn:", table.concat(tm, ", "), "|", table.concat(a, " "), "| FU msg", tostring(SAB.FU.msg):sub(1, 120))
