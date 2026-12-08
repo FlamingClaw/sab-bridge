@@ -395,3 +395,13 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - PicnicCrate tick came from CHURN's old default `CrateTicks = { picniccrate = true }` saved as K|picniccrate. CHURN v38 default {}; team v56 housekeep clears any crate tick ranked below the best butter's rarity, IX.sync(true), saves the config. Main's AutoRollStop forced to the top rarity (Carnival). Verified: main rules "butters:FunnelCakeButter;crates:CarnivalCrate", stop Carnival, saved K|- on all.
 - trashgame6o9 sat alone in a dead server (job a1d2c8ec, every RemoteFunction hangs, teleport fails with "Http error... close the client"): its team loop is blocked on an InvokeServer. Needs a manual close + rejoin into the team's public server (d2904674, 5/6).
 - CHURN v38 loads at the next rejoin (only the fresh-config default changed).
+
+## Dec 8 00:30 - team v57: Derby lever pulls on the alts (sab-farm dev 3dbf44f, live on all 6)
+- Derby points a play (GuildWeekly.derby.points): pull 1, stack 3, rare 4 (rareRank 3), help 6, giveTo 6; no per-account cap now (derby.cap nil). Flags 150/400/800 per member - all 3 got. Places 1-3 + global top 100/1000 (guild achievements).
+- Measured live: free Auto Roll (alts) ~8 rolls/min (butter waits ~5 s on the pad); a hand lever pull is ready again ~2.4 s later (~21/min in CHURN's loop). Gifts (GiveSquishy / GivePrompt, free): per giver->receiver cooldown ~34 s, and only the FIRST gift to a player counts (repeat gifts gave 0) - no gift loop. Stacks full: no stack/rare points. Helps already go first.
+- v57: alts in a guild switch the free Auto Roll OFF (Toggle false at the lever) and CHURN pulls by hand: team wraps SAB.QX.pullDue / QX.pull (quest pulls stay CHURN's) and CF.due (campfire skipped; seated -> stand up). T.derbyDue: empty hands, S.running, no help/collect due. QX.asked (RollConfirmAsk) -> 2 min pause. Off: getgenv().SAB_TEAM_DERBYPULL=false or SAB/team/derbypull_off.txt. Originals kept as QX._origPullDue/_origPull, CF._origDue.
+- arUnstick also with Auto Roll off, and a wanted (non-Limited) pad not bought in 60 s is rolled on.
+- dropBest also when every fresh account (main included, fill known) is >= fcap: three alts held a Funnel Cake in hand forever (no taker) and their pulls stopped.
+- Result: alts ~18-21 Derby points/min each (were ~8). Main: paid Auto Roll, 44/min while its team had roll speed; in its "full" income team (Capybaras, PetIncomeMult 1.6, PetRollSpeed 0) ~18/min - left as is (income first).
+- Ideas not done: rollSpeed pets (Ostrich 0.15, Star Whale 0.35, cap 0.4) for alts; full alts wear the "farm" (luck) team though luck no longer buys them anything - an income team would raise their income.
+- teamtests 335 (derby_pull, unstick_wanted_stale, pause_alts_roll_on W5/W6).
