@@ -1,0 +1,5 @@
+#1796710638790 FlamedYou2 OK in 0.00s
+FlamedYou2	AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Carnival DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 OfflineBoosts=+35% guild PetExtraRolls=4 PetRollSpeed=0 PetWaxSpeed=0	| worn	
+
+#1796710638790 o_oFlame3 OK in 0.00s
+o_oFlame3	AutoRoll=true AutoRollFree=false AutoRollOn=true AutoRollRules=adv:;butters:FunnelCakeButter; AutoRollStop=Carnival DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 OfflineBoosts=+50% VIP · +35% guild PetExtraRolls=0 PetRollSpeed=0 PetWaxSpeed=0	| worn	
