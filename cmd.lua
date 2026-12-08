@@ -1,41 +1,18 @@
---id:1796708552597
---to:FlamedYou2
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP, RS = game.Players.LocalPlayer, game:GetService("ReplicatedStorage")
-local function mine() local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) local d = ok and type(st) == "table" and (st.data or st) or {} return ((d.gw or {}).derby or {}).mine, os.clock() end
+--id:1796708583389
+--to:PINKYSAYSG
+local RS = game:GetService("ReplicatedStorage")
 local out = {}
-local function add(s) out[#out + 1] = s end
-SAB.S.running = false
-task.wait(1)
-local plot = T.myPlot and T.myPlot()
-local pad = SAB.padInfo and SAB.padInfo()
-local held = LP:GetAttribute("SquishyEquipped")
-add("held0=" .. tostring(held))
-if not held then
-  local p, b = SAB.S.plot, nil
-  local ph = p and p:FindFirstChild("RolledSquishyPlaceHolder")
-  local a = ph and ph:FindFirstChild("BuyPromptAttachment")
-  b = (a and a:FindFirstChild("BuyPrompt")) or (ph and ph:FindFirstChild("BuyPrompt", true))
-  local rs = p and p:FindFirstChild("RolledSquishy")
-  add("pad=" .. tostring(rs and rs:GetChildren()[1] and rs:GetChildren()[1].Name))
-  if b then LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0) task.wait(0.5) pcall(fireproximityprompt, b) end
-  local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
-  held = LP:GetAttribute("SquishyEquipped")
-  add("bought=" .. tostring(held) .. " prompt=" .. tostring(b ~= nil))
+local function dump(t, p, dep) for k, v in pairs(t) do if type(v) == "table" then if dep < 3 then dump(v, p .. tostring(k) .. ".", dep + 1) end elseif type(v) ~= "function" then out[#out + 1] = p .. tostring(k) .. "=" .. tostring(v):sub(1, 50) end end end
+for _, m in ipairs(RS.Modules:GetChildren()) do
+  if m:IsA("ModuleScript") then
+    local ok, t = pcall(require, m)
+    if ok and type(t) == "table" then
+      local tmp = {} local save = out out = tmp dump(t, "", 0) out = save
+      for _, l in ipairs(tmp) do local ll = l:lower() if ll:find("gift") or ll:find("give") then out[#out + 1] = m.Name .. ": " .. l end end
+    end
+  end
 end
-local lim = SAB.IX and SAB.IX.isLimited and SAB.IX.isLimited(held)
-if held and not lim and not tostring(held):find("FunnelCake") then
-  local to = game.Players:FindFirstChild("PINKYSAYSG")
-  local m0 = mine() add("mine0=" .. tostring(m0))
-  local th = to.Character.HumanoidRootPart
-  LP.Character.HumanoidRootPart.CFrame = th.CFrame * CFrame.new(0, 0, -3)
-  task.wait(0.8)
-  local gp = th:FindFirstChild("GivePrompt")
-  if gp and gp.Enabled then pcall(fireproximityprompt, gp) add("via prompt") else pcall(function() RS.Remotes.GiveSquishy:FireServer(to) end) add("via remote") end
-  local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") == nil or os.clock() - t0 > 4
-  add("given=" .. tostring(LP:GetAttribute("SquishyEquipped") == nil))
-  task.wait(1) add("mine1=" .. tostring(mine()))
-  task.wait(5) add("mine2=" .. tostring(mine()))
-else add("skip held=" .. tostring(held) .. " lim=" .. tostring(lim)) end
-SAB.S.running = true
-print(B.me, table.concat(out, " | "))
+local PS = game.Players.LocalPlayer.PlayerScripts
+local names = {} for _, d in ipairs(PS:GetDescendants()) do if d.Name:lower():find("gift") or d.Name:lower():find("give") then names[#names+1] = d:GetFullName() end end
+for _, d in ipairs(RS.Remotes:GetChildren()) do if d.Name:lower():find("gift") or d.Name:lower():find("give") then names[#names+1] = d.Name end end
+print(B.me, table.concat(names, ", "), "||", table.concat(out, " ; "):sub(1, 5000))
