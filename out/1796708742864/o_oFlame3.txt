@@ -1,0 +1,5 @@
+#1796708742864 o_oFlame3 OK in 0.00s
+#1796708624940 FlamedYou2 OK in 77.53s
+FlamedYou2	1.9 bought FruitJellyButter | 2.4 gave FruitJellyButter | 7.3 refused en=true | 11.9 refused en=true | 16.4 refused en=true | 21.0 refused en=true | 25.5 refused en=true | 30.1 refused en=true | 34.6 refused en=true | 36.2 gave FruitJellyButter | 41.3 refused en=true | 45.9 refused en=true | 50.5 refused en=true | 55.1 refused en=true | 59.6 refused en=true | 64.1 refused en=true | 68.7 refused en=true | 70.3 gave FruitJellyButter | 75.3 refused en=true | 77.5 mine 9221 -> 9231 gave 3 fails 15 held FruitJellyButter
+#1796708624940 PINKYSAYSG OK in 76.40s
+PINKYSAYSG	3.3 gave FruitJellyButter | 37.3 gave FruitJellyButter | 71.4 gave FruitJellyButter | 76.4 mine 8991 -> 9008 gave 3 fails 0 held nil
