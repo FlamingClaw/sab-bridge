@@ -1,6 +1,6 @@
---id:1796945503723
---to:FlamedYou2
-getgenv().SAB_BOOST_TARGET = { FlamedYou2 = "GrayHairedFairy" }
+--id:1796945525778
+--to:FlamedYou2,Lightning_God121,PINKYSAYSG
+getgenv().SAB_BOOST_TARGET = { FlamedYou2 = "GrayHairedFairy", Lightning_God121 = "SeatOnMyPickle", PINKYSAYSG = "YourSeniorPapi" }
 -- (Dec 10, temporary - the user's "give butters to alt and sell the butter so they have money to max out
 -- the base") On a full account: give the butter in hand - or buy the one on the pad - worth >= 1e20 to the
 -- new account named in TARGET[B.me]; that one then runs boost_sell.lua. Never a Limited.
@@ -12,14 +12,16 @@ local LP = game.Players.LocalPlayer
 local SI = require(game.ReplicatedStorage.Modules.SquishyInfo)
 local pl = game.Players:FindFirstChild(to)
 if not pl then print(B.me, "no", to) return end
-SAB.S.running = false
+local MIN = getgenv().SAB_BOOST_MIN or 2e21 -- (a whole base - 24 stations, 4 floors, 10 stack packs - cost under 1e21)
 local ok, err = pcall(function()
   local held = LP:GetAttribute("SquishyEquipped")
-  if not held then
+  local t00 = os.clock()
+  while not held and os.clock() - t00 < 70 do -- (the lever goes on meanwhile: a pricey one lands within a minute or so)
     local p = SAB.S.plot
     local rs = p.RolledSquishy:GetChildren()[1]
     local info = rs and SI[rs.Name]
-    if rs and info and (tonumber(info.price) or 0) >= 1e20 and not SAB.IX.isLimited(rs.Name) and LP.MoneyValue.Value > info.price * 2 then
+    if rs and info and (tonumber(info.price) or 0) >= MIN and not SAB.IX.isLimited(rs.Name) and LP.MoneyValue.Value > info.price * 2 then
+      SAB.S.running = false
       local ph = p.RolledSquishyPlaceHolder
       local b = ph:FindFirstChild("BuyPrompt", true)
       LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0)
@@ -27,9 +29,12 @@ local ok, err = pcall(function()
       pcall(fireproximityprompt, b)
       local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
       held = LP:GetAttribute("SquishyEquipped")
+      if not held then SAB.S.running = true end
     end
+    if not held then task.wait(0.15) end
   end
-  if not held or SAB.IX.isLimited(held) or (tonumber(SI[held] and SI[held].price) or 0) < 1e20 then print(B.me, "nothing worth giving (" .. tostring(held) .. ")") return end
+  SAB.S.running = false
+  if not held or SAB.IX.isLimited(held) or (tonumber(SI[held] and SI[held].price) or 0) < MIN then print(B.me, "nothing worth giving (" .. tostring(held) .. ")") return end
   local th = pl.Character and pl.Character:FindFirstChild("HumanoidRootPart")
   for i = 1, 4 do
     LP.Character.HumanoidRootPart.CFrame = th.CFrame * CFrame.new(0, 0, -3)
