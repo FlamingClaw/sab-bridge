@@ -1,10 +1,11 @@
---id:1796902680106
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local seen = {} for kk, n in pairs(T.ask.seen) do seen[#seen+1] = kk .. "=" .. n end table.sort(seen, function(a, b) return tonumber(a:match("%d+$")) > tonumber(b:match("%d+$")) end)
-local A = T.clan.asks or {}
-local rows = {} for _, r in ipairs(A.rows or {}) do rows[#rows+1] = tostring(r.n) .. ":" .. tostring(r.b) .. (r.mine and "(mine)" or "") .. (r.here and "" or "(away)") end
-local errs = 0 for i = 1, #T.log do if tostring(T.log[i]):find("error") then errs = errs + 1 end end
-local n = #T.log local L = {} for i = math.max(1, n - 2), n do L[#L+1] = tostring(T.log[i]):sub(1, 90) end
-print(B.me, "err", errs, "| dp", T.dp.pulls, "| ask: made", T.ask.made, "ans", T.ask.answered, "msg", T.ask.msg, "| nextAt in", math.floor((tonumber(A.nextAt) or 0) - workspace:GetServerTimeNow()), "| rows", table.concat(rows, ","), "| seen", table.concat(seen, ","):sub(1, 120), "| ", table.concat(L, " / "))
+--id:1796902990121
+--to:o_oFlame3,FlamedYou2
+local RS = game.ReplicatedStorage
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = ok and type(v) == "table" and v.state or {}
+local e = (st.entries or {})[1] or {}
+local ks = {} for k, x in pairs(e) do ks[#ks+1] = k .. "=" .. tostring(x):sub(1, 30) end
+local sk = {} for k, x in pairs(st) do sk[#sk+1] = k .. "=" .. (type(x) == "table" and "{}" or tostring(x):sub(1, 30)) end
+local g = {} for _, en in ipairs(st.entries or {}) do for k, x in pairs(en) do if tostring(k):lower():find("glaz") or tostring(k):lower():find("variant") or tostring(k):lower():find("mut") then g[k .. "=" .. tostring(x)] = (g[k .. "=" .. tostring(x)] or 0) + 1 end end end
+local gl = {} for k, n in pairs(g) do gl[#gl+1] = k .. " x" .. n end
+print(B.me, "entry:", table.concat(ks, " "), "| state:", table.concat(sk, " "), "| glaze fields:", table.concat(gl, ", "))
