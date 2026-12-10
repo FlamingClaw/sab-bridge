@@ -1,0 +1,5 @@
+#1796945525778 Lightning_God121 OK in 0.00s
+Lightning_God121	error	cmd1796945525778:40: attempt to index nil with 'CFrame'
+
+#1796945525778 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	error	cmd1796945525778:40: attempt to index nil with 'CFrame'
