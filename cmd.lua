@@ -1,17 +1,18 @@
---id:1796944286610
+--id:1796944299370
 --to:o_oFlame3
+local LP = game.Players.LocalPlayer
+local ch = LP.PlayerScripts:FindFirstChild("ClanHandler", true)
 local out = {}
-for _, f in ipairs(listfiles("SAB")) do
-  if f:find("dec_ch_") then
-    local s = readfile(f)
-    local hits = {}
-    for a in s:gmatch('InvokeServer%(%s*[^,]-,?%s*"([%w_]+)"') do hits[a] = true end
-    for a in s:gmatch('act%(%s*"([%w_]+)"') do hits[a] = true end
-    for a in s:gmatch('request%(%s*"([%w_]+)"') do hits[a] = true end
-    for a in s:gmatch('Request%(%s*"([%w_]+)"') do hits[a] = true end
-    local h = {} for a in pairs(hits) do h[#h+1] = a end
-    local flag = (s:lower():find("donat") and "D" or "") .. (s:lower():find("bank") and "B" or "")
-    out[#out+1] = f:match("dec_ch_(.-)%.txt") .. "(" .. #s .. flag .. "):" .. table.concat(h, ",")
+for _, d in ipairs(ch:GetDescendants()) do
+  if d:IsA("ModuleScript") or d:IsA("LocalScript") then
+    local ok, s = pcall(decompile, d)
+    if ok and type(s) == "string" then
+      local hits = {}
+      for a in s:gmatch('"([%w_]+)"') do if #a <= 14 and (a:lower():find("don") or a:lower():find("bank") or a:lower():find("buy") or a:lower():find("up") or a:lower():find("boost") or a:lower():find("kick") or a:lower():find("promot") or a:lower():find("invite")) then hits[a] = true end end
+      local h = {} for a in pairs(hits) do h[#h+1] = a end
+      if #h > 0 then out[#out+1] = d.Name .. ":" .. table.concat(h, ",") end
+      if d.Name:lower():find("bank") then writefile("SAB/guildbank_" .. d.Name .. ".txt", s) end
+    end
   end
 end
-print(B.me, table.concat(out, " | "))
+print(B.me, table.concat(out, " | "):sub(1, 3000))
