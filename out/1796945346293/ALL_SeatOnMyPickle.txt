@@ -1,0 +1,29 @@
+#1796945346293 FlamedYou2 OK in 0.00s
+FlamedYou2	team v62	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] holding Funnel Cake Butter - no waxing on this acc	| pets	68/70	| stations	24	| fps	15	| mem	713.96484375	| robux blocked	0
+
+#1796945346293 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	team v62	| team err	0	| CHURN ERR	0		| running	false	| status:	cash short: have $7.76K, price ~$40K	| pets	0/60	| stations	2	| fps	15	| mem	628.765625	| robux blocked	0
+
+#1796945346293 Lightning_God121 OK in 0.00s
+Lightning_God121	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Tanghulu Butter [Legendary] - not ticked	| pets	66/70	| stations	24	| fps	15	| mem	726.95703125	| robux blocked	0
+
+#1796945346293 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Cotton Candy Butter [Mythic] - not ticked (sold out)	| pets	65/70	| stations	24	| fps	15	| mem	799.51171875	| robux blocked	0
+
+#1796945346293 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	buy did not go through - have $4.31K, again in 1s	| pets	0/60	| stations	2	| fps	14	| mem	564.24609375	| robux blocked	0
+
+#1796945346293 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Gummy Butter [Legendary] - not ticked	| pets	68/70	| stations	24	| fps	14	| mem	742.22265625	| robux blocked	0
+
+#1796945346293 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $1.47K, price ~$10K	| pets	0/60	| stations	2	| fps	15	| mem	557.94921875	| robux blocked	0
+
+#1796945346293 autofarmcash0 OK in 0.00s
+autofarmcash0	team v62	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] holding Funnel Cake Butter - no waxing on this acc	| pets	0/60	| stations	4	| fps	14	| mem	626.30859375	| robux blocked	0
+
+#1796945346293 o_oFlame3 OK in 0.00s
+o_oFlame3	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Ube Butter [Celestial] - not ticked (sold out)	| pets	219/240	| stations	24	| fps	15	| mem	856.38671875	| robux blocked	0
+
+#1796945346293 trashgame6o9 OK in 0.00s
+trashgame6o9	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Popcorn Butter [Epic] - not ticked	| pets	51/70	| stations	24	| fps	15	| mem	826.41796875	| robux blocked	0
