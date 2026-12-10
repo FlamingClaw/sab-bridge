@@ -1,11 +1,9 @@
---id:1796944354890
---to:o_oFlame3
-local CC = require(game.ReplicatedStorage:FindFirstChild("ClanConfig", true))
-local out = {}
-for k, v in pairs(CC) do if type(v) ~= "table" and type(v) ~= "function" then out[#out+1] = k .. "=" .. tostring(v) end end
-local lv = {}
-local L = CC.levels or CC.Levels or CC.xpLevels
-if type(L) == "table" then for i, x in ipairs(L) do lv[#lv+1] = i .. ":" .. (type(x) == "table" and ((x.xp or x.need or x.total or "?") .. "/" .. tostring(x.reward or x.perk or x.text or "")) or tostring(x)) end end
-local sh = {}
-for k, v in pairs(CC.shop or CC.Shop or {}) do if type(v) == "table" then sh[#sh+1] = tostring(v.id or k) .. "=" .. tostring(v.cost or v.price) .. ":" .. tostring(v.xp or v.text or "") end end
-print(B.me, table.concat(out, " "), "| levels", table.concat(lv, " "), "| shop", table.concat(sh, " "))
+--id:1796944394644
+--to:GrayHairedFairy,SeatOnMyPickle,YourSeniorPapi,autofarmcash0
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game.Players.LocalPlayer
+local n = #T.log local L = {} for i = math.max(1, n - 3), n do L[#L+1] = tostring(T.log[i]):sub(10, 100) end
+local F = T.fill or {}
+local ok, v = pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = ok and type(v) == "table" and v.state or {}
+print(B.me, "mode", tostring(T.mode):sub(1, 110), "| reason", tostring(SAB.S.reason):sub(1, 70), "| fill", tostring(F.best), "/", tostring(F.cap), "stack", #(st.entries or {}), "/", tostring(st.capacity), "| up", tostring(T.up.msg):sub(1, 60), "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| ", table.concat(L, " / "))
