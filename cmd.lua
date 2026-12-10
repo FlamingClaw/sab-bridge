@@ -1,15 +1,22 @@
---id:1796928060984
+--id:1796928078098
 --to:o_oFlame3
 local SAB = getgenv().SAB
 local LP = game.Players.LocalPlayer
-local cs = SAB.S.plot:FindFirstChild("CrateStand")
-local out = {}
-for _, d in ipairs(cs:GetDescendants()) do
-  local s = d.ClassName .. ":" .. d.Name
-  if d:IsA("ProximityPrompt") then s = s .. "(en=" .. tostring(d.Enabled) .. " " .. d.ActionText .. ")" end
-  local at = {} for k, v in pairs(d:GetAttributes()) do at[#at+1] = k .. "=" .. tostring(v):sub(1, 30) end
-  if #at > 0 then s = s .. "{" .. table.concat(at, ",") .. "}" end
-  out[#out+1] = s
+local C = SAB.CRATE or {}
+local acts, files = {}, {}
+for _, root in ipairs({ LP.PlayerScripts, LP.PlayerGui, game.ReplicatedStorage }) do
+  for _, d in ipairs(root:GetDescendants()) do
+    if (d:IsA("LocalScript") or d:IsA("ModuleScript")) then
+      local ok, src = pcall(decompile, d)
+      if ok and type(src) == "string" and src:find("CrateAction") then
+        files[#files+1] = d.Name
+        for a in src:gmatch('CrateAction:InvokeServer%(%s*"([%w_]+)"') do acts[a] = true end
+        for a in src:gmatch('InvokeServer%(%s*"([%w_]+)"') do acts["?" .. a] = true end
+        writefile("SAB/dec_crate_" .. d.Name .. ".txt", src)
+      end
+    end
+  end
 end
-local at = {} for k, v in pairs(cs:GetAttributes()) do at[#at+1] = k .. "=" .. tostring(v) end
-print(B.me, "paused:", tostring(LP:GetAttribute("AutoRollPaused")), "| stand attrs", table.concat(at, ","), "| ", table.concat(out, " ; "):sub(1, 2500))
+local al = {} for a in pairs(acts) do al[#al+1] = a end table.sort(al)
+local cs = {} for k, v in pairs(C) do if type(v) ~= "function" and type(v) ~= "table" then cs[#cs+1] = k .. "=" .. tostring(v):sub(1, 30) end end
+print(B.me, "files", table.concat(files, ","), "| acts", table.concat(al, ","), "| CRATE", table.concat(cs, " "))
