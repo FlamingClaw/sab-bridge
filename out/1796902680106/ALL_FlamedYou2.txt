@@ -1,0 +1,17 @@
+#1796902680106 FlamedYou2 OK in 0.00s
+FlamedYou2	err	0	| dp	64	| ask: made	0	ans	0	msg		| nextAt in	12680	| rows		| seen	macaron=7,blossom=6,popcorn=5,cookie=5,mozzarella=4,mochi=3,boba=3,spicy=3,tanghulu=3,gummy=3,icecream=2,strawberry=2,du	| 	05:36:40 TEAM v60: FlamedYou2 as alt / 05:36:40 TEAM: daily reward - table: 0x9581074e190e7a0f / 05:36:41 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+
+#1796902680106 Lightning_God121 OK in 0.00s
+Lightning_God121	err	0	| dp	63	| ask: made	0	ans	0	msg		| nextAt in	12654	| rows		| seen	icecream=7,cookie=6,popcorn=5,dubai=4,cottoncandy=4,tanghulu=4,purin=4,spicy=3,orange=3,macaron=3,mozzarella=2,grape=2,d	| 	05:36:40 TEAM v60: Lightning_God121 as alt / 05:36:41 TEAM: daily reward - table: 0x6a1fdcd08fed3741 / 05:36:41 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+
+#1796902680106 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	err	0	| dp	62	| ask: made	0	ans	0	msg		| nextAt in	12667	| rows		| seen	cookie=7,popcorn=6,dubai=5,mochi=4,purin=4,cakepop=3,gummy=3,needoh=3,boba=3,orange=3,blossom=3,tanghulu=3,mozzarella=3,	| 	05:36:40 TEAM v60: PINKYSAYSG as alt / 05:36:41 TEAM: daily reward - table: 0x8d39db500d5ee978 / 05:36:41 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+
+#1796902680106 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	err	0	| dp	50	| ask: made	0	ans	0	msg		| nextAt in	12711	| rows		| seen	mozzarella=4,cookie=4,blossom=4,spicy=4,cakepop=3,orange=3,grape=3,icecream=3,tanghulu=3,cake=2,dubai=2,fruitjelly=2,moc	| 	05:36:40 TEAM: daily reward - table: 0x8ea0f65f8ce55985 / 05:36:40 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it! / 05:36:52 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the
+
+#1796902680106 o_oFlame3 OK in 0.00s
+o_oFlame3	err	0	| dp	0	| ask: made	0	ans	0	msg		| nextAt in	-26	| rows		| seen		| 	05:36:39 TEAM v60: o_oFlame3 as main / 05:36:39 TEAM: daily reward - table: 0x1397c4ee96522f58 / 05:36:40 TEAM: farming here (1 station(s) free)
+
+#1796902680106 trashgame6o9 OK in 0.00s
+trashgame6o9	err	0	| dp	62	| ask: made	0	ans	0	msg		| nextAt in	12666	| rows		| seen	muffin=7,icecream=7,cakepop=5,tanghulu=5,royal=4,purin=3,dubai=3,mochi=3,popcorn=3,spicy=2,cookie=2,blossom=2,strawberry	| 	05:36:41 TEAM v60: trashgame6o9 as alt / 05:36:41 TEAM: daily reward - table: 0x5dcffd6030fd9c28 / 05:36:41 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
