@@ -1,2 +1,8 @@
 #1796945591461 FlamedYou2 OK in 46.48s
 FlamedYou2	error	cmd1796945591461:42: attempt to index nil with 'CFrame'
+
+#1796945591461 Lightning_God121 OK in 70.06s
+Lightning_God121	nothing worth giving (nil)
+
+#1796945591461 PINKYSAYSG OK in 70.20s
+PINKYSAYSG	nothing worth giving (nil)
