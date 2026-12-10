@@ -1,0 +1,29 @@
+#1796945069334 FlamedYou2 OK in 0.00s
+FlamedYou2	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Funnel Cake Butter - no waxing on this account (it i	| pets	68/70	| stations	24	| fps	15	| mem	546.58984375	| robux blocked	0
+
+#1796945069334 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $4.77K, price ~$40K	| pets	0/60	| stations	2	| fps	15	| mem	451.2265625	| robux blocked	0
+
+#1796945069334 Lightning_God121 OK in 0.00s
+Lightning_God121	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Funnel Cake Butter - no waxing on this account (it i	| pets	67/70	| stations	24	| fps	14	| mem	551.0625	| robux blocked	0
+
+#1796945069334 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Funnel Cake Butter - no waxing on this account (it i	| pets	66/70	| stations	24	| fps	15	| mem	666.7890625	| robux blocked	0
+
+#1796945069334 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	cash short: have $4.74K, price ~$20K	| pets	0/60	| stations	2	| fps	15	| mem	464.96484375	| robux blocked	0
+
+#1796945069334 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Funnel Cake Butter - no waxing on this account (it i	| pets	66/70	| stations	24	| fps	15	| mem	518.91015625	| robux blocked	0
+
+#1796945069334 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	buy did not go through - have $2.94K, again in 1s	| pets	0/60	| stations	2	| fps	15	| mem	397.4296875	| robux blocked	0
+
+#1796945069334 autofarmcash0 OK in 0.00s
+autofarmcash0	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Funnel Cake Butter - 0 free stations	| pets	0/60	| stations	4	| fps	14	| mem	453.234375	| robux blocked	0
+
+#1796945069334 o_oFlame3 OK in 0.00s
+o_oFlame3	team v62	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Cookie Butter - no waxing on this account (it is giv	| pets	217/240	| stations	24	| fps	15	| mem	647.41796875	| robux blocked	0
+
+#1796945069334 trashgame6o9 OK in 0.00s
+trashgame6o9	team v62	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] holding Funnel Cake Butter - no waxing on this acc	| pets	49/70	| stations	24	| fps	15	| mem	566.74609375	| robux blocked	0
