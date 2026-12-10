@@ -1,0 +1,55 @@
+#1796899849269 o_oFlame3 OK in 0.00s
+o_oFlame3	PART	1	ReplicatedStorage.Modules.Islands
+ReplicatedStorage.Modules.IslandView
+ReplicatedStorage.Modules.GuildPetIsland
+ReplicatedStorage.Modules.IslandLocal
+
+RS attrs: IslandCount=2
+player attrs: GuildUpMoney=0.02 Island=1 GuildUpWax=0.02
+
+### Islands
+PLAZA_SIZE=500, 6, 500
+PLAZA_CFRAME=0, -3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1
+PLAZA.1=Baseplate
+PLAZA.2=SpawnLocation
+PLAZA.3=InvisibleWalls
+PLAZA.4=PetMeadow
+PLAZA.5=InnerConveyor
+PLAZA.6=OuterConveyor
+PLAZA.7=Mailbox
+PLAZA.8=Leaderboards
+PLAZA.9=ClanBoard
+PLAZA.10=AdminShow
+PLOTS_PER_ISLAND=6
+RADIUS=280
+SPACING=2400
+PLAYER_ATTRIBUTE=Island
+CENTRES.1=0, 0, 0
+CENTRES.2=2400, 0, 0
+CENTRES.3=-2400, 0, 0
+CENTRES.4=0, 0, 2400
+CENTRES.5=0, 0, -2400
+COUNT_ATTRIBUTE=IslandCount
+VIEW_SPACING=800
+GUILD_MODE_ATTRIBUTE=GuildServerMode
+MAX_ISLANDS=5
+FOLDER_NAME=Islands
+### IslandView
+MODE_ATTRIBUTE=GuildServerMode
+MAX_ISLANDS=5
+ISLAND_ATTRIBUTE=Island
+### GuildPetIsland
+### IslandLocal
+
+GUI:
+TextLabel: 🏝️ Islands
+TextLabel: 🏝️ Leave Islands
+Count: 0
+TextLabel: Islands
+TextLabel: X
+Island: Label
+Count: 5 players
+TextLabel: Go!
+TextLabel: You're here
+NameText: Name
+Label: 🏝️ Islands
