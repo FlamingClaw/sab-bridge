@@ -1,0 +1,5 @@
+#1796944430631 FlamedYou2 OK in 0.14s
+FlamedYou2	keys	state,ok	| state	pantry={0} stored={81} capacity=150 incomePerSecond=9.343749999999985e+21 entries={150}	| storage sample	{unwaxed=false,count=1,name=SaltedButter,index=1,limited=false,glaze=} {unwaxed=false,count=1,name=SugarButter,index=2,limited=false,glaze=} {unwaxed=false,count=1,name=ChocolateButter,index=3,limited=false,glaze=} {unwaxed=false,count=3,name=BlueberryButter,index=4,limited=false,glaze=} {unwaxed=false,count=1,name=PeanutButter,index=5,limited=false,glaze=}
+
+#1796944430631 o_oFlame3 OK in 0.13s
+o_oFlame3	keys	state,ok	| state	pantry={0} stored={7} capacity=150 incomePerSecond=5.179687499999994e+23 entries={150}	| storage sample	{unwaxed=false,count=6,name=BlueberryPieButter,index=1,limited=false,glaze=Choco} {unwaxed=false,count=8,name=BlueberryPieButter,index=7,limited=false,glaze=Brûlée} {unwaxed=false,count=1,name=CandyAppleButter,index=15,limited=false,glaze=Golden} {unwaxed=false,count=1,name=ToasterTartButter,index=16,limited=false,glaze=} {unwaxed=false,count=1,name=FruitJellyButter,index=17,limited=false,glaze=}
