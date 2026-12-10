@@ -1,4 +1,4 @@
---id:1796945525778
+--id:1796945591461
 --to:FlamedYou2,Lightning_God121,PINKYSAYSG
 getgenv().SAB_BOOST_TARGET = { FlamedYou2 = "GrayHairedFairy", Lightning_God121 = "SeatOnMyPickle", PINKYSAYSG = "YourSeniorPapi" }
 -- (Dec 10, temporary - the user's "give butters to alt and sell the butter so they have money to max out
@@ -24,7 +24,9 @@ local ok, err = pcall(function()
       SAB.S.running = false
       local ph = p.RolledSquishyPlaceHolder
       local b = ph:FindFirstChild("BuyPrompt", true)
-      LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0)
+      local at = b and b.Parent
+      local pos = at and (at:IsA("Attachment") and at.WorldPosition or (at:IsA("BasePart") and at.Position))
+      if pos then LP.Character.HumanoidRootPart.CFrame = CFrame.new(pos + Vector3.new(0, 2, 3)) end
       task.wait(0.5)
       pcall(fireproximityprompt, b)
       local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
