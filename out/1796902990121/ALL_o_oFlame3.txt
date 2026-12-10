@@ -1,0 +1,5 @@
+#1796902990121 FlamedYou2 OK in 0.07s
+FlamedYou2	entry:	refund=3.90625e+22 perSecond=100625000000000020000 name=FunnelCakeButter limited=false glaze=Golden	| state:	pantry={} stored={} capacity=150 incomePerSecond=1.043145833333332e+22 entries={}	| glaze fields:	glaze=Brûlée x1, glaze= x141, glaze=Golden x8
+
+#1796902990121 o_oFlame3 OK in 0.13s
+o_oFlame3	entry:	refund=100000000000 perSecond=2.050781249999994e+22 name=KeyboardButter limited=true glaze=	| state:	pantry={} stored={} capacity=150 incomePerSecond=3.314062499999992e+23 entries={}	| glaze fields:	glaze=Choco x15, glaze=Brûlée x5, glaze=Golden x24, glaze= x106
