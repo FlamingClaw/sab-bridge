@@ -1,0 +1,5 @@
+#1796900841249 FlamedYou2 OK in 0.00s
+FlamedYou2	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=9.80048853905402e+26 BoardValueStackIncome=4.04947916666666e+21 CampfireBoost=300 DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpMoney=0.02 IncomePerSecond=4.172583333333328e+22 MoneyMult=2 MoneyMultLevel=1 PetIncomeMult=1.6 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=8.345166666666654e+21
+
+#1796900841249 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.878803147866847e+26 BoardValueStackIncome=1.992187499999997e+21 CampfireBoost=300 DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpMoney=0.02 IncomePerSecond=2.052749999999997e+22 MoneyMult=1 MoneyMultLevel=0 PetIncomeMult=1.6 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=4.1054999999999944e+21
