@@ -1,0 +1,5 @@
+#1796900434549 FlamedYou2 OK in 0.13s
+FlamedYou2	keys	bar,stats,islandsSeen,gs,tasks,calls,weekly,hall,gw,votes,help,clan,note,points,helpedOnce,asks,shop,createCash,loaded,board,inClan,invites,members,invitesOff,goal,week,createCredits,bank,createRobux,crowns,history,req	| asks	{nextAt=1796900439,points=25,rows={}}	| bar	0.44	| points	306	| goal	{nextAt=80,resetsAt=1796947200,reached=3,earned=300,nextPoints=180,total=67}
+
+#1796900434549 o_oFlame3 OK in 0.13s
+o_oFlame3	keys	bar,stats,islandsSeen,gs,tasks,calls,weekly,hall,gw,votes,help,clan,note,points,helpedOnce,asks,shop,createCash,loaded,board,inClan,invites,members,invitesOff,goal,week,createCredits,bank,createRobux,crowns,history,req	| asks	{nextAt=1796900438,points=25,rows={}}	| bar	0.32941176470588235	| points	2490	| goal	{nextAt=80,resetsAt=1796947200,reached=3,earned=300,nextPoints=180,total=67}
