@@ -1,6 +1,6 @@
---id:1796900302269
+--id:1796900309589
 --to:o_oFlame3
-local s = readfile("SAB/dec_guild_GuildServers.txt")
+local s = readfile("SAB/dec_guild_GuildGoal.txt")
 local parts = {}
 for i = 1, #s, 3000 do parts[#parts + 1] = s:sub(i, i + 2999) end
 for i, p in ipairs(parts) do print("CHUNK" .. string.format("%04d", i) .. "|" .. p:gsub("\n", "\\n"):gsub("\t", "\\t")) end
