@@ -1,0 +1,17 @@
+#1796901142867 FlamedYou2 OK in 0.00s
+FlamedYou2	err	0	| dp	138	| ask: made	1	ans	0	msg	asked the guild for RoyalButter (seen 6 times on my pad)	| nextAt in	14215	| rows		| seen	mozzarella=14,blossom=12,royal=11,cookie=11,mochi=11,tanghulu=9,dubai=8,boba=8,matcha=5,macaron=4,spicy=4,soufflepancake	| 	05:09:26 TEAM ASK: asked the guild for RoyalButter (seen 6 times on my pad) / 05:10:05 TEAM: the pad was stuck (pad: CookieButter) - pulled the lever / 05:10:37 TEAM: the pad was stuck (pad: TanghuluButter) - pulled the lever
+
+#1796901142867 Lightning_God121 OK in 0.00s
+Lightning_God121	err	0	| dp	163	| ask: made	1	ans	0	msg	asked the guild for CookieButter (seen 6 times on my pad)	| nextAt in	14191	| rows		| seen	cookie=16,mochi=15,royal=13,mozzarella=13,popcorn=9,spicy=9,boba=8,blossom=7,tanghulu=7,dubai=6,icecream=5,dragonfruit=5	| 	05:08:05 TEAM PETS: adopt + wish on 1 pet(s), off on 0 (not needed) / 05:09:00 TEAM ASK: asked the guild for CookieButter (seen 6 times on my pad) / 05:09:17 TEAM TRADE with the main: Traded with Dee!
+
+#1796901142867 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	err	0	| dp	175	| ask: made	1	ans	1	msg	answered Axilomary's ask for CookieButter (+25 Guild Points)	| nextAt in	14204	| rows		| seen	cookie=15,tanghulu=15,icecream=15,mochi=12,blossom=12,dubai=8,royal=7,matcha=6,spicy=5,mozzarella=5,popcorn=5,soufflepan	| 	05:09:20 TEAM ASK: asked the guild for TanghuluButter (seen 5 times on my pad) / 05:09:28 TEAM: gave CookieButter to Lightning_God121 (1 given) / 05:09:28 TEAM ASK: answered Axilomary's ask for CookieButter (+25 Guild Points)
+
+#1796901142867 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	err	0	| dp	157	| ask: made	1	ans	2	msg	answered PremiumCurry's ask for RoyalButter (+25 Guild Points)	| nextAt in	14249	| rows		| seen	blossom=16,mozzarella=15,boba=12,royal=11,cookie=11,matcha=9,icecream=9,dubai=6,mochi=6,tanghulu=6,pistachio=5,macaron=4	| 	05:09:58 TEAM ASK: asked the guild for BlossomButter (seen 5 times on my pad) / 05:10:09 TEAM: gave RoyalButter to FlamedYou2 (2 given) / 05:10:09 TEAM ASK: answered PremiumCurry's ask for RoyalButter (+25 Guild Points)
+
+#1796901142867 o_oFlame3 OK in 0.00s
+o_oFlame3	err	0	| dp	0	| ask: made	0	ans	0	msg		| nextAt in	-14	| rows		| seen		| 	05:09:17 TEAM TRADE with Lightning_God121: got 1, gave 0 / 05:09:20 TEAM FUSE: 3 Triceratops -> Big Triceratops (copies from the team) / 05:09:37 TEAM TRADE with trashgame6o9: got 1, gave 0
+
+#1796901142867 trashgame6o9 OK in 0.00s
+trashgame6o9	err	0	| dp	162	| ask: made	1	ans	2	msg	answered Spiked's ask for BlossomButter (+25 Guild Points)	| nextAt in	14201	| rows		| seen	blossom=13,icecream=13,tanghulu=13,royal=11,boba=8,strawberrymatcha=8,mozzarella=7,matcha=7,spicy=7,cookie=7,muffin=7,du	| 	05:10:48 TEAM: the pad was stuck (pad: BlossomButter) - pulled the lever / 05:12:04 TEAM: gave FunnelCakeButter to o_oFlame3 (4 given) / 05:12:04 TEAM: my stack is full of the best - passed FunnelCakeButter to o_oFlame3
