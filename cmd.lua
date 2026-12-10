@@ -1,16 +1,8 @@
---id:1796944326121
+--id:1796944340186
 --to:o_oFlame3
-local LP = game.Players.LocalPlayer
-local ch = LP.PlayerScripts:FindFirstChild("ClanHandler", true)
-local b = ch:FindFirstChild("Bank", true)
-local ok, s = pcall(decompile, b)
-local lines = {}
-for l in s:gmatch("[^\n]*") do if l:match("%S") then lines[#lines+1] = l end end
-local out = {}
-for i, l in ipairs(lines) do
-  if l:find("bankDonate") or l:find("bankBuy") or l:find("canSpend") or l:find("spend") or l:find("Captain") then
-    for j = math.max(1, i - 14), math.min(#lines, i + 4) do out[#out+1] = lines[j] end
-    out[#out+1] = "----"
-  end
-end
-print(B.me, table.concat(out, "\n"):sub(1, 9000))
+local ok, s = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(s) == "table" and (s.data or s) or {}
+local function ser(t, dep) if type(t) ~= "table" then return tostring(t) end if dep > 3 then return "{..}" end local o = {} for k, v in pairs(t) do o[#o + 1] = tostring(k) .. "=" .. ser(v, dep + 1) end return "{" .. table.concat(o, ",") .. "}" end
+local c = d.clan or {}
+local ck = {} for k, v in pairs(c) do if type(v) ~= "table" then ck[#ck+1] = k .. "=" .. tostring(v):sub(1, 30) end end
+print(B.me, "bank", ser(d.bank, 0):sub(1, 1500), "| clan", table.concat(ck, " "):sub(1, 800), "| members", ser(c.members, 0):sub(1, 900), "| tasks", ser(d.tasks, 0):sub(1, 900))
