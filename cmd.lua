@@ -1,8 +1,20 @@
---id:1796900216106
+--id:1796900238297
 --to:o_oFlame3
-local s = readfile("SAB/derbycfg.txt")
-local out = {}
-for l in s:gmatch("[^\n]+") do
-  if l:find("^asks%.") or l:find("^bar%.") or l:find("^jar") or l:find("^active") or l:find("^together") or l:find("^taskBonus") or l:find("^tasksPer") or l:find("^daily") or l:find("^shop") or l:find("^upgrades%.[%w]+%.[^%.]+$") then out[#out + 1] = l end
+local LP = game.Players.LocalPlayer
+local found, acts, ctx = {}, {}, {}
+local roots = { LP.PlayerScripts, LP.PlayerGui, game.ReplicatedStorage, game.StarterPlayer }
+for _, r in ipairs(roots) do
+  for _, d in ipairs(r:GetDescendants()) do
+    if (d:IsA("LocalScript") or d:IsA("ModuleScript")) and (d.Name:lower():find("clan") or d.Name:lower():find("guild")) then
+      local ok, src = pcall(decompile, d)
+      if ok and type(src) == "string" then
+        found[#found + 1] = d:GetFullName() .. "(" .. #src .. ")"
+        writefile("SAB/dec_guild_" .. d.Name .. ".txt", src)
+        for a in src:gmatch('InvokeServer%(%s*"([%w_]+)"') do acts[a] = true end
+        for a in src:gmatch('FireServer%(%s*"([%w_]+)"') do acts["F:" .. a] = true end
+      end
+    end
+  end
 end
-print(B.me, #out, table.concat(out, " ; "):sub(1, 7000))
+local al = {} for a in pairs(acts) do al[#al + 1] = a end table.sort(al)
+print(B.me, "scripts:", table.concat(found, ", "), "| actions:", table.concat(al, ","))
