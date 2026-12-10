@@ -1,3 +1,45 @@
---id:1796945462776
---to:all
-print(B.me, "held", tostring(game.Players.LocalPlayer:GetAttribute("SquishyEquipped")), "cash", ("%.3g"):format(game.Players.LocalPlayer.MoneyValue.Value))
+--id:1796945503723
+--to:FlamedYou2
+getgenv().SAB_BOOST_TARGET = { FlamedYou2 = "GrayHairedFairy" }
+-- (Dec 10, temporary - the user's "give butters to alt and sell the butter so they have money to max out
+-- the base") On a full account: give the butter in hand - or buy the one on the pad - worth >= 1e20 to the
+-- new account named in TARGET[B.me]; that one then runs boost_sell.lua. Never a Limited.
+local TARGET = getgenv().SAB_BOOST_TARGET or {}
+local to = TARGET[B.me]
+if not to then return end
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game.Players.LocalPlayer
+local SI = require(game.ReplicatedStorage.Modules.SquishyInfo)
+local pl = game.Players:FindFirstChild(to)
+if not pl then print(B.me, "no", to) return end
+SAB.S.running = false
+local ok, err = pcall(function()
+  local held = LP:GetAttribute("SquishyEquipped")
+  if not held then
+    local p = SAB.S.plot
+    local rs = p.RolledSquishy:GetChildren()[1]
+    local info = rs and SI[rs.Name]
+    if rs and info and (tonumber(info.price) or 0) >= 1e20 and not SAB.IX.isLimited(rs.Name) and LP.MoneyValue.Value > info.price * 2 then
+      local ph = p.RolledSquishyPlaceHolder
+      local b = ph:FindFirstChild("BuyPrompt", true)
+      LP.Character.HumanoidRootPart.CFrame = ph.CFrame * CFrame.new(0, 3, 0)
+      task.wait(0.5)
+      pcall(fireproximityprompt, b)
+      local t0 = os.clock() repeat task.wait(0.2) until LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
+      held = LP:GetAttribute("SquishyEquipped")
+    end
+  end
+  if not held or SAB.IX.isLimited(held) or (tonumber(SI[held] and SI[held].price) or 0) < 1e20 then print(B.me, "nothing worth giving (" .. tostring(held) .. ")") return end
+  local th = pl.Character and pl.Character:FindFirstChild("HumanoidRootPart")
+  for i = 1, 4 do
+    LP.Character.HumanoidRootPart.CFrame = th.CFrame * CFrame.new(0, 0, -3)
+    task.wait(0.5)
+    local gp = th:FindFirstChild("GivePrompt")
+    if gp and gp.Enabled then pcall(fireproximityprompt, gp) end
+    local t0 = os.clock() repeat task.wait(0.2) until not LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 3
+    if not LP:GetAttribute("SquishyEquipped") then print(B.me, "gave", held, "to", to) return end
+  end
+  print(B.me, "could not give", held, "to", to)
+end)
+SAB.S.running = true
+if not ok then print(B.me, "error", err) end
