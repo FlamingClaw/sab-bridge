@@ -423,3 +423,9 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - v59: Link tab: no pass/Sushi texts; income/stack/Derby/guild/asks/campfire/glaze; "Team totals" card; T.peers only reads files starting t= with role= (econ.txt, markers were listed as OFFLINE accounts).
 - Trashgame6o9o earns half: MoneyMult 1 (level 0) - the money multiplier tiers are Robux products (MoneyMultTiers productIds): user's call.
 - teamtests 369.
+
+## Dec 10 05:40 - team v60: guild asks for the best butter only (sab-farm dev 4681508, live)
+- The user: ask for the best butter only (4 h cooldown leaves time to roll it), no overlapping. askPick = BESTNAME. Order on an alt: askTick before bestPass. T.askBestOpen (an ask here, not mine, not claimed by another < 60 s, not skipped after 3 failed gives) -> altTick T.askBest: Targets[BEST] kept, not in WaxOk (no glaze farm / own wax with it), not dropBest, CHURN's pad buy held (S.lastBuyAt, also set in the RolledSquishy.ChildAdded handler the moment it lands); bestPass returns at once. The asker then passes it by the usual rules (needy alt / main's free station / its glaze farm).
+- First best-butter asks go up when the earlier random-butter asks' 4 h run out (~09:10 Edmonton).
+- Advent: "Door 9 was missed. Catch it up to open it!" on every account (they were offline Dec 8-10) - catch-up not looked at (could be paid).
+- teamtests 375 (ask_best_first).
