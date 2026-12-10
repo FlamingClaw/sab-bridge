@@ -1,7 +1,3 @@
---id:1796900699327
+--id:1796900762197
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/507d3d3/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-if B.me == "o_oFlame3" then T.pet.auto = false end
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local SAB=getgenv().SAB local LP=game.Players.LocalPlayer print(B.me, "seated", tostring(SAB.CF.seat() ~= nil), "boost", tostring(LP:GetAttribute("CampfireBoost")), "| cf", tostring(SAB.CF.msg):sub(1,70), "| inc", ("%.3g"):format(LP:GetAttribute("IncomePerSecond") or 0))
