@@ -1,10 +1,6 @@
---id:1796944188146
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local ok, s = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local c = d.clan or {}
-local pd = SAB and SAB.PX and SAB.PX.data() or {}
-local A = LP:GetAttributes()
-print(B.me, "place", game.PlaceId, "plrs", #game.Players:GetPlayers(), "island", tostring(A.Island), "| team", tostring(T and T.version), "role", tostring(T and T.role), "| guild", tostring(c.name), tostring(c.tag), "lv", tostring(c.level), "xp", tostring(c.xp), "my rank", tostring(c.rank or c.role or d.role), "| gpts", tostring(d.points), "| pets", #(pd.pets or {}), "/", tostring(pd.maxOwned), "| inc", ("%.3g"):format(A.IncomePerSecond or 0), "cash", ("%.3g"):format(LP.MoneyValue.Value), "| stations", tostring(A.WaxStations), "mm", tostring(A.MoneyMult), "| upmax", tostring(T and T.up and T.up.max))
+--id:1796944254592
+--to:o_oFlame3
+local s = readfile("SAB/derbycfg.txt")
+local out = {}
+for l in s:gmatch("[^\n]+") do if l:find("^upgrades") or l:find("^bank") or l:find("^server") or l:find("^donat") or l:find("^islands") or l:find("^perks") or l:find("^roles") or l:find("^ranks") or l:find("^maxMembers") or l:find("^members") or l:find("^create") then out[#out + 1] = l end end
+print(B.me, #out, table.concat(out, " ; "):sub(1, 8000))
