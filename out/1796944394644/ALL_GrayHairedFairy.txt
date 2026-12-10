@@ -1,0 +1,11 @@
+#1796944394644 GrayHairedFairy OK in 0.13s
+GrayHairedFairy	mode	best only: funnelcake, campfire waits	| reason	rolled Sugar Butter [Common] - not ticked (sold out)	| fill	0	/	100	stack	1	/	100	| up	saving for station 3 ($1e+04)	| held	nil	| 	TEAM ASK: asked the guild for FunnelCakeButter / TEAM PETS: adopt + wish on 6 pet(s), off on 2 (not needed) / TEAM DERBY: the game asks before rolling away StarterCrate - no lever pulls for 2 min / TEAM: the pad was stuck (pad: StrawberryButter, not bought in 60 s) - pulled the lever
+
+#1796944394644 SeatOnMyPickle OK in 0.13s
+SeatOnMyPickle	mode	best only: funnelcake, campfire waits	| reason	target on pad but Buy is off	| fill	0	/	100	stack	1	/	100	| up	saving for station 3 ($1e+04)	| held	nil	| 	TEAM ASK: asked the guild for FunnelCakeButter / TEAM: campfire event - everyone to the campfire (+cash for every camper) / TEAM UP: wax station 2 for $500 - bought / TEAM PETS: adopt + wish on 6 pet(s), off on 2 (not needed)
+
+#1796944394644 YourSeniorPapi OK in 0.07s
+YourSeniorPapi	mode	best only: funnelcake, campfire waits	| reason	target on pad but Buy is off	| fill	0	/	100	stack	1	/	100	| up	saving for station 3 ($1e+04)	| held	nil	| 	TEAM PETS: adopt + wish on 7 pet(s), off on 0 (not needed) / TEAM ASK: asked the guild for FunnelCakeButter / TEAM PETS: adopt + wish on 6 pet(s), off on 2 (not needed) / TEAM DERBY: the game asks before rolling away StarterCrate - no lever pulls for 2 min
+
+#1796944394644 autofarmcash0 OK in 0.07s
+autofarmcash0	mode	best only: funnelcake, gift to wax, campfire waits	| reason	holding Funnel Cake Butter - 0 free stations	| fill	1	/	100	stack	7	/	100	| up		| held	FunnelCakeButter	| 	TEAM UP: wax station 4 for $5e+05 - no: You can't buy this one / TEAM UP: wax station 4 for $5e+05 - no: You can't buy this one / TEAM UP: wax station 4 for $5e+05 - no: You can't buy this one / TEAM UP: wax station 4 for $5e+05 - no: You can't buy this one
