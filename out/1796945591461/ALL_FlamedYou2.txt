@@ -1,0 +1,2 @@
+#1796945591461 FlamedYou2 OK in 46.48s
+FlamedYou2	error	cmd1796945591461:42: attempt to index nil with 'CFrame'
