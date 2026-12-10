@@ -1,8 +1,11 @@
---id:1796944340186
+--id:1796944354890
 --to:o_oFlame3
-local ok, s = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local function ser(t, dep) if type(t) ~= "table" then return tostring(t) end if dep > 3 then return "{..}" end local o = {} for k, v in pairs(t) do o[#o + 1] = tostring(k) .. "=" .. ser(v, dep + 1) end return "{" .. table.concat(o, ",") .. "}" end
-local c = d.clan or {}
-local ck = {} for k, v in pairs(c) do if type(v) ~= "table" then ck[#ck+1] = k .. "=" .. tostring(v):sub(1, 30) end end
-print(B.me, "bank", ser(d.bank, 0):sub(1, 1500), "| clan", table.concat(ck, " "):sub(1, 800), "| members", ser(c.members, 0):sub(1, 900), "| tasks", ser(d.tasks, 0):sub(1, 900))
+local CC = require(game.ReplicatedStorage:FindFirstChild("ClanConfig", true))
+local out = {}
+for k, v in pairs(CC) do if type(v) ~= "table" and type(v) ~= "function" then out[#out+1] = k .. "=" .. tostring(v) end end
+local lv = {}
+local L = CC.levels or CC.Levels or CC.xpLevels
+if type(L) == "table" then for i, x in ipairs(L) do lv[#lv+1] = i .. ":" .. (type(x) == "table" and ((x.xp or x.need or x.total or "?") .. "/" .. tostring(x.reward or x.perk or x.text or "")) or tostring(x)) end end
+local sh = {}
+for k, v in pairs(CC.shop or CC.Shop or {}) do if type(v) == "table" then sh[#sh+1] = tostring(v.id or k) .. "=" .. tostring(v.cost or v.price) .. ":" .. tostring(v.xp or v.text or "") end end
+print(B.me, table.concat(out, " "), "| levels", table.concat(lv, " "), "| shop", table.concat(sh, " "))
