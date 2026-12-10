@@ -1,5 +1,11 @@
 #1796945955247 GrayHairedFairy OK in 0.00s
 GrayHairedFairy	stations 3 -> 3, floors 1, packs 0, cash 8.91e+03, upgrades: saving for station 4 ($5e+05)
 
+#1796945955247 SeatOnMyPickle OK in 38.07s
+SeatOnMyPickle	stations 12 -> 24, floors 4, packs 10, cash 3.9e+23, upgrades: all 24 stations
+
+#1796945955247 YourSeniorPapi OK in 39.40s
+YourSeniorPapi	stations 12 -> 24, floors 4, packs 10, cash 3.9e+23, upgrades: all 24 stations
+
 #1796945955247 autofarmcash0 OK in 0.60s
 autofarmcash0	sold DragonfruitButter: +1.25e+11 | stations 24 -> 24, floors 4, packs 10, cash 3.9e+23, upgrades: all 24 stations
