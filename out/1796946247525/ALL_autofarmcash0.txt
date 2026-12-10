@@ -1,0 +1,11 @@
+#1796946247525 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	running	true	held	CakeButter	cash 3.9e+23	stations	24	floors	4	packs	7
+
+#1796946247525 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	running	true	held	nil	cash 3.9e+23	stations	24	floors	4	packs	10
+
+#1796946247525 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	running	true	held	nil	cash 3.9e+23	stations	24	floors	4	packs	10
+
+#1796946247525 autofarmcash0 OK in 0.00s
+autofarmcash0	running	true	held	nil	cash 3.9e+23	stations	24	floors	4	packs	10
