@@ -1,13 +1,11 @@
---id:1796900862327
---to:Trashgame6o9o
-local RS = game.ReplicatedStorage
-local out = {}
-for _, m in ipairs(RS.Modules:GetChildren()) do
-  if m:IsA("ModuleScript") and (m.Name:lower():find("mult") or m.Name:lower():find("rebirth")) then
-    local ok, t = pcall(require, m)
-    local function dump(t, p, dep) for k, v in pairs(t) do if type(v) == "table" then if dep < 3 then dump(v, p .. tostring(k) .. ".", dep + 1) end elseif type(v) ~= "function" then out[#out+1] = p .. tostring(k) .. "=" .. tostring(v):sub(1, 40) end end end
-    out[#out+1] = "## " .. m.Name
-    if ok and type(t) == "table" then dump(t, "", 0) end
-  end
-end
-print(B.me, table.concat(out, " ; "):sub(1, 3500))
+--id:1796900876403
+--to:all
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game.Players.LocalPlayer
+pcall(SAB.saveConfig)
+local ok, txt = pcall(readfile, "SAB/configs/acct_" .. LP.Name .. ".txt")
+local g = ok and txt:match("GuildXpBuy[^\n]*") or "?"
+local mem = ok and txt:match("MemLimit[^\n]*") or "?"
+local k = ok and txt:match("\nK|[^\n]*") or "?"
+local seen = {} for kk, n in pairs(T.ask.seen) do seen[#seen+1] = kk .. "=" .. n end
+print(B.me, "saved", ok, "| bool line has GuildXpBuy:", tostring(ok and txt:find("GuildXpBuy") ~= nil), "| cfg", tostring(SAB.CFG.GuildXpBuy), "| mem", mem, "| crates", tostring(k):gsub("\n", ""), "| asks seen", table.concat(seen, ","):sub(1, 200))
