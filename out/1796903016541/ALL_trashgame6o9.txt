@@ -1,0 +1,18 @@
+#1796903016541 FlamedYou2 OK in 0.33s
+FlamedYou2	inc 1.043e+22 steady 8.345e+21 cash 1.024e+27	| stack	150/150	150 FunnelCake	| glazed	9	1 Brûlée, 8 Golden	| mult: money x2	pet x1.6	friend +25%	guild +2%	daily x2 ends 0	camp nil	| derby	2283	| gpts	344	| tasks reset	1796947200	
+
+#1796903016541 Lightning_God121 OK in 0.21s
+Lightning_God121	inc 1.046e+22 steady 8.372e+21 cash 8.802e+26	| stack	150/150	150 FunnelCake	| glazed	12	12 Golden	| mult: money x2	pet x1.6	friend +25%	guild +2%	daily x2 ends 0	camp nil	| derby	2170	| gpts	417	| tasks reset	1796947200	
+
+#1796903016541 PINKYSAYSG OK in 0.26s
+PINKYSAYSG	inc 1.06e+22 steady 8.479e+21 cash 9.254e+26	| stack	150/150	150 FunnelCake	| glazed	14	12 Golden, 2 Choco	| mult: money x2	pet x1.6	friend +25%	guild +2%	daily x2 ends 0	camp nil	| derby	2167	| gpts	160	| tasks reset	1796947200	
+
+#1796903016541 Trashgame6o9o OK in 0.27s
+Trashgame6o9o	inc 5.132e+21 steady 4.105e+21 cash 4.092e+26	| stack	150/150	150 FunnelCake	| glazed	6	6 Golden	| mult: money x1	pet x1.6	friend +25%	guild +2%	daily x2 ends 0	camp nil	| derby	2182	| gpts	195	| tasks reset	1796947200	
+
+#1796903016541 o_oFlame3 OK in 0.27s
+o_oFlame3	inc 3.314e+23 steady 2.651e+23 cash 5.372e+28	| stack	150/150	145 FunnelCake, 4 PecanPie, 1 Keyboard	| glazed	44	15 Choco, 24 Golden, 5 Brûlée	| mult: money x50	pet x1	friend +25%	guild +2%	daily x2 ends 1796900499	camp nil	| derby	1293	| gpts	2490	| tasks reset	1796947200	
+DERBY guild=Poptarts score=115071 league=1 heat=true crown=false endsAt=1797040800 racers=20 | standings: 1. nil 115071; 2. nil 2684; 3. nil 245; 4. nil 44; 5. nil 28; 6. nil 20; 7. nil 12; 8. nil 3 | flags: 300:true,800:true,1600:true
+
+#1796903016541 trashgame6o9 OK in 0.26s
+trashgame6o9	inc 1.043e+22 steady 8.345e+21 cash 8.312e+26	| stack	150/150	150 FunnelCake	| glazed	11	11 Golden	| mult: money x2	pet x1.6	friend +25%	guild +2%	daily x2 ends 0	camp nil	| derby	2279	| gpts	515	| tasks reset	1796947200	
