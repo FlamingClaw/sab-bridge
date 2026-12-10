@@ -1,11 +1,10 @@
---id:1796944586010
---to:autofarmcash0,GrayHairedFairy
-local p = getgenv().SAB.S.plot
-local out = {}
-for _, st in ipairs(p.WaxStations:GetChildren()) do
-  local at = {} for k, v in pairs(st:GetAttributes()) do at[#at+1] = k .. "=" .. tostring(v):sub(1, 20) end
-  local pr = {} for _, d in ipairs(st:GetDescendants()) do if d:IsA("ProximityPrompt") then pr[#pr+1] = d.Name .. (d.Enabled and "+" or "-") .. d.ActionText end end
-  out[#out+1] = st.Name .. "{" .. table.concat(at, ",") .. "}[" .. table.concat(pr, ",") .. "]"
-end
-table.sort(out, function(a, b) return (tonumber(a:match("^%d+")) or 0) < (tonumber(b:match("^%d+")) or 0) end)
-print(B.me, "WaxStations attr", game.Players.LocalPlayer:GetAttribute("WaxStations"), "|", table.concat(out, " ; "):sub(1, 2500))
+--id:1796944657247
+--to:FlamedYou2
+local R = game.ReplicatedStorage.Remotes.ClanRequest
+local function st() local ok, s = pcall(function() return R:InvokeServer("state") end) local d = ok and (s.data or s) or {} return d.points, d.bank and d.bank.bank end
+local p0, b0 = st()
+local ok, v = pcall(function() return R:InvokeServer("bankDonate", "custom", 50) end)
+local function ser(t) if type(t) ~= "table" then return tostring(t) end local o = {} for k, x in pairs(t) do o[#o+1] = tostring(k) .. "=" .. tostring(x) end return "{" .. table.concat(o, ",") .. "}" end
+task.wait(1)
+local p1, b1 = st()
+print(B.me, "points", p0, "->", p1, "bank", b0, "->", b1, "| res", ok, ser(v))
