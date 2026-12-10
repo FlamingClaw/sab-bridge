@@ -1951,6 +1951,26 @@ S.ask_best_first = function()
   W.T.altTick()
   expect(not W.T.askBest, "skipped ask: usual rules")
 end
+S.crate_collect = function()
+  -- v61 (the user, Dec 10: "claim the butter from the crate first" - the main sat idle): a crate's prize
+  -- waiting behind a "Collect" prompt is collected once the hands are empty; the lever is not pulled
+  local W = world({ me = "o_oFlame3" })
+  local cs = new("Model", "CrateStand", W.SAB.S.plot)
+  local spot = new("Part", "Spot", cs)
+  local att = new("Attachment", "PromptAttachment", spot)
+  local pr = new("ProximityPrompt", "CratePrompt", att)
+  pr._props.Enabled, pr._props.ActionText, pr._props.ObjectText = true, "Collect", "Candy Apple Butter"
+  local fired = 0
+  pr._props._on = function() fired = fired + 1 W.me:SetAttribute("SquishyEquipped", "CandyAppleButter") end
+  W.me:SetAttribute("SquishyEquipped", "FunnelCakeButter")
+  expect(not W.T.crateCollect(), "full hands: CHURN empties them first")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  W.me:SetAttribute("AutoRollOn", true)
+  W.me:SetAttribute("AutoRollPaused", "Auto Roll paused: take the butter from your opened crate first!")
+  expect(W.T.arUnstick() == false, "the lever is not pulled for it")
+  W.T.crateCollect()
+  expect(fired == 1 and W.T.cc.last == "Candy Apple Butter" and W.T.cc.n == 1, "collected (" .. tostring(W.T.cc.last) .. ")")
+end
 S.unstick_wanted_stale = function()
   -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
   -- with the Derby pulls (Auto Roll off); a Limited never
