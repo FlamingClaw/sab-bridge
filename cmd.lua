@@ -1,5 +1,20 @@
---id:1796945773501
---to:FlamedYou2,Lightning_God121,PINKYSAYSG
+--id:1796945864232
+--to:FlamedYou2,Lightning_God121,PINKYSAYSG,GrayHairedFairy,SeatOnMyPickle,YourSeniorPapi
+local R = { GrayHairedFairy = true, SeatOnMyPickle = true, YourSeniorPapi = true }
+if R[B.me] then
+  local SAB = getgenv().SAB
+  local LP = game.Players.LocalPlayer
+  SAB.S.running = false
+  local held = LP:GetAttribute("SquishyEquipped")
+  if held and not SAB.IX.isLimited(held) then pcall(function() game.ReplicatedStorage.Remotes.SellSquishy:FireServer() end) task.wait(1) end
+  local t0 = os.clock()
+  local got
+  repeat task.wait(0.3) got = LP:GetAttribute("SquishyEquipped") until got or os.clock() - t0 > 50
+  print(B.me, "receiver: emptied", tostring(held), "got", tostring(got))
+  SAB.S.running = true
+  return
+end
+task.wait(4)
 getgenv().SAB_BOOST_TARGET = { FlamedYou2 = "GrayHairedFairy", Lightning_God121 = "SeatOnMyPickle", PINKYSAYSG = "YourSeniorPapi" }
 -- (Dec 10, temporary - the user's "give butters to alt and sell the butter so they have money to max out
 -- the base") On a full account: give the butter in hand - or buy the one on the pad - worth >= 1e20 to the
