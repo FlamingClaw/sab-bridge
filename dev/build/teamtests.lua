@@ -2042,6 +2042,18 @@ S.starter_alt = function()
   W2.T.altTick()
   expect(not W2.T.starter and W2.CFG.Best == 0, "an established one: best only")
 end
+S.best_no_taker_waxed = function()
+  -- v62: a full alt holding the best butter with nobody able to take it for 60 s waxes it itself
+  local W = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "PINKYSAYSG", free = 0, fill = 10, fcap = 100, holding = "CookieButter" } } })
+  W.T.altTick()
+  expect(not W.T.glazeHere, "first: held for an account that needs it")
+  W.T.bestPass()
+  expect(W.T.bp.noTakerSince ~= nil, "nobody to take it: noted")
+  CLOCK = CLOCK + 61
+  W.T.altTick()
+  expect(W.T.glazeHere and (W.CFG.WaxOk or {}).croissant, "after 60 s: waxed here (no Derby pulls lost)")
+end
 S.unstick_wanted_stale = function()
   -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
   -- with the Derby pulls (Auto Roll off); a Limited never
