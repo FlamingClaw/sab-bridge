@@ -1923,11 +1923,33 @@ S.guild_asks = function()
   W.T.clan.asks.rows[1].mine = true
   expect(W.T.askFor("CroissantButter") == nil, "my own ask: not answered by me")
   -- the pick: the butter seen most, never the best one or a Limited
-  W.T.ask.seen = { cookie = 9, mango = 3, croissant = 50, sushi = 50, pecanpie = 80 }
-  expect(W.T.askPick() == "CookieButter", "asks for the most seen ordinary butter, not a kept / best / Limited one (" .. tostring(W.T.askPick()) .. ")")
+  -- v60 (the user: "ask for the best butter only")
+  expect(W.T.askPick() == "CroissantButter", "asks for the best butter (" .. tostring(W.T.askPick()) .. ")")
   local Wm = world({ me = "o_oFlame3" })
   Wm.T.clan.inClan = true
   expect(not Wm.T.asksOn(), "not the main")
+end
+S.ask_best_first = function()
+  -- v60: an open ask for the best butter here takes the one on the pad / in hand before passing it on,
+  -- glaze farming or dropping it; CHURN does not buy or wax it meanwhile
+  local W = world({ best = true, stations = 24, busy = 0, pad = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 24, fill = 150, fcap = 150 } } })
+  W.T.clan.inClan = true
+  W.T.clan.asks = { nextAt = 0, points = 25, rows = { { id = "b1", u = 999, n = "Pinky", b = "CroissantButter", here = true } } }
+  W.T.altTick()
+  expect(W.T.askBest == true and not W.T.dropBest, "kept for the ask")
+  expect(W.CFG.Targets.croissant == true and not (W.CFG.WaxOk or {}).croissant, "not waxed here meanwhile (no glaze farm)")
+  expect((W.SAB.S.lastBuyAt or 0) > os.clock(), "CHURN's buy held off (askTick buys it)")
+  expect(W.T.bestPass() == false and not W.givenTo, "bestPass leaves it to the ask")
+  -- another alt already went for it: back to the usual rules
+  FS["SAB/team_asks/b1.txt"] = "Lightning_God121 " .. os.time()
+  W.T.altTick()
+  expect(not W.T.askBest and W.T.glazeHere and (W.CFG.WaxOk or {}).croissant, "claimed by another: glaze farm as usual")
+  FS["SAB/team_asks/b1.txt"] = nil
+  -- an asker that cannot take it three times is skipped
+  W.T.ask.skip.b1 = true
+  W.T.altTick()
+  expect(not W.T.askBest, "skipped ask: usual rules")
 end
 S.unstick_wanted_stale = function()
   -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
