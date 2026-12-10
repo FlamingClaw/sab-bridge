@@ -1,0 +1,121 @@
+#1796944326121 o_oFlame3 OK in 0.04s
+o_oFlame3	    -- Line: 153
+    -- upvalues: GuildBank (val), GuildServerUpgrade (val), ClanConfig (val)
+    -- types: a1: string, a2: number
+    if GuildBank.maxLevel(a1) <= a2 then
+        return (("%* (max)"):format((GuildBank.upgradeText(a1, a2))))
+    end
+    if a1 == GuildServerUpgrade.item.id then
+        return GuildServerUpgrade.arrowText(a2)
+    end
+    local v1 = a2 + 1
+    if a1 == "members" then
+        return (("%* → %* members"):format(ClanConfig.maxMembers + a2, ClanConfig.maxMembers + v1))
+    end
+    if a1 == "vices" then
+        return (("%* → %* Vice Captains"):format(ClanConfig.maxBakers + a2, ClanConfig.maxBakers + v1))
+    end
+    if a1 == "luck" then
+        local luckEvery = GuildBank.luckEvery
+        if a2 == 0 then
+----
+            v6 = "Running"
+        end
+    end
+    if v6 == nil then
+        v2 = v3.cost - a5.bank
+        if not (v2 > 0) then
+            v5 = true
+            v6 = ("Buy ⭐ %*"):format((commas(v3.cost)))
+        else
+            v5 = false
+            v6 = ("Need ⭐ %* more"):format((u50.short(v2)))
+        end
+    end
+    a1.BuyButton.Visible = a5.captain
+    a1.CaptainOnly.Visible = not a5.captain
+    a1.CaptainOnly.Text = v7
+    setButton(a1.BuyButton, v5, v6)
+end
+local function rowAt(a1, a2) -- Line: 389; upvalues: List (val), Row (val); types: a1: string, a2: number
+----
+        end
+    end
+    if v6 == nil then
+        v2 = v3.cost - a5.bank
+        if not (v2 > 0) then
+            v5 = true
+            v6 = ("Buy ⭐ %*"):format((commas(v3.cost)))
+        else
+            v5 = false
+            v6 = ("Need ⭐ %* more"):format((u50.short(v2)))
+        end
+    end
+    a1.BuyButton.Visible = a5.captain
+    a1.CaptainOnly.Visible = not a5.captain
+    a1.CaptainOnly.Text = v7
+    setButton(a1.BuyButton, v5, v6)
+end
+local function rowAt(a1, a2) -- Line: 389; upvalues: List (val), Row (val); types: a1: string, a2: number
+    local v1 = List:FindFirstChild(a1)
+----
+    end
+    u185 = false
+end
+function u218.buy(a1)
+    -- Line: 645
+    -- upvalues: shownBank (val), u50 (val), GuildBank (val), commas (val), u187 (val), render (val)
+    -- types: a1: string
+    local v1 = shownBank(u50.state.bank)
+    local v2, v3 = GuildBank.parse(a1)
+    if v1 and v2 then
+        local v4 = {up = v1.up}
+        local v5 = GuildBank.nextBuy(a1, v4)
+        local v6 = nil
+        if not v1.captain then
+            v6 = "Only the Captain can spend the bank."
+        elseif v5.maxed then
+            v6 = "That's maxed already!"
+        else
+            local v7
+----
+            end
+        end
+        if v6 then
+            u50.alert(v6)
+            return
+        end
+        local u79 = {cardId = a1, kind = v2, id = v3.id}
+        u79.cost = GuildBank.nextBuy(a1, v4).cost
+        u79.level = GuildBank.level(v4, v3.id) + 1
+        u79.name = GuildBank.buyName(a1, v4)
+        u79.at = os.clock()
+        table.insert(u187, u79)
+        render(u50.state)
+        task.spawn(function() -- Line: 688; upvalues: u50 (upval), a1 (val), u79 (val), u187 (upval), render (upval)
+            local v1 = u50.request("bankBuy", a1)
+            if v1.ok then
+                u79.done = true
+                u79.at = os.clock()
+                return
+----
+                            task.delay(
+                                4,
+                                function() -- Line: 65; upvalues: u136 (upval), u5 (val), Rules (upval), Text (upval)
+                                    if u136 == u5 then
+                                        Rules.Text = Text
+                                    end
+                                end
+                            )
+                        end
+                        if u6.choice == "custom" then
+                            u126.Text = ""
+                        end
+                    end,
+                },
+                "bankDonate",
+                u6.choice,
+                u6.amount
+            )
+        end
+----
