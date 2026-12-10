@@ -1,11 +1,31 @@
---id:1796945346293
---to:all
-local G = getgenv()
-local SAB, T = G.SAB, G.SAB_TEAM
-local errs, churnErr = 0, 0
-for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local last = ""
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
-local d = SAB.PX.data()
-print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
-  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
+--id:1796945394269
+--to:autofarmcash0
+-- (Dec 10, the user: "U can give butters to alt and sell the butter so they have money to max out the
+-- base ... a temporary thing to help max bases" - a one-off, not in CHURN / team.lua.) On a NEW account:
+-- sell the butter in hand (never a Limited), then buy stations / floors / stack packs while the cash lasts.
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game.Players.LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+local out = {}
+local held = LP:GetAttribute("SquishyEquipped")
+local m0 = LP.MoneyValue.Value
+if held and held ~= "" and not SAB.IX.isLimited(held) then
+  SAB.S.running = false
+  task.wait(0.3)
+  pcall(function() RS.Remotes.SellSquishy:FireServer() end)
+  local t0 = os.clock()
+  repeat task.wait(0.2) until not LP:GetAttribute("SquishyEquipped") or os.clock() - t0 > 4
+  out[#out + 1] = ("sold %s: +%.3g"):format(held, LP.MoneyValue.Value - m0)
+end
+local before = LP:GetAttribute("WaxStations")
+for i = 1, 60 do
+  T.up.at = 0
+  local b0 = T.up.bought
+  pcall(T.upgrades)
+  if T.up.bought == b0 then break end
+  task.wait(1.5)
+end
+SAB.S.running = true
+out[#out + 1] = ("stations %s -> %s, floors %s, packs %s, cash %.3g, upgrades: %s"):format(tostring(before), tostring(LP:GetAttribute("WaxStations")),
+  tostring(SAB.S.plot:GetAttribute("FloorsUnlocked")), tostring(LP:GetAttribute("StackPacks")), LP.MoneyValue.Value, tostring(T.up.msg))
+print(B.me, table.concat(out, " | "))
