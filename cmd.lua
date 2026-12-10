@@ -1,7 +1,10 @@
---id:1796900434549
---to:FlamedYou2,o_oFlame3
-local ok, st = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(st) == "table" and (st.data or st) or {}
-local function ser(t, dep) if type(t) ~= "table" then return tostring(t) end if dep > 3 then return "{..}" end local o = {} for k, v in pairs(t) do o[#o + 1] = tostring(k) .. "=" .. ser(v, dep + 1) end return "{" .. table.concat(o, ",") .. "}" end
-local keys = {} for k in pairs(d) do keys[#keys + 1] = k end
-print(B.me, "keys", table.concat(keys, ","), "| asks", ser(d.asks, 0):sub(1, 900), "| bar", ser(d.bar, 0):sub(1, 400), "| points", tostring(d.points), "| goal", ser(d.goal, 0):sub(1, 200))
+--id:1796900484159
+--to:all
+local SAB = getgenv().SAB
+local PI = SAB.PX.info()
+local out = {}
+for n, p in pairs(PI.Pets) do if n:lower():find("seahorse") or n:lower():find("nebula") then local b = p.boost or {} out[#out+1] = n .. " r=" .. tostring(p.rarity) .. " price=" .. tostring(p.price) .. " kind=" .. tostring(b.kind) .. " v=" .. tostring(b.value) .. " shop=" .. tostring(p.shop or p.inShop or p.buyable) end end
+local d = SAB.PX.data()
+local c = {} for _, p in ipairs(d.pets or {}) do if p.name:lower():find("seahorse") then local k = (p.variant ~= "" and p.variant or "N") c[k] = (c[k] or 0) + 1 end end
+local cs = {} for k, v in pairs(c) do cs[#cs+1] = k .. "=" .. v end
+print(B.me, table.concat(out, " ; "), "| mine:", table.concat(cs, ","), "| pets", #(d.pets or {}), "/", tostring(d.maxOwned))
