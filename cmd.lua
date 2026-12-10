@@ -1,8 +1,6 @@
---id:1796903259726
---to:all
-local RS = game.ReplicatedStorage
-local function st() local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) local d = ok and type(s) == "table" and (s.data or s) or {} local dd = (d.gw or {}).derby or {} return tonumber(dd.mine) or 0, tonumber(dd.score) or 0 end
-local m0, s0 = st()
-task.wait(60)
-local m1, s1 = st()
-print(B.me, "mine +", m1 - m0, "/60s | guild score", s1, "+", s1 - s0)
+--id:1796903355004
+--to:o_oFlame3
+local s = readfile("SAB/derbycfg.txt")
+local out = {}
+for l in s:gmatch("[^\n]+") do local ll = l:lower() if (ll:find("xp") or ll:find("level")) and not ll:find("cmdr") and not ll:find("^shop") and not ll:find("^shopdaily") then out[#out + 1] = l end end
+print(B.me, #out, table.concat(out, " ; "):sub(1, 6000))
