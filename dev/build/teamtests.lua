@@ -327,6 +327,7 @@ local function world(o)
   local chunk, err = loadfile(FILE)
   assert(chunk, err)
   W.T = chunk()
+  if OLD_EXOTIC and W.T then W.T.NOBUY = {} end -- (tests of the pre-v62 Exotic flow)
   return W
 end
 
@@ -585,6 +586,7 @@ end
 local function lastTrade() for i = #SPAWNED, 1, -1 do local a = SPAWNED[i].a[1] if type(a) == "table" and a.alt then return a end end end
 
 S.pet_trade_fullest_first = function()
+  OLD_EXOTIC = true
   local full = { { "1", "Eagle" }, { "2", "Eagle" } }
   for i = 3, 60 do full[#full + 1] = { tostring(i), "Rock" .. i } end
   local half = {}
@@ -601,6 +603,7 @@ S.pet_trade_fullest_first = function()
 end
 
 S.pet_trade_biggest_otherwise = function()
+  OLD_EXOTIC = true
   local a, b = {}, {}
   for i = 1, 2 do a[#a + 1] = { "a" .. i, "Eagle" } end
   for i = 1, 5 do b[#b + 1] = { "b" .. i, "Eagle" } end
@@ -614,6 +617,7 @@ S.pet_trade_biggest_otherwise = function()
 end
 
 S.pet_spare_bigs_off_plan_go_to_main = function()
+  OLD_EXOTIC = true
   -- FlamedYou2's plan is Goat only; it holds a spare Big Eagle (a target: the main's plan) and a team Big Eagle
   local W = world({ me = "o_oFlame3", dream = { Eagle = true }, myPets = { pets = {}, maxOwned = 210 },
     peers = { { name = "FlamedYou2", plan = "Eagle", goal = "Goat:0/2/0", pets = 3,
@@ -857,6 +861,7 @@ local function mainPets(list, teams) return { pets = list, teams = teams or {}, 
 local function soldSet(W) local t = {} for _, id in ipairs(W.soldIds or {}) do t[id] = true end return t end
 
 S.econ_sells_low_spares = function()
+  OLD_EXOTIC = true
   -- the main: a Huge Kangaroo in its team (its plan wants 1), 3 more Huge + a Big spare; 2 Huge Goats in team
   -- (plan 2) and 4 spare Bigs; a spare Big Eagle (Exotic). An alt: a plain Kangaroo nobody plans.
   local W = world({ me = "o_oFlame3",
@@ -912,6 +917,7 @@ S.econ_wanted_when_short = function()
 end
 
 S.econ_low_first = function()
+  OLD_EXOTIC = true
   -- v51: while a pet below Exotic is short anywhere, no Exotic / Cosmic is wanted (adopted / wished)
   local W = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge") }, { { name = "farm", pets = { "t1" } } }),
     goals = { Kitsune = { [""] = 0, Big = 0, Huge = 1 } },
@@ -986,6 +992,7 @@ S.pet_ticks_follow_wanted = function()
 end
 
 S.fuse_high_stock_not_low = function()
+  OLD_EXOTIC = true
   local W = world({ me = "o_oFlame3",
     myPets = mainPets({ P("k1", "Kangaroo", "Big"), P("k2", "Kangaroo", "Big"), P("k3", "Kangaroo", "Big"), P("e1", "Eagle", "Big"), P("e2", "Eagle", "Big"), P("e3", "Eagle", "Big") }) })
   W.T.econ = W.T.econCompute()
@@ -1010,6 +1017,7 @@ S.designate_shortfall_huge = function()
 end
 
 S.trade_sends_move_list = function()
+  OLD_EXOTIC = true
   local W = world({ me = "o_oFlame3", myPets = mainPets({}),
     peers = { { name = "FlamedYou2", goal = "", pets = 3, petsJson = petsJ({ { "f1", "Eagle" }, { "f2", "Eagle", "Big" }, { "f3", "Kangaroo" } }, { { "f2" } }) } } })
   W.T.econ = W.T.econCompute()
@@ -1140,13 +1148,12 @@ S.seahorse_goals = function()
       goalAlt(bigAlt("trashgame6o9", 20, { { "t1", "NebulaSeahorse", "Huge" }, { "t2", "NebulaSeahorse", "Huge" }, { "t3", "NebulaSeahorse", "Huge" }, { "t4", "NebulaSeahorse", "Huge" },
         { "t5", "NebulaSeahorse", "Huge" }, { "t6", "NebulaSeahorse", "Huge" }, { "t7", "NebulaSeahorse", "Huge" } }), "NebulaSeahorse:0/0/7") } })
   W2.T.econ = W2.T.econCompute()
-  expect(not W2.T.econ.wanted.NebulaSeahorse, "all goals met: no more bought")
-  local d2 = W2.T.designate(W2.T.inventory(W2.myPets), {})
-  local n2 = 0 for _, x in ipairs(d2) do if x.name == "NebulaSeahorse" then n2 = n2 + 1 end end
-  expect(n2 == 0, "nothing handed out")
-  expect(not W2.T.mainFuse(), "the copies are not fused into another Huge")
+  -- v62 (the user, Dec 10: "no cap just keep making huge of seahorse and whales"): the goals are minimums
+  expect(W2.T.econ.wanted.NebulaSeahorse or W2.T.econ.lowFirst, "all goals met: still bought (no cap; after the lower pets' shortfalls)")
+  expect(W2.T.mainFuse(), "the copies are fused on into more Huges")
 end
 S.exotic_flow_main = function()
+  OLD_EXOTIC = true
   local W = world({ me = "o_oFlame3", myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("s1", "Snail", "Huge") }),
     peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Huge" } }), bigAlt("PINKYSAYSG", 5) } })
   W.T.econ = W.T.econCompute()
@@ -1223,6 +1230,7 @@ S.main_cap_whales_past_200 = function()
   expect(exo == 20 and wh == 0, "only Huge whales stay past 200: 20 Exotic Huges out, no whale (" .. exo .. "/" .. wh .. ")")
 end
 S.main_cap_intake = function()
+  OLD_EXOTIC = true
   local W = world({ me = "o_oFlame3", myPets = mainWith(200, 0, 0),
     peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Big" } }) } })
   W.T.econ = W.T.econCompute()
@@ -1231,6 +1239,7 @@ S.main_cap_intake = function()
   expect(mv.fb and mv.fw, "its Exotic Big (to be fused) and a whale still come")
 end
 S.mainstock_alt_moves = function()
+  OLD_EXOTIC = true
   local W = world({ flow = "alts", me = "o_oFlame3", myPets = mainPets({}),
     peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Huge" } }) } })
   W.T.econ = W.T.econCompute()
@@ -1971,6 +1980,68 @@ S.crate_collect = function()
   W.T.crateCollect()
   expect(fired == 1 and W.T.cc.last == "Candy Apple Butter" and W.T.cc.n == 1, "collected (" .. tostring(W.T.cc.last) .. ")")
 end
+S.exotic_no_buy = function()
+  -- v62 (the user, Dec 10): Exotics are never bought or gathered; regular / Big ones are removed, Huges kept
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("eh", "Eagle", "Huge"), P("eb", "Eagle", "Big"), P("e1", "Eagle"), P("w1", "StarWhale") }),
+    peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Big" } }) } })
+  expect(W.T.noBuy("Eagle") and not W.T.noBuy("StarWhale"), "Exotic yes, Cosmic no")
+  W.T.econ = W.T.econCompute()
+  expect(not W.T.econ.wanted.Eagle, "no Exotic wanted")
+  local mv = {} for _, id in ipairs(W.T.econ.move.FlamedYou2 or {}) do mv[id] = true end
+  expect(not mv.fe, "an alt's Exotic Big is not gathered at the main")
+  W.T.sellOn = true
+  local sold
+  W.SAB.PX.call = function(what, a) if what == "sellMany" then sold = a.ids end return { ok = true } end
+  W.T.exoPurge()
+  local s = {} for _, id in ipairs(sold or {}) do s[id] = true end
+  expect(s.eb and s.e1 and not s.eh and not s.w1, "the regular and Big Exotic sold, the Huge and the Cosmic kept (" .. table.concat(sold or {}, ",") .. ")")
+end
+S.guild_bank = function()
+  -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
+  local W = world({})
+  W.T.clan.inClan = true
+  W.T.clan.level = 1
+  W.T.clan.bank = { bank = 0, up = {}, captain = false }
+  expect(W.T.bankNeed(W.T.clan) == 0, "level 1: nothing to save for yet")
+  W.T.clan.level = 3
+  expect(W.T.bankNeed(W.T.clan) == 12000, "level 3: the four level-4 upgrades (" .. W.T.bankNeed(W.T.clan) .. ")")
+  W.T.clan.level = 4
+  W.T.clan.bank.up = { money = 1 }
+  expect(W.T.bankNeed(W.T.clan) == 9000, "money 1 bought: 9000")
+  -- an alt donates while the bank is behind, and does not shop meanwhile
+  W.T.clan.points = 700
+  W.T.clan.bank.bank = 1000
+  CALLS = {}
+  W.T.guildBank()
+  local don
+  for _, c in ipairs(CALLS) do if c.name == "ClanRequest" and c.args[1] == "bankDonate" then don = c.args[3] end end
+  expect(don == 700 and W.T.bankDonating, "donated all 700 (" .. tostring(don) .. ")")
+  -- the Captain buys at the gate, Money first
+  local Wm = world({ me = "o_oFlame3" })
+  Wm.T.clan.inClan, Wm.T.clan.level, Wm.T.clan.count = true, 4, 10
+  Wm.T.clan.bank = { bank = 3500, up = {}, captain = true }
+  CALLS = {}
+  Wm.T.guildBank()
+  local bought
+  for _, c in ipairs(CALLS) do if c.name == "ClanRequest" and c.args[1] == "bankBuy" and not bought then bought = c.args[2] end end
+  expect(bought == "up:money", "the Captain buys Guild Money 1 (" .. tostring(bought) .. ")")
+  local Wl = world({ me = "o_oFlame3" })
+  Wl.T.clan.inClan, Wl.T.clan.level, Wl.T.clan.count = true, 3, 10
+  Wl.T.clan.bank = { bank = 9000, up = {}, captain = true }
+  CALLS = {}
+  Wl.T.guildBank()
+  local b2 for _, c in ipairs(CALLS) do if c.name == "ClanRequest" and c.args[1] == "bankBuy" then b2 = c.args[2] end end
+  expect(b2 == nil, "below the gate (level 3): nothing (10 members fit 2 islands)")
+end
+S.starter_alt = function()
+  -- v62: a new account (cash and an hour of income below the best butter's price) climbs with UPGRADES
+  local W = world({ best = true, cash = 1000, stations = 2, busy = 0, noGuild = true })
+  W.T.altTick()
+  expect(W.T.starter == true and W.CFG.Best == 4, "a new account: Best = UPGRADES (" .. tostring(W.CFG.Best) .. ")")
+  local W2 = world({ best = true, cash = 1e30, stations = 24, busy = 0, noGuild = true })
+  W2.T.altTick()
+  expect(not W2.T.starter and W2.CFG.Best == 0, "an established one: best only")
+end
 S.unstick_wanted_stale = function()
   -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
   -- with the Derby pulls (Auto Roll off); a Limited never
@@ -2022,7 +2093,9 @@ table.sort(names)
 for _, n in ipairs(names) do
   if not only or only == n then
     local p0, f0 = R.pass, R.fail
+    OLD_EXOTIC = nil
     local ok, err = pcall(S[n])
+    OLD_EXOTIC = nil
     if not ok then R.fail = R.fail + 1 print("  ERROR in " .. n .. ": " .. tostring(err)) end
     print(("== %s: %d passed, %d failed"):format(n, R.pass - p0, R.fail - f0))
   end
