@@ -429,3 +429,8 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - First best-butter asks go up when the earlier random-butter asks' 4 h run out (~09:10 Edmonton).
 - Advent: "Door 9 was missed. Catch it up to open it!" on every account (they were offline Dec 8-10) - catch-up not looked at (could be paid).
 - teamtests 375 (ask_best_first).
+
+## Dec 10 12:45 - team v61: a crate prize left waiting is collected (sab-farm dev a2dd7f9, live)
+- Main idle again: AutoRollPaused "Auto Roll paused: take the butter from your opened crate first!" - a Carnival Crate opened (by the game's Auto Roll, crates:CarnivalCrate in its rules) while the hands were full keeps its prize behind CrateStand.Spot.PromptAttachment.CratePrompt (ActionText "Collect", ObjectText = the butter). CHURN only scans that prompt for crates to OPEN (CR.wanted(title)), arUnstick's lever pulls did nothing.
+- T.crateCollect (every account, not during the campfire): empty hands -> stand at the Spot, fire the prompt; CHURN then handles the butter. arUnstick skips while T.cratePrize(). Live: collected the Candy Apple, Auto Roll running again.
+- teamtests 378 (crate_collect).
