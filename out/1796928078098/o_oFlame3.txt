@@ -1,0 +1,2 @@
+#1796928078098 o_oFlame3 OK in 3.66s
+o_oFlame3	files	CrateHandler	| acts		| CRATE	ours=false fails=0 quietUntil=1796886487.526397 byYou=false GIVEUP=600 title=Carnival Crate told=Bake Shop Crate1796885669.8767 win=Panel replaying=false openedAt=0 rolled=CarnivalCrate nearFails=0 waiting=false scanAt=1796902885.6306956 on=false ignoreUntil=0 at=1796888376.8841982 heldAt=1796902793.2628577 summonFails=0 rolledAt=1796886054.4607034 lastFail=1796884832.0755587
