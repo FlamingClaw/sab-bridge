@@ -1510,6 +1510,7 @@ end
 S.fill_pad_waits = function()
   local W = world({ best = true, stations = 24, busy = 4, noGuild = true, pad = "CroissantButter", stack = stackOf(150, "CroissantButter"),
     peers = { { name = "o_oFlame3", role = "main", free = 0 }, { name = "PINKYSAYSG", free = 3, fill = 150 } } })
+  GENV.SAB_TEAM_ALTGLAZE = false -- (the rule before v59's glaze farm on full alts)
   W.T.altTick()
   W.T.bestPass()
   expect(W.T.bp.held == true and (W.SAB.S.lastBuyAt or 0) > os.clock(), "nobody can take it: CHURN's buy is held off (it stays on the pad)")
@@ -1616,6 +1617,7 @@ S.pause_alts_roll_on = function()
   -- v57 (Dec 8): every account full of the best, the main too: nobody will take it - rolled past, sold
   local W5 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
     peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 24, fill = 150, fcap = 150 } } })
+  GENV.SAB_TEAM_ALTGLAZE = false
   W5.T.altTick()
   expect(W5.T.dropBest == true and W5.CFG.Targets.croissant == nil, "everyone full: the best is not kept on a full alt")
   local W6 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
@@ -1707,6 +1709,7 @@ S.housekeep = function()
   local saved
   W.SAB.saveConfig = function(n) saved = n end
   W.SAB.CFG.MemLimit = 1200
+  FS["SAB/team/gxp_on_" .. W.T.me .. ".txt"] = "done" -- (v59's one-time guild XP switch already made)
   W.T.housekeep()
   expect(W.SAB.CFG.MemLimit == 1600, "memory limit 1600")
   expect(saved == nil, "not saved in the first 2 min")
@@ -1809,16 +1812,72 @@ S.derby_pull = function()
   W.SAB.QX.pullLeft = 3
   W.SAB.QX.pull()
   expect(origPulls == 1, "a lever quest open: CHURN's own pull")
-  expect(W.SAB.CF.due() == false and origCF == 0, "campfire skipped")
+  expect(W.SAB.CF.due() == true and origCF == 1, "v59: the campfire is CHURN's own again (it comes first)")
   -- a reloaded team.lua wraps the originals again, not the last wrapper
   W.SAB.QX._dpT = nil
   W.T.derbyHooks()
   W.SAB.QX.pullLeft = 3
   W.SAB.QX.pull()
   expect(origPulls == 2, "the original still reached after a second install")
-  GENV.SAB_TEAM_DERBYPULL = false
-  expect(W.SAB.CF.due() == true and origCF == 1, "off: the campfire again")
-  GENV.SAB_TEAM_DERBYPULL = nil
+
+end
+S.alt_glaze_farm = function()
+  -- v59 (the user, Dec 10: "if the alts are already maxed, let them place butters still to farm for glaze
+  -- if the main has all stations full")
+  local W = world({ best = true, stations = 24, busy = 0, noGuild = true, pad = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 24, fill = 150, fcap = 150 } } })
+  W.T.altTick()
+  expect(W.T.glazeHere == true and not W.T.dropBest, "full alt, every main station busy: glaze farm here")
+  expect(W.CFG.Targets.croissant == true and W.CFG.WaxOk and W.CFG.WaxOk.croissant == true, "the best kept and waxed here")
+  expect(not W.T.bestPass() and not W.T.bp.held, "CHURN buys it off the pad (no pad hold)")
+  expect(W.T.mode:find("glaze-farming", 1, true) ~= nil, "mode says so (" .. tostring(W.T.mode) .. ")")
+  -- the main has a free station: it glaze-farms first, the alt passes the best to it
+  local W2 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 2, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 24, fill = 150, fcap = 150 } } })
+  W2.T.altTick()
+  expect(not W2.T.glazeHere and (W2.CFG.WaxOk == nil or not W2.CFG.WaxOk.croissant), "main has room: not waxed on the alt")
+  W2.T.bestPass()
+  expect(W2.givenTo and W2.givenTo[1] == "o_oFlame3:CroissantButter", "passed to the main (" .. tostring(W2.givenTo and W2.givenTo[1]) .. ")")
+  -- an alt still short of them comes first
+  local W3 = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 5, fill = 100, fcap = 150 } } })
+  W3.T.altTick()
+  W3.T.bestPass()
+  expect(W3.givenTo and W3.givenTo[1] == "PINKYSAYSG:CroissantButter", "to the alt still short of them first")
+  -- no station of its own free: not glaze-farmed here
+  local W4 = world({ best = true, stations = 24, busy = 24, noGuild = true, stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174, fcap = 150 } } })
+  W4.T.altTick()
+  expect(not W4.T.glazeHere, "every station of its own busy: no")
+end
+S.camp_first = function()
+  -- v59 (the user, Dec 10: "when the campfire event happens, the accounts should go to it ... make
+  -- campfire be priority")
+  local W = world({ best = true, stations = 24, busy = 0, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 2, fill = 174, fcap = 150 } } })
+  W.T.campFirst = true
+  W.me:SetAttribute("SeatedTest", true)
+  local left = 0
+  W.RS.Remotes:FindFirstChild("LeaveSeat")
+  CALLS = {}
+  W.T.altTick()
+  for _, c in ipairs(CALLS) do if c.name == "LeaveSeat" then left = left + 1 end end
+  expect(left == 0, "nothing of the team stands it up while the campfire burns")
+  W.T.campFirst = false
+end
+S.gxp_alts_on = function()
+  -- v59 (the user, Dec 10: "re-enable the guild exp upgrade auto buy by the alts only")
+  local W = world({})
+  W.SAB.CFG.GuildXpBuy = false
+  W.T.housekeep()
+  expect(W.SAB.CFG.GuildXpBuy == true and FS["SAB/team/gxp_on_" .. W.T.me .. ".txt"], "an alt: switched on once, remembered")
+  W.SAB.CFG.GuildXpBuy = false
+  W.T.housekeep()
+  expect(W.SAB.CFG.GuildXpBuy == false, "switched off by hand afterwards: stays off")
+  local Wm = world({ me = "o_oFlame3" })
+  Wm.SAB.CFG.GuildXpBuy = true
+  Wm.T.housekeep()
+  expect(Wm.SAB.CFG.GuildXpBuy == false, "never on the main")
 end
 S.unstick_wanted_stale = function()
   -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
