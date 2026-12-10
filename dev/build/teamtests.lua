@@ -133,7 +133,7 @@ function HttpService.JSONEncode() return "{}" end
 PETINFO = { Rarities = { "Common", "Rare", "Epic", "Legendary", "Mythic", "Exotic", "Cosmic" }, Pets = {
   Kangaroo = { rarity = "Rare", price = 22e6 }, Goat = { rarity = "Epic", price = 55e7 }, Capybara = { rarity = "Epic", price = 35e7 },
   BobaAxolotl = { rarity = "Legendary", price = 7e9 }, Unicorn = { rarity = "Mythic", price = 8e10 }, Kitsune = { rarity = "Mythic", price = 16e10 },
-  Parrot = { rarity = "Mythic", price = 14e10 }, Eagle = { rarity = "Exotic", price = 3e14 }, Snail = { rarity = "Exotic", price = 22e13 }, StarWhale = { rarity = "Cosmic", price = 9e17 } } }
+  Parrot = { rarity = "Mythic", price = 14e10 }, Eagle = { rarity = "Exotic", price = 3e14 }, Snail = { rarity = "Exotic", price = 22e13 }, StarWhale = { rarity = "Cosmic", price = 9e17 }, NebulaSeahorse = { rarity = "Cosmic", price = 1e18 } } }
 -- one world per test
 local SI = {
   SushiButter = { rarity = "Dotonbori", price = 1e18, income = 16 },
@@ -1118,6 +1118,34 @@ S.derby_team_score = function()
   expect(sc("StarWhale", "Capybara", "Kitsune") > sc("Kitsune", "Eagle", "Elephant"), "over the old luck team")
   expect(sc("Capybara", "Capybara", "Kitsune") < best, "the whale counts")
 end
+S.seahorse_goals = function()
+  -- v59 (the user, Dec 10): a Huge Nebula Seahorse on every account, 7 on one alt (trashgame6o9), never more
+  local Wa = world({ me = "trashgame6o9" })
+  expect(Wa.T.goalText():find("NebulaSeahorse:0/0/7", 1, true), "trashgame6o9 asks for 7 (" .. Wa.T.goalText() .. ")")
+  local Wb = world({ me = "PINKYSAYSG" })
+  expect(Wb.T.goalText():find("NebulaSeahorse:0/0/1", 1, true), "another alt for 1")
+  -- the main: 2 Huge, every alt short: one each out, the main keeps its 1; wanted while short
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("h1", "NebulaSeahorse", "Huge"), P("h2", "NebulaSeahorse", "Huge") }),
+    peers = { goalAlt(bigAlt("FlamedYou2", 10), "NebulaSeahorse:0/0/1"), goalAlt(bigAlt("trashgame6o9", 10), "NebulaSeahorse:0/0/7") } })
+  W.T.econ = W.T.econCompute()
+  expect(W.T.econ.wanted.NebulaSeahorse, "wanted while short")
+  local d = W.T.designate(W.T.inventory(W.myPets), {})
+  local n = 0 for _, x in ipairs(d) do if x.name == "NebulaSeahorse" then n = n + 1 end end
+  expect(n == 1, "one Huge out, the main keeps its own (" .. n .. ")")
+  -- every goal met: not wanted, nothing more fused or handed out
+  local l = { P("m1", "NebulaSeahorse", "Huge") }
+  for i = 1, 9 do l[#l + 1] = P("c" .. i, "NebulaSeahorse") end
+  local W2 = world({ me = "o_oFlame3", myPets = mainPets(l),
+    peers = { goalAlt(bigAlt("FlamedYou2", 10, { { "f1", "NebulaSeahorse", "Huge" } }), "NebulaSeahorse:0/0/1"),
+      goalAlt(bigAlt("trashgame6o9", 20, { { "t1", "NebulaSeahorse", "Huge" }, { "t2", "NebulaSeahorse", "Huge" }, { "t3", "NebulaSeahorse", "Huge" }, { "t4", "NebulaSeahorse", "Huge" },
+        { "t5", "NebulaSeahorse", "Huge" }, { "t6", "NebulaSeahorse", "Huge" }, { "t7", "NebulaSeahorse", "Huge" } }), "NebulaSeahorse:0/0/7") } })
+  W2.T.econ = W2.T.econCompute()
+  expect(not W2.T.econ.wanted.NebulaSeahorse, "all goals met: no more bought")
+  local d2 = W2.T.designate(W2.T.inventory(W2.myPets), {})
+  local n2 = 0 for _, x in ipairs(d2) do if x.name == "NebulaSeahorse" then n2 = n2 + 1 end end
+  expect(n2 == 0, "nothing handed out")
+  expect(not W2.T.mainFuse(), "the copies are not fused into another Huge")
+end
 S.exotic_flow_main = function()
   local W = world({ me = "o_oFlame3", myPets = mainPets({ P("e1", "Eagle", "Huge"), P("e2", "Eagle", "Huge"), P("s1", "Snail", "Huge") }),
     peers = { bigAlt("FlamedYou2", 10, { { "fe", "Eagle", "Huge" }, { "fb", "Eagle", "Big" }, { "fw", "StarWhale", "Huge" } }), bigAlt("PINKYSAYSG", 5) } })
@@ -1878,6 +1906,28 @@ S.gxp_alts_on = function()
   Wm.SAB.CFG.GuildXpBuy = true
   Wm.T.housekeep()
   expect(Wm.SAB.CFG.GuildXpBuy == false, "never on the main")
+end
+S.guild_asks = function()
+  -- v59: a guildmate here asked for the butter on my pad: the lever waits, it is answered
+  local W = world({ pad = "CroissantButter" })
+  W.T.clan.inClan = true
+  W.T.clan.asks = { nextAt = 0, points = 25, rows = { { id = "a1", u = 999, n = "Pinky", b = "CroissantButter", here = true } } }
+  expect(W.T.askFor("CroissantButter") ~= nil, "the ask is found")
+  expect(W.T.askFor("SushiButter") == nil, "not for another butter")
+  W.SAB.CFG.Help, W.SAB.CFG.Collect = false, false
+  W.me:SetAttribute("AutoRollOn", false)
+  W.T.ask.padSeen = os.clock()
+  expect(not W.T.derbyDue(), "the Derby pull waits for it")
+  W.T.ask.padSeen = os.clock() - 60
+  expect(W.T.derbyDue(), "not for ever (30 s)")
+  W.T.clan.asks.rows[1].mine = true
+  expect(W.T.askFor("CroissantButter") == nil, "my own ask: not answered by me")
+  -- the pick: the butter seen most, never the best one or a Limited
+  W.T.ask.seen = { cookie = 9, mango = 3, croissant = 50, sushi = 50, pecanpie = 80 }
+  expect(W.T.askPick() == "CookieButter", "asks for the most seen ordinary butter, not a kept / best / Limited one (" .. tostring(W.T.askPick()) .. ")")
+  local Wm = world({ me = "o_oFlame3" })
+  Wm.T.clan.inClan = true
+  expect(not Wm.T.asksOn(), "not the main")
 end
 S.unstick_wanted_stale = function()
   -- v57: a wanted butter not bought in 60 s is rolled on (nothing may hold the lever for good), also
