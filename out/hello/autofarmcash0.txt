@@ -1,0 +1,7 @@
+bridge v4 online
+executor: Real
+player: autofarmcash0 (10311907740)
+place: 80959592833753  job: 70ce258f-8e45-4f95-b540-4b67501fb869
+farm loaded: true
+b64: executor
+time: 1796943903
