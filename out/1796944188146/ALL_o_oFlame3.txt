@@ -1,0 +1,29 @@
+#1796944188146 FlamedYou2 OK in 0.22s
+FlamedYou2	place	97201694246494	plrs	10	island	1	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	597	| pets	67	/	70	| inc	9.34e+21	cash	1.58e+27	| stations	24	mm	2	| upmax	true
+
+#1796944188146 GrayHairedFairy OK in 0.13s
+GrayHairedFairy	place	97201694246494	plrs	10	island	2	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	0	| pets	0	/	60	| inc	2	cash	1.34e+03	| stations	2	mm	1	| upmax	false
+
+#1796944188146 Lightning_God121 OK in 0.08s
+Lightning_God121	place	97201694246494	plrs	10	island	1	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	569	| pets	65	/	70	| inc	9.34e+21	cash	1.44e+27	| stations	24	mm	2	| upmax	true
+
+#1796944188146 PINKYSAYSG OK in 0.19s
+PINKYSAYSG	place	97201694246494	plrs	10	island	1	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	213	| pets	65	/	70	| inc	9.49e+21	cash	1.49e+27	| stations	24	mm	2	| upmax	true
+
+#1796944188146 SeatOnMyPickle OK in 0.14s
+SeatOnMyPickle	place	97201694246494	plrs	10	island	2	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	30	| pets	0	/	60	| inc	2	cash	1.85e+03	| stations	2	mm	1	| upmax	false
+
+#1796944188146 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	place	97201694246494	plrs	10	island	1	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	612	| pets	68	/	70	| inc	4.6e+21	cash	6.65e+26	| stations	24	mm	1	| upmax	true
+
+#1796944188146 YourSeniorPapi OK in 0.14s
+YourSeniorPapi	place	97201694246494	plrs	10	island	2	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	0	| pets	0	/	60	| inc	2	cash	1.58e+03	| stations	2	mm	1	| upmax	false
+
+#1796944188146 autofarmcash0 OK in 0.14s
+autofarmcash0	place	97201694246494	plrs	10	island	2	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	0	| pets	0	/	60	| inc	696	cash	1.02e+06	| stations	3	mm	1	| upmax	nil
+
+#1796944188146 o_oFlame3 OK in 0.13s
+o_oFlame3	place	97201694246494	plrs	10	island	1	| team	61	role	main	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	2836	| pets	219	/	240	| inc	5.18e+23	cash	8.35e+28	| stations	24	mm	50	| upmax	true
+
+#1796944188146 trashgame6o9 OK in 0.07s
+trashgame6o9	place	97201694246494	plrs	10	island	1	| team	61	role	alt	| guild	Dawg	DEE	lv	1	xp	305	my rank	nil	| gpts	785	| pets	47	/	70	| inc	9.31e+21	cash	1.36e+27	| stations	24	mm	2	| upmax	true
