@@ -1,0 +1,17 @@
+#1796900876403 FlamedYou2 OK in 0.00s
+FlamedYou2	saved	true	| bool line has GuildXpBuy:	true	| cfg	true	| mem	MemLimit|1600	| crates	K|-	| asks seen	
+
+#1796900876403 Lightning_God121 OK in 0.00s
+Lightning_God121	saved	true	| bool line has GuildXpBuy:	true	| cfg	true	| mem	MemLimit|1600	| crates	K|-	| asks seen	
+
+#1796900876403 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	saved	true	| bool line has GuildXpBuy:	true	| cfg	true	| mem	MemLimit|1600	| crates	K|-	| asks seen	
+
+#1796900876403 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	saved	true	| bool line has GuildXpBuy:	true	| cfg	true	| mem	MemLimit|1600	| crates	K|-	| asks seen	
+
+#1796900876403 o_oFlame3 OK in 0.00s
+o_oFlame3	saved	true	| bool line has GuildXpBuy:	true	| cfg	false	| mem	MemLimit|1600	| crates	K|-	| asks seen	
+
+#1796900876403 trashgame6o9 OK in 0.00s
+trashgame6o9	saved	true	| bool line has GuildXpBuy:	true	| cfg	true	| mem	MemLimit|1600	| crates	K|-	| asks seen	
