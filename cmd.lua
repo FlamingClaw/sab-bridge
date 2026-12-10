@@ -1,7 +1,13 @@
---id:1796900841249
---to:Trashgame6o9o,FlamedYou2
-local LP = game.Players.LocalPlayer
-local a = {}
-for k, v in pairs(LP:GetAttributes()) do local l = k:lower() if (l:find("mult") or l:find("income") or l:find("index") or l:find("rebirth") or l:find("money") or l:find("boost") or l:find("friend") or l:find("vip") or l:find("pass")) and type(v) ~= "string" then a[#a+1] = k .. "=" .. tostring(v) end end
-table.sort(a)
-print(B.me, table.concat(a, " "))
+--id:1796900862327
+--to:Trashgame6o9o
+local RS = game.ReplicatedStorage
+local out = {}
+for _, m in ipairs(RS.Modules:GetChildren()) do
+  if m:IsA("ModuleScript") and (m.Name:lower():find("mult") or m.Name:lower():find("rebirth")) then
+    local ok, t = pcall(require, m)
+    local function dump(t, p, dep) for k, v in pairs(t) do if type(v) == "table" then if dep < 3 then dump(v, p .. tostring(k) .. ".", dep + 1) end elseif type(v) ~= "function" then out[#out+1] = p .. tostring(k) .. "=" .. tostring(v):sub(1, 40) end end end
+    out[#out+1] = "## " .. m.Name
+    if ok and type(t) == "table" then dump(t, "", 0) end
+  end
+end
+print(B.me, table.concat(out, " ; "):sub(1, 3500))
