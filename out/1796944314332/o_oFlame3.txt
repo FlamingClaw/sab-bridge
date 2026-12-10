@@ -1,0 +1,17 @@
+#1796944314332 o_oFlame3 OK in 0.03s
+o_oFlame3	1457: 
+1458:         task.spawn(function() -- Line: 688; upvalues: u50 (upval), a1 (val), u79 (val), u187 (upval), render (upval)
+1459: 
+1460:             local v1 = u50.request("bankBuy", a1)
+1461: 
+1462: 
+1463:             if v1.ok then
+----
+1773: 
+1774:                 },
+1775: 
+1776:                 "bankDonate",
+1777: 
+1778:                 u6.choice,
+1779: 
+----
