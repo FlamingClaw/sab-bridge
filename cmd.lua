@@ -1,7 +1,11 @@
---id:1796944989898
+--id:1796945069334
 --to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local L = {} for i = 1, #T.log do local s = tostring(T.log[i]) if s:find("BANK") or s:find("Exotic") or s:find("UP:") or s:find("error") then L[#L+1] = s:sub(10, 110) end end
-local Cn = T.clan
-print(B.me, "lv", tostring(Cn.level), "bank", tostring(Cn.bank and Cn.bank.bank), "need", tostring(T.bankNeed(Cn)), "pts", tostring(Cn.points), "| Best", tostring(SAB.CFG.Best), "| st", tostring(LP:GetAttribute("WaxStations")), "| ", table.concat(L, " / "):sub(1, 500))
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
