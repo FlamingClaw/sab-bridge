@@ -1,6 +1,16 @@
---id:1796900309589
+--id:1796900350237
 --to:o_oFlame3
-local s = readfile("SAB/dec_guild_GuildGoal.txt")
-local parts = {}
-for i = 1, #s, 3000 do parts[#parts + 1] = s:sub(i, i + 2999) end
-for i, p in ipairs(parts) do print("CHUNK" .. string.format("%04d", i) .. "|" .. p:gsub("\n", "\\n"):gsub("\t", "\\t")) end
+local LP = game.Players.LocalPlayer
+local ch = LP.PlayerScripts:FindFirstChild("ClanHandler", true)
+local names, acts = {}, {}
+for _, d in ipairs(ch:GetDescendants()) do
+  if d:IsA("ModuleScript") or d:IsA("LocalScript") then
+    names[#names + 1] = d.Name
+    local ok, src = pcall(decompile, d)
+    if ok and type(src) == "string" then
+      writefile("SAB/dec_ch_" .. d.Name .. ".txt", src)
+      for a in src:gmatch('"([%w_]+)"') do if #a < 20 then acts[a] = (acts[a] or 0) + 1 end end
+    end
+  end
+end
+print(B.me, "children:", table.concat(names, ","))
