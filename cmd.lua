@@ -1,10 +1,14 @@
---id:1796944657247
---to:FlamedYou2
-local R = game.ReplicatedStorage.Remotes.ClanRequest
-local function st() local ok, s = pcall(function() return R:InvokeServer("state") end) local d = ok and (s.data or s) or {} return d.points, d.bank and d.bank.bank end
-local p0, b0 = st()
-local ok, v = pcall(function() return R:InvokeServer("bankDonate", "custom", 50) end)
-local function ser(t) if type(t) ~= "table" then return tostring(t) end local o = {} for k, x in pairs(t) do o[#o+1] = tostring(k) .. "=" .. tostring(x) end return "{" .. table.concat(o, ",") .. "}" end
-task.wait(1)
-local p1, b1 = st()
-print(B.me, "points", p0, "->", p1, "bank", b0, "->", b1, "| res", ok, ser(v))
+--id:1796944794921
+--to:all
+local SAB = getgenv().SAB
+local I = SAB.PX.info()
+local d = SAB.PX.data()
+local c, h = {}, 0
+for _, p in ipairs(d.pets or {}) do
+  local r = I.Pets[p.name] and I.Pets[p.name].rarity
+  if r == "Exotic" then
+    if (p.variant or "") == "Huge" then h = h + 1 else local k = (p.variant ~= "" and p.variant or "Normal") .. " " .. p.name c[k] = (c[k] or 0) + 1 end
+  end
+end
+local L = {} for k, n in pairs(c) do L[#L+1] = n .. "x " .. k end table.sort(L)
+print(B.me, "Exotic Huges kept", h, "| to remove:", table.concat(L, ", "))
