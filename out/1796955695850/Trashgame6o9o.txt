@@ -1,0 +1,3 @@
+#1796955695850 Trashgame6o9o OK in 8.07s
+Trashgame6o9o	TeleportToPlaceInstance call	true	nil
+Trashgame6o9o	after 8 s fails:	Enum.TeleportResult.Unauthorized: Can't join private instance through specific joins
