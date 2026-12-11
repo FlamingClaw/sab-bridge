@@ -1,0 +1,29 @@
+#1796954470185 FlamedYou2 OK in 0.00s
+FlamedYou2	inc 3.01e+22	fill	150	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	3815	|	TEAM GUILD BANK: donated 225 Guild Points (bank 2861 / 27000) / TEAM QUEST: 2 FunnelCakeButter back in the stack (0 slot(s) still kept for open q
+
+#1796954470185 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	inc 2.25e+12	fill	0	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	2905	|	
+
+#1796954470185 Lightning_God121 OK in 0.00s
+Lightning_God121	inc 4.79e+22	fill	150	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	2661	|	
+
+#1796954470185 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	inc 4.86e+22	fill	151	qs	0	/	0	held	FunnelCakeButter	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	3365	|	
+
+#1796954470185 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	inc 4.21e+14	fill	10	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	2551	|	
+
+#1796954470185 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	inc 5.89e+21	fill	0	qs	0	/	0	held	nil	| lv	nil	xp	nil	/	nil	bank	nil	need	0	up		pts	0	| quests	0/0	| derby	nil	|	
+
+#1796954470185 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	inc 2.39e+20	fill	9	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	2537	|	
+
+#1796954470185 autofarmcash0 OK in 0.00s
+autofarmcash0	inc 5.64e+19	fill	10	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	2287	|	
+
+#1796954470185 o_oFlame3 OK in 0.00s
+o_oFlame3	inc 5.65e+23	fill	150	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	5/6	| derby	2242	|	
+
+#1796954470185 trashgame6o9 OK in 0.00s
+trashgame6o9	inc 2.99e+22	fill	153	qs	0	/	0	held	nil	| lv	8	xp	70248	/	100000	bank	2913	need	27000	up	money=1,wax=1,glaze=1	pts	0	| quests	6/6	| derby	3964	|	
