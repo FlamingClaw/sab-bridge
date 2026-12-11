@@ -1,12 +1,17 @@
---id:1796953270533
---to:o_oFlame3,PINKYSAYSG
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local d = SAB.PX.data()
-local byId = {} for _, p in ipairs(d.pets or {}) do byId[tostring(p.id)] = p end
-local eq = {} for _, id in ipairs(d.equipped or {}) do local p = byId[tostring(id)] eq[#eq+1] = p and ((p.variant or "") .. " " .. p.name) or tostring(id) end
-local a = {} for k, v in pairs(LP:GetAttributes()) do if k:find("^Pet") or k:find("Luck") then a[#a+1] = k .. "=" .. tostring(v) end end table.sort(a)
-local cnt = {} for _, p in ipairs(d.pets or {}) do if p.variant == "Huge" then cnt[p.name] = (cnt[p.name] or 0) + 1 end end
-local h = {} for k, v in pairs(cnt) do h[#h+1] = k .. "=" .. v end table.sort(h)
-print(B.me, "slots", tostring(d.maxEquipped or d.equipSlots or d.slots), "equipped:", table.concat(eq, ", "), "|", table.concat(a, ","), "| Huges:", table.concat(h, ","))
-local n = #T.log local L = {} for i = math.max(1, n - 6), n do L[#L+1] = tostring(T.log[i]):sub(1, 140) end print(table.concat(L, "\n"))
+--id:1796953299667
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local m
+for _, d in ipairs(RS:GetDescendants()) do if d:IsA("ModuleScript") and (d.Name == "PetConfig" or d.Name == "PetInfo" or d.Name == "Pets") then m = d break end end
+local ok, c = pcall(require, m)
+local HS = game:GetService("HttpService")
+local out = {}
+local t = ok and (c.pets or c.Pets or c) or {}
+for _, n in ipairs({"Capybara","BobaAxolotl","Elephant","Snail","Kangaroo","StarWhale","Ostrich","NebulaSeahorse"}) do
+  local e = t[n]
+  local s = {} if type(e) == "table" then for k, v in pairs(e) do if type(v) ~= "table" and type(v) ~= "function" then s[#s+1] = k .. "=" .. tostring(v) elseif type(v) == "table" then local ok2, j = pcall(HS.JSONEncode, HS, v) s[#s+1] = k .. "=" .. (ok2 and j or "{}"):sub(1, 120) end end end
+  table.sort(s)
+  out[#out+1] = n .. ": " .. table.concat(s, ","):sub(1, 400)
+end
+local sz = {} for k, v in pairs(c) do if type(v) ~= "table" and type(v) ~= "function" then sz[#sz+1] = k .. "=" .. tostring(v) end end
+print(B.me, tostring(m and m:GetFullName()), "\n" .. table.concat(out, "\n"), "\nTOP:", table.concat(sz, ","):sub(1, 600))
