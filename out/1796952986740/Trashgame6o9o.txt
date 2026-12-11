@@ -1,0 +1,2 @@
+#1796952986740 Trashgame6o9o OK in 55.14s
+Trashgame6o9o	ev	ReplicatedStorage.Remotes.TradeEvent	events:		| attrs	TradeRequestsOff=false	| order before:	t=1796952975 give=1126,1128,1129,1125,1124,1127 get= 	| after:	t=1796953032 give=1126,1128,1129,1125,1124,1127 get= 	| alive	true	conns	3	| now	1796953047
