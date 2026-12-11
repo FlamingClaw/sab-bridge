@@ -1996,6 +1996,27 @@ S.exotic_no_buy = function()
   local s = {} for _, id in ipairs(sold or {}) do s[id] = true end
   expect(s.eb and s.e1 and not s.eh and not s.w1, "the regular and Big Exotic sold, the Huge and the Cosmic kept (" .. table.concat(sold or {}, ",") .. ")")
 end
+S.trade_walk_up = function()
+  -- v64 (Dec 10: "Walk up to Spiked to trade" - the main invited from its plot every 30 s for hours)
+  local W = world({ me = "o_oFlame3", peers = { { name = "Trashgame6o9o", free = 20 } } })
+  local tr = new("RemoteFunction", "TradeRequest", W.rem)
+  tr._props._invoke = function(a) if a == "invite" then return { ok = false, reason = "Walk up to Spiked to trade" } end end
+  W.SAB.S.running = true
+  local pl = W.Players:FindFirstChild("Trashgame6o9o")
+  local ok = W.T.runTrade({ alt = { name = "Trashgame6o9o", player = pl }, give = {}, get = { "1" }, size = 1 })
+  local hrp = W.me._props.Character:FindFirstChild("HumanoidRootPart")
+  local p = hrp._props.CFrame.Position or hrp._props.CFrame.p
+  expect(not ok and not W.T.tr.active, "a refused invite ends the trade at once")
+  expect(W.SAB.S.running == true, "CHURN runs again after it")
+  expect((W.T.tr.skip or {})["Trashgame6o9o"] and W.T.tr.skip["Trashgame6o9o"] > os.clock() + 30, "that alt waits a minute before the next try")
+  local L = table.concat(W.T.log, " ")
+  expect(L:find("the game said: Walk up", 1, true) ~= nil, "the reason is logged")
+  -- the main walked up to the alt before inviting
+  expect(p and math.abs((p.X or p.x or 0) - 1) < 0.5, "stood next to the alt (" .. tostring(p and (p.X or p.x)) .. ")")
+  -- a second failure doubles the wait
+  W.T.runTrade({ alt = { name = "Trashgame6o9o", player = pl }, give = {}, get = { "1" }, size = 1 })
+  expect(W.T.tr.fails["Trashgame6o9o"] == 2 and W.T.tr.skip["Trashgame6o9o"] > os.clock() + 100, "2nd failure: 2 min")
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
