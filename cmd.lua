@@ -1,5 +1,5 @@
---id:1796958424169
---to:autofarmcash0
+--id:1796962116535
+--to:all
 local G = getgenv()
 local SAB, T = G.SAB, G.SAB_TEAM
 local errs, churnErr = 0, 0
