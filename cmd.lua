@@ -1,7 +1,15 @@
---id:1796958244216
+--id:1796958258996
 --to:autofarmcash0
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
-local L = SAB.logAll or SAB.LOG or {}
-local n = #L local out = {} for i = math.max(1, n - 14), n do out[#out+1] = tostring(L[i]):sub(1, 140) end
-local tl = {} for i = math.max(1, #T.log - 8), #T.log do tl[#tl+1] = tostring(T.log[i]):sub(1, 140) end
-print(B.me, "CHURN log:\n" .. table.concat(out, "\n") .. "\nTEAM:\n" .. table.concat(tl, "\n"))
+local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
+local P = SAB.S.plot
+local out = {}
+for _, w in ipairs(P.WaxStations:GetChildren()) do
+  if not w:GetAttribute("HasSquishy") then
+    local a = {} for k, v in pairs(w:GetAttributes()) do a[#a+1] = k .. "=" .. tostring(v) end
+    local pr = {} for _, d in ipairs(w:GetDescendants()) do if d:IsA("ProximityPrompt") then pr[#pr+1] = d.Name .. "(" .. tostring(d.Enabled) .. "," .. d.ActionText .. "," .. d.ObjectText .. ")" end end
+    local pp = w:FindFirstChildWhichIsA("BasePart", true)
+    local hrp = LP.Character.HumanoidRootPart
+    out[#out+1] = w.Name .. " attrs[" .. table.concat(a, ",") .. "] prompts[" .. table.concat(pr, ";") .. "] dist " .. (pp and math.floor((pp.Position - hrp.Position).Magnitude) or -1)
+  end
+end
+print(B.me, "WaxStations attr", LP:GetAttribute("WaxStations"), "kids", #P.WaxStations:GetChildren(), "\n" .. table.concat(out, "\n"))
