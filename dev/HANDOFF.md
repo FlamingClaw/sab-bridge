@@ -441,3 +441,8 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Bank: bankDonate("custom", n) / bankBuy("up:money"|"up:wax"|"up:glaze"|"up:luck"|"up:server"); GuildBank.tuning trackCosts 3000..48000 at gates 4/8/12/16/20; boosts 1500 / 30 min (not used). ClanConfig levels 2000/6000/12000/20000/32000/48000/70000/100000/140000/...; maxCounted 8.
 - Temporary boost (the user: a script for me, not in CHURN): dev/probes/boost_give.lua (full alt gives / buys a >= 2e21 butter for SAB_BOOST_TARGET[me]) + boost_sell.lua (new account sells the butter in hand - a Funnel Cake sells for its full 3.91e23 - and buys stations/floors/packs). All 4 new accounts: 24 stations, 4 floors, packs 7-10, ~3.9e23 cash.
 - teamtests 392.
+
+## Dec 10 ~19:20 - team v63 (sab-farm ce2e514; also covers 877ade0)
+- 877ade0 (v62 follow-ups): T.questSlots (full alts free stack slots for the guild's stack/rare quests: plain BEST to storage up to min(20, stack+rare), Q.stored derived from the stack every 30 s so a reload doesn't lose it; T.full counts F.best + T.qs.stored).
+- v63: the user (19:09) "U can use the mains guild points as u see fit". The main now donates into the guild bank while bank < T.bankNeed like the alts, GuildXpBuy is on for the main (marker gxp_on_o_oFlame3), SHOP_DEFAULT.main = {"xp"}. First run: main donated 3161 pts, captain bought Guild glaze 1 (3000). Guild Dawg lv7 52.9k/70k, bank 1271, need 27000 (luck 1 + the lv8 tier).
+- Check 19:20: all 10 in job f37d40ef, team v63, errors 0, robux blocked 0. Quests 3-6/6 per account.
