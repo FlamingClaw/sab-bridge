@@ -1,7 +1,6 @@
---id:1796980228366
---to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/78118cd/team.lua"))() end)
-local OLD = getgenv().SAB_TEAM if OLD and OLD.tr and OLD.tr.paused and getgenv().SAB then getgenv().SAB.S.running = true end
-local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+--id:1796980360646
+--to:o_oFlame3
+local T = getgenv().SAB_TEAM local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
+if not SAB.S.running and not T.tr.active then SAB.S.running = true print("set running") end
+local L = {} for i = math.max(1, #T.log - 8), #T.log do L[#L+1] = tostring(T.log[i]):sub(1, 120) end
+print(B.me, "running", tostring(SAB.S.running), "tr", tostring(T.tr.active), tostring(T.tr.stage), "AR paused", tostring(LP:GetAttribute("AutoRollPaused")), "reason", tostring(SAB.S.reason):sub(1, 90), "\n" .. table.concat(L, "\n"))
