@@ -1,25 +1,18 @@
---id:1796952671840
---to:o_oFlame3
-local SAB = getgenv().SAB
-local P = game.Players
-local OURS = {}
-for _, n in ipairs({"o_oFlame3","FlamedYou2","Lightning_God121","PINKYSAYSG","Trashgame6o9o","trashgame6o9","GrayHairedFairy","SeatOnMyPickle","YourSeniorPapi","autofarmcash0"}) do
-  OURS[n] = n local p = P:FindFirstChild(n) if p then OURS[p.DisplayName] = n end
-end
-for f in pairs(SAB.PF.boardsOff or {}) do
-  for _, b in ipairs(f:GetChildren()) do
-    local t = {}
-    for _, d in ipairs(b:GetDescendants()) do if d:IsA("TextLabel") and d.Text ~= "" then t[#t+1] = d.Text end end
-    local hits, row = {}, {}
-    for i = 1, #t - 2 do
-      if t[i]:match("^#%d+$") and t[i+1] ~= "Player" then
-        local n = t[i+1]
-        if OURS[n] or n:find("DEE") or n:find("Dawg") then hits[#hits+1] = t[i] .. " " .. n .. " " .. t[i+2] end
-        if t[i] == "#1" or t[i] == "#10" or t[i] == "#50" or t[i] == "#100" then row[#row+1] = t[i] .. " " .. t[i+2] end
-      end
-    end
-    print("BOARD", b.Name, table.concat(row, ", "), "| ours:", table.concat(hits, ", "))
-  end
-end
-local dn = {} for n, u in pairs(OURS) do if n ~= u then dn[#dn+1] = u .. "=" .. n end end
-print("display", table.concat(dn, ","))
+--id:1796952698659
+--to:all
+local RS = game:GetService("ReplicatedStorage")
+local LP = game.Players.LocalPlayer
+local T = getgenv().SAB_TEAM
+local function st() local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) local d = ok and type(s) == "table" and (s.data or s) or {} return d end
+local d0 = st()
+local m0 = d0.gw and d0.gw.derby and d0.gw.derby.mine or 0
+local rolls = 0
+local plot = T.plot and T.plot() or nil
+local cons = {}
+for _, inst in ipairs(workspace:GetDescendants()) do end
+local a = {} for k, v in pairs(LP:GetAttributes()) do local kl = k:lower() if kl:find("roll") or kl:find("luck") or kl:find("speed") then a[#a+1] = k .. "=" .. tostring(v) end end table.sort(a)
+if LP.Name == "o_oFlame3" then local c = d0.clan or {} print("CLAN", "times1", tostring(c.times1), "xpFrom", tostring(c.xpFrom), "perks", game:GetService("HttpService"):JSONEncode(c.perks or {}):sub(1, 600)) end
+task.wait(60)
+local d1 = st()
+local m1 = d1.gw and d1.gw.derby and d1.gw.derby.mine or 0
+print(B.me, "derby/min", m1 - m0, "(" .. m0 .. "->" .. m1 .. ")", "role", tostring(T.role), "full", tostring(T.full), "derbyTeam", tostring(T.derbyTeamOn), "camp", tostring(T.campFirst), "|", table.concat(a, ","):sub(1, 500))
