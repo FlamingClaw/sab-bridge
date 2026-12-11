@@ -1,0 +1,30 @@
+#1796952698659 FlamedYou2 OK in 61.49s
+FlamedYou2	derby/min	18	(3234->3252)	role	alt	full	true	derbyTeam	function: 0x7fc440319a8983b0	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=7|13,PetExtraRolls=0,PetRollSpeed=0.6,PetWaxSpeed=0
+
+#1796952698659 GrayHairedFairy OK in 61.05s
+GrayHairedFairy	derby/min	29	(2215->2244)	role	alt	full	false	derbyTeam	function: 0x294a4b230fba6b3a	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=7|7,PetExtraRolls=0,PetRollSpeed=0,PetWaxSpeed=0
+
+#1796952698659 Lightning_God121 OK in 60.48s
+Lightning_God121	derby/min	21	(2284->2305)	role	alt	full	true	derbyTeam	function: 0x6273b67eab821859	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=11|13,PetExtraRolls=4,PetRollSpeed=0,PetWaxSpeed=0
+
+#1796952698659 PINKYSAYSG OK in 60.48s
+PINKYSAYSG	derby/min	44	(2965->3009)	role	alt	full	true	derbyTeam	function: 0x8321669cd1978b7d	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=7|13,PetExtraRolls=0,PetRollSpeed=0.6,PetWaxSpeed=0
+
+#1796952698659 SeatOnMyPickle OK in 60.33s
+SeatOnMyPickle	derby/min	19	(2256->2275)	role	alt	full	false	derbyTeam	function: 0x7766c6bd05d1212e	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=9|8,PetExtraRolls=2,PetRollSpeed=0,PetWaxSpeed=0
+
+#1796952698659 Trashgame6o9o OK in 60.22s
+Trashgame6o9o	derby/min	39	(3948->3987)	role	alt	full	true	derbyTeam	function: 0xd7b963b0bbb1a371	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=7|13,PetExtraRolls=0,PetRollSpeed=0.6,PetWaxSpeed=0
+
+#1796952698659 YourSeniorPapi OK in 60.76s
+YourSeniorPapi	derby/min	12	(2235->2247)	role	alt	full	false	derbyTeam	function: 0xac31152dadf4bb26	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=6|13,PetExtraRolls=0,PetRollSpeed=0,PetWaxSpeed=0
+
+#1796952698659 autofarmcash0 OK in 60.54s
+autofarmcash0	derby/min	34	(1688->1722)	role	alt	full	false	derbyTeam	function: 0x3607c94bfbe7fc5e	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=8|13,PetExtraRolls=2,PetRollSpeed=0.6,PetWaxSpeed=0
+
+#1796952698659 o_oFlame3 OK in 60.82s
+CLAN	times1	0	xpFrom	48000	perks	{"luckEvery":10,"income":7,"offline":15,"border":2,"luckRolls":0}
+o_oFlame3	derby/min	13	(1840->1853)	role	main	full	nil	derbyTeam	function: 0xc7edd6461d5d182f	camp	false	|	AutoRoll=true,AutoRollFree=false,AutoRollOn=true,AutoRollPaused=Auto Roll stopped: you picked Breakfast Butter!,AutoRollRules=adv:;butters:MuffinButter,PeachButter,StrawberryDaifukuButter,ChurroButter,StrawberryDonutButter,HoneyToastButter,ChocolateFountainButter,CremeBruleeButter,CherryButter,StrawberryCrepeButter,CreamPuffButter,CheesecakeButter,TiramisuButter,CantaloupeButter,CinnamonRollButter,StrawberryShortcakeButter,BreakfastButter,ApplePieButter,StarfruitButter,LycheeButter,SoupDumplingB
+
+#1796952698659 trashgame6o9 OK in 61.37s
+trashgame6o9	derby/min	36	(3319->3355)	role	alt	full	true	derbyTeam	function: 0x3af2c3b79d72e14b	camp	false	|	AutoRoll=false,AutoRollFree=true,AutoRollOn=false,AutoRollRules=,AutoRollStop=Carnival,LuckPercent=100,LuckRange=7|13,PetExtraRolls=0,PetRollSpeed=0.6,PetWaxSpeed=0
