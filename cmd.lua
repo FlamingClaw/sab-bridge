@@ -1,17 +1,13 @@
---id:1796956142639
---to:PINKYSAYSG
-local LP = game.Players.LocalPlayer
-local acts = {}
-local h = LP.PlayerScripts:FindFirstChild("ClanHandler", true)
-for _, s in ipairs(h and h:GetDescendants() or {}) do
-  if s:IsA("ModuleScript") or s:IsA("LocalScript") then
-    local ok, src = pcall(decompile, s)
-    if ok and type(src) == "string" then
-      for a in src:gmatch('request%(%s*"([%w_]+)"') do acts[a] = (acts[a] or "") .. s.Name .. " " end
-      for a in src:gmatch('send%(%s*"([%w_]+)"') do acts[a] = (acts[a] or "") .. s.Name .. " " end
-      for a in src:gmatch('task%.spawn%(%s*send%s*,%s*"([%w_]+)"') do acts[a] = (acts[a] or "") .. s.Name .. " " end
-    end
-  end
-end
-local l = {} for k, v in pairs(acts) do l[#l+1] = k .. "(" .. v:sub(1, 40) .. ")" end table.sort(l)
-print(B.me, table.concat(l, ", "))
+--id:1796956157687
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
+local function j(v) local ok, s = pcall(HS.JSONEncode, HS, v) return ok and s or tostring(v) end
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and (st.data or st) or {}
+local ks = {} for k, v in pairs(d) do ks[#ks+1] = k .. "(" .. #j(v) .. ")" end table.sort(ks)
+print("KEYS", table.concat(ks, ","))
+for _, k in ipairs({"gs","week","weekly","stats","rank","board","hall","goal","times"}) do if d[k] ~= nil then print("D." .. k, j(d[k]):sub(1, 700)) end end
+local c = d.clan or {}
+print("CLAN", j({level=c.level, xp=c.xp, times1=c.times1, count=c.count, perks=c.perks}))
+local ok2, r = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("joinable") end)
+print("JOINABLE", j(r):sub(1, 1500))
