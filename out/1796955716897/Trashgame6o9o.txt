@@ -1,0 +1,27 @@
+#1796955716897 Trashgame6o9o OK in 4.22s
+Trashgame6o9o	remotes:	ReplicatedStorage.Remotes.FloorTeleport, ReplicatedStorage.Remotes.IslandFade, ReplicatedStorage.Remotes.IslandTravel
+LocalScript: require(script:WaitForChild("IslandCull")):init()
+LocalScript: warn((("IslandCull failed to start: %*"):format(err)))
+LocalScript: require(script:WaitForChild("IslandTravelHandler")):init()
+LocalScript: warn((("IslandTravelHandler failed to start: %*"):format(err)))
+PlotHandler: local u88 = require(script.Parent:WaitForChild("IslandTravelHandler"))
+ConveyorHandler: local Islands = require(((game:GetService("ReplicatedStorage")):WaitForChild("Modules")):WaitForChild("Islands"))
+ConveyorHandler: local v3 = Islands.find("InnerConveyor", Islands.islandOfPlayer(LocalPlayer))
+ConveyorHandler: local v4 = Islands.find("OuterConveyor", Islands.islandOfPlayer(LocalPlayer))
+GuiHandler: local IslandTravelHandler = require(script.Parent:WaitForChild("IslandTravelHandler"))
+FeedbackHandler: if a1:GetAttribute("IslandCopyPrompt") then
+Shower: local Islands = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Islands"))
+GiantPet: local Islands = require(Modules:WaitForChild("Islands"))
+GiantPet: local IslandLocal = require(Modules:WaitForChild("IslandLocal"))
+GiantPet: local v2 = IslandLocal.tagged("AdminShowStage", v1)
+Seek: local Islands = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Islands"))
+Seek: local IslandLocal = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("IslandLocal"))
+Campers: local u98 = require(Modules:WaitForChild("Islands"))
+Campers: for i, j in Fires.on(u98.islandOfPlayer(LocalPlayer)) do
+Call: local Islands = require(Modules:WaitForChild("Islands"))
+Call: local u91 = require(script.Parent.Parent.Parent:WaitForChild("IslandTravelHandler"))
+Call: local function guideFire() -- Line: 52; upvalues: Fires (val), u133 (ref), Islands (val), LocalPlayer (val)
+Call: -- upvalues: u131 (ref), u132 (ref), Fires (val), u133 (ref), Islands (val), LocalPlayer (val), u95 (val), u91 (val)
+Call: Part.CFrame = CFrame.new(Fires.on(u133 or Islands.islandOfPlayer(LocalPlayer))[1] + Vector3.new(0, 2, 0))
+Call: Character:PivotTo((CampfireCall.arrival((Fires.on(u133 or Islands.islandOfPlayer(LocalPlayer)))[1])))
+Call: -- upvalues: ReplicatedStorage (val), Show (val), paint (val), Fires (val), Islands (val)
