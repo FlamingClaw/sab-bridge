@@ -1,11 +1,10 @@
---id:1796955904574
+--id:1796955911831
 --to:Trashgame6o9o
-local G = getgenv()
-local SAB, T = G.SAB, G.SAB_TEAM
-local errs, churnErr = 0, 0
-for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local last = ""
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
-local d = SAB.PX.data()
-print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
-  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game.Players.LocalPlayer
+local Cn = T.clan
+local up = Cn.bank and Cn.bank.up or {}
+local u = {} for k, v in pairs(up) do u[#u+1] = k .. "=" .. tostring(v) end
+local L = {} for i = 1, #T.log do local s = tostring(T.log[i]) if s:find("BANK") or s:find("GUILD: bought") or s:find("QUEST") then L[#L+1] = s:sub(10, 90) end end
+local n = #L local L2 = {} for i = math.max(1, n - 1), n do L2[#L2+1] = L[i] end
+print(B.me, ("inc %.3g"):format(LP:GetAttribute("IncomePerSecond") or 0), "fill", tostring(T.fill and T.fill.best), "qs", T.qs.stored, "/", T.qs.want, "held", tostring(LP:GetAttribute("SquishyEquipped")), "| lv", tostring(Cn.level), "xp", tostring(Cn.xp), "/", tostring(Cn.xpTo), "bank", tostring(Cn.bank and Cn.bank.bank), "need", T.bankNeed(Cn), "up", table.concat(u, ","), "pts", tostring(Cn.points), "| quests", Cn.done .. "/" .. Cn.n, "| derby", tostring(Cn.derbyMine), "|", table.concat(L2, " / "))
