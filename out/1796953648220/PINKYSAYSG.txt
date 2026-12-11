@@ -1,0 +1,13 @@
+#1796953648220 PINKYSAYSG OK in 16.61s
+PINKYSAYSG	S:	alive=true,attrStale=0,autoload=acct_PINKYSAYSG,boot=1796918274.1932414,bought=37,busy=false,busyText=,buyMiss=0,capAt=0,capHit=false,capMsg=,carryBlind=1796926800.738571,cashFails=0,catAt=0,collected=38,config=acct_PINKYSAYSG,crateFails=0,crates=0,gifts=2,hidPurchaseApp=PurchasePromptApp,hidden=false,holding=false,lastBuyAt=1796927546.0583346,lastCarryDesc=,lastCollect=1796928370.4417803,level=wait,logN=2093,noCashUntil=0,noSellSpot=false,padSearchAt=1796928370.442045,placeFails=0,placed=33,plot=6,reason=0 free stations (24/24 busy) - waiting f,rejoining=true,robuxBlocked=0,rolls=1882,running=true,sellFails=0,sellSearchAt=-100,sold=2,uiErrs=0,zapFirst=false	
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false
+due=false pullDue=false help=false collect=false ar=false	
+HX.nextAt-tick	0	pulls	0
