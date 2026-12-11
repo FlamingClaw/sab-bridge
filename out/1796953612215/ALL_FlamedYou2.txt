@@ -1,0 +1,14 @@
+#1796953612215 FlamedYou2 OK in 0.01s
+FlamedYou2	pullOn	true	due	true	true	dp	at=0,off=false,asked=0,nextAt=-309,offAt=53,pulls=36	running	true	alive	true	seated	false	camp	false	CF	true	| mode	best only: funnelcake (my stack is full of them: 159/150, none waxed here), campfire on	| status	nil	0 free stations (24/24 busy) - waiting for wax	pad	FruitJellyButter
+19:39:48 TEAM v64: FlamedYou2 as alt
+19:39:48 TEAM: daily reward - table: 0xe477af8a525ffe2d
+19:39:50 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+19:41:05 TEAM: the pad was stuck (pad: SpicyButter) - pulled the lever
+19:41:38 TEAM: the pad was stuck (pad: IcecreamButter) - pulled the lever
+19:42:13 TEAM TRADE with the main: Traded with Dee!
+
+#1796953612215 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pullOn	true	due	true	false	dp	at=0,off=false,asked=0,nextAt=50,offAt=50,pulls=0	running	true	alive	true	seated	false	camp	false	CF	true	| mode	best only: funnelcake (my stack is full of them: 150/150, none waxed here), campfire on	| status	nil	0 free stations (24/24 busy) - waiting for wax	pad	nil
+19:39:47 TEAM v64: PINKYSAYSG as alt
+19:39:48 TEAM: daily reward - table: 0x4c893f49bbffc326
+19:39:48 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
