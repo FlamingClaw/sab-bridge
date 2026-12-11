@@ -1,0 +1,29 @@
+#1796950946823 FlamedYou2 OK in 8.33s
+FlamedYou2	team v62	going to the campfire (event: +cash for every camper) - best only: funnelcake, campfire on	| pet auto	true
+
+#1796950946823 GrayHairedFairy OK in 8.22s
+GrayHairedFairy	team v62	going to the campfire (event: +cash for every camper) - best only: funnelcake, campfire waits	| pet auto	true
+
+#1796950946823 Lightning_God121 OK in 8.30s
+Lightning_God121	team v62	at the campfire (event: +cash for every camper) - best only: funnelcake, campfire waits	| pet auto	true
+
+#1796950946823 PINKYSAYSG OK in 8.20s
+PINKYSAYSG	team v62	at the campfire (event: +cash for every camper) - best only: funnelcake, gift to wax, campfire waits	| pet auto	true
+
+#1796950946823 SeatOnMyPickle OK in 8.62s
+SeatOnMyPickle	team v62	going to the campfire (event: +cash for every camper) - best only: funnelcake, campfire on	| pet auto	true
+
+#1796950946823 Trashgame6o9o OK in 8.20s
+Trashgame6o9o	team v62	at the campfire (event: +cash for every camper) - best only: funnelcake (my stack is full of them: 150/150, none waxed here), campfire on	| pet auto	true
+
+#1796950946823 YourSeniorPapi OK in 8.20s
+YourSeniorPapi	team v62	at the campfire (event: +cash for every camper) - best only: funnelcake, campfire on	| pet auto	true
+
+#1796950946823 autofarmcash0 OK in 8.23s
+autofarmcash0	team v62	going to the campfire (event: +cash for every camper) - best only: funnelcake, campfire waits	| pet auto	true
+
+#1796950946823 o_oFlame3 OK in 8.33s
+o_oFlame3	team v62	at the campfire (event: +cash for every camper) - feeding FlamedYou2	| pet auto	true
+
+#1796950946823 trashgame6o9 OK in 8.16s
+trashgame6o9	team v62	at the campfire (event: +cash for every camper) - best only: funnelcake, campfire on	| pet auto	true
