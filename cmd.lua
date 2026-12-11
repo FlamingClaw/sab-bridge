@@ -1,29 +1,17 @@
---id:1796952576868
+--id:1796952607711
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local function dump(t, d, seen)
-  d = d or 0 seen = seen or {}
-  if type(t) ~= "table" then return tostring(t) end
-  if seen[t] or d > 4 then return "{..}" end
-  seen[t] = true
-  local s = {}
-  for k, v in pairs(t) do s[#s + 1] = tostring(k) .. "=" .. (type(v) == "function" and "fn" or dump(v, d + 1, seen)) end
-  table.sort(s)
-  return "{" .. table.concat(s, ",") .. "}"
+local SAB = getgenv().SAB
+local PF = SAB and SAB.PF
+local roots = {}
+if PF and PF.boardsOff then for f in pairs(PF.boardsOff) do roots[#roots+1] = f end end
+for _, nm in ipairs({"Leaderboards","ClanBoard"}) do local f = workspace:FindFirstChild(nm) if f then roots[#roots+1] = f end end
+print(B.me, "roots", #roots)
+for _, r in ipairs(roots) do
+  for _, b in ipairs(r:GetChildren()) do
+    local t = {}
+    for _, d in ipairs(b:GetDescendants()) do
+      if d:IsA("TextLabel") and d.Text ~= "" and #t < 70 then t[#t+1] = d.Text end
+    end
+    print("BOARD", r.Name .. "/" .. b.Name, table.concat(t, " ; "):sub(1, 1800))
+  end
 end
-local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local data = ok and type(st) == "table" and (st.data or st) or {}
-local gw = data.gw or {}
-print("GW", dump(gw):sub(1, 5000))
-local c = data.clan or {}
-local ks = {} for k in pairs(c) do ks[#ks+1] = k end table.sort(ks)
-print("CLANKEYS", table.concat(ks, ","))
-for _, k in ipairs({"members","roster","list","memberList"}) do if c[k] then print("CLAN."..k, dump(c[k]):sub(1, 3000)) end end
--- leaderboards in workspace
-local L = {}
-for _, m in ipairs(workspace:GetDescendants()) do
-  local n = m.Name:lower()
-  if (n:find("leader") or n:find("lb")) and (m:IsA("Model") or m:IsA("Folder") or m:IsA("Part")) then L[#L+1] = m:GetFullName() end
-  if #L > 30 then break end
-end
-print("LB objs", table.concat(L, " | "):sub(1, 2000))
