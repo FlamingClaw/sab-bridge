@@ -1,11 +1,11 @@
---id:1796948274433
+--id:1796950833029
 --to:all
-local T = getgenv().SAB_TEAM
-local ok, s = pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local t = d.tasks or {}
-local L = {}
-for _, x in ipairs(t.list or {}) do L[#L+1] = ("%s[%s]%d/%d%s"):format(tostring(x.id), tostring(x.kind), tonumber(x.progress) or 0, tonumber(x.goal) or 0, x.done and "✓" or "") end
-local G = {} for i = 1, #T.log do local s = tostring(T.log[i]) if s:find("GUILD") or s:find("guild quest") or s:find("error") then G[#G+1] = s:sub(10, 90) end end
-local n = #G local G2 = {} for i = math.max(1, n - 2), n do G2[#G2+1] = G[i] end
-print(B.me, "done", tostring(t.done), "reset", tostring(t.resetsAt), "lv", tostring(d.clan and d.clan.level), "|", table.concat(L, " "), "|", table.concat(G2, " / "))
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
