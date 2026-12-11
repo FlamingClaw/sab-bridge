@@ -1,6 +1,9 @@
---id:1796953682056
---to:PINKYSAYSG,FlamedYou2,autofarmcash0,Lightning_God121
-local LP = game.Players.LocalPlayer local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-local ok, p, w = pcall(SAB.QX.lever)
+--id:1796953737341
+--to:PINKYSAYSG,Lightning_God121
+local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
+local P = SAB.S.plot
 local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-print(B.me, "lever", ok, tostring(p and p:GetFullName()), tostring(p and p.Enabled), tostring(w and w:GetFullName()), "dist", (hrp and w and w:IsA("BasePart")) and math.floor((hrp.Position - w.Position).Magnitude) or "-", "dp.nextAt", math.floor(T.dp.nextAt - os.clock()), "pulls", T.dp.pulls, "rejoining", tostring(SAB.S.rejoining), "lastStep", tostring(SAB.S.stepAt or SAB.S.lastStep), "island", tostring(LP:GetAttribute("Island")), "plot", tostring(SAB.S.plot))
+local kids = {} for _, c in ipairs(P and P:GetChildren() or {}) do kids[#kids+1] = c.Name end
+local live = workspace.Plots:FindFirstChild(P and P.Name or "")
+local base = P and (P:FindFirstChild("Base") or P.PrimaryPart or P:FindFirstChildWhichIsA("BasePart", true))
+print(B.me, "plot parent", tostring(P and P.Parent and P.Parent:GetFullName()), "same as live", tostring(live == P), "kids", #kids, table.concat(kids, ","):sub(1, 300), "| live kids", live and #live:GetChildren() or -1, "| hrp", hrp and tostring(hrp.Position) or "-", "base", base and tostring(base.Position) or "-")
