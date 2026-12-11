@@ -1,15 +1,19 @@
---id:1796955745028
+--id:1796955760250
 --to:Trashgame6o9o
 local LP = game.Players.LocalPlayer
-local acts, ctx = {}, {}
+local out = {}
 for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
-  if s:IsA("LocalScript") or s:IsA("ModuleScript") then
+  if s.Name == "ServerSquare" or s.Name == "Guild" then
     local ok, src = pcall(decompile, s)
-    if ok and type(src) == "string" then
-      for a in src:gmatch('InvokeServer%(%s*[%w_]+%s*,%s*"([%w_]+)"') do acts[s.Name .. ":" .. a] = true end
-      for line in src:gmatch("[^\n]+") do local l = line:lower() if (l:find("islands") or l:find("guild server") or l:find("leave island") or l:find("joinserver") or l:find("serverjoin")) and l:find('"') and #ctx < 25 then ctx[#ctx+1] = s.Name .. ": " .. line:gsub("^%s+", ""):sub(1, 150) end end
+    if ok then
+      local lines = {} for line in src:gmatch("[^\n]+") do lines[#lines+1] = line end
+      for i, line in ipairs(lines) do
+        if line:find("Go to your Islands") or line:find("IslandsButton")or line:find("InvokeServer") or line:find("FireServer") then
+          for j = math.max(1, i - 2), math.min(#lines, i + 6) do out[#out+1] = s.Name .. ":" .. j .. ": " .. lines[j]:gsub("^%s+", ""):sub(1, 150) end
+          out[#out+1] = "--"
+        end
+      end
     end
   end
 end
-local l = {} for k in pairs(acts) do if k:find("Clan") or k:find("Guild") or k:lower():find("island") or k:lower():find("server") then l[#l+1] = k end end table.sort(l)
-print(B.me, "actions:", table.concat(l, ", "):sub(1, 1500), "\n" .. table.concat(ctx, "\n"))
+print(B.me, "\n" .. table.concat(out, "\n"):sub(1, 5000))
