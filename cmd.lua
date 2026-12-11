@@ -1,14 +1,20 @@
---id:1796952986740
---to:Trashgame6o9o
+--id:1796953062841
+--to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
-local LP = game.Players.LocalPlayer
+local r = RS:FindFirstChild("TradeRequest", true)
+local pl = game.Players:FindFirstChild("Trashgame6o9o")
 local T = getgenv().SAB_TEAM
-local ev = RS:FindFirstChild("TradeEvent", true)
-local got = {}
-local c = ev and ev.OnClientEvent:Connect(function(a1, a2, a3) got[#got+1] = tostring(a1) .. ":" .. tostring(a2):sub(1, 30) .. ":" .. tostring(a3):sub(1, 40) end)
-local a = {} for k, v in pairs(LP:GetAttributes()) do if k:lower():find("trade") then a[#a+1] = k .. "=" .. tostring(v) end end
-local ok, body = pcall(readfile, "SAB/team/trade_" .. LP.Name .. ".txt")
-task.wait(55)
-if c then c:Disconnect() end
-local ok2, body2 = pcall(readfile, "SAB/team/trade_" .. LP.Name .. ".txt")
-print(B.me, "ev", tostring(ev and ev:GetFullName()), "events:", table.concat(got, " | "), "| attrs", table.concat(a, ","), "| order before:", tostring(body):gsub("\n", " "):sub(1, 120), "| after:", tostring(body2):gsub("\n", " "):sub(1, 120), "| alive", tostring(T.alive), "conns", #T.conns, "| now", os.time())
+-- wait until the main's own attempt is idle
+local t0 = os.clock()
+while T.tr.active and os.clock() - t0 < 30 do task.wait(0.2) end
+local ok, v = pcall(r.InvokeServer, r, "invite", pl)
+local s = type(v) == "table" and game:GetService("HttpService"):JSONEncode(v) or tostring(v)
+task.wait(2)
+local st = T.tr.state
+pcall(r.InvokeServer, r, "cancel")
+local ok2, v2 = pcall(r.InvokeServer, r, "invite", pl.UserId)
+local s2 = type(v2) == "table" and game:GetService("HttpService"):JSONEncode(v2) or tostring(v2)
+task.wait(1)
+pcall(r.InvokeServer, r, "cancel")
+local dist = (pl.Character and pl.Character:FindFirstChild("HumanoidRootPart") and game.Players.LocalPlayer.Character and (pl.Character.HumanoidRootPart.Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude)
+print(B.me, "invite(player):", ok, s:sub(1, 300), "| invite(userId):", ok2, s2:sub(1, 300), "| dist", tostring(dist), "char", tostring(pl.Character))
