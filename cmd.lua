@@ -1,11 +1,5 @@
---id:1796979903949
---to:all
-local G = getgenv()
-local SAB, T = G.SAB, G.SAB_TEAM
-local errs, churnErr = 0, 0
-for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local last = ""
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
-local d = SAB.PX.data()
-print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
-  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
+--id:1796979937661
+--to:o_oFlame3,Trashgame6o9o,GrayHairedFairy
+local T = getgenv().SAB_TEAM local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
+local tl = {} for i = math.max(1, #T.log - 5), #T.log do tl[#tl+1] = tostring(T.log[i]):sub(1, 110) end
+print(B.me, "place", game.PlaceId, "players", #game.Players:GetPlayers(), "island", tostring(LP:GetAttribute("Island")), "held", tostring(LP:GetAttribute("SquishyEquipped")), "inc", ("%.3g"):format(LP:GetAttribute("IncomePerSecond") or 0), "reason", tostring(SAB.S.reason):sub(1, 140), "capHit", tostring(SAB.S.capHit), "capIn", SAB.S.capAt and math.floor(SAB.S.capAt + 300 - tick()) or "-", "\n" .. table.concat(tl, "\n"))
