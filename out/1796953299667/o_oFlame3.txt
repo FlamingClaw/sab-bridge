@@ -1,0 +1,11 @@
+#1796953299667 o_oFlame3 OK in 0.37s
+o_oFlame3	ReplicatedStorage.Modules.PetInfo	
+Capybara: boost={"value":0.2,"kind":"income"},description=+20% money,displayName=Capybara,height=2.8,price=350000000,quote=The chillest one here. Everything earns more when it's around.,rarity=Epic,spawnWeight=3
+BobaAxolotl: boost={"value":0.1,"kind":"socialIncome"},description=+10% money for you and guildmates nearby,displayName=Boba Axolotl,height=2.1,price=7000000000,quote=Shares its boba with your whole guild. Everybody earns a little more!,rarity=Legendary,spawnWeight=1
+Elephant: boost={"value":0.2,"kind":"socialWax"},description=Wax dries 20% faster for you and guildmates nearby,displayName=Elephant,height=3,price=280000000000000,quote=Sprays cool water on your whole guild's wax. Everybody's dries way faster!,rarity=Exotic,spawnWeight=0.1
+Snail: boost={"value":0.2,"kind":"longWax"},description=Waxes of 1 h+ dry 20% faster,displayName=Snail,height=2.4,price=220000000000000,quote=Slow and steady wins the wax! The longer the wait, the more it helps.,rarity=Exotic,spawnWeight=0.1
+Kangaroo: boost={"value":15,"kind":"cashGift","every":300},description=Every 5 min, brings you 15s of money,displayName=Kangaroo,height=3,price=22000000,quote=Hops over with something in its pouch. It's money! Every single time!,rarity=Rare,spawnWeight=6
+StarWhale: boost={"value":0.35,"kind":"rollSpeed"},description=Rolls spin 35% faster,displayName=Star Whale,height=3,price=900000000000000000,quote=It swims through the stars! One swish of its tail and your lever spins like crazy.,rarity=Cosmic,spawnWeight=0.04
+Ostrich: boost={"value":0.15,"kind":"rollSpeed"},description=Rolls spin 15% faster,displayName=Ostrich,height=1.6,price=21000000,quote=The fastest bird around! It races your lever so fast the butters can barely keep up.,rarity=Rare,spawnWeight=6
+NebulaSeahorse: boost={"value":0.75,"kind":"offline"},description=+75% money while you're away,displayName=Nebula Seahorse,height=3,price=1000000000000000000,quote=It drifts through the stars while you sleep and keeps your money twinkling in!,rarity=Cosmic,spawnWeight=0.04	
+TOP:	MaxOwned=60,LoveEnabled=false,WalkSeconds=8,HugeRecipe=Ladder,SellShare=0.1,RenameCash=30000000,LongWaxSeconds=3600,AgeFirstSeconds=300,HeadStartShare=0.5,NameMaxLength=16,MaxAge=500,AgeGrowth=0.5
