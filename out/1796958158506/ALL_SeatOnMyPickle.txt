@@ -1,0 +1,29 @@
+#1796958158506 FlamedYou2 OK in 0.00s
+FlamedYou2	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +300% cash (jobs that walk wait)	| pets	65/70	| stations	24	| fps	3	| mem	601.109375	| robux blocked	0
+
+#1796958158506 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	19/70	| stations	24	| fps	3	| mem	797.0078125	| robux blocked	0
+
+#1796958158506 Lightning_God121 OK in 0.00s
+Lightning_God121	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	cooldown after last buy	| pets	51/70	| stations	24	| fps	2	| mem	704.7734375	| robux blocked	0
+
+#1796958158506 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +300% cash (jobs that walk wait)	| pets	64/70	| stations	24	| fps	1	| mem	694.05859375	| robux blocked	0
+
+#1796958158506 SeatOnMyPickle OK in 0.01s
+SeatOnMyPickle	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +300% cash (jobs that walk wait)	| pets	13/70	| stations	24	| fps	4	| mem	668.0546875	| robux blocked	0
+
+#1796958158506 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	59/70	| stations	24	| fps	4	| mem	760.85546875	| robux blocked	0
+
+#1796958158506 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +300% cash (jobs that walk wait)	| pets	12/70	| stations	24	| fps	7	| mem	636.76171875	| robux blocked	0
+
+#1796958158506 autofarmcash0 OK in 0.00s
+autofarmcash0	team v65	| team err	0	| CHURN ERR	0		| running	false	| status:	STOPPED: waxing FunnelCakeButter failed twice with free stat	| pets	12/70	| stations	24	| fps	1	| mem	702.125	| robux blocked	0
+
+#1796958158506 o_oFlame3 OK in 0.00s
+o_oFlame3	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +300% cash (jobs that walk wait)	| pets	215/240	| stations	24	| fps	2	| mem	827.05859375	| robux blocked	0
+
+#1796958158506 trashgame6o9 OK in 0.00s
+trashgame6o9	team v65	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +300% cash (jobs that walk wait)	| pets	42/70	| stations	24	| fps	4	| mem	729.7265625	| robux blocked	0
