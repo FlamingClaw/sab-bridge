@@ -1,0 +1,26 @@
+#1796962116535 GrayHairedFairy OK in 0.01s
+GrayHairedFairy	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Cookie Butter [Legendary] - not ticked (sold out)	| pets	21/70	| stations	24	| fps	1	| mem	732.49609375	| robux blocked	0
+
+#1796962116535 Lightning_God121 OK in 0.00s
+Lightning_God121	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Ube Butter [Celestial] - not ticked (sold out)	| pets	51/70	| stations	24	| fps	8	| mem	586.77734375	| robux blocked	0
+
+#1796962116535 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Spicy Butter [Legendary] - not ticked (sold out)	| pets	66/70	| stations	24	| fps	7	| mem	698.1484375	| robux blocked	0
+
+#1796962116535 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Popcorn Butter [Epic] - not ticked (sold out)	| pets	15/70	| stations	24	| fps	9	| mem	552.90625	| robux blocked	0
+
+#1796962116535 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v66	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] holding Funnel Cake Butter - no waxing on this acc	| pets	59/70	| stations	24	| fps	7	| mem	790.13671875	| robux blocked	0
+
+#1796962116535 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Cookie Butter [Legendary] - not ticked (sold out)	| pets	13/70	| stations	24	| fps	12	| mem	832.9453125	| robux blocked	0
+
+#1796962116535 autofarmcash0 OK in 0.00s
+autofarmcash0	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Popcorn Butter [Epic] - not ticked (sold out)	| pets	13/70	| stations	24	| fps	15	| mem	793.3671875	| robux blocked	0
+
+#1796962116535 o_oFlame3 OK in 0.00s
+o_oFlame3	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Cookie Butter [Legendary] - not ticked	| pets	216/240	| stations	24	| fps	13	| mem	880.640625	| robux blocked	0
+
+#1796962116535 trashgame6o9 OK in 0.00s
+trashgame6o9	team v66	| team err	0	| CHURN ERR	0		| running	true	| status:	no result on pad (auto-roll running)	| pets	44/70	| stations	24	| fps	15	| mem	887.1640625	| robux blocked	0
