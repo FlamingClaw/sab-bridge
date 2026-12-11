@@ -1,0 +1,20 @@
+#1796962411041 GrayHairedFairy OK in 0.01s
+GrayHairedFairy	v	67	step	wait	tick ago	1	mode	best only: funnelcake, gift to wax, campfire waits
+
+#1796962411041 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v	67	step	wait	tick ago	5	mode	best only: funnelcake (my stack is full of them: 150/150, no
+
+#1796962411041 Trashgame6o9o OK in 0.02s
+Trashgame6o9o	v	67	step	bestPass	tick ago	70	mode	best only: funnelcake (my stack is full of them: 150/150, no
+
+#1796962411041 YourSeniorPapi OK in 0.01s
+YourSeniorPapi	v	67	step	wait	tick ago	0	mode	best only: funnelcake, campfire on
+
+#1796962411041 autofarmcash0 OK in 0.00s
+autofarmcash0	v	67	step	wait	tick ago	2	mode	best only: funnelcake, campfire on
+
+#1796962411041 o_oFlame3 OK in 0.00s
+o_oFlame3	v	67	step	wait	tick ago	2	mode	feeding YourSeniorPapi
+
+#1796962411041 trashgame6o9 OK in 0.01s
+trashgame6o9	v	67	step	T.role	tick ago	9	mode	best only: funnelcake (my stack is full of them: 151/150, no
