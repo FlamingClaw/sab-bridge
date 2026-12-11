@@ -1,0 +1,11 @@
+#1796952817376 FlamedYou2 OK in 40.28s
+FlamedYou2	hb fps	10	PF.fps	5.686693234581917	| paused	0/66	held	0	| roll speed	0.6	inc mult	1.6	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true	| status	66x 
+
+#1796952817376 Lightning_God121 OK in 40.00s
+Lightning_God121	hb fps	10	PF.fps	11.111021140713286	| paused	0/64	held	0	| roll speed	0.6	inc mult	1.6	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true	| status	64x 
+
+#1796952817376 PINKYSAYSG OK in 40.04s
+PINKYSAYSG	hb fps	10	PF.fps	7.0234975956506815	| paused	0/68	held	0	| roll speed	0.6	inc mult	1.6	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true	| status	68x 
+
+#1796952817376 o_oFlame3 OK in 40.37s
+o_oFlame3	hb fps	10	PF.fps	3.506635287035837	| paused	64/64	held	0	| roll speed	0	inc mult	1.6	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true	| status	64x 
