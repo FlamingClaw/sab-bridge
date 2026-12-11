@@ -1,10 +1,18 @@
---id:1796955695850
+--id:1796955716897
 --to:Trashgame6o9o
-local TS = game:GetService("TeleportService")
-local LP = game.Players.LocalPlayer
-local fails = {}
-TS.TeleportInitFailed:Connect(function(p, res, msg) fails[#fails+1] = tostring(res) .. ": " .. tostring(msg) end)
-local ok, e = pcall(function() TS:TeleportToPlaceInstance(97201694246494, "f37d40ef-55fd-4f20-b96c-dc4030fa2e23", LP) end)
-print(B.me, "TeleportToPlaceInstance call", ok, tostring(e))
-task.wait(8)
-print(B.me, "after 8 s fails:", table.concat(fails, " | "))
+local RS = game:GetService("ReplicatedStorage") local LP = game.Players.LocalPlayer
+local rem = {} for _, d in ipairs(RS:GetDescendants()) do if (d:IsA("RemoteFunction") or d:IsA("RemoteEvent")) and (d.Name:lower():find("island") or d.Name:lower():find("guildserver") or d.Name:lower():find("teleport") or d.Name:lower():find("travel")) then rem[#rem+1] = d:GetFullName() end end
+print(B.me, "remotes:", table.concat(rem, ", "))
+local hits = {}
+for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
+  if s:IsA("LocalScript") or s:IsA("ModuleScript") then
+    local ok, src = pcall(decompile, s)
+    if ok and type(src) == "string" and src:lower():find("island") then
+      for line in src:gmatch("[^\n]+") do
+        local l = line:lower()
+        if l:find("island") and (l:find("invoke") or l:find("fire") or l:find('"') ) and #hits < 25 then hits[#hits+1] = s.Name .. ": " .. line:gsub("^%s+", ""):sub(1, 160) end
+      end
+    end
+  end
+end
+print(table.concat(hits, "\n"))
