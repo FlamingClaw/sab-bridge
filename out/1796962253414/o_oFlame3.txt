@@ -1,0 +1,2 @@
+#1796962253414 o_oFlame3 OK in 26.27s
+o_oFlame3	mode now	PROBE	| pads	nil,nil,nil,nil,TanghuluButter,nil,nil(P),nil(P)	| CHURN rolls	3140	->	3144	running	true	reason	on pad: Royal Butter [Mythic] - not ticked	| derby	5908	| tr	false	nil	fz	0	AR rules	adv:;butters:FunnelCakeButter;crates:CarnivalCrate
