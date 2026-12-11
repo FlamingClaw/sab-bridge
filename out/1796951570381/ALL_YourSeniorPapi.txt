@@ -1,0 +1,29 @@
+#1796951570381 FlamedYou2 OK in 0.00s
+FlamedYou2	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	no result on pad (auto-roll running)	| pets	66/70	| stations	24	| fps	9	| mem	751.4453125	| robux blocked	0
+
+#1796951570381 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	BuyPrompt of RolledSquishyPlaceHolder missing	| pets	16/70	| stations	24	| fps	15	| mem	730.578125	| robux blocked	0
+
+#1796951570381 Lightning_God121 OK in 0.00s
+Lightning_God121	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	68/70	| stations	24	| fps	14	| mem	799.484375	| robux blocked	0
+
+#1796951570381 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Gummy Butter - glaze team is on for a wax that is fi	| pets	66/70	| stations	24	| fps	9	| mem	779.0703125	| robux blocked	0
+
+#1796951570381 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	no result on pad (auto-roll running)	| pets	15/70	| stations	24	| fps	5	| mem	747.0625	| robux blocked	0
+
+#1796951570381 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Blossom Butter [Legendary] - not ticked	| pets	65/70	| stations	24	| fps	13	| mem	770.81640625	| robux blocked	0
+
+#1796951570381 YourSeniorPapi OK in 0.01s
+YourSeniorPapi	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	12/60	| stations	24	| fps	12	| mem	740.44921875	| robux blocked	0
+
+#1796951570381 autofarmcash0 OK in 0.00s
+autofarmcash0	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	16/70	| stations	24	| fps	14	| mem	690.7890625	| robux blocked	0
+
+#1796951570381 o_oFlame3 OK in 0.00s
+o_oFlame3	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	208/240	| stations	24	| fps	2	| mem	892.7578125	| robux blocked	0
+
+#1796951570381 trashgame6o9 OK in 0.00s
+trashgame6o9	team v63	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	61/70	| stations	24	| fps	15	| mem	778.19921875	| robux blocked	0
