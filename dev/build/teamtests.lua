@@ -59,9 +59,10 @@ function Inst.FireServer(self, ...) CALLS[#CALLS + 1] = { name = self._props.Nam
 function Inst.GetService(self, n) return SERVICES[n] end
 function Inst.Destroy(self) self._props.Parent = nil end
 function Inst.GetServerTimeNow() return TIME end
+function Inst.GetPivot(self) return self._props.Pivot or CFrame.new(0, 0, 0) end
 
 local VM = {}
-VM.__index = VM
+VM.__index = function(t, k) if k == "Magnitude" then return math.sqrt(t.X ^ 2 + t.Y ^ 2 + t.Z ^ 2) end return rawget(VM, k) end
 local function V(x, y, z) return setmetatable({ X = x or 0, Y = y or 0, Z = z or 0 }, VM) end
 VM.__add = function(a, b) return V(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end
 VM.__sub = function(a, b) return V(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end
@@ -2016,6 +2017,25 @@ S.trade_walk_up = function()
   -- a second failure doubles the wait
   W.T.runTrade({ alt = { name = "Trashgame6o9o", player = pl }, give = {}, get = { "1" }, size = 1 })
   expect(W.T.tr.fails["Trashgame6o9o"] == 2 and W.T.tr.skip["Trashgame6o9o"] > os.clock() + 100, "2nd failure: 2 min")
+end
+S.go_home = function()
+  -- v64 (Dec 10: five alts stayed on island 2 after a give there; their lever streamed out, Derby pulls 0)
+  local W = world({})
+  local hrp = W.me._props.Character:FindFirstChild("HumanoidRootPart")
+  expect(W.T.goHome() == false, "at home: stays")
+  CLOCK = CLOCK + 10
+  hrp._props.Position = V(2480, 3, 50)
+  expect(W.T.goHome() == true, "2480 studs away: goes back")
+  expect(table.concat(W.T.log, " "):find("back to my own plot", 1, true) ~= nil, "noted")
+  local p = hrp._props.CFrame.Position
+  expect(math.abs(p.X) < 50, "stands on its plot again (" .. tostring(p.X) .. ")")
+  CLOCK = CLOCK + 10
+  hrp._props.Position = V(2480, 3, 50)
+  W.T.campFirst = true
+  expect(W.T.goHome() == false, "not while the campfire burns")
+  W.T.campFirst = false
+  W.T.tr.active = true
+  expect(W.T.goHome() == false, "not during a pet trade")
 end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
