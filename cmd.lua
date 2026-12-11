@@ -1,8 +1,5 @@
---id:1796980190300
+--id:1796980197801
 --to:o_oFlame3
-local T = getgenv().SAB_TEAM
-local tr = T.tr local f = {} for k, v in pairs(tr) do if type(v) ~= "table" and type(v) ~= "function" then f[#f+1] = k .. "=" .. tostring(v) end end
-local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("TRADE") then L[#L+1] = s:sub(1, 130) end end
-local o = {} for i = math.max(1, #L - 12), #L do o[#o+1] = L[i] end
-local sk = {} for k, v in pairs(tr.skip or {}) do sk[#sk+1] = k .. "=" .. math.floor(v - os.clock()) end
-print(B.me, "tr:", table.concat(f, ","), "skip", table.concat(sk, ","), "\n" .. table.concat(o, "\n"))
+local ok, st = pcall(function() return game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and (st.data or st) or {}
+print(B.me, "weekly rank", tostring(d.weekly and d.weekly.rank), "week cash", tostring(d.stats and d.stats.week), "lv", tostring(d.clan and d.clan.level), "xp", tostring(d.clan and d.clan.xp), "bank", tostring(d.bank and d.bank.bank), "derby score", tostring(d.gw and d.gw.derby and d.gw.derby.score))
