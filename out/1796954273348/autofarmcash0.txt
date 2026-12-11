@@ -1,0 +1,7 @@
+#1796954273348 autofarmcash0 OK in 0.02s
+autofarmcash0	held	nil	mode	best only: funnelcake, campfire on	| churn	0 free stations (24/24 busy) - waiting for wax	| dp pulls	70	nextAt	-1	
+19:50:13 TEAM v64: autofarmcash0 as alt
+19:50:14 TEAM: daily reward - table: 0x0409b19da63610eb
+19:50:14 TEAM ADVENT: door 6 not opened: Door 6 was missed. Catch it up to open it!
+19:50:16 TEAM ADVENT: door 8 not opened: Door 8 was missed. Catch it up to open it!
+19:50:17 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
