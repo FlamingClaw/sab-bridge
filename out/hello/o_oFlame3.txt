@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
 player: o_oFlame3 (471277440)
-place: 97201694246494  job: f37d40ef-55fd-4f20-b96c-dc4030fa2e23
+place: 80959592833753  job: d4ee55a7-f1e6-496a-90e2-6aef0d74f693
 farm loaded: true
 b64: executor
-time: 1796962363
+time: 1796967215
