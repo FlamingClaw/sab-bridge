@@ -1,5 +1,10 @@
---id:1796979937661
---to:o_oFlame3,Trashgame6o9o,GrayHairedFairy
-local T = getgenv().SAB_TEAM local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
-local tl = {} for i = math.max(1, #T.log - 5), #T.log do tl[#tl+1] = tostring(T.log[i]):sub(1, 110) end
-print(B.me, "place", game.PlaceId, "players", #game.Players:GetPlayers(), "island", tostring(LP:GetAttribute("Island")), "held", tostring(LP:GetAttribute("SquishyEquipped")), "inc", ("%.3g"):format(LP:GetAttribute("IncomePerSecond") or 0), "reason", tostring(SAB.S.reason):sub(1, 140), "capHit", tostring(SAB.S.capHit), "capIn", SAB.S.capAt and math.floor(SAB.S.capAt + 300 - tick()) or "-", "\n" .. table.concat(tl, "\n"))
+--id:1796979964569
+--to:GrayHairedFairy
+-- Rejoin a frozen account into the guild's Islands server (Dec 10).
+-- 1) A dead client (remotes hang): TeleportService:Teleport(80959592833753) gets it into a fresh public
+--    server (TeleportToPlaceInstance into the Islands job is refused: "Can't join private instance").
+-- 2) Then run this on it: the Guild menu's "Go to your Islands" (ClanRequest "guildServerGo") sends it to
+--    the guild's Islands server, where the others are. Real's autoexec loads altboot -> CHURN + team.
+local RS = game:GetService("ReplicatedStorage")
+local ok2, r = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("guildServerGo") end)
+print(B.me, "guildServerGo", ok2, type(r) == "table" and game:GetService("HttpService"):JSONEncode(r) or tostring(r))
