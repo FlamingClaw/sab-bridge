@@ -1,0 +1,17 @@
+#1796955731449 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	6623	
+-- Script path: game:GetService("Players").Trashgame6o9o.PlayerScripts.LocalScript.IslandTravelHandler
+local IslandTravel = Remotes:WaitForChild("IslandTravel")
+function u49.isGuildMode() -- Line: 41; upvalues: Islands (val)
+return Islands.isGuildMode()
+if not u49.isGuildMode() then
+if u49.isGuildMode() and typeof(Attribute) == "number" then
+function u49.fire(a1) -- Line: 73; upvalues: IslandTravel (val); types: a1: number
+local success, err = pcall(IslandTravel.InvokeServer, IslandTravel, "fire", a1)
+function u49.go(a1) -- Line: 85; upvalues: u73 (ref), IslandTravel (val); types: a1: number
+local success, err = pcall(IslandTravel.InvokeServer, IslandTravel, "island", a1)
+local function startGuild()
+if not u20 and u49.isGuildMode() then
+;(ReplicatedStorage:GetAttributeChangedSignal(Islands.GUILD_MODE_ATTRIBUTE)):Connect(startGuild)
+startGuild()
+IslandTravel class	RemoteFunction
