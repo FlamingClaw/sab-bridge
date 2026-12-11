@@ -1,0 +1,27 @@
+#1796958244216 autofarmcash0 OK in 0.00s
+autofarmcash0	CHURN log:
+21:00:19 team: full - every station is busy
+21:01:35 team: farm
+21:01:42 team: full - every station is busy
+21:01:49 team: farm
+21:01:50 team: full - every station is busy
+21:02:29 team: farm
+21:02:30 team: full - every station is busy
+21:02:44 team: farm
+21:02:45 team: full - every station is busy
+21:02:49 team: farm
+21:02:50 team: full - every station is busy
+21:02:56 team: farm
+21:02:57 team: full - every station is busy
+21:03:36 team: farm
+21:03:52 team: full - every station is busy
+TEAM:
+20:28:24 TEAM v65: autofarmcash0 as alt
+20:28:24 TEAM: daily reward - table: 0xc50b58fc325720a9
+20:28:25 TEAM ADVENT: door 6 not opened: Door 6 was missed. Catch it up to open it!
+20:28:26 TEAM ADVENT: door 8 not opened: Door 8 was missed. Catch it up to open it!
+20:28:28 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+20:38:11 TEAM TRADE with the main: Traded with Dee!
+20:43:23 TEAM: daily reward - table: 0xaf62535f90803cec
+20:58:27 TEAM: daily reward - table: 0xad4d1f5d4ff9b235
+21:00:02 TEAM: campfire event - everyone to the campfire (+cash for every camper)
