@@ -1,0 +1,112 @@
+#1796955760250 Trashgame6o9o OK in 0.02s
+Trashgame6o9o	
+Guild:26: u144[1] = (Guild:WaitForChild("InviteButton"))
+Guild:27: u144[2] = Guild:WaitForChild("CallButton")
+Guild:28: local IslandsButton = Guild:WaitForChild("IslandsButton")
+Guild:29: local u157 = {}
+Guild:30: local InfoButton = Guild:WaitForChild("InfoButton")
+Guild:31: local ActivityButton = Guild:WaitForChild("ActivityButton")
+Guild:32: local HallButton = Guild:WaitForChild("HallButton")
+Guild:33: local SettingsButton = Guild:WaitForChild("SettingsButton")
+Guild:34: u157[1] = InfoButton
+--
+Guild:38: u157[5] = Guild:WaitForChild("LeaveButton")
+Guild:39: local u178 = {}
+Guild:40: local function placeActions() -- Line: 61; upvalues: u157 (val), u144 (val), Guild (val), IslandsButton (val)
+Guild:41: local u0 = 0
+Guild:42: local function place(a1, a2) -- Line: 63; upvalues: u0 (ref); types: a1: userdata, a2: number
+Guild:43: a1.Position = UDim2.fromScale(u0, a1.Position.Y.Scale)
+Guild:44: a1.Size = UDim2.fromScale(a2, a1.Size.Y.Scale)
+Guild:45: u0 = u0 + (a2 + 0.015)
+Guild:46: end
+--
+Guild:71: else
+Guild:72: u157[1].Size.Y.Scale * AbsoluteSize.Y / AbsoluteSize.X
+Guild:73: local v4 = if not IslandsButton.Visible then 0 else v3 * 2.2
+Guild:74: local v5 = if not IslandsButton.Visible then 0 else 1
+Guild:75: local v6 = math.min((1 - #v1 * (v3 + 0.015) - v5 * (v4 + 0.015) - (#v2 - 1) * 0.015) / math.max(#v2, 1), 0.36)
+Guild:76: u0 = (1
+Guild:77: - (#v2 * v6 + v5 * v4 + #v1 * v3
+Guild:78: + math.max(#v2 + v5 + #v1 - 1, 0) * 0.015))
+Guild:79: / 2
+--
+Guild:72: u157[1].Size.Y.Scale * AbsoluteSize.Y / AbsoluteSize.X
+Guild:73: local v4 = if not IslandsButton.Visible then 0 else v3 * 2.2
+Guild:74: local v5 = if not IslandsButton.Visible then 0 else 1
+Guild:75: local v6 = math.min((1 - #v1 * (v3 + 0.015) - v5 * (v4 + 0.015) - (#v2 - 1) * 0.015) / math.max(#v2, 1), 0.36)
+Guild:76: u0 = (1
+Guild:77: - (#v2 * v6 + v5 * v4 + #v1 * v3
+Guild:78: + math.max(#v2 + v5 + #v1 - 1, 0) * 0.015))
+Guild:79: / 2
+Guild:80: for m, i5 in v2 do
+--
+Guild:83: u0 = u0 + (v6 + 0.015)
+Guild:84: end
+Guild:85: if IslandsButton.Visible then
+Guild:86: IslandsButton.Position = UDim2.fromScale(u0, IslandsButton.Position.Y.Scale)
+Guild:87: IslandsButton.Size = UDim2.fromScale(v4, IslandsButton.Size.Y.Scale)
+Guild:88: u0 = u0 + (v4 + 0.015)
+Guild:89: end
+Guild:90: for i6, i7 in v1 do
+Guild:91: i7.Position = UDim2.fromScale(u0, i7.Position.Y.Scale)
+--
+Guild:84: end
+Guild:85: if IslandsButton.Visible then
+Guild:86: IslandsButton.Position = UDim2.fromScale(u0, IslandsButton.Position.Y.Scale)
+Guild:87: IslandsButton.Size = UDim2.fromScale(v4, IslandsButton.Size.Y.Scale)
+Guild:88: u0 = u0 + (v4 + 0.015)
+Guild:89: end
+Guild:90: for i6, i7 in v1 do
+Guild:91: i7.Position = UDim2.fromScale(u0, i7.Position.Y.Scale)
+Guild:92: i7.Size = UDim2.fromScale(v3, i7.Size.Y.Scale)
+--
+Guild:85: if IslandsButton.Visible then
+Guild:86: IslandsButton.Position = UDim2.fromScale(u0, IslandsButton.Position.Y.Scale)
+Guild:87: IslandsButton.Size = UDim2.fromScale(v4, IslandsButton.Size.Y.Scale)
+Guild:88: u0 = u0 + (v4 + 0.015)
+Guild:89: end
+Guild:90: for i6, i7 in v1 do
+Guild:91: i7.Position = UDim2.fromScale(u0, i7.Position.Y.Scale)
+Guild:92: i7.Size = UDim2.fromScale(v3, i7.Size.Y.Scale)
+Guild:93: u0 = u0 + (v3 + 0.015)
+--
+Guild:232: Guild.SettingsButton.Visible = myRole == "head"
+Guild:233: Guild.HallButton.Visible = GuildExtras.hall.open == true
+Guild:234: Guild.IslandsButton.Visible = ServerSquare.shown(a1)
+Guild:235: ServerSquare.paint(Guild.IslandsButton, a1)
+Guild:236: Invite.render(clan)
+Guild:237: GoalStrip.render(a1)
+Guild:238: placeActions()
+Guild:239: Guild.MembersCount.Text = ("%*/%*"):format(clan.count, clan.max)
+Guild:240: local v6 = {}
+--
+Guild:233: Guild.HallButton.Visible = GuildExtras.hall.open == true
+Guild:234: Guild.IslandsButton.Visible = ServerSquare.shown(a1)
+Guild:235: ServerSquare.paint(Guild.IslandsButton, a1)
+Guild:236: Invite.render(clan)
+Guild:237: GoalStrip.render(a1)
+Guild:238: placeActions()
+Guild:239: Guild.MembersCount.Text = ("%*/%*"):format(clan.count, clan.max)
+Guild:240: local v6 = {}
+Guild:241: local v7 = {}
+--
+Guild:401: Panel.show("Hall")
+Guild:402: end)
+Guild:403: ;(Guild:WaitForChild("IslandsButton")).Activated:Connect(function()
+Guild:404: -- Line: 347
+Guild:405: -- upvalues: ServerSquare (upval), u33 (upval)
+Guild:406: if not ServerSquare.shown(u33.state) then
+Guild:407: return
+Guild:408: end
+Guild:409: u33.click()
+--
+ServerSquare:89: local count = a1.gs and a1.gs.count or 0
+ServerSquare:90: Panel.confirm(
+ServerSquare:91: if not (count > 0) then "Go to your Islands?" else ("Go to your Islands? %* there now."):format(count),
+ServerSquare:92: function() -- Line: 77; upvalues: send (upval)
+ServerSquare:93: task.spawn(send, "guildServerGo")
+ServerSquare:94: end
+ServerSquare:95: )
+ServerSquare:96: end
+ServerSquare:97: return v1
+--
