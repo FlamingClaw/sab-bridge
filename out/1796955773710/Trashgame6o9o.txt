@@ -1,0 +1,124 @@
+#1796955773710 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	3582	
+-- Script path: game:GetService("Players").Trashgame6o9o.PlayerScripts.LocalScript.ClanHandler.Guild.ServerSquare
+-- Decompile time: 5.93 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local GuildBank = require(Modules:WaitForChild("GuildBank"))
+local GuildServerUpgrade = require(Modules:WaitForChild("GuildServerUpgrade"))
+local u30 = require(script.Parent.Parent:WaitForChild("Data"))
+local CountDot = require((script.Parent.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("CountDot"))
+local Panel = require(script.Parent.Parent:WaitForChild("Panel"))
+local v1 = {}
+local u55 = false
+
+local function level(a1) -- Line: 28; upvalues: GuildBank (val), GuildServerUpgrade (val)
+    local bank = a1 and a1.bank
+
+    if bank then
+        return (GuildBank.level(
+            {up = bank.up},
+            GuildServerUpgrade.item.id
+        ))
+    end
+
+    return 0
+end
+
+local function inside(a1) -- Line: 34; upvalues: ReplicatedStorage (val)
+    local gs = true
+
+    if ReplicatedStorage:GetAttribute("GuildServerMode") ~= true then
+        gs = a1 and a1.gs and a1.gs.inside == true
+    end
+
+    return gs
+end
+
+function v1.shown(a1) -- Line: 39; upvalues: GuildServerUpgrade (val), GuildBank (val), ReplicatedStorage (val)
+    if GuildServerUpgrade.LIVE and a1 and a1.inClan then
+        local gs = true
+        local bank = a1 and a1.bank
+
+        if not ((if not bank then
+            0
+        else
+            GuildBank.level(
+                {up = bank.up},
+                GuildServerUpgrade.item.id
+            ))
+            > 0) then
+            gs = true
+
+            if ReplicatedStorage:GetAttribute("GuildServerMode") ~= true then
+                gs = a1 and a1.gs and a1.gs.inside == true
+            end
+        end
+
+        return gs
+    end
+
+    return false
+end
+
+function v1.paint(a1, a2) -- Line: 48; upvalues: ReplicatedStorage (val), CountDot (val); types: a1: userdata
+    local gs = a2 and a2.gs
+    local count = gs and gs.count or 0
+    local TextLabel = a1:FindFirstChild("TextLabel")
+    local gs_2 = true
+
+    if ReplicatedStorage:GetAttribute("GuildServerMode") ~= true then
+        gs_2 = a2 and a2.gs and a2.gs.inside == true
+    end
+
+    TextLabel.Text = if not gs_2 then "🏝️ Islands" else "🏝️ Leave Islands"
+    local set = CountDot.set
+    local Dot = a1.Dot
+    local gs_3 = true
+
+    if ReplicatedStorage:GetAttribute("GuildServerMode") ~= true then
+        gs_3 = a2 and a2.gs and a2.gs.inside == true
+    end
+
+    set(Dot, if not gs_3 then count else 0)
+end
+
+local function send(a1) -- Line: 56; upvalues: u55 (ref), u30 (val); types: a1: string
+    if u55 then
+        return
+    end
+
+    u55 = true
+    u30.request(a1)
+
+    u55 = false
+end
+
+function v1.tap(a1) -- Line: 66; upvalues: ReplicatedStorage (val), Panel (val), send (val)
+    local gs = true
+
+    if ReplicatedStorage:GetAttribute("GuildServerMode") ~= true then
+        gs = a1 and a1.gs and a1.gs.inside == true
+    end
+
+    if gs then
+        Panel.confirm(
+            "Leave your Islands for a public server?",
+            function() -- Line: 68; upvalues: send (upval)
+                task.spawn(send, "guildServerLeave")
+            end
+        )
+        return
+    end
+
+    local count = a1.gs and a1.gs.count or 0
+    Panel.confirm(
+        if not (count > 0) then "Go to your Islands?" else ("Go to your Islands? %* there now."):format(count),
+        function() -- Line: 77; upvalues: send (upval)
+            task.spawn(send, "guildServerGo")
+        end
+    )
+end
+
+return v1
