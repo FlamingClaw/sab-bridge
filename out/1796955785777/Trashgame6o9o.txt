@@ -1,0 +1,3 @@
+#1796955785777 Trashgame6o9o OK in 0.47s
+Trashgame6o9o	gs	{"max":12,"count":9,"inside":false}
+Trashgame6o9o	guildServerGo	true	{"ok":true,"text":"Off to your Islands..."}
