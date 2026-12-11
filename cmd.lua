@@ -1,6 +1,20 @@
---id:1796953470850
---to:o_oFlame3
-local LP = game.Players.LocalPlayer local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-local U = T.unstick
-print(B.me, "night", tostring(workspace:FindFirstChild("NightSeats") ~= nil), "camp", tostring(T.campFirst), "paused:", tostring(LP:GetAttribute("AutoRollPaused")), "pad", tostring(T.padName()), "padAge", U.padSince and math.floor(os.clock() - U.padSince) or "-", "pAge", U.pausedSince and math.floor(os.clock() - U.pausedSince) or "-", "pulls", U.pulls, "at", math.floor(U.at - os.clock()), "tr", tostring(T.tr.active), "mode", tostring(T.mode), "| CHURN", tostring(SAB.S.status), tostring(SAB.S.reason))
-local n = #T.log local L = {} for i = math.max(1, n - 8), n do L[#L+1] = tostring(T.log[i]):sub(1, 140) end print(table.concat(L, "\n"))
+--id:1796953495756
+--to:all
+local RS = game:GetService("ReplicatedStorage")
+local LP = game.Players.LocalPlayer
+local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
+local function st() local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) local d = ok and type(s) == "table" and (s.data or s) or {} return d end
+local m0 = (st().gw or {}).derby.mine or 0
+local modes, tr, paused, held = {}, 0, 0, 0
+local t0 = os.clock()
+while os.clock() - t0 < 75 do
+  local m = tostring(T.mode or ""):sub(1, 45)
+  modes[m] = (modes[m] or 0) + 1
+  if T.tr.active then tr = tr + 1 end
+  if LP:GetAttribute("AutoRollPaused") and LP:GetAttribute("AutoRollOn") then paused = paused + 1 end
+  local h = LP:GetAttribute("SquishyEquipped") if h and h ~= "" then held = held + 1 end
+  task.wait(1)
+end
+local m1 = (st().gw or {}).derby.mine or 0
+local md = {} for k, v in pairs(modes) do md[#md+1] = v .. "x " .. k end table.sort(md, function(a, b) return tonumber(a:match("^%d+")) > tonumber(b:match("^%d+")) end)
+print(B.me, ("derby/min %.0f"):format((m1 - m0) * 60 / 75), "tr", tr, "arPaused", paused, "held", held, "rs", tostring(LP:GetAttribute("PetRollSpeed")), "| ", table.concat(md, " ; "):sub(1, 260))
