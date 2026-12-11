@@ -1,11 +1,29 @@
---id:1796951570381
---to:all
-local G = getgenv()
-local SAB, T = G.SAB, G.SAB_TEAM
-local errs, churnErr = 0, 0
-for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local last = ""
-for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
-local d = SAB.PX.data()
-print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
-  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
+--id:1796952576868
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local function dump(t, d, seen)
+  d = d or 0 seen = seen or {}
+  if type(t) ~= "table" then return tostring(t) end
+  if seen[t] or d > 4 then return "{..}" end
+  seen[t] = true
+  local s = {}
+  for k, v in pairs(t) do s[#s + 1] = tostring(k) .. "=" .. (type(v) == "function" and "fn" or dump(v, d + 1, seen)) end
+  table.sort(s)
+  return "{" .. table.concat(s, ",") .. "}"
+end
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local data = ok and type(st) == "table" and (st.data or st) or {}
+local gw = data.gw or {}
+print("GW", dump(gw):sub(1, 5000))
+local c = data.clan or {}
+local ks = {} for k in pairs(c) do ks[#ks+1] = k end table.sort(ks)
+print("CLANKEYS", table.concat(ks, ","))
+for _, k in ipairs({"members","roster","list","memberList"}) do if c[k] then print("CLAN."..k, dump(c[k]):sub(1, 3000)) end end
+-- leaderboards in workspace
+local L = {}
+for _, m in ipairs(workspace:GetDescendants()) do
+  local n = m.Name:lower()
+  if (n:find("leader") or n:find("lb")) and (m:IsA("Model") or m:IsA("Folder") or m:IsA("Part")) then L[#L+1] = m:GetFullName() end
+  if #L > 30 then break end
+end
+print("LB objs", table.concat(L, " | "):sub(1, 2000))
