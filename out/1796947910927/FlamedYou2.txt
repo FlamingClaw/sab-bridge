@@ -1,0 +1,2 @@
+#1796947910927 FlamedYou2 OK in 3.47s
+FlamedYou2	store idx	149	{state=table: 0xbe9cf2dca8685b5f,ok=true,stored=FunnelCakeButter}	| entries	150	->	149	->	150	| place sidx	313	{placed=FunnelCakeButter,placedCount=1,ok=true,placedAt=top,state=table: 0x96ce3c9658678f7c}	| quest	0/3	->	0/3	| inc 1.164e+22 -> 1.164e+22
