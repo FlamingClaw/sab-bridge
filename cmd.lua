@@ -1,11 +1,6 @@
---id:1796954092225
---to:autofarmcash0,SeatOnMyPickle,GrayHairedFairy,YourSeniorPapi
-local RS = game:GetService("ReplicatedStorage") local LP = game.Players.LocalPlayer
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = ok and type(v) == "table" and v.state or {}
-local c = {} for _, e in ipairs(st.entries or {}) do c[e.name] = (c[e.name] or 0) + 1 end
-local l = {} for k, n in pairs(c) do l[#l+1] = k:gsub("Butter", "") .. "=" .. n end table.sort(l)
-local ws = 0 local P = getgenv().SAB.S.plot local busyN = {}
-for _, w in ipairs(P.WaxStations:GetChildren()) do if w:GetAttribute("HasSquishy") then ws = ws + 1 for _, d in ipairs(w:GetDescendants()) do if d:IsA("Model") and d.Name:find("Butter") then busyN[d.Name] = (busyN[d.Name] or 0) + 1 break end end end end
-local b = {} for k, n in pairs(busyN) do b[#b+1] = k:gsub("Butter", "") .. "=" .. n end
-print(B.me, "entries", #(st.entries or {}), "cap", tostring(st.capacity), "stored", #(st.stored or {}), "pantry", tostring(st.pantry), "| waxing", ws, table.concat(b, ","), "| stack:", table.concat(l, ","):sub(1, 700))
+--id:1796954120410
+--to:Trashgame6o9o
+local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
+local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
+local P = SAB.S.plot
+print(B.me, "alive", tostring(T.alive), "role", tostring(T.role), "mode", tostring(T.mode), "clan.at", math.floor((T.clan.at or 0) - os.clock()), "home", T.home.n, "dist", (hrp and P) and math.floor((hrp.Position - P:GetPivot().Position).Magnitude) or "-", "camp", tostring(T.campFirst), "tr", tostring(T.tr.active), "pet.msg", tostring(T.pet.msg), "lognum", #T.log, "running", tostring(SAB.S.running), "reason", tostring(SAB.S.reason):sub(1, 60), "derbyMine", tostring(T.clan.derbyMine))
