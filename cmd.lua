@@ -1,10 +1,14 @@
---id:1796952959242
---to:Trashgame6o9o,PINKYSAYSG,o_oFlame3
-local T = getgenv().SAB_TEAM
+--id:1796952986740
+--to:Trashgame6o9o
+local RS = game:GetService("ReplicatedStorage")
 local LP = game.Players.LocalPlayer
-local tr = T.tr or {}
-local f = {} for k, v in pairs(tr) do if type(v) ~= "table" and type(v) ~= "function" then f[#f+1] = k .. "=" .. tostring(v) end end
-local n, L, c = #T.log, {}, 0
-for i = 1, n do local s = tostring(T.log[i]) if s:find("TRADE") or s:find("trade") then c = c + 1 if #L < 6 then end end end
-for i = math.max(1, n - 8), n do L[#L+1] = tostring(T.log[i]):sub(1, 140) end
-print(B.me, "island", tostring(LP:GetAttribute("Island")), "tr:", table.concat(f, ","), "trade lines", c, "/", n, "clock", math.floor(os.clock()), "\n" .. table.concat(L, "\n"))
+local T = getgenv().SAB_TEAM
+local ev = RS:FindFirstChild("TradeEvent", true)
+local got = {}
+local c = ev and ev.OnClientEvent:Connect(function(a1, a2, a3) got[#got+1] = tostring(a1) .. ":" .. tostring(a2):sub(1, 30) .. ":" .. tostring(a3):sub(1, 40) end)
+local a = {} for k, v in pairs(LP:GetAttributes()) do if k:lower():find("trade") then a[#a+1] = k .. "=" .. tostring(v) end end
+local ok, body = pcall(readfile, "SAB/team/trade_" .. LP.Name .. ".txt")
+task.wait(55)
+if c then c:Disconnect() end
+local ok2, body2 = pcall(readfile, "SAB/team/trade_" .. LP.Name .. ".txt")
+print(B.me, "ev", tostring(ev and ev:GetFullName()), "events:", table.concat(got, " | "), "| attrs", table.concat(a, ","), "| order before:", tostring(body):gsub("\n", " "):sub(1, 120), "| after:", tostring(body2):gsub("\n", " "):sub(1, 120), "| alive", tostring(T.alive), "conns", #T.conns, "| now", os.time())
