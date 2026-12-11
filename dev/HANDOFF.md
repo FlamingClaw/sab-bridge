@@ -466,3 +466,9 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - v67: T.stepName breadcrumbs before every job in the loop, T.tickAt each tick; T.stallStep (watchdog, server answering): loop quiet 240 s -> note "stuck in <step>", SAB/team/stall_<me>.txt, HttpGet dev team.lua and run it (10 min apart). Why: the main's loop stopped ~21:14 (after "gave up a stuck trade") and Trashgame6o9o's ~21:39; Derby kept going (CHURN) but no team jobs; the deploy reloaded them.
 - 22:00 numbers (ClanRequest state, T.clan.derbyMine was stale on stuck loops): main derby 5908, trashgame6o9 7783, PINKY 6965, Trashgame6o9o 6771, LG 6043; Dawg lv8, Guild luck 1 bought (all 4 at 1), weekly cash rank 155 (16.7Oc).
 - 22:16 the user closed SeatOnMyPickle (PC load: 9 accounts now). FlamedYou2's bridge stopped answering (in the server, team status fresh). The user asked to stop the hourly checks after the 22:08 one.
+
+## Dec 11 03:15 - team v68 (sab-farm 78118cd)
+- The user rejoined everyone overnight: new Islands server job 95747093; GrayHairedFairy had landed in a public server -> dev/probes/islands_go.lua sent it over (works).
+- The main logged "gave up a stuck trade" every 2 min for hours: runTrade sat in nearTo -> streamIn -> RequestStreamAroundAsync, which never returned (stage "walking up"), with CHURN paused meanwhile. v68: RequestStreamAroundAsync only ever in task.spawn (streamIn, goHome, streamStations); T.runTradeSafe (pcall, note "TEAM TRADE error", CHURN running again, alt skipped 5 min); T.tr.paused/T.tr.stage, the 120 s give-up restores CHURN and names the stage. After: trades with Gray/Papi completed within a minute.
+- v67 stall reload worked live once (Trashgame6o9o reloaded itself 03:00:08).
+- 03:15: main 6.77e23/s, 110.5Oc, derby 11072; full alts 1.2e22/s, derby 13.4k-14.9k; new alts fill 44-88, 0.8-2.7e21/s; Dawg weekly cash rank 121 (28.5Oc), Derby score 113k.
