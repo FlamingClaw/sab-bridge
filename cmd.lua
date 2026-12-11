@@ -1,6 +1,4 @@
---id:1796962341172
+--id:1796962411041
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/a572aa9/team.lua"))() end)
 local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+print(B.me, "v", T and T.version, "step", T and tostring(T.stepName), "tick ago", T and T.tickAt and math.floor(os.clock() - T.tickAt), "mode", T and tostring(T.mode):sub(1, 60))
