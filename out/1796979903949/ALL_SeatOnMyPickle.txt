@@ -1,0 +1,29 @@
+#1796979903949 FlamedYou2 OK in 0.00s
+FlamedYou2	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +200% cash (jobs that walk wait)	| pets	65/70	| stations	24	| fps	15	| mem	736.25390625	| robux blocked	0
+
+#1796979903949 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +50% cash (jobs that walk wait)	| pets	21/70	| stations	24	| fps	14	| mem	501.40234375	| robux blocked	0
+
+#1796979903949 Lightning_God121 OK in 0.00s
+Lightning_God121	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +200% cash (jobs that walk wait)	| pets	60/70	| stations	24	| fps	14	| mem	744.484375	| robux blocked	0
+
+#1796979903949 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +200% cash (jobs that walk wait)	| pets	57/70	| stations	24	| fps	15	| mem	651.5390625	| robux blocked	0
+
+#1796979903949 SeatOnMyPickle OK in 0.01s
+SeatOnMyPickle	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	14/70	| stations	24	| fps	2	| mem	555.28125	| robux blocked	0
+
+#1796979903949 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v67	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] holding Funnel Cake Butter - no waxing on this acc	| pets	57/70	| stations	24	| fps	15	| mem	663.19921875	| robux blocked	0
+
+#1796979903949 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	14/70	| stations	24	| fps	14	| mem	593.2734375	| robux blocked	0
+
+#1796979903949 autofarmcash0 OK in 0.00s
+autofarmcash0	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	at the campfire: +200% cash (jobs that walk wait)	| pets	13/70	| stations	24	| fps	15	| mem	652.25	| robux blocked	0
+
+#1796979903949 o_oFlame3 OK in 0.00s
+o_oFlame3	team v67	| team err	0	| CHURN ERR	0		| running	false	| status:	[stopped] Carnival Crate could not be opened for 10 min - di	| pets	215/240	| stations	24	| fps	15	| mem	696.97265625	| robux blocked	0
+
+#1796979903949 trashgame6o9 OK in 0.00s
+trashgame6o9	team v67	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Tanghulu Butter [Legendary] - not ticked (sold out)	| pets	41/70	| stations	24	| fps	15	| mem	740.3515625	| robux blocked	0
