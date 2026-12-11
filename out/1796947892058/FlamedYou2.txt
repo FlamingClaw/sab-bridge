@@ -1,0 +1,18 @@
+#1796947892058 FlamedYou2 OK in 0.00s
+FlamedYou2	local function itemsFor(a1) -- Line: 458; upvalues: u156 (ref); types: a1: table
+    local entries = if not u156 then {} else u156.entries
+    local v1 = {}
+    for i, j in a1 do
+        table.insert(
+            v1,
+            {index = j, name = entries[j].name, glaze = entries[j].glaze}
+        )
+    end
+    return v1
+end
+local function previewOf(a1) -- Line: 476; upvalues: u156 (ref); types: a1: table
+    local v1
+    local entries = if not u156 then {} else u156.entries
+    local v2 = {}
+    local v3 = 0
+    local v4 = 0
