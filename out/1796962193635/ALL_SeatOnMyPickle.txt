@@ -1,0 +1,29 @@
+#1796962193635 SeatOnMyPickle OK in 0.01s
+SeatOnMyPickle	place	97201694246494	job	f37d40ef	mode	best only: funnelcake, campfire on	| paused	nil	AR	false	tr	false	pulls	206	unstick	4	| frozen lines:		
+21:50:35 TEAM: wax speed weight in the farm team set to 2
+21:51:52 TEAM: the pad was stuck (pad: DragonfruitButter) - pulled the lever
+21:52:24 TEAM: the pad was stuck (pad: SugarButter) - pulled the lever
+21:55:24 TEAM: the pad was stuck (pad: ApplePieButter) - pulled the lever
+21:55:58 TEAM: the pad was stuck (pad: RoyalButter) - pulled the lever
+22:00:03 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+22:05:37 TEAM: daily reward - table: 0xe7ab14a274938d5d
+
+#1796962193635 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	place	97201694246494	job	f37d40ef	mode	best only: funnelcake (my stack is full of them: 151/150, none waxed here), gift to wax, campfire wa	| paused	nil	AR	false	tr	false	pulls	927	unstick	10	| frozen lines:		
+21:26:46 TEAM: gave FunnelCakeButter to YourSeniorPapi (3 given)
+21:26:46 TEAM: my stack is full of the best - passed FunnelCakeButter to YourSeniorPapi
+21:26:53 TEAM: back to my own plot (I was 2412 studs away)
+21:33:33 TEAM: the pad was stuck (pad: BlossomButter) - pulled the lever
+21:35:26 TEAM: daily reward - table: 0x3a11f14e0ef46736
+21:35:40 TEAM: the pad was stuck (pad: PistachioButter) - pulled the lever
+21:39:35 TEAM: the pad was stuck (pad: RoyalButter) - pulled the lever
+
+#1796962193635 o_oFlame3 OK in 0.00s
+o_oFlame3	place	97201694246494	job	f37d40ef	mode	farming here: rolling for funnelcake (14 of my stations free)	| paused	nil	AR	true	tr	false	pulls	0	unstick	0	| frozen lines:		
+21:11:37 TEAM GUILD BANK: Guild luck 1 for 3000 points - bought
+21:11:49 TEAM TRADE with trashgame6o9 stopped: the game said: Walk up to trashgame6o9 to trade
+21:12:40 TEAM: could not buy the FunnelCakeButter on the pad
+21:12:40 TEAM: rolling for YourSeniorPapi (0 free station(s), $6.96e+23)
+21:12:52 TEAM: no alt has room - farming here
+21:12:52 TEAM: farming here (14 station(s) free)
+21:14:03 TEAM TRADE: gave up a stuck trade
