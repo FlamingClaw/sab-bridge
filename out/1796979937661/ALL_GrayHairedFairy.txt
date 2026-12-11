@@ -1,0 +1,24 @@
+#1796979937661 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	place	80959592833753	players	3	island	nil	held	nil	inc	1.74e+21	reason	at the campfire: +50% cash (jobs that walk wait)	capHit	false	capIn	-1796954444	
+02:00:05 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+02:06:49 TEAM: daily reward - table: 0xf63329d9a95e7e48
+02:21:50 TEAM: daily reward - table: 0xdff54196fece9f11
+02:36:56 TEAM: daily reward - table: 0xff8e3a531e77bc62
+02:52:00 TEAM: daily reward - table: 0x1b88d0c954855a17
+03:00:06 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1796979937661 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	place	97201694246494	players	9	island	2	held	FunnelCakeButter	inc	5.01e+21	reason	[stopped] holding Funnel Cake Butter - no waxing on this account (it is given away)	capHit	false	capIn	-1796954444	
+03:00:08 TEAM v67: Trashgame6o9o as alt
+03:00:08 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+03:00:11 TEAM: daily reward - table: 0x8a078d0e2aa30deb
+03:00:11 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+
+#1796979937661 o_oFlame3 OK in 0.00s
+o_oFlame3	place	97201694246494	players	9	island	1	held	nil	inc	5.76e+23	reason	[stopped] Carnival Crate could not be opened for 10 min - discarding it so rolling goes on	capHit	false	capIn	-1796954446	
+02:53:15 TEAM TRADE: gave up a stuck trade
+02:55:20 TEAM TRADE: gave up a stuck trade
+02:57:28 TEAM TRADE: gave up a stuck trade
+02:59:36 TEAM TRADE: gave up a stuck trade
+03:01:42 TEAM TRADE: gave up a stuck trade
+03:01:46 TEAM: campfire event - everyone to the campfire (+cash for every camper)
