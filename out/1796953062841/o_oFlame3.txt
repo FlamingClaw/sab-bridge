@@ -1,0 +1,2 @@
+#1796953062841 o_oFlame3 OK in 21.27s
+o_oFlame3	invite(player):	true	{"ok":false,"reason":"Walk up to Spiked to trade"}	| invite(userId):	true	{"ok":false}	| dist	nil	char	Trashgame6o9o
