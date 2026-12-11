@@ -2073,6 +2073,22 @@ S.unfreeze = function()
   SERVICES.TeleportService = nil
   game._props.PlaceId = nil
 end
+S.stream_stations = function()
+  -- v66 (Dec 10: a top-deck station streamed out, CHURN stopped itself over it)
+  local W = world({})
+  local ws = W.SAB.S.plot:FindFirstChild("WaxStations")
+  local base = W.T.streamStations()
+  local empty = new("Model", "99", ws, { Pivot = CFrame.new(5, 105, 5) })
+  local asked = 0
+  W.me._props.RequestStreamAroundAsync = function() asked = asked + 1 end
+  W.SAB.S.capHit, W.SAB.S.capMsg, W.SAB.S.capAt = true, "STOPPED: waxing FunnelCakeButter failed twice with free stations (plate full at 100?)", CLOCK
+  CLOCK = CLOCK + 25
+  local n = W.T.streamStations()
+  for i = 1, #SPAWNED do pcall(SPAWNED[i].f) end
+  expect(n == base + 1, "the empty station is found (" .. n .. ", base " .. base .. ")")
+  expect(W.SAB.S.capAt < -1e8, "CHURN may try again at once")
+  expect(W.T.streamStations() == 0, "not again within 20 s")
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
