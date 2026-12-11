@@ -1,10 +1,11 @@
---id:1796958188939
---to:all
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game.Players.LocalPlayer
-local Cn = T.clan
-local up = Cn.bank and Cn.bank.up or {}
-local u = {} for k, v in pairs(up) do u[#u+1] = k .. "=" .. tostring(v) end
-local L = {} for i = 1, #T.log do local s = tostring(T.log[i]) if s:find("BANK") or s:find("GUILD: bought") or s:find("QUEST") then L[#L+1] = s:sub(10, 90) end end
-local n = #L local L2 = {} for i = math.max(1, n - 1), n do L2[#L2+1] = L[i] end
-print(B.me, ("inc %.3g"):format(LP:GetAttribute("IncomePerSecond") or 0), "fill", tostring(T.fill and T.fill.best), "qs", T.qs.stored, "/", T.qs.want, "held", tostring(LP:GetAttribute("SquishyEquipped")), "| lv", tostring(Cn.level), "xp", tostring(Cn.xp), "/", tostring(Cn.xpTo), "bank", tostring(Cn.bank and Cn.bank.bank), "need", T.bankNeed(Cn), "up", table.concat(u, ","), "pts", tostring(Cn.points), "| quests", Cn.done .. "/" .. Cn.n, "| derby", tostring(Cn.derbyMine), "|", table.concat(L2, " / "))
+--id:1796958225986
+--to:autofarmcash0,SeatOnMyPickle,YourSeniorPapi
+local RS = game:GetService("ReplicatedStorage") local LP = game.Players.LocalPlayer
+local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+local st = ok and type(v) == "table" and v.state or {}
+local c = {} for _, e in ipairs(st.entries or {}) do c[e.name] = (c[e.name] or 0) + 1 end
+local l = {} for k, n in pairs(c) do l[#l+1] = k:gsub("Butter", "") .. "=" .. n end table.sort(l)
+local ws = 0 local P = getgenv().SAB.S.plot local busyN = {}
+for _, w in ipairs(P.WaxStations:GetChildren()) do if w:GetAttribute("HasSquishy") then ws = ws + 1 for _, d in ipairs(w:GetDescendants()) do if d:IsA("Model") and d.Name:find("Butter") then busyN[d.Name] = (busyN[d.Name] or 0) + 1 break end end end end
+local b = {} for k, n in pairs(busyN) do b[#b+1] = k:gsub("Butter", "") .. "=" .. n end
+print(B.me, "entries", #(st.entries or {}), "cap", tostring(st.capacity), "stored", #(st.stored or {}), "pantry", tostring(st.pantry), "| waxing", ws, table.concat(b, ","), "| stack:", table.concat(l, ","):sub(1, 700))
