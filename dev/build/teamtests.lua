@@ -155,7 +155,7 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
     SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -2036,6 +2036,42 @@ S.go_home = function()
   W.T.campFirst = false
   W.T.tr.active = true
   expect(W.T.goHome() == false, "not during a pet trade")
+end
+S.unfreeze = function()
+  -- v65 (the user Dec 10: "add the frozen feature" - a dead server, every remote hangs)
+  local W = world({})
+  local tp
+  SERVICES.TeleportService = { Teleport = function(self, id) tp = id end }
+  GENV.SAB_TEAM_UNFREEZE = nil
+  expect(W.T.freezeStep(true) == false and W.T.fz.miss == 0, "an answer: nothing")
+  W.T.freezeStep(false) W.T.freezeStep(false)
+  expect(tp == nil, "2 misses: waits")
+  expect(W.T.freezeStep(true) == false and W.T.fz.miss == 0, "an answer resets the count")
+  W.T.freezeStep(false) W.T.freezeStep(false)
+  expect(W.T.freezeStep(false) == true and tp == 80959592833753, "3 misses in a row: rejoins the game (" .. tostring(tp) .. ")")
+  expect(tostring(FS["SAB/team/goislands_FlamedYou2.txt"]):find("t=", 1, true) ~= nil, "marker written")
+  tp = nil
+  expect(W.T.freezeStep(false) == false and tp == nil, "not again within 2 min")
+  -- after the rejoin, in a public server: on to the guild's Islands
+  game._props.PlaceId = 80959592833753
+  local orig = W.clan._props._invoke
+  local asked
+  W.clan._props._invoke = function(a, ...) if a == "guildServerGo" then asked = true return { ok = true, text = "Off to your Islands..." } end return orig(a, ...) end
+  expect(W.T.islandsBack() == true and asked, "guildServerGo")
+  game._props.PlaceId = 97201694246494
+  expect(W.T.islandsBack() == false and FS["SAB/team/goislands_FlamedYou2.txt"] == "", "in the Islands: marker cleared")
+  -- no marker (the user put it in a public server): stays
+  game._props.PlaceId = 80959592833753
+  asked = nil
+  expect(W.T.islandsBack() == false and not asked, "no marker: stays where it is")
+  -- a Limited in hand: never rejoins
+  local W2 = world({ held = "PecanPieButter" })
+  GENV.SAB_TEAM_UNFREEZE = nil
+  tp = nil
+  W2.T.freezeStep(false) W2.T.freezeStep(false) W2.T.freezeStep(false)
+  expect(tp == nil, "holding a Limited: not rejoining")
+  SERVICES.TeleportService = nil
+  game._props.PlaceId = nil
 end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
