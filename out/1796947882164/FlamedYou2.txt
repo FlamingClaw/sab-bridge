@@ -1,0 +1,64 @@
+#1796947882164 FlamedYou2 OK in 0.00s
+FlamedYou2	    -- types: a1: string, a2: boolean
+    u172 = u172 + 1
+    local u4 = u172
+    u173 = os.clock() + 10
+    EditStackToast.Text.Text = a1
+    EditStackToast.UndoButton.Visible = a2
+    EditStackToast.Visible = not u169
+    task.delay(
+        10,
+        function() -- Line: 451; upvalues: u172 (upval), u4 (val), EditStackToast (upval)
+            if u172 == u4 then
+                EditStackToast.Visible = false
+            end
+        end
+    )
+end
+local function itemsFor(a1) -- Line: 458; upvalues: u156 (ref); types: a1: table
+    local entries = if not u156 then {} else u156.entries
+    local v1 = {}
+    for i, j in a1 do
+--
+    -- upvalues: aimNext (val), EditStack (val), u164 (ref), render (val), showNotice (val), u160 (ref), List (val)
+    -- upvalues: View (val), showInfo (val)
+    if not u167 and u158 and not Confirm.isOpen() then
+        local v1
+        u167 = true
+        commit()
+        while u165 do
+            task.wait()
+        end
+        local v2 = if not u158 or not (if not u156 then {} else u156.entries)[u158] then
+            nil
+        else
+            itemsFor({u158})
+        local v3 = if not u158 then nil else if not v2 then nil else aimNext(u158)
+        local v4 = v2
+        if v4 then
+            local success, err = pcall(EditStack.InvokeServer, EditStack, "Store", v2[1])
+            if success then
+                v4 = err
+            else
+--
+    local v1
+    if u167 then
+        return
+    end
+    u167 = true
+    commit()
+    while u165 do
+        task.wait()
+    end
+    local v2 = {
+        index = a2.index or a1,
+        name = a2.name,
+        glaze = a2.glaze,
+        unwaxed = a2.unwaxed == true,
+        amount = a3,
+    }
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Place", v2)
+    if success then
+        v1 = err
+    else
+--
