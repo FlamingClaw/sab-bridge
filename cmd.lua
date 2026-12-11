@@ -1,7 +1,13 @@
---id:1796953612215
---to:PINKYSAYSG,FlamedYou2
+--id:1796953648220
+--to:PINKYSAYSG
 local LP = game.Players.LocalPlayer local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-local dp = {} for k, v in pairs(T.dp or {}) do if type(v) ~= "table" and type(v) ~= "function" then dp[#dp+1] = k .. "=" .. (type(v) == "number" and math.floor(v - (k:find("At") and os.clock() or 0)) or tostring(v)) end end
-local ok, due = pcall(T.derbyDue)
-print(B.me, "pullOn", tostring(T.derbyPullOn()), "due", tostring(ok), tostring(due), "dp", table.concat(dp, ","), "running", tostring(SAB.S.running), "alive", tostring(SAB.S.alive), "seated", tostring(LP.Character and LP.Character:FindFirstChildOfClass("Humanoid") and LP.Character:FindFirstChildOfClass("Humanoid").Sit), "camp", tostring(T.campFirst), "CF", tostring(SAB.CFG.Campfire), "| mode", tostring(T.mode):sub(1, 200), "| status", tostring(SAB.S.status), tostring(SAB.S.reason), "pad", tostring(T.padName()))
-local n = #T.log local L = {} for i = math.max(1, n - 5), n do L[#L+1] = tostring(T.log[i]):sub(1, 140) end print(table.concat(L, "\n"))
+local S = SAB.S
+local f = {} for k, v in pairs(S) do if type(v) ~= "table" and type(v) ~= "function" then f[#f+1] = k .. "=" .. tostring(v):sub(1, 40) end end table.sort(f)
+local samples = {}
+for i = 1, 10 do
+  local ok1, a = pcall(T.derbyDue) local ok2, b = pcall(SAB.QX.pullDue)
+  local tk = tick()
+  samples[#samples+1] = ("due=%s pullDue=%s help=%s collect=%s ar=%s"):format(tostring(a), tostring(b), tostring(SAB.CFG.Help and tk >= (SAB.HX.nextAt or 0)), tostring(SAB.CFG.Collect and tk - (S.lastCollect or 0) >= (tonumber(SAB.CFG.Every) or 60)), tostring(LP:GetAttribute("AutoRollOn")))
+  task.wait(1.5)
+end
+print(B.me, "S:", table.concat(f, ","):sub(1, 900), "\n" .. table.concat(samples, "\n"), "\nHX.nextAt-tick", math.floor((SAB.HX.nextAt or 0) - tick()), "pulls", T.dp.pulls)
