@@ -2089,6 +2089,21 @@ S.stream_stations = function()
   expect(W.SAB.S.capAt < -1e8, "CHURN may try again at once")
   expect(W.T.streamStations() == 0, "not again within 20 s")
 end
+S.stall_reload = function()
+  -- v67 (Dec 10: the main's and Trashgame6o9o's team loops stopped ticking for an hour)
+  local W = world({})
+  GENV.SAB_TEAM_UNFREEZE = nil
+  W.T.tickAt = CLOCK - 60
+  expect(W.T.stallStep() == false, "a minute quiet: fine")
+  W.T.tickAt, W.T.stepName = CLOCK - 300, "petTick"
+  local fetched
+  game._props.HttpGet = function(self, url) fetched = url return "return 1 --" .. string.rep("x", 2000) end
+  expect(W.T.stallStep() == true, "5 min quiet: team.lua loaded again")
+  expect(fetched and fetched:find("sab-farm/dev/team.lua", 1, true), "from the branch")
+  expect(table.concat(W.T.log, " "):find("stuck in petTick", 1, true) ~= nil, "says where it was stuck")
+  expect(W.T.stallStep() == false, "not again within 10 min")
+  game._props.HttpGet = nil
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
