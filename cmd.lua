@@ -1,11 +1,7 @@
---id:1796958225986
---to:autofarmcash0,SeatOnMyPickle,YourSeniorPapi
-local RS = game:GetService("ReplicatedStorage") local LP = game.Players.LocalPlayer
-local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
-local st = ok and type(v) == "table" and v.state or {}
-local c = {} for _, e in ipairs(st.entries or {}) do c[e.name] = (c[e.name] or 0) + 1 end
-local l = {} for k, n in pairs(c) do l[#l+1] = k:gsub("Butter", "") .. "=" .. n end table.sort(l)
-local ws = 0 local P = getgenv().SAB.S.plot local busyN = {}
-for _, w in ipairs(P.WaxStations:GetChildren()) do if w:GetAttribute("HasSquishy") then ws = ws + 1 for _, d in ipairs(w:GetDescendants()) do if d:IsA("Model") and d.Name:find("Butter") then busyN[d.Name] = (busyN[d.Name] or 0) + 1 break end end end end
-local b = {} for k, n in pairs(busyN) do b[#b+1] = k:gsub("Butter", "") .. "=" .. n end
-print(B.me, "entries", #(st.entries or {}), "cap", tostring(st.capacity), "stored", #(st.stored or {}), "pantry", tostring(st.pantry), "| waxing", ws, table.concat(b, ","), "| stack:", table.concat(l, ","):sub(1, 700))
+--id:1796958244216
+--to:autofarmcash0
+local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
+local L = SAB.logAll or SAB.LOG or {}
+local n = #L local out = {} for i = math.max(1, n - 14), n do out[#out+1] = tostring(L[i]):sub(1, 140) end
+local tl = {} for i = math.max(1, #T.log - 8), #T.log do tl[#tl+1] = tostring(T.log[i]):sub(1, 140) end
+print(B.me, "CHURN log:\n" .. table.concat(out, "\n") .. "\nTEAM:\n" .. table.concat(tl, "\n"))
