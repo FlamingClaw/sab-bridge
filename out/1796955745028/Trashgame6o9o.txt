@@ -1,0 +1,27 @@
+#1796955745028 Trashgame6o9o OK in 3.77s
+Trashgame6o9o	actions:		
+ConveyorHandler: local Islands = require(((game:GetService("ReplicatedStorage")):WaitForChild("Modules")):WaitForChild("Islands"))
+ConveyorHandler: local v3 = Islands.find("InnerConveyor", Islands.islandOfPlayer(LocalPlayer))
+ConveyorHandler: local v4 = Islands.find("OuterConveyor", Islands.islandOfPlayer(LocalPlayer))
+Shower: local Islands = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Islands"))
+GiantPet: local Islands = require(Modules:WaitForChild("Islands"))
+Seek: local Islands = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Islands"))
+Campers: local u98 = require(Modules:WaitForChild("Islands"))
+Call: local Islands = require(Modules:WaitForChild("Islands"))
+IslandTravel: local Islands = require(v1:WaitForChild("Islands"))
+Meadow: local Islands = require(Modules:WaitForChild("Islands"))
+Meadow: return Islands.find("PetMeadow", Islands.islandOfPlayer(LocalPlayer))
+Meadow: u111 = Islands.find("PetMeadow", Islands.islandOfPlayer(LocalPlayer))
+Meadow: v1 = Islands.find("PetMeadow", Islands.islandOfPlayer(LocalPlayer))
+Dialog: local Islands = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("Islands"))
+Dialog: local v1 = Islands.find("PetMeadow", Islands.islandOfPlayer(LocalPlayer))
+Util: local u111 = {"IslandsGui"}
+ClanHandler: "IslandsHud",
+Guild: local IslandsButton = Guild:WaitForChild("IslandsButton")
+Guild: ;(Guild:WaitForChild("IslandsButton")).Activated:Connect(function()
+Guild: if (game:GetService("ReplicatedStorage")):GetAttribute("GuildServerMode") ~= true then ("Leave %*?"):format(name) else ("Leave the guild %*? You won't
+ServerSquare: TextLabel.Text = if not gs_2 then "🏝️ Islands" else "🏝️ Leave Islands"
+ServerSquare: "Leave your Islands for a public server?",
+ServerSquare: if not (count > 0) then "Go to your Islands?" else ("Go to your Islands? %* there now."):format(count),
+Join: Title.Text = "Join a guild · free Islands"
+Bank: v4 = ("🏝️ Islands got cheaper: +⭐ %* back · %*"):format(commas(i5.a or 0), (ago(i5.t)))
