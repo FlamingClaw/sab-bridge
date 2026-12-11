@@ -1,0 +1,8 @@
+#1796953682056 Lightning_God121 OK in 0.00s
+Lightning_God121	lever	true	nil	nil	nil	dist	-	dp.nextAt	42	pulls	0	rejoining	true	lastStep	nil	island	1	plot	5
+
+#1796953682056 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	lever	true	nil	nil	nil	dist	-	dp.nextAt	42	pulls	0	rejoining	true	lastStep	nil	island	1	plot	6
+
+#1796953682056 autofarmcash0 OK in 0.01s
+autofarmcash0	lever	true	Workspace.Plots.10.Lever.Wheel.ProximityPrompt	false	Workspace.Plots.10.Lever.Wheel	dist	4	dp.nextAt	0	pulls	181	rejoining	true	lastStep	nil	island	2	plot	10
