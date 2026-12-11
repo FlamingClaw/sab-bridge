@@ -1,7 +1,11 @@
---id:1796963152170
---to:o_oFlame3
-local T = getgenv().SAB_TEAM local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
-local QX = SAB.QX
-local c = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("pulled the lever") or s:find("lever") then c[#c+1] = s:sub(1, 90) end end
-local churn = 0 for _, l in ipairs(SAB.logAll or {}) do if tostring(l):lower():find("lever") then churn = churn + 1 end end
-print(B.me, "AutoRollOn", tostring(LP:GetAttribute("AutoRollOn")), "paid", tostring(LP:GetAttribute("AutoRoll")), "derbyPullOn", tostring(T.derbyPullOn()), "dp.pulls", T.dp.pulls, "unstick pulls", T.unstick.pulls, "selfRoll", T.self and T.self.pulls, "| CHURN quest pulls left", tostring(QX.pullLeft), "CHURN lever log lines", churn, "| team lever lines:", table.concat(c, " / "))
+--id:1796979903949
+--to:all
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local errs, churnErr = 0, 0
+for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local last = ""
+for _, l in ipairs(SAB.logAll or {}) do local t = type(l) == "table" and (l.t or "") or tostring(l) if t:find("ERR") then churnErr = churnErr + 1 last = t end end
+local d = SAB.PX.data()
+print(B.me, "team v" .. T.version, "| team err", errs, "| CHURN ERR", churnErr, last:sub(1, 80), "| running", tostring(SAB.S.running), "| status:", tostring(SAB.S.reason):sub(1, 60),
+  "| pets", #(d.pets or {}) .. "/" .. tostring(d.maxOwned), "| stations", tostring(game.Players.LocalPlayer:GetAttribute("WaxStations")), "| fps", tostring(SAB.PF and math.floor(SAB.PF.fps or 0)), "| mem", tostring(SAB.PF and SAB.PF.mem), "| robux blocked", (G.SAB_NOROBUX or {}).n)
