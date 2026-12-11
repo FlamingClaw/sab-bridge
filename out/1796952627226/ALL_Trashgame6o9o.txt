@@ -1,0 +1,69 @@
+#1796952627226 FlamedYou2 OK in 0.00s
+BOARD	MostMoneyBoard	rows	0	last		| ours:	
+BOARD	StackIncomeBoard	rows	0	last		| ours:	
+BOARD	BestClansBoard	rows	0	last		| ours:	
+me	Money=$1.668Oc	money	nil	inc	1.00541145833375e+22
+attrs	BoardPlaceMoney=0,BoardValueMoney=1.6687871523228452e+27,DailyBoostEndsAt=0,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=2,MoneyMultLevel=1,OfflineBoosts=+15% guild,PetIncomeMult=1.6,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 GrayHairedFairy OK in 0.01s
+BOARD	BestClansBoard	rows	0	last		| ours:	
+BOARD	MostMoneyBoard	rows	0	last		| ours:	
+BOARD	StackIncomeBoard	rows	0	last		| ours:	
+me	Money=$336.889Sx	money	nil	inc	823623416
+attrs	BoardPlaceMoney=0,BoardValueMoney=3.368895250343324e+23,DailyBoostEndsAt=0,DailyBoostMult=1,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=1,MoneyMultLevel=0,OfflineBoosts=+5% guild,PetIncomeMult=1,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 Lightning_God121 OK in 0.13s
+BOARD	MostMoneyBoard	rows	100	last	#100 $153.894Oc	| ours:	
+BOARD	StackIncomeBoard	rows	100	last	#100 $335.4Sx/s	| ours:	
+BOARD	BestClansBoard	rows	100	last	#100 $35.526Oc	| ours:	
+me	Money=$1.554Oc	money	nil	inc	7.479379882812487e+21
+attrs	BoardPlaceMoney=0,BoardValueMoney=1.5545669524947893e+27,DailyBoostEndsAt=0,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=2,MoneyMultLevel=1,OfflineBoosts=,PetIncomeMult=1,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 PINKYSAYSG OK in 0.10s
+BOARD	BestClansBoard	rows	100	last	#100 $35.526Oc	| ours:	
+BOARD	MostMoneyBoard	rows	100	last	#100 $153.894Oc	| ours:	
+BOARD	StackIncomeBoard	rows	100	last	#100 $335.4Sx/s	| ours:	
+me	Money=$1.636Oc	money	nil	inc	1.2158786783854148e+22
+attrs	BoardPlaceMoney=0,BoardValueMoney=1.6364474514228897e+27,DailyBoostEndsAt=0,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=2,MoneyMultLevel=1,OfflineBoosts=,PetIncomeMult=1.6,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 SeatOnMyPickle OK in 0.01s
+BOARD	MostMoneyBoard	rows	0	last		| ours:	
+BOARD	StackIncomeBoard	rows	0	last		| ours:	
+BOARD	BestClansBoard	rows	0	last		| ours:	
+me	Money=$385.488Sx	money	nil	inc	82243589114.66667
+attrs	BoardPlaceMoney=0,BoardValueMoney=3.854881642925781e+23,DailyBoostEndsAt=0,DailyBoostMult=1,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=1,MoneyMultLevel=0,OfflineBoosts=+5% guild,PetIncomeMult=1.35,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 Trashgame6o9o OK in 0.12s
+BOARD	MostMoneyBoard	rows	100	last	#100 $153.894Oc	| ours:	
+BOARD	StackIncomeBoard	rows	100	last	#100 $335.4Sx/s	| ours:	
+BOARD	BestClansBoard	rows	100	last	#100 $35.526Oc	| ours:	
+me	Money=$724.98Sp	money	nil	inc	3.679759012858068e+21
+attrs	BoardPlaceMoney=0,BoardValueMoney=7.249807313396731e+26,DailyBoostEndsAt=0,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=1,MoneyMultLevel=0,OfflineBoosts=,PetIncomeMult=1,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 YourSeniorPapi OK in 0.06s
+BOARD	MostMoneyBoard	rows	100	last	#100 $153.894Oc	| ours:	
+BOARD	StackIncomeBoard	rows	100	last	#100 $335.4Sx/s	| ours:	
+BOARD	BestClansBoard	rows	100	last	#100 $35.526Oc	| ours:	
+me	Money=$304.323Sx	money	nil	inc	70041190743713505000
+attrs	BoardPlaceMoney=0,BoardValueMoney=3.043234520552212e+23,DailyBoostEndsAt=0,DailyBoostMult=1,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=1,MoneyMultLevel=0,OfflineBoosts=+15% guild,PetIncomeMult=1.6,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 autofarmcash0 OK in 0.00s
+BOARD	BestClansBoard	rows	0	last		| ours:	
+BOARD	MostMoneyBoard	rows	0	last		| ours:	
+BOARD	StackIncomeBoard	rows	0	last		| ours:	
+me	Money=$117.533Sx	money	nil	inc	55883791299913520000
+attrs	BoardPlaceMoney=0,BoardValueMoney=1.1753365945300332e+23,DailyBoostEndsAt=1796944808,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=1,MoneyMultLevel=0,OfflineBoosts=,PetIncomeMult=1,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 o_oFlame3 OK in 0.04s
+BOARD	MostMoneyBoard	rows	100	last	#100 $153.894Oc	| ours:	
+BOARD	StackIncomeBoard	rows	100	last	#100 $335.4Sx/s	| ours:	
+BOARD	BestClansBoard	rows	100	last	#100 $35.526Oc	| ours:	
+me	Money=$91.122Oc	money	nil	inc	6.633884765624993e+23
+attrs	DailyBoostEndsAt=0,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=50,MoneyMultLevel=7,OfflineBoosts=+50% VIP,PetIncomeMult=1.6,PetOfflineMult=1,PetPriceMult=1
+
+#1796952627226 trashgame6o9 OK in 0.12s
+BOARD	MostMoneyBoard	rows	100	last	#100 $153.894Oc	| ours:	
+BOARD	StackIncomeBoard	rows	100	last	#100 $335.4Sx/s	| ours:	
+BOARD	BestClansBoard	rows	100	last	#100 $35.526Oc	| ours:	
+me	Money=$1.461Oc	money	nil	inc	7.479379882812487e+21
+attrs	BoardPlaceMoney=0,BoardValueMoney=1.461957068287172e+27,DailyBoostEndsAt=0,DailyBoostMult=2,FriendBoost=25,GuildUpMoney=0.02,MoneyMult=2,MoneyMultLevel=1,OfflineBoosts=,PetIncomeMult=1,PetOfflineMult=1,PetPriceMult=1
