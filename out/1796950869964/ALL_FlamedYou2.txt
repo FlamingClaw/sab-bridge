@@ -1,0 +1,29 @@
+#1796950869964 FlamedYou2 OK in 0.00s
+FlamedYou2	job	f37d40ef	inc 1.46e+22 cash 1.65e+27	fill	149	/	150	starter	false	qs	2	| lv	7	xp	50548	bank	893	| derby	2512	dp	818	|	TEAM QUEST: 1 FunnelCakeButter back in the stack (3 slot(s) still kept  / TEAM QUEST: 1 FunnelCakeButter back in the stack (2 slot(s) still kept 
+
+#1796950869964 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	job	f37d40ef	inc 1.01e+08 cash 3.9e+23	fill	2	/	150	starter	true	qs	0	| lv	7	xp	50548	bank	893	| derby	1482	dp	97	|	TEAM PETS: adopt + wish on 0 pet(s), off on 1 (not needed) / TEAM PETS: sold 1 spare pet(s): 1x Goat
+
+#1796950869964 Lightning_God121 OK in 0.00s
+Lightning_God121	job	f37d40ef	inc 6.31e+22 cash 1.52e+27	fill	131	/	150	starter	false	qs	0	| lv	7	xp	50548	bank	893	| derby	1687	dp	71	|	TEAM PETS: sold 1 spare pet(s): 1x Goat / TEAM GUILD BANK: donated 90 Guild Points (bank 893 / 6000)
+
+#1796950869964 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	job	f37d40ef	inc 6.6e+22 cash 1.57e+27	fill	136	/	150	starter	false	qs	0	| lv	7	xp	49748	bank	893	| derby	2060	dp	0	|	TEAM PETS: adopt + wish on 1 pet(s), off on 0 (not needed) / TEAM PETS: adopt + wish on 0 pet(s), off on 1 (not needed)
+
+#1796950869964 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	job	f37d40ef	inc 1.01e+09 cash 3.89e+23	fill	4	/	150	starter	true	qs	0	| lv	7	xp	50548	bank	893	| derby	1685	dp	78	|	TEAM GUILD BANK: donated 165 Guild Points (bank 623 / 6000) / TEAM PETS: sold 1 spare pet(s): 1x Goat
+
+#1796950869964 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	job	f37d40ef	inc 3.46e+22 cash 6.91e+26	fill	147	/	150	starter	false	qs	0	| lv	7	xp	50548	bank	893	| derby	2997	dp	387	|	TEAM PETS: sold 1 spare pet(s): 1x Goat / TEAM PETS: sold 1 spare pet(s): 1x Goat
+
+#1796950869964 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	job	f37d40ef	inc 8.88e+10 cash 3.9e+23	fill	0	/	150	starter	true	qs	0	| lv	7	xp	50548	bank	893	| derby	1667	dp	86	|	TEAM PETS: sold 1 spare pet(s): 1x Goat / TEAM PETS: sold 1 spare pet(s): 1x Boba Axolotl
+
+#1796950869964 autofarmcash0 OK in 0.00s
+autofarmcash0	job	f37d40ef	inc 1.44e+09 cash 3.9e+23	fill	0	/	150	starter	true	qs	0	| lv	7	xp	50548	bank	893	| derby	1127	dp	58	|	TEAM GUILD BANK: donated 82 Guild Points (bank 2798 / 9000) / TEAM PETS: adopt + wish on 0 pet(s), off on 1 (not needed)
+
+#1796950869964 o_oFlame3 OK in 0.00s
+o_oFlame3	job	f37d40ef	inc 3.98e+24 cash 8.73e+28	fill	151	/	150	starter	nil	qs	0	| lv	7	xp	50548	bank	893	| derby	1548	dp	0	|	TEAM PETS: adopt + wish on 1 pet(s), off on 0 (not needed) / TEAM PETS: adopt + wish on 0 pet(s), off on 1 (not needed)
+
+#1796950869964 trashgame6o9 OK in 0.00s
+trashgame6o9	job	f37d40ef	inc 6.28e+22 cash 1.42e+27	fill	147	/	150	starter	false	qs	0	| lv	7	xp	49748	bank	893	| derby	2617	dp	903	|	TEAM PETS: adopt + wish on 0 pet(s), off on 1 (not needed) / TEAM PETS: adopt + wish on 0 pet(s), off on 1 (not needed)
