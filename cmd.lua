@@ -1,6 +1,10 @@
---id:1796954120410
+--id:1796954136981
 --to:Trashgame6o9o
-local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
-local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-local P = SAB.S.plot
-print(B.me, "alive", tostring(T.alive), "role", tostring(T.role), "mode", tostring(T.mode), "clan.at", math.floor((T.clan.at or 0) - os.clock()), "home", T.home.n, "dist", (hrp and P) and math.floor((hrp.Position - P:GetPivot().Position).Magnitude) or "-", "camp", tostring(T.campFirst), "tr", tostring(T.tr.active), "pet.msg", tostring(T.pet.msg), "lognum", #T.log, "running", tostring(SAB.S.running), "reason", tostring(SAB.S.reason):sub(1, 60), "derbyMine", tostring(T.clan.derbyMine))
+local RS = game:GetService("ReplicatedStorage")
+local r = {}
+local done = false
+task.spawn(function() local ok, v = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) r.clan = ok and type(v) or ("err " .. tostring(v)) done = true end)
+local d2 = false
+task.spawn(function() local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end) r.stack = ok and type(v) or "err" d2 = true end)
+local t0 = os.clock() while (not done or not d2) and os.clock() - t0 < 15 do task.wait(0.2) end
+print(B.me, "clan", tostring(r.clan), "stack", tostring(r.stack), "in", math.floor(os.clock() - t0), "s")
