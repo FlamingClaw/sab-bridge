@@ -1,0 +1,9 @@
+#1796952887140 o_oFlame3 OK in 31.05s
+o_oFlame3	paused:	Auto Roll stopped: you picked Breakfast Butter!	
+pad=BreakfastButter wantIX=false padAge=- pausedAge=- pulls=0 atIn=-9782 tr=true crate=nil camp=false run=true st=nil
+pad=BreakfastButter wantIX=false padAge=- pausedAge=- pulls=0 atIn=-9787 tr=true crate=nil camp=false run=true st=nil
+pad=BreakfastButter wantIX=false padAge=- pausedAge=- pulls=0 atIn=-9792 tr=true crate=nil camp=false run=true st=nil
+pad=BreakfastButter wantIX=false padAge=- pausedAge=- pulls=0 atIn=-9797 tr=true crate=nil camp=false run=true st=nil
+pad=BreakfastButter wantIX=false padAge=- pausedAge=- pulls=0 atIn=-9802 tr=false crate=nil camp=false run=true st=nil
+pad=BreakfastButter wantIX=false padAge=- pausedAge=- pulls=0 atIn=-9808 tr=true crate=nil camp=false run=true st=nil
+wants	BreakfastButter=false/nil,MuffinButter=false/nil,PeachButter=false/nil,FunnelCakeButter=false/nil	Targets keys:	peach,blueberrypie,strawberrycrepe,churro,brownie,fruitjelly,popit,dango,nutcracker,honeytoast,soupdumpling,cheesecake,starfruit,gingerbreadcake,toastertart,pecanpie,creampuff,tiramisu,sushi,cantaloupe,strawberrydonut,cupcake,cremebrulee,muffin,lychee,croissant,ramen,applepie,strawberrysanta,keyboard,funnelcake,turkey,gingerbreadcookie,breakfast,blackkitten,cinnamonroll,strawberryshortcake,christm
