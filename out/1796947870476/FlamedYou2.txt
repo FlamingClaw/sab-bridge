@@ -1,0 +1,103 @@
+#1796947870476 FlamedYou2 OK in 0.00s
+FlamedYou2	local v2 = {}
+local function invoke(a1, a2) -- Line: 71; upvalues: EditStack (val); types: a1: string
+    local success, err = pcall(EditStack.InvokeServer, EditStack, a1, a2)
+    if success then
+        return err
+--
+        end
+        u165 = true
+        local success, err = pcall(EditStack.InvokeServer, EditStack, "Move", v2)
+        if success then
+            v1 = err
+--
+    View.playSound("SquishyPopSound")
+    showToast(("Removed %*  +%*"):format(if not (#a1 > 1) then View.displayName(a1[1].name) else ("%* butters"):format(#a1), (View.money(a2.refund))), true)
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Remove", a1)
+    if success then
+        v3 = err
+--
+    u168 = false
+    if typeof(v3) ~= "table" then
+        local success_2, err_2 = pcall(EditStack.InvokeServer, EditStack, "State", nil)
+        if success_2 then
+            v3 = err_2
+--
+        local v4 = v2
+        if v4 then
+            local success, err = pcall(EditStack.InvokeServer, EditStack, "Store", v2[1])
+            if success then
+                v4 = err
+--
+        end
+        table.sort(v1)
+        local success, err = pcall(EditStack.InvokeServer, EditStack, "StoreMany", (itemsFor(v1)))
+        if success then
+            v2 = err
+--
+        amount = a3,
+    }
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Place", v2)
+    if success then
+        v1 = err
+--
+        amount = a3,
+    }
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "SellStored", v2)
+    if success then
+        v1 = err
+--
+    end
+    local success, err = pcall(
+        EditStack.InvokeServer,
+        EditStack,
+        "PlaceMany",
+--
+        EditStack.InvokeServer,
+        EditStack,
+        "PlaceMany",
+        {all = true}
+    )
+--
+        end
+        local v3 = {items = itemsFor(v1), dir = a1}
+        local success, err = pcall(EditStack.InvokeServer, EditStack, "MoveMany", v3)
+        if success then
+            v2 = err
+--
+    end
+    u167 = true
+    local success, err = pcall(EditStack.InvokeServer, EditStack, a1, a2)
+    if success then
+        v1 = err
+--
+        task.wait()
+    end
+    local success, err = pcall(EditStack.InvokeServer, EditStack, "Undo", nil)
+    if success then
+        v1 = err
+--
+                task.wait()
+            end
+            local success, err = pcall(EditStack.InvokeServer, EditStack, "Sort", a1)
+            if success then
+                v1 = err
+--
+        local v1
+        local v2 = EditStack
+        local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+        if success then
+            v1 = err
+--
+        local v1
+        local v2 = EditStack
+        local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+        if success then
+            v1 = err
+--
+                local v1
+                local v2 = EditStack
+                local success, err = pcall(EditStack.InvokeServer, v2, "State", nil)
+                if success then
+                    v1 = err
+--
