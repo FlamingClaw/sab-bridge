@@ -1,0 +1,5 @@
+#1796953737341 Lightning_God121 OK in 0.01s
+Lightning_God121	plot parent	Workspace.Plots	same as live	true	kids	12	Collector,Lever,WaxStations,SquishyShadows,RolledSquishy,SquishyEquipped,SquishyStack,CrateStand,Deck,SkinSign,Deck3,Deck4	| live kids	12	| hrp	2483.63330078125, 3.2764739990234375, 48.73179244995117	base	-138.19805908203125, 3.6556379795074463, 78.63394165039062
+
+#1796953737341 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	plot parent	Workspace.Plots	same as live	true	kids	12	Collector,Lever,WaxStations,SquishyShadows,RolledSquishy,SquishyEquipped,SquishyStack,CrateStand,Deck,SkinSign,Deck3,Deck4	| live kids	12	| hrp	2481.974609375, 3.527303695678711, 50.00304412841797	base	-137.19802856445312, 3.6556522846221924, -80.36602783203125
