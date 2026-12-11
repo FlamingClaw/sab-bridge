@@ -1,0 +1,14 @@
+#1796948137455 FlamedYou2 OK in 0.00s
+FlamedYou2	qs stored	5	want	5	rank	1	full	true	| targets	80	| left stack	3	rare	2	Bakery	| reason	0 free stations (24/24 busy) - waiting for wax	|	TEAM QUEST: 3 FunnelCakeButter moved to storage - 3 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 4 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 5 slot(s) for the guild's stack quests
+
+#1796948137455 Lightning_God121 OK in 0.00s
+Lightning_God121	qs stored	20	want	20	rank	1	full	true	| targets	80	| left stack	20	rare	1	Carnival	| reason	0 free stations (24/24 busy) - waiting for wax	|	TEAM QUEST: 12 FunnelCakeButter moved to storage - 12 slot(s) for the guild's stack quests / TEAM QUEST: 4 FunnelCakeButter moved to storage - 16 slot(s) for the guild's stack quests / TEAM QUEST: 2 FunnelCakeButter moved to storage - 18 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 19 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 20 slot(s) for the guild's stack quests
+
+#1796948137455 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	qs stored	20	want	20	rank	1	full	true	| targets	80	| left stack	19	rare	1	Bakery	| reason	0 free stations (24/24 busy) - waiting for wax	|	TEAM QUEST: 10 FunnelCakeButter moved to storage - 10 slot(s) for the guild's stack quests / TEAM QUEST: 5 FunnelCakeButter moved to storage - 15 slot(s) for the guild's stack quests / TEAM QUEST: 3 FunnelCakeButter moved to storage - 18 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 19 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 20 slot(s) for the guild's stack quests
+
+#1796948137455 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	qs stored	8	want	8	rank	1	full	true	| targets	80	| left stack	6	rare	2	Bakery	| reason	waxing Souffle Pancake Butter (6 free)	|	TEAM QUEST: 4 FunnelCakeButter moved to storage - 4 slot(s) for the guild's stack quests / TEAM QUEST: 2 FunnelCakeButter moved to storage - 6 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 7 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 8 slot(s) for the guild's stack quests
+
+#1796948137455 trashgame6o9 OK in 0.01s
+trashgame6o9	qs stored	20	want	20	rank	1	full	true	| targets	80	| left stack	20	rare	3	Night Market	| reason	waxing Tanghulu Butter (13 free)	|	TEAM QUEST: 11 FunnelCakeButter moved to storage - 11 slot(s) for the guild's stack quests / TEAM QUEST: 5 FunnelCakeButter moved to storage - 16 slot(s) for the guild's stack quests / TEAM QUEST: 2 FunnelCakeButter moved to storage - 18 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 19 slot(s) for the guild's stack quests / TEAM QUEST: 1 FunnelCakeButter moved to storage - 20 slot(s) for the guild's stack quests
