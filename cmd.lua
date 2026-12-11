@@ -1,13 +1,6 @@
---id:1796953648220
---to:PINKYSAYSG
+--id:1796953682056
+--to:PINKYSAYSG,FlamedYou2,autofarmcash0,Lightning_God121
 local LP = game.Players.LocalPlayer local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-local S = SAB.S
-local f = {} for k, v in pairs(S) do if type(v) ~= "table" and type(v) ~= "function" then f[#f+1] = k .. "=" .. tostring(v):sub(1, 40) end end table.sort(f)
-local samples = {}
-for i = 1, 10 do
-  local ok1, a = pcall(T.derbyDue) local ok2, b = pcall(SAB.QX.pullDue)
-  local tk = tick()
-  samples[#samples+1] = ("due=%s pullDue=%s help=%s collect=%s ar=%s"):format(tostring(a), tostring(b), tostring(SAB.CFG.Help and tk >= (SAB.HX.nextAt or 0)), tostring(SAB.CFG.Collect and tk - (S.lastCollect or 0) >= (tonumber(SAB.CFG.Every) or 60)), tostring(LP:GetAttribute("AutoRollOn")))
-  task.wait(1.5)
-end
-print(B.me, "S:", table.concat(f, ","):sub(1, 900), "\n" .. table.concat(samples, "\n"), "\nHX.nextAt-tick", math.floor((SAB.HX.nextAt or 0) - tick()), "pulls", T.dp.pulls)
+local ok, p, w = pcall(SAB.QX.lever)
+local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
+print(B.me, "lever", ok, tostring(p and p:GetFullName()), tostring(p and p.Enabled), tostring(w and w:GetFullName()), "dist", (hrp and w and w:IsA("BasePart")) and math.floor((hrp.Position - w.Position).Magnitude) or "-", "dp.nextAt", math.floor(T.dp.nextAt - os.clock()), "pulls", T.dp.pulls, "rejoining", tostring(SAB.S.rejoining), "lastStep", tostring(SAB.S.stepAt or SAB.S.lastStep), "island", tostring(LP:GetAttribute("Island")), "plot", tostring(SAB.S.plot))
