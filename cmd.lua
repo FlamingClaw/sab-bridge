@@ -1,10 +1,8 @@
---id:1796979964569
---to:GrayHairedFairy
--- Rejoin a frozen account into the guild's Islands server (Dec 10).
--- 1) A dead client (remotes hang): TeleportService:Teleport(80959592833753) gets it into a fresh public
---    server (TeleportToPlaceInstance into the Islands job is refused: "Can't join private instance").
--- 2) Then run this on it: the Guild menu's "Go to your Islands" (ClanRequest "guildServerGo") sends it to
---    the guild's Islands server, where the others are. Real's autoexec loads altboot -> CHURN + team.
-local RS = game:GetService("ReplicatedStorage")
-local ok2, r = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("guildServerGo") end)
-print(B.me, "guildServerGo", ok2, type(r) == "table" and game:GetService("HttpService"):JSONEncode(r) or tostring(r))
+--id:1796979972144
+--to:o_oFlame3
+local T = getgenv().SAB_TEAM
+local tr = T.tr local f = {} for k, v in pairs(tr) do if type(v) ~= "table" and type(v) ~= "function" then f[#f+1] = k .. "=" .. tostring(v) end end
+local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("TRADE") then L[#L+1] = s:sub(1, 130) end end
+local o = {} for i = math.max(1, #L - 12), #L do o[#o+1] = L[i] end
+local sk = {} for k, v in pairs(tr.skip or {}) do sk[#sk+1] = k .. "=" .. math.floor(v - os.clock()) end
+print(B.me, "tr:", table.concat(f, ","), "skip", table.concat(sk, ","), "\n" .. table.concat(o, "\n"))
