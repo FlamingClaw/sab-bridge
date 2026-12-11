@@ -1,5 +1,7 @@
---id:1796980197801
---to:o_oFlame3
-local ok, st = pcall(function() return game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and (st.data or st) or {}
-print(B.me, "weekly rank", tostring(d.weekly and d.weekly.rank), "week cash", tostring(d.stats and d.stats.week), "lv", tostring(d.clan and d.clan.level), "xp", tostring(d.clan and d.clan.xp), "bank", tostring(d.bank and d.bank.bank), "derby score", tostring(d.gw and d.gw.derby and d.gw.derby.score))
+--id:1796980228366
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/78118cd/team.lua"))() end)
+local OLD = getgenv().SAB_TEAM if OLD and OLD.tr and OLD.tr.paused and getgenv().SAB then getgenv().SAB.S.running = true end
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
