@@ -1,6 +1,4 @@
---id:1796962604275
---to:o_oFlame3
+--id:1796962645124
+--to:Trashgame6o9o,o_oFlame3
 local T = getgenv().SAB_TEAM
-local o = {} for _, s in ipairs(T.peers()) do o[#o+1] = s.name .. "=" .. (s.fresh and "on" or "OFF") end
-local pl = {} for _, p in ipairs(game.Players:GetPlayers()) do pl[#pl+1] = p.Name end
-print(B.me, "peers", table.concat(o, ","), "| in server:", #pl, table.concat(pl, ","))
+print(B.me, "v", T and T.version, "step", T and tostring(T.stepName), "tick ago", T and T.tickAt and math.floor(os.clock() - T.tickAt), "mode", T and tostring(T.mode):sub(1, 60))
