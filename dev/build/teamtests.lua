@@ -1914,7 +1914,7 @@ S.gxp_alts_on = function()
   local Wm = world({ me = "o_oFlame3" })
   Wm.SAB.CFG.GuildXpBuy = true
   Wm.T.housekeep()
-  expect(Wm.SAB.CFG.GuildXpBuy == false, "never on the main")
+  expect(Wm.SAB.CFG.GuildXpBuy == true, "v63: the main too (the user: use the main's guild points as you see fit)")
 end
 S.guild_asks = function()
   -- v59: a guildmate here asked for the butter on my pad: the lever waits, it is answered
