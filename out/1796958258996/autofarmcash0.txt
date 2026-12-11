@@ -1,0 +1,3 @@
+#1796958258996 autofarmcash0 OK in 0.00s
+autofarmcash0	WaxStations attr	24	kids	24	
+23 attrs[Unlocked=true,OnDeck=true] prompts[] dist -1
