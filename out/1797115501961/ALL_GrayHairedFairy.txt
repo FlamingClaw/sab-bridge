@@ -1,0 +1,29 @@
+#1797115501961 FlamedYou2 OK in 0.00s
+FlamedYou2	held	nil	hu	nil	-	free	?	CFG.Campfire	false	seated	false	reason	[stopped] 0 free stations (24/24 busy) - waiting for wax	|	TEAM: no free station here - passed GuavaButter to YourSeniorPapi (Derby pulls need empty h
+
+#1797115501961 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	held	nil	hu	nil	-	free	?	CFG.Campfire	false	seated	false	reason	0 free stations (24/24 busy) - waiting for wax	|	TEAM: no free station here - passed GuavaButter to FlamedYou2 (Derby pulls need empty hands / TEAM: no free station here - passed FruitPopButter to autofarmcash0 (Derby pulls need empty / TEAM: no free station here - passed PannaCottaButter to FlamedYou2 (Derby pulls need empty  / TEAM: no free stat
+
+#1797115501961 Lightning_God121 OK in 0.00s
+Lightning_God121	held	nil	hu	guava	-	free	?	CFG.Campfire	false	seated	false	reason	0 free stations (24/24 busy) - waiting for wax	|	TEAM: no free station here - passed FruitPopButter to GrayHairedFairy (Derby pulls need emp / TEAM: no free station here - passed PannaCottaButter to GrayHairedFairy (Derby pulls need e / TEAM: no free station here - passed KiwiButter to autofarmcash0 (Derby pulls need empty han / TEAM: no free stat
+
+#1797115501961 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	held	KiwiButter	hu	kiwi	38	free	?	CFG.Campfire	false	seated	false	reason	holding Kiwi Butter - 0 free stations	|	TEAM: no free station here - passed PannaCottaButter to Lightning_God121 (Derby pulls need  / TEAM: no free station here - passed MooncakeButter to FlamedYou2 (Derby pulls need empty ha / TEAM: no free station here - passed FruitPopButter to SeatOnMyPickle (Derby pulls need empt
+
+#1797115501961 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	held	FruitPopButter	hu	fruitpop	41	free	?	CFG.Campfire	false	seated	false	reason	holding Fruit Pop Butter - 0 free stations	|	TEAM: no free station here - passed KiwiButter to Lightning_God121 (Derby pulls need empty  / TEAM: no free station here - passed GuavaButter to Lightning_God121 (Derby pulls need empty
+
+#1797115501961 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	held	nil	hu	nil	-	free	?	CFG.Campfire	true	seated	false	reason	0 free stations (24/24 busy) - waiting for wax	|	
+
+#1797115501961 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	held	nil	hu	nil	-	free	?	CFG.Campfire	true	seated	false	reason	0 free stations (24/24 busy) - waiting for wax	|	TEAM: no free station here - passed MooncakeButter to autofarmcash0 (Derby pulls need empty / TEAM: no free station here - passed GuavaButter to GrayHairedFairy (Derby pulls need empty 
+
+#1797115501961 autofarmcash0 OK in 0.00s
+autofarmcash0	held	GuavaButter	hu	guava	16	free	?	CFG.Campfire	false	seated	false	reason	holding Guava Butter - 0 free stations	|	TEAM: no free station here - passed MooncakeButter to PINKYSAYSG (Derby pulls need empty ha / TEAM: no free station here - passed FruitPopButter to PINKYSAYSG (Derby pulls need empty ha / TEAM: no free station here - passed KiwiButter to PINKYSAYSG (Derby pulls need empty hands)
+
+#1797115501961 o_oFlame3 OK in 0.00s
+o_oFlame3	held	nil	hu	nil	-	free	?	CFG.Campfire	false	seated	false	reason	on pad: Mochi Butter [Mythic] - not ticked	|	
+
+#1797115501961 trashgame6o9 OK in 0.00s
+trashgame6o9	held	nil	hu	nil	-	free	?	CFG.Campfire	true	seated	false	reason	0 free stations (24/24 busy) - waiting for wax	|	
