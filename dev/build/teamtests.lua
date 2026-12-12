@@ -2104,6 +2104,23 @@ S.stall_reload = function()
   expect(W.T.stallStep() == false, "not again within 10 min")
   game._props.HttpGet = nil
 end
+S.shower_on = function()
+  -- v69 (Dec 12 admin abuse: "grab shower" was off in every saved config)
+  local W = world({})
+  W.SAB.CFG.Shower = false
+  W.SAB.SH = { drops = {}, pick = function() return nil end, grab = function() end }
+  expect(W.T.showerStep() == false and W.SAB.CFG.Shower == true, "turned back on")
+  local grabbed = 0
+  W.SAB.SH = { drops = { a = {} }, pick = function() return { id = "a" } end, grab = function() grabbed = grabbed + 1 end }
+  expect(W.T.showerStep() == true and grabbed == 1, "an open piece and empty hands: grabbed")
+  W.me:SetAttribute("SquishyEquipped", "MooncakeButter")
+  expect(W.T.showerStep() == false and grabbed == 1, "hands full: no")
+  GENV.SAB_TEAM_SHOWER = false
+  W.SAB.CFG.Shower = false
+  W.T.showerStep()
+  expect(W.SAB.CFG.Shower == false, "the user's off stays off")
+  GENV.SAB_TEAM_SHOWER = nil
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
