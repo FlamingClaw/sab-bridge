@@ -1,5 +1,5 @@
---id:1797104484809
---to:trashgame6o9,PINKYSAYSG
-local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
-local a, b = RS.Remotes.ElfJobsAction:InvokeServer("state")
-print(B.me, tostring(a), HS:JSONEncode(b):sub(1, 3000))
+--id:1797104498918
+--to:PINKYSAYSG
+local RS = game:GetService("ReplicatedStorage")
+local a, b = RS.Remotes.ElfJobsAction:InvokeServer("start")
+print(B.me, "start ->", tostring(a), type(b) == "table" and game:GetService("HttpService"):JSONEncode(b):sub(1, 300) or tostring(b))
