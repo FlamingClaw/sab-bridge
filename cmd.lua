@@ -1,10 +1,13 @@
---id:1797111821229
---to:PINKYSAYSG
+--id:1797111835224
+--to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
-local ul = require(RS.Modules.UpdateLog)
-local list = ul.entries or ul
-local n = #list
-local last = list[n]
-print(B.me, "n", n, "first title", tostring(list[1] and list[1].title), "last title", tostring(last and last.title))
-for _, e in ipairs({list[1], last}) do print(HS:JSONEncode(e):sub(1, 1500)) end
-print("BuildVersion", RS:GetAttribute("BuildVersion"), "mods", #RS.Modules:GetChildren(), "rem", #RS.Remotes:GetChildren())
+local PI = require(RS.Modules.PetInfo)
+local pets = PI.Pets or PI.pets or PI
+local r = pets.Reindeer
+print(B.me, "Reindeer", HS:JSONEncode(r):sub(1, 600))
+local CI = require(RS.Modules.CrateInfo)
+local c = CI.Crates and CI.Crates["Cat Cafe"] or CI["Cat Cafe"] or (CI.crates and CI.crates["Cat Cafe"])
+print("CatCafe crate", HS:JSONEncode(c):sub(1, 900))
+local SAB = getgenv().SAB
+local kinds = {} for k in pairs(SAB.FU and SAB.FU.KINDS or {}) do kinds[#kinds+1] = k end
+print("FU kinds", table.concat(kinds, ","))
