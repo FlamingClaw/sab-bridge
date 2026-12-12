@@ -1,0 +1,29 @@
+#1797115403596 FlamedYou2 OK in 61.40s
+FlamedYou2	per min: total	0	r	0	h	0	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0	camp	false	|	29x best only: mooncake, gift to wax, campfire waits
+
+#1797115403596 GrayHairedFairy OK in 61.73s
+GrayHairedFairy	per min: total	5	r	5	h	0	s	0	g	0	x	0	| pullOn	true	dp	5	AR	false	rs	0.6	camp	false	|	25x best only: mooncake, gift to wax, campfire waits ; 5x best only: mooncake, campfire waits
+
+#1797115403596 Lightning_God121 OK in 61.53s
+Lightning_God121	per min: total	0	r	0	h	0	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0.6	camp	false	|	17x best only: mooncake, campfire on ; 13x best only: mooncake, gift to wax, campfire waits
+
+#1797115403596 PINKYSAYSG OK in 61.59s
+PINKYSAYSG	per min: total	14	r	2	h	0	s	0	g	12	x	0	| pullOn	true	dp	3	AR	false	rs	0.6	camp	false	|	30x best only: mooncake, gift to wax, campfire waits
+
+#1797115403596 SeatOnMyPickle OK in 61.07s
+SeatOnMyPickle	per min: total	14	r	14	h	0	s	0	g	0	x	0	| pullOn	true	dp	13	AR	false	rs	0.6	camp	false	|	21x best only: mooncake, gift to wax, campfire waits ; 8x best only: mooncake, campfire waits
+
+#1797115403596 Trashgame6o9o OK in 61.60s
+Trashgame6o9o	per min: total	24	r	0	h	24	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0.6	camp	false	|	30x best only: mooncake, campfire on
+
+#1797115403596 YourSeniorPapi OK in 60.93s
+YourSeniorPapi	per min: total	12	r	0	h	12	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0.6	camp	false	|	22x best only: mooncake, campfire on ; 7x best only: mooncake, gift to wax, campfire waits
+
+#1797115403596 autofarmcash0 OK in 61.73s
+autofarmcash0	per min: total	4	r	4	h	0	s	0	g	0	x	0	| pullOn	true	dp	5	AR	false	rs	0.6	camp	false	|	30x best only: mooncake, gift to wax, campfire waits
+
+#1797115403596 o_oFlame3 OK in 61.73s
+o_oFlame3	per min: total	37	r	37	h	0	s	0	g	0	x	0	| pullOn	false	dp	0	AR	true	rs	0	camp	false	|	30x farming here: rolling for mooncake (1 of my statio
+
+#1797115403596 trashgame6o9 OK in 61.87s
+trashgame6o9	per min: total	20	r	8	h	12	s	0	g	0	x	0	| pullOn	true	dp	7	AR	false	rs	0	camp	false	|	30x best only: mooncake, campfire on
