@@ -1,0 +1,14 @@
+#1797119965763 FlamedYou2 OK in 0.00s
+FlamedYou2	rs	0.6	teamOn	true	eq	HugeStarWhale,HugeCapybara,HugeCapybara	| Huges	BobaAxolotl=1,Capybara=2,Eagle=32,Elephant=17,Goat=2,Goldfish=1,Kitsune=1,Snail=2,StarWhale=1,Triceratops=1,Unicorn=3
+
+#1797119965763 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	rs	0	teamOn	true	eq	HugeKitsune,HugeSnail,HugeElephant	| Huges	BobaAxolotl=1,Capybara=2,Elephant=9,Goat=2,Kitsune=1,NebulaSeahorse=1,Snail=1,StarWhale=1,Triceratops=1,Unicorn=3
+
+#1797119965763 Lightning_God121 OK in 0.00s
+Lightning_God121	rs	0	teamOn	true	eq	HugeKitsune,HugeEagle,HugeElephant	| Huges	BobaAxolotl=1,Capybara=2,Eagle=20,Elephant=9,Goat=2,Goldfish=16,Kitsune=1,NebulaSeahorse=1,Snail=2,StarWhale=1,Triceratops=1,Unicorn=3
+
+#1797119965763 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	rs	0	teamOn	true	eq	HugeUnicorn,HugeUnicorn,HugeUnicorn	| Huges	BobaAxolotl=1,Capybara=2,Eagle=15,Elephant=2,Goat=2,Goldfish=27,Kitsune=1,Snail=1,StarWhale=1,Triceratops=1,Unicorn=3
+
+#1797119965763 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	rs	0.6	teamOn	true	eq	HugeStarWhale,HugeKitsune,HugeEagle	| Huges	BobaAxolotl=1,Capybara=2,Eagle=1,Goat=2,Kitsune=1,NebulaSeahorse=1,Snail=1,StarWhale=1,Triceratops=1,Unicorn=3
