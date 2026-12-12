@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
-player: YourSeniorPapi (8300687005)
+player: SeatOnMyPickle (8117984744)
 place: 80959592833753  job: 0b671348-4e46-48e7-9abd-c8028f34417b
 farm loaded: true
 b64: executor
-time: 1797111132
+time: 1797111131
