@@ -1,6 +1,8 @@
---id:1797103305782
---to:FlamedYou2,autofarmcash0
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
-local was = SAB.S.running
-if not SAB.S.running and not T.tr.active and not SAB.S.capHit then SAB.S.running = true end
-print(B.me, "was", tostring(was), "now", tostring(SAB.S.running), "capHit", tostring(SAB.S.capHit), tostring(SAB.S.capMsg):sub(1, 80))
+--id:1797103395846
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage") local SAB = getgenv().SAB
+local AS = RS.AdminShow
+local a = {} for _, k in ipairs({"GoalOpen","GoalCount","GoalTarget","GoalReward","GoalUntil","MoneyMult","MoneyUntil","WaxMult","WaxUntil","SpeedMult","SpeedUntil","SaleMult","SaleUntil","Weather"}) do a[#a+1] = k .. "=" .. tostring(AS:GetAttribute(k)) end
+local ad = {} for _, l in ipairs(SAB.logAll or {}) do local s = tostring(l) if s:find("ADMIN") or s:find("GRABBED") then ad[#ad+1] = s:sub(1, 70) end end
+local o = {} for i = math.max(1, #ad - 5), #ad do o[#o+1] = ad[i] end
+print(B.me, "now", math.floor(workspace:GetServerTimeNow()), table.concat(a, ","), "\n" .. table.concat(o, " / "))
