@@ -1,9 +1,23 @@
---id:1797102294695
---to:PINKYSAYSG,YourSeniorPapi
-local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
-local t = SAB.PX.srv()
-local o = {}
-for id, p in pairs(SAB.SH.drops) do o[#o+1] = ("%s %s pos(%d,%d,%d) opensIn %.0f endsIn %.0f tried %s"):format(p.butter, p.rar, p.pos.X, p.pos.Y, p.pos.Z, p.opens - t, p.ends - t, tostring(SAB.SH.tried[id])) end
-local hrp = LP.Character.HumanoidRootPart.Position
-local okP, pk = pcall(SAB.SH.pick)
-print(B.me, "hrp", math.floor(hrp.X), math.floor(hrp.Z), "island", LP:GetAttribute("Island"), "held", tostring(LP:GetAttribute("SquishyEquipped")), "due", tostring(SAB.SH.due()), "pick", okP and pk and pk.butter or tostring(pk), "running", tostring(SAB.S.running), "reason", tostring(SAB.S.reason):sub(1, 70), "\n" .. table.concat(o, "\n"))
+--id:1797102327303
+--to:all
+local SAB = getgenv().SAB local LP = game.Players.LocalPlayer local RS = game:GetService("ReplicatedStorage")
+getgenv().SAB_SHOWER_ID = (getgenv().SAB_SHOWER_ID or 0) + 1
+local my = getgenv().SAB_SHOWER_ID
+local A = RS:FindFirstChild("AdminAbuseClient")
+local ends = (A and A:GetAttribute("EndsAt") or 0) + 120
+getgenv().SAB_SHOWER_N = 0
+task.spawn(function()
+  while getgenv().SAB_SHOWER_ID == my and workspace:GetServerTimeNow() < ends do
+    local h = LP:GetAttribute("SquishyEquipped")
+    if SAB.CFG.Shower and (h == nil or h == "") and next(SAB.SH.drops) ~= nil then
+      local ok, p = pcall(SAB.SH.pick)
+      if ok and p then
+        local before = SAB.SH.got
+        pcall(SAB.SH.grab)
+        if SAB.SH.got > before then getgenv().SAB_SHOWER_N = getgenv().SAB_SHOWER_N + 1 end
+      end
+    end
+    task.wait(0.2)
+  end
+end)
+print(B.me, "shower thread on until", ends)
