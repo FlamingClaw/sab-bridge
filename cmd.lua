@@ -1,4 +1,4 @@
---id:1797102970353
+--id:1797103071063
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage") local SAB = getgenv().SAB
 local AS = RS.AdminShow
