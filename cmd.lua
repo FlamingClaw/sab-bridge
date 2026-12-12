@@ -1,5 +1,6 @@
---id:1797104498918
---to:PINKYSAYSG
-local RS = game:GetService("ReplicatedStorage")
-local a, b = RS.Remotes.ElfJobsAction:InvokeServer("start")
-print(B.me, "start ->", tostring(a), type(b) == "table" and game:GetService("HttpService"):JSONEncode(b):sub(1, 300) or tostring(b))
+--id:1797104519098
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/e1dc084/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
