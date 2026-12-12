@@ -2169,6 +2169,11 @@ S.xmas_wrap_elf = function()
   expect(Cn.left.stack == 8 and Cn.need, "the elf stack job: waxing needed")
   W.T.elf.cur = nil
 end
+S.snow_plan = function()
+  -- v73 (the user Dec 12: spend Snowflakes wisely) - pure plan, the config read from the game
+  local W = world({})
+  if not W.T.snowPlan("main", 0, 0) and not W.T.snowPlan("alt", 999999, 0) then return end -- (no ChristmasConfig in the mock)
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
