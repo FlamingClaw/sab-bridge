@@ -1,7 +1,13 @@
---id:1797114455807
+--id:1797114877238
 --to:o_oFlame3
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
-local t = {} for k, v in pairs(SAB.CFG.Targets) do if v then t[#t+1] = k end end table.sort(t)
-local n = {} for k in pairs(SAB.IX.need or {}) do n[#n+1] = k end table.sort(n)
-local w = {} for k in pairs(SAB.CFG.WaxOk or {}) do w[#w+1] = k end
-print(B.me, "Targets:", table.concat(t, ","), "| own index needs:", table.concat(n, ","), "| WaxOk:", table.concat(w, ","), "| held", tostring(LP:GetAttribute("SquishyEquipped")), "| rules", tostring(LP:GetAttribute("AutoRollRules")):sub(1, 200), "| mode", tostring(T.mode):sub(1, 120))
+local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
+local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and (st.data or st) or {}
+local gw = d.gw or {}
+local dz = gw.derby or {}
+local f = {} for k, v in pairs(dz) do if type(v) ~= "table" then f[#f+1] = k .. "=" .. tostring(v) end end table.sort(f)
+print(B.me, "now", math.floor(workspace:GetServerTimeNow()), "derby:", table.concat(f, ","))
+print("heat", HS:JSONEncode(dz.heat or dz.standings or {}):sub(1, 600))
+print("points", HS:JSONEncode(dz.points or {}):sub(1, 500))
+local cfg = require(RS.Modules:FindFirstChild("GuildDerbyConfig", true) or RS.Modules:FindFirstChild("DerbyConfig", true))
+print("cfg pts", HS:JSONEncode(cfg.points or cfg.Points or {}):sub(1, 600))
