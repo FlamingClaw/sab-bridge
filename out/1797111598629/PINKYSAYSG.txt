@@ -1,0 +1,47 @@
+#1797111598629 PINKYSAYSG OK in 0.02s
+PINKYSAYSG	
+19: local u46 = 1
+21: return LocalPlayer:GetAttribute("Snowflakes") or 0
+45: local v1 = LocalPlayer:GetAttribute("SnowflakesTotal") or 0
+47: local prizeAt = ChristmasConfig.prizeAt
+48: Top.Balance.Amount.Text = PrettyNumber(LocalPlayer:GetAttribute("Snowflakes") or 0)
+49: Top.Prize.Title.Text = ("COLLECT %* GINGERBREAD: FREE PRIZE!"):format((PrettyNumber(prizeAt)))
+50: Top.Prize.Bar.Fill.Size = UDim2.fromScale(math.clamp(v1 / prizeAt, 0, 1), 1)
+51: Top.Prize.Bar.Progress.Text = ("%* / %*"):format(PrettyNumber((math.min(v1, prizeAt))), (PrettyNumber(prizeAt)))
+53: Top.Prize.ClaimButton.TextLabel.Text = if not (prizeAt <= v1) then "LOCKED" else "CLAIM"
+103: local function maxQuantity(a1) -- Line: 95; upvalues: ChristmasConfig (val), u41 (ref), LocalPlayer (val)
+104: local maxQuantity = ChristmasConfig.maxQuantity
+119: maxQuantity = math.min(maxQuantity, v1)
+121: return (math.max(1, (math.min(maxQuantity, (math.floor((LocalPlayer:GetAttribute("Snowflakes") or 0) / a1.price))))))
+137: Panel.Cost.Text = ("Total: %*  (you have %*)"):format(PrettyNumber(v1), (PrettyNumber((LocalPlayer:GetAttribute("Snowflakes")) or 0)))
+139: local v3 = if not (v1 <= (LocalPlayer:GetAttribute("Snowflakes") or 0)) then
+188: u46 = 1
+302: u46 = math.max(1, u46 - 1)
+310: local maxQuantity = ChristmasConfig.maxQuantity
+312: local v2 = math.min(maxQuantity, (if not u41 then if v1.limit then math.max(0, v1.limit - (u41 and u41.bought[v1.id] or 0)) else nil else if u41.owned
+313: u46 = math.min(u46 + 1, v2)
+324: local maxQuantity = ChristmasConfig.maxQuantity
+339: maxQuantity = math.min(maxQuantity, v2)
+341: u46 = math.max(1, (math.min(maxQuantity, (math.floor((LocalPlayer:GetAttribute("Snowflakes") or 0) / v1.price)))))
+363: u39.alert((("Free at %* Gingerbread collected: %*"):format(PrettyNumber(ChristmasConfig.prizeAt), ChristmasConfig.prizeText)))
+365: for i, j in {"Snowflakes", "SnowflakesTotal", "SnowflakesPrizeClaimed"} do
+340| end
+341| u46 = math.max(1, (math.min(maxQuantity, (math.floor((LocalPlayer:GetAttribute("Snowflakes") or 0) / v1.price)))))
+342| paintPicker()
+343| end
+344| end)
+345| Panel.BuyButton.Activated:Connect(function()
+346| -- Line: 286
+347| -- upvalues: u45 (upval), act (upval), Panel (val), u46 (upval), u38 (upval)
+348| if not u45 then
+349| return
+350| end
+351| if act(Panel.BuyButton, "buy", u45.id, u46) then
+352| u45 = nil
+353| u38.Picker.Visible = false
+354| end
+355| end)
+356| u38.Top.Prize.ClaimButton.Activated:Connect(function() -- Line: 294; upvalues: act (upval), u38 (upval)
+357| act(u38.Top.Prize.ClaimButton, "prize")
+358| end)	
+attrs	315	315
