@@ -1,0 +1,6 @@
+#1797104129686 trashgame6o9 OK in 5.20s
+trashgame6o9	doors	1	
+spots: Tree@0, 316, 4200, Conveyor@-60, 302, 4204, GiftsCounter@-30.399999618530273, 308, 4169.60009765625, Fireplace@0, 308, 4145, SantaShop@43, 306, 4200, Spawn@0, 303.5, 4253, ElfJobsBoard@30.400001525878906, 307, 4230.39990234375
+conveyor -60, 302, 4204
+at conveyor: {"view":{"cap":300,"loaded":true,"today":0,"wrapped":0,"open":true,"rows":[..]},"text":"Go to the sleigh conveyor in the Wrapping Room to wrap!","ok":false}	
+Snowflakes	0
