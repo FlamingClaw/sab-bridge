@@ -1,0 +1,2 @@
+#1797104371239 o_oFlame3 OK in 0.00s
+o_oFlame3	trading on, pets_off	false	| AAC	EventId=launch-cbcb61045d,NextStartsAt=1797706800,Script=ChristmasPart2,Phase=Update,EndsAt=1797107400,StartsAt=1797102000,Kind=both,Revision=4,NextKind=both
