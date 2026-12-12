@@ -1,0 +1,7 @@
+#1797111530683 PINKYSAYSG OK in 4.00s
+PINKYSAYSG	
+ShopTab:9: local u36 = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("ChristmasAction")
+ShopTab:207: return u36:InvokeServer(a2, (table.unpack(u12, 1, u12.n)))
+ShopTab:351: if act(Panel.BuyButton, "buy", u45.id, u46) then
+ShopTab:357: act(u38.Top.Prize.ClaimButton, "prize")	
+STATE	table: 0xd38fbc3efe142062	null
