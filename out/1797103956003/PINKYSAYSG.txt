@@ -1,0 +1,14 @@
+#1797103956003 PINKYSAYSG OK in 4.50s
+PINKYSAYSG	
+LocalScript:64: start("GoldenPullHandler")
+GoldenPullHandler:1: -- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.GoldenPullHandler
+GoldenPullHandler:21: local v1 = a1:GetAttribute("GoldenPulls") or 0
+GoldenPullHandler:24: v2 = not a1:GetAttribute("GoldenLocked")
+GoldenPullHandler:48: local GoldenSign = Ball:FindFirstChild("GoldenSign")
+GoldenPullHandler:53: GoldenSign.Enabled = v2 and LocalPlayer:GetAttribute("PaidRandomRestricted") == false
+GoldenPullHandler:54: GoldenSign.Frame.Label.Text = if not (v1 > 1) then "x99 READY" else ("x99 READY x%*"):format(v1)
+GoldenPullHandler:65: ;(a1:GetAttributeChangedSignal("GoldenPulls")):Connect(function()
+GoldenPullHandler:70: ;(a1:GetAttributeChangedSignal("GoldenLocked")):Connect(function()
+Reveal:1: -- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.GoldenPullHandler.Reveal
+ShopHandler:487: v1 = u101.getPrice(GoldenPull) or "..."
+WorkshopHandler:13: local WorkshopTravel = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("WorkshopTravel")
