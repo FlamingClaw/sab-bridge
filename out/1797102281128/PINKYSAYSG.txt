@@ -1,0 +1,159 @@
+#1797102281128 PINKYSAYSG OK in 0.03s
+PINKYSAYSG	
+360: j.Position = u151 + Vector3.new(v2, v1, v3)
+361: end
+362: end))
+363: end
+364: local function portalPoint() -- Line: 371; upvalues: Islands (val), LocalPlayer (val)
+365: local v1 = math.random() * 3.141592653589793 * 2
+366: local v2 = math.random() * 34 * 0.7
+367: return (Vector3.new(math.cos(v1) * v2, 170, (math.sin(v1)) * v2))
+368: + Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))
+369: end
+370: local function throwerPoint(a1)
+371: -- Line: 381
+372: -- upvalues: CollectionService (val), Islands (val), LocalPlayer (val)
+373: -- types: a1: string
+374: local Parent, RightHand
+375: local Position = nil
+376: local Magnitude = (1 / 0)
+377: for i, j in CollectionService:GetTagged("AdminShowStage") do
+378: Parent = j.Parent and j.Parent:FindFirstChild(a1)
+379: RightHand = Parent and (Parent:FindFirstChild("RightHand") or Parent:FindFirstChild("Right Arm"))
+380: if RightHand
+381: and RightHand:IsA("BasePart")
+382: and (RightHand.Position - Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))).Magnitude
+383: < Magnitude then
+384: Position = RightHand.Position
+385: Magnitude = (RightHand.Position - Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))).Magnitude
+386: end
+387: end
+388: local v1 = Position
+389: if not v1 then
+390: local v2 = math.random() * 3.141592653589793 * 2
+391: local v3 = math.random() * 34 * 0.7
+392: v1 = (Vector3.new(math.cos(v2) * v3, 170, (math.sin(v2)) * v3))
+393: + Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))
+394: end
+395: return v1
+396: end
+397: local function nearMe(a1, a2) -- Line: 393; upvalues: LocalPlayer (val); types: a1: vector, a2: number
+398: local Character = LocalPlayer.Character
+399: and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+400: local v1 = false
+401: if Character ~= nil then
+402: v1 = (Character.Position - a1).Magnitude < a2
+403: end
+404: return v1
+405: end
+406: local function dressComet(a1)
+407: -- Line: 399
+408: -- upvalues: AdminShow (val), LocalPlayer (val), u177 (val)
+409: -- types: a1: userdata
+410: local Rate, v1, v2
+----
+505: {Transparency = 1}
+506: ):Play()
+507: end
+508: )
+509: local u92 = AdminShow.Crater.Burst:Clone()
+510: u92.CFrame = CFrame.new(a1 + Vector3.new(0, 1, 0))
+511: u92.Parent = workspace.CurrentCamera
+512: for i, j in u92:GetChildren() do
+513: if j:IsA("ParticleEmitter") then
+514: v1 = math.floor(((j:GetAttribute("Emit")) or 40) * 2)
+515: j:Emit(v1)
+516: end
+517: end
+518: Effects.Shockwave(a1, 50)
+519: playAt("SquishLandingSound", a1, 1.8)
+520: playAt("BoomSound", a1, 0.35)
+521: local Character = LocalPlayer.Character
+522: and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+523: local v2 = false
+524: if Character ~= nil then
+525: v2 = (Character.Position - a1).Magnitude < 60
+526: end
+527: if v2 then
+528: Effects.Shake("Bump")
+529: end
+530: task.delay(
+531: 4,
+532: function() -- Line: 489; upvalues: Part (val), Part_2 (val), u92 (val)
+533: Part:Destroy()
+534: Part_2:Destroy()
+535: u92:Destroy()
+536: end
+537: )
+538: end
+539: local function fall(a1)
+540: -- Line: 498
+541: -- upvalues: openPortal (val), cloneButter (val), dressComet (val), throwerPoint (val), Islands (val)
+542: -- upvalues: LocalPlayer (val), RunService (val), Effects (val), impact (val), u65 (val), crash (val)
+543: local u58
+544: if not a1.Thrower then
+545: openPortal(6)
+546: end
+547: local v1 = a1.Pieces[1]
+548: local u12 = v1
+549: if u12 then
+550: u12 = cloneButter(v1.Butter, 0.3)
+551: end
+552: if u12 then
+553: dressComet(u12)
+554: u12.Parent = workspace.CurrentCamera
+555: end
+556: local u24 = if not u12 then 1 else u12:GetScale()
+557: if not a1.Thrower then
+558: local v2 = math.random() * 3.141592653589793 * 2
+559: local v3 = math.random() * 34 * 0.7
+560: u58 = (Vector3.new(math.cos(v2) * v3, 170, (math.sin(v2)) * v3))
+561: + Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))
+562: else
+563: u58 = throwerPoint(a1.Thrower)
+564: end
+565: local u62 = (math.random() - 0.5) * 20
+566: local Position = a1.Position
+567: local Character = LocalPlayer.Character
+568: and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+569: local u81 = false
+570: if Character ~= nil then
+571: u81 = (Character.Position - Position).Magnitude < 120
+572: end
+573: local u82 = false
+574: local u83 = false
+575: local u84 = nil
+576: u84 = (RunService.RenderStepped:Connect(function()
+577: -- Line: 516
+578: -- upvalues: a1 (val), u58 (val), u12 (val), u62 (val), u81 (val), u82 (ref), Effects (upval), u83 (ref)
+579: -- upvalues: impact (upval), u65 (upval), u24 (val), u84 (ref), crash (upval)
+580: local ServerTimeNow = workspace:GetServerTimeNow()
+----
+730: poof(j.Model)
+731: end
+732: end
+733: v4 = nil
+734: v5 = nil
+735: for k, n in u142, v4, v5 do
+736: if n.Pieces <= 0 or n.ExpiresAt <= ServerTimeNow then
+737: removeCrater(k)
+738: end
+739: end
+740: end
+741: function u138.init() -- Line: 656; upvalues: RunService (val), step (val), AdminShowSync (val), u138 (val)
+742: RunService.RenderStepped:Connect(step)
+743: task.spawn(function() -- Line: 659; upvalues: AdminShowSync (upval), u138 (upval)
+744: local success, err = pcall(function() -- Line: 660; upvalues: AdminShowSync (upval)
+745: return AdminShowSync:InvokeServer()
+746: end)
+747: if not success then
+748: warn((("[AdminShow] Couldn't load the squishies already out: %*"):format(err)))
+749: return
+750: end
+751: for i, j in err do
+752: u138.spawn(j)
+753: end
+754: end)
+755: end
+756: return u138
+----
