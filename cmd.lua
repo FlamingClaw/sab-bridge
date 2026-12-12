@@ -1,9 +1,12 @@
---id:1797103791280
+--id:1797103798122
 --to:o_oFlame3
-local A = game:GetService("ReplicatedStorage").AdminAbuseClient
-print(B.me, "phase", tostring(A:GetAttribute("Phase")), "now", math.floor(workspace:GetServerTimeNow()), "ends", A:GetAttribute("EndsAt"))
-if workspace:GetServerTimeNow() >= (A:GetAttribute("EndsAt") or 0) then
-  pcall(delfile, "SAB/team/pets_off.txt")
-  local T = getgenv().SAB_TEAM T.pet.auto = true T.pet.nextAt = 0
-  print("trading back on", tostring(isfile("SAB/team/pets_off.txt")))
+local RS = game:GetService("ReplicatedStorage")
+local mods = {} for _, m in ipairs(RS.Modules:GetChildren()) do mods[#mods+1] = m.Name end table.sort(mods)
+local rem = {} for _, r in ipairs(RS.Remotes:GetChildren()) do rem[#rem+1] = r.Name end table.sort(rem)
+print(B.me, "MODULES", #mods, table.concat(mods, ","))
+print("REMOTES", #rem, table.concat(rem, ","))
+local ok, ul = pcall(require, RS.Modules:FindFirstChild("UpdateLog", true))
+if ok and type(ul) == "table" then
+  local e = ul[1] or ul.entries and ul.entries[1]
+  print("UPDATELOG[1]", game:GetService("HttpService"):JSONEncode(e):sub(1, 2500))
 end
