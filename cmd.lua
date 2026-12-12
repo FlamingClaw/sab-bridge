@@ -1,13 +1,32 @@
---id:1797104060002
+--id:1797104077107
 --to:trashgame6o9
-local W = workspace.ChristmasWorkshop.WrappingRoom
-local o = {}
-for _, d in ipairs(W:GetDescendants()) do
-  if (d:IsA("BasePart") or d:IsA("Model") or d:IsA("Attachment")) and (d.Name:lower():find("sleigh") or d.Name:lower():find("conveyor") or d.Name:lower():find("wrap") or d.Name:lower():find("belt") or d.Name:lower():find("chute")) then
-    local p = d:IsA("BasePart") and d.Position or (d:IsA("Model") and d:GetPivot().Position) or d.WorldPosition
-    if #o < 25 then o[#o+1] = d:GetFullName():sub(-60) .. " " .. tostring(p) end
-  end
+local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService") local LP = game.Players.LocalPlayer
+local SAB = getgenv().SAB
+local hrp = LP.Character.HumanoidRootPart
+local back = hrp.CFrame
+local doors = {}
+for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("ProximityPrompt") and d.Name == "EnterPrompt" then doors[#doors+1] = d end end
+local best, bd
+for _, p in ipairs(doors) do local pp = p.Parent local pos = pp:IsA("Attachment") and pp.WorldPosition or pp.Position local dd = (pos - hrp.Position).Magnitude if not bd or dd < bd then best, bd = p, dd end end
+SAB.S.running = false
+local log = {}
+if best then
+  local pp = best.Parent local pos = pp:IsA("Attachment") and pp.WorldPosition or pp.Position
+  hrp.CFrame = CFrame.new(pos + Vector3.new(0, 2, 4)) task.wait(0.6)
+  pcall(fireproximityprompt, best)
+  task.wait(3)
+  log[#log+1] = "after door: " .. tostring(hrp.Position)
 end
-local tags = {} for _, t in ipairs(game:GetService("CollectionService"):GetAllTags()) do if t:lower():find("wrap") or t:lower():find("sleigh") or t:lower():find("conveyor") then tags[#tags+1] = t .. "=" .. #game:GetService("CollectionService"):GetTagged(t) end end
-print(B.me, "tags", table.concat(tags, ","), "\n" .. table.concat(o, "\n"))
-for _, t in ipairs({"WrapConveyor","SleighConveyor","WrappingConveyor"}) do for _, x in ipairs(game:GetService("CollectionService"):GetTagged(t)) do print(t, x:GetFullName(), tostring(x:IsA("BasePart") and x.Position)) end end
+local function tryWrap(tag)
+  local ok, v = pcall(function() return RS.Remotes.WrappingAction:InvokeServer("wrap", { name = "BlueberryPieButter", amount = 25 }) end)
+  log[#log+1] = tag .. ": " .. (ok and HS:JSONEncode(v) or tostring(v)):gsub('"rows":%b[]', '"rows":[..]'):sub(1, 250)
+  return ok and type(v) == "table" and v.ok
+end
+if not tryWrap("at entry") then
+  hrp.CFrame = CFrame.new(-55, 304, 4205) task.wait(1.5)
+  tryWrap("near WrapOMatic")
+end
+task.wait(0.5)
+hrp.CFrame = back
+SAB.S.running = true
+print(B.me, "doors", #doors, "\n" .. table.concat(log, "\n"), "\nSnowflakes", LP:GetAttribute("Snowflakes"))
