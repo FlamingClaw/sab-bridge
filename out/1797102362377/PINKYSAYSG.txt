@@ -1,0 +1,20 @@
+#1797102362377 PINKYSAYSG OK in 0.03s
+PINKYSAYSG	COHOST CashRain:
+323: return
+324: end
+325: if a1 ~= "Fireworks" and a1 ~= "GoalDone" and a1 ~= "Recap" then
+326: if a1 == "CashRain" then
+327: gesture("TaDa")
+328: end
+329: return
+330: end
+331: gesture(
+332: "Cheer",
+333: {Seconds = 4}
+334: )
+335: end
+336: function v1.Init(a1, a2)
+337: -- Line: 300
+338: -- upvalues: u68 (ref), u69 (ref), Seek (val), gesture (val), u63 (val), Moments (val), Calls (val)
+--
+HANDLER strings:	ADMIN,Abbreviate,AdminMessageTime,AdminMessages,AdminShow,AdminShowConfig,Ambience,Assets,Avatar,CardsOverBars,Cheer,Cinema,Closing,Cohost,Crowd,Dance,DrumRoll,Effect,Effects,Emote,Ending,GiantPet,Glazed,Hud,HumanoidRootPart,Impact,Interface,Modules,Music,PlayerGui,Players,Point,PrettyNumber,Raise,Remotes,ReplicatedStorage,Say,ServerGui,Shower,Snapped,Snatcher,SonicBoom,Stacked,Summon,TaDa,Vector3,Weather
