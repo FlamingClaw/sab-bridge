@@ -1,6 +1,5 @@
---id:1797111648949
+--id:1797111789982
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f4f9e73/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
+local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("ELF") or s:find("WRAP") or s:find("SNOW") then L[#L+1] = s:sub(10, 110) end end
+print(B.me, "elf:", T.elf.msg, "| wrap:", T.wrap.msg, "| snow:", T.snow.msg, "flakes", LP:GetAttribute("Snowflakes"), "/", LP:GetAttribute("SnowflakesTotal"), "golden", tostring(LP:GetAttribute("GoldenPulls")), "|", table.concat(L, " / "))
