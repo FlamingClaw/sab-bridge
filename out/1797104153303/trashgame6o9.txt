@@ -1,0 +1,7 @@
+#1797104153303 trashgame6o9 OK in 7.07s
+trashgame6o9	
+door Workspace.ChristmasWorkshopDoor.Focus.EnterPrompt at -15.800000190734863, 3.5, -24.799999237060547 maxDist 10 hold 0
+near door, dist 38
+events:  pos 22.670446395874023, 2.799999952316284, -25.60936164855957 attrs nil/nil
+wrap: {"view":{"cap":300,"loaded":true,"today":0,"wrapped":0,"open":true,"rows":[..]},"text":"Go to the sleigh conveyor in the Wrapping Room to wrap!","ok":false}	
+Snowflakes	0
