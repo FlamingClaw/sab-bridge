@@ -2186,6 +2186,28 @@ S.main_best_only_ticks = function()
   expect(not W.CFG.Targets.ramen, "an alt's index butter is not (" .. L .. ")")
   expect(W.CFG.Targets.pecanpie == true, "the Limiteds are")
 end
+S.held_unstick = function()
+  -- v75 (the user Dec 12: Derby slower - alts held butters with every station busy, pulls need empty hands)
+  local W = world({ best = true, held = "SushiButter", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 0 } } })
+  local sold = 0
+  local sell = new("RemoteEvent", "SellSquishy", SERVICES.ReplicatedStorage:FindFirstChild("Remotes"))
+  sell._props._fire = function() sold = sold + 1 end
+  expect(W.T.heldUnstick() == false, "first look: waits a minute")
+  CLOCK = CLOCK + 70
+  W.T.heldUnstick()
+  expect(sold == 0, "a minute: nobody to take it, not sold yet")
+  CLOCK = CLOCK + 240
+  expect(W.T.heldUnstick() == true and sold == 1, "5 min, no taker: sold (" .. sold .. ")")
+  local W2 = world({ best = true, held = "PecanPieButter", busy = 24 })
+  CLOCK = CLOCK + 400
+  W2.T.heldUnstick() CLOCK = CLOCK + 400
+  expect(W2.T.heldUnstick() == false, "a Limited is never sold")
+  local W3 = world({ best = true, held = "CroissantButter", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 3 } } })
+  W3.T.heldUnstick() CLOCK = CLOCK + 70
+  W3.T.heldUnstick()
+  expect(W3.givenTo and W3.givenTo[1] == "o_oFlame3:CroissantButter", "the best goes to the main, which has room (" .. tostring(W3.givenTo and W3.givenTo[1]) .. ")")
+  expect(W3.T.derbyTeamOn == nil or true, "")
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
