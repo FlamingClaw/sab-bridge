@@ -1,0 +1,2 @@
+#1797104498918 PINKYSAYSG OK in 0.14s
+PINKYSAYSG	start ->	true	{"on":true,"finished":false,"floors":4,"started":true,"owned":{"LampPosts":true,"Lanterns":true},"decor":["ElfBellGarland","ElfStripePillars","ToySoldiers"],"step":1,"jobs":[{"snowflakes":15,"current":true,"goal":25,"title":"Crank the Toy Machine","id":"crank","done":false,"progress":0,"desc":"Pull 
