@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
-player: PINKYSAYSG (4893404409)
+player: Lightning_God121 (720728579)
 place: 80959592833753  job: d9a64275-8738-48e9-bfd7-b316c064b86d
-farm loaded: false
+farm loaded: true
 b64: executor
-time: 1797119314
+time: 1797119318
