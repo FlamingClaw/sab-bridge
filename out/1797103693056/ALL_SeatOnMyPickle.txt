@@ -1,0 +1,23 @@
+#1797103693056 FlamedYou2 OK in 0.20s
+FlamedYou2	grabbed	8	inc 1.25e+23	| CatCafe stack:	Kiwi=1,FruitPop=1,Guava=1,Mooncake=5	| waxing:	Kiwi=2,FruitPop=2,PannaCotta=8,Mooncake=8
+
+#1797103693056 GrayHairedFairy OK in 0.23s
+GrayHairedFairy	grabbed	32	inc 1.44e+22	| CatCafe stack:	Kiwi=1,Guava=1,PannaCotta=1,Mooncake=1,FruitPop=2	| waxing:	Kiwi=4,Guava=1,PannaCotta=1,FruitPop=1,Mooncake=2
+
+#1797103693056 Lightning_God121 OK in 0.20s
+Lightning_God121	grabbed	6	inc 1.01e+23	| CatCafe stack:	FruitPop=1,Mooncake=4	| waxing:	Kiwi=7,Guava=2,Mooncake=1
+
+#1797103693056 SeatOnMyPickle OK in 0.12s
+SeatOnMyPickle	grabbed	9	inc 2.38e+22	| CatCafe stack:	Kiwi=1,Guava=1,PannaCotta=1,Mooncake=1,FruitPop=1	| waxing:	Kiwi=4,Guava=1,Mooncake=1
+
+#1797103693056 Trashgame6o9o OK in 0.21s
+Trashgame6o9o	grabbed	9	inc 8.49e+22	| CatCafe stack:	Kiwi=1,FruitPop=1,Guava=1,Mooncake=8	| waxing:	Kiwi=5,Mooncake=2,Guava=1,PannaCotta=1
+
+#1797103693056 YourSeniorPapi OK in 0.14s
+YourSeniorPapi	grabbed	31	inc 2.43e+22	| CatCafe stack:	Kiwi=1,Guava=3,PannaCotta=1,FruitPop=1,Mooncake=1	| waxing:	Kiwi=3,PannaCotta=1,FruitPop=2
+
+#1797103693056 autofarmcash0 OK in 0.20s
+autofarmcash0	grabbed	24	inc 3.41e+22	| CatCafe stack:	Kiwi=2,FruitPop=1,Guava=3,Mooncake=2	| waxing:	Kiwi=4,Mooncake=2,Guava=3,PannaCotta=1
+
+#1797103693056 o_oFlame3 OK in 1.19s
+o_oFlame3	grabbed	16	inc 1.79e+25	| CatCafe stack:	FruitPop=1,PannaCotta=1,Mooncake=8	| waxing:	Kiwi=1,Guava=1,Mooncake=3
