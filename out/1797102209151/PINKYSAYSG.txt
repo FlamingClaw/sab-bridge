@@ -1,0 +1,71 @@
+#1797102209151 PINKYSAYSG OK in 5.21s
+PINKYSAYSG	
+Players.PINKYSAYSG.PlayerScripts.LocalScript len 7329 | fires:  | cases: 
+Players.PINKYSAYSG.PlayerScripts.LocalScript.SquishyHandler len 192888 | fires: a1 | cases: Bakery,Bubble,Carnival,Celestial,Color3,Common,Divine,Dream,Epic,Hitbox,Keycap,Legendary,Mythic,Picnic,Rare,Wave,number
+.PINKYSAYSG.PlayerScripts.LocalScript.TopbarHandler.DayNight len 3646 | fires:  | cases: 
+yers.PINKYSAYSG.PlayerScripts.LocalScript.FriendBoostHandler len 3952 | fires:  | cases: 
+layers.PINKYSAYSG.PlayerScripts.LocalScript.DiscoveryHandler len 6284 | fires:  | cases: 
+layers.PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler len 13193 | fires:  | cases: Cohost,Emote,Say,string
+KYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Cinematic len 8918 | fires:  | cases: 
+INKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Effects len 20248 | fires:  | cases: 
+YSG.PlayerScripts.LocalScript.AdminShowHandler.Effects.Bills len 6469 | fires:  | cases: 
+rs.PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Hud len 13047 | fires:  | cases: Countdown,Live,string
+KYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Interface len 13757 | fires:  | cases: 
+.PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Music len 28125 | fires:  | cases: AdminAbuse,AdminDisco,Moment
+PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Shower len 27171 | fires: I: | cases: 
+INKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Weather len 29275 | fires:  | cases: Day,Night
+PlayerScripts.LocalScript.AdminShowHandler.Weather.NightMode len 2750 | fires:  | cases: 
+ipts.LocalScript.AdminShowHandler.Weather.NightMode.Readable len 3481 | fires:  | cases: 
+PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Avatar len 20767 | fires:  | cases: string
+YSG.PlayerScripts.LocalScript.AdminShowHandler.Avatar.Flight len 9735 | fires:  | cases: Boom
+KYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Avatar.Fx len 18067 | fires:  | cases: 
+YSG.PlayerScripts.LocalScript.AdminShowHandler.Avatar.Puppet len 17795 | fires:  | cases: Instance,Vector3
+yerScripts.LocalScript.AdminShowHandler.Avatar.Puppet.Flight len 3653 | fires:  | cases: 
+NKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Ambience len 7590 | fires:  | cases: 
+YSG.PlayerScripts.LocalScript.AdminShowHandler.Ambience.Glow len 6670 | fires:  | cases: 
+.PlayerScripts.LocalScript.AdminShowHandler.Ambience.WaxGlow len 6063 | fires:  | cases: 
+NKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.GiantPet len 19258 | fires:  | cases: 
+PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Cohost len 12408 | fires:  | cases: CashRain,Countdown,Emote,Fly,Say
+SAYSG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Seek len 7003 | fires:  | cases: Vector3
+SG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Moments len 9706 | fires:  | cases: 
+AYSG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Giant len 9885 | fires:  | cases: Point
+G.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Entrance len 5878 | fires:  | cases: Sleigh
+rScripts.LocalScript.AdminShowHandler.Cohost.Entrance.Camera len 12210 | fires:  | cases: 
+ts.LocalScript.AdminShowHandler.Cohost.Entrance.Camera.Guard len 2622 | fires:  | cases: 
+s.LocalScript.AdminShowHandler.Cohost.Entrance.Camera.Screen len 5087 | fires:  | cases: 
+yerScripts.LocalScript.AdminShowHandler.Cohost.Entrance.Leap len 9573 | fires:  | cases: 
+rScripts.LocalScript.AdminShowHandler.Cohost.Entrance.Sleigh len 4846 | fires:  | cases: 
+SG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Mystery len 8709 | fires:  | cases: 
+Scripts.LocalScript.AdminShowHandler.Cohost.Mystery.Whispers len 6108 | fires:  | cases: 
+AYSG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Whirl len 10766 | fires:  | cases: 
+AYSG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Calls len 14280 | fires:  | cases: 
+YSG.PlayerScripts.LocalScript.AdminShowHandler.Cohost.Depart len 2257 | fires:  | cases: 
+YSG.PlayerScripts.LocalScript.AdminShowHandler.CardsOverBars len 1687 | fires:  | cases: AdminShow,ServerGui
+PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Cinema len 4231 | fires:  | cases: 
+PINKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Ending len 8412 | fires:  | cases: 
+NKYSAYSG.PlayerScripts.LocalScript.AdminShowHandler.Snatcher len 12522 | fires:  | cases: Vector3
+Players.PINKYSAYSG.PlayerScripts.LocalScript.WeatherHandler len 21548 | fires:  | cases: Live
+.PINKYSAYSG.PlayerScripts.LocalScript.WeatherHandler.Campers len 2945 | fires:  | cases: 
+YSAYSG.PlayerScripts.LocalScript.WeatherHandler.Campers.Call len 13633 | fires:  | cases: guide,number,sent,wait
+AYSG.PlayerScripts.LocalScript.WeatherHandler.Campers.Screen len 4255 | fires:  | cases: 
+NKYSAYSG.PlayerScripts.LocalScript.EditStackHandler.GlazeTag len 2887 | fires:  | cases: 
+ayers.PINKYSAYSG.PlayerScripts.LocalScript.PetHandler.Glazes len 9006 | fires: I: | cases: number
+Players.PINKYSAYSG.PlayerScripts.LocalScript.SettingsHandler len 39353 | fires: RoleConfig.TagPickKey, v2 ; v3, v4 ; v4, v5 | cases: MyStats,PerformanceMode,Potato,number,string,table
+INKYSAYSG.PlayerScripts.LocalScript.BaseSkinHandler.Designer len 21647 | fires:  | cases: 
+SAYSG.PlayerScripts.LocalScript.BaseSkinHandler.NightPreview len 13885 | fires:  | cases: Designer,Nighttime,Try
+NKYSAYSG.PlayerScripts.LocalScript.BaseSkinHandler.DecorShop len 15855 | fires:  | cases: 
+YSAYSG.PlayerScripts.LocalScript.IntroCutsceneHandler.Screen len 4701 | fires:  | cases: 
+Players.PINKYSAYSG.PlayerScripts.LocalScript.AdventHandler len 20762 | fires: I:a1, a2 ; I:"open", a1 ; I:"state" ; I:"open", u1 | cases: Ready,number,table
+ers.PINKYSAYSG.PlayerScripts.LocalScript.AdventHandler.Doors len 14504 | fires:  | cases: Locked,Missed,Opened,Ready,decor,glaze,goldenpull,income,perk,potion
+rs.PINKYSAYSG.PlayerScripts.LocalScript.AdventHandler.Unwrap len 11060 | fires:  | cases: 
+Players.PINKYSAYSG.PlayerScripts.LocalScript.PresentHandler len 3802 | fires:  | cases: 
+Players.PINKYSAYSG.PlayerScripts.LocalScript.WrappingHandler len 19818 | fires:  | cases: Gifts
+INKYSAYSG.PlayerScripts.LocalScript.WrappingHandler.Presents len 5128 | fires:  | cases: 
+Players.PINKYSAYSG.PlayerScripts.LocalScript.WorkshopHandler len 22480 | fires:  | cases: ChristmasWorkshopDoor,Vector3,in,number,out,string
+YSAYSG.PlayerScripts.LocalScript.WorkshopHandler.Life.Parade len 16079 | fires:  | cases: Feed,Out,butter
+ReplicatedStorage.AdminAbuseClient len 1232 | fires:  | cases: 
+ReplicatedStorage.Modules.AdminShowConfig len 3083 | fires:  | cases: 
+ReplicatedStorage.Modules.StackIncome len 1952 | fires:  | cases: 
+ReplicatedStorage.Modules.GlazeOdds len 2182 | fires:  | cases: 
+ReplicatedStorage.Modules.Islands len 4746 | fires:  | cases: 
+ReplicatedStorage.Modules.PresentConfig len 950 | fires:  | cases: 
