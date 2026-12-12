@@ -1,22 +1,20 @@
---id:1797102209151
+--id:1797102230646
 --to:PINKYSAYSG
 local LP = game.Players.LocalPlayer
-local out = {}
-local roots = {LP.PlayerScripts, game:GetService("ReplicatedStorage"), LP:FindFirstChild("PlayerGui")}
-for _, r in ipairs(roots) do
-  for _, s in ipairs(r:GetDescendants()) do
-    if (s:IsA("LocalScript") or s:IsA("ModuleScript")) then
-      local ok, src = pcall(decompile, s)
-      if ok and type(src) == "string" and (src:find("Snatcher") or src:find("AdminAbuse") or src:find("AdminShow") or src:find("Present")) then
-        local ev = {}
-        for a in src:gmatch('FireServer%(([^%)]-)%)') do ev[#ev+1] = a:sub(1, 50) end
-        for a in src:gmatch('InvokeServer%(([^%)]-)%)') do ev[#ev+1] = "I:" .. a:sub(1, 50) end
-        local names = {}
-        for a in src:gmatch('==%s*"([%w_]+)"') do names[a] = true end
-        local nl = {} for k in pairs(names) do nl[#nl+1] = k end table.sort(nl)
-        out[#out+1] = s:GetFullName():sub(-60) .. " len " .. #src .. " | fires: " .. table.concat(ev, " ; "):sub(1, 300) .. " | cases: " .. table.concat(nl, ","):sub(1, 500)
-      end
-    end
+local H = LP.PlayerScripts:FindFirstChild("AdminShowHandler", true)
+local function grepS(s, pats, max)
+  local ok, src = pcall(decompile, s) if not ok then return "ERR" end
+  local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
+  local o = {}
+  for i, l in ipairs(lines) do
+    for _, p in ipairs(pats) do if l:find(p) then o[#o+1] = i .. ": " .. l:gsub("^%s+", ""):sub(1, 150) break end end
+    if #o >= max then break end
   end
+  return table.concat(o, "\n")
 end
-print(B.me, "\n" .. table.concat(out, "\n"))
+print(B.me, "SHOWER:\n" .. grepS(H.Shower, {"InvokeServer", "FireServer", "Remotes", "OnClientEvent", "Touched", "Magnitude", "Radius", "Pickup", "Claim"}, 30))
+print("SNATCHER:\n" .. grepS(H.Snatcher, {"InvokeServer", "FireServer", "Remotes", "OnClientEvent", "Prompt", "Click", "Hit", "Present"}, 25))
+local PH = LP.PlayerScripts:FindFirstChild("PresentHandler", true)
+print("PRESENT:\n" .. grepS(PH, {"InvokeServer", "FireServer", "Remotes", "OnClientEvent", "Prompt", "Touch", "Present"}, 25))
+local ok, pc = pcall(require, game:GetService("ReplicatedStorage").Modules.PresentConfig)
+print("PresentConfig:", game:GetService("HttpService"):JSONEncode(pc))
