@@ -1,0 +1,29 @@
+#1797103115663 FlamedYou2 OK in 0.00s
+FlamedYou2	stations	6/24	held	nil	BEST	mooncake	fill	9	| reason	at the campfire: +300% cash (jobs that walk wait)	| mode	at the campfire (event: +cash for every camper) - best only: mooncake, campfire waits
+
+#1797103115663 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	stations	2/24	held	nil	BEST	mooncake	fill	2	| reason	on pad: Mozzarella Butter [Mythic] - not ticked	| mode	going to the campfire (event: +cash for every camper) - best only: mooncake, campfire wait
+
+#1797103115663 Lightning_God121 OK in 0.00s
+Lightning_God121	stations	2/24	held	nil	BEST	mooncake	fill	3	| reason	at the campfire: +300% cash (jobs that walk wait)	| mode	at the campfire (event: +cash for every camper) - best only: mooncake, campfire on
+
+#1797103115663 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	stations	4/24	held	nil	BEST	mooncake	fill	5	| reason	at the campfire: +300% cash (jobs that walk wait)	| mode	at the campfire (event: +cash for every camper) - best only: mooncake, campfire waits
+
+#1797103115663 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	stations	2/24	held	nil	BEST	mooncake	fill	1	| reason	at the campfire: +300% cash (jobs that walk wait)	| mode	at the campfire (event: +cash for every camper) - best only: mooncake, campfire waits
+
+#1797103115663 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	stations	3/24	held	nil	BEST	mooncake	fill	8	| reason	at the campfire: +300% cash (jobs that walk wait)	| mode	at the campfire (event: +cash for every camper) - best only: mooncake, campfire waits
+
+#1797103115663 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	stations	2/24	held	nil	BEST	mooncake	fill	1	| reason	selling Guava Butter (not ticked)	| mode	going to the campfire (event: +cash for every camper) - best only: mooncake, campfire wait
+
+#1797103115663 autofarmcash0 OK in 0.00s
+autofarmcash0	stations	4/24	held	KiwiButter	BEST	mooncake	fill	2	| reason	holding Kiwi Butter - 0 free stations	| mode	going to the campfire (event: +cash for every camper) - best only: mooncake, campfire wait
+
+#1797103115663 o_oFlame3 OK in 0.00s
+o_oFlame3	stations	3/24	held	MooncakeButter	BEST	mooncake	fill	11	| reason	holding Mooncake Butter - 0 free stations	| mode	going to the campfire (event: +cash for every camper) - waxing the MooncakeButter here (my
+
+#1797103115663 trashgame6o9 OK in 0.00s
+trashgame6o9	stations	3/24	held	nil	BEST	mooncake	fill	8	| reason	at the campfire: +300% cash (jobs that walk wait)	| mode	at the campfire (event: +cash for every camper) - best only: mooncake, campfire waits
