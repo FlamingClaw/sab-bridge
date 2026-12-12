@@ -2144,6 +2144,31 @@ S.admin_goal = function()
   expect(W.T.goalStep() == false, "off")
   GENV.SAB_TEAM_GOALS = nil
 end
+S.xmas_wrap_elf = function()
+  -- v72 (the user Dec 12: Christmas pass, elf jobs, gift wrapping)
+  local W = world({ best = true })
+  local picks = W.T.wrapPick({
+    { name = "PecanPieButter", count = 3, snowflakes = 9 },
+    { name = "CroissantButter", count = 5, snowflakes = 6 },
+    { name = "SushiButter", count = 4, snowflakes = 6 },
+    { name = "RamenButter", count = 9, snowflakes = 6 },
+    { name = "ApplePieButter", count = 2, snowflakes = 5 },
+    { name = "UnknownButter", count = 2, snowflakes = 8 },
+  })
+  local names = {} for _, p in ipairs(picks) do names[#names + 1] = p.name end
+  local L = table.concat(names, ",")
+  expect(not L:find("PecanPie") and not L:find("Croissant") and not L:find("Unknown"), "never a Limited, the best or an unknown butter (" .. L .. ")")
+  expect(names[1] == "RamenButter" and names[2] == "SushiButter" and names[3] == "ApplePieButter", "most Snowflakes first, then the biggest pile (" .. L .. ")")
+  local Cn = { left = {}, open = 0, need = false }
+  W.T.elf.cur = { kind = "buy", left = 7 }
+  W.T.elfMerge(Cn)
+  expect(Cn.left.buy == 7 and Cn.open == 1, "the elf buy job becomes a buy need")
+  Cn = { left = { stack = 2 }, open = 1, need = false }
+  W.T.elf.cur = { kind = "stack", left = 8 }
+  W.T.elfMerge(Cn)
+  expect(Cn.left.stack == 8 and Cn.need, "the elf stack job: waxing needed")
+  W.T.elf.cur = nil
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
