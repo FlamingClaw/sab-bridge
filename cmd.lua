@@ -1,7 +1,6 @@
---id:1797103979184
---to:PINKYSAYSG
-local LP = game.Players.LocalPlayer
-local s = LP.PlayerScripts:FindFirstChild("GoldenPullHandler", true)
-local ok, src = pcall(decompile, s)
-print(B.me, #src, "\n" .. src:sub(1, 4500))
-print("ATTR GoldenPulls", LP:GetAttribute("GoldenPulls"), "GoldenLocked", tostring(LP:GetAttribute("GoldenLocked")), "PaidRandomRestricted", tostring(LP:GetAttribute("PaidRandomRestricted")))
+--id:1797103991033
+--to:all
+local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
+local lv = SAB.S.plot and SAB.S.plot:FindFirstChild("Lever")
+local a = {} if lv then for k, v in pairs(lv:GetAttributes()) do a[#a+1] = k .. "=" .. tostring(v) end end
+print(B.me, "player GoldenPulls", tostring(LP:GetAttribute("GoldenPulls")), "PRR", tostring(LP:GetAttribute("PaidRandomRestricted")), "| lever:", table.concat(a, ","))
