@@ -1,0 +1,155 @@
+#1797103979184 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	6732	
+-- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.GoldenPullHandler
+-- Decompile time: 5.22 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Debris = game:GetService("Debris")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local u25 = ReplicatedStorage:WaitForChild("SFX")
+local u31 = Color3.fromRGB(255, 196, 58)
+local u36 = Color3.fromRGB(255, 226, 120)
+local v1 = {}
+local u38 = {}
+local u42 = setmetatable(
+    {},
+    {__mode = "k"}
+)
+
+local function applyLever(a1)
+    -- Line: 44
+    -- upvalues: u38 (val), u31 (val), u36 (val), u42 (val), LocalPlayer (val)
+    -- types: a1: userdata
+    local v1 = a1:GetAttribute("GoldenPulls") or 0
+    local v2 = false
+
+    if v1 > 0 then
+        v2 = not a1:GetAttribute("GoldenLocked")
+    end
+
+    if not v2 then
+        if not v2 and u38[a1] then
+            u38[a1]:Destroy()
+
+            u38[a1] = nil
+        end
+    elseif not u38[a1] then
+        local Highlight = Instance.new("Highlight")
+        Highlight.Name = "GoldPullHighlight"
+        Highlight.FillColor = u31
+        Highlight.OutlineColor = u36
+        Highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+        Highlight.Adornee = a1
+        Highlight.Parent = a1
+        u38[a1] = Highlight
+    elseif not v2 and u38[a1] then
+        u38[a1]:Destroy()
+
+        u38[a1] = nil
+    end
+
+    local Ball = a1:FindFirstChild("Ball")
+
+    if not Ball then
+        return
+    end
+
+    local GoldenSign = Ball:FindFirstChild("GoldenSign")
+
+    if GoldenSign then
+        if not u42[GoldenSign] then
+            u42[GoldenSign] = GoldenSign.Size
+        end
+
+        GoldenSign.Enabled = v2 and LocalPlayer:GetAttribute("PaidRandomRestricted") == false
+        GoldenSign.Frame.Label.Text = if not (v1 > 1) then "x99 READY" else ("x99 READY x%*"):format(v1)
+    end
+end
+
+local function watchLever(a1)
+    -- Line: 81
+    -- upvalues: applyLever (val), LocalPlayer (val), u38 (val)
+    -- types: a1: userdata
+    if not a1:IsA("Model") then
+        return
+    end
+
+    applyLever(a1)
+
+    ;(a1:GetAttributeChangedSignal("GoldenPulls")):Connect(function()
+        -- Line: 86
+        -- upvalues: applyLever (upval), a1 (val)
+        applyLever(a1)
+    end)
+
+    ;(a1:GetAttributeChangedSignal("GoldenLocked")):Connect(function()
+        -- Line: 90
+        -- upvalues: applyLever (upval), a1 (val)
+        applyLever(a1)
+    end)
+
+    local u32 = (LocalPlayer:GetAttributeChangedSignal("PaidRandomRestricted")):Connect(function()
+        -- Line: 95
+        -- upvalues: applyLever (upval), a1 (val)
+        applyLever(a1)
+    end)
+    a1.Destroying:Connect(function() -- Line: 100; upvalues: u38 (upval), a1 (val), u32 (val)
+        u38[a1] = nil
+        u32:Disconnect()
+    end)
+end
+
+local function burst(a1) -- Line: 107; upvalues: u36 (val), u31 (val), u25 (val), Debris (val); types: a1: userdata
+    local Position = (a1:GetPivot()).Position
+    local Part = Instance.new("Part")
+    Part.Anchored = true
+    Part.CanCollide = false
+    Part.CanTouch = false
+    Part.CanQuery = false
+    Part.CastShadow = false
+    Part.Transparency = 1
+    Part.Size = Vector3.new(1, 1, 1)
+    Part.Position = Position + Vector3.new(0, 3, 0)
+    Part.Parent = workspace
+    local v1 = Instance.new("ParticleEmitter")
+    v1.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+    v1.Color = ColorSequence.new(u36, u31)
+    v1.LightEmission = 0.8
+    v1.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.9), (NumberSequenceKeypoint.new(1, 0))})
+    v1.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), (NumberSequenceKeypoint.new(1, 1))})
+    v1.Lifetime = NumberRange.new(0.9, 1.5)
+    v1.Speed = NumberRange.new(12, 22)
+    v1.SpreadAngle = Vector2.new(180, 180)
+    v1.Drag = 4
+    v1.Rate = 0
+    v1.Enabled = false
+    v1.Parent = Part
+
+    v1:Emit(36)
+
+    v1 = u25.DoneSound:Clone()
+    v1.Volume = 0.8
+    v1.RollOffMaxDistance = 80
+    v1.Parent = Part
+
+    v1:Play()
+    Debris:AddItem(Part, 3)
+end
+
+local function watchRolled(a1) -- Line: 152; upvalues: burst (val); types: a1: userdata
+    if not a1:IsA("Model") then
+        return
+    end
+
+    local function check() -- Line: 155; upvalues: a1 (val), burst (upval)
+        if a1:GetAttribute("GoldenRoll") then
+            burst(a1)
+        end
+    end
+
+    if not a1:GetAttribute("GoldenRoll") then
+        local u17 = nil
+        u17 = ((a1:GetAttribu
+ATTR GoldenPulls	0	GoldenLocked	nil	PaidRandomRestricted	false
