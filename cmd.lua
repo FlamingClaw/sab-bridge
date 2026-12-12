@@ -1,21 +1,12 @@
---id:1797103813090
---to:o_oFlame3
-getgenv().CFGNAMES = {"ElfJobsConfig","ChristmasPassConfig"}
-local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
-local function clean(v, d, seen)
-  d = d or 0 seen = seen or {}
-  if type(v) == "function" then return "fn" end
-  if typeof and typeof(v) ~= "table" and type(v) ~= "string" and type(v) ~= "number" and type(v) ~= "boolean" and v ~= nil then return tostring(v) end
-  if type(v) ~= "table" then return v end
-  if seen[v] or d > 6 then return "{..}" end
-  seen[v] = true
-  local o = {} for k, x in pairs(v) do o[tostring(k)] = clean(x, d + 1, seen) end
-  return o
+--id:1797103837987
+--to:trashgame6o9
+local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService") local LP = game.Players.LocalPlayer
+local function j(v) local ok, s = pcall(HS.JSONEncode, HS, v) return ok and s or tostring(v) end
+for _, n in ipairs({"ChristmasPassAction","ElfJobsAction","WrappingAction","ChristmasAction","FairyAction"}) do
+  local r = RS.Remotes:FindFirstChild(n)
+  local ok, v = pcall(function() return r:InvokeServer("state") end)
+  print("=== " .. n .. " " .. tostring(r and r.ClassName) .. " ok=" .. tostring(ok))
+  local s = j(v) for i = 1, math.min(#s, 4000), 2000 do print(s:sub(i, i + 1999)) end
 end
-local names = getgenv().CFGNAMES or {}
-for _, n in ipairs(names) do
-  local ok, m = pcall(require, RS.Modules[n])
-  local ok2, s = pcall(HS.JSONEncode, HS, clean(m))
-  print("=== " .. n .. " " .. (ok2 and #s or -1))
-  if ok2 then for i = 1, #s, 3500 do print(s:sub(i, i + 3499)) end else print(tostring(m)) end
-end
+local a = {} for k, v in pairs(LP:GetAttributes()) do local l = k:lower() if l:find("christ") or l:find("elf") or l:find("ready") or l:find("pass") or l:find("snow") or l:find("candy") or l:find("wrap") or l:find("present") or l:find("fairy") or l:find("gift") then a[#a+1] = k .. "=" .. tostring(v) end end table.sort(a)
+print("ATTRS", table.concat(a, ","))
