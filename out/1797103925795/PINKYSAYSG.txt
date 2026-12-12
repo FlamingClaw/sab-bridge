@@ -1,0 +1,88 @@
+#1797103925795 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	
+241| renderChoices(v1)
+242| updateTab()
+243| end
+244| local function onPick(a1)
+245| -- Line: 151
+246| -- upvalues: u87 (val), u105 (ref), u106 (ref), u104 (ref), renderChoices (val), call (val)
+247| -- types: a1: string
+248| u87.click()
+249| if u105 == a1 then
+250| u105 = nil
+251| call("pick", a1)
+252| return
+253| end
+254| u105 = a1
+255| u106 = u106 + 1
+256| local u7 = u106
+257| if u104 then
+258| renderChoices(u104)
+259| end
+260| task.delay(
+261| 3,
+262| function() -- Line: 158; upvalues: u106 (upval), u7 (val), u105 (upval), u104 (upval), renderChoices (upval)
+263| if u106 == u7 then
+264| u105 = nil
+265| if u104 then
+266| renderChoices(u104)
+267| end
+268| end
+269| end
+270| )
+271| end
+272| function v1.init()
+273| -- Line: 170
+274| -- upvalues: u24 (val), u99 (ref), u100 (ref), ElfJobsConfig (val), u101 (val), u102 (ref), u103 (ref), u87 (val)
+275| -- upvalues: call (val), onPick (val), ElfJobsPush (val), render (val), ProximityPromptService (val)
+276| -- upvalues: ReplicatedStorage (val), updateTab (val), LocalPlayer (val)
+277| local v1, v2
+278| local ChristmasHandler = require(script.Parent:WaitForChild("ChristmasHandler"))
+279| local ChristmasGui = u24:WaitForChild("ChristmasGui")
+280| u99 = (ChristmasGui:WaitForChild("Tabs")):WaitForChild("ElfJobs")
+281| u100 = (ChristmasGui:WaitForChild("TabBar")):WaitForChild("ElfJobsTab")
+282| u100.Visible = false
+283| local v3 = #ElfJobsConfig.jobs
+284| for i = 1, v3 do
+285| v1 = u99.JobsCard.List:FindFirstChild((("Job%*"):format(i)))
+286| if v1 then
+287| table.insert(u101, v1)
+288| end
+289| end
+290| u102 = u101[1].Title.TextColor3
+291| u103 = u101[1].Bar.Fill.BackgroundColor3
+292| u99.JobsCard.StartButton.Activated:Connect(function() -- Line: 186; upvalues: u87 (upval), call (upval)
+293| u87.click()
+294| call("start")
+295| end)
+296| for j, k in ElfJobsConfig.decor do
+297| v2 = u99.RewardCard.Choices:FindFirstChild((("Choice%*"):format(j)))
+298| if v2 then
+299| v2.PickButton.Activated:Connect(function() -- Line: 193; upvalues: onPick (upval), k (val)
+300| onPick(k)
+301| end)
+302| end
+303| end
+304| ElfJobsPush.OnClientEvent:Connect(render)
+305| ChristmasHandler.onTab(
+306| "ElfJobs",
+307| function() -- Line: 200; upvalues: call (upval)
+308| call("state")
+309| end
+310| )
+311| ProximityPromptService.PromptTriggered:Connect(function(a1) -- Line: 203; upvalues: ChristmasHandler (val)
+312| if a1:GetAttribute("ElfJobs") then
+313| ChristmasHandler.open("ElfJobs")
+314| end
+315| end)
+316| ;(ReplicatedStorage:GetAttributeChangedSignal(ElfJobsConfig.flag)):Connect(function()
+317| -- Line: 208
+318| -- upvalues: updateTab (upval), call (upval)
+319| updateTab()
+320| call("state")
+321| end)
+322| ;(LocalPlayer:GetAttributeChangedSignal("ElfJobsReady")):Connect(updateTab)
+323| updateTab()
+324| call("state")
+325| end
+326| return v1
