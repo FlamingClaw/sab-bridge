@@ -1,7 +1,5 @@
---id:1797104371239
---to:o_oFlame3
-pcall(delfile, "SAB/team/pets_off.txt")
-local T = getgenv().SAB_TEAM T.pet.auto = true T.pet.nextAt = 0
-local A = game:GetService("ReplicatedStorage").AdminAbuseClient
-local a = {} for k, v in pairs(A:GetAttributes()) do a[#a+1] = k .. "=" .. tostring(v) end
-print(B.me, "trading on, pets_off", tostring(isfile("SAB/team/pets_off.txt")), "| AAC", table.concat(a, ","))
+--id:1797104437976
+--to:all
+local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
+local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("ELF") or s:find("WRAP") or s:find("Christmas pass") then L[#L+1] = s:sub(10, 120) end end
+print(B.me, "elf:", T.elf.msg, "| wrap:", T.wrap.msg, "| flakes", LP:GetAttribute("Snowflakes"), "xmasReady", LP:GetAttribute("ChristmasPassReady"), "|", table.concat(L, " / "))
