@@ -1,19 +1,6 @@
---id:1797102602831
---to:PINKYSAYSG
-local LP = game.Players.LocalPlayer
-local H = LP.PlayerScripts:FindFirstChild("AdminShowHandler", true)
-local o = {}
-for _, s in ipairs(H:GetDescendants()) do
-  if s:IsA("ModuleScript") then
-    local ok, src = pcall(decompile, s)
-    if ok and src:find("Goal") then
-      local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
-      local hits = 0
-      for i, l in ipairs(lines) do if l:find("Goal") and hits < 12 then hits = hits + 1 o[#o+1] = s.Name .. ":" .. i .. ": " .. l:gsub("^%s+", ""):sub(1, 140) end end
-    end
-  end
-end
-local ok, src = pcall(decompile, H)
-local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
-for i, l in ipairs(lines) do if l:find("Goal") then for j = i, math.min(#lines, i + 3) do o[#o+1] = "H:" .. j .. ": " .. lines[j]:gsub("^%s+", ""):sub(1, 140) end end end
-print(B.me, "\n" .. table.concat(o, "\n"):sub(1, 5000))
+--id:1797102623104
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage")
+local AS = RS:FindFirstChild("AdminShow")
+local a = {} if AS then for k, v in pairs(AS:GetAttributes()) do a[#a+1] = k .. "=" .. tostring(v) end end table.sort(a)
+print(B.me, "now", math.floor(workspace:GetServerTimeNow()), "RS.AdminShow", tostring(AS and AS.ClassName), table.concat(a, ","):sub(1, 1200))
