@@ -1,0 +1,6 @@
+#1797104077107 trashgame6o9 OK in 6.00s
+trashgame6o9	doors	1	
+after door: 22.670446395874023, 2.799999952316284, -25.60936164855957
+at entry: {"view":{"cap":300,"loaded":true,"today":0,"wrapped":0,"open":true,"rows":[..]},"text":"Go to the sleigh conveyor in the Wrapping Room to wrap!","ok":false}
+near WrapOMatic: {"view":{"cap":300,"loaded":true,"today":0,"wrapped":0,"open":true,"rows":[..]},"text":"Go to the sleigh conveyor in the Wrapping Room to wrap!","ok":false}	
+Snowflakes	0
