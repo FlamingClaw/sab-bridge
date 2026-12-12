@@ -1,0 +1,5 @@
+#1797111821229 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	n	12	first title	Update 10	last title	Update 1
+{"newContent":["New Cat Café butters!","Cat Café Crate!","Cat Café base skin and decorations!","New Christmas pet: Reindeer!","Santa's Workshop: walk in through the Christmas door!","Wrap spare butters for Gingerbread and rewards!","Santa's Shop and Elf Jobs!","Christmas Season Pass!"],"title":"Update 10","picture":{"name":"KiwiButter","kind":"butter"},"date":"Dec 12","improvements":["Help everyone at once on guild calls","Peek at a guild from its invite","Pets move out of your way","See what you earned while away","Bug fixes and improvements"],"color":null}
+{"newContent":["New butters, like Matcha and Mochi!","Crates with rare butters inside!","A cozy tutorial","Friend Boost: earn more with friends","Earn money while you're away","A fresh new look!"],"title":"Update 1","picture":{"name":"MatchaButter","kind":"butter"},"date":"Oct 10","improvements":["Satisfying buttons","Safer saves","No more glitching into butters","Bug fixes and improvements"],"color":null}
+BuildVersion	9	mods	79	rem	88
