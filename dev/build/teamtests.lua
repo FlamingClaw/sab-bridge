@@ -2121,6 +2121,29 @@ S.shower_on = function()
   expect(W.SAB.CFG.Shower == false, "the user's off stays off")
   GENV.SAB_TEAM_SHOWER = nil
 end
+S.admin_goal = function()
+  -- v71 (the user Dec 12 13:11: buy-and-sell during admin abuse server goals)
+  local W = world({ best = true })
+  local AS = new("Folder", "AdminShow", SERVICES.ReplicatedStorage)
+  local sold = 0
+  local sell = new("RemoteEvent", "SellSquishy", SERVICES.ReplicatedStorage:FindFirstChild("Remotes"))
+  sell._props._fire = function() sold = sold + 1 end
+  expect(W.T.goalStep() == false, "no goal: nothing")
+  AS:SetAttribute("GoalOpen", true) AS:SetAttribute("GoalCount", 3) AS:SetAttribute("GoalTarget", 30) AS:SetAttribute("GoalUntil", TIME + 100)
+  W.me:SetAttribute("SquishyEquipped", "CookieButter")
+  expect(W.T.goalStep() == true and sold == 1, "a Cookie in hand during a goal: sold (" .. sold .. ")")
+  for _, n in ipairs({ "PecanPieButter", "CroissantButter" }) do
+    W.me:SetAttribute("SquishyEquipped", n)
+    expect(W.T.goalStep() == false and sold == 1, n .. " is never sold")
+  end
+  W.me:SetAttribute("SquishyEquipped", "CookieButter")
+  AS:SetAttribute("GoalCount", 30)
+  expect(W.T.goalStep() == false and sold == 1, "goal full: nothing more sold")
+  AS:SetAttribute("GoalCount", 3)
+  GENV.SAB_TEAM_GOALS = false
+  expect(W.T.goalStep() == false, "off")
+  GENV.SAB_TEAM_GOALS = nil
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
