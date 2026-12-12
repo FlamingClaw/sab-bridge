@@ -1,8 +1,7 @@
---id:1797103520020
---to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage") local SAB = getgenv().SAB
-local AS = RS.AdminShow
-local a = {} for _, k in ipairs({"GoalOpen","GoalCount","GoalTarget","GoalReward","GoalUntil","MoneyMult","MoneyUntil","WaxMult","WaxUntil","SpeedMult","SpeedUntil","SaleMult","SaleUntil","Weather"}) do a[#a+1] = k .. "=" .. tostring(AS:GetAttribute(k)) end
-local ad = {} for _, l in ipairs(SAB.logAll or {}) do local s = tostring(l) if s:find("ADMIN") or s:find("GRABBED") then ad[#ad+1] = s:sub(1, 70) end end
-local o = {} for i = math.max(1, #ad - 5), #ad do o[#o+1] = ad[i] end
-print(B.me, "now", math.floor(workspace:GetServerTimeNow()), table.concat(a, ","), "\n" .. table.concat(o, " / "))
+--id:1797103571050
+--to:all
+getgenv().SAB_GOAL_ID = (getgenv().SAB_GOAL_ID or 0) + 100
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/e1339d4/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
