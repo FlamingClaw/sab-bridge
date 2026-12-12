@@ -1,9 +1,9 @@
---id:1797102281128
---to:PINKYSAYSG
-local LP = game.Players.LocalPlayer
-local H = LP.PlayerScripts:FindFirstChild("AdminShowHandler", true)
-local ok, src = pcall(decompile, H.Shower)
-local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
+--id:1797102294695
+--to:PINKYSAYSG,YourSeniorPapi
+local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
+local t = SAB.PX.srv()
 local o = {}
-for _, r in ipairs({{360, 410}, {505, 580}, {730, 760}}) do for i = r[1], math.min(#lines, r[2]) do o[#o+1] = i .. ": " .. lines[i]:gsub("^%s+", ""):sub(1, 130) end o[#o+1] = "----" end
-print(B.me, "\n" .. table.concat(o, "\n"))
+for id, p in pairs(SAB.SH.drops) do o[#o+1] = ("%s %s pos(%d,%d,%d) opensIn %.0f endsIn %.0f tried %s"):format(p.butter, p.rar, p.pos.X, p.pos.Y, p.pos.Z, p.opens - t, p.ends - t, tostring(SAB.SH.tried[id])) end
+local hrp = LP.Character.HumanoidRootPart.Position
+local okP, pk = pcall(SAB.SH.pick)
+print(B.me, "hrp", math.floor(hrp.X), math.floor(hrp.Z), "island", LP:GetAttribute("Island"), "held", tostring(LP:GetAttribute("SquishyEquipped")), "due", tostring(SAB.SH.due()), "pick", okP and pk and pk.butter or tostring(pk), "running", tostring(SAB.S.running), "reason", tostring(SAB.S.reason):sub(1, 70), "\n" .. table.concat(o, "\n"))
