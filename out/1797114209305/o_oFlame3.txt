@@ -1,0 +1,8 @@
+#1797114209305 o_oFlame3 OK in 0.13s
+o_oFlame3	
+held=KiwiButter stack 150/150 nut in stack: 150:NutcrackerButter/Choco | stored 1 nut: 
+pad FruitPopButter
+remotes: PromptLimitedSquishy(RemoteEvent),PromptGift(RemoteEvent),GiftReceived(RemoteEvent),GiftThanks(RemoteEvent),GiftThanked(RemoteEvent),GiftLookup(RemoteFunction)
+attrs: GiftsOff=false,GuildPetGifts=socialIncome|0.17500000000000002|YourSeniorPapi|BobaAxolotl,GiftsWrapped=0
+team log: 
+churn log: 16:11:24 GIFT from Jboy: Nutcracker Butter - it will not be waxed / 16:11:28 WAXED Nutcracker Butter #9 at 17 via hold / 16:11:37 INDEX: Nutcracker Butter (Choco) is in your Index now / 16:11:37 INDEX: Nutcracker Butter is in your Index now / 16:11:37 GLAZED! Nutcracker Butter on station 17 finished glazed (75 glazed now: Brûlée 7, Golden 34, Choco 34)
