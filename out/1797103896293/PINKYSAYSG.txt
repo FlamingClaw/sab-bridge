@@ -1,0 +1,87 @@
+#1797103896293 PINKYSAYSG OK in 0.03s
+PINKYSAYSG	
+ElfJobsHandler:231: if type(v1) == "string" and a1 ~= "state" then
+ElfJobsHandler:251: call("pick", a1)
+ElfJobsHandler:294: call("start")
+ElfJobsHandler:308: call("state")
+ElfJobsHandler:320: call("state")
+ElfJobsHandler:324: call("state")
+215| local function call(a1, a2)
+216| -- Line: 133
+217| -- upvalues: u107 (ref), ElfJobsAction (val), u104 (ref), renderJobs (val), renderChoices (val), updateTab (val)
+218| -- upvalues: u87 (val)
+219| -- types: a1: string
+220| if u107 then
+221| return
+222| end
+223| u107 = true
+224| local success, err, v1 = pcall(ElfJobsAction.InvokeServer, ElfJobsAction, a1, a2)
+225| u107 = false
+226| if not success then
+227| warn((("[ElfJobsHandler] %* failed: %*"):format(a1, err)))
+228| return
+229| end
+230| if not err then
+231| if type(v1) == "string" and a1 ~= "state" then
+232| u87.alert(v1)
+233| end
+234| return
+235| end
+236| if type(v1) ~= "table" then
+237| return
+238| end
+239| u104 = v1
+240| renderJobs(v1)
+WrappingHandler:14: local WrappingAction = Remotes:WaitForChild("WrappingAction")
+WrappingHandler:266: -- upvalues: u116 (ref), WrappingAction (val), renderList (val)
+WrappingHandler:292: local success, err = pcall(WrappingAction.InvokeServer, WrappingAction, "state")
+WrappingHandler:302: -- upvalues: u121 (ref), u119 (ref), u46 (val), Panel (val), WrappingAction (val), u120 (ref), u116 (ref)
+WrappingHandler:308: WrappingAction.InvokeServer,
+WrappingHandler:309: WrappingAction,
+WrappingHandler:310: "wrap",
+285| end
+286| v1.Lock.Coin.Visible = v3
+287| v1.Lock.Text = if not v3 then
+288| "📍 Go to the sleigh conveyor to wrap!"
+289| else
+290| ("Today: %* / %*"):format(u116 and u116.today or 0, WrappingConfig.dailySnowflakeCap)
+291| end
+292| local success, err = pcall(WrappingAction.InvokeServer, WrappingAction, "state")
+293| if not success then
+294| warn((("[WrappingHandler] state failed: %*"):format(err)))
+295| return
+296| end
+297| u116 = err
+298| renderList()
+299| end
+300| local function doWrap()
+301| -- Line: 213
+302| -- upvalues: u121 (ref), u119 (ref), u46 (val), Panel (val), WrappingAction (val), u120 (ref), u116 (ref)
+303| -- upvalues: renderList (val), Confirm (val)
+304| if not u121 and u119 then
+305| u121 = true
+306| local v1 = u46.pending(Panel.WrapButton)
+307| local success, err = pcall(
+308| WrappingAction.InvokeServer,
+309| WrappingAction,
+310| "wrap",
+311| {name = u119.name, amount = u120}
+312| )
+313| v1()
+314| u121 = false
+315| if not success then
+316| warn((("[WrappingHandler] wrap failed: %*"):format(err)))
+317| u46.alert("Couldn't wrap that, try again")
+318| return
+319| end
+320| if err.text then
+321| u46.alert(err.text)
+322| end
+323| if err.view then
+324| u116 = err.view
+325| renderList()
+326| end
+327| if err.ok then
+328| u119 = nil
+329| Confirm.Visible = false
+330| end
