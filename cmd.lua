@@ -1,6 +1,6 @@
---id:1797103273426
---to:all
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
-local P = SAB.S.plot local busy, n = 0, 0
-for _, w in ipairs(P.WaxStations:GetChildren()) do n = n + 1 if w:GetAttribute("HasSquishy") then busy = busy + 1 end end
-print(B.me, "stations", busy .. "/" .. n, "held", tostring(LP:GetAttribute("SquishyEquipped")), "BEST", T.BEST, "fill", tostring(T.fill and T.fill.best), "| reason", tostring(SAB.S.reason):sub(1, 90), "| mode", tostring(T.mode):sub(1, 90))
+--id:1797103305782
+--to:FlamedYou2,autofarmcash0
+local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
+local was = SAB.S.running
+if not SAB.S.running and not T.tr.active and not SAB.S.capHit then SAB.S.running = true end
+print(B.me, "was", tostring(was), "now", tostring(SAB.S.running), "capHit", tostring(SAB.S.capHit), tostring(SAB.S.capMsg):sub(1, 80))
