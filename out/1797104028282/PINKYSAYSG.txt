@@ -1,0 +1,11 @@
+#1797104028282 PINKYSAYSG OK in 0.02s
+PINKYSAYSG	attrs	Origin=0, 300, 4200	
+pivot -13, 323.70001220703125, 4201 kids 5
+Spots(Folder)
+Props(Folder)
+Hall(Model)-13, 323.70001220703125, 4201
+WrappingRoom(Model)-61.448646545410156, 309.7930908203125, 4196.5
+Tree(Model)0, 301, 4200
+WH:13: local WorkshopTravel = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("WorkshopTravel")
+WH:301: -- upvalues: LocalPlayer (val), TweenService (val), WorkshopTravel (val), u124 (ref), u108 (val), u113 (val)
+WH:335: WorkshopTravel.OnClientEvent:Connect(function(a1, a2)
