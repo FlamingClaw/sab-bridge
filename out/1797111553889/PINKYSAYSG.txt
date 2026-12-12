@@ -1,0 +1,9 @@
+#1797111553889 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	
+MooncakeButter: displayName=Mooncake Butter,income=1.953125e+21,name=MooncakeButter,price=1.953125e+25,rarity=Cat Cafe,waxDuration=34200
+FruitPopButter: displayName=Fruit Pop Butter,income=976562500000000000000,name=FruitPopButter,price=9.765625e+24,rarity=Cat Cafe,waxDuration=34200
+GuavaButter: displayName=Guava Butter,income=488281250000000000000,name=GuavaButter,price=4.8828125e+24,rarity=Cat Cafe,waxDuration=34200
+KiwiButter: displayName=Kiwi Butter,income=122070312500000000000,name=KiwiButter,price=1.220703125e+24,rarity=Cat Cafe,waxDuration=34200
+FunnelCakeButter: displayName=Funnel Cake Butter,income=39062500000000010000,name=FunnelCakeButter,price=3.90625e+23,rarity=Carnival,waxDuration=30600	
+STATE	{"state":{"bought":[],"owned":[],"floorLocked":[],"open":true,"prizeClaimed":false},"ok":true}	
+luck	nil	nil
