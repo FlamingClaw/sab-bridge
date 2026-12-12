@@ -1,4 +1,5 @@
---id:1797111468375
+--id:1797111495558
 --to:all
-local T = getgenv().SAB_TEAM
-print(B.me, "place", game.PlaceId, "players", #game.Players:GetPlayers(), "team", tostring(T and T.version), "SAB", tostring(getgenv().SAB ~= nil))
+local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
+local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("ELF") or s:find("WRAP") or s:find("Christmas pass") then L[#L+1] = s:sub(10, 120) end end
+print(B.me, "elf:", T.elf.msg, "| wrap:", T.wrap.msg, "| flakes", LP:GetAttribute("Snowflakes"), "xmasReady", LP:GetAttribute("ChristmasPassReady"), "|", table.concat(L, " / "))
