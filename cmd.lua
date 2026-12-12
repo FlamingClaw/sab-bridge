@@ -1,4 +1,4 @@
---id:1797103776775
+--id:1797103791280
 --to:o_oFlame3
 local A = game:GetService("ReplicatedStorage").AdminAbuseClient
 print(B.me, "phase", tostring(A:GetAttribute("Phase")), "now", math.floor(workspace:GetServerTimeNow()), "ends", A:GetAttribute("EndsAt"))
