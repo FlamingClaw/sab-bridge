@@ -1,0 +1,104 @@
+#1797104103299 PINKYSAYSG OK in 0.06s
+PINKYSAYSG	
+WR41: return Spots and Spots:FindFirstChild("Conveyor")
+WR43: local function nearConveyor() -- Line: 64; upvalues: LocalPlayer (val), WrappingConfig (val)
+WR46: local v1 = Spots and Spots:FindFirstChild("Conveyor")
+WR53: v2 = (Character.Position - v1.Position).Magnitude <= WrappingConfig.reach - 3
+WR98: local v1 = Spots and Spots:FindFirstChild("Conveyor")
+WR105: v2 = (Character.Position - v1.Position).Magnitude <= WrappingConfig.reach - 3
+WR130: local v2 = Spots and Spots:FindFirstChild("Conveyor")
+WR137: v3 = (Character.Position - v2.Position).Magnitude <= WrappingConfig.reach - 3
+WR173: local v2 = Spots and Spots:FindFirstChild("Conveyor")
+WR180: v3 = (Character.Position - v2.Position).Magnitude
+WR181: <= WrappingConfig.reach - 3
+WR244: v4 = Spots and Spots:FindFirstChild("Conveyor")
+WR251: v5 = (Character.Position - v4.Position).Magnitude
+WR252: <= WrappingConfig.reach - 3
+WR275: local v2 = Spots and Spots:FindFirstChild("Conveyor")
+WR282: v3 = (Character.Position - v2.Position).Magnitude
+WR283: <= WrappingConfig.reach - 3
+WR439: WrappingConfig.reachedAttribute,
+WR466: v3 = Spots and Spots:FindFirstChild("Conveyor")
+WR473: v2 = (Character.Position - v3.Position).Magnitude
+WR474: <= WrappingConfig.reach - 3
+Wr255| v6.Lock.Coin.Visible = v5
+Wr256| v6.Lock.Text = if not v5 then
+Wr257| "📍 Go to the sleigh conveyor to wrap!"
+Wr258| else
+Wr259| ("Today: %* / %*"):format(u116 and u116.today or 0, WrappingConfig.dailySnowflakeCap)
+Wr260| end
+Wr261| u118()
+Wr262| end
+Wr263| local function refresh()
+Wr264| -- Line: 196
+Wr265| -- upvalues: ReplicatedStorage (val), WrappingConfig (val), Counter (val), u90 (val), u117 (val), LocalPlayer (val)
+Wr266| -- upvalues: u116 (ref), WrappingAction (val), renderList (val)
+Wr267| if not (ReplicatedStorage:GetAttribute(WrappingConfig.giftsFlag) == true) then
+Wr268| return
+Wr269| end
+Wr270| Counter.render(u90)
+Wr271| local v1 = u117[1]
+Wr272| if v1 then
+Wr273| local ChristmasWorkshop = workspace:FindFirstChild("ChristmasWorkshop")
+Wr274| local Spots = ChristmasWorkshop and ChristmasWorkshop:FindFirstChild("Spots")
+Wr275| local v2 = Spots and Spots:FindFirstChild("Conveyor")
+Wr276| local Character = LocalPlayer.Character
+Wr277| and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+Wr278| local v3 = false
+Wr279| if v2 ~= nil then
+Wr280| v3 = false
+Wr281| if Character ~= nil then
+Wr282| v3 = (Character.Position - v2.Position).Magnitude
+Wr283| <= WrappingConfig.reach - 3
+Wr284| end
+Wr285| end
+Wo296| end)
+Wo297| end
+Wo298| end
+Wo299| local function startFade()
+Wo300| -- Line: 233
+Wo301| -- upvalues: LocalPlayer (val), TweenService (val), WorkshopTravel (val), u124 (ref), u108 (val), u113 (val)
+Wo302| local WorkshopFadeGui = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("WorkshopFadeGui")
+Wo303| local Fade = WorkshopFadeGui:WaitForChild("Fade")
+Wo304| local Title = Fade:WaitForChild("Title")
+Wo305| local UIStroke = Title:WaitForChild("UIStroke")
+Wo306| local function show(a1, a2)
+Wo307| -- Line: 239
+Wo308| -- upvalues: TweenService (upval), Title (val), UIStroke (val), Fade (val)
+Wo309| -- types: a1: boolean, a2: userdata
+Wo310| local v1
+Wo311| TweenService:Create(
+Wo312| Title,
+Wo313| a2,
+Wo314| {TextTransparency = if not a1 then 1 else 0}
+Wo315| ):Play()
+Wo316| TweenService:Create(
+Wo317| UIStroke,
+Wo318| a2,
+Wo319| {Transparency = v1}
+Wo320| ):Play()
+Wo321| local v2 = TweenService:Create(
+Wo322| Fade,
+Wo323| a2,
+Wo324| {BackgroundTransparency = v1}
+Wo325| )
+Wo326| v2:Play()
+Wo327| return v2
+Wo328| end
+Wo329| local function hideNow() -- Line: 249; upvalues: Fade (val), Title (val), UIStroke (val), WorkshopFadeGui (val)
+Wo330| Fade.BackgroundTransparency = 1
+Wo331| Title.TextTransparency = 1
+Wo332| UIStroke.Transparency = 1
+Wo333| WorkshopFadeGui.Enabled = false
+Wo334| end
+Wo335| WorkshopTravel.OnClientEvent:Connect(function(a1, a2)
+Wo336| -- Line: 256
+Wo337| -- upvalues: u124 (upval), Title (val), WorkshopFadeGui (val), show (val), u108 (upval), Fade (val)
+Wo338| -- upvalues: UIStroke (val), u113 (upval)
+Wo339| -- types: a1: string, a2: boolean?
+Wo340| u124 = u124 + 1
+Wo341| local u4 = u124
+Wo342| if a1 == "out" then
+Wo343| Title.Text = if not a2 then "Back to the Hub" else "Santa's Workshop"
+Wo344| WorkshopFadeGui.Enabled = true
+Wo345| show(true, u108)
