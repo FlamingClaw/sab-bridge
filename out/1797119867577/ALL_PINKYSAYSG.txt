@@ -1,0 +1,29 @@
+#1797119867577 FlamedYou2 OK in 61.40s
+FlamedYou2	per min: total	62	r	31	h	24	s	3	g	0	x	4	| pullOn	true	dp	32	AR	false	rs	0.6	camp	false	|	30x best only: mooncake, campfire on
+
+#1797119867577 GrayHairedFairy OK in 61.47s
+GrayHairedFairy	per min: total	46	r	22	h	24	s	0	g	0	x	0	| pullOn	true	dp	23	AR	false	rs	0	camp	false	|	30x best only: mooncake, campfire on
+
+#1797119867577 Lightning_God121 OK in 61.40s
+Lightning_God121	per min: total	93	r	21	h	72	s	0	g	0	x	0	| pullOn	true	dp	24	AR	false	rs	0	camp	false	|	30x best only: mooncake, campfire on
+
+#1797119867577 PINKYSAYSG OK in 61.40s
+PINKYSAYSG	per min: total	32	r	20	h	12	s	0	g	0	x	0	| pullOn	true	dp	22	AR	false	rs	0	camp	false	|	27x best only: mooncake, campfire on ; 3x best only: mooncake, gift to wax, campfire waits
+
+#1797119867577 SeatOnMyPickle OK in 61.40s
+SeatOnMyPickle	per min: total	61	r	30	h	24	s	3	g	0	x	4	| pullOn	true	dp	31	AR	false	rs	0	camp	false	|	27x best only: mooncake, campfire on ; 3x best only: mooncake, gift to wax, campfire waits
+
+#1797119867577 Trashgame6o9o OK in 61.53s
+Trashgame6o9o	per min: total	49	r	37	h	12	s	0	g	0	x	0	| pullOn	true	dp	39	AR	false	rs	0.6	camp	false	|	27x best only: mooncake, campfire on ; 3x best only: mooncake, gift to wax, campfire waits
+
+#1797119867577 YourSeniorPapi OK in 61.54s
+YourSeniorPapi	per min: total	52	r	16	h	36	s	0	g	0	x	0	| pullOn	true	dp	16	AR	false	rs	0.6	camp	false	|	27x best only: mooncake, campfire on ; 3x best only: mooncake, gift to wax, campfire waits
+
+#1797119867577 autofarmcash0 OK in 61.66s
+autofarmcash0	per min: total	63	r	32	h	24	s	3	g	0	x	4	| pullOn	true	dp	32	AR	false	rs	0.6	camp	false	|	30x best only: mooncake, campfire on
+
+#1797119867577 o_oFlame3 OK in 61.67s
+o_oFlame3	per min: total	93	r	45	h	48	s	0	g	0	x	0	| pullOn	false	dp	0	AR	true	rs	0.6	camp	false	|	13x feeding YourSeniorPapi ; 12x feeding GrayHairedFairy ; 4x feeding FlamedYou2
+
+#1797119867577 trashgame6o9 OK in 61.53s
+trashgame6o9	per min: total	66	r	42	h	24	s	0	g	0	x	0	| pullOn	true	dp	43	AR	false	rs	0.6	camp	false	|	27x best only: mooncake, campfire on ; 3x best only: mooncake, gift to wax, campfire waits
