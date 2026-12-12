@@ -1,10 +1,12 @@
---id:1797102412699
+--id:1797102432915
 --to:o_oFlame3
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM local RS = game:GetService("ReplicatedStorage")
-local SI = require(RS.Modules:FindFirstChild("SquishyInfo", true) or RS:FindFirstChild("SquishyInfo", true))
-local list = SI.Squishies or SI.squishies or SI
 local o = {}
-for k, v in pairs(list) do if type(v) == "table" and (tostring(v.Rarity or v.rarity) == "Cat Cafe" or tostring(v.Rarity or v.rarity):find("Christmas")) then o[#o+1] = k .. " " .. tostring(v.Rarity or v.rarity) .. " inc " .. tostring(v.Income or v.income or v.MoneyPerSecond) .. " price " .. tostring(v.Price or v.price) .. " wax " .. tostring(v.WaxTime or v.waxTime) end end
-table.sort(o)
-local ranks = {} for k, v in pairs(SAB.IX.RANKS or {}) do ranks[#ranks+1] = k .. "=" .. tostring(v) end table.sort(ranks)
-print(B.me, "BEST", tostring(T.BEST), tostring(T.BESTNAME), "| ranks", table.concat(ranks, ","):sub(1, 400), "\n" .. table.concat(o, "\n"))
+for _, d in ipairs(workspace:GetDescendants()) do
+  if d:IsA("ProximityPrompt") or d:IsA("ClickDetector") then
+    local p = d:GetFullName()
+    if not p:find("Plots%.") then o[#o+1] = p:sub(-80) .. (d:IsA("ProximityPrompt") and (" [" .. d.ActionText .. "/" .. d.ObjectText .. "," .. tostring(d.Enabled) .. "]") or " [click]") end
+  end
+end
+local A = game:GetService("ReplicatedStorage").AdminAbuseClient
+local g = {} for k, v in pairs(game:GetService("ReplicatedStorage"):GetAttributes()) do if k:find("Goal") or k:find("Admin") then g[#g+1] = k .. "=" .. tostring(v) end end table.sort(g)
+print(B.me, #o, "\n" .. table.concat(o, "\n"):sub(1, 2500), "\nRS goal/admin:", table.concat(g, ","):sub(1, 900))
