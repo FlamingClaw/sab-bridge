@@ -1,4 +1,4 @@
---id:1797104117203
+--id:1797104129686
 --to:trashgame6o9
 local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService") local LP = game.Players.LocalPlayer
 local SAB = getgenv().SAB
@@ -22,7 +22,12 @@ local function tryWrap(tag)
   log[#log+1] = tag .. ": " .. (ok and HS:JSONEncode(v) or tostring(v)):gsub('"rows":%b[]', '"rows":[..]'):sub(1, 250)
   return ok and type(v) == "table" and v.ok
 end
-local C = workspace.ChristmasWorkshop:FindFirstChild("Spots") and workspace.ChristmasWorkshop.Spots:FindFirstChild("Conveyor")
+pcall(function() LP:RequestStreamAroundAsync(Vector3.new(-50, 305, 4200)) end)
+hrp.CFrame = CFrame.new(-50, 310, 4200) task.wait(2)
+local Sp = workspace.ChristmasWorkshop:FindFirstChild("Spots")
+local sk = {} for _, c in ipairs(Sp and Sp:GetChildren() or {}) do sk[#sk+1] = c.Name .. "@" .. tostring(c:IsA("BasePart") and c.Position) end
+log[#log+1] = "spots: " .. table.concat(sk, ", ")
+local C = Sp and Sp:FindFirstChild("Conveyor")
 log[#log+1] = "conveyor " .. tostring(C and C.Position)
 if C then
   pcall(function() LP:RequestStreamAroundAsync(C.Position) end)
