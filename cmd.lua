@@ -1,13 +1,22 @@
---id:1797102191848
---to:o_oFlame3
-local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-pcall(writefile, "SAB/team/pets_off.txt", "admin abuse Dec 12 - the user: pause trading")
-if T.tr.active then pcall(function() game:GetService("ReplicatedStorage"):FindFirstChild("TradeRequest", true):InvokeServer("cancel") end) T.tr.active = false end
-if not SAB.S.running then SAB.S.running = true end
-print(B.me, "pets_off", tostring(isfile and isfile("SAB/team/pets_off.txt")), "running", tostring(SAB.S.running))
-local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
-local c = require(RS:FindFirstChild("AdminShowConfig", true))
-local function j(v) local ok2, s = pcall(HS.JSONEncode, HS, v) return ok2 and s or tostring(v) end
-print("SHOW:", j(c.Show):sub(1, 2500))
-print("SNATCHER:", j(c.Snatcher):sub(1, 1500))
-print("GLAZES:", j(c.Glazes):sub(1, 800))
+--id:1797102209151
+--to:PINKYSAYSG
+local LP = game.Players.LocalPlayer
+local out = {}
+local roots = {LP.PlayerScripts, game:GetService("ReplicatedStorage"), LP:FindFirstChild("PlayerGui")}
+for _, r in ipairs(roots) do
+  for _, s in ipairs(r:GetDescendants()) do
+    if (s:IsA("LocalScript") or s:IsA("ModuleScript")) then
+      local ok, src = pcall(decompile, s)
+      if ok and type(src) == "string" and (src:find("Snatcher") or src:find("AdminAbuse") or src:find("AdminShow") or src:find("Present")) then
+        local ev = {}
+        for a in src:gmatch('FireServer%(([^%)]-)%)') do ev[#ev+1] = a:sub(1, 50) end
+        for a in src:gmatch('InvokeServer%(([^%)]-)%)') do ev[#ev+1] = "I:" .. a:sub(1, 50) end
+        local names = {}
+        for a in src:gmatch('==%s*"([%w_]+)"') do names[a] = true end
+        local nl = {} for k in pairs(names) do nl[#nl+1] = k end table.sort(nl)
+        out[#out+1] = s:GetFullName():sub(-60) .. " len " .. #src .. " | fires: " .. table.concat(ev, " ; "):sub(1, 300) .. " | cases: " .. table.concat(nl, ","):sub(1, 500)
+      end
+    end
+  end
+end
+print(B.me, "\n" .. table.concat(out, "\n"))
