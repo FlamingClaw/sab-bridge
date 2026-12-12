@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
-player: Trashgame6o9o (8027318236)
+player: trashgame6o9 (8024437793)
 place: 80959592833753  job: 5f8b4c1f-2d3c-4dfb-bd5c-70d8b599930a
 farm loaded: true
 b64: executor
-time: 1797111768
+time: 1797111767
