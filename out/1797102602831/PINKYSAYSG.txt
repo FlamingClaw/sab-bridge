@@ -1,0 +1,31 @@
+#1797102602831 PINKYSAYSG OK in 0.36s
+PINKYSAYSG	
+Hud:105: local function placeGoal() -- Line: 158; upvalues: u200 (ref), u174 (ref), u199 (ref), u197 (val), u183 (ref)
+Hud:137: local function updateGoal(a1)
+Hud:140: -- upvalues: u187 (ref), u185 (ref), TweenService (val), u89 (val), placeGoal (val), u94 (val)
+Hud:142: local v1 = AdminShow:GetAttribute("GoalUntil") or 0
+Hud:143: if AdminShow:GetAttribute("GoalOpen") == true and not (v1 <= a1) then
+Hud:148: local v2 = AdminShow:GetAttribute("GoalCount") or 0
+Hud:149: local v3 = math.max(1, (AdminShow:GetAttribute("GoalTarget")) or 1)
+Hud:152: u187.Text = ("buy, grab or wax butters: <font color=\"#5CE65C\">%*</font> for everyone"):format((AdminShow:GetAttribute("GoalReward")) or ""
+Hud:166: placeGoal()
+Hud:186: -- upvalues: u182 (val), u177 (ref), TweenService (val), u94 (val), updateGoal (val)
+Hud:254: updateGoal(ServerTimeNow)
+Hud:269: u183 = u174:WaitForChild("Goal")
+Cohost:325: if a1 ~= "Fireworks" and a1 ~= "GoalDone" and a1 ~= "Recap" then
+H:239: function u190.GoalOpen(a1) -- Line: 289; upvalues: Interface (val), Avatar (val)
+H:240: Interface.Hype("🤝 SERVER GOAL 🤝", (("fill the bar together: %* for everyone"):format(a1.Reward)))
+H:241: Avatar.Gesture("TaDa")
+H:242: end
+H:243: function u190.GoalPoint() -- Line: 294; upvalues: Hud (val)
+H:244: Hud.goalPoint()
+H:245: end
+H:246: function u190.GoalDone(a1) -- Line: 298; upvalues: Interface (val), Effects (val), Avatar (val)
+H:246: function u190.GoalDone(a1) -- Line: 298; upvalues: Interface (val), Effects (val), Avatar (val)
+H:247: Interface.Hype("GOAL COMPLETE! 🎉", (tostring(a1.Reward)))
+H:248: Effects.Confetti()
+H:249: Effects.PlaySound("Crowd")
+H:255: function u190.GoalMissed(a1) -- Line: 307; upvalues: Hud (val)
+H:256: local v1 = tonumber(a1.Target)
+H:257: Hud.toast((("So close! %*/%*"):format(tonumber(a1.Count) or 0, v1 or 0)))
+H:258: end
