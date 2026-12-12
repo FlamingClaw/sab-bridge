@@ -1,0 +1,29 @@
+#1797103991033 FlamedYou2 OK in 0.00s
+FlamedYou2	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 Lightning_God121 OK in 0.00s
+Lightning_God121	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 autofarmcash0 OK in 0.00s
+autofarmcash0	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
+
+#1797103991033 o_oFlame3 OK in 0.00s
+o_oFlame3	player GoldenPulls	2	PRR	false	| lever:	GoldenPulls=2,GoldenLocked=false
+
+#1797103991033 trashgame6o9 OK in 0.00s
+trashgame6o9	player GoldenPulls	0	PRR	false	| lever:	GoldenPulls=0,GoldenLocked=false
