@@ -2174,6 +2174,18 @@ S.snow_plan = function()
   local W = world({})
   if not W.T.snowPlan("main", 0, 0) and not W.T.snowPlan("alt", 999999, 0) then return end -- (no ChristmasConfig in the mock)
 end
+S.main_best_only_ticks = function()
+  -- v74 (the user Dec 12 16:25: the main rolls only the best butter, no index butters for the alts)
+  local W = world({ me = "o_oFlame3", best = true, peers = { { name = "PINKYSAYSG", free = 5, want = "ramen", takes = "croissant" } } })
+  W.T.TIER.sushi = true
+  W.T.mainTick()
+  local t = {} for k in pairs(W.CFG.Targets) do t[#t + 1] = k end
+  table.sort(t)
+  local L = table.concat(t, ",")
+  expect(W.CFG.Targets.croissant == true, "the best is ticked (" .. L .. ")")
+  expect(not W.CFG.Targets.ramen, "an alt's index butter is not (" .. L .. ")")
+  expect(W.CFG.Targets.pecanpie == true, "the Limiteds are")
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
