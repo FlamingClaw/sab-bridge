@@ -1,0 +1,21 @@
+#1797102230646 PINKYSAYSG OK in 0.04s
+PINKYSAYSG	SHOWER:
+17: local AdminShowSync = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("AdminShowSync")
+376: local Magnitude = (1 / 0)
+382: and (RightHand.Position - Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))).Magnitude
+383: < Magnitude then
+385: Magnitude = (RightHand.Position - Islands.offsetVector(Islands.islandOfPlayer(LocalPlayer))).Magnitude
+402: v1 = (Character.Position - a1).Magnitude < a2
+525: v2 = (Character.Position - a1).Magnitude < 60
+571: u81 = (Character.Position - Position).Magnitude < 120
+745: return AdminShowSync:InvokeServer()
+SNATCHER:
+293: warn("[AdminShow] Present Snatcher: no model or no portal spot")
+PRESENT:
+1: -- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.PresentHandler
+7: local u26 = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PresentConfig"))
+68: (CollectionService:GetInstanceAddedSignal("ChristmasPresentPile")):Connect(function(a1)
+75: ;(CollectionService:GetInstanceRemovedSignal("ChristmasPresentPile")):Connect(function(a1)
+80: for i, j in CollectionService:GetTagged("ChristmasPresentPile") do
+92: warn((("[PresentHandler] sign update failed: %*"):format(err)))
+PresentConfig:	{"secondsPerPresent":3600,"flag":"ChristmasPresents","rewards":[{"kind":"income","seconds":600,"weight":40},{"minutes":10,"kind":"potion","mult":2,"weight":20},{"kind":"goldenpull","count":1,"weight":15},{"kind":"glaze","count":1,"weight":15},{"kind":"snowflakes","count":25,"weight":10}],"maxShown":14,"endsAt":1799020800,"dataKey":"presents","decorCount":null,"maxPresents":300,"autoOpenAt":1798934400,"openAt":1798156800,"decor":[{"at":3,"name":"Lights"},{"at":8,"name":"Garland"},{"at":16,"name":"Star"}]}
