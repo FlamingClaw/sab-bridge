@@ -1,6 +1,6 @@
---id:1797104205087
---to:trashgame6o9
-local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
-local hrp = LP.Character.HumanoidRootPart
-local ex = {} for _, d in ipairs(workspace.ChristmasWorkshop:GetDescendants()) do if d:IsA("ProximityPrompt") then ex[#ex+1] = d.Name .. "/" .. d.ActionText .. "/" .. d.ObjectText end end
-print(B.me, "InWorkshop", tostring(LP:GetAttribute("InWorkshop")), "pos", tostring(hrp.Position), "running", tostring(SAB.S.running), "prompts in workshop:", table.concat(ex, ", "))
+--id:1797104320722
+--to:all
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/093c461/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
