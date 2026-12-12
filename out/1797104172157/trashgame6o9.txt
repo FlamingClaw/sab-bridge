@@ -1,0 +1,7 @@
+#1797104172157 trashgame6o9 OK in 9.34s
+trashgame6o9	
+door Workspace.ChristmasWorkshopDoor.Focus.EnterPrompt at -15.800000190734863, 3.5, -24.799999237060547 maxDist 10 hold 0
+near door, dist 3
+events: out/true,in/true pos -0.027299445122480392, 305.99798583984375, 4252.9873046875 attrs true/nil
+wrap: {"view":{"cap":300,"loaded":true,"today":150,"wrapped":25,"open":true,"rows":[..]},"text":"Wrapped 25 Blueberry Pie Butter for Santa's sleigh! +150 Gingerbread","ok":true}	
+Snowflakes	150
