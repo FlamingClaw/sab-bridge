@@ -1,12 +1,12 @@
---id:1797111553889
+--id:1797111565698
 --to:PINKYSAYSG
 local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
-local SI = require(RS.Modules.SquishyInfo)
-local o = {}
-for _, n in ipairs({"MooncakeButter","FruitPopButter","GuavaButter","KiwiButter","FunnelCakeButter"}) do
-  local e = SI[n] local f = {}
-  for k, v in pairs(e or {}) do if type(v) ~= "table" then f[#f+1] = k .. "=" .. tostring(v) end end
-  table.sort(f) o[#o+1] = n .. ": " .. table.concat(f, ",")
+local hits = {}
+for _, m in ipairs(RS.Modules:GetChildren()) do
+  if m:IsA("ModuleScript") and (m.Name:find("Rarit") or m.Name:find("Roll") or m.Name:find("Luck") or m.Name:find("Odds")) then
+    local ok, v = pcall(require, m)
+    local ok2, s = pcall(HS.JSONEncode, HS, v)
+    hits[#hits+1] = m.Name .. ": " .. (ok2 and s or tostring(v)):sub(1, 1500)
+  end
 end
-local a = RS.Remotes.ChristmasAction:InvokeServer("state")
-print(B.me, "\n" .. table.concat(o, "\n"), "\nSTATE", HS:JSONEncode(a):sub(1, 1200), "\nluck", tostring(game.Players.LocalPlayer:GetAttribute("LuckMult")), tostring(game.Players.LocalPlayer:GetAttribute("TotalLuck")))
+print(B.me, "\n" .. table.concat(hits, "\n"))
