@@ -1,0 +1,29 @@
+#1797103273426 FlamedYou2 OK in 0.00s
+FlamedYou2	stations	13/24	held	nil	BEST	mooncake	fill	11	| reason	[stopped] rolled Royal Butter [Mythic] - not ticked (sold out)	| mode	best only: mooncake, campfire waits
+
+#1797103273426 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	stations	4/24	held	nil	BEST	mooncake	fill	3	| reason	rolled Icecream Butter [Mythic] - not ticked (sold out)	| mode	best only: mooncake, campfire waits
+
+#1797103273426 Lightning_God121 OK in 0.00s
+Lightning_God121	stations	5/24	held	nil	BEST	mooncake	fill	3	| reason	on pad: Gummy Butter [Legendary] - not ticked	| mode	best only: mooncake, campfire on
+
+#1797103273426 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	stations	5/24	held	nil	BEST	mooncake	fill	5	| reason	rolled Tanghulu Butter [Legendary] - not ticked (sold out)	| mode	best only: mooncake, campfire waits
+
+#1797103273426 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	stations	4/24	held	nil	BEST	mooncake	fill	1	| reason	on pad: Icecream Butter [Mythic] - not ticked	| mode	best only: mooncake, campfire waits
+
+#1797103273426 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	stations	6/24	held	nil	BEST	mooncake	fill	8	| reason	rolled Dragonfruit Butter [Celestial] - not ticked (sold out)	| mode	best only: mooncake, campfire waits
+
+#1797103273426 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	stations	3/24	held	nil	BEST	mooncake	fill	1	| reason	on pad: Macaron Butter [Epic] - not ticked	| mode	best only: mooncake, campfire on
+
+#1797103273426 autofarmcash0 OK in 0.00s
+autofarmcash0	stations	5/24	held	nil	BEST	mooncake	fill	3	| reason	[stopped] rolled Peach Butter [Divine] - not ticked (sold out)	| mode	best only: mooncake, campfire waits
+
+#1797103273426 o_oFlame3 OK in 0.00s
+o_oFlame3	stations	4/24	held	nil	BEST	mooncake	fill	12	| reason	buying Kiwi Butter via pad	| mode	feeding YourSeniorPapi
+
+#1797103273426 trashgame6o9 OK in 0.00s
+trashgame6o9	stations	8/24	held	nil	BEST	mooncake	fill	9	| reason	on pad: Cookie Butter [Legendary] - not ticked	| mode	best only: mooncake, campfire waits
