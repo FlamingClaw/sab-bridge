@@ -1,0 +1,29 @@
+#1797114994971 FlamedYou2 OK in 0.02s
+FlamedYou2	held	MooncakeButter	stations	24	pets	63	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	holding Mooncake Butter - 0 free stations	| due	false
+
+#1797114994971 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	held	GuavaButter	stations	24	pets	22	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	holding Guava Butter - 0 free stations	| due	false
+
+#1797114994971 Lightning_God121 OK in 0.00s
+Lightning_God121	held	FruitPopButter	stations	24	pets	59	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	holding Fruit Pop Butter - 0 free stations	| due	false
+
+#1797114994971 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	held	PannaCottaButter	stations	24	pets	56	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	holding Panna Cotta Butter - 0 free stations	| due	false
+
+#1797114994971 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	held	KiwiButter	stations	24	pets	14	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	holding Kiwi Butter - 0 free stations	| due	false
+
+#1797114994971 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	held	nil	stations	24	pets	58	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	0 free stations (24/24 busy) - waiting for wax	| due	true
+
+#1797114994971 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	held	MooncakeButter	stations	24	pets	14	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	holding Mooncake Butter - 0 free stations	| due	false
+
+#1797114994971 autofarmcash0 OK in 0.01s
+autofarmcash0	held	GuavaButter	stations	24	pets	14	eq	3	HugeCapybara,HugeBobaAxolotl,HugeCapybara	| reason	holding Guava Butter - 0 free stations	| due	false
+
+#1797114994971 o_oFlame3 OK in 0.00s
+o_oFlame3	held	nil	stations	21	pets	215	eq	6	HugeUnicorn,HugeUnicorn,HugeUnicorn,HugeParrot,HugeUnicorn,HugeParrot	| reason	selling Kiwi Butter (not ticked)	| due	false
+
+#1797114994971 trashgame6o9 OK in 0.00s
+trashgame6o9	held	nil	stations	24	pets	42	eq	3	HugeCapybara,HugeCapybara,HugeBobaAxolotl	| reason	0 free stations (24/24 busy) - waiting for wax	| due	false
