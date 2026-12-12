@@ -1,32 +1,18 @@
---id:1797104077107
---to:trashgame6o9
-local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService") local LP = game.Players.LocalPlayer
-local SAB = getgenv().SAB
-local hrp = LP.Character.HumanoidRootPart
-local back = hrp.CFrame
-local doors = {}
-for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("ProximityPrompt") and d.Name == "EnterPrompt" then doors[#doors+1] = d end end
-local best, bd
-for _, p in ipairs(doors) do local pp = p.Parent local pos = pp:IsA("Attachment") and pp.WorldPosition or pp.Position local dd = (pos - hrp.Position).Magnitude if not bd or dd < bd then best, bd = p, dd end end
-SAB.S.running = false
-local log = {}
-if best then
-  local pp = best.Parent local pos = pp:IsA("Attachment") and pp.WorldPosition or pp.Position
-  hrp.CFrame = CFrame.new(pos + Vector3.new(0, 2, 4)) task.wait(0.6)
-  pcall(fireproximityprompt, best)
-  task.wait(3)
-  log[#log+1] = "after door: " .. tostring(hrp.Position)
+--id:1797104103299
+--to:PINKYSAYSG
+local LP = game.Players.LocalPlayer
+local function rng(name, a, b)
+  local s = LP.PlayerScripts:FindFirstChild(name, true)
+  local ok, src = pcall(decompile, s)
+  local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
+  local o = {} for i = a, math.min(#lines, b) do o[#o+1] = name:sub(1,2) .. i .. "| " .. lines[i]:gsub("^%s+", ""):sub(1, 120) end
+  return table.concat(o, "\n")
 end
-local function tryWrap(tag)
-  local ok, v = pcall(function() return RS.Remotes.WrappingAction:InvokeServer("wrap", { name = "BlueberryPieButter", amount = 25 }) end)
-  log[#log+1] = tag .. ": " .. (ok and HS:JSONEncode(v) or tostring(v)):gsub('"rows":%b[]', '"rows":[..]'):sub(1, 250)
-  return ok and type(v) == "table" and v.ok
-end
-if not tryWrap("at entry") then
-  hrp.CFrame = CFrame.new(-55, 304, 4205) task.wait(1.5)
-  tryWrap("near WrapOMatic")
-end
-task.wait(0.5)
-hrp.CFrame = back
-SAB.S.running = true
-print(B.me, "doors", #doors, "\n" .. table.concat(log, "\n"), "\nSnowflakes", LP:GetAttribute("Snowflakes"))
+local s = LP.PlayerScripts:FindFirstChild("WrappingHandler", true)
+local ok, src = pcall(decompile, s)
+local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
+local o = {}
+for i, l in ipairs(lines) do if l:find("reach") or l:find("Magnitude") or l:find("inRoom") or l:find("Conveyor") or l:find("LINES") then o[#o+1] = "WR" .. i .. ": " .. l:gsub("^%s+", ""):sub(1, 130) end end
+print(B.me, "\n" .. table.concat(o, "\n"))
+print(rng("WrappingHandler", 255, 285))
+print(rng("WorkshopHandler", 296, 345))
