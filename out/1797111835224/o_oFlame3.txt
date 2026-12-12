@@ -1,0 +1,4 @@
+#1797111835224 o_oFlame3 OK in 0.00s
+o_oFlame3	Reindeer	{"rarity":"Legendary","price":6800000000,"boost":{"value":0.25,"kind":"rollSpeed"},"limited":{"flag":"ChristmasWorkshop","endsAt":1799020800,"label":"Christmas only"},"displayName":"Reindeer","spawnWeight":1,"height":3.4,"quote":"Its nose glows so bright it lights up your lever. Rolls zoom by like a sleigh ride!","description":"Rolls spin 25% faster"}
+CatCafe crate	null
+FU kinds	
