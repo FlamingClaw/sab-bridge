@@ -1,5 +1,6 @@
---id:1797104437976
---to:all
-local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
-local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("ELF") or s:find("WRAP") or s:find("Christmas pass") then L[#L+1] = s:sub(10, 120) end end
-print(B.me, "elf:", T.elf.msg, "| wrap:", T.wrap.msg, "| flakes", LP:GetAttribute("Snowflakes"), "xmasReady", LP:GetAttribute("ChristmasPassReady"), "|", table.concat(L, " / "))
+--id:1797104472026
+--to:trashgame6o9
+local RS = game:GetService("ReplicatedStorage") local LP = game.Players.LocalPlayer local T = getgenv().SAB_TEAM
+T.elf.at = os.clock() + 1e6 -- pause the team's tries while probing
+local a, b = RS.Remotes.ElfJobsAction:InvokeServer("start")
+print(B.me, "start ->", tostring(a), tostring(b), "| giftsFlag", tostring(RS:GetAttribute("ChristmasGiftsGiven")), "wrap.at", math.floor(T.wrap.at - os.clock()), "held", tostring(LP:GetAttribute("SquishyEquipped")), "camp", tostring(T.campFirst))
