@@ -1,0 +1,12 @@
+#1797103876629 PINKYSAYSG OK in 3.91s
+PINKYSAYSG	
+ShopHandler:581: Remotes.PromptLimitedSquishy:FireServer("PopItButter") || end
+ShopHandler:587: Remotes.PromptLimitedSquishy:FireServer("KeyboardButter") || end
+ShopHandler:613: Remotes.PromptMultMoneyGamepass:FireServer() || end
+ShopHandler:644: Remotes.PromptTimeSkip:FireServer(k) || end
+Data:72: local success, err = pcall(u36.InvokeServer, u36, a1, ...) || if not success then
+Data:96: local success, err = pcall(u36.InvokeServer, u36, a1, ...) || if not success then
+ShopTab:207: return u36:InvokeServer(a2, (table.unpack(u12, 1, u12.n))) || end)
+WrappingHandler:292: local success, err = pcall(WrappingAction.InvokeServer, WrappingAction, "state") || if not success then
+WrappingHandler:308: WrappingAction.InvokeServer, || WrappingAction,
+ElfJobsHandler:224: local success, err, v1 = pcall(ElfJobsAction.InvokeServer, ElfJobsAction, a1, a2) || u107 = false
