@@ -1,0 +1,6 @@
+#1797102294695 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	hrp	-83	47	island	1	held	nil	due	false	pick	nil	running	true	reason	no result on pad (auto-roll running)	
+
+
+#1797102294695 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	hrp	2400	-96	island	2	held	nil	due	false	pick	nil	running	true	reason	on pad: Gummy Butter [Legendary] - not ticked	
