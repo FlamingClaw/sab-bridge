@@ -1,10 +1,4 @@
---id:1797111326662
---to:GrayHairedFairy,Lightning_God121
--- Rejoin a frozen account into the guild's Islands server (Dec 10).
--- 1) A dead client (remotes hang): TeleportService:Teleport(80959592833753) gets it into a fresh public
---    server (TeleportToPlaceInstance into the Islands job is refused: "Can't join private instance").
--- 2) Then run this on it: the Guild menu's "Go to your Islands" (ClanRequest "guildServerGo") sends it to
---    the guild's Islands server, where the others are. Real's autoexec loads altboot -> CHURN + team.
-local RS = game:GetService("ReplicatedStorage")
-local ok2, r = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("guildServerGo") end)
-print(B.me, "guildServerGo", ok2, type(r) == "table" and game:GetService("HttpService"):JSONEncode(r) or tostring(r))
+--id:1797111468375
+--to:all
+local T = getgenv().SAB_TEAM
+print(B.me, "place", game.PlaceId, "players", #game.Players:GetPlayers(), "team", tostring(T and T.version), "SAB", tostring(getgenv().SAB ~= nil))
