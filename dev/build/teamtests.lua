@@ -2202,7 +2202,7 @@ S.held_unstick = function()
   CLOCK = CLOCK + 400
   W2.T.heldUnstick() CLOCK = CLOCK + 400
   expect(W2.T.heldUnstick() == false, "a Limited is never sold")
-  local W3 = world({ best = true, held = "CroissantButter", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 3 } } })
+  local W3 = world({ best = true, held = "CroissantButter", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 3 }, { name = "PINKYSAYSG", free = 5 } } })
   W3.T.heldUnstick() CLOCK = CLOCK + 70
   W3.T.heldUnstick()
   expect(W3.givenTo and W3.givenTo[1] == "o_oFlame3:CroissantButter", "the best goes to the main, which has room (" .. tostring(W3.givenTo and W3.givenTo[1]) .. ")")
