@@ -2205,6 +2205,32 @@ S.held_unstick = function()
   expect(W4.givenTo == nil, "another butter in hand is not passed round the alts")
   expect(W4.T.takerFor("sushi") and W4.T.takerFor("sushi").name == "PINKYSAYSG", "an alt with room takes a pad butter bought for it")
 end
+S.calls_help_all = function()
+  -- v77 (the user Dec 12 19:21): "Help all" on guild calls, own calls for long waxes, alts at 10 FPS
+  local W = world({ peers = { { name = "PINKYSAYSG", free = 1 } } })
+  local asked = {}
+  local orig = W.clan._props._invoke
+  W.clan._props._invoke = function(a, ...) asked[#asked + 1] = a if a == "callHelpAll" or a == "callSend" then return { ok = true } end return orig(a, ...) end
+  W.T.answerCall({ p = "help", u = 12345, n = "Pinky" })
+  local L = table.concat(asked, ",")
+  expect(L:find("callHelpAll", 1, true) ~= nil, "a help call: Help all (" .. L .. ")")
+  W.T.onCall({ p = "join", u = 12345 })
+  W.T.clan.inClan = true
+  local ws = W.SAB.S.plot:FindFirstChild("WaxStations")
+  for i = 1, 4 do local m = new("Model", "h" .. i, ws) m:SetAttribute("HasSquishy", true) m:SetAttribute("PourLong", true) end
+  expect(W.T.helpableWaxes() >= 4, "long waxes counted")
+  expect(W.T.callTick() == true and W.T.calls.sent == 1, "with 3+ long waxes: a help call goes out")
+  expect(W.T.callTick() == false, "not again within 4 min")
+end
+S.main_hold_roll = function()
+  -- v77: the main with every station busy hands its best butter to an alt with room
+  local W = world({ me = "o_oFlame3", best = true, held = "CroissantButter", busy = 24, peers = { { name = "PINKYSAYSG", free = 5 } } })
+  W.T.heldUnstick()
+  expect(W.givenTo and W.givenTo[1] == "PINKYSAYSG:CroissantButter", "given to the alt with room (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  local W2 = world({ me = "o_oFlame3", best = true, held = "CroissantButter", busy = 24, peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W2.T.heldUnstick()
+  expect(W2.givenTo == nil, "nobody has room: kept")
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
