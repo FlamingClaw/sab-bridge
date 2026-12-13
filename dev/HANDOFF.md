@@ -518,3 +518,8 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - T.hudTick (alts; SAB_TEAM_HIDEHUD=false): CFG.HideHud on via SAB.PF.hideHud, off while SAB.CRATE.on/waiting (CHURN's onScreen needs an enabled ScreenGui for the crate window; crates mostly open "directly" anyway).
 - After: alt memory 767 -> 500-650 MB, 0 sounds, main FPS 5 -> 11, Derby ~660/min, errors 0.
 - Found: Cat Cafe Crate (CrateInfo.crates.CatCafeCrate price 6.1e23; Kiwi 50, Panna Cotta 25, Guava 12, Fruit Pop 8, Mooncake 5; dropWeights Cat Cafe: CatCafeCrate 70 / CarnivalCrate 30) is "not ticked" on several alts -> left to the game. Asked the user whether alts should open them.
+
+## Dec 12 20:20 - team v79 (sab-farm 390e5eb): full alts glaze-farm on their own stations first
+- The user: alts with a full stack of the best should still glaze-farm (waxes -> helps -> Derby), pass only when stations + hands are full, roll over when everyone is full. v79: T.glazeHere = full and freeStations() > 0 (the "main busy" condition only with getgenv().SAB_TEAM_ALTGLAZE_MAINFIRST = true); bestPass never passes while glazeHere. With 0 free: bestPass / T.padFlow pass (main first for BEST, then the alt with most free), else hold + T.holdPullLoop rolls on. teamtests world() defaults SAB_TEAM_ALTGLAZE_MAINFIRST=true for the old tests (o.altglaze = the new rule); test alt_glaze_own_first. No alt is full of Mooncakes yet (fills ~0-60), so it shows only later.
+- Derby estimate given to the user 20:10: score 90,483 at 1797127705, ~460/min measured (450-600 range), 21 h/day -> 500k ~Sun 1:30 pm, 1M ~Mon 10:30 am, 2M ~Wed 5 am, max ~3.5-4.6M by Fri Dec 18 8 pm (endsAt 1797645600).
+- The user: leave Cat Cafe crates unticked on the alts.
