@@ -1,0 +1,29 @@
+#1797149205843 FlamedYou2 OK in 0.20s
+FlamedYou2	v81	err	0	inc	7.66e+23	fill	table: 0x3bab7e3575dc18b6	dMine	18259	gScore	204235	snow	0	isl	2	camp	true	boost	250	hold	nil	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 GrayHairedFairy OK in 0.20s
+GrayHairedFairy	v81	err	0	inc	1.63e+23	fill	table: 0xc985b5b4850cce67	dMine	19414	gScore	204235	snow	256	isl	1	camp	true	boost	250	hold	MooncakeButter	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 Lightning_God121 OK in 0.20s
+Lightning_God121	v81	err	0	inc	5.33e+23	fill	table: 0x8e7e2b38c32deb8f	dMine	20945	gScore	204235	snow	0	isl	1	camp	true	boost	250	hold	PannaCottaButter	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 PINKYSAYSG OK in 0.20s
+PINKYSAYSG	v81	err	0	inc	5.68e+23	fill	table: 0x76d20623715c1a85	dMine	21920	gScore	204235	snow	0	isl	2	camp	true	boost	250	hold	MooncakeButter	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 SeatOnMyPickle OK in 0.20s
+SeatOnMyPickle	v81	err	0	inc	2.37e+23	fill	table: 0xf83c33145e5de343	dMine	17347	gScore	204235	snow	239	isl	2	camp	true	boost	250	hold	nil	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 Trashgame6o9o OK in 0.20s
+Trashgame6o9o	v81	err	0	inc	1.88e+23	fill	table: 0xbb7f6fc5adf8cf44	dMine	20220	gScore	204235	snow	0	isl	2	camp	true	boost	250	hold	PannaCottaButter	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 YourSeniorPapi OK in 0.20s
+YourSeniorPapi	v81	err	0	inc	1.60e+23	fill	table: 0xada1c59eda36ef09	dMine	20254	gScore	204235	snow	234	isl	1	camp	true	boost	250	hold	PannaCottaButter	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 autofarmcash0 OK in 0.20s
+autofarmcash0	v81	err	0	inc	1.67e+23	fill	table: 0x74d6b79b50f9fadf	dMine	22747	gScore	204235	snow	327	isl	1	camp	true	boost	250	hold	GuavaButter	|	at the campfire (event: +cash for every camper) - best only: mooncake,
+
+#1797149205843 o_oFlame3 OK in 0.13s
+o_oFlame3	v81	err	0	inc	9.81e+25	fill	table: 0x460b7ee4eafbe8ad	dMine	23256	gScore	204235	snow	200	isl	2	camp	true	boost	250	hold	nil	|	at the campfire (event: +cash for every camper) - feeding FlamedYou2
+
+#1797149205843 trashgame6o9 OK in 0.20s
+trashgame6o9	v81	err	0	inc	8.38e+23	fill	table: 0x00fd70221ff1698b	dMine	19871	gScore	204235	snow	0	isl	1	camp	true	boost	250	hold	nil	|	at the campfire (event: +cash for every camper) - best only: mooncake,
