@@ -1,0 +1,9 @@
+#1797134618016 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	168	
+1: -- Script path: game:GetService("Players").PINKYSAYSG.PlayerScripts.LocalScript.IslandTravelHandler
+10: local IslandTravel = Remotes:WaitForChild("IslandTravel")
+59: function u49.fire(a1) -- Line: 73; upvalues: IslandTravel (val); types: a1: number
+60: local success, err = pcall(IslandTravel.InvokeServer, IslandTravel, "fire", a1)
+67: function u49.go(a1) -- Line: 85; upvalues: u73 (ref), IslandTravel (val); types: a1: number
+72: local success, err = pcall(IslandTravel.InvokeServer, IslandTravel, "island", a1)
+remote	RemoteFunction
