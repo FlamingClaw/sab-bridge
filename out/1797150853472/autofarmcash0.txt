@@ -1,0 +1,2 @@
+#1797150853472 autofarmcash0 OK in 0.04s
+autofarmcash0	MEM	767	plot Workspace.Plots.6 parent kids 12 | ws parts 8271 | Deck(Model)=1148 | Deck3(Model)=967 | Deck4(Model)=956 | WaxStations(Model)=445 | SquishyStack(Folder)=328 | ChristmasPresents(Model)=115 | RolledSquishy(Model)=59 | SkinSign(Model)=10 | Lever(Model)=4 | Collector(Model)=2 | CrateStand(Model)=1 | Plate(MeshPart)=0 | 8:=0 | 9:=0 | 10:=0 | 7:=0 | 3:=4 | 2:=24 | 11:=0 | 1:=1285 | 12:=0 | 5:=1162 | 6:=4043 | 4:=1
