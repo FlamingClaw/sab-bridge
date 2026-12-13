@@ -1,0 +1,5 @@
+#1797149522462 GrayHairedFairy OK in 0.10s
+GrayHairedFairy	v82	err	0	inc	6.38e+22	fill	table: 0x86c6475c62d7da76	dMine	19508	gScore	205742	snow	256	isl	2	camp	false	boost	nil	hold	nil	|	best only: mooncake, campfire on
+
+#1797149522462 SeatOnMyPickle OK in 0.20s
+SeatOnMyPickle	v82	err	0	inc	7.95e+22	fill	table: 0x69f84698e658dd0c	dMine	17437	gScore	205741	snow	239	isl	1	camp	false	boost	nil	hold	MooncakeButter	|	holding the MooncakeButter (no station free anywhere) - rolling on
