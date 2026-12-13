@@ -1,0 +1,29 @@
+#1797121350293 FlamedYou2 OK in 5.37s
+FlamedYou2	hb 15.2/s	fpscap	15	mem	410	parts	10564	visibleGui	9338	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 GrayHairedFairy OK in 5.38s
+GrayHairedFairy	hb 15.2/s	fpscap	15	mem	411	parts	10485	visibleGui	9134	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 Lightning_God121 OK in 5.46s
+Lightning_God121	hb 15.0/s	fpscap	15	mem	394	parts	9283	visibleGui	9341	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 PINKYSAYSG OK in 5.51s
+PINKYSAYSG	hb 15.2/s	fpscap	15	mem	470	parts	10373	visibleGui	9308	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 SeatOnMyPickle OK in 5.42s
+SeatOnMyPickle	hb 15.2/s	fpscap	15	mem	429	parts	10216	visibleGui	9060	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 Trashgame6o9o OK in 5.41s
+Trashgame6o9o	hb 15.2/s	fpscap	15	mem	432	parts	9294	visibleGui	11368	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 YourSeniorPapi OK in 6.61s
+YourSeniorPapi	hb 15.2/s	fpscap	15	mem	594	parts	10313	visibleGui	9115	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 autofarmcash0 OK in 5.35s
+autofarmcash0	hb 15.2/s	fpscap	15	mem	368	parts	10474	visibleGui	9111	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 o_oFlame3 OK in 5.58s
+o_oFlame3	hb 13.2/s	fpscap	15	mem	767	parts	19054	visibleGui	14116	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
+
+#1797121350293 trashgame6o9 OK in 5.50s
+trashgame6o9	hb 15.0/s	fpscap	15	mem	454	parts	9286	visibleGui	9285	quality	Enum.QualityLevel.Level01	| cfg	FpsCap=15,Lite=true,NoRender=true,RenderBlack=true
