@@ -1,4 +1,3 @@
---id:1797125597629
+--id:1797125627817
 --to:all
-local T = getgenv().SAB_TEAM
-print(B.me, "place", game.PlaceId, "players", #game.Players:GetPlayers(), "team", tostring(T and T.version), "SAB", tostring(getgenv().SAB ~= nil))
+print(B.me, game.JobId:sub(1, 8))
