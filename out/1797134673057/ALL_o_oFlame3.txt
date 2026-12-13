@@ -1,0 +1,5 @@
+#1797134673057 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pos	14	-35	seat	nil	boost	300	bonus	1.0751304693955032e+26	island	1	camp	true	reason	at the campfire: +300% cash (jobs that walk wait)
+
+#1797134673057 o_oFlame3 OK in 0.00s
+o_oFlame3	pos	16	-18	seat	nil	boost	nil	bonus	1.110393161065062e+27	island	1	camp	true	reason	0 free stations (24/24 busy) - waiting for wax
