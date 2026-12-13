@@ -1,0 +1,8 @@
+#1797134933856 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	dist	54	isl	2	status	holding Fruit Pop Butter - 0 free stations
+
+#1797134933856 o_oFlame3 OK in 0.00s
+o_oFlame3	dist	45	isl	1	status	0 free stations (24/24 busy) - waiting for wax
+
+#1797134933856 trashgame6o9 OK in 0.00s
+trashgame6o9	dist	54	isl	2	status	holding Guava Butter - 0 free stations
