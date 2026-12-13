@@ -1,6 +1,4 @@
---id:1797125199076
---to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/96f235b/team.lua"))() end)
+--id:1797125256164
+--to:FlamedYou2,SeatOnMyPickle,trashgame6o9
 local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+print(B.me, "place", game.PlaceId, "players", #game.Players:GetPlayers(), "team", tostring(T and T.version), "SAB", tostring(getgenv().SAB ~= nil))
