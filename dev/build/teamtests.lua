@@ -320,7 +320,7 @@ local function world(o)
       "holding=" .. (p.holding or ""), "cash=" .. (p.cash or 1e20), "upmax=" .. tostring(p.upmax ~= false), "trading=false", "want=",
       "plan=" .. (p.plan or ""), "goal=" .. (p.goal or ""), "pets=" .. (p.pets or 0), "petMax=" .. (p.petMax or 60),
       "gid=" .. (p.gid or ""), "graw=" .. (p.graw or ""), "takes=" .. (p.takes or "sushi"), "want=" .. (p.want or ""),
-      "fill=" .. (p.fill or ""), "fcap=" .. (p.fcap or 150), "claimwait=" .. tostring(p.claimwait == true), "pause=" .. tostring(p.pause == true) }
+      "fill=" .. (p.fill or ""), "fcap=" .. (p.fcap or 150), "claimwait=" .. tostring(p.claimwait == true), "pause=" .. tostring(p.pause == true), "home=" .. tostring(p.home or "") }
     FS["SAB/team/" .. p.name .. ".txt"] = table.concat(L, "\n")
   end
   game._props.JobId = ""
@@ -2288,6 +2288,25 @@ S.islands_auto = function()
   expect(W.T.islandsTick() == false and asked == 1, "off")
   GENV.SAB_TEAM_ISLANDS = nil
   game._props.PlaceId = nil
+end
+S.camp_plan = function()
+  -- v81 (the user Dec 12 22:03): the main camps where most of ours live, 6 there, the rest at the other fire
+  local peers = {
+    { name = "o_oFlame3", role = "main", home = 2 }, { name = "GrayHairedFairy", home = 2 }, { name = "Trashgame6o9o", home = 2 },
+    { name = "autofarmcash0", home = 2 }, { name = "Lightning_God121", home = 1 }, { name = "PINKYSAYSG", home = 1 },
+    { name = "SeatOnMyPickle", home = 1 }, { name = "YourSeniorPapi", home = 1 }, { name = "trashgame6o9", home = 1 } }
+  local function planFor(me, home)
+    local list = {}
+    for _, p in ipairs(peers) do if p.name ~= me then list[#list + 1] = p end end
+    if me ~= "FlamedYou2" then list[#list + 1] = { name = "FlamedYou2", home = 1 } end
+    local W = world({ me = me, peers = list })
+    W.T.homeIsland = function() return home end
+    return W.T.campIsland()
+  end
+  expect(planFor("o_oFlame3", 2) == 1, "the main goes to island 1's fire (6 of ours live there)")
+  expect(planFor("FlamedYou2", 1) == 1, "FlamedYou2 stays at island 1's")
+  expect(planFor("trashgame6o9", 1) == 2, "the 6th alt of island 1 goes to island 2's fire")
+  expect(planFor("GrayHairedFairy", 2) == 2, "island 2's alts stay")
 end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
