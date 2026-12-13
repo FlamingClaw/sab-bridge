@@ -1,5 +1,5 @@
---id:1797125450945
---to:o_oFlame3
+--id:1797125477660
+--to:FlamedYou2,GrayHairedFairy,Lightning_God121,PINKYSAYSG,SeatOnMyPickle,YourSeniorPapi,autofarmcash0,trashgame6o9,Trashgame6o9o
 -- Rejoin a frozen account into the guild's Islands server (Dec 10).
 -- 1) A dead client (remotes hang): TeleportService:Teleport(80959592833753) gets it into a fresh public
 --    server (TeleportToPlaceInstance into the Islands job is refused: "Can't join private instance").
