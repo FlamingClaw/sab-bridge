@@ -1,0 +1,29 @@
+#1797120929354 FlamedYou2 OK in 60.73s
+FlamedYou2	of	58	s: free to pull	58	| target waiting on pad	0	| hands full	0	|		| free stations	0
+
+#1797120929354 GrayHairedFairy OK in 60.34s
+GrayHairedFairy	of	58	s: free to pull	56	| target waiting on pad	0	| hands full	2	|	h:FruitPopButter	| free stations	4
+
+#1797120929354 Lightning_God121 OK in 60.96s
+Lightning_God121	of	58	s: free to pull	0	| target waiting on pad	0	| hands full	58	|	h:FruitPopButter	| free stations	0
+
+#1797120929354 PINKYSAYSG OK in 60.67s
+PINKYSAYSG	of	58	s: free to pull	0	| target waiting on pad	0	| hands full	58	|	h:GuavaButter	| free stations	0
+
+#1797120929354 SeatOnMyPickle OK in 60.94s
+SeatOnMyPickle	of	58	s: free to pull	54	| target waiting on pad	0	| hands full	4	|	h:KiwiButter	| free stations	6
+
+#1797120929354 Trashgame6o9o OK in 60.87s
+Trashgame6o9o	of	57	s: free to pull	50	| target waiting on pad	4	| hands full	3	|	h:KiwiButter,p:KiwiButter	| free stations	0
+
+#1797120929354 YourSeniorPapi OK in 60.53s
+YourSeniorPapi	of	58	s: free to pull	54	| target waiting on pad	2	| hands full	2	|	h:GuavaButter,p:FruitPopButter,p:GuavaButter	| free stations	6
+
+#1797120929354 autofarmcash0 OK in 60.54s
+autofarmcash0	of	58	s: free to pull	58	| target waiting on pad	0	| hands full	0	|		| free stations	2
+
+#1797120929354 o_oFlame3 OK in 60.70s
+o_oFlame3	of	56	s: free to pull	56	| target waiting on pad	0	| hands full	0	|		| free stations	11
+
+#1797120929354 trashgame6o9 OK in 61.00s
+trashgame6o9	of	57	s: free to pull	0	| target waiting on pad	0	| hands full	57	|	h:PannaCottaButter	| free stations	0
