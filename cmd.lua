@@ -1,10 +1,7 @@
---id:1797149244924
---to:all
-local LP = game.Players.LocalPlayer
+--id:1797149286252
+--to:o_oFlame3
 local T = getgenv().SAB_TEAM
-local h = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
-local sp = h and h.SeatPart
-local function occ(ns) local n = 0 for _, s in ipairs(ns and ns:GetChildren() or {}) do local o = s:GetAttribute("Occupant") if o and o ~= 0 then n = n + 1 end end return n end
-local I = workspace:FindFirstChild("Islands")
-local i2 = I and I:FindFirstChild("2") and I["2"]:FindFirstChild("NightSeats")
-print(B.me, "home", T.homeIsland(), "want", T.campIsland(), "cur", T.curIsland(), "seat", sp and sp.Name or "-", "occ1", occ(workspace:FindFirstChild("NightSeats")), "occ2", occ(i2), "went", tostring(T.camp.went), "attr", LP:GetAttribute("Island"))
+local o = {}
+for _, l in ipairs(T.log) do if l:find("CAMPFIRE") or l:find("campfire") or l:find("plot") then o[#o+1] = l:sub(1, 140) end end
+for i = math.max(1, #o - 12), #o do print(B.me, o[i]) end
+print(B.me, "travelAt in", math.floor(T.camp.travelAt - os.clock()))
