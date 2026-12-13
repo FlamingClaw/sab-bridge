@@ -1,0 +1,32 @@
+#1797121398003 PINKYSAYSG OK in 4.85s
+PINKYSAYSG	
+Calls:25: local u155 = CallRow:WaitForChild("HelpAllButton").Position.X.Scale
+Calls:28: local HelpAllButton = CallRow.HelpAllButton
+Calls:30: face = HelpAllButton.Face.UIGradient.Color,
+Calls:31: stroke = HelpAllButton.UIStroke.Color,
+Calls:32: text = HelpAllButton.TextLabel.UIStroke.Color,
+Calls:33: color = HelpAllButton.BackgroundColor3,
+Calls:204: local Ago, HelpAllButton_2, HelpButton_3, JoinButton_2, JoinButton_3, Text_2, at, life, v1, v2, v3, v4, v5
+Calls:258: u103.HelpAllButton.Visible = table.find(v6.actions, "help") ~= nil
+Calls:259: if u103.HelpAllButton.Visible then
+Calls:261: u103.HelpAllButton.TextLabel.Text = if not m.helpedAll then "Help all" else "Helped ✓"
+Calls:262: HelpAllButton_2 = u103.HelpAllButton
+Calls:264: v1 = u157 or u202[HelpAllButton_2] or u185
+Calls:265: HelpAllButton_2.Active = v5
+Calls:266: HelpAllButton_2.AutoButtonColor = v5
+Calls:267: HelpAllButton_2.Face.UIGradient.Color = if not v5 then u134 else v1.face
+Calls:268: HelpAllButton_2.UIStroke.Color = if not v5 then u139 else v1.stroke
+Calls:269: HelpAllButton_2.TextLabel.UIStroke.Color = if not v5 then u139 else v1.text
+Calls:270: HelpAllButton_2.BackgroundColor3 = if not v5 then u139 else v1.color
+Calls:331: u103.HelpAllButton.Activated:Connect(function()
+Calls:340: if not u103.HelpAllButton.Active then
+Calls:344: local HelpAllButton = u103.HelpAllButton
+Calls:345: if not u157 and u202[HelpAllButton] then end
+Calls:346: HelpAllButton.Active = false
+Calls:347: HelpAllButton.AutoButtonColor = false
+Calls:348: HelpAllButton.Face.UIGradient.Color = u134
+Calls:349: HelpAllButton.UIStroke.Color = u139
+Calls:350: HelpAllButton.TextLabel.UIStroke.Color = u139
+Calls:351: HelpAllButton.BackgroundColor3 = u139
+Calls:352: u103.HelpAllButton.TextLabel.Text = "Helping..."
+Calls:353: if Data.request("callHelpAll", m.u).ok then
