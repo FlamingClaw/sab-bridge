@@ -1,16 +1,13 @@
---id:1797121430092
+--id:1797124883186
 --to:PINKYSAYSG
 local LP = game.Players.LocalPlayer
+local s = LP.PlayerScripts:FindFirstChild("QuickCall", true)
+local ok, src = pcall(decompile, s)
+local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
 local o = {}
-for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
-  if s:IsA("LocalScript") or s:IsA("ModuleScript") then
-    local ok, src = pcall(decompile, s)
-    if ok and type(src) == "string" then
-      for a, b in src:gmatch('request%(%s*"(call%w*)"%s*,?([^%)]*)%)') do o[#o+1] = s.Name .. ": " .. a .. " (" .. b:sub(1, 60) .. ")" end
-    end
-  end
-end
+for i, l in ipairs(lines) do if l:find("require") or l:find("cooldown") or l:find("Cooldown") or l:find("callSend") or l:find("presets") or l:find("PRESETS") or l:find('id =') then o[#o+1] = i .. ": " .. l:gsub("^%s+", ""):sub(1, 140) end end
+local guis = {} for _, g in ipairs(LP.PlayerGui:GetChildren()) do guis[#guis+1] = g.Name .. "(" .. g.ClassName .. (g:IsA("ScreenGui") and ("," .. tostring(g.Enabled)) or "") .. ")" end
+local core = {} pcall(function() for _, g in ipairs(game:GetService("CoreGui"):GetChildren()) do core[#core+1] = g.Name end end)
 local RS = game:GetService("ReplicatedStorage")
-local cfgs = {}
-for _, m in ipairs(RS.Modules:GetChildren()) do if m.Name:find("Guild") or m.Name:find("Clan") then local okm, v = pcall(require, m) if okm and type(v) == "table" and (v.calls or v.Calls or v.callCooldown or v.CALLS) then cfgs[#cfgs+1] = m.Name .. ": " .. game:GetService("HttpService"):JSONEncode(v.calls or v.Calls or {}):sub(1, 800) .. " cd " .. tostring(v.callCooldown) end end end
-print(B.me, "\n" .. table.concat(o, "\n"), "\n" .. table.concat(cfgs, "\n"))
+local cc = {} for _, m in ipairs(RS.Modules:GetChildren()) do if m.Name:lower():find("call") then local ok2, v = pcall(require, m) cc[#cc+1] = m.Name .. ": " .. game:GetService("HttpService"):JSONEncode(ok2 and v or {}):sub(1, 1500) end end
+print(B.me, "\n" .. table.concat(o, "\n"):sub(1, 1500), "\nPlayerGui:", table.concat(guis, ","), "\nCoreGui:", table.concat(core, ","):sub(1, 400), "\n" .. table.concat(cc, "\n"))
