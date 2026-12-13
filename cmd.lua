@@ -1,10 +1,10 @@
---id:1797124936660
---to:PINKYSAYSG,o_oFlame3
-local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
-local function vis(root) local n = 0 for _, d in ipairs(root:GetDescendants()) do if d:IsA("GuiObject") and d.Visible then n = n + 1 end end return n end
+--id:1797124960419
+--to:o_oFlame3,PINKYSAYSG
+local SAB = getgenv().SAB
+local function cnt(r) local n = 0 for _, d in ipairs(r:GetDescendants()) do if d:IsA("BasePart") then n = n + 1 end end return n end
 local o = {}
-for _, g in ipairs(LP.PlayerGui:GetChildren()) do local n = vis(g) if n > 100 then o[#o+1] = g.Name .. "=" .. n .. (g:IsA("LayerCollector") and (g.Enabled and "" or "(off)") or "") end end
-local mg = LP.PlayerGui:FindFirstChild("MainGui")
-local m = {} for _, c in ipairs(mg and mg:GetChildren() or {}) do local n = vis(c) if n > 100 then m[#m+1] = c.Name .. "=" .. n .. ((c:IsA("GuiObject") and not c.Visible) and "(hidden)" or "") end end
-local h = {} for _, k in ipairs({"HideBases","HideMine","Calm","Ghost","HideHud","Lite"}) do h[#h+1] = k .. "=" .. tostring(SAB.CFG[k]) end
-print(B.me, "top:", table.concat(o, ","), "| MainGui:", table.concat(m, ","), "|", table.concat(h, ","))
+for _, c in ipairs(workspace:GetChildren()) do local n = cnt(c) if n > 300 then o[#o+1] = c.Name .. "=" .. n end end
+local P = SAB.S.plot local pk = {}
+for _, c in ipairs(P:GetChildren()) do local n = cnt(c) if n > 150 then pk[#pk+1] = c.Name .. "=" .. n end end
+local pl = {} for _, p in ipairs(workspace.Plots:GetChildren()) do pl[#pl+1] = p.Name .. "=" .. cnt(p) end
+print(B.me, "ws:", table.concat(o, ","), "| my plot", P.Name, cnt(P), ":", table.concat(pk, ","), "| plots:", table.concat(pl, ","))
