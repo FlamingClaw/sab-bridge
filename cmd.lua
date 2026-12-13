@@ -1,13 +1,14 @@
---id:1797121350293
---to:all
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM local LP = game.Players.LocalPlayer
-local RunS = game:GetService("RunService") local Stats = game:GetService("Stats")
-local f = 0 local c = RunS.Heartbeat:Connect(function() f = f + 1 end) task.wait(5) c:Disconnect()
-local cfg = {} for k, v in pairs(SAB.CFG) do local l = k:lower() if l:find("fps") or l:find("lite") or l:find("render") or l:find("3d") or l:find("gfx") or l:find("quiet") or l:find("strip") or l:find("cap") then cfg[#cfg+1] = k .. "=" .. tostring(v) end end table.sort(cfg)
-local mem = Stats:GetTotalMemoryUsageMb()
-local parts = 0 for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("BasePart") then parts = parts + 1 end end
-local gui = 0 for _, d in ipairs(LP.PlayerGui:GetDescendants()) do if d:IsA("GuiObject") and d.Visible then gui = gui + 1 end end
-local r3d = "?" pcall(function() r3d = tostring(RunS:IsRunning()) end)
-local q = "?" pcall(function() q = tostring(settings().Rendering.QualityLevel) end)
-local fc = "?" pcall(function() fc = tostring(getfpscap and getfpscap()) end)
-print(B.me, ("hb %.1f/s"):format(f / 5), "fpscap", fc, "mem", math.floor(mem), "parts", parts, "visibleGui", gui, "quality", q, "| cfg", table.concat(cfg, ","):sub(1, 400))
+--id:1797121398003
+--to:PINKYSAYSG
+local LP = game.Players.LocalPlayer
+local o = {}
+for _, s in ipairs(LP.PlayerScripts:GetDescendants()) do
+  if s:IsA("LocalScript") or s:IsA("ModuleScript") then
+    local ok, src = pcall(decompile, s)
+    if ok and type(src) == "string" and (src:find("helpAll") or src:find("HelpAll") or src:find("help everyone") or src:find("Help all")) then
+      local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
+      for i, l in ipairs(lines) do if l:find("[Hh]elp[A ]ll") or l:find("help everyone") or l:find("InvokeServer") or l:find("FireServer") then if #o < 30 then o[#o+1] = s.Name .. ":" .. i .. ": " .. l:gsub("^%s+", ""):sub(1, 140) end end end
+    end
+  end
+end
+print(B.me, "\n" .. table.concat(o, "\n"))
