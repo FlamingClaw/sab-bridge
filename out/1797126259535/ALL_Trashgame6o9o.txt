@@ -1,0 +1,29 @@
+#1797126259535 FlamedYou2 OK in 3.15s
+FlamedYou2	mem	767	texMB	166	fps	10	sounds	137	hud	false
+
+#1797126259535 GrayHairedFairy OK in 3.06s
+GrayHairedFairy	mem	726	texMB	118	fps	10	sounds	96	hud	false
+
+#1797126259535 Lightning_God121 OK in 3.21s
+Lightning_God121	mem	767	texMB	117	fps	10	sounds	136	hud	false
+
+#1797126259535 PINKYSAYSG OK in 3.03s
+PINKYSAYSG	mem	767	texMB	125	fps	10	sounds	137	hud	false
+
+#1797126259535 SeatOnMyPickle OK in 3.08s
+SeatOnMyPickle	mem	767	texMB	123	fps	10	sounds	137	hud	false
+
+#1797126259535 Trashgame6o9o OK in 3.07s
+Trashgame6o9o	mem	584	texMB	128	fps	10	sounds	97	hud	false
+
+#1797126259535 YourSeniorPapi OK in 3.06s
+YourSeniorPapi	mem	743	texMB	118	fps	10	sounds	96	hud	false
+
+#1797126259535 autofarmcash0 OK in 3.08s
+autofarmcash0	mem	767	texMB	120	fps	10	sounds	96	hud	false
+
+#1797126259535 o_oFlame3 OK in 3.16s
+o_oFlame3	mem	767	texMB	159	fps	5	sounds	136	hud	false
+
+#1797126259535 trashgame6o9 OK in 3.06s
+trashgame6o9	mem	767	texMB	122	fps	10	sounds	137	hud	false
