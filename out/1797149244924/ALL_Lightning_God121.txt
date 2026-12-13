@@ -1,0 +1,29 @@
+#1797149244924 FlamedYou2 OK in 0.00s
+FlamedYou2	home	2	want	2	cur	2	seat	-	occ1	0	occ2	5	went	nil	attr	2
+
+#1797149244924 GrayHairedFairy OK in 0.01s
+GrayHairedFairy	home	1	want	1	cur	1	seat	-	occ1	5	occ2	0	went	nil	attr	1
+
+#1797149244924 Lightning_God121 OK in 0.01s
+Lightning_God121	home	1	want	1	cur	1	seat	-	occ1	5	occ2	0	went	nil	attr	1
+
+#1797149244924 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	home	2	want	2	cur	2	seat	-	occ1	0	occ2	5	went	nil	attr	2
+
+#1797149244924 SeatOnMyPickle OK in 0.01s
+SeatOnMyPickle	home	2	want	2	cur	2	seat	-	occ1	0	occ2	5	went	nil	attr	2
+
+#1797149244924 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	home	2	want	2	cur	2	seat	-	occ1	0	occ2	5	went	nil	attr	2
+
+#1797149244924 YourSeniorPapi OK in 0.01s
+YourSeniorPapi	home	1	want	1	cur	1	seat	-	occ1	5	occ2	0	went	nil	attr	1
+
+#1797149244924 autofarmcash0 OK in 0.01s
+autofarmcash0	home	1	want	1	cur	1	seat	-	occ1	5	occ2	0	went	nil	attr	1
+
+#1797149244924 o_oFlame3 OK in 0.01s
+o_oFlame3	home	1	want	1	cur	2	seat	-	occ1	0	occ2	5	went	1	attr	1
+
+#1797149244924 trashgame6o9 OK in 0.01s
+trashgame6o9	home	1	want	1	cur	1	seat	-	occ1	5	occ2	0	went	nil	attr	1
