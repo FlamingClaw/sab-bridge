@@ -1,0 +1,8 @@
+#1797150869922 YourSeniorPapi OK in 0.93s
+YourSeniorPapi	TOTAL	698	inst	145212	|	Internal=985 LuaHeap=128 GraphicsTexture=124 BaseParts=105 Gui=78 Instances=58 Sounds=31 Signals=29 GraphicsTextureCharacter=23 Script=17 GraphicsParticles=16 GraphicsMeshParts=15 Animation=9 GraphicsParts=8	| other plots:	2.RolledSquishy=50 9.WaxStations=51 9.Deck=261 9.Deck3=262 9.Deck4=261 9.BaseDecor=46 9.ChristmasPresents=90 9.CrateStand=199
+
+#1797150869922 autofarmcash0 OK in 1.04s
+autofarmcash0	TOTAL	419	inst	143929	|	Internal=864 LuaHeap=135 GraphicsTexture=111 BaseParts=98 Gui=82 Instances=63 Sounds=33 GraphicsTextureCharacter=29 Signals=28 Script=17 GraphicsParticles=16 GraphicsMeshParts=14 GraphicsParts=12 Animation=8	| other plots:	10.RolledSquishy=220 2.RolledSquishy=50 1.ChristmasPresents=115 1.Deck3=270 1.Deck=471 1.Deck4=208 1.WaxStations=83 5.ChristmasPresents=115 5.WaxStations=164 5.Deck4=688 5.Deck=817 5.Deck3=684 4.Deck=160 4.Deck3=67 4.Deck4=69 4.CrateStand=199
+
+#1797150869922 o_oFlame3 OK in 0.68s
+o_oFlame3	TOTAL	701	inst	146152	|	Internal=1029 BaseParts=245 GraphicsTexture=150 LuaHeap=148 Gui=135 Instances=109 Signals=40 Sounds=33 GraphicsTextureCharacter=27 Script=17 GraphicsMeshParts=15 GraphicsParticles=15 Animation=12	| other plots:	3.Deck4=123 3.Deck=180 3.Deck3=119 3.ChristmasPresents=68 3.RolledSquishy=50 2.ChristmasPresents=68 2.Deck4=123 2.Deck3=151 2.Deck=328 2.RolledSquishy=50 10.RolledSquishy=220 1.WaxStations=135 1.Deck4=387 1.Deck=497 1.Deck3=377 1.ChristmasPresents=115 6.Deck=122 6.Deck3=64 6.ChristmasPresents=71 4.Deck=152 4.Deck4=41
