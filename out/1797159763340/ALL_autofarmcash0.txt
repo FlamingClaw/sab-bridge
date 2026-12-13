@@ -1,0 +1,8 @@
+#1797159763340 FlamedYou2 OK in 60.90s
+FlamedYou2	per min: total	0	r	0	h	0	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0.6	camp	true	|	28x at the campfire (event: +cash for every camper) - 
+
+#1797159763340 PINKYSAYSG OK in 62.11s
+PINKYSAYSG	per min: total	0	r	0	h	0	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0.6	camp	true	|	28x at the campfire (event: +cash for every camper) - 
+
+#1797159763340 autofarmcash0 OK in 61.43s
+autofarmcash0	per min: total	0	r	0	h	0	s	0	g	0	x	0	| pullOn	true	dp	0	AR	false	rs	0.6	camp	true	|	27x at the campfire (event: +cash for every camper) - 
