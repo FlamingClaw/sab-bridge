@@ -1,0 +1,12 @@
+#1797121430092 PINKYSAYSG OK in 4.77s
+PINKYSAYSG	
+Calls: callHelp ( m.u)
+Calls: callHelpAll ( m.u)
+Calls: callJoin ( m.u)
+QuickCall: callSend ( a1.id)
+QuickCall: callHelp ( v2.u)
+QuickCall: callJoin ( v2.u)
+AsksPage: callJoin ( n2.u)
+AsksPage: callJoin ( u)
+AsksPage: callJoin ( n2.u)
+AsksPage: callJoin ( u)	
