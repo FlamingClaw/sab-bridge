@@ -1,0 +1,5 @@
+#1797124960419 PINKYSAYSG OK in 0.03s
+PINKYSAYSG	ws:	Plots=10127,ChristmasLimiteds=399,AdventTower=459,ChristmasWorkshopDoor=478	| my plot	4	3948	:	WaxStations=452,SquishyStack=301,Deck=1166,Deck3=988,Deck4=956	| plots:	3=1318,4=3948,6=1309,7=25,10=0,11=0,12=0,9=29,1=3394,8=0,2=52,5=52
+
+#1797124960419 o_oFlame3 OK in 0.09s
+o_oFlame3	ws:	Islands=1478,Plots=10150	| my plot	10	3195	:	RolledSquishy=236,SquishyStack=616,Deck=740,Deck3=636,Deck4=604	| plots:	7=3373,3=0,4=0,6=0,10=3195,11=52,12=52,9=3426,1=0,8=52,2=0,5=0
