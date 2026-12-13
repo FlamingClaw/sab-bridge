@@ -2187,26 +2187,23 @@ S.main_best_only_ticks = function()
   expect(W.CFG.Targets.pecanpie == true, "the Limiteds are")
 end
 S.held_unstick = function()
-  -- v75 (the user Dec 12: Derby slower - alts held butters with every station busy, pulls need empty hands)
+  -- v76 (the user Dec 12 18:10: hold it and keep rolling; never sold; the best to the main with room)
   local W = world({ best = true, held = "SushiButter", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 0 } } })
   local sold = 0
   local sell = new("RemoteEvent", "SellSquishy", SERVICES.ReplicatedStorage:FindFirstChild("Remotes"))
   sell._props._fire = function() sold = sold + 1 end
-  expect(W.T.heldUnstick() == false, "first look: waits a minute")
-  CLOCK = CLOCK + 70
-  W.T.heldUnstick()
-  expect(sold == 0, "a minute: nobody to take it, not sold yet")
-  CLOCK = CLOCK + 240
-  expect(W.T.heldUnstick() == true and sold == 1, "5 min, no taker: sold (" .. sold .. ")")
+  W.T.heldUnstick() CLOCK = CLOCK + 400 W.T.heldUnstick()
+  expect(sold == 0, "held with no room anywhere: kept, never sold")
+  expect(tostring(W.T.mode):find("rolling on", 1, true) ~= nil, "and rolling on (" .. tostring(W.T.mode) .. ")")
   local W2 = world({ best = true, held = "PecanPieButter", busy = 24 })
-  CLOCK = CLOCK + 400
-  W2.T.heldUnstick() CLOCK = CLOCK + 400
-  expect(W2.T.heldUnstick() == false, "a Limited is never sold")
+  expect(W2.T.holdPullStep() == false, "a Limited in hand: no pulls (it goes to the main)")
   local W3 = world({ best = true, held = "CroissantButter", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 3 }, { name = "PINKYSAYSG", free = 5 } } })
-  W3.T.heldUnstick() CLOCK = CLOCK + 70
   W3.T.heldUnstick()
   expect(W3.givenTo and W3.givenTo[1] == "o_oFlame3:CroissantButter", "the best goes to the main, which has room (" .. tostring(W3.givenTo and W3.givenTo[1]) .. ")")
-  expect(W3.T.derbyTeamOn == nil or true, "")
+  local W4 = world({ best = true, held = "SushiButter", busy = 24, peers = { { name = "PINKYSAYSG", free = 5 } } })
+  W4.T.heldUnstick()
+  expect(W4.givenTo == nil, "another butter in hand is not passed round the alts")
+  expect(W4.T.takerFor("sushi") and W4.T.takerFor("sushi").name == "PINKYSAYSG", "an alt with room takes a pad butter bought for it")
 end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
