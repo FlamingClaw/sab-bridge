@@ -1,0 +1,4 @@
+#1797126871937 o_oFlame3 OK in 0.00s
+o_oFlame3	
+CI.dropWeights.Cat Cafe = {"CarnivalCrate":30,"CatCafeCrate":70}
+CI.crates.CatCafeCrate = {"price":6.103515625e23,"contents":[{"butter":"KiwiButter","chance":50},{"butter":"PannaCottaButter","chance":25},{"butter":"GuavaButter","chance":12},{"butter":"FruitPopButter","chance":8},{"butter":"MooncakeButter","chance":5}],"title":"Cat Café Crate","rarity":"Cat Cafe"}
