@@ -1,17 +1,23 @@
---id:1797149522462
---to:GrayHairedFairy,SeatOnMyPickle
-local RS = game:GetService("ReplicatedStorage")
-local LP = game.Players.LocalPlayer
-local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local dz = (d.gw or {}).derby or {}
-local my = 0 for _, p in ipairs(dz.points or {}) do if p.u == LP.UserId then my = p.d or 0 end end
-local errs = 0 for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local bf = T.bestFill and select(2, pcall(T.bestFill))
-local gscore = dz.score or dz.total or dz.s or (d.clan and d.clan.derby) or "?"
-local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-print(B.me, "v" .. tostring(T.version), "err", errs, "inc", string.format("%.2e", LP:GetAttribute("IncomePerSecond") or 0),
-  "fill", tostring(bf), "dMine", my, "gScore", tostring(gscore), "snow", tostring(LP:GetAttribute("Snowflakes")), "isl", T.curIsland and T.curIsland(),
-  "camp", tostring(T.campFirst), "boost", tostring(LP:GetAttribute("CampfireBoost")), "hold", tostring(LP:GetAttribute("SquishyEquipped")),
-  "|", tostring(T.mode):sub(1, 70))
+--id:1797150853472
+--to:autofarmcash0
+local SAB = getgenv().SAB
+local P = SAB.S.plot
+local par = P and P.Parent
+local o = {}
+o[#o+1] = "plot " .. (P and P:GetFullName() or "nil") .. " parent kids " .. (par and #par:GetChildren() or 0)
+local tot = 0 for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("BasePart") then tot = tot + 1 end end
+o[#o+1] = "ws parts " .. tot
+-- per child of my plot: basepart count
+local rows = {}
+for _, c in ipairs(P and P:GetChildren() or {}) do
+  local n = 0 for _, d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then n = n + 1 end end
+  rows[#rows+1] = { c.Name .. "(" .. c.ClassName .. ")", n }
+end
+table.sort(rows, function(a, b) return a[2] > b[2] end)
+for i = 1, math.min(12, #rows) do o[#o+1] = rows[i][1] .. "=" .. rows[i][2] end
+-- other plots totals
+for _, q in ipairs(par and par:GetChildren() or {}) do
+  local n = 0 for _, d in ipairs(q:GetDescendants()) do if d:IsA("BasePart") then n = n + 1 end end
+  o[#o+1] = q.Name .. ":" .. tostring(q:GetAttribute("Owner") or q:GetAttribute("OwnerId") or "") .. "=" .. n
+end
+print(B.me, "MEM", math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()), table.concat(o, " | "))
