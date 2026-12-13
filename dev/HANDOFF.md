@@ -526,3 +526,16 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 
 ## Dec 12 21:35 - team v80 (sab-farm 141cbad): auto Islands
 - The user: reconnects leave accounts outside the Islands. v80 T.islandsTick (in the loop): PlaceId ~= 97201694246494, in a guild, 45 s after loading, no trade / Limited in hand -> ClanRequest "guildServerGo"; every 120 s until there. Off: SAB_TEAM_ISLANDS=false. (The frozen-rejoin marker path T.islandsBack stays.) Loaded on every join via altboot (dev branch), so a rejoined account walks over by itself. 21:35: all 10 in the Islands, 10 players.
+
+## Dec 12 22:40 - team v81 (a103431, 6fa93c7): campfire on both islands + 6/4 camp plan
+- Why: island-2 accounts stood beside their fire. CHURN's CF only knew workspace.NightSeats (island 1's).
+  Island 2's seats are workspace.Islands.2.NightSeats (16 LogSeats; it exists only during the campfire,
+  as does the root NightSeats folder, which is empty on island 2 - so CF.due / T.campFirst detection still work).
+- T.campHooks overrides SAB.CF.seat/logs/sit to use T.nightSeats(T.curIsland()). T.curIsland = nearest
+  Islands.CENTRES to the HRP (the Island attribute is the last IslandTravel and stays stale after goHome).
+- Camp plan (T.campIsland, status line home=<island of own plot>): main goes to the fire of the island where
+  most of ours live (IslandTravel "fire", n via T.campTravel, every 30 s max), that fire takes main + 5
+  (sorted names), the rest go to the other fire. Today: island 1 = main, FY2, LG, PINKY, Seat, Papi; island 2 =
+  Gray, Spiked, autofarmcash0, trashgame6o9. Off: SAB_TEAM_CAMPPLAN=false. After the campfire goHome brings them back.
+- CampfireCall module: Seats=6 (boost caps at 6 campers, +300%), Cooldown 120. Not yet seen live in a campfire.
+- teamtests: camp_plan (470 pass); peers in world() now carry home=.
