@@ -155,7 +155,7 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
     SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -2254,6 +2254,19 @@ S.hud_strip = function()
   W.T.stripOne(pe) W.T.stripOne(tg)
   expect(pe._props.Enabled == false, "particles off")
   expect(tg._props.Enabled == true, "the wax timers CHURN reads stay")
+end
+S.alt_glaze_own_first = function()
+  -- v79 (the user Dec 12 20:19): a full alt glaze-farms on its own free stations, the main busy or not
+  local W = world({ best = true, altglaze = true, stations = 24, busy = 20, noGuild = true, pad = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 5, fill = 174, fcap = 150 }, { name = "PINKYSAYSG", free = 5, fill = 10, fcap = 150 } } })
+  W.T.altTick()
+  expect(W.T.glazeHere == true, "full, 4 stations free: glaze-farms here although the main has room")
+  expect(W.CFG.WaxOk and W.CFG.WaxOk.croissant == true, "CHURN may wax the best here")
+  expect(W.T.bestPass() == false and W.givenTo == nil, "and nothing is passed while it has room")
+  local W2 = world({ best = true, altglaze = true, stations = 24, busy = 24, noGuild = true, held = "CroissantButter", stack = stackOf(150, "CroissantButter"),
+    peers = { { name = "o_oFlame3", role = "main", free = 5, fill = 174, fcap = 150 } } })
+  W2.T.altTick()
+  expect(W2.T.glazeHere ~= true, "every station busy: no glaze farm")
 end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
