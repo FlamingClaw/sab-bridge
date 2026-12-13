@@ -1,7 +1,5 @@
---id:1797126411553
+--id:1797126442172
 --to:all
-local S = game:GetService("Stats")
-local f = 0 local c = game:GetService("RunService").Heartbeat:Connect(function() f = f + 1 end) task.wait(3) c:Disconnect()
-local snd = 0 for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("Sound") and d.IsPlaying and d.Volume > 0 then snd = snd + 1 end end
-local gfx = "?" pcall(function() gfx = math.floor(S:GetMemoryUsageMbForTag(Enum.DeveloperMemoryTag.GraphicsTexture)) end)
-print(B.me, "mem", math.floor(S:GetTotalMemoryUsageMb()), "texMB", gfx, "fps", math.floor(f / 3), "sounds", snd, "hud", tostring(getgenv().SAB.CFG.HideHud))
+local T = getgenv().SAB_TEAM
+local L = {} for _, l in ipairs(T.log) do local s = tostring(l) if s:find("STRIP") or s:find("menus hidden") then L[#L+1] = s:sub(10, 100) end end
+print(B.me, "stripped", T.strip.n, "sounds stopped", T.strip.sounds, "|", table.concat(L, " / "))
