@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
-player: autofarmcash0 (10311907740)
-place: 80959592833753  job: 4e4ef87b-b653-4f0e-b3ee-5b0d3572fa18
+player: Lightning_God121 (720728579)
+place: 97201694246494  job: 85cdc46c-2f1c-49ed-9b0e-b450101a0762
 farm loaded: true
 b64: executor
 time: 1797131876
