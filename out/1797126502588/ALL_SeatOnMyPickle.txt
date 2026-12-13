@@ -1,0 +1,29 @@
+#1797126502588 FlamedYou2 OK in 0.00s
+FlamedYou2	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	64/70	| stations	24	| fps	9	| mem	767.8125	| robux blocked	0
+
+#1797126502588 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Fruit Pop Butter - 0 free stations	| pets	31/70	| stations	24	| fps	10	| mem	676.6640625	| robux blocked	0
+
+#1797126502588 Lightning_God121 OK in 0.00s
+Lightning_God121	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Purin Butter [Celestial] - not ticked (sold out)	| pets	53/70	| stations	24	| fps	9	| mem	767.7734375	| robux blocked	0
+
+#1797126502588 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Icecream Butter [Mythic] - not ticked	| pets	57/70	| stations	24	| fps	10	| mem	756.48046875	| robux blocked	0
+
+#1797126502588 SeatOnMyPickle OK in 0.00s
+SeatOnMyPickle	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	14/70	| stations	24	| fps	9	| mem	766.5	| robux blocked	0
+
+#1797126502588 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Fruit Pop Butter - 0 free stations	| pets	57/70	| stations	24	| fps	10	| mem	583.25390625	| robux blocked	0
+
+#1797126502588 YourSeniorPapi OK in 0.00s
+YourSeniorPapi	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	0 free stations (24/24 busy) - waiting for wax	| pets	14/70	| stations	24	| fps	10	| mem	665.296875	| robux blocked	0
+
+#1797126502588 autofarmcash0 OK in 0.00s
+autofarmcash0	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	holding Fruit Pop Butter - 0 free stations	| pets	14/70	| stations	24	| fps	9	| mem	711.890625	| robux blocked	0
+
+#1797126502588 o_oFlame3 OK in 0.00s
+o_oFlame3	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	on pad: Purin Butter [Celestial] - not ticked	| pets	215/240	| stations	24	| fps	15	| mem	767.984375	| robux blocked	0
+
+#1797126502588 trashgame6o9 OK in 0.00s
+trashgame6o9	team v78	| team err	0	| CHURN ERR	0		| running	true	| status:	rolled Mozzarella Butter [Mythic] - not ticked (sold out)	| pets	42/70	| stations	24	| fps	9	| mem	767.90625	| robux blocked	0
