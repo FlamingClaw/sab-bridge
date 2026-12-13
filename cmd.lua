@@ -1,6 +1,12 @@
---id:1797125130962
---to:o_oFlame3,PINKYSAYSG
-local SAB = getgenv().SAB local LP = game.Players.LocalPlayer
-local P = SAB.S.plot local n, busy, unl = 0, 0, 0
-for _, w in ipairs(P.WaxStations:GetChildren()) do n = n + 1 if w:GetAttribute("HasSquishy") then busy = busy + 1 end if w:GetAttribute("Unlocked") then unl = unl + 1 end end
-print(B.me, "attr WaxStations", LP:GetAttribute("WaxStations"), "children", n, "unlocked", unl, "busy", busy)
+--id:1797125156301
+--to:o_oFlame3
+local SAB = getgenv().SAB
+local P = SAB.S.plot local o = {}
+for _, w in ipairs(P.WaxStations:GetChildren()) do
+  if not w:GetAttribute("HasSquishy") and #o < 4 then
+    local a = {} for k, v in pairs(w:GetAttributes()) do a[#a+1] = k .. "=" .. tostring(v) end
+    local h = w:FindFirstChild("SquishyPlaceHolder") local p = h and h:FindFirstChild("PlacePrompt")
+    o[#o+1] = w.Name .. " [" .. table.concat(a, ",") .. "] prompt " .. tostring(p and p.Enabled) .. " desc " .. #w:GetDescendants()
+  end
+end
+print(B.me, "\n" .. table.concat(o, "\n"))
