@@ -1,0 +1,6 @@
+#1797134728292 GrayHairedFairy OK in 0.00s
+GrayHairedFairy	
+NightLook: {"Lighting":{"ClockTime":22,"ColorShift_Bottom":null,"Ambient":null,"OutdoorAmbient":null,"Brightness":1.2,"ColorShift_Top":null,"ExposureCompensation":0.35},"Atmosphere":{"Density":0.3,"Haze":1.4,"Color":null,"Decay":null,"Glare":0,"Offset":0.05},"Sky":{"StarCount":5000,"MoonAngularSize":22},"Tint":{"TintColor":null,"Brightness":0.02,"Saturation":0.06,"Contrast":0.08}}
+CampfireCall: {"GuideSeconds":30,"seatsFull":null,"ServerGap":30,"Seats":6,"ArriveRadius":11,"arrival":null,"CloseEnough":14,"notice":null,"BotName":"CampfireBot","Cooldown":120,"serverFull":null}	
+Islands:	2:NightSeats(16)	
+root:	NightSeats(0),NightCampfire(28)
