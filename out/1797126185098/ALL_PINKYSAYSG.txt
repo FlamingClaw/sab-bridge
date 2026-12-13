@@ -1,0 +1,5 @@
+#1797126185098 PINKYSAYSG OK in 1.38s
+PINKYSAYSG	BeamOn=174,BillboardOn=153,Decal=12,LightOn=73,MeshTex=338,ParticleOn=366,Sound=912,SoundPlaying=138,SurfaceAppearance=531,SurfaceGuiOn=80,Texture=463,TrailOn=6	| HideHud	false	3D	true	vol	true
+
+#1797126185098 o_oFlame3 OK in 1.02s
+o_oFlame3	BeamOn=174,BillboardOn=149,Decal=12,LightOn=73,MeshTex=340,ParticleOn=361,Sound=593,SoundPlaying=137,SurfaceAppearance=598,SurfaceGuiOn=80,Texture=451,TrailOn=6	| HideHud	false	3D	true	vol	true
