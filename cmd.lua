@@ -1,6 +1,8 @@
---id:1797135000784
+--id:1797135038206
 --to:all
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/6fa93c7/team.lua"))() end)
+local LP = game:GetService("Players").LocalPlayer
 local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+local h = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
+local sp = h and h.SeatPart
+local CF = getgenv().SAB and getgenv().SAB.CF
+print(B.me, "isl", LP:GetAttribute("Island"), "home", T and T.homeIsland and T.homeIsland(), "want", T and T.campIsland and pcall(T.campIsland) and T.campIsland(), "seat", sp and sp.Name or "-", "boost", LP:GetAttribute("CampfireBoost"), "first", T and tostring(T.campFirst), "cf", CF and CF.msg)
