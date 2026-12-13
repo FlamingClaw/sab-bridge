@@ -1,0 +1,2 @@
+#1797124898240 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	maxSaved=6,maxRows=20,maxPresets=12,configKey=GuildPresetsEnabled,rowLife=600,cooldown=10	|	ClanRequest(RemoteFunction),ClanEvent(RemoteEvent)
