@@ -1,0 +1,5 @@
+#1797124936660 PINKYSAYSG OK in 0.14s
+PINKYSAYSG	top:	SABFarmGui=473,MainGui=8247,SettingsScreen=215	| MainGui:	SquishyIndexGui=963(hidden),EditStackGui=121(hidden),PetsGui=234(hidden),ClansGui=1417(hidden),AutoRollSheet=183(hidden),UpdateLogGui=145(hidden),TradeGui=286(hidden),ThanksgivingGui=985(hidden),BaseSkinDesigner=505(hidden),BaseDecorSheet=302(hidden),ShopGui=446(hidden),WaxTrackerGui=161(hidden),AdventGui=370(hidden),ChristmasGui=1350(hidden)	|	HideBases=true,HideMine=true,Calm=true,Ghost=false,HideHud=false,Lite=true
+
+#1797124936660 o_oFlame3 OK in 0.30s
+o_oFlame3	top:	SABFarmGui=474,MainGui=13052,SettingsScreen=217	| MainGui:	SquishyIndexGui=1062(hidden),EditStackGui=121(hidden),PetsGui=1123(hidden),ClansGui=4539(hidden),AutoRollSheet=181(hidden),UpdateLogGui=145(hidden),TradeGui=934(hidden),ThanksgivingGui=985(hidden),BaseSkinDesigner=505(hidden),BaseDecorSheet=302(hidden),ShopGui=446(hidden),WaxTrackerGui=161(hidden),AdventGui=370(hidden),ChristmasGui=1353(hidden)	|	HideBases=true,HideMine=true,Calm=true,Ghost=false,HideHud=false,Lite=true
