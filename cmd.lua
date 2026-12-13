@@ -1,5 +1,5 @@
---id:1797149414960
---to:all
+--id:1797149522462
+--to:GrayHairedFairy,SeatOnMyPickle
 local RS = game:GetService("ReplicatedStorage")
 local LP = game.Players.LocalPlayer
 local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
