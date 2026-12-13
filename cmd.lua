@@ -1,8 +1,5 @@
---id:1797134933856
---to:o_oFlame3,trashgame6o9,GrayHairedFairy
-local LP = game:GetService("Players").LocalPlayer
-local SAB = getgenv().SAB local T = getgenv().SAB_TEAM
-local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-local P = SAB.S.plot
-local d = (hrp and P) and math.floor((hrp.Position - P:GetPivot().Position).Magnitude) or -1
-print(B.me, "dist", d, "isl", LP:GetAttribute("Island"), "status", tostring(SAB.S.status or SAB.S.reason):sub(1,90))
+--id:1797134971506
+--to:GrayHairedFairy,o_oFlame3
+local I = workspace:FindFirstChild("Islands")
+local f = I and I:FindFirstChild("2") local ns = f and f:FindFirstChild("NightSeats")
+print(B.me, "root", workspace:FindFirstChild("NightSeats") ~= nil, "isl2", ns and #ns:GetChildren() or "nil")
