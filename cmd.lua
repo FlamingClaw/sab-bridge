@@ -1,11 +1,21 @@
---id:1797134618016
---to:PINKYSAYSG
-local LP = game.Players.LocalPlayer
-local s = LP.PlayerScripts:FindFirstChild("IslandTravelHandler", true)
-local ok, src = pcall(decompile, s)
-local lines = {} for l in src:gmatch("[^\n]+") do lines[#lines+1] = l end
-local o = {}
-for i, l in ipairs(lines) do if l:find("IslandTravel") or l:find("InvokeServer") or l:find("FireServer") or l:find("Full") or l:find("full") or l:find("move") or l:find("Move") then o[#o+1] = i .. ": " .. l:gsub("^%s+", ""):sub(1, 150) end end
-print(B.me, #lines, "\n" .. table.concat(o, "\n"):sub(1, 3500))
-local r = game:GetService("ReplicatedStorage").Remotes:FindFirstChild("IslandTravel")
-print("remote", r and r.ClassName)
+--id:1797134631748
+--to:o_oFlame3
+local RS = game:GetService("ReplicatedStorage") local LP = game.Players.LocalPlayer local SAB = getgenv().SAB
+local before = LP:GetAttribute("CampfireBoost")
+local ok, a, b = pcall(function() return RS.Remotes.IslandTravel:InvokeServer("fire", 1) end)
+task.wait(3)
+local hrp = LP.Character.HumanoidRootPart
+-- sit on a free island-1 seat
+local seats = workspace:FindFirstChild("NightSeats")
+local sat = false
+if seats then
+  for _, s in ipairs(seats:GetDescendants()) do
+    if s:IsA("Seat") and not s.Occupant then
+      local hum = LP.Character:FindFirstChildOfClass("Humanoid")
+      hrp.CFrame = s.CFrame + Vector3.new(0, 2, 0) task.wait(0.3)
+      pcall(function() s:Sit(hum) end) sat = true break
+    end
+  end
+end
+task.wait(6)
+print(B.me, "travel", ok, tostring(a), tostring(b), "pos", math.floor(hrp.Position.X), math.floor(hrp.Position.Z), "sat", sat, "boost", before, "->", tostring(LP:GetAttribute("CampfireBoost")), "night", tostring(LP:GetAttribute("NightMode")), "island attr", tostring(LP:GetAttribute("Island")))
