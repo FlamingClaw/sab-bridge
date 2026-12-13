@@ -1,17 +1,10 @@
---id:1797149205843
+--id:1797149244924
 --to:all
-local RS = game:GetService("ReplicatedStorage")
 local LP = game.Players.LocalPlayer
-local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
-local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local dz = (d.gw or {}).derby or {}
-local my = 0 for _, p in ipairs(dz.points or {}) do if p.u == LP.UserId then my = p.d or 0 end end
-local errs = 0 for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
-local bf = T.bestFill and select(2, pcall(T.bestFill))
-local gscore = dz.score or dz.total or dz.s or (d.clan and d.clan.derby) or "?"
-local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-print(B.me, "v" .. tostring(T.version), "err", errs, "inc", string.format("%.2e", LP:GetAttribute("IncomePerSecond") or 0),
-  "fill", tostring(bf), "dMine", my, "gScore", tostring(gscore), "snow", tostring(LP:GetAttribute("Snowflakes")), "isl", T.curIsland and T.curIsland(),
-  "camp", tostring(T.campFirst), "boost", tostring(LP:GetAttribute("CampfireBoost")), "hold", tostring(LP:GetAttribute("SquishyEquipped")),
-  "|", tostring(T.mode):sub(1, 70))
+local T = getgenv().SAB_TEAM
+local h = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
+local sp = h and h.SeatPart
+local function occ(ns) local n = 0 for _, s in ipairs(ns and ns:GetChildren() or {}) do local o = s:GetAttribute("Occupant") if o and o ~= 0 then n = n + 1 end end return n end
+local I = workspace:FindFirstChild("Islands")
+local i2 = I and I:FindFirstChild("2") and I["2"]:FindFirstChild("NightSeats")
+print(B.me, "home", T.homeIsland(), "want", T.campIsland(), "cur", T.curIsland(), "seat", sp and sp.Name or "-", "occ1", occ(workspace:FindFirstChild("NightSeats")), "occ2", occ(i2), "went", tostring(T.camp.went), "attr", LP:GetAttribute("Island"))
