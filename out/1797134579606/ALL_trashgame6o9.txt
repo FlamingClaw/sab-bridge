@@ -1,0 +1,29 @@
+#1797134579606 FlamedYou2 OK in 0.04s
+FlamedYou2	island	1	pos	9,-26	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 0 ; Workspace.NightSeats@? seats 16	| attrs	CampfireBonus=1.09542420834082e+26,CampfireBoost=300,NightMode=true	| reason	at the campfire: +300% cash (jobs that walk wait)
+
+#1797134579606 GrayHairedFairy OK in 0.06s
+GrayHairedFairy	island	2	pos	2416,-21	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 16 ; Workspace.NightSeats@? seats 0	| attrs	NightMode=true	| reason	holding Fruit Pop Butter - 0 free stations
+
+#1797134579606 Lightning_God121 OK in 0.03s
+Lightning_God121	island	1	pos	16,-36	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 0 ; Workspace.NightSeats@? seats 16	| attrs	CampfireBonus=1.016817835376952e+26,CampfireBoost=300,NightMode=true	| reason	at the campfire: +300% cash (jobs that walk wait)
+
+#1797134579606 PINKYSAYSG OK in 0.02s
+PINKYSAYSG	island	1	pos	14,-35	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 0 ; Workspace.NightSeats@? seats 16	| attrs	CampfireBonus=7.187336287119137e+25,CampfireBoost=300,NightMode=false	| reason	at the campfire: +300% cash (jobs that walk wait)
+
+#1797134579606 SeatOnMyPickle OK in 0.02s
+SeatOnMyPickle	island	1	pos	10,-24	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 0 ; Workspace.NightSeats@? seats 16	| attrs	CampfireBonus=2.653366612991662e+25,CampfireBoost=300,NightMode=false	| reason	at the campfire: +300% cash (jobs that walk wait)
+
+#1797134579606 Trashgame6o9o OK in 0.02s
+Trashgame6o9o	island	2	pos	2416,-21	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 16 ; Workspace.NightSeats@? seats 0	| attrs	NightMode=false	| reason	holding Panna Cotta Butter - 0 free stations
+
+#1797134579606 YourSeniorPapi OK in 0.03s
+YourSeniorPapi	island	1	pos	22,-26	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 0 ; Workspace.NightSeats@? seats 16	| attrs	CampfireBonus=2.376269317683093e+25,CampfireBoost=300,NightMode=true	| reason	at the campfire: +300% cash (jobs that walk wait)
+
+#1797134579606 autofarmcash0 OK in 0.04s
+autofarmcash0	island	2	pos	2482,-48	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 16 ; Workspace.NightSeats@? seats 0	| attrs	NightMode=true	| reason	on pad: Mochi Butter [Mythic] - not ticked
+
+#1797134579606 o_oFlame3 OK in 0.02s
+o_oFlame3	island	2	pos	2410,-24	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 16 ; Workspace.NightSeats@? seats 0	| attrs	CampfireBonus=5.7020189351989636e+26,CampfireBoost=50,NightMode=true	| reason	0 free stations (24/24 busy) - waiting for wax
+
+#1797134579606 trashgame6o9 OK in 0.04s
+trashgame6o9	island	1	pos	21,-24	seat	nil	camp	true	CFG	true	| NightSeats:	Workspace.Islands.2.NightSeats@? seats 0 ; Workspace.NightSeats@? seats 16	| attrs	CampfireBonus=9.176100701425797e+25,CampfireBoost=300,NightMode=false	| reason	at the campfire: +300% cash (jobs that walk wait)
