@@ -2268,6 +2268,27 @@ S.alt_glaze_own_first = function()
   W2.T.altTick()
   expect(W2.T.glazeHere ~= true, "every station busy: no glaze farm")
 end
+S.islands_auto = function()
+  -- v80 (the user Dec 12 21:32): outside the guild's Islands -> go there by itself
+  local W = world({})
+  local asked = 0
+  local orig = W.clan._props._invoke
+  W.clan._props._invoke = function(a, ...) if a == "guildServerGo" then asked = asked + 1 return { ok = true, text = "Off to your Islands..." } end return orig(a, ...) end
+  game._props.PlaceId = 80959592833753
+  W.T.clan.inClan = true
+  expect(W.T.islandsTick() == false and asked == 0, "right after loading: waits")
+  CLOCK = CLOCK + 60
+  expect(W.T.islandsTick() == true and asked == 1, "then: to the Islands")
+  expect(W.T.islandsTick() == false and asked == 1, "not again within 2 min")
+  CLOCK = CLOCK + 130
+  game._props.PlaceId = 97201694246494
+  expect(W.T.islandsTick() == false and asked == 1, "in the Islands: nothing")
+  game._props.PlaceId = 80959592833753
+  GENV.SAB_TEAM_ISLANDS = false
+  expect(W.T.islandsTick() == false and asked == 1, "off")
+  GENV.SAB_TEAM_ISLANDS = nil
+  game._props.PlaceId = nil
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
