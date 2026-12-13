@@ -1,0 +1,29 @@
+#1797125812405 FlamedYou2 OK in 60.90s
+FlamedYou2	per min: total	103	r	31	h	60	s	0	g	12	x	0	| pullOn	true	dp	33	AR	false	rs	0.6	camp	false	|	29x best only: mooncake, campfire on
+
+#1797125812405 GrayHairedFairy OK in 60.70s
+GrayHairedFairy	per min: total	87	r	27	h	60	s	0	g	0	x	0	| pullOn	true	dp	30	AR	false	rs	0	camp	false	|	28x best only: mooncake, campfire on ; 1x best only: mooncake, gift to wax, campfire waits
+
+#1797125812405 Lightning_God121 OK in 62.20s
+Lightning_God121	per min: total	58	r	27	h	24	s	3	g	0	x	4	| pullOn	true	dp	28	AR	false	rs	0.6	camp	false	|	17x holding the KiwiButter (no station free anywhere)  ; 12x best only: mooncake, campfire waits ; 1x best only: mooncake, gift to wax, campfire waits
+
+#1797125812405 PINKYSAYSG OK in 65.19s
+PINKYSAYSG	per min: total	95	r	28	h	60	s	3	g	0	x	4	| pullOn	true	dp	28	AR	false	rs	0.6	camp	false	|	21x best only: mooncake, campfire waits ; 6x holding the FruitPopButter (no station free anywhe ; 3x best only: mooncake, gift to wax, campfire waits
+
+#1797125812405 SeatOnMyPickle OK in 60.30s
+SeatOnMyPickle	per min: total	73	r	37	h	24	s	0	g	12	x	0	| pullOn	true	dp	40	AR	false	rs	0.6	camp	false	|	29x best only: mooncake, campfire on
+
+#1797125812405 Trashgame6o9o OK in 60.50s
+Trashgame6o9o	per min: total	45	r	26	h	12	s	3	g	0	x	4	| pullOn	true	dp	32	AR	false	rs	0.6	camp	false	|	18x best only: mooncake, campfire on ; 11x best only: mooncake, gift to wax, campfire waits
+
+#1797125812405 YourSeniorPapi OK in 60.24s
+YourSeniorPapi	per min: total	80	r	32	h	48	s	0	g	0	x	0	| pullOn	true	dp	31	AR	false	rs	0.6	camp	false	|	29x best only: mooncake, campfire waits
+
+#1797125812405 autofarmcash0 OK in 62.30s
+autofarmcash0	per min: total	66	r	9	h	36	s	9	g	0	x	12	| pullOn	true	dp	14	AR	false	rs	0	camp	false	|	21x best only: mooncake, gift to wax, campfire waits ; 9x best only: mooncake, campfire on
+
+#1797125812405 o_oFlame3 OK in 64.19s
+o_oFlame3	per min: total	86	r	38	h	36	s	0	g	12	x	0	| pullOn	false	dp	0	AR	true	rs	0.6	camp	false	|	9x feeding Trashgame6o9o ; 8x feeding autofarmcash0 ; 6x feeding GrayHairedFairy ; 2x waxing the MooncakeButter here (my stack: 71/150 b ; 2x feeding trashgame6o9
+
+#1797125812405 trashgame6o9 OK in 60.30s
+trashgame6o9	per min: total	61	r	30	h	24	s	3	g	0	x	4	| pullOn	true	dp	35	AR	false	rs	0.6	camp	false	|	26x best only: mooncake, campfire on ; 3x best only: mooncake, gift to wax, campfire waits
