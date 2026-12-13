@@ -2231,6 +2231,30 @@ S.main_hold_roll = function()
   W2.T.heldUnstick()
   expect(W2.givenTo == nil, "nobody has room: kept")
 end
+S.hud_strip = function()
+  -- v78 (the user Dec 12 19:42): game menus hidden on alts except while a crate waits; effects stripped
+  local W = world({})
+  local calls = {}
+  W.SAB.PF = W.SAB.PF or {}
+  W.SAB.PF.hideHud = function(on) W.SAB.CFG.HideHud = on calls[#calls + 1] = tostring(on) end
+  W.SAB.CRATE = { on = false, waiting = false }
+  W.SAB.CFG.HideHud = false
+  expect(W.T.hudTick() == true and W.SAB.CFG.HideHud == true, "alt: menus hidden")
+  W.SAB.CRATE.waiting = true
+  expect(W.T.hudTick() == true and W.SAB.CFG.HideHud == false, "a crate waits: menus back for its Open button")
+  W.SAB.CRATE.waiting = false
+  W.T.hudTick()
+  expect(W.SAB.CFG.HideHud == true, "and hidden again after")
+  local Wm = world({ me = "o_oFlame3" })
+  Wm.SAB.PF = Wm.SAB.PF or {} Wm.SAB.PF.hideHud = function(on) Wm.SAB.CFG.HideHud = on end
+  Wm.SAB.CFG.HideHud = false
+  expect(Wm.T.hudTick() == false and Wm.SAB.CFG.HideHud == false, "the main keeps its menus")
+  local pe = new("ParticleEmitter", "Sparkle", W.SAB.S.plot, { Enabled = true })
+  local tg = new("BillboardGui", "TimerGui", W.SAB.S.plot, { Enabled = true })
+  W.T.stripOne(pe) W.T.stripOne(tg)
+  expect(pe._props.Enabled == false, "particles off")
+  expect(tg._props.Enabled == true, "the wax timers CHURN reads stay")
+end
 S.guild_bank = function()
   -- v62 (the user, Dec 10: upgrade the new guild as fast as possible)
   local W = world({})
