@@ -1,4 +1,4 @@
---id:1797127451081
+--id:1797127701747
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
 local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
