@@ -1,23 +1,19 @@
---id:1797150853472
---to:autofarmcash0
-local SAB = getgenv().SAB
-local P = SAB.S.plot
-local par = P and P.Parent
-local o = {}
-o[#o+1] = "plot " .. (P and P:GetFullName() or "nil") .. " parent kids " .. (par and #par:GetChildren() or 0)
-local tot = 0 for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("BasePart") then tot = tot + 1 end end
-o[#o+1] = "ws parts " .. tot
--- per child of my plot: basepart count
-local rows = {}
-for _, c in ipairs(P and P:GetChildren() or {}) do
-  local n = 0 for _, d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then n = n + 1 end end
-  rows[#rows+1] = { c.Name .. "(" .. c.ClassName .. ")", n }
+--id:1797150869922
+--to:autofarmcash0,YourSeniorPapi,o_oFlame3
+local St = game:GetService("Stats")
+local r = {}
+for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
+  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
+  if ok and v and v >= 8 then r[#r+1] = { t.Name, math.floor(v) } end
 end
-table.sort(rows, function(a, b) return a[2] > b[2] end)
-for i = 1, math.min(12, #rows) do o[#o+1] = rows[i][1] .. "=" .. rows[i][2] end
--- other plots totals
-for _, q in ipairs(par and par:GetChildren() or {}) do
-  local n = 0 for _, d in ipairs(q:GetDescendants()) do if d:IsA("BasePart") then n = n + 1 end end
-  o[#o+1] = q.Name .. ":" .. tostring(q:GetAttribute("Owner") or q:GetAttribute("OwnerId") or "") .. "=" .. n
+table.sort(r, function(a, b) return a[2] > b[2] end)
+local o = {} for _, x in ipairs(r) do o[#o+1] = x[1] .. "=" .. x[2] end
+local pl = {}
+for _, q in ipairs(workspace.Plots:GetChildren()) do
+  for _, c in ipairs(q:GetChildren()) do
+    local n = 0 for _, d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then n = n + 1 end end
+    if n > 40 and q ~= getgenv().SAB.S.plot then pl[#pl+1] = q.Name .. "." .. c.Name .. "=" .. n end
+  end
 end
-print(B.me, "MEM", math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()), table.concat(o, " | "))
+local inst = #game:GetDescendants()
+print(B.me, "TOTAL", math.floor(St:GetTotalMemoryUsageMb()), "inst", inst, "|", table.concat(o, " "), "| other plots:", table.concat(pl, " "))
