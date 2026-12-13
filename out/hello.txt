@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
-player: PINKYSAYSG (4893404409)
-place: 80959592833753  job: ef7425bb-6e2e-4954-a8e8-95008af7b5e1
-farm loaded: true
+player: SeatOnMyPickle (8117984744)
+place: 80959592833753  job: c668d871-11c1-4940-b4b6-c5fbc219425e
+farm loaded: false
 b64: executor
 time: 1797137673
