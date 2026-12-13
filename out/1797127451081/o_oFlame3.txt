@@ -1,0 +1,9 @@
+#1797127451081 o_oFlame3 ERROR in 0.20s
+o_oFlame3	now	1797127456	derby:	down=2,endsAt=1797645600,heat=true,league=2,leagueName=Cupcake,mine=11408,over=false,racers=11,score=89052,up=2,win=true
+heat	true
+points	[{"u":471277440,"d":11408,"k":{"h":4188,"s":150,"r":6547,"o":123,"g":204,"x":196}},{"u":10311907740,"d":10087,"k":{"h":3360,"s":168,"r":6263,"g":72,"x":224}},{"u":8300687005,"d":9344,"k":{"h":3312,"s":111,"r":5689,"g":84,"x":148}},{"u":8027318236,"d":9342,"k":{"h":3324,"s":159,"r":5587,"g":60,"x":212}},{"u":4893404409,"d":8984,"k":{"h":3420,"s":147,"r":5137,"g":84,"x":196}},{"u":720728579,"d":8915,"k":{"h":3444,"s":153,"r":4994,"g":120,"x":204}},{"u":7086725442,"d":8350,"k":{"h":2568,"s":141,"r"
+ERROR: Attempted to call require with invalid argument(s).
+loadstring:456
+cmd1797127451081:12
+loadstring:456
+loadstring:456 function runCmd
