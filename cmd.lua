@@ -1,13 +1,8 @@
---id:1797127701747
+--id:1797127713671
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage") local HS = game:GetService("HttpService")
-local ok, st = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and (st.data or st) or {}
-local gw = d.gw or {}
-local dz = gw.derby or {}
-local f = {} for k, v in pairs(dz) do if type(v) ~= "table" then f[#f+1] = k .. "=" .. tostring(v) end end table.sort(f)
-print(B.me, "now", math.floor(workspace:GetServerTimeNow()), "derby:", table.concat(f, ","))
-print("heat", HS:JSONEncode(dz.heat or dz.standings or {}):sub(1, 600))
-print("points", HS:JSONEncode(dz.points or {}):sub(1, 500))
-local cfg = require(RS.Modules:FindFirstChild("GuildDerbyConfig", true) or RS.Modules:FindFirstChild("DerbyConfig", true))
-print("cfg pts", HS:JSONEncode(cfg.points or cfg.Points or {}):sub(1, 600))
+local RS = game:GetService("ReplicatedStorage")
+local function st() local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) local d = ok and (s.data or s) or {} return d.gw and d.gw.derby or {} end
+local a = st() local sa = 0 for _, p in ipairs(a.points or {}) do sa = sa + (p.d or 0) end
+task.wait(80)
+local b = st() local sb = 0 for _, p in ipairs(b.points or {}) do sb = sb + (p.d or 0) end
+print(B.me, "score", a.score, "->", b.score, "members sum", sa, "->", sb, "n", #(b.points or {}))
