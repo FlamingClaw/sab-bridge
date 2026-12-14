@@ -1,0 +1,17 @@
+#1797241895617 FlamedYou2 OK in 0.07s
+FlamedYou2	v89	err	0	inc	3.52e+23	fill	table: 0x411d7fa65c4cc4ad	dMine	4584	gScore	126170	snow	0	isl	1	camp	false	boost	nil	hold	GuavaButter	|	holding the GuavaButter (no station free anywhere) - rolling on
+
+#1797241895617 Lightning_God121 OK in 0.13s
+Lightning_God121	v89	err	0	inc	3.25e+23	fill	table: 0xc5e4104eb9cfc540	dMine	4308	gScore	126170	snow	0	isl	1	camp	false	boost	nil	hold	KiwiButter	|	holding the KiwiButter (no station free anywhere) - rolling on
+
+#1797241895617 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	v89	err	0	inc	2.88e+23	fill	table: 0x33907b8141a87029	dMine	4412	gScore	126174	snow	0	isl	1	camp	false	boost	nil	hold	GuavaButter	|	holding the GuavaButter (no station free anywhere) - rolling on
+
+#1797241895617 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	v89	err	0	inc	1.44e+23	fill	table: 0x1623cf90e172f37b	dMine	4547	gScore	126171	snow	0	isl	1	camp	false	boost	nil	hold	FruitPopButter	|	holding the FruitPopButter (no station free anywhere) - rolling on
+
+#1797241895617 o_oFlame3 OK in 0.13s
+o_oFlame3	v89	err	0	inc	1.58e+25	fill	table: 0x4ba4b18a75fdc97e	dMine	4106	gScore	126174	snow	350	isl	1	camp	false	boost	nil	hold	nil	|	farming here: rolling for mooncake (2 of my stations free)
+
+#1797241895617 trashgame6o9 OK in 0.13s
+trashgame6o9	v89	err	0	inc	3.29e+23	fill	table: 0x95a2e17bcc136ddc	dMine	4133	gScore	126175	snow	0	isl	1	camp	false	boost	nil	hold	FruitPopButter	|	holding the FruitPopButter (no station free anywhere) - rolling on
