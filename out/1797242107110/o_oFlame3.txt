@@ -1,0 +1,2 @@
+#1797242107110 o_oFlame3 OK in 0.00s
+PresentConfig	{autoOpenAt=1798934400,dataKey=presents,decor={1={at=3,name=Lights},2={at=8,name=Garland},3={at=16,name=Star}},decorCount=fn,endsAt=1799020800,flag=ChristmasPresents,maxPresents=300,maxShown=14,openAt=1798156800,rewards={1={kind=income,seconds=600,weight=40},2={kind=potion,minutes=10,mult=2,weight=20},3={count=1,kind=goldenpull,weight=15},4={count=1,kind=glaze,weight=15},5={count=25,kind=snowflakes,weight=10}},secondsPerPresent=3600}
