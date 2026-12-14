@@ -539,3 +539,15 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   Gray, Spiked, autofarmcash0, trashgame6o9. Off: SAB_TEAM_CAMPPLAN=false. After the campfire goHome brings them back.
 - CampfireCall module: Seats=6 (boost caps at 6 campers, +300%), Cooldown 120. Not yet seen live in a campfire.
 - teamtests: camp_plan (470 pass); peers in world() now carry home=.
+
+## Dec 14 02:20 - team v83 (0eaeaf6): back to the private server, 6 accounts
+- The user: runs 6 accounts now - o_oFlame3, FlamedYou2, Lightning_God121, trashgame6o9, PINKYSAYSG,
+  Trashgame6o9o (the 6 with the highest income) - all in his private server "Dee's server" (members
+  include PINKYSAYSG, trashgame6o9, Spiked); no guild Islands.
+- v83: G.SAB_TEAM_HOME (default private). islandsTick -> T.privateTick: outside a private server it keeps
+  farming and flags it (T.isl.msg, status srv=public/islands/private, a log line every 10 min); nothing
+  teleports (scripts can't join a private server). freezeStep: no Teleport in private mode (would land
+  public) - notes "needs a manual rejoin". islandsBack off. Camp plan (campIsland/campTravel) only in the
+  Islands place; in the main place CF uses the root NightSeats as before.
+- Not deployed live (all accounts offline); altboot loads dev at the next join.
+- Tests 476 (private_home; old Islands tests set SAB_TEAM_HOME="islands").

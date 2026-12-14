@@ -2043,6 +2043,7 @@ S.unfreeze = function()
   local tp
   SERVICES.TeleportService = { Teleport = function(self, id) tp = id end }
   GENV.SAB_TEAM_UNFREEZE = nil
+  GENV.SAB_TEAM_HOME = "islands"
   expect(W.T.freezeStep(true) == false and W.T.fz.miss == 0, "an answer: nothing")
   W.T.freezeStep(false) W.T.freezeStep(false)
   expect(tp == nil, "2 misses: waits")
@@ -2067,6 +2068,7 @@ S.unfreeze = function()
   -- a Limited in hand: never rejoins
   local W2 = world({ held = "PecanPieButter" })
   GENV.SAB_TEAM_UNFREEZE = nil
+  GENV.SAB_TEAM_HOME = "islands"
   tp = nil
   W2.T.freezeStep(false) W2.T.freezeStep(false) W2.T.freezeStep(false)
   expect(tp == nil, "holding a Limited: not rejoining")
@@ -2275,6 +2277,7 @@ S.islands_auto = function()
   local orig = W.clan._props._invoke
   W.clan._props._invoke = function(a, ...) if a == "guildServerGo" then asked = asked + 1 return { ok = true, text = "Off to your Islands..." } end return orig(a, ...) end
   game._props.PlaceId = 80959592833753
+  GENV.SAB_TEAM_HOME = "islands"
   W.T.clan.inClan = true
   expect(W.T.islandsTick() == false and asked == 0, "right after loading: waits")
   CLOCK = CLOCK + 60
@@ -2289,6 +2292,32 @@ S.islands_auto = function()
   GENV.SAB_TEAM_ISLANDS = nil
   game._props.PlaceId = nil
 end
+S.private_home = function()
+  -- v83 (the user Dec 14 02:13): home = his private server; never a guild Islands trip or a teleport out
+  local W = world({})
+  local asked, tp = 0, nil
+  local orig = W.clan._props._invoke
+  W.clan._props._invoke = function(a, ...) if a == "guildServerGo" then asked = asked + 1 return { ok = true } end return orig(a, ...) end
+  SERVICES.TeleportService = { Teleport = function(self, id) tp = id end }
+  W.T.clan.inClan = true
+  game._props.PlaceId = 80959592833753
+  game._props.PrivateServerId = ""
+  CLOCK = CLOCK + 60
+  expect(W.T.islandsTick() == false and asked == 0, "public server: no Islands trip")
+  expect(W.T.isl.msg:find("NOT in the private server", 1, true) ~= nil, "says it is not in the private server")
+  game._props.PrivateServerId = "abc"
+  W.T.islandsTick()
+  expect(W.T.isl.msg == "" and W.T.serverKind() == "private", "private server: all good")
+  GENV.SAB_TEAM_UNFREEZE = nil
+  W.T.freezeStep(false) W.T.freezeStep(false)
+  expect(W.T.freezeStep(false) == false and tp == nil, "frozen: no teleport (would land public)")
+  expect(W.T.islandsBack() == false and asked == 0, "no Islands after a rejoin")
+  expect(W.T.campIsland() == nil and W.T.campTravel(true) == false, "no island campfire trips here")
+  GENV.SAB_TEAM_UNFREEZE = false
+  SERVICES.TeleportService = nil
+  game._props.PlaceId = nil
+  game._props.PrivateServerId = nil
+end
 S.camp_plan = function()
   -- v81 (the user Dec 12 22:03): the main camps where most of ours live, 6 there, the rest at the other fire
   local peers = {
@@ -2301,7 +2330,10 @@ S.camp_plan = function()
     if me ~= "FlamedYou2" then list[#list + 1] = { name = "FlamedYou2", home = 1 } end
     local W = world({ me = me, peers = list })
     W.T.homeIsland = function() return home end
-    return W.T.campIsland()
+    game._props.PlaceId = 97201694246494
+    local r = W.T.campIsland()
+    game._props.PlaceId = nil
+    return r
   end
   expect(planFor("o_oFlame3", 2) == 1, "the main goes to island 1's fire (6 of ours live there)")
   expect(planFor("FlamedYou2", 1) == 1, "FlamedYou2 stays at island 1's")
