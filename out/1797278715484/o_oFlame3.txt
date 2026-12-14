@@ -1,0 +1,2 @@
+#1797278715484 o_oFlame3 OK in 0.13s
+o_oFlame3	cap	150	n	150	| STACK:	KeyboardButter|=1 MooncakeButter|=120 MooncakeButter|Brûlée=2 MooncakeButter|Choco=15 MooncakeButter|Golden=7 NutcrackerButter|Choco=1 PecanPieButter|=4	| STORED(moon/glazed):	FunnelCakeButter|Golden|x31|i1 FunnelCakeButter|Choco|x32|i26 FunnelCakeButter|Brûlée|x7|i47 PannaCottaButter|Golden|x1|i55 MooncakeButter||x177|i58	| entry keys:	refund,perSecond,name,limited,glaze
