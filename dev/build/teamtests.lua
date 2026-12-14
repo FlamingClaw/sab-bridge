@@ -787,6 +787,54 @@ S.pecan_claim_window = function()
   expect(W2.claims ~= nil, "claimed inside the moved window (" .. tostring(W2.T.lim.msg) .. ")")
 end
 
+S.xmas_tree_alt_to_main = function()
+  -- v85 (Dec 14 audit): an alt at Christmas pass rank 20 claims the Christmas Tree and hands it to the main
+  local function xworld(peers, held)
+    local W = world({ held = held, peers = peers })
+    W.T.LIMITED.christmastree = true
+    W.xc = { claims = "", states = 0, claimed = {} }
+    for i = 1, 19 do W.xc.claimed[tostring(i)] = true end
+    new("RemoteFunction", "ChristmasPassAction", W.rem)._invoke = function(a, rank)
+      if a == "state" then W.xc.states = W.xc.states + 1 return { live = true, rank = 20, claimed = { free = W.xc.claimed } } end
+      if a == "claim" then
+        W.xc.claims = W.xc.claims .. tostring(rank) .. ";"
+        W.xc.claimed[tostring(rank)] = true
+        if rank == 20 then W.me:SetAttribute("SquishyEquipped", "ChristmasTreeButter") end
+        return { ok = true }
+      end
+      if a == "claimAll" then W.xc.all = true return { ok = true } end
+    end
+    W.me:SetAttribute("ChristmasPassReady", 1)
+    return W
+  end
+  local W = xworld({ MAINP(), { name = "PINKYSAYSG", free = 10 } })
+  W.T.claimXmas()
+  for i = 2, #SPAWNED do pcall(SPAWNED[i].f, table.unpack(SPAWNED[i].a)) end
+  expect(W.xc.claims == "20;", "rank 20 claimed on the alt (" .. W.xc.claims .. ")")
+  expect(not W.xc.all, "never claimAll on an alt")
+  expect(W.givenTo and W.givenTo[1] == "o_oFlame3:ChristmasTreeButter", "the Christmas Tree went to the main (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  local W2 = xworld({ MAINP({ holding = "SushiButter" }) })
+  W2.T.claimXmas()
+  expect(W2.xc.claims == "", "main's hands full: waits (" .. tostring(W2.T.lim.msg) .. ")")
+  local n = W2.xc.states
+  CLOCK = CLOCK + 31
+  W2.T.claimXmas()
+  expect(W2.xc.states == n, "the state is not read every tick while rank 20 waits")
+  TIME = W2.T.xmasClaimEnd - 3600
+  FS["SAB/team/o_oFlame3.txt"] = FS["SAB/team/o_oFlame3.txt"]:gsub("t=%d+", "t=" .. TIME)
+  CLOCK = CLOCK + 61
+  W2.T.claimXmas()
+  expect(W2.xc.claims == "20;", "last day: claimed anyway, the main frees its hands for it (" .. tostring(W2.T.lim.msg) .. ")")
+  local W3 = xworld({ { name = "PINKYSAYSG" } })
+  W3.T.claimXmas()
+  expect(W3.xc.claims == "", "no main here: no claim")
+  local W4 = xworld({ MAINP() })
+  TIME = W4.T.xmasClaimEnd + 10
+  FS["SAB/team/o_oFlame3.txt"] = FS["SAB/team/o_oFlame3.txt"]:gsub("t=%d+", "t=" .. TIME)
+  W4.T.claimXmas()
+  expect(W4.xc.claims == "", "after the claim window: nothing")
+end
+
 S.pecan_ranks_one_by_one = function()
   local W = world({ ready = 3, pass = { rank = 20, claimed = claimedList(17) }, peers = { MAINP() } })
   local loop = SPAWNED[1].f
@@ -2151,6 +2199,21 @@ S.admin_goal = function()
   expect(W.T.goalStep() == false, "off")
   GENV.SAB_TEAM_GOALS = nil
 end
+S.wrap_carnival_last = function()
+  -- audit Dec 14: stored Carnival butters are wrapped too, after everything below them
+  local W = world({ best = true })
+  SI.FunnelCakeButter = { rarity = "Carnival", price = 1, income = 1 }
+  local rows = { { name = "FunnelCakeButter", count = 64, snowflakes = 7 }, { name = "RamenButter", count = 9, snowflakes = 6 },
+    { name = "ApplePieButter", count = 2, snowflakes = 5 } }
+  local p = W.T.wrapPick(rows)
+  local L = {} for _, x in ipairs(p) do L[#L + 1] = x.name end
+  expect(#p == 3 and p[3].name == "FunnelCakeButter", "Carnival last (" .. table.concat(L, ",") .. ")")
+  GENV.SAB_TEAM_WRAPCARNIVAL = false
+  p = W.T.wrapPick(rows)
+  expect(#p == 2, "switch off: never Carnival")
+  GENV.SAB_TEAM_WRAPCARNIVAL = nil
+  SI.FunnelCakeButter = nil
+end
 S.xmas_wrap_elf = function()
   -- v72 (the user Dec 12: Christmas pass, elf jobs, gift wrapping)
   local W = world({ best = true })
@@ -2175,6 +2238,42 @@ S.xmas_wrap_elf = function()
   W.T.elfMerge(Cn)
   expect(Cn.left.stack == 8 and Cn.need, "the elf stack job: waxing needed")
   W.T.elf.cur = nil
+end
+S.snow_plan_value = function()
+  -- v85 (Dec 14 audit): save for the best value per pull / potion minute; no potion on top of a running one
+  local W = world({})
+  local by = {
+    GoldenPull1 = { name = "Golden Pull", price = 400, opensAt = 0, reward = { kind = "goldenpull", count = 1 } },
+    GoldenPull3 = { name = "3 Golden Pulls", price = 1100, opensAt = 1797638400, reward = { kind = "goldenpull", count = 3 } },
+    GoldenPull5 = { name = "5 Golden Pulls", price = 1700, opensAt = 1798243200, reward = { kind = "goldenpull", count = 5 } },
+    Potion30 = { name = "Cash Potion", price = 250, opensAt = 0, reward = { kind = "potion", minutes = 30, mult = 2 } },
+    Potion60 = { name = "Big Cash Potion", price = 450, opensAt = 1797638400, reward = { kind = "potion", minutes = 60, mult = 2 } } }
+  W.T.xmasCfg = { byId = by, endsAt = 1799020800, prizeAt = 5000 }
+  local dec14, dec20, dec27 = 1797292800, 1797811200, 1798416000
+  expect(W.T.snowPlan("alt", 450, dec14) == "GoldenPull1", "Dec 14: only single pulls open - bought")
+  local id, why = W.T.snowPlan("alt", 450, dec20)
+  expect(id == nil and tostring(why):find("GoldenPull3", 1, true), "Dec 20: saves for the 3-pack (" .. tostring(why) .. ")")
+  expect(W.T.snowPlan("alt", 1200, dec20) == "GoldenPull3", "Dec 20: 3-pack when affordable")
+  expect(W.T.snowPlan("alt", 1200, dec27) == nil, "Dec 27: saves for the 5-pack")
+  expect(W.T.snowPlan("alt", 1800, dec27) == "GoldenPull5", "5-pack when affordable")
+  expect(W.T.snowPlan("alt", 450, 1799020800 - 3600) == "GoldenPull1", "the last day: what is affordable")
+  expect(W.T.snowPlan("main", 300, dec14) == "Potion30", "main Dec 14: 30 min potion")
+  expect(W.T.snowPlan("main", 300, dec20) == nil and W.T.snowPlan("main", 500, dec20) == "Potion60", "main Dec 20: saves for the hour potion")
+  GENV.SAB_TEAM_SNOWPLAN = { main = "pulls" }
+  expect(W.T.snowPlan("main", 500, dec14) == "GoldenPull1", "the main switched to pulls")
+  GENV.SAB_TEAM_SNOWPLAN = nil
+  local buys = 0
+  new("RemoteFunction", "ChristmasAction", W.rem)._invoke = function(a) if a == "buy" then buys = buys + 1 return { ok = true } end return { ok = false } end
+  W.T.role = "main"
+  W.me:SetAttribute("Snowflakes", 300)
+  W.me:SetAttribute("DailyBoostEndsAt", TIME + 600)
+  TIME = dec14 W.me:SetAttribute("DailyBoostEndsAt", TIME + 600)
+  W.T.snowTick()
+  expect(buys == 0, "a potion is running: no second one")
+  W.me:SetAttribute("DailyBoostEndsAt", 0)
+  CLOCK = CLOCK + 100
+  W.T.snowTick()
+  expect(buys == 1, "none running: bought")
 end
 S.snow_plan = function()
   -- v73 (the user Dec 12: spend Snowflakes wisely) - pure plan, the config read from the game

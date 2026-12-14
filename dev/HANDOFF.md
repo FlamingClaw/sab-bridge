@@ -561,3 +561,19 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   no snap back, T.gh.released++) and PF.parkTick (waits 8 s after such a release, and during a pet trade /
   Limited run). Watch live: T.gh.released counts, gives/lever/campfire still work. Off: SAB_TEAM_GHOST=false.
 - Not deployed live (accounts offline): loads at the next join. Tests 484 (ghost_fps).
+
+## Dec 14 03:00 - audit (3 agents) -> team v85 07da702, v86 94be8b3, v87 5ac2676 (not live yet, load at next join)
+- v85: goal buys / main feeder buy need cash (unknown price = no buy); ghost no park within 8 s of a lever
+  pull (T.dp.lastAt); guild give/buy quests leave rolling to the Derby pulls.
+- v86: T.noRejoin (S.rejoining + CFG.Rejoin off, PF.rejoinSame only notes; a failed teleport had re-armed
+  CHURN's rejoin -> public); T.runGuard (CHURN running again after 4 min paused by a team job; not on
+  user STOP / Limited / trade); CF.sit walks to workspace.NightCampfire in the main place; wrap stream +
+  stallStep HttpGet in threads with timeouts; strip sweep only rechecks seen sounds.
+- v87: T.claimLimitRank (alts claim Christmas pass rank 20 -> main; claimEndsAt Dec 30 08:00 UTC);
+  snowPlan best value per pull, potion only after DailyBoostEndsAt, SAB_TEAM_SNOWPLAN override;
+  Carnival wrapped last (SAB_TEAM_WRAPCARNIVAL=false off).
+- Open (user decisions / live checks): Mooncakes to the main while its stack has room (~30-50x more income
+  there); main snowflakes potions vs Golden Pulls; buy quests (elf shelves, pass buy8, guild buy) stall under
+  best-only; gives to a parked (ghost) receiver; crate window on an unticked pad crate; first campfire in the
+  private server; Advent catch-up / door 25; presents Dec 25; offline earnings retry.
+- Main froze Dec 13 03:44 (all Lua silent, no stall file): client or executor, not explainable in-game.
