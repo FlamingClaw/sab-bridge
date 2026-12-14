@@ -155,7 +155,7 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
     SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -2452,6 +2452,16 @@ S.ghost_roll_decor = function()
   local W2 = world({})
   W2.T.xmasCfg = W.T.xmasCfg
   expect(W2.T.decorPick(1000, 0, {}) == nil, "alts never buy decorations")
+end
+S.main_waxes_own = function()
+  -- v93 (the user Dec 14 14:39): the main waxes every best butter it rolls while a station is free, even with
+  -- its stack full of them; an alt gets one only with a free station of its own (no "holding" alts)
+  local W = world({ me = "o_oFlame3", best = true, mainown = true, held = "CroissantButter", stations = 6, busy = 2,
+    peers = { { name = "FlamedYou2", free = 0, stations = 24 }, { name = "PINKYSAYSG", free = 0, stations = 24 } } })
+  W.T.fill = { at = os.clock() + 999, best = 150, cap = 150, entries = 150 }
+  W.T.mainTick()
+  expect(W.CFG.WaxOk and W.CFG.WaxOk.croissant == true, "the main waxes it here (stack full of them or not)")
+  expect(W.given == nil, "no alt without a free station is given it to hold (" .. tostring(W.given) .. ")")
 end
 S.private_home = function()
   -- v83 (the user Dec 14 02:13): home = his private server; never a guild Islands trip or a teleport out
