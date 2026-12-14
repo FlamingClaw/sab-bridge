@@ -447,6 +447,7 @@ end
 
 S.buy_quest_short_cash = function()
   local W = world({ pad = "SushiButter", cash = 1.5e18, tasks = { q("buy20", "buy", 5, 0) }, peers = {} })
+  GENV.SAB_TEAM_DERBYPULL = false -- (audit Dec 14: with the Derby pulls on, CHURN rolls instead - audit_guild_no_extra_pull)
   local did = W.T.guildTick()
   expect(did and not called("never"), "it acted")
   expect(PROMPTS[1] ~= "BuyPrompt", "a butter it cannot pay twice over is not bought (" .. tostring(PROMPTS[1]) .. ")")
@@ -2471,6 +2472,43 @@ S.best_only_crate_gate = function()
   expect(W.SAB.CR.wanted("BakeShopCrate") == true and W.SAB.CR._teamOrig == nil, "a stop puts CHURN's own back")
   local W3 = world({ cash = 1e18, noGuild = true })
   expect(W3.T.crateOk("BakeShopCrate"), "the old rules: no gate")
+end
+
+S.audit_goal_buy_needs_cash = function()
+  -- audit Dec 14: a server goal never buys what the cash does not cover (that opens a Robux offer)
+  local W = world({ pad = "SushiButter", cash = 1, noGuild = true })
+  local AS = new("Folder", "AdminShow", W.RS)
+  AS:SetAttribute("GoalOpen", true) AS:SetAttribute("GoalCount", 0) AS:SetAttribute("GoalTarget", 30)
+  AS:SetAttribute("GoalUntil", 9e12)
+  if not workspace.GetServerTimeNow then workspace._props.GetServerTimeNow = function() return TIME end end
+  local did = W.T.goalStep()
+  expect(not did and #PROMPTS == 0, "short of the price: not bought (" .. tostring(PROMPTS[1]) .. ")")
+  W.me:FindFirstChild("MoneyValue")._props.Value = 1e30
+  did = W.T.goalStep()
+  expect(did and PROMPTS[1] == "BuyPrompt", "with the cash: bought for the goal")
+end
+S.audit_ghost_no_park_while_pulling = function()
+  -- audit Dec 14: a FULL ghost does not park between Derby lever pulls
+  local W = world({})
+  local parked = 0
+  local PF = { hold = nil, pinTick = function() end, unpin = function() end, parkTick = function() parked = parked + 1 end }
+  W.SAB.PF = PF
+  W.T.ghostHooks()
+  W.T.dp.lastAt = CLOCK
+  PF.parkTick()
+  expect(parked == 0, "no parking right after a pull")
+  CLOCK = CLOCK + 9
+  PF.parkTick()
+  expect(parked == 1, "parks again once the pulls stop")
+end
+S.audit_guild_no_extra_pull = function()
+  -- audit Dec 14: with the Derby pulls on, the guild quest's own (slower) lever pull is left to CHURN
+  local W = world({ tasks = { q("giveTo3", "giveTo", 3, 0) }, peers = { { name = "PINKYSAYSG", free = 3 } } })
+  W.T.clanState()
+  W.T.guildTick()
+  CLOCK = CLOCK + 301
+  local did = W.T.guildTick()
+  expect(W.T.derbyPullOn() and not did and (W.pulls or 0) == 0, "no extra lever pull (" .. tostring(W.pulls) .. ")")
 end
 
 -- run
