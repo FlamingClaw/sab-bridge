@@ -1,10 +1,16 @@
---id:1797242094337
+--id:1797242107110
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
-local o = {}
-for _, m in ipairs(RS.Modules:GetChildren()) do local l = m.Name:lower() if l:find("present") or l:find("gift") or l:find("wrap") or l:find("christmas") or l:find("santa") then o[#o+1] = m.Name end end
-local r = {}
-for _, m in ipairs(RS.Remotes:GetChildren()) do local l = m.Name:lower() if l:find("present") or l:find("gift") or l:find("wrap") then r[#r+1] = m.Name .. "(" .. m.ClassName .. ")" end end
-local LP = game.Players.LocalPlayer
-local at = {} for k, v in pairs(LP:GetAttributes()) do local l = k:lower() if l:find("present") or l:find("gift") or l:find("wrap") then at[#at+1] = k .. "=" .. tostring(v) end end
-print(B.me, "mods:", table.concat(o, ","), "| remotes:", table.concat(r, ","), "| attrs:", table.concat(at, ","))
+local function dump(t, d, seen)
+  d = d or 0 seen = seen or {}
+  if type(t) ~= "table" then return tostring(t) end
+  if seen[t] or d > 5 then return "{..}" end
+  seen[t] = true
+  local s = {}
+  for k, v in pairs(t) do s[#s + 1] = tostring(k) .. "=" .. (type(v) == "function" and "fn" or dump(v, d + 1, seen)) end
+  table.sort(s)
+  return "{" .. table.concat(s, ",") .. "}"
+end
+local m = RS.Modules:FindFirstChild("PresentConfig", true)
+local ok, c = pcall(require, m)
+print("PresentConfig", ok and dump(c):sub(1, 5000) or ("ERR " .. tostring(c)))
