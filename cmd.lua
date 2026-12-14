@@ -1,4 +1,4 @@
---id:1797242107110
+--id:1797242114345
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
 local function dump(t, d, seen)
@@ -11,6 +11,6 @@ local function dump(t, d, seen)
   table.sort(s)
   return "{" .. table.concat(s, ",") .. "}"
 end
-local m = RS.Modules:FindFirstChild("PresentConfig", true)
+local m = RS.Modules:FindFirstChild("WrappingConfig", true)
 local ok, c = pcall(require, m)
-print("PresentConfig", ok and dump(c):sub(1, 5000) or ("ERR " .. tostring(c)))
+print("WrappingConfig", ok and dump(c):sub(1, 5000) or ("ERR " .. tostring(c)))
