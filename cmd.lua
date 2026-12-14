@@ -1,14 +1,18 @@
---id:1797241684603
+--id:1797241699024
 --to:o_oFlame3
 local RS = game:GetService("ReplicatedStorage")
-local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local dz = (d.gw or {}).derby or {}
-local o = {}
-for k, v in pairs(dz) do
-  if type(v) == "table" then
-    local n = 0 local ex = "" for kk, vv in pairs(v) do n = n + 1 if n == 1 then ex = tostring(kk) .. "=" .. (type(vv) == "table" and ("{" .. (function() local t = {} for a, b in pairs(vv) do t[#t+1] = tostring(a) .. ":" .. tostring(b) end return table.concat(t, ",") end)() .. "}") or tostring(vv)) end end
-    o[#o+1] = k .. "[" .. n .. "] " .. ex:sub(1, 200)
-  else o[#o+1] = k .. "=" .. tostring(v) end
+local function get()
+  local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+  local d = ok and type(s) == "table" and (s.data or s) or {}
+  return d
 end
-print(B.me, table.concat(o, " | "))
+local d1 = get()
+local a = {}
+for _, r in ipairs(d1.gw.derby.standings) do a[r.id] = r.s end
+local s1 = d1.gw.derby.score
+task.wait(180)
+local d2 = get()
+local o = {}
+for i, r in ipairs(d2.gw.derby.standings) do o[#o+1] = i .. ". " .. tostring(r.nm) .. " " .. r.s .. " +" .. (r.s - (a[r.id] or r.s)) .. " lv" .. tostring(r.lv) .. " co" .. tostring(r.co) end
+local c = d2.clan or {}
+print(B.me, "my guild", tostring(c.name or c.nm), "score", d2.gw.derby.score, "+" .. (d2.gw.derby.score - s1), "in 180s | up", d2.gw.derby.up, "down", d2.gw.derby.down, "now", os.time(), "\n" .. table.concat(o, "\n"))
