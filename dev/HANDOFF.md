@@ -598,3 +598,11 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Derby by key (Birdie uwu, week): main r=14896 vs alts ~18.1-18.4k (main lost rolls to the Dec 13 freeze
   and its own jobs); h ~4.3-4.9k all.
 - The user asks to be consulted before acting on findings (Dec 14 14:23).
+
+## Dec 14 14:45 - team v93 d26c9f7: the main waxes its own Mooncakes first (the user: "established for a while")
+- Bug: Mooncake loop - the main gave Mooncakes to alts with 0 free stations to "hold" (v43 pickAlt fallback),
+  they passed them back to the main (takerFor: main has free stations). Fixed: pickAlt only alts with a free
+  station (SAB_TEAM_ALTHOLD=true = v43); mainTick mainFirst always in best-only (SAB_TEAM_MAINFEEDFIRST=true =
+  old alts-first order). After deploy: no alt gives, main filled its stations and holds/rolls on.
+- Rules now: main waxes every Mooncake while a station is free (glazes replace plain); alts keep Mooncakes,
+  pass only with all their stations full (main first if it has a free station); non-Mooncakes sold.
