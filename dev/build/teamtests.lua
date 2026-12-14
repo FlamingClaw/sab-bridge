@@ -2292,6 +2292,37 @@ S.islands_auto = function()
   GENV.SAB_TEAM_ISLANDS = nil
   game._props.PlaceId = nil
 end
+S.ghost_fps = function()
+  -- v84 (the user Dec 14 02:19): every account at 15 FPS and GHOST: FULL; team.lua moves let the pin go
+  local W = world({ me = "o_oFlame3" })
+  local hrp = W.me._props.Character:FindFirstChild("HumanoidRootPart")
+  local parked = 0
+  local PF = { hold = nil }
+  PF.cap = function(n) W.CFG.FpsCap = n end
+  PF.setGhost = function(m) W.CFG.Ghost = m == 2 end
+  PF.pinTick = function() hrp._props.CFrame = PF.hold hrp._props.Position = PF.hold.Position end
+  PF.unpin = function() PF.hold = nil end
+  PF.parkTick = function() parked = parked + 1 end
+  W.SAB.PF = PF
+  W.CFG.FpsCap, W.CFG.Ghost = 0, false
+  expect(W.T.fpsTick() == true and W.CFG.FpsCap == 15, "the main too: 15 FPS")
+  expect(W.T.fpsTick() == false, "once")
+  expect(W.T.ghostTick() == true and W.CFG.Ghost == true, "ghost FULL on")
+  PF.hold = CFrame.new(0, -20, 0)
+  PF.pinTick() PF.pinTick()
+  expect(PF.hold ~= nil and hrp.Position.Y == -20, "the pin holds it under")
+  hrp._props.Position = V(300, 5, 0) -- team.lua teleported it to the main
+  PF.pinTick()
+  expect(PF.hold == nil and W.T.gh.released == 1, "a team move lets the pin go (no snap back)")
+  PF.parkTick()
+  expect(parked == 0, "no parking right after")
+  CLOCK = CLOCK + 9
+  PF.parkTick()
+  expect(parked == 1, "parks again 8 s later")
+  PF.hold = CFrame.new(0, -20, 0) PF.pinTick()
+  PF.hold = CFrame.new(50, -20, 0) PF.pinTick()
+  expect(PF.hold ~= nil and W.T.gh.released == 1, "a new pin of CHURN's own (ghost help) is not a team move")
+end
 S.private_home = function()
   -- v83 (the user Dec 14 02:13): home = his private server; never a guild Islands trip or a teleport out
   local W = world({})

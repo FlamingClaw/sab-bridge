@@ -551,3 +551,13 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   Islands place; in the main place CF uses the root NightSeats as before.
 - Not deployed live (all accounts offline); altboot loads dev at the next join.
 - Tests 476 (private_home; old Islands tests set SAB_TEAM_HOME="islands").
+
+## Dec 14 02:30 - team v84 (bf829f5): 15 FPS everywhere, GHOST: FULL everywhere
+- The user: "set ghost mode for like everything, not just helps only ... all accounts" and "raise all
+  accounts fps cap to 15fps" (6 accounts ran at 15 before).
+- T.fpsTick: every account (main too) PF.cap(T.FPS = SAB_TEAM_FPS or 15).
+- T.ghostTick: PF.setGhost(2) (CFG.Ghost) on every account; T.ghostHooks wraps PF.pinTick (same pin and
+  the character > 10 studs from where the pin put it last frame = team.lua teleported it -> PF.unpin(true),
+  no snap back, T.gh.released++) and PF.parkTick (waits 8 s after such a release, and during a pet trade /
+  Limited run). Watch live: T.gh.released counts, gives/lever/campfire still work. Off: SAB_TEAM_GHOST=false.
+- Not deployed live (accounts offline): loads at the next join. Tests 484 (ghost_fps).
