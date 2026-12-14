@@ -2463,12 +2463,18 @@ S.private_home = function()
   W.T.clan.inClan = true
   game._props.PlaceId = 80959592833753
   game._props.PrivateServerId = ""
+  rawset(W.Players, "GetPlayers", function() return { { Name = "FlamedYou2" }, { Name = "SomeStranger" } } end)
   CLOCK = CLOCK + 60
   expect(W.T.islandsTick() == false and asked == 0, "public server: no Islands trip")
   expect(W.T.isl.msg:find("NOT in the private server", 1, true) ~= nil, "says it is not in the private server")
   game._props.PrivateServerId = "abc"
   W.T.islandsTick()
   expect(W.T.isl.msg == "" and W.T.serverKind() == "private", "private server: all good")
+  -- v89: the client reads PrivateServerId as "": only our own accounts in the server = private
+  game._props.PrivateServerId = ""
+  rawset(W.Players, "GetPlayers", function() return { { Name = "FlamedYou2" } } end)
+  expect(W.T.serverKind() == "private", "only our accounts: private")
+  rawset(W.Players, "GetPlayers", nil)
   GENV.SAB_TEAM_UNFREEZE = nil
   W.T.freezeStep(false) W.T.freezeStep(false)
   expect(W.T.freezeStep(false) == false and tp == nil, "frozen: no teleport (would land public)")
