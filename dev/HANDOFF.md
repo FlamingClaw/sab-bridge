@@ -577,3 +577,12 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   best-only; gives to a parked (ghost) receiver; crate window on an unticked pad crate; first campfire in the
   private server; Advent catch-up / door 25; presents Dec 25; offline earnings retry.
 - Main froze Dec 13 03:44 (all Lua silent, no stall file): client or executor, not explainable in-game.
+
+## Dec 14 02:55 - team v88 (6f9ff82): the user's decisions
+- Mooncakes: unchanged - alts wax their own, pass to the main only when all their stations are full.
+- Snowflakes: main = every shop decoration first (T.decorPick: reward kind/id "decor", not in state owned/
+  bought, cheapest first; refusals not retried) then cash potions; alts = Golden Pulls. Needs a live look at
+  the ChristmasAction "state" shape and the decor ids. Off: SAB_TEAM_SNOWDECOR=false.
+- Elf shelves (buy 10): leave as is (no buy-and-sell for quests).
+- Ghost: T.rollingNow (alt Derby pulls / AutoRollOn / main CFG.AutoRoll) -> no parking, PF.parkHome false
+  (after a ghost help it comes up). Helps still hidden. Off: SAB_TEAM_GHOSTROLL=false. Tests 529.

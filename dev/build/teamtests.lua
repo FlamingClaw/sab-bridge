@@ -2427,6 +2427,32 @@ S.ghost_fps = function()
   PF.hold = CFrame.new(50, -20, 0) PF.pinTick()
   expect(PF.hold ~= nil and W.T.gh.released == 1, "a new pin of CHURN's own (ghost help) is not a team move")
 end
+S.ghost_roll_decor = function()
+  -- v88 (the user Dec 14 02:43): on the ground while rolling; the main unlocks every decoration first
+  local W = world({ me = "o_oFlame3" })
+  local parked = 0
+  W.SAB.PF = { hold = nil, pinTick = function() end, unpin = function() end, setGhost = function() end,
+    parkTick = function() parked = parked + 1 end, parkHome = function() return true end }
+  W.T.ghostHooks()
+  W.CFG.AutoRoll = true
+  W.SAB.PF.parkTick()
+  expect(parked == 0 and W.SAB.PF.parkHome() == false, "rolling: never parks, comes up after a help")
+  W.CFG.AutoRoll = false
+  CLOCK = CLOCK + 20
+  W.SAB.PF.parkTick()
+  expect(parked == 1, "not rolling: parks as before")
+  W.T.xmasCfg = { byId = {
+    DecorTree = { price = 600, reward = { kind = "decor" } }, DecorWreath = { price = 300, reward = { kind = "decor" } },
+    Potion30 = { price = 250, reward = { kind = "potion", minutes = 30 } } } }
+  local id = W.T.decorPick(1000, 0, { owned = { DecorWreath = true } })
+  expect(id == "DecorTree", "the cheapest decoration not owned yet (" .. tostring(id) .. ")")
+  local id2, why = W.T.decorPick(100, 0, {})
+  expect(id2 == nil and tostring(why):find("saving", 1, true), "saves for it")
+  expect(W.T.decorPick(1000, 0, { owned = { "DecorTree", "DecorWreath" } }) == nil, "all owned: on to potions")
+  local W2 = world({})
+  W2.T.xmasCfg = W.T.xmasCfg
+  expect(W2.T.decorPick(1000, 0, {}) == nil, "alts never buy decorations")
+end
 S.private_home = function()
   -- v83 (the user Dec 14 02:13): home = his private server; never a guild Islands trip or a teleport out
   local W = world({})
