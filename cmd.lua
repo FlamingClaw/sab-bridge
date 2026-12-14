@@ -1,16 +1,7 @@
---id:1797242114345
+--id:1797278008095
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local function dump(t, d, seen)
-  d = d or 0 seen = seen or {}
-  if type(t) ~= "table" then return tostring(t) end
-  if seen[t] or d > 5 then return "{..}" end
-  seen[t] = true
-  local s = {}
-  for k, v in pairs(t) do s[#s + 1] = tostring(k) .. "=" .. (type(v) == "function" and "fn" or dump(v, d + 1, seen)) end
-  table.sort(s)
-  return "{" .. table.concat(s, ",") .. "}"
-end
-local m = RS.Modules:FindFirstChild("WrappingConfig", true)
-local ok, c = pcall(require, m)
-print("WrappingConfig", ok and dump(c):sub(1, 5000) or ("ERR " .. tostring(c)))
+local SAB = getgenv().SAB local C, TM = SAB.CFG, SAB.TM
+local names = {} for _, t in ipairs(TM.teams()) do names[#names+1] = t.name end
+local lg = {} local L = SAB.S.log or SAB.LOG or {}
+print(B.me, "Teams", tostring(C.Teams), "glazeT", tostring(C.TeamGlaze), "waxT", tostring(C.TeamWax), "fullT", tostring(C.TeamFull), "normT", tostring(C.TeamNormal), "lead", tostring(C.GlazeLead),
+  "| saved:", table.concat(names, ","), "| now:", TM.current(), "| glazed", TM.glazed, "finished", TM.finished, "switches", TM.switches, "msg", tostring(TM.msg):sub(1, 100))
