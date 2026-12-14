@@ -1,18 +1,17 @@
---id:1797241699024
---to:o_oFlame3
+--id:1797241895617
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local RS = game:GetService("ReplicatedStorage")
-local function get()
-  local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-  local d = ok and type(s) == "table" and (s.data or s) or {}
-  return d
-end
-local d1 = get()
-local a = {}
-for _, r in ipairs(d1.gw.derby.standings) do a[r.id] = r.s end
-local s1 = d1.gw.derby.score
-task.wait(180)
-local d2 = get()
-local o = {}
-for i, r in ipairs(d2.gw.derby.standings) do o[#o+1] = i .. ". " .. tostring(r.nm) .. " " .. r.s .. " +" .. (r.s - (a[r.id] or r.s)) .. " lv" .. tostring(r.lv) .. " co" .. tostring(r.co) end
-local c = d2.clan or {}
-print(B.me, "my guild", tostring(c.name or c.nm), "score", d2.gw.derby.score, "+" .. (d2.gw.derby.score - s1), "in 180s | up", d2.gw.derby.up, "down", d2.gw.derby.down, "now", os.time(), "\n" .. table.concat(o, "\n"))
+local LP = game.Players.LocalPlayer
+local T = getgenv().SAB_TEAM local SAB = getgenv().SAB
+local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+local d = ok and type(s) == "table" and (s.data or s) or {}
+local dz = (d.gw or {}).derby or {}
+local my = 0 for _, p in ipairs(dz.points or {}) do if p.u == LP.UserId then my = p.d or 0 end end
+local errs = 0 for _, l in ipairs(T.log) do if l:lower():find("error") then errs = errs + 1 end end
+local bf = T.bestFill and select(2, pcall(T.bestFill))
+local gscore = dz.score or dz.total or dz.s or (d.clan and d.clan.derby) or "?"
+local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
+print(B.me, "v" .. tostring(T.version), "err", errs, "inc", string.format("%.2e", LP:GetAttribute("IncomePerSecond") or 0),
+  "fill", tostring(bf), "dMine", my, "gScore", tostring(gscore), "snow", tostring(LP:GetAttribute("Snowflakes")), "isl", T.curIsland and T.curIsland(),
+  "camp", tostring(T.campFirst), "boost", tostring(LP:GetAttribute("CampfireBoost")), "hold", tostring(LP:GetAttribute("SquishyEquipped")),
+  "|", tostring(T.mode):sub(1, 70))
