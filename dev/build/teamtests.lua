@@ -2101,7 +2101,11 @@ S.stall_reload = function()
   W.T.tickAt, W.T.stepName = CLOCK - 300, "petTick"
   local fetched
   game._props.HttpGet = function(self, url) fetched = url return "return 1 --" .. string.rep("x", 2000) end
+  -- (audit Dec 14: the fetch runs in a thread of its own - run spawned work at once here)
+  local spawn0 = task.spawn
+  task.spawn = function(f, ...) f(...) end
   expect(W.T.stallStep() == true, "5 min quiet: team.lua loaded again")
+  task.spawn = spawn0
   expect(fetched and fetched:find("sab-farm/dev/team.lua", 1, true), "from the branch")
   expect(table.concat(W.T.log, " "):find("stuck in petTick", 1, true) ~= nil, "says where it was stuck")
   expect(W.T.stallStep() == false, "not again within 10 min")
@@ -2472,6 +2476,71 @@ S.best_only_crate_gate = function()
   expect(W.SAB.CR.wanted("BakeShopCrate") == true and W.SAB.CR._teamOrig == nil, "a stop puts CHURN's own back")
   local W3 = world({ cash = 1e18, noGuild = true })
   expect(W3.T.crateOk("BakeShopCrate"), "the old rules: no gate")
+end
+S.audit_no_rejoin = function()
+  -- audit Dec 14: a failed teleport cleared S.rejoining; a memory rejoin then went to a public server
+  local W = world({})
+  local tp = 0
+  W.SAB.S.rejoining = false
+  W.SAB.CFG.Rejoin = true
+  W.SAB.PF = { rejoinSame = function() tp = tp + 1 return true end }
+  W.T.housekeep()
+  expect(W.SAB.S.rejoining == true and W.SAB.CFG.Rejoin == false, "private home: rejoin guard back on")
+  expect(W.SAB.PF.rejoinSame("memory 1700 MB > 1600 MB") == false and tp == 0, "a memory rejoin does not teleport")
+  expect(logHas(W, "no rejoin (private server"), "and says so")
+  GENV.SAB_TEAM_HOME = "islands"
+  W.SAB.PF.rejoinSame("x")
+  expect(tp == 1, "the Islands home keeps CHURN's own")
+  GENV.SAB_TEAM_HOME = nil
+end
+S.audit_run_guard = function()
+  -- audit Dec 14: CHURN left paused by a hung team job / its own capHit stop is switched on again
+  local W = world({})
+  local S0 = W.SAB.S
+  S0.running = false
+  expect(W.T.runGuard() == false, "paused: waits first")
+  CLOCK = CLOCK + 250
+  expect(W.T.runGuard() == true and S0.running == true, "4 min paused for nothing: running again")
+  S0.running, S0.capHit, S0.capAt = false, true, CLOCK
+  W.T.runGuard() CLOCK = CLOCK + 250
+  expect(W.T.runGuard() == true and S0.capAt < 0, "CHURN's own stop: its retry made due")
+  S0.running = false
+  W.SAB.CFG.AutoStart = false
+  W.T.runGuard() CLOCK = CLOCK + 250
+  expect(W.T.runGuard() == false and S0.running == false, "the user's STOP stays")
+  W.SAB.CFG.AutoStart = true
+  W.me:SetAttribute("SquishyEquipped", "PecanPieButter")
+  W.T.runGuard() CLOCK = CLOCK + 250
+  expect(W.T.runGuard() == false and S0.running == false, "a Limited in hand: stays paused")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  GENV.SAB_TEAM_RUNGUARD = false
+  W.T.runGuard() CLOCK = CLOCK + 250
+  expect(W.T.runGuard() == false, "off")
+  GENV.SAB_TEAM_RUNGUARD = nil
+end
+S.audit_campfire_main_place = function()
+  -- audit Dec 14: in the private server (main place) an account far from spawn goes to the fire
+  local W = world({})
+  tick = function() return CLOCK end
+  local fire = new("Model", "NightCampfire", workspace, { Pivot = CFrame.new(100, 0, 100) })
+  local ns = new("Folder", "NightSeats", workspace)
+  W.SAB.CF = { nextAt = 0 }
+  W.SAB.PF = { unpin = function() end }
+  W.me._props.UserId = 7
+  W.T.campHooks()
+  local hrp = W.me._props.Character:FindFirstChild("HumanoidRootPart")
+  W.SAB.CF.sit()
+  expect(hrp._props.CFrame.Position.X == 100 and hrp._props.CFrame.Position.Z == 109, "went over to the campfire")
+  expect(tostring(W.SAB.CF.msg):find("did not load", 1, true) ~= nil, "logs never came: tries again later")
+  local log = new("Part", "LogSeat", ns, { CFrame = CFrame.new(100, 0, 104), Position = V(100, 0, 104) })
+  local p = new("ProximityPrompt", "SitPrompt", log, { Enabled = true })
+  log.CFrame.LookVector = V(0, 0, 1)
+  p._on = function() log:SetAttribute("Occupant", W.me.UserId) end
+  W.SAB.CF.sit()
+  expect(W.SAB.CF.seat() == log, "a loaded log: sits")
+  tick = nil
+  fire._props.Parent, ns._props.Parent = nil, nil
+  workspace._kids = {}
 end
 
 S.audit_goal_buy_needs_cash = function()
