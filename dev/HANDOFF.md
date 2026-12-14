@@ -606,3 +606,6 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   old alts-first order). After deploy: no alt gives, main filled its stations and holds/rolls on.
 - Rules now: main waxes every Mooncake while a station is free (glazes replace plain); alts keep Mooncakes,
   pass only with all their stations full (main first if it has a free station); non-Mooncakes sold.
+
+## Dec 14 15:30 - team v94 9002104: butter-gift reveal blocked (the user: white screen on the receiver)
+- T.giftHooks: game GiftReceived listener (GiftRevealHandler, found by debug.info/getfenv script name) Disabled via getconnections; MainGui.GiftRevealGui Visible hooked -> false. Live: blocked 1 on all 6, main hid 3 queued reveals. Off: SAB_TEAM_GIFTANIM=true.
