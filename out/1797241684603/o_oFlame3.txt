@@ -1,0 +1,2 @@
+#1797241684603 o_oFlame3 OK in 0.14s
+o_oFlame3	heat=true | win=true | up=2 | leagueName=Cupcake | racers=29 | mine=3993 | endsAt=1797645600 | flags[3] 1={got:true,icon:💵,at:1800} | league=2 | standings[8] 1={tg:CII,s:170723,co:3,id:5d19a1ec3f30,lv:15,nm:CHICHI,em:c:97721176222490} | over=false | mineK[5] h=1080 | points[29] 1={u:5227733632,d:34983,k:table: 0x248bb31e5589d6be} | down=2 | score=124814
