@@ -586,3 +586,15 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Elf shelves (buy 10): leave as is (no buy-and-sell for quests).
 - Ghost: T.rollingNow (alt Derby pulls / AutoRollOn / main CFG.AutoRoll) -> no parking, PF.parkHome false
   (after a ghost help it comes up). Helps still hidden. Off: SAB_TEAM_GHOSTROLL=false. Tests 529.
+
+## Dec 14 14:30 - team v91 2bbfc85, v92 376f82c
+- v90 glaze slot was WRONG and is removed (v92). The user: when a wax finishes glazed into a full stack, the
+  game itself puts it in and moves the worst butter to storage - so storage only ever holds plain ones
+  (displaced or plain finishes); 177 plain stored Mooncakes on the main was no evidence of missed glazes.
+  Team switching was verified live (glaze team 45 s before each finish). Glazed share = stack count only.
+- v91: best tier OFF by default (SAB_TEAM_BESTTIER=true for v70): alts keep only the Mooncake (+ index
+  needs, Limiteds); held Kiwi/Guava/Fruit Pop/Panna Cotta are sold (SellJunk). Alts' stacks Dec 14: ~55-93
+  Mooncakes, 48-65 Fruit Pop, some Guava.
+- Derby by key (Birdie uwu, week): main r=14896 vs alts ~18.1-18.4k (main lost rolls to the Dec 13 freeze
+  and its own jobs); h ~4.3-4.9k all.
+- The user asks to be consulted before acting on findings (Dec 14 14:23).
