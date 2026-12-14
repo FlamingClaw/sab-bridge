@@ -2453,6 +2453,50 @@ S.ghost_roll_decor = function()
   W2.T.xmasCfg = W.T.xmasCfg
   expect(W2.T.decorPick(1000, 0, {}) == nil, "alts never buy decorations")
 end
+S.glaze_slot = function()
+  -- v90 (the user Dec 14 13:53): a full stack sends a finishing best butter to storage, never glazed -
+  -- open one slot (a plain best to storage) while the glaze team covers the finish, refill if unused
+  local entries = {}
+  for i = 1, 150 do entries[i] = { name = "CroissantButter", glaze = (i <= 20) and "Golden" or "" } end
+  entries[150] = { name = "PecanPieButter", glaze = "", limited = true }
+  local stack = { capacity = 150, entries = entries, stored = { { index = 3, name = "CroissantButter", glaze = "", count = 50 } } }
+  local W = world({ me = "o_oFlame3", stack = stack, best = true })
+  local calls = {}
+  local es = W.RS.Remotes.EditStack
+  es._props._invoke = function(what, arg)
+    calls[#calls + 1] = what
+    if what == "Store" then
+      if #calls <= 2 then expect(arg.index == 149 and arg.glaze == "", "the highest PLAIN best one goes (not the Limited at 150)") end
+      expect(entries[arg.index].glaze == "" and not entries[arg.index].limited, "never a glazed one or a Limited")
+      table.remove(entries, arg.index)
+      return { ok = true }
+    end
+    if what == "Place" then entries[#entries + 1] = { name = arg.name, glaze = "" } return { ok = true, placedCount = arg.amount } end
+    return { state = stack }
+  end
+  local st = new("Model", "17", workspace)
+  st._attrs = { PourId = "p1" }
+  W.SAB.TM = { glazeFor = { id = "p1", name = "CroissantButter", st = st, ends = 0 } }
+  expect(W.T.glazeSlotStep() == true and #entries == 149, "slot opened for the finish")
+  expect(W.T.glazeSlotStep() == false, "only once per wax")
+  -- the wax finishes glazed into the stack
+  entries[#entries + 1] = { name = "CroissantButter", glaze = "Choco" }
+  st._attrs.PourId = nil
+  W.SAB.TM.glazeFor = nil
+  CLOCK = CLOCK + 10
+  expect(W.T.glazeSlotStep() == true and W.T.gs.glazed == 1 and #entries == 150, "glazed counted, stack full again")
+  -- a plain finish that went elsewhere: the slot is refilled from storage
+  st._attrs.PourId = "p2"
+  W.SAB.TM.glazeFor = { id = "p2", name = "CroissantButter", st = st, ends = 0 }
+  W.T.glazeSlotStep()
+  st._attrs.PourId = nil
+  W.SAB.TM.glazeFor = nil
+  CLOCK = CLOCK + 10
+  W.T.glazeSlotStep()
+  expect(#entries == 150 and calls[#calls] == "Place", "an unused slot gets a plain one back")
+  W.SAB.TM.glazeFor = { id = "p3", name = "GuavaButter", st = st, ends = 0 }
+  expect(W.T.glazeSlotStep() == false, "only for the best butter")
+end
 S.private_home = function()
   -- v83 (the user Dec 14 02:13): home = his private server; never a guild Islands trip or a teleport out
   local W = world({})
