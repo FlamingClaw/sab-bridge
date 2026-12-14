@@ -1,0 +1,86 @@
+#1797278052327 o_oFlame3 OK in 600.79s
+o_oFlame3	glazed	0	finished	3	switches	9	
+EVENTS
+0s cur=farm want=farm gfor=- next=17@555
+466s cur=glaze want=glaze gfor=17@44 next=17@44
+467s cur=glaze want=glaze gfor=17@42 next=17@42
+468s cur=glaze want=glaze gfor=17@39 next=17@39
+469s cur=glaze want=glaze gfor=17@38 next=17@38
+470s cur=glaze want=glaze gfor=17@36 next=17@36
+471s cur=glaze want=glaze gfor=17@34 next=17@34
+472s cur=glaze want=glaze gfor=17@32 next=17@32
+473s cur=glaze want=glaze gfor=17@28 next=17@28
+474s cur=glaze want=glaze gfor=17@26 next=17@26
+475s cur=glaze want=glaze gfor=17@24 next=17@24
+476s cur=glaze want=glaze gfor=17@22 next=17@22
+477s cur=glaze want=glaze gfor=17@20 next=17@20
+478s cur=glaze want=glaze gfor=17@18 next=17@18
+479s cur=glaze want=glaze gfor=17@16 next=17@16
+480s cur=glaze want=glaze gfor=17@14 next=17@14
+481s cur=glaze want=glaze gfor=17@12 next=17@12
+483s cur=glaze want=glaze gfor=17@10 next=17@10
+484s cur=glaze want=glaze gfor=17@8 next=17@8
+485s cur=glaze want=glaze gfor=17@6 next=17@6
+486s cur=glaze want=glaze gfor=17@4 next=17@4
+487s cur=glaze want=glaze gfor=17@2 next=17@2
+488s cur=glaze want=glaze gfor=17@0 next=17@0
+489s cur=glaze want=glaze gfor=- next=23@127
+490s cur=glaze want=farm gfor=- next=23@125
+491s cur=farm want=farm gfor=- next=23@122
+531s cur=glaze want=glaze gfor=23@42 next=23@42
+532s cur=glaze want=glaze gfor=23@40 next=23@40
+533s cur=glaze want=glaze gfor=23@38 next=23@38
+534s cur=glaze want=glaze gfor=23@36 next=23@36
+535s cur=glaze want=glaze gfor=23@34 next=23@34
+536s cur=glaze want=glaze gfor=23@32 next=23@32
+537s cur=glaze want=glaze gfor=23@30 next=23@30
+540s cur=glaze want=glaze gfor=23@26 next=23@26
+541s cur=glaze want=glaze gfor=23@24 next=23@24
+542s cur=glaze want=glaze gfor=23@22 next=23@22
+543s cur=glaze want=glaze gfor=23@19 next=23@19
+544s cur=glaze want=glaze gfor=23@17 next=23@17
+545s cur=glaze want=glaze gfor=23@14 next=23@14
+546s cur=glaze want=glaze gfor=23@12 next=23@12
+547s cur=glaze want=glaze gfor=23@10 next=23@10
+548s cur=glaze want=glaze gfor=23@8 next=23@8
+549s cur=glaze want=glaze gfor=23@6 next=23@6
+550s cur=glaze want=glaze gfor=23@4 next=23@4
+551s cur=glaze want=glaze gfor=23@2 next=23@2
+553s cur=glaze want=glaze gfor=23@0 next=23@0
+554s cur=glaze want=glaze gfor=- next=19@59
+556s cur=farm want=farm gfor=- next=19@55
+561s cur=farm want=glaze gfor=19@44 next=19@44
+562s cur=glaze want=glaze gfor=19@43 next=19@43
+563s cur=glaze want=glaze gfor=19@40 next=19@40
+564s cur=glaze want=glaze gfor=19@38 next=19@38
+565s cur=glaze want=glaze gfor=19@36 next=19@36
+566s cur=glaze want=glaze gfor=19@34 next=19@34
+567s cur=glaze want=glaze gfor=19@32 next=19@32
+568s cur=glaze want=glaze gfor=19@30 next=19@30
+570s cur=glaze want=glaze gfor=19@28 next=19@28
+571s cur=glaze want=glaze gfor=19@25 next=19@25
+572s cur=glaze want=glaze gfor=19@23 next=19@23
+573s cur=glaze want=glaze gfor=19@21 next=19@21
+574s cur=glaze want=glaze gfor=19@19 next=19@19
+575s cur=glaze want=glaze gfor=19@17 next=19@17
+576s cur=glaze want=glaze gfor=19@15 next=19@15
+577s cur=glaze want=glaze gfor=19@13 next=19@13
+578s cur=glaze want=glaze gfor=19@10 next=19@10
+579s cur=glaze want=glaze gfor=19@8 next=19@8
+580s cur=glaze want=glaze gfor=19@6 next=19@6
+581s cur=glaze want=glaze gfor=19@4 next=19@4
+582s cur=glaze want=glaze gfor=19@2 next=19@2
+583s cur=glaze want=glaze gfor=19@0 next=19@0
+584s cur=glaze want=glaze gfor=- next=1@3300
+586s cur=farm want=farm gfor=- next=1@3296	
+LOG
+13:50:16 team: farm
+14:02:02 team: glaze - station 17 finishes soon
+14:02:27 team: farm
+14:02:27 wax done on station 17: Mooncake Butter, no glaze (stack 150/150)
+14:03:07 team: glaze - station 23 finishes soon
+14:03:32 team: farm
+14:03:32 wax done on station 23: Mooncake Butter, no glaze (stack 150/150)
+14:03:38 team: glaze - station 19 finishes soon
+14:04:03 team: farm
+14:04:03 wax done on station 19: Mooncake Butter, no glaze (stack 150/150)
