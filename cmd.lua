@@ -1,13 +1,9 @@
---id:1797299508801
+--id:1797299521893
 --to:o_oFlame3
-local RS = game:GetService("ReplicatedStorage")
-local ok, s = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = ok and type(s) == "table" and (s.data or s) or {}
-local function dump(t, depth)
-  if type(t) ~= "table" then return tostring(t) end
-  if depth > 2 then return "{..}" end
-  local o, n = {}, 0
-  for k, v in pairs(t) do n = n + 1 if n > 14 then o[#o+1] = "..." break end o[#o+1] = tostring(k) .. "=" .. dump(v, depth + 1) end
-  return "{" .. table.concat(o, ",") .. "}"
+local o = {}
+for _, d in ipairs(workspace:GetDescendants()) do
+  if (d:IsA("SurfaceGui") or d:IsA("Model") or d:IsA("Folder")) and (d.Name:lower():find("leader") or d.Name:lower():find("derby") or d.Name:lower():find("board") or d.Name:lower():find("top")) then o[#o+1] = d:GetFullName() end
 end
-print(B.me, "BOARD", dump(d.board, 0):sub(1, 1500), "\nHALL", dump(d.hall, 0):sub(1, 600), "\nclan", d.clan and d.clan.name, "flags", dump(d.gw.derby.flags, 0))
+local pg = game.Players.LocalPlayer.PlayerGui
+for _, d in ipairs(pg:GetDescendants()) do if d:IsA("GuiObject") and d.Name:lower():find("derby") and #o < 60 then o[#o+1] = "PG:" .. d:GetFullName():sub(1, 120) end end
+print(B.me, #o, table.concat(o, "\n"):sub(1, 3000))
