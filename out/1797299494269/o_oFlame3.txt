@@ -1,0 +1,5 @@
+#1797299494269 o_oFlame3 OK in 0.20s
+o_oFlame3	TOP:	gs:table#0 stats:table#0 islandsSeen:boolean calls:table#0 tasks:table#0 lastWeek:table#0 weekly:table#0 board:table#0 gw:table#0 invites:table#0 help:table#0 clan:table#0 note:table#0 points:number loaded:boolean asks:table#0 votes:table#0 createCash:number hall:table#0 helpedOnce:boolean inClan:boolean bank:table#0 members:table#16 invitesOff:boolean req:table#0 history:table#2 createCredits:number week:table#0 createRobux:boolean goal:table#0 shop:table#0 bar:number	
+GW:	tip:boolean info:boolean derbyOn:boolean startsAt:number derby:table#0 week:number	
+DERBY:	heat:boolean win:boolean up:number leagueName:string racers:number mine:number endsAt:number flags:table#3 league:number standings:table#7 over:boolean mineK:table#0 points:table#30 down:number score:number
+o_oFlame3	mods		remotes	
