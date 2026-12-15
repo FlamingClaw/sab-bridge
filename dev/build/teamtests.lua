@@ -155,7 +155,7 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_GUILDSAVE = o.guildsave == true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
     SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -2462,6 +2462,21 @@ S.main_waxes_own = function()
   W.T.mainTick()
   expect(W.CFG.WaxOk and W.CFG.WaxOk.croissant == true, "the main waxes it here (stack full of them or not)")
   expect(W.given == nil, "no alt without a free station is given it to hold (" .. tostring(W.given) .. ")")
+end
+S.guild_save = function()
+  -- v95 (the user Dec 15 11:12-11:13): every account keeps its Guild Points - no donations, no shop buys
+  for _, me in ipairs({ "o_oFlame3", "FlamedYou2" }) do
+    local W = world({ me = me, guildsave = true })
+    local asked = 0
+    local orig = W.clan._props._invoke
+    W.clan._props._invoke = function(a, ...) if a ~= "state" then asked = asked + 1 end return orig(a, ...) end
+    W.T.clan.inClan = true
+    W.T.clan.bank = { bank = 0, up = {} }
+    W.CFG.GuildXpBuy = true
+    W.T.guildBank()
+    W.T.guildShop()
+    expect(asked == 0 and W.CFG.GuildXpBuy == false, me .. ": nothing donated or bought, XP buys off")
+  end
 end
 S.private_home = function()
   -- v83 (the user Dec 14 02:13): home = his private server; never a guild Islands trip or a teleport out
