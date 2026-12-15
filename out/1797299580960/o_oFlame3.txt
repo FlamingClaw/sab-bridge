@@ -1,0 +1,31 @@
+#1797299580960 o_oFlame3 OK in 0.05s
+o_oFlame3	Players.o_oFlame3.PlayerScripts.LocalScript.ClanHandler.Best	12778	
+local derby = GuildWeekly.derby
+local ModeDerby = Best:WaitForChild("ModeDerby")
+local u188 = UDim2.new(ModeDerby.Position.X.Scale + ModeDerby.Size.X.Scale + v1, 0, Position.Y.Scale, Position.Y.Offset)
+action = "best",
+level = {button = "ModeLevel", action = "levels", column = "Level", empty = "No guilds yet!"},
+derby = {
+button = "ModeDerby",
+action = "gw",
+column = "Derby Points",
+empty = "No guilds in the Derby yet this week. Play to put yours on the board!",
+if u194 == "derby" then
+local gw = u30.state.gw and u30.state.gw.derby
+local function paintLeague(a1, a2) -- Line: 131; upvalues: derby (val), u150 (val); types: a1: userdata, a2: number?
+local v1 = math.clamp(a2 or 1, 1, #derby.leagues)
+local v2 = derby.leagueColors[v1]
+League.LeagueName.Text = derby.leagues[v1]
+if v1 ~= "derby" then
+u30.invoke(u189[u26].action)
+u30.invoke(u189[u26].action, u189[u26].arg)
+local function paintDerby(a1)
+-- upvalues: ModeDerby (val), u156 (val), u188 (val), Position (val), u194 (ref), Best (val), paintModes (val)
+v1 = a1.gw.derbyOn == true
+ModeDerby.Visible = v1
+if not v1 and u194 == "derby" then
+-- upvalues: u30 (val), paintDerby (val), ModeDerby (val), u156 (val), u188 (val), Position (val), u194 (ref)
+u30.onChanged(paintDerby)
+v1 = state.gw.derbyOn == true
+ModeDerby.Visible = v1
+if not v1 and u194 == "derby" then
