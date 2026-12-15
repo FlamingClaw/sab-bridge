@@ -1,0 +1,15 @@
+#1797299594464 o_oFlame3 OK in 0.13s
+o_oFlame3	arg	top	keys	nextAt:number=1797299621,rows:table,mine:number=29	#rows	100	
+1: lg=2 c=27 co=7 nm=BXLeir183 tg=315 x=29 k=200000149937200000172597 s=1499372 lv=19 rank=1
+2: lg=2 c=28 co=8 nm=Claws tg=CLAWS x=28 k=200000118147900000121040 s=1181479 lv=19 rank=2
+3: lg=2 c=30 co=8 nm=Meowies tg=MEOW1 x=30 k=200000104300500000098895 s=1043005 lv=19 rank=3
+4: lg=2 c=29 co=7 nm=OS caras de cool tg=BURRO x=29 k=200000095850400000041149 s=958504 lv=18 rank=4
+5: lg=2 c=24 co=2 nm=SMISKI tg=SMSK x=30 k=200000083065600000067337 s=830656 lv=19 rank=5
+6: lg=2 c=19 co=5 nm=KIMCHI tg=KIM x=29 k=200000075762600000079328 s=757626 lv=18 rank=6
+7: lg=2 c=26 co=3 nm=Puffle's Pals tg=PUFF x=27 k=200000075737600000059129 s=757376 lv=15 rank=7
+8: lg=2 c=26 co=3 nm=Secret Haven tg=SAVE x=26 k=200000069003700000077996 s=690037 lv=18 rank=8
+9: lg=2 c=26 co=3 nm=Miku Enthusiasts tg=39X x=26 k=200000067181200000037661 s=671812 lv=17 rank=9
+10: lg=2 c=24 co=6 nm=Cozy Corner tg=COZY x=27 k=200000066365400000075810 s=663654 lv=17 rank=10
+11: lg=2 c=23 co=2 nm=WHEELCHAIR tg=LOCK x=27 k=200000063390500000076370 s=633905 lv=18 rank=11
+12: lg=2 c=10 co=4 nm=SQUEEZY tg=PLUTO x=20 k=200000056853500000038315 s=568535 lv=14 rank=12
+29: lg=2 c=16 co=1 nm=KIMCHI JR tg=KIM x=23 k=200000033128800000052189 s=331288 lv=16 rank=29
