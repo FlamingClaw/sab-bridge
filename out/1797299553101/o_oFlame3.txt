@@ -1,0 +1,5 @@
+#1797299553101 o_oFlame3 OK in 0.46s
+o_oFlame3	best	->	{data={nextAt=1797299608,rows={1={..},2={..},3={..},4={..},5={..},6={..},..+},mine=16},ok=true}
+o_oFlame3	best,derby	->	{data={nextAt=1797299608,rows={1={..},2={..},3={..},4={..},5={..},6={..},..+},mine=16},ok=true}
+o_oFlame3	derby	->	{ok=false}
+o_oFlame3	best,Derby	->	{data={nextAt=1797299608,rows={1={..},2={..},3={..},4={..},5={..},6={..},..+},mine=16},ok=true}
