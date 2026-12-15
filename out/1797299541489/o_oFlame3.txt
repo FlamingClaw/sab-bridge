@@ -1,0 +1,11 @@
+#1797299541489 o_oFlame3 OK in 1.00s
+o_oFlame3	best -> data:table#0,ok:boolean=true
+derbyBest -> ok:boolean=false
+bestDerby -> ok:boolean=false
+derbyTop -> ok:boolean=false
+derbyboard -> ok:boolean=false
+derbyBoard -> ok:boolean=false
+derbyLeaders -> ok:boolean=false
+topDerby -> ok:boolean=false
+derbyLb -> ok:boolean=false
+derbybest -> ok:boolean=false
