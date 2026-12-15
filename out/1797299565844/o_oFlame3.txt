@@ -1,0 +1,92 @@
+#1797299565844 o_oFlame3 OK in 0.13s
+o_oFlame3	#rows	100	mine	16	
+1: c=27 co=7 id=bf497f215f1e nm=BXLeir183 tg=315 x=29 b=5.272936990101791e+32 lv=19 em=c:4788466659 rank=1
+2: c=19 co=5 id=30ae659963b9 nm=KIMCHI tg=KIM x=29 b=3.543113103289855e+32 lv=18 em=c:122584093778506 rank=2
+3: c=26 co=1 id=7b54abbe6303 nm=Kryptonites tg=KTS x=27 b=3.461755176608918e+32 lv=18 em=c:94371546797796 rank=3
+14: c=25 co=1 id=1cb93c7a0aca nm=Thug cats tg=THUGS x=27 b=2.6415311325750055e+31 lv=15 em=c:15792636540 rank=14
+15: c=18 co=7 id=cfec8d1ced76 nm=Cocoas & Caramelos tg=COCA x=22 b=2.218137107348945e+31 lv=16 em=5 rank=15
+16: c=16 co=1 id=e2cb0887efb1 nm=KIMCHI JR tg=KIM x=23 b=1.9168256158132223e+31 lv=16 em=c:126034595709022 rank=16
+17: c=26 co=3 id=20d3d01bc3ed nm=Secret Haven tg=SAVE x=26 b=1.852343114777233e+31 lv=18 em=c:1163229330 rank=17
+18: c=3 co=3 id=e37a4e86cf65 nm=Silver Flames tg=SILVR x=20 b=1.7835704401037582e+31 lv=9 em=c:114076915474926 rank=18
+19: c=29 co=7 id=d78011a1b3da nm=OS caras de cool tg=BURRO x=29 b=1.4806389191109485e+31 lv=18 em=c:13822589838 rank=19
+20: c=21 co=8 id=13e52512f559 nm=Future tg=FTR x=21 b=1.383082381532191e+31 lv=12 em=c:6050149849 rank=20
+21: c=21 co=3 id=1a39ae78f886 nm=Oof tg=OOF x=22 b=1.2837841299392983e+31 lv=17 em=c:8223968028 rank=21
+22: c=24 co=6 id=87b6ef247474 nm=Cozy Corner tg=COZY x=27 b=1.2069306549281675e+31 lv=17 em=c:7239070463 rank=22
+23: c=22 co=4 id=5b8daccabb36 nm=Family tg=FAM-V x=24 b=1.037551102831549e+31 lv=18 em=4 rank=23
+24: c=22 co=3 id=4377f9cb684f nm=sugarmoon tg=SUGAR x=22 b=9.982981085736906e+30 lv=15 em=c:139279224509809 rank=24
+25: c=23 co=6 id=6d937c843e87 nm=Big Back Gang tg=BBG x=23 b=9.965356860676037e+30 lv=17 em=5 rank=25
+26: c=25 co=3 id=b0276ed8f224 nm=Chuy and Madoka lovers tg=JR<3 x=25 b=9.35571796648462e+30 lv=17 em=c:117864903542740 rank=26
+27: c=21 co=6 id=9a1df0fb3658 nm=Pillow Time tg=LAC3 x=21 b=9.295671679845548e+30 lv=17 em=6 rank=27
+28: c=20 co=7 id=67b2db192d52 nm=CDJK tg=CDJ x=20 b=8.883976151229152e+30 lv=16 em=7 rank=28
+29: c=7 co=3 id=25079a925f2e nm=Kawaii tg=CUTE x=20 b=8.474937261422412e+30 lv=12 em=c:138512662224874 rank=29
+30: c=25 co=4 id=340ed0fbd67e nm=会猫叫 tg=KITTY x=25 b=8.267930736704367e+30 lv=18 em=c:87858266071739 rank=30
+31: c=29 co=1 id=8198601914a2 nm=SIDEQUEST tg=SDQ x=29 b=8.226507000027065e+30 lv=19 em=c:95120989448580 rank=31
+32: c=27 co=3 id=a6613b723e17 nm=StackingButters tg=SBS x=27 b=8.223492099721289e+30 lv=17 em=c:70961991124650 rank=32
+33: c=26 co=3 id=efad90d1d50e nm=Miku Enthusiasts tg=39X x=26 b=7.619653227113231e+30 lv=17 em=c:89904931404169 rank=33
+34: c=21 co=6 id=4f4564b4519b nm=buddymoon tg=O_O x=21 b=7.313733219873612e+30 lv=17 em=6 rank=34
+35: c=26 co=6 id=c11791e2671c nm=wiwiwi tg=BAOS x=26 b=6.347114799245604e+30 lv=18 em=c:112427935332809 rank=35
+36: c=22 co=1 id=4367f60060b3 nm=Ribbons n Kittens tg=BBY<3 x=22 b=5.947302935838732e+30 lv=16 em=c:9665036864 rank=36
+37: c=19 co=6 id=e7d26eeee665 nm=うさぎ tg=USAGI x=20 b=5.627005322857241e+30 lv=8 em=c:121179018311526 rank=37
+38: c=24 co=4 id=9f135b4b3bd8 nm=QUEENS EMPIRE tg=CR0WN x=24 b=5.0473441162645014e+30 lv=16 em=c:91443599899640 rank=38
+39: c=27 co=3 id=d76c7d2d45aa nm=Decay of Angels tg=CIEL x=27 b=4.785685444374599e+30 lv=20 em=11 rank=39
+40: c=24 co=1 id=caac79fd8171 nm=Squish tg=BUTR x=24 b=4.5700981701116327e+30 lv=17 em=c:10891594364 rank=40
+41: c=19 co=3 id=4b183a5d4e91 nm=Rats Corp tg=LAB x=24 b=4.499181416286482e+30 lv=18 em=c:3204279122 rank=41
+42: c=20 co=3 id=6887f67374a8 nm=SuperSparkles tg=EBS x=20 b=4.323045141276164e+30 lv=15 em=c:88972886712403 rank=42
+43: c=21 co=6 id=4438d539070d nm=오레와 꽁! tg=GON x=25 b=4.243736584448832e+30 lv=17 em=c:108095950040275 rank=43
+44: c=18 co=3 id=7a3134339b95 nm=Golden tg=311 x=20 b=4.162021803114466e+30 lv=14 em=c:17245108282 rank=44
+45: c=22 co=1 id=092a77f9f6de nm=SWAG tg=SWAG x=22 b=3.7488855346069083e+30 lv=16 em=c:10124828198 rank=45
+46: c=22 co=7 id=18b5c04bd105 nm=仲良し tg=TOMO x=22 b=3.6836359369447154e+30 lv=14 em=c:104804534546843 rank=46
+47: c=17 co=2 id=ce43551e2354 nm=ButterCreamPuffs tg=PUFFS x=20 b=3.623292709867807e+30 lv=11 em=c:87125445349891 rank=47
+48: c=24 co=1 id=1d1ef50f5b95 nm=clan de mamasita tg=MAA x=24 b=3.5876121312776957e+30 lv=15 em=c:9066476367 rank=48
+49: c=3 co=4 id=80b1de2e509f nm=SHARKZ tg=SKZ x=20 b=3.568961943970244e+30 lv=2 em=c:137950974191598 rank=49
+50: c=21 co=1 id=f9ca5df7d25a nm=4taraxi4 tg=4TX x=21 b=3.5229635543715123e+30 lv=14 em=c:122041283587979 rank=50
+51: c=20 co=1 id=a616d2961c74 nm=Ooo tg=001 x=20 b=3.2682941370461866e+30 lv=11 em=c:115662654352991 rank=51
+52: c=19 co=1 id=0ecccf298d86 nm=Vintesque tg=ESQ x=21 b=2.990104305926042e+30 lv=17 em=c:14801257691 rank=52
+53: c=24 co=1 id=08548636fda1 nm=MAKANAN BERACUN GRATIS tg=MBG x=25 b=2.911371597734959e+30 lv=16 em=10 rank=53
+54: c=6 co=4 id=f826174cd031 nm=SuperPrettyGirls tg=SPG x=20 b=2.8929153028819286e+30 lv=11 em=c:84090076077744 rank=54
+55: c=17 co=1 id=2fd48f89d7e2 nm=Shiba tg=SHB x=23 b=2.823721619703942e+30 lv=15 em=c:130742397 rank=55
+56: c=19 co=1 id=daa85a95d9b5 nm=Cross tg=CROSS x=22 b=2.7226880182959455e+30 lv=18 em=c:11767037107 rank=56
+57: c=10 co=4 id=2de18a5658c7 nm=SQUEEZY tg=PLUTO x=20 b=2.681085198013569e+30 lv=14 em=11 rank=57
+58: c=20 co=3 id=1233b6cfb5e4 nm=Squishin tg=SQUIC x=20 b=2.5532301348776716e+30 lv=15 em=c:78704196850357 rank=58
+59: c=24 co=6 id=34f7c8721977 nm=C+N foreverrr tg=BABY x=26 b=2.484595507956318e+30 lv=17 em=8 rank=59
+60: c=21 co=6 id=d504cf14704e nm=DrAgoN tg=RAWR x=23 b=2.4288793303219953e+30 lv=18 em=c:129030194430918 rank=60
+61: c=26 co=1 id=f3cb501dee56 nm=ButtersPros tg=LLOLL x=26 b=2.412753085311126e+30 lv=18 em=5 rank=61
+62: c=22 co=2 id=39622cc8ab5a nm=angel's pantry tg=MILKI x=22 b=2.3370108456138555e+30 lv=18 em=c:70731178451886 rank=62
+63: c=20 co=5 id=4971895e5744 nm=YESSIR tg=YEEEP x=20 b=2.308673656986069e+30 lv=17 em=5 rank=63
+64: c=20 co=1 id=bc4c9ed53d07 nm=ghostlyheart tg=505 x=20 b=2.137966400695855e+30 lv=12 em=c:85889421958676 rank=64
+65: c=16 co=8 id=16c004aa1ad0 nm=Люблю мэдкида tg=MEOW x=20 b=2.024736659751755e+30 lv=15 em=8 rank=65
+66: c=19 co=3 id=e493c5831c73 nm=따알기 tg=DDG x=20 b=1.992840162008986e+30 lv=15 em=3 rank=66
+67: c=10 co=5 id=e0a39361bb24 nm=madeleines tg=MDL x=20 b=1.9646204036226644e+30 lv=13 em=c:125229988615220 rank=67
+68: c=21 co=1 id=4d3821cbe53e nm=TINY MENACE tg=TINY x=21 b=1.9606620142139375e+30 lv=15 em=c:84833694649541 rank=68
+69: c=18 co=1 id=c550244998b2 nm=FIH tg=FISHI x=24 b=1.9184124542902222e+30 lv=16 em=c:9400392164 rank=69
+70: c=26 co=6 id=e00f65b0a40d nm=Away From Keyboard tg=AFK x=26 b=1.8403626005117964e+30 lv=16 em=c:104943208056995 rank=70
+71: c=24 co=1 id=3f7a4fd2c707 nm=LITERATURE-CLUB tg=POEMS x=24 b=1.772055039613482e+30 lv=18 em=c:2325438230 rank=71
+72: c=3 co=4 id=b2f93075bd18 nm=도.고.햄 tg=JUST3 x=20 b=1.751378448295893e+30 lv=10 em=12 rank=72
+73: c=23 co=2 id=9fd4fc5f2bfa nm=UwU tg=MEOW x=23 b=1.74743136706035e+30 lv=15 em=c:121384495121692 rank=73
+74: c=12 co=3 id=5bc107a68a4d nm=Secret Alliance tg=101 x=20 b=1.6961127007106764e+30 lv=13 em=c:139075603088242 rank=74
+75: c=20 co=1 id=9680b23dfaa1 nm=Meow Meow tg=KITTY x=21 b=1.6841988588784078e+30 lv=10 em=c:87736762278136 rank=75
+76: c=4 co=1 id=3ffeda687600 nm=NovaPalace tg=NOVA x=20 b=1.6297425306344424e+30 lv=8 em=c:98565218633935 rank=76
+77: c=20 co=3 id=3b2bdfb2c4a9 nm=forsaken tg=SAKE x=20 b=1.4627173323143812e+30 lv=8 em=11 rank=77
+78: c=22 co=1 id=513901d15f24 nm=O.F.L. tg=TS4 x=22 b=1.45848932974522e+30 lv=14 em=c:18687573589 rank=78
+79: c=26 co=3 id=91a758336534 nm=Lovely Muffins tg=LOVE x=26 b=1.454905376618844e+30 lv=17 em=4 rank=79
+80: c=22 co=2 id=407c4dfbc148 nm=SP5DER tg=YSL x=24 b=1.4016328509101227e+30 lv=18 em=c:71591296310863 rank=80
+81: c=5 co=8 id=7718725c3809 nm=환 ! 길드원 모집중 ! � tg=U3U x=20 b=1.3828772362981857e+30 lv=9 em=6 rank=81
+82: c=23 co=6 id=24568f775082 nm=Cuqui tg=CUQUI x=23 b=1.37998063876077e+30 lv=15 em=6 rank=82
+83: c=20 co=5 id=2c501db34501 nm=cece's cookies tg=CECE x=20 b=1.3611682426320958e+30 lv=16 em=5 rank=83
+84: c=24 co=4 id=80f77ecec40a nm=Sanrio. tg=CACHO x=25 b=1.332431928293548e+30 lv=16 em=c:80163401965305 rank=84
+85: c=18 co=6 id=4446f1143cc7 nm=Zazza tg=MWA x=23 b=1.3052834502802017e+30 lv=16 em=c:9504548163 rank=85
+86: c=12 co=6 id=a2f2f174d1b8 nm=& Friends tg=NABI x=25 b=1.2951911422303757e+30 lv=17 em=c:2730224351 rank=86
+87: c=24 co=2 id=b4ffffcaaab5 nm=Sweet Dream tg=BEAM x=25 b=1.2920750845983938e+30 lv=17 em=c:116697812413987 rank=87
+88: c=11 co=5 id=d033920bc61b nm=Tomato Destroyers tg=CHEN x=20 b=1.2202468920594247e+30 lv=11 em=5 rank=88
+89: c=21 co=6 id=c7009f5f4d21 nm=0x0 tg=0X0 x=21 b=1.1945706551895745e+30 lv=17 em=c:71297624914274 rank=89
+90: c=21 co=2 id=f581082b217f nm=queen aksha tg=AKSHA x=21 b=1.1928481991578695e+30 lv=15 em=10 rank=90
+91: c=20 co=8 id=5dfdf6126ac4 nm=SKYFALL tg=007 x=22 b=1.1588300049233457e+30 lv=17 em=8 rank=91
+92: c=1 co=1 id=1b9746d62255 nm=fark up tg=123 x=20 b=1.1416145094295795e+30 lv=3 em=c:5399142179 rank=92
+93: c=23 co=6 id=7ba067c930c5 nm=Butter Baddies tg=BAD-E x=23 b=1.0924757878935067e+30 lv=18 em=c:102847393305807 rank=93
+94: c=21 co=1 id=d9fc49c84f6a nm=Maria016 tg=FOA x=21 b=1.0896864498234313e+30 lv=13 em=1 rank=94
+95: c=18 co=8 id=1dd13b3354e4 nm=SKZOO tg=SKZ x=20 b=1.0653690403079338e+30 lv=15 em=c:133619714788474 rank=95
+96: c=16 co=3 id=cfec868f53a8 nm=RÊAPËRS tg=SWAG x=22 b=1.0629706420289804e+30 lv=15 em=c:129654990203806 rank=96
+97: c=23 co=3 id=1f03e5a25695 nm=GULU GULU tg=GULU x=25 b=1.051201399058699e+30 lv=16 em=c:99332975645888 rank=97
+98: c=26 co=6 id=9abee88b1953 nm=lost in heaven tg=HVN x=26 b=9.934231698590806e+29 lv=18 em=c:108866480974033 rank=98
+99: c=21 co=1 id=2356fdab3010 nm=The Hot Dawgs tg=THD x=21 b=9.558575912034597e+29 lv=16 em=c:11184326454 rank=99
+100: c=21 co=2 id=4c26de35bbf4 nm=butters tg=BTRS x=24 b=9.150690849264543e+29 lv=17 em=c:103138991159985 rank=100
