@@ -1,0 +1,4 @@
+#1797299508801 o_oFlame3 OK in 0.13s
+o_oFlame3	BOARD	{s={},posted=false}	
+HALL	{mine=MooncakeButter,fromLevel=15,floor=5,inHall=0,bank={1={max=10,id=members,lv=3,art=rbxassetid://107815822450104,text=Member Slots},2={max=5,id=luck,lv=3,art=rbxassetid://90529244601029,text=Guild Luck},3={max=5,id=money,lv=4,art=rbxassetid://116336617092152,text=Guild Money},4={max=5,id=wax,lv=3,art=rbxassetid://116561700607683,text=Guild Wax},5={max=5,id=glaze,lv=3,art=rbxassetid://125276345739641,text=Guild Glaze}},level=16,best={1={u=3992986903,p=1.953125e+25,b=MooncakeButter,n=pppartytimee},2={u=5507762954,p=1.953125e+25,b=MooncakeButter,n=PremiumCurry},3={u=8027318236,p=1.953125e+25,b	
+clan	KIMCHI JR	flags	{1={got=true,icon=💵,at=3300},2={got=true,icon=🧪,at=8800},3={got=true,icon=🍀,at=17600}}
