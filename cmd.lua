@@ -1,8 +1,10 @@
---id:1797299565844
+--id:1797299580960
 --to:o_oFlame3
-local R = game.ReplicatedStorage.Remotes.ClanRequest
-local ok, r = pcall(function() return R:InvokeServer("best") end)
-local rows = r.data.rows
+local LP = game.Players.LocalPlayer
+local ch = LP.PlayerScripts:FindFirstChild("ClanHandler", true)
+local s = ch and ch:FindFirstChild("Best", true)
+local ok, src = pcall(decompile, s)
+src = tostring(src)
 local o = {}
-for i, row in ipairs(rows) do if i <= 3 or i >= 14 then local k = {} for a, v in pairs(row) do k[#k+1] = a .. "=" .. tostring(v):sub(1, 30) end o[#o+1] = i .. ": " .. table.concat(k, " ") end end
-print(B.me, "#rows", #rows, "mine", r.data.mine, "\n" .. table.concat(o, "\n"))
+for line in src:gmatch("[^\n]+") do if line:find("action") or line:find("Derby") or line:find("derby") then o[#o+1] = line:gsub("^%s+", ""):sub(1, 140) end end
+print(B.me, s and s:GetFullName(), #src, "\n" .. table.concat(o, "\n"):sub(1, 3000))
