@@ -1,8 +1,5 @@
---id:1797315412631
+--id:1797315466386
 --to:FlamedYou2
-local MS = game:GetService("MarketplaceService")
 local LP = game.Players.LocalPlayer
-local id = 3717502631 -- MoneyMultTiers[3] = 7x (skipping 4x)
-local okI, info = pcall(function() return MS:GetProductInfo(id, Enum.InfoType.Product) end)
-local ok, err = pcall(function() MS:PromptProductPurchase(LP, id) end)
-print(B.me, "prompt 7x", ok, tostring(err), "| price", okI and info and info.PriceInRobux, "name", okI and info and info.Name, "| level now", LP:GetAttribute("MoneyMultLevel"))
+local a = {} for k, v in pairs(LP:GetAttributes()) do if k:lower():find("mult") or k:lower():find("money") then a[#a+1] = k .. "=" .. tostring(v) end end
+print(B.me, table.concat(a, " "), "| income", LP:GetAttribute("IncomePerSecond"))
