@@ -1,11 +1,8 @@
---id:1797299541489
+--id:1797299553101
 --to:o_oFlame3
 local R = game.ReplicatedStorage.Remotes.ClanRequest
-local o = {}
-for _, a in ipairs({"best", "derbyBest", "bestDerby", "derbyTop", "derbyboard", "derbyBoard", "derbyLeaders", "topDerby", "derbyLb", "derbybest"}) do
-  local ok, r = pcall(function() return R:InvokeServer(a) end)
-  local t = ok and type(r) == "table" and r or nil
-  local desc = t and (function() local k = {} for x, v in pairs(t) do k[#k+1] = tostring(x) .. ":" .. type(v) .. (type(v) == "table" and ("#" .. #v) or ("=" .. tostring(v):sub(1, 40))) end return table.concat(k, ",") end)() or tostring(r):sub(1, 60)
-  o[#o+1] = a .. " -> " .. desc
+local function d(t, depth) if type(t) ~= "table" then return tostring(t) end if depth > 2 then return "{..}" end local o, n = {}, 0 for k, v in pairs(t) do n = n + 1 if n > 6 then o[#o+1] = "..+" break end o[#o+1] = tostring(k) .. "=" .. d(v, depth + 1) end return "{" .. table.concat(o, ",") .. "}" end
+for _, a in ipairs({ {"best"}, {"best", "derby"}, {"derby"}, {"best", "Derby"} }) do
+  local ok, r = pcall(function() return R:InvokeServer(table.unpack(a)) end)
+  print(B.me, table.concat(a, ","), "->", d(r, 0):sub(1, 700))
 end
-print(B.me, table.concat(o, "\n"))
