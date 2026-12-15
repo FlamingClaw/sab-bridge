@@ -1,11 +1,6 @@
---id:1797317777860
---to:FlamedYou2
-local MS = game:GetService("MarketplaceService")
-local LP = game.Players.LocalPlayer
-local id = 3718895887 -- ShopProducts.GiftMoneyMult[2] = the 4x gift
-pcall(function() game.ReplicatedStorage.Remotes.PromptGift:FireServer("MoneyMult", 8027318236) end) -- target: Spiked
-task.wait(1.5)
-pcall(function() game:GetService("GuiService"):ClearError() end)
-local okI, info = pcall(function() return MS:GetProductInfo(id, Enum.InfoType.Product) end)
-local ok, err = pcall(function() MS:PromptProductPurchase(LP, id) end)
-print(B.me, "4x gift prompt", ok, tostring(err), "| product:", okI and info.Name, okI and info.PriceInRobux)
+--id:1797354818368
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/c8c6713/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
