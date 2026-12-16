@@ -1,9 +1,9 @@
---id:1797393020700
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+--id:1797393047023
+--to:o_oFlame3
 local LP = game.Players.LocalPlayer
-local a = {}
-for k, v in pairs(LP:GetAttributes()) do local l = k:lower() if l:find("board") or l:find("time") or l:find("play") or l:find("hour") or l == "moneymult" then a[#a+1] = k .. "=" .. tostring(v) end end
-table.sort(a)
-local ls = LP:FindFirstChild("leaderstats") local st = {}
-if ls then for _, v in ipairs(ls:GetChildren()) do st[#st+1] = v.Name .. "=" .. tostring(v.Value) end end
-print(B.me, LP.DisplayName, "|", table.concat(a, " "), "| ls:", table.concat(st, " "))
+local o = {}
+for k, v in pairs(LP:GetAttributes()) do if type(v) == "number" and v > 3600 and v < 1e8 then o[#o+1] = k .. "=" .. v end end
+for _, f in ipairs(LP:GetChildren()) do if f:IsA("ValueBase") then o[#o+1] = "child:" .. f.Name .. "=" .. tostring(f.Value) end end
+local pg = LP.PlayerGui
+for _, d in ipairs(pg:GetDescendants()) do if d:IsA("TextLabel") then local t = d.Text:lower() if t:find("played") or t:find("hours") or t:find("time spent") then o[#o+1] = "gui:" .. d:GetFullName():sub(-60) .. "=" .. d.Text:sub(1, 60) end end end
+print(B.me, table.concat(o, " | "):sub(1, 1800))
