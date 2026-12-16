@@ -1,0 +1,17 @@
+#1797393020700 FlamedYou2 OK in 0.00s
+FlamedYou2	PremiumCurry	|	BoardHideAt=0 BoardHideEver=false BoardHideOn=false BoardPlaceMoney=732 BoardPlaceStackIncome=0 BoardValueMoney=2.144612418778534e+29 BoardValueStackIncome=7.473958333333322e+23 MoneyMult=7	| ls:	Money=$214.461Oc
+
+#1797393020700 Lightning_God121 OK in 0.00s
+Lightning_God121	Axilomary	|	BoardHideAt=0 BoardHideEver=false BoardHideOn=false BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=9.326780079175896e+28 BoardValueStackIncome=2.1549479166666622e+23 MoneyMult=2	| ls:	Money=$93.267Oc
+
+#1797393020700 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	PINKYSAYSG	|	BoardHideAt=0 BoardHideEver=false BoardHideOn=false BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=8.605990591943572e+28 BoardValueStackIncome=2.1354166666666634e+23 MoneyMult=2	| ls:	Money=$86.059Oc
+
+#1797393020700 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	Spiked	|	BoardHideAt=0 BoardHideEver=false BoardHideOn=false BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=4.092154260296621e+28 BoardValueStackIncome=1.061197916666665e+23 MoneyMult=1	| ls:	Money=$40.921Oc
+
+#1797393020700 o_oFlame3 OK in 0.00s
+o_oFlame3	Dee	|	BoardHideAt=1797171954 BoardHideEver=true BoardHideOn=false BoardPlaceMoney=120 BoardPlaceStackIncome=171 BoardValueMoney=6.163637770795766e+30 BoardValueStackIncome=1.108398437500001e+25 MoneyMult=50	| ls:	Money=$6.163N
+
+#1797393020700 trashgame6o9 OK in 0.00s
+trashgame6o9	trashgame6o9	|	BoardHideAt=0 BoardHideEver=false BoardHideOn=false BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=8.968356663308776e+28 BoardValueStackIncome=2.024739583333328e+23 MoneyMult=2	| ls:	Money=$89.683Oc
