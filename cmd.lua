@@ -1,9 +1,9 @@
---id:1797393047023
+--id:1797393063115
 --to:o_oFlame3
-local LP = game.Players.LocalPlayer
+local R = game.ReplicatedStorage.Remotes.ClanRequest
+local ok, s = pcall(function() return R:InvokeServer("state") end)
+local d = ok and (s.data or s) or {}
+local mem = (d.clan and d.clan.members) or d.members or {}
 local o = {}
-for k, v in pairs(LP:GetAttributes()) do if type(v) == "number" and v > 3600 and v < 1e8 then o[#o+1] = k .. "=" .. v end end
-for _, f in ipairs(LP:GetChildren()) do if f:IsA("ValueBase") then o[#o+1] = "child:" .. f.Name .. "=" .. tostring(f.Value) end end
-local pg = LP.PlayerGui
-for _, d in ipairs(pg:GetDescendants()) do if d:IsA("TextLabel") then local t = d.Text:lower() if t:find("played") or t:find("hours") or t:find("time spent") then o[#o+1] = "gui:" .. d:GetFullName():sub(-60) .. "=" .. d.Text:sub(1, 60) end end end
-print(B.me, table.concat(o, " | "):sub(1, 1800))
+for _, m in pairs(mem) do if type(m) == "table" and (m.n == "o_oFlame3" or m.name == "o_oFlame3" or o[1] == nil) then local k = {} for a, v in pairs(m) do k[#k+1] = a .. "=" .. tostring(v):sub(1, 30) end o[#o+1] = table.concat(k, " ") end end
+print(B.me, "#members", #mem, "\n" .. table.concat(o, "\n"):sub(1, 1500))
