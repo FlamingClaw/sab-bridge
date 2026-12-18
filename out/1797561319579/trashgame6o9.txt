@@ -1,0 +1,9 @@
+#1797561319579 trashgame6o9 OK in 2.18s
+[SaveWatch] Ready. Press Snapshot right before you leave.
+[SaveWatch] Snapshot: 109 values. Now leave, rejoin, and press Compare (it also runs by itself on rejoin).
+trashgame6o9	SNAPSHOT	109	| session	4C4DB846
+[SaveWatch] SAME SESSION as the snapshot. Rejoin first; right now this only shows what changed while you played.
+
+trashgame6o9	COMPARE	SAME SESSION as the snapshot. Rejoin first; right now this only shows what changed while you played.
+trashgame6o9	down	0	up	0	other	0	missing	0	ignored	0
+trashgame6o9	PetsData normalized	json:{arriving:{},discovered:{1:"Unicorn",10:"Jellyfish",11:"Tiger",12:"StarWhale",13:"Kangaroo",14:"Goldfish",15:"Eagle",16:"BobaAxolotl",17:"NebulaSeahorse",1
