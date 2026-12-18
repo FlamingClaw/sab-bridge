@@ -1,4 +1,4 @@
---id:1797558700000
+--id:1797559300000
 --to:trashgame6o9
 local E=game:GetService("ReplicatedStorage").Remotes.EditStack
 local function rd() local o,r=pcall(E.InvokeServer,E,"State",nil) return o and r and r.state end
