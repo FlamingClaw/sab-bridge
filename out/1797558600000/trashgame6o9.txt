@@ -1,0 +1,2 @@
+#1797558600000 trashgame6o9 COMPILE ERROR
+cmd1797558600000:7: Expected identifier when parsing expression, got <eof>
