@@ -1,0 +1,8 @@
+#1797554900000 trashgame6o9 OK in 4.26s
+trashgame6o9	CTRL team1 before:	farm
+trashgame6o9	CTRL after ZZZ:	ZZZ
+trashgame6o9	CTRL settings before:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	CTRL after GraphicsMode=Low:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	POISON team1:	ZZZ	| len	3
+trashgame6o9	POISON settings:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	done
