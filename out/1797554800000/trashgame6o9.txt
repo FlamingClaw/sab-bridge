@@ -1,0 +1,7 @@
+#1797554800000 trashgame6o9 OK in 1.80s
+trashgame6o9	PetsData type:	string	| team1 now:	farm	| len	4
+trashgame6o9	after 255 -> team1:	farm	| len	4
+trashgame6o9	settings now:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	after GraphicsMode<-workspace:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	after SoundEffects<-255:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	done
