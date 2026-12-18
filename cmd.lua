@@ -1,28 +1,31 @@
---id:1797554200000
+--id:1797554300000
 --to:trashgame6o9
 local G, LP = getgenv(), game:GetService("Players").LocalPlayer
 local R = game:GetService("ReplicatedStorage").Remotes
-for _, n in ipairs({"GiveSquishy","GiftLookup","GiftTariff","PromptGift","SaveSetting","EditStack","TradeRequest","TradeEvent","AfkRejoin","PetRequest","AddSquishyToStack","UpdateSquishyStack","ThrowSquishy"}) do
-  local r = R:FindFirstChild(n)
-  print(B.me, "cls", n, r and r.ClassName or "MISSING")
-end
-local function call(name, ...)
-  local r = R:FindFirstChild(name)
-  if not r then return false, "missing" end
-  if r:IsA("RemoteFunction") then return pcall(r.InvokeServer, r, ...) end
-  return pcall(r.FireServer, r, ...)
-end
-local ok, st = call("EditStack", "State", nil)
-print(B.me, "EditStack ret", type(st), ok, "|", ok and B.ser(st, 3, 20) or tostring(st):sub(1, 300))
-local p = G.SAB and G.SAB.PF
-print(B.me, "PF", type(p))
-if type(p) == "table" then
-  local t = {}
-  for k in pairs(p) do t[#t + 1] = tostring(k) end
-  table.sort(t)
-  print(B.me, "PF keys", table.concat(t, " "))
-end
-local ok2, gl = call("GiftLookup", "FlamedYou2")
-print(B.me, "GiftLookup", ok2, "|", ok2 and B.ser(gl, 3, 12) or tostring(gl):sub(1, 200))
-local ok3, tr = call("GiftTariff")
-print(B.me, "GiftTariff", ok3, "|", ok3 and B.ser(tr, 3, 12) or tostring(tr):sub(1, 200))
+local ok, st = pcall(R.EditStack.InvokeServer, R.EditStack, "State", nil)
+local s = (ok and st and st.state) or {}
+print(B.me, "cap", tostring(s.capacity), "| pantrySize", tostring(s.pantry and s.pantry.size))
+print(B.me, "entry1", B.ser(s.entries and s.entries[1], 4, 30))
+print(B.me, "pantry", B.ser(s.pantry, 4, 20))
+print(B.me, "stored1", B.ser(s.stored and s.stored[1], 4, 30))
+local attrs = {}
+for k, v in pairs(LP:GetAttributes()) do attrs[#attrs + 1] = k .. "=" .. tostring(v) end
+table.sort(attrs)
+print(B.me, "myattrs", table.concat(attrs, " "))
+local old
+old = hookmetamethod(game, "__namecall", function(self, ...)
+  local m = getnamecallmethod()
+  if (m == "FireServer" or m == "InvokeServer") and typeof(self) == "Instance" then
+    local nm = self.Name
+    if nm == "GiveSquishy" or nm == "SaveSetting" or nm == "PromptGift" or nm == "GiftTariff" or nm == "GiftReceived" then
+      local a = table.pack(...)
+      local t = {}
+      for i = 1, a.n do t[i] = B.ser(a[i], 3, 10) end
+      print(B.me, "HOOK", m, nm, "|", table.concat(t, " , "))
+    end
+  end
+  return old(self, ...)
+end)
+print(B.me, "hooks armed - gift one butter manually now")
+task.wait(75)
+print(B.me, "hooks done")
