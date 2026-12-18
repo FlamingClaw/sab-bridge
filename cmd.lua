@@ -1,16 +1,11 @@
---id:1797559400000
+--id:1797559500000
 --to:trashgame6o9
-local E=game:GetService("ReplicatedStorage").Remotes.EditStack
-local function rd() local o,r=pcall(E.InvokeServer,E,"State",nil) return o and r and r.state end
-local acts={"Edit","Save","Write","Apply","Update","Commit","Push","Set"}
-for _,a in ipairs(acts) do
-local s=rd()
-table.insert(s.entries,{name="Z"..a,glaze="",limited=false,perSecond=1,refund=1})
-pcall(E.InvokeServer,E,a,s)
-local x=rd()
-print(B.me,a,x and #x.entries) end
-local s=rd()
-table.insert(s.entries,{name="Zbare",glaze="",limited=false,perSecond=1,refund=1})
-pcall(E.InvokeServer,E,s)
-local y=rd()
-print(B.me,"bare",y and #y.entries)
+local R=game:GetService("ReplicatedStorage").Remotes
+local ok,r=pcall(R.PetRequest.InvokeServer,R.PetRequest,"wish","\255")
+print(B.me,"wish",ok,B.ser(r,4,20))
+local w={UpdateSquishyStack=1,AddSquishyToStack=1,ThrowSquishy=1,EditStack=1,FinishSquishy=1}
+local old
+old=hookmetamethod(game,"__namecall",function(self,...) local m=getnamecallmethod() if m=="FireServer" and typeof(self)=="Instance" and w[self.Name] then local a=table.pack(...) local t={} for i=1,a.n do t[i]=B.ser(a[i],4,30) end print(B.me,"HOOK",self.Name,table.concat(t," , ")) end return old(self,...) end)
+print(B.me,"drag a butter now")
+task.wait(45)
+print(B.me,"done")
