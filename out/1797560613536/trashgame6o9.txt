@@ -1,0 +1,49 @@
+#1797560613536 trashgame6o9 OK in 2.59s
+[SaveWatch] Ready. Press Snapshot right before you leave.
+[SaveWatch] Snapshot: 108 values. Now leave, rejoin, and press Compare (it also runs by itself on rejoin).
+trashgame6o9	SNAPSHOT count	108	| file	true
+trashgame6o9	  key	Player/MoneyValue=9.094631238308774e+28
+trashgame6o9	  key	Player/leaderstats/Money=$90.946Oc
+trashgame6o9	  key	Player@AdventReady=1
+trashgame6o9	  key	Player@AtOwnLever=false
+trashgame6o9	  key	Player@AutoRoll=false
+trashgame6o9	  key	Player@AutoRollFree=true
+trashgame6o9	  key	Player@AutoRollOn=false
+trashgame6o9	  key	Player@AutoRollRules=
+trashgame6o9	  key	Player@AutoRollStop=Cat Cafe
+trashgame6o9	  key	Player@BaseSkin=Classic
+trashgame6o9	  key	Player@BestRarity=Cat Cafe
+trashgame6o9	  key	Player@BoardHideAt=0
+trashgame6o9	  key	Player@BoardHideEver=false
+trashgame6o9	  key	Player@BoardHideOn=false
+trashgame6o9	  key	Player@BoardPlaceMoney=0
+trashgame6o9	  key	Player@BoardPlaceStackIncome=0
+trashgame6o9	  key	Player@BoardValueMoney=9.094631238308774e+28
+trashgame6o9	  key	Player@BoardValueStackIncome=2.0312499999999952e+23
+trashgame6o9	  key	Player@ChristmasPassRank=15
+trashgame6o9	  key	Player@ChristmasPassReady=0
+trashgame6o9	  key	Player@CmdrAdmin=false
+trashgame6o9	  key	Player@DailyBoostEndsAt=0
+trashgame6o9	  key	Player@DailyBoostMult=2
+trashgame6o9	  key	Player@DailyButter=MooncakeButter
+trashgame6o9	  key	Player@DailyClaimable=true
+trashgame6o9	  key	Player@DailyDay=3
+trashgame6o9	  key	Player@DailyWeeks=2
+trashgame6o9	  key	Player@DiceNextFree=0
+trashgame6o9	  key	Player@DiceTickets=9
+trashgame6o9	  key	Player@EditStackUnlockAt=5
+trashgame6o9	  key	Player@EditStackUnlocked=true
+trashgame6o9	  key	Player@ElfJobsReady=false
+trashgame6o9	  key	Player@FinishAllCredits=0
+trashgame6o9	  key	Player@FinishAllProduct=0
+trashgame6o9	  key	Player@FinishCredits=0
+trashgame6o9	  key	Player@FriendBoost=5
+trashgame6o9	  key	Player@GiftsOff=false
+trashgame6o9	  key	Player@GiftsWrapped=250
+trashgame6o9	  key	Player@GoldenPulls=0
+trashgame6o9	  key	Player@GraphicsLow=true
+trashgame6o9	  ...	68	more
+[SaveWatch] SAME SERVER as the snapshot. Rejoin first; right now this only shows what changed while you played.
+
+trashgame6o9	COMPARE	SAME SERVER as the snapshot. Rejoin first; right now this only shows what changed while you played.	| changed	0	missing	0	new	0
+trashgame6o9	CONNS	4842	| gui	CoreGui.	| log	0
