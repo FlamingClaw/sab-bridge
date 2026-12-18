@@ -1,3 +1,3 @@
---id:1797558400000
+--id:1797558500000
 --to:trashgame6o9
-print(B.me,"relay ok",game.PlaceId,game.JobId:sub(1,8))
+print(B.me,"alive",game.PlaceId,game.JobId:sub(1,8))
