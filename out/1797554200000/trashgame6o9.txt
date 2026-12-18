@@ -1,0 +1,79 @@
+#1797554200000 trashgame6o9 OK in 0.33s
+trashgame6o9	cls	GiveSquishy	RemoteEvent
+trashgame6o9	cls	GiftLookup	RemoteFunction
+trashgame6o9	cls	GiftTariff	RemoteEvent
+trashgame6o9	cls	PromptGift	RemoteEvent
+trashgame6o9	cls	SaveSetting	RemoteEvent
+trashgame6o9	cls	EditStack	RemoteFunction
+trashgame6o9	cls	TradeRequest	RemoteFunction
+trashgame6o9	cls	TradeEvent	RemoteEvent
+trashgame6o9	cls	AfkRejoin	RemoteEvent
+trashgame6o9	cls	PetRequest	RemoteFunction
+trashgame6o9	cls	AddSquishyToStack	RemoteEvent
+trashgame6o9	cls	UpdateSquishyStack	RemoteEvent
+trashgame6o9	cls	ThrowSquishy	RemoteEvent
+trashgame6o9	EditStack ret	table	true	|	{
+  ok = true,
+  state = {
+    capacity = 150,
+    entries = {
+      [1] = {...},
+      [2] = {...},
+      [3] = {...},
+      [4] = {...},
+      [5] = {...},
+      [6] = {...},
+      [7] = {...},
+      [8] = {...},
+      [9] = {...},
+      [10] = {...},
+      [11] = {...},
+      [12] = {...},
+      [13] = {...},
+      [14] = {...},
+      [15] = {...},
+      [16] = {...},
+      [17] = {...},
+      [18] = {...},
+      [19] = {...},
+      [20] = {...},
+      ... (130 more)
+    },
+    incomePerSecond = 4.825599999999988e+23,
+    pantry = {
+      list = {...},
+      size = 6,
+    },
+    stored = {
+      [1] = {...},
+      [2] = {...},
+      [3] = {...},
+      [4] = {...},
+      [5] = {...},
+      [6] = {...},
+      [7] = {...},
+      [8] = {...},
+      [9] = {...},
+      [10] = {...},
+      [11] = {...},
+      [12] = {...},
+      [13] = {...},
+      [14] = {...},
+      [15] = {...},
+      [16] = {...},
+      [17] = {...},
+      [18] = {...},
+      [19] = {...},
+      [20] = {...},
+      ... (73 more)
+    },
+  },
+}
+trashgame6o9	PF	nil
+trashgame6o9	GiftLookup	true	|	{
+  displayName = "PremiumCurry",
+  name = "FlamedYou2",
+  ok = true,
+  userId = 5507762954,
+}
+trashgame6o9	GiftTariff	true	|	nil
