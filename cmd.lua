@@ -1,4 +1,4 @@
---id:1797560938180
+--id:1797561319579
 --to:trashgame6o9
 --[[
   SaveWatch - check whether your progress in a Roblox game actually saved.
@@ -15,7 +15,7 @@
                tells your client: remote events, on-screen text, client output
                containing "save", "saving", "datastore", "rollback", etc.
 
-  On rejoin, if a snapshot from another server exists, it compares by itself
+  On rejoin (even into the same server), if a snapshot exists it compares by itself
   after 15 seconds (gives the game time to load your data).
 
   Also callable from the executor:
@@ -59,6 +59,17 @@ local MAX_DEPTH = 6
 local MAX_LOG = 200
 local AUTO_COMPARE_DELAY = 15
 
+-- one id per game session: the executor clears getgenv on leave, so a rejoin gets a new id
+-- (this catches rejoining into the very same server, which a JobId check misses)
+if type(G.SaveWatchSession) ~= "string" then
+	G.SaveWatchSession = HttpService:GenerateGUID(false)
+end
+local SESSION = G.SaveWatchSession
+
+-- values that change on their own (timers, timestamps, ages) are left out of the verdict.
+-- add your own exact names with getgenv().SaveWatch.ignore = { "SomeName", ... }
+local TIME_WORDS = { "second", "timer", "time", "clock", "uptime", "nextfree", "fps" }
+
 local statusLabel = nil
 local lastSignalAt = {}
 
@@ -89,12 +100,61 @@ end
 
 ---------------------------------------------------------------- collecting
 
+local function isTimeName(name)
+	if type(name) ~= "string" then return false end
+	if string.match(name, "%lAt$") then return true end -- EndsAt, HideAt, ...
+	local low = string.lower(name)
+	for _, w in ipairs(TIME_WORDS) do
+		if string.find(low, w, 1, true) then return true end
+	end
+	if type(SW.ignore) == "table" then
+		for _, n in ipairs(SW.ignore) do
+			if n == name then return true end
+		end
+	end
+	return false
+end
+
+-- JSON text (e.g. PetsData) is rewritten with sorted keys and without timer/age fields,
+-- so pets getting older or keys coming back in another order don't count as a change
+local function canon(v, depth)
+	depth = depth or 0
+	local t = type(v)
+	if t == "table" then
+		if depth > 8 then return "{...}" end
+		local keys = {}
+		for k in pairs(v) do keys[#keys + 1] = k end
+		table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+		local parts = {}
+		for _, k in ipairs(keys) do
+			if not isTimeName(k) then
+				parts[#parts + 1] = tostring(k) .. ":" .. canon(v[k], depth + 1)
+			end
+		end
+		return "{" .. table.concat(parts, ",") .. "}"
+	elseif t == "string" then
+		return string.format("%q", v)
+	end
+	return tostring(v)
+end
+
+local function normString(s)
+	local first = string.sub(s, 1, 1)
+	if first == "{" or first == "[" then
+		local ok, t = pcall(function() return HttpService:JSONDecode(s) end)
+		if ok and type(t) == "table" then return "json:" .. canon(t) end
+	end
+	return s
+end
+
 local function plain(v)
 	local t = typeof(v)
 	if t == "number" then
 		if v ~= v or v == math.huge or v == -math.huge then return tostring(v) end
 		return v
-	elseif t == "string" or t == "boolean" then
+	elseif t == "string" then
+		return normString(v)
+	elseif t == "boolean" then
 		return v
 	elseif t == "nil" then
 		return "nil"
@@ -214,6 +274,7 @@ function SW.snapshot()
 	local rec = {
 		placeId = game.PlaceId,
 		jobId = game.JobId,
+		session = SESSION,
 		time = os.time(),
 		count = n,
 		values = values,
@@ -235,6 +296,10 @@ function SW.snapshot()
 	return rec
 end
 
+local function keyName(k)
+	return string.match(k, "[@/]([^@/]+)$") or k
+end
+
 function SW.compare()
 	local rec = loadSnapshot()
 	if not rec then
@@ -242,45 +307,67 @@ function SW.compare()
 		return
 	end
 	local now = collect()
-	local changed, missing, added = {}, {}, {}
+	local down, up, other, missing, added, ignored = {}, {}, {}, {}, {}, 0
 	for k, old in pairs(rec.values) do
 		local new = now[k]
-		if new == nil then
+		if isTimeName(keyName(k)) then
+			if new ~= nil and not same(old, new) then ignored = ignored + 1 end
+		elseif new == nil then
 			table.insert(missing, k)
 		elseif not same(old, new) then
-			table.insert(changed, { k, old, new })
+			if type(old) == "number" and type(new) == "number" then
+				table.insert(new < old and down or up, { k, old, new })
+			else
+				table.insert(other, { k, old, new })
+			end
 		end
 	end
 	for k in pairs(now) do
-		if rec.values[k] == nil then table.insert(added, k) end
+		if rec.values[k] == nil and not isTimeName(keyName(k)) then table.insert(added, k) end
 	end
-	table.sort(changed, function(x, y) return x[1] < y[1] end)
+	local byKey = function(x, y) return x[1] < y[1] end
+	table.sort(down, byKey)
+	table.sort(up, byKey)
+	table.sort(other, byKey)
 	table.sort(missing)
 	table.sort(added)
 
 	local ago = os.time() - (tonumber(rec.time) or os.time())
 	local nowCount = countKeys(now)
 	local oldCount = tonumber(rec.count) or countKeys(rec.values)
+	local sameSession
+	if rec.session ~= nil then
+		sameSession = rec.session == SESSION
+	else
+		sameSession = rec.jobId == game.JobId -- snapshot from an older SaveWatch
+	end
+	local extras = ("%d went up, %d other values changed, %d timers ignored"):format(#up, #other, ignored)
 	local verdict
-	if rec.jobId == game.JobId then
-		verdict = "SAME SERVER as the snapshot. Rejoin first; right now this only shows what changed while you played."
+	if sameSession then
+		verdict = "SAME SESSION as the snapshot. Rejoin first; right now this only shows what changed while you played."
 	elseif nowCount < oldCount * 0.5 then
 		verdict = ("Only %d of %d values found. The game probably hasn't loaded your data yet; Compare again in a bit."):format(nowCount, oldCount)
-	elseif #changed == 0 and #missing == 0 then
-		verdict = ("SAVED: all %d values from the snapshot (%ds ago) came back after rejoining."):format(oldCount, ago)
+	elseif #down == 0 and #missing == 0 then
+		verdict = ("SAVED: nothing went backwards since the snapshot (%ds ago). %s."):format(ago, extras)
 	else
-		verdict = ("DIFFERENT: %d changed, %d missing since the snapshot (%ds ago). If you did nothing after the snapshot, that save didn't go through. Details in the console."):format(#changed, #missing, ago)
+		verdict = ("POSSIBLE ROLLBACK: %d numbers went down, %d values missing since the snapshot (%ds ago). If you didn't spend or lose them yourself, that save didn't go through. %s. Details in the console."):format(#down, #missing, ago, extras)
 	end
 
 	local lines = { "SaveWatch compare - " .. os.date("%Y-%m-%d %H:%M:%S"), verdict, "" }
-	for _, c in ipairs(changed) do
-		table.insert(lines, ("  changed  %s: %s -> %s"):format(c[1], tostring(c[2]), tostring(c[3])))
+	for _, c in ipairs(down) do
+		table.insert(lines, ("  DOWN     %s: %s -> %s"):format(c[1], tostring(c[2]), tostring(c[3])))
 	end
 	for _, k in ipairs(missing) do
 		table.insert(lines, ("  missing  %s (was %s)"):format(k, tostring(rec.values[k])))
 	end
+	for _, c in ipairs(other) do
+		table.insert(lines, ("  changed  %s: %s -> %s"):format(c[1], string.sub(tostring(c[2]), 1, 120), string.sub(tostring(c[3]), 1, 120)))
+	end
+	for _, c in ipairs(up) do
+		table.insert(lines, ("  up       %s: %s -> %s"):format(c[1], tostring(c[2]), tostring(c[3])))
+	end
 	for _, k in ipairs(added) do
-		table.insert(lines, ("  new      %s = %s"):format(k, tostring(now[k])))
+		table.insert(lines, ("  new      %s = %s"):format(k, string.sub(tostring(now[k]), 1, 120)))
 	end
 
 	say(verdict)
@@ -292,7 +379,7 @@ function SW.compare()
 			writefile(REPORT, table.concat(lines, "\n"))
 		end)
 	end
-	return { verdict = verdict, changed = changed, missing = missing, added = added }
+	return { verdict = verdict, down = down, up = up, other = other, missing = missing, added = added, ignored = ignored }
 end
 
 function SW.showLog()
@@ -527,8 +614,8 @@ local okSig, errSig = pcall(startSignals)
 if not okSig then print("[SaveWatch] signal watch failed: " .. tostring(errSig)) end
 
 local prior = loadSnapshot()
-if prior and prior.jobId ~= game.JobId then
-	say(("Snapshot from another server found. Comparing in %ds (waiting for your data to load)..."):format(AUTO_COMPARE_DELAY))
+if prior and ((prior.session ~= nil and prior.session ~= SESSION) or (prior.session == nil and prior.jobId ~= game.JobId)) then
+	say(("Snapshot from an earlier session found. Comparing in %ds (waiting for your data to load)..."):format(AUTO_COMPARE_DELAY))
 	task.delay(AUTO_COMPARE_DELAY, function()
 		if SW.alive then pcall(SW.compare) end
 	end)
@@ -538,18 +625,13 @@ else
 	say("Ready. Press Snapshot right before you leave.")
 end
 
--- ===== bridge test: after rejoin =====
-task.wait(18)
+-- ===== bridge test v2 =====
+task.wait(2)
 local SWt = getgenv().SaveWatch
-local snap = nil
-pcall(function() snap = game:GetService("HttpService"):JSONDecode(readfile("SaveWatch/" .. game.PlaceId .. "_" .. game.Players.LocalPlayer.UserId .. ".json")) end)
-print(B.me, "job now", string.sub(game.JobId,1,8), "| snapshot job", snap and string.sub(snap.jobId,1,8), "| snapshot age s", snap and (os.time() - snap.time))
+local rec = SWt.snapshot()
+print(B.me, "SNAPSHOT", rec.count, "| session", string.sub(rec.session, 1, 8))
 local r = SWt.compare()
-print(B.me, "VERDICT", r and r.verdict)
-if r then
-  for i = 1, math.min(#r.changed, 25) do local c = r.changed[i]; print(B.me, "  changed", c[1], tostring(c[2]), "->", tostring(c[3])) end
-  for i = 1, math.min(#r.missing, 15) do print(B.me, "  missing", r.missing[i]) end
-  for i = 1, math.min(#r.added, 15) do print(B.me, "  new", r.added[i]) end
-end
-print(B.me, "log", #SWt.log)
-for i = 1, math.min(#SWt.log, 10) do print(B.me, "  ", SWt.log[i]) end
+print(B.me, "COMPARE", r.verdict)
+print(B.me, "down", #r.down, "up", #r.up, "other", #r.other, "missing", #r.missing, "ignored", r.ignored)
+local pd = rec.values["Player@PetsData"]
+print(B.me, "PetsData normalized", string.sub(tostring(pd), 1, 160))
