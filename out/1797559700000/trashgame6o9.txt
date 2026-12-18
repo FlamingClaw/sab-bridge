@@ -1,0 +1,6 @@
+#1797559700000 trashgame6o9 OK in 8.01s
+trashgame6o9	wish ok	true
+trashgame6o9	ret	{
+  ok = false,
+}
+trashgame6o9	finished?	true
