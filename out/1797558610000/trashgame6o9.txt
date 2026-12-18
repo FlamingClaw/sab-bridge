@@ -1,0 +1,8 @@
+#1797558610000 trashgame6o9 OK in 0.63s
+trashgame6o9	ok	true	n	150
+trashgame6o9	noargs	true	nil	nil
+trashgame6o9	StateOnly	true	table	table: 0x7b52935f413dfd60
+trashgame6o9	Edit	true	nil	nil
+trashgame6o9	Set	true	nil	nil
+trashgame6o9	bare	true	nil	nil
+trashgame6o9	after	150	90
