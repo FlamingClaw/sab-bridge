@@ -1,0 +1,21 @@
+#1797554700000 trashgame6o9 OK in 46.03s
+trashgame6o9	team1 before:	false
+trashgame6o9	rename Instance:	true	->	false
+trashgame6o9	rename 255:	true	->	false	| len	-1
+trashgame6o9	settings before:	nil
+trashgame6o9	after table:	"{\"GraphicsMode\":\"Potato\",\"RollConfirmMode\":\"Off\",\"SoundEffects\":false,\"PerformanceMode\":true,\"Music\":false}"
+trashgame6o9	after kv:	"{\"GraphicsMode\":\"Potato\",\"RollConfirmMode\":\"Off\",\"SoundEffects\":false,\"PerformanceMode\":true,\"Music\":false}"
+trashgame6o9	dist:	10.788248062133789
+trashgame6o9	hook armed - toggle Music in the game settings now
+trashgame6o9	HOOK SaveSetting |	"Music" , true
+trashgame6o9	HOOK SaveSetting |	"SoundEffects" , true
+trashgame6o9	HOOK SaveSetting |	"GraphicsMode" , "Low"
+trashgame6o9	HOOK SaveSetting |	"PerformanceMode" , true
+trashgame6o9	HOOK SaveSetting |	"GraphicsMode" , "Potato"
+trashgame6o9	HOOK SaveSetting |	"PerformanceMode" , true
+trashgame6o9	HOOK SaveSetting |	"SoundEffects" , false
+trashgame6o9	HOOK SaveSetting |	"Music" , false
+trashgame6o9	HOOK SaveSetting |	"NightMode" , true
+trashgame6o9	HOOK SaveSetting |	"DarkMode" , true
+trashgame6o9	HOOK SaveSetting |	"HourTimers" , true
+trashgame6o9	done
