@@ -1,0 +1,9 @@
+#1797554600000 trashgame6o9 OK in 7.64s
+trashgame6o9	held:	FruitPopButter
+trashgame6o9	target:	FlamedYou2
+trashgame6o9	poison type:	nil	| isInstance:	false
+trashgame6o9	settings:	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+trashgame6o9	GIFT SENT for	FruitPopButter
+trashgame6o9	held after gift:	nil
+trashgame6o9	queue fn:	true
+trashgame6o9	rejoining now
