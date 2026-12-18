@@ -1,0 +1,6 @@
+#1797553835973 PINKYSAYSG ERROR in 0.00s
+ERROR: cmd1797553835973:5: attempt to call a string value
+loadstring:456
+cmd1797553835973:5
+loadstring:456
+loadstring:456 function runCmd
