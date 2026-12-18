@@ -1,13 +1,28 @@
---id:1797554100000
+--id:1797554200000
 --to:trashgame6o9
 local G, LP = getgenv(), game:GetService("Players").LocalPlayer
 local R = game:GetService("ReplicatedStorage").Remotes
-print(B.me, "alive | place", game.PlaceId, "| job", game.JobId:sub(1, 8))
-print(B.me, "remotes:", table.concat((function() local t = {} for _, r in ipairs(R:GetChildren()) do t[#t + 1] = r.Name .. ":" .. r.ClassName:sub(1, 4) end return t end)(), " "))
-local ok, st = pcall(R.EditStack.InvokeServer, R.EditStack, "State", nil)
-print(B.me, "stack ok", ok, "| cap", ok and type(st) == "table" and tostring(st.capacity) or tostring(st):sub(1, 120))
-print(B.me, "stack sample", ok and type(st) == "table" and B.ser(st.entries, 2, 4) or "-")
-local pets = LP:GetAttribute("PetsData")
-print(B.me, "pets", type(pets) == "table" and B.ser(pets, 2, 3) or tostring(pets):sub(1, 120))
-print(B.me, "rejoinSame", tostring(G.SAB and G.SAB.PF and G.SAB.PF.rejoinSame))
-print(B.me, "held", tostring(LP:GetAttribute("SquishyEquipped")), "| waxSt", tostring(LP:GetAttribute("WaxStations")), "| cash", tostring(LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value))
+for _, n in ipairs({"GiveSquishy","GiftLookup","GiftTariff","PromptGift","SaveSetting","EditStack","TradeRequest","TradeEvent","AfkRejoin","PetRequest","AddSquishyToStack","UpdateSquishyStack","ThrowSquishy"}) do
+  local r = R:FindFirstChild(n)
+  print(B.me, "cls", n, r and r.ClassName or "MISSING")
+end
+local function call(name, ...)
+  local r = R:FindFirstChild(name)
+  if not r then return false, "missing" end
+  if r:IsA("RemoteFunction") then return pcall(r.InvokeServer, r, ...) end
+  return pcall(r.FireServer, r, ...)
+end
+local ok, st = call("EditStack", "State", nil)
+print(B.me, "EditStack ret", type(st), ok, "|", ok and B.ser(st, 3, 20) or tostring(st):sub(1, 300))
+local p = G.SAB and G.SAB.PF
+print(B.me, "PF", type(p))
+if type(p) == "table" then
+  local t = {}
+  for k in pairs(p) do t[#t + 1] = tostring(k) end
+  table.sort(t)
+  print(B.me, "PF keys", table.concat(t, " "))
+end
+local ok2, gl = call("GiftLookup", "FlamedYou2")
+print(B.me, "GiftLookup", ok2, "|", ok2 and B.ser(gl, 3, 12) or tostring(gl):sub(1, 200))
+local ok3, tr = call("GiftTariff")
+print(B.me, "GiftTariff", ok3, "|", ok3 and B.ser(tr, 3, 12) or tostring(tr):sub(1, 200))
