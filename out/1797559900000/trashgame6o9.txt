@@ -1,0 +1,14 @@
+#1797559900000 trashgame6o9 OK in 0.74s
+trashgame6o9	DiceAction	true	table: 0x96bde4ddb8532cd1
+trashgame6o9	FairyAction	true	fired
+trashgame6o9	WrappingAction	true	table: 0x01f3f21bdd090a74
+trashgame6o9	PresentAction	true	table: 0xe88add318040d466
+trashgame6o9	ChristmasAction	true	table: 0x5f9b8fd89209d137
+trashgame6o9	HalloweenAction	true	table: 0x3f3724d69f09448d
+trashgame6o9	ThanksgivingAction	true	table: 0x3379463531415d37
+trashgame6o9	AdventAction	true	table: 0x000560cf20b21693
+trashgame6o9	ElfJobsAction	true	false
+trashgame6o9	SocialFunction	true	nil
+trashgame6o9	UpdateSquishyStack	true	fired
+trashgame6o9	AddSquishyToStack	true	fired
+trashgame6o9	done
