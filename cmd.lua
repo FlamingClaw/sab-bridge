@@ -1,8 +1,9 @@
---id:1797560200000
+--id:1797560300000
 --to:trashgame6o9
-local R=game:GetService("ReplicatedStorage").Remotes
-local ns={"DiceAction","WrappingAction","PresentAction","ChristmasAction","HalloweenAction","ThanksgivingAction","AdventAction"}
-for _,n in ipairs(ns) do local r=R:FindFirstChild(n)
-local ok,res=pcall(r.InvokeServer,r,"State",nil)
-print(B.me,n,ok,B.ser(res,3,25)) end
-print(B.me,"done")
+local RS=game:GetService("ReplicatedStorage")
+local c=RS:FindFirstChild("CmdrClient")
+print(B.me,"cmdr",c~=nil)
+if c then
+local cs=c:FindFirstChild("Commands")
+local t={}
+if cs then for _,x in ipairs(cs:GetChildren()) do t[
