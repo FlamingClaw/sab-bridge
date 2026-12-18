@@ -1,0 +1,2 @@
+#1797560310000 trashgame6o9 COMPILE ERROR
+cmd1797560310000:9: Expected ']' (to close '[' at column 52), got '1'
