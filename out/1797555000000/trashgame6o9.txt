@@ -1,0 +1,7 @@
+#1797555000000 trashgame6o9 OK in 1.19s
+trashgame6o9	PetsData keys:	arriving discovered equipped maxOwned pets slots teams teamsMax
+trashgame6o9	wishes:	nil
+trashgame6o9	wish 255:	true	|	table: 0x1b51567b1dd0740c
+trashgame6o9	wishes after:	nil
+trashgame6o9	raw has 255:	false
+trashgame6o9	rejoining
