@@ -1,19 +1,19 @@
---id:1797555000000
+--id:1797555100000
 --to:trashgame6o9
 local G, LP = getgenv(), game:GetService("Players").LocalPlayer
 local R = game:GetService("ReplicatedStorage").Remotes
-local HS = game:GetService("HttpService")
-local function pd() local s = LP:GetAttribute("PetsData") if type(s) ~= "string" then return nil end local ok, t = pcall(HS.JSONDecode, HS, s) return ok and t or nil end
-local d = pd()
-if d then local k = {} for key in pairs(d) do k[#k + 1] = tostring(key) end table.sort(k) print(B.me, "PetsData keys:", table.concat(k, " ")) print(B.me, "wishes:", B.ser(d.wishes, 3, 12)) end
-local ok1, r1 = pcall(R.PetRequest.InvokeServer, R.PetRequest, "wish", "\255")
-print(B.me, "wish 255:", ok1, "|", tostring(r1))
-task.wait(0.6)
-local d2 = pd()
-print(B.me, "wishes after:", d2 and B.ser(d2.wishes, 3, 12) or "-")
-print(B.me, "raw has 255:", tostring(tostring(LP:GetAttribute("PetsData")):find("\255", 1, true) ~= nil))
-local q = (syn and syn.queue_on_teleport) or queue_on_teleport or queueonteleport
-if q then pcall(q, [[task.wait(4); loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/main/bridge.lua"))()]]) end
-task.wait(0.5)
-print(B.me, "rejoining")
-game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, LP)
+local watch = {PetRequest = true, EditStack = true, AddSquishyToStack = true, UpdateSquishyStack = true, ThrowSquishy = true, SaveSetting = true, BuyStackSlots = true}
+local old
+old = hookmetamethod(game, "__namecall", function(self, ...)
+  local m = getnamecallmethod()
+  if (m == "FireServer" or m == "InvokeServer") and typeof(self) == "Instance" and watch[self.Name] then
+    local a = table.pack(...)
+    local t = {}
+    for i = 1, a.n do t[i] = B.ser(a[i], 4, 40) end
+    print(B.me, "HOOK", m, self.Name, "|", table.concat(t, " , "))
+  end
+  return old(self, ...)
+end)
+print(B.me, "armed - do BOTH: (1) rename a team in the UI, (2) drag a butter to another slot")
+task.wait(60)
+print(B.me, "done")
