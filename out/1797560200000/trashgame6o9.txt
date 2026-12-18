@@ -1,0 +1,23 @@
+#1797560200000 trashgame6o9 OK in 0.57s
+trashgame6o9	DiceAction	true	{
+  ok = false,
+}
+trashgame6o9	WrappingAction	true	{
+  ok = false,
+}
+trashgame6o9	PresentAction	true	{
+  ok = false,
+}
+trashgame6o9	ChristmasAction	true	{
+  ok = false,
+}
+trashgame6o9	HalloweenAction	true	{
+  ok = false,
+}
+trashgame6o9	ThanksgivingAction	true	{
+  ok = false,
+}
+trashgame6o9	AdventAction	true	{
+  ok = false,
+}
+trashgame6o9	done
