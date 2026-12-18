@@ -1,0 +1,6 @@
+#1797559500000 trashgame6o9 OK in 45.16s
+trashgame6o9	wish	true	{
+  ok = false,
+}
+trashgame6o9	drag a butter now
+trashgame6o9	done
