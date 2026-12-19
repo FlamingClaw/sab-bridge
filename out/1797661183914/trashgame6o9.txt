@@ -1,0 +1,9 @@
+#1797661183914 trashgame6o9 OK in 1.58s
+trashgame6o9	hooks	6
+trashgame6o9	new lines	9	| COTEST lines seen	5
+trashgame6o9	  	COTEST print line
+trashgame6o9	  	COTEST warn line
+trashgame6o9	  	COTEST rconsoleprint line
+
+trashgame6o9	  	COTEST rconsolewarn line
+trashgame6o9	  	COTEST rconsoleerr line
