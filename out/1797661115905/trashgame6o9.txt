@@ -1,0 +1,11 @@
+#1797661115905 trashgame6o9 OK in 1.62s
+trashgame6o9	same fn: consoleprint==rconsoleprint	true	| hooks	4	| gui	CoreGui.
+trashgame6o9	new lines	4	| COTEST lines seen	4
+trashgame6o9	  	COTEST rconsoleprint line
+
+trashgame6o9	  	COTEST rconsolewarn line
+trashgame6o9	  	COTEST rconsoleerr line
+trashgame6o9	  	COTEST consoleprint line
+
+trashgame6o9	toggle test: shown	true
+trashgame6o9	after toggle	false	-> back	true	| keyfile	false
