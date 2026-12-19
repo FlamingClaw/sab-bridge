@@ -1,0 +1,7 @@
+#1797661130989 trashgame6o9 OK in 1.00s
+COLOG via probe print
+COLOG via warn
+trashgame6o9	MessageOut fired	0	| history size	3	| COLOG/COTEST in history	0	| MessageOut conns	1	| print==genv print	false	| renv print==genv print	true
+trashgame6o9	  hist	🍍 Running TopbarPlus v3.4.0 by @ForeverHD & HD Admin
+trashgame6o9	  hist	A new version of TopbarPlus (v3.5.0) is available: https://devforum.roblox.com/t/topbarplus/1017485
+trashgame6o9	  hist	TestService: Claude connected (trashgame6o9)
