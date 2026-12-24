@@ -1,0 +1,45 @@
+#1798114449648 FlamedYou2 OK in 0.13s
+FlamedYou2	picks	MooncakeButterx124@8 PannaCottaButterx60@8 GuavaButterx60@8 FruitPopButterx58@8 KiwiButterx32@8 FruitPopButterx8@8 PannaCottaButterx6@8 KiwiButterx4@8 GuavaButterx4@8 n=93	| today	300
+pets	63 pets | Huge Goat:2,Huge Unicorn:3,Huge Kitsune:1,Huge Snail:2,Huge Capybara:2,Huge Goldfish:1,Huge Triceratops:1,Huge Eagle:32,Huge NebulaSeahorse:1,Huge StarWhale:1,Huge Elephant:16,Huge BobaAxolotl:1 | slots=3,teams=table: 0xd65bf6ad12183421,arriving=table: 0xe1a5b207f47aa6fa,maxOwned=80,teamsMax=6,equipped=table: 0x2cda8e8895a14d7d,discovered=table: 0x04323af3a806eca2
+flags altPecan	true	role	alt	wrapmsg	wrapped today 300/300	next	228	XMASTREE	nil	SNOW	nil	plan	false	WRAP	nil	clan	{"buy":29,"minutes":57,"stack":3,"rare":2}	open	4
+InWorkshop	false	Island	nil	GiftsWrapped	288	flakes	1070	3070	CW	true	door	true
+  L	06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+
+#1798114449648 Lightning_God121 OK in 0.13s
+Lightning_God121	picks	PannaCottaButterx70@8 FruitPopButterx69@8 MooncakeButterx69@8 GuavaButterx62@8 KiwiButterx31@8 PannaCottaButterx7@8 GuavaButterx7@8 FruitPopButterx4@8 KiwiButterx2@8 n=97	| today	300
+pets	64 pets | Huge Goat:2,Huge Unicorn:3,Huge Kitsune:1,Huge Snail:2,Huge Capybara:2,Huge Goldfish:16,Huge Triceratops:1,Huge Eagle:20,Huge Elephant:14,Huge NebulaSeahorse:1,Huge StarWhale:1,Huge BobaAxolotl:1 | slots=3,teams=table: 0x1e1f1eb55cbb6749,arriving=table: 0x6a24cb02d34e72e5,maxOwned=80,teamsMax=6,equipped=table: 0x89aad5c7cf4c3f76,discovered=table: 0xbab6f0859465bb49
+flags altPecan	true	role	alt	wrapmsg	wrapped today 300/300	next	235	XMASTREE	nil	SNOW	nil	plan	false	WRAP	nil	clan	{"together":5,"help":3,"stack":6,"minutes":25,"buy":2}	open	5
+InWorkshop	false	Island	nil	GiftsWrapped	288	flakes	320	2320	CW	true	door	true
+  L	06:08:17 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+
+#1798114449648 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	picks	MooncakeButterx119@8 FruitPopButterx71@8 GuavaButterx65@8 PannaCottaButterx60@8 KiwiButterx42@8 GuavaButterx7@8 PannaCottaButterx6@8 FruitPopButterx4@8 KiwiButterx2@8 n=88	| today	0
+pets	64 pets | Huge Goat:2,Huge Unicorn:3,Huge Kitsune:1,Huge Snail:3,Huge Capybara:2,Huge Goldfish:27,Huge Triceratops:1,Huge Eagle:15,Huge NebulaSeahorse:8,Huge StarWhale:1,Huge BobaAxolotl:1 | slots=3,teams=table: 0xa713c1e7ec56dcd9,arriving=table: 0xd14725a305d3fb5b,maxOwned=80,teamsMax=6,equipped=table: 0xb42c93368f153196,discovered=table: 0xdd7a7e2381cdb8bc
+flags altPecan	true	role	alt	wrapmsg	could not get into the workshop	next	230	XMASTREE	nil	SNOW	nil	plan	false	WRAP	nil	clan	{"stack":10,"minutes":86,"rare":3}	open	3
+InWorkshop	nil	Island	nil	GiftsWrapped	252	flakes	20	2020	CW	true	door	true
+
+#1798114449648 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	picks	PannaCottaButterx77@8 MooncakeButterx68@8 GuavaButterx59@8 FruitPopButterx52@8 KiwiButterx37@8 GuavaButterx4@8 FruitPopButterx4@8 KiwiButterx4@8 PannaCottaButterx3@8 n=99	| today	300
+pets	62 pets | Huge Goat:2,Huge Unicorn:3,Huge Kitsune:1,Huge Snail:3,Huge Capybara:2,Huge Goldfish:24,Huge Triceratops:1,Huge Eagle:7,Huge NebulaSeahorse:3,Huge Elephant:14,Huge StarWhale:1,Huge BobaAxolotl:1 | slots=3,teams=table: 0x3ad0416b2369e199,arriving=table: 0x4582c72593f62235,maxOwned=80,teamsMax=6,equipped=table: 0xbd1e7bebdaba8ea4,discovered=table: 0x7de34fc3c11aebc7
+flags altPecan	true	role	alt	wrapmsg	wrapped today 300/300	next	229	XMASTREE	nil	SNOW	nil	plan	false	WRAP	nil	clan	{"together":11,"stack":6,"minutes":11,"buy":2}	open	4
+InWorkshop	false	Island	nil	GiftsWrapped	288	flakes	320	2320	CW	true	door	true
+  L	06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+
+#1798114449648 o_oFlame3 OK in 0.07s
+o_oFlame3	picks	MooncakeButterx561@8 PannaCottaButterx1@8 KiwiButterx1@8 FruitPopButterx1@8 GuavaButterx1@8 FunnelCakeButterx32@7 FunnelCakeButterx31@7 FunnelCakeButterx7@7 n=8	| today	0
+pets	215 pets | Huge Goat:2,Huge StarWhale:43,Huge Snail:44,Huge Elephant:5,Huge Jellyfish:1,Huge Eagle:1,Huge Kangaroo:1,Huge BobaAxolotl:1,Huge NebulaSeahorse:1,Huge Unicorn:30,Huge Kitsune:1,Huge Capybara:2,Huge Goldfish:1,Huge Parrot:10,Huge Triceratops:63,Huge Tiger:1 | slots=6,teams=table: 0x53308bcce7d1f7df,arriving=table: 0x4344c1ba461d5f57,maxOwned=270,teamsMax=6,equipped=table: 0x74b0e3467b4e19ff,discovered=table: 0xcb8768d3573821a1
+flags altPecan	true	role	main	wrapmsg	could not get into the workshop	next	236	XMASTREE	nil	SNOW	nil	plan	false	WRAP	nil	clan	{"stack":20,"minutes":85,"rare":3}	open	3
+InWorkshop	nil	Island	nil	GiftsWrapped	80	flakes	770	2220	CW	true	door	true
+  L	06:03:11 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  L	06:03:12 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  L	06:03:14 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  L	06:03:16 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  L	06:03:17 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  L	06:03:19 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbrea
+
+#1798114449648 trashgame6o9 OK in 0.13s
+trashgame6o9	picks	GuavaButterx78@8 MooncakeButterx78@8 PannaCottaButterx75@8 FruitPopButterx67@8 KiwiButterx21@8 GuavaButterx10@8 FruitPopButterx5@8 PannaCottaButterx4@8 KiwiButterx3@8 n=89	| today	300
+pets	49 pets | Huge Goat:2,Huge Unicorn:3,Huge Kitsune:1,Huge Snail:8,Huge Capybara:2,Huge Goldfish:14,Huge Triceratops:1,Huge Eagle:5,Huge NebulaSeahorse:11,Huge StarWhale:1,Huge BobaAxolotl:1 | slots=3,teams=table: 0x665dfe565f009af3,arriving=table: 0x0783d6c8a6874516,maxOwned=80,teamsMax=6,equipped=table: 0xc0e7ed334463e046,discovered=table: 0x6fd83afd82e05a21
+flags altPecan	true	role	alt	wrapmsg	wrapped today 300/300	next	229	XMASTREE	nil	SNOW	nil	plan	false	WRAP	nil	clan	{"together":27,"minutes":27,"giveTo":2,"buy":15,"rare":2}	open	5
+InWorkshop	false	Island	nil	GiftsWrapped	288	flakes	440	2440	CW	true	door	true
+  L	06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
