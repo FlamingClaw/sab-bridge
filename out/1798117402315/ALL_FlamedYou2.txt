@@ -1,0 +1,140 @@
+#1798117402315 FlamedYou2 OK in 0.40s
+stack	MooncakeButter/=123, MooncakeButter/Choco=1, MooncakeButter/Golden=26
+stored	93	SaltedButter/x1, SugarButter/x1, ChocolateButter/x1, BlueberryButter/x3, PeanutButter/x1, StrawberryButter/x1, MarshmellowButter/x1, NeedohButter/x1, CakePopButter/x1, OrangeButter/x2, GrapeButter/x2, CakeButter/x2, MacaronButter/x1, PopcornButter/x12, DubaiButter/x6, MuffinButter/x4, GummyButter/x3, BlossomButter/x4, CottonCandyButter/x2, TanghuluButter/x7, CookieButter/x9, BobaButter/x6, SpicyButter/x4, CookieButter/Chocox1, IcecreamButter/x4, MochiButter/x6, RoyalButter/x3, MozzarellaButter/x
+inc	1.1758350761718734e+25	cash	2.8132199638406112e+29	boost	300
+NightSeats	NightSeats	PresentsReady	14	extras	nil
+waxing	{
+  DinoNuggetButter = 1,
+  FrostedAnimalCookieButter = 13,
+  FruityCerealButter = 1,
+  RainbowBeltButter = 1,
+}
+advent	16	24	ready	false	butter	false	reach	false
+bankstate	{
+  cap = false,
+  up = {
+    glaze = 2,
+    luck = 1,
+    money = 2,
+    wax = 2,
+  },
+  vice = true,
+  viceOff = false,
+}	role	baker	xp	152893	to	192000
+
+#1798117402315 Lightning_God121 OK in 0.40s
+stack	MooncakeButter/=125, MooncakeButter/Brûlée=2, MooncakeButter/Choco=2, MooncakeButter/Golden=21
+stored	97	SaltedButter/x5, SugarButter/x6, ChocolateButter/x2, BlueberryButter/x3, PeanutButter/x4, StrawberryButter/x3, MarshmellowButter/x1, NeedohButter/x2, CakePopButter/x3, OrangeButter/x4, GrapeButter/x4, CakeButter/x3, MacaronButter/x2, PopcornButter/x3, DubaiButter/x2, MuffinButter/x4, GummyButter/x2, BlossomButter/x3, CottonCandyButter/x5, TanghuluButter/x8, CookieButter/x6, BobaButter/x3, SpicyButter/x7, IcecreamButter/x5, MochiButter/x7, RoyalButter/x4, MozzarellaButter/x8, MatchaButter/x1, Wat
+inc	5.085384279785146e+24	cash	1.0021144303705836e+29	boost	300
+NightSeats	NightSeats	PresentsReady	12	extras	nil
+waxing	{
+  DinoNuggetButter = 1,
+  FrostedAnimalCookieButter = 5,
+  FruityCerealButter = 1,
+  RainbowBeltButter = 1,
+}
+advent	16	24	ready	false	butter	false	reach	false
+bankstate	{
+  cap = false,
+  up = {
+    glaze = 2,
+    luck = 1,
+    money = 2,
+    wax = 2,
+  },
+  vice = true,
+  viceOff = false,
+}	role	baker	xp	152893	to	192000
+
+#1798117402315 PINKYSAYSG OK in 0.33s
+stack	MooncakeButter/=118, MooncakeButter/Choco=4, MooncakeButter/Golden=28
+stored	88	SaltedButter/x12, SugarButter/x5, ChocolateButter/x9, BlueberryButter/x12, PeanutButter/x10, StrawberryButter/x8, MarshmellowButter/x5, NeedohButter/x7, CakePopButter/x3, OrangeButter/x2, GrapeButter/x2, CakeButter/x1, MacaronButter/x2, PopcornButter/x3, DubaiButter/x7, MuffinButter/x4, GummyButter/x4, BlossomButter/x3, CottonCandyButter/x4, TanghuluButter/x5, CookieButter/x11, BobaButter/x5, SpicyButter/x4, IcecreamButter/x5, CookieButter/Goldenx2, MochiButter/x6, IcecreamButter/Goldenx1, Royal
+inc	6.118166249999987e+24	cash	9.118290044536682e+28	boost	300
+NightSeats	NightSeats	PresentsReady	13	extras	nil
+waxing	{
+  FrostedAnimalCookieButter = 7,
+  RainbowBeltButter = 1,
+}
+advent	16	24	ready	false	butter	false	reach	false
+bankstate	{
+  cap = false,
+  up = {
+    glaze = 2,
+    luck = 1,
+    money = 2,
+    wax = 2,
+  },
+  vice = true,
+  viceOff = false,
+}	role	baker	xp	152893	to	192000
+
+#1798117402315 Trashgame6o9o OK in 0.40s
+stack	MooncakeButter/=130, MooncakeButter/Brûlée=2, MooncakeButter/Choco=2, MooncakeButter/Golden=16
+stored	99	SaltedButter/x2, SugarButter/x1, ChocolateButter/x2, BlueberryButter/x1, PeanutButter/x2, StrawberryButter/x1, MarshmellowButter/x1, NeedohButter/x2, CakePopButter/x1, OrangeButter/x1, GrapeButter/x1, CakeButter/x1, MacaronButter/x5, PopcornButter/x5, DubaiButter/x4, MuffinButter/x3, GummyButter/x1, BlossomButter/x2, CottonCandyButter/x1, TanghuluButter/x4, CookieButter/x3, BobaButter/Goldenx1, SpicyButter/x6, IcecreamButter/x1, MochiButter/x4, RoyalButter/x5, MozzarellaButter/x4, MatchaButter/x
+inc	1.9786926562499968e+24	cash	4.51658706661767e+28	boost	300
+NightSeats	NightSeats	PresentsReady	13	extras	nil
+waxing	{
+  DinoNuggetButter = 1,
+  FrostedAnimalCookieButter = 4,
+  FruityCerealButter = 1,
+  RainbowBeltButter = 1,
+}
+advent	16	24	ready	false	butter	false	reach	false
+bankstate	{
+  cap = false,
+  up = {
+    glaze = 2,
+    luck = 1,
+    money = 2,
+    wax = 2,
+  },
+  vice = false,
+  viceOff = false,
+}	role	sprinkle	xp	152893	to	192000
+
+#1798117402315 o_oFlame3 OK in 0.40s
+stack	DinoNuggetButter/=1, DinoNuggetButter/Golden=1, FrostedAnimalCookieButter/=14, FrostedAnimalCookieButter/Golden=2, FruityCerealButter/Choco=1, KeyboardButter/Choco=1, MooncakeButter/=62, MooncakeButter/Brûlée=8, MooncakeButter/Choco=25, MooncakeButter/Golden=27, NutcrackerButter/=1, NutcrackerButter/Choco=1, PecanPieButter/=3, PecanPieButter/Choco=1, RainbowBeltButter/=1, SmoresButter/=1
+stored	8	FunnelCakeButter/Goldenx31, FunnelCakeButter/Chocox32, FunnelCakeButter/Brûléex7, KiwiButter/x1, PannaCottaButter/Goldenx1, GuavaButter/x1, FruitPopButter/x1, MooncakeButter/x543
+inc	2.5799535241699287e+27	cash	9.332219166759723e+30	boost	300
+NightSeats	NightSeats	PresentsReady	17	extras	nil
+waxing	{
+  FrostedAnimalCookieButter = 10,
+}
+advent	19	24	ready	false	butter	false	reach	true
+bankstate	{
+  cap = true,
+  up = {
+    glaze = 2,
+    luck = 1,
+    money = 2,
+    wax = 2,
+  },
+  vice = false,
+  viceOff = false,
+}	role	head	xp	152893	to	192000
+members	
+setting,viceBuy,color,leader,xpFrom,canInvite,level,myRole,joined,id,xp,max,perks,times1,count,butterInvite,emblem,name,tag,xpTo
+
+#1798117402315 trashgame6o9 OK in 0.40s
+stack	MooncakeButter/=136, MooncakeButter/Golden=12, RainbowBeltButter/=1, RainbowBeltButter/Golden=1
+stored	89	BlueberryButter/x1, StrawberryButter/x2, MarshmellowButter/x1, NeedohButter/x3, CakePopButter/x2, OrangeButter/x3, GrapeButter/x1, CakeButter/x2, MacaronButter/x3, PopcornButter/x5, DubaiButter/x2, MuffinButter/x3, GummyButter/x4, BlossomButter/x2, CottonCandyButter/x2, TanghuluButter/x6, CookieButter/x6, BobaButter/x2, BlossomButter/Brûléex1, BobaButter/Goldenx1, SpicyButter/x2, IcecreamButter/x3, MochiButter/x4, RoyalButter/x3, MozzarellaButter/x2, MatchaButter/x8, WatermelonButter/x1, Straw
+inc	5.892832001953109e+24	cash	1.1533840438573836e+29	boost	300
+NightSeats	NightSeats	PresentsReady	16	extras	nil
+waxing	{
+  DinoNuggetButter = 1,
+  FrostedAnimalCookieButter = 7,
+  FruityCerealButter = 1,
+  SmoresButter = 1,
+}
+advent	17	24	ready	false	butter	false	reach	false
+bankstate	{
+  cap = false,
+  up = {
+    glaze = 2,
+    luck = 1,
+    money = 2,
+    wax = 2,
+  },
+  vice = true,
+  viceOff = false,
+}	role	baker	xp	152893	to	192000
