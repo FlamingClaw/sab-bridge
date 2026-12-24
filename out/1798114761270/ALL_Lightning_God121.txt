@@ -1,0 +1,34 @@
+#1798114761270 FlamedYou2 OK in 0.00s
+FlamedYou2	rolling	true	derbyPull	true	full	false	wrap	wrapped the day's 300	next	520	busy	nil	hold	false	ghost	true	released	1	park	nil	y	3	InW	false	wrapped	288	AutoRollOn	false	CFG.AutoRoll	false	snow	1070 Snowflakes, saving for GoldenPull3 (1070/1100)	tix	25	bag	luck:60=1,wax:60=1
+  L	06:01:47 TEAM: claimed 1 Christmas pass rank reward(s)
+  L	06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  L	06:09:52 TEAM: claimed 1 Christmas pass rank reward(s)
+
+#1798114761270 Lightning_God121 OK in 0.00s
+Lightning_God121	rolling	true	derbyPull	true	full	false	wrap	wrapped the day's 300	next	524	busy	nil	hold	false	ghost	true	released	1	park	nil	y	3	InW	false	wrapped	288	AutoRollOn	false	CFG.AutoRoll	false	snow	320 Snowflakes, saving for GoldenPull3 (320/1100)	tix	8	bag	potion:15:2=1,potion:30:2=1,wax:60=1
+  L	06:03:31 TEAM: claimed 1 Christmas pass rank reward(s)
+  L	06:08:17 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+
+#1798114761270 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	rolling	true	derbyPull	true	full	false	wrap	wrapped today 300/300	next	525	busy	nil	hold	false	ghost	true	released	0	park	nil	y	3	InW	false	wrapped	290	AutoRollOn	false	CFG.AutoRoll	false	snow	320 Snowflakes, saving for GoldenPull3 (320/1100)	tix	10	bag	potion:15:2=1,potion:30:2=1
+  L	06:08:03 TEAM: claimed 1 Christmas pass rank reward(s)
+  L	06:18:18 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+
+#1798114761270 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	rolling	true	derbyPull	true	full	false	wrap	wrapped the day's 300	next	523	busy	nil	hold	false	ghost	true	released	1	park	nil	y	3	InW	false	wrapped	288	AutoRollOn	false	CFG.AutoRoll	false	snow	320 Snowflakes, saving for GoldenPull3 (320/1100)	tix	8	bag	potion:15:2=1,potion:30:2=1,wax:60=1
+  L	06:01:48 TEAM: claimed 1 Christmas pass rank reward(s)
+  L	06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  L	06:09:08 TEAM: claimed 1 Christmas pass rank reward(s)
+
+#1798114761270 o_oFlame3 OK in 0.00s
+o_oFlame3	rolling	true	derbyPull	false	full	nil	wrap	wrapped today 300/300	next	524	busy	nil	hold	false	ghost	true	released	11	park	nil	y	5	InW	false	wrapped	118	AutoRollOn	true	CFG.AutoRoll	true	snow	1090 Snowflakes, saving for the decoration Snowmen (1090/1200)	tix	19	bag	potion:15:2=1,luck:60=1,wax:60=1
+  L	06:03:33 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  L	06:10:30 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  L	06:18:19 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+
+#1798114761270 trashgame6o9 OK in 0.00s
+trashgame6o9	rolling	true	derbyPull	true	full	false	wrap	wrapped the day's 300	next	531	busy	nil	hold	false	ghost	true	released	1	park	nil	y	3	InW	false	wrapped	288	AutoRollOn	false	CFG.AutoRoll	false	snow	440 Snowflakes, saving for GoldenPull3 (440/1100)	tix	12	bag	luck:60=1,wax:60=1
+  L	06:01:47 TEAM: claimed 1 Christmas pass rank reward(s)
+  L	06:02:00 TEAM: claimed 1 Christmas pass rank reward(s)
+  L	06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  L	06:11:10 TEAM: claimed 1 Christmas pass rank reward(s)
