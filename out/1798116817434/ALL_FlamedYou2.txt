@@ -1,0 +1,17 @@
+#1798116817434 FlamedYou2 OK in 4.21s
+FlamedYou2	team v98	churn	2	| loader	7499	new	| fps	15	mem	650	| guard	5	blocked	0	| run	true	| dice	0	presents	13	| errors	0	| $/s	2.9395876904296834e+24	|	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	xp	152820
+
+#1798116817434 Lightning_God121 OK in 4.07s
+Lightning_God121	team v98	churn	2	| loader	7499	new	| fps	15	mem	683	| guard	5	blocked	0	| run	true	| dice	0	presents	11	| errors	0	| $/s	8.475640466308578e+23	|	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	xp	152820
+
+#1798116817434 PINKYSAYSG OK in 4.14s
+PINKYSAYSG	team v98	churn	2	| loader	7499	new	| fps	15	mem	640	| guard	5	blocked	0	| run	true	| dice	0	presents	12	| errors	0	| $/s	1.019694374999998e+24	|	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	xp	152820
+
+#1798116817434 Trashgame6o9o OK in 4.07s
+Trashgame6o9o	team v98	churn	2	| loader	7499	new	| fps	15	mem	573	| guard	5	blocked	0	| run	true	| dice	0	presents	12	| errors	0	| $/s	4.946731640624992e+23	|	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	xp	152820
+
+#1798116817434 o_oFlame3 OK in 4.13s
+o_oFlame3	team v98	churn	2	| loader	7499	new	| fps	15	mem	766	| guard	5	blocked	0	| run	true	| dice	1	presents	16	| errors	0	| $/s	3.399841329345713e+26	|	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	xp	152820
+
+#1798116817434 trashgame6o9 OK in 4.13s
+trashgame6o9	team v98	churn	2	| loader	7499	new	| fps	15	mem	767	| guard	5	blocked	0	| run	true	| dice	0	presents	15	| errors	0	| $/s	9.821386669921848e+23	|	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	xp	152820
