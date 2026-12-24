@@ -1,14 +1,7 @@
---id:1798115157617
+--id:1798115187904
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local RS = game:GetService("ReplicatedStorage")
-local G, T = getgenv(), getgenv().SAB_TEAM
-local ok, v = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d = v and v.data or {}
-local c = d.clan or {}
-local o, n = {}, 0
-for _, x in ipairs(d.tasks and d.tasks.list or {}) do o[#o+1] = ("%s %s/%s%s"):format(x.id, tostring(x.progress), tostring(x.goal), x.done and "*" or "") end
-print(os.time(), "role", c.myRole, "lv", c.level, "xp", c.xp, "bank", d.bank and d.bank.bank, "pts", d.points, "goal", d.goal and d.goal.total, "derby", d.gw and d.gw.derby and d.gw.derby.score, "place", (function() local p=1 for _,s in ipairs(d.gw and d.gw.derby and d.gw.derby.standings or {}) do if not s.me and s.s > d.gw.derby.score then p=p+1 end end return p end)())
-print(table.concat(o, " | "))
-local ps = {}
-for _, s in ipairs(T.peers()) do ps[#ps+1] = s.name:sub(1,6) .. " fresh=" .. tostring(s.fresh) .. " gpts=" .. tostring(s.gpts) .. " gid=" .. tostring(s.gid) end
-print("peers", table.concat(ps, "; "))
+local LP=game.Players.LocalPlayer local T,SAB=getgenv().SAB_TEAM,getgenv().SAB
+local mg=LP.PlayerGui.MainGui local vis={} for _,g in ipairs(mg:GetChildren()) do if g:IsA("GuiObject") and g.Visible and g.Name:find("Gui") then vis[#vis+1]=g.Name end end
+local L={} for _,x in ipairs(T.log or {}) do local s=tostring(x) if s:find("daily") or s:find("ADVENT") or s:find("SNOW") then L[#L+1]=s:sub(1,130) end end
+local ref={} for k in pairs(T.adv.refused or {}) do ref[#ref+1]=k end
+print(B.me,"advReady",LP:GetAttribute("AdventReady"),"adv",tostring(T.adv.msg),"at",T.adv.at-os.clock(),"opened",T.adv.opened,"ref",table.concat(ref,","),"BoostCard",mg:FindFirstChild("BoostCardGui") and mg.BoostCardGui.Visible,"vis",table.concat(vis,","),"saved",LP:GetAttribute("SavedBoosts"),"claimable",LP:GetAttribute("DailyClaimable"),"pot",LP:GetAttribute("DailyBoostEndsAt"),"PL",LP:GetAttribute("GuildPerkLuck"),"PW",LP:GetAttribute("GuildPerkWax"),"calls",T.calls.sent,T.calls.helpedAll,T.calls.msg,"| ",table.concat(L," / ",math.max(1,#L-5)))
