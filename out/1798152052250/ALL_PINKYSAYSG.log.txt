@@ -1,0 +1,231 @@
+===== FlamedYou2 =====
+16:35:29 loaded config acct_FlamedYou2
+16:35:29 v40 loaded
+16:35:29 NO ANIMATIONS: 9 of the game's animation loops switched off
+16:35:29 catalog: 92 butters in 17 rarities
+16:35:29 START
+16:35:29 started by itself
+16:35:30 HELPED PINKYSAYSG's wax (station 22)
+16:35:33 TEAM: wax speed weight in the farm team set to 2
+16:35:33 TEAM: CHURN's auto rejoin kept off (private server)
+16:35:34 NO ANIMATIONS: 0 of the game's animation loops switched off
+16:35:35 TEAM v100: FlamedYou2 as alt
+16:35:35 TEAM: gift reveal blocked (0 game listener(s) off)
+16:36:02 HELPED Spiked's wax (station 18)
+16:36:19 help refused for trashgame6o9's wax: This wax has lots of help already!
+16:36:21 Sleepover Crate is waiting on your stand
+16:36:21 Sleepover Crate is not ticked - leaving it to the game
+16:37:01 team: glaze - station 6 finishes soon
+16:37:29 collect pad: Collector.CollectorPart (score 80)
+16:37:30 COLLECTED (CollectorPart) +$9.37Oc
+16:37:37 team: farm
+16:37:37 wax done on station 6: Rainbow Belt Butter, no glaze (stack 150/150)
+16:37:58 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:38:01 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+16:38:02 team: wax - placing a butter
+16:38:03 WAXED Rainbow Belt Butter #1 at 6 via hold
+16:38:04 team: farm
+16:38:21 Cat Café Crate is waiting on your stand
+16:38:21 Cat Café Crate is not ticked - leaving it to the game
+16:39:31 COLLECTED (CollectorPart) +$5.7Oc
+16:39:54 HELPED trashgame6o9's wax (station 4)
+16:40:11 HELPED Dee's wax (station 13)
+16:40:21 Cat Café Crate is waiting on your stand
+16:40:21 Cat Café Crate is not ticked - leaving it to the game
+
+===== Lightning_God121 =====
+16:35:34 loaded config acct_Lightning_God121
+16:35:34 v40 loaded
+16:35:35 NO ANIMATIONS: 9 of the game's animation loops switched off
+16:35:35 catalog: 92 butters in 17 rarities
+16:35:35 START
+16:35:35 started by itself
+16:35:36 HELPED PINKYSAYSG's wax (station 22)
+16:35:38 TEAM: wax speed weight in the farm team set to 2
+16:35:38 TEAM: CHURN's auto rejoin kept off (private server)
+16:35:44 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:35:46 NO ANIMATIONS: 0 of the game's animation loops switched off
+16:35:46 TEAM v100: Lightning_God121 as alt
+16:35:47 TEAM: gift reveal blocked (0 game listener(s) off)
+16:35:47 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+16:35:47 team: wax - placing a butter
+16:35:49 WAXED Rainbow Belt Butter #1 at 5 via hold
+16:35:50 team: farm
+16:35:53 HELPED Dee's wax (station 15)
+16:35:54 HELPED Dee's wax (station 18)
+16:36:09 Sleepover Crate is waiting on your stand
+16:36:09 Sleepover Crate is not ticked - leaving it to the game
+16:36:49 TEAM WRAP REWARD: FasterWax started: ⚡ Faster Wax is on! Your wax dries 2x faster for 30 min!
+16:37:36 collect pad: Collector.CollectorPart (score 80)
+16:37:37 COLLECTED (CollectorPart) +$2.42Oc
+16:38:10 Sleepover Crate is waiting on your stand
+16:38:10 Sleepover Crate is not ticked - leaving it to the game
+16:38:16 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+16:38:44 team: glaze - station 7 finishes soon
+16:39:32 team: farm
+16:39:32 wax done on station 7: Rainbow Belt Butter, no glaze (stack 150/150)
+16:39:37 COLLECTED (CollectorPart) +$1.28Oc
+16:40:00 HELPED trashgame6o9's wax (station 4)
+16:40:10 Sleepover Crate is waiting on your stand
+16:40:10 Sleepover Crate is not ticked - leaving it to the game
+16:40:23 team: glaze - station 6 finishes soon
+
+===== PINKYSAYSG =====
+16:35:47 loaded config acct_PINKYSAYSG
+16:35:47 v40 loaded
+16:35:48 NO ANIMATIONS: 9 of the game's animation loops switched off
+16:35:48 catalog: 92 butters in 17 rarities
+16:35:48 START
+16:35:48 started by itself
+16:35:49 TEAM: wax speed weight in the farm team set to 2
+16:35:49 TEAM: CHURN's auto rejoin kept off (private server)
+16:36:06 Sleepover Crate is waiting on your stand
+16:36:06 Sleepover Crate is not ticked - leaving it to the game
+16:36:08 NO ANIMATIONS: 0 of the game's animation loops switched off
+16:36:08 TEAM v100: PINKYSAYSG as alt
+16:36:09 TEAM: gift reveal blocked (0 game listener(s) off)
+16:36:19 HELPED trashgame6o9's wax (station 18)
+16:37:48 collect pad: Collector.CollectorPart (score 80)
+16:37:49 COLLECTED (CollectorPart) +$3.25Oc
+16:38:06 HELPED PremiumCurry's wax (station 6)
+16:38:06 Cat Café Crate is waiting on your stand
+16:38:06 Cat Café Crate is not ticked - leaving it to the game
+16:39:49 COLLECTED (CollectorPart) +$1.81Oc
+16:39:55 HELPED trashgame6o9's wax (station 4)
+16:40:06 Sleepover Crate is waiting on your stand
+16:40:06 Sleepover Crate is not ticked - leaving it to the game
+
+===== Trashgame6o9o =====
+16:33:28 loaded config acct_Trashgame6o9o
+16:33:28 v40 loaded
+16:33:28 NO ANIMATIONS: 9 of the game's animation loops switched off
+16:33:29 catalog: 92 butters in 17 rarities
+16:33:29 START
+16:33:29 started by itself
+16:33:29 TEAM: wax speed weight in the farm team set to 2
+16:33:29 TEAM: CHURN's auto rejoin kept off (private server)
+16:33:31 team: glaze - station 18 finishes soon
+16:33:54 NO ANIMATIONS: 0 of the game's animation loops switched off
+16:33:55 TEAM v100: Trashgame6o9o as alt
+16:33:56 TEAM: gift reveal blocked (0 game listener(s) off)
+16:34:07 team: full - every station is busy
+16:34:07 wax done on station 18: Rainbow Belt Butter, no glaze (stack 150/150)
+16:34:08 Sleepover Crate is waiting on your stand
+16:34:08 Sleepover Crate is not ticked - leaving it to the game
+16:34:46 HELPED trashgame6o9's wax (station 10)
+16:34:47 HELPED Axilomary's wax (station 14)
+16:35:29 collect pad: Collector.CollectorPart (score 80)
+16:35:30 COLLECTED (CollectorPart) +$1.31Oc
+16:35:35 HELPED PINKYSAYSG's wax (station 22)
+16:35:52 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:35:52 HELPED Dee's wax (station 18)
+16:35:55 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+16:35:55 team: wax - placing a butter
+16:35:57 WAXED Rainbow Belt Butter #1 at 18 via hold
+16:35:58 team: full - every station is busy
+16:35:58 HELPED Dee's wax (station 15)
+16:35:59 HELPED Axilomary's wax (station 5)
+16:36:07 Cat Café Crate is waiting on your stand
+16:36:07 Cat Café Crate is not ticked - leaving it to the game
+16:36:16 HELPED trashgame6o9's wax (station 18)
+16:37:30 COLLECTED (CollectorPart) +$832.11Sp
+16:38:05 HELPED PremiumCurry's wax (station 6)
+16:38:08 Sleepover Crate is waiting on your stand
+16:38:08 Sleepover Crate is not ticked - leaving it to the game
+16:38:14 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+16:39:30 COLLECTED (CollectorPart) +$851.34Sp
+16:39:52 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:40:00 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (1 given)
+16:40:00 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+16:40:07 Cat Café Crate is waiting on your stand
+16:40:07 Cat Café Crate is not ticked - leaving it to the game
+16:40:08 HELPED Dee's wax (station 13)
+
+===== o_oFlame3 =====
+16:35:24 loaded config acct_o_oFlame3
+16:35:24 v40 loaded
+16:35:24 NO ANIMATIONS: 10 of the game's animation loops switched off
+16:35:24 catalog: 92 butters in 17 rarities
+16:35:24 START
+16:35:24 started by itself
+16:35:24 TEAM: CHURN's auto rejoin kept off (private server)
+16:35:25 NO ANIMATIONS: 0 of the game's animation loops switched off
+16:35:25 TEAM v100: o_oFlame3 as main
+16:35:26 TEAM: farming here (8 station(s) free)
+16:35:26 TEAM: gift reveal blocked (0 game listener(s) off)
+16:35:45 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:35:47 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:35:47 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+16:35:47 team: wax - placing a butter
+16:35:48 WAXED Rainbow Belt Butter #1 at 18 via hold
+16:35:49 team: farm
+16:35:49 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+16:35:50 team: wax - placing a butter
+16:35:52 WAXED Rainbow Belt Butter #2 at 15 via zap
+16:35:52 team: farm
+16:35:57 HELPED Axilomary's wax (station 5)
+16:36:00 HELPED Spiked's wax (station 18)
+16:36:11 Cat Café Crate is waiting on your stand
+16:36:11 Cat Café Crate is not ticked - leaving it to the game
+16:36:17 HELPED trashgame6o9's wax (station 18)
+16:36:45 team: glaze - station 13 finishes soon
+16:37:21 team: farm
+16:37:21 wax done on station 13: Rainbow Belt Butter, no glaze (stack 150/150)
+16:38:03 team: glaze - station 4 finishes soon
+16:38:13 Sleepover Crate is waiting on your stand
+16:38:14 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+16:38:17 SOLD Dino Nugget Butter
+16:38:39 wax done on station 4: Rainbow Belt Butter, no glaze (stack 150/150)
+16:38:58 team: farm
+16:38:58 wax done on station 14: Rainbow Belt Butter, no glaze (stack 150/150)
+16:40:01 GIFT from Spiked: FrostedAnimalCookieButter - it will not be waxed
+16:40:01 team: wax - placing a butter
+16:40:01 WAXED Rainbow Belt Butter #3 at 13 via zap
+16:40:02 team: farm
+16:40:12 Cat Café Crate is waiting on your stand
+16:40:12 Cat Café Crate is not ticked - leaving it to the game
+
+===== trashgame6o9 =====
+16:35:41 loaded config acct_trashgame6o9
+16:35:41 v40 loaded
+16:35:41 NO ANIMATIONS: 9 of the game's animation loops switched off
+16:35:41 catalog: 92 butters in 17 rarities
+16:35:41 START
+16:35:41 started by itself
+16:35:47 TEAM: wax speed weight in the farm team set to 2
+16:35:47 TEAM: CHURN's auto rejoin kept off (private server)
+16:35:56 NO ANIMATIONS: 0 of the game's animation loops switched off
+16:35:56 TEAM v100: trashgame6o9 as alt
+16:35:57 HELPED Dee's wax (station 15)
+16:35:57 TEAM: gift reveal blocked (0 game listener(s) off)
+16:35:58 TEAM WRAP REWARD: FasterWax started: ⚡ Faster Wax is on! Your wax dries 2x faster for 30 min!
+16:35:58 HELPED Dee's wax (station 18)
+16:36:00 HELPED Axilomary's wax (station 5)
+16:36:02 HELPED Spiked's wax (station 18)
+16:36:09 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:36:11 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+16:36:11 team: wax - placing a butter
+16:36:12 WAXED Rainbow Belt Butter #1 at 18 via hold
+16:36:12 team: farm
+16:36:22 Sleepover Crate is waiting on your stand
+16:36:22 Sleepover Crate is not ticked - leaving it to the game
+16:37:01 team: glaze - station 4 finishes soon
+16:37:37 team: farm
+16:37:37 wax done on station 4: Rainbow Belt Butter, no glaze (stack 150/150)
+16:37:41 collect pad: Collector.CollectorPart (score 80)
+16:37:42 COLLECTED (CollectorPart) +$2.96Oc
+16:38:04 HELPED PremiumCurry's wax (station 6)
+16:38:23 Cat Café Crate is waiting on your stand
+16:38:23 Cat Café Crate is not ticked - leaving it to the game
+16:39:42 COLLECTED (CollectorPart) +$1.95Oc
+16:39:51 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+16:39:53 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+16:39:53 team: wax - placing a butter
+16:39:54 WAXED Rainbow Belt Butter #2 at 4 via hold
+16:39:54 team: farm
+16:40:10 HELPED Dee's wax (station 13)
+16:40:10 team: glaze - station 14 finishes soon
+16:40:24 Sleepover Crate is waiting on your stand
+16:40:24 Sleepover Crate is not ticked - leaving it to the game
+16:40:54 team: farm
+16:40:54 wax done on station 14: Rainbow Belt Butter, no glaze (stack 150/150)
