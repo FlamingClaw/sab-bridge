@@ -1,9 +1,9 @@
---id:1798154077361
---to:o_oFlame3
-local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local R=game:GetService("ReplicatedStorage").Remotes local n,buy=0,0
-local c=R.SquishyRollAnimation.OnClientEvent:Connect(function() n=n+1 end)
-local f,t0=0,os.clock() local h=game:GetService("RunService").RenderStepped:Connect(function() f=f+1 end)
-local d0=tonumber(T.clan.derbyMine) or 0
-task.wait(110) c:Disconnect() h:Disconnect() local dt=os.clock()-t0
-print(B.me,"v"..T.version,("rolls/min %.1f"):format(n*60/dt),("fps %.1f"):format(f/dt),"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),"free",T.freeStations and T.freeStations() or "?","heap",math.floor(gcinfo()/1024),"mode",tostring(T.mode):sub(1,60))
+--id:1798155683726
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer local H=game:GetService("HttpService") local SAB,T=getgenv().SAB,getgenv().SAB_TEAM
+local W,C=getgenv().CORE_W or {},getgenv().CORE_S or {}
+local o={me=LP.Name,t=os.time(),W={e=W.e,wall=W.wall,dur=W.t0 and os.clock()-W.t0},C={pad=C.pad,ev=C.ev,st=C.st,fin=C.fin,pb=C.pb,dur=C.dur},gp=LP:GetAttribute("GoldenPulls"),gc=LP:GetAttribute("GlazeCharges"),ips=LP:GetAttribute("IncomePerSecond"),fin=SAB.TM.finished,gl=SAB.TM.glazed,ug=LP:GetAttribute("GuildUpGlaze"),pg=LP:GetAttribute("GuildPerkGlaze")}
+local A=RS:FindFirstChild("Assets") local g=A and A:FindFirstChild("GlazeAheadGui",true) if g then o.ga={g:GetFullName()} for _,d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") then o.ga[#o.ga+1]=d.Text end end end
+o.log=SAB.logAll
+for _,c in ipairs({W,C}) do for _,x in ipairs(c.cn or {}) do pcall(function() x:Disconnect() end) end end getgenv().CORE_W=nil getgenv().CORE_S=nil
+print(H:JSONEncode(o))
