@@ -1,16 +1,12 @@
---id:1798114788870
+--id:1798114803864
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local S, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game:GetService("Players").LocalPlayer
-local d = S.PX.data()
-local function a(k) return (tostring(LP:GetAttribute(k)):gsub("\n", " // ")) end
-print(B.me, os.date("%H:%M:%S"), "cur", S.TM.current(d), "build", S.FU.buildMsg, "derbyOn", T.derbyTeamOn(), "slots", d.slots)
-for i, t in ipairs(d.teams) do local b = {} for _, id in ipairs(t.pets) do for _, p in ipairs(d.pets) do if tostring(p.id) == tostring(id) then b[#b+1] = p.name end end end print("team", i, t.name, table.concat(b, "+")) end
-print("gifts", a("GuildPetGifts"), "socWax", a("PetSocialWax"), "incMult", a("PetIncomeMult"), "roll", a("PetRollSpeed"), "inc", a("IncomePerSecond"), "steady", a("SteadyIncomePerSecond"), "camp", a("CampfireBonus"))
-local I = S.PX.info()
-local have = {} for _, n in ipairs(d.discovered) do have[n] = true end
-local miss = {} for _, n in ipairs(I.Order) do if not have[n] then miss[#miss+1] = n end end
-print("disc", #d.discovered, "missing", table.concat(miss, ","))
-local tk = {} for k, v in pairs(I.EarnedSlot or {}) do tk[#tk+1] = k .. "=" .. tostring(v) end print("EarnedSlot", table.concat(tk, " "), "maxEquipped", I.maxEquipped(LP), "maxOwned", I.maxOwned(LP))
-local lg = S.S.lines or S.S.LOG print("Skeys", lg ~= nil)
-for k, v in pairs(S.LEARN or {}) do if type(v) == "table" and #v > 5 then print("LEARN", k, #v) end end
+local LP=game.Players.LocalPlayer local H=game:GetService("HttpService") local RS=game:GetService("ReplicatedStorage")
+local SAB,T=getgenv().SAB,getgenv().SAB_TEAM
+local out={seen=T.ask.seen,total=T.ask.total,disc={},best=SAB.CFG.BestCrate,arUn=T.unstick and T.unstick.pulls}
+for _,k in ipairs({"rainbowbelt","smores","fruitycereal","dinonugget","frostedanimalcookie","mooncake"}) do out.disc[k]=SAB.IX.disc and SAB.IX.disc[k] or false end
+local r=RS.Remotes:FindFirstChild("WrappingAction") local ok,st=pcall(function() return r:InvokeServer("state") end)
+if ok and type(st)=="table" then out.wrap={today=st.today,cap=st.cap,rows={}} for _,x in ipairs(st.rows or {}) do if x.name=="MooncakeButter" or tostring(x.rarity)=="Sleepover" or tostring(x.rarity)=="Limited" then out.wrap.rows[#out.wrap.rows+1]=x end end end
+out.pick={} for i,p in ipairs(T.wrapPick(ok and st.rows or {})) do if i<=4 then out.pick[i]=p end end
+local w={} for _,x in ipairs(SAB.S.plot.WaxStations:GetChildren()) do if x:GetAttribute("HasSquishy") then local a=x:GetAttributes() w[#w+1]=a end end out.st=w[1]
+local pr=getgenv().BUTTER_PROBE out.dur=pr and pr.dur out.n=pr and pr.n out.rar=pr and pr.rar out.but=pr and pr.but
+print(H:JSONEncode(out))
