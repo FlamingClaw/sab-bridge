@@ -1,0 +1,8 @@
+#1798152949480 FlamedYou2 OK in 70.06s
+FlamedYou2	v100	pulls	47	ready median	0.40 p25 0.34 p75 0.41 p90 0.47	| long:	8.6:pulling the lever for a quest.../
+
+#1798152949480 PINKYSAYSG OK in 70.02s
+PINKYSAYSG	v100	pulls	52	ready median	0.41 p25 0.39 p75 0.47 p90 0.48	| long:	0.9:pulling the lever for a quest.../ 0.6:pulling the lever for a quest.../
+
+#1798152949480 Trashgame6o9o OK in 70.01s
+Trashgame6o9o	v101	pulls	53	ready median	0.39 p25 0.34 p75 0.40 p90 0.42	| long:	1.2:pulling the lever for a quest.../
