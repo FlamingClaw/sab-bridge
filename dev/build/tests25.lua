@@ -3128,6 +3128,19 @@ S.ix_upgrades = function() -- UPGRADES: top one now; after the update every butt
     r = PLAYER:GetAttribute("AutoRollRules")
     expect(has(r, "AButter") and has(r, "CButter") and not has(r, "DButter") and not has(r, "ApplePieButter"), "room in the stack: same 3 [" .. r .. "]")
 end
+S.zz_camp_crate = function()
+    local W, SAB = setup({ index = { disc = discAllBut("CherryButter") } })
+    SAB.CFG.CrateTicks = {}
+    click(SAB.U.bcT) click(SAB.U.ixT) sim(6)
+    expect(has(PLAYER:GetAttribute("AutoRollRules"), "crates:PicnicCrate"), "standing: crates stop it")
+    SAB.CFG.Campfire = true
+    local s0 = SAB.CF.seat SAB.CF.seat = function() return {} end
+    sim(8)
+    local r = PLAYER:GetAttribute("AutoRollRules")
+    expect(not has(r, "crates:") and has(r, "Cherry"), "seated: only butters [" .. r .. "]")
+    SAB.CF.seat = s0 sim(8)
+    expect(has(PLAYER:GetAttribute("AutoRollRules"), "crates:PicnicCrate"), "up again: crates back")
+end
 S.ix_crate = function() -- BEST CRATE: the dearest crate is the wanted one
     local W, SAB = setup({ index = { disc = discAllBut() } })
     SAB.CFG.CrateTicks = {}

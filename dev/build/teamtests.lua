@@ -1954,19 +1954,14 @@ S.camp_first = function()
   expect(left == 0, "nothing of the team stands it up while the campfire burns")
   W.T.campFirst = false
 end
-S.gxp_alts_on = function()
-  -- v59 (the user, Dec 10: "re-enable the guild exp upgrade auto buy by the alts only")
-  local W = world({})
-  W.SAB.CFG.GuildXpBuy = false
-  W.T.housekeep()
-  expect(W.SAB.CFG.GuildXpBuy == true and FS["SAB/team/gxp_on_" .. W.T.me .. ".txt"], "an alt: switched on once, remembered")
-  W.SAB.CFG.GuildXpBuy = false
-  W.T.housekeep()
-  expect(W.SAB.CFG.GuildXpBuy == false, "switched off by hand afterwards: stays off")
-  local Wm = world({ me = "o_oFlame3" })
-  Wm.SAB.CFG.GuildXpBuy = true
-  Wm.T.housekeep()
-  expect(Wm.SAB.CFG.GuildXpBuy == true, "v63: the main too (the user: use the main's guild points as you see fit)")
+S.gxp_not_switched_on = function()
+  for _, me in ipairs({ "FlamedYou2", "o_oFlame3" }) do
+    local W = world({ me = me })
+    W.SAB.CFG.GuildXpBuy = false W.T.housekeep()
+    expect(W.SAB.CFG.GuildXpBuy == false, me .. ": GUILD XP BUYS never switched on by the team")
+    W.SAB.CFG.GuildXpBuy = true W.T.housekeep()
+    expect(W.SAB.CFG.GuildXpBuy == true, me .. ": the user's own choice stays")
+  end
 end
 S.guild_asks = function()
   -- v59: a guildmate here asked for the butter on my pad: the lever waits, it is answered
@@ -2376,7 +2371,7 @@ S.v96_guild_bank = function()
     W.T.BANK_GO = true W.T.guildBank() return table.concat(calls, " "), W, calls
   end
   local up = { money = 2, wax = 2, glaze = 1, luck = 1 }
-  local P = { { name = "A", fresh = true, gid = "g1", gpts = 1200 }, { name = "B", fresh = true, gid = "g1", gpts = 900 } }
+  local P = { { name = "A", fresh = true, gid = "g1", gpts = 1200, gcap = "true" }, { name = "B", fresh = true, gid = "g1", gpts = 900 } }
   local r = run("PINKYSAYSG", { lv = 10, pts = 1643, bank = 4579, up = up, role = "baker", peers = P })
   expect(r == "bankDonate:custom:1421", "richest gives only the gap: " .. r)
   r = run("PINKYSAYSG", { lv = 10, pts = 1000, bank = 4579, up = up, role = "baker", peers = P }) expect(r == "", "not the richest waits: " .. r)
@@ -2385,6 +2380,8 @@ S.v96_guild_bank = function()
   r = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "head", peers = P }) expect(r == "bankBuy:up:glaze:nil", "captain buys glaze 2: " .. r)
   r = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "baker", staleCap = true, peers = P }) expect(r == "", "no longer captain: " .. r)
   r = run("o_oFlame3", { lv = 10, pts = 9000, bank = 90000, up = { money = 2, wax = 2, glaze = 2, luck = 2 }, role = "head", peers = P }) expect(r == "", "gate 12 closed: " .. r)
+  local NC = { { name = "A", fresh = true, gid = "g1", gpts = 1200, gcap = "false" }, { name = "B", fresh = true, gid = "g1", gpts = 900 } }
+  r = run("PINKYSAYSG", { lv = 10, pts = 1643, bank = 4579, up = up, role = "baker", peers = NC }) expect(r == "", "none of ours is Captain: points kept: " .. r)
   local _, W, calls = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "head", peers = P })
   CLOCK = CLOCK + 20 W.T.guildBank() expect(#calls == 1, "same level not bought twice: " .. #calls)
 end
@@ -2410,21 +2407,89 @@ S.v96_guild_bank_waits = function()
   W.T.bankT.at = -1
   W.T.BANK_GO = false W.T.guildBank() expect(n == 0, "switched off: nothing asked or spent")
 end
-S.v96_boosts = function()
+S.v99_boosts = function()
   local W = world({})
-  W.me:SetAttribute("SavedBoosts", "potion:15:2=1,luck:60=2,wax:60=1")
+  W.me:SetAttribute("SavedBoosts", "luck:60=2,potion:20:2=1,potion:10:2=1,wax:60=1")
   GENV.SAB.S.running = true
   W.T.campFirst = false
+  W.T.fill = { best = 10, cap = 150 }
   local b = W.T.boostPick(TIME)
   expect(b and b.id == "luck:60" and b.n == 2, "rolling: Lucky Pulls (" .. tostring(b and b.id) .. ")")
   W.me:SetAttribute("GuildPerkLuck", TIME + 100)
   expect(W.T.boostPick(TIME) == nil, "running already, few waxes, no fire: nothing")
   W.me:SetAttribute("WaxingCount", 12)
   b = W.T.boostPick(TIME) expect(b and b.id == "wax:60", "12 waxes: Speedy Wax")
+  W.me:SetAttribute("GuildPerkWax", TIME + 100)
   W.T.campFirst = true GENV.SAB.CF = GENV.SAB.CF or {} GENV.SAB.CF.seat = function() return true end
-  b = W.T.boostPick(TIME) expect(b and b.id == "potion:15:2", "seated at the fire: the potion")
+  expect(W.T.boostPick(TIME) == nil, "at the fire with a poor stack: the potion is kept")
+  W.T.fill.best = 130
+  b = W.T.boostPick(TIME) expect(b and b.id == "potion:10:2", "stack nearly full of the best: the shortest potion")
   W.me:SetAttribute("DailyBoostEndsAt", TIME + 100)
-  b = W.T.boostPick(TIME) expect(b and b.kind ~= "potion", "never two potions")
+  expect(W.T.boostPick(TIME) == nil, "never two potions")
+  W.me:SetAttribute("DailyBoostEndsAt", 0)
+  W.T.campFirst = false W.T.fill.best = 10
+  W.me:SetAttribute("SavedBoosts", "potion:10:2=14,potion:15:2=11")
+  b = W.T.boostPick(TIME) expect(b and b.kind == "potion", "bag nearly full: used anywhere")
+end
+S.v99_boost_card = function()
+  local W = world({})
+  local pg = W.me:FindFirstChild("PlayerGui") or new("PlayerGui", "PlayerGui", W.me)
+  local mg = pg:FindFirstChild("MainGui") or new("ScreenGui", "MainGui", pg)
+  local g = new("Frame", "BoostCardGui", mg) local d = new("Frame", "Dialog", g) local ex = new("TextButton", "ExitButton", d)
+  g._props.Visible = true
+  ex.Activated = ex.Activated or { _name = "exit" }
+  PRESSED = {}
+  W.T.boostCard()
+  expect(#PRESSED == 1, "the card is closed by its exit button (" .. #PRESSED .. ")")
+  g._props.Visible = false PRESSED = {}
+  W.T.boostCard()
+  expect(#PRESSED == 0, "no card: nothing pressed")
+end
+S.zz_other_cards = function()
+  local function run(enabled, off)
+    local W = world({ me = "PINKYSAYSG" })
+    if off then GENV.SAB_TEAM_WEEKCARD = false end
+    local pg = W.me:FindFirstChild("PlayerGui") or new("PlayerGui", "PlayerGui", W.me)
+    local mg = pg:FindFirstChild("MainGui") or new("ScreenGui", "MainGui", pg)
+    mg.Enabled = enabled
+    local card, log, base = { week = 2971, kind = "derby" }, {}, W.clan._invoke
+    W.clan._invoke = function(a, b)
+      if a ~= "state" then log[#log + 1] = a .. (b and (":" .. tostring(b)) or "") end
+      if a == "gw" and b == "seen" then card = nil return { ok = true } end
+      if a == "weekCard" then return { ok = true, data = { week = 2971 } } end
+      if a == "cardSeen" then return { ok = true } end
+      local v = base(a, b)
+      if a == "state" then v.data.gw = { card = card } end
+      return v
+    end
+    W.T.clan.at = -1e9 W.T.clanState()
+    for i = 1, 4 do W.T.wc.at = -1 W.T.cardTick() end
+    return table.concat(log, " ")
+  end
+  local c = run(false) expect(c == "gw:seen weekCard cardSeen:2971", "hidden HUD: each card once: " .. c)
+  c = run(true) expect(c == "", "HUD on: left to the game: " .. c)
+  c = run(false, true) expect(c == "", "switched off: " .. c)
+end
+S.zz_other_fastwax = function()
+  local function run(wx, at, min)
+    local W = world({ time = at, mods = { WrappingConfig = { endsAt = 1799020800 } } })
+    GENV.SAB_TEAM_FASTWAXMIN = min
+    local n = 0
+    new("RemoteFunction", "WrappingAction", W.rem)._invoke = function(a, b) if a == "start" and b == "FasterWax" then n = n + 1 end return { ok = true } end
+    W.me:SetAttribute("WrapReady", "FasterWax") W.me:SetAttribute("WaxingCount", wx)
+    W.T.x11.at = -1 W.T.x11Tick()
+    return n
+  end
+  expect(run(10, 1798113600) == 0, "10 waxes: waits")
+  expect(run(14, 1798113600) == 1, "14 waxes: starts")
+  expect(run(14, 1798113600, 99) == 0, "FASTWAXMIN 99 = the old rule")
+  expect(run(5, 1798900000) == 1, "last two days: 5 are enough")
+end
+S.zz_other_elf = function()
+  local W = world({})
+  new("RemoteFunction", "ElfJobsAction", W.rem)._invoke = function() return true, { on = true, started = true, finished = true, picked = "x", jobs = { { id = "crank", done = true } }, daily = { jobs = { { title = "Lever Shift", done = true }, { title = "Butter Run", progress = 8, goal = 10 } } } } end
+  W.T.elf.at = -1e9 W.T.elfTick()
+  expect(W.T.elf.msg:find("today 1/2 (Butter Run 8/10)", 1, true) and W.T.elf.cur == nil, W.T.elf.msg)
 end
 S.v96_peer_cache = function()
   local W = world({ peercache = true, peers = { { name = "PINKYSAYSG", free = 5 } } })
@@ -2877,6 +2942,16 @@ S.audit_guild_no_extra_pull = function()
   CLOCK = CLOCK + 301
   local did = W.T.guildTick()
   expect(W.T.derbyPullOn() and not did and (W.pulls or 0) == 0, "no extra lever pull (" .. tostring(W.pulls) .. ")")
+end
+
+S.advent_butter_soon = function()
+  local d = {} for i = 1, 20 do d[i] = true end
+  local W = world({ me = "o_oFlame3", held = "CookieButter", advent = { today = 25, opened = d, reward = "PecanPieButter" } })
+  for i = 21, 25 do d[i] = true end
+  W.T.adventTick()
+  expect(not W.butterClaims and W.T.adv.at - CLOCK <= 21, "hands full: again in 20 s (" .. tostring(W.T.adv.at - CLOCK) .. ")")
+  W.me:SetAttribute("SquishyEquipped", nil) CLOCK = CLOCK + 25
+  W.T.adventTick() expect(W.butterClaims == 1, "claimed with empty hands")
 end
 
 -- run
