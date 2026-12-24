@@ -1,0 +1,52 @@
+#1798151999599 FlamedYou2 ERROR in 0.00s
+FlamedYou2	16:40:04	up	4	total	767	gc	722	inst	156064	|	Internal=880 BaseParts=266 Gui=212 Instances=201 GraphicsTexture=162 LuaHeap=153 Signals=39 Sounds=31 GraphicsTextureCharacter=27 Script=17 GraphicsParticles=16 GraphicsMeshParts=14	| unseen	29397	bb	1030	fx	287	quiet	7	calmed	9	dropped	2	ws	75
+ERROR: cmd1798151999599:15: attempt to index nil with 'version'
+loadstring:465
+cmd1798151999599:15
+loadstring:465
+loadstring:465 function runCmd
+
+
+#1798151999599 Lightning_God121 ERROR in 0.00s
+Lightning_God121	16:40:03	up	4	total	527	gc	545	inst	154424	|	Internal=1814 BaseParts=316 Gui=221 Instances=220 GraphicsTexture=155 LuaHeap=131 Signals=39 GraphicsTextureCharacter=27 Sounds=25 Script=17 GraphicsMeshParts=16 GraphicsParticles=16	| unseen	11766	bb	523	fx	109	quiet	7	calmed	9	dropped	2	ws	75
+ERROR: cmd1798151999599:15: attempt to index nil with 'version'
+loadstring:465
+cmd1798151999599:15
+loadstring:465
+loadstring:465 function runCmd
+
+
+#1798151999599 PINKYSAYSG ERROR in 0.00s
+PINKYSAYSG	16:40:03	up	4	total	722	gc	585	inst	154523	|	Internal=883 BaseParts=299 Gui=224 Instances=214 GraphicsTexture=139 LuaHeap=133 Signals=39 GraphicsTextureCharacter=27 Sounds=25 Script=17 GraphicsParticles=16 GraphicsMeshParts=14	| unseen	13732	bb	628	fx	140	quiet	7	calmed	9	dropped	3	ws	75
+ERROR: cmd1798151999599:15: attempt to index nil with 'version'
+loadstring:465
+cmd1798151999599:15
+loadstring:465
+loadstring:465 function runCmd
+
+
+#1798151999599 Trashgame6o9o ERROR in 0.00s
+Trashgame6o9o	16:40:04	up	6	total	651	gc	716	inst	154515	|	Internal=861 BaseParts=262 Gui=218 Instances=203 GraphicsTexture=145 LuaHeap=127 Signals=38 GraphicsTextureCharacter=31 Sounds=26 Script=17 GraphicsParticles=16 GraphicsMeshParts=13	| unseen	29191	bb	1027	fx	206	quiet	7	calmed	9	dropped	3	ws	75
+ERROR: cmd1798151999599:15: attempt to index nil with 'version'
+loadstring:465
+cmd1798151999599:15
+loadstring:465
+loadstring:465 function runCmd
+
+
+#1798151999599 o_oFlame3 ERROR in 0.00s
+o_oFlame3	16:40:03	up	4	total	509	gc	167	inst	171396	|	Internal=1043 BaseParts=299 Gui=222 Instances=210 GraphicsTexture=206 LuaHeap=128 Signals=39 Sounds=28 GraphicsTextureCharacter=27 GraphicsMeshParts=22 Script=17 GraphicsParticles=15	| unseen	3892	bb	299	fx	89	quiet	7	calmed	10	dropped	3	ws	75
+ERROR: cmd1798151999599:15: attempt to index nil with 'version'
+loadstring:465
+cmd1798151999599:15
+loadstring:465
+loadstring:465 function runCmd
+
+
+#1798151999599 trashgame6o9 ERROR in 0.00s
+trashgame6o9	16:40:04	up	4	total	531	gc	111	inst	149135	|	Internal=817 BaseParts=181 LuaHeap=129 Gui=124 GraphicsTexture=108 Instances=101 Sounds=38 Signals=28 GraphicsTextureCharacter=21 Script=18 GraphicsParticles=16 GraphicsMeshParts=11	| unseen	4201	bb	340	fx	240	quiet	7	calmed	9	dropped	2	ws	75
+ERROR: cmd1798151999599:15: attempt to index nil with 'version'
+loadstring:471
+cmd1798151999599:15
+loadstring:471
+loadstring:471 function runCmd
