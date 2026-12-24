@@ -1,14 +1,7 @@
---id:1798156190586
+--id:1798156205703
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local G=getgenv() local SAB,T,LP=G.SAB,G.SAB_TEAM,game.Players.LocalPlayer
-G.SAB_GLAZEPLACE=(B.me=="o_oFlame3" or B.me=="trashgame6o9") and true or nil
--- passive recorder: glaze bonus worn at each placement, result at each finish
-if G.GPR then for _,c in ipairs(G.GPR.c) do pcall(function() c:Disconnect() end) end end
-local R={c={},place={},fin={},t0=os.time(),alive=true} G.GPR=R
-local WR=tonumber(LP:GetAttribute("WaxingCount")) or 0
-R.c[1]=LP:GetAttributeChangedSignal("WaxingCount"):Connect(function()
-  local w=tonumber(LP:GetAttribute("WaxingCount")) or 0
-  if w>WR then R.place[#R.place+1]=("%s:%.2f"):format(os.date("%H%M"),tonumber(LP:GetAttribute("PetGlazeBonus")) or 0)
-  elseif w<WR then R.fin[#R.fin+1]=("%s:%.2f"):format(os.date("%H%M"),tonumber(LP:GetAttribute("PetGlazeBonus")) or 0) end
-  WR=w end)
-print(B.me,"glazeplace",tostring(G.SAB_GLAZEPLACE),"team glaze",SAB.CFG.TeamGlaze,"fn",tostring(SAB.TM.placeTeam and SAB.TM.placeTeam()),"v"..T.version)
+local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
+local err=0 for _,l in ipairs(T.log) do if l:lower():find("error") then err=err+1 print("   ERR",l:sub(1,180)) end end
+for _,l in ipairs(SAB.logAll or {}) do local t=type(l)=="table" and (l.t or "") or tostring(l) if t:find("ERR") then err=err+1 print("   CERR",t:sub(1,180)) end end
+print(B.me,"v"..T.version,G.R96,"| fps",math.floor(SAB.PF.fps or 0),"guard",G.SAB_NOROBUX.on,"blocked",G.SAB_NOROBUX.n,"run",tostring(SAB.S.running),"role",T.role,"errors",err,"| adv",T.adv.msg,"| held",tostring(LP:GetAttribute("SquishyEquipped")),"| pts",T.clan.points,"| bank",T.bankT.msg,"| elf",T.elf.msg,"| pass",tostring(T.pass and T.pass.points))
+for _,l in ipairs(T.log) do if l:find("Derby result") or l:find("Weekly Cash") or l:find("refused") or l:find("WRAP REW") then print("   ",l:sub(1,190)) end end
