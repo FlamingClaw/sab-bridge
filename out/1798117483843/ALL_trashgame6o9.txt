@@ -1,0 +1,48 @@
+#1798117483843 FlamedYou2 OK in 0.01s
+FlamedYou2
+sec 209 frame 0.0667 worst 0.09 rolls 1187 pulls 121 lua 122077 run true at the campfire: +300% cash (jobs that walk wait)
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=0 avg=0.000 max=0.0 []
+INC farm n=41 avg=1.506e+25 last=1.176e+25
+
+#1798117483843 Lightning_God121 OK in 0.01s
+Lightning_God121
+sec 209 frame 0.0667 worst 0.10 rolls 1180 pulls 119 lua 109271 run true at the campfire: +300% cash (jobs that walk wait)
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=0 avg=0.000 max=0.0 []
+INC farm n=41 avg=4.424e+24 last=3.39e+24
+
+#1798117483843 PINKYSAYSG OK in 0.01s
+PINKYSAYSG
+sec 209 frame 0.0667 worst 0.09 rolls 1165 pulls 118 lua 88183 run true at the campfire: +300% cash (jobs that walk wait)
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=0 avg=0.000 max=0.0 []
+INC farm n=41 avg=5.521e+24 last=4.079e+24
+
+#1798117483843 Trashgame6o9o OK in 0.00s
+Trashgame6o9o
+sec 209 frame 0.0667 worst 0.09 rolls 1291 pulls 119 lua 115060 run true at the campfire: +300% cash (jobs that walk wait)
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=0 avg=0.000 max=0.0 []
+INC farm n=42 avg=1.979e+24 last=1.979e+24
+
+#1798117483843 o_oFlame3 OK in 0.01s
+o_oFlame3
+sec 210 frame 0.0667 worst 0.10 rolls 1004 pulls 0 lua 136382 run true at the campfire: +300% cash (jobs that walk wait)
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=0 avg=0.000 max=0.0 []
+INC glaze n=16 avg=1.574e+27 last=1.612e+27
+INC farm n=26 avg=2.555e+27 last=2.58e+27
+
+#1798117483843 trashgame6o9 OK in 0.00s
+trashgame6o9
+sec 209 frame 0.0667 worst 0.09 rolls 1171 pulls 121 lua 135137 run true at the campfire: +300% cash (jobs that walk wait)
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=0 avg=0.000 max=0.0 []
+INC farm n=41 avg=5.27e+24 last=3.929e+24
