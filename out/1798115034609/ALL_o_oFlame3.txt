@@ -1,0 +1,91 @@
+#1798115034609 FlamedYou2 OK in 0.00s
+FlamedYou2	
+CFGFILE N|Every|120;N|GlazeLead|45;N|FpsCap|15;N|MemLimit|1600;N|Best|0;B|Collect|1;B|SellJunk|1;B|Crates|1;B|Rejoin|0;B|AutoStart|1;B|AutoRoll|0;B|PetBuy|1;B|PetWish|1;B|Teams|1;B|Lite|1;B|HideHud|1;B|NoRender|1;B|AutoFuse|0;B|AutoBuild|1;B|Help|1;B|HelpGuild|0;B|GuildXpBuy|0;B|Campfire|1;B|Ghost|1;B|GhostHelps|0;B|Quests|1;B|HideBases|1;B|HideMine|1;B|AutoIndex|1;B|BestCrate|0;B|Shower|1;B|Calm|1;B|SnapGlaze|1;T|-;T|blackkitten;T|christmasparty;T|christmastree;T|frostedanimalcookie;T|gingerbreadcake;T|gingerbreadcookie;T|gingerbreadhouse;T|keyboard;T|nutcracker;T|pecanpie;T|popit;T|strawberrysanta;T|sugarplum;T|turkey;T|witchypumpkin;K|-
+autoload acct_FlamedYou2
+mode best only: frostedanimalcookie, campfire waits tick 3 gifts 3 fill 6 free 15 held nil HideHud true crateOn false waiting false NoWax false
+L 06:11:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+L 06:11:20 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (1 given)
+L 06:11:20 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+L 06:11:20 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given)
+L 06:11:20 TEAM GUILD: passed FrostedAnimalCookieButter to trashgame6o9 for the guild quest
+L 06:11:34 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (3 given)
+L 06:11:34 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+L 06:16:53 TEAM: daily reward - table: 0xf994288059036323
+REP 15x COLLECTED (CollectorPart) +$ | 4x HELPED Dee's wax (station #) | 5x Cat Café Crate is not ticked - leaving it to the game | 5x Cat Café Crate is waiting on your stand | 6x team: farm | 6x team: wax - placing a butter
+
+#1798115034609 Lightning_God121 OK in 0.00s
+Lightning_God121	
+CFGFILE N|Every|120;N|GlazeLead|45;N|FpsCap|15;N|MemLimit|1600;N|Best|0;B|Collect|1;B|SellJunk|1;B|Crates|1;B|Rejoin|0;B|AutoStart|1;B|AutoRoll|0;B|PetBuy|1;B|PetWish|1;B|Teams|1;B|Lite|1;B|HideHud|1;B|NoRender|1;B|AutoFuse|0;B|AutoBuild|1;B|Help|1;B|HelpGuild|0;B|GuildXpBuy|0;B|Campfire|1;B|Ghost|1;B|GhostHelps|0;B|Quests|1;B|HideBases|1;B|HideMine|1;B|AutoIndex|1;B|BestCrate|0;B|Shower|1;B|Calm|1;B|SnapGlaze|1;T|-;T|blackkitten;T|christmasparty;T|christmastree;T|frostedanimalcookie;T|gingerbreadcake;T|gingerbreadcookie;T|gingerbreadhouse;T|keyboard;T|nutcracker;T|pecanpie;T|popit;T|strawberrysanta;T|sugarplum;T|turkey;T|witchypumpkin;K|-
+autoload acct_Lightning_God121
+mode best only: frostedanimalcookie, campfire waits tick 5 gifts 0 fill 2 free 20 held nil HideHud true crateOn false waiting false NoWax false
+L 06:03:31 TEAM: ghost FULL on
+L 06:03:31 TEAM: gift reveal blocked (1 game listener(s) off)
+L 06:03:31 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+L 06:08:10 TEAM: the free Auto Roll switched on
+L 06:08:17 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+L 06:09:46 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls)
+L 06:09:46 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+L 06:18:35 TEAM: daily reward - table: 0x9ef6baa8ef15dd66
+REP 26x COLLECTED (CollectorPart) +$ | 4x team: farm | 4x team: wax - placing a butter | 5x Cat Café Crate is not ticked - leaving it to the game | 5x Cat Café Crate is waiting on your stand
+
+#1798115034609 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	
+CFGFILE N|Every|120;N|GlazeLead|45;N|FpsCap|15;N|MemLimit|1600;N|Best|0;B|Collect|1;B|SellJunk|1;B|Crates|1;B|Rejoin|0;B|AutoStart|1;B|AutoRoll|0;B|PetBuy|1;B|PetWish|1;B|Teams|1;B|Lite|1;B|HideHud|1;B|NoRender|1;B|AutoFuse|0;B|AutoBuild|1;B|Help|1;B|HelpGuild|0;B|GuildXpBuy|0;B|Campfire|1;B|Ghost|1;B|GhostHelps|0;B|Quests|1;B|HideBases|1;B|HideMine|1;B|AutoIndex|1;B|BestCrate|0;B|Shower|1;B|Calm|1;B|SnapGlaze|1;T|-;T|blackkitten;T|christmasparty;T|christmastree;T|frostedanimalcookie;T|gingerbreadcake;T|gingerbreadcookie;T|gingerbreadhouse;T|keyboard;T|nutcracker;T|pecanpie;T|popit;T|strawberrysanta;T|sugarplum;T|turkey;T|witchypumpkin;K|-
+autoload acct_PINKYSAYSG
+mode best only: frostedanimalcookie, campfire on tick 3 gifts 2 fill 2 free 21 held nil HideHud true crateOn false waiting false NoWax false
+L 06:10:02 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+L 06:10:02 TEAM GUILD: passed FrostedAnimalCookieButter to FlamedYou2 for the guild quest
+L 06:10:08 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+L 06:10:21 TEAM: could not give FrostedAnimalCookieButter to Trashgame6o9o
+L 06:10:36 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (2 given)
+L 06:10:36 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
+L 06:16:51 TEAM: daily reward - table: 0x9c5e4f65a783284c
+L 06:18:18 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+REP 12x COLLECTED (CollectorPart) +$ | 4x HELPED Axilomary's wax (station #) | 4x HELPED Spiked's wax (station #) | 6x Cat Café Crate is not ticked - leaving it to the game | 6x Cat Café Crate is waiting on your stand | 6x HELPED Dee's wax (station #)
+E 06:10:21 TEAM: could not give FrostedAnimalCookieButter to Trashgame6o9o
+
+#1798115034609 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	
+CFGFILE N|Every|120;N|GlazeLead|45;N|FpsCap|15;N|MemLimit|1600;N|Best|0;B|Collect|1;B|SellJunk|1;B|Crates|1;B|Rejoin|0;B|AutoStart|1;B|AutoRoll|0;B|PetBuy|1;B|PetWish|1;B|Teams|1;B|Lite|1;B|HideHud|1;B|NoRender|1;B|AutoFuse|0;B|AutoBuild|1;B|Help|1;B|HelpGuild|0;B|GuildXpBuy|0;B|Campfire|1;B|Ghost|1;B|GhostHelps|0;B|Quests|1;B|HideBases|1;B|HideMine|1;B|AutoIndex|1;B|BestCrate|0;B|Shower|1;B|Calm|1;B|SnapGlaze|1;T|-;T|blackkitten;T|christmasparty;T|christmastree;T|frostedanimalcookie;T|gingerbreadcake;T|gingerbreadcookie;T|gingerbreadhouse;T|keyboard;T|nutcracker;T|pecanpie;T|popit;T|strawberrysanta;T|sugarplum;T|turkey;T|witchypumpkin;K|-
+autoload acct_Trashgame6o9o
+mode best only: frostedanimalcookie, campfire waits tick 0 gifts 0 fill 2 free 19 held nil HideHud true crateOn false waiting false NoWax false
+L 06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+L 06:08:19 TEAM: back to my own plot (I was 4144 studs away)
+L 06:09:08 TEAM: claimed 1 Christmas pass rank reward(s)
+L 06:09:08 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+L 06:09:27 TEAM TRADE with the main: Traded with Dee!
+L 06:10:06 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls)
+L 06:10:08 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+L 06:16:49 TEAM: daily reward - table: 0x7decd66910c087d4
+REP 27x COLLECTED (CollectorPart) +$ | 4x HELPED PremiumCurry's wax (station #) | 4x team: farm | 4x team: wax - placing a butter | 5x Cat Café Crate is not ticked - leaving it to the game | 5x Cat Café Crate is waiting on your stand
+
+#1798115034609 o_oFlame3 OK in 0.20s
+o_oFlame3	
+CFGFILE N|Every|600;N|GlazeLead|45;N|FpsCap|15;N|MemLimit|1600;N|Best|0;B|Collect|1;B|SellJunk|1;B|Crates|1;B|Rejoin|0;B|AutoStart|1;B|AutoRoll|1;B|PetBuy|1;B|PetWish|1;B|Teams|1;B|Lite|1;B|HideHud|0;B|NoRender|1;B|AutoFuse|1;B|AutoBuild|1;B|Help|1;B|HelpGuild|0;B|GuildXpBuy|0;B|Campfire|1;B|Ghost|1;B|GhostHelps|0;B|Quests|1;B|HideBases|1;B|HideMine|1;B|AutoIndex|1;B|BestCrate|1;B|Shower|1;B|Calm|1;B|SnapGlaze|1;S|rules|adv:;butters:RainbowBeltButter,SmoresButter,FruityCerealButter,FrostedAnimalCookieButter;crates:SleepoverCrate;S|stop|Sleepover;T|-;T|blackkitten;T|christmasparty;T|christmastree;T|frostedanimalcookie;T|gingerbreadcake;T|gingerbreadcookie;T|gingerbreadhouse;T|keyboard;T|nutcracker;T|pecanpie;T|popit;T|strawberrysanta;T|sugarplum;T|turkey;T|witchypumpkin;K|-
+autoload acct_o_oFlame3
+rate {"limit":60,"remaining":54,"reset":1798117303,"used":6}
+mode feeding FlamedYou2 tick 1 gifts 4 fill 0 free 15 held nil HideHud false crateOn false waiting false NoWax true
+L 06:11:30 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (2 given)
+L 06:18:12 TEAM: daily reward - table: 0xf9f4ebabb2ac3ed5
+L 06:18:19 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+L 06:18:23 TEAM: back to my own plot (I was 4293 studs away)
+L 06:20:52 TEAM: bought FrostedAnimalCookieButter for FlamedYou2
+L 06:20:54 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (3 given)
+L 06:21:57 TEAM: bought FrostedAnimalCookieButter for FlamedYou2
+L 06:21:58 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (4 given)
+REP 20x COLLECTED (CollectorPart) +$ | 4x team: wax - placing a butter | 5x team: farm | 6x ROLL FrostedAnimalCookieButter [Sleepover] = TARGET | 6x Sleepover Crate is waiting on your stand
+
+#1798115034609 trashgame6o9 OK in 0.00s
+trashgame6o9	
+CFGFILE N|Every|120;N|GlazeLead|45;N|FpsCap|15;N|MemLimit|1600;N|Best|0;B|Collect|1;B|SellJunk|1;B|Crates|1;B|Rejoin|0;B|AutoStart|1;B|AutoRoll|0;B|PetBuy|1;B|PetWish|1;B|Teams|1;B|Lite|1;B|HideHud|1;B|NoRender|1;B|AutoFuse|0;B|AutoBuild|1;B|Help|1;B|HelpGuild|0;B|GuildXpBuy|0;B|Campfire|1;B|Ghost|1;B|GhostHelps|0;B|Quests|1;B|HideBases|1;B|HideMine|1;B|AutoIndex|1;B|BestCrate|0;B|Shower|1;B|Calm|1;B|SnapGlaze|1;T|-;T|blackkitten;T|christmasparty;T|christmastree;T|frostedanimalcookie;T|gingerbreadcake;T|gingerbreadcookie;T|gingerbreadhouse;T|keyboard;T|nutcracker;T|pecanpie;T|popit;T|strawberrysanta;T|sugarplum;T|turkey;T|witchypumpkin;K|-
+autoload acct_trashgame6o9
+mode best only: frostedanimalcookie, campfire waits tick 2 gifts 5 fill 1 free 21 held nil HideHud true crateOn false waiting false NoWax false
+L 06:17:40 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (2 given)
+L 06:17:40 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+L 06:17:40 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (3 given)
+L 06:17:40 TEAM GUILD: passed FrostedAnimalCookieButter to PINKYSAYSG for the guild quest
+L 06:19:03 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (4 given)
+L 06:19:03 TEAM ASK: answered Axilomary's ask for FrostedAnimalCookieButter (+25 Guild Points)
+L 06:19:03 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (5 given)
+L 06:19:03 TEAM GUILD: passed FrostedAnimalCookieButter to Lightning_God121 for the guild quest
+REP 15x COLLECTED (CollectorPart) +$ | 4x HELPED Dee's wax (station #) | 4x Sleepover Crate is not ticked - leaving it to the game | 4x Sleepover Crate is waiting on your stand | 6x HELPED PremiumCurry's wax (station #) | 7x team: farm
