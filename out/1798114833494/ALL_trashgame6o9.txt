@@ -1,0 +1,11 @@
+#1798114833494 o_oFlame3 OK in 27.47s
+o_oFlame3	A 8 requests in 8 s:	cmd1798114833494:1 nil 51.4 ms/s | cmd1798114833494:9 prof 51.4 ms/s | cmd1798114833494:22 nil 51.4 ms/s | cmd1798114833494:20 myReq 51.4 ms/s | loadstring:160 api 21.4 ms/s | loadstring:234 peers 7.9 ms/s | cmd1798114833494:7 nil 0.2 ms/s
+  resumed after (event+ms):	PreRender+58.7 PreRender+62.4 PreRender+60.1 PreRender+52.8 PreRender+62.1 PreRender+57.5 PreRender+62.4 PreRender+31.4
+  B only waiting 8 s:	cmd1798114729010:6 nil 0.2 ms/s | loadstring:160 api 25.8 ms/s | loadstring:234 peers 3.4 ms/s | cmd1798114833494:7 nil 0.4 ms/s
+  frame: 66.6 ms long, PreRender..Heartbeat 63.9 ms (n 150)
+
+#1798114833494 trashgame6o9 OK in 27.60s
+trashgame6o9	A 8 requests in 8 s:	cmd1798114833494:1 nil 57.2 ms/s | cmd1798114833494:9 prof 57.2 ms/s | cmd1798114833494:22 nil 57.2 ms/s | cmd1798114833494:20 myReq 57.2 ms/s | loadstring:160 api 20.8 ms/s | cmd1798114833494:7 nil 0.1 ms/s
+  resumed after (event+ms):	PreRender+57.8 PreRender+57.8 PreRender+65.3 PreRender+61.4 PreRender+60.7 PreRender+62.1 PreRender+63.1 PreRender+57.4
+  B only waiting 8 s:	loadstring:160 api 26.0 ms/s | cmd1798114833494:7 nil 0.2 ms/s
+  frame: 66.5 ms long, PreRender..Heartbeat 64.3 ms (n 150)
