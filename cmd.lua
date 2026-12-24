@@ -1,11 +1,15 @@
---id:1798118135863
---to:o_oFlame3,FlamedYou2
-local LP=game.Players.LocalPlayer local SAB=getgenv().SAB local S=SAB.S local C=getgenv().CORE_S
-for _,c in ipairs(C and C.cn or {}) do pcall(function() c:Disconnect() end) end
-C={t0=os.clock(),wall=os.time(),pad={},ev={},rs={},cn={},ar={}} getgenv().CORE_S=C local function t() return math.floor((os.clock()-C.t0)*100)/100 end
-C.cn[1]=S.plot.RolledSquishy.ChildAdded:Connect(function(m) C.pad[#C.pad+1]={t(),(m.Name:gsub("Butter",""))} end)
-for _,a in ipairs({"SquishyEquipped","AutoRollPaused","AutoRollOn","GoldenPulls","LuckRange","WaxingCount"}) do C.cn[#C.cn+1]=LP:GetAttributeChangedSignal(a):Connect(function() C.ev[#C.ev+1]={t(),a,tostring(LP:GetAttribute(a))} end) end
-C.st={} local last C.cn[#C.cn+1]=game:GetService("RunService").Heartbeat:Connect(function(dt) local b=(S.running and "" or "HELD ")..((S.busyText~="" and S.busyText) or "-") C.st[b]=(C.st[b] or 0)+dt
- local r=S.reason if r~=last and #C.rs<700 and (tostring(r):find("hold") or tostring(r):find("wax") or tostring(r):find("buy") or tostring(r):find("confirm") or tostring(last):find("hold")) then C.rs[#C.rs+1]={t(),tostring(r):sub(1,70)} end last=r end)
-task.delay(1800,function() C.dur=os.clock()-C.t0 for _,c in ipairs(C.cn) do pcall(function() c:Disconnect() end) end end)
-print(LP.Name,os.time(),LP:GetAttribute("AutoRollPaused"),LP:GetAttribute("LuckRange"),LP:GetAttribute("GoldenPulls"),S.placed,S.bought)
+--id:1798119216587
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local W = getgenv().LOGREV local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+if not W then print(B.me, "no recorder") return end
+local L = {}
+local sec = tick() - W.t0
+L[1] = ("sec %d frame %.4f worst %.2f | rolls %d | targets %d lost %s | held-for-glaze %.0fs seat %.0fs | bought %d placed %d"):format(sec, W.dt.s / math.max(1, W.dt.n), W.dt.hi, SAB.EV.seq - W.seq0, W.tg, table.concat(W.lost, ","), W.hold, W.seat, SAB.S.bought, SAB.S.placed)
+local names = {} for n in pairs(W.H) do names[#names + 1] = n end table.sort(names)
+for _, n in ipairs(names) do local t = W.H[n] local o = {} for i = 0, 60 do if t[i] then o[#o + 1] = (i / 10) .. ":" .. t[i] end end L[#L + 1] = ("%s n=%d avg=%.3f sum=%.0f max=%.1f [%s]"):format(n, t.n, t.s / t.n, t.s, t.hi, table.concat(o, " ")) end
+local o = {} for k, v in pairs(W.team) do o[#o + 1] = ("%s %.0fs"):format(k, v) end L[#L + 1] = "TEAM TIME " .. table.concat(o, " ")
+for k, e in pairs(W.inc) do L[#L + 1] = ("INC %s n=%d avg=%.4g last=%.4g"):format(k, e.n, e.s / math.max(1, e.n), e.last or 0) end
+if W_STOP then W.stop() getgenv().LOGREV = nil L[#L + 1] = "recorder stopped and removed" end
+print(B.me .. "\n" .. table.concat(L, "\n"))
+local e2 = {} for _, e in ipairs(W.ev) do e2[#e2 + 1] = ("%.2f\t%s\t%s"):format(e[1], e[2], tostring(e[3])) end
+B.post("ev", "start " .. os.date("%H:%M:%S", math.floor(W.t0)) .. "\n" .. table.concat(e2, "\n") .. "\nLOG\n" .. table.concat(SAB.logAll, "\n"))
