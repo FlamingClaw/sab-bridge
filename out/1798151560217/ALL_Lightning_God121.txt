@@ -1,0 +1,32 @@
+#1798151560217 FlamedYou2 OK in 0.00s
+FlamedYou2	fill	90	wax	16	$/s	3.01e+25	mem	767	derby	27358	pts	1730	lvl	10	xp	162693	bank	bank 0 + ours 9435, saving for money 3 (12000) at guild level 12	saved	potion:10:2=1,potion:15:2=3,potion:20:2=3	wrapready	
+  	15:32:42 TEAM WRAP REWARD: FasterWax started: ⚡ Faster Wax is on! Your wax dries 2x faster for 30 min!
+  	07:10:06 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=1,potion:15:2=3,potion:20:2=3
+
+#1798151560217 Lightning_God121 OK in 0.00s
+Lightning_God121	fill	74	wax	12	$/s	1.01e+25	mem	767	derby	27302	pts	1558	lvl	10	xp	162693	bank	bank 0 + ours 9435, saving for money 3 (12000) at guild level 12	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	wrapready	FasterWax
+  	07:48:12 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1
+  	07:30:34 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+
+#1798151560217 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	fill	86	wax	20	$/s	1.28e+25	mem	767	derby	27639	pts	1968	lvl	10	xp	162693	bank	bank 0 + ours 9435, saving for money 3 (12000) at guild level 12	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	wrapready	
+  	12:17:54 TEAM WRAP REWARD: FasterWax started: ⚡ Faster Wax is on! Your wax dries 2x faster for 30 min!
+  	09:29:45 TEAM BOOST: wax:60 used: Speedy Wax is on! +60 min
+  	08:08:02 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+  	07:48:12 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,wax:60=1
+
+#1798151560217 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	fill	88	wax	24	$/s	6.02e+24	mem	767	derby	27248	pts	1701	lvl	10	xp	162693	bank	bank 0 + ours 9435, saving for money 3 (12000) at guild level 12	saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1	wrapready	
+  	14:33:14 TEAM WRAP REWARD: FasterWax started: ⚡ Faster Wax is on! Your wax dries 2x faster for 30 min!
+  	08:47:58 TEAM BOOST: wax:60 used: Speedy Wax is on! +60 min
+  	07:40:36 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+  	06:57:24 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1
+
+#1798151560217 o_oFlame3 OK in 0.00s
+o_oFlame3	fill	166	wax	16	$/s	1.43e+27	mem	767	derby	23461	pts	1792	lvl	10	xp	162693	bank	bank 0 + ours 9435, saving for money 3 (12000) at guild level 12	saved	potion:10:2=1,potion:15:2=4,potion:20:2=3	wrapready	
+  	16:00:13 TEAM BOOST: potion:10:2 used: 2x Cash Potion is on! +10 min
+  	15:00:08 TEAM BOOST: potion:10:2 used: 2x Cash Potion is on! +10 min
+  	14:00:11 TEAM BOOST: potion:10:2 used: 2x Cash Potion is on! +10 min
+
+#1798151560217 trashgame6o9 OK in 0.00s
+trashgame6o9	fill	94	wax	21	$/s	1.37e+25	mem	696	derby	26913	pts	686	lvl	10	xp	162693	bank	bank 0 + ours 9435, saving for money 3 (12000) at guild level 12	saved	potion:10:2=5,potion:15:2=6,potion:20:2=4	wrapready	FasterWax
