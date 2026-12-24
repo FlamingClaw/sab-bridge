@@ -1,12 +1,33 @@
---id:1798114449648
---to:all
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local H=game:GetService("HttpService") local G=getgenv() local T=G.SAB_TEAM local R=RS.Remotes
-local ok,st=pcall(function() return R.WrappingAction:InvokeServer("state") end)
-local pk={} local ok2,e=pcall(function() for i,p in ipairs(T.wrapPick(st.rows)) do if i<=9 then pk[#pk+1]=p.name.."x"..p.count.."@"..p.flakes end end pk[#pk+1]="n="..#T.wrapPick(st.rows) end)
-local pd="?" pcall(function() local d=H:JSONDecode(LP:GetAttribute("PetsData")) local n,h=0,{} for _,p in ipairs(d.pets) do n=n+1 local k=(p.variant or "").." "..p.name h[k]=(h[k] or 0)+1 end local s={} for k,v in pairs(h) do if k:find("Huge") then s[#s+1]=k..":"..v end end local ks={} for k,v in pairs(d) do if k~="pets" then ks[#ks+1]=k.."="..tostring(v):sub(1,30) end end pd=n.." pets | "..table.concat(s,",").." | "..table.concat(ks,",") end)
-print(B.me,"picks",ok2 and table.concat(pk," ") or e,"| today",st.today)
-print("pets",pd)
-print("flags altPecan",T.claimAltPecan,"role",T.role,"wrapmsg",T.wrap.msg,"next",math.floor(T.wrap.at-os.clock()),"XMASTREE",G.SAB_TEAM_XMASTREE,"SNOW",G.SAB_TEAM_SNOW,"plan",G.SAB_TEAM_SNOWPLAN~=nil,"WRAP",G.SAB_TEAM_WRAP,"clan",T.clan and H:JSONEncode(T.clan.left or {}),"open",T.clan and T.clan.open)
-print("InWorkshop",LP:GetAttribute("InWorkshop"),"Island",LP:GetAttribute("Island"),"GiftsWrapped",LP:GetAttribute("GiftsWrapped"),"flakes",LP:GetAttribute("Snowflakes"),LP:GetAttribute("SnowflakesTotal"),"CW",workspace:FindFirstChild("ChristmasWorkshop")~=nil,"door",workspace:FindFirstChild("ChristmasWorkshopDoor")~=nil)
-for _,l in ipairs(T.log) do local s=tostring(l) if s:find("ADVENT") or s:find("WRAP") or s:find("SNOWFL") then print("  L",s:sub(1,140)) end end
+--id:1798114478302
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local B = getgenv().SAB_BRIDGE or B
+local RS = game:GetService("ReplicatedStorage")
+local T = getgenv().SAB_TEAM
+local ok, v = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+print(B and B.me, ok, type(v), v and v.ok, os.time(), os.date("%c"))
+local seen, out = {}, {}
+local function ser(x, d)
+  if type(x) ~= "table" then return tostring(x) end
+  if d > 7 then return "<deep>" end
+  local ks = {}
+  for k in pairs(x) do ks[#ks+1] = k end
+  table.sort(ks, function(a,b) return tostring(a) < tostring(b) end)
+  local o = {}
+  for _, k in ipairs(ks) do o[#o+1] = tostring(k) .. "=" .. ser(x[k], d+1) end
+  return "{" .. table.concat(o, ",") .. "}"
+end
+local d = v and v.data or {}
+local keys = {}
+for k in pairs(d) do keys[#keys+1] = tostring(k) end
+table.sort(keys)
+print("keys " .. table.concat(keys, ","))
+print("points", d.points, "inClan", d.inClan, "placeId", game.PlaceId)
+for _, k in ipairs({"clan"}) do local c = d.clan if type(c)=="table" then
+  print(("clan %s [%s] id=%s lv=%s xp=%s/%s count=%s role=%s"):format(tostring(c.name),tostring(c.tag),tostring(c.id),tostring(c.level),tostring(c.xp),tostring(c.xpTo),tostring(c.count),tostring(c.myRole))) end end
+if d.bank then print("bank", d.bank.bank, "goal", d.bank.goal, "captain", d.bank.captain, "vice", d.bank.vice, "viceOff", d.bank.viceOff, "up", ser(d.bank.up,0), "boosts", ser(d.bank.boosts,0)) end
+print("tasks", ser(d.tasks,0))
+print("T", T and T.version, T and ser({save=T.guildSave and T.guildSave(), role=T.role, msg=T.bankT and T.bankT.msg},0))
+local ss = {}
+for k, x in pairs(getgenv()) do if type(k)=="string" and k:match("^SAB_TEAM_") then ss[#ss+1]=k.."="..tostring(x) end end
+print("switches", table.concat(ss," "))
+if B and B.post then pcall(B.post, "guild_state", ser(d,0)) end
