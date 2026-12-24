@@ -1,0 +1,17 @@
+#1798119316847 FlamedYou2 OK in 0.00s
+FlamedYou2	07:35:22	up	62	total	359	gc	134	inst	154876	|	Internal=805 BaseParts=175 GraphicsTexture=161 LuaHeap=160 Gui=122 Instances=99 Sounds=37 Signals=29 GraphicsTextureCharacter=27 Script=17 GraphicsParticles=16 GraphicsMeshParts=14	| unseen	5276	bb	318	fx	207	quiet	7	calmed	10	dropped	27	ws	75
+
+#1798119316847 Lightning_God121 OK in 0.00s
+Lightning_God121	07:35:22	up	62	total	489	gc	127	inst	154209	|	Internal=855 BaseParts=230 GraphicsTexture=144 Gui=140 LuaHeap=135 Instances=121 Sounds=34 Signals=32 GraphicsTextureCharacter=27 Script=17 GraphicsParticles=16 GraphicsMeshParts=15	| unseen	4440	bb	296	fx	204	quiet	7	calmed	9	dropped	31	ws	75
+
+#1798119316847 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	07:35:21	up	61	total	386	gc	134	inst	154374	|	Internal=813 BaseParts=236 Gui=142 LuaHeap=141 GraphicsTexture=139 Instances=123 Sounds=35 Signals=33 GraphicsTextureCharacter=27 Script=17 GraphicsParticles=16 GraphicsMeshParts=13	| unseen	4671	bb	317	fx	211	quiet	7	calmed	9	dropped	33	ws	75
+
+#1798119316847 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	07:35:22	up	64	total	417	gc	137	inst	153944	|	Internal=789 GraphicsTexture=144 LuaHeap=127 BaseParts=125 Gui=111 Instances=79 Sounds=36 GraphicsTextureCharacter=31 Signals=28 Script=17 GraphicsParticles=16 GraphicsMeshParts=13	| unseen	7283	bb	331	fx	215	quiet	7	calmed	9	dropped	33	ws	75
+
+#1798119316847 o_oFlame3 OK in 0.00s
+o_oFlame3	07:35:22	up	62	total	489	gc	155	inst	170710	|	Internal=944 GraphicsTexture=208 BaseParts=169 Gui=132 LuaHeap=130 Instances=110 Sounds=38 Signals=31 GraphicsTextureCharacter=27 GraphicsMeshParts=22 Script=17 GraphicsParticles=16	| unseen	10534	bb	423	fx	0	quiet	7	calmed	10	dropped	8	ws	75
+
+#1798119316847 trashgame6o9 OK in 0.00s
+trashgame6o9	07:35:22	up	62	total	485	gc	180	inst	153411	|	Internal=826 BaseParts=219 GraphicsTexture=150 LuaHeap=132 Gui=131 Instances=122 Sounds=35 Signals=34 GraphicsTextureCharacter=33 Script=17 GraphicsParticles=16 GraphicsMeshParts=12	| unseen	8404	bb	404	fx	221	quiet	7	calmed	10	dropped	33	ws	75
