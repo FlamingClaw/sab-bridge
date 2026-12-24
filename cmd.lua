@@ -1,7 +1,9 @@
---id:1798153902716
+--id:1798153918505
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
-local err=0 for _,l in ipairs(T.log) do if l:lower():find("error") then err=err+1 print("   ERR",l:sub(1,180)) end end
-for _,l in ipairs(SAB.logAll or {}) do local t=type(l)=="table" and (l.t or "") or tostring(l) if t:find("ERR") then err=err+1 print("   CERR",t:sub(1,180)) end end
-print(B.me,"v"..T.version,G.R96,"| fps",math.floor(SAB.PF.fps or 0),"guard",G.SAB_NOROBUX.on,"blocked",G.SAB_NOROBUX.n,"run",tostring(SAB.S.running),"role",T.role,"errors",err,"| adv",T.adv.msg,"| held",tostring(LP:GetAttribute("SquishyEquipped")),"| pts",T.clan.points,"| bank",T.bankT.msg,"| elf",T.elf.msg,"| pass",tostring(T.pass and T.pass.points))
-for _,l in ipairs(T.log) do if l:find("Derby result") or l:find("Weekly Cash") or l:find("refused") or l:find("WRAP REW") then print("   ",l:sub(1,190)) end end
+local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local R=game:GetService("ReplicatedStorage").Remotes local n,buy=0,0
+local c=R.SquishyRollAnimation.OnClientEvent:Connect(function() n=n+1 end)
+local f,t0=0,os.clock() local h=game:GetService("RunService").RenderStepped:Connect(function() f=f+1 end)
+local d0=tonumber(T.clan.derbyMine) or 0
+task.wait(110) c:Disconnect() h:Disconnect() local dt=os.clock()-t0
+print(B.me,"v"..T.version,("rolls/min %.1f"):format(n*60/dt),("fps %.1f"):format(f/dt),"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),"free",T.freeStations and T.freeStations() or "?","heap",math.floor(gcinfo()/1024),"mode",tostring(T.mode):sub(1,60))
