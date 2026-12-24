@@ -1,0 +1,197 @@
+#1798117274109 FlamedYou2 OK in 0.01s
+FlamedYou2
+up_min 28 T 99 running true reason at the campfire: +300% cash (jobs that walk wait) busy false 
+bought 4 placed 4 sold 0 rolls 1187 collected 13 placeFails 0 cap false rg.n 0 helps 13 nil crates 0
+NC false NR.on 5 0
+fps 14.9 mem 407 luaKB 100035
+tops tc true old true topsTryAgo
+sizes bb 205 fx 241 quiet 7 unseen 1702 lit 0 reel 2 calmed 10 queue 0 hideQ 0 dropped 17 dropQ 0
+later 0 done 0 hxskip 21 tries 0 rsCache 0 logAll 98
+TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax GlazeLead=45 Every=120 Quests=true Help=true Collect=true Lite=true Calm=true HideBases=true HideMine=true NoRender=true FpsCap=15 AutoRoll=false NoWax=false AutoFuse=false AutoBuild=true Teams=true PetBuy=true PetWish=true MemLimit=1600 Best=0 AutoIndex=true Campfire=true BestCrate=false Crates=true HideHud=true FarmSpeed=2
+TM cur farm want farm switches 8 finished 0 glazed 0 msg on: farm | next wax done in 29:45 (st 1)
+waxes us 121 n 16 1:1785L3:RainbowBe 2:1801L3:FrostedAn 3:1859L3:FrostedAn 4:1861L3:FruityCer 14:1924L3:FrostedAn 10:1930L3:FrostedAn 7:2352L3:FrostedAn 5:2392L3:FrostedAn 13:2635L3:FrostedAn 16:2753L3:FrostedAn 9:2902L3:FrostedAn 12:2908L3:FrostedAn 11:3072L3:FrostedAn 18:3078L3:FrostedAn 8:13026L3:DinoNugge 6:13781L3:FrostedAn
+ratio now->glaze 1.35 1.35
+TEAM farm HugeStarWhale,HugeCapybara,HugeBobaAxolotl | rollSpeed=0.612 income=0.35 socialIncome=0.17500000000000002
+TEAM full HugeStarWhale,HugeCapybara,HugeBobaAxolotl | rollSpeed=0.612 income=0.35 socialIncome=0.17500000000000002
+TEAM glaze HugeUnicorn,HugeUnicorn,HugeUnicorn | glaze=0.262
+TEAM wax HugeTriceratops,HugeGoat,HugeGoat | headStart=0.525 socialHeadStart=0.35000000000000003
+conns 134 connected 131
+SIG ADM 2 loadstring:1470x1
+SIG IDL 4 loadstring:1508x1
+SIG WSDA 9 loadstring:4962x1 ; loadstring:654x1
+SIG ARO 3 loadstring:389x1
+SIG ROLL 3 loadstring:207NOWx1
+SIG RS 34 eam.Modules.StateManager:32x9 ; onfig.Nighttime.Campfire:259x1
+SIG HB 52 cmd1798117131158:33NOWx1 ; loadstring:1460x1 ; loadstring:1461x1
+SIG EQ 10 cmd1798117131158:32x1 ; loadstring:215x1 ; loadstring:2900x1
+SIG UIC 56 loadstring:284x2
+SIG CR 3 loadstring:218x1
+SIG PLDA 4 loadstring:734x1
+SIG ST 7 
+SIG CLAN 2 loadstring:1466x1
+recorder on
+
+#1798117274109 Lightning_God121 OK in 0.01s
+Lightning_God121
+up_min 28 T 99 running true reason at the campfire: +300% cash (jobs that walk wait) busy false 
+bought 3 placed 3 sold 0 rolls 1180 collected 13 placeFails 0 cap false rg.n 0 helps 15 nil crates 0
+NC false NR.on 5 0
+fps 14.9 mem 377 luaKB 105096
+tops tc true old true topsTryAgo
+sizes bb 195 fx 246 quiet 7 unseen 1023 lit 0 reel 2 calmed 9 queue 0 hideQ 0 dropped 16 dropQ 0
+later 0 done 0 hxskip 18 tries 0 rsCache 0 logAll 95
+TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax GlazeLead=45 Every=120 Quests=true Help=true Collect=true Lite=true Calm=true HideBases=true HideMine=true NoRender=true FpsCap=15 AutoRoll=false NoWax=false AutoFuse=false AutoBuild=true Teams=true PetBuy=true PetWish=true MemLimit=1600 Best=0 AutoIndex=true Campfire=true BestCrate=false Crates=true HideHud=true FarmSpeed=2
+TM cur farm want farm switches 6 finished 0 glazed 0 msg on: farm | next wax done in 28:48 (st 2)
+waxes us 63 n 8 2:1728L3:DinoNugge 1:1739L3:FrostedAn 4:2304L3:FrostedAn 3:2501L3:FruityCer 10:2918L3:FrostedAn 7:2923L3:FrostedAn 14:2947L3:FrostedAn 8:13003L3:RainbowBe
+ratio now->glaze 1.35 1.35
+TEAM farm HugeStarWhale,HugeCapybara,HugeElephant | rollSpeed=0.612 income=0.35 socialWax=0.35000000000000003
+TEAM full HugeStarWhale,HugeCapybara,HugeElephant | rollSpeed=0.612 income=0.35 socialWax=0.35000000000000003
+TEAM glaze HugeUnicorn,HugeUnicorn,HugeUnicorn | glaze=0.262
+TEAM wax HugeTriceratops,HugeGoat,HugeGoat | headStart=0.525 socialHeadStart=0.35000000000000003
+conns 134 connected 131
+SIG ADM 2 loadstring:1470x1
+SIG IDL 4 loadstring:1508x1
+SIG WSDA 9 loadstring:4962x1 ; loadstring:654x1
+SIG ARO 3 loadstring:389x1
+SIG ROLL 3 loadstring:207NOWx1
+SIG RS 34 eam.Modules.StateManager:32x9 ; onfig.Nighttime.Campfire:259x1
+SIG HB 51 cmd1798117131158:33NOWx1 ; loadstring:1460x1 ; loadstring:1461x1
+SIG EQ 10 cmd1798117131158:32x1 ; loadstring:215x1 ; loadstring:2900x1
+SIG UIC 54 loadstring:284x2
+SIG CR 3 loadstring:218x1
+SIG PLDA 4 loadstring:734x1
+SIG ST 7 
+SIG CLAN 2 loadstring:1466x1
+recorder on
+
+#1798117274109 PINKYSAYSG OK in 0.01s
+PINKYSAYSG
+up_min 27 T 99 running true reason at the campfire: +300% cash (jobs that walk wait) busy false 
+bought 5 placed 5 sold 0 rolls 1165 collected 13 placeFails 0 cap false rg.n 0 helps 17 nil crates 0
+NC false NR.on 5 0
+fps 14.9 mem 373 luaKB 114907
+tops tc true old true topsTryAgo
+sizes bb 205 fx 211 quiet 7 unseen 1774 lit 0 reel 2 calmed 9 queue 0 hideQ 0 dropped 16 dropQ 1
+later 0 done 0 hxskip 17 tries 0 rsCache 0 logAll 97
+TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax GlazeLead=45 Every=120 Quests=true Help=true Collect=true Lite=true Calm=true HideBases=true HideMine=true NoRender=true FpsCap=15 AutoRoll=false NoWax=false AutoFuse=false AutoBuild=true Teams=true PetBuy=true PetWish=true MemLimit=1600 Best=0 AutoIndex=true Campfire=true BestCrate=false Crates=true HideHud=true FarmSpeed=2
+TM cur farm want farm switches 10 finished 0 glazed 0 msg on: farm | next wax done in 39:54 (st 1)
+waxes us 63 n 8 1:2394L3:RainbowBe 2:2442L3:FrostedAn 8:3010L3:FrostedAn 3:3755L3:FrostedAn 4:3830L3:FrostedAn 10:3837L3:FrostedAn 14:3996L3:FrostedAn 7:7334L3:FrostedAn
+ratio now->glaze 1.35 1.35
+TEAM farm HugeStarWhale,HugeCapybara,HugeCapybara | rollSpeed=0.612 income=0.7
+TEAM full HugeStarWhale,HugeCapybara,HugeCapybara | rollSpeed=0.612 income=0.7
+TEAM glaze HugeUnicorn,HugeUnicorn,HugeUnicorn | glaze=0.262
+TEAM wax HugeTriceratops,HugeGoat,HugeGoat | headStart=0.525 socialHeadStart=0.35000000000000003
+conns 134 connected 131
+SIG ADM 2 loadstring:1470x1
+SIG IDL 4 loadstring:1508x1
+SIG WSDA 9 loadstring:4962x1 ; loadstring:654x1
+SIG ARO 3 loadstring:389x1
+SIG ROLL 3 loadstring:207NOWx1
+SIG RS 37 eam.Modules.StateManager:32x12 ; onfig.Nighttime.Campfire:259x1
+SIG HB 52 cmd1798117131158:33NOWx1 ; loadstring:1460x1 ; loadstring:1461x1
+SIG EQ 10 cmd1798117131158:32x1 ; loadstring:215x1 ; loadstring:2900x1
+SIG UIC 56 loadstring:284x2
+SIG CR 3 loadstring:218x1
+SIG PLDA 4 loadstring:734x1
+SIG ST 7 
+SIG CLAN 2 loadstring:1466x1
+recorder on
+
+#1798117274109 Trashgame6o9o OK in 0.01s
+Trashgame6o9o
+up_min 30 T 99 running true reason at the campfire: +300% cash (jobs that walk wait) busy false 
+bought 2 placed 2 sold 0 rolls 1291 collected 14 placeFails 0 cap false rg.n 0 helps 20 1 crates 0
+NC false NR.on 5 0
+fps 14.9 mem 363 luaKB 109050
+tops tc true old true topsTryAgo
+sizes bb 198 fx 215 quiet 7 unseen 2506 lit 0 reel 2 calmed 9 queue 0 hideQ 0 dropped 16 dropQ 0
+later 0 done 0 hxskip 20 tries 0 rsCache 0 logAll 97
+TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax GlazeLead=45 Every=120 Quests=true Help=true Collect=true Lite=true Calm=true HideBases=true HideMine=true NoRender=true FpsCap=15 AutoRoll=false NoWax=false AutoFuse=false AutoBuild=true Teams=true PetBuy=true PetWish=true MemLimit=1600 Best=0 AutoIndex=true Campfire=true BestCrate=false Crates=true HideHud=true FarmSpeed=2
+TM cur farm want farm switches 4 finished 0 glazed 0 msg on: farm | next wax done in 36:55 (st 1)
+waxes us 56 n 7 1:2215L3:RainbowBe 8:2325L3:FrostedAn 3:2342L3:FrostedAn 4:2353L3:FruityCer 7:3690L3:FrostedAn 10:3696L3:FrostedAn 2:15781L3:DinoNugge
+ratio now->glaze 1.35 1.35
+TEAM farm HugeStarWhale,HugeCapybara,HugeCapybara | rollSpeed=0.612 income=0.7
+TEAM full HugeStarWhale,HugeCapybara,HugeCapybara | rollSpeed=0.612 income=0.7
+TEAM glaze HugeUnicorn,HugeUnicorn,HugeUnicorn | glaze=0.262
+TEAM wax HugeTriceratops,HugeGoat,HugeGoat | headStart=0.525 socialHeadStart=0.35000000000000003
+conns 134 connected 131
+SIG ADM 2 loadstring:1470x1
+SIG IDL 4 loadstring:1508x1
+SIG WSDA 9 loadstring:4962x1 ; loadstring:654x1
+SIG ARO 3 loadstring:389x1
+SIG ROLL 3 loadstring:207NOWx1
+SIG RS 32 eam.Modules.StateManager:32x9 ; onfig.Nighttime.Campfire:259x1
+SIG HB 52 cmd1798117131158:33NOWx1 ; loadstring:1460x1 ; loadstring:1461x1
+SIG EQ 10 cmd1798117131158:32x1 ; loadstring:215x1 ; loadstring:2900x1
+SIG UIC 54 loadstring:284x2
+SIG CR 3 loadstring:218x1
+SIG PLDA 4 loadstring:734x1
+SIG ST 7 
+SIG CLAN 2 loadstring:1466x1
+recorder on
+
+#1798117274109 o_oFlame3 OK in 0.01s
+o_oFlame3
+up_min 28 T 99 running true reason at the campfire: +300% cash (jobs that walk wait) busy false 
+bought 12 placed 13 sold 9 rolls 1004 collected 2 placeFails 0 cap false rg.n 0 helps 16 nil crates 10
+NC false NR.on 5 0
+fps 14.9 mem 510 luaKB 109983
+tops tc true old true topsTryAgo
+sizes bb 197 fx 0 quiet 7 unseen 1539 lit 0 reel 2 calmed 10 queue 0 hideQ 0 dropped 0 dropQ 0
+later 0 done 16 hxskip 16 tries 1 rsCache 0 logAll 105
+TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax GlazeLead=45 Every=600 Quests=true Help=true Collect=true Lite=true Calm=true HideBases=true HideMine=true NoRender=true FpsCap=15 AutoRoll=true NoWax=true AutoFuse=true AutoBuild=true Teams=true PetBuy=true PetWish=true MemLimit=1600 Best=0 AutoIndex=true Campfire=true BestCrate=true Crates=true HideHud=false FarmSpeed=0.1
+TM cur farm want farm switches 41 finished 16 glazed 3 msg on: farm | next wax done in 0:47 (st 15)
+waxes us 78 n 12 15:47L3:FrostedAn 17:123L3:FrostedAn 19:233L3:FrostedAn 21:370L3:FrostedAn 23:514L3:FrostedAn 1:688L3:FrostedAn 8:775L3:FrostedAn 3:838L3:FrostedAn 13:2711L3:FrostedAn 22:2991L3:FrostedAn 24:3165L3:FrostedAn 2:3511L3:FrostedAn
+ratio now->glaze 1.35 1.35
+TEAM farm HugeCapybara,HugeKitsune,HugeEagle,HugeGoldfish,HugeCapybara,HugeStarWhale | rollSpeed=0.612 income=0.7 luck=4 newFind=1.75 socialLuck=4
+TEAM full HugeCapybara,HugeCapybara,HugeBobaAxolotl,HugeElephant,HugeSnail,HugeKangaroo | cashGift=5.2 income=0.7 longWax=0.35 socialWax=0.35000000000000003 socialIncome=0.17500000000000002
+TEAM glaze HugeUnicorn,HugeUnicorn,HugeUnicorn,HugeParrot,HugeUnicorn,HugeParrot | glazeUp=0.875 glaze=0.35
+TEAM wax HugeCapybara,HugeElephant,HugeSnail,HugeTriceratops,HugeGoat,HugeGoat | headStart=0.525 income=0.35 longWax=0.35 socialHeadStart=0.35000000000000003 socialWax=0.35000000000000003
+conns 137 connected 131
+SIG ADM 2 loadstring:1470x1
+SIG IDL 4 loadstring:1508x1
+SIG WSDA 9 loadstring:4962x1 ; loadstring:654x1
+SIG ARO 3 loadstring:389x1
+SIG ROLL 3 loadstring:207NOWx1
+SIG RS 37 eam.Modules.StateManager:32x12 ; onfig.Nighttime.Campfire:259x1
+SIG HB 51 cmd1798117131158:33NOWx1 ; loadstring:1460x1 ; loadstring:1461x1
+SIG EQ 10 cmd1798117131158:32x1 ; loadstring:215x1 ; loadstring:2900x1
+SIG UIC 53 loadstring:284x1
+SIG CR 3 loadstring:218x1
+SIG PLDA 4 loadstring:734x1
+SIG ST 7 
+SIG CLAN 2 loadstring:1466x1
+recorder on
+
+#1798117274109 trashgame6o9 OK in 0.02s
+trashgame6o9
+up_min 27 T 99 running true reason at the campfire: +300% cash (jobs that walk wait) busy false 
+bought 4 placed 5 sold 0 rolls 1171 collected 13 placeFails 0 cap false rg.n 0 helps 12 nil crates 0
+NC false NR.on 5 0
+fps 15 mem 473 luaKB 159586
+tops tc true old true topsTryAgo
+sizes bb 258 fx 251 quiet 7 unseen 3773 lit 0 reel 2 calmed 10 queue 0 hideQ 0 dropped 16 dropQ 0
+later 0 done 0 hxskip 13 tries 0 rsCache 0 logAll 94
+TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax GlazeLead=45 Every=120 Quests=true Help=true Collect=true Lite=true Calm=true HideBases=true HideMine=true NoRender=true FpsCap=15 AutoRoll=false NoWax=false AutoFuse=false AutoBuild=true Teams=true PetBuy=true PetWish=true MemLimit=1600 Best=0 AutoIndex=true Campfire=true BestCrate=false Crates=true HideHud=true FarmSpeed=2
+TM cur farm want farm switches 10 finished 0 glazed 0 msg on: farm | next wax done in 41:36 (st 8)
+waxes us 91 n 10 8:2496L3:FrostedAn 3:2747L3:FruityCer 4:2846L3:FrostedAn 10:2945L3:FrostedAn 5:3266L3:FrostedAn 6:4029L3:FrostedAn 1:12846L3:SmoresBut 2:13429L3:DinoNugge 7:14168L3:FrostedAn 14:14241L3:FrostedAn
+ratio now->glaze 1.35 1.35
+TEAM farm HugeStarWhale,HugeCapybara,HugeCapybara | rollSpeed=0.612 income=0.7
+TEAM full HugeStarWhale,HugeCapybara,HugeCapybara | rollSpeed=0.612 income=0.7
+TEAM glaze HugeUnicorn,HugeUnicorn,HugeUnicorn | glaze=0.262
+TEAM wax HugeTriceratops,HugeGoat,HugeGoat | headStart=0.525 socialHeadStart=0.35000000000000003
+conns 134 connected 131
+SIG ADM 2 loadstring:1470x1
+SIG IDL 4 loadstring:1508x1
+SIG WSDA 9 loadstring:4962x1 ; loadstring:654x1
+SIG ARO 3 loadstring:389x1
+SIG ROLL 3 loadstring:207NOWx1
+SIG RS 35 eam.Modules.StateManager:32x9 ; onfig.Nighttime.Campfire:259x1
+SIG HB 52 cmd1798117131158:33NOWx1 ; loadstring:1460x1 ; loadstring:1461x1
+SIG EQ 10 cmd1798117131158:32x1 ; loadstring:215x1 ; loadstring:2900x1
+SIG UIC 54 loadstring:284x2
+SIG CR 3 loadstring:218x1
+SIG PLDA 4 loadstring:734x1
+SIG ST 7 
+SIG CLAN 2 loadstring:1466x1
+recorder on
