@@ -1,17 +1,8 @@
---id:1798114014255
---to:PINKYSAYSG
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local list={}
-for _,x in ipairs(RS.Modules:GetDescendants()) do if x:IsA("ModuleScript") then list[#list+1]=x end end
-for _,x in ipairs(LP.PlayerScripts:GetDescendants()) do if (x:IsA("LocalScript") or x:IsA("ModuleScript")) then local f=x:GetFullName() if not f:find("PlayerModule") and not f:find("TopbarIcon") and not f:find("VirtualCursor") and not f:find("IntroCutscene") then list[#list+1]=x end end end
-local buf,sz,part,fail,t0={},0,0,0,os.clock()
-local function flush() if sz>0 then part=part+1 B.post("src"..part,table.concat(buf,"\n")) buf,sz={},0 end end
-for i,x in ipairs(list) do
-  local ok,s=pcall(decompile,x) if not ok or type(s)~="string" then fail=fail+1 s="-- FAIL "..tostring(s) end
-  local f=x:GetFullName():gsub("^Players%.[^.]+%.",""):gsub("^ReplicatedStorage%.","")
-  buf[#buf+1]="@@@FILE "..f.."\n"..s sz=sz+#s
-  if sz>350000 then flush() end
-  task.wait(0.05)
-end
-flush()
-print("dumped",#list,"parts",part,"fail",fail,"sec",math.floor(os.clock()-t0))
+--id:1798114075472
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM
+local function s(f) local ok,v=pcall(f) return ok and tostring(v) or "?" end
+local LP=game.Players.LocalPlayer
+print(B.me,"boot",tostring(G.BOOT_ERR),"ref",tostring(G.SAB_ALT_REF):sub(1,7),"CHURN",s(function() return SAB.VERSION or SAB.version end),"team v"..s(function() return T.version end),"kind",s(function() return T.serverKind() end),"run",s(function() return SAB.S.running end),"reason",s(function() return SAB.S.reason end):sub(1,70),"mode",s(function() return T.mode end),"BEST",s(function() return T.BEST end),"held",s(function() return LP:GetAttribute("SquishyEquipped") end),"$/s",s(function() return LP:GetAttribute("IncomePerSecond") end),"fps",s(function() return math.floor(workspace:GetRealPhysicsFPS()) end),"mem",s(function() return math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()) end),"robux blk",s(function() return G.SAB_NOROBUX.n end))
+if T then for i=math.max(1,#T.log-7),#T.log do print("  T:",tostring(T.log[i]):sub(1,220)) end local n=0 for _,l in ipairs(T.log) do if l:lower():find("error") then n=n+1 print("  TERR",l:sub(1,220)) end end end
+if SAB then for _,l in ipairs(SAB.logAll or {}) do local t=type(l)=="table" and (l.t or "") or tostring(l) if t:find("ERR") then print("  CERR",t:sub(1,220)) end end end
