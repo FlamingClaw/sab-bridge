@@ -1,0 +1,17 @@
+#1798115187904 FlamedYou2 OK in 0.00s
+FlamedYou2	advReady	1	adv	advent not open	at	19.204174600017723	opened	0	ref		BoostCard	false	vis	TeleportGui,AlertGui,TimeSkipGui,ClansGui	saved	luck:60=1,wax:60=1	claimable	false	pot	1798115883	PL	nil	PW	nil	calls	0	0	0 waxes open to help	| 	06:01:48 TEAM: daily reward - table: 0x3dcb2e4f5eaac8b4 / 06:16:53 TEAM: daily reward - table: 0xf994288059036323
+
+#1798115187904 Lightning_God121 OK in 0.00s
+Lightning_God121	advReady	1	adv	advent not open	at	128.26995770001668	opened	0	ref		BoostCard	false	vis	TeleportGui,AlertGui,TimeSkipGui,AutoRollGui,ClansGui	saved	potion:15:2=1,potion:30:2=1,wax:60=1	claimable	false	pot	0	PL	nil	PW	nil	calls	0	0	0 waxes open to help	| 	06:03:31 TEAM: daily reward - table: 0xa0582f76ceac0ad0 / 06:18:35 TEAM: daily reward - table: 0x9ef6baa8ef15dd66
+
+#1798115187904 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	advReady	1	adv	advent not open	at	18.334310000005644	opened	0	ref		BoostCard	false	vis	TeleportGui,AlertGui,TimeSkipGui,ClansGui	saved	potion:15:2=1,potion:30:2=1	claimable	false	pot	0	PL	nil	PW	nil	calls	0	0	0 waxes open to help	| 	06:01:47 TEAM: daily reward - table: 0x1b576afea5640df0 / 06:16:51 TEAM: daily reward - table: 0x9c5e4f65a783284c
+
+#1798115187904 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	advReady	1	adv	advent not open	at	22.357356499996968	opened	0	ref		BoostCard	false	vis	TeleportGui,AlertGui,TimeSkipGui	saved	potion:15:2=1,potion:30:2=1,wax:60=1	claimable	false	pot	0	PL	nil	PW	nil	calls	0	0	0 waxes open to help	| 	06:01:48 TEAM: daily reward - table: 0xf793c3aa9826eaa8 / 06:16:49 TEAM: daily reward - table: 0x7decd66910c087d4
+
+#1798115187904 o_oFlame3 OK in 0.00s
+o_oFlame3	advReady	0	adv	advent: 19 opened, today 24	at	115.05354520000401	opened	1	ref	23,21,20,22,19	BoostCard	false	vis	TeleportGui,AlertGui,TimeSkipGui,GiftThanksGui,ClansGui	saved	potion:15:2=1,luck:60=1,wax:60=1	claimable	false	pot	0	PL	nil	PW	nil	calls	0	0	0 waxes open to help	| 	06:03:12 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it! / 06:03:14 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it! / 06:03:16 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it! / 06:03:17 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it! / 06:03:19 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100  / 06:18:12 TEAM: daily reward - table: 0xf9f4ebabb2ac3ed5
+
+#1798115187904 trashgame6o9 OK in 0.00s
+trashgame6o9	advReady	1	adv	advent not open	at	20.410587999998825	opened	0	ref		BoostCard	false	vis	TeleportGui,AlertGui,TimeSkipGui,ClansGui	saved	luck:60=1,wax:60=1	claimable	false	pot	0	PL	nil	PW	nil	calls	0	0	0 waxes open to help	| 	06:01:47 TEAM: daily reward - table: 0xc355fb87429f8dd3 / 06:16:48 TEAM: daily reward - table: 0xa89e68da7b19fd95
