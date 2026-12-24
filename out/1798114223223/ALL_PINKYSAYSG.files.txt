@@ -1,0 +1,645 @@
+===== o_oFlame3 =====
+## SAB\team\autofarmcash0.txt len=778
+t=1797171479
+role=alt
+job=636bf26c-122d-41c0-9d84-d95c868b4a0a
+free=0
+stations=24
+fill=30
+fcap=150
+claimwait=false
+pause=false
+holding=FruitPopButter
+seated=false
+open=5
+rank=1
+points=130
+boost=25
+gifts=10
+mode=holding the FruitPopButter (no station free anywhere) - rolling on
+ready=0
+cash=3.407524798707362e+27
+upmax=true
+want=
+takes=fruitpop,guava,kiwi,mooncake,pannacotta
+guild=6/6
+gname=Dawg [DEE] lv9
+gpts=0
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=14
+petMax=70
+petScore=1507
+slots=3
+trading=false
+inc=1.2886801025390659e+23
+dpts=31789
+glaze=false
+home=1
+## SAB\team\econ.txt len=51
+t=1798114170
+wanted=NebulaSeahorse,StarWhale
+short=
+## SAB\team\FlamedYou2.txt len=710
+t=1798114225
+role=alt
+job=9b6718d3-5353-4cd2-9f41-5cf78013cb06
+free=19
+stations=24
+fill=1
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=20
+points=4570
+boost=10
+gifts=0
+mode=best only: frostedanimalcookie, campfire on
+ready=0
+cash=2.6782066828000375e+29
+upmax=true
+want=smores
+takes=frostedanimalcookie
+guild=none
+gname=
+gpts=1120
+gid=
+graw=
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=63
+petMax=80
+petScore=7887
+slots=3
+trading=false
+inc=1.9073541666666637e+24
+dpts=
+glaze=false
+home=1
+srv=private
+## SAB\team\given_autofarmcash0.txt len=220
+FlamedYou2=1797206400
+trashgame6o9=1797206400
+YourSeniorPapi=1797206400
+PINKYSAYSG=1797206400
+o_oFlame3=1797206400
+SeatOnMyPickle=1797206400
+Lightning_God121=1797206400
+GrayHairedFairy=1797206400
+Trashgame6o9o=1797206400
+## SAB\team\given_FlamedYou2.txt len=223
+Trashgame6o9o=1797465600
+GrayHairedFairy=1797206400
+PINKYSAYSG=1797465600
+o_oFlame3=1797465600
+SeatOnMyPickle=1797206400
+Lightning_God121=1797465600
+YourSeniorPapi=1797206400
+trashgame6o9=1797465600
+autofarmcash0=1797206400
+## SAB\team\given_GrayHairedFairy.txt len=218
+FlamedYou2=1797206400
+trashgame6o9=1797206400
+YourSeniorPapi=1797206400
+PINKYSAYSG=1797206400
+o_oFlame3=1797206400
+SeatOnMyPickle=1797206400
+Lightning_God121=1797206400
+Trashgame6o9o=1797206400
+autofarmcash0=1797206400
+## SAB\team\given_Lightning_God121.txt len=217
+FlamedYou2=1797465600
+Trashgame6o9o=1797465600
+YourSeniorPapi=1797206400
+PINKYSAYSG=1797465600
+o_oFlame3=1797465600
+SeatOnMyPickle=1797206400
+GrayHairedFairy=1797206400
+trashgame6o9=1797465600
+autofarmcash0=1797206400
+## SAB\team\given_o_oFlame3.txt len=202
+Trashgame6o9o=1797465600
+YourSeniorPapi=1797206400
+PINKYSAYSG=1797465600
+SeatOnMyPickle=1797206400
+Lightning_God121=1797379200
+GrayHairedFairy=1797206400
+trashgame6o9=1797465600
+autofarmcash0=1797206400
+## SAB\team\given_PINKYSAYSG.txt len=223
+FlamedYou2=1798156800
+trashgame6o9=1797465600
+YourSeniorPapi=1797206400
+o_oFlame3=1797465600
+SeatOnMyPickle=1797206400
+Lightning_God121=1797465600
+GrayHairedFairy=1797206400
+Trashgame6o9o=1797465600
+autofarmcash0=1797206400
+## SAB\team\given_SeatOnMyPickle.txt len=219
+FlamedYou2=1797206400
+Trashgame6o9o=1797206400
+GrayHairedFairy=1797206400
+PINKYSAYSG=1797206400
+o_oFlame3=1797206400
+Lightning_God121=1797206400
+trashgame6o9=1797206400
+YourSeniorPapi=1797206400
+autofarmcash0=1797206400
+## SAB\team\given_trashgame6o9.txt len=221
+FlamedYou2=1797465600
+Trashgame6o9o=1797465600
+YourSeniorPapi=1797206400
+PINKYSAYSG=1797379200
+o_oFlame3=1797379200
+SeatOnMyPickle=1797206400
+Lightning_God121=1797465600
+GrayHairedFairy=1797206400
+autofarmcash0=1797206400
+## SAB\team\given_Trashgame6o9o.txt len=220
+FlamedYou2=1797465600
+trashgame6o9=1797465600
+GrayHairedFairy=1797206400
+PINKYSAYSG=1797465600
+o_oFlame3=1797465600
+SeatOnMyPickle=1797206400
+Lightning_God121=1797465600
+YourSeniorPapi=1797206400
+autofarmcash0=1797206400
+## SAB\team\given_YourSeniorPapi.txt len=219
+FlamedYou2=1797206400
+trashgame6o9=1797206400
+GrayHairedFairy=1797206400
+PINKYSAYSG=1797206400
+o_oFlame3=1797206400
+SeatOnMyPickle=1797206400
+Lightning_God121=1797206400
+Trashgame6o9o=1797206400
+autofarmcash0=1797206400
+## SAB\team\goislands_autofarmcash0.txt len=0
+
+## SAB\team\goislands_FlamedYou2.txt len=0
+
+## SAB\team\goislands_GrayHairedFairy.txt len=0
+
+## SAB\team\goislands_Lightning_God121.txt len=0
+
+## SAB\team\goislands_o_oFlame3.txt len=0
+
+## SAB\team\goislands_PINKYSAYSG.txt len=0
+
+## SAB\team\goislands_trashgame6o9.txt len=0
+
+## SAB\team\goislands_Trashgame6o9o.txt len=0
+
+## SAB\team\goislands_YourSeniorPapi.txt len=0
+
+## SAB\team\GrayHairedFairy.txt len=728
+t=1797171477
+role=alt
+job=636bf26c-122d-41c0-9d84-d95c868b4a0a
+free=0
+stations=24
+fill=35
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=0
+points=0
+boost=25
+gifts=2
+mode=best only: mooncake, campfire on
+ready=0
+cash=2.9472979457768267e+27
+upmax=true
+want=
+takes=fruitpop,guava,kiwi,mooncake,pannacotta
+guild=6/6
+gname=Dawg [DEE] lv9
+gpts=0
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=38
+petMax=70
+petScore=4627
+slots=3
+trading=false
+inc=1.2333799438476578e+23
+dpts=28357
+glaze=false
+home=1
+## SAB\team\gxp_on_autofarmcash0.txt len=54
+GuildXpBuy switched on 2026-12-10 23:05 UTC (team v59)
+## SAB\team\gxp_on_FlamedYou2.txt len=54
+GuildXpBuy switched on 2026-12-12 19:17 UTC (team v59)
+## SAB\team\gxp_on_GrayHairedFairy.txt len=54
+GuildXpBuy switched on 2026-12-10 23:04 UTC (team v59)
+## SAB\team\gxp_on_Lightning_God121.txt len=54
+GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+## SAB\team\gxp_on_o_oFlame3.txt len=54
+GuildXpBuy switched on 2026-12-11 01:10 UTC (team v59)
+## SAB\team\gxp_on_PINKYSAYSG.txt len=54
+GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+## SAB\team\gxp_on_SeatOnMyPickle.txt len=54
+GuildXpBuy switched on 2026-12-10 22:58 UTC (team v59)
+## SAB\team\gxp_on_trashgame6o9.txt len=54
+GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+## SAB\team\gxp_on_Trashgame6o9o.txt len=54
+GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+## SAB\team\gxp_on_YourSeniorPapi.txt len=54
+GuildXpBuy switched on 2026-12-10 23:01 UTC (team v59)
+## SAB\team\Lightning_God121.txt len=769
+t=1798114230
+role=alt
+job=9b6718d3-5353-4cd2-9f41-5cf78013cb06
+free=22
+stations=24
+fill=1
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=20
+points=4630
+boost=20
+gifts=0
+mode=best only: frostedanimalcookie, campfire waits
+ready=0
+cash=1.0008575172867143e+29
+upmax=true
+want=fruitycereal,rainbowbelt,smores
+takes=frostedanimalcookie
+guild=0/6
+gname=Dawg [DEE] lv10
+gpts=1147
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=64
+petMax=80
+petScore=8028
+slots=3
+trading=false
+inc=3.419643749999993e+23
+dpts=32
+glaze=false
+home=1
+srv=private
+## SAB\team\owed.txt len=0
+
+## SAB\team\o_oFlame3.txt len=840
+t=1798114230
+role=main
+job=9b6718d3-5353-4cd2-9f41-5cf78013cb06
+free=19
+stations=24
+fill=
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=20
+points=7720
+boost=25
+gifts=1
+mode=feeding FlamedYou2
+ready=0
+cash=8.015802187363902e+30
+upmax=true
+want=
+takes=
+guild=1/6
+gname=Dawg [DEE] lv10
+gpts=1492
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Jellyfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Tiger,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Elephant:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Jellyfish:0/0/1;Kangaroo:0/0/1;Kitsune:0/0/1;Parrot:0/0/1;Snail:0/0/1;StarWhale:0/0/1;Tiger:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;NebulaSeahorse:0/0/1
+pets=215
+petMax=270
+petScore=26826
+slots=6
+trading=false
+inc=1.4029737304687442e+26
+dpts=69
+glaze=false
+home=1
+srv=private
+## SAB\team\PINKYSAYSG.txt len=747
+t=1798114227
+role=alt
+job=9b6718d3-5353-4cd2-9f41-5cf78013cb06
+free=22
+stations=24
+fill=0
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=20
+points=4310
+boost=20
+gifts=1
+mode=best only: frostedanimalcookie, campfire waits
+ready=0
+cash=9.34346565289857e+28
+upmax=true
+want=dinonugget,fruitycereal,smores
+takes=
+guild=1/6
+gname=Dawg [DEE] lv10
+gpts=1468
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=64
+petMax=80
+petScore=8261
+slots=3
+trading=false
+inc=3.471299999999992e+23
+dpts=66
+glaze=false
+home=1
+srv=private
+## SAB\team\SeatOnMyPickle.txt len=780
+t=1797171479
+role=alt
+job=636bf26c-122d-41c0-9d84-d95c868b4a0a
+free=0
+stations=24
+fill=40
+fcap=150
+claimwait=false
+pause=false
+holding=PannaCottaButter
+seated=false
+open=5
+rank=0
+points=0
+boost=25
+gifts=0
+mode=holding the PannaCottaButter (no station free anywhere) - rolling on
+ready=0
+cash=3.4595217052672064e+27
+upmax=true
+want=
+takes=fruitpop,guava,kiwi,mooncake,pannacotta
+guild=6/6
+gname=Dawg [DEE] lv9
+gpts=0
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=14
+petMax=70
+petScore=1507
+slots=3
+trading=false
+inc=1.1977514648437506e+23
+dpts=26176
+glaze=false
+home=2
+## SAB\team\si_known.txt len=1051
+ApplePieButter
+BlossomButter
+BlueberryButter
+BlueberryPieButter
+BobaButter
+BreakfastButter
+BrownieButter
+CakeButter
+CakePopButter
+CandyAppleButter
+CantaloupeButter
+CheesecakeButter
+CherryButter
+ChocolateButter
+ChocolateFountainButter
+ChurroButter
+CinnamonRollButter
+CookieButter
+CottonCandyButter
+CreamPuffButter
+CremeBruleeButter
+CroissantButter
+CupcakeButter
+DangoButter
+DragonfruitButter
+DubaiButter
+FruitJellyButter
+FunnelCakeButter
+GrapeButter
+GummyButter
+HoneyToastButter
+IcecreamButter
+LycheeButter
+MacaronButter
+MarshmellowButter
+MatchaButter
+MintChocoButter
+MochiButter
+MozzarellaButter
+MuffinButter
+NeedohButter
+OrangeButter
+PeachButter
+PeanutButter
+PistachioButter
+PizzaButter
+PopcornButter
+PurinButter
+RamenButter
+RoyalButter
+SaltedButter
+SoufflePancakeButter
+SoupDumplingButter
+SpicyButter
+StarfruitButter
+StrawberryButter
+StrawberryCrepeButter
+StrawberryDaifukuButter
+StrawberryDonutButter
+StrawberryMatchaButter
+StrawberryShortcakeButter
+SugarButter
+SushiButter
+TanghuluButter
+TiramisuButter
+ToasterTartButter
+UbeButter
+WatermelonButter
+## SAB\team\stall_o_oFlame3.txt len=35
+t=1796977273
+step=T.role
+quiet=247
+
+## SAB\team\stall_SeatOnMyPickle.txt len=39
+t=1797133925
+step=T.wrapTick
+quiet=291
+
+## SAB\team\stall_Trashgame6o9o.txt len=37
+t=1796979608
+step=bestPass
+quiet=288
+
+## SAB\team\trade_autofarmcash0.txt len=0
+
+## SAB\team\trade_FlamedYou2.txt len=0
+
+## SAB\team\trade_GrayHairedFairy.txt len=0
+
+## SAB\team\trade_Lightning_God121.txt len=0
+
+## SAB\team\trade_PINKYSAYSG.txt len=0
+
+## SAB\team\trade_SeatOnMyPickle.txt len=0
+
+## SAB\team\trade_trashgame6o9.txt len=0
+
+## SAB\team\trade_Trashgame6o9o.txt len=0
+
+## SAB\team\trade_YourSeniorPapi.txt len=0
+
+## SAB\team\trashgame6o9.txt len=761
+t=1798114227
+role=alt
+job=9b6718d3-5353-4cd2-9f41-5cf78013cb06
+free=23
+stations=24
+fill=0
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=15
+points=2960
+boost=25
+gifts=0
+mode=best only: frostedanimalcookie, campfire waits
+ready=0
+cash=1.2158164856467736e+29
+upmax=true
+want=dinonugget,frostedanimalcookie,fruitycereal
+takes=
+guild=0/6
+gname=Dawg [DEE] lv10
+gpts=1422
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/7
+pets=49
+petMax=80
+petScore=6386
+slots=3
+trading=false
+inc=3.48276123046874e+23
+dpts=41
+glaze=false
+home=1
+srv=private
+## SAB\team\Trashgame6o9o.txt len=738
+t=1798114228
+role=alt
+job=9b6718d3-5353-4cd2-9f41-5cf78013cb06
+free=21
+stations=24
+fill=0
+fcap=150
+claimwait=false
+pause=false
+holding=
+seated=false
+open=5
+rank=15
+points=3100
+boost=20
+gifts=0
+mode=best only: frostedanimalcookie, campfire waits
+ready=0
+cash=4.499420721840686e+28
+upmax=true
+want=fruitycereal,smores
+takes=
+guild=1/6
+gname=Dawg [DEE] lv10
+gpts=1297
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=62
+petMax=80
+petScore=7836
+slots=3
+trading=false
+inc=1.6839937499999972e+23
+dpts=63
+glaze=false
+home=1
+srv=private
+## SAB\team\YourSeniorPapi.txt len=780
+t=1797171478
+role=alt
+job=636bf26c-122d-41c0-9d84-d95c868b4a0a
+free=0
+stations=24
+fill=27
+fcap=150
+claimwait=false
+pause=false
+holding=PannaCottaButter
+seated=false
+open=5
+rank=0
+points=0
+boost=25
+gifts=5
+mode=holding the PannaCottaButter (no station free anywhere) - rolling on
+ready=0
+cash=2.7996723904298005e+27
+upmax=true
+want=
+takes=fruitpop,guava,kiwi,mooncake,pannacotta
+guild=6/6
+gname=Dawg [DEE] lv9
+gpts=0
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Goat,Kitsune,Snail,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Goat:0/0/2;Kitsune:0/0/1;Snail:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;StarWhale:0/0/1;NebulaSeahorse:0/0/1
+pets=14
+petMax=70
+petScore=1507
+slots=3
+trading=false
+inc=1.1613033325195326e+23
+dpts=31060
+glaze=false
+home=1
+DIR SAB: SAB\autoload_autofarmcash0.txt , SAB\autoload_FlamedYou2.txt , SAB\autoload_GrayHairedFairy.txt , SAB\autoload_Lightning_God121.txt , SAB\autoload_o_oFlame3.txt , SAB\autoload_PINKYSAYSG.txt , SAB\autoload_SeatOnMyPickle.txt , SAB\autoload_trashgame6o9.txt , SAB\autoload_Trashgame6o9o.txt , SAB\autoload_YourSeniorPapi.txt , SAB\bridge , SAB\configs , SAB\derbycfg.txt , SAB\guildbank_Bank.txt , SAB\islands.txt , SAB\stk_Confirm.lua , SAB\stk_Detail.lua , SAB\stk_EditStackHandler.lua , SAB\stk_Gamepad.lua , SAB\stk_GlazeTag.lua , SAB\stk_JoinQueue.lua , SAB\stk_List.lua , SAB\stk_LocalScript.lua , SAB\stk_Modal.lua , SAB\stk_Paint.lua , SAB\stk_PanelBlurHandler.lua , SAB\stk_PanelCover.lua , SAB\stk_Pantry.lua , SAB\stk_Prompt.lua , SAB\stk_RollConfirmHandler.lua , SAB\stk_SellPicker.lua , SAB\stk_Sheet.lua , SAB\stk_Stored.lua , SAB\stk_TabText.lua , SAB\stk_View.lua , SAB\team , SAB\team_asks
+DIR SAB/team_asks: SAB\team_asks\b2237edf5064.txt
+DIR SAB/configs: SAB\configs\acct_autofarmcash0.txt , SAB\configs\acct_FlamedYou2.txt , SAB\configs\acct_GrayHairedFairy.txt , SAB\configs\acct_Lightning_God121.txt , SAB\configs\acct_o_oFlame3.txt , SAB\configs\acct_PINKYSAYSG.txt , SAB\configs\acct_SeatOnMyPickle.txt , SAB\configs\acct_trashgame6o9.txt , SAB\configs\acct_Trashgame6o9o.txt , SAB\configs\acct_YourSeniorPapi.txt , SAB\configs\default.txt
