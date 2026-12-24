@@ -1,0 +1,87 @@
+#1798117288876 FlamedYou2 OK in 40.13s
+FlamedYou2	log	98	| stations	1:RainbowBelt:29:31 6:FrostedAnimalC:229:27 4:FruityCereal:30:47 5:FrostedAnimalC:39:38 3:FrostedAnimalC:30:45 2:FrostedAnimalC:29:47 7:FrostedAnimalC:38:58 8:DinoNugget:216:52 9:FrostedAnimalC:48:08 10:FrostedAnimalC:31:56 11:FrostedAnimalC:50:58 12:FrostedAnimalC:48:14 13:FrostedAnimalC:43:41 14:FrostedAnimalC:31:50 16:FrostedAnimalC:45:39 18:FrostedAnimalC:51:04
+ attr	PourFull=true,HasSquishy=true,PourOwner=5507762954,PourId=8f91dd1a8d8f,Helpers=4893404409,720728579,802443779,PourEnd=1798119064.5484326,Unlocked=true,PourLong=true
+ samples	301	paused	0	maxstreak	0	in		held	0	dp	121	rg	0
+
+#1798117288876 Lightning_God121 OK in 40.14s
+Lightning_God121	log	95	| stations	1:FrostedAnimalC:28:45 4:FrostedAnimalC:38:10 3:FruityCereal:41:27 2:DinoNugget:28:34 7:FrostedAnimalC:48:29 8:RainbowBelt:216:29 10:FrostedAnimalC:48:24 14:FrostedAnimalC:48:53
+ attr	Unlocked=true,OnDeck=true
+ samples	301	paused	0	maxstreak	0	in		held	0	dp	119	rg	0
+
+#1798117288876 PINKYSAYSG OK in 40.13s
+PINKYSAYSG	log	97	| stations	1:RainbowBelt:39:40 4:FrostedAnimalC:63:36 3:FrostedAnimalC:62:21 2:FrostedAnimalC:40:28 7:FrostedAnimalC:122:00 8:FrostedAnimalC:49:56 10:FrostedAnimalC:63:43 14:FrostedAnimalC:66:22
+ attr	PourFull=true,HasSquishy=true,PourOwner=4893404409,PourId=6952b16aa630,Helpers=471277440,8027318236,550776295,PourEnd=1798119673.3861823,Unlocked=true,PourLong=true
+ samples	301	paused	0	maxstreak	0	in		held	0	dp	118	rg	0
+
+#1798117288876 Trashgame6o9o OK in 40.13s
+Trashgame6o9o	log	97	| stations	1:RainbowBelt:36:41 4:FruityCereal:38:59 3:FrostedAnimalC:38:48 2:DinoNugget:262:47 7:FrostedAnimalC:61:16 8:FrostedAnimalC:38:31 10:FrostedAnimalC:61:22
+ attr	PourFull=true,HasSquishy=true,PourOwner=8027318236,PourId=0d98b3f87351,Helpers=5507762954,4893404409,72072857,PourEnd=1798119494.7850428,Unlocked=true,PourLong=true
+ samples	301	paused	0	maxstreak	0	in		held	0	dp	119	rg	0
+
+#1798117288876 o_oFlame3 OK in 40.15s
+o_oFlame3	log	105	| stations	1:FrostedAnimalC:11:14 3:FrostedAnimalC:13:44 2:FrostedAnimalC:58:17 8:FrostedAnimalC:12:41 13:FrostedAnimalC:44:57 15:FrostedAnimalC:00:33 17:FrostedAnimalC:01:49 19:FrostedAnimalC:03:39 21:FrostedAnimalC:05:56 22:FrostedAnimalC:49:37 23:FrostedAnimalC:08:20 24:FrostedAnimalC:52:31
+ attr	PourFull=true,PourEnd=1798117966.574359,PourOwner=471277440,PourId=2b5c8d9c9b37,HasSquishy=true,Helpers=8027318236,8024437793,48934044,Unlocked=true,PourLong=true
+ samples	301	paused	0	maxstreak	0	in		held	0	dp	0	rg	0
+ econ	t=1798117135
+wanted=NebulaSeahorse,StarWhale
+short=
+ owed	
+  f	SAB\team\autofarmcash0.txt	778	t=1797171479 r	1
+  f	SAB\team\econ.txt	51	t=1798117135 w	1
+  f	SAB\team\FlamedYou2.txt	794	t=1798117326 r	1
+  f	SAB\team\given_autofarmcash0.txt	220	FlamedYou2=179	0
+  f	SAB\team\given_FlamedYou2.txt	223	Trashgame6o9o=	0
+  f	SAB\team\given_GrayHairedFairy.txt	218	FlamedYou2=179	0
+  f	SAB\team\given_Lightning_God121.txt	217	FlamedYou2=179	0
+  f	SAB\team\given_o_oFlame3.txt	224	FlamedYou2=179	0
+  f	SAB\team\given_PINKYSAYSG.txt	223	FlamedYou2=179	0
+  f	SAB\team\given_SeatOnMyPickle.txt	219	FlamedYou2=179	0
+  f	SAB\team\given_trashgame6o9.txt	221	FlamedYou2=179	0
+  f	SAB\team\given_Trashgame6o9o.txt	220	FlamedYou2=179	0
+  f	SAB\team\given_YourSeniorPapi.txt	219	FlamedYou2=179	0
+  f	SAB\team\goislands_autofarmcash0.txt	0		0
+  f	SAB\team\goislands_FlamedYou2.txt	0		0
+  f	SAB\team\goislands_GrayHairedFairy.txt	0		0
+  f	SAB\team\goislands_Lightning_God121.txt	0		0
+  f	SAB\team\goislands_o_oFlame3.txt	0		0
+  f	SAB\team\goislands_PINKYSAYSG.txt	0		0
+  f	SAB\team\goislands_trashgame6o9.txt	0		0
+  f	SAB\team\goislands_Trashgame6o9o.txt	0		0
+  f	SAB\team\goislands_YourSeniorPapi.txt	0		0
+  f	SAB\team\GrayHairedFairy.txt	728	t=1797171477 r	1
+  f	SAB\team\gxp_on_autofarmcash0.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_FlamedYou2.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_GrayHairedFairy.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_Lightning_God121.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_o_oFlame3.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_PINKYSAYSG.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_SeatOnMyPickle.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_trashgame6o9.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_Trashgame6o9o.txt	54	GuildXpBuy swi	0
+  f	SAB\team\gxp_on_YourSeniorPapi.txt	54	GuildXpBuy swi	0
+  f	SAB\team\Lightning_God121.txt	792	t=1798117326 r	1
+  f	SAB\team\owed.txt	0		0
+  f	SAB\team\o_oFlame3.txt	944	t=1798117328 r	1
+  f	SAB\team\PINKYSAYSG.txt	815	t=1798117327 r	1
+  f	SAB\team\SeatOnMyPickle.txt	780	t=1797171479 r	1
+  f	SAB\team\si_known.txt	1051	ApplePieButter	0
+  f	SAB\team\stall_o_oFlame3.txt	35	t=1796977273 s	1
+  f	SAB\team\stall_SeatOnMyPickle.txt	39	t=1797133925 s	1
+  f	SAB\team\stall_Trashgame6o9o.txt	37	t=1796979608 s	1
+  f	SAB\team\trade_autofarmcash0.txt	0		0
+  f	SAB\team\trade_FlamedYou2.txt	0		0
+  f	SAB\team\trade_GrayHairedFairy.txt	0		0
+  f	SAB\team\trade_Lightning_God121.txt	0		0
+  f	SAB\team\trade_PINKYSAYSG.txt	0		0
+  f	SAB\team\trade_SeatOnMyPickle.txt	0		0
+  f	SAB\team\trade_trashgame6o9.txt	0		0
+  f	SAB\team\trade_Trashgame6o9o.txt	0		0
+  f	SAB\team\trade_YourSeniorPapi.txt	0		0
+  f	SAB\team\trashgame6o9.txt	788	t=1798117327 r	1
+  f	SAB\team\Trashgame6o9o.txt	791	t=1798117327 r	1
+  f	SAB\team\YourSeniorPapi.txt	780	t=1797171478 r	1
+
+#1798117288876 trashgame6o9 OK in 40.13s
+trashgame6o9	log	94	| stations	1:Smores:3:33:53 6:FrostedAnimalC:1:06:56 4:FrostedAnimalC:47:13 5:FrostedAnimalC:54:13 3:FruityCereal:45:34 2:DinoNugget:3:43:36 7:FrostedAnimalC:3:55:55 8:FrostedAnimalC:41:23 10:FrostedAnimalC:48:52 14:FrostedAnimalC:3:57:08
+ attr	PourFull=true,HasSquishy=true,PourOwner=8024437793,PourId=8752c0377566,Helpers=8027318236,4893404409,55077629,PourEnd=1798130124.6682096,Unlocked=true,PourLong=true
+ samples	301	paused	0	maxstreak	0	in		held	0	dp	121	rg	0
