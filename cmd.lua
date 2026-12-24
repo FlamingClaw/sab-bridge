@@ -1,6 +1,9 @@
---id:1798154050342
+--id:1798154077361
 --to:o_oFlame3
 local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-print(B.me,"fill",T.fill.best,"/",T.fill.cap,"waxing",LP:GetAttribute("WaxingCount"),"mode",T.mode,"team",SAB.TM.cur,SAB.TM.want,"mw",tostring(T.mainWantsBest and T.mainWantsBest()))
-for i=math.max(1,#T.log-22),#T.log do print("  ",T.log[i]:sub(1,170)) end
-local L=SAB.logAll or {} for i=math.max(1,#L-18),#L do local l=L[i] print("  C",(type(l)=="table" and (l.t or "") or tostring(l)):sub(1,150)) end
+local R=game:GetService("ReplicatedStorage").Remotes local n,buy=0,0
+local c=R.SquishyRollAnimation.OnClientEvent:Connect(function() n=n+1 end)
+local f,t0=0,os.clock() local h=game:GetService("RunService").RenderStepped:Connect(function() f=f+1 end)
+local d0=tonumber(T.clan.derbyMine) or 0
+task.wait(110) c:Disconnect() h:Disconnect() local dt=os.clock()-t0
+print(B.me,"v"..T.version,("rolls/min %.1f"):format(n*60/dt),("fps %.1f"):format(f/dt),"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),"free",T.freeStations and T.freeStations() or "?","heap",math.floor(gcinfo()/1024),"mode",tostring(T.mode):sub(1,60))
