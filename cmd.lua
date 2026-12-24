@@ -1,5 +1,7 @@
---id:1798155830227
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer
-print(B.me,"v"..T.version,os.date("%H:%M"),"| adv",T.adv.msg,"| job",game.JobId:sub(1,6),"| held",tostring(LP:GetAttribute("SquishyEquipped")),"gold",tostring(LP:GetAttribute("GoldenPulls") or LP:GetAttribute("GoldenPull")),"heap",math.floor(gcinfo()/1024),"up",math.floor(workspace.DistributedGameTime/60))
-for _,l in ipairs(T.log) do if l:find("ADVENT") or l:find("ingerbread") then print("   ",l:sub(1,180)) end end
+--id:1798155858466
+--to:trashgame6o9
+local LP=game.Players.LocalPlayer local n,vis=0,0
+local plot for _,p in ipairs(workspace:GetDescendants()) do if p.Name=="GlazeAheadGui" then n=n+1
+  local on=p:IsA("BillboardGui") and p.Enabled local t={} for _,d in ipairs(p:GetDescendants()) do if d:IsA("TextLabel") then t[#t+1]=d.Text elseif d:IsA("ImageLabel") then t[#t+1]="img" end end
+  if n<=14 then local a={} for k,v in pairs(p:GetAttributes()) do a[#a+1]=k.."="..tostring(v) end local st=p.Parent local sa={} for k,v in pairs(st:GetAttributes()) do sa[#sa+1]=k.."="..tostring(v) end print("  ",p:GetFullName():sub(11,120),"enabled",tostring(on),table.concat(t,"/"),table.concat(a," "),"| st:",table.concat(sa," "):sub(1,300)) end end end
+print(B.me,"GlazeAheadGui count",n)
