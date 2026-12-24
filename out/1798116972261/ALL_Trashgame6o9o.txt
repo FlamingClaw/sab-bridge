@@ -1,0 +1,53 @@
+#1798116972261 FlamedYou2 OK in 0.00s
+FlamedYou2	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	13	/	150	waxing	16	| saved	potion:10:2=1,potion:15:2=3,potion:20:2=3	| luckEnds	2217.2968730926514	 wax	2239.296870946884	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:50:33 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:50:35 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:50:36 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:50:38 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:50:40 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:50:41 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+
+#1798116972261 Lightning_God121 OK in 0.00s
+Lightning_God121	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	5	/	150	waxing	8	| saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	| luckEnds	-1798116976.112017	 wax	2362.887981891632	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:50:32 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:50:34 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:50:35 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:50:37 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:50:39 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:50:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+
+#1798116972261 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	7	/	150	waxing	8	| saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	| luckEnds	-1798116976.300921	 wax	-1798116976.300922	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:50:33 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:50:35 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:50:36 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:50:38 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:50:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:52:38 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798116972261 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	card visible	true	MainGui enabled	false	listeners	1	exit conns	1	| fill	4	/	150	waxing	7	| saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1	| luckEnds	-1798116975.823608	 wax	-1798116975.82361	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:50:33 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:50:35 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:50:36 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:50:38 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:50:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:52:20 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798116972261 o_oFlame3 OK in 0.00s
+o_oFlame3	card visible	true	MainGui enabled	true	listeners	1	exit conns	1	| fill	32	/	150	waxing	18	| saved	potion:10:2=6,potion:15:2=4,potion:20:2=3	| luckEnds	2208.9223239421844	 wax	2220.922322034836	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:51:52 TEAM DICE: 5 free roll(s) on Santa's board, 9 left
+  	06:52:21 TEAM: no alt has room - farming here
+  	06:52:21 TEAM: farming here (1 station(s) free)
+  	06:52:54 TEAM DICE: 5 free roll(s) on Santa's board, 4 left
+  	06:53:18 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  	06:53:52 TEAM DICE: 4 free roll(s) on Santa's board, 0 left
+
+#1798116972261 trashgame6o9 OK in 0.00s
+trashgame6o9	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	7	/	150	waxing	10	| saved	potion:10:2=5,potion:15:2=6,potion:20:2=4	| luckEnds	2238.4540989398956	 wax	2445.4540729522705	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:50:31 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+  	06:50:33 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:50:34 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:50:36 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:50:38 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:50:39 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
