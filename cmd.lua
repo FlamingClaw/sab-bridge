@@ -1,15 +1,14 @@
---id:1798156051378
---to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local G = getgenv()
-local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
-task.spawn(function()
-  task.wait(d)
-  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/479b8f9d5afea13fcdeb6eef7e49fbbb0526c5ea/"
-  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
-  G.R96 = "start"
-  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
-  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
-end)
-print(B.me, "reload queued in", d)
+--id:1798156190586
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local G=getgenv() local SAB,T,LP=G.SAB,G.SAB_TEAM,game.Players.LocalPlayer
+G.SAB_GLAZEPLACE=(B.me=="o_oFlame3" or B.me=="trashgame6o9") and true or nil
+-- passive recorder: glaze bonus worn at each placement, result at each finish
+if G.GPR then for _,c in ipairs(G.GPR.c) do pcall(function() c:Disconnect() end) end end
+local R={c={},place={},fin={},t0=os.time(),alive=true} G.GPR=R
+local WR=tonumber(LP:GetAttribute("WaxingCount")) or 0
+R.c[1]=LP:GetAttributeChangedSignal("WaxingCount"):Connect(function()
+  local w=tonumber(LP:GetAttribute("WaxingCount")) or 0
+  if w>WR then R.place[#R.place+1]=("%s:%.2f"):format(os.date("%H%M"),tonumber(LP:GetAttribute("PetGlazeBonus")) or 0)
+  elseif w<WR then R.fin[#R.fin+1]=("%s:%.2f"):format(os.date("%H%M"),tonumber(LP:GetAttribute("PetGlazeBonus")) or 0) end
+  WR=w end)
+print(B.me,"glazeplace",tostring(G.SAB_GLAZEPLACE),"team glaze",SAB.CFG.TeamGlaze,"fn",tostring(SAB.TM.placeTeam and SAB.TM.placeTeam()),"v"..T.version)
