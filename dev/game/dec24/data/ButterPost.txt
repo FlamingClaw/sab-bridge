@@ -1,0 +1,1 @@
+{EXPIRE_DAYS=30,MAX_FRIENDS=200,MAX_ON_THE_WAY=10,MAX_WAITING_PER_FRIEND=5,NOTES={1=Saved this one for you! 🧈,2=Missed you on the plots today 💛,3=A little butter for your tower ✨,4=Happy squishing! 🌸,5=Thanks for being my friend!,6=This one made me think of you 😊},noteText=fn}

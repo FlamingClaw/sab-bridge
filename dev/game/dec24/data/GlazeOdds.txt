@@ -1,0 +1,1 @@
+{Order={1=Golden,2=Choco,3=Brûlée},base=fn,final=fn,pick=fn,rarer=fn}

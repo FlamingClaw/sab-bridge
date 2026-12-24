@@ -1,0 +1,1 @@
+{BotName=CampfireBot,Cooldown=120,GuideSeconds=30,ServerGap=30,arrival=fn,notice=fn,seats=fn,seatsFull=fn,serverFull=fn}

@@ -1,0 +1,1 @@
+{dailyMax=960,pointsUpTo=fn,reached=fn,tiers={1={points=60,quests=10},2={points=90,quests=25},3={points=150,quests=50},4={points=180,quests=80},5={points=240,quests=120},6={points=240,quests=160}}}

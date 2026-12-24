@@ -1,0 +1,1 @@
+{__index={..},_changed=fn,finish=fn,join=fn,new=fn,paint=fn,roundDown=fn,set=fn,sizeOf=fn,step=fn,value=fn}

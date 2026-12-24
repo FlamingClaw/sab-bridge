@@ -609,3 +609,18 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 
 ## Dec 14 15:30 - team v94 9002104: butter-gift reveal blocked (the user: white screen on the receiver)
 - T.giftHooks: game GiftReceived listener (GiftRevealHandler, found by debug.info/getfenv script name) Disabled via getconnections; MainGui.GiftRevealGui Visible hooked -> false. Live: blocked 1 on all 6, main hid 3 queued reveals. Off: SAB_TEAM_GIFTANIM=true.
+
+## Dec 24 06:45 - Update 11 review (7 agents) -> team v96/v97 (4254c1fa3731ac9694aa9ac795989bf5d87e6a91), CHURN v39, altboot v2
+- Game: Update 11 (Dec 19): Sleepover tier, best = FrostedAnimalCookieButter (SHOWN in game as "Rainbow Belt Butter";
+  "Frosted Animal Cookie" on screen is SmoresButter, 4th best). It rolls only after a first Sleepover butter is in the stack.
+- Fixed: Advent doors on alts (st.reachable is only the 20-door butter); Robux closers never attached (identity 2 -> own
+  thread at 8; NR.on should read 5); main gave its best away with free stations; twin-team re-equip loop (TM.current prefer);
+  Derby team right after joining; double give (T.giving); decoration ownership (state.state); 15 FPS cap re-applied from the real rate.
+- New (free only): T.x11Tick (presents convert/openAll, WrappingAction start, DiceAction roll), T.boostTick (UseBoost id, count),
+  T.SOCIAL (FlamedYou2 Boba Axolotl, Lightning_God121 Elephant for the whole server). Main keeps dice/presents to Jan 2 06:00 UTC
+  (SAB_TEAM_XMAS_MAINNOW=true = now).
+- Guild: o_oFlame3 is Captain (head) of Dawg, Lv 10, again. The user lifted the save-points rule (Dec 24 06:16). T.guildBank rewritten;
+  T.BANK_GO=false until he OKs the plan: Glaze 2 + Luck 2 (6000 each; bank 4579 + 7421 donated), then save for the Lv 12 tier-3 upgrades.
+- Autoexec on his PC has only the bridge line (the farm does not start by itself after a rejoin).
+- Deadlines: door 25 Dec 25 00:00 UTC; presents Dec 25 19:00 UTC; Derby ends Dec 26 02:00 UTC; pass claims Dec 30 08:00 UTC; event Jan 4 00:00 UTC.
+- Tests: team 565, CHURN 820.

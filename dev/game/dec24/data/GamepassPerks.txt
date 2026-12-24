@@ -1,0 +1,1 @@
+{fastWaxMult=0.6666666666666666,getMoneyMult=fn,getPourDuration=fn,getWaxBoostMult=fn,getWaxDuration=fn,getWaxPassMult=fn,getWrapWaxMult=fn,quickWaxDuration=10,superFastWaxMult=0.5,tutorialButter=SaltedButter,tutorialWaxDuration=6,vipMoneyMult=1.5,waxBoostMult=0.5}

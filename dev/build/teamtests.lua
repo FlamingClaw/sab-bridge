@@ -155,7 +155,7 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_GUILDSAVE = o.guildsave == true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_PEERCACHE = o.peercache == true, SAB_TEAM_GUILDSHOP = true, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_GUILDSAVE = o.guildsave == true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
     SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -170,6 +170,7 @@ local function world(o)
   new("ModuleScript", "WaxPrices", mods)._mod = { 1, 2, 3 }
   new("ModuleScript", "PlotInfo", mods)._mod = { stationsPerFloor = 6, floors = {} }
   new("ModuleScript", "StackSlots", mods)._mod = { getNextPack = function() return nil end }
+  for nm, m in pairs(o.mods or {}) do new("ModuleScript", nm, mods)._mod = m end
   local rem = new("Folder", "Remotes", RS)
   if o.stack then
     local es = new("RemoteFunction", "EditStack", rem)
@@ -1731,7 +1732,8 @@ S.advent_doors = function()
   CLOCK = CLOCK + 400
   W.opens = nil
   W.T.adventTick()
-  expect(W.opens == nil, "nothing asked again (" .. tostring(W.opens) .. ")")
+  -- (v96) a door refused for another reason than "missed" is asked again; opened ones are not
+  expect(W.opens == "4;", "only the refused door asked again (" .. tostring(W.opens) .. ")")
 end
 S.advent_butter_main_first = function()
   -- the 20-door Limited: the main claims its own; an alt only once the main's came into the hand,
@@ -2275,6 +2277,143 @@ S.snow_plan_value = function()
   W.T.snowTick()
   expect(buys == 1, "none running: bought")
 end
+S.v96_advent_reachable = function()
+  -- the alts stopped opening doors when the 20-door butter was out of reach
+  local W = world({ advent = { today = 3, opened = {} } })
+  local r = W.rem:FindFirstChild("AdventAction")
+  local inv = r._invoke or r._props._invoke
+  local f = function(a, i) local st = inv(a, i) if a == "state" then st.reachable = false end return st end
+  rawset(r, "_invoke", f) r._props._invoke = f
+  W.T.adventTick()
+  expect(W.opens == "1;2;3;", "doors open with the butter out of reach (" .. tostring(W.opens) .. ")")
+end
+S.v96_wrap_safe = function()
+  local W = world({ best = true })
+  local p = W.T.wrapPick({ { name = "SaltedButter", count = 5, snowflakes = 1, glaze = "Golden" }, { name = "SaltedButter", count = 5, snowflakes = 1, favorites = 2 }, { name = "PecanPieButter", count = 1, snowflakes = 9 } })
+  expect(#p == 0, "never a glazed, favourite or Limited butter (" .. #p .. ")")
+end
+S.v96_xmas = function()
+  local mods = { DiceConfig = { ticketAttribute = "DiceTickets", endsAt = 1799020800 }, PresentConfig = { openAt = 1798225200, endsAt = 1799020800 } }
+  local function run(o, at)
+    local W = world({ me = o.me, mods = mods })
+    TIME = at
+    local calls = {}
+    local function rem(nm, f) new("RemoteFunction", nm, W.rem)._invoke = function(a, b) calls[#calls + 1] = nm .. ":" .. tostring(a) .. (b and (":" .. tostring(b)) or "") return f(a, b) end end
+    rem("PresentAction", function(a) if a == "convert" then W.me:SetAttribute("PresentsExtras", 0) end return { ok = true, text = "ok", result = { count = 3 } } end)
+    rem("WrappingAction", function() return { ok = true, text = "started" } end)
+    rem("DiceAction", function(a) W.me:SetAttribute("DiceTickets", W.me:GetAttribute("DiceTickets") - 1) return { ok = o.refuse ~= true } end)
+    W.me:SetAttribute("PresentsExtras", 4) W.me:SetAttribute("WrapReady", "SnowDay,FreeReindeer,FasterWax") W.me:SetAttribute("DiceTickets", 2)
+    SPAWNED = {}
+    W.T.x11.at = -1
+    W.T.x11Tick()
+    local sp = SPAWNED SPAWNED = {}
+    for _, q in ipairs(sp) do q.f(table.unpack(q.a)) end
+    return table.concat(calls, " ")
+  end
+  local c = run({}, 1798113600)
+  expect(c == "PresentAction:convert WrappingAction:start:SnowDay WrappingAction:start:FreeReindeer DiceAction:roll DiceAction:roll", "alt Dec 24: " .. c)
+  c = run({}, 1798225300)
+  expect(c:find("PresentAction:openAll", 1, true), "alt after Dec 25 19:00 UTC opens presents: " .. c)
+  c = run({ me = "o_oFlame3" }, 1798225300)
+  expect(not c:find("openAll", 1, true) and not c:find("Dice", 1, true) and c:find("FreeReindeer", 1, true), "the main keeps presents and rolls: " .. c)
+  c = run({ me = "o_oFlame3" }, 1798869700)
+  expect(c:find("openAll", 1, true) and c:find("DiceAction:roll", 1, true), "the main plays them from Jan 1 evening: " .. c)
+  c = run({ refuse = true }, 1798113600)
+  expect(select(2, c:gsub("DiceAction", "")) == 1, "a refused roll stops: " .. c)
+  expect(not c:find("buy", 1, true), "never a buy")
+end
+S.v96_fps_guard = function()
+  local W = world({})
+  local caps = {}
+  GENV.SAB.PF = GENV.SAB.PF or {}
+  GENV.SAB.PF.cap = function(n) caps[#caps + 1] = n GENV.SAB.CFG.FpsCap = n end
+  GENV.SAB.CFG.FpsCap = W.T.FPS
+  GENV.SAB.PF.fps = 15 W.T.fpsTick() W.T.fpsTick()
+  expect(#caps == 0, "at the cap: nothing")
+  GENV.SAB.PF.fps = 60 W.T.fpsTick()
+  expect(#caps == 0, "one high reading: wait")
+  W.T.fpsTick()
+  expect(#caps == 1 and caps[1] == W.T.FPS, "two: the cap is set again")
+end
+S.v96_derby_team_unknown = function()
+  local W = world({})
+  W.T.clan.known, W.T.clan.inClan = nil, false
+  GENV.SAB_TEAM_DERBYPULL = nil
+  expect(W.T.derbyTeamOn() == true, "guild not known yet: the Derby team")
+  W.T.clan.known = true
+  expect(W.T.derbyTeamOn() == false, "known and in no guild: not")
+  W.T.clan.inClan = true
+  expect(W.T.derbyTeamOn() == true, "in a guild: yes")
+end
+S.v96_social = function()
+  local W = world({})
+  expect(W.T.socialBonus({ { name = "BobaAxolotl", variant = "Huge" } }) == 0.2, "FlamedYou2 shares the Boba")
+  expect(W.T.socialBonus({ { name = "Elephant", variant = "Huge" } }) == 0, "not the Elephant")
+  local M = world({ me = "o_oFlame3" })
+  expect(M.T.socialBonus({ { name = "BobaAxolotl", variant = "Huge" } }) == 0, "not the main")
+end
+local function mkGB()
+  local costs, gates = {3000,6000,12000,24000,48000}, {4,8,12,16,20}
+  return { nextBuy = function(card, b) local id = card:match("up:(%a+)") local l = (b.up[id] or 0) + 1 return { cost = costs[l] or 0, gate = gates[l] or 0, maxed = l > 5 } end }
+end
+S.v96_guild_bank = function()
+  local function run(me, o)
+    local W = world({ me = me, mods = { GuildBank = mkGB() }, peers = o.peers })
+    local calls = {}
+    W.clan._props = W.clan._props
+    W.clan._props._invoke = function(a, b, c)
+      if a == "state" then return { ok = true, data = { inClan = true, points = o.pts, clan = { id = "g1", level = o.lv, myRole = o.role }, bank = { bank = o.freshBank or o.bank, up = o.up, captain = o.role == "head" } } } end
+      calls[#calls + 1] = a .. ":" .. tostring(b) .. ":" .. tostring(c) return { ok = true } end
+    rawset(W.T, "peers", function() return o.peers end)
+    W.T.clan.inClan, W.T.clan.id, W.T.clan.level, W.T.clan.points = true, "g1", o.lv, o.pts
+    W.T.clan.bank = { bank = o.bank, up = o.up, captain = o.staleCap or o.role == "head" }
+    W.T.BANK_GO = true W.T.guildBank() return table.concat(calls, " "), W, calls
+  end
+  local up = { money = 2, wax = 2, glaze = 1, luck = 1 }
+  local P = { { name = "A", fresh = true, gid = "g1", gpts = 1200 }, { name = "B", fresh = true, gid = "g1", gpts = 900 } }
+  local r = run("PINKYSAYSG", { lv = 10, pts = 1643, bank = 4579, up = up, role = "baker", peers = P })
+  expect(r == "bankDonate:custom:1421", "richest gives only the gap: " .. r)
+  r = run("PINKYSAYSG", { lv = 10, pts = 1000, bank = 4579, up = up, role = "baker", peers = P }) expect(r == "", "not the richest waits: " .. r)
+  r = run("PINKYSAYSG", { lv = 10, pts = 1643, bank = 100, up = up, role = "baker", peers = P }) expect(r == "", "pool too small keeps points: " .. r)
+  r = run("PINKYSAYSG", { lv = 10, pts = 1643, bank = 4579, freshBank = 6100, up = up, role = "baker", peers = P }) expect(r == "", "bank filled meanwhile: " .. r)
+  r = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "head", peers = P }) expect(r == "bankBuy:up:glaze:nil", "captain buys glaze 2: " .. r)
+  r = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "baker", staleCap = true, peers = P }) expect(r == "", "no longer captain: " .. r)
+  r = run("o_oFlame3", { lv = 10, pts = 9000, bank = 90000, up = { money = 2, wax = 2, glaze = 2, luck = 2 }, role = "head", peers = P }) expect(r == "", "gate 12 closed: " .. r)
+  local _, W, calls = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "head", peers = P })
+  CLOCK = CLOCK + 20 W.T.guildBank() expect(#calls == 1, "same level not bought twice: " .. #calls)
+end
+S.v96_guild_bank_waits = function()
+  local W = world({ me = "o_oFlame3", mods = { GuildBank = { nextBuy = function() return { cost = 10, gate = 1 } end } } })
+  local n = 0
+  W.T.clan.inClan, W.T.clan.level, W.T.clan.bank = true, 10, { bank = 9999, captain = true, up = {} }
+  W.clan._props._invoke = function(a) n = n + 1 return { ok = true } end
+  W.T.bankT.at = -1
+  if not W.T.BANK_GO then W.T.guildBank() expect(n == 0, "nothing asked or spent before the yes") end
+end
+S.v96_boosts = function()
+  local W = world({})
+  W.me:SetAttribute("SavedBoosts", "potion:15:2=1,luck:60=2,wax:60=1")
+  GENV.SAB.S.running = true
+  W.T.campFirst = false
+  local b = W.T.boostPick(TIME)
+  expect(b and b.id == "luck:60" and b.n == 2, "rolling: Lucky Pulls (" .. tostring(b and b.id) .. ")")
+  W.me:SetAttribute("GuildPerkLuck", TIME + 100)
+  expect(W.T.boostPick(TIME) == nil, "running already, few waxes, no fire: nothing")
+  W.me:SetAttribute("WaxingCount", 12)
+  b = W.T.boostPick(TIME) expect(b and b.id == "wax:60", "12 waxes: Speedy Wax")
+  W.T.campFirst = true GENV.SAB.CF = GENV.SAB.CF or {} GENV.SAB.CF.seat = function() return true end
+  b = W.T.boostPick(TIME) expect(b and b.id == "potion:15:2", "seated at the fire: the potion")
+  W.me:SetAttribute("DailyBoostEndsAt", TIME + 100)
+  b = W.T.boostPick(TIME) expect(b and b.kind ~= "potion", "never two potions")
+end
+S.v96_peer_cache = function()
+  local W = world({ peercache = true, peers = { { name = "PINKYSAYSG", free = 5 } } })
+  CLOCK = CLOCK + 2
+  local a = W.T.peers()
+  expect(W.T.peers() == a, "same second: one read")
+  CLOCK = CLOCK + 2
+  expect(W.T.peers() ~= a, "read again after it")
+end
 S.snow_plan = function()
   -- v73 (the user Dec 12: spend Snowflakes wisely) - pure plan, the config read from the game
   local W = world({})
@@ -2544,23 +2683,7 @@ S.guild_bank = function()
   W.T.clan.level = 4
   W.T.clan.bank.up = { money = 1 }
   expect(W.T.bankNeed(W.T.clan) == 9000, "money 1 bought: 9000")
-  -- an alt donates while the bank is behind, and does not shop meanwhile
-  W.T.clan.points = 700
-  W.T.clan.bank.bank = 1000
-  CALLS = {}
-  W.T.guildBank()
-  local don
-  for _, c in ipairs(CALLS) do if c.name == "ClanRequest" and c.args[1] == "bankDonate" then don = c.args[3] end end
-  expect(don == 700 and W.T.bankDonating, "donated all 700 (" .. tostring(don) .. ")")
-  -- the Captain buys at the gate, Money first
-  local Wm = world({ me = "o_oFlame3" })
-  Wm.T.clan.inClan, Wm.T.clan.level, Wm.T.clan.count = true, 4, 10
-  Wm.T.clan.bank = { bank = 3500, up = {}, captain = true }
-  CALLS = {}
-  Wm.T.guildBank()
-  local bought
-  for _, c in ipairs(CALLS) do if c.name == "ClanRequest" and c.args[1] == "bankBuy" and not bought then bought = c.args[2] end end
-  expect(bought == "up:money", "the Captain buys Guild Money 1 (" .. tostring(bought) .. ")")
+  -- (v96: donating and buying: S.v96_guild_bank)
   local Wl = world({ me = "o_oFlame3" })
   Wl.T.clan.inClan, Wl.T.clan.level, Wl.T.clan.count = true, 3, 10
   Wl.T.clan.bank = { bank = 9000, up = {}, captain = true }

@@ -1,0 +1,1 @@
+{CARD_ID=up:server,FREE_LEVEL=1,LIVE=true,PLOTS_PER_ISLAND=6,alertFor=fn,arrowText=fn,buyName=fn,islands=fn,item={art=rbxassetid://87866528330950,costs={1=0,2=2000,3=3500,4=5000},gates={1=0,2=3,3=5,4=7},id=server,text=Islands},players=fn,refundFor=fn,upgradeText=fn}
