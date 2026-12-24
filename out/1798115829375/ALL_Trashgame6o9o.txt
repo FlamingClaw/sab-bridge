@@ -1,0 +1,17 @@
+#1798115829375 FlamedYou2 OK in 20.02s
+FlamedYou2	wears	Huge StarWhale, Huge Capybara, Huge BobaAxolotl	| sw20s	0	| cur	farm	| lastBuild	252	| pets	63	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HStarWhale+HCapybara+HBobaAxolotl] full[HStarWhale+HCapybara+HBobaAxolotl] glaze[HUnicorn+HUnicorn+HUnicorn] wax[HTriceratops+HGoat+HGoat]	| lua	92MB	tot	735	recv	70	inst	150311
+
+#1798115829375 Lightning_God121 OK in 20.07s
+Lightning_God121	wears	Huge StarWhale, Huge Capybara, Huge Elephant	| sw20s	0	| cur	farm	| lastBuild	242	| pets	64	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HStarWhale+HCapybara+HElephant] full[HStarWhale+HCapybara+HElephant] glaze[HUnicorn+HUnicorn+HUnicorn] wax[HTriceratops+HGoat+HGoat]	| lua	63MB	tot	618	recv	48	inst	150312
+
+#1798115829375 PINKYSAYSG OK in 20.00s
+PINKYSAYSG	wears	Huge StarWhale, Huge Capybara, Huge Capybara	| sw20s	0	| cur	farm	| lastBuild	225	| pets	64	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HStarWhale+HCapybara+HCapybara] full[HStarWhale+HCapybara+HCapybara] glaze[HUnicorn+HUnicorn+HUnicorn] wax[HTriceratops+HGoat+HGoat]	| lua	59MB	tot	679	recv	140	inst	150134
+
+#1798115829375 Trashgame6o9o OK in 20.07s
+Trashgame6o9o	wears	Huge StarWhale, Huge Capybara, Huge Capybara	| sw20s	0	| cur	farm	| lastBuild	375	| pets	62	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HStarWhale+HCapybara+HCapybara] full[HStarWhale+HCapybara+HCapybara] glaze[HUnicorn+HUnicorn+HUnicorn] wax[HTriceratops+HGoat+HGoat]	| lua	62MB	tot	532	recv	139	inst	153641
+
+#1798115829375 o_oFlame3 OK in 20.01s
+o_oFlame3	wears	Huge Capybara, Huge Kitsune, Huge Eagle, Huge Goldfish, Huge Capybara, Huge StarWhale	| sw20s	0	| cur	farm	| lastBuild	259	| pets	215	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HCapybara+HKitsune+HEagle+HGoldfish+HCapybara+HStarWhale] wax[HCapybara+HElephant+HSnail+HTriceratops+HGoat+HGoat] glaze[HUnicorn+HUnicorn+HUnicorn+HParrot+HUnicorn+HParrot] full[HCapybara+HCapybara+HBobaAxolotl+HElephant+HSnail+HKangaroo]	| lua	127MB	tot	692	recv	45	inst	165167
+
+#1798115829375 trashgame6o9 OK in 20.07s
+trashgame6o9	wears	Huge StarWhale, Huge Capybara, Huge Capybara	| sw20s	0	| cur	farm	| lastBuild	235	| pets	49	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	Taem[HStarWhale+HCapybara+HCapybara] full[HStarWhale+HCapybara+HCapybara] glaze[HUnicorn+HUnicorn+HUnicorn] wax[HTriceratops+HGoat+HGoat] farm[HStarWhale+HCapybara+HCapybara]	| lua	108MB	tot	765	recv	40	inst	152738
