@@ -1,0 +1,87 @@
+#1798114381883 PINKYSAYSG OK in 21.60s
+PINKYSAYSG	drawcalls	177,177,177,177,177,177,177,177	req	true	nil
+ver	2	functions	465	nodes	732	json	89475
+CAT	delayedThreads	527228
+CAT	Destroying	1346
+CAT	AncestryChanged	4508
+CAT	VisibleChanged	4514
+CAT	RunService.BindToRenderStep	100427
+CAT	DescendantRemoving	13611
+CAT	PromptHidden	6980
+CAT	WaitingScripts	9040
+CAT	RenderStepped	101922
+CAT	PreSimulation	30259
+CAT	Uncategorized	497756
+CAT	OnClientEvent	21308
+CAT	PromptShown	47997
+CAT	DescendantAdded	77190
+CAT	Stepped	5569
+CAT	deferredThreads	42138
+CAT	PreRender	39594
+CAT	Heartbeat	75808
+35.02 ms/s  nil:nil Unknown
+34.56 ms/s  nil:nil LocalScript
+24.89 ms/s  loadstring:489 nil
+24.89 ms/s  loadstring:160 api
+10.37 ms/s  [C]:nil pcall
+5.89 ms/s  Index.ReactReconciler.ReactReconciler.ReactFiberWorkLoop.new:2740 nil
+3.57 ms/s  [C]:nil Instance.Parent
+3.51 ms/s  [C]:nil Instance.FindFirstChild
+3.41 ms/s  loadstring:1025 GW
+3.41 ms/s  loadstring:1509 nil
+3.40 ms/s  Players.PINKYSAYSG.PlayerScripts.LocalScript.SquishyHandler:2296 nil
+3.33 ms/s  Players.PINKYSAYSG.PlayerScripts.LocalScript.SquishyHandler:2267 nil
+2.89 ms/s  ReplicatedStorage.Packages.Seam.Modules.StateManager:32 nil
+2.71 ms/s  nil:nil SchedulerHostConfig.default
+2.39 ms/s  [C]:nil Object.IsA
+2.19 ms/s  loadstring:885 wa
+2.11 ms/s  loadstring:202 ad
+2.05 ms/s  nil:nil CameraModule
+2.05 ms/s  Players.PINKYSAYSG.PlayerScripts.PlayerModule.CameraModule:192 nil
+2.05 ms/s  Players.PINKYSAYSG.PlayerScripts.PlayerModule.CameraModule:554 Update
+1.85 ms/s  Players.PINKYSAYSG.PlayerScripts.LocalScript.PromptZones:183 compute
+1.85 ms/s  Players.PINKYSAYSG.PlayerScripts.LocalScript.PromptZones:226 inZone
+1.85 ms/s  Players.PINKYSAYSG.PlayerScripts.LocalScript.PromptZones:213 zones
+1.81 ms/s  yers.PINKYSAYSG.PlayerScripts.LocalScript.ToppingCullHandler:610 setPressed
+1.81 ms/s  yers.PINKYSAYSG.PlayerScripts.LocalScript.ToppingCullHandler:1977 pulse
+1.68 ms/s  ReplicatedStorage.Packages.Seam.Constructors.States.Computed:46 RecomputeCore
+1.68 ms/s  ReplicatedStorage.Packages.ExpressivePrompts:123 CreatePrompt
+1.68 ms/s  ReplicatedStorage.Packages.ExpressivePrompts:415 nil
+1.58 ms/s  ReplicatedStorage.Packages.Seam.Constructors.Memory.Scope:100 nil
+1.56 ms/s  loadstring:495 tick
+1.56 ms/s  loadstring:1460 nil
+1.52 ms/s  rs.PINKYSAYSG.PlayerScripts.LocalScript.VirtualCursorHandler:336 step
+1.42 ms/s  INKYSAYSG.PlayerScripts.LocalScript.ShopHandler.GamepadFocus:224 topPanel
+1.42 ms/s  INKYSAYSG.PlayerScripts.LocalScript.ShopHandler.GamepadFocus:206 topmost
+1.42 ms/s  rs.PINKYSAYSG.PlayerScripts.LocalScript.VirtualCursorHandler:306 landInPanel
+1.41 ms/s  AYSG.PlayerScripts.LocalScript.PotatoModeHandler.PotatoWorld:253 nil
+1.39 ms/s  CorePackages.Packages._Index.ReactUtils.ReactUtils.useClock:11 nil
+1.36 ms/s  Players.PINKYSAYSG.PlayerScripts.LocalScript.WorkshopHandler:375 nil
+1.35 ms/s  AYSG.PlayerScripts.LocalScript.PetHandler.Petting.PromptGate:40 blocked
+1.35 ms/s  AYSG.PlayerScripts.LocalScript.PetHandler.Petting.PromptGate:60 nil
+SELF total 80.36 ms/s
+  29.32 ms/s loadstring
+  24.79 ms/s [C]
+  2.96 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.SquishyHandler
+  2.75 ms/s ReplicatedStorage.Packages.Seam.Modules.StateManager
+  1.29 ms/s nil
+  1.24 ms/s CorePackages.Packages._Index.ReactUtils.ReactUtils.useClock
+  1.01 ms/s CorePackages.Packages._Index.Rodux.Rodux.Store
+  0.98 ms/s ReplicatedStorage.Packages.Seam.Constructors.States.Animation.Spring
+  0.84 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.LockedFloorCull
+  0.75 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.PromptZones
+  0.74 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.ToppingCullHandler
+  0.73 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+  0.71 ms/s ReplicatedStorage.Packages.Seam.Modules.Trove
+  0.64 ms/s ers.PINKYSAYSG.PlayerScripts.LocalScript.PotatoModeHandler.PotatoWorld
+  0.56 ms/s yers.PINKYSAYSG.PlayerScripts.LocalScript.BaseSkinHandler.TeleportPads
+  0.41 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.DeckHandler.DeckFade
+  0.40 ms/s ReplicatedStorage.Packages.Seam.Modules.IsValueChanged
+  0.36 ms/s space.Packages._Workspace.VoiceChatCore.VoiceChatCore.CoreVoiceManager
+  0.32 ms/s Players.PINKYSAYSG.PlayerScripts.PlayerModule.CameraModule.BaseCamera
+  0.32 ms/s NKYSAYSG.PlayerScripts.PlayerModule.CameraModule.ZoomController.Popper
+  0.31 ms/s ReplicatedStorage.Packages.Seam.Constructors.States.Value
+  0.30 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.PetHandler.Animator
+  0.30 ms/s rformanceTracker.IntervalPerformanceTracker.IntervalPerformanceTracker
+  0.27 ms/s Players.PINKYSAYSG.PlayerScripts.LocalScript.DeckHandler
+  0.27 ms/s CorePackages.Packages._Index.Otter-31ab8d40-1.3.7.Otter.spring
