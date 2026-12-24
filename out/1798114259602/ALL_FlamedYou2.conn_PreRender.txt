@@ -1,0 +1,23 @@
+===== FlamedYou2 =====
+ON: PetHandler.Animator:243, PrivateRankTagHandler:41, ages.Seam.Constructors.States.Animation.Spring:111x9
+OFF: 
+
+===== Lightning_God121 =====
+ON: PetHandler.Animator:243, PrivateRankTagHandler:41, ages.Seam.Constructors.States.Animation.Spring:111x27
+OFF: 
+
+===== PINKYSAYSG =====
+ON: PetHandler.Animator:243, PrivateRankTagHandler:41, ages.Seam.Constructors.States.Animation.Spring:111x9
+OFF: 
+
+===== Trashgame6o9o =====
+ON: PetHandler.Animator:243, PrivateRankTagHandler:41, ages.Seam.Constructors.States.Animation.Spring:111x9
+OFF: 
+
+===== o_oFlame3 =====
+ON: PetHandler.Animator:243, PrivateRankTagHandler:41, SettingsHandler.DarkMode:201, ages.Seam.Constructors.States.Animation.Spring:111x18
+OFF: 
+
+===== trashgame6o9 =====
+ON: PetHandler.Animator:243, PrivateRankTagHandler:41, SettingsHandler.DarkMode:201, ages.Seam.Constructors.States.Animation.Spring:111x18
+OFF: 
