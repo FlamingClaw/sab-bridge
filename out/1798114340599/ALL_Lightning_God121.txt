@@ -1,0 +1,305 @@
+#1798114340599 FlamedYou2 OK in 0.20s
+FlamedYou2
+ver 95 slots 3 maxOwned 80 n 63 arriving 0 disc 18 teamsMax 6
+  @ PetSocialWax 0.35000000000000003
+  @ PetIncomeMult 1
+  @ PetRollSpeed 0
+  @ PetDiscoverSpace 20
+  @ PetLongWax 0
+  @ PetGlazeBonus 0
+  @ GuildPetGifts socialLuck|4|Dee|Goldfish
+  @ GuildUpGlaze 0.01
+  @ PetSlotEarned false
+  @ OfflineBoosts +35% guild
+  @ PetPriceMult 1
+  @ PetOfflineMult 1
+  @ PetIndexRows Exotic,Cosmic
+  @ TradeRequestsOff false
+  @ PetWaxSpeed 0
+  @ PetPullCount 161059
+  @ PetEquipBought 0
+  @ PetWishCredits 0
+  @ PetGlazeUp 0
+  @ OfflineEarnings 0
+  @ PetCratePulls 9
+  @ OfflineSeconds 438288
+  @ PetExtraRolls 4
+dkeys arriving,discovered,equipped,maxOwned,pets,slots,teams,teamsMax
+INV Huge BobaAxolotl=1; Huge Capybara=2; Huge Eagle=32; Huge Elephant=16; Huge Goat=2; Huge Goldfish=1; Huge Kitsune=1; Huge NebulaSeahorse=1; Huge Snail=2; Huge StarWhale=1; Huge Triceratops=1; Huge Unicorn=3
+pet1 growBase=840,ageSeconds=13320,name=Goat,variant=Huge,id=115,gender=M,traded=true
+EQUIPPED 1xHuge Eagle, 1xHuge Elephant, 1xHuge Kitsune
+TEAM 1 farm | 1xHuge Eagle, 1xHuge Elephant, 1xHuge Kitsune
+TEAM 2 full | 1xHuge BobaAxolotl, 2xHuge Capybara
+TEAM 3 glaze | 3xHuge Unicorn
+TEAM 4 wax | 1xHuge Triceratops, 2xHuge Goat
+ROLES farm=farm full=full glaze=glaze wax=wax Teams true AutoBuild true AutoFuse false HugeFirst true GlazeLead 45 FarmSpeed 2
+cur farm want farm derbyOn true allBusy false buildMsg teams rebuilt 06:02 fuseMsg  builds 1 switches 18 glazed 0 finished 0
+BEST farm farm cur 0.1311 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST full full cur 0.3156 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST glaze glaze cur 0.1705 best 0.1705 3xHuge Unicorn
+BEST wax wax cur 0.4117 best 0.4117 1xHuge Triceratops, 2xHuge Goat
+DREAM farm 2.4349 Huge Eagle, Huge Kitsune, Huge Snail
+DREAM full 0.6313 2x Huge Capybara, Huge Boba Axolotl
+DREAM glaze 0.1655 3x Huge Unicorn
+DREAM wax 0.4117 2x Huge Goat, Huge Triceratops
+PET  auto true sent 0 got 0 trades 0 fused 0 tr false
+LOG 06:08:03 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+LOG 06:09:03 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+os 1798114346 server 1798114344
+
+#1798114340599 Lightning_God121 OK in 0.20s
+Lightning_God121
+ver 95 slots 3 maxOwned 80 n 64 arriving 0 disc 19 teamsMax 6
+  @ PetSocialWax 0.35000000000000003
+  @ PetIncomeMult 1
+  @ PetRollSpeed 0
+  @ PetDiscoverSpace 20
+  @ PetLongWax 0.35000000000000003
+  @ PetGlazeBonus 0
+  @ GuildUpGlaze 0.01
+  @ OfflineSeconds 631969
+  @ PetSlotEarned false
+  @ PetPriceMult 1
+  @ PetIndexRows Exotic,Cosmic
+  @ TradeRequestsOff false
+  @ PetWaxSpeed 0
+  @ PetPullCount 162606
+  @ OfflineBoosts +35% guild
+  @ PetEquipBought 0
+  @ PetOfflineMult 1
+  @ PetWishCredits 0
+  @ PetGlazeUp 0
+  @ GuildPetGifts socialLuck|4|Dee|Goldfish
+socialWax|0.35000000000000003|Prem
+  @ PetCratePulls 9
+  @ OfflineEarnings 0
+  @ PetExtraRolls 4
+dkeys arriving,discovered,equipped,maxOwned,pets,slots,teams,teamsMax
+INV Huge BobaAxolotl=1; Huge Capybara=2; Huge Eagle=20; Huge Elephant=14; Huge Goat=2; Huge Goldfish=16; Huge Kitsune=1; Huge NebulaSeahorse=1; Huge Snail=2; Huge StarWhale=1; Huge Triceratops=1; Huge Unicorn=3
+pet1 growBase=360,ageSeconds=4170,name=Goat,variant=Huge,id=115,gender=F,traded=true
+EQUIPPED 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 1 farm | 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 2 full | 1xHuge BobaAxolotl, 2xHuge Capybara
+TEAM 3 glaze | 3xHuge Unicorn
+TEAM 4 wax | 1xHuge Triceratops, 2xHuge Goat
+ROLES farm=farm full=full glaze=glaze wax=wax Teams true AutoBuild true AutoFuse false HugeFirst true GlazeLead 45 FarmSpeed 2
+cur farm want farm derbyOn true allBusy false buildMsg teams rebuilt 06:03 fuseMsg  builds 2 switches 9 glazed 0 finished 0
+BEST farm farm cur 0.1311 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST full full cur 0.3156 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST glaze glaze cur 0.1705 best 0.1705 3xHuge Unicorn
+BEST wax wax cur 0.4117 best 0.4117 1xHuge Triceratops, 2xHuge Goat
+DREAM farm 2.4349 Huge Eagle, Huge Kitsune, Huge Snail
+DREAM full 0.6313 2x Huge Capybara, Huge Boba Axolotl
+DREAM glaze 0.1655 3x Huge Unicorn
+DREAM wax 0.4117 2x Huge Goat, Huge Triceratops
+PET  auto true sent 0 got 0 trades 0 fused 0 tr false
+os 1798114345 server 1798114343
+
+#1798114340599 PINKYSAYSG OK in 0.20s
+PINKYSAYSG
+ver 95 slots 3 maxOwned 80 n 64 arriving 0 disc 18 teamsMax 6
+  @ PetSocialWax 0.35000000000000003
+  @ PetIncomeMult 1
+  @ PetRollSpeed 0
+  @ PetDiscoverSpace 20
+  @ PetLongWax 0.35000000000000003
+  @ PetGlazeBonus 0
+  @ GuildPetGifts socialLuck|4|Dee|Goldfish
+socialWax|0.35000000000000003|Prem
+  @ GuildUpGlaze 0.01
+  @ OfflineEarnings 0
+  @ PetSlotEarned false
+  @ OfflineSeconds 557144
+  @ PetPriceMult 1
+  @ PetIndexRows Exotic,Cosmic
+  @ TradeRequestsOff false
+  @ PetWaxSpeed 0
+  @ PetPullCount 162243
+  @ PetEquipBought 0
+  @ OfflineBoosts +35% guild
+  @ PetWishCredits 0
+  @ PetGlazeUp 0
+  @ PetOfflineMult 1
+  @ PetCratePulls 9
+  @ PetExtraRolls 4
+dkeys arriving,discovered,equipped,maxOwned,pets,slots,teams,teamsMax
+INV Huge BobaAxolotl=1; Huge Capybara=2; Huge Eagle=15; Huge Goat=2; Huge Goldfish=27; Huge Kitsune=1; Huge NebulaSeahorse=8; Huge Snail=3; Huge StarWhale=1; Huge Triceratops=1; Huge Unicorn=3
+pet1 growBase=390,ageSeconds=3540,name=Goat,variant=Huge,id=132,gender=F,traded=true
+EQUIPPED 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 1 farm | 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 2 full | 1xHuge BobaAxolotl, 2xHuge Capybara
+TEAM 3 glaze | 3xHuge Unicorn
+TEAM 4 wax | 1xHuge Triceratops, 2xHuge Goat
+ROLES farm=farm full=full glaze=glaze wax=wax Teams true AutoBuild true AutoFuse false HugeFirst true GlazeLead 45 FarmSpeed 2
+cur farm want farm derbyOn true allBusy false buildMsg teams rebuilt 06:02 fuseMsg  builds 1 switches 5 glazed 0 finished 0
+BEST farm farm cur 0.1311 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST full full cur 0.3156 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST glaze glaze cur 0.1705 best 0.1705 3xHuge Unicorn
+BEST wax wax cur 0.4117 best 0.4117 1xHuge Triceratops, 2xHuge Goat
+DREAM farm 2.4349 Huge Eagle, Huge Kitsune, Huge Snail
+DREAM full 0.6313 2x Huge Capybara, Huge Boba Axolotl
+DREAM glaze 0.1655 3x Huge Unicorn
+DREAM wax 0.4117 2x Huge Goat, Huge Triceratops
+PET  auto true sent 0 got 0 trades 0 fused 0 tr false
+LOG 06:08:03 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+LOG 06:09:04 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+os 1798114347 server 1798114345
+
+#1798114340599 Trashgame6o9o OK in 0.20s
+Trashgame6o9o
+ver 95 slots 3 maxOwned 80 n 62 arriving 0 disc 18 teamsMax 6
+  @ PetSocialWax 0.35000000000000003
+  @ PetIncomeMult 1
+  @ PetRollSpeed 0
+  @ PetDiscoverSpace 20
+  @ PetLongWax 0.35000000000000003
+  @ PetGlazeBonus 0
+  @ GuildPetGifts socialLuck|4|Dee|Goldfish
+socialWax|0.35000000000000003|Prem
+  @ GuildUpGlaze 0.01
+  @ OfflineSeconds 467562
+  @ PetSlotEarned false
+  @ PetPriceMult 1
+  @ PetIndexRows Exotic,Cosmic
+  @ TradeRequestsOff false
+  @ PetWaxSpeed 0
+  @ PetPullCount 164563
+  @ OfflineBoosts +35% guild
+  @ PetEquipBought 0
+  @ PetOfflineMult 1
+  @ PetCratePulls 9
+  @ PetWishCredits 0
+  @ PetGlazeUp 0
+  @ OfflineEarnings 0
+  @ PetExtraRolls 4
+dkeys arriving,discovered,equipped,maxOwned,pets,slots,teams,teamsMax
+INV Huge BobaAxolotl=1; Huge Capybara=2; Huge Eagle=7; Huge Elephant=14; Huge Goat=2; Huge Goldfish=24; Huge Kitsune=1; Huge NebulaSeahorse=3; Huge Snail=3; Huge StarWhale=1; Huge Triceratops=1; Huge Unicorn=3
+pet1 growBase=480,ageSeconds=4530,name=Goat,variant=Huge,id=114,gender=M,traded=true
+EQUIPPED 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 1 farm | 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 2 full | 1xHuge BobaAxolotl, 2xHuge Capybara
+TEAM 3 glaze | 3xHuge Unicorn
+TEAM 4 wax | 1xHuge Triceratops, 2xHuge Goat
+ROLES farm=farm full=full glaze=glaze wax=wax Teams true AutoBuild true AutoFuse false HugeFirst true GlazeLead 45 FarmSpeed 2
+cur farm want farm derbyOn true allBusy false buildMsg teams are already the best your pets allow fuseMsg  builds 1 switches 13 glazed 0 finished 0
+BEST farm farm cur 0.1311 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST full full cur 0.3156 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST glaze glaze cur 0.1705 best 0.1705 3xHuge Unicorn
+BEST wax wax cur 0.4117 best 0.4117 1xHuge Triceratops, 2xHuge Goat
+DREAM farm 2.4349 Huge Eagle, Huge Kitsune, Huge Snail
+DREAM full 0.6313 2x Huge Capybara, Huge Boba Axolotl
+DREAM glaze 0.1655 3x Huge Unicorn
+DREAM wax 0.4117 2x Huge Goat, Huge Triceratops
+PET  auto true sent 0 got 1 trades 0 fused 0 tr false
+LOG 06:08:03 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+LOG 06:09:08 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+LOG 06:09:27 TEAM TRADE with the main: Traded with Dee!
+os 1798114345 server 1798114344
+
+#1798114340599 o_oFlame3 OK in 0.19s
+o_oFlame3
+ver 95 slots 6 maxOwned 270 n 215 arriving 0 disc 37 teamsMax 6
+  @ PetSocialWax 0.35000000000000003
+  @ PetIncomeMult 1.6
+  @ PetRollSpeed 0.6
+  @ PetDiscoverSpace 60
+  @ PetLongWax 0
+  @ PetGlazeBonus 0
+  @ GuildPetGifts socialWax|0.35000000000000003|PremiumCurry|Elephant
+  @ GuildUpGlaze 0.01
+  @ PetSlotEarned false
+  @ PetOfflineMult 1
+  @ PetPriceMult 1
+  @ PetInventory50 true
+  @ PetPullCount 293322
+  @ PetCratePulls 9
+  @ PetIndexRows Common,Rare,Epic,Legendary,Mythic,Exotic,Cosmic
+  @ TradeRequestsOff false
+  @ PetWaxSpeed 0
+  @ FusePass true
+  @ PetEquipBought 3
+  @ OfflineSeconds 133887
+  @ GlazeCharges 14
+  @ OfflineEarnings 0
+  @ PetWishCredits 0
+  @ PetGlazeUp 0
+  @ OfflineBoosts +50% VIP · +35% guild
+  @ PetInventory100 true
+  @ PetExtraRolls 4
+dkeys arriving,discovered,equipped,maxOwned,pets,slots,teams,teamsMax
+INV  NebulaSeahorse=1;  StarWhale=2; Big NebulaSeahorse=1; Big Parrot=1; Big StarWhale=1; Big Unicorn=2; Huge BobaAxolotl=1; Huge Capybara=2; Huge Eagle=1; Huge Elephant=5; Huge Goat=2; Huge Goldfish=1; Huge Jellyfish=1; Huge Kangaroo=1; Huge Kitsune=1; Huge NebulaSeahorse=1; Huge Parrot=10; Huge Snail=44; Huge StarWhale=43; Huge Tiger=1; Huge Triceratops=63; Huge Unicorn=30
+pet1 growBase=128700,ageSeconds=597840,name=Capybara,variant=Huge,id=285,gender=F
+EQUIPPED 1xHuge Eagle, 1xHuge Goldfish, 1xHuge Kitsune, 1xHuge StarWhale, 2xHuge Capybara
+TEAM 1 farm | 1xHuge Eagle, 1xHuge Goldfish, 1xHuge Kitsune, 1xHuge StarWhale, 2xHuge Capybara
+TEAM 2 wax | 1xHuge Capybara, 1xHuge Elephant, 1xHuge Snail, 1xHuge Triceratops, 2xHuge Goat
+TEAM 3 glaze | 2xHuge Parrot, 4xHuge Unicorn
+TEAM 4 full | 1xHuge BobaAxolotl, 1xHuge Elephant, 1xHuge Kangaroo, 1xHuge Snail, 2xHuge Capybara
+ROLES farm=farm full=full glaze=glaze wax=wax Teams true AutoBuild true AutoFuse true HugeFirst true GlazeLead 45 FarmSpeed 0.1
+cur farm want farm derbyOn false allBusy false buildMsg teams are already the best your pets allow fuseMsg  builds 0 switches 18 glazed 0 finished 1
+BEST farm farm cur 3.0452 best 3.0452 1xHuge Eagle, 1xHuge Goldfish, 1xHuge Kitsune, 1xHuge StarWhale, 2xHuge Capybara
+BEST full full cur 0.9545 best 0.9545 1xHuge BobaAxolotl, 1xHuge Elephant, 1xHuge Kangaroo, 1xHuge Snail, 2xHuge Capybara
+BEST glaze glaze cur 0.2830 best 0.2830 2xHuge Parrot, 4xHuge Unicorn
+BEST wax wax cur 0.4126 best 0.4126 1xHuge Capybara, 1xHuge Elephant, 1xHuge Snail, 1xHuge Triceratops, 2xHuge Goat
+DREAM farm 3.0452 2x Huge Capybara, Huge Eagle, Huge Goldfish, Huge Kitsune, Huge Star Whale
+DREAM full 0.9545 2x Huge Capybara, Huge Boba Axolotl, Huge Elephant, Huge Kangaroo, Huge Snail
+DREAM glaze 0.2750 3x Huge Unicorn, Huge Jellyfish, Huge Rainbow Parrot, Huge Tiger
+DREAM wax 0.4126 2x Huge Goat, Huge Capybara, Huge Elephant, Huge Snail, Huge Triceratops
+PET nothing to trade auto true sent 0 got 2 trades 2 fused 0 tr false ready
+LOG 06:08:04 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+LOG 06:08:08 TEAM TRADE with Trashgame6o9o stopped: could not reach Trashgame6o9o (streamed out)
+LOG 06:08:35 TEAM TRADE with trashgame6o9: got 1, gave 0
+LOG 06:09:05 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+LOG 06:09:27 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+os 1798114345 server 1798114344
+
+#1798114340599 trashgame6o9 OK in 0.20s
+trashgame6o9
+ver 95 slots 3 maxOwned 80 n 49 arriving 0 disc 18 teamsMax 6
+  @ PetSocialWax 0.35000000000000003
+  @ PetIncomeMult 1
+  @ PetRollSpeed 0
+  @ PetDiscoverSpace 20
+  @ PetLongWax 0.35000000000000003
+  @ PetGlazeBonus 0
+  @ GuildUpGlaze 0.01
+  @ GuildPetGifts socialLuck|4|Dee|Goldfish
+socialWax|0.35000000000000003|Prem
+  @ PetSlotEarned false
+  @ OfflineEarnings 0
+  @ PetPriceMult 1
+  @ PetIndexRows Exotic,Cosmic
+  @ TradeRequestsOff false
+  @ PetWaxSpeed 0
+  @ PetPullCount 159269
+  @ PetEquipBought 0
+  @ OfflineSeconds 305661
+  @ PetWishCredits 0
+  @ PetGlazeUp 0
+  @ PetOfflineMult 1
+  @ PetCratePulls 9
+  @ OfflineBoosts +35% guild
+  @ PetExtraRolls 4
+dkeys arriving,discovered,equipped,maxOwned,pets,slots,teams,teamsMax
+INV Huge BobaAxolotl=1; Huge Capybara=2; Huge Eagle=5; Huge Goat=2; Huge Goldfish=14; Huge Kitsune=1; Huge NebulaSeahorse=11; Huge Snail=8; Huge StarWhale=1; Huge Triceratops=1; Huge Unicorn=3
+pet1 growBase=420,ageSeconds=3450,name=Goat,variant=Huge,id=118,gender=M,traded=true
+EQUIPPED 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+TEAM 1 Taem | 1xHuge StarWhale, 2xHuge Capybara
+TEAM 2 full | 1xHuge BobaAxolotl, 2xHuge Capybara
+TEAM 3 glaze | 3xHuge Unicorn
+TEAM 4 wax | 1xHuge Triceratops, 2xHuge Goat
+TEAM 5 farm | 1xHuge Eagle, 1xHuge Kitsune, 1xHuge Snail
+ROLES farm=farm full=full glaze=glaze wax=wax Teams true AutoBuild true AutoFuse false HugeFirst true GlazeLead 45 FarmSpeed 2
+cur farm want farm derbyOn true allBusy false buildMsg teams are already the best your pets allow fuseMsg  builds 1 switches 5 glazed 0 finished 0
+BEST farm farm cur 0.1311 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST full full cur 0.3156 best 0.7050 1xHuge StarWhale, 2xHuge Capybara
+BEST glaze glaze cur 0.1705 best 0.1705 3xHuge Unicorn
+BEST wax wax cur 0.4117 best 0.4117 1xHuge Triceratops, 2xHuge Goat
+DREAM farm 2.4349 Huge Eagle, Huge Kitsune, Huge Snail
+DREAM full 0.6313 2x Huge Capybara, Huge Boba Axolotl
+DREAM glaze 0.1655 3x Huge Unicorn
+DREAM wax 0.4117 2x Huge Goat, Huge Triceratops
+PET  auto true sent 0 got 1 trades 0 fused 0 tr false
+LOG 06:08:02 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+LOG 06:08:35 TEAM TRADE with the main: Traded with Dee!
+LOG 06:09:03 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+os 1798114347 server 1798114346
