@@ -1,0 +1,17 @@
+#1798114355798 FlamedYou2 OK in 0.00s
+cash	?	Money=$267.402Oc	range	15|14	pct	100	island	nil	golden	0	IPS	2.4708906249999964e+24	autoOn	false	reason	on pad: Purin Butter [Celestial] - not ticked	job	9b6718d3	night	false	glazeUnits=nil PASS_TOP=20 VER=nil VERSION=nil ver=nil
+
+#1798114355798 Lightning_God121 OK in 0.00s
+cash	?	Money=$100.069Oc	range	15|14	pct	100	island	nil	golden	0	IPS	3.562128906249993e+23	autoOn	false	reason	on pad: Popcorn Butter [Epic] - not ticked	job	9b6718d3	night	false	glazeUnits=nil PASS_TOP=20 VER=nil VERSION=nil ver=nil
+
+#1798114355798 PINKYSAYSG OK in 0.00s
+cash	?	Money=$92.522Oc	range	15|14	pct	100	island	nil	golden	0	IPS	3.615937499999992e+23	autoOn	false	reason	on pad: Gummy Butter [Legendary] - not ticked	job	9b6718d3	night	false	glazeUnits=nil PASS_TOP=20 VER=nil VERSION=nil ver=nil
+
+#1798114355798 Trashgame6o9o OK in 0.00s
+cash	?	Money=$44.772Oc	range	15|14	pct	100	island	nil	golden	0	IPS	1.754160156249997e+23	autoOn	false	reason	rolled Spicy Butter [Legendary] - not ticked (sold out)	job	9b6718d3	night	false	glazeUnits=nil PASS_TOP=20 VER=nil VERSION=nil ver=nil
+
+#1798114355798 o_oFlame3 OK in 0.00s
+cash	?	Money=$8.047N	range	15|15	pct	100	island	nil	golden	0	IPS	1.4029737304687442e+26	autoOn	true	reason	on pad: Dragonfruit Butter [Celestial] - not ticked	job	9b6718d3	night	false	glazeUnits=nil PASS_TOP=20 VER=nil VERSION=nil ver=nil
+
+#1798114355798 trashgame6o9 OK in 0.00s
+cash	?	Money=$121.665Oc	range	15|15	pct	100	island	nil	golden	0	IPS	3.48276123046874e+23	autoOn	false	reason	on pad: Royal Butter [Mythic] - not ticked	job	9b6718d3	night	false	glazeUnits=nil PASS_TOP=20 VER=nil VERSION=nil ver=nil
