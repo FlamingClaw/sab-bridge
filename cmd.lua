@@ -1,8 +1,9 @@
---id:1798152883428
---to:Trashgame6o9o,PINKYSAYSG
+--id:1798152949480
+--to:Trashgame6o9o,PINKYSAYSG,FlamedYou2
 local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
 local p=SAB.QX.lever() local RS=game:GetService("RunService")
-local en,dis,cyc,on,last={}, {},0,p.Enabled,os.clock()
-local t0=os.clock() while os.clock()-t0<40 do RS.Heartbeat:Wait() if p.Enabled~=on then local n=os.clock() if on then en[#en+1]=n-last else dis[#dis+1]=n-last end on=p.Enabled last=n end end
-local function av(t) local s=0 for _,x in ipairs(t) do s=s+x end return #t>0 and s/#t or 0 end
-print(B.me,"v"..T.version,"cycles",#dis,("lever ready %.2f s, cooling %.2f s"):format(av(en),av(dis)),"asked",tostring(SAB.QX.asked),"nextAt",tostring(T.dp.nextAt and math.floor((T.dp.nextAt-os.clock())*10)/10))
+local en,on,last={},p.Enabled,os.clock() local busy={}
+local t0=os.clock() local b=""
+while os.clock()-t0<70 do RS.Heartbeat:Wait() if on and SAB.S.busy then b=tostring(SAB.S.busyText) end if p.Enabled~=on then local n=os.clock() if on then en[#en+1]=n-last if n-last>0.5 then busy[#busy+1]=("%.1f:%s/%s"):format(n-last,b,tostring(LP:GetAttribute("SquishyEquipped") or "")) end end b="" on=p.Enabled last=n end end
+local s={} for _,x in ipairs(en) do s[#s+1]=x end table.sort(s)
+print(B.me,"v"..T.version,"pulls",#en,"ready median",("%.2f p25 %.2f p75 %.2f p90 %.2f"):format(s[math.ceil(#s*.5)] or 0,s[math.ceil(#s*.25)] or 0,s[math.ceil(#s*.75)] or 0,s[math.ceil(#s*.9)] or 0),"| long:",table.concat(busy," "):sub(1,400))
