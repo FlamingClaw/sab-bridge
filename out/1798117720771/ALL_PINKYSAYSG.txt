@@ -1,0 +1,57 @@
+#1798117720771 FlamedYou2 OK in 0.00s
+v	99	run	true	on pad: Dubai Butter [Legendary] - not ticked	NS	nil	seat	nil	dpAgo	2	pulls	153	stations busy	16	bought	4	placed	4	rolls	1217	upmin	35	fill	13	free	nil	mode	best only: frostedanimalcookie, campfire waits
+guild	2	6	Play for 1 hour 58/60 | Stack 2 Carnival butters or rarer 0/2 | Add 3 butters to your stack 0/3 | Buy 30 butters 5/30	calls	0	0 waxes open to help	home	0	rg	0
+06:57:23 TEAM v99: FlamedYou2 as alt
+06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:04 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+
+#1798117720771 Lightning_God121 OK in 0.00s
+v	99	run	true	on pad: Dino Nugget Butter [Sleepover] - not ticked	NS	nil	seat	nil	dpAgo	0	pulls	147	stations busy	8	bought	3	placed	3	rolls	1205	upmin	35	fill	5	free	nil	mode	best only: frostedanimalcookie, campfire on
+guild	5	6	Add 6 butters to your stack 0/6	calls	0	0 waxes open to help	home	0	rg	0
+06:57:23 TEAM v99: Lightning_God121 as alt
+06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:01 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:08:19 TEAM TRADE with the main: Traded with Dee!
+
+#1798117720771 PINKYSAYSG OK in 0.00s
+v	99	run	true	rolled Cookie Butter [Legendary] - not ticked (sold out)	NS	nil	seat	nil	dpAgo	0	pulls	144	stations busy	8	bought	5	placed	5	rolls	1189	upmin	35	fill	7	free	nil	mode	best only: frostedanimalcookie, campfire on
+guild	3	6	Stack 3 Bakery butters or rarer 0/3 | Add 10 butters to your stack 0/10 | Play for 1 hour 30 minutes 59/90	calls	0	0 waxes open to help	home	0	rg	0
+06:57:23 TEAM v99: PINKYSAYSG as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:08:40 TEAM TRADE with the main: Traded with Dee!
+
+#1798117720771 Trashgame6o9o OK in 0.00s
+v	99	run	true	rolled Boba Butter [Mythic] - not ticked (sold out)	NS	nil	seat	nil	dpAgo	0	pulls	153	stations busy	7	bought	2	placed	2	rolls	1323	upmin	38	fill	4	free	nil	mode	best only: frostedanimalcookie, campfire on
+guild	5	6	Add 6 butters to your stack 0/6	calls	0	0 waxes open to help	home	0	rg	0
+06:57:23 TEAM v99: Trashgame6o9o as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:57:24 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1
+07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1798117720771 o_oFlame3 OK in 0.00s
+v	99	run	false	[stopped] rolled Tanghulu Butter [Legendary] - not ticked (sold out)	NS	nil	seat	nil	dpAgo	4318	pulls	0	stations busy	8	bought	12	placed	13	rolls	1035	upmin	35	fill	33	free	nil	mode	farming here: rolling for frostedanimalcookie (16 of my stations free)
+guild	5	6	Play for 1 hour 30 minutes 60/90	calls	0	0 waxes open to help	home	0	rg	0
+06:57:24 TEAM v99: o_oFlame3 as main
+06:57:24 TEAM: farming here (5 station(s) free)
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:57:25 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=6,potion:15:2=4,potion:20:2=3
+06:57:27 TEAM BOOST: a won boost is in the bag, card closed (2) - potion:10:2=6,potion:15:2=4,potion:20:2=3
+07:00:01 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:01 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+07:08:01 TEAM FUSE: 3 Star Whale -> Big Star Whale (copies from the team)
+07:08:19 TEAM TRADE with Lightning_God121: got 2, gave 0
+07:08:22 TEAM FUSE: 3 Nebula Seahorse -> Big Nebula Seahorse (copies from the team)
+07:08:40 TEAM TRADE with PINKYSAYSG: got 2, gave 0
+
+#1798117720771 trashgame6o9 OK in 0.00s
+v	99	run	true	on pad: Muffin Butter [Epic] - not ticked	NS	nil	seat	nil	dpAgo	0	pulls	155	stations busy	10	bought	4	placed	5	rolls	1202	upmin	35	fill	7	free	nil	mode	best only: frostedanimalcookie, campfire waits
+guild	4	6	Stack 2 Cat Cafe butters or rarer 0/2 | Buy 15 butters 11/15	calls	0	0 waxes open to help	home	0	rg	0
+06:57:24 TEAM v99: trashgame6o9 as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:05 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:05 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
