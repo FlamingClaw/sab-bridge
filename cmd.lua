@@ -1,25 +1,38 @@
---id:1798114324963
+--id:1798114340599
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local SAB,T=getgenv().SAB,getgenv().SAB_TEAM
-local function dump(t,d) d=d or 0 if type(t)~="table" then return tostring(t) end if d>5 then return "{..}" end local s={} for k,v in pairs(t) do s[#s+1]=tostring(k).."="..(type(v)=="function" and "fn" or dump(v,d+1)) end table.sort(s) return "{"..table.concat(s,",").."}" end
-local o={} local function p(...) local a={...} for i=1,#a do a[i]=tostring(a[i]) end o[#o+1]=table.concat(a," ") end
-local at={} for k,v in pairs(LP:GetAttributes()) do at[#at+1]=k.."="..tostring(v):sub(1,160) end table.sort(at)
-p("ATTR",table.concat(at," | "))
-p("NOW",workspace:GetServerTimeNow(),"WEATHER",RS:GetAttribute("CurrentWeather"),RS:GetAttribute("WeatherCycle"),"SL",RS:GetAttribute("ServerLuck"),"seats",tostring(workspace:FindFirstChild("NightSeats")))
-local ra={} for k,v in pairs(RS:GetAttributes()) do ra[#ra+1]=k.."="..tostring(v):sub(1,80) end table.sort(ra) p("RSATTR",table.concat(ra," | "))
-p("MONEY",LP:FindFirstChild("MoneyValue") and LP.MoneyValue.Value)
-local pl=SAB.S.plot if pl then local pa={} for k,v in pairs(pl:GetAttributes()) do pa[#pa+1]=k.."="..tostring(v):sub(1,80) end p("PLOT",table.concat(pa," | "))
- local ws=pl:FindFirstChild("WaxStations") local u,b,op=0,0,{} for _,s in ipairs(ws and ws:GetChildren() or {}) do if s:GetAttribute("Unlocked") then u=u+1 end if s:GetAttribute("HasSquishy") then b=b+1 op[#op+1]=s.Name..":"..tostring(s:GetAttribute("PourLong")).."/"..tostring(s:GetAttribute("PourFull")).."/"..tostring(s:GetAttribute("Helpers")) end end p("STATIONS",u,b,table.concat(op," ")) end
-p("UP",dump(T.up)) p("CALLS",dump(T.calls)) p("DP",dump(T.dp)) p("CAMP",tostring(T.campFirst),tostring(SAB.CF.msg),"n",SAB.CF.n,"fails",SAB.CF.fails,"lost",SAB.CF.lost)
-p("HX",SAB.HX.n,SAB.HX.calls,SAB.HX.fails,SAB.HX.msg,"waits",SAB.HX.waits) p("SNOW",dump(T.snow))
-p("VER",T.version,"mode",T.mode,"status",SAB.S.reason,"cfg",dump({Help=SAB.CFG.Help,HG=SAB.CFG.HelpGuild,Camp=SAB.CFG.Campfire,Quests=SAB.CFG.Quests,Every=SAB.CFG.Every,xp=SAB.CFG.GuildXpBuy}))
-local ok,st=pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
-local d=ok and type(st)=="table" and (st.data or st) or {}
-local ks={} for k in pairs(d) do ks[#ks+1]=tostring(k) end table.sort(ks) p("KEYS",table.concat(ks,","))
-for _,k in ipairs({"points","tasks","week","goal","bar","jar","bank","gw","asks","lastWeek","weekCard","cards","card","shop"}) do if d[k]~=nil then p("ST."..k,dump(d[k]):sub(1,2600)) end end
-local c=d.clan if type(c)=="table" then local cc={} for k,v in pairs(c) do if type(v)~="table" then cc[k]=v end end p("CLAN",dump(cc)) end
-local L={} for _,x in ipairs(T.log or {}) do local s=tostring(x) local l=s:lower() if l:find("daily") or l:find("camp") or l:find("snow") or l:find("offline") or l:find("team up") or l:find("calls") or l:find("ask") or l:find("guild") or l:find("advent") then L[#L+1]=s:sub(1,180) end end
-p("LOG",#(T.log or {}),table.concat(L," / ",math.max(1,#L-14)))
-B.post("g1",table.concat(o,"\n"))
-print(B.me,"ok",#o)
+local S, T = getgenv().SAB, getgenv().SAB_TEAM
+local LP = game:GetService("Players").LocalPlayer
+local PX, FU, TM, C = S.PX, S.FU, S.TM, S.CFG
+local d = PX.data()
+local L = {}
+local function p(...) local t = {...} for i=1,#t do t[i]=tostring(t[i]) end L[#L+1] = table.concat(t, " ") end
+local ex = LP:GetAttributes()
+p("ver", T.version, "slots", d.slots, "maxOwned", d.maxOwned, "n", #d.pets, "arriving", #(d.arriving or {}), "disc", #(d.discovered or {}), "teamsMax", d.teamsMax)
+for k, v in pairs(ex) do if (k:find("Pet") or k:find("Fuse") or k:find("Offline") or k:find("Glaze") or k:find("Trade") or k:find("Trading")) and k ~= "PetsData" then p("  @", k, tostring(v):sub(1,60)) end end
+local keys = {} for k in pairs(d) do keys[#keys+1] = k end table.sort(keys) p("dkeys", table.concat(keys, ","))
+local by, byId = {}, {}
+for _, x in ipairs(d.pets) do byId[tostring(x.id)] = x local k = (x.variant or "") .. " " .. x.name by[k] = (by[k] or 0) + 1 end
+local ks = {} for k in pairs(by) do ks[#ks+1] = k end table.sort(ks)
+local o = {} for _, k in ipairs(ks) do o[#o+1] = k .. "=" .. by[k] end p("INV", table.concat(o, "; "))
+local pk = {} if d.pets[1] then for k, v in pairs(d.pets[1]) do pk[#pk+1] = k .. "=" .. tostring(v) end end p("pet1", table.concat(pk, ","))
+local function nm(ids) local c, out, l = {}, {}, {} for _, id in ipairs(ids or {}) do local x = byId[tostring(id)] local k = x and ((x.variant or "") .. " " .. x.name) or "GONE" c[k] = (c[k] or 0) + 1 if x then l[#l+1] = x end end for k, n in pairs(c) do out[#out+1] = n .. "x" .. k end table.sort(out) return table.concat(out, ", "), l end
+p("EQUIPPED", (nm(d.equipped)))
+for i, t in ipairs(d.teams or {}) do p("TEAM", i, t.name, "|", (nm(t.pets))) end
+p("ROLES", "farm=" .. C.TeamNormal, "full=" .. C.TeamFull, "glaze=" .. C.TeamGlaze, "wax=" .. C.TeamWax, "Teams", C.Teams, "AutoBuild", C.AutoBuild, "AutoFuse", C.AutoFuse, "HugeFirst", C.HugeFirst, "GlazeLead", C.GlazeLead, "FarmSpeed", C.FarmSpeed)
+p("cur", TM.current and TM.current(d), "want", TM.want, "derbyOn", T.derbyTeamOn(), "allBusy", TM.allBusy(), "buildMsg", FU.buildMsg, "fuseMsg", FU.fuseMsg, "builds", FU.builds, "switches", TM.switches, "glazed", TM.glazed, "finished", TM.finished)
+local pets = FU.owned(d)
+for _, r in ipairs(FU.ROLES) do
+  local name = C[r[1]]
+  if name ~= "" then
+    local cur
+    for _, t in ipairs(d.teams or {}) do if t.name == name then local _, l = nm(t.pets) cur = l end end
+    local ids, best = FU.best(r[2], pets, d.slots, {})
+    p("BEST", r[2], name, "cur", cur and ("%.4f"):format(FU.score(r[2], cur)) or "none", "best", ("%.4f"):format(best), (nm(ids)))
+  end
+end
+local dr = FU.dream()
+for _, t in ipairs(FU.dreamTeams or {}) do p("DREAM", t.role, ("%.4f"):format(t.score), table.concat(t.names, ", ")) end
+p("PET", T.pet.msg, "auto", T.pet.auto, "sent", T.pet.sent, "got", T.pet.got, "trades", T.pet.trades, "fused", T.pet.fused, "tr", T.tr.active, T.tr.stage)
+for _, l in ipairs(T.log) do if l:find("PET") or l:find("TRADE") or l:find("FUSE") or l:find("pet") then p("LOG", l:sub(1, 200)) end end
+p("os", os.time(), "server", math.floor(workspace:GetServerTimeNow()))
+print(B.me) for _, l in ipairs(L) do print(l) end
