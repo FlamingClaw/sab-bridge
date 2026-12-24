@@ -1,33 +1,23 @@
---id:1798114198586
+--id:1798114223223
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local H=game:GetService("HttpService") local SI=require(RS.Modules.SquishyInfo)
-local SAB,T=getgenv().SAB,getgenv().SAB_TEAM
+local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM local CFG,S=SAB.CFG,SAB.S local LP=game.Players.LocalPlayer
 local o={}
-local function p(...) local t={...} for i=1,select("#",...) do t[i]=tostring(t[i]) end o[#o+1]=table.concat(t," ") end
-local S=SAB.S
-p("ACC",LP.Name,"os",os.time(),"clock",("%.1f"):format(os.clock()),"rolls",S.rolls,"bought",S.bought,"placed",S.placed,"sold",S.sold,"running",S.running,"holdpull",T.hu and T.hu.pulls,"dp",T.dp and T.dp.n,T.dp and T.dp.pulls,"teamver",T.VERSION or T.v or T.ver)
-p("BEST",T.BEST,T.BESTNAME,T.BESTRAR,"mode",T.mode,"full",T.full,"glazeHere",T.glazeHere,"starter",T.starter,"paused",T.paused)
-p("fill",T.fill.best,T.fill.cap,T.fill.entries,"Best",SAB.CFG.Best,"AutoIndex",SAB.CFG.AutoIndex,"NoWax",SAB.CFG.NoWax,"MainAcc",SAB.CFG.MainAccount,"Crates",SAB.CFG.Crates,"BestCrate",SAB.CFG.BestCrate)
-local tg={} for k in pairs(SAB.CFG.Targets) do tg[#tg+1]=k end table.sort(tg) p("targets",table.concat(tg,","))
-local w={} for k in pairs(type(SAB.CFG.WaxOk)=="table" and SAB.CFG.WaxOk or {}) do w[#w+1]=k end p("waxok",SAB.CFG.WaxOk==nil and "nil" or table.concat(w,","))
-local n={} for k in pairs(SAB.IX.need or {}) do n[#n+1]=k end p("need",table.concat(n,","),"stackMin",SAB.IX.stackMin,"msg",SAB.IX.msg)
-local a={} for k,v in pairs(LP:GetAttributes()) do a[#a+1]=k.."="..tostring(v) end table.sort(a) p("ATTR",table.concat(a," ; "))
-local ok,v=pcall(function() return RS.Remotes.EditStack:InvokeServer("State",nil) end)
-local st=ok and v and v.state or {}
-local by={} for _,e in ipairs(st.entries or {}) do local k=tostring(e.name).."|"..tostring(e.glaze or "")..(e.favorite and "|FAV" or "") by[k]=(by[k] or 0)+1 end
-local l={} for k,c in pairs(by) do l[#l+1]=c.."x "..k end table.sort(l)
-p("STACK",#(st.entries or {}),"cap",st.capacity,"inc",st.incomePerSecond,table.concat(l,", "))
-local s2={} for i,e in ipairs(type(st.stored)=="table" and st.stored or {}) do local k=tostring(e.name).."|"..tostring(e.glaze or "")..(e.favorite and "|FAV" or "") s2[k]=(s2[k] or 0)+(tonumber(e.count) or 1) end
-local l2={} for k,c in pairs(s2) do l2[#l2+1]=c.."x "..k end table.sort(l2) p("STORED",table.concat(l2,", "))
-local e1=st.entries and st.entries[1] p("entry1",select(2,pcall(H.JSONEncode,H,e1))) local ks={} for k,x in pairs(st) do ks[#ks+1]=k..(type(x)~="table" and "="..tostring(x) or "") end p("statekeys",table.concat(ks,","))
-local plot=S.plot local ws=plot and plot:FindFirstChild("WaxStations")
-local wx={} for _,x in ipairs(ws and ws:GetChildren() or {}) do local nm="-" if x:GetAttribute("HasSquishy") then local ph=x:FindFirstChild("SquishyPlaceHolder") for _,c in ipairs(ph and ph:GetChildren() or {}) do if c:IsA("Model") then nm=c.Name end end end wx[nm]=(wx[nm] or 0)+1 end
-local l3={} for k,c in pairs(wx) do l3[#l3+1]=c.."x "..k end p("WAX",table.concat(l3,", ")) 
-local s1=ws and ws:GetChildren()[1] if s1 then p("st1attr",select(2,pcall(H.JSONEncode,H,s1:GetAttributes()))) end
-p("pad",T.padName and T.padName(),"SIbest",SI[T.BESTNAME] and SI[T.BESTNAME].displayName, SI[T.BESTNAME] and SI[T.BESTNAME].income)
-p("EVENTS",table.concat(SAB.evAll or {}," / "))
-p("LOG",table.concat(SAB.logAll or {}," \n "))
-p("TLOG",table.concat(T.log or {}," \n "))
-B.post("butter1_"..LP.Name,table.concat(o,"\n"))
-print(LP.Name,os.time(),"rolls",S.rolls,"evAll",SAB.evAll and #SAB.evAll)
+local function p(s) o[#o+1]=s end
+p(("now=%s os=%d v=%s churn=%s place=%s job=%s ver=%s upt=%d"):format(os.date("%m-%d %H:%M:%S"),os.time(),tostring(T.version),tostring(SAB.VERSION or S.version),game.PlaceId,game.JobId:sub(1,8),game.PlaceVersion,workspace.DistributedGameTime))
+p("boot="..tostring(G.SAB_ALT_BOOT).." ref="..tostring(G.SAB_ALT_REF).." loops="..tostring(G.SAB_ALT_LOOP).." alive="..tostring(T.alive).." running="..tostring(S.running).." reason="..tostring(S.reason).." step="..tostring(T.stepName).." tickAge="..(T.tickAt and math.floor(os.clock()-T.tickAt) or "?").." mode="..tostring(T.mode).." srv="..tostring(T.serverKind and T.serverKind()).." BEST="..tostring(T.BEST).." rar="..tostring(T.BESTRAR))
+local ks={} for k in pairs(CFG) do ks[#ks+1]=tostring(k) end table.sort(ks)
+local L={} for _,k in ipairs(ks) do local v=CFG[k] if type(v)=="table" then local t={} for a,b in pairs(v) do if b then t[#t+1]=tostring(a)..(type(b)=="table" and "{}" or b==true and "" or "="..tostring(b)) end end table.sort(t) v="{"..#t..":"..table.concat(t,","):sub(1,600).."}" end L[#L+1]=k.."="..tostring(v) end
+p("CFG "..table.concat(L," ; "))
+local gk={} for k,v in pairs(G) do if type(k)=="string" and k:sub(1,4)=="SAB_" then gk[#gk+1]=k.."="..(type(v)=="table" and "tbl" or tostring(v):sub(1,40)) end end table.sort(gk) p("G "..table.concat(gk," ; "))
+local at=LP:GetAttributes() local al={} for k,v in pairs(at) do al[#al+1]=k.."="..tostring(v):sub(1,90) end table.sort(al) p("ATTR "..table.concat(al," ; "))
+p("NR n="..tostring(G.SAB_NOROBUX and G.SAB_NOROBUX.n).." last="..tostring(G.SAB_NOROBUX and G.SAB_NOROBUX.last))
+local app=game:GetService("CoreGui"):FindFirstChild("PurchasePromptApp") p("app="..tostring(app and app.Enabled).." hideErr="..tostring(S.hideErr))
+B.post("info",table.concat(o,"\n"))
+B.post("tlog",table.concat(T.log,"\n"))
+B.post("clog",table.concat(SAB.logAll or {},"\n"))
+print(B.me,"ok",#T.log,#(SAB.logAll or {}))
+if B.me=="o_oFlame3" then
+ local f={} for _,x in ipairs(listfiles("SAB/team")) do local ok,b=pcall(readfile,x) f[#f+1]="## "..x.." len="..(ok and #b or -1).."\n"..(ok and b:sub(1,1800) or "") end
+ for _,d in ipairs({"SAB","SAB/team_asks","SAB/configs"}) do local ok,l=pcall(listfiles,d) f[#f+1]="DIR "..d..": "..(ok and table.concat(l," , "):sub(1,3000) or tostring(l)) end
+ B.post("files",table.concat(f,"\n"))
+end
