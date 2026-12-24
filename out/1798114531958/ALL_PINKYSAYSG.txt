@@ -1,0 +1,84 @@
+#1798114531958 FlamedYou2 OK in 70.33s
+FlamedYou2	t0 1798114537.208953 score 1434 mine 150 h 36 r 102 g 12 s nil x nil captain false Dee role baker
+  BIG DAWGS 260542
+  Lohofua 243753
+  Dandeloosha 185123
+  Task Force 98 125937
+  zeal team 6 98886
+  Dawg 1434
+dp.pulls 79 HX 12 0 helped 12 waxes here | none to help right now nextIn 14.13401985168457 status on pad: Spicy Butter [Legendary] - not ticked mode best only: frostedanimalcookie, campfire waits AR false nil saved luck:60=1,wax:60=1 pot 1345.7910079956055
+waxes 7 without main 3
+t1 1798114607.40286 score 1645 mine 175 h 36 r 127 pulls 106 HX 12
+LOG 06:11:10 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls) / 06:11:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter / 06:11:20 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (1 given) / 06:11:20 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points) / 06:11:20 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given) / 06:11:20 TEAM GUILD: passed FrostedAnimalCookieButter to trashgame6o9 for the guild quest / 06:11:34 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (3 given) / 06:11:34 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+HLOG 
+
+#1798114531958 Lightning_God121 OK in 70.27s
+Lightning_God121	t0 1798114536.303262 score 1433 mine 185 h 60 r 125 g nil s nil x nil captain false Dee role baker
+  BIG DAWGS 260542
+  Lohofua 243753
+  Dandeloosha 185123
+  Task Force 98 125937
+  zeal team 6 98886
+  Dawg 1433
+dp.pulls 120 HX 9 3 helped 9 waxes here | none to help right now nextIn 12.400710582733154 status on pad: Spicy Butter [Legendary] - not ticked mode best only: frostedanimalcookie, campfire waits AR false nil saved potion:15:2=1,potion:30:2=1,wax:60=1 pot -1798114536.303304
+waxes 3 without main 2
+t1 1798114606.430212 score 1642 mine 222 h 72 r 150 pulls 146 HX 10
+LOG 06:03:31 TEAM: wax speed weight in the farm team set to 2 / 06:03:31 TEAM: ghost FULL on / 06:03:31 TEAM: gift reveal blocked (1 game listener(s) off) / 06:03:31 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened) / 06:08:10 TEAM: the free Auto Roll switched on / 06:08:17 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300) / 06:09:46 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls) / 06:09:46 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+HLOG 
+
+#1798114531958 PINKYSAYSG OK in 70.33s
+PINKYSAYSG	t0 1798114535.545032 score 1431 mine 301 h 156 r 121 g 24 s nil x nil captain false Dee role baker
+  BIG DAWGS 260542
+  Lohofua 243753
+  Dandeloosha 185123
+  Task Force 98 125937
+  zeal team 6 98886
+  Dawg 1431
+dp.pulls 97 HX 19 0 helped 19 waxes here | none to help right now nextIn 9.132403135299683 status on pad: Cherry Butter [Sugar Rush] - not ticked mode best only: frostedanimalcookie, campfire on AR false nil saved potion:15:2=1,potion:30:2=1 pot -1798114535.545078
+waxes 2 without main 1
+t1 1798114605.739028 score 1640 mine 338 h 168 r 146 pulls 123 HX 20
+LOG 06:09:04 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed) / 06:10:02 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls) / 06:10:02 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given) / 06:10:02 TEAM GUILD: passed FrostedAnimalCookieButter to FlamedYou2 for the guild quest / 06:10:08 TEAM ASK: asked the guild for FrostedAnimalCookieButter / 06:10:21 TEAM: could not give FrostedAnimalCookieButter to Trashgame6o9o / 06:10:36 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (2 given) / 06:10:36 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
+HLOG 
+
+#1798114531958 Trashgame6o9o OK in 70.33s
+Trashgame6o9o	t0 1798114536.895033 score 1434 mine 205 h 96 r 109 g nil s nil x nil captain false Dee role sprinkle
+  BIG DAWGS 260542
+  Lohofua 243753
+  Dandeloosha 185123
+  Task Force 98 125937
+  zeal team 6 98886
+  Dawg 1434
+dp.pulls 50 HX 14 0 helped 14 waxes here | none to help right now nextIn 13.601162910461426 status rolled Boba Butter [Mythic] - not ticked (sold out) mode best only: frostedanimalcookie, campfire waits AR false nil saved potion:15:2=1,potion:30:2=1,wax:60=1 pot -1798114536.895082
+waxes 5 without main 3
+t1 1798114607.08998 score 1644 mine 230 h 96 r 134 pulls 76 HX 14
+LOG 06:08:05 TEAM: the free Auto Roll switched on / 06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300) / 06:08:19 TEAM: back to my own plot (I was 4144 studs away) / 06:09:08 TEAM: claimed 1 Christmas pass rank reward(s) / 06:09:08 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed) / 06:09:27 TEAM TRADE with the main: Traded with Dee! / 06:10:06 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls) / 06:10:08 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+HLOG 
+
+#1798114531958 o_oFlame3 OK in 70.20s
+o_oFlame3	t0 1798114536.37017 score 1433 mine 337 h 96 r 241 g nil s nil x nil captain true Dee role head
+  BIG DAWGS 260542
+  Lohofua 243753
+  Dandeloosha 185123
+  Task Force 98 125937
+  zeal team 6 98886
+  Dawg 1433
+dp.pulls 0 HX 8 0 helped 8 waxes here | none to help right now nextIn 4.202117204666138 status rolled Royal Butter [Mythic] - not ticked (sold out) mode feeding FlamedYou2 AR true nil saved potion:15:2=1,luck:60=1,wax:60=1 pot -1798114536.37025
+waxes 7 without main 7
+MONEY steps 5.9:-9.77e+26(h8) helps 0 steady 1.1223789843749955e+26 ips 1.4029737304687442e+26
+t1 1798114606.43114 score 1643 mine 386 h 96 r 290 pulls 0 HX 8
+LOG 06:08:48 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given) / 06:09:05 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed) / 06:09:27 TEAM TRADE with Trashgame6o9o: got 1, gave 0 / 06:09:31 TEAM: bought FrostedAnimalCookieButter for FlamedYou2 / 06:09:36 TEAM: could not give FrostedAnimalCookieButter to FlamedYou2 / 06:10:30 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize! / 06:11:28 TEAM: bought FrostedAnimalCookieButter for FlamedYou2 / 06:11:30 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (2 given)
+HLOG 
+
+#1798114531958 trashgame6o9 OK in 70.27s
+trashgame6o9	t0 1798114536.75633 score 1433 mine 252 h 120 r 120 g 12 s nil x nil captain false Dee role sprinkle
+  BIG DAWGS 260542
+  Lohofua 243753
+  Dandeloosha 185123
+  Task Force 98 125937
+  zeal team 6 98886
+  Dawg 1433
+dp.pulls 123 HX 13 0 helped 13 waxes here | none to help right now nextIn 8.664555072784424 status on pad: Icecream Butter [Mythic] - not ticked mode best only: frostedanimalcookie, campfire waits AR false nil saved luck:60=1,wax:60=1 pot -1798114536.756371
+waxes 1 without main 1
+t1 1798114606.880095 score 1644 mine 290 h 132 r 146 pulls 150 HX 14
+LOG 06:09:03 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed) / 06:10:02 TEAM GUILD: invited to the main's guild Dawg by GrayHairedFairy - joined / 06:10:04 TEAM DERBY: the free Auto Roll switched off - pulling the lever by hand (2.6x the rolls) / 06:10:08 TEAM ASK: asked the guild for FrostedAnimalCookieButter / 06:11:10 TEAM: claimed 1 Christmas pass rank reward(s) / 06:11:22 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given) / 06:11:22 TEAM GUILD: passed FrostedAnimalCookieButter to FlamedYou2 for the guild quest / 06:16:48 TEAM: daily reward - table: 0xa89e68da7b19fd95
+HLOG 
