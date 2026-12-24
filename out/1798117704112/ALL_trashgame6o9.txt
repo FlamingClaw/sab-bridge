@@ -1,0 +1,48 @@
+#1798117704112 FlamedYou2 OK in 0.00s
+FlamedYou2
+sec 430 frame 0.0667 worst 0.14 rolls 1206 pulls 142 lua 93272 run true rolled Dragonfruit Butter [Celestial] - not ticked (sold out)
+ENABLED->PULL n=19 avg=0.299 max=0.3 [0.2:9 0.3:10]
+PULL CYCLE n=21 avg=24.085 max=479.5 [0.7:1 1.2:6 1.3:7 1.4:6 6:1]
+ROLL GAP n=18 avg=1.347 max=1.5 [1.2:6 1.3:8 1.4:4]
+INC farm n=86 avg=1.265e+25 last=1.96e+24
+
+#1798117704112 Lightning_God121 OK in 0.00s
+Lightning_God121
+sec 430 frame 0.0667 worst 0.20 rolls 1193 pulls 134 lua 111478 run true on pad: Blossom Butter [Legendary] - not ticked
+ENABLED->PULL n=13 avg=0.963 max=9.2 [0.2:10 0.3:2 6:1]
+PULL CYCLE n=15 avg=33.919 max=482.3 [0.7:1 1.2:9 1.3:1 1.4:2 6:2]
+ROLL GAP n=12 avg=2.037 max=10.2 [1.1:1 1.2:6 1.3:3 1.4:1 6:1]
+INC farm n=86 avg=3.686e+24 last=5.65e+23
+
+#1798117704112 PINKYSAYSG OK in 0.01s
+PINKYSAYSG
+sec 430 frame 0.0667 worst 0.14 rolls 1185 pulls 140 lua 106401 run true on pad: Crème Brûlée Butter [Dream] - not ticked
+ENABLED->PULL n=20 avg=0.284 max=0.4 [0.2:15 0.3:5]
+PULL CYCLE n=22 avg=23.117 max=481.6 [0.7:1 1.2:12 1.3:6 1.4:2 6:1]
+ROLL GAP n=19 avg=1.305 max=1.4 [1.1:3 1.2:6 1.3:8 1.4:2]
+INC farm n=86 avg=4.529e+24 last=6.798e+23
+
+#1798117704112 Trashgame6o9o OK in 0.01s
+Trashgame6o9o
+sec 430 frame 0.0667 worst 0.14 rolls 1310 pulls 140 lua 86593 run true on pad: Popcorn Butter [Epic] - not ticked
+ENABLED->PULL n=19 avg=0.284 max=0.3 [0.2:13 0.3:6]
+PULL CYCLE n=21 avg=24.159 max=481.5 [0.6:1 1.2:9 1.3:7 1.4:3 6:1]
+ROLL GAP n=18 avg=1.325 max=1.5 [1.2:8 1.3:5 1.4:5]
+INC farm n=86 avg=1.864e+24 last=3.298e+23
+
+#1798117704112 o_oFlame3 OK in 0.00s
+o_oFlame3
+sec 431 frame 0.0667 worst 0.13 rolls 1022 pulls 0 lua 134064 run true on pad: Cookie Butter [Legendary] - not ticked
+ENABLED->PULL n=0 avg=0.000 max=0.0 []
+PULL CYCLE n=0 avg=0.000 max=0.0 []
+ROLL GAP n=17 avg=1.414 max=2.7 [1.2:6 1.3:6 1.4:4 2.6:1]
+INC glaze n=28 avg=1.633e+27 last=1.642e+27
+INC farm n=58 avg=2.373e+27 last=4.456e+26
+
+#1798117704112 trashgame6o9 OK in 0.01s
+trashgame6o9
+sec 431 frame 0.0667 worst 0.13 rolls 1190 pulls 142 lua 148937 run true on pad: Tanghulu Butter [Legendary] - not ticked
+ENABLED->PULL n=19 avg=0.291 max=0.4 [0.2:12 0.3:6 0.4:1]
+PULL CYCLE n=21 avg=24.028 max=478.5 [0.7:1 1.2:6 1.3:11 1.4:2 6:1]
+ROLL GAP n=18 avg=1.340 max=1.5 [1.2:5 1.3:9 1.4:4]
+INC farm n=86 avg=4.34e+24 last=6.548e+23
