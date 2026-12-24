@@ -1,0 +1,19 @@
+===== o_oFlame3 =====
+o_oFlame3 v99 t 1798117361 mode at the campfire (event: +cash for every camper) - farming here: rolling for frostedanimalcookie (13 of my stations free) run true camp true weather {"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"} WAt 1798117200 Snowfall
+paused 20/20 Auto Roll stopped: you picked the Sleepover Crate! held
+msgs elf elf jobs 5/5 | wrap wrapped the day's 300 at 273 | snow 1160 Snowflakes, saving for the decoration Gingerbread Fence (1160/1800) | g  | x11 dice 0, presents opened when out | pass {at=3920.1488436000072,need=true,pro=false,live=false,points=7720,open=5,rank=20}
+clan left {minutes=36,stack=2} texts {1=Add 20 butters to your stack 18/20,2=Play for 1 hour 30 minutes 54/90} rareRar
+attrs gp 1 glz 11 flakes 1160 2610 wrapped 118 ready  claimed FasterWax rank 19 waxing 11 money 9.332219166759723e+30
+WRAP {cap=300,day=20811,loaded=true,today=300,wrapped=118,open=true}
+  row FruitPopButter 1 8  0 last  Cat Cafe
+  row GuavaButter 1 8  0 last  Cat Cafe
+  row KiwiButter 1 8  0 last  Cat Cafe
+  row MooncakeButter 541 8  0   Cat Cafe
+  row PannaCottaButter 1 8 Golden 0 last best Cat Cafe
+  row FunnelCakeButter 31 7 Golden 0   Carnival
+  row FunnelCakeButter 32 7 Choco 0   Carnival
+  row FunnelCakeButter 7 7 Brûlée 0  best Carnival
+  pick 1 flakes 4328
+lastWeek {mvp={1={title=Top Earner,id=cash,u=471277440,n=Dee,v=1.1112563663247758e+30},2={title=Most Active,id=time,u=4893404409,n=PINKYSAYSG,v=57480},3={title=Quest Star,id=points,u=10311907740,n=YouBuggin,v=201},4={title=Most helpful,id=hearts,u=4893404409,n=PINKYSAYSG,v=755}},ids={10311907740=points,4893404409=time,471277440=cash},rows={1={p=164,h=626,n=Dee,u=471277440,t=50280,cash=1.1112563663247758e+30,hint=false},2={p=200,h=642,n=Axilomary,u=720728579,t=57300,cash=1.431589980502658e+28,hint=false},3={p=200,h=548,n=PremiumCurry,u=5507762954,t=54300,cash=1.418447899414936e+28,hint=false},4={p=200,h=636,n=trashgame6o9,u=8024437793,t=54570,cash=1.3335446785869404e+28,hint=false},5={p=200,h=755,n=PINKYSAYSG,u=4893404409,t=57480,cash=1.1983608357844254e+28,hint=false},6={p=200,h=603,n=Spiked,u=8027318236,t=57180,cash=5.860746360011583e+27,hint=false},7={p=201,h=597,n=YouBuggin,u=10311907740,t=56970,cash=4.599021420386576e+27,hint=false},8={p=200,h=561,n=・・・,u=8117984744,t=53610,cash=4.462083317180362e+27,hint=false},9={p=200,h=563,n=GrayHairedFairy,u=7086725442,t=57120,cash=4.009702565366561e+27,hint=false},10={p=200,h=641,n=YourSeniorPapi,u=8300687005,t=57120,cash=3.9418466688379693e+27,hint=false},11={p=192,h=0,n=cheeks,u=3469542638,t=6210,cash=4.030848292307509e+24,hint=false}},w=2971,from=1797055200}
+card none mine 2429 pts 1507 votes {max=3,most=0,mine={},cards={1={name=Speedy Wax boost,id=boost:wax,art=rbxassetid://116561700607683,o=1,n=0},2={name=Lucky Pulls boost,id=boost:luck,art=rbxassetid://90529244601029,o=2,n=0},3={name=Golden Touch boost,id=boost:glaze,art=rbxassetid://125276345739641,o=3,n=0},4={name=Mini Cash Potion b hist {1={to=1797055200,from=1796450400,w=2970,r=126}}
+pops {n=0}
