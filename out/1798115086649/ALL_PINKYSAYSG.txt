@@ -1,0 +1,18 @@
+#1798115086649 PINKYSAYSG OK in 25.07s
+PINKYSAYSG	06:24:50	cur	farm	want	farm	switches	7	msg	on: farm | next wax done in 1:14:09 (st 1)	nextTry	1798089463.2328808
+team	1	farm	136+389+806
+team	2	full	136+389+806
+team	3	glaze	256+264+266
+team	4	wax	132+138+243
+eq	136+389+806
+switches after 25s	0	cur	farm
+
+#1798115086649 trashgame6o9 OK in 25.00s
+trashgame6o9	06:24:51	cur	Taem	want	farm	switches	57	msg	on: Taem -> farm | next wax done in 1:29:02 (st 8)	nextTry	1798089890.9900427
+team	1	Taem	123+462+842
+team	2	full	123+462+842
+team	3	glaze	236+248+278
+team	4	wax	118+126+231
+team	5	farm	123+462+842
+eq	123+462+842
+switches after 25s	21	cur	Taem
