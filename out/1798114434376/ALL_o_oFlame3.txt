@@ -1,0 +1,169 @@
+#1798114434376 FlamedYou2 OK in 0.20s
+FlamedYou2	server	1798114438
+FU.lastBuild ago	715.4580833911896	clock	-1798087497.609136	dirtyAt	nil	editing	false	quiet	true	inClan	true	dpOff	false	hook	true	orig	true	gameTime	1000
+PLAN	farm/farm+0.574 full/full+0.389
+cur	farm	want	farm	placing	false	held	nil	allBusy	false
+@	GuildPetGifts	socialLuck|4|Dee|Goldfish
+@	PetSocialWax	0.35000000000000003
+@	PetIncomeMult	1
+@	PetExtraRolls	4
+@	PetRollSpeed	0
+@	PetLongWax	0
+@	PetGlazeBonus	0
+@	PetGlazeUp	0
+@	MoneyMult	7
+@	WaxStations	24
+@	PlotNumber	4
+@	SocialPetDetail	nil
+@	GlazeCharges	nil
+@	GuildPerkGlaze	nil
+@	IncomePerSecond	2.4708906249999964e+24
+@	Income	nil
+stackBase	3.203124999999995e+23
+waxes	7	ends in	5063,5082,5152,5154,5230,5237
+status	on pad: Strawberry Donut Butter [Dream] - not ticked	mode	best only: frostedanimalcookie, campfire waits	pullN	42
+
+#1798114434376 Lightning_God121 OK in 0.20s
+Lightning_God121	server	1798114439
+FU.lastBuild ago	625.7271316051483	clock	-1798087598.4297671	dirtyAt	nil	editing	false	quiet	true	inClan	true	dpOff	false	hook	true	orig	true	gameTime	995
+PLAN	farm/farm+0.574 full/full+0.389
+cur	farm	want	farm	placing	false	held	nil	allBusy	false
+@	GuildPetGifts	socialLuck|4|Dee|Goldfish // socialWax|0.35000000000000003|PremiumCurry|Elephant
+@	PetSocialWax	0.35000000000000003
+@	PetIncomeMult	1
+@	PetExtraRolls	4
+@	PetRollSpeed	0
+@	PetLongWax	0.35000000000000003
+@	PetGlazeBonus	0
+@	PetGlazeUp	0
+@	MoneyMult	2
+@	WaxStations	24
+@	PlotNumber	5
+@	SocialPetDetail	nil
+@	GlazeCharges	nil
+@	GuildPerkGlaze	nil
+@	IncomePerSecond	3.562128906249993e+23
+@	Income	nil
+stackBase	3.232421874999993e+23
+waxes	3	ends in	3748,3757,13770
+status	rolled Dino Nugget Butter [Sleepover] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	pullN	85
+
+#1798114434376 PINKYSAYSG OK in 0.20s
+PINKYSAYSG	server	1798114439
+FU.lastBuild ago	716.3902397155762	clock	-1798087511.7820108	dirtyAt	nil	editing	false	quiet	true	inClan	true	dpOff	false	hook	true	orig	true	gameTime	989
+PLAN	farm/farm+0.574 full/full+0.389
+cur	farm	want	farm	placing	false	held	nil	allBusy	false
+@	GuildPetGifts	socialLuck|4|Dee|Goldfish // socialWax|0.35000000000000003|PremiumCurry|Elephant
+@	PetSocialWax	0.35000000000000003
+@	PetIncomeMult	1
+@	PetExtraRolls	4
+@	PetRollSpeed	0
+@	PetLongWax	0.35000000000000003
+@	PetGlazeBonus	0
+@	PetGlazeUp	0
+@	MoneyMult	2
+@	WaxStations	24
+@	PlotNumber	6
+@	SocialPetDetail	nil
+@	GlazeCharges	nil
+@	GuildPerkGlaze	nil
+@	IncomePerSecond	3.615937499999992e+23
+@	Income	nil
+stackBase	3.2812499999999925e+23
+waxes	2	ends in	3738,3774
+status	rolled Ube Butter [Celestial] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire on	pullN	60
+
+#1798114434376 Trashgame6o9o OK in 0.20s
+Trashgame6o9o	server	1798114438
+FU.lastBuild ago	260.8685665130615	clock	-1798087959.4149792	dirtyAt	nil	editing	false	quiet	true	inClan	true	dpOff	false	hook	true	orig	true	gameTime	997
+PLAN	farm/farm+0.574 full/full+0.389
+cur	farm	want	farm	placing	false	held	nil	allBusy	false
+@	GuildPetGifts	socialLuck|4|Dee|Goldfish // socialWax|0.35000000000000003|PremiumCurry|Elephant
+@	PetSocialWax	0.35000000000000003
+@	PetIncomeMult	1
+@	PetExtraRolls	4
+@	PetRollSpeed	0
+@	PetLongWax	0.35000000000000003
+@	PetGlazeBonus	0
+@	PetGlazeUp	0
+@	MoneyMult	1
+@	WaxStations	24
+@	PlotNumber	3
+@	SocialPetDetail	nil
+@	GlazeCharges	nil
+@	GuildPerkGlaze	nil
+@	IncomePerSecond	1.754160156249997e+23
+@	Income	nil
+stackBase	3.183593749999995e+23
+waxes	5	ends in	3695,3776,3789,3796,13743
+status	rolled Mochi Butter [Mythic] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	pullN	14
+
+#1798114434376 o_oFlame3 OK in 0.21s
+o_oFlame3	server	1798114437
+FU.lastBuild ago	260.92924404144287	clock	-1798087948.3330603	dirtyAt	nil	editing	nil	quiet	true	inClan	true	dpOff	false	hook	true	orig	true	gameTime	995
+PLAN	
+cur	farm	want	farm	placing	false	held	nil	allBusy	false
+@	GuildPetGifts	socialWax|0.35000000000000003|PremiumCurry|Elephant
+@	PetSocialWax	0.35000000000000003
+@	PetIncomeMult	1.6
+@	PetExtraRolls	4
+@	PetRollSpeed	0.6
+@	PetLongWax	0
+@	PetGlazeBonus	0
+@	PetGlazeUp	0
+@	MoneyMult	50
+@	WaxStations	24
+@	PlotNumber	2
+@	SocialPetDetail	nil
+@	GlazeCharges	14
+@	GuildPerkGlaze	nil
+@	IncomePerSecond	1.4029737304687442e+26
+@	Income	nil
+ATTR	AdventReady=0 AtOwnLever=false AtOwnRoller=true AutoRoll=true AutoRollFree=false AutoRollOn=true AutoRollStop=Sleepover BaseSkin=Legendary BestRarity=Sleepover BoardHideAt=1797171954 BoardHideEver=true BoardHideOn=false BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=8.05778913577394e+30 BoardValueStackIncome=5.085449218749979e+25 CampfireBonus=8.690518836914021e+28 ChristmasPassRank=18 ChristmasPassReady=0 CmdrAdmin=false DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=MooncakeButter DailyClaimable=false DailyDay=3 DailyWeeks=4 DiceNextFree=0 DiceTickets=19 EditStackUnlockAt=5 EditStackUnlocked=true ElfJobsReady=false FastWax=true FinishAllCredits=0 FinishAllProduct=3729574186 FinishCredits=0 FriendBoost=25 FusePass=true GiftsOff=false GiftsWrapped=80 GlazeCharges=14 GoldenPulls=0 GraphicsLow=false GraphicsPotato=false GuildUpGlaze=0.01 GuildUpLuck=10 GuildUpMoney=0.04 GuildUpWax=0.04 HalloweenRank=12 HalloweenReady=0 IncomePerSecond=1.4029737304687442e+26 LimitedRerollReady=false Loaded=true LuckPercent=100 LuckRange=15|15 MoneyMult=50 MoneyMultLevel=7 MusicOn=false NightMode=false OfflineBoosts=+50% VIP · +35% guild OfflineEarnings=0 OfflineSeconds=133887 PaidRandomRestricted=false PantryAutoOff=false PantryCount=0 PantrySize=6 PerfPromptDeclinedAt=0 PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=4 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.6 PetInventory100=true PetInventory50=true PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=293392 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0 PetWishCredits=0 PlotNumber=2 PresentsReady=16 SeeCrates=true Snowflakes=770 SnowflakesPrizeClaimed=false SnowflakesTotal=2220 StackCapacity=150 StackMode=Tower StackPacks=10 StarterPackBought=false SteadyIncomePerSecond=1.1223789843749955e+26 SuperFastWax=true ThanksgivingRank=20 ThanksgivingReady=0 TradeRequestsOff=false UpdateLogNew=true VIP=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=37800 WaxStations=24 WaxingCount=7 WrapClaimed=FasterWax WrapReady=FasterWax
+stackBase	2.0341796874999917e+24
+waxes	7	ends in	2373,2414,2425,2444,2456,2508
+status	rolled Boba Butter [Mythic] - not ticked (sold out)	mode	feeding FlamedYou2	pullN	0
+FILE	owed.txt	
+FILE	econ.txt	t=1798114372
+wanted=NebulaSeahorse,StarWhale
+short=
+FILE	pets_off.txt	none
+TRADEFILE	o_oFlame3	Dee	none	with	nil
+  pos	105.42129516601562, 3.5120396614074707, -60.865013122558594
+TRADEFILE	trashgame6o9	trashgame6o9	0	with	nil
+  pos	0, 3.298095703125, -95.58935546875
+TRADEFILE	Trashgame6o9o	Spiked	0	with	nil
+  pos	82.78271484375, 3.52734375, 47.79443359375
+TRADEFILE	FlamedYou2	PremiumCurry	0	with	nil
+  pos	0.001953125, 3.395263671875, 95.588623046875
+TRADEFILE	Lightning_God121	Axilomary	0	with	nil
+  pos	-82.78271484375, 3.273193359375, 47.79443359375
+TRADEFILE	PINKYSAYSG	PINKYSAYSG	0	with	nil
+  pos	-82.78271484375, 3.5282280445098877, -47.79443359375
+mainRoom	0	215	46	MAIN_CAP	200
+GOAL	NebulaSeahorse:0/0/1 Goldfish:0/0/1 Unicorn:0/0/30 Elephant:0/0/1 Goat:0/0/2 Triceratops:0/0/1 Tiger:0/0/1 Jellyfish:0/0/1 Snail:0/0/1 StarWhale:0/0/1 Parrot:0/0/10 Capybara:0/0/2 Kitsune:0/0/1 Eagle:0/0/1 Kangaroo:0/0/1 BobaAxolotl:0/0/1
+
+#1798114434376 trashgame6o9 OK in 0.20s
+trashgame6o9	server	1798114437
+FU.lastBuild ago	313.9919934272766	clock	-1798087902.1462536	dirtyAt	nil	editing	false	quiet	true	inClan	true	dpOff	false	hook	true	orig	true	gameTime	1002
+PLAN	farm/farm+0.574 full/full+0.389
+cur	farm	want	farm	placing	false	held	nil	allBusy	false
+@	GuildPetGifts	socialLuck|4|Dee|Goldfish // socialWax|0.35000000000000003|PremiumCurry|Elephant
+@	PetSocialWax	0.35000000000000003
+@	PetIncomeMult	1
+@	PetExtraRolls	4
+@	PetRollSpeed	0
+@	PetLongWax	0.35000000000000003
+@	PetGlazeBonus	0
+@	PetGlazeUp	0
+@	MoneyMult	2
+@	WaxStations	24
+@	PlotNumber	1
+@	SocialPetDetail	nil
+@	GlazeCharges	nil
+@	GuildPerkGlaze	nil
+@	IncomePerSecond	3.48276123046874e+23
+@	Income	nil
+stackBase	3.160400390624991e+23
+waxes	1	ends in	13677
+status	rolled Icecream Butter [Mythic] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	pullN	86
