@@ -1,0 +1,915 @@
+===== FlamedYou2 =====
+start 00:11:21
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+1167.58	gf	1
+1167.92	cur	glaze
+1201.45	gf	2
+1201.45	FIN	1 worn=glaze gf=2
+1216.46	gf	
+1216.65	FIN	2 worn=glaze gf=-
+1218.38	cur	farm
+1228.73	ROLLBEST	SmoresButter
+1232.12	cur	wax
+1234.07	cur	farm
+1240.58	gf	3
+1240.99	cur	glaze
+1274.53	FIN	3 worn=glaze gf=3
+1274.65	gf	4
+1277.46	FIN	4 worn=glaze gf=4
+1277.65	gf	
+1279.72	cur	farm
+1305.59	gf	14
+1306.05	cur	glaze
+1340.46	gf	10
+1340.65	FIN	14 worn=glaze gf=10
+LOG
+06:52:16 Cat Café Crate is waiting on your stand
+06:52:16 Cat Café Crate is not ticked - leaving it to the game
+06:53:12 COLLECTED (CollectorPart) +$352.75Sp
+06:54:16 Carnival Crate is waiting on your stand
+06:54:16 Carnival Crate is not ticked - leaving it to the game
+06:54:20 help refused for Dee's wax: This wax has lots of help already!
+06:54:37 help refused for Dee's wax: This wax has lots of help already!
+06:55:12 COLLECTED (CollectorPart) +$343.93Sp
+06:56:16 Cat Café Crate is waiting on your stand
+06:56:16 Cat Café Crate is not ticked - leaving it to the game
+06:56:41 help refused for Dee's wax: This wax has lots of help already!
+06:57:12 COLLECTED (CollectorPart) +$352.75Sp
+06:57:23 TEAM v99: FlamedYou2 as alt
+06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+06:58:16 Cat Café Crate is waiting on your stand
+06:58:16 Cat Café Crate is not ticked - leaving it to the game
+06:59:12 COLLECTED (CollectorPart) +$352.75Sp
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:04 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+07:03:08 health: 15 fps, 85 MB (peak 768)
+07:03:51 ADOPTED Nebula Seahorse
+07:06:05 ADOPTED Star Whale
+07:08:02 COLLECTED (CollectorPart) +$6.86Oc
+07:08:04 Cat Café Crate is waiting on your stand
+07:08:04 Cat Café Crate is not ticked - leaving it to the game
+07:08:53 TEAM TRADE with the main: Traded with Dee!
+07:10:02 COLLECTED (CollectorPart) +$229.29Sp
+07:10:04 Cat Café Crate is waiting on your stand
+07:10:04 Cat Café Crate is not ticked - leaving it to the game
+07:10:06 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=1,potion:15:2=3,potion:20:2=3
+07:10:11 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+07:12:02 COLLECTED (CollectorPart) +$235.17Sp
+07:12:05 Cat Café Crate is waiting on your stand
+07:12:05 Cat Café Crate is not ticked - leaving it to the game
+07:14:02 COLLECTED (CollectorPart) +$235.17Sp
+07:14:05 Cat Café Crate is waiting on your stand
+07:14:05 Cat Café Crate is not ticked - leaving it to the game
+07:14:24 HELPED Dee's wax (station 1)
+07:14:26 HELPED trashgame6o9's wax (station 12)
+07:16:03 COLLECTED (CollectorPart) +$235.17Sp
+07:16:05 Carnival Crate is waiting on your stand
+07:16:05 Carnival Crate is not ticked - leaving it to the game
+07:18:03 COLLECTED (CollectorPart) +$235.17Sp
+07:18:06 Cat Café Crate is waiting on your stand
+07:18:06 Cat Café Crate is not ticked - leaving it to the game
+07:19:06 HELPED Dee's wax (station 3)
+07:20:03 COLLECTED (CollectorPart) +$235.17Sp
+07:20:06 Cat Café Crate is waiting on your stand
+07:20:06 Cat Café Crate is not ticked - leaving it to the game
+07:21:25 help refused for Dee's wax: This wax has lots of help already!
+07:21:48 WISH x2 on Star Whale ($5.4Qi)
+07:21:49 WISH x2 on Nebula Seahorse ($6Qi)
+07:21:57 HELPED Dee's wax (station 14)
+07:22:03 COLLECTED (CollectorPart) +$235.17Sp
+07:22:06 Carnival Crate is waiting on your stand
+07:22:06 Carnival Crate is not ticked - leaving it to the game
+07:23:14 HELPED Dee's wax (station 5)
+07:24:04 COLLECTED (CollectorPart) +$235.17Sp
+07:24:06 Cat Café Crate is waiting on your stand
+07:24:06 Cat Café Crate is not ticked - leaving it to the game
+07:24:50 ADOPTED Star Whale
+07:25:03 TEAM TRADE with the main: Traded with Dee!
+07:25:24 TEAM TRADE with the main: Traded with Dee!
+07:26:04 COLLECTED (CollectorPart) +$235.17Sp
+07:26:07 Cat Café Crate is waiting on your stand
+07:26:07 Cat Café Crate is not ticked - leaving it to the game
+07:26:34 TEAM TRADE with the main: Traded with Dee!
+07:28:05 COLLECTED (CollectorPart) +$235.17Sp
+07:28:07 Cat Café Crate is waiting on your stand
+07:28:07 Cat Café Crate is not ticked - leaving it to the game
+07:29:24 HELPED trashgame6o9's wax (station 11)
+07:29:56 HELPED Dee's wax (station 12)
+07:30:05 COLLECTED (CollectorPart) +$229.29Sp
+07:30:07 Carnival Crate is waiting on your stand
+07:30:07 Carnival Crate is not ticked - leaving it to the game
+07:30:47 team: glaze - station 1 finishes soon
+07:30:59 HELPED Dee's wax (station 9)
+07:31:23 wax done on station 1: Dino Nugget Butter, no glaze (stack 150/150)
+07:31:23 INDEX: Dino Nugget Butter is in your Index now
+07:31:38 team: farm
+07:31:38 wax done on station 2: Rainbow Belt Butter, no glaze (stack 150/150)
+07:31:38 INDEX: Rainbow Belt Butter is in your Index now
+07:31:48 ROLL SmoresButter [Sleepover] = TARGET
+07:31:51 BOUGHT Frosted Animal Cookie Butter for $122.07Sp via zap
+07:31:51 team: wax - placing a butter
+07:31:53 WAXED Frosted Animal Cookie Butter #5 at 1 via hold
+07:31:53 INDEX: Frosted Animal Cookie Butter is waxing - it counts once it finishes, not buying it again
+07:31:53 team: farm
+07:31:54 CLAIMED ChristmasPass quest: Wax a Rare or better butter (+90)
+07:31:55 CLAIMED ChristmasPass quest: Wax 2 Epic or better butters (+130)
+07:31:55 CLAIMED ChristmasPass daily quest bonus
+07:31:58 TEAM: claimed 1 Christmas pass rank reward(s)
+07:32:00 team: glaze - station 3 finishes soon
+07:32:05 COLLECTED (CollectorPart) +$213.13Sp
+07:32:08 Cat Café Crate is waiting on your stand
+07:32:09 Cat Café Crate is not ticked - leaving it to the game
+07:32:17 HELPED Dee's wax (station 11)
+07:32:36 wax done on station 3: Rainbow Belt Butter, no glaze (stack 150/150)
+07:32:36 INDEX: Rainbow Belt Butter (Golden) is in your Index now
+07:32:39 team: farm
+07:32:39 GLAZED! Fruity Cereal Butter on station 4 finished glazed (28 glazed now: Golden 27, Choco 1)
+07:32:39 INDEX: Fruity Cereal Butter is in your Index now
+07:33:05 team: glaze - station 14 finishes soon
+07:33:09 health: 15 fps, 767 MB (peak 768)
+07:33:25 CLAIMED ChristmasPass quest: Wax 3 butters (+70)
+
+===== Lightning_God121 =====
+start 00:11:21
+0.00	cur	farm
+0.00	gf	
+0.00	run	true
+1094.05	gf	2
+1094.39	cur	glaze
+1139.86	FIN	2 worn=glaze gf=2
+1140.05	gf	1
+1153.98	gf	
+1153.98	FIN	1 worn=glaze gf=-
+1155.92	cur	farm
+LOG
+06:50:37 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+06:50:39 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+06:50:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+06:51:12 HELPED Dee's wax (station 23)
+06:51:16 COLLECTED (CollectorPart) +$101.71Sp
+06:52:22 Cat Café Crate is waiting on your stand
+06:52:22 Cat Café Crate is not ticked - leaving it to the game
+06:53:16 COLLECTED (CollectorPart) +$101.71Sp
+06:53:48 help refused for trashgame6o9's wax: This wax has lots of help already!
+06:54:20 help refused for Dee's wax: This wax has lots of help already!
+06:54:23 Carnival Crate is waiting on your stand
+06:54:23 Carnival Crate is not ticked - leaving it to the game
+06:54:37 HELPED Dee's wax (station 2)
+06:55:16 COLLECTED (CollectorPart) +$101.71Sp
+06:56:23 Carnival Crate is waiting on your stand
+06:56:23 Carnival Crate is not ticked - leaving it to the game
+06:56:41 HELPED Dee's wax (station 3)
+06:57:17 COLLECTED (CollectorPart) +$101.71Sp
+06:57:23 TEAM v99: Lightning_God121 as alt
+06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+06:58:23 Cat Café Crate is waiting on your stand
+06:58:23 Cat Café Crate is not ticked - leaving it to the game
+06:59:17 COLLECTED (CollectorPart) +$101.71Sp
+07:00:01 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:01:47 WISH x2 on Star Whale ($5.4Qi)
+07:01:48 WISH x3 on Nebula Seahorse ($18Qi)
+07:03:13 health: 15 fps, 348 MB (peak 768)
+07:03:51 ADOPTED Nebula Seahorse
+07:06:05 ADOPTED Star Whale
+07:08:02 COLLECTED (CollectorPart) +$1.99Oc
+07:08:04 Cat Café Crate is waiting on your stand
+07:08:04 Cat Café Crate is not ticked - leaving it to the game
+07:08:19 TEAM TRADE with the main: Traded with Dee!
+07:10:02 COLLECTED (CollectorPart) +$66.11Sp
+07:10:04 Cat Café Crate is waiting on your stand
+07:10:04 Cat Café Crate is not ticked - leaving it to the game
+07:10:11 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+07:12:02 COLLECTED (CollectorPart) +$67.81Sp
+07:12:05 Carnival Crate is waiting on your stand
+07:12:05 Carnival Crate is not ticked - leaving it to the game
+07:14:02 COLLECTED (CollectorPart) +$67.81Sp
+07:14:05 Cat Café Crate is waiting on your stand
+07:14:05 Cat Café Crate is not ticked - leaving it to the game
+07:14:23 HELPED Dee's wax (station 1)
+07:14:25 HELPED trashgame6o9's wax (station 12)
+07:16:02 COLLECTED (CollectorPart) +$67.81Sp
+07:16:05 Carnival Crate is waiting on your stand
+07:16:05 Carnival Crate is not ticked - leaving it to the game
+07:18:02 COLLECTED (CollectorPart) +$67.81Sp
+07:18:05 Carnival Crate is waiting on your stand
+07:18:05 Carnival Crate is not ticked - leaving it to the game
+07:19:01 HELPED Dee's wax (station 8)
+07:19:48 HELPED Dee's wax (station 4)
+07:20:03 COLLECTED (CollectorPart) +$67.81Sp
+07:20:05 HELPED Dee's wax (station 10)
+07:20:05 Cat Café Crate is waiting on your stand
+07:20:05 Cat Café Crate is not ticked - leaving it to the game
+07:21:24 HELPED Dee's wax (station 7)
+07:21:48 WISH x5 on Star Whale ($145.8Qi)
+07:21:56 HELPED Dee's wax (station 14)
+07:22:03 COLLECTED (CollectorPart) +$66.11Sp
+07:22:05 Cat Café Crate is waiting on your stand
+07:22:05 Cat Café Crate is not ticked - leaving it to the game
+07:23:15 HELPED Dee's wax (station 5)
+07:24:03 COLLECTED (CollectorPart) +$67.81Sp
+07:24:05 Cat Café Crate is waiting on your stand
+07:24:06 Cat Café Crate is not ticked - leaving it to the game
+07:24:50 ADOPTED Star Whale
+07:25:37 TEAM TRADE with the main: Traded with Dee!
+07:26:03 COLLECTED (CollectorPart) +$67.81Sp
+07:26:06 Cat Café Crate is waiting on your stand
+07:26:06 Cat Café Crate is not ticked - leaving it to the game
+07:28:03 COLLECTED (CollectorPart) +$67.81Sp
+07:28:07 Carnival Crate is waiting on your stand
+07:28:07 Carnival Crate is not ticked - leaving it to the game
+07:29:24 HELPED trashgame6o9's wax (station 11)
+07:29:34 team: glaze - station 2 finishes soon
+07:29:56 HELPED Dee's wax (station 12)
+07:30:03 COLLECTED (CollectorPart) +$63.85Sp
+07:30:08 Cat Café Crate is waiting on your stand
+07:30:08 Cat Café Crate is not ticked - leaving it to the game
+07:30:22 wax done on station 2: S'mores Butter, no glaze (stack 150/150)
+07:30:22 INDEX: S'mores Butter (Golden) is in your Index now
+07:30:22 INDEX: S'mores Butter is in your Index now
+07:30:31 CLAIMED ChristmasPass quest: Wax a Legendary or better butter (+150)
+07:30:34 TEAM: claimed 1 Christmas pass rank reward(s)
+07:30:34 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+07:30:36 team: farm
+07:30:36 GLAZED! Rainbow Belt Butter on station 1 finished glazed (26 glazed now: Golden 22, Brûlée 2, Choco 2)
+07:30:36 INDEX: Rainbow Belt Butter is in your Index now
+07:30:59 help refused for Dee's wax: This wax has lots of help already!
+07:32:01 CLAIMED ChristmasPass quest: Wax 2 Epic or better butters (+130)
+07:32:02 CLAIMED ChristmasPass daily quest bonus
+07:32:03 COLLECTED (CollectorPart) +$81.93Sp
+07:32:06 TEAM: claimed 1 Christmas pass rank reward(s)
+07:32:07 Cat Café Crate is waiting on your stand
+07:32:07 Cat Café Crate is not ticked - leaving it to the game
+07:32:17 help refused for Dee's wax: This wax has lots of help already!
+07:33:14 health: 15 fps, 757 MB (peak 768)
+07:33:21 HELPED Dee's wax (station 16)
+
+===== PINKYSAYSG =====
+start 00:11:21
+0.00	cur	farm
+0.00	gf	
+0.00	run	true
+LOG
+06:46:31 Cat Café Crate is not ticked - leaving it to the game
+06:46:38 HELPED Dee's wax (station 21)
+06:47:27 COLLECTED (CollectorPart) +$119.3Sp
+06:48:31 Cat Café Crate is waiting on your stand
+06:48:31 Cat Café Crate is not ticked - leaving it to the game
+06:49:27 COLLECTED (CollectorPart) +$122.36Sp
+06:50:26 TEAM v98: PINKYSAYSG as alt
+06:50:27 TEAM: gift reveal blocked (0 game listener(s) off)
+06:50:28 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+06:50:30 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+06:50:31 Cat Café Crate is waiting on your stand
+06:50:31 Cat Café Crate is not ticked - leaving it to the game
+06:50:31 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+06:50:33 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+06:50:35 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+06:50:36 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+06:50:38 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+06:50:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+06:51:27 COLLECTED (CollectorPart) +$122.36Sp
+06:52:32 Cat Café Crate is waiting on your stand
+06:52:32 Cat Café Crate is not ticked - leaving it to the game
+06:52:38 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+06:53:27 COLLECTED (CollectorPart) +$122.36Sp
+06:53:48 HELPED trashgame6o9's wax (station 6)
+06:54:20 HELPED Dee's wax (station 1)
+06:54:32 Cat Café Crate is waiting on your stand
+06:54:32 Cat Café Crate is not ticked - leaving it to the game
+06:55:28 COLLECTED (CollectorPart) +$122.36Sp
+06:55:38 HELPED Dee's wax (station 8)
+06:56:33 Cat Café Crate is waiting on your stand
+06:56:33 Cat Café Crate is not ticked - leaving it to the game
+06:56:41 HELPED Dee's wax (station 3)
+06:57:23 TEAM v99: PINKYSAYSG as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:57:28 COLLECTED (CollectorPart) +$122.36Sp
+06:58:33 Carnival Crate is waiting on your stand
+06:58:33 Carnival Crate is not ticked - leaving it to the game
+06:59:28 COLLECTED (CollectorPart) +$122.36Sp
+07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:01:47 WISHED for Star Whale ($1.8Qi)
+07:01:48 WISH x2 on Nebula Seahorse ($6Qi)
+07:03:25 health: 15 fps, 381 MB (peak 768)
+07:03:51 ADOPTED Nebula Seahorse
+07:06:06 ADOPTED Star Whale
+07:08:02 COLLECTED (CollectorPart) +$2.42Oc
+07:08:04 Cat Café Crate is waiting on your stand
+07:08:04 Cat Café Crate is not ticked - leaving it to the game
+07:08:40 TEAM TRADE with the main: Traded with Dee!
+07:10:02 COLLECTED (CollectorPart) +$81.58Sp
+07:10:05 Cat Café Crate is waiting on your stand
+07:10:05 Cat Café Crate is not ticked - leaving it to the game
+07:12:02 COLLECTED (CollectorPart) +$79.54Sp
+07:12:05 Cat Café Crate is waiting on your stand
+07:12:05 Cat Café Crate is not ticked - leaving it to the game
+07:14:02 COLLECTED (CollectorPart) +$81.58Sp
+07:14:05 Carnival Crate is waiting on your stand
+07:14:05 Carnival Crate is not ticked - leaving it to the game
+07:14:25 HELPED trashgame6o9's wax (station 12)
+07:16:02 COLLECTED (CollectorPart) +$81.58Sp
+07:16:05 Cat Café Crate is waiting on your stand
+07:16:05 Cat Café Crate is not ticked - leaving it to the game
+07:18:02 COLLECTED (CollectorPart) +$81.58Sp
+07:18:05 Cat Café Crate is waiting on your stand
+07:18:05 Cat Café Crate is not ticked - leaving it to the game
+07:19:04 HELPED Dee's wax (station 3)
+07:20:02 COLLECTED (CollectorPart) +$81.58Sp
+07:20:05 Carnival Crate is waiting on your stand
+07:20:05 Carnival Crate is not ticked - leaving it to the game
+07:20:08 HELPED Dee's wax (station 10)
+07:21:48 WISH x2 on Star Whale ($5.4Qi)
+07:21:49 WISH x2 on Nebula Seahorse ($6Qi)
+07:21:57 help refused for Dee's wax: This wax has lots of help already!
+07:22:03 COLLECTED (CollectorPart) +$79.54Sp
+07:22:05 Carnival Crate is waiting on your stand
+07:22:05 Carnival Crate is not ticked - leaving it to the game
+07:24:03 COLLECTED (CollectorPart) +$81.58Sp
+07:24:05 Cat Café Crate is waiting on your stand
+07:24:05 Cat Café Crate is not ticked - leaving it to the game
+07:24:50 ADOPTED Star Whale
+07:25:49 TEAM TRADE with the main: Traded with Dee!
+07:26:03 COLLECTED (CollectorPart) +$81.58Sp
+07:26:06 Cat Café Crate is waiting on your stand
+07:26:06 Cat Café Crate is not ticked - leaving it to the game
+07:26:49 HELPED trashgame6o9's wax (station 9)
+07:28:03 COLLECTED (CollectorPart) +$81.58Sp
+07:28:06 Cat Café Crate is waiting on your stand
+07:28:06 Cat Café Crate is not ticked - leaving it to the game
+07:28:13 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+07:28:52 HELPED Dee's wax (station 6)
+07:29:25 help refused for trashgame6o9's wax: This wax has lots of help already!
+07:30:04 COLLECTED (CollectorPart) +$81.58Sp
+07:30:07 Cat Café Crate is waiting on your stand
+07:30:07 Cat Café Crate is not ticked - leaving it to the game
+07:30:58 HELPED Dee's wax (station 9)
+07:32:05 COLLECTED (CollectorPart) +$76.41Sp
+07:32:06 Carnival Crate is waiting on your stand
+07:32:06 Carnival Crate is not ticked - leaving it to the game
+07:32:16 HELPED Dee's wax (station 11)
+07:33:25 health: 15 fps, 521 MB (peak 768)
+
+===== Trashgame6o9o =====
+start 00:11:21
+0.02	cur	farm
+0.02	gf	
+0.02	run	true
+LOG
+06:50:13 Cat Café Crate is not ticked - leaving it to the game
+06:50:19 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+06:50:26 TEAM v98: Trashgame6o9o as alt
+06:50:27 TEAM: gift reveal blocked (0 game listener(s) off)
+06:50:28 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+06:50:30 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+06:50:32 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+06:50:33 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+06:50:35 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+06:50:36 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+06:50:38 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+06:50:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+06:50:49 COLLECTED (CollectorPart) +$59.36Sp
+06:52:13 Cat Café Crate is waiting on your stand
+06:52:13 Cat Café Crate is not ticked - leaving it to the game
+06:52:20 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+06:52:49 COLLECTED (CollectorPart) +$59.36Sp
+06:53:42 HELPED trashgame6o9's wax (station 6)
+06:54:13 Cat Café Crate is waiting on your stand
+06:54:13 HELPED Dee's wax (station 1)
+06:54:14 Cat Café Crate is not ticked - leaving it to the game
+06:54:31 HELPED Dee's wax (station 2)
+06:54:49 COLLECTED (CollectorPart) +$59.36Sp
+06:55:33 HELPED Dee's wax (station 8)
+06:56:13 Carnival Crate is waiting on your stand
+06:56:13 Carnival Crate is not ticked - leaving it to the game
+06:56:36 HELPED Dee's wax (station 3)
+06:56:49 COLLECTED (CollectorPart) +$59.36Sp
+06:57:23 TEAM v99: Trashgame6o9o as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:57:24 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1
+06:58:13 Carnival Crate is waiting on your stand
+06:58:13 Carnival Crate is not ticked - leaving it to the game
+06:58:49 COLLECTED (CollectorPart) +$57.88Sp
+07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:46 health: 15 fps, 478 MB (peak 707)
+07:01:47 WISH x2 on Star Whale ($5.4Qi)
+07:01:48 WISH x3 on Nebula Seahorse ($18Qi)
+07:03:51 ADOPTED Nebula Seahorse
+07:06:06 ADOPTED Star Whale
+07:08:02 COLLECTED (CollectorPart) +$1.05Oc
+07:08:04 Cat Café Crate is waiting on your stand
+07:08:04 Cat Café Crate is not ticked - leaving it to the game
+07:09:21 TEAM TRADE with the main: Traded with Dee!
+07:10:02 COLLECTED (CollectorPart) +$38.58Sp
+07:10:04 Cat Café Crate is waiting on your stand
+07:10:04 Cat Café Crate is not ticked - leaving it to the game
+07:12:02 COLLECTED (CollectorPart) +$39.57Sp
+07:12:05 Carnival Crate is waiting on your stand
+07:12:05 Carnival Crate is not ticked - leaving it to the game
+07:14:02 COLLECTED (CollectorPart) +$39.57Sp
+07:14:05 Cat Café Crate is waiting on your stand
+07:14:05 Cat Café Crate is not ticked - leaving it to the game
+07:14:11 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+07:14:24 help refused for Dee's wax: This wax has lots of help already!
+07:14:26 help refused for trashgame6o9's wax: This wax has lots of help already!
+07:16:03 COLLECTED (CollectorPart) +$39.57Sp
+07:16:05 Cat Café Crate is waiting on your stand
+07:16:05 Cat Café Crate is not ticked - leaving it to the game
+07:18:03 COLLECTED (CollectorPart) +$39.57Sp
+07:18:06 Carnival Crate is waiting on your stand
+07:18:06 Carnival Crate is not ticked - leaving it to the game
+07:19:03 HELPED Dee's wax (station 8)
+07:19:04 HELPED Dee's wax (station 3)
+07:19:51 HELPED Dee's wax (station 4)
+07:20:03 COLLECTED (CollectorPart) +$39.57Sp
+07:20:06 Carnival Crate is waiting on your stand
+07:20:06 Carnival Crate is not ticked - leaving it to the game
+07:21:25 HELPED Dee's wax (station 7)
+07:21:48 WISHED for Star Whale ($1.8Qi)
+07:21:48 WISHED for Nebula Seahorse ($2Qi)
+07:21:57 help refused for Dee's wax: This wax has lots of help already!
+07:22:03 COLLECTED (CollectorPart) +$39.57Sp
+07:22:06 Cat Café Crate is waiting on your stand
+07:22:06 Cat Café Crate is not ticked - leaving it to the game
+07:23:15 help refused for Dee's wax: This wax has lots of help already!
+07:24:04 COLLECTED (CollectorPart) +$39.57Sp
+07:24:06 Carnival Crate is waiting on your stand
+07:24:06 Carnival Crate is not ticked - leaving it to the game
+07:24:50 ADOPTED Star Whale
+07:26:04 COLLECTED (CollectorPart) +$38.58Sp
+07:26:09 TEAM TRADE with the main: Traded with Dee!
+07:26:11 Cat Café Crate is waiting on your stand
+07:26:11 Cat Café Crate is not ticked - leaving it to the game
+07:26:51 HELPED trashgame6o9's wax (station 9)
+07:28:04 COLLECTED (CollectorPart) +$39.57Sp
+07:28:10 Cat Café Crate is waiting on your stand
+07:28:10 Cat Café Crate is not ticked - leaving it to the game
+07:28:39 HELPED Dee's wax (station 6)
+07:30:04 COLLECTED (CollectorPart) +$39.57Sp
+07:30:11 Cat Café Crate is waiting on your stand
+07:30:11 Cat Café Crate is not ticked - leaving it to the game
+07:30:47 health: 15 fps, 570 MB (peak 738)
+07:32:00 HELPED PremiumCurry's wax (station 1)
+07:32:04 COLLECTED (CollectorPart) +$37.07Sp
+07:32:11 Carnival Crate is waiting on your stand
+07:32:11 Carnival Crate is not ticked - leaving it to the game
+07:32:17 HELPED Dee's wax (station 11)
+07:33:20 HELPED Dee's wax (station 16)
+
+===== o_oFlame3 =====
+start 00:11:21
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+0.01	busy	
+0.01	held	
+0.01	aro	true
+52.67	gf	1
+53.14	cur	glaze
+56.40	busy	opening crate...
+58.53	busy	
+59.74	busy	selling...
+59.74	held	SmoresButter
+59.84	busy	
+59.84	held	
+86.73	gf	
+86.86	FIN	1 worn=glaze gf=-
+88.73	cur	farm
+138.07	ROLLBEST	FrostedAnimalCookieButter
+139.28	busy	buying...
+139.60	gf	8
+140.00	cur	glaze
+140.28	busy	
+140.28	held	FrostedAnimalCookieButter
+173.73	gf	
+173.81	FIN	8 worn=glaze gf=-
+175.33	busy	waxing...
+175.73	cur	wax
+176.08	busy	
+176.08	held	
+176.86	cur	farm
+201.86	gf	3
+202.33	cur	glaze
+235.67	FIN	3 worn=glaze gf=3
+235.73	gf	
+237.73	cur	farm
+402.66	busy	collecting money...
+403.93	busy	
+415.53	busy	opening crate...
+417.59	busy	
+418.97	busy	selling...
+418.97	held	RainbowBeltButter
+419.14	busy	
+419.14	held	
+447.40	ROLLBEST	FrostedAnimalCookieButter
+448.74	busy	buying...
+449.60	held	FrostedAnimalCookieButter
+449.68	busy	
+449.79	busy	waxing...
+450.21	cur	wax
+451.81	busy	
+451.81	held	
+452.46	cur	farm
+458.06	ROLLBEST	FrostedAnimalCookieButter
+459.26	busy	buying...
+459.95	busy	
+459.95	held	FrostedAnimalCookieButter
+460.06	busy	waxing...
+460.39	cur	wax
+462.01	held	
+462.06	busy	
+462.59	cur	farm
+497.81	ROLLBEST	FrostedAnimalCookieButter
+498.99	busy	buying...
+499.90	busy	
+499.90	held	FrostedAnimalCookieButter
+500.06	busy	waxing...
+500.47	cur	wax
+502.14	busy	
+502.14	held	
+502.73	cur	farm
+515.26	ROLLBEST	FrostedAnimalCookieButter
+516.52	busy	buying...
+517.19	busy	
+517.19	held	FrostedAnimalCookieButter
+517.32	busy	waxing...
+517.79	cur	wax
+519.41	busy	
+519.41	held	
+519.86	cur	farm
+535.09	busy	opening crate...
+537.26	busy	
+538.48	busy	selling...
+538.48	held	RainbowBeltButter
+538.61	held	
+538.66	busy	
+588.59	ROLLBEST	FrostedAnimalCookieButter
+589.79	busy	buying...
+590.65	held	FrostedAnimalCookieButter
+590.68	busy	
+590.79	busy	waxing...
+591.12	cur	wax
+591.47	held	
+591.53	busy	
+592.32	cur	farm
+622.26	ROLLBEST	FrostedAnimalCookieButter
+623.52	busy	buying...
+624.34	held	FrostedAnimalCookieButter
+624.41	busy	
+624.52	busy	waxing...
+624.72	cur	wax
+626.48	busy	
+626.48	held	
+626.92	cur	farm
+655.53	busy	opening crate...
+657.68	busy	
+658.97	held	RainbowBeltButter
+658.99	busy	selling...
+659.07	busy	
+659.07	held	
+700.86	ROLLBEST	FrostedAnimalCookieButter
+701.99	busy	buying...
+702.66	busy	
+702.66	held	FrostedAnimalCookieButter
+702.84	busy	waxing...
+703.13	cur	wax
+703.42	busy	
+703.42	held	
+704.32	cur	farm
+774.95	busy	opening crate...
+777.06	busy	
+778.34	held	RainbowBeltButter
+778.43	busy	selling...
+778.60	busy	
+778.60	held	
+813.99	run	false
+823.59	run	true
+834.73	run	false
+843.87	run	true
+846.87	run	false
+857.05	run	true
+859.14	run	false
+869.19	run	true
+879.54	run	false
+889.52	run	true
+892.00	run	false
+901.99	run	true
+902.12	busy	opening crate...
+904.25	busy	
+904.40	run	false
+905.57	held	RainbowBeltButter
+913.99	run	true
+913.99	busy	selling...
+914.14	busy	
+914.14	held	
+929.32	busy	helping a wax...
+929.80	busy	
+1002.80	busy	collecting money...
+1004.06	busy	
+1019.27	busy	opening crate...
+1021.32	busy	
+1022.71	busy	selling...
+1022.71	held	RainbowBeltButter
+1022.80	busy	
+1022.80	held	
+1034.72	ROLLBEST	FrostedAnimalCookieButter
+1035.99	busy	buying...
+1036.68	busy	
+1036.68	held	FrostedAnimalCookieButter
+1036.80	busy	waxing...
+1037.12	cur	wax
+1038.60	busy	
+1038.60	held	
+1039.13	cur	farm
+1083.86	busy	helping a wax...
+1084.26	busy	
+1102.74	ROLLBEST	FrostedAnimalCookieButter
+1103.86	busy	buying...
+1104.68	busy	
+1104.68	held	FrostedAnimalCookieButter
+1104.79	busy	waxing...
+1105.18	cur	wax
+1106.93	busy	
+1106.93	held	
+1107.39	cur	farm
+1161.80	ROLLBEST	FrostedAnimalCookieButter
+1163.13	busy	buying...
+1163.79	busy	
+1163.79	held	FrostedAnimalCookieButter
+1163.92	busy	waxing...
+1164.32	cur	wax
+1165.87	busy	
+1165.87	held	
+1166.25	cur	farm
+1236.25	busy	helping a wax...
+1236.65	busy	
+1250.53	ROLLBEST	FrostedAnimalCookieButter
+1251.65	busy	buying...
+1252.55	busy	
+1252.55	held	FrostedAnimalCookieButter
+1252.66	busy	waxing...
+1253.12	cur	wax
+1255.00	busy	
+1255.00	held	
+1255.65	cur	farm
+1258.21	busy	opening crate...
+1260.32	busy	
+1261.63	busy	selling...
+1261.63	held	RainbowBeltButter
+1261.73	busy	
+1261.73	held	
+1315.59	ROLLBEST	FrostedAnimalCookieButter
+1316.80	busy	buying...
+1317.57	busy	
+1317.57	held	FrostedAnimalCookieButter
+1317.68	busy	waxing...
+1317.99	cur	wax
+1319.53	busy	
+1319.53	held	
+1320.12	cur	farm
+LOG
+07:10:15 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:10:18 SOLD Dino Nugget Butter
+07:12:13 team: glaze - station 1 finishes soon
+07:12:16 Sleepover Crate is waiting on your stand
+07:12:17 OPENED Sleepover Crate -> Frosted Animal Cookie Butter (no window)
+07:12:20 SOLD Frosted Animal Cookie Butter
+07:12:49 team: farm
+07:12:49 wax done on station 1: Rainbow Belt Butter, no glaze (stack 150/150)
+07:13:38 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:13:40 team: glaze - station 8 finishes soon
+07:13:40 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:14:16 team: wax - placing a butter
+07:14:16 Cat Café Crate is waiting on your stand
+07:14:16 wax done on station 8: Rainbow Belt Butter, no glaze (stack 150/150)
+07:14:16 WAXED Rainbow Belt Butter #14 at 1 via hold
+07:14:16 Cat Café Crate is not ticked - leaving it to the game
+07:14:17 team: farm
+07:14:42 team: glaze - station 3 finishes soon
+07:15:18 team: farm
+07:15:18 wax done on station 3: Rainbow Belt Butter, no glaze (stack 150/150)
+07:16:15 Cat Café Crate is waiting on your stand
+07:16:15 Cat Café Crate is not ticked - leaving it to the game
+07:18:04 COLLECTED (CollectorPart) +$249.18Oc
+07:18:16 Sleepover Crate is waiting on your stand
+07:18:16 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:18:19 SOLD Dino Nugget Butter
+07:18:48 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:18:50 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:18:50 team: wax - placing a butter
+07:18:52 WAXED Rainbow Belt Butter #15 at 8 via zap
+07:18:52 team: farm
+07:18:58 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:19:00 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:19:00 team: wax - placing a butter
+07:19:02 WAXED Rainbow Belt Butter #16 at 3 via hold
+07:19:02 team: farm
+07:19:38 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:19:40 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:19:40 team: wax - placing a butter
+07:19:42 WAXED Rainbow Belt Butter #17 at 4 via zap
+07:19:43 team: farm
+07:19:55 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:19:57 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:19:58 team: wax - placing a butter
+07:20:00 WAXED Rainbow Belt Butter #18 at 10 via hold
+07:20:00 team: farm
+07:20:15 Sleepover Crate is waiting on your stand
+07:20:16 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:20:19 SOLD Dino Nugget Butter
+07:21:09 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:21:11 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:21:11 team: wax - placing a butter
+07:21:12 WAXED Rainbow Belt Butter #19 at 7 via hold
+07:21:12 team: farm
+07:21:42 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:21:45 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:21:45 team: wax - placing a butter
+07:21:47 WAXED Rainbow Belt Butter #20 at 14 via zap
+07:21:47 team: farm
+07:21:48 WISH x2 on Star Whale ($5.4Qi)
+07:21:49 WISH x2 on Nebula Seahorse ($6Qi)
+07:22:16 Sleepover Crate is waiting on your stand
+07:22:16 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:22:19 SOLD Dino Nugget Butter
+07:23:01 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:23:03 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:23:03 team: wax - placing a butter
+07:23:04 WAXED Rainbow Belt Butter #21 at 5 via zap
+07:23:04 team: farm
+07:24:15 Sleepover Crate is waiting on your stand
+07:24:16 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:24:19 SOLD Dino Nugget Butter
+07:24:49 ADOPTED Star Whale
+07:25:04 TEAM TRADE with FlamedYou2: got 0, gave 1
+07:25:07 TEAM FUSE: 3 Star Whale -> Big Star Whale (copies from the team)
+07:25:24 TEAM TRADE with FlamedYou2: got 1, gave 0
+07:25:37 TEAM TRADE with Lightning_God121: got 1, gave 0
+07:25:49 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+07:25:51 TEAM FUSE: 3 Star Whale -> Big Star Whale (copies from the team)
+07:26:10 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+07:26:15 Sleepover Crate is waiting on your stand
+07:26:22 TEAM TRADE with trashgame6o9: got 1, gave 0
+07:26:23 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:26:34 TEAM TRADE with FlamedYou2: got 0, gave 1
+07:26:34 SOLD Dino Nugget Butter
+07:26:50 HELPED trashgame6o9's wax (station 9)
+07:28:04 COLLECTED (CollectorPart) +$283.6Oc
+07:28:15 Sleepover Crate is waiting on your stand
+07:28:19 Sleepover Crate found waiting on your stand
+07:28:20 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:28:23 SOLD Dino Nugget Butter
+07:28:35 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:28:37 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:28:37 team: wax - placing a butter
+07:28:39 WAXED Rainbow Belt Butter #22 at 6 via hold
+07:28:39 team: farm
+07:29:24 HELPED trashgame6o9's wax (station 11)
+07:29:43 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:29:45 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:29:45 team: wax - placing a butter
+07:29:47 WAXED Rainbow Belt Butter #23 at 12 via zap
+07:29:47 team: farm
+07:30:16 Cat Café Crate is waiting on your stand
+07:30:16 Cat Café Crate is not ticked - leaving it to the game
+07:30:42 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:30:44 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:30:44 team: wax - placing a butter
+07:30:46 WAXED Rainbow Belt Butter #24 at 9 via hold
+07:30:46 team: farm
+07:31:57 HELPED PremiumCurry's wax (station 1)
+07:32:11 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:32:13 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:32:13 team: wax - placing a butter
+07:32:15 WAXED Rainbow Belt Butter #25 at 11 via zap
+07:32:15 team: farm
+07:32:18 Sleepover Crate is waiting on your stand
+07:32:19 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+07:32:22 SOLD Dino Nugget Butter
+07:33:04 health: 15 fps, 767 MB (peak 768)
+07:33:16 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:33:18 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:33:18 team: wax - placing a butter
+07:33:20 WAXED Rainbow Belt Butter #26 at 16 via hold
+07:33:20 team: farm
+
+===== trashgame6o9 =====
+start 00:11:20
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+177.80	ROLLBEST	FrostedAnimalCookieButter
+180.80	cur	Taem
+181.13	cur	wax
+183.33	cur	farm
+919.79	ROLLBEST	FrostedAnimalCookieButter
+921.86	run	false
+922.72	cur	Taem
+922.72	run	true
+923.06	cur	wax
+925.32	cur	farm
+1078.66	ROLLBEST	FrostedAnimalCookieButter
+1080.39	cur	Taem
+1080.72	cur	wax
+1082.65	cur	farm
+LOG
+06:53:35 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+06:53:37 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+06:53:37 team: wax - placing a butter
+06:53:39 WAXED Rainbow Belt Butter #5 at 6 via hold
+06:53:39 team: farm
+06:54:16 Cat Café Crate is waiting on your stand
+06:54:16 Cat Café Crate is not ticked - leaving it to the game
+06:54:19 HELPED Dee's wax (station 1)
+06:54:36 HELPED Dee's wax (station 2)
+06:55:22 COLLECTED (CollectorPart) +$116.75Sp
+06:55:39 HELPED Dee's wax (station 8)
+06:56:16 Cat Café Crate is waiting on your stand
+06:56:16 Cat Café Crate is not ticked - leaving it to the game
+06:57:22 COLLECTED (CollectorPart) +$117.86Sp
+06:57:24 TEAM v99: trashgame6o9 as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:58:16 Sleepover Crate is waiting on your stand
+06:58:16 Sleepover Crate is not ticked - leaving it to the game
+06:59:22 COLLECTED (CollectorPart) +$117.86Sp
+07:00:05 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:05 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
+07:01:47 WISH x4 on Star Whale ($48.6Qi)
+07:03:19 health: 15 fps, 364 MB (peak 768)
+07:03:52 ADOPTED Nebula Seahorse
+07:06:05 ADOPTED Star Whale
+07:08:02 COLLECTED (CollectorPart) +$2.31Oc
+07:08:04 Sleepover Crate is waiting on your stand
+07:08:04 Sleepover Crate is not ticked - leaving it to the game
+07:09:42 TEAM TRADE with the main: Traded with Dee!
+07:10:02 COLLECTED (CollectorPart) +$76.61Sp
+07:10:04 Cat Café Crate is waiting on your stand
+07:10:04 Cat Café Crate is not ticked - leaving it to the game
+07:12:02 COLLECTED (CollectorPart) +$78.57Sp
+07:12:04 Sleepover Crate is waiting on your stand
+07:12:04 Sleepover Crate is not ticked - leaving it to the game
+07:14:02 COLLECTED (CollectorPart) +$78.57Sp
+07:14:04 Sleepover Crate is waiting on your stand
+07:14:04 Sleepover Crate is not ticked - leaving it to the game
+07:14:18 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:14:20 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:14:21 team: wax - placing a butter
+07:14:23 WAXED Rainbow Belt Butter #6 at 12 via hold
+07:14:23 team: farm
+07:14:23 HELPED Dee's wax (station 1)
+07:16:03 COLLECTED (CollectorPart) +$77.83Sp
+07:16:04 Sleepover Crate is waiting on your stand
+07:16:04 Sleepover Crate is not ticked - leaving it to the game
+07:18:03 COLLECTED (CollectorPart) +$78.57Sp
+07:18:04 Sleepover Crate is waiting on your stand
+07:18:04 Sleepover Crate is not ticked - leaving it to the game
+07:18:59 HELPED Dee's wax (station 8)
+07:19:47 HELPED Dee's wax (station 4)
+07:20:03 COLLECTED (CollectorPart) +$78.57Sp
+07:20:03 HELPED Dee's wax (station 10)
+07:20:05 Sleepover Crate is waiting on your stand
+07:20:05 Sleepover Crate is not ticked - leaving it to the game
+07:21:22 HELPED Dee's wax (station 7)
+07:21:49 WISH x5 on Nebula Seahorse ($162Qi)
+07:21:54 HELPED Dee's wax (station 14)
+07:22:03 COLLECTED (CollectorPart) +$78.57Sp
+07:22:06 Cat Café Crate is waiting on your stand
+07:22:06 Cat Café Crate is not ticked - leaving it to the game
+07:23:13 HELPED Dee's wax (station 5)
+07:24:03 COLLECTED (CollectorPart) +$76.61Sp
+07:24:06 Sleepover Crate is waiting on your stand
+07:24:06 Sleepover Crate is not ticked - leaving it to the game
+07:24:50 ADOPTED Star Whale
+07:26:03 COLLECTED (CollectorPart) +$78.57Sp
+07:26:05 Sleepover Crate is waiting on your stand
+07:26:05 Sleepover Crate is not ticked - leaving it to the game
+07:26:22 TEAM TRADE with the main: Traded with Dee!
+07:26:40 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:26:42 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+07:26:43 team: wax - placing a butter
+07:26:45 WAXED Rainbow Belt Butter #7 at 9 via zap
+07:26:45 team: farm
+07:28:03 COLLECTED (CollectorPart) +$77.83Sp
+07:28:06 Cat Café Crate is waiting on your stand
+07:28:06 Cat Café Crate is not ticked - leaving it to the game
+07:28:50 HELPED Dee's wax (station 6)
+07:29:18 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+07:29:20 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+07:29:20 team: wax - placing a butter
+07:29:22 WAXED Rainbow Belt Butter #8 at 11 via hold
+07:29:22 team: farm
+07:29:53 HELPED Dee's wax (station 12)
+07:30:03 COLLECTED (CollectorPart) +$78.57Sp
+07:30:06 Sleepover Crate is waiting on your stand
+07:30:06 Sleepover Crate is not ticked - leaving it to the game
+07:30:56 HELPED Dee's wax (station 9)
+07:31:58 HELPED PremiumCurry's wax (station 1)
+07:32:04 COLLECTED (CollectorPart) +$73.6Sp
+07:32:07 Sleepover Crate is waiting on your stand
+07:32:07 Sleepover Crate is not ticked - leaving it to the game
+07:33:19 health: 15 fps, 353 MB (peak 768)
+07:33:31 HELPED Dee's wax (station 16)
