@@ -1,10 +1,12 @@
---id:1798117640596
---to:o_oFlame3,FlamedYou2
-local G=getgenv() local T,SAB=G.SAB_TEAM,G.SAB local LP=game.Players.LocalPlayer
-local ns=workspace:FindFirstChild("NightSeats") local ends={}
-for _,o in ipairs({workspace,game.ReplicatedStorage,game.Lighting}) do for k,v in pairs(o:GetAttributes()) do if tostring(k):find("ight") or tostring(k):find("amp") or tostring(k):find("eather") then ends[#ends+1]=k.."="..tostring(v) end end end
-print(B.me,os.date("%H:%M:%S"),"fire",tostring(ns~=nil),"camp",tostring(T.campFirst),"seat",tostring(SAB.CF.seat()~=nil),"ARon",tostring(LP:GetAttribute("AutoRollOn")),"paused",tostring(LP:GetAttribute("AutoRollPaused")),"boost",tostring(LP:GetAttribute("CampfireBoost")),"waxing",tostring(LP:GetAttribute("WaxingCount")),"attrs",table.concat(ends,","))
-local seen,last,n={},nil,0 local t0=os.clock() local fire=ns~=nil local fend
-while os.clock()-t0<50 do local p=T.padName() if p~=last then last=p n=n+1 seen[#seen+1]=("%.0f:%s"):format(os.clock()-t0,tostring(p):gsub("Butter","")) end if fire and not workspace:FindFirstChild("NightSeats") then fire=false fend=os.date("%H:%M:%S") end task.wait(0.2) end
-print(" pad changes",n,"fire ended",tostring(fend),"now",os.date("%H:%M:%S"),"seat",tostring(SAB.CF.seat()~=nil),table.concat(seen," "):sub(1,700))
-print(" dp",T.dp.pulls,"paused",tostring(LP:GetAttribute("AutoRollPaused")),"reason",tostring(SAB.S.reason))
+--id:1798117704112
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local W = getgenv().LOGREV local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+if not W then print(B.me, "no recorder") return end
+local L = {}
+local function h(n, t) local o = {} for i = 0, 60 do if t[i] then o[#o + 1] = (i / 10) .. ":" .. t[i] end end L[#L + 1] = n .. " n=" .. (t.n or 0) .. " avg=" .. string.format("%.3f", (t.s or 0) / math.max(1, t.n or 0)) .. " max=" .. string.format("%.1f", t.hi or 0) .. " [" .. table.concat(o, " ") .. "]" end
+L[#L + 1] = "sec " .. math.floor(tick() - W.t0) .. " frame " .. string.format("%.4f", W.dt.s / math.max(1, W.dt.n)) .. " worst " .. string.format("%.2f", W.dt.hi) .. " rolls " .. SAB.S.rolls .. " pulls " .. tostring(T.dp and T.dp.pulls) .. " lua " .. math.floor(gcinfo()) .. " run " .. tostring(SAB.S.running) .. " " .. tostring(SAB.S.reason)
+h("ENABLED->PULL", W.gaps) h("PULL CYCLE", W.cyc) h("ROLL GAP", W.roll)
+for k, e in pairs(W.inc) do L[#L + 1] = ("INC %s n=%d avg=%.4g last=%.4g"):format(k, e.n, e.s / math.max(1, e.n), e.last or 0) end
+print(B.me .. "\n" .. table.concat(L, "\n"))
+local o = {} for _, e in ipairs(W.ev) do o[#o + 1] = ("%.2f\t%s\t%s"):format(e[1], e[2], tostring(e[3])) end
+B.post("ev", table.concat(o, "\n"))
