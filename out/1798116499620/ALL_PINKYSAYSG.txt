@@ -1,0 +1,8 @@
+#1798116499620 FlamedYou2 OK in 0.14s
+FlamedYou2	entries	150	MooncakeButter=150	| glazed	Golden=26 Choco=1	| $/s	2.9395876904296834e+24
+
+#1798116499620 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	entries	150	MooncakeButter=150	| glazed	Golden=28 Choco=4	| $/s	1.019694374999998e+24
+
+#1798116499620 o_oFlame3 OK in 0.07s
+o_oFlame3	entries	150	DinoNuggetButter=2 KeyboardButter*=1 MooncakeButter=141 NutcrackerButter*=2 PecanPieButter*=4	| glazed	Brûlée=8 Golden=28 Choco=28	| $/s	1.6484941333007745e+26
