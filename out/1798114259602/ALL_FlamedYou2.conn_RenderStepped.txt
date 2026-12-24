@@ -1,0 +1,23 @@
+===== FlamedYou2 =====
+ON: ?:0x6, AdminShowHandler.Shower:626, AdventHandler:410, CrateHandler:573, EditStackHandler.List.Paint:181, EditStackHandler.List:685, GiftRevealHandler:463, GoldenPullHandler.Reveal:222, GoldenPullHandler:195, Packages.ExpressivePrompts.NewInputConnections:48, PlotHandler:614, PresentHandler.Panel:302, ShopHandler.Crates.AllCrates:101, ShopHandler.Crates:378, ShopHandler:457, TutorialHandler:92, atedStorage.Packages.Seam.Modules.StateManager:32x37, atedStorage.Packages.Seam.Modules.StateManager:62x9
+OFF: SquishyHandler:1421
+
+===== Lightning_God121 =====
+ON: ?:0x5, AdminShowHandler.Shower:626, AdventHandler:410, CrateHandler:573, EditStackHandler.List.Paint:181, EditStackHandler.List:685, GiftRevealHandler:463, GoldenPullHandler.Reveal:222, GoldenPullHandler:195, Packages.ExpressivePrompts.NewInputConnections:48x3, PlotHandler:614, PresentHandler.Panel:302, ShopHandler.Crates.AllCrates:101, ShopHandler.Crates:378, ShopHandler:457, TutorialHandler:92, atedStorage.Packages.Seam.Modules.StateManager:32x93, atedStorage.Packages.Seam.Modules.StateManager:62x27
+OFF: SquishyHandler:1421
+
+===== PINKYSAYSG =====
+ON: ?:0x6, AdminShowHandler.Shower:626, AdventHandler:410, CrateHandler:573, EditStackHandler.List.Paint:181, EditStackHandler.List:685, GiftRevealHandler:463, GoldenPullHandler.Reveal:222, GoldenPullHandler:195, Packages.ExpressivePrompts.NewInputConnections:48, PlotHandler:614, PresentHandler.Panel:302, ShopHandler.Crates.AllCrates:101, ShopHandler.Crates:378, ShopHandler:457, TutorialHandler:92, atedStorage.Packages.Seam.Modules.StateManager:32x40, atedStorage.Packages.Seam.Modules.StateManager:62x9
+OFF: SquishyHandler:1421
+
+===== Trashgame6o9o =====
+ON: ?:0x4, AdminShowHandler.Shower:626, AdventHandler:410, ClanHandler.WeekCard:385, CrateHandler:573, EditStackHandler.List.Paint:181, EditStackHandler.List:685, GiftRevealHandler:463, GoldenPullHandler.Reveal:222, GoldenPullHandler:195, Packages.ExpressivePrompts.NewInputConnections:48, PlotHandler:614, PresentHandler.Panel:302, ShopHandler.Crates.AllCrates:101, ShopHandler.Crates:378, ShopHandler:457, TutorialHandler:92, atedStorage.Packages.Seam.Modules.StateManager:32x37, atedStorage.Packages.Seam.Modules.StateManager:62x9
+OFF: SquishyHandler:1421
+
+===== o_oFlame3 =====
+ON: ?:0x7, AdminShowHandler.Shower:626, AdventHandler:410, CrateHandler:573, EditStackHandler.List.Paint:181, EditStackHandler.List:685, GiftRevealHandler:463, GoldenPullHandler.Reveal:222, GoldenPullHandler:195, Packages.ExpressivePrompts.NewInputConnections:48x2, PlotHandler:614, PresentHandler.Panel:302, ShopHandler.Crates.AllCrates:101, ShopHandler.Crates:378, ShopHandler:457, TutorialHandler:92, atedStorage.Packages.Seam.Modules.StateManager:32x68, atedStorage.Packages.Seam.Modules.StateManager:62x18
+OFF: SquishyHandler:1421
+
+===== trashgame6o9 =====
+ON: ?:0x7, AdminShowHandler.Shower:626, AdventHandler:410, CrateHandler:573, EditStackHandler.List.Paint:181, EditStackHandler.List:685, GiftRevealHandler:463, GoldenPullHandler.Reveal:222, GoldenPullHandler:195, Packages.ExpressivePrompts.NewInputConnections:48x2, PlotHandler:614, PresentHandler.Panel:302, ShopHandler.Crates.AllCrates:101, ShopHandler.Crates:378, ShopHandler:457, TutorialHandler:92, atedStorage.Packages.Seam.Modules.StateManager:32x78, atedStorage.Packages.Seam.Modules.StateManager:62x18
+OFF: SquishyHandler:1421
