@@ -1,38 +1,52 @@
---id:1798114238744
+--id:1798114259602
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local S, T = getgenv().SAB, getgenv().SAB_TEAM
-local LP = game:GetService("Players").LocalPlayer
-local PX, FU, TM, C = S.PX, S.FU, S.TM, S.CFG
-local d = PX.data()
+local G = getgenv()
+local SAB, T = G.SAB, G.SAB_TEAM
+local RunS = game:GetService("RunService")
+local St = game:GetService("Stats")
+local LP = game.Players.LocalPlayer
+local r, h, t0, worst, last = 0, 0, os.clock(), 0, os.clock()
+local over50, over100, over200 = 0, 0, 0
+local c1 = RunS.RenderStepped:Connect(function() r = r + 1 local n = os.clock() local d = n - last last = n
+  if d > worst then worst = d end if d > .1 then over100 = over100 + 1 end if d > .2 then over200 = over200 + 1 end end)
+local c2 = RunS.Heartbeat:Connect(function() h = h + 1 end)
+local function g(n) local ok, v = pcall(function() return St[n] end) return ok and (type(v) == "number" and math.floor(v * 100 + .5) / 100 or tostring(v)) or "?" end
+local ft, dr = {}, {}
+for i = 1, 20 do task.wait(0.5) ft[#ft + 1] = tonumber(g("FrameTime")) or 0 dr[#dr+1] = tonumber(g("HeartbeatTime")) or 0 end
+local dt = os.clock() - t0
+c1:Disconnect() c2:Disconnect()
+print(B.me, os.date("!%H:%M:%S"), ("render %.1f heart %.1f worst %.0f ms >100ms %d >200ms %d in %.1fs"):format(r / dt, h / dt, worst * 1000, over100, over200, dt))
 local L = {}
-local function p(...) local t = {...} for i=1,#t do t[i]=tostring(t[i]) end L[#L+1] = table.concat(t, " ") end
-local ex = LP:GetAttributes()
-p("ver", T.version, "slots", d.slots, "maxOwned", d.maxOwned, "n", #d.pets, "arriving", #(d.arriving or {}), "disc", #(d.discovered or {}), "teamsMax", d.teamsMax)
-for k, v in pairs(ex) do if (k:find("Pet") or k:find("Fuse") or k:find("Offline") or k:find("Glaze") or k:find("Trade") or k:find("Trading")) and k ~= "PetsData" then p("  @", k, tostring(v):sub(1,60)) end end
-local keys = {} for k in pairs(d) do keys[#keys+1] = k end table.sort(keys) p("dkeys", table.concat(keys, ","))
-local by, byId = {}, {}
-for _, x in ipairs(d.pets) do byId[tostring(x.id)] = x local k = (x.variant or "") .. " " .. x.name by[k] = (by[k] or 0) + 1 end
-local ks = {} for k in pairs(by) do ks[#ks+1] = k end table.sort(ks)
-local o = {} for _, k in ipairs(ks) do o[#o+1] = k .. "=" .. by[k] end p("INV", table.concat(o, "; "))
-local pk = {} if d.pets[1] then for k, v in pairs(d.pets[1]) do pk[#pk+1] = k .. "=" .. tostring(v) end end p("pet1", table.concat(pk, ","))
-local function nm(ids) local c, out, l = {}, {}, {} for _, id in ipairs(ids or {}) do local x = byId[tostring(id)] local k = x and ((x.variant or "") .. " " .. x.name) or "GONE" c[k] = (c[k] or 0) + 1 if x then l[#l+1] = x end end for k, n in pairs(c) do out[#out+1] = n .. "x" .. k end table.sort(out) return table.concat(out, ", "), l end
-p("EQUIPPED", (nm(d.equipped)))
-for i, t in ipairs(d.teams or {}) do p("TEAM", i, t.name, "|", (nm(t.pets))) end
-p("ROLES", "farm=" .. C.TeamNormal, "full=" .. C.TeamFull, "glaze=" .. C.TeamGlaze, "wax=" .. C.TeamWax, "Teams", C.Teams, "AutoBuild", C.AutoBuild, "AutoFuse", C.AutoFuse, "HugeFirst", C.HugeFirst, "GlazeLead", C.GlazeLead, "FarmSpeed", C.FarmSpeed)
-p("cur", TM.current and TM.current(d), "want", TM.want, "derbyOn", T.derbyTeamOn(), "allBusy", TM.allBusy(), "buildMsg", FU.buildMsg, "fuseMsg", FU.fuseMsg, "builds", FU.builds, "switches", TM.switches, "glazed", TM.glazed, "finished", TM.finished)
-local pets = FU.owned(d)
-for _, r in ipairs(FU.ROLES) do
-  local name = C[r[1]]
-  if name ~= "" then
-    local cur
-    for _, t in ipairs(d.teams or {}) do if t.name == name then local _, l = nm(t.pets) cur = l end end
-    local ids, best = FU.best(r[2], pets, d.slots, {})
-    p("BEST", r[2], name, "cur", cur and ("%.4f"):format(FU.score(r[2], cur)) or "none", "best", ("%.4f"):format(best), (nm(ids)))
-  end
+for _, n in ipairs({ "FrameTime", "HeartbeatTime", "HeartbeatTimeMs", "RenderCPUFrameTime", "RenderGPUFrameTime", "PhysicsStepTime", "PhysicsStepTimeMs", "SceneDrawcallCount", "SceneTriangleCount", "InstanceCount", "PrimitivesCount", "MovingPrimitivesCount", "ContactsCount", "DataReceiveKbps", "DataSendKbps", "PhysicsReceiveKbps", "PhysicsSendKbps" }) do L[#L + 1] = n .. "=" .. tostring(g(n)) end
+print(table.concat(L, " "))
+local tags = {}
+for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do
+  local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end)
+  if ok and v and v > 5 then tags[#tags + 1] = { t.Name, v } end
 end
-local dr = FU.dream()
-for _, t in ipairs(FU.dreamTeams or {}) do p("DREAM", t.role, ("%.4f"):format(t.score), table.concat(t.names, ", ")) end
-p("PET", T.pet.msg, "auto", T.pet.auto, "sent", T.pet.sent, "got", T.pet.got, "trades", T.pet.trades, "fused", T.pet.fused, "tr", T.tr.active, T.tr.stage)
-for _, l in ipairs(T.log) do if l:find("PET") or l:find("TRADE") or l:find("FUSE") or l:find("pet") then p("LOG", l:sub(1, 200)) end end
-p("os", os.time(), "server", math.floor(workspace:GetServerTimeNow()))
-return B.me .. "\n" .. table.concat(L, "\n")
+table.sort(tags, function(a, b) return a[2] > b[2] end)
+for i, t in ipairs(tags) do tags[i] = t[1] .. "=" .. math.floor(t[2]) end
+print("mem total", math.floor(St:GetTotalMemoryUsageMb()), "luaKB", math.floor(collectgarbage("count")), table.concat(tags, " "))
+local q = "?" pcall(function() q = tostring(settings().Rendering.QualityLevel) end)
+local sq = "?" pcall(function() sq = tostring(UserSettings():GetService("UserGameSettings").SavedQualityLevel) end)
+local cam = workspace.CurrentCamera
+local af = "?" pcall(function() af = tostring(isrbxactive and isrbxactive()) end)
+print("quality", q, sq, "viewport", tostring(cam and cam.ViewportSize), "active", af, "fpscap", tostring(getfpscap and getfpscap()), "GraphicsLow", tostring(LP:GetAttribute("GraphicsLow")), "Potato", tostring(LP:GetAttribute("GraphicsPotato")), "saved", tostring(LP:GetAttribute("SavedSettings")))
+if SAB then
+  local C = SAB.CFG
+  print("CFG Lite", C.Lite, "Calm", C.Calm, "NoRender", C.NoRender, "HideHud", C.HideHud, "HideBases", C.HideBases, "HideMine", C.HideMine, "Fps", C.FpsCap, "Ghost", C.Ghost, "| calmed", #SAB.PF.calmed, "tops", tostring(SAB.PF.tc and SAB.PF.tc.old ~= nil), "reel", (next(SAB.PF.reel) ~= nil), "wk", SAB.PF.wkOld ~= nil, "hold", SAB.PF.hold ~= nil, "| logs", #(SAB.logAll or {}), "uihidden", SAB.S.hidden)
+  local nb, nf, nu = 0, 0, 0 for _ in pairs(SAB.PF.bb) do nb = nb + 1 end for _ in pairs(SAB.PF.fx) do nf = nf + 1 end for _ in pairs(SAB.PF.unseen) do nu = nu + 1 end
+  print("PF.bb", nb, "PF.fx", nf, "PF.unseen", nu, "hideQ", #SAB.PF.hideQ - SAB.PF.hideI + 1)
+end
+if T then local ns = 0 for _ in pairs(T.strip.snd) do ns = ns + 1 end print("team v", T.version, "strip on", T.strip.on, "sounds seen", ns, "log", #T.log, "step", T.stepName, "teams loaded", tostring(G.SAB_TEAM_N), "bootAt", tostring(G.SAB_ALT_BOOT), "now", os.time(), "uptime", math.floor(workspace.DistributedGameTime)) end
+-- frame connections by script
+local function src(c) local s, ln = "?", 0 pcall(function() s, ln = debug.info(c.Function, "sl") end) s = tostring(s):gsub("^Players%.[^.]+%.PlayerScripts%.LocalScript%.", "") return s:sub(-46) .. ":" .. tostring(ln) end
+for _, nm in ipairs({ "RenderStepped", "PreRender", "Heartbeat", "PostSimulation", "Stepped", "PreSimulation", "PreAnimation" }) do
+  local ok, cs = pcall(getconnections, RunS[nm])
+  local on, off = {}, {}
+  for _, c in ipairs(ok and cs or {}) do local k = src(c) local tb = c.Enabled == false and off or on tb[k] = (tb[k] or 0) + 1 end
+  local function j(t) local o = {} for k, n in pairs(t) do o[#o + 1] = k .. (n > 1 and "x" .. n or "") end table.sort(o) return table.concat(o, ", ") end
+  B.post("conn_" .. nm, "ON: " .. j(on) .. "\nOFF: " .. j(off))
+  print(nm, ok and #cs or "err")
+end
+print("wsadded", #getconnections(workspace.DescendantAdded))
