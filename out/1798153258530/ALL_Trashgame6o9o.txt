@@ -1,0 +1,8 @@
+#1798153258530 FlamedYou2 OK in 120.07s
+FlamedYou2	v100	rolls/min 0.0	fire	true	seated	true	paused	nil	bonus	2.56832496962149e+28	rules		boostEnds	false
+
+#1798153258530 Trashgame6o9o OK in 120.07s
+Trashgame6o9o	v101	rolls/min 0.0	fire	true	seated	true	paused	nil	bonus	3.868213234722746e+27	rules		boostEnds	false
+
+#1798153258530 o_oFlame3 OK in 120.07s
+o_oFlame3	v100	rolls/min 36.5	fire	true	seated	true	paused	nil	bonus	1.6036885777587835e+30	rules	adv:;butters:FrostedAnimalCookieButter	boostEnds	true
