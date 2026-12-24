@@ -1,0 +1,9 @@
+#1798117640596 FlamedYou2 OK in 50.27s
+FlamedYou2	07:07:24	fire	true	camp	true	seat	true	ARon	false	paused	nil	boost	300	waxing	16	attrs	AdminShowWeatherAt=1798117200,AdminShowWeather=Snowfall,CurrentWeather=Snowfall,WeatherCycle={"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"},RBX_LightingTechnologyUnifiedMigration=true
+ pad changes	16	fire ended	07:08:00	now	07:08:15	seat	false	0:RainbowBelt 39:nil 41:Blossom 42:nil 42:Cookie 43:nil 44:Spicy 44:nil 45:Spicy 46:nil 46:StrawberryMatcha 47:nil 47:ChocolateFountain 48:nil 49:Cookie 49:nil
+ dp	131	paused	nil	reason	on pad: Cookie Butter [Legendary] - not ticked
+
+#1798117640596 o_oFlame3 OK in 50.07s
+o_oFlame3	07:07:24	fire	true	camp	true	seat	true	ARon	true	paused	Auto Roll stopped: you picked the Sleepover Crate!	boost	300	waxing	9	attrs	AdminShowWeatherAt=1798117200,AdminShowWeather=Snowfall,CurrentWeather=Snowfall,WeatherCycle={"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"},RBX_LightingTechnologyUnifiedMigration=true
+ pad changes	15	fire ended	07:08:00	now	07:08:15	seat	false	40:Boba 41:nil 42:Dubai 42:nil 43:Mozzarella 43:nil 44:Dubai 45:nil 46:Boba 46:nil 47:Mochi 47:nil 48:Cookie 49:nil 50:Purin
+ dp	0	paused	nil	reason	[stopped] rolled Purin Butter [Celestial] - not ticked (sold out)
