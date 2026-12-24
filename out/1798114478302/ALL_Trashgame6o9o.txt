@@ -1,0 +1,59 @@
+#1798114478302 FlamedYou2 OK in 0.14s
+FlamedYou2	true	table	true	1798114483	Thu Dec 24 06:14:43 2026
+keys asks,bank,bar,board,calls,clan,createCash,createCredits,createRobux,goal,gs,gw,hall,helpedOnce,history,inClan,invites,invitesOff,islandsSeen,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+points	1272	inClan	true	placeId	80959592833753
+clan Dawg [DEE] id=5cd12399d619 lv=10 xp=148232/192000 count=11 role=baker
+bank	4579	goal	nil	captain	false	vice	true	viceOff	false	up	{glaze=1,luck=1,money=2,wax=2}	boosts	{}
+tasks	{bonus=false,bonusPoints=75,bonusXp=500,done=2,list={1={desc=Give someone a Bakery butter or rarer,done=true,goal=1,id=giveRare,kind=give,points=75,progress=1,text=Big Heart,xp=500},2={desc=Play for 1 hour,done=false,goal=60,id=play120,kind=minutes,points=60,progress=4,text=Play 1 Hour,xp=400},3={desc=Pull the lever 25 times,done=true,goal=25,id=pull150,kind=pull,points=52,progress=25,text=Pull 25 Times,xp=350},4={desc=Stack 2 Carnival butters or rarer,done=false,goal=2,id=rareTop,kind=rare,points=120,progress=0,text=Top Shelf,xp=800},5={desc=Add 3 butters to your stack,done=false,goal=3,id=stack10,kind=stack,points=30,progress=0,text=Stack 3 Butters,xp=200},6={desc=Buy 30 butters,done=false,goal=30,id=buy30,kind=buy,points=98,progress=1,text=Big Spender,xp=650}},resetsAt=1798156800}
+T	95	{msg=,role=alt,save=true}
+switches	
+
+#1798114478302 Lightning_God121 OK in 0.14s
+Lightning_God121	true	table	true	1798114484	Thu Dec 24 06:14:44 2026
+keys asks,bank,bar,board,calls,clan,createCash,createCredits,createRobux,goal,gs,gw,hall,helpedOnce,history,inClan,invites,invitesOff,islandsSeen,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+points	1177	inClan	true	placeId	80959592833753
+clan Dawg [DEE] id=5cd12399d619 lv=10 xp=148232/192000 count=11 role=baker
+bank	4579	goal	nil	captain	false	vice	true	viceOff	false	up	{glaze=1,luck=1,money=2,wax=2}	boosts	{}
+tasks	{bonus=false,bonusPoints=75,bonusXp=500,done=1,list={1={desc=Pull the lever 10 times,done=true,goal=10,id=pull50,kind=pull,points=30,progress=10,text=Pull 10 Times,xp=200},2={desc=Play for 10 minutes with a guild member,done=false,goal=10,id=together15,kind=together,points=38,progress=5,text=Bake Together,xp=250},3={desc=Buy 5 butters,done=false,goal=5,id=buy20,kind=buy,points=30,progress=3,text=Buy 5 Butters,xp=200},4={desc=Help 8 waxes,done=false,goal=8,id=help10,kind=help,points=98,progress=5,text=Wax Hero,xp=650},5={desc=Add 6 butters to your stack,done=false,goal=6,id=stack25,kind=stack,points=52,progress=0,text=Stack 6 Butters,xp=350},6={desc=Play for 30 minutes,done=false,goal=30,id=play60,kind=minutes,points=38,progress=5,text=Play 30 Minutes,xp=250}},resetsAt=1798156800}
+T	95	{msg=,role=alt,save=true}
+switches	
+
+#1798114478302 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	true	table	true	1798114484	Thu Dec 24 06:14:44 2026
+keys asks,bank,bar,board,calls,clan,createCash,createCredits,createRobux,goal,gs,gw,hall,helpedOnce,history,inClan,invites,invitesOff,islandsSeen,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+points	1643	inClan	true	placeId	80959592833753
+clan Dawg [DEE] id=5cd12399d619 lv=10 xp=148232/192000 count=11 role=baker
+bank	4579	goal	nil	captain	false	vice	true	viceOff	false	up	{glaze=1,luck=1,money=2,wax=2}	boosts	{}
+tasks	{bonus=false,bonusPoints=75,bonusXp=500,done=3,list={1={desc=Stack 3 Bakery butters or rarer,done=false,goal=3,id=rare3,kind=rare,points=60,progress=0,text=Rare Collector,xp=400},2={desc=Add 10 butters to your stack,done=false,goal=10,id=stack50,kind=stack,points=75,progress=0,text=Stack 10 Butters,xp=500},3={desc=Give someone a Bakery butter or rarer,done=true,goal=1,id=giveRare,kind=give,points=75,progress=1,text=Big Heart,xp=500},4={desc=Help 8 waxes,done=true,goal=8,id=help10,kind=help,points=98,progress=8,text=Wax Hero,xp=650},5={desc=Pull the lever 25 times,done=true,goal=25,id=pull150,kind=pull,points=52,progress=25,text=Pull 25 Times,xp=350},6={desc=Play for 1 hour 30 minutes,done=false,goal=90,id=play90,kind=minutes,points=90,progress=5,text=Marathon Baker,xp=600}},resetsAt=1798156800}
+T	95	{msg=,role=alt,save=true}
+switches	
+
+#1798114478302 Trashgame6o9o OK in 0.14s
+Trashgame6o9o	true	table	true	1798114483	Thu Dec 24 06:14:43 2026
+keys asks,bank,bar,board,calls,clan,createCash,createCredits,createRobux,goal,gs,gw,hall,helpedOnce,history,inClan,invites,invitesOff,islandsSeen,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+points	1395	inClan	true	placeId	80959592833753
+clan Dawg [DEE] id=5cd12399d619 lv=10 xp=148232/192000 count=11 role=sprinkle
+bank	4579	goal	nil	captain	false	vice	false	viceOff	false	up	{glaze=1,luck=1,money=2,wax=2}	boosts	{}
+tasks	{bonus=false,bonusPoints=75,bonusXp=500,done=2,list={1={desc=Help 4 waxes,done=true,goal=4,id=help6,kind=help,points=60,progress=4,text=Super Helper,xp=400},2={desc=Add 6 butters to your stack,done=false,goal=6,id=stack25,kind=stack,points=52,progress=0,text=Stack 6 Butters,xp=350},3={desc=Pull the lever 60 times,done=true,goal=60,id=pull60,kind=pull,points=98,progress=60,text=Lever Legend,xp=650},4={desc=Buy 5 butters,done=false,goal=5,id=buy20,kind=buy,points=30,progress=3,text=Buy 5 Butters,xp=200},5={desc=Play for 15 minutes,done=false,goal=15,id=play30,kind=minutes,points=22,progress=5,text=Play 15 Minutes,xp=150},6={desc=Play for 15 minutes with a guild member,done=false,goal=15,id=together30,kind=together,points=52,progress=5,text=Best Buddies,xp=350}},resetsAt=1798156800}
+T	95	{msg=,role=alt,save=true}
+switches	
+
+#1798114478302 o_oFlame3 OK in 0.14s
+o_oFlame3	true	table	true	1798114485	Thu Dec 24 06:14:45 2026
+keys asks,bank,bar,board,calls,clan,createCash,createCredits,createRobux,goal,gs,gw,hall,helpedOnce,history,inClan,invites,invitesOff,islandsSeen,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+points	1597	inClan	true	placeId	80959592833753
+clan Dawg [DEE] id=5cd12399d619 lv=10 xp=148232/192000 count=11 role=head
+bank	4579	goal	nil	captain	true	vice	false	viceOff	false	up	{glaze=1,luck=1,money=2,wax=2}	boosts	{}
+tasks	{bonus=false,bonusPoints=75,bonusXp=500,done=3,list={1={desc=Give someone a Carnival butter or rarer,done=true,goal=1,id=giveRare,kind=give,points=75,progress=1,text=Big Heart,xp=500},2={desc=Buy 5 butters,done=true,goal=5,id=buy20,kind=buy,points=30,progress=5,text=Buy 5 Butters,xp=200},3={desc=Add 20 butters to your stack,done=false,goal=20,id=stack20,kind=stack,points=120,progress=0,text=Tower Builder,xp=800},4={desc=Stack 3 Carnival butters or rarer,done=false,goal=3,id=rare3,kind=rare,points=60,progress=0,text=Rare Collector,xp=400},5={desc=Play for 1 hour 30 minutes,done=false,goal=90,id=play90,kind=minutes,points=90,progress=6,text=Marathon Baker,xp=600},6={desc=Help 2 waxes,done=true,goal=2,id=help3,kind=help,points=38,progress=2,text=Helping Hands,xp=250}},resetsAt=1798156800}
+T	95	{msg=,role=main,save=true}
+switches	
+
+#1798114478302 trashgame6o9 OK in 0.07s
+trashgame6o9	true	table	true	1798114485	Thu Dec 24 06:14:45 2026
+keys asks,bank,bar,board,calls,clan,createCash,createCredits,createRobux,goal,gs,gw,hall,helpedOnce,history,inClan,invites,invitesOff,islandsSeen,lastWeek,loaded,members,note,points,req,shop,stats,tasks,votes,week,weekly
+points	1477	inClan	true	placeId	80959592833753
+clan Dawg [DEE] id=5cd12399d619 lv=10 xp=148232/192000 count=11 role=sprinkle
+bank	4579	goal	nil	captain	false	vice	false	viceOff	false	up	{glaze=1,luck=1,money=2,wax=2}	boosts	{}
+tasks	{bonus=false,bonusPoints=75,bonusXp=500,done=1,list={1={desc=Stack 2 Cat Cafe butters or rarer,done=false,goal=2,id=rareTop,kind=rare,points=120,progress=0,text=Top Shelf,xp=800},2={desc=Buy 15 butters,done=false,goal=15,id=buy50,kind=buy,points=52,progress=0,text=Buy 15 Butters,xp=350},3={desc=Play for 30 minutes with a guild member,done=false,goal=30,id=together45,kind=together,points=90,progress=4,text=Inseparable,xp=600},4={desc=Pull the lever 10 times,done=true,goal=10,id=pull50,kind=pull,points=30,progress=10,text=Pull 10 Times,xp=200},5={desc=Give butters to 3 different players,done=false,goal=3,id=giveTo3,kind=giveTo,points=90,progress=1,text=Generous Baker,xp=600},6={desc=Play for 30 minutes,done=false,goal=30,id=play60,kind=minutes,points=38,progress=4,text=Play 30 Minutes,xp=250}},resetsAt=1798156800}
+T	95	{msg=,role=alt,save=true}
+switches	
