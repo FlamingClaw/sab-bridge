@@ -1,0 +1,118 @@
+#1798115795497 FlamedYou2 OK in 4.01s
+FlamedYou2	v96	churn true nil | boot true nil	| fps	15	mem	669	| guard on	5	err	nil	blocked	0	hideErr	nil	| reel	2	| run	true	| team	farm	want	farm	sw	4	| adv	advent: 16 opened, today 24	| x11	dice 10, presents opened when out	| bank		| extras	nil	dice	5	saved	potion:10:2=1,potion:15:2=3,potion:20:2=3	| $/s	5.879175380859367e+24	| mode	best only: frostedanimalcookie, campfire waits
+  	06:33:15 TEAM v96: FlamedYou2 as alt
+  	06:33:15 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:33:16 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+  	06:33:16 TEAM WRAP REWARD: SnowDay started: 🌨️ Snow Day is on! Your own snowfall + 1.5x money for 30 min!
+  	06:33:18 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+  	06:33:19 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+  	06:33:21 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:33:23 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:33:24 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:33:26 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:33:28 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:33:29 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:33:31 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbread!
+  	06:33:38 TEAM DICE: 5 free roll(s) on Santa's board, 20 left
+  	06:33:39 TEAM BOOST: wax:60 used: Speedy Wax is on! +60 min
+  	06:34:43 TEAM DICE: 5 free roll(s) on Santa's board, 15 left
+  	06:34:46 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	06:35:44 TEAM DICE: 5 free roll(s) on Santa's board, 10 left
+
+#1798115795497 Lightning_God121 OK in 4.06s
+Lightning_God121	v96	churn true nil | boot true nil	| fps	15	mem	767	| guard on	5	err	nil	blocked	0	hideErr	nil	| reel	2	| run	true	| team	farm	want	farm	sw	6	| adv	advent: 16 opened, today 24	| x11	dice 13, presents opened when out	| bank		| extras	nil	dice	9	saved	potion:10:2=2,potion:15:2=3,potion:20:2=3,potion:30:2=1	| $/s	8.475640466308578e+23	| mode	best only: frostedanimalcookie, campfire on
+  	06:33:25 TEAM v96: Lightning_God121 as alt
+  	06:33:25 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:33:26 TEAM PRESENTS: extra presents turned into dice rolls: table: 0x21a2f05c08a51338
+  	06:33:27 TEAM WRAP REWARD: SnowDay started: 🌨️ Snow Day is on! Your own snowfall + 1.5x money for 30 min!
+  	06:33:29 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+  	06:33:31 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+  	06:33:32 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:33:34 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:33:35 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:33:37 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:33:39 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:33:40 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:33:42 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbread!
+  	06:33:50 TEAM DICE: 5 free roll(s) on Santa's board, 23 left
+  	06:34:47 TEAM DICE: 5 free roll(s) on Santa's board, 18 left
+  	06:34:57 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	06:35:40 TEAM BOOST: wax:60 used: Speedy Wax is on! +60 min
+  	06:35:49 TEAM DICE: 5 free roll(s) on Santa's board, 13 left
+
+#1798115795497 PINKYSAYSG OK in 4.06s
+PINKYSAYSG	v96	churn true nil | boot true nil	| fps	15	mem	695	| guard on	5	err	nil	blocked	0	hideErr	nil	| reel	2	| run	true	| team	farm	want	farm	sw	8	| adv	advent: 16 opened, today 24	| x11	dice 21, presents opened when out	| bank		| extras	nil	dice	17	saved	potion:10:2=2,potion:15:2=2,potion:20:2=2,potion:30:2=1	| $/s	1.019694374999998e+24	| mode	best only: frostedanimalcookie, campfire on
+  	06:33:46 TEAM v96: PINKYSAYSG as alt
+  	06:33:47 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:33:47 TEAM PRESENTS: extra presents turned into dice rolls: table: 0x4259a308756628fe
+  	06:33:49 TEAM WRAP REWARD: SnowDay started: 🌨️ Snow Day is on! Your own snowfall + 1.5x money for 30 min!
+  	06:33:50 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+  	06:33:52 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+  	06:33:53 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:33:55 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:33:57 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:33:58 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:34:00 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:34:02 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:34:03 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbread!
+  	06:34:11 TEAM DICE: 5 free roll(s) on Santa's board, 26 left
+  	06:35:08 TEAM DICE: 5 free roll(s) on Santa's board, 21 left
+  	06:35:19 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	06:36:09 TEAM DICE: 5 free roll(s) on Santa's board, 17 left
+  	06:36:37 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798115795497 Trashgame6o9o OK in 4.01s
+Trashgame6o9o	v96	churn true nil | boot true nil	| fps	15	mem	506	| guard on	5	err	nil	blocked	0	hideErr	nil	| reel	2	| run	true	| team	farm	want	farm	sw	4	| adv	advent: 16 opened, today 24	| x11	dice 4, presents opened when out	| bank		| extras	nil	dice	0	saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1	| $/s	4.946731640624992e+23	| mode	best only: frostedanimalcookie, campfire on
+  	06:31:14 TEAM v96: Trashgame6o9o as alt
+  	06:31:15 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:31:16 TEAM PRESENTS: extra presents turned into dice rolls: table: 0xebe5819929b31d8b
+  	06:31:17 TEAM WRAP REWARD: SnowDay started: 🌨️ Snow Day is on! Your own snowfall + 1.5x money for 30 min!
+  	06:31:19 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+  	06:31:20 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+  	06:31:22 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:31:24 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:31:25 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:31:27 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:31:29 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:31:30 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:31:32 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbread!
+  	06:31:39 TEAM DICE: 5 free roll(s) on Santa's board, 23 left
+  	06:32:38 TEAM DICE: 5 free roll(s) on Santa's board, 18 left
+  	06:32:47 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	06:33:40 TEAM DICE: 5 free roll(s) on Santa's board, 13 left
+  	06:34:41 TEAM DICE: 5 free roll(s) on Santa's board, 9 left
+  	06:35:43 TEAM DICE: 5 free roll(s) on Santa's board, 4 left
+  	06:36:38 TEAM DICE: 4 free roll(s) on Santa's board, 0 left
+
+#1798115795497 o_oFlame3 OK in 4.00s
+o_oFlame3	v96	churn true nil | boot true nil	| fps	15	mem	709	| guard on	5	err	nil	blocked	0	hideErr	nil	| reel	2	| run	true	| team	farm	want	farm	sw	4	| adv	advent: 19 opened, today 24	| x11	dice 19, presents kept until Jan 1	| bank		| extras	nil	dice	19	saved	potion:15:2=1	| $/s	1.6484941333007745e+26	| mode	farming here: rolling for frostedanimalcookie (6 of my stations free)
+  	06:33:05 TEAM v96: o_oFlame3 as main
+  	06:33:05 TEAM: farming here (8 station(s) free)
+  	06:33:06 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:33:07 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+  	06:33:07 TEAM ADVENT: door 19 not opened: Door 19 was missed. Catch it up to open it!
+  	06:33:09 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:33:10 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:33:12 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:33:13 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:33:19 TEAM BOOST: wax:60 used: Speedy Wax is on! +60 min
+
+#1798115795497 trashgame6o9 OK in 4.06s
+trashgame6o9	v96	churn true nil | boot true nil	| fps	15	mem	758	| guard on	5	err	nil	blocked	0	hideErr	nil	| reel	2	| run	true	| team	farm	want	farm	sw	4	| adv	advent: 17 opened, today 24	| x11	dice 17, presents opened when out	| bank		| extras	nil	dice	12	saved	potion:10:2=5,potion:15:2=4,potion:20:2=2,wax:60=1	| $/s	9.821386669921848e+23	| mode	best only: frostedanimalcookie, campfire waits
+  	06:33:35 TEAM v96: trashgame6o9 as alt
+  	06:33:36 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:33:37 TEAM BOOST: luck:60 used: Lucky Pulls is on! +60 min
+  	06:33:37 TEAM PRESENTS: extra presents turned into dice rolls: table: 0x833cef90a7835dfc
+  	06:33:38 TEAM WRAP REWARD: SnowDay started: 🌨️ Snow Day is on! Your own snowfall + 1.5x money for 30 min!
+  	06:33:40 TEAM ADVENT: door 9 not opened: Door 9 was missed. Catch it up to open it!
+  	06:33:41 TEAM ADVENT: door 17 not opened: Door 17 was missed. Catch it up to open it!
+  	06:33:43 TEAM ADVENT: door 18 not opened: Door 18 was missed. Catch it up to open it!
+  	06:33:44 TEAM ADVENT: door 20 not opened: Door 20 was missed. Catch it up to open it!
+  	06:33:46 TEAM ADVENT: door 21 not opened: Door 21 was missed. Catch it up to open it!
+  	06:33:48 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  	06:33:49 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  	06:33:51 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbread!
+  	06:34:00 TEAM DICE: 5 free roll(s) on Santa's board, 22 left
+  	06:35:03 TEAM DICE: 5 free roll(s) on Santa's board, 17 left
+  	06:35:12 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	06:36:02 TEAM DICE: 5 free roll(s) on Santa's board, 12 left
