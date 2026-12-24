@@ -1,15 +1,9 @@
---id:1798152586981
---to:Trashgame6o9o
-local G = getgenv()
-local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
-task.spawn(function()
-  task.wait(d)
-  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/75236ac2583945ac5f3896b8f492d05399bf145f/"
-  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
-  G.R96 = "start"
-  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
-  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
-end)
-print(B.me, "reload queued in", d)
+--id:1798152669007
+--to:Trashgame6o9o,PINKYSAYSG
+local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local R=game:GetService("ReplicatedStorage").Remotes local n,buy=0,0
+local c=R.SquishyRollAnimation.OnClientEvent:Connect(function() n=n+1 end)
+local f,t0=0,os.clock() local h=game:GetService("RunService").RenderStepped:Connect(function() f=f+1 end)
+local d0=tonumber(T.clan.derbyMine) or 0
+task.wait(60) c:Disconnect() h:Disconnect() local dt=os.clock()-t0
+print(B.me,"v"..T.version,("rolls/min %.1f"):format(n*60/dt),("fps %.1f"):format(f/dt),"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),"free",T.freeStations and T.freeStations() or "?","heap",math.floor(gcinfo()/1024),"mode",tostring(T.mode):sub(1,60))
