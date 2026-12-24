@@ -1,0 +1,19 @@
+#1798151466116 FlamedYou2 OK in 0.27s
+FlamedYou2	catchup price	49	Advent Catch-Up
+
+#1798151466116 Lightning_God121 OK in 0.27s
+Lightning_God121	catchup price	49	Advent Catch-Up
+
+#1798151466116 PINKYSAYSG OK in 0.20s
+PINKYSAYSG	catchup price	49	Advent Catch-Up
+
+#1798151466116 Trashgame6o9o OK in 0.20s
+Trashgame6o9o	catchup price	49	Advent Catch-Up
+
+#1798151466116 o_oFlame3 OK in 0.27s
+o_oFlame3	catchup price	49	Advent Catch-Up
+GHB	hiddenAfter=1799020800 incomeType=MultBest rarity=Limited income=1 price=230000000000 name=GingerbreadHouseButter waxDuration=15 displayName=Gingerbread House Butter	best	9.765625e+22
+blocked prompts	0
+
+#1798151466116 trashgame6o9 OK in 0.20s
+trashgame6o9	catchup price	49	Advent Catch-Up
