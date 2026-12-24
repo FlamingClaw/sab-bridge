@@ -1,4 +1,4 @@
---id:1798114370999
+--id:1798114381883
 --to:PINKYSAYSG
 local SPS
 local ok, e = pcall(function() SPS = game:GetService("ScriptProfilerService") end)
@@ -8,12 +8,12 @@ local got, conn
 local ok1, e1 = pcall(function() conn = SPS.OnNewData:Connect(function(p, j) got = got or j end) end)
 if not ok1 then print(B.me, "OnNewData blocked", e1) return end
 local dc = {}
-local ok2, e2 = pcall(function() SPS:ClientStart(1000) end)
+local ok2, e2 = pcall(function() SPS:ClientStart(game.Players.LocalPlayer, 1000) end)
 if not ok2 then conn:Disconnect() print(B.me, "ClientStart blocked", e2) return end
 local SEC = 20
 for i = 1, SEC * 2 do task.wait(0.5) if i % 5 == 0 then dc[#dc + 1] = tostring(St.SceneDrawcallCount) end end
-pcall(function() SPS:ClientStop() end)
-local ok3, e3 = pcall(function() SPS:ClientRequestData() end)
+pcall(function() SPS:ClientStop(game.Players.LocalPlayer) end)
+local ok3, e3 = pcall(function() SPS:ClientRequestData(game.Players.LocalPlayer) end)
 local t0 = os.clock()
 while not got and os.clock() - t0 < 8 do task.wait(0.2) end
 conn:Disconnect()
