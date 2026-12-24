@@ -1,0 +1,5 @@
+#1798152883428 PINKYSAYSG OK in 40.00s
+PINKYSAYSG	v100	cycles	30	lever ready 0.41 s, cooling 0.91 s	asked	nil	nextAt	0
+
+#1798152883428 Trashgame6o9o OK in 40.07s
+Trashgame6o9o	v101	cycles	25	lever ready 0.73 s, cooling 0.90 s	asked	nil	nextAt	-0.8
