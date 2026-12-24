@@ -1,0 +1,17 @@
+#1798153918505 FlamedYou2 OK in 110.01s
+FlamedYou2	v101	rolls/min 42.0	fps 14.9	camp	false	free	?	heap	624	mode	best only: frostedanimalcookie, campfire on
+
+#1798153918505 Lightning_God121 OK in 110.07s
+Lightning_God121	v101	rolls/min 42.5	fps 14.9	camp	false	free	?	heap	695	mode	best only: frostedanimalcookie, campfire on
+
+#1798153918505 PINKYSAYSG OK in 110.07s
+PINKYSAYSG	v101	rolls/min 46.3	fps 14.9	camp	false	free	?	heap	593	mode	best only: frostedanimalcookie, campfire on
+
+#1798153918505 Trashgame6o9o OK in 110.00s
+Trashgame6o9o	v101	rolls/min 40.9	fps 15.0	camp	false	free	?	heap	706	mode	best only: frostedanimalcookie, campfire on
+
+#1798153918505 o_oFlame3 OK in 110.06s
+o_oFlame3	v101	rolls/min 17.4	fps 15.0	camp	false	free	?	heap	222	mode	feeding FlamedYou2
+
+#1798153918505 trashgame6o9 OK in 110.06s
+trashgame6o9	v101	rolls/min 46.3	fps 15.0	camp	false	free	?	heap	105	mode	best only: frostedanimalcookie, campfire on
