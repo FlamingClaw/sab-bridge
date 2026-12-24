@@ -1,0 +1,33 @@
+#1798117115794 FlamedYou2 OK in 0.00s
+FlamedYou2	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	13	/	150	waxing	16	| saved	potion:10:2=1,potion:15:2=3,potion:20:2=3	| luckEnds	2075.3761870861053	 wax	2097.376184940338	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:57:23 TEAM v99: FlamedYou2 as alt
+  	06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+
+#1798117115794 Lightning_God121 OK in 0.00s
+Lightning_God121	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	5	/	150	waxing	8	| saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	| luckEnds	-1798117120.22917	 wax	2218.770828962326	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:57:23 TEAM v99: Lightning_God121 as alt
+  	06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+
+#1798117115794 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	7	/	150	waxing	8	| saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	| luckEnds	-1798117120.088106	 wax	-1798117120.088107	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:57:23 TEAM v99: PINKYSAYSG as alt
+  	06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+
+#1798117115794 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	4	/	150	waxing	7	| saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1	| luckEnds	-1798117120.075564	 wax	-1798117120.075566	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:57:23 TEAM v99: Trashgame6o9o as alt
+  	06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:57:24 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1
+
+#1798117115794 o_oFlame3 OK in 0.00s
+o_oFlame3	card visible	false	MainGui enabled	true	listeners	1	exit conns	1	| fill	33	/	150	waxing	16	| saved	potion:10:2=6,potion:15:2=4,potion:20:2=3	| luckEnds	2064.0673689842224	 wax	2076.067368030548	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:57:24 TEAM v99: o_oFlame3 as main
+  	06:57:24 TEAM: farming here (5 station(s) free)
+  	06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+  	06:57:25 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=6,potion:15:2=4,potion:20:2=3
+  	06:57:27 TEAM BOOST: a won boost is in the bag, card closed (2) - potion:10:2=6,potion:15:2=4,potion:20:2=3
+
+#1798117115794 trashgame6o9 OK in 0.00s
+trashgame6o9	card visible	false	MainGui enabled	false	listeners	1	exit conns	1	| fill	7	/	150	waxing	10	| saved	potion:10:2=5,potion:15:2=6,potion:20:2=4	| luckEnds	2094.20356798172	 wax	2301.2035670280457	| firesignal	true	| bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12
+  	06:57:24 TEAM v99: trashgame6o9 as alt
+  	06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
