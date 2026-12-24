@@ -1,0 +1,17 @@
+#1798151438139 FlamedYou2 OK in 0.13s
+FlamedYou2	team v99	job	9b6718	run	true	fps	15	guard	5	held	nil	| advent	{"cakeReady":false,"cake":false,"today":24,"butter":false,"nextAt":1798156800,"butterReady":false,"credits":0,"opened":{"1":true,"24":true,"3":true,"2":true,"5":true,"4":true,"7":true,"6":true,"14":true,"15":true,"16":true,"8":true,"13":true,"12":true,"11":true,"10":true},"reachable":false,"revealed":true,"openedCount":16,"missed":8}
+
+#1798151438139 Lightning_God121 OK in 0.14s
+Lightning_God121	team v99	job	9b6718	run	true	fps	14	guard	5	held	nil	| advent	{"cakeReady":false,"cake":false,"today":24,"butter":false,"nextAt":1798156800,"butterReady":false,"credits":0,"opened":{"1":true,"24":true,"3":true,"2":true,"5":true,"4":true,"7":true,"6":true,"14":true,"15":true,"16":true,"8":true,"13":true,"12":true,"11":true,"10":true},"reachable":false,"revealed":true,"openedCount":16,"missed":8}
+
+#1798151438139 PINKYSAYSG OK in 0.19s
+PINKYSAYSG	team v99	job	9b6718	run	true	fps	15	guard	5	held	nil	| advent	{"cakeReady":false,"cake":false,"today":24,"butter":false,"nextAt":1798156800,"butterReady":false,"credits":0,"opened":{"1":true,"24":true,"3":true,"2":true,"5":true,"4":true,"7":true,"6":true,"14":true,"15":true,"16":true,"8":true,"13":true,"12":true,"11":true,"10":true},"reachable":false,"revealed":true,"openedCount":16,"missed":8}
+
+#1798151438139 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	team v99	job	9b6718	run	true	fps	15	guard	5	held	nil	| advent	{"cakeReady":false,"cake":false,"today":24,"butter":false,"nextAt":1798156800,"butterReady":false,"credits":0,"opened":{"1":true,"24":true,"3":true,"2":true,"5":true,"4":true,"7":true,"6":true,"14":true,"15":true,"16":true,"8":true,"13":true,"12":true,"11":true,"10":true},"reachable":false,"revealed":true,"openedCount":16,"missed":8}
+
+#1798151438139 o_oFlame3 OK in 0.07s
+o_oFlame3	team v99	job	9b6718	run	true	fps	14	guard	5	held	nil	| advent	{"cakeReady":false,"cake":false,"today":24,"butter":false,"nextAt":1798156800,"butterReady":false,"credits":0,"opened":{"24":true,"18":true,"15":true,"1":true,"9":true,"3":true,"2":true,"5":true,"4":true,"7":true,"6":true,"14":true,"8":true,"16":true,"17":true,"13":true,"12":true,"11":true,"10":true},"reachable":true,"revealed":true,"openedCount":19,"missed":5}
+
+#1798151438139 trashgame6o9 OK in 0.07s
+trashgame6o9	team v99	job	9b6718	run	true	fps	14	guard	5	held	nil	| advent	{"cakeReady":false,"cake":false,"today":24,"butter":false,"nextAt":1798156800,"butterReady":false,"credits":0,"opened":{"5":true,"1":true,"15":true,"3":true,"2":true,"19":true,"4":true,"7":true,"6":true,"14":true,"8":true,"16":true,"24":true,"13":true,"12":true,"11":true,"10":true},"reachable":false,"revealed":true,"openedCount":17,"missed":7}
