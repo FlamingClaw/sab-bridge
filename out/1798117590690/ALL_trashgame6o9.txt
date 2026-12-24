@@ -1,0 +1,81 @@
+#1798117590690 FlamedYou2 OK in 0.33s
+FlamedYou2	07:06:36	AutoStart	true	run	true	rg	0	inc	1.1758350761718734e+25	fill	13	entries	150	waxing	16	held	nil	gifts	0	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire waits
+ clan	2/6	Play for 1 hour 56/60; Stack 2 Carnival butters or rarer 0/2; Add 3 butters to your stack 0/3; Buy 30 butters 5/30	| QX	open: Play 1 Hour 55/60, Top Shelf 0/2, Stack 3 Butters 0/3, Big Spender 5/30, Wax 3 butters 0/3, Wax a Rare or better butter 0/1, Wax 2 Epic or better butters 0/2
+ ms: plots desc	9893	8	fullTops	6.3	petScore	0.0	goalText	0.1	planList	0.0	wantIdx	61.2	writeMe	3.3	peers	2.2
+ peers	autofarmcash0(old),GrayHairedFairy(old),Lightning_God121,o_oFlame3,PINKYSAYSG,SeatOnMyPickle(old),trashgame6o9,Trashgame6o9o,YourSeniorPapi(old)
+ rows	o_oFlame3 (main)  free 5/24  / FlamedYou2  stations 24 | gu / GrayHairedFairy  OFFLINE fre / Lightning_God121  free 16/24 / PINKYSAYSG  free 16/24 | gui / SeatOnMyPickle  OFFLINE free / Trashgame6o9o  free 17/24 |  / YourSeniorPapi  OFFLINE free
+ asks next in	11073	rows	0
+  	06:37:40 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  	06:37:46 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+
+#1798117590690 Lightning_God121 OK in 0.27s
+Lightning_God121	07:06:36	AutoStart	true	run	true	rg	0	inc	3.390256186523431e+24	fill	5	entries	150	waxing	8	held	nil	gifts	0	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on
+ clan	5/6	Add 6 butters to your stack 0/6	| QX	open: Stack 6 Butters 0/6, Wax 3 butters 0/3, Wax a Legendary or better butter 0/1, Wax 2 Epic or better butters 0/2
+ ms: plots desc	9821	11	fullTops	6.8	petScore	0.0	goalText	0.1	planList	0.0	wantIdx	38.5	writeMe	3.0	peers	2.1
+ peers	autofarmcash0(old),FlamedYou2,GrayHairedFairy(old),o_oFlame3,PINKYSAYSG,SeatOnMyPickle(old),trashgame6o9,Trashgame6o9o,YourSeniorPapi(old)
+ rows	o_oFlame3 (main)  free 5/24  / FlamedYou2  free 8/24 | guil / GrayHairedFairy  OFFLINE fre / Lightning_God121  stations 2 / PINKYSAYSG  free 16/24 | gui / SeatOnMyPickle  OFFLINE free / Trashgame6o9o  free 17/24 |  / YourSeniorPapi  OFFLINE free
+ asks next in	10988	rows	0
+  	06:35:37 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+
+#1798117590690 PINKYSAYSG OK in 0.27s
+PINKYSAYSG	07:06:36	AutoStart	true	run	true	rg	0	inc	4.078777499999991e+24	fill	7	entries	150	waxing	8	held	nil	gifts	0	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on
+ clan	3/6	Stack 3 Bakery butters or rarer 0/3; Add 10 butters to your stack 0/10; Play for 1 hour 30 minutes 56/90	| QX	open: Rare Collector 0/3, Stack 10 Butters 0/10, Marathon Baker 56/90, Wax 6 butters 0/6, Wax 2 Epic or better butters 0/2, Wax a Rare or better butter 0/1
+ ms: plots desc	9819	13	fullTops	5.8	petScore	0.0	goalText	0.1	planList	0.0	wantIdx	38.3	writeMe	3.9	peers	2.3
+ peers	autofarmcash0(old),FlamedYou2,GrayHairedFairy(old),Lightning_God121,o_oFlame3,SeatOnMyPickle(old),trashgame6o9,Trashgame6o9o,YourSeniorPapi(old)
+ rows	o_oFlame3 (main)  free 5/24  / FlamedYou2  free 8/24 | guil / GrayHairedFairy  OFFLINE fre / Lightning_God121  free 16/24 / PINKYSAYSG  stations 24 | gu / SeatOnMyPickle  OFFLINE free / Trashgame6o9o  free 17/24 |  / YourSeniorPapi  OFFLINE free
+ asks next in	11004	rows	0
+  	06:35:36 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  	06:38:07 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+
+#1798117590690 Trashgame6o9o OK in 0.27s
+Trashgame6o9o	07:06:36	AutoStart	true	run	true	rg	0	inc	1.9786926562499968e+24	fill	4	entries	150	waxing	7	held	nil	gifts	0	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on
+ clan	5/6	Add 6 butters to your stack 0/6	| QX	open: Stack 6 Butters 0/6, Wax 6 butters 0/6, Buy 8 butters 6/8
+ ms: plots desc	9811	8	fullTops	5.9	petScore	0.0	goalText	0.1	planList	0.0	wantIdx	39.2	writeMe	3.2	peers	2.3
+ peers	autofarmcash0(old),FlamedYou2,GrayHairedFairy(old),Lightning_God121,o_oFlame3,PINKYSAYSG,SeatOnMyPickle(old),trashgame6o9,YourSeniorPapi(old)
+ rows	o_oFlame3 (main)  free 5/24  / FlamedYou2  free 8/24 | guil / GrayHairedFairy  OFFLINE fre / Lightning_God121  free 16/24 / PINKYSAYSG  free 16/24 | gui / SeatOnMyPickle  OFFLINE free / Trashgame6o9o  stations 24 | / YourSeniorPapi  OFFLINE free
+ asks next in	11008	rows	0
+
+#1798117590690 o_oFlame3 OK in 0.27s
+o_oFlame3	07:06:36	AutoStart	true	run	true	rg	0	inc	2.626872651123053e+27	fill	33	entries	150	waxing	9	held	nil	gifts	0	mode	at the campfire (event: +cash for every camper) - farming here: rolling for frostedanimalcookie (15 of my stat
+ clan	5/6	Play for 1 hour 30 minutes 57/90	| QX	open: Marathon Baker 57/90
+ ms: plots desc	9789	10	fullTops	6.3	petScore	0.1	goalText	0.2	planList	0.0	wantIdx	39.0	writeMe	3.2	peers	2.2
+ peers	autofarmcash0(old),FlamedYou2,GrayHairedFairy(old),Lightning_God121,PINKYSAYSG,SeatOnMyPickle(old),trashgame6o9,Trashgame6o9o,YourSeniorPapi(old)
+ rows	o_oFlame3 (main)  stations 2 / FlamedYou2  free 8/24 | guil / GrayHairedFairy  OFFLINE fre / Lightning_God121  free 16/24 / PINKYSAYSG  free 16/24 | gui / SeatOnMyPickle  OFFLINE free / Trashgame6o9o  free 17/24 |  / YourSeniorPapi  OFFLINE free
+ asks next in	-1	rows	0
+  	06:52:22 wax done on station 1: Dino Nugget Butter, no glaze (stack 150/150)
+  	06:52:39 wax done on station 2: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:52:44 wax done on station 8: Fruity Cereal Butter, no glaze (stack 150/150)
+  	06:52:51 GLAZED! Rainbow Belt Butter on station 14 finished glazed (65 glazed now: Brûlée 8, Golden 28, Choco 29)
+  	06:52:57 wax done on station 3: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:53:16 CLAIMED ChristmasPass quest: Wax 6 butters (+110)
+  	06:53:18 GLAZED! Frosted Animal Cookie Butter on station 4 finished glazed (66 glazed now: Brûlée 8, Golden 29, Choco 
+  	06:53:18 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  	06:53:35 wax done on station 10: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:54:02 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+  	06:54:21 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  	06:55:18 wax done on station 7: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:55:28 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+  	06:56:08 wax done on station 5: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:56:29 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  	06:58:05 wax done on station 6: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:58:16 GLAZED! Rainbow Belt Butter on station 12 finished glazed (67 glazed now: Brûlée 8, Golden 30, Choco 29)
+  	06:58:29 wax done on station 9: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:58:43 wax done on station 11: Rainbow Belt Butter, no glaze (stack 150/150)
+  	06:59:41 wax done on station 16: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:00:37 wax done on station 20: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:01:14 wax done on station 18: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:02:08 wax done on station 15: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:03:24 wax done on station 17: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:05:14 wax done on station 19: Rainbow Belt Butter, no glaze (stack 150/150)
+
+#1798117590690 trashgame6o9 OK in 0.20s
+trashgame6o9	07:06:35	AutoStart	true	run	true	rg	0	inc	3.928554667968739e+24	fill	7	entries	150	waxing	10	held	nil	gifts	0	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire waits
+ clan	4/6	Stack 2 Cat Cafe butters or rarer 0/2; Buy 15 butters 11/15	| QX	open: Top Shelf 0/2, Buy 15 Butters 11/15, Wax 6 butters 2/6
+ ms: plots desc	9819	9	fullTops	5.7	petScore	0.0	goalText	0.1	planList	0.0	wantIdx	0.1	writeMe	2.8	peers	2.6
+ peers	autofarmcash0(old),FlamedYou2,GrayHairedFairy(old),Lightning_God121,o_oFlame3,PINKYSAYSG,SeatOnMyPickle(old),Trashgame6o9o,YourSeniorPapi(old)
+ rows	o_oFlame3 (main)  free 5/24  / FlamedYou2  free 8/24 | guil / GrayHairedFairy  OFFLINE fre / Lightning_God121  free 16/24 / PINKYSAYSG  free 16/24 | gui / SeatOnMyPickle  OFFLINE free / Trashgame6o9o  free 17/24 |  / YourSeniorPapi  OFFLINE free
+ asks next in	11008	rows	0
+  	06:36:33 CLAIMED ChristmasPass quest: Buy 8 butters (+70)
+  	06:36:34 CLAIMED ChristmasPass daily quest bonus
+  	06:40:54 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  	06:53:37 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
