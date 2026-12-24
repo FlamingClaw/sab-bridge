@@ -1,0 +1,924 @@
+===== FlamedYou2 =====
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+1167.58	gf	1
+1167.92	cur	glaze
+1201.45	gf	2
+1201.45	FIN	1 worn=glaze gf=2
+1216.46	gf	
+1216.65	FIN	2 worn=glaze gf=-
+1218.38	cur	farm
+1228.73	ROLLBEST	SmoresButter
+1232.12	cur	wax
+1234.07	cur	farm
+1240.58	gf	3
+1240.99	cur	glaze
+1274.53	FIN	3 worn=glaze gf=3
+1274.65	gf	4
+1277.46	FIN	4 worn=glaze gf=4
+1277.65	gf	
+1279.72	cur	farm
+1305.59	gf	14
+1306.05	cur	glaze
+1340.46	gf	10
+1340.65	FIN	14 worn=glaze gf=10
+1348.52	gf	
+1348.65	FIN	10 worn=glaze gf=-
+1350.52	cur	farm
+1576.19	ROLLBEST	FrostedAnimalCookieButter
+1579.79	cur	wax
+1581.85	cur	farm
+1592.85	ROLLBEST	FrostedAnimalCookieButter
+1594.59	run	false
+1595.39	run	true
+1595.78	cur	wax
+1597.99	cur	farm
+1728.66	ROLLBEST	FrostedAnimalCookieButter
+1730.58	cur	wax
+1731.71	cur	farm
+1833.58	gf	7
+1833.98	cur	glaze
+1867.58	gf	
+1867.58	FIN	7 worn=glaze gf=-
+1869.58	cur	farm
+1881.58	gf	5
+1881.98	cur	glaze
+1915.58	gf	
+1915.58	FIN	5 worn=glaze gf=-
+1917.59	cur	farm
+2027.79	ROLLBEST	FrostedAnimalCookieButter
+2029.51	cur	wax
+2031.51	cur	farm
+2048.64	ROLLBEST	FrostedAnimalCookieButter
+2050.25	run	false
+2051.12	run	true
+2051.52	cur	wax
+2053.52	cur	farm
+2186.45	gf	13
+2186.84	cur	glaze
+2220.51	gf	
+2220.65	FIN	13 worn=glaze gf=-
+2222.51	cur	farm
+2328.51	gf	16
+2328.91	cur	glaze
+2362.51	FIN	16 worn=glaze gf=16
+2362.72	gf	
+2364.71	cur	farm
+2507.70	gf	9
+2508.10	cur	glaze
+2541.57	gf	12
+2541.70	FIN	9 worn=glaze gf=12
+2548.64	FIN	12 worn=glaze gf=12
+2548.77	gf	
+2550.77	cur	farm
+2711.51	gf	11
+2711.97	cur	glaze
+2745.70	FIN	11 worn=glaze gf=11
+2745.78	gf	18
+2752.63	FIN	18 worn=glaze gf=18
+2752.71	gf	
+2754.64	cur	farm
+2868.84	ROLLBEST	FrostedAnimalCookieButter
+2870.71	cur	wax
+2872.77	cur	farm
+2907.58	ROLLBEST	FrostedAnimalCookieButter
+2910.97	cur	wax
+2913.03	cur	farm
+3932.71	ROLLBEST	FrostedAnimalCookieButter
+3936.36	cur	wax
+3938.43	cur	farm
+4710.29	ROLLBEST	FrostedAnimalCookieButter
+4713.61	cur	wax
+4715.55	cur	farm
+
+===== Lightning_God121 =====
+0.00	cur	farm
+0.00	gf	
+0.00	run	true
+1094.05	gf	2
+1094.39	cur	glaze
+1139.86	FIN	2 worn=glaze gf=2
+1140.05	gf	1
+1153.98	gf	
+1153.98	FIN	1 worn=glaze gf=-
+1155.92	cur	farm
+1377.33	ROLLBEST	SmoresButter
+1380.92	cur	wax
+1382.98	cur	farm
+1391.25	ROLLBEST	FrostedAnimalCookieButter
+1394.73	cur	wax
+1396.66	cur	farm
+1462.65	ROLLBEST	FrostedAnimalCookieButter
+1466.18	cur	wax
+1468.39	cur	farm
+1537.52	ROLLBEST	FrostedAnimalCookieButter
+1541.05	cur	wax
+1543.05	cur	farm
+1739.85	gf	4
+1740.27	cur	glaze
+1783.85	FIN	4 worn=glaze gf=4
+1783.98	gf	
+1785.92	cur	farm
+1967.45	ROLLBEST	FrostedAnimalCookieButter
+1970.91	cur	wax
+1973.18	cur	farm
+1988.05	gf	3
+1988.47	cur	glaze
+2033.91	gf	
+2033.98	FIN	3 worn=glaze gf=-
+2035.84	cur	farm
+2148.72	ROLLBEST	FrostedAnimalCookieButter
+2152.31	cur	wax
+2154.24	cur	farm
+2202.79	ROLLBEST	FrostedAnimalCookieButter
+2206.31	cur	wax
+2208.24	cur	farm
+2500.98	gf	10
+2501.37	cur	glaze
+2535.06	FIN	10 worn=glaze gf=10
+2535.24	gf	7
+2541.98	gf	14
+2541.98	FIN	7 worn=glaze gf=14
+2570.04	gf	
+2570.24	FIN	14 worn=glaze gf=-
+2572.04	cur	farm
+2759.44	ROLLBEST	FrostedAnimalCookieButter
+2763.03	cur	wax
+2765.04	cur	farm
+3449.50	ROLLBEST	FrostedAnimalCookieButter
+3453.03	cur	wax
+3454.96	cur	farm
+3546.17	ROLLBEST	FrostedAnimalCookieButter
+3549.56	cur	wax
+3551.83	cur	farm
+3931.36	ROLLBEST	FrostedAnimalCookieButter
+3934.76	cur	wax
+3936.83	cur	farm
+4597.29	ROLLBEST	FrostedAnimalCookieButter
+4600.62	cur	wax
+4602.82	cur	farm
+
+===== PINKYSAYSG =====
+0.00	cur	farm
+0.00	gf	
+0.00	run	true
+1789.05	gf	1
+1789.45	cur	glaze
+1823.05	gf	
+1823.05	FIN	1 worn=glaze gf=-
+1824.92	ROLLBEST	RainbowBeltButter
+1824.98	cur	farm
+1831.38	ROLLBEST	SmoresButter
+1834.79	cur	wax
+1836.71	cur	farm
+1836.98	gf	2
+1837.84	cur	glaze
+1870.94	gf	
+1871.04	FIN	2 worn=glaze gf=-
+1872.99	cur	farm
+1874.66	ROLLBEST	FrostedAnimalCookieButter
+1878.11	cur	wax
+1880.32	cur	farm
+1961.99	ROLLBEST	DinoNuggetButter
+1965.45	cur	wax
+1967.39	cur	farm
+2197.72	ROLLBEST	FruityCerealButter
+2201.24	cur	wax
+2203.52	cur	farm
+2419.05	gf	8
+2419.51	cur	glaze
+2452.91	FIN	8 worn=glaze gf=8
+2453.04	gf	
+2455.04	cur	farm
+2693.17	ROLLBEST	FrostedAnimalCookieButter
+2696.77	cur	wax
+2698.92	ROLLBEST	FrostedAnimalCookieButter
+2699.04	cur	farm
+2702.44	cur	wax
+2704.37	cur	farm
+3043.10	gf	3
+3043.57	cur	glaze
+3060.37	gf	
+3060.37	FIN	3 worn=glaze gf=-
+3062.30	cur	farm
+3081.03	gf	4
+3081.43	cur	glaze
+3097.97	gf	10
+3097.98	FIN	4 worn=glaze gf=10
+3102.24	gf	
+3102.24	FIN	10 worn=glaze gf=-
+3104.16	cur	farm
+3165.23	gf	14
+3165.63	cur	glaze
+3182.17	gf	
+3182.23	FIN	14 worn=glaze gf=-
+3184.17	cur	farm
+3869.03	ROLLBEST	FrostedAnimalCookieButter
+3872.57	cur	wax
+3874.63	cur	farm
+4546.89	ROLLBEST	FrostedAnimalCookieButter
+4550.28	cur	wax
+4552.35	cur	farm
+
+===== Trashgame6o9o =====
+0.02	cur	farm
+0.02	gf	
+0.02	run	true
+1598.98	gf	1
+1599.38	cur	glaze
+1633.18	gf	
+1633.18	FIN	1 worn=glaze gf=-
+1635.18	cur	farm
+1635.45	ROLLBEST	RainbowBeltButter
+1637.51	cur	wax
+1638.64	cur	farm
+1658.18	ROLLBEST	SmoresButter
+1660.04	cur	wax
+1661.97	cur	farm
+1709.25	gf	8
+1709.65	cur	glaze
+1743.18	gf	3
+1743.31	FIN	8 worn=glaze gf=3
+1767.24	gf	4
+1767.31	FIN	3 worn=glaze gf=4
+1780.11	gf	
+1780.11	FIN	4 worn=glaze gf=-
+1782.04	cur	farm
+2035.11	ROLLBEST	FrostedAnimalCookieButter
+2038.78	cur	wax
+2041.04	cur	farm
+2666.84	ROLLBEST	FrostedAnimalCookieButter
+2670.31	cur	wax
+2672.58	cur	farm
+3010.76	gf	7
+3011.16	cur	glaze
+3028.09	FIN	7 worn=glaze gf=7
+3028.23	gf	10
+3031.16	gf	
+3031.30	FIN	10 worn=glaze gf=-
+3033.16	cur	farm
+3735.49	ROLLBEST	FrostedAnimalCookieButter
+3739.22	cur	wax
+3741.22	cur	farm
+4018.96	ROLLBEST	FrostedAnimalCookieButter
+4022.36	cur	wax
+4024.35	cur	farm
+4430.48	ROLLBEST	FrostedAnimalCookieButter
+4433.89	cur	wax
+4435.88	cur	farm
+4706.89	ROLLBEST	FrostedAnimalCookieButter
+4710.48	cur	wax
+4712.75	cur	farm
+
+===== o_oFlame3 =====
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+0.01	busy	
+0.01	held	
+0.01	aro	true
+52.67	gf	1
+53.14	cur	glaze
+56.40	busy	opening crate...
+58.53	busy	
+59.74	busy	selling...
+59.74	held	SmoresButter
+59.84	busy	
+59.84	held	
+86.73	gf	
+86.86	FIN	1 worn=glaze gf=-
+88.73	cur	farm
+138.07	ROLLBEST	FrostedAnimalCookieButter
+139.28	busy	buying...
+139.60	gf	8
+140.00	cur	glaze
+140.28	busy	
+140.28	held	FrostedAnimalCookieButter
+173.73	gf	
+173.81	FIN	8 worn=glaze gf=-
+175.33	busy	waxing...
+175.73	cur	wax
+176.08	busy	
+176.08	held	
+176.86	cur	farm
+201.86	gf	3
+202.33	cur	glaze
+235.67	FIN	3 worn=glaze gf=3
+235.73	gf	
+237.73	cur	farm
+402.66	busy	collecting money...
+403.93	busy	
+415.53	busy	opening crate...
+417.59	busy	
+418.97	busy	selling...
+418.97	held	RainbowBeltButter
+419.14	busy	
+419.14	held	
+447.40	ROLLBEST	FrostedAnimalCookieButter
+448.74	busy	buying...
+449.60	held	FrostedAnimalCookieButter
+449.68	busy	
+449.79	busy	waxing...
+450.21	cur	wax
+451.81	busy	
+451.81	held	
+452.46	cur	farm
+458.06	ROLLBEST	FrostedAnimalCookieButter
+459.26	busy	buying...
+459.95	busy	
+459.95	held	FrostedAnimalCookieButter
+460.06	busy	waxing...
+460.39	cur	wax
+462.01	held	
+462.06	busy	
+462.59	cur	farm
+497.81	ROLLBEST	FrostedAnimalCookieButter
+498.99	busy	buying...
+499.90	busy	
+499.90	held	FrostedAnimalCookieButter
+500.06	busy	waxing...
+500.47	cur	wax
+502.14	busy	
+502.14	held	
+502.73	cur	farm
+515.26	ROLLBEST	FrostedAnimalCookieButter
+516.52	busy	buying...
+517.19	busy	
+517.19	held	FrostedAnimalCookieButter
+517.32	busy	waxing...
+517.79	cur	wax
+519.41	busy	
+519.41	held	
+519.86	cur	farm
+535.09	busy	opening crate...
+537.26	busy	
+538.48	busy	selling...
+538.48	held	RainbowBeltButter
+538.61	held	
+538.66	busy	
+588.59	ROLLBEST	FrostedAnimalCookieButter
+589.79	busy	buying...
+590.65	held	FrostedAnimalCookieButter
+590.68	busy	
+590.79	busy	waxing...
+591.12	cur	wax
+591.47	held	
+591.53	busy	
+592.32	cur	farm
+622.26	ROLLBEST	FrostedAnimalCookieButter
+623.52	busy	buying...
+624.34	held	FrostedAnimalCookieButter
+624.41	busy	
+624.52	busy	waxing...
+624.72	cur	wax
+626.48	busy	
+626.48	held	
+626.92	cur	farm
+655.53	busy	opening crate...
+657.68	busy	
+658.97	held	RainbowBeltButter
+658.99	busy	selling...
+659.07	busy	
+659.07	held	
+700.86	ROLLBEST	FrostedAnimalCookieButter
+701.99	busy	buying...
+702.66	busy	
+702.66	held	FrostedAnimalCookieButter
+702.84	busy	waxing...
+703.13	cur	wax
+703.42	busy	
+703.42	held	
+704.32	cur	farm
+774.95	busy	opening crate...
+777.06	busy	
+778.34	held	RainbowBeltButter
+778.43	busy	selling...
+778.60	busy	
+778.60	held	
+813.99	run	false
+823.59	run	true
+834.73	run	false
+843.87	run	true
+846.87	run	false
+857.05	run	true
+859.14	run	false
+869.19	run	true
+879.54	run	false
+889.52	run	true
+892.00	run	false
+901.99	run	true
+902.12	busy	opening crate...
+904.25	busy	
+904.40	run	false
+905.57	held	RainbowBeltButter
+913.99	run	true
+913.99	busy	selling...
+914.14	busy	
+914.14	held	
+929.32	busy	helping a wax...
+929.80	busy	
+1002.80	busy	collecting money...
+1004.06	busy	
+1019.27	busy	opening crate...
+1021.32	busy	
+1022.71	busy	selling...
+1022.71	held	RainbowBeltButter
+1022.80	busy	
+1022.80	held	
+1034.72	ROLLBEST	FrostedAnimalCookieButter
+1035.99	busy	buying...
+1036.68	busy	
+1036.68	held	FrostedAnimalCookieButter
+1036.80	busy	waxing...
+1037.12	cur	wax
+1038.60	busy	
+1038.60	held	
+1039.13	cur	farm
+1083.86	busy	helping a wax...
+1084.26	busy	
+1102.74	ROLLBEST	FrostedAnimalCookieButter
+1103.86	busy	buying...
+1104.68	busy	
+1104.68	held	FrostedAnimalCookieButter
+1104.79	busy	waxing...
+1105.18	cur	wax
+1106.93	busy	
+1106.93	held	
+1107.39	cur	farm
+1161.80	ROLLBEST	FrostedAnimalCookieButter
+1163.13	busy	buying...
+1163.79	busy	
+1163.79	held	FrostedAnimalCookieButter
+1163.92	busy	waxing...
+1164.32	cur	wax
+1165.87	busy	
+1165.87	held	
+1166.25	cur	farm
+1236.25	busy	helping a wax...
+1236.65	busy	
+1250.53	ROLLBEST	FrostedAnimalCookieButter
+1251.65	busy	buying...
+1252.55	busy	
+1252.55	held	FrostedAnimalCookieButter
+1252.66	busy	waxing...
+1253.12	cur	wax
+1255.00	busy	
+1255.00	held	
+1255.65	cur	farm
+1258.21	busy	opening crate...
+1260.32	busy	
+1261.63	busy	selling...
+1261.63	held	RainbowBeltButter
+1261.73	busy	
+1261.73	held	
+1315.59	ROLLBEST	FrostedAnimalCookieButter
+1316.80	busy	buying...
+1317.57	busy	
+1317.57	held	FrostedAnimalCookieButter
+1317.68	busy	waxing...
+1317.99	cur	wax
+1319.53	busy	
+1319.53	held	
+1320.12	cur	farm
+1381.72	busy	opening crate...
+1383.85	busy	
+1385.16	busy	selling...
+1385.16	held	RainbowBeltButter
+1385.33	busy	
+1385.34	held	
+1390.65	busy	helping a wax...
+1391.12	busy	
+1392.31	busy	helping a wax...
+1392.79	busy	
+1393.98	busy	helping a wax...
+1394.45	busy	
+1440.85	busy	helping a wax...
+1441.27	busy	
+1472.78	busy	helping a wax...
+1473.25	busy	
+1477.72	ROLLBEST	FrostedAnimalCookieButter
+1478.98	busy	buying...
+1479.79	held	FrostedAnimalCookieButter
+1479.87	busy	
+1479.98	busy	waxing...
+1480.25	cur	wax
+1481.86	busy	
+1481.86	held	
+1482.51	cur	farm
+1498.78	busy	opening crate...
+1500.91	busy	
+1502.14	busy	selling...
+1502.14	held	SmoresButter
+1502.19	held	
+1502.25	busy	
+1549.85	busy	helping a wax...
+1550.32	busy	
+1581.65	busy	helping a wax...
+1582.12	busy	
+1595.19	ROLLBEST	FrostedAnimalCookieButter
+1596.51	busy	buying...
+1597.21	busy	
+1597.21	held	FrostedAnimalCookieButter
+1597.31	busy	waxing...
+1597.71	cur	wax
+1599.33	busy	
+1599.33	held	
+1599.45	busy	helping a wax...
+1599.71	cur	farm
+1599.92	busy	
+1601.14	busy	helping a wax...
+1601.59	busy	
+1602.84	busy	collecting money...
+1604.11	busy	
+1619.74	busy	opening crate...
+1621.84	busy	
+1623.15	busy	selling...
+1623.15	held	FruityCerealButter
+1623.26	busy	
+1623.26	held	
+1664.45	busy	helping a wax...
+1664.86	busy	
+1678.12	ROLLBEST	FrostedAnimalCookieButter
+1679.26	busy	buying...
+1680.06	held	FrostedAnimalCookieButter
+1680.13	busy	
+1680.24	busy	waxing...
+1680.51	cur	wax
+1682.27	busy	
+1682.27	held	
+1682.85	cur	farm
+1742.65	busy	helping a wax...
+1743.11	busy	
+1774.18	ROLLBEST	FrostedAnimalCookieButter
+1775.44	busy	buying...
+1776.21	busy	
+1776.21	held	FrostedAnimalCookieButter
+1776.31	busy	waxing...
+1776.71	cur	wax
+1778.32	held	
+1778.38	busy	
+1778.91	cur	farm
+1795.65	ROLLBEST	FrostedAnimalCookieButter
+1796.91	busy	buying...
+1797.80	busy	
+1797.80	held	FrostedAnimalCookieButter
+1797.91	busy	waxing...
+1798.44	cur	wax
+1800.06	busy	
+1800.06	held	
+1800.64	cur	farm
+1804.58	busy	helping a wax...
+1804.98	busy	
+1836.45	busy	helping a wax...
+1836.86	busy	
+1859.80	busy	opening crate...
+1861.98	busy	
+1863.28	held	SmoresButter
+1863.31	busy	selling...
+1863.39	busy	
+1863.39	held	
+1868.99	ROLLBEST	FrostedAnimalCookieButter
+1870.18	busy	buying...
+1870.87	busy	
+1870.87	held	FrostedAnimalCookieButter
+1870.98	busy	waxing...
+1871.38	cur	wax
+1872.92	held	
+1872.98	busy	
+1873.44	cur	farm
+1883.24	busy	helping a wax...
+1883.71	busy	
+1975.38	busy	helping a wax...
+1975.80	busy	
+1977.11	busy	helping a wax...
+1977.51	busy	
+1980.81	busy	opening crate...
+1982.91	busy	
+1984.19	held	RainbowBeltButter
+1984.27	busy	selling...
+1984.32	busy	
+1984.32	held	
+2038.92	busy	helping a wax...
+2039.38	busy	
+2040.58	busy	helping a wax...
+2041.05	busy	
+2054.38	ROLLBEST	FrostedAnimalCookieButter
+2055.58	busy	buying...
+2056.38	held	FrostedAnimalCookieButter
+2056.47	busy	
+2056.57	busy	waxing...
+2056.78	cur	wax
+2058.53	busy	
+2058.53	held	
+2058.64	busy	helping a wax...
+2059.05	cur	full
+2059.05	busy	
+2104.04	gf	1
+2104.45	cur	glaze
+2104.67	busy	opening crate...
+2106.84	busy	
+2106.98	busy	helping a wax...
+2107.45	busy	
+2108.15	busy	selling...
+2108.15	held	RainbowBeltButter
+2108.46	busy	
+2108.46	held	
+2137.98	FIN	1 worn=glaze gf=1
+2138.04	gf	
+2139.98	cur	full
+2141.17	cur	farm
+2153.92	busy	helping a wax...
+2154.38	busy	
+2155.57	busy	helping a wax...
+2156.06	busy	
+2202.92	busy	collecting money...
+2204.19	busy	
+2206.25	ROLLBEST	FrostedAnimalCookieButter
+2207.51	busy	buying...
+2208.27	busy	
+2208.27	held	FrostedAnimalCookieButter
+2208.42	busy	waxing...
+2208.71	cur	wax
+2210.26	busy	
+2210.26	held	
+2210.67	cur	full
+2217.57	busy	helping a wax...
+2218.05	busy	
+2227.00	busy	opening crate...
+2229.11	busy	
+2230.47	busy	selling...
+2230.47	held	SmoresButter
+2230.60	busy	
+2230.60	held	
+2470.33	busy	opening crate...
+2472.44	busy	
+2473.80	busy	selling...
+2473.80	held	SmoresButter
+2473.92	busy	
+2473.92	held	
+2641.98	gf	3
+2642.52	cur	glaze
+2676.10	gf	
+2676.10	FIN	3 worn=glaze gf=-
+2678.10	cur	full
+2679.31	cur	farm
+2701.64	busy	helping a wax...
+2702.05	busy	
+2710.46	busy	opening crate...
+2712.64	busy	
+2713.93	held	SmoresButter
+2713.97	busy	selling...
+2714.14	busy	
+2714.14	held	
+2738.90	gf	4
+2739.31	cur	glaze
+2772.90	FIN	4 worn=glaze gf=4
+2773.03	gf	
+2775.04	cur	farm
+2782.03	gf	10
+2782.44	cur	glaze
+2803.04	busy	collecting money...
+2804.37	busy	
+2815.92	gf	
+2816.10	FIN	10 worn=glaze gf=-
+2817.91	cur	farm
+2830.47	busy	opening crate...
+2832.63	busy	
+2834.03	busy	selling...
+2834.03	held	RainbowBeltButter
+2834.19	busy	
+2834.19	held	
+2884.30	busy	helping a wax...
+2884.77	busy	
+2916.17	busy	helping a wax...
+2916.64	busy	
+2922.37	busy	sitting at the campfire...
+2926.84	busy	
+2930.58	busy	sitting at the campfire...
+2931.17	busy	
+2937.90	gf	7
+2938.30	cur	glaze
+2955.03	FIN	7 worn=glaze gf=7
+2955.11	gf	
+2957.17	cur	farm
+2969.97	gf	14
+2970.37	cur	glaze
+2987.03	FIN	14 worn=glaze gf=14
+2987.16	gf	
+2989.23	cur	farm
+3016.17	gf	5
+3016.58	cur	glaze
+3033.10	gf	
+3033.17	FIN	5 worn=glaze gf=-
+3035.10	cur	farm
+3219.10	gf	6
+3219.50	cur	glaze
+3236.30	gf	
+3236.36	FIN	6 worn=glaze gf=-
+3238.23	cur	farm
+3259.10	gf	12
+3259.56	cur	glaze
+3276.10	gf	
+3276.10	FIN	12 worn=glaze gf=-
+3278.10	cur	farm
+3287.96	gf	9
+3288.36	cur	glaze
+3305.43	gf	
+3305.43	FIN	9 worn=glaze gf=-
+3307.50	cur	farm
+3380.10	gf	16
+3380.56	cur	glaze
+3397.09	gf	
+3397.16	FIN	16 worn=glaze gf=-
+3399.16	cur	farm
+3400.90	busy	opening crate...
+3403.03	busy	
+3403.16	busy	collecting money...
+3404.31	held	SmoresButter
+3404.53	busy	
+3404.70	busy	selling...
+3404.85	busy	
+3404.85	held	
+3419.09	gf	13
+3419.49	cur	glaze
+3453.09	gf	
+3453.16	FIN	13 worn=glaze gf=-
+3455.10	cur	farm
+3480.36	busy	helping a wax...
+3480.84	busy	
+3533.12	busy	opening crate...
+3535.24	busy	
+3536.55	busy	selling...
+3536.55	held	RainbowBeltButter
+3536.59	ROLLBEST	FrostedAnimalCookieButter
+3536.71	busy	
+3536.71	held	
+3538.70	busy	buying...
+3539.57	held	FrostedAnimalCookieButter
+3539.65	busy	
+3539.76	busy	waxing...
+3539.96	cur	wax
+3541.71	held	
+3541.77	busy	
+3542.24	cur	farm
+3557.37	busy	helping a wax...
+3557.83	busy	
+3559.03	busy	helping a wax...
+3559.50	busy	
+3623.16	ROLLBEST	FrostedAnimalCookieButter
+3624.43	busy	buying...
+3625.18	busy	
+3625.18	held	FrostedAnimalCookieButter
+3625.29	busy	waxing...
+3625.76	cur	wax
+3627.38	busy	
+3627.38	held	
+3628.10	cur	farm
+3635.37	ROLLBEST	FrostedAnimalCookieButter
+3636.69	busy	buying...
+3637.58	busy	
+3637.58	held	FrostedAnimalCookieButter
+3637.71	busy	waxing...
+3637.96	cur	wax
+3639.03	gf	15
+3639.42	cur	glaze
+3639.64	busy	
+3639.64	held	
+3673.16	gf	
+3673.16	FIN	15 worn=glaze gf=-
+3675.23	cur	farm
+3723.18	gf	20
+3723.56	cur	glaze
+3741.51	busy	helping a wax...
+3741.90	busy	
+3757.03	gf	
+3757.16	FIN	20 worn=glaze gf=-
+3759.02	cur	farm
+3810.09	gf	17
+3810.57	cur	glaze
+3844.09	FIN	17 worn=glaze gf=17
+3844.22	gf	19
+3865.16	gf	
+3865.16	FIN	19 worn=glaze gf=-
+3867.09	cur	farm
+3878.89	busy	helping a wax...
+3879.36	busy	
+3940.96	busy	helping a wax...
+3941.36	busy	
+3942.56	busy	helping a wax...
+3943.03	busy	
+4003.22	busy	collecting money...
+4004.49	busy	
+4050.23	ROLLBEST	FrostedAnimalCookieButter
+4051.42	busy	buying...
+4052.18	busy	
+4052.18	held	FrostedAnimalCookieButter
+4052.29	busy	waxing...
+4052.50	cur	wax
+4054.17	busy	
+4054.17	held	
+4054.82	cur	farm
+4060.51	ROLLBEST	FrostedAnimalCookieButter
+4061.77	busy	buying...
+4062.72	busy	
+4062.72	held	FrostedAnimalCookieButter
+4062.82	busy	waxing...
+4063.10	cur	wax
+4064.83	busy	
+4064.83	held	
+4064.95	busy	helping a wax...
+4065.29	cur	farm
+4065.44	busy	
+4066.63	busy	helping a wax...
+4067.10	busy	
+4076.29	gf	23
+4076.82	cur	glaze
+4110.09	gf	22
+4110.22	FIN	23 worn=glaze gf=22
+4124.03	gf	
+4124.09	FIN	22 worn=glaze gf=-
+4126.15	cur	farm
+4172.82	ROLLBEST	FrostedAnimalCookieButter
+4174.02	busy	buying...
+4174.70	busy	
+4174.70	held	FrostedAnimalCookieButter
+4174.82	busy	waxing...
+4175.22	cur	wax
+4176.79	busy	
+4176.79	held	
+4177.17	cur	farm
+4244.09	gf	1
+4244.56	cur	glaze
+4257.35	busy	opening crate...
+4259.42	busy	
+4260.78	busy	selling...
+4260.78	held	SmoresButter
+4260.90	busy	
+4260.90	held	
+4278.22	gf	
+4278.22	FIN	1 worn=glaze gf=-
+4280.24	cur	farm
+4335.76	ROLLBEST	FrostedAnimalCookieButter
+4336.95	busy	buying...
+4337.93	busy	
+4337.93	held	FrostedAnimalCookieButter
+4338.04	busy	waxing...
+4338.35	cur	wax
+4338.63	busy	
+4338.63	held	
+4339.63	cur	farm
+4483.35	ROLLBEST	FrostedAnimalCookieButter
+4484.62	busy	buying...
+4485.54	busy	
+4485.54	held	FrostedAnimalCookieButter
+4485.68	busy	waxing...
+4486.11	cur	wax
+4486.38	busy	
+4486.38	held	
+4487.48	cur	farm
+4501.89	busy	opening crate...
+4504.03	gf	24
+4504.03	busy	
+4504.49	cur	glaze
+4505.23	busy	selling...
+4505.23	held	RainbowBeltButter
+4505.37	busy	
+4505.37	held	
+4510.36	run	false
+4520.02	run	true
+4538.15	gf	
+4538.22	FIN	24 worn=glaze gf=-
+4539.30	run	false
+4540.15	cur	farm
+4549.22	run	true
+4551.49	run	false
+4561.29	run	true
+4563.83	run	false
+4573.42	run	true
+4576.10	run	false
+4585.62	run	true
+4588.56	run	false
+4598.48	run	true
+4603.28	busy	collecting money...
+4604.55	busy	
+4609.04	run	false
+4618.95	run	true
+4619.02	busy	opening crate...
+4621.15	busy	
+4621.37	run	false
+4622.44	held	SmoresButter
+4631.16	run	true
+4631.28	busy	selling...
+4631.45	busy	
+4631.45	held	
+4633.69	run	false
+4643.09	run	true
+4688.36	busy	helping a wax...
+4688.82	busy	
+4737.37	busy	opening crate...
+4739.48	busy	
+4740.76	held	RainbowBeltButter
+4740.86	busy	selling...
+4741.03	busy	
+4741.03	held	
