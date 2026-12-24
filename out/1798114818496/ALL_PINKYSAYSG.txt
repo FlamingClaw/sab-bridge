@@ -1,0 +1,47 @@
+#1798114818496 FlamedYou2 OK in 0.14s
+1798114824	xp	149894	bank	4579	pts	1272	role	baker	goal	19	derby	349
+giveRare 1/1* | play120 9/60 | pull150 25/25* | rareTop 0/2 | stack10 0/3 | buy30 1/30
+qs want	5	stored	0	full	false	best	frostedanimalcookie	fill	4/150 entries 150	gmsg	guild quest: the Derby pulls roll for a butter to buy	mode	best only: frostedanimalcookie, campfire waits
+shop_	none
+gxp_on_	GuildXpBuy switched on 2026-12-12 19:17 UTC (team v59)
+teamshop	nil	guildbank	nil	save	nil	robux guard	0
+
+#1798114818496 Lightning_God121 OK in 0.07s
+1798114823	xp	149894	bank	4579	pts	1313	role	baker	goal	19	derby	361
+pull50 10/10* | together15 10/10* | buy20 3/5 | help10 8/8* | stack25 0/6 | play60 11/30
+qs want	6	stored	0	full	false	best	frostedanimalcookie	fill	2/150 entries 150	gmsg	guild quest: the Derby pulls roll for a butter to buy	mode	best only: frostedanimalcookie, campfire waits
+shop_	none
+gxp_on_	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+teamshop	nil	guildbank	nil	save	nil	robux guard	0
+
+#1798114818496 PINKYSAYSG OK in 0.13s
+1798114823	xp	149894	bank	4579	pts	1643	role	baker	goal	19	derby	507
+rare3 0/3 | stack50 0/10 | giveRare 1/1* | help10 8/8* | pull150 25/25* | play90 11/90
+qs want	13	stored	0	full	false	best	frostedanimalcookie	fill	2/150 entries 150	gmsg	guild give: waiting for a butter to pass on	mode	best only: frostedanimalcookie, campfire on
+shop_	none
+gxp_on_	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+teamshop	nil	guildbank	nil	save	nil	robux guard	0
+
+#1798114818496 Trashgame6o9o OK in 0.14s
+1798114824	xp	149894	bank	4579	pts	1395	role	sprinkle	goal	19	derby	332
+help6 4/4* | stack25 0/6 | pull60 60/60* | buy20 3/5 | play30 10/15 | together30 10/15
+qs want	6	stored	0	full	false	best	frostedanimalcookie	fill	2/150 entries 150	gmsg	guild quest: the Derby pulls roll for a butter to buy	mode	best only: frostedanimalcookie, campfire waits
+shop_	none
+gxp_on_	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+teamshop	nil	guildbank	nil	save	nil	robux guard	0
+
+#1798114818496 o_oFlame3 OK in 0.13s
+1798114825	xp	149894	bank	4579	pts	1597	role	head	goal	19	derby	550
+giveRare 1/1* | buy20 5/5* | stack20 0/20 | rare3 0/3 | play90 11/90 | help3 2/2*
+qs want	0	stored	0	full	nil	best	frostedanimalcookie	fill	0/150 entries 0	gmsg		mode	feeding FlamedYou2
+shop_	none
+gxp_on_	GuildXpBuy switched on 2026-12-11 01:10 UTC (team v59)
+teamshop	nil	guildbank	nil	save	nil	robux guard	0
+
+#1798114818496 trashgame6o9 OK in 0.07s
+1798114824	xp	149894	bank	4579	pts	1617	role	baker	goal	19	derby	422
+rareTop 0/2 | buy50 3/15 | together45 10/30 | pull50 10/10* | giveTo3 3/3* | play60 10/30
+qs want	2	stored	0	full	false	best	frostedanimalcookie	fill	0/150 entries 150	gmsg	guild quest: the Derby pulls roll for a butter to buy	mode	best only: frostedanimalcookie, campfire waits
+shop_	none
+gxp_on_	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+teamshop	nil	guildbank	nil	save	nil	robux guard	0
