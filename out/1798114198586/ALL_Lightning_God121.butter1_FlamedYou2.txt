@@ -1,0 +1,103 @@
+===== FlamedYou2 =====
+ACC FlamedYou2 os 1798114203 clock 790.7 rolls 13 bought 3 placed 3 sold 0 running true holdpull 0 dp nil 0 teamver nil
+BEST frostedanimalcookie FrostedAnimalCookieButter Sleepover mode best only: frostedanimalcookie, campfire on full false glazeHere false starter false paused nil
+fill 1 150 150 Best 0 AutoIndex true NoWax false MainAcc o_oFlame3 Crates true BestCrate false
+targets blackkitten,christmasparty,christmastree,frostedanimalcookie,gingerbreadcake,gingerbreadcookie,gingerbreadhouse,keyboard,nutcracker,pecanpie,popit,strawberrysanta,sugarplum,turkey,witchypumpkin
+waxok nil
+need smores,fruitycereal stackMin nil msg index: 2 to get, 3 waxing
+ATTR AdventReady=1 ; AtOwnLever=false ; AtOwnRoller=false ; AutoRoll=false ; AutoRollFree=true ; AutoRollOn=true ; AutoRollPaused=Auto Roll paused: your x99 Luck Roll butter is waiting! ; AutoRollRules= ; AutoRollStop=Sleepover ; BaseSkin=Classic ; BestRarity=Sleepover ; BoardHideAt=0 ; BoardHideEver=false ; BoardHideOn=false ; BoardPlaceMoney=0 ; BoardPlaceStackIncome=0 ; BoardValueMoney=2.6799614415500375e+29 ; BoardValueStackIncome=7.473958333333322e+23 ; CampfireBonus=2.019888062500006e+27 ; ChristmasPassRank=18 ; ChristmasPassReady=0 ; CmdrAdmin=false ; DailyBoostEndsAt=1798115883 ; DailyBoostMult=2 ; DailyButter=MooncakeButter ; DailyClaimable=false ; DailyDay=6 ; DailyWeeks=2 ; DiceNextFree=0 ; DiceTickets=25 ; EditStackUnlockAt=5 ; EditStackUnlocked=true ; ElfJobsReady=false ; FinishAllCredits=0 ; FinishAllProduct=3729573529 ; FinishCredits=0 ; FriendBoost=10 ; GiftsOff=false ; GiftsWrapped=288 ; GoldenPulls=1 ; GraphicsLow=true ; GraphicsPotato=true ; HalloweenRank=1 ; HalloweenReady=0 ; InWorkshop=false ; IncomePerSecond=1.9073541666666637e+24 ; IndexRows=Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Night Market,Bakery,Carnival,Cat Cafe ; LimitedRerollReady=false ; Loaded=true ; LuckPercent=100 ; LuckRange=7|14 ; MoneyMult=7 ; MoneyMultLevel=3 ; MusicOn=false ; NightMode=true ; OfflineBoosts=+35% guild ; OfflineEarnings=0 ; OfflineSeconds=438288 ; PaidRandomRestricted=false ; PantryAutoOff=false ; PantryCount=0 ; PantrySize=6 ; PerfPromptDeclinedAt=0 ; PetCratePulls=9 ; PetDiscoverSpace=20 ; PetEquipBought=0 ; PetExtraRolls=0 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1 ; PetIndexRows=Exotic,Cosmic ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=161027 ; PetRollSpeed=0 ; PetSlotEarned=false ; PetSocialWax=0 ; PetWaxSpeed=0 ; PetWishCredits=0 ; PetsData={"pets":[{"growBase":840,"ageSeconds":13320,"name":"Goat","variant":"Huge","id":"115","gender":"M","traded":true},{"growBase":14700,"ageSeconds":291390,"name":"Capybara","variant":"Huge","id":"119","gender":"M","traded":true},{"growBase":840,"ageSeconds":13320,"name":"Goat","variant":"Huge","id":"124","gender":"M","traded":true},{"growBase":9420,"ageSeconds":49620,"name":"BobaAxolotl","variant":"Huge","id":"199","gender":"M","traded":true},{"growBase":20490,"ageSeconds":228960,"name":"Kitsune","variant":"Huge","id":"226","gender":"F","traded":true},{"growBase":750,"ageSeconds":13230,"name":"Triceratops","variant":"Huge","id":"233","gender":"F","traded":true},{"growBase":3780,"ageSeconds":34770,"name":"Unicorn","variant":"Huge","id":"238","gender":"F","traded":true},{"growBase":3420,"ageSeconds":34410,"name":"Unicorn","variant":"Huge","id":"252","gender":"F","traded":true},{"growBase":14640,"ageSeconds":223050,"name":"Eagle","variant":"Huge","id":"259","gender":"F","traded":true},{"growBase":12750,"ageSeconds":164910,"name":"Goldfish","variant":"Huge","id":"273","gender":"F","traded":true},{"growBase":2730,"ageSeconds":33720,"name":"Unicorn","variant":"Huge","id":"291","gender":"F","traded":true},{"growBase":0,"ageSeconds":255330,"name":"Capybara","variant":"Huge","id":"505","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"652","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"654","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"656","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"662","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"664","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"666","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"692","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"696","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"698","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"704","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"714","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"719","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"724","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"744","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"753","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"755","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"756","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"758","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"759","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"761","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"765","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"766","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"771","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"772","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"781","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"839","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"860","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"900","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"925","gender":"F","traded":true},{"growBase":0,"ageSeconds":450,"name":"Elephant","variant":"Huge","id":"962","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"965","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"975","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"977","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Eagle","variant":"Huge","id":"991","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Snail","variant":"Huge","id":"1004","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Snail","variant":"Huge","id":"1005","gender":"M","traded":true},{"growBase":0,"ageSeconds":236460,"name":"StarWhale","variant":"Huge","id":"1095","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1316","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1317","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1318","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"NebulaSeahorse","variant":"Huge","id":"1339","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1349","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1353","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1357","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1359","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1361","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1363","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1367","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1370","gender":"F","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1374","gender":"M","traded":true},{"growBase":0,"ageSeconds":0,"name":"Elephant","variant":"Huge","id":"1377","gender":"M","traded":true}],"teamsMax":6,"teams":[{"name":"farm","pets":["226","259","962"]},{"name":"full","pets":["119","505","199"]},{"name":"glaze","pets":["238","252","291"]},{"name":"wax","pets":["233","115","124"]}],"discovered":["Unicorn","Triceratops","Reindeer","Capybara","Parrot","Kitsune","Elephant","Goat","Seal","Jellyfish","Tiger","StarWhale","Kangaroo","Goldfish","Eagle","BobaAxolotl","NebulaSeahorse","Snail"],"maxOwned":80,"arriving":[],"equipped":["233","115","124"],"slots":3} ; PlotNumber=4 ; PresentsReady=13 ; SavedBoosts=luck:60=1,wax:60=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":true} ; SeeCrates=true ; Snowflakes=1050 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=3050 ; SocialAfk=true ; SquishyEquipped=FrostedAnimalCookieButter ; StackCapacity=150 ; StackMode=Tower ; StackPacks=10 ; StarterPackBought=false ; SteadyIncomePerSecond=8.669791666666651e+23 ; ThanksgivingRank=20 ; ThanksgivingReady=0 ; TradeRequestsOff=false ; UpdateLogNew=true ; WaxHelpOff=false ; WaxHelpWasOff=false ; WaxLongest=37800 ; WaxStations=24 ; WaxingCount=3 ; WrapClaimed=FasterWax,SnowDay ; WrapReady=FasterWax,SnowDay
+STACK 150 cap 150 inc 1.9073541666666637e+24 123x MooncakeButter|, 1x MooncakeButter|Choco, 26x MooncakeButter|Golden
+STORED 10x FunnelCakeButter|Golden, 11x BlueberryPieButter|Golden, 11x CroissantButter|, 124x MooncakeButter|, 12x PopcornButter|, 13x StarfruitButter|, 1x BlueberryPieButter|Choco, 1x CakePopButter|, 1x CandyAppleButter|Golden, 1x CantaloupeButter|Choco, 1x CheesecakeButter|, 1x CherryButter|Golden, 1x ChocolateButter|, 1x ChurroButter|, 1x CinnamonRollButter|Brûlée, 1x CookieButter|Choco, 1x CreamPuffButter|, 1x CremeBruleeButter|, 1x CupcakeButter|, 1x FunnelCakeButter|Brûlée, 1x FunnelCakeButter|Choco, 1x MacaronButter|, 1x MarshmellowButter|, 1x MintChocoButter|, 1x MochiButter|Golden, 1x NeedohButter|, 1x PeachButter|, 1x PeanutButter|, 1x PizzaButter|, 1x PurinButter|, 1x SaltedButter|, 1x StrawberryButter|, 1x StrawberryCrepeButter|, 1x StrawberryDonutButter|, 1x SugarButter|, 1x SushiButter|Brûlée, 1x SushiButter|Matcha, 1x TanghuluButter|Golden, 1x TiramisuButter|, 20x RamenButter|, 20x SoupDumplingButter|, 20x SushiButter|Golden, 210x FunnelCakeButter|, 21x LycheeButter|, 2x BrownieButter|, 2x CakeButter|, 2x ChocolateFountainButter|, 2x CottonCandyButter|, 2x CroissantButter|Golden, 2x GrapeButter|, 2x HoneyToastButter|, 2x LycheeButter|Golden, 2x OrangeButter|, 2x PistachioButter|, 2x SoufflePancakeButter|, 2x SoupDumplingButter|Choco, 2x ToasterTartButter|, 2x UbeButter|, 2x WatermelonButter|, 32x KiwiButter|, 3x ApplePieButter|, 3x BlueberryButter|, 3x CandyAppleButter|, 3x DragonfruitButter|, 3x FruitJellyButter|, 3x GummyButter|, 3x MatchaButter|, 3x RamenButter|Golden, 3x RoyalButter|, 3x StrawberryDaifukuButter|, 3x StrawberryMatchaButter|, 4x BlossomButter|, 4x BreakfastButter|, 4x CinnamonRollButter|, 4x GuavaButter|Golden, 4x IcecreamButter|, 4x KiwiButter|Golden, 4x MuffinButter|, 4x SpicyButter|, 58x FruitPopButter|, 5x CantaloupeButter|, 60x GuavaButter|, 60x PannaCottaButter|, 6x BobaButter|, 6x DubaiButter|, 6x MochiButter|, 6x MozzarellaButter|, 6x PannaCottaButter|Golden, 6x StrawberryShortcakeButter|, 7x TanghuluButter|, 8x DangoButter|, 9x CookieButter|, 9x FruitPopButter|Golden
+entry1 {"refund":1.953125e24,"name":"MooncakeButter","perSecond":1.7445312500000002e22,"id":301,"limited":false,"glaze":"Golden"}
+statekeys pantry,stored,capacity=150,incomePerSecond=1.9073541666666637e+24,entries
+WAX 21x -, 1x RainbowBeltButter, 1x DinoNuggetButter, 1x FrostedAnimalCookieButter
+st1attr {"PourFull":true,"HasSquishy":true,"PourOwner":5507762954,"PourId":"8f91dd1a8d8f","Helpers":"4893404409,720728579,8024437793","PourEnd":1798121639.8999999,"Unlocked":true,"PourLong":true}
+pad FruityCerealButter SIbest Rainbow Belt Butter 9.765625e+22
+EVENTS 06:08:09 Roll(CarnivalCrate,Carnival) / 06:08:11 Crate waiting(Carnival Crate) / 06:08:16 Crate gone / 06:08:16 Roll(CottonCandyButter,Mythic) / 06:08:16 Init(CottonCandyButter) / 06:08:24 Roll(RainbowBeltButter,Sleepover) / 06:08:24 Init(RainbowBeltButter) / 06:08:31 Init(RainbowBeltButter) / 06:08:33 Roll(DubaiButter,Legendary) / 06:08:33 Init(DubaiButter) / 06:08:40 Roll(RainbowBeltButter,Sleepover) / 06:08:40 Init(RainbowBeltButter) / 06:08:49 Gift(FrostedAnimalCookieButter from Dee) / 06:08:52 Init(FrostedAnimalCookieButter) / 06:08:56 Roll(DinoNuggetButter,Sleepover) / 06:08:56 Init(DinoNuggetButter) / 06:09:01 Init(DinoNuggetButter) / 06:09:03 Roll(CookieButter,Legendary) / 06:09:03 Init(CookieButter) / 06:09:10 Roll(RoyalButter,Mythic) / 06:09:10 Init(RoyalButter) / 06:09:18 Roll(StrawberryDaifukuButter,Divine) / 06:09:18 Init(StrawberryDaifukuButter) / 06:09:25 Roll(MochiButter,Mythic) / 06:09:25 Init(MochiButter) / 06:09:32 Roll(BlossomButter,Legendary) / 06:09:32 Init(BlossomButter) / 06:09:40 Roll(TanghuluButter,Legendary) / 06:09:40 Init(TanghuluButter) / 06:09:47 Roll(RainbowBeltButter,Sleepover) / 06:09:47 Init(RainbowBeltButter) / 06:09:59 Roll(FruityCerealButter,Sleepover) / 06:09:59 Init(FruityCerealButter) / 06:10:02 Gift(FrostedAnimalCookieButter from PINKYSAYSG)
+LOG 06:01:46 loaded config acct_FlamedYou2 
+ 06:01:46 v38 loaded 
+ 06:01:46 NO ANIMATIONS: 8 of the game's animation loops switched off, 2 stuck pet walks cleared 
+ 06:01:46 catalog: 92 butters in 17 rarities 
+ 06:01:46 START 
+ 06:01:46 started by itself 
+ 06:01:47 team: farm 
+ 06:01:47 WISHED for Star Whale ($1.8Qi) 
+ 06:01:47 WISHED for Nebula Seahorse ($2Qi) 
+ 06:01:47 NO ANIMATIONS: 0 of the game's animation loops switched off 
+ 06:01:47 TEAM v95: FlamedYou2 as alt 
+ 06:01:47 TEAM: admin shower grabbing on 
+ 06:01:47 TEAM: campfire event - everyone to the campfire (+cash for every camper) 
+ 06:01:47 TEAM: claimed 1 Christmas pass rank reward(s) 
+ 06:01:48 TEAM: daily reward - table: 0x3dcb2e4f5eaac8b4 
+ 06:01:48 TEAM: wax speed weight in the farm team set to 2 
+ 06:01:48 ghost: full 
+ 06:01:48 TEAM: ghost FULL on 
+ 06:01:48 TEAM: gift reveal blocked (1 game listener(s) off) 
+ 06:01:48 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened) 
+ 06:01:48 could not sit at the campfire 
+ 06:01:54 TEAM CAMPFIRE: sat at island 1's fire (+250% cash) 
+ 06:02:00 TEAM farm rebuilt (pets changed): Huge Kitsune, Huge Eagle, Huge Elephant 
+ 06:02:04 TEAM full rebuilt (pets changed): Huge Capybara, Huge Capybara, Huge Boba Axolotl 
+ 06:02:04 team: farm 
+ 06:08:02 collect pad: Collector.CollectorPart (score 80) 
+ 06:08:03 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed) 
+ 06:08:03 COLLECTED (CollectorPart) +$12.44Oc 
+ 06:08:05 TEAM: the free Auto Roll switched on 
+ 06:08:10 team: full - every station is busy 
+ 06:08:11 Carnival Crate is waiting on your stand 
+ 06:08:11 Carnival Crate is not ticked - leaving it to the game 
+ 06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300) 
+ 06:08:13 team: farm 
+ 06:08:18 COLLECTED (CollectorPart) +$50.81Sp 
+ 06:08:24 ROLL RainbowBeltButter [Sleepover] = TARGET 
+ 06:08:28 BOUGHT Dino Nugget Butter for $61.04Sp via zap 
+ 06:08:28 team: wax - placing a butter 
+ 06:08:30 WAXED Dino Nugget Butter #1 at 1 via hold 
+ 06:08:30 INDEX: Dino Nugget Butter is waxing - it counts once it finishes, not buying it again 
+ 06:08:31 team: farm 
+ 06:08:33 COLLECTED (CollectorPart) +$28.61Sp 
+ 06:08:34 HELPED Spiked's wax (station 1) 
+ 06:08:48 COLLECTED (CollectorPart) +$28.61Sp 
+ 06:08:49 GIFT from Dee: FrostedAnimalCookieButter - it will not be waxed 
+ 06:08:49 team: wax - placing a butter 
+ 06:08:51 WAXED Rainbow Belt Butter #2 at 2 via zap 
+ 06:08:51 INDEX: Rainbow Belt Butter is waxing - it counts once it finishes, not buying it again 
+ 06:08:51 team: farm 
+ 06:08:53 HELPED trashgame6o9's wax (station 1) 
+ 06:08:56 ROLL DinoNuggetButter [Sleepover] = TARGET 
+ 06:08:58 BOUGHT S'mores Butter for $488.28Sp via zap 
+ 06:08:58 team: wax - placing a butter 
+ 06:09:00 WAXED S'mores Butter #3 at 8 via hold 
+ 06:09:00 INDEX: S'mores Butter is waxing - it counts once it finishes, not buying it again 
+ 06:09:00 team: farm 
+ 06:09:03 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed) 
+ 06:09:04 COLLECTED (CollectorPart) +$28.61Sp 
+ 06:09:10 HELPED Dee's wax (station 2) 
+ 06:09:19 COLLECTED (CollectorPart) +$28.61Sp 
+ 06:09:27 HELPED Dee's wax (station 8) 
+ 06:09:34 COLLECTED (CollectorPart) +$28.61Sp 
+ 06:09:43 HELPED PINKYSAYSG's wax (station 1) 
+ 06:09:45 HELPED Dee's wax (station 14) 
+ 06:09:47 CLAIMED ChristmasPass quest: Help someone's wax (+80) 
+ 06:09:49 COLLECTED (CollectorPart) +$28.61Sp 
+ 06:09:52 TEAM: claimed 1 Christmas pass rank reward(s) 
+ 06:09:59 ROLL FruityCerealButter [Sleepover] = TARGET 
+ 06:10:02 BOUGHT Rainbow Belt Butter for $0 via hold 
+ 06:10:02 note: picked up FrostedAnimalCookieButter, not FruityCerealButter 
+ 06:10:02 GIFT from PINKYSAYSG: FrostedAnimalCookieButter - it will not be waxed 
+ 06:10:02 team: wax - placing a butter
+TLOG 06:01:47 TEAM v95: FlamedYou2 as alt 
+ 06:01:47 TEAM: admin shower grabbing on 
+ 06:01:47 TEAM: campfire event - everyone to the campfire (+cash for every camper) 
+ 06:01:47 TEAM: claimed 1 Christmas pass rank reward(s) 
+ 06:01:48 TEAM: daily reward - table: 0x3dcb2e4f5eaac8b4 
+ 06:01:48 TEAM: wax speed weight in the farm team set to 2 
+ 06:01:48 TEAM: ghost FULL on 
+ 06:01:48 TEAM: gift reveal blocked (1 game listener(s) off) 
+ 06:01:48 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened) 
+ 06:01:54 TEAM CAMPFIRE: sat at island 1's fire (+250% cash) 
+ 06:08:03 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed) 
+ 06:08:05 TEAM: the free Auto Roll switched on 
+ 06:08:12 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300) 
+ 06:09:03 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed) 
+ 06:09:52 TEAM: claimed 1 Christmas pass rank reward(s)
