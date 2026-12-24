@@ -1,7 +1,15 @@
---id:1798155858466
+--id:1798155937855
 --to:trashgame6o9
-local LP=game.Players.LocalPlayer local n,vis=0,0
-local plot for _,p in ipairs(workspace:GetDescendants()) do if p.Name=="GlazeAheadGui" then n=n+1
-  local on=p:IsA("BillboardGui") and p.Enabled local t={} for _,d in ipairs(p:GetDescendants()) do if d:IsA("TextLabel") then t[#t+1]=d.Text elseif d:IsA("ImageLabel") then t[#t+1]="img" end end
-  if n<=14 then local a={} for k,v in pairs(p:GetAttributes()) do a[#a+1]=k.."="..tostring(v) end local st=p.Parent local sa={} for k,v in pairs(st:GetAttributes()) do sa[#sa+1]=k.."="..tostring(v) end print("  ",p:GetFullName():sub(11,120),"enabled",tostring(on),table.concat(t,"/"),table.concat(a," "),"| st:",table.concat(sa," "):sub(1,300)) end end end
-print(B.me,"GlazeAheadGui count",n)
+local G = getgenv()
+local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
+task.spawn(function()
+  task.wait(d)
+  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/479b8f9d5afea13fcdeb6eef7e49fbbb0526c5ea/"
+  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
+  G.R96 = "start"
+  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
+  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
+end)
+print(B.me, "reload queued in", d)
