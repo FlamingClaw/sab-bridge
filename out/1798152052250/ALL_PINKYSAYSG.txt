@@ -1,0 +1,173 @@
+#1798152052250 FlamedYou2 OK in 25.60s
+FlamedYou2
+16:40:57 up 5 team true 100 alive true true srv 633 min in server
+recorder removed; ran 4800 s
+TEAMTIME glaze=361 wax=19 farm=4418 seat 476.8134697936475 hold 0 targets 10 lost 
+INC glaze 71 3.38e+24
+INC farm fire 96 3.863e+25
+INC wax 3 5.614e+24
+INC farm 789 6.233e+24
+H job helping a wax... n=50 avg=0.458
+H job collecting money... n=36 avg=1.266
+H press>lever on n=3024 avg=1.093
+H lever on>pull n=3024 avg=0.493
+H roll gap wax n=2 avg=3.861
+H press>roll event n=2988 avg=0.119
+H job pulling the lever for a quest... n=3035 avg=0.583
+H job sitting at the campfire... n=1 avg=0.558
+H job waxing... n=10 avg=1.781
+H roll gap glaze n=136 avg=2.652
+H pull cycle n=3030 avg=1.584
+H job buying... n=10 avg=1.217
+H roll gap farm n=2849 avg=1.555
+H press>pad n=2988 avg=0.981
+fin 1 glazed 0 sw 4 on: farm | next wax done in 2:05 (st 12) | lead 45 rolls 222 bought 1 placed 1 fails 0
+KEY SAB objects 67240 tableKB 9877 stringKB 425
+KEY SAB_BRIDGE objects 0 tableKB 0 stringKB 0
+KEY SAB_KILL objects 0 tableKB 0 stringKB 0
+KEY SAB_NOROBUX objects 0 tableKB 0 stringKB 0
+KEY SAB_TEAM objects 0 tableKB 0 stringKB 0
+BIG SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2:5244 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^2:15614 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^1:15615
+GC MB first 524 series 524 522 507 516 520 523 527 530 534 537 541
+
+#1798152052250 Lightning_God121 OK in 23.00s
+Lightning_God121
+16:40:56 up 5 team true 100 alive true true srv 634 min in server
+recorder removed; ran 4800 s
+TEAMTIME glaze=225 wax=24 farm=4549 seat 479.72121526673436 hold 0 targets 12 lost 
+INC glaze 47 7.018e+23
+INC farm fire 96 6.577e+24
+INC wax 3 1.243e+24
+INC farm 813 1.137e+24
+H job helping a wax... n=48 avg=0.460
+H job collecting money... n=36 avg=1.263
+H press>lever on n=3096 avg=1.069
+H lever on>pull n=3097 avg=0.480
+H roll gap wax n=1 avg=5.464
+H press>roll event n=3061 avg=0.116
+H job pulling the lever for a quest... n=3101 avg=0.583
+H job sitting at the campfire... n=1 avg=0.523
+H job waxing... n=12 avg=1.890
+H roll gap glaze n=82 avg=2.681
+H pull cycle n=3100 avg=1.548
+H job buying... n=12 avg=1.847
+H roll gap farm n=2977 avg=1.536
+H press>pad n=3061 avg=0.958
+fin 1 glazed 0 sw 5 on: glaze | next wax done in 0:10 (st 6) | lead 45 rolls 201 bought 1 placed 1 fails 0
+KEY SAB objects 65024 tableKB 10503 stringKB 431
+KEY SAB_BRIDGE objects 0 tableKB 0 stringKB 0
+KEY SAB_KILL objects 0 tableKB 0 stringKB 0
+KEY SAB_NOROBUX objects 0 tableKB 0 stringKB 0
+KEY SAB_TEAM objects 0 tableKB 0 stringKB 0
+BIG SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2:24192 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^2:14432 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^1:14434
+GC MB first 630 series 630 640 647 650 654 657 659 664 666 670
+
+#1798152052250 PINKYSAYSG OK in 22.73s
+PINKYSAYSG
+16:40:56 up 5 team true 100 alive true true srv 634 min in server
+recorder removed; ran 4800 s
+TEAMTIME glaze=166 wax=16 farm=4617 seat 479.52802284806967 hold 0 targets 9 lost RainbowBeltButter@07:41:46
+INC glaze fire 11 3.298e+24
+INC farm fire 85 6.329e+24
+INC farm 840 1.139e+24
+INC wax 2 1.232e+24
+INC glaze 21 4.794e+23
+H job helping a wax... n=47 avg=0.463
+H job collecting money... n=36 avg=1.264
+H press>lever on n=3156 avg=1.049
+H lever on>pull n=3156 avg=0.471
+H roll gap wax n=2 avg=5.703
+H press>roll event n=3120 avg=0.119
+H job pulling the lever for a quest... n=3163 avg=0.583
+H job sitting at the campfire... n=1 avg=0.537
+H job waxing... n=8 avg=1.939
+H roll gap glaze n=38 avg=2.724
+H pull cycle n=3161 avg=1.518
+H job buying... n=8 avg=1.787
+H roll gap farm n=3079 avg=1.521
+H press>pad n=3119 avg=0.937
+fin 0 glazed 0 sw 0 on: farm | next wax done in 18:07 (st 14) | lead 45 rolls 227 bought 0 placed 0 fails 0
+KEY SAB objects 65117 tableKB 10583 stringKB 423
+KEY SAB_BRIDGE objects 0 tableKB 0 stringKB 0
+KEY SAB_KILL objects 0 tableKB 0 stringKB 0
+KEY SAB_NOROBUX objects 0 tableKB 0 stringKB 0
+KEY SAB_TEAM objects 0 tableKB 0 stringKB 0
+BIG SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2:26142 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^2:14480 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^1:14482
+GC MB first 687 series 687 698 707 711 716 719 723 726 730 733
+
+#1798152052250 Trashgame6o9o OK in 26.00s
+Trashgame6o9o
+16:40:57 up 7 team true 100 alive true true srv 636 min in server
+recorder removed; ran 4800 s
+TEAMTIME glaze=130 wax=15 farm=4653 seat 480.2109689731151 hold 0 targets 8 lost 
+INC glaze fire 4 1.516e+24
+INC farm fire 92 3.053e+24
+INC farm 836 5.567e+23
+INC wax 5 5.253e+23
+INC glaze 22 2.547e+23
+H job helping a wax... n=51 avg=0.461
+H job sitting at the campfire... n=1 avg=0.602
+H job collecting money... n=36 avg=1.266
+H press>lever on n=3156 avg=1.051
+H lever on>pull n=3157 avg=0.469
+H roll gap wax n=2 avg=4.370
+H press>roll event n=3121 avg=0.119
+H job pulling the lever for a quest... n=3163 avg=0.582
+H roll gap glaze n=38 avg=2.765
+H job waxing... n=8 avg=1.772
+H job selling... n=1 avg=0.069
+H pull cycle n=3161 avg=1.519
+H job buying... n=8 avg=1.460
+H roll gap farm n=3080 avg=1.521
+H press>pad n=3120 avg=0.942
+fin 1 glazed 0 sw 4 on: full | next wax done in 1:45 (st 8) | lead 45 rolls 309 bought 1 placed 1 fails 0
+KEY SAB objects 65165 tableKB 10149 stringKB 428
+KEY SAB_BRIDGE objects 0 tableKB 0 stringKB 0
+KEY SAB_KILL objects 0 tableKB 0 stringKB 0
+KEY SAB_NOROBUX objects 0 tableKB 0 stringKB 0
+KEY SAB_TEAM objects 0 tableKB 0 stringKB 0
+BIG SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2:12379 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^2:14506 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^1:14503
+GC MB first 545 series 545 556 564 574 577 581 584 588 590 595 599
+
+#1798152052250 o_oFlame3 OK in 28.25s
+o_oFlame3
+16:40:58 up 5 team true 100 alive true true srv 634 min in server
+recorder removed; ran 4800 s
+TEAMTIME full=479 glaze=664 wax=57 farm=3598 seat 469.60884446278214 hold 34.9328792039305 targets 29 lost FrostedAnimalCookieButter@07:21:44
+INC glaze fire 26 1.48e+27
+INC farm fire 68 2.133e+27
+INC farm 655 5.14e+26
+INC full 96 4.821e+26
+INC wax 9 4.726e+26
+INC glaze 105 3.446e+26
+H roll gap full n=139 avg=3.431
+H job helping a wax... n=39 avg=0.451
+H job collecting money... n=8 avg=1.288
+H roll gap wax n=12 avg=2.076
+H roll gap farm n=2321 avg=1.618
+H job opening crate... n=24 avg=2.125
+H job selling... n=24 avg=0.138
+H job waxing... n=29 avg=1.774
+H job buying... n=29 avg=0.821
+H job sitting at the campfire... n=2 avg=2.531
+H roll gap glaze n=159 avg=3.403
+fin 3 glazed 0 sw 10 on: farm | next wax done in 3:50 (st 3) | lead 45 rolls 200 bought 2 placed 3 fails 0
+KEY SAB objects 188552 tableKB 23296 stringKB 750
+KEY SAB_BRIDGE objects 0 tableKB 0 stringKB 0
+KEY SAB_KILL objects 0 tableKB 0 stringKB 0
+KEY SAB_NOROBUX objects 0 tableKB 0 stringKB 0
+KEY SAB_TEAM objects 0 tableKB 0 stringKB 0
+BIG SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2:4937 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^2:14420 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^1:14420 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^5^17^7^5^5^2^2^1^1^8^2^6^12^1^1^4^2^14^10^1^7^1^3^11^11^3^9^1^1^4^6^11^1^12^3^2^1:30559
+GC MB first 168 series 168 178 190 202 209 212 214 216 218 220 222 225
+
+#1798152052250 trashgame6o9 OK in 25.47s
+trashgame6o9
+16:40:58 up 5 team true 100 alive true true srv 14 min in server
+fin 2 glazed 0 sw 8 on: farm | next wax done in 1:39 (st 11) | lead 45 rolls 193 bought 2 placed 2 fails 0
+KEY SAB objects 128383 tableKB 15664 stringKB 541
+KEY SAB_BRIDGE objects 0 tableKB 0 stringKB 0
+KEY SAB_KILL objects 0 tableKB 0 stringKB 0
+KEY SAB_NOROBUX objects 0 tableKB 0 stringKB 0
+KEY SAB_TEAM objects 0 tableKB 0 stringKB 0
+BIG SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2:4357 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^2:14469 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^17^6^4^6^2^1:14468 ; SAB.SH.pick^4.mods^5.build^5^3.altShown^1.socialBonus^1.SAB_KILL^2^3^9^2^1^2^2^1^1^8^2^6^12^1^1^4^2^14^10^1^7^1^3^11^11^3^9^1^1^4^6^11^1^12^3^2^1:17922
+GC MB first 99 series 99 112 122 85 88 90 93 96 99 101 104
