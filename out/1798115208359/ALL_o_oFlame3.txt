@@ -1,0 +1,8 @@
+#1798115208359 FlamedYou2 OK in 0.07s
+FlamedYou2	true	{butter=false,butterReady=false,cake=false,cakeReady=false,credits=0,missed=8,nextAt=1798156800,opened={10=true,11=true,12=true,13=true,14=true,15=true,16=true,1=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true},openedCount=15,reachable=false,revealed=true,today=24}	DailyBoostEndsAt=1798115883 AdventReady=1
+
+#1798115208359 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	true	{butter=false,butterReady=false,cake=false,cakeReady=false,credits=0,missed=8,nextAt=1798156800,opened={10=true,11=true,12=true,13=true,14=true,15=true,16=true,1=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true},openedCount=15,reachable=false,revealed=true,today=24}	DailyBoostEndsAt=0 AdventReady=1
+
+#1798115208359 o_oFlame3 OK in 0.07s
+o_oFlame3	true	{butter=false,butterReady=false,cake=false,cakeReady=false,credits=0,missed=5,nextAt=1798156800,opened={10=true,11=true,12=true,13=true,14=true,15=true,16=true,17=true,18=true,1=true,24=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true,9=true},openedCount=19,reachable=true,revealed=true,today=24}	DailyBoostEndsAt=0 AdventReady=0
