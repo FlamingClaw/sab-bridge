@@ -1,0 +1,31 @@
+#1798114632349 FlamedYou2 OK in 0.00s
+FlamedYou2	
+PromptProductPurchaseRequested 1 ?:?/en=true
+PromptGamePassPurchaseRequested 1 ?:?/en=true
+PromptPurchaseRequested 0 
+PromptBundlePurchaseRequested 1 ?:?/en=true
+PromptPremiumPurchaseRequested 1 ?:?/en=true
+PromptPurchaseRequestedV2 1 ?:?/en=true
+PromptRobloxPurchaseRequested 1 ?:?/en=true
+Idled 4 loadstring:1501/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.AfkRejoinHandler:75/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.AutoRollHandler:418/en=true | ?:?/en=true
+Equipped 9 loadstring:2869/en=true | loadstring:215/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.HoldAnimCheck:81/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.StationsHandler.Finder:248/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler.AsksPage:439/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.ClanHandler.Guild.GiveRow:55/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.TradeHandler:101/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.SquishyHandler:3329/en=true | Players.FlamedYou2.PlayerScripts.LocalScript.GuiHandler:617/en=true
+ident 8 hookmm function gnm function exec Real
+Sconns false NR 0 NC nil
+connlists 
+wrap wrapped today 300/300 38 adv advent not open mode best only: frostedanimalcookie, campfire waits
+
+#1798114632349 o_oFlame3 OK in 0.00s
+o_oFlame3	
+PromptProductPurchaseRequested 1 ?:?/en=true
+PromptGamePassPurchaseRequested 1 ?:?/en=true
+PromptPurchaseRequested 0 
+PromptBundlePurchaseRequested 1 ?:?/en=true
+PromptPremiumPurchaseRequested 1 ?:?/en=true
+PromptPurchaseRequestedV2 1 ?:?/en=true
+PromptRobloxPurchaseRequested 1 ?:?/en=true
+Idled 4 loadstring:1501/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.AfkRejoinHandler:75/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.AutoRollHandler:418/en=true | ?:?/en=true
+Equipped 9 loadstring:2869/en=true | loadstring:215/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.HoldAnimCheck:81/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.StationsHandler.Finder:248/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.ClanHandler.AsksPage:439/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.ClanHandler.Guild.GiveRow:55/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.TradeHandler:101/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.SquishyHandler:3329/en=true | Players.o_oFlame3.PlayerScripts.LocalScript.GuiHandler:617/en=true
+ident 8 hookmm function gnm function exec Real
+Sconns false NR 0 NC nil
+connlists 
+wrap could not get into the workshop 0 adv advent: 19 opened, today 24 mode feeding FlamedYou2
