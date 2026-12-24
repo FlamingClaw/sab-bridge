@@ -631,3 +631,13 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   luck2, luck3, glaze5, luck4, luck5. Luck last: accounts have ~15 luck rolls a pull (LuckRange 11-15), Luck 2 adds 0.025.
   Points stay with the accounts until the gate is open and the pool covers the step.
 - Autoexec on his PC now: "SAB bridge.luau" (kept) + "SAB farm.luau" (retry loader for dev/altboot.lua). Not seen live yet: check at the next rejoin.
+
+## Dec 24 16:40 - team v100, CHURN v40 (6d2685c) live on all six
+- In: v99 boost card/policy; campfire rolls past crates while seated (SAB_CAMP_CRATES); T.cardTick (Derby/week cards on hidden-menu alts);
+  FasterWax from 14 waxes; donate only while one of ours is Captain (gcap); T.userStop (window STOP holds); T.RUNSOON 25 s;
+  claimAll with empty hands; Christmas pass status; retired peers hidden. Tests: team 600, CHURN 824.
+- Not in, user's decision: main asks the guild for the best butter (/tmp/teamrev/3), alts' best butters to the main, promo codes, main standing up at the fire (campWork).
+- Advent catch-up = Robux product 3740822477, 49 R$ a door (measured). Alts have 16 doors (trashgame6o9 17): with door 25 still 3 (2) short of the
+  Gingerbread House (MultBest x1 = one best butter). Main 19: door 25 is its 20th, free. The farm never calls "catchup".
+- Measured: guild XP ~920/h over 9.4 h (not 1440), so Lv 12 about 4-5 days away. Main income 1.4e26 -> 1.43e27 since the morning, stack full of the best.
+- Open: the reviews of the game's roll/wax code and of CHURN stopped at the usage limit (07:40).

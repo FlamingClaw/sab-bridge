@@ -2491,6 +2491,65 @@ S.zz_other_elf = function()
   W.T.elf.at = -1e9 W.T.elfTick()
   expect(W.T.elf.msg:find("today 1/2 (Butter Run 8/10)", 1, true) and W.T.elf.cur == nil, W.T.elf.msg)
 end
+local function xround(W) -- one loop round
+  local loop = SPAWNED[1].f
+  W.T.alive = true
+  local tw = task.wait
+  task.wait = function(n) if W.T.stepName == "wait" then W.T.alive = false end return tw(n) end
+  local ok, e = pcall(loop)
+  task.wait = tw
+  return ok, e
+end
+S.zz_v100_retired_peers = function()
+  local W = world({ peers = { { name = "o_oFlame3", role = "main" } } })
+  FS["SAB/team/GrayHairedFairy.txt"] = "t=" .. (TIME - 10 * 86400) .. "\nrole=alt\njob=\nfree=3"
+  FS["SAB/team/PINKYSAYSG.txt"] = "t=" .. (TIME - 600) .. "\nrole=alt\njob=\nfree=3"
+  local s = "" for _, p in ipairs(W.T.peers()) do s = s .. p.name .. ";" end
+  expect(not s:find("GrayHaired"), "a file of 10 days ago is not an account (" .. s .. ")")
+  expect(s:find("PINKYSAYSG", 1, true) and s:find("o_oFlame3", 1, true), "10 min offline still listed")
+end
+S.zz_v100_run_soon = function()
+  local W = world({}) local S0 = W.SAB.S
+  S0.running = false W.T.runGuard() CLOCK = CLOCK + 26
+  expect(W.T.runGuard() == true and S0.running, "a broken-off job: on again after 25 s")
+  S0.running, S0.capHit = false, true W.T.runGuard() CLOCK = CLOCK + 26
+  expect(W.T.runGuard() == false, "CHURN's own stop: still 4 min")
+end
+S.zz_v100_user_stop = function()
+  local W = world({ me = "o_oFlame3", pad = "CookieButter" })
+  W.SAB.CFG.AutoStart = false W.SAB.S.running = false
+  W.me:SetAttribute("AutoRollOn", true)
+  for i = 1, 12 do xround(W) CLOCK = CLOCK + 10 end
+  expect(W.SAB.S.running == false, "STOP holds (running " .. tostring(W.SAB.S.running) .. ", pulls " .. W.pulls .. ")")
+end
+S.zz_v100_tree_main = function()
+  local W = world({ me = "o_oFlame3", held = "SushiButter" })
+  local n, ok = 0, false
+  new("RemoteFunction", "ChristmasPassAction", W.rem)._invoke = function(a) n = n + 1 if a == "claimAll" then return { ok = ok, text = "Hands full" } end return { rank = 19, claimed = { free = {} } } end
+  W.me:SetAttribute("ChristmasPassReady", 1)
+  W.T.claimXmas()
+  expect(n == 0, "hands full: not asked (" .. n .. ")")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  W.T.claimXmas()
+  expect(logHas(W, "claimAll refused"), "a refusal is logged")
+  local m = n W.T.claimXmas() expect(n == m, "not again at once")
+  CLOCK = CLOCK + 61 ok = true
+  expect(W.T.claimXmas() == 1, "claimed a minute later")
+end
+S.zz_v100_qs_reads = function()
+  local st = { capacity = 150, entries = {}, stored = {} }
+  for i = 1, 150 do st.entries[i] = { name = "CookieButter" } end
+  local W = world({ best = true, stack = st })
+  for i = 1, 10 do W.T.questSlots() CLOCK = CLOCK + 31 end
+  local n = 0 for _, c in ipairs(CALLS) do if c.name == "EditStack" then n = n + 1 end end
+  expect(n <= 1, "one look in 5 min (" .. n .. ")")
+end
+S.zz_v100_pass = function()
+  local W = world({})
+  new("RemoteFunction", "ChristmasPassAction", W.rem)._invoke = function() return { live = true, rank = 18, points = 3800, quests = {} } end
+  local P = W.T.refreshPass()
+  expect(P.rank == 18 and P.points == 3800, "the Christmas pass is read")
+end
 S.v96_peer_cache = function()
   local W = world({ peercache = true, peers = { { name = "PINKYSAYSG", free = 5 } } })
   CLOCK = CLOCK + 2
