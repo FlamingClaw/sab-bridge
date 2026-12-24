@@ -1,21 +1,19 @@
---id:1798117288876
+--id:1798117356493
 --to:all
-local G=getgenv() local T,SAB=G.SAB_TEAM,G.SAB local LP=game.Players.LocalPlayer local RS=game:GetService("ReplicatedStorage")
-local o={}
-for i,l in ipairs(SAB.logAll or {}) do o[#o+1]=(type(l)=="table" and (tostring(l.t or l[1])) or tostring(l)):sub(1,220) end
-pcall(B.post,"logall",table.concat(o,"\n"))
--- stations: timer texts
-local ws=SAB.S.plot and SAB.S.plot:FindFirstChild("WaxStations") local st={}
-for _,s in ipairs(ws and ws:GetChildren() or {}) do if s:GetAttribute("HasSquishy") then
- local tx="?" for _,d in ipairs(s:GetDescendants()) do if d:IsA("TextLabel") and d.Text:match("%d+[hms:]") then tx=d.Text break end end
- local m="" for _,d in ipairs(s:GetDescendants()) do if d:IsA("Model") and d.Name:find("Butter$") then m=d.Name:gsub("Butter$","") break end end
- st[#st+1]=s.Name..":"..m:sub(1,14)..":"..tx end end
-print(B.me,"log",#o,"| stations",table.concat(st," "))
-local ok,at=pcall(function() local a=(ws:GetChildren()[1]):GetAttributes() local t={} for k,v in pairs(a) do t[#t+1]=k.."="..tostring(v):sub(1,30) end return table.concat(t,",") end) print(" attr",at)
--- paused share, 40 s, 10 Hz
-local n,off,held,modes,run0,streak,mx=0,0,0,{},nil,0,0
-local t0=os.clock()
-while os.clock()-t0<40 do n=n+1 if not SAB.S.running then off=off+1 streak=streak+1 mx=math.max(mx,streak) modes[tostring(T.stepName)]=(modes[tostring(T.stepName)] or 0)+1 else streak=0 end if (LP:GetAttribute("SquishyEquipped") or "")~="" then held=held+1 end task.wait(0.1) end
-local ms="" for k,v in pairs(modes) do ms=ms..k.."="..v.." " end
-print(" samples",n,"paused",off,"maxstreak",mx,"in",ms,"held",held,"dp",T.dp.pulls,"rg",T.rg.n)
-if T.role=="main" then local ok,b=pcall(readfile,"SAB/team/econ.txt") print(" econ",tostring(b):sub(1,1500)) print(" owed",tostring(select(2,pcall(readfile,"SAB/team/owed.txt"))):sub(1,300)) local ok,fs=pcall(listfiles,"SAB/team") for _,f in ipairs(fs) do local ok,b=pcall(readfile,f) print("  f",f,#tostring(b),tostring(b):sub(1,14):gsub("\n"," ")) end end
+local G=getgenv() local T,SAB=G.SAB_TEAM,G.SAB
+local LP=game:GetService("Players").LocalPlayer local RS=game:GetService("ReplicatedStorage")
+local out={} local function w(...) local t={} for _,v in ipairs({...}) do t[#t+1]=tostring(v) end out[#out+1]=table.concat(t," ") end
+local function enc(v,d) d=d or 0 if type(v)~="table" then return tostring(v) end if d>4 then return "{..}" end local o={} local n=0 for k,x in pairs(v) do n=n+1 if n>40 then o[#o+1]="..." break end o[#o+1]=tostring(k).."="..enc(x,d+1) end return "{"..table.concat(o,",").."}" end
+w(B.me,"v"..tostring(T.version),"t",math.floor(workspace:GetServerTimeNow()),"mode",T.mode,"run",SAB.S.running,"camp",T.campFirst,"weather",RS:GetAttribute("WeatherCycle"),"WAt",RS:GetAttribute("AdminShowWeatherAt"),RS:GetAttribute("AdminShowWeather"))
+if T.role=="main" then local p,n=0,0 for i=1,20 do local a=LP:GetAttribute("AutoRollPaused") n=n+1 if a then p=p+1 end task.wait(0.5) end w("paused",p.."/"..n,LP:GetAttribute("AutoRollPaused"),"held",LP:GetAttribute("SquishyEquipped"),"crate",SAB.CRATE and SAB.CRATE.on,SAB.CRATE and SAB.CRATE.waiting) end
+w("msgs elf",T.elf.msg,"| wrap",T.wrap.msg,"at",math.floor(T.wrap.at-os.clock()),"| snow",T.snow.msg,"| g",T.g.msg,"| x11",T.x11.msg,"| pass",enc(T.pass):sub(1,500))
+w("clan left",enc(T.clan.left),"texts",enc(T.clan.texts),"rareRar",T.clan.rareRar,"done",T.clan.done,T.clan.n,"| qs",enc(T.qs),"| fill",enc(T.fill):sub(1,300))
+w("attrs gp",LP:GetAttribute("GoldenPulls"),"glz",LP:GetAttribute("GlazeCharges"),"flakes",LP:GetAttribute("Snowflakes"),LP:GetAttribute("SnowflakesTotal"),"wrapped",LP:GetAttribute("GiftsWrapped"),"ready",LP:GetAttribute("WrapReady"),"claimed",LP:GetAttribute("WrapClaimed"),"rank",LP:GetAttribute("ChristmasPassRank"),"waxing",LP:GetAttribute("WaxingCount"),"money",LP:GetAttribute("BoardValueMoney"))
+local ok,st=pcall(function() return RS.Remotes.WrappingAction:InvokeServer("state") end)
+if ok and type(st)=="table" then local rows=st.rows st.rows=nil w("WRAP",enc(st):sub(1,900)) for _,r in ipairs(rows or {}) do w("  row",r.name,r.count,r.snowflakes,r.glaze,r.favorites,r.last and "last" or "",r.best and "best" or "",r.rarity) end local p=T.wrapPick(rows) local s=0 for _,x in ipairs(p) do s=s+x.count*x.flakes end w("  pick",#p,"flakes",s) end
+task.wait(1)
+local ok2,v=pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end)
+if ok2 and type(v)=="table" and v.data then local d=v.data w("lastWeek",enc(d.lastWeek):sub(1,1500)) w("card",d.gw and d.gw.card and (tostring(d.gw.card.week).." "..tostring(d.gw.card.name).." flags"..tostring(d.gw.card.flags).." cards "..tostring(d.gw.cards and #d.gw.cards)) or "none","mine",d.gw and d.gw.derby and d.gw.derby.mine,"pts",d.points,"votes",enc(d.votes):sub(1,300),"hist",enc(d.history):sub(1,900)) end
+for _,l in ipairs(T.log or {}) do local s=tostring(l) if s:find("PRESENT") or s:find("WRAP") or s:find("SNOW") or s:find("daily") or s:find("GOLD") or s:find("ELF") or s:find("ADVENT") or s:find("pop") or s:find("claimed") then w(" L",s:sub(1,190)) end end
+w("pops",enc(T.pops))
+B.post("p2_"..B.me,table.concat(out,"\n")) print(B.me,"ok",#table.concat(out,"\n"))
