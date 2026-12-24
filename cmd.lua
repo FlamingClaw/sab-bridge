@@ -1,9 +1,15 @@
---id:1798119362490
---to:all
-local G=getgenv() local T,SAB=G.SAB_TEAM,G.SAB local LP=game.Players.LocalPlayer
-print(B.me,os.date("%H:%M:%S"),"v",T.version,"rg",T.rg.n,"fill",T.fill.best,"waxing",tostring(LP:GetAttribute("WaxingCount")),"inc",tostring(LP:GetAttribute("IncomePerSecond")),"gifts",T.gifts,"dp",T.dp.pulls,"ask",T.ask.made,T.ask.answered,"uns",T.unstick.pulls)
-print(" clan",T.clan.done.."/"..T.clan.n,table.concat(T.clan.texts,"; "),"| QX",SAB.QX.msg)
-local ok,v=pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State",nil) end)
-if ok and type(v)=="table" and v.state then local c={} for _,e in ipairs(v.state.entries) do local g=(e.glaze and e.glaze~="") and "*" or "" c[e.name..g]=(c[e.name..g] or 0)+1 end local s={} for k,n in pairs(c) do s[#s+1]=k:gsub("Butter","").."="..n end print(" stack",table.concat(s," "):sub(1,400)) end
-local b,d=0,0 for _,l in ipairs(SAB.logAll or {}) do local s=tostring(l) if s:find("BOUGHT") then b=b+1 end if s:find("wax done") or s:find("GLAZED") or s:find("ERR") or s:find("error") or s:find("stuck") or s:find("gave") or s:find("GUILD") or s:find("CLAIMED") then d=d+1 if d<=14 then print("  ",s:sub(1,110)) end end end
-print(" bought in log",b,"log from",tostring((SAB.logAll or {})[1]):sub(1,8))
+--id:1798119803261
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local LP=game.Players.LocalPlayer local H=game:GetService("HttpService") local SAB,T=getgenv().SAB,getgenv().SAB_TEAM local S=SAB.S
+local W,C=getgenv().CORE_W,getgenv().CORE_S
+local o={me=LP.Name,t=os.time(),clk=os.clock(),range=LP:GetAttribute("LuckRange"),gp=LP:GetAttribute("GoldenPulls"),gc=LP:GetAttribute("GlazeCharges"),ips=LP:GetAttribute("IncomePerSecond"),placed=S.placed,bought=S.bought,gifts=T.gifts,mode=T.mode,dp=T.dp.pulls}
+if W then o.W={t0=W.t0,wall=W.wall,g=W.g,fin=W.fin,gp=W.gp,r=W.r,pb=W.pb,tw=W.tw} end
+if C then o.C={t0=C.t0,wall=C.wall,pad=C.pad,ev=C.ev,rs=C.rs,st=C.st,dur=C.dur} end
+o.need={} for k in pairs(SAB.IX.need or {}) do o.need[#o.need+1]=k end
+local ok,d=pcall(function() return game:GetService("ReplicatedStorage").Remotes.GetSquishiesDiscovered:InvokeServer() end)
+o.disc={} for _,k in ipairs({"RainbowBeltButter","SmoresButter","FruityCerealButter","DinoNuggetButter","FrostedAnimalCookieButter"}) do o.disc[k]=ok and type(d)=="table" and (d[k]==true or table.find(d,k)~=nil) end
+o.w={} for _,x in ipairs(S.plot.WaxStations:GetChildren()) do if x:GetAttribute("HasSquishy") then local n="?" for _,c in ipairs(x.SquishyPlaceHolder:GetChildren()) do if c:IsA("Model") then n=c.Name:gsub("Butter","") end end o.w[n]=(o.w[n] or 0)+1 end end
+local ok2,v=pcall(function() return game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State",nil) end) local st=ok2 and v and v.state or {}
+o.stk={} for _,e in ipairs(st.entries or {}) do local k=e.name:gsub("Butter","").."|"..(e.glaze or "") o.stk[k]=(o.stk[k] or 0)+1 end
+o.log=SAB.logAll
+print(H:JSONEncode(o))
