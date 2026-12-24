@@ -1,9 +1,7 @@
---id:1798116462327
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local HS=game:GetService("HttpService") local T=getgenv().SAB_TEAM local LP=game.Players.LocalPlayer
-local ok,v=pcall(function() return game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") end)
-local d=v and v.data or {}
-local function j(x) local o,s=pcall(HS.JSONEncode,HS,x) return o and s or tostring(x) end
-print(B.me,"pts",d.points,"clan",j(d.clan):sub(1,700)) 
-if B.me=="o_oFlame3" then print("bank",j(d.bank):sub(1,2500)) print("goal",j(d.goal):sub(1,500)) print("shop",j(d.shop):sub(1,1800)) end
-print("v",T.version,"dice",LP:GetAttribute("DiceTickets"),"waxing",LP:GetAttribute("WaxingCount"),"job",game.JobId:sub(1,8))
+--id:1798116499620
+--to:o_oFlame3,FlamedYou2,PINKYSAYSG
+local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local v=game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State",nil) local st=v.state
+local by,gl={},{} for _,e in ipairs(st.entries) do local k=e.name..(e.limited and "*" or "") by[k]=(by[k] or 0)+1 if e.glaze and e.glaze~="" then gl[e.glaze]=(gl[e.glaze] or 0)+1 end end
+local a={} for k,n in pairs(by) do a[#a+1]=k.."="..n end table.sort(a) local g={} for k,n in pairs(gl) do g[#g+1]=k.."="..n end
+print(B.me,"entries",#st.entries,table.concat(a," "),"| glazed",table.concat(g," "),"| $/s",LP:GetAttribute("IncomePerSecond"))
