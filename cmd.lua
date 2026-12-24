@@ -1,7 +1,6 @@
---id:1798156205703
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
-local err=0 for _,l in ipairs(T.log) do if l:lower():find("error") then err=err+1 print("   ERR",l:sub(1,180)) end end
-for _,l in ipairs(SAB.logAll or {}) do local t=type(l)=="table" and (l.t or "") or tostring(l) if t:find("ERR") then err=err+1 print("   CERR",t:sub(1,180)) end end
-print(B.me,"v"..T.version,G.R96,"| fps",math.floor(SAB.PF.fps or 0),"guard",G.SAB_NOROBUX.on,"blocked",G.SAB_NOROBUX.n,"run",tostring(SAB.S.running),"role",T.role,"errors",err,"| adv",T.adv.msg,"| held",tostring(LP:GetAttribute("SquishyEquipped")),"| pts",T.clan.points,"| bank",T.bankT.msg,"| elf",T.elf.msg,"| pass",tostring(T.pass and T.pass.points))
-for _,l in ipairs(T.log) do if l:find("Derby result") or l:find("Weekly Cash") or l:find("refused") or l:find("WRAP REW") then print("   ",l:sub(1,190)) end end
+--id:1798156245202
+--to:o_oFlame3
+local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+print(B.me,"fill",T.fill.best,"/",T.fill.cap,"waxing",LP:GetAttribute("WaxingCount"),"mode",T.mode,"team",SAB.TM.cur,SAB.TM.want,"mw",tostring(T.mainWantsBest and T.mainWantsBest()))
+for i=math.max(1,#T.log-22),#T.log do print("  ",T.log[i]:sub(1,170)) end
+local L=SAB.logAll or {} for i=math.max(1,#L-18),#L do local l=L[i] print("  C",(type(l)=="table" and (l.t or "") or tostring(l)):sub(1,150)) end
