@@ -1,0 +1,17 @@
+#1798115143322 FlamedYou2 OK in 0.07s
+FlamedYou2	t	1798115147.349589	derby	4029 mine 623 h96 r515	wx	9	steady	1.5813699999999978e+24	petinc	1.6	nil	18.5:+4.765e+26 h14 b=collecting money.. ; 138.7:+4.626e+26 h14 b=collecting money.. ; 172.3:-5.4e+18 h14 b= ; 173.3:-1.62e+20 h14 b=pulling the lever  ; 258.9:+4.7e+26 h14 b=collecting money.. ; 310.5:+2.372e+26 h15 b= ; 327.4:+0 h16 b= ; 361.8:+0 h17 b= ; 378.9:+4.744e+26 h17 b=collecting money..
+
+#1798115143322 Lightning_God121 OK in 0.13s
+Lightning_God121	t	1798115147.038868	derby	4027 mine 636 h132 r504	wx	5	steady	4.5595249999999916e+23	petinc	1.6	nil	74.0:+6.089e+25 h12 b=collecting money.. ; 129.0:+0 h13 b= ; 172.9:-5.06e+19 h13 b= ; 194.2:+6.839e+25 h13 b=collecting money.. ; 314.7:+6.839e+25 h13 b=collecting money.. ; 328.5:-2.441e+26 h13 b=waxing... ; 361.1:+0 h14 b= ; 409.4:+0 h15 b=
+
+#1798115143322 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	t	1798115147.479599	derby	4030 mine 796 h240 r532	wx	3	steady	4.628399999999989e+23	petinc	1.6	nil	13.3:+0 h22 b=pulling the lever  ; 92.1:+6.943e+25 h22 b=collecting money.. ; 173.1:-1.8e+18 h22 b=pulling the lever  ; 173.8:-5.4e+19 h22 b= ; 212.2:+6.943e+25 h22 b=collecting money.. ; 305.3:+0 h23 b=pulling the lever  ; 322.3:+0 h24 b= ; 332.7:+6.769e+25 h24 b=collecting money.. ; 339.0:+0 h25 b= ; 402.4:+0 h26 b=
+
+#1798115143322 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	t	1798115147.697176	derby	4030 mine 537 h180 r357	wx	5	steady	2.2453249999999964e+23	petinc	1.6	nil	19.7:+0 h16 b=pulling the lever  ; 90.5:+2.052e+25 h16 b=collecting money.. ; 127.2:+0 h17 b=pulling the lever  ; 172.9:-1.458e+20 h17 b= ; 189.4:+0 h18 b=pulling the lever  ; 210.5:+2.105e+25 h18 b=collecting money.. ; 312.4:+0 h19 b= ; 329.1:+0 h20 b= ; 330.6:+2.105e+25 h20 b=collecting money.. ; 332.1:+0 h21 b=
+
+#1798115143322 o_oFlame3 OK in 0.14s
+o_oFlame3	t	1798115146.641899	derby	4025 mine 803 h132 r671	wx	12	steady	1.1223789843749955e+26	petinc	1.6	nil	76.9:-3.052e+25 h9 b=opening crate... ; 79.9:+3.052e+25 h9 b= ; 118.4:-9.766e+26 h9 b=buying... ; 174.5:-1.8e+19 h9 b= ; 182.2:-9.766e+26 h9 b=buying... ; 191.9:+0 h10 b= ; 197.1:-3.052e+25 h10 b=opening crate... ; 200.3:+3.052e+25 h10 b= ; 319.2:-9.766e+26 h10 b=buying... ; 345.9:+0 h11 b= ; 355.4:-9.766e+26 h11 b=buying... ; 368.3:+8.37e+28 h11 b=collecting money.. ; 396.5:-9.766e+26 h11 b=buying...
+
+#1798115143322 trashgame6o9 OK in 0.14s
+trashgame6o9	t	1798115147.890318	derby	4030 mine 630 h216 r378	wx	3	steady	4.4579343749999876e+23	petinc	1.6	nil	6.0:-9.766e+26 h16 b= ; 12.7:+4.198e+25 h16 b=collecting money.. ; 17.1:+0 h17 b= ; 125.9:+0 h18 b= ; 132.8:+4.179e+25 h18 b=collecting money.. ; 172.2:-2.22e+19 h18 b= ; 188.5:+0 h19 b= ; 253.0:+4.075e+25 h19 b=collecting money.. ; 295.9:-9.766e+26 h19 b= ; 360.3:+0 h20 b= ; 373.3:+5.747e+25 h20 b=collecting money.. ; 407.5:+0 h21 b=
