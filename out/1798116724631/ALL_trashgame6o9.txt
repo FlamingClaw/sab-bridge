@@ -1,0 +1,21 @@
+#1798116724631 FlamedYou2 OK in 0.00s
+FlamedYou2	v98	| bank	bank 6000 + ours 7656 / 6000 for up:glaze	| lvl	10	up	{"money":2,"wax":2,"luck":1,"glaze":1}	raw	6000	cap	false	pts	1272	| dice	0	dice 0, presents opened when out	| saved	potion:10:2=1,potion:15:2=3,potion:20:2=3
+
+#1798116724631 Lightning_God121 OK in 0.00s
+Lightning_God121	v98	| bank	bank 6000 + ours 7656 / 6000 for up:glaze	| lvl	10	up	{"money":2,"wax":2,"luck":1,"glaze":1}	raw	6000	cap	false	pts	1381	| dice	0	dice 0, presents opened when out	| saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1
+
+#1798116724631 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v98	| bank	bank 6000 + ours 7656 / 6000 for up:glaze	| lvl	10	up	{"money":2,"wax":2,"luck":1,"glaze":1}	raw	6000	cap	false	pts	1643	| dice	0	dice 0, presents opened when out	| saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1
+
+#1798116724631 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	v98	| bank	bank 6000 + ours 7656 / 6000 for up:glaze	| lvl	10	up	{"money":2,"wax":2,"luck":1,"glaze":1}	raw	6000	cap	false	pts	1499	| dice	0	dice 0, presents opened when out	| saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1
+
+#1798116724631 o_oFlame3 OK in 0.00s
+o_oFlame3	v98	| bank	bank 0 + ours 7656, saving for money 3 (12000) at guild level 12	| lvl	10	up	{"money":2,"wax":2,"luck":1,"glaze":2}	raw	0	cap	true	pts	1447	| dice	9	dice 14, presents opened when out	| saved	potion:10:2=2,potion:15:2=2,potion:20:2=3
+  	06:50:49 TEAM DICE: 5 free roll(s) on Santa's board, 14 left
+  	06:51:36 TEAM GUILD BANK: Guild glaze 2 for 6000 points - bought
+  	06:51:52 TEAM DICE: 5 free roll(s) on Santa's board, 9 left
+
+#1798116724631 trashgame6o9 OK in 0.00s
+trashgame6o9	v98	| bank	bank 0 + ours 7656, saving for money 3 (12000) at guild level 12	| lvl	10	up	{"money":2,"wax":2,"luck":1,"glaze":2}	raw	0	cap	false	pts	414	| dice	0	dice 0, presents opened when out	| saved	potion:10:2=5,potion:15:2=6,potion:20:2=4
+  	06:50:28 TEAM GUILD BANK: donated 1331 Guild Points (bank 6000 / 6000 for up:glaze)
