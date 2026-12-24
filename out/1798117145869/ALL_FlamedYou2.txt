@@ -1,0 +1,239 @@
+#1798117145869 FlamedYou2 OK in 100.07s
+FlamedYou2	v	99	CHURN run	true	fps	14.870976198279493	mem	187.33203125	loadedAgo	105	ref	8a639d285bebdbe3dc2f679343c26fd7ab6a904d	boot	1798115595	utc	12:59:08
+GuildXpBuy	false	mark	GuildXpBuy switched on 2026-12-12 19:17 UTC (team v59)
+InWorkshop	false	Dice	0	SavedBoosts	potion:10:2=1,potion:15:2=3,potion:20:2=3	Flakes	370	FlTot	3470	WrapReady	FasterWax	PresX	nil	DailyBoost	1798115883
+fill	13	150	150	full	false	starter	false	stations	24	waxing	16	held	nil
+clan	Dawg [DEE] lv10	pts	1272	open	4	done	2	/	6	cap	false	texts	Play for 1 hour 47/60 | Stack 2 Carnival butters or rarer 0/2 | Add 3 butters to your stack 0/3 | Buy 30 butters 5/30
+left	{
+  buy = 25,
+  minutes = 13,
+  rare = 2,
+  stack = 3,
+}	elf	elf jobs 5/5	nil	qs	{
+  at = 3754.9410463999957,
+  cap = 150,
+  rank = 1,
+  stored = 0,
+  want = 5,
+}
+mode	best only: frostedanimalcookie, campfire waits
+bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	wrap	wrapped the day's 300	snow	370 Snowflakes, saving for GoldenPull3 (370/1100)	adv	advent: 16 opened, today 24	g	guild quest: the Derby pulls roll for a butter to buy	ask		0	0	goal	0	isl	
+dp	80	asked	0	unstick	0	home	0	rg	0	calls	{
+  at = 3872.8807031000033,
+  helpedAll = 0,
+  msg = "0 waxes open to help",
+  sent = 0,
+  single = 0,
+}	pops	{
+  n = 0,
+}	stripN	2	fpsAgain	nil	ghRel	0
+asks	{
+  n = 0,
+  nextAt = 11520.51378107071,
+  points = 25,
+}
+LOOP n=17 mean=6.14 med=6.06 max=6.73 | CHURN paused 0.0 s of 100, longest 0.0 | frames 1502 long>0.25s 0 worst 0.10
+  T.role               tot 0.52 n 2 max 0.28
+  T.questSlots         tot 0.21 n 2 max 0.13
+  clanState            tot 0.16 n 2 max 0.09
+  T.elfTick            tot 0.14 n 1 max 0.14
+  passState            tot 0.07 n 1 max 0.07
+dp after	121	dice	0
+
+#1798117145869 Lightning_God121 OK in 100.07s
+Lightning_God121	v	99	CHURN run	true	fps	15.025441137716735	mem	242.703125	loadedAgo	106	ref	8a639d285bebdbe3dc2f679343c26fd7ab6a904d	boot	1798115605	utc	12:59:09
+GuildXpBuy	false	mark	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+InWorkshop	false	Dice	0	SavedBoosts	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	Flakes	420	FlTot	3520	WrapReady	FasterWax	PresX	nil	DailyBoost	0
+fill	5	150	150	full	false	starter	false	stations	24	waxing	8	held	nil
+clan	Dawg [DEE] lv10	pts	1381	open	1	done	5	/	6	cap	false	texts	Add 6 butters to your stack 0/6
+left	{
+  stack = 6,
+}	elf	elf jobs 5/5	nil	qs	{
+  at = 3743.347704999993,
+  cap = 150,
+  rank = 1,
+  stored = 0,
+  want = 6,
+}
+mode	best only: frostedanimalcookie, campfire on
+bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	wrap	wrapped the day's 300	snow	420 Snowflakes, saving for GoldenPull3 (420/1100)	adv	advent: 16 opened, today 24	g		ask		0	0	goal	0	isl	
+dp	81	asked	0	unstick	0	home	0	rg	0	calls	{
+  at = 3861.5448163999827,
+  helpedAll = 0,
+  msg = "0 waxes open to help",
+  sent = 0,
+  single = 0,
+}	pops	{
+  n = 0,
+}	stripN	2	fpsAgain	nil	ghRel	0
+asks	{
+  n = 0,
+  nextAt = 11434.57321190834,
+  points = 25,
+}
+LOOP n=16 mean=6.16 med=6.07 max=6.73 | CHURN paused 0.0 s of 100, longest 0.0 | frames 1502 long>0.25s 0 worst 0.10
+  T.role               tot 0.58 n 2 max 0.30
+  T.questSlots         tot 0.21 n 2 max 0.13
+  clanState            tot 0.17 n 2 max 0.10
+  passState            tot 0.14 n 2 max 0.07
+  T.elfTick            tot 0.14 n 1 max 0.14
+dp after	119	dice	0
+
+#1798117145869 PINKYSAYSG OK in 100.07s
+PINKYSAYSG	v	99	CHURN run	true	fps	15.172212157734895	mem	370.08203125	loadedAgo	105	ref	8a639d285bebdbe3dc2f679343c26fd7ab6a904d	boot	1798115626	utc	12:59:09
+GuildXpBuy	false	mark	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+InWorkshop	false	Dice	0	SavedBoosts	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	Flakes	445	FlTot	3545	WrapReady	FasterWax	PresX	nil	DailyBoost	0
+fill	7	150	150	full	false	starter	false	stations	24	waxing	8	held	nil
+clan	Dawg [DEE] lv10	pts	1643	open	3	done	3	/	6	cap	false	texts	Stack 3 Bakery butters or rarer 0/3 | Add 10 butters to your stack 0/10 | Play for 1 hour 30 minutes 49/90
+left	{
+  minutes = 41,
+  rare = 3,
+  stack = 10,
+}	elf	elf jobs 5/5	nil	qs	{
+  at = 3739.7556235000084,
+  cap = 150,
+  rank = 1,
+  stored = 0,
+  want = 13,
+}
+mode	best only: frostedanimalcookie, campfire on
+bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	wrap	wrapped the day's 300	snow	445 Snowflakes, saving for GoldenPull3 (445/1100)	adv	advent: 16 opened, today 24	g		ask		0	0	goal	0	isl	
+dp	79	asked	0	unstick	0	home	0	rg	0	calls	{
+  at = 3857.755030200002,
+  helpedAll = 0,
+  msg = "0 waxes open to help",
+  sent = 0,
+  single = 0,
+}	pops	{
+  n = 0,
+}	stripN	2	fpsAgain	nil	ghRel	0
+asks	{
+  n = 0,
+  nextAt = 11451.848413944244,
+  points = 25,
+}
+LOOP n=16 mean=6.16 med=6.07 max=6.86 | CHURN paused 0.0 s of 100, longest 0.0 | frames 1502 long>0.25s 0 worst 0.10
+  T.role               tot 0.58 n 2 max 0.30
+  clanState            tot 0.30 n 2 max 0.23
+  T.questSlots         tot 0.20 n 2 max 0.12
+  T.elfTick            tot 0.15 n 1 max 0.15
+  passState            tot 0.07 n 1 max 0.07
+dp after	118	dice	0
+
+#1798117145869 Trashgame6o9o OK in 100.07s
+Trashgame6o9o	v	99	CHURN run	true	fps	14.904566517260658	mem	138.2734375	loadedAgo	105	ref	8a639d285bebdbe3dc2f679343c26fd7ab6a904d	boot	1798115474	utc	12:59:09
+GuildXpBuy	false	mark	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+InWorkshop	false	Dice	0	SavedBoosts	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1	Flakes	670	FlTot	3770	WrapReady	FasterWax	PresX	nil	DailyBoost	0
+fill	4	150	150	full	false	starter	false	stations	24	waxing	7	held	nil
+clan	Dawg [DEE] lv10	pts	1499	open	1	done	5	/	6	cap	false	texts	Add 6 butters to your stack 0/6
+left	{
+  stack = 6,
+}	elf	elf jobs 5/5	nil	qs	{
+  at = 3747.8127550999925,
+  cap = 150,
+  rank = 1,
+  stored = 0,
+  want = 6,
+}
+mode	best only: frostedanimalcookie, campfire on
+bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	wrap	wrapped the day's 300	snow	670 Snowflakes, saving for GoldenPull3 (670/1100)	adv	advent: 16 opened, today 24	g		ask		0	0	goal	0	isl	
+dp	79	asked	0	unstick	0	home	0	rg	0	calls	{
+  at = 3865.8819246000203,
+  helpedAll = 0,
+  msg = "0 waxes open to help",
+  sent = 0,
+  single = 0,
+}	pops	{
+  n = 1,
+}	stripN	2	fpsAgain	nil	ghRel	0
+asks	{
+  n = 0,
+  nextAt = 11455.595155000687,
+  points = 25,
+}
+LOOP n=16 mean=6.16 med=6.07 max=6.73 | CHURN paused 0.0 s of 100, longest 0.0 | frames 1502 long>0.25s 0 worst 0.10
+  T.role               tot 0.51 n 2 max 0.27
+  T.questSlots         tot 0.21 n 2 max 0.13
+  clanState            tot 0.16 n 2 max 0.10
+  passState            tot 0.15 n 2 max 0.07
+  T.elfTick            tot 0.14 n 1 max 0.14
+dp after	119	dice	0
+
+#1798117145869 o_oFlame3 OK in 100.07s
+o_oFlame3	v	99	CHURN run	true	fps	15.002022881881269	mem	318.3046875	loadedAgo	105	ref	8a639d285bebdbe3dc2f679343c26fd7ab6a904d	boot	1798115585	utc	12:59:09
+GuildXpBuy	false	mark	GuildXpBuy switched on 2026-12-11 01:10 UTC (team v59)
+InWorkshop	false	Dice	0	SavedBoosts	potion:10:2=6,potion:15:2=4,potion:20:2=3	Flakes	1160	FlTot	2610	WrapReady		PresX	nil	DailyBoost	0
+fill	33	150	150	full	nil	starter	nil	stations	24	waxing	15	held	nil
+clan	Dawg [DEE] lv10	pts	1507	open	2	done	4	/	6	cap	true	texts	Add 20 butters to your stack 12/20 | Play for 1 hour 30 minutes 49/90
+left	{
+  minutes = 41,
+  stack = 8,
+}	elf	elf jobs 5/5	nil	qs	{
+  at = 0,
+  rank = 1,
+  stored = 0,
+  want = 0,
+}
+mode	farming here: rolling for frostedanimalcookie (9 of my stations free)
+bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	wrap	wrapped the day's 300	snow	1160 Snowflakes, saving for the decoration Gingerbread Fence (1160/1800)	adv	advent: 19 opened, today 24	g		ask		0	0	goal	0	isl	
+dp	0	asked	0	unstick	0	home	0	rg	0	calls	{
+  at = 3877.0202785000147,
+  helpedAll = 0,
+  msg = "0 waxes open to help",
+  sent = 0,
+  single = 0,
+}	pops	{
+  n = 0,
+}	stripN	2	fpsAgain	nil	ghRel	0
+asks	{
+  n = 0,
+  nextAt = -43.79334497451782,
+  points = 25,
+}
+LOOP n=24 mean=4.11 med=4.07 max=4.46 | CHURN paused 0.0 s of 100, longest 0.0 | frames 1496 long>0.25s 0 worst 0.24
+  T.role               tot 0.22 n 2 max 0.13
+  clanState            tot 0.19 n 2 max 0.12
+  passState            tot 0.16 n 2 max 0.09
+  T.snowTick           tot 0.13 n 1 max 0.13
+  T.elfTick            tot 0.07 n 1 max 0.07
+dp after	0	dice	0
+
+#1798117145869 trashgame6o9 OK in 100.07s
+trashgame6o9	v	99	CHURN run	true	fps	15.051923173109467	mem	182.359375	loadedAgo	105	ref	8a639d285bebdbe3dc2f679343c26fd7ab6a904d	boot	1798115615	utc	12:59:09
+GuildXpBuy	false	mark	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+InWorkshop	false	Dice	0	SavedBoosts	potion:10:2=5,potion:15:2=6,potion:20:2=4	Flakes	410	FlTot	3510	WrapReady	FasterWax	PresX	nil	DailyBoost	0
+fill	7	150	150	full	false	starter	false	stations	24	waxing	10	held	nil
+clan	Dawg [DEE] lv10	pts	414	open	2	done	4	/	6	cap	false	texts	Stack 2 Cat Cafe butters or rarer 0/2 | Buy 15 butters 11/15
+left	{
+  buy = 4,
+  rare = 2,
+}	elf	elf jobs 5/5	nil	qs	{
+  at = 3751.9198973999883,
+  cap = 150,
+  rank = 14,
+  stored = 0,
+  want = 2,
+}
+mode	best only: frostedanimalcookie, campfire waits
+bank	bank 0 + ours 7716, saving for money 3 (12000) at guild level 12	wrap	wrapped the day's 300	snow	410 Snowflakes, saving for GoldenPull3 (410/1100)	adv	advent: 17 opened, today 24	g	guild quest: the Derby pulls roll for a butter to buy	ask		0	0	goal	0	isl	
+dp	80	asked	0	unstick	0	home	0	rg	0	calls	{
+  at = 3869.9820413000125,
+  helpedAll = 0,
+  msg = "0 waxes open to help",
+  sent = 0,
+  single = 0,
+}	pops	{
+  n = 0,
+}	stripN	2	fpsAgain	nil	ghRel	0
+asks	{
+  n = 0,
+  nextAt = 11453.405649900436,
+  points = 25,
+}
+LOOP n=17 mean=6.15 med=6.07 max=6.66 | CHURN paused 0.0 s of 100, longest 0.0 | frames 1502 long>0.25s 0 worst 0.11
+  T.role               tot 0.50 n 2 max 0.27
+  clanState            tot 0.31 n 2 max 0.20
+  T.questSlots         tot 0.21 n 2 max 0.14
+  passState            tot 0.07 n 1 max 0.07
+  T.elfTick            tot 0.06 n 1 max 0.06
+dp after	121	dice	0
