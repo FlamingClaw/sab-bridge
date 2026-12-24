@@ -1,0 +1,98 @@
+===== PINKYSAYSG =====
+PINKYSAYSG v99 t 1798117361 mode at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on run true camp true weather {"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"} WAt 1798117200 Snowfall
+msgs elf elf jobs 5/5 | wrap wrapped the day's 300 at 283 | snow 445 Snowflakes, saving for GoldenPull3 (445/1100) | g  | x11 dice 0, presents opened when out | pass {at=3912.5500828000077,need=true,pro=false,live=false,points=4310,open=5,rank=20}
+clan left {stack=10,minutes=37,rare=3} texts {1=Stack 3 Bakery butters or rarer 0/3,2=Add 10 butters to your stack 0/10,3=Play for 1 hour 30 minutes 53/90} rareRar Bakery done 3 6 | qs {want=13,cap=150,stored=0,at=3801.4853803000005,rank=1} | fill {at=3924.8829801999964,cap=150,best=7,entries=150}
+attrs gp 0 glz 33 flakes 445 3545 wrapped 290 ready FasterWax claimed FasterWax,SnowDay rank 16 waxing 8 money 9.118290044536682e+28
+WRAP {cap=300,day=20811,loaded=true,today=300,wrapped=290,open=true}
+  row FruitPopButter 71 8  0   Cat Cafe
+  row FruitPopButter 4 8 Golden 0  best Cat Cafe
+  row GuavaButter 65 8  0   Cat Cafe
+  row GuavaButter 7 8 Golden 0   Cat Cafe
+  row GuavaButter 2 8 Choco 0  best Cat Cafe
+  row KiwiButter 42 8  0   Cat Cafe
+  row KiwiButter 2 8 Golden 0   Cat Cafe
+  row KiwiButter 1 8 Matcha 0  best Cat Cafe
+  row MooncakeButter 81 8  0   Cat Cafe
+  row PannaCottaButter 60 8  0   Cat Cafe
+  row PannaCottaButter 6 8 Golden 0   Cat Cafe
+  row PannaCottaButter 1 8 Choco 0  best Cat Cafe
+  row CandyAppleButter 1 7 Golden 0 last best Carnival
+  row DangoButter 1 7  0 last  Carnival
+  row FruitJellyButter 1 7  0 last  Carnival
+  row FunnelCakeButter 200 7  0   Carnival
+  row FunnelCakeButter 13 7 Golden 0   Carnival
+  row FunnelCakeButter 2 7 Choco 0  best Carnival
+  row ToasterTartButter 2 7  0 last  Carnival
+  row BlueberryPieButter 8 6 Golden 0 last best Bakery
+  row BrownieButter 1 6  0 last  Bakery
+  row CupcakeButter 1 6  0 last  Bakery
+  row LycheeButter 1 6 Golden 0 last best Night Market
+  row SushiButter 6 6 Golden 0 last best Night Market
+  row PizzaButter 1 6  0 last  Bakery
+  row RamenButter 1 6 Golden 0 last best Night Market
+  row SoupDumplingButter 1 6  0 last  Night Market
+  row StarfruitButter 2 6 Golden 0 last best Night Market
+  row CroissantButter 1 6 Golden 0 last best Bakery
+  row ApplePieButter 3 5  0 last  Picnic
+  row BreakfastButter 1 5 Golden 0 last best Picnic
+  row CantaloupeButter 1 5  0 last  Picnic
+  row CheesecakeButter 1 5  0 last  Sugar Rush
+  row CherryButter 1 5  0 last  Sugar Rush
+  row CinnamonRollButter 4 5  0 last  Picnic
+  row CreamPuffButter 1 5  0 last  Sugar Rush
+  row StrawberryCrepeButter 1 5 Golden 0 last best Sugar Rush
+  row StrawberryShortcakeButter 3 5  0 last  Picnic
+  row TiramisuButter 1 5  0 last  Sugar Rush
+  row ChocolateFountainButter 2 4  0 last  Dream
+  row ChurroButter 2 4  0 last  Dream
+  row CremeBruleeButter 1 4  0   Dream
+  row CremeBruleeButter 1 4 Golden 0  best Dream
+  row HoneyToastButter 2 4  0 last  Dream
+  row MintChocoButter 1 4  0 last  Divine
+  row PeachButter 1 4  0 last  Divine
+  row PistachioButter 1 4  0 last  Divine
+  row SoufflePancakeButter 2 4  0 last  Divine
+  row StrawberryDaifukuButter 2 4  0 last  Divine
+  row StrawberryDonutButter 1 4  0 last  Dream
+  row BobaButter 5 3  0 last  Mythic
+  row CottonCandyButter 4 3  0 last  Mythic
+  row DragonfruitButter 3 3  0 last  Celestial
+  row IcecreamButter 5 3  0   Mythic
+  row IcecreamButter 1 3 Golden 0  best Mythic
+  row MatchaButter 6 3  0 last  Mythic
+  row MochiButter 6 3  0 last  Mythic
+  row MozzarellaButter 6 3  0   Mythic
+  row MozzarellaButter 1 3 Golden 0  best Mythic
+  row PurinButter 2 3  0 last  Celestial
+  row RoyalButter 5 3  0 last  Mythic
+  row StrawberryMatchaButter 2 3  0 last  Celestial
+  row UbeButter 3 3  0 last  Celestial
+  row WatermelonButter 3 3  0 last  Celestial
+  row BlossomButter 3 2  0 last  Legendary
+  row CakeButter 1 2  0 last  Epic
+  row CookieButter 11 2  0   Legendary
+  row CookieButter 2 2 Golden 0  best Legendary
+  row DubaiButter 7 2  0 last  Legendary
+  row GrapeButter 2 2  0 last  Epic
+  row GummyButter 4 2  0 last  Legendary
+  row MacaronButter 2 2  0   Epic
+  row MacaronButter 1 2 Golden 0  best Epic
+  row MuffinButter 4 2  0 last  Epic
+  row OrangeButter 2 2  0 last  Epic
+  row PopcornButter 3 2  0 last  Epic
+  row SpicyButter 4 2  0 last  Legendary
+  row TanghuluButter 5 2  0   Legendary
+  row TanghuluButter 1 2 Golden 0  best Legendary
+  row BlueberryButter 12 1  0 last  Rare
+  row CakePopButter 3 1  0 last  Rare
+  row ChocolateButter 9 1  0 last  Common
+  row MarshmellowButter 5 1  0 last  Rare
+  row NeedohButter 7 1  0 last  Rare
+  row PeanutButter 10 1  0 last  Common
+  row SaltedButter 12 1  0 last  Common
+  row StrawberryButter 8 1  0 last  Rare
+  row SugarButter 5 1  0 last  Common
+  pick 12 flakes 4025
+lastWeek {mvp={1={title=Top Earner,id=cash,u=471277440,n=Dee,v=1.1112563663247758e+30},2={title=Most Active,id=time,u=4893404409,n=PINKYSAYSG,v=57480},3={title=Quest Star,id=points,u=10311907740,n=YouBuggin,v=201},4={title=Most helpful,id=hearts,u=4893404409,n=PINKYSAYSG,v=755}},ids={10311907740=points,4893404409=time,471277440=cash},rows={1={p=164,h=626,n=Dee,u=471277440,t=50280,cash=1.1112563663247758e+30,hint=false},2={p=200,h=642,n=Axilomary,u=720728579,t=57300,cash=1.431589980502658e+28,hint=false},3={p=200,h=548,n=PremiumCurry,u=5507762954,t=54300,cash=1.418447899414936e+28,hint=false},4={p=200,h=636,n=trashgame6o9,u=8024437793,t=54570,cash=1.3335446785869404e+28,hint=false},5={p=200,h=755,n=PINKYSAYSG,u=4893404409,t=57480,cash=1.1983608357844254e+28,hint=false},6={p=200,h=603,n=Spiked,u=8027318236,t=57180,cash=5.860746360011583e+27,hint=false},7={p=201,h=597,n=YouBuggin,u=10311907740,t=56970,cash=4.599021420386576e+27,hint=false},8={p=200,h=561,n=・・・,u=8117984744,t=53610,cash=4.462083317180362e+27,hint=false},9={p=200,h=563,n=GrayHairedFairy,u=7086725442,t=57120,cash=4.009702565366561e+27,hint=false},10={p=200,h=641,n=YourSeniorPapi,u=8300687005,t=57120,cash=3.9418466688379693e+27,hint=false},11={p=192,h=0,n=cheeks,u=3469542638,t=6210,cash=4.030848292307509e+24,hint=false}},w=2971,from=1797055200}
+card 2971 KIMCHI JR flags3 cards nil mine 2563 pts 1643 votes {max=3,most=0,mine={},cards={1={name=Speedy Wax boost,id=boost:wax,art=rbxassetid://116561700607683,o=1,n=0},2={name=Lucky Pulls boost,id=boost:luck,art=rbxassetid://90529244601029,o=2,n=0},3={name=Golden Touch boost,id=boost:glaze,art=rbxassetid://125276345739641,o=3,n=0},4={name=Mini Cash Potion b hist {1={to=1797055200,from=1796450400,w=2970,r=126}}
+pops {n=0}
