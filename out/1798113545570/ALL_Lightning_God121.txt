@@ -1,0 +1,19 @@
+#1798113545570 FlamedYou2 OK in 0.00s
+FlamedYou2	loaded	true	| team v?	| server	?	| running	?	| status	?	| mem	514	| uptime s	118	| job	9b6718d3	| place	80959592833753
+players	6	FlamedYou2,Trashgame6o9o,trashgame6o9,o_oFlame3,Lightning_God121,PINKYSAYSG
+
+#1798113545570 Lightning_God121 OK in 0.00s
+Lightning_God121	loaded	true	| team v?	| server	?	| running	?	| status	?	| mem	515	| uptime s	110	| job	9b6718d3	| place	80959592833753
+players	6	Lightning_God121,FlamedYou2,trashgame6o9,o_oFlame3,Trashgame6o9o,PINKYSAYSG
+
+#1798113545570 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	loaded	true	| team v?	| server	?	| running	?	| status	?	| mem	520	| uptime s	104	| job	9b6718d3	| place	80959592833753
+players	6	PINKYSAYSG,Lightning_God121,FlamedYou2,trashgame6o9,o_oFlame3,Trashgame6o9o
+
+#1798113545570 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	loaded	true	| team v?	| server	?	| running	?	| status	?	| mem	419	| uptime s	114	| job	9b6718d3	| place	80959592833753
+players	6	Trashgame6o9o,o_oFlame3,trashgame6o9,FlamedYou2,Lightning_God121,PINKYSAYSG
+
+#1798113545570 trashgame6o9 OK in 0.00s
+trashgame6o9	loaded	true	| team v?	| server	?	| running	?	| status	?	| mem	566	| uptime s	121	| job	9b6718d3	| place	80959592833753
+players	6	trashgame6o9,o_oFlame3,Trashgame6o9o,FlamedYou2,Lightning_God121,PINKYSAYSG
