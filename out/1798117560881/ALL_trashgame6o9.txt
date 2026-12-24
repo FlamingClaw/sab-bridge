@@ -1,0 +1,77 @@
+#1798117560881 FlamedYou2 OK in 0.00s
+v	99	run	true	at the campfire: +300% cash (jobs that walk wait)	NS	NightSeats	seat	true	dist	177	dpAgo	361.92050260002725	fire n	1	lost	0	free	alt	24	waxing	16
+06:57:23 TEAM v99: FlamedYou2 as alt
+06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:04 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+
+#1798117560881 Lightning_God121 OK in 0.00s
+v	99	run	true	at the campfire: +300% cash (jobs that walk wait)	NS	NightSeats	seat	true	dist	171	dpAgo	364.7209794000082	fire n	1	lost	0	free	alt	24	waxing	8
+06:57:23 TEAM v99: Lightning_God121 as alt
+06:57:23 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:01 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1798117560881 PINKYSAYSG OK in 0.00s
+v	99	run	true	at the campfire: +300% cash (jobs that walk wait)	NS	NightSeats	seat	true	dist	147	dpAgo	364.6377177000104	fire n	1	lost	0	free	alt	24	waxing	8
+06:57:23 TEAM v99: PINKYSAYSG as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1798117560881 Trashgame6o9o OK in 0.00s
+v	99	run	true	at the campfire: +300% cash (jobs that walk wait)	NS	NightSeats	seat	true	dist	146	dpAgo	364.26059520000126	fire n	1	lost	0	free	alt	24	waxing	7
+06:57:23 TEAM v99: Trashgame6o9o as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:57:24 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,wax:60=1
+07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1798117560881 o_oFlame3 OK in 0.00s
+v	99	run	true	at the campfire: +300% cash (jobs that walk wait)	NS	NightSeats	seat	true	dist	119	dpAgo	4157.214166699996	fire n	1	lost	0	free	main	24	waxing	9
+o_oFlame3(Dee), trashgame6o9(trashgame6o9), Trashgame6o9o(Spiked), FlamedYou2(PremiumCurry), Lightning_God121(Axilomary), PINKYSAYSG(PINKYSAYSG)
+06:57:24 TEAM v99: o_oFlame3 as main
+06:57:24 TEAM: farming here (5 station(s) free)
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+06:57:25 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=6,potion:15:2=4,potion:20:2=3
+06:57:27 TEAM BOOST: a won boost is in the bag, card closed (2) - potion:10:2=6,potion:15:2=4,potion:20:2=3
+07:00:01 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:01 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+06:52:15 OPENED Sleepover Crate -> Fruity Cereal Butter (no window)
+06:52:18 SOLD Fruity Cereal Butter
+06:52:22 wax done on station 1: Dino Nugget Butter, no glaze (stack 150/150)
+06:52:39 wax done on station 2: Rainbow Belt Butter, no glaze (stack 150/150)
+06:52:44 wax done on station 8: Fruity Cereal Butter, no glaze (stack 150/150)
+06:52:51 GLAZED! Rainbow Belt Butter on station 14 finished glazed (65 glazed now: Brûlée 8, Golden 28, Choco 29)
+06:52:57 wax done on station 3: Rainbow Belt Butter, no glaze (stack 150/150)
+06:53:18 GLAZED! Frosted Animal Cookie Butter on station 4 finished glazed (66 glazed now: Brûlée 8, Golden 29, Choco 29)
+06:53:35 wax done on station 10: Rainbow Belt Butter, no glaze (stack 150/150)
+06:54:00 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+06:54:14 OPENED Sleepover Crate -> S'mores Butter (no window)
+06:54:17 SOLD S'mores Butter
+06:54:20 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+06:55:18 wax done on station 7: Rainbow Belt Butter, no glaze (stack 150/150)
+06:55:26 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+06:56:08 wax done on station 5: Rainbow Belt Butter, no glaze (stack 150/150)
+06:56:17 OPENED Sleepover Crate -> Fruity Cereal Butter (no window)
+06:56:21 SOLD Fruity Cereal Butter
+06:56:27 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+06:58:05 wax done on station 6: Rainbow Belt Butter, no glaze (stack 150/150)
+06:58:16 GLAZED! Rainbow Belt Butter on station 12 finished glazed (67 glazed now: Brûlée 8, Golden 30, Choco 29)
+06:58:16 OPENED Sleepover Crate -> Frosted Animal Cookie Butter (no window)
+06:58:19 SOLD Frosted Animal Cookie Butter
+06:58:29 wax done on station 9: Rainbow Belt Butter, no glaze (stack 150/150)
+06:58:43 wax done on station 11: Rainbow Belt Butter, no glaze (stack 150/150)
+06:59:41 wax done on station 16: Rainbow Belt Butter, no glaze (stack 150/150)
+07:00:37 wax done on station 20: Rainbow Belt Butter, no glaze (stack 150/150)
+07:01:14 wax done on station 18: Rainbow Belt Butter, no glaze (stack 150/150)
+07:02:08 wax done on station 15: Rainbow Belt Butter, no glaze (stack 150/150)
+07:03:24 wax done on station 17: Rainbow Belt Butter, no glaze (stack 150/150)
+07:05:14 wax done on station 19: Rainbow Belt Butter, no glaze (stack 150/150)
+
+#1798117560881 trashgame6o9 OK in 0.00s
+v	99	run	true	at the campfire: +300% cash (jobs that walk wait)	NS	NightSeats	seat	true	dist	115	dpAgo	360.19476780001423	fire n	1	lost	0	free	alt	24	waxing	10
+06:57:24 TEAM v99: trashgame6o9 as alt
+06:57:24 TEAM: gift reveal blocked (0 game listener(s) off)
+07:00:05 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+07:00:05 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
