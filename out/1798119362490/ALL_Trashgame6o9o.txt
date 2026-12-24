@@ -1,0 +1,59 @@
+#1798119362490 FlamedYou2 OK in 0.20s
+FlamedYou2	07:36:08	v	99	rg	0	fill	13	waxing	11	inc	4.763386760559079e+24	gifts	0	dp	1308	ask	0	0	uns	0
+ clan	5/6	Buy 30 butters 6/30	| QX	open: Big Spender 6/30
+ stack	Mooncake*=27 FruityCereal=1 FrostedAnimalCookie=3 RainbowBelt=1 FrostedAnimalCookie*=1 Mooncake=117
+  	07:31:23 wax done on station 1: Dino Nugget Butter, no glaze (stack 150/150)
+  	07:31:38 wax done on station 2: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:31:54 CLAIMED ChristmasPass quest: Wax a Rare or better butter (+90)
+  	07:31:55 CLAIMED ChristmasPass quest: Wax 2 Epic or better butters (+130)
+  	07:31:55 CLAIMED ChristmasPass daily quest bonus
+  	07:32:36 wax done on station 3: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:32:39 GLAZED! Fruity Cereal Butter on station 4 finished glazed (28 glazed now: Golden 27, Choco 1)
+  	07:33:25 CLAIMED ChristmasPass quest: Wax 3 butters (+70)
+  	07:33:42 wax done on station 14: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:33:50 wax done on station 10: Rainbow Belt Butter, no glaze (stack 150/150)
+ bought in log	1	log from	06:57:23
+
+#1798119362490 Lightning_God121 OK in 0.14s
+Lightning_God121	07:36:06	v	99	rg	0	fill	6	waxing	9	inc	8.569529736328116e+23	gifts	0	dp	1334	ask	0	0	uns	0
+ clan	5/6	Add 6 butters to your stack 2/6	| QX	open: Stack 6 Butters 2/6, Wax 3 butters 2/3
+ stack	FrostedAnimalCookie=1 Mooncake*=25 DinoNugget*=1 Mooncake=123
+  	07:30:22 wax done on station 2: S'mores Butter, no glaze (stack 150/150)
+  	07:30:31 CLAIMED ChristmasPass quest: Wax a Legendary or better butter (+150)
+  	07:30:36 GLAZED! Rainbow Belt Butter on station 1 finished glazed (26 glazed now: Golden 22, Brûlée 2, Choco
+  	07:32:01 CLAIMED ChristmasPass quest: Wax 2 Epic or better butters (+130)
+  	07:32:02 CLAIMED ChristmasPass daily quest bonus
+ bought in log	3	log from	06:58:23
+
+#1798119362490 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	07:36:07	v	99	rg	0	fill	7	waxing	8	inc	6.797962499999987e+23	gifts	0	dp	1368	ask	0	0	uns	0
+ clan	3/6	Stack 3 Bakery butters or rarer 0/3; Add 10 butters to your stack 0/10; Play for 1 hour 30 minutes 86/90	| QX	open: Rare Collector 0/3, Stack 10 Butters 0/10, Marathon Baker 86/90, Wax 6 butters 0/6, Wax 2 Epic or better butters 0/2, Wax a Rare or better butter 0/1
+ stack	Mooncake=118 Mooncake*=32
+ bought in log	0	log from	06:50:30
+
+#1798119362490 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	07:36:06	v	99	rg	0	fill	4	waxing	7	inc	3.2978210937499944e+23	gifts	0	dp	1370	ask	0	0	uns	0
+ clan	5/6	Add 6 butters to your stack 0/6	| QX	open: Stack 6 Butters 0/6, Wax 6 butters 0/6, Buy 8 butters 6/8
+ stack	Mooncake=130 Mooncake*=20
+ bought in log	0	log from	06:50:32
+
+#1798119362490 o_oFlame3 OK in 0.14s
+o_oFlame3	07:36:06	v	99	rg	0	fill	46	waxing	18	inc	4.769113809814464e+26	gifts	0	dp	0	ask	0	0	uns	0
+ clan	5/6	Play for 1 hour 30 minutes 86/90	| QX	open: Marathon Baker 86/90
+ stack	Keyboard*=1 Nutcracker=1 FruityCereal*=1 RainbowBelt=1 Smores=1 PecanPie*=1 PecanPie=3 Mooncake*=60 FrostedAnimalCookie*=2 FrostedAnimalCookie=20 Nutcracker*=1 DinoNugget*=1 Mooncake=56 DinoNugget=1
+  	07:14:16 wax done on station 8: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:15:18 wax done on station 3: Rainbow Belt Butter, no glaze (stack 150/150)
+  	07:25:04 TEAM TRADE with FlamedYou2: got 0, gave 1
+  	07:25:24 TEAM TRADE with FlamedYou2: got 1, gave 0
+  	07:25:37 TEAM TRADE with Lightning_God121: got 1, gave 0
+  	07:25:49 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+  	07:26:10 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+  	07:26:22 TEAM TRADE with trashgame6o9: got 1, gave 0
+  	07:26:34 TEAM TRADE with FlamedYou2: got 0, gave 1
+ bought in log	13	log from	07:14:16
+
+#1798119362490 trashgame6o9 OK in 0.13s
+trashgame6o9	07:36:08	v	99	rg	0	fill	12	waxing	15	inc	6.547591113281231e+23	gifts	0	dp	1357	ask	0	0	uns	0
+ clan	5/6	Stack 2 Cat Cafe butters or rarer 0/2	| QX	open: Top Shelf 0/2, Wax 6 butters 2/6
+ stack	RainbowBelt*=1 Mooncake*=12 RainbowBelt=1 Mooncake=136
+ bought in log	5	log from	06:59:22
