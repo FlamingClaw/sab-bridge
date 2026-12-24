@@ -1,0 +1,39 @@
+#1798117451835 Lightning_God121 OK in 0.00s
+Lightning_God121	v99	t	1798117456	weather	{"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"}	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	gp	0	fastEnds	nil	ready	FasterWax	paused	nil	free	24	8	held	nil	crateW	false	camp	true	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on
+  	1:left1562 PourFull=true,PourOwner=720728579,PourId=f6febb18f347,Helpers=8027318236,4893404409,8024437793,PourEnd=1798119018.8588557,PourLong=true
+  	4:left2126 PourFull=true,PourOwner=720728579,PourId=0c173f02ab93,Helpers=4893404409,8024437793,8027318236,PourEnd=1798119583.3542259,PourLong=true
+  	3:left2324 PourFull=true,PourOwner=720728579,PourId=69d0fa27dabf,Helpers=8027318236,4893404409,471277440,PourEnd=1798119780.699905,PourLong=true
+  	2:left1551 PourFull=true,PourOwner=720728579,PourId=a523bc83d1c3,Helpers=471277440,8027318236,4893404409,PourEnd=1798119007.9977446,PourLong=true
+  	7:left2746 PourOwner=720728579,PourFull=true,Helpers=471277440,5507762954,4893404409,PourEnd=1798120202.860399,PourLong=true,PourId=66d5c1ac4fef
+  dur	22435.897435897434	mult	1	boost	1
+  L	06:47:04 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798117451835 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v99	t	1798117457	weather	{"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"}	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1	gp	0	fastEnds	nil	ready	FasterWax	paused	nil	free	24	8	held	nil	crateW	false	camp	true	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on
+  	1:left2215 PourFull=true,PourOwner=4893404409,PourId=6952b16aa630,Helpers=471277440,8027318236,5507762954,PourEnd=1798119673.3861823,PourLong=true
+  	4:left3652 PourFull=true,PourOwner=4893404409,PourId=be8530691d63,Helpers=8024437793,5507762954,471277440,PourEnd=1798121109.5954418,PourLong=true
+  	3:left3577 PourFull=true,PourOwner=4893404409,PourId=d74e5fefd066,Helpers=471277440,8027318236,5507762954,PourEnd=1798121034.8917377,PourLong=true
+  	2:left2263 PourFull=true,PourOwner=4893404409,PourId=88024e3a517e,Helpers=720728579,8027318236,5507762954,PourEnd=1798119721.2676644,PourLong=true
+  	7:left7156 PourOwner=4893404409,PourFull=true,Helpers=471277440,720728579,5507762954,PourEnd=1798124613.7806268,PourLong=true,PourId=1775d47b0eca
+  dur	26923.07692307692	mult	1	boost	1
+  L	06:36:37 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  L	06:52:38 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798117451835 o_oFlame3 OK in 0.00s
+o_oFlame3	v99	t	1798117457	weather	{"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"}	saved	potion:10:2=6,potion:15:2=4,potion:20:2=3	gp	1	fastEnds	1798118490	ready		paused	Auto Roll stopped: you picked the Sleepover Crate!	free	24	10	held	nil	crateW	true	camp	true	mode	at the campfire (event: +cash for every camper) - farming here: rolling for frostedanimalcookie (14 
+  	1:left509 PourFull=true,PourEnd=1798117966.574359,PourOwner=471277440,PourId=2b5c8d9c9b37,Helpers=8027318236,8024437793,4893404409,PourLong=true
+  	3:left658 PourFull=true,PourEnd=1798118116.024359,PourOwner=471277440,PourId=8e57712552aa,Helpers=8027318236,4893404409,720728579,PourLong=true
+  	2:left3332 PourFull=true,PourOwner=471277440,PourId=ebb85986b0bb,Helpers=8027318236,8024437793,720728579,PourEnd=1798120789.8743591,PourLong=true
+  	8:left596 PourOwner=471277440,PourFull=true,Helpers=8027318236,4893404409,8024437793,PourEnd=1798118053.9743593,PourLong=true,PourId=77565b024d4c
+  	13:left2532 PourOwner=471277440,PourFull=true,Helpers=4893404409,8024437793,720728579,PourEnd=1798119989.3524454,PourLong=true,PourId=6739fcfe115f
+  dur	5608.974358974358	mult	0.5	boost	1
+  L	06:51:36 TEAM GUILD BANK: Guild glaze 2 for 6000 points - bought
+  L	06:52:43 auto roll now stops on 2 butters and 1 crates
+  L	06:52:47 auto roll now stops on 1 butters and 1 crates
+  L	06:52:51 GLAZED! Rainbow Belt Butter on station 14 finished glazed (65 glazed now: Brûlée 8, Golden 28, Choco 29)
+  L	06:52:57 INDEX: Rainbow Belt Butter (Golden) is in your Index now
+  L	06:53:16 auto roll now stops on 2 butters and 1 crates
+  L	06:53:18 GLAZED! Frosted Animal Cookie Butter on station 4 finished glazed (66 glazed now: Brûlée 8, Golden 29, Choco 29)
+  L	06:53:20 auto roll now stops on 1 butters and 1 crates
+  L	06:58:05 INDEX: Rainbow Belt Butter (Golden) is in your Index now
+  L	06:58:16 GLAZED! Rainbow Belt Butter on station 12 finished glazed (67 glazed now: Brûlée 8, Golden 30, Choco 29)
