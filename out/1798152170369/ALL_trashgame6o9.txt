@@ -1,0 +1,17 @@
+#1798152170369 FlamedYou2 OK in 75.06s
+FlamedYou2	16:44:10	gc lo 488 hi 726 MB, falls 162 | KB/frame with a pull 107 (n=38), without 91 (n=924) | total max 768, sum of tags 2044 |	farm.Wax=0.35 glaze.Wax=0.35
+
+#1798152170369 Lightning_God121 OK in 75.06s
+Lightning_God121	16:44:09	gc lo 578 hi 709 MB, falls 0 | KB/frame with a pull 98 (n=55), without 121 (n=1071) | total max 768, sum of tags 3022 |	farm.Wax=0.35
+
+#1798152170369 PINKYSAYSG OK in 75.07s
+PINKYSAYSG	16:44:11	gc lo 493 hi 731 MB, falls 157 | KB/frame with a pull 76 (n=50), without 101 (n=918) | total max 768, sum of tags 2030 |	farm.Wax=0.35
+
+#1798152170369 Trashgame6o9o OK in 75.06s
+Trashgame6o9o	16:44:09	gc lo 496 hi 622 MB, falls 12 | KB/frame with a pull 90 (n=55), without 118 (n=1056) | total max 768, sum of tags 1941 |	farm.Wax=0.35
+
+#1798152170369 o_oFlame3 OK in 75.07s
+o_oFlame3	16:44:11	gc lo 163 hi 241 MB, falls 78 | KB/frame with a pull 0 (n=0), without 77 (n=1048) | total max 768, sum of tags 2458 |	farm.Wax=0.35 glaze.Wax=0.35 wax.Wax=0.35
+
+#1798152170369 trashgame6o9 OK in 75.01s
+trashgame6o9	16:44:09	gc lo 81 hi 124 MB, falls 58 | KB/frame with a pull 65 (n=39), without 88 (n=1028) | total max 768, sum of tags 1595 |	Taem.Wax=0.35 farm.Wax=0.35 glaze.Wax=0.35 wax.Wax=0.35
