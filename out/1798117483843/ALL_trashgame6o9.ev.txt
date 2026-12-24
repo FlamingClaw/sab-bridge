@@ -1,0 +1,56 @@
+===== FlamedYou2 =====
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+0.01	bought	4
+0.01	placed	4
+
+===== Lightning_God121 =====
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+0.01	bought	3
+0.01	placed	3
+
+===== PINKYSAYSG =====
+0.02	cur	farm
+0.02	gf	
+0.02	run	true
+0.02	bought	5
+0.02	placed	5
+
+===== Trashgame6o9o =====
+0.01	cur	farm
+0.01	gf	
+0.01	run	true
+0.01	bought	2
+0.01	placed	2
+
+===== o_oFlame3 =====
+0.02	busy	
+0.02	held	
+0.02	cur	farm
+0.02	gf	
+0.02	run	true
+0.02	bought	12
+0.02	placed	13
+0.02	aro	true
+14.73	gf	15
+15.13	cur	glaze
+48.73	gf	
+48.73	FIN	15 cur=glaze worn=glaze gf=-
+50.73	cur	farm
+90.53	gf	17
+90.92	cur	glaze
+124.54	gf	
+124.73	FIN	17 cur=glaze worn=glaze gf=-
+126.59	cur	farm
+200.73	gf	19
+201.12	cur	glaze
+
+===== trashgame6o9 =====
+0.02	cur	farm
+0.02	gf	
+0.02	run	true
+0.02	bought	4
+0.02	placed	5
