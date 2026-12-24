@@ -1,0 +1,23 @@
+===== FlamedYou2 =====
+ON: ?:0x38, PlotHandler:571, StairsGateHandler:162, StationsHandler.Finder:320, WorkshopHandler:375, loadstring:1456, loadstring:1457
+OFF: BaseSkinHandler.Cannon:253, BaseSkinHandler.TeleportPads:215, ConveyorHandler:24, DeckHandler:815, GlazeHandler:33, PetHandler.Meadow:511, PetHandler.Walker:305
+
+===== Lightning_God121 =====
+ON: ?:0x37, PlotHandler:571, StairsGateHandler:162, StationsHandler.Finder:320, WorkshopHandler:375, loadstring:1456, loadstring:1457
+OFF: BaseSkinHandler.Cannon:253, BaseSkinHandler.TeleportPads:215, ConveyorHandler:24, DeckHandler:815, GlazeHandler:33, PetHandler.Meadow:511, PetHandler.Walker:305
+
+===== PINKYSAYSG =====
+ON: ?:0x38, PlotHandler:571, StairsGateHandler:162, StationsHandler.Finder:320, WorkshopHandler:375, loadstring:1456, loadstring:1457
+OFF: BaseSkinHandler.Cannon:253, BaseSkinHandler.TeleportPads:215, ConveyorHandler:24, DeckHandler:815, GlazeHandler:33, PetHandler.Meadow:511, PetHandler.Walker:305
+
+===== Trashgame6o9o =====
+ON: ?:0x38, PlotHandler:571, StairsGateHandler:162, StationsHandler.Finder:320, WorkshopHandler:375, loadstring:1456, loadstring:1457
+OFF: BaseSkinHandler.Cannon:253, BaseSkinHandler.TeleportPads:215, ConveyorHandler:24, DeckHandler:815, GlazeHandler:33, PetHandler.Meadow:511, PetHandler.Walker:305
+
+===== o_oFlame3 =====
+ON: ?:0x37, PlotHandler:571, StairsGateHandler:162, StationsHandler.Finder:320, WorkshopHandler:375, loadstring:1456, loadstring:1457
+OFF: BaseSkinHandler.Cannon:253, BaseSkinHandler.TeleportPads:215, ConveyorHandler:24, DeckHandler:815, GlazeHandler:33, PetHandler.Meadow:511, PetHandler.Walker:305
+
+===== trashgame6o9 =====
+ON: ?:0x38, PlotHandler:571, StairsGateHandler:162, StationsHandler.Finder:320, WorkshopHandler:375, loadstring:1456, loadstring:1457
+OFF: BaseSkinHandler.Cannon:253, BaseSkinHandler.TeleportPads:215, ConveyorHandler:24, DeckHandler:815, GlazeHandler:33, PetHandler.Meadow:511, PetHandler.Walker:305
