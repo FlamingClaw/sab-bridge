@@ -1,0 +1,65 @@
+#1798113831001 FlamedYou2 OK in 0.00s
+FlamedYou2	boot	ok	ref	b43b982	CHURN	nil	team v95	kind	private	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on	BEST	frostedanimalcookie	held	nil	$/s	7.629416666666655e+24	fps	60	mem	378	robux blk	0
+  T:	06:01:47 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  T:	06:01:47 TEAM: claimed 1 Christmas pass rank reward(s)
+  T:	06:01:48 TEAM: daily reward - table: 0x3dcb2e4f5eaac8b4
+  T:	06:01:48 TEAM: wax speed weight in the farm team set to 2
+  T:	06:01:48 TEAM: ghost FULL on
+  T:	06:01:48 TEAM: gift reveal blocked (1 game listener(s) off)
+  T:	06:01:48 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  T:	06:01:54 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+
+#1798113831001 Lightning_God121 OK in 0.00s
+Lightning_God121	boot	ok	ref	b43b982	CHURN	nil	team v95	kind	private	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on	BEST	frostedanimalcookie	held	nil	$/s	1.1998749999999974e+24	fps	60	mem	226	robux blk	0
+  T:	06:03:25 TEAM LIMITED: gave NutcrackerButter to the main (o_oFlame3)
+  T:	06:03:30 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  T:	06:03:31 TEAM: claimed 1 Christmas pass rank reward(s)
+  T:	06:03:31 TEAM: daily reward - table: 0xa0582f76ceac0ad0
+  T:	06:03:31 TEAM: wax speed weight in the farm team set to 2
+  T:	06:03:31 TEAM: ghost FULL on
+  T:	06:03:31 TEAM: gift reveal blocked (1 game listener(s) off)
+  T:	06:03:31 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798113831001 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	boot	ok	ref	b43b982	CHURN	nil	team v95	kind	private	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on	BEST	frostedanimalcookie	held	nil	$/s	1.1672499999999971e+24	fps	60	mem	329	robux blk	0
+  T:	06:01:47 TEAM v95: PINKYSAYSG as alt
+  T:	06:01:47 TEAM: admin shower grabbing on
+  T:	06:01:47 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  T:	06:01:47 TEAM: daily reward - table: 0x1b576afea5640df0
+  T:	06:01:47 TEAM: wax speed weight in the farm team set to 2
+  T:	06:01:48 TEAM: ghost FULL on
+  T:	06:01:48 TEAM: gift reveal blocked (1 game listener(s) off)
+  T:	06:01:48 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798113831001 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	boot	ok	ref	b43b982	CHURN	nil	team v95	kind	private	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on	BEST	frostedanimalcookie	held	nil	$/s	5.662552083333323e+23	fps	60	mem	340	robux blk	0
+  T:	06:01:47 TEAM: admin shower grabbing on
+  T:	06:01:47 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  T:	06:01:48 TEAM: claimed 1 Christmas pass rank reward(s)
+  T:	06:01:48 TEAM: daily reward - table: 0xf793c3aa9826eaa8
+  T:	06:01:48 TEAM: wax speed weight in the farm team set to 2
+  T:	06:01:48 TEAM: ghost FULL on
+  T:	06:01:48 TEAM: gift reveal blocked (1 game listener(s) off)
+  T:	06:01:48 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798113831001 o_oFlame3 OK in 0.00s
+o_oFlame3	boot	ok	ref	b43b982	CHURN	nil	team v95	kind	private	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - feeding FlamedYou2	BEST	frostedanimalcookie	held	nil	$/s	4.331989062499982e+26	fps	60	mem	309	robux blk	0
+  T:	06:03:16 TEAM ADVENT: door 22 not opened: Door 22 was missed. Catch it up to open it!
+  T:	06:03:17 TEAM ADVENT: door 23 not opened: Door 23 was missed. Catch it up to open it!
+  T:	06:03:19 TEAM ADVENT: door 24 opened - Door 24: you got Santa swapped your Frosted Wall for 150 Gingerbread + 1 Golden Pull! +100 Gingerbread!
+  T:	06:03:29 TEAM LIMITED: NutcrackerButter is in - waxing it here (farm on)
+  T:	06:03:29 TEAM: farming here (24 station(s) free)
+  T:	06:03:30 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
+  T:	06:03:33 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  T:	06:03:33 TEAM: rolling for FlamedYou2 (24 free station(s), $2.56e+29)
+
+#1798113831001 trashgame6o9 OK in 0.00s
+trashgame6o9	boot	ok	ref	b43b982	CHURN	nil	team v95	kind	private	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire on	BEST	frostedanimalcookie	held	nil	$/s	1.1731406249999967e+24	fps	60	mem	330	robux blk	0
+  T:	06:01:46 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  T:	06:01:47 TEAM: claimed 1 Christmas pass rank reward(s)
+  T:	06:01:47 TEAM: daily reward - table: 0xc355fb87429f8dd3
+  T:	06:01:47 TEAM: wax speed weight in the farm team set to 2
+  T:	06:01:47 TEAM: ghost FULL on
+  T:	06:01:47 TEAM: gift reveal blocked (1 game listener(s) off)
+  T:	06:01:48 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  T:	06:02:00 TEAM: claimed 1 Christmas pass rank reward(s)
