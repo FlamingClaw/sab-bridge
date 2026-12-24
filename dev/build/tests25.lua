@@ -1992,6 +1992,7 @@ local TATTR = { money = { PetIncomeMult = 1.5 }, glaze = { PetGlazeBonus = 0.095
 local function teamWorld(waxTime)
     local W, SAB = petWorld({ teams = TEAMS, equipped = { "1", "2" }, teamAttrs = TATTR, waxTime = waxTime })
     SAB.CFG.Teams, SAB.CFG.TeamNormal, SAB.CFG.TeamGlaze, SAB.CFG.GlazeLead = true, "money", "glaze", 45
+    GENV.SAB_GLAZELEAD = false -- (Dec 24: the 20 s cap has its own test, team_lead_cap)
     return W, SAB
 end
 local function runWax(W, k, secs, nm) -- a wax that finishes in secs at the speed worn now
@@ -2017,6 +2018,24 @@ S.team_glaze = function()
         "the glaze was rolled with the glaze team on (" .. tostring(W.glazeRolls[1] and W.glazeRolls[1].team) .. ")")
     sim(5)
     expect(W.petTeamName() == "money", "money team back after it finished")
+end
+S.team_lead_cap = function() -- (Dec 24) the lead is capped at 20 s unless switched off
+    local W, SAB = teamWorld()
+    GENV.SAB_GLAZELEAD = nil
+    runWax(W, 3, 100)
+    sim(70) -- 30 s left
+    expect(W.petTeamName() == "money", "money team still on with 30 s left")
+    sim(14) -- 16 s left
+    expect(W.petTeamName() == "glaze", "glaze team on with 16 s left")
+    sim(25)
+    expect(#W.glazeRolls == 1 and W.glazeRolls[1].team == "glaze", "the glaze was still rolled with the glaze team on")
+    local st = runWax(W, 5, 4000)
+    sim(20)
+    W.help(st, 60) -- a help can take it down to 60 s, never lower
+    sim(75)
+    expect(#W.glazeRolls == 2 and W.glazeRolls[2].team == "glaze", "after a help to 60 s too")
+    sim(5)
+    expect(W.petTeamName() == "money", "money team back")
 end
 S.team_help = function() -- a help drops a long wax to 60 s left: the glaze team still makes it
     local W, SAB = teamWorld()
@@ -2049,6 +2068,32 @@ S.team_wax_place = function() -- the WAX team is on while a butter is placed
     expect(W.waxed[1] and W.waxed[1].waxSpeed == 0.425, "with the time team's wax speed (" .. tostring(W.waxed[1] and W.waxed[1].waxSpeed) .. ")")
     sim(5)
     expect(W.petTeamName() == "money", "money team back afterwards")
+end
+S.team_wax_early = function() -- (Dec 24) the wax team goes on while the butter is being bought
+    local function run(off)
+        local W, SAB = teamWorld(3000)
+        GENV.SAB_EARLYWAX = off
+        SAB.CFG.TeamWax = "time"
+        W.autoOn, W.queue = true, { "ApplePieButter" }
+        W.nextRollAt = CLOCK + 1
+        start(SAB)
+        local at, bought, waxed, early
+        for _ = 1, 600 do
+            sim(0.05)
+            if not bought and SAB.S.bought == 1 then bought, early = CLOCK, W.petTeamName() == "time" end
+            if not waxed and #W.waxed == 1 then waxed = CLOCK break end
+        end
+        return W, waxed and bought and (waxed - bought), early, SAB
+    end
+    local W, d, early = run(nil)
+    expect(early and d, "wax team on by the time it is bought")
+    expect(W.waxed[1].waxSpeed == 0.425, "placed with it (" .. tostring(W.waxed[1].waxSpeed) .. ")")
+    sim(5)
+    expect(W.petTeamName() == "money", "money team back afterwards")
+    local W2, d2, early2 = run(false)
+    expect(d2 and not early2 and W2.waxed[1].waxSpeed == 0.425, "switched off: after the buy, as before")
+    expect(d and d2 and d < d2 - 0.25, ("quicker from the buy to the wax: %.2f s, was %.2f s"):format(d or -1, d2 or -1))
+    GENV.SAB_EARLYWAX = nil
 end
 S.team_place_waits = function() -- a glaze finish is due: placing waits for it
     local W, SAB = teamWorld(3000)
@@ -2376,6 +2421,23 @@ S.help_steps = function() -- steps next to each wax it can help, helps once, and
     local n = 0
     for _, l in ipairs(SAB.logAll) do if has(l, "HELPED casinkdinko's wax") then n = n + 1 end end
     expect(n == 3, "logged each help")
+end
+S.loop_dog = function() -- (Dec 24) a help the server never answers: the farm loop comes back by itself
+    local W, SAB = setup({ help = {} })
+    SAB.CFG.Help = true
+    local old, hung = W.clanReq._invoke, 0
+    W.clanReq._invoke = function(a, ...)
+        if a == "help" and hung == 0 then hung = 1 while true do task.wait(1000) end end
+        return old(a, ...)
+    end
+    start(SAB)
+    sim(60)
+    expect(hung == 1 and SAB.S.busy == true and SAB.HX.n == 0, "stuck in the help that never answered")
+    sim(230)
+    expect(SAB.S.hangs == 1, "noticed once after 4 min (" .. tostring(SAB.S.hangs) .. ")")
+    expect(SAB.HX.n == 3, "and the farm helps again (" .. SAB.HX.n .. ")")
+    sim(400)
+    expect(SAB.S.hangs == 1, "a working loop is left alone")
 end
 S.help_rules = function() -- the game's own rules for its Help prompt
     local W, SAB = setup({ help = { players = {

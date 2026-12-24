@@ -1835,6 +1835,42 @@ S.ar_unstick = function()
   W3.T.arUnstick() CLOCK = CLOCK + 30
   expect(not W3.T.arUnstick(), "full hands: not pulled")
 end
+S.derby_fast_pull = function() -- (Dec 24) pulls the moment the lever is ready, never over a wanted butter
+  local W = world({})
+  W.T.clan.inClan = true
+  W.SAB.S.running = true
+  W.pulls = 0
+  W.leverPrompt._props.Enabled = false
+  local t0 = CLOCK
+  local realWait = task.wait
+  task.wait = function(n) local r = realWait(n) if CLOCK - t0 >= 0.4 then W.leverPrompt._props.Enabled = true end return r end
+  W.T.derbyPull()
+  task.wait = realWait
+  expect(W.pulls == 1 and CLOCK - t0 < 1.0, ("waited for the lever and pulled at once (%d, %.2f s)"):format(W.pulls, CLOCK - t0))
+  W.leverPrompt._props.Enabled = false
+  t0 = CLOCK
+  W.T.derbyPull()
+  expect(W.pulls == 1 and CLOCK - t0 < 1.2 and W.T.dp.nextAt > os.clock(), "gives the turn back after 0.8 s")
+  W.leverPrompt._props.Enabled = true
+  -- the roll event names a wanted butter before the pad shows it
+  local tk = (type(tick) == "function") and tick or os.clock
+  local best = next(W.SAB.CFG.Targets) or "mooncake"
+  W.SAB.CFG.Targets[best] = true
+  W.SAB.EV = { name = best .. "Butter", at = tk() }
+  W.pulls = 0
+  W.T.derbyPull()
+  expect(W.pulls == 0, "a wanted butter is landing: not rolled away")
+  W.SAB.EV.at = tk() - 5
+  W.T.derbyPull()
+  expect(W.pulls == 1, "an old roll no longer holds it")
+  W.SAB.EV = { name = "SugarButter", at = tk() }
+  GENV.SAB_TEAM_FASTPULL = false
+  W.leverPrompt._props.Enabled = false
+  t0 = CLOCK
+  W.T.derbyPull()
+  expect(CLOCK == t0 and W.pulls == 1, "switched off: the old way (no waiting in the pull)")
+  GENV.SAB_TEAM_FASTPULL = nil
+end
 S.derby_pull = function()
   -- v57 (the user, Dec 7: the fastest Derby points on every account): an alt in a guild pulls its lever
   -- by hand (~40 rolls a minute) instead of the free Auto Roll (~8); the main keeps its paid one

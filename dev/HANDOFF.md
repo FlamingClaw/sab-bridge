@@ -641,3 +641,11 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   Gingerbread House (MultBest x1 = one best butter). Main 19: door 25 is its 20th, free. The farm never calls "catchup".
 - Measured: guild XP ~920/h over 9.4 h (not 1440), so Lv 12 about 4-5 days away. Main income 1.4e26 -> 1.43e27 since the morning, stack full of the best.
 - Open: the reviews of the game's roll/wax code and of CHURN stopped at the usage limit (07:40).
+
+## Dec 24 17:15 - team v101, CHURN v41 (75236ac) live on all six
+- TM.lead (glaze team at most 20 s ahead, SAB_GLAZELEAD), T.derbyPull waits for the lever by frame (SAB_TEAM_FASTPULL), S.farmLoop watchdog
+  (SAB_LOOPDOG), wax team during the buy (SAB_EARLYWAX), mainFuse clock. Tests: CHURN 841, team 605.
+- Measured: the lever's "ready" time is mostly the server round trip (median 0.39-0.41 s before and after): fast pull gives ~2-5%, not 15-20%.
+  17:00 fire: the main rolled 36.5/min seated (was 0): the campfire crate fix works.
+- OPEN: Lua heap on alts ~10.5 h in the server 520-720 MB (main 220, trashgame6o9 fresh 105-129): ~40 MB/h, cause not found, survives a
+  reload, a rejoin clears it. Next test: one alt with SAB_TEAM_DERBYPULL=false for a night.
