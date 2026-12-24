@@ -1,0 +1,100 @@
+#1798119216587 FlamedYou2 OK in 0.00s
+FlamedYou2
+sec 1341 frame 0.0667 worst 0.57 | rolls 928 | targets 1 lost  | held-for-glaze 0s seat 0s | bought 5 placed 5
+job buying... n=1 avg=1.741 sum=2 max=1.7 [1.7:1]
+job collecting money... n=11 avg=1.264 sum=14 max=1.3 [1.2:11]
+job helping a wax... n=10 avg=0.463 sum=5 max=0.5 [0.4:9 0.5:1]
+job pulling the lever for a quest... n=940 avg=0.582 sum=547 max=1.0 [0.5:734 0.6:196 0.7:9 1:1]
+job waxing... n=1 avg=1.872 sum=2 max=1.9 [1.8:1]
+lever on>pull n=939 avg=0.330 sum=310 max=9.0 [0.2:639 0.3:265 0.4:15 0.5:1 0.6:1 0.8:1 0.9:2 1:3 1.1:4 1.2:1 1.3:2 1.7:1 4.4:1 6:3]
+press>lever on n=938 avg=1.098 sum=1030 max=2.5 [0.9:266 1:612 1.1:14 2.3:38 2.4:8]
+press>pad n=927 avg=0.984 sum=912 max=2.2 [0.8:321 0.9:499 1:62 2:22 2.1:21 2.2:2]
+press>roll event n=928 avg=0.115 sum=107 max=0.2 [0:353 0.1:567 0.2:8]
+pull cycle n=940 avg=1.427 sum=1341 max=10.1 [0.6:1 1.1:12 1.2:407 1.3:329 1.4:124 1.5:4 1.7:1 2:4 2.1:4 2.2:1 2.3:1 2.4:1 2.5:11 2.6:20 2.7:13 2.8:1 3.1:1 3.4:1 5.4:1 6:3]
+roll gap farm n=880 avg=1.381 sum=1215 max=10.0 [1.1:81 1.2:266 1.3:356 1.4:141 1.5:9 1.9:1 2:3 2.1:4 2.2:2 2.3:1 2.4:1 2.5:1 2.6:6 2.7:4 6:4]
+roll gap glaze n=47 avg=2.648 sum=124 max=5.2 [1.2:2 1.4:1 2.4:1 2.5:9 2.6:20 2.7:9 2.8:2 3.1:1 3.3:1 5.2:1]
+TEAM TIME glaze 124s wax 2s farm 1215s
+INC glaze n=24 avg=1.65e+24 last=2.265e+24
+INC farm n=244 avg=2.012e+24 last=3.592e+24
+
+#1798119216587 Lightning_God121 OK in 0.00s
+Lightning_God121
+sec 1340 frame 0.0667 worst 0.58 | rolls 963 | targets 0 lost  | held-for-glaze 0s seat 0s | bought 3 placed 3
+job collecting money... n=11 avg=1.261 sum=14 max=1.3 [1.2:11]
+job helping a wax... n=13 avg=0.452 sum=6 max=0.5 [0.3:1 0.4:12]
+job pulling the lever for a quest... n=974 avg=0.584 sum=568 max=0.7 [0.5:754 0.6:212 0.7:8]
+lever on>pull n=974 avg=0.312 sum=304 max=9.7 [0.2:664 0.3:283 0.4:8 0.6:3 0.8:1 0.9:2 1:2 1.1:5 1.2:1 1.3:1 1.6:2 1.8:1 6:1]
+press>lever on n=973 avg=1.065 sum=1036 max=2.5 [0.9:265 1:680 1.1:5 2.3:14 2.4:9]
+press>pad n=962 avg=0.951 sum=915 max=2.2 [0.8:377 0.9:482 1:81 2:11 2.1:11]
+press>roll event n=963 avg=0.116 sum=112 max=0.2 [0:342 0.1:614 0.2:7]
+pull cycle n=974 avg=1.377 sum=1341 max=10.7 [1.1:3 1.2:450 1.3:353 1.4:125 1.5:3 1.6:1 1.7:2 2:2 2.1:7 2.2:1 2.3:1 2.5:3 2.6:9 2.7:10 2.9:1 3.2:1 3.9:1 6:1]
+roll gap farm n=940 avg=1.359 sum=1278 max=10.7 [1.1:71 1.2:321 1.3:357 1.4:156 1.5:7 1.6:1 1.8:2 2:2 2.1:6 2.2:2 2.4:1 2.5:4 2.6:1 2.7:4 2.8:3 2.9:1 6:1]
+roll gap glaze n=22 avg=2.818 sum=62 max=5.3 [1.3:1 2.5:2 2.6:9 2.7:5 2.8:2 3.1:1 3.9:1 5.2:1]
+TEAM TIME glaze 62s farm 1279s
+INC glaze n=13 avg=4.399e+23 last=5.109e+23
+INC farm n=255 avg=5.954e+23 last=7.293e+23
+
+#1798119216587 PINKYSAYSG OK in 0.00s
+PINKYSAYSG
+sec 1340 frame 0.0667 worst 0.59 | rolls 987 | targets 0 lost  | held-for-glaze 0s seat 0s | bought 5 placed 5
+job collecting money... n=11 avg=1.260 sum=14 max=1.3 [1.2:11]
+job helping a wax... n=9 avg=0.478 sum=4 max=0.5 [0.4:6 0.5:3]
+job pulling the lever for a quest... n=997 avg=0.582 sum=580 max=0.7 [0.3:1 0.5:796 0.6:192 0.7:8]
+lever on>pull n=998 avg=0.310 sum=310 max=9.4 [0:1 0.2:675 0.3:294 0.4:11 0.5:3 0.9:2 1:1 1.1:1 1.2:2 1.3:3 1.5:2 1.7:2 6:1]
+press>lever on n=997 avg=1.033 sum=1029 max=1.1 [0.9:300 1:692 1.1:5]
+press>pad n=985 avg=0.924 sum=910 max=1.1 [0.8:379 0.9:560 1:46]
+press>roll event n=987 avg=0.117 sum=116 max=0.2 [0:326 0.1:652 0.2:9]
+pull cycle n=998 avg=1.343 sum=1340 max=10.4 [1:1 1.1:11 1.2:459 1.3:369 1.4:138 1.5:6 1.9:2 2:1 2.1:1 2.2:2 2.3:2 2.4:1 2.6:2 2.7:2 6:1]
+roll gap farm n=986 avg=1.358 sum=1339 max=10.4 [0.9:1 1.1:71 1.2:343 1.3:365 1.4:176 1.5:6 1.8:1 1.9:1 2.1:2 2.2:1 2.3:1 2.4:2 2.5:3 2.6:6 2.7:1 2.8:4 3.4:1 6:1]
+TEAM TIME farm 1340s
+INC farm n=267 avg=6.711e+23 last=5.785e+23
+
+#1798119216587 Trashgame6o9o OK in 0.01s
+Trashgame6o9o
+sec 1340 frame 0.0667 worst 0.59 | rolls 987 | targets 0 lost  | held-for-glaze 0s seat 0s | bought 2 placed 2
+job collecting money... n=11 avg=1.265 sum=14 max=1.3 [1.2:11]
+job helping a wax... n=13 avg=0.444 sum=6 max=0.5 [0.3:1 0.4:12]
+job pulling the lever for a quest... n=998 avg=0.582 sum=581 max=1.0 [0.5:795 0.6:191 0.7:11 0.9:1]
+lever on>pull n=998 avg=0.308 sum=308 max=9.5 [0.2:680 0.3:282 0.4:20 0.7:3 0.8:1 0.9:1 1:2 1.1:3 1.2:3 1.3:1 1.5:1 6:1]
+press>lever on n=998 avg=1.035 sum=1033 max=1.1 [0.9:272 1:711 1.1:15]
+press>pad n=987 avg=0.928 sum=916 max=1.1 [0.8:347 0.9:545 1:94 1.1:1]
+press>roll event n=987 avg=0.118 sum=116 max=0.2 [0:317 0.1:663 0.2:7]
+pull cycle n=998 avg=1.343 sum=1340 max=10.5 [1.1:9 1.2:443 1.3:389 1.4:135 1.5:6 1.7:2 1.8:2 1.9:1 2.1:6 2.2:2 2.4:1 2.5:1 6:1]
+roll gap farm n=986 avg=1.358 sum=1339 max=11.7 [1:1 1.1:70 1.2:318 1.3:380 1.4:185 1.5:6 1.7:3 1.8:1 1.9:1 2:2 2.1:4 2.2:2 2.3:1 2.4:2 2.5:2 2.6:5 2.7:2 6:1]
+TEAM TIME farm 1341s
+INC farm n=268 avg=3.254e+23 last=2.807e+23
+
+#1798119216587 o_oFlame3 OK in 0.00s
+o_oFlame3
+sec 1340 frame 0.0667 worst 0.60 | rolls 891 | targets 13 lost FrostedAnimalCookieButter@07:21:44 | held-for-glaze 35s seat 0s | bought 25 placed 26
+job buying... n=13 avg=0.807 sum=10 max=1.0 [0.6:5 0.7:1 0.8:4 0.9:3]
+job collecting money... n=2 avg=1.265 sum=3 max=1.3 [1.2:2]
+job helping a wax... n=3 avg=0.430 sum=1 max=0.5 [0.4:3]
+job opening crate... n=8 avg=2.114 sum=17 max=2.2 [2:2 2.1:6]
+job selling... n=8 avg=0.128 sum=1 max=0.2 [0:4 0.1:4]
+job waxing... n=13 avg=1.716 sum=22 max=2.3 [0.5:1 0.7:2 1.8:2 1.9:2 2:4 2.1:1 2.3:1]
+roll gap farm n=855 avg=1.436 sum=1227 max=12.6 [1.1:3 1.2:163 1.3:521 1.4:133 2:2 2.1:7 2.2:3 2.5:5 2.6:4 2.7:3 2.8:2 3.2:1 5.9:3 6:5]
+roll gap glaze n=30 avg=3.400 sum=102 max=8.3 [1.9:1 2.7:1 3.1:2 3.2:13 3.3:11 3.4:1 6:1]
+roll gap wax n=5 avg=1.942 sum=10 max=2.0 [1.8:1 1.9:4]
+TEAM TIME glaze 107s wax 25s farm 1208s
+INC glaze n=21 avg=2.883e+26 last=2.932e+26
+INC wax n=4 avg=4.247e+26 last=3.425e+26
+INC farm n=243 avg=4.664e+26 last=4.059e+26
+
+#1798119216587 trashgame6o9 OK in 0.01s
+trashgame6o9
+sec 1341 frame 0.0667 worst 0.59 | rolls 976 | targets 3 lost  | held-for-glaze 0s seat 0s | bought 7 placed 8
+job buying... n=3 avg=1.265 sum=4 max=1.7 [0.3:1 1.6:1 1.7:1]
+job collecting money... n=11 avg=1.265 sum=14 max=1.3 [1.2:11]
+job helping a wax... n=12 avg=0.456 sum=5 max=0.5 [0.4:12]
+job pulling the lever for a quest... n=989 avg=0.582 sum=575 max=0.7 [0.5:769 0.6:214 0.7:6]
+job waxing... n=3 avg=2.018 sum=6 max=2.2 [1.8:1 2:1 2.1:1]
+lever on>pull n=986 avg=0.324 sum=320 max=9.3 [0.2:674 0.3:280 0.4:8 0.5:1 0.6:3 0.7:1 0.8:1 0.9:2 1:4 1.1:2 1.2:2 1.4:1 1.5:1 1.7:1 1.8:1 3.1:1 4.6:1 5.1:1 6:1]
+press>lever on n=986 avg=1.034 sum=1019 max=1.2 [0.9:280 1:694 1.1:12]
+press>pad n=975 avg=0.929 sum=906 max=1.1 [0.8:327 0.9:567 1:81]
+press>roll event n=976 avg=0.118 sum=115 max=0.2 [0:315 0.1:653 0.2:8]
+pull cycle n=989 avg=1.357 sum=1342 max=10.3 [0.7:2 1.1:8 1.2:438 1.3:376 1.4:139 1.5:2 1.6:4 1.7:1 1.8:1 1.9:1 2:1 2.1:6 2.2:2 2.4:1 2.5:1 2.8:1 2.9:1 4.2:1 5.6:1 6:2]
+roll gap farm n=975 avg=1.375 sum=1340 max=10.3 [1.1:51 1.2:344 1.3:397 1.4:147 1.5:7 1.6:4 1.7:1 1.9:1 2:2 2.1:3 2.2:2 2.4:1 2.5:2 2.6:3 2.8:1 3.3:1 3.5:1 3.8:1 3.9:1 4.8:1 5:1 5.6:1 6:2]
+TEAM TIME Taem 1s wax 6s farm 1334s
+INC Taem n=1 avg=6.548e+23 last=6.548e+23
+INC farm n=267 avg=6.451e+23 last=5.572e+23
