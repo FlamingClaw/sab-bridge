@@ -1,0 +1,24 @@
+#1798117620227 FlamedYou2 OK in 0.13s
+FlamedYou2	1798117625	elf	Rare Order0/3,Lever Shift25/25,Butter Run8/10	paused	nil	camp	true	crate	false	wax	16	weather	{"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"}
+
+#1798117620227 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	1798117625	elf	Rare Order0/3,Lever Shift25/25,Butter Run9/10	paused	nil	camp	true	crate	false	wax	8	weather	{"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"}
+
+#1798117620227 o_oFlame3 OK in 0.13s
+o_oFlame3	1798117625	elf	Rare Order3/3,Lever Shift25/25,Butter Run10/10	paused	Auto Roll stopped: you picked the Sleepover Crate!	camp	true	crate	true	wax	9	weather	{"endsAt":1798117680,"startsAt":1798117200,"id":"Snowfall"}
+  	06:52:14 Sleepover Crate is waiting on your stand
+  	06:52:15 OPENED Sleepover Crate -> Fruity Cereal Butter (no window)
+  	06:52:43 auto roll now stops on 2 butters and 1 crates
+  	06:52:47 auto roll now stops on 1 butters and 1 crates
+  	06:53:16 auto roll now stops on 2 butters and 1 crates
+  	06:53:20 auto roll now stops on 1 butters and 1 crates
+  	06:54:13 Sleepover Crate is waiting on your stand
+  	06:54:14 OPENED Sleepover Crate -> S'mores Butter (no window)
+  	06:56:13 Sleepover Crate is waiting on your stand
+  	06:56:17 Sleepover Crate found waiting on your stand
+  	06:56:17 OPENED Sleepover Crate -> Fruity Cereal Butter (no window)
+  	06:58:15 Sleepover Crate is waiting on your stand
+  	06:58:16 OPENED Sleepover Crate -> Frosted Animal Cookie Butter (no window)
+  	07:00:01 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	07:00:01 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+  	07:00:18 Sleepover Crate is waiting on your stand
