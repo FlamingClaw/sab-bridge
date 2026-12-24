@@ -1,0 +1,71 @@
+#1798114675428 FlamedYou2 OK in 38.41s
+FlamedYou2	render	15.0	PF.fps	15.1	getfpscap	15	CFG	15	| longest frames ms	104.6 104.5 99.0 98.5 96.5 91.9 88.1 87.8	| client age s	1250	NightSeats	false
+  request 1: holds the thread 0.0 ms, whole call 135 ms
+  request 2: holds the thread 0.0 ms, whole call 143 ms
+  request 3: holds the thread 0.1 ms, whole call 129 ms
+  HttpGet: holds the thread 0.0 ms, whole call 198 ms
+  listfiles 0.37 ms (54 files, 54 txt) | peers() 6.11 ms -> 9 accounts, 5 fresh | serverKind 0.37 ms
+  peers() calls in 24 s: 0, 0.0 ms/s
+  strip read-only cost 0.48 us each; PlayerGui 35218, instances 149734
+  devconsole	true	false
+  logs	89	strip.n	10603	tops stripped	0	PF.dropped	901
+
+#1798114675428 Lightning_God121 OK in 38.41s
+Lightning_God121	render	15.0	PF.fps	14.9	getfpscap	15	CFG	15	| longest frames ms	100.8 92.0 89.2 87.9 87.1 86.4 85.1 83.8	| client age s	1243	NightSeats	false
+  request 1: holds the thread 0.0 ms, whole call 262 ms
+  request 2: holds the thread 0.1 ms, whole call 131 ms
+  request 3: holds the thread 0.0 ms, whole call 114 ms
+  HttpGet: holds the thread 0.0 ms, whole call 133 ms
+  listfiles 0.42 ms (54 files, 54 txt) | peers() 6.87 ms -> 9 accounts, 5 fresh | serverKind 0.44 ms
+  peers() calls in 24 s: 0, 0.0 ms/s
+  strip read-only cost 0.53 us each; PlayerGui 35103, instances 149501
+  devconsole	false	-
+  logs	81	strip.n	9836	tops stripped	0	PF.dropped	901
+
+#1798114675428 PINKYSAYSG OK in 38.36s
+PINKYSAYSG	render	14.7	PF.fps	15.2	getfpscap	15	CFG	15	| longest frames ms	239.8 104.9 92.2 91.9 90.5 90.3 87.0 86.4	| client age s	1239	NightSeats	false
+  request 1: holds the thread 0.1 ms, whole call 169 ms
+  request 2: holds the thread 0.1 ms, whole call 132 ms
+  request 3: holds the thread 0.0 ms, whole call 131 ms
+  HttpGet: holds the thread 0.0 ms, whole call 135 ms
+  listfiles 0.41 ms (54 files, 54 txt) | peers() 7.88 ms -> 9 accounts, 5 fresh | serverKind 0.58 ms
+  peers() calls in 24 s: 0, 0.0 ms/s
+  strip read-only cost 0.68 us each; PlayerGui 35097, instances 150025
+  devconsole	false	-
+  logs	83	strip.n	10442	tops stripped	0	PF.dropped	901
+
+#1798114675428 Trashgame6o9o OK in 38.35s
+Trashgame6o9o	render	15.0	PF.fps	15.0	getfpscap	15	CFG	15	| longest frames ms	101.8 92.3 88.5 87.1 86.8 84.4 83.5 83.1	| client age s	1247	NightSeats	false
+  request 1: holds the thread 0.0 ms, whole call 130 ms
+  request 2: holds the thread 0.0 ms, whole call 127 ms
+  request 3: holds the thread 0.1 ms, whole call 105 ms
+  HttpGet: holds the thread 0.0 ms, whole call 198 ms
+  listfiles 0.44 ms (54 files, 54 txt) | peers() 6.81 ms -> 9 accounts, 5 fresh | serverKind 0.57 ms
+  peers() calls in 24 s: 0, 0.0 ms/s
+  strip read-only cost 0.93 us each; PlayerGui 38712, instances 153106
+  devconsole	false	-
+  logs	81	strip.n	10378	tops stripped	0	PF.dropped	901
+
+#1798114675428 o_oFlame3 OK in 38.38s
+o_oFlame3	render	15.0	PF.fps	15.1	getfpscap	15	CFG	15	| longest frames ms	107.8 100.9 96.1 95.3 93.5 90.8 88.8 83.3	| client age s	1246	NightSeats	false
+  request 1: holds the thread 0.1 ms, whole call 199 ms
+  request 2: holds the thread 0.0 ms, whole call 127 ms
+  request 3: holds the thread 0.0 ms, whole call 130 ms
+  HttpGet: holds the thread 0.0 ms, whole call 87 ms
+  listfiles 0.43 ms (54 files, 54 txt) | peers() 8.57 ms -> 9 accounts, 5 fresh | serverKind 0.49 ms
+  peers() calls in 24 s: 19, 5.1 ms/s
+  strip read-only cost 1.03 us each; PlayerGui 48856, instances 184072
+  devconsole	false	-
+  logs	90	strip.n	14070	tops stripped	23	PF.dropped	750
+
+#1798114675428 trashgame6o9 OK in 38.28s
+trashgame6o9	render	15.0	PF.fps	15.0	getfpscap	15	CFG	15	| longest frames ms	90.4 89.0 88.8 88.1 87.3 87.1 86.4 86.4	| client age s	1252	NightSeats	false
+  request 1: holds the thread 0.0 ms, whole call 131 ms
+  request 2: holds the thread 0.0 ms, whole call 132 ms
+  request 3: holds the thread 0.1 ms, whole call 132 ms
+  HttpGet: holds the thread 0.0 ms, whole call 128 ms
+  listfiles 0.47 ms (54 files, 54 txt) | peers() 7.81 ms -> 9 accounts, 5 fresh | serverKind 0.52 ms
+  peers() calls in 24 s: 0, 0.0 ms/s
+  strip read-only cost 0.53 us each; PlayerGui 37410, instances 151780
+  devconsole	false	-
+  logs	85	strip.n	10595	tops stripped	0	PF.dropped	901
