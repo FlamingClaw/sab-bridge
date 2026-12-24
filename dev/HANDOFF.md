@@ -624,3 +624,10 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Autoexec on his PC has only the bridge line (the farm does not start by itself after a rejoin).
 - Deadlines: door 25 Dec 25 00:00 UTC; presents Dec 25 19:00 UTC; Derby ends Dec 26 02:00 UTC; pass claims Dec 30 08:00 UTC; event Jan 4 00:00 UTC.
 - Tests: team 565, CHURN 820.
+
+## Dec 24 06:55 - team v98 (11d1c8e): guild upgrades on, planned order; the main plays its dice too
+- The user OK'd the guild spending (06:47). Glaze 2 bought (6000; 1331 donated by trashgame6o9). Bank 0, ours 7656.
+- T.BANK_PLAN: glaze2, money3, wax3, glaze3 (12k each, Lv 12), money4, wax4, glaze4 (24k, Lv 16), money5, wax5 (48k, Lv 20),
+  luck2, luck3, glaze5, luck4, luck5. Luck last: accounts have ~15 luck rolls a pull (LuckRange 11-15), Luck 2 adds 0.025.
+  Points stay with the accounts until the gate is open and the pool covers the step.
+- Autoexec on his PC now: "SAB bridge.luau" (kept) + "SAB farm.luau" (retry loader for dev/altboot.lua). Not seen live yet: check at the next rejoin.

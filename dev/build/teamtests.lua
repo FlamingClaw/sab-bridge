@@ -2297,6 +2297,7 @@ S.v96_xmas = function()
   local function run(o, at)
     local W = world({ me = o.me, mods = mods })
     TIME = at
+    if XKEEP then GENV.SAB_TEAM_XMAS_MAINNOW = false end
     local calls = {}
     local function rem(nm, f) new("RemoteFunction", nm, W.rem)._invoke = function(a, b) calls[#calls + 1] = nm .. ":" .. tostring(a) .. (b and (":" .. tostring(b)) or "") return f(a, b) end end
     rem("PresentAction", function(a) if a == "convert" then W.me:SetAttribute("PresentsExtras", 0) end return { ok = true, text = "ok", result = { count = 3 } } end)
@@ -2314,7 +2315,12 @@ S.v96_xmas = function()
   expect(c == "PresentAction:convert WrappingAction:start:SnowDay WrappingAction:start:FreeReindeer DiceAction:roll DiceAction:roll", "alt Dec 24: " .. c)
   c = run({}, 1798225300)
   expect(c:find("PresentAction:openAll", 1, true), "alt after Dec 25 19:00 UTC opens presents: " .. c)
+  GENV.SAB_TEAM_XMAS_MAINNOW = nil
   c = run({ me = "o_oFlame3" }, 1798225300)
+  expect(c:find("openAll", 1, true) and c:find("DiceAction:roll", 1, true), "the main plays its own at once: " .. c)
+  XKEEP = true
+  c = run({ me = "o_oFlame3" }, 1798225300)
+  XKEEP = nil
   expect(not c:find("openAll", 1, true) and not c:find("Dice", 1, true) and c:find("FreeReindeer", 1, true), "the main keeps presents and rolls: " .. c)
   c = run({ me = "o_oFlame3" }, 1798869700)
   expect(c:find("openAll", 1, true) and c:find("DiceAction:roll", 1, true), "the main plays them from Jan 1 evening: " .. c)
@@ -2382,13 +2388,27 @@ S.v96_guild_bank = function()
   local _, W, calls = run("o_oFlame3", { lv = 10, pts = 10, bank = 6000, up = up, role = "head", peers = P })
   CLOCK = CLOCK + 20 W.T.guildBank() expect(#calls == 1, "same level not bought twice: " .. #calls)
 end
+S.v98_bank_plan = function()
+  local W = world({ mods = { GuildBank = mkGB() } })
+  local T = W.T
+  local function nx(lv, up, pool) local c, x = T.bankNext({ level = lv, bank = { up = up } }, pool) return tostring(c or x) end
+  expect(nx(10, { money = 2, wax = 2, glaze = 1, luck = 1 }, 9000) == "up:glaze", "now: Glaze 2")
+  local g2 = { money = 2, wax = 2, glaze = 2, luck = 1 }
+  expect(nx(10, g2, 13000):find("money 3", 1, true), "then save for Money 3, not Luck 2: " .. nx(10, g2, 13000))
+  expect(nx(12, g2, 13000) == "up:money", "level 12: Money 3")
+  expect(nx(12, { money = 3, wax = 3, glaze = 2, luck = 1 }, 13000) == "up:glaze", "then Glaze 3")
+  local up = { money = 3, wax = 3, glaze = 3, luck = 1 }
+  expect(nx(12, up, 30000):find("money 4", 1, true), "below 16: saves for Money 4")
+  expect(nx(16, up, 30000) == "up:money", "level 16: Money 4")
+  expect(nx(20, { money = 5, wax = 5, glaze = 5, luck = 5 }, 9e9) == "nil", "all bought: nothing")
+end
 S.v96_guild_bank_waits = function()
   local W = world({ me = "o_oFlame3", mods = { GuildBank = { nextBuy = function() return { cost = 10, gate = 1 } end } } })
   local n = 0
   W.T.clan.inClan, W.T.clan.level, W.T.clan.bank = true, 10, { bank = 9999, captain = true, up = {} }
   W.clan._props._invoke = function(a) n = n + 1 return { ok = true } end
   W.T.bankT.at = -1
-  if not W.T.BANK_GO then W.T.guildBank() expect(n == 0, "nothing asked or spent before the yes") end
+  W.T.BANK_GO = false W.T.guildBank() expect(n == 0, "switched off: nothing asked or spent")
 end
 S.v96_boosts = function()
   local W = world({})
