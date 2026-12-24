@@ -1,0 +1,23 @@
+===== FlamedYou2 =====
+ON: cripts.PlayerModule.CameraModule.VehicleCamera:42, rs.FlamedYou2.PlayerScripts.RbxCharacterSounds:377x6
+OFF: 
+
+===== Lightning_God121 =====
+ON: cripts.PlayerModule.CameraModule.VehicleCamera:42, htning_God121.PlayerScripts.RbxCharacterSounds:377x6
+OFF: 
+
+===== PINKYSAYSG =====
+ON: cripts.PlayerModule.CameraModule.VehicleCamera:42, rs.PINKYSAYSG.PlayerScripts.RbxCharacterSounds:377x6
+OFF: 
+
+===== Trashgame6o9o =====
+ON: Trashgame6o9o.PlayerScripts.RbxCharacterSounds:377x6, cripts.PlayerModule.CameraModule.VehicleCamera:42
+OFF: 
+
+===== o_oFlame3 =====
+ON: cripts.PlayerModule.CameraModule.VehicleCamera:42, ers.o_oFlame3.PlayerScripts.RbxCharacterSounds:377x6
+OFF: 
+
+===== trashgame6o9 =====
+ON: .trashgame6o9.PlayerScripts.RbxCharacterSounds:377x6, cripts.PlayerModule.CameraModule.VehicleCamera:42
+OFF: 
