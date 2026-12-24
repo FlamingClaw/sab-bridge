@@ -1,0 +1,101 @@
+#1798114259602 FlamedYou2 OK in 10.71s
+FlamedYou2	12:11:14	render 15.0 heart 15.0 worst 115 ms >100ms 1 >200ms 0 in 10.7s
+FrameTime=0.08 HeartbeatTime=0 HeartbeatTimeMs=2.43 RenderCPUFrameTime=0 RenderGPUFrameTime=0 PhysicsStepTime=0 PhysicsStepTimeMs=0.82 SceneDrawcallCount=452 SceneTriangleCount=164807 InstanceCount=149993 PrimitivesCount=35625 MovingPrimitivesCount=172 ContactsCount=6 DataReceiveKbps=17.45 DataSendKbps=6.68 PhysicsReceiveKbps=0 PhysicsSendKbps=0
+mem total	621	luaKB	39286	Internal=753 GraphicsTexture=160 LuaHeap=148 BaseParts=93 Gui=93 Instances=58 Sounds=37 GraphicsTextureCharacter=27 Signals=25 Script=17 GraphicsParticles=16 GraphicsMeshParts=13 GraphicsParts=10 Animation=6
+quality	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1	viewport	1280, 811	active	false	fpscap	15	GraphicsLow	true	Potato	true	saved	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":true}
+CFG Lite	true	Calm	true	NoRender	true	HideHud	true	HideBases	true	HideMine	true	Fps	15	Ghost	true	| calmed	9	tops	true	reel	true	wk	true	hold	false	| logs	82	uihidden	false
+PF.bb	202	PF.fx	181	PF.unseen	2410	hideQ	0
+team v	95	strip on	true	sounds seen	163	log	17	step	wait	teams loaded	nil	bootAt	1798113707	now	1798114274	uptime	837
+RenderStepped	68
+PreRender	11
+Heartbeat	51
+PostSimulation	0
+Stepped	7
+PreSimulation	4
+PreAnimation	0
+wsadded	9
+
+#1798114259602 Lightning_God121 OK in 10.70s
+Lightning_God121	12:11:14	render 15.0 heart 15.0 worst 101 ms >100ms 1 >200ms 0 in 10.7s
+FrameTime=0.06 HeartbeatTime=0 HeartbeatTimeMs=2.26 RenderCPUFrameTime=0 RenderGPUFrameTime=0 PhysicsStepTime=0 PhysicsStepTimeMs=0.82 SceneDrawcallCount=226 SceneTriangleCount=132001 InstanceCount=149779 PrimitivesCount=35604 MovingPrimitivesCount=164 ContactsCount=0 DataReceiveKbps=37.13 DataSendKbps=6.64 PhysicsReceiveKbps=0 PhysicsSendKbps=0
+mem total	523	luaKB	42826	Internal=752 BaseParts=137 LuaHeap=134 GraphicsTexture=123 Gui=97 Instances=72 Sounds=33 Signals=27 GraphicsTextureCharacter=27 Script=17 GraphicsParticles=16 GraphicsMeshParts=12 GraphicsParts=9 Animation=8
+quality	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1	viewport	1280, 811	active	false	fpscap	15	GraphicsLow	true	Potato	true	saved	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":true}
+CFG Lite	true	Calm	true	NoRender	true	HideHud	true	HideBases	true	HideMine	true	Fps	15	Ghost	true	| calmed	8	tops	true	reel	true	wk	true	hold	false	| logs	80	uihidden	false
+PF.bb	213	PF.fx	11	PF.unseen	2082	hideQ	0
+team v	95	strip on	true	sounds seen	159	log	15	step	wait	teams loaded	nil	bootAt	1798113707	now	1798114274	uptime	830
+RenderStepped	143
+PreRender	29
+Heartbeat	50
+PostSimulation	0
+Stepped	7
+PreSimulation	4
+PreAnimation	0
+wsadded	9
+
+#1798114259602 PINKYSAYSG OK in 10.70s
+PINKYSAYSG	12:11:15	render 15.0 heart 15.0 worst 95 ms >100ms 0 >200ms 0 in 10.7s
+FrameTime=0.07 HeartbeatTime=0 HeartbeatTimeMs=2.06 RenderCPUFrameTime=0 RenderGPUFrameTime=0 PhysicsStepTime=0 PhysicsStepTimeMs=0.64 SceneDrawcallCount=177 SceneTriangleCount=87840 InstanceCount=149861 PrimitivesCount=35660 MovingPrimitivesCount=148 ContactsCount=0 DataReceiveKbps=51.75 DataSendKbps=4.74 PhysicsReceiveKbps=0 PhysicsSendKbps=0
+mem total	516	luaKB	52198	Internal=751 GraphicsTexture=137 LuaHeap=133 BaseParts=107 Gui=94 Instances=63 Sounds=34 GraphicsTextureCharacter=27 Signals=26 Script=17 GraphicsParticles=16 GraphicsMeshParts=13 GraphicsParts=10 Animation=6
+quality	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1	viewport	1280, 811	active	false	fpscap	15	GraphicsLow	true	Potato	true	saved	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+CFG Lite	true	Calm	true	NoRender	true	HideHud	true	HideBases	true	HideMine	true	Fps	15	Ghost	true	| calmed	8	tops	true	reel	true	wk	true	hold	false	| logs	81	uihidden	false
+PF.bb	251	PF.fx	9	PF.unseen	4258	hideQ	0
+team v	95	strip on	true	sounds seen	161	log	19	step	wait	teams loaded	nil	bootAt	1798113707	now	1798114275	uptime	825
+RenderStepped	71
+PreRender	11
+Heartbeat	51
+PostSimulation	0
+Stepped	7
+PreSimulation	4
+PreAnimation	0
+wsadded	9
+
+#1798114259602 Trashgame6o9o OK in 10.70s
+Trashgame6o9o	12:11:16	render 15.0 heart 15.0 worst 99 ms >100ms 0 >200ms 0 in 10.7s
+FrameTime=0.07 HeartbeatTime=0 HeartbeatTimeMs=1.83 RenderCPUFrameTime=0 RenderGPUFrameTime=0 PhysicsStepTime=0 PhysicsStepTimeMs=0.67 SceneDrawcallCount=263 SceneTriangleCount=115768 InstanceCount=153220 PrimitivesCount=35651 MovingPrimitivesCount=161 ContactsCount=0 DataReceiveKbps=59.23 DataSendKbps=4.31 PhysicsReceiveKbps=0 PhysicsSendKbps=0
+mem total	503	luaKB	49759	Internal=758 GraphicsTexture=144 LuaHeap=138 BaseParts=108 Gui=94 Instances=63 Sounds=35 GraphicsTextureCharacter=31 Signals=26 Script=17 GraphicsParticles=16 GraphicsMeshParts=13 GraphicsParts=9 Animation=7
+quality	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1	viewport	1280, 811	active	false	fpscap	15	GraphicsLow	true	Potato	true	saved	{"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false}
+CFG Lite	true	Calm	true	NoRender	true	HideHud	true	HideBases	true	HideMine	true	Fps	15	Ghost	true	| calmed	9	tops	true	reel	true	wk	true	hold	false	| logs	80	uihidden	false
+PF.bb	231	PF.fx	188	PF.unseen	4554	hideQ	0
+team v	95	strip on	true	sounds seen	152	log	18	step	wait	teams loaded	nil	bootAt	1798113707	now	1798114276	uptime	835
+RenderStepped	67
+PreRender	11
+Heartbeat	51
+PostSimulation	0
+Stepped	7
+PreSimulation	4
+PreAnimation	0
+wsadded	9
+
+#1798114259602 o_oFlame3 OK in 10.70s
+o_oFlame3	12:11:15	render 15.0 heart 15.0 worst 130 ms >100ms 2 >200ms 0 in 10.7s
+FrameTime=0.07 HeartbeatTime=0 HeartbeatTimeMs=3.32 RenderCPUFrameTime=0 RenderGPUFrameTime=0 PhysicsStepTime=0 PhysicsStepTimeMs=1.02 SceneDrawcallCount=293 SceneTriangleCount=219953 InstanceCount=183385 PrimitivesCount=54886 MovingPrimitivesCount=2815 ContactsCount=4 DataReceiveKbps=51.6 DataSendKbps=7.51 PhysicsReceiveKbps=0 PhysicsSendKbps=0
+mem total	755	luaKB	113904	Internal=948 GraphicsTexture=178 BaseParts=144 LuaHeap=137 Gui=107 Instances=84 GraphicsParts=39 Sounds=39 Signals=30 GraphicsTextureCharacter=27 GraphicsParticles=19 Script=17 GraphicsMeshParts=16 Animation=12 GraphicsSpatialHash=7
+quality	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1	viewport	1280, 811	active	true	fpscap	15	GraphicsLow	false	Potato	false	saved	{"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"NightMode":false,"HourTimers":true,"WaxTracker":true,"ShowVipTag":true,"PerformanceMode":false,"Music":false,"Vibrations":false,"GraphicsMode":"High"}
+CFG Lite	true	Calm	true	NoRender	true	HideHud	false	HideBases	true	HideMine	true	Fps	15	Ghost	true	| calmed	8	tops	true	reel	true	wk	true	hold	false	| logs	85	uihidden	true
+PF.bb	259	PF.fx	47	PF.unseen	10515	hideQ	1
+team v	95	strip on	true	sounds seen	175	log	34	step	wait	teams loaded	nil	bootAt	1798113790	now	1798114275	uptime	833
+RenderStepped	110
+PreRender	21
+Heartbeat	50
+PostSimulation	0
+Stepped	7
+PreSimulation	4
+PreAnimation	0
+wsadded	7
+
+#1798114259602 trashgame6o9 OK in 10.70s
+trashgame6o9	12:11:16	render 15.0 heart 15.0 worst 104 ms >100ms 1 >200ms 0 in 10.7s
+FrameTime=0.06 HeartbeatTime=0 HeartbeatTimeMs=2.45 RenderCPUFrameTime=0 RenderGPUFrameTime=0 PhysicsStepTime=0 PhysicsStepTimeMs=0.67 SceneDrawcallCount=76 SceneTriangleCount=74934 InstanceCount=151961 PrimitivesCount=35621 MovingPrimitivesCount=150 ContactsCount=0 DataReceiveKbps=49.4 DataSendKbps=5.07 PhysicsReceiveKbps=0 PhysicsSendKbps=0
+mem total	651	luaKB	83896	Internal=772 GraphicsTexture=148 LuaHeap=135 BaseParts=105 Gui=95 Instances=70 Sounds=35 GraphicsTextureCharacter=33 Signals=29 Script=17 GraphicsParticles=16 GraphicsMeshParts=11 GraphicsParts=10 Animation=7
+quality	Enum.QualityLevel.Level01	Enum.SavedQualitySetting.QualityLevel1	viewport	1280, 811	active	false	fpscap	15	GraphicsLow	true	Potato	true	saved	{"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"HourTimers":true,"WaxTracker":true,"PerformanceMode":true,"Music":false,"NightMode":true,"GraphicsMode":"Potato"}
+CFG Lite	true	Calm	true	NoRender	true	HideHud	true	HideBases	true	HideMine	true	Fps	15	Ghost	true	| calmed	8	tops	true	reel	true	wk	true	hold	false	| logs	75	uihidden	false
+PF.bb	192	PF.fx	192	PF.unseen	2727	hideQ	0
+team v	95	strip on	true	sounds seen	162	log	20	step	wait	teams loaded	nil	bootAt	1798113706	now	1798114276	uptime	840
+RenderStepped	120
+PreRender	21
+Heartbeat	51
+PostSimulation	0
+Stepped	7
+PreSimulation	4
+PreAnimation	0
+wsadded	9
