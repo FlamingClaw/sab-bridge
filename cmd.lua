@@ -1,28 +1,19 @@
---id:1798151999599
+--id:1798152014834
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local St = game:GetService("Stats")
-local SAB = getgenv().SAB
-local o = {}
-for _, t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do local ok, v = pcall(function() return St:GetMemoryUsageMbForTag(t) end) if ok and v > 6 then o[#o + 1] = { t.Name, v } end end
-table.sort(o, function(a, b) return a[2] > b[2] end)
-local s = {} for i = 1, math.min(12, #o) do s[i] = o[i][1] .. "=" .. math.floor(o[i][2]) end
-local function cnt(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end return n end
-local PF = SAB.PF
-local inst = 0 pcall(function() inst = St.InstanceCount end)
-print(B.me, os.date("%H:%M:%S"), "up", math.floor((tick() - SAB.S.boot) / 60), "total", math.floor(St:GetTotalMemoryUsageMb()), "gc", math.floor(gcinfo() / 1024), "inst", inst, "|", table.concat(s, " "), "| unseen", cnt(PF.unseen), "bb", cnt(PF.bb), "fx", cnt(PF.fx), "quiet", cnt(PF.quiet), "calmed", #PF.calmed, "dropped", PF.dropped, "ws", #workspace:GetChildren())
-
-do local T = getgenv().SAB_TEAMlocal SAB = getgenv().SAB local TM = SAB.TM
-print("T", T.version, "fin", TM.finished, "glazed", TM.glazed, "switches", TM.switches, "next", TM.msg, "lead", SAB.CFG.GlazeLead, "asked", T.dp and T.dp.asked, "pulls", T.dp and T.dp.pulls, "rolls", SAB.S.rolls, "bought", SAB.S.bought, "placed", SAB.S.placed, "rg", T.rg and T.rg.n, "fails", SAB.S.placeFails, "later", (function() local n = 0 for _ in pairs(TM.later) do n = n + 1 end return n end)(), "hxskip", SAB.HX.skipN) end
-local W = getgenv().LOGREV local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-if not W then print(B.me, "no recorder") return end
-local L = {}
-local sec = tick() - W.t0
-L[1] = ("sec %d frame %.4f worst %.2f | rolls %d | targets %d lost %s | held-for-glaze %.0fs seat %.0fs | bought %d placed %d"):format(sec, W.dt.s / math.max(1, W.dt.n), W.dt.hi, SAB.EV.seq - W.seq0, W.tg, table.concat(W.lost, ","), W.hold, W.seat, SAB.S.bought, SAB.S.placed)
-local names = {} for n in pairs(W.H) do names[#names + 1] = n end table.sort(names)
-for _, n in ipairs(names) do local t = W.H[n] local o = {} for i = 0, 60 do if t[i] then o[#o + 1] = (i / 10) .. ":" .. t[i] end end L[#L + 1] = ("%s n=%d avg=%.3f sum=%.0f max=%.1f [%s]"):format(n, t.n, t.s / t.n, t.s, t.hi, table.concat(o, " ")) end
-local o = {} for k, v in pairs(W.team) do o[#o + 1] = ("%s %.0fs"):format(k, v) end L[#L + 1] = "TEAM TIME " .. table.concat(o, " ")
-for k, e in pairs(W.inc) do L[#L + 1] = ("INC %s n=%d avg=%.4g last=%.4g"):format(k, e.n, e.s / math.max(1, e.n), e.last or 0) end
-W.stop() getgenv().LOGREV = nil L[#L + 1] = "recorder stopped and removed, ran to " .. math.floor(W.dt.s) .. " s"
-print(B.me .. "\n" .. table.concat(L, "\n"))
-local e2 = {} for _, e in ipairs(W.ev) do e2[#e2 + 1] = ("%.2f\t%s\t%s"):format(e[1], e[2], tostring(e[3])) end
-B.post("ev", "start " .. os.date("%H:%M:%S", math.floor(W.t0)) .. "\n" .. table.concat(e2, "\n") .. "\nLOG\n" .. table.concat(SAB.logAll, "\n"))
+local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer local H=game:GetService("HttpService") local SAB,T=getgenv().SAB,getgenv().SAB_TEAM local S=SAB.S
+for _,n in ipairs({"CORE_S","CORE_W"}) do local c=getgenv()[n] for _,x in ipairs(c and c.cn or {}) do pcall(function() x:Disconnect() end) end getgenv()[n]=nil end
+local o={me=LP.Name,t=os.time(),clk=os.clock(),lead=SAB.CFG.GlazeLead,range=LP:GetAttribute("LuckRange"),gp=LP:GetAttribute("GoldenPulls"),gc=LP:GetAttribute("GlazeCharges"),ips=LP:GetAttribute("IncomePerSecond"),flakes=LP:GetAttribute("Snowflakes"),placed=S.placed,bought=S.bought,gifts=T.gifts,mode=T.mode,dp=T.dp.pulls,ds=LP:GetAttribute("PetSocialWax"),fast=LP:GetAttribute("WrapFastWaxEnds"),gpw=LP:GetAttribute("GuildPerkWax"),srv=workspace:GetServerTimeNow(),fin=SAB.TM.finished,gl=SAB.TM.glazed,sold=S.sold,hu=T.hu and {T.hu.passed,T.hu.bought,T.hu.pulls}}
+o.w={} o.free=0 o.left={} local fw={} for _,x in ipairs(S.plot.WaxStations:GetChildren()) do if x:GetAttribute("HasSquishy") then local n="?" for _,c in ipairs(x.SquishyPlaceHolder:GetChildren()) do if c:IsA("Model") then n=c.Name:gsub("Butter","") end end o.w[n]=(o.w[n] or 0)+1 o.left[#o.left+1]=math.floor((SAB.TM.left(x) or -60)/60) else o.free=o.free+1 end
+ for _,d in ipairs(x:GetDescendants()) do if d:IsA("ProximityPrompt") and d.Name=="FinishWaxPrompt" and d.Enabled then fw[d.ActionText]=(fw[d.ActionText] or 0)+1 end end end o.fw=fw table.sort(o.left)
+local ok2,v=pcall(function() return RS.Remotes.EditStack:InvokeServer("State",nil) end) local st=ok2 and v and v.state or {}
+o.stk={} for _,e in ipairs(st.entries or {}) do local k=e.name:gsub("Butter","").."|"..(e.glaze or "") o.stk[k]=(o.stk[k] or 0)+1 end
+o.sto={} for _,e in ipairs(type(st.stored)=="table" and st.stored or {}) do local k=e.name:gsub("Butter","").."|"..(e.glaze or "")..(e.unwaxed and "|RAW" or "") if (e.glaze or "")~="" and (k:find("Frosted") or k:find("Dino") or k:find("Mooncake")) or k:find("Frosted") then o.sto[k]=(o.sto[k] or 0)+(tonumber(e.count) or 1) end end
+o.log=SAB.logAll o.tlog=T.log
+local C={t0=os.clock(),pad={},ev={},st={},cn={},fin={},pb={}} getgenv().CORE_S=C local function t() return math.floor((os.clock()-C.t0)*100)/100 end
+C.cn[1]=S.plot.RolledSquishy.ChildAdded:Connect(function(m) C.pad[#C.pad+1]={t(),(m.Name:gsub("Butter",""))} end)
+for _,a in ipairs({"SquishyEquipped","AutoRollPaused","GoldenPulls","GlazeCharges"}) do C.cn[#C.cn+1]=LP:GetAttributeChangedSignal(a):Connect(function() C.ev[#C.ev+1]={t(),a,tostring(LP:GetAttribute(a))} end) end
+C.cn[#C.cn+1]=LP:GetAttributeChangedSignal("PetRollSpeed"):Connect(function() C.pb[#C.pb+1]={t(),LP:GetAttribute("PetRollSpeed"),SAB.TM.want} end)
+for _,x in ipairs(S.plot.WaxStations:GetChildren()) do C.cn[#C.cn+1]=x:GetAttributeChangedSignal("HasSquishy"):Connect(function() C.fin[#C.fin+1]={t(),tonumber(x.Name),x:GetAttribute("HasSquishy") and 1 or 0} end) end
+C.cn[#C.cn+1]=game:GetService("RunService").Heartbeat:Connect(function(dt) local b=(S.running and "" or "HELD ")..((S.busyText~="" and S.busyText) or "-") C.st[b]=(C.st[b] or 0)+dt end)
+task.delay(720,function() C.dur=os.clock()-C.t0 for _,c in ipairs(C.cn) do pcall(function() c:Disconnect() end) end end)
+print(H:JSONEncode(o))
