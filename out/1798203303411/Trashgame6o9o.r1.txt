@@ -1,0 +1,7 @@
+t 85 phase A alive true luck 0 bought 27 placed 24 gp true gl 0 hold nil
+W A st18 StrawberryButter 21de p10.7 b0.263/0.263 dur53 f65.4 b0.000/0.000 ph2 A ahead nil
+W A st15 StrawberryButter 4959 p21.5 b0.263/0.263 dur53 f76.4 b0.000/0.000 ph2 A ahead nil
+0.1 PHASE A
+1.1 luck 0 range 11|15
+67.1 GOT 
+78.1 GOT StrawberryButter|+1
