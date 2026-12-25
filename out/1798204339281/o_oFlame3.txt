@@ -1,0 +1,7 @@
+#1798204339281 o_oFlame3 OK in 0.00s
+o_oFlame3	job	2b1ee16c	up	33m	| farm	true	team v104	run	true	reason	0 free stations (24/24 busy) - waiting for wax	mode	feeding PINKYSAYSG	kind	private	| fps	14	guard	5	mem	690	heap	99	| held	nil	wax	24	$/s	3.7343794921874923e+27	gold	0	saved	potion:15:2=6,potion:20:2=3,potion:120:2=1
+  players	o_oFlame3,Trashgame6o9o,FlamedYou2,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	07:10:56 TEAM v104: o_oFlame3 as main
+  	07:10:57 TEAM: farming here (1 station(s) free)
+  	07:10:57 TEAM: gift reveal blocked (0 game listener(s) off)
+  	07:11:47 TEAM: rolling for PINKYSAYSG (9 free station(s), $7.1e+29)
