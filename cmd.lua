@@ -1,10 +1,20 @@
---id:1798203348458
---to:all
-local ok,st=pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State") end)
-st=type(st)=="table" and (type(st.state)=="table" and st.state or st) or {}
-local k={} for a,b in pairs(st) do k[#k+1]=tostring(a).."="..(type(b)=="table" and ("#"..#b) or tostring(b)) end
-local out={table.concat(k," ")}
-local h={} for _,e in ipairs(st.entries or {}) do local n=e.name..(e.glaze and e.glaze~="" and ("/"..e.glaze) or "") h[n]=(h[n] or 0)+1 end local z={} for a,b in pairs(h) do z[#z+1]=a.."="..b end out[#out+1]="stack "..table.concat(z," ")
-z={} local tot=0 for _,e in ipairs(st.stored or {}) do tot=tot+(e.count or 1) z[#z+1]=e.name.."/"..tostring(e.glaze).."="..tostring(e.count) end out[#out+1]="inv "..tot.." "..table.concat(z," "):sub(1,1500)
-if st.stored and st.stored[1] then local q={} for a,b in pairs(st.stored[1]) do q[#q+1]=a.."="..tostring(b) end out[#out+1]="row "..table.concat(q,",") end
-print(B.me,table.concat(out,"\n"))
+--id:1798203378531
+--to:o_oFlame3,trashgame6o9
+local RS = game:GetService("ReplicatedStorage")
+local LP = game:GetService("Players").LocalPlayer
+local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
+local o = {}
+if B.me == "o_oFlame3" then
+  local ok2, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+  if ok2 and type(v) == "table" and v.state then
+    for _, e in ipairs(v.state.stored or {}) do if tostring(e.name):find("Frosted") or tostring(e.name):find("Dino") then local p = {} for k, x in pairs(e) do p[#p + 1] = k .. "=" .. tostring(x) end table.sort(p) o[#o + 1] = table.concat(p, " ") end end
+    local e = v.state.entries[1] local p = {} for k, x in pairs(e) do p[#p + 1] = k .. "=" .. tostring(x) end o[#o + 1] = "entry1 " .. table.concat(p, " ")
+  end
+end
+local O = getgenv().INC_OBS
+if O then
+  o[#o + 1] = ("obs %ds place %d fin %d glzflag %s"):format(workspace:GetServerTimeNow() - O.t0, #O.place, #O.fin, tostring(getgenv().SAB_GLAZEPLACE))
+  for _, e in ipairs(O.place) do o[#o + 1] = ("PLACE st%s %s +%ds prev %s gb %s left %d | %s"):format(e.st.Name, tostring(e.name), e.at - O.t0, tostring(e.prev), tostring(e.gb), e.ends - e.at, tostring(e.snap)) end
+end
+o[#o + 1] = "DP " .. tostring(T.dp and T.dp.pulls) .. " held " .. tostring(LP:GetAttribute("SquishyEquipped")) .. " waxing " .. tostring(LP:GetAttribute("WaxingCount")) .. " pulls " .. tostring(LP:GetAttribute("PetPullCount")) .. " t " .. workspace:GetServerTimeNow()
+B.post("chk", table.concat(o, "\n")) print(B.me, "ok")
