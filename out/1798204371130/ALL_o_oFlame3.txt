@@ -1,0 +1,114 @@
+#1798204371130 PINKYSAYSG OK in 0.00s
+team farm 3 glaze nil up nil inc 0.35000000000000003 wax nil luck nil | Huge StarWhale, Huge Capybara, Huge Eagle
+team full 3 glaze nil up nil inc 0.35000000000000003 wax nil luck nil | Huge StarWhale, Huge Capybara, Huge Eagle
+team glaze 3 glaze 0.2625 up nil inc nil wax nil luck nil | Huge Unicorn, Huge Unicorn, Huge Unicorn
+team wax 3 glaze nil up nil inc nil wax nil luck nil | Huge Triceratops, Huge Goat, Huge Goat
+slots 3
+ own Huge Unicorn(glaze 0.08750000000000001) 3
+ gain 0.263 0 0.17578648648648648
+ gain 0.25 0.25 0.20020371621621622
+ gain 0.25 0.5 0.23270202702702703
+ gain 0.3 0.5 0.2756074324324324
+ gain 0.3 0.6 0.2909716216216216
+ gain 0 0 0.0123
+placed 16 bought 7 fin 0 gl 0 up min 29969652 inc 1.8123171334991463e+25
+ wx 2 FrostedAnimalCookieButter 3475
+ wx 8 FrostedAnimalCookieButter 3505
+ wx 1 FrostedAnimalCookieButter 3516
+ wx 3 FrostedAnimalCookieButter 3521
+ wx 4 FrostedAnimalCookieButter 3570
+ wx 7 FrostedAnimalCookieButter 3572
+ wx 10 FrostedAnimalCookieButter 3976
+ wx 14 FrostedAnimalCookieButter 4403
+ wx 5 FrostedAnimalCookieButter 4410
+ wx 6 FrostedAnimalCookieButter 4444
+ wx 16 FrostedAnimalCookieButter 4448
+ wx 13 FrostedAnimalCookieButter 4450
+ wx 9 FrostedAnimalCookieButter 4552
+ wx 12 FrostedAnimalCookieButter 5158
+ wx 11 FrostedAnimalCookieButter 5231
+ wx 20 FrostedAnimalCookieButter 18815
+boost nil
+
+#1798204371130 Trashgame6o9o OK in 0.00s
+team farm 3 glaze nil up nil inc 0.35000000000000003 wax nil luck nil | Huge StarWhale, Huge Capybara, Huge Eagle
+team full 3 glaze nil up nil inc 0.35000000000000003 wax nil luck nil | Huge StarWhale, Huge Capybara, Huge Eagle
+team glaze 3 glaze 0.2625 up nil inc nil wax nil luck nil | Huge Unicorn, Huge Unicorn, Huge Unicorn
+team wax 3 glaze nil up nil inc nil wax nil luck nil | Huge Triceratops, Huge Goat, Huge Goat
+slots 3
+ own Huge Unicorn(glaze 0.08750000000000001) 3
+ gain 0.263 0 0.17578648648648648
+ gain 0.25 0.25 0.20020371621621622
+ gain 0.25 0.5 0.23270202702702703
+ gain 0.3 0.5 0.2756074324324324
+ gain 0.3 0.6 0.2909716216216216
+ gain 0 0 0.0123
+placed 108 bought 110 fin 4 gl 0 up min 29969652 inc 6.858957005310068e+24
+ wx 17 SugarButter 0
+ wx 19 NeedohButter 7
+ wx 21 BlueberryButter 14
+ wx 23 CakePopButter 25
+ wx 24 CakePopButter 33
+ wx 20 BlueberryButter 46
+ wx 1 FrostedAnimalCookieButter 3509
+ wx 8 FrostedAnimalCookieButter 3516
+ wx 4 FrostedAnimalCookieButter 3524
+ wx 7 FrostedAnimalCookieButter 3646
+ wx 5 FrostedAnimalCookieButter 3669
+ wx 6 FrostedAnimalCookieButter 3772
+ wx 16 FrostedAnimalCookieButter 3933
+ wx 13 FrostedAnimalCookieButter 3966
+ wx 2 FrostedAnimalCookieButter 16976
+ wx 3 FrostedAnimalCookieButter 16983
+ wx 10 FrostedAnimalCookieButter 16989
+ wx 14 FrostedAnimalCookieButter 17114
+ wx 9 FrostedAnimalCookieButter 17257
+ wx 12 FrostedAnimalCookieButter 17296
+ wx 11 FrostedAnimalCookieButter 17338
+ wx 22 FrostedAnimalCookieButter 17912
+boost nil
+
+#1798204371130 o_oFlame3 OK in 0.00s
+team farm 6 glaze nil up nil inc 0.7000000000000001 wax nil luck 4 | Huge Capybara, Huge Kitsune, Huge Eagle, Huge Goldfish, Huge Capybara, Huge StarWhale
+team wax 6 glaze nil up nil inc 0.35000000000000003 wax nil luck nil | Huge Capybara, Huge Elephant, Huge Snail, Huge Triceratops, Huge Goat, Huge Goat
+team glaze 6 glaze 0.35000000000000003 up 0.875 inc nil wax nil luck nil | Huge Unicorn, Huge Unicorn, Huge Unicorn, Huge Parrot, Huge Unicorn, Huge Parrot
+team full 6 glaze nil up nil inc 0.7000000000000001 wax nil luck nil | Huge Capybara, Huge Capybara, Huge BobaAxolotl, Huge Elephant, Huge Snail, Huge Kangaroo
+slots 6
+ own Big Parrot(glazeUp 0.375) 1
+ own Big Unicorn(glaze 0.07500000000000001) 2
+ own Huge Parrot(glazeUp 0.4375) 10
+ own Huge Jellyfish(glaze 0.0525) 1
+ own Huge Unicorn(glaze 0.08750000000000001) 30
+ own Huge Tiger(glazeUp 0.17500000000000002) 1
+ gain 0.263 0 0.17578648648648648
+ gain 0.25 0.25 0.20020371621621622
+ gain 0.25 0.5 0.23270202702702703
+ gain 0.3 0.5 0.2756074324324324
+ gain 0.3 0.6 0.2909716216216216
+ gain 0 0 0.0123
+placed 35 bought 22 fin 11 gl 0 up min 29969652 inc 3.7343794921874923e+27
+ wx 2 FrostedAnimalCookieButter 524
+ wx 1 FrostedAnimalCookieButter 540
+ wx 3 FrostedAnimalCookieButter 660
+ wx 4 FrostedAnimalCookieButter 676
+ wx 7 FrostedAnimalCookieButter 696
+ wx 10 FrostedAnimalCookieButter 729
+ wx 14 FrostedAnimalCookieButter 756
+ wx 5 FrostedAnimalCookieButter 807
+ wx 6 FrostedAnimalCookieButter 845
+ wx 9 FrostedAnimalCookieButter 869
+ wx 12 FrostedAnimalCookieButter 902
+ wx 11 FrostedAnimalCookieButter 1007
+ wx 13 FrostedAnimalCookieButter 1089
+ wx 16 FrostedAnimalCookieButter 1099
+ wx 18 FrostedAnimalCookieButter 1141
+ wx 17 FrostedAnimalCookieButter 1176
+ wx 15 FrostedAnimalCookieButter 1226
+ wx 20 FrostedAnimalCookieButter 1239
+ wx 19 FrostedAnimalCookieButter 1392
+ wx 22 FrostedAnimalCookieButter 1762
+ wx 24 FrostedAnimalCookieButter 1808
+ wx 21 FrostedAnimalCookieButter 1813
+ wx 8 FrostedAnimalCookieButter 5549
+ wx 23 FrostedAnimalCookieButter 6908
+boost nil
