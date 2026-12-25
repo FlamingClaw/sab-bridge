@@ -1,32 +1,24 @@
---id:1798202887181
---to:Lightning_God121
--- live wax picture of all six + obs rows
-local P=game:GetService("Players")
-local o=getgenv().DOBS
-local out={}
-for _,r in ipairs(o and o.rows or {}) do out[#out+1]=r end
-local bases=workspace:FindFirstChild("Plots") or workspace:FindFirstChild("Bases")
-local S=getgenv().SAB and getgenv().SAB.S
-local cont=S and S.plot and S.plot.Parent
-for _,p in ipairs(cont:GetChildren()) do
- local ws=p:FindFirstChild("WaxStations")
- if ws then
-  local n,busy,long,full,hist,own,ends=0,0,0,0,{},nil,{}
-  for _,st in ipairs(ws:GetChildren()) do n=n+1
-   if st:GetAttribute("HasSquishy") then busy=busy+1 end
-   if st:GetAttribute("PourLong")==true then long=long+1 end
-   if st:GetAttribute("PourFull")==true then full=full+1 end
-   own=own or st:GetAttribute("PourOwner")
-   if st:GetAttribute("HasSquishy") then local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("[^,%s]+") do h=h+1 end hist[h]=(hist[h] or 0)+1 ends[#ends+1]=math.floor(((tonumber(st:GetAttribute("PourEnd")) or 0)-os.time())/60) end
-  end
-  table.sort(ends)
-  if busy>0 then local s="" for h,c in pairs(hist) do s=s..h.."h:"..c.." " end
-  out[#out+1]=("%s own=%s st=%d busy=%d long=%d full=%d | %s | mins left %s"):format(p.Name,tostring(own),n,busy,long,full,s,table.concat(ends,",")) end
- end
+--id:1798202893756
+--to:all
+local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM local LP=game.Players.LocalPlayer
+print("=",B.me,"v",T and T.version,"bridge",G.SAB_BRIDGE.version,"os",os.time(),"srv",math.floor(workspace:GetServerTimeNow()),"date",os.date("%a %H:%M %z"))
+local S=SAB.S
+print("running",S.running,"busy",S.busy,"reason",tostring(S.reason):sub(1,80),"hidden",S.hidden,"root",SAB.U.root.AbsoluteSize,"alt.vis",SAB.U.alt.Visible)
+print("mode",T.mode,"tickAge",math.floor(os.clock()-T.tickAt),"fps",math.floor(SAB.PF.fps),"mem",math.floor(SAB.PF.mem),"gc",math.floor(gcinfo and gcinfo() or 0),"join age",math.floor(workspace.DistributedGameTime))
+local mg=LP.PlayerGui:FindFirstChild("MainGui")
+local v={} for _,c in ipairs(mg:GetChildren()) do if c:IsA("GuiObject") and c.Visible then v[#v+1]=c.Name..":"..math.floor(c.AbsoluteSize.X).."x"..math.floor(c.AbsoluteSize.Y) end end
+print("MainGui",mg.Enabled,table.concat(v," "))
+local v2={} for _,c in ipairs(LP.PlayerGui:GetChildren()) do if c:IsA("ScreenGui") and c.Enabled then local n=0 for _,k in ipairs(c:GetChildren()) do if k:IsA("GuiObject") and k.Visible and k.AbsoluteSize.X>200 and k.AbsoluteSize.Y>150 then n=n+1 end end if n>0 then v2[#v2+1]=c.Name.."("..n..")" end end end
+print("ScreenGuis",table.concat(v2," "))
+for _,n in ipairs{"PresentsGui","AwayButterGui","OfflineEarningsGui","BoostCardGui","UpdateLogGui"} do local g=mg:FindFirstChild(n) if g then local k={} for _,d in ipairs(g:GetDescendants()) do if d:IsA("GuiButton") then k[#k+1]=d:GetFullName():match("MainGui%.(.+)")..(d.Visible and "+" or "-") end end print(n,g.Visible,table.concat(k," "):sub(1,500)) end end
+if B.me=="o_oFlame3" then
+ local a={} for k,x in pairs(LP:GetAttributes()) do local s=tostring(x) a[#a+1]=k.."="..s:sub(1,60) end table.sort(a) B.post("attrs",table.concat(a,"\n"))
+ local f={} for _,p in ipairs(listfiles("SAB/team")) do local ok,b=pcall(readfile,p) f[#f+1]=p.." "..(ok and #b or -1) end print(table.concat(f,"; "))
+ local st=RS and nil
+ local ok,aac=pcall(function() return require(game.ReplicatedStorage.AdminAbuseClient):GetState() end) print("AAC",ok,type(aac)=="table" and ser(aac,2,30) or aac)
+ local w={} for k,x in pairs(workspace:GetAttributes()) do w[#w+1]=k.."="..tostring(x):sub(1,80) end table.sort(w) print("WS",table.concat(w,"; "))
+ local r={} for k,x in pairs(game.ReplicatedStorage:GetAttributes()) do r[#r+1]=k.."="..tostring(x):sub(1,80) end table.sort(r) print("RS",table.concat(r,"; "):sub(1,1500))
+ local ok,b=pcall(readfile,"SAB/team/"..B.me..".txt") print(b)
+ print("derbyEnds",T.clan.derbyEnds,"xp",T.clan.xp,T.clan.xpTo,"lvl",T.clan.level,"bank",type(T.clan.bank)=="table" and T.clan.bank.bank)
+ print("append",type(appendfile),"isfile",type(isfile),"delfile",type(delfile),"notif",type(rconsoleprint))
 end
-local st=S.plot.WaxStations:GetChildren()[1]
-local a="" for k,v in pairs(st:GetAttributes()) do a=a..k.."="..tostring(v).."; " end out[#out+1]=a
-for _,p in ipairs(P:GetPlayers()) do out[#out+1]=p.Name.." "..p.UserId end
-local HX=getgenv().SAB.HX
-out[#out+1]="HX "..tostring(HX.msg).." n="..tostring(HX.n).." calls "..tostring(getgenv().SAB_TEAM.calls.msg).." all="..tostring(getgenv().SAB_TEAM.calls.helpedAll)
-print(B.me,os.time(),"\n"..table.concat(out,"\n"))
