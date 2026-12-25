@@ -1,0 +1,11 @@
+#1798205349997 Lightning_God121 OK in 0.13s
+07:29:14	fin	21	glcount	0	hot	false
+glazed	33	Golden=27 Brûlée=2 Choco=4	150	waxing	23
+
+#1798205349997 o_oFlame3 OK in 0.13s
+07:29:14	fin	20	glcount	0	hot	true
+glazed	31	Golden=8 Brûlée=2 Choco=21	150	waxing	20
+
+#1798205349997 trashgame6o9 OK in 0.13s
+07:29:14	fin	23	glcount	0	hot	false
+glazed	24	Golden=23 Choco=1	150	waxing	24
