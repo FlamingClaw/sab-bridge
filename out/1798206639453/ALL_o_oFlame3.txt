@@ -1,0 +1,8 @@
+#1798206639453 FlamedYou2 OK in 40.06s
+FlamedYou2	root 7629 -> 7631 (3/min) prompts shown 3/min pulls 0/min popup listener true
+
+#1798206639453 PINKYSAYSG OK in 40.01s
+PINKYSAYSG	root 37 -> 37 (0/min) prompts shown 0/min pulls 0/min popup listener true
+
+#1798206639453 o_oFlame3 OK in 40.07s
+o_oFlame3	root 613 -> 613 (0/min) prompts shown 0/min pulls 18/min popup listener true
