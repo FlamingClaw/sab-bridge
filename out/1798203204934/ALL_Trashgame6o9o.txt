@@ -1,0 +1,49 @@
+#1798203204934 FlamedYou2 OK in 0.13s
+STACK	FlamedYou2	150	150	M	0	plain/bestE	113.95749999999998	best/E	1.5	103xFrostedAnimalCookie|, 10xMooncake|, 1xDinoNugget|, 1xFruityCereal|, 1xMooncake|Choco, 1xRainbowBelt|, 1xSmores|, 26xMooncake|Golden, 6xFrostedAnimalCookie|Golden
+ips	5.086960138092041e+25	WrapReady		fastEnds	nil	free	nil	waxing	14	os	1798203209
+OBS n	113	{"Grape":1,"CandyApple":1,"Dubai":3,"Ube":3,"StrawberryDonut":2,"Boba":9,"Matcha":3,"Macaron":2,"Spicy":7,"Cookie":8,"ChocolateFountain":3,"StrawberryMatcha":1,"Peach":1,"Mochi":5,"Tanghulu":10,"Blossom":6,"Popcorn":3,"Tiramisu":1,"Orange":1,"Gummy":5,"CinnamonRoll":1,"StrawberryCrepe":1,"Icecream":5,"Muffin":3,"Churro":1,"Lychee":1,"Smores":1,"Watermelon":1,"Purin":4,"FrostedAnimalCookie":3,"CottonCandy":2,"Mozzarella":6,"SoufflePancake":2,"Pistachio":1,"Royal":6}
+MIN	29970050:{"n":9} 29970051:{"Fr":2,"n":43} 29970052:{"Sm":1,"Fr":1,"n":38} 29970053:{"n":23}
+GOLD		GP	
+ST	1798203074 12 ON FrostedAnimalCookie 13461 | 1798203123 11 ON FrostedAnimalCookie 13460 | 1798203178 16 ON FrostedAnimalCookie 13460
+
+#1798203204934 Lightning_God121 OK in 0.13s
+STACK	Lightning_God121	150	150	M	0	plain/bestE	98.09750000000011	best/E	2	1xDinoNugget|Golden, 1xFruityCereal|, 1xRainbowBelt|, 1xSmores|, 21xMooncake|Golden, 2xFrostedAnimalCookie|Choco, 2xMooncake|Brûlée, 2xMooncake|Choco, 30xMooncake|, 5xFrostedAnimalCookie|Golden, 84xFrostedAnimalCookie|
+ips	1.251138293151857e+25	WrapReady		fastEnds	nil	free	nil	waxing	8	os	1798203210
+OBS n	122	{"Mozzarella":6,"Dubai":4,"Ube":1,"Smores":2,"Boba":5,"Matcha":2,"Macaron":5,"Spicy":5,"Cookie":8,"ChocolateFountain":2,"StrawberryMatcha":3,"Peach":1,"Muffin":1,"Tanghulu":8,"Blossom":8,"Popcorn":3,"Tiramisu":2,"StrawberryDonut":1,"MintChoco":3,"Royal":6,"Cake":1,"Needoh":1,"CakePop":1,"Icecream":7,"Mochi":13,"Churro":1,"Dragonfruit":4,"StrawberryCrepe":1,"Watermelon":2,"Purin":1,"Grape":1,"SoufflePancake":2,"Gummy":5,"ApplePie":1,"Pistachio":3,"StrawberryDaifuku":2}
+MIN	29970050:{"n":8} 29970051:{"Sm":2,"n":46} 29970052:{"n":45} 29970053:{"n":23}
+GOLD		GP	
+ST	
+
+#1798203204934 PINKYSAYSG OK in 0.13s
+STACK	PINKYSAYSG	150	150	M	0	plain/bestE	105.25750000000005	best/E	2.5	16xMooncake|, 1xDinoNugget|, 1xFrostedAnimalCookie|Brûlée, 1xFrostedAnimalCookie|Choco, 1xFruityCereal|, 1xRainbowBelt|, 1xSmores|, 28xMooncake|Golden, 4xMooncake|Choco, 5xFrostedAnimalCookie|Golden, 91xFrostedAnimalCookie|
+ips	1.8123171334991463e+25	WrapReady		fastEnds	nil	free	nil	waxing	7	os	1798203210
+OBS n	121	{"Mozzarella":13,"HoneyToast":1,"Dubai":3,"Breakfast":1,"Ube":3,"FruitJelly":1,"Boba":5,"Matcha":10,"Macaron":2,"Spicy":5,"Cookie":8,"CakePop":1,"Cake":2,"Tanghulu":4,"Blossom":10,"Popcorn":2,"Tiramisu":2,"FruityCereal":2,"MintChoco":1,"Royal":5,"Smores":1,"StrawberryDonut":3,"Marshmellow":1,"Dragonfruit":1,"Icecream":6,"Muffin":4,"CottonCandy":2,"Cheesecake":1,"Watermelon":1,"Purin":3,"Gummy":5,"Cherry":1,"StrawberryCrepe":1,"Mochi":4,"Grape":4,"StrawberryMatcha":2}
+MIN	29970050:{"n":7} 29970051:{"n":46} 29970052:{"Sm":1,"Fr":1,"n":45} 29970053:{"Fr":1,"n":23}
+GOLD		GP	
+ST	
+
+#1798203204934 Trashgame6o9o OK in 0.13s
+STACK	Trashgame6o9o	150	150	M	0	plain/bestE	107.55750000000013	best/E	1.5	16xMooncake|Golden, 1xDinoNugget|, 1xFruityCereal|, 1xRainbowBelt|, 1xSmores|, 23xMooncake|, 2xMooncake|Brûlée, 2xMooncake|Choco, 5xFrostedAnimalCookie|Golden, 98xFrostedAnimalCookie|
+ips	9.259591957168593e+24	WrapReady		fastEnds	nil	free	nil	waxing	15	os	1798203209
+OBS n	123	{"Mozzarella":8,"Dubai":8,"Ube":1,"StrawberryDonut":5,"Boba":7,"Matcha":4,"Macaron":3,"Spicy":6,"Cookie":12,"CreamPuff":1,"StrawberryMatcha":2,"Muffin":2,"Cantaloupe":1,"Tanghulu":6,"Dragonfruit":1,"Popcorn":4,"Gummy":3,"Icecream":5,"MintChoco":1,"StrawberryCrepe":3,"Lychee":1,"Cake":1,"Marshmellow":1,"Mochi":7,"Blossom":6,"Churro":1,"CottonCandy":1,"Orange":1,"Watermelon":1,"Purin":6,"Grape":3,"SoufflePancake":2,"Royal":4,"Smores":1,"Pistachio":3,"CakePop":1}
+MIN	29970050:{"n":9} 29970051:{"Sm":1,"n":45} 29970052:{"n":46} 29970053:{"n":23}
+GOLD		GP	
+ST	
+
+#1798203204934 o_oFlame3 OK in 0.13s
+STACK	o_oFlame3	150	150	M	27	plain/bestE	158.99999999999997	best/E	2.5	113xFrostedAnimalCookie|, 16xFrostedAnimalCookie|Choco, 1xGingerbreadHouse|, 1xKeyboard|Choco, 1xNutcracker|, 1xNutcracker|Choco, 1xPecanPie|Choco, 2xFrostedAnimalCookie|Brûlée, 3xPecanPie|, 5xChristmasTree|, 6xFrostedAnimalCookie|Golden
+ips	2.7110158813476493e+27	WrapReady		fastEnds	nil	free	nil	waxing	15	os	1798203210
+OBS n	56	{"Mozzarella":2,"Muffin":1,"DinoNugget":4,"Tanghulu":4,"Dragonfruit":3,"Dubai":2,"Breakfast":1,"FruityCereal":2,"SoufflePancake":1,"Royal":5,"Boba":4,"Matcha":1,"Gummy":1,"Macaron":1,"Spicy":3,"CottonCandy":2,"Mochi":1,"Watermelon":1,"Purin":3,"FrostedAnimalCookie":1,"Popcorn":1,"Icecream":3,"ChocolateFountain":1,"Cookie":6,"MintChoco":2}
+MIN	29970050:{"n":8} 29970051:{"Di":3,"Fr":1,"n":9} 29970052:{"Di":1,"Fr":2,"n":19} 29970053:{"n":20}
+GOLD	06:51:10 DinoNugget | 06:51:23 FruityCereal | 06:51:41 DinoNugget | 06:51:59 DinoNugget | 06:52:08 FruityCereal	GP	06:51:09 4 | 06:51:22 3 | 06:51:40 2 | 06:51:58 1 | 06:52:07 0 | 06:52:57 1
+ST	1798203153 13 ON FrostedAnimalCookie 6729 | 1798203163 16 ON FrostedAnimalCookie 6730
+MULT	BlackKittenButter:1:MultBest:15 ChristmasPartyButter:5:MultBest:15 ChristmasTreeButter:1:MultBest:15 GingerbreadCakeButter:1:MultBest:15 GingerbreadCookieButter:1:MultBest:15 GingerbreadHouseButter:1:MultBest:15 KeyboardButter:5:MultBest:15 NutcrackerButter:2:MultBest:15 PecanPieButter:1:MultBest:15 PopItButter:1:MultBest:15 StrawberrySantaButter:2:MultBest:15 SugarPlumButter:5:MultBest:15 TurkeyButter:2:MultBest:15 WitchyPumpkinButter:2:MultBest:15
+IDX	
+
+#1798203204934 trashgame6o9 OK in 0.13s
+STACK	trashgame6o9	150	150	M	0	plain/bestE	118.39375	best/E	2	101xFrostedAnimalCookie|, 12xMooncake|Golden, 1xDinoNugget|, 1xFrostedAnimalCookie|Choco, 1xFruityCereal|, 1xRainbowBelt|, 1xRainbowBelt|Golden, 1xSmores|Golden, 22xMooncake|, 9xFrostedAnimalCookie|Golden
+ips	2.0384962746047976e+25	WrapReady		fastEnds	nil	free	nil	waxing	10	os	1798203209
+OBS n	115	{"Icecream":8,"HoneyToast":1,"Dubai":2,"RainbowBelt":2,"Sushi":1,"Boba":4,"Matcha":6,"Macaron":3,"Spicy":6,"Cookie":11,"StrawberryMatcha":3,"Peach":1,"Mochi":8,"Tanghulu":6,"Dragonfruit":2,"Popcorn":4,"Grape":1,"Smores":1,"SoufflePancake":2,"Gummy":3,"Muffin":1,"Needoh":1,"Marshmellow":1,"MintChoco":2,"Mozzarella":5,"Churro":1,"CottonCandy":1,"CakePop":2,"Watermelon":2,"Purin":6,"FrostedAnimalCookie":2,"StrawberryDaifuku":3,"Orange":2,"ApplePie":1,"Pistachio":2,"Royal":8}
+MIN	29970050:{"n":7} 29970051:{"Ra":1,"Fr":1,"n":43} 29970052:{"Ra":1,"Fr":1,"n":42} 29970053:{"Sm":1,"n":23}
+GOLD		GP	
+ST	1798203070 5 ON FrostedAnimalCookie 13460 | 1798203127 6 ON FrostedAnimalCookie 13461
