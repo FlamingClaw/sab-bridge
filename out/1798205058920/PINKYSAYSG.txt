@@ -1,0 +1,4 @@
+#1798205058920 PINKYSAYSG OK in 0.00s
+tick	true	root	34	vals	32	off	true	TEAM: prompt pop-ups off on this alt (3D is off)
+listener enabled	false
+SFX lazy	20	plain	18
