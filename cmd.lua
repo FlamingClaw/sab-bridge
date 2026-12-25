@@ -1,7 +1,9 @@
---id:1798207165388
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,Trashgame6o9o
-getgenv().SAB_TEAM_FASTPULL=nil
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/b0ee4364a32ac4d7bf6960f67b7acd6234a233f8/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+--id:1798207775224
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local R=game:GetService("ReplicatedStorage").Remotes local n,buy=0,0
+local c=R.SquishyRollAnimation.OnClientEvent:Connect(function() n=n+1 end)
+local f,t0=0,os.clock() local h=game:GetService("RunService").RenderStepped:Connect(function() f=f+1 end)
+local d0=tonumber(T.clan.derbyMine) or 0
+task.wait(75) c:Disconnect() h:Disconnect() local dt=os.clock()-t0
+print(B.me,"v"..T.version,("rolls/min %.1f"):format(n*60/dt),("fps %.1f"):format(f/dt),"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),"free",T.freeStations and T.freeStations() or "?","heap",math.floor(gcinfo()/1024),"mode",tostring(T.mode):sub(1,60))
