@@ -1,0 +1,12 @@
+#1798230749828 o_oFlame3 OK in 0.07s
+DERBY	down=2 endsAt=1798250400 heat=true league=3 leagueName=Pudding mine=40247 over=false racers=9 score=286979 up=2 win=false
+P	{"u":5507762954,"d":49928,"k":{"h":8568,"s":462,"r":40174,"g":108,"x":616}}
+P	{"u":4893404409,"d":49833,"k":{"h":9168,"s":429,"r":39544,"g":120,"x":572}}
+P	{"u":8027318236,"d":49454,"k":{"h":9132,"s":1113,"r":38557,"g":96,"x":556}}
+P	{"u":720728579,"d":48886,"k":{"h":8748,"s":474,"r":38972,"g":60,"x":632}}
+P	{"u":8024437793,"d":48219,"k":{"h":9036,"s":558,"r":37785,"g":96,"x":744}}
+P	{"u":471277440,"d":40247,"k":{"h":6888,"s":1023,"r":30936,"g":72,"x":1328}}
+P	{"u":12042040859,"d":407,"k":{"h":372,"x":8,"s":9,"r":18}}
+P	{"u":3469542638,"d":3,"k":{"r":3}}
+P	{"u":4857668589,"d":2,"k":{"r":2}}
+TASKS	{"resetsAt":1798243200,"bonusPoints":75,"list":[{"progress":15,"done":true,"xp":350,"desc":"Play for 15 minutes with a guild member","goal":15,"id":"together30","points":52,"kind":"together","text":"Best Buddies"},{"progress":2,"done":true,"xp":250,"desc":"Help 2 waxes","goal":2,"id":"help3","points":38,"kind":"help","text":"Helping Hands"},{"progress":3,"done":true,"xp":400,"desc":"Stack 3 Carnival butters or rarer","goal":3,"id":"rare3","points":60,"kind":"rare","text":"Rare Collector"},{"progress":10,"done":true,"xp":500,"desc":"Add 10 butters to your stack","goal":10,"id":"stack50","points":75,"kind":"stack","text":"Stack 10 Butters"},{"progress":60,"done":true,"xp":650,"desc":"Pull the lever 60 times","goal":60,"id":"pull60","points":98,"kind":"pull","text":"Lever Legend"},{"progress":1,"done":true,"xp":250,"desc":"Hold a butter and Give it to another player","goal":1,"id":"give1","points":38,"kind":"give","text":"Sharing Is Caring"}],"done":6,"bonus":true,"bonusXp":500}
