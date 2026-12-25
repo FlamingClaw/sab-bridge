@@ -1,12 +1,8 @@
---id:1798204525920
---to:PINKYSAYSG
-if B.me~="PINKYSAYSG" then return end
-local G=getgenv() local RunS=game:GetService("RunService") local R={} G.MEMINST=R
-task.spawn(function() local t=os.clock() local cls,own={},{}
- local function walk(root,label) local st={root} local n=0 while #st>0 do local x=st[#st] st[#st]=nil local ok,ch=pcall(function() return x:GetChildren() end) if ok then for i=1,#ch do st[#st+1]=ch[i] n=n+1 local c=ch[i].ClassName local k=label.."|"..c cls[k]=(cls[k] or 0)+1 end end if os.clock()-t>0.003 then RunS.Heartbeat:Wait() t=os.clock() end end own[label]=n end
- for _,s in ipairs(game:GetChildren()) do local ok,nm=pcall(function() return s.ClassName end) if ok and s~=workspace and nm~="ReplicatedStorage" and nm~="Players" then pcall(walk,s,nm) end end
- for _,c in ipairs(workspace:GetChildren()) do pcall(walk,c,"WS."..c.Name) end
- for _,c in ipairs(game:GetService("ReplicatedStorage"):GetChildren()) do pcall(walk,c,"RS."..c.Name) end
- for _,c in ipairs(game.Players.LocalPlayer:GetChildren()) do pcall(walk,c,"LP."..c.Name) end
- for _,p in ipairs(game.Players:GetPlayers()) do if p~=game.Players.LocalPlayer then pcall(walk,p,"P."..p.Name) end end
- R.own=own R.cls=cls R.done=true end)
+--id:1798204532712
+--to:Trashgame6o9o
+local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
+o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
+for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
+for _,l in ipairs(X.log) do o[#o+1]="L "..l end
+o[#o+1]="H "..table.concat(X.hist," ")
+B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
