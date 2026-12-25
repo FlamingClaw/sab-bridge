@@ -1,0 +1,5 @@
+#1798205372634 trashgame6o9 OK in 0.13s
+trashgame6o9	07:29:38	inc	2.0384962746047976e+25	steady	1.6307970196838384e+25	camp	nil	boost	1798204203	snow	nil	pet	1.35	t	1798205378.102182	RS.AdminShowWeatherAt=1798203600 RS.AdminShowWeather= RS.WeatherCycle=[]	
+WEEK {ends=1798250400,rest=false}
+STATS {bestRank=121,total=1.1607468011540157e+32,week=1.160575767806475e+32}
+LAST {from=1797055200,ids={10311907740=points,471277440=cash,4893404409=time},mvp={1={id=cash,n=Dee,title=Top Earner,u=471277440,v=1.1112563663247758e+30},2={id=time,n=PINKYSAYSG,title=Most Active,u=4893404409,v=57480},3={id=points,n=YouBuggin,title=Quest Star,u=10311907740,v=201},4={id=hearts,n=PINKYSAYSG,title=Most helpful,u=4893404409,v=755}},rows={10={cash=3.9418466688379693e+27,h=641,hint=false,n=YourSeniorPapi,p=200,t=57120,u=8300687005},11={cash=4.030848292307509e+24,h=0,hint=false,n=cheeks,p=192,t=6210,u=3469542638},1={cash=1.1112563663247758e+30,h=626,hint=false,n=Dee,p=164,t=50280,u=47127
