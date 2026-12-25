@@ -1,0 +1,50 @@
+#1798203190437 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	samples	1	busy	nil
+1	heapMB	71	n	365560	function=51018 nil=124969 userdata=61607 table=127966	took	14
+TOP bytes
+  	5711	KB	5711	n	1	was	1	A number>function>=1k
+  	4881	KB	4881	n	124969	was	124969	nil nil
+  	2115	KB	2115	n	19346	was	19346	S _cleaning,_objects
+  	1632	KB	1632	n	20894	was	20894	A number>table2
+  	1622	KB	1622	n	34614	was	34614	A empty
+  	1533	KB	1533	n	14023	was	14023	S gone,home
+  	1455	KB	1455	n	1433	was	1433	S big31
+  	1064	KB	1064	n	1	was	1	A number>thread>=1k
+  	978	KB	978	n	25058	was	25058	userdata Instance
+  	941	KB	941	n	3543	was	3543	S at,class,hi,lo,names,path
+  	848	KB	848	n	14479	was	14479	F PotatoWorld.Hold:86 
+  	789	KB	789	n	20217	was	20217	userdata RBXScriptConnection
+  	467	KB	467	n	46	was	46	A Instance>boolean<1k
+  	321	KB	321	n	12	was	12	A number>table>=1k
+  	312	KB	312	n	2	was	2	A Instance>table>=1k
+  	289	KB	289	n	1426	was	1426	S AddObject,Destroy,InnerScope,RemoveObject,ScopedObjects
+  	239	KB	239	n	3067	was	3067	A number>number2
+  	238	KB	238	n	3050	was	3050	A number>string2
+  	238	KB	238	n	6110	was	6110	userdata CFrame
+  	185	KB	185	n	4744	was	4744	userdata Vector2
+  	157	KB	157	n	2016	was	2016	S __tostring
+  	156	KB	156	n	1	was	1	A userdata>Instance>=1k
+  	156	KB	156	n	1	was	1	A Instance>number>=1k
+  	144	KB	144	n	7	was	7	A number>Vector3>=1k
+  	141	KB	141	n	159	was	159	S big27
+  	125	KB	125	n	45	was	45	S big40
+  	120	KB	120	n	216	was	216	A number>number<64
+  	118	KB	118	n	1512	was	1512	A number>RBXScriptConnection2
+  	118	KB	118	n	2014	was	2014	F Modules.Symbol:11 
+  	113	KB	113	n	1448	was	1448	S __index
+  	104	KB	104	n	1777	was	1777	F LocalScript.LockedFloorCull:59 
+  	103	KB	103	n	738	was	738	S _G,script,shared
+  	101	KB	101	n	383	was	383	S ageSeconds,gender,growBase,id,name,traded
+  	100	KB	100	n	1292	was	1292	S _HandlerListHead
+  	83	KB	83	n	1431	was	1431	F Memory.Scope:171 RemoveObject
+  	83	KB	83	n	1431	was	1431	F Memory.Scope:162 AddObject
+  	83	KB	83	n	1431	was	1431	F Memory.Scope:65 __index
+  	83	KB	83	n	1431	was	1431	F Memory.Scope:140 InnerScope
+  	83	KB	83	n	1431	was	1431	F Memory.Scope:181 Destroy
+  	81	KB	81	n	741	was	741	S __index,__metatable
+  	78	KB	78	n	718	was	718	S PropertyName,Value
+  	73	KB	73	n	1881	was	1881	userdata userdata
+  	71	KB	71	n	418	was	418	S Connected,_Fn,_Next,_Signal
+  	67	KB	67	n	9	was	9	A Instance>table<1k
+  	63	KB	63	n	150	was	150	S canSquish,hitbox,incomeGui,incomeSquish,incomeTweenIn,incomeTweenOut
+THREADS
