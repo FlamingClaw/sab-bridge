@@ -1,40 +1,18 @@
---id:1798203233377
---to:trashgame6o9
--- trashgame6o9 only: glaze team while placing (own in-memory flag) + an observer (1 s poll of the wax list)
-if B.me ~= "trashgame6o9" then print("not here") return end
-local LP = game:GetService("Players").LocalPlayer
-local SAB = getgenv().SAB
-if getgenv().INC_OBS then getgenv().INC_OBS.alive = false end
-local O = { alive = true, place = {}, fin = {}, seen = {}, t0 = workspace:GetServerTimeNow(), was = getgenv().SAB_GLAZEPLACE }
-getgenv().INC_OBS = O
-getgenv().SAB_GLAZEPLACE = true
-for _, w in ipairs(SAB.TM.list or {}) do if w.id then O.seen[w.id] = { st = w.st, old = true, ends = w.ends } end end
-local function snap(st)
-  local a = {} for k, v in pairs(st:GetAttributes()) do if k ~= "Helpers" then a[#a + 1] = k .. ":" .. tostring(v):sub(1, 24) end end table.sort(a)
-  local kids = {} for _, c in ipairs(st:GetChildren()) do kids[#kids + 1] = c.Name end
-  local g, txt = st:FindFirstChild("GlazeAheadGui", true), ""
-  if g then for _, d in ipairs(g:GetDescendants()) do if d:IsA("TextLabel") or d:IsA("ImageLabel") then txt = txt .. (d:IsA("TextLabel") and d.Text or d.Image) .. "/" end end end
-  return (g and "AHEAD[" .. txt .. "] " or "") .. table.concat(a, ";") .. " kids:" .. table.concat(kids, ",")
-end
-task.spawn(function()
-  while O.alive do
-    pcall(function()
-      local gb, gu = LP:GetAttribute("PetGlazeBonus"), LP:GetAttribute("PetGlazeUp")
-      O.gb = gb
-      local live = {}
-      for _, w in ipairs(SAB.TM.list or {}) do
-        if w.id then live[w.id] = true
-          if not O.seen[w.id] then
-            local e = { st = w.st, name = w.name, at = workspace:GetServerTimeNow(), gb = gb, prev = O.lastgb, ends = w.ends }
-            O.seen[w.id] = e O.place[#O.place + 1] = e
-            task.delay(4, function() pcall(function() e.snap = snap(w.st) end) end)
-          end
-        end
-      end
-      for id, e in pairs(O.seen) do if not live[id] and not e.done then e.done = workspace:GetServerTimeNow() e.fgb = gb O.fin[#O.fin + 1] = e end end
-      O.lastgb = gb
-    end)
-    task.wait(1)
+--id:1798203240180
+--to:PINKYSAYSG
+local G=getgenv() if B.me~="PINKYSAYSG" then return end
+G.REGS=G.REGS or {} local RunS=game:GetService("RunService")
+local reg=G.REGTAB
+if not reg then local L=getgc(true) for i=1,#L do local o=L[i] if type(o)=="table" and rawlen(o)>20000 and o~=L then local a=0 for j=1,200 do if type(rawget(o,j))=="thread" then a=a+1 end end if a>3 then reg=o end end end L=nil end
+print("getreg",type(getreg),"found",reg~=nil, reg and rawlen(reg)) if not reg then return end
+G.REGTAB=reg
+local heap=collectgarbage("count")
+task.spawn(function() local rec={t=os.time(),heap=heap,len=rawlen(reg),ty={},th={},fn={},tb={}} local t=os.clock()
+  local short=function(s) s=tostring(s) return s:match("[^%.]+%.[^%.]+$") or s:sub(-40) end
+  for i=1,rec.len do local o=rawget(reg,i) local ty=typeof(o) rec.ty[ty]=(rec.ty[ty] or 0)+1
+    if ty=="thread" then local st=coroutine.status(o) local k for lv=0,6 do local a,s,l,n=pcall(debug.info,o,lv,"sln") if not a or not s then break end if s~="[C]" then k=(k and k.." < " or "")..short(s)..":"..tostring(l) if lv>=4 then break end end end k=st.." "..(k or "-") rec.th[k]=(rec.th[k] or 0)+1
+    elseif ty=="function" then local a,s,l,n=pcall(debug.info,o,"sln") local k=a and (short(s)..":"..tostring(l).." "..tostring(n)) or "?" rec.fn[k]=(rec.fn[k] or 0)+1
+    elseif ty=="table" then local n=0 local ks={} for kk in next,o do n=n+1 if type(kk)=="string" then ks[#ks+1]=kk end if n>30 then break end end table.sort(ks) local k=table.concat(ks,",",1,math.min(5,#ks)) if k=="" then k="arr"..n end rec.tb[k]=(rec.tb[k] or 0)+1 end
+    if i%50==0 and os.clock()-t>0.003 then RunS.Heartbeat:Wait() t=os.clock() end
   end
-end)
-print(B.me, "observer on, place team", SAB.TM.placeTeam(), "free/total", "waxing", LP:GetAttribute("WaxingCount"))
+  rec.done=os.time() G.REGS[#G.REGS+1]=rec end)
