@@ -1,0 +1,20 @@
+t 127 phase V alive true luck 0 bought 141 placed 138 hold SaltedButter chg nil guild 0.02 perk nil
+W 15 SugarButter 14.27 19.20 0.263 nil
+W 18 BlueberryButter 10.68 38.20 0.263 nil
+W 20 SugarButter 62.81 68.20 0.263 nil
+W 18 StrawberryButter 49.61 77.26 0.263 nil
+W 15 BlueberryButter 55.40 83.20 0.263 nil
+W 18 SugarButter 92.21 98.21 0.263 nil
+W 15 SaltedButter 112.20 122.20 0.263 nil
+L 0.1 PHASE V
+L 19.3 GOT SugarButter|Golden+1
+L 23.3 GOT SugarButter|+1
+L 29.9 GOT StrawberryButter|+1
+L 42.3 GOT BlueberryButter|+1
+L 43.7 GOT StrawberryButter|+1
+L 72.2 GOT SugarButter|+1
+L 80.4 GOT StrawberryButter|+1
+L 86.9 GOT BlueberryButter|Brûlée+1
+L 101.7 GOT SugarButter|+1
+L 126.1 GOT SaltedButter|+1
+H 0.07:0.263:0.000 8.66:0.000:0.000 14.46:0.263:0.000 47.80:0.000:0.000 63.20:0.263:0.000 90.41:0.000:0.000 92.40:0.263:0.000 105.60:0.000:0.000 116.40:0.263:0.000
