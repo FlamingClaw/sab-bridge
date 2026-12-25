@@ -1,6 +1,6 @@
---id:1798204331457
---to:PINKYSAYSG
-local G=getgenv() if B.me~="PINKYSAYSG" then return end
-local L=getgc(true) local N=#L local sc,tr,t2=0,0,0 local RunS=game:GetService("RunService") local t=os.clock() local rest={}
-for i=1,N do local o=L[i] if type(o)=="table" then if rawget(o,"InnerScope") and rawget(o,"ScopedObjects") then sc=sc+1 elseif rawget(o,"_cleaning")~=nil then tr=tr+1 end end if i%80==0 and os.clock()-t>0.003 then RunS.Heartbeat:Wait() t=os.clock() end end
-L=nil print("scopes in heap",sc,"troves",tr,"N",N,"heap",collectgarbage("count")/1024,"low after prune",G.MEMPRUNE and G.MEMPRUNE.lo40,"pruned",G.MEMPRUNE and G.MEMPRUNE.n)
+--id:1798204339281
+--to:o_oFlame3
+local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
+print(B.me,"job",game.JobId:sub(1,8),"up",math.floor(workspace.DistributedGameTime/60).."m","| farm",tostring(SAB~=nil),"team v"..tostring(T and T.version),"run",tostring(SAB and SAB.S.running),"reason",tostring(SAB and SAB.S.reason):sub(1,60),"mode",tostring(T and T.mode):sub(1,80),"kind",T and T.serverKind and tostring(T.serverKind()),"| fps",tostring(SAB and math.floor(SAB.PF.fps or 0)),"guard",tostring(G.SAB_NOROBUX and G.SAB_NOROBUX.on),"mem",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"heap",math.floor(gcinfo()/1024),"| held",tostring(LP:GetAttribute("SquishyEquipped")),"wax",tostring(LP:GetAttribute("WaxingCount")),"$/s",tostring(LP:GetAttribute("IncomePerSecond")),"gold",tostring(LP:GetAttribute("GoldenPulls")),"saved",tostring(LP:GetAttribute("SavedBoosts")))
+local n={} for _,p in ipairs(game.Players:GetPlayers()) do n[#n+1]=p.Name end print("  players",table.concat(n,","))
+if T then for i=math.max(1,#T.log-8),#T.log do print("  ",T.log[i]:sub(1,170)) end end
