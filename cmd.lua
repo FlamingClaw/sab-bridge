@@ -1,3 +1,6 @@
---id:1798202663724
---to:PINKYSAYSG
-local SI=require(game:GetService("ReplicatedStorage").Modules.SquishyInfo) local n,l=0,{} for k,v in pairs(SI) do if type(v)=="table" then n=n+1 if v.rarity=="Limited" then l[#l+1]=k end end end print(B.me,"butters",n,"limited",#l,table.concat(l,","),"best",getgenv().SAB_TEAM.BEST)
+--id:1798202747878
+--to:Lightning_God121
+local LP=game.Players.LocalPlayer local R=game:GetService("ReplicatedStorage").Remotes
+local before=LP:GetAttribute("PresentsReady") local ok,v=pcall(function() return R.PresentAction:InvokeServer("openAll") end)
+local a={} for k,x in pairs(LP:GetAttributes()) do if k:find("Present") then a[#a+1]=k.."="..tostring(x) end end
+print(B.me,"ready",before,"->",LP:GetAttribute("PresentsReady"),ok and game:GetService("HttpService"):JSONEncode(v):sub(1,1200) or tostring(v),"|",table.concat(a," "))
