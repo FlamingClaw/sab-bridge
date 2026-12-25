@@ -1,0 +1,22 @@
+#1798203522325 Lightning_God121 OK in 0.00s
+Lightning_God121	1798203527	
+0s start inv=816 [DubaiButter/=2 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=6 SpicyButter/=7 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1] stack=150 best=91 cheapInStack=0
+8s held -> CookieButter
+9s held -> nil
+9s placed CookieButter on 12: left 901s long=true busy=3 pulls=583
+9s helpers CookieButter 12 =  left 901
+18s helpers CookieButter 12 = 5507762954 left 526
+18s helpers CookieButter 12 = 5507762954,8027318236 left 393
+18s helpers CookieButter 12 = 5507762954,8027318236,4893404409 left 260
+24s held -> DubaiButter
+26s held -> nil
+26s placed DubaiButter on 9: left 900s long=true busy=5 pulls=592
+26s helpers DubaiButter 9 =  left 900
+35s held -> CookieButter
+35s helpers DubaiButter 9 = 471277440 left 709
+36s helpers DubaiButter 9 = 471277440,5507762954 left 528
+36s helpers DubaiButter 9 = 471277440,5507762954,8027318236 left 348
+36s held -> nil
+36s placed CookieButter on 11: left 900s long=true busy=4 pulls=597
+36s helpers CookieButter 11 =  left 900
+37s helpers CookieButter 11 = 471277440 left 719
