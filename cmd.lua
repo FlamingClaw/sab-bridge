@@ -1,4 +1,4 @@
---id:1798205328314
+--id:1798205342550
 --to:o_oFlame3
 local TM=getgenv().SAB.TM local a=getgenv().GT0 local g=0 pcall(function() g=TM.glazeCount() end)
 print(B.me,os.date("%H:%M"),"finished since",TM.doneN-(a and a.done or 0),"glazed since",tostring((TM.glazed or 0)-(a and a.g or 0)),"in stack",tostring(g),TM.msg,"$/s",game.Players.LocalPlayer:GetAttribute("IncomePerSecond"))
