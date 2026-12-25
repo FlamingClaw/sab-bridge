@@ -1,24 +1,24 @@
-SAB HEALTH t=1798204326 Fri 07:12 by o_oFlame3 team v104
+SAB HEALTH t=1798205230 Fri 07:27 by o_oFlame3 team v104
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     3.73Oc 174/150 24/24  0   4m     -   15  527
+o_oFlame3     1.88Oc 171/150 21/24  0  b10 1.84K   15  583
 FlamedYou2    50.9Sp 133/150 24/24  0   b0     -  nil  nil
-Lightning_God 12.5Sp 104/150 22/24  0   b0     -  nil  nil
-trashgame6o9  20.4Sp 127/150 21/24  0   b0     -  nil  nil
-PINKYSAYSG    18.1Sp 113/150 15/24  0   b0     -  nil  nil
-Trashgame6o9o 6.86Sp 119/150 21/24  0   b0     -  nil  nil
+Lightning_God 12.5Sp 111/150 21/24  0   b0     -  nil  nil
+trashgame6o9  15.1Sp 130/150 24/24  0   b0     -  nil  nil
+PINKYSAYSG    18.1Sp 122/150 24/24  0   b0     -  nil  nil
+Trashgame6o9o 9.26Sp 120/150 23/24  0   b0     -  nil  nil
 
-o_oFlame3: feeding PINKYSAYSG
+o_oFlame3: farming here: rolling for frostedanimalcookie (3 of my stations free)
 FlamedYou2: best only: frostedanimalcookie, campfire on
-Lightning_God121: best only: frostedanimalcookie, campfire waits
+Lightning_God121: best only: frostedanimalcookie, campfire on
 trashgame6o9: best only: frostedanimalcookie, campfire on
 PINKYSAYSG: best only: frostedanimalcookie, campfire waits
-Trashgame6o9o: best only: frostedanimalcookie, campfire waits
+Trashgame6o9o: best only: frostedanimalcookie, campfire on
 
-in 48m: campfire + Golden Hour (2x Wax Speed)
-in 10h47: daily reset
-in 10h47: new things in the Snowflake shop
-in 12h47: Derby week ends
-in 28h47: admin show + game update: the servers restart, rejoin by hand
+in 33m: campfire + Golden Hour (2x Wax Speed)
+in 10h32: daily reset
+in 10h32: new things in the Snowflake shop
+in 12h32: Derby week ends
+in 28h32: admin show + game update: the servers restart, rejoin by hand
 in 4d10h: Christmas pass quests end
