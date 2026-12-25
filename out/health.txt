@@ -1,25 +1,24 @@
-SAB HEALTH t=1798211220 Fri 09:07 by o_oFlame3 team v108
-6 of 6 connected, 1 problem(s)
+SAB HEALTH t=1798211400 Fri 09:10 by o_oFlame3 team v108
+6 of 6 connected, 0 problem(s)
 
-! trashgame6o9: holding FrostedAnimalCookie for 5 min although a station is free
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     8.03Oc 171/150 21/24  0  b10 2.23K   15  717
-FlamedYou2     341Sp 155/150 24/24  0  b11 2.89K   15  523
-Lightning_God 60.1Sp 132/150 24/24  0  b18 2.71K   15  487
-trashgame6o9  95.8Sp 146/150 19/24  0  b22 2.43K   15  513
-PINKYSAYSG    65.4Sp 144/150 24/24  0  b17 2.81K   15  553
-Trashgame6o9o 31.3Sp 140/150 24/24  0  b16 2.97K   15  534
+o_oFlame3     2.01Oc 174/150 24/24  0  b10 2.23K   15  708
+FlamedYou2    85.2Sp 155/150 24/24  0  b11 2.89K   15  655
+Lightning_God   15Sp 132/150 24/24  0  b18 2.71K   15  566
+trashgame6o9  23.9Sp 151/150 24/24  0  b22 2.43K   15  626
+PINKYSAYSG    16.4Sp 144/150 24/24  0  b17 2.81K   15  551
+Trashgame6o9o 7.83Sp 140/150 24/24  0  b16 2.97K   15  550
 
-o_oFlame3: at the campfire (event: +cash for every camper) - farming here: rolling for frostedanimalc | last 2h: income x0.672, -1 best (+20 glazed), guild XP 1682/h
-FlamedYou2: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie (my stack | last 1h: income x1.67, +22 best (-3 glazed), guild XP 787/h
-Lightning_God121: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to  | last 1h: income x1.2, +18 best (+4 glazed), guild XP 775/h
-trashgame6o9: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to  | last 1h: income x0.839, +11 best (+5 glazed), guild XP 877/h
-PINKYSAYSG: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to  | last 1h: income x1.22, +22 best (-3 glazed), guild XP 950/h
-Trashgame6o9o: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to  | last 1h: income x1.14, +13 best (+4 glazed), guild XP 904/h
+o_oFlame3: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on | last 2h: income x0.672, -1 best (+20 glazed), guild XP 1682/h
+FlamedYou2: best only: frostedanimalcookie (my stack is full of them: 155/150, none waxed here), campf | last 1h: income x1.67, +22 best (-3 glazed), guild XP 787/h
+Lightning_God121: best only: frostedanimalcookie, campfire on | last 1h: income x1.2, +18 best (+4 glazed), guild XP 775/h
+trashgame6o9: best only: frostedanimalcookie (my stack is full of them: 151/150, none waxed here), campf | last 1h: income x0.839, +11 best (+5 glazed), guild XP 877/h
+PINKYSAYSG: best only: frostedanimalcookie, campfire on | last 1h: income x1.22, +22 best (-3 glazed), guild XP 950/h
+Trashgame6o9o: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on | last 1h: income x1.14, +13 best (+4 glazed), guild XP 904/h
 
-in 53m: campfire + Cotton Candy (25% off Butters)
-in 8h52: daily reset
-in 8h52: new things in the Snowflake shop
-in 10h52: Derby week ends
-in 26h52: admin show + game update: the servers restart, rejoin by hand
+in 50m: campfire + Cotton Candy (25% off Butters)
+in 8h49: daily reset
+in 8h49: new things in the Snowflake shop
+in 10h49: Derby week ends
+in 26h49: admin show + game update: the servers restart, rejoin by hand
 in 4d8h: Christmas pass quests end
