@@ -1,8 +1,5 @@
---id:1798203303411
---to:Trashgame6o9o
-local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
-o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s gp %s gl %s hold %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(G.SAB_GLAZEPLACE),tostring(G.SAB_GLAZELEAD),tostring(LP:GetAttribute("SquishyEquipped")))
-for _,c in ipairs(X.w) do o[#o+1]=("W %s st%s %s %s p%.1f b%.3f/%.3f dur%.0f f%.1f b%.3f/%.3f ph2 %s ahead %s"):format(c.ph,c.st,tostring(c.name),c.id:sub(1,4),c.tp,c.bpp,c.bp,c.dur,c.tf,c.bf,c.bf2,c.ph2,tostring(c.ahead)) end
-for _,l in ipairs(X.log) do o[#o+1]=l end
-for _,l in ipairs(X.ahead) do o[#o+1]="AHEAD "..l end
-local lg=G.SAB.S.log or G.SAB.LOG B.post("r1",table.concat(o,"\n")) print(B.me,o[1],#X.w)
+--id:1798203314439
+--to:PINKYSAYSG
+local G=getgenv() if B.me~="PINKYSAYSG" then return end local S=G.REGS local a,b=S[1],S[#S]
+for i,r in ipairs(S) do local ty={} for k,v in pairs(r.ty) do ty[#ty+1]=k.."="..v end print(i,"heapMB",math.floor(r.heap/1024),"len",r.len,"took",r.done-r.t,table.concat(ty," ")) end
+for _,w in ipairs({"th","fn","tb"}) do local l={} for k,v in pairs(b[w]) do local g=#S>1 and v-(a[w][k] or 0) or v l[#l+1]={g,k,v} end table.sort(l,function(x,y) return x[1]>y[1] end) print("== "..w) for i=1,math.min(28,#l) do print("  ",l[i][1],"of",l[i][3],l[i][2]:sub(1,170)) end end
