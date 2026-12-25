@@ -1,0 +1,27 @@
+t 112 phase R alive true luck 0 bought 73 placed 71 hold nil chg nil guild 0.02 perk nil
+W 20 ChocolateButter 28.26 40.00 0.263 nil
+W 17 PeanutButter 39.80 52.20 0.263 nil
+W 15 NeedohButter 22.86 54.20 0.263 nil
+W 20 SugarButter 46.20 59.20 0.000 nil
+W 19 PeanutButter 51.41 65.01 0.000 nil
+W 15 PeanutButter 60.80 67.00 0.000 nil
+W 18 CakePopButter 9.54 70.00 0.000 nil
+W 15 PeanutButter 73.80 79.06 0.263 nil
+W 17 NeedohButter 56.61 85.06 0.263 nil
+W 18 PeanutButter 77.87 88.07 0.263 nil
+W 15 SaltedButter 86.66 97.06 0.263 nil
+W 18 SugarButter 93.07 104.02 0.263 nil
+L 0.1 PHASE R
+L 43.9 GOT ChocolateButter|+1
+L 55.5 GOT PeanutButter|+1
+L 58.1 GOT NeedohButter|+1
+L 62.1 GOT SugarButter|+1
+L 68.9 GOT PeanutButter|+1
+L 70.1 GOT PeanutButter|+1
+L 74.3 GOT CakePopButter|+1
+L 82.2 GOT PeanutButter|Golden+1
+L 89.0 GOT NeedohButter|Golden+1
+L 91.6 GOT PeanutButter|+1
+L 100.8 GOT SaltedButter|Golden+1
+L 107.5 GOT SugarButter|+1
+H 0.13:0.000:0.000 0.34:0.263:0.000 56.61:0.000:0.000 76.47:0.263:0.000 104.80:0.000:0.000
