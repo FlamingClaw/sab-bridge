@@ -1,6 +1,7 @@
---id:1798204716510
+--id:1798204742954
 --to:all
-local LP=game.Players.LocalPlayer local G=getgenv() local c=LP:GetAttribute("PetPullCount") local p=G.MEMPULL G.MEMPULL={c=c,t=os.clock()} print(B.me,"pulls",c,p and ("per min %.1f over %.0f s"):format((c-p.c)/(os.clock()-p.t)*60,os.clock()-p.t) or "", "heap",math.floor(collectgarbage("count")/1024))
-if B.me~="PINKYSAYSG" then return end
-local S=G.MEMDROP if not S.restored then local n=0 for i,id in pairs(S.img) do if i.Parent and i.Image=="" then i.Image=id n=n+1 end end S.restored=true print("images restored",n) end
-if not S.q0 then local ok,q=pcall(function() return settings().Rendering.QualityLevel end) print("quality",ok,tostring(q)) S.q0=ok and q print("before",S.tags()) pcall(function() settings().Rendering.QualityLevel=Enum.QualityLevel.Level01 end) print("cam",tostring(workspace.CurrentCamera.ViewportSize)) else print("quality now",tostring(settings().Rendering.QualityLevel),S.tags()) end
+local SAB = getgenv().SAB local TM = SAB.TM local LP = game:GetService("Players").LocalPlayer
+local n, g = TM.glazeCount() local k = {} for a, b in pairs(g or {}) do k[#k + 1] = a .. b end
+local l = {} for i = math.max(1, #SAB.logAll - 80), #SAB.logAll do local s = tostring(SAB.logAll[i]) if s:find("GLAZED") or s:find("no glaze") then l[#l + 1] = s:sub(1, 8) .. (s:find("GLAZED") and "G" or "-") .. (s:match("station (%d+)") or "") end end
+local e = {} local t = workspace:GetServerTimeNow() for _, w in ipairs(TM.list or {}) do e[#e + 1] = math.floor((w.ends - t) / 60) end
+print(B.me, os.date("%H:%M:%S"), "TM finished", TM.finished, "glazed", TM.glazed, "stack glazed", n, table.concat(k, " "), "log", table.concat(l, " "), "ends", table.concat(e, ","), "ver", getgenv().SAB_TEAM.version, "money", LP.leaderstats.Money.Value)
