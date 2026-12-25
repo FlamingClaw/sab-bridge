@@ -1,7 +1,15 @@
---id:1798206267070
---to:Trashgame6o9o
-local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer local e=0
-for _,l in ipairs(T.log) do if l:lower():find("error") then e=e+1 print("   ERR",l:sub(1,180)) end end
-for _,l in ipairs(SAB.logAll or {}) do local t=type(l)=="table" and (l.t or "") or tostring(l) if t:find("ERR") then e=e+1 print("   CERR",t:sub(1,180)) end end
-local tg={} for k,v in pairs(SAB.CFG.Targets or {}) do if v==true then tg[#tg+1]=k end end
-print(B.me,"v"..T.version,G.R96,"fps",math.floor(SAB.PF.fps or 0),"guard",G.SAB_NOROBUX.on,"blocked",G.SAB_NOROBUX.n,"run",tostring(SAB.S.running),"wax",LP:GetAttribute("WaxingCount"),"errors",e,"targets",#tg,table.concat(tg,","):sub(1,160),"leftover",tostring(G.DWDONE),"tail",tostring(SAB.TM._gt0~=nil),"mode",tostring(T.mode):sub(1,60))
+--id:1798206273395
+--to:all
+local G=getgenv() local RS=game:GetService("ReplicatedStorage")
+local EP=require(RS.Packages.ExpressivePrompts) local ups=debug.getupvalues(EP.Init)
+local root for i,u in pairs(ups) do if type(u)=="table" and rawget(u,"Trove") and rawget(u,"InnerScope") then root=u end end
+if not root then print(B.me,"no root") return end
+local objs=rawget(root,"Trove")._objects local n,dead,live,other=0,0,0,0
+for _,e in ipairs(objs) do n=n+1 local o=e[1] if type(o)=="table" and rawget(o,"InnerScope") then if rawget(o,"Trove")==nil then dead=dead+1 else live=live+1 end else other=other+1 end end
+local prev=G.MEMROOT G.MEMROOT={t=os.clock(),dead=dead}
+-- who depends on the shared Config values
+local dep={} for k,v in pairs(EP.Config) do if type(v)=="table" then local ks={} for kk,vv in next,v do ks[#ks+1]=tostring(kk):sub(1,24)..":"..(type(vv)=="table" and "t"..(function() local c=0 for _ in next,vv do c=c+1 end return c end)() or type(vv)) end table.sort(ks) dep[#dep+1]=k.."{"..table.concat(ks,",").."}" end end
+local St=game:GetService("Stats")
+print(B.me,"root objects",n,"dead scopes",dead,"live",live,"other",other,"heap",math.floor(collectgarbage("count")/1024),"job min",math.floor(workspace.DistributedGameTime/60),prev and ("rate/min "..math.floor((dead-prev.dead)/(os.clock()-prev.t)*600)/10) or "")
+local g=game.Players.LocalPlayer.PlayerGui:FindFirstChild("ExpressivePromptsGui") print("  prompt gui kids",g and #g:GetChildren(),"desc",g and #g:GetDescendants())
+if B.me=="PINKYSAYSG" then print(dep[1],dep[2]) local cs=getconnections(game:GetService("ProximityPromptService").PromptShown) for _,c in ipairs(cs) do local a,s,l=pcall(debug.info,c.Function,"sl") print("  PromptShown listener",s,l,c.Enabled) end end
