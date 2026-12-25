@@ -1,0 +1,87 @@
+#1798204402645 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	samples	3	busy	nil
+1	heapMB	71	n	365560	function=51018 nil=124969 userdata=61607 table=127966	took	14
+2	heapMB	73	n	426294	function=55817 nil=58552 userdata=117823 table=194102	took	18
+3	heapMB	75	n	352241	function=42903 nil=177645 userdata=57919 table=73774	took	13
+GROWTH bytes KB
+  	5503	KB	5503	n	1	was	0	A number>Vector2>=1k
+  	2057	KB	6939	n	177645	was	124969	nil nil
+  	690	KB	815	n	53	was	45	S big40
+  	400	KB	1341	n	5050	was	3543	S at,class,hi,lo,names,path
+  	110	KB	348	n	4466	was	3050	A number>string2
+  	109	KB	349	n	4473	was	3067	A number>number2
+  	70	KB	309	n	7913	was	6110	userdata CFrame
+  	46	KB	102	n	41	was	24	A number>table<1k
+  	36	KB	77	n	121	was	64	S big19
+  	24	KB	142	n	1830	was	1512	A number>RBXScriptConnection2
+  	24	KB	814	n	20841	was	20217	userdata RBXScriptConnection
+  	20	KB	81	n	581	was	434	S Mesh,SolidWax,Wax
+  	16	KB	118	n	445	was	383	S ageSeconds,gender,growBase,id,name,traded
+  	15	KB	87	n	509	was	418	S Connected,_Fn,_Next,_Signal
+  	13	KB	33	n	197	was	121	S StartingPosition,StartingTime,Target,Velocity
+  	11	KB	48	n	281	was	212	S Hitbox,Mesh,SolidWax,Wax
+  	10	KB	478	n	47	was	46	A Instance>boolean<1k
+  	9	KB	18	n	130	was	63	S connection,queued,tweens
+  	8	KB	149	n	168	was	159	S big27
+  	7	KB	32	n	560	was	424	F LocalScript.ToppingCullHandler:596 
+  	6	KB	984	n	25212	was	25058	userdata Instance
+  	6	KB	67	n	481	was	438	S gone,group,home
+  	5	KB	29	n	509	was	418	F States.Computed:62 
+  	5	KB	25	n	269	was	213	A number>RBXScriptConnection3
+  	5	KB	18	n	235	was	162	A number>Instance2
+  	4	KB	16	n	281	was	212	F LocalScript.ToppingCullHandler:1582 
+  	4	KB	72	n	9	was	9	A Instance>table<1k
+  	4	KB	46	n	748	was	683	A number>number1
+  	4	KB	8	n	32	was	14	S butter,duration,endsAt,floor,n,name
+  	4	KB	16	n	277	was	193	F States.Computed:97 Destroy
+  	4	KB	20	n	267	was	211	S connections
+  	4	KB	49	n	797	was	721	A number>string1
+  	3	KB	15	n	257	was	205	F LocalScript.LocalToppingsHandler:225 
+  	3	KB	124	n	238	was	216	A number>number<64
+  	3	KB	15	n	257	was	205	F LocalScript.LocalToppingsHandler:238 
+  	3	KB	15	n	257	was	205	F LocalScript.LocalToppingsHandler:220 
+  	3	KB	8	n	144	was	87	F Animation.Spring:111 
+  	3	KB	37	n	481	was	438	S group
+  	3	KB	7	n	130	was	62	F SettingsHandler.HourTimers:64 
+  	3	KB	36	n	336	was	301	S __call,__index
+GROWTH count
+  	52676	KB	6939	n	177645	was	124969	nil nil
+  	1803	KB	309	n	7913	was	6110	userdata CFrame
+  	1507	KB	1341	n	5050	was	3543	S at,class,hi,lo,names,path
+  	1416	KB	348	n	4466	was	3050	A number>string2
+  	1406	KB	349	n	4473	was	3067	A number>number2
+  	624	KB	814	n	20841	was	20217	userdata RBXScriptConnection
+  	318	KB	142	n	1830	was	1512	A number>RBXScriptConnection2
+  	154	KB	984	n	25212	was	25058	userdata Instance
+  	147	KB	81	n	581	was	434	S Mesh,SolidWax,Wax
+  	136	KB	32	n	560	was	424	F LocalScript.ToppingCullHandler:596 
+  	91	KB	87	n	509	was	418	S Connected,_Fn,_Next,_Signal
+  	91	KB	29	n	509	was	418	F States.Computed:62 
+  	84	KB	16	n	277	was	193	F States.Computed:97 Destroy
+  	76	KB	49	n	797	was	721	A number>string1
+  	76	KB	33	n	197	was	121	S StartingPosition,StartingTime,Target,Velocity
+  	73	KB	18	n	235	was	162	A number>Instance2
+  	69	KB	48	n	281	was	212	S Hitbox,Mesh,SolidWax,Wax
+  	69	KB	16	n	281	was	212	F LocalScript.ToppingCullHandler:1582 
+  	68	KB	16	n	280	was	212	F LocalScript.ToppingCullHandler:1574 
+  	68	KB	16	n	280	was	212	F LocalScript.ToppingCullHandler:1570 
+  	68	KB	7	n	130	was	62	F LocalScript.PitcherHandler:143 
+  	68	KB	16	n	280	was	212	F LocalScript.ToppingCullHandler:1578 
+  	68	KB	7	n	130	was	62	F SettingsHandler.HourTimers:64 
+  	67	KB	18	n	130	was	63	S connection,queued,tweens
+  	65	KB	46	n	748	was	683	A number>number1
+  	65	KB	16	n	277	was	212	F States.Computed:102 __call
+  	62	KB	118	n	445	was	383	S ageSeconds,gender,growBase,id,name,traded
+  	57	KB	77	n	121	was	64	S big19
+  	57	KB	8	n	144	was	87	F Animation.Spring:111 
+  	56	KB	25	n	269	was	213	A number>RBXScriptConnection3
+  	56	KB	20	n	345	was	289	F Modules.StateManager:53 
+  	56	KB	20	n	267	was	211	S connections
+  	52	KB	15	n	257	was	205	F LocalScript.LocalToppingsHandler:238 
+  	52	KB	15	n	257	was	205	F LocalScript.LocalToppingsHandler:220 
+  	52	KB	12	n	208	was	156	F States.Computed:106 Value
+  	52	KB	15	n	257	was	205	F LocalScript.LocalToppingsHandler:225 
+  	43	KB	37	n	481	was	438	S group
+  	43	KB	67	n	481	was	438	S gone,group,home
+  	38	KB	13	n	234	was	196	F LocalScript.SquishyHandler:563 
+  	36	KB	8	n	144	was	108	F Animation.Spring:244 Value
