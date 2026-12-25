@@ -1,0 +1,63 @@
+#1798206728153 FlamedYou2 OK in 25.07s
+FlamedYou2	alive	true	derbyPullOn	true	true	step	wait	equipped	FrostedAnimalCookieButter	-	loadedAt ago	415
+   	07:45:18 TEAM: gift reveal blocked (0 game listener(s) off)
+   	07:45:25 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+   	07:45:55 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	07:47:16 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (1 given)
+   	07:47:16 TEAM: no free station here - passed FrostedAnimalCookieButter to o_oFlame3
+   	07:47:22 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	07:50:15 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+  pulls in 25 s	0
+
+#1798206728153 Lightning_God121 OK in 25.06s
+Lightning_God121	alive	true	derbyPullOn	true	true	step	wait	equipped	FrostedAnimalCookieButter	-	loadedAt ago	405
+   	07:45:26 TEAM v107: Lightning_God121 as alt
+   	07:45:27 TEAM: pets the others share with me: socialIncome=0.17500000000000002
+   	07:45:27 TEAM: gift reveal blocked (0 game listener(s) off)
+   	07:45:52 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4
+   	07:46:16 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+   	07:47:04 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+   	07:47:11 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4
+  pulls in 25 s	0
+
+#1798206728153 PINKYSAYSG OK in 25.06s
+PINKYSAYSG	alive	true	derbyPullOn	true	true	step	wait	equipped	FrostedAnimalCookieButter	-	loadedAt ago	383
+   	07:46:09 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (1 given)
+   	07:46:09 TEAM: no free station here - passed FrostedAnimalCookieButter to o_oFlame3
+   	07:46:15 TEAM: closed the game's leftover panel AwayButterGui
+   	07:46:52 TEAM PRESENTS: opened 1 - $9.665Oc
+   	07:47:05 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+   	07:47:05 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+   	07:47:11 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  pulls in 25 s	0
+
+#1798206728153 Trashgame6o9o OK in 25.06s
+Trashgame6o9o	alive	true	derbyPullOn	true	true	step	wait	equipped	FrostedAnimalCookieButter	-	loadedAt ago	512
+   	07:44:18 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+   	07:45:56 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	07:46:14 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+   	07:46:58 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (1 given)
+   	07:46:58 TEAM: no free station here - passed FrostedAnimalCookieButter to o_oFlame3
+   	07:47:11 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	07:47:24 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+  pulls in 25 s	0
+
+#1798206728153 o_oFlame3 OK in 25.06s
+o_oFlame3	alive	true	derbyPullOn	true	false	step	wait	equipped	nil	-	loadedAt ago	428
+   	07:45:04 TEAM v107: o_oFlame3 as main
+   	07:45:05 TEAM: gift reveal blocked (0 game listener(s) off)
+   	07:45:59 TEAM: pets the others share with me: socialLuck=4
+   	07:46:07 TEAM: farming here (1 station(s) free)
+   	07:46:07 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+  pulls in 25 s	5
+
+#1798206728153 trashgame6o9 OK in 25.06s
+trashgame6o9	alive	true	derbyPullOn	true	true	step	wait	equipped	FrostedAnimalCookieButter	-	loadedAt ago	393
+   	07:45:38 TEAM v107: trashgame6o9 as alt
+   	07:45:39 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+   	07:45:39 TEAM: gift reveal blocked (0 game listener(s) off)
+   	07:45:52 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	07:46:16 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+   	07:47:04 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+   	07:47:11 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+  pulls in 25 s	0
