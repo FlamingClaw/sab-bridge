@@ -1,0 +1,18 @@
+#1798204866427 PINKYSAYSG OK in 0.00s
+cleared	268	set again by the game	0	Sounds=18 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=100 BaseParts=149 Instances=77 LuaHeap=129 total=490
+  	44	Workspace
+  	16	Workspace.Plots.3.RolledSquishyPlaceHold
+  	16	Workspace.Plots.5.RolledSquishyPlaceHold
+  	16	Workspace.Plots.1.RolledSquishyPlaceHold
+  	16	Workspace.Plots.2.RolledSquishyPlaceHold
+  	16	Workspace.Plots.4.RolledSquishyPlaceHold
+  	16	Workspace.Plots.6.RolledSquishyPlaceHold
+  	15	ReplicatedStorage.SFX
+  	12	Workspace.PINKYSAYSG.HumanoidRootPart
+  	9	Workspace.trashgame6o9.HumanoidRootPart
+  	9	Workspace.Lightning_God121.HumanoidRootP
+  	9	Workspace.o_oFlame3.HumanoidRootPart
+  	9	Workspace.FlamedYou2.HumanoidRootPart
+  	9	Workspace.Trashgame6o9o.HumanoidRootPart
+heap last	63 74 82 49 48 71 67 60 46 50 58 55 49	prune	10	821	48451	0.06489999941550195
+offc	false	shown	802
