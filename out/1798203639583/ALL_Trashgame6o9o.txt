@@ -1,0 +1,71 @@
+#1798203639583 FlamedYou2 OK in 0.00s
+ACC	FlamedYou2	07:00:43	cash	2.0067448772389456e+30	ips	6.104352165710449e+26	best	Sleepover	pts	2181	range	11|15	weather	Snowfall	flakes	945	ready	0	dice	0
+OBS	{"Di":2,"Sm":4,"Fr":9,"n":386}	WEATHER	{"Snowfall":{"n":3}}	dur	595
+GOLD	06:55:26 FrostedAnimalCookie | 06:55:32 FruityCereal	GP	06:55:25 0 | 06:55:28 1 | 06:55:31 0
+ST	1798203074 12 ON FrostedAnimalCookie 13461 | 1798203123 11 ON FrostedAnimalCookie 13460 | 1798203178 16 ON FrostedAnimalCookie 13460 | 1798203331 13 ON FrostedAnimalCookie 13460 | 1798203343 15 ON FrostedAnimalCookie 13460 | 1798203399 20 ON FrostedAnimalCookie 13460 | 1798203403 18 ON FrostedAnimalCookie 13460 | 1798203406 17 ON FrostedAnimalCookie 26922 | 1798203410 19 ON FrostedAnimalCookie 13460 | 1798203461 22 ON FrostedAnimalCookie 13461 | 1798203486 21 ON FrostedAnimalCookie 13461 | 1798203541 24 ON FrostedAnimalCookie 18172
+PR	1	FinishWaxPrompt	Free Finish Wax		true	0.20000000298023224	[]
+PR	1	PlacePrompt	Place Squishy		false	0	[]
+SHOP	d_finish	Free Finish Wax	120	locked	false	bought	false	count	1
+SHOP	d_potion5	Mini Cash Potion	300	locked	false	bought	false	count	nil
+SHOP	d_luck15	Lucky Pulls	400	locked	false	bought	false	count	nil
+SHOP	d_xp600	Guild XP Gift	350	locked	false	bought	false	count	nil
+SHOP	cash1	Pocket Cash	60	locked	false	bought	false	count	nil
+SHOP	finish	Free Finish Wax	150	locked	false	bought	false	count	1
+SHOP	xp300	Guild XP Gift	200	locked	false	bought	false	count	nil
+SHOP	wax10	Speedy Wax	250	locked	false	bought	false	count	nil
+SHOP	potion3	Mini Cash Potion	250	locked	false	bought	false	count	nil
+SHOP	luck10	Lucky Pulls	300	locked	false	bought	false	count	nil
+SHOP	glaze10	Golden Touch	300	locked	false	bought	false	count	nil
+SHOP	xp1000	Big Guild XP Gift	600	locked	false	bought	false	count	nil
+SHOP	waxParty	Wax Party	900	locked	false	bought	false	count	nil
+SHOP	luckParty	Lucky Party	1100	locked	false	bought	false	count	nil
+SHOP	glazeParty	Golden Party	900	locked	false	bought	false	count	nil
+restock	1798243200
+
+#1798203639583 Lightning_God121 OK in 0.00s
+ACC	Lightning_God121	07:00:44	cash	4.413065533286563e+29	ips	7.506829758911144e+25	best	Sleepover	pts	1746	range	11|15	weather	Snowfall	flakes	970	ready	0	dice	0
+OBS	{"Sm":2,"Fr":4,"Di":2,"Ra":1,"n":374}	WEATHER	{"Snowfall":{"n":4}}	dur	595
+GOLD		GP	
+ST	1798203278 5 ON FrostedAnimalCookie 18172 | 1798203397 6 ON FrostedAnimalCookie 18172 | 1798203398 13 ON FrostedAnimalCookie 18172 | 1798203500 12 ON Cookie 901 | 1798203517 9 ON Dubai 900 | 1798203527 11 ON Cookie 720 | 1798203534 16 ON Spicy 900 | 1798203541 18 ON Dubai 900 | 1798203551 15 ON Spicy 900 | 1798203558 20 ON Blossom 1334 | 1798203570 17 ON Spicy 900
+
+#1798203639583 PINKYSAYSG OK in 0.00s
+ACC	PINKYSAYSG	07:00:43	cash	6.578181131460927e+29	ips	1.0873902800994878e+26	best	Sleepover	pts	2240	range	11|15	weather	Snowfall	flakes	70	ready	0	dice	0
+OBS	{"Sm":3,"Fr":8,"Di":6,"Ra":2,"n":408}	WEATHER	{"Snowfall":{"n":6}}	dur	594
+GOLD	06:55:48 FrostedAnimalCookie | 06:55:55 FrostedAnimalCookie	GP	06:55:47 3 | 06:55:47 2 | 06:55:53 1 | 06:55:54 0
+ST	1798203352 14 ON FrostedAnimalCookie 13460 | 1798203360 5 ON FrostedAnimalCookie 13460 | 1798203393 6 ON FrostedAnimalCookie 13460 | 1798203398 16 ON FrostedAnimalCookie 18172 | 1798203399 13 ON FrostedAnimalCookie 13461 | 1798203502 9 ON FrostedAnimalCookie 13460
+
+#1798203639583 Trashgame6o9o OK in 0.00s
+ACC	Trashgame6o9o	07:00:43	cash	2.4298775629451276e+29	ips	5.555755174301155e+25	best	Sleepover	pts	2119	range	11|15	weather	Snowfall	flakes	70	ready	0	dice	0
+OBS	{"Sm":1,"n":324}	WEATHER	{"Snowfall":{"n":2}}	dur	594
+GOLD		GP	
+ST	1798203448 17 OFF  0 | 1798203449 20 ON Needoh 52 | 1798203460 17 ON Marshmellow 52 | 1798203466 19 OFF  0 | 1798203472 24 OFF  0 | 1798203478 21 OFF  0 | 1798203480 19 ON CakePop 51 | 1798203482 18 OFF  0 | 1798203482 24 ON Strawberry 52 | 1798203491 23 OFF  0 | 1798203493 18 ON CakePop 51 | 1798203494 15 OFF  0 | 1798203495 21 ON Blueberry 52 | 1798203503 15 ON Blueberry 52 | 1798203504 20 OFF  0 | 1798203508 20 ON Strawberry 52 | 1798203515 17 OFF  0 | 1798203523 17 ON Blueberry 35 | 1798203530 23 ON CakePop 26 | 1798203537 19 OFF  0 | 1798203541 24 OFF  0 | 1798203541 19 ON Blueberry 71 | 1798203550 24 ON Strawberry 70 | 1798203552 18 OFF  0 | 1798203555 21 OFF  0 | 1798203555 17 OFF  0 | 1798203562 23 OFF  0 | 1798203563 15 OFF  0 | 1798203568 20 OFF  0 | 1798203598 19 OFF  0 | 1798203606 24 OFF  0
+
+#1798203639583 o_oFlame3 OK in 0.00s
+ACC	o_oFlame3	07:00:43	cash	1.1491299229319623e+32	ips	3.3609415429687437e+28	best	Sleepover	pts	2115	range	15|15	weather	Snowfall	flakes	270	ready	0	dice	0
+OBS	{"Di":6,"Sm":3,"Fr":10,"n":318}	WEATHER	{"Snowfall":{"Fr":1,"n":5}}	dur	594
+GOLD	06:51:10 DinoNugget | 06:51:23 FruityCereal | 06:51:41 DinoNugget | 06:51:59 DinoNugget | 06:52:08 FruityCereal | 06:55:31 FrostedAnimalCookie	GP	06:51:09 4 | 06:51:22 3 | 06:51:40 2 | 06:51:58 1 | 06:52:07 0 | 06:52:57 1 | 06:55:30 0
+ST	1798203153 13 ON FrostedAnimalCookie 6729 | 1798203163 16 ON FrostedAnimalCookie 6730 | 1798203219 18 ON FrostedAnimalCookie 5384 | 1798203253 17 ON ChristmasTree 1 | 1798203256 17 OFF  0 | 1798203258 15 ON GingerbreadHouse 2 | 1798203262 15 OFF  0 | 1798203264 17 ON FrostedAnimalCookie 6730 | 1798203333 15 ON FrostedAnimalCookie 6729 | 1798203348 20 ON FrostedAnimalCookie 6729 | 1798203400 22 ON GingerbreadHouse 2 | 1798203404 22 OFF  0 | 1798203409 22 ON GingerbreadHouse 2 | 1798203413 22 OFF  0 | 1798203421 22 ON GingerbreadHouse 2 | 1798203425 22 OFF  0 | 1798203560 19 ON FrostedAnimalCookie 6729
+PR	1	PlacePrompt	Place Squishy		false	0	[]
+PR	1	FinishWaxPrompt	Finish Wax		true	0.20000000298023224	[]
+SHOP	d_finish	Free Finish Wax	120	locked	false	bought	false	count	1
+SHOP	d_potion5	Mini Cash Potion	300	locked	false	bought	false	count	nil
+SHOP	d_luck15	Lucky Pulls	400	locked	false	bought	false	count	nil
+SHOP	d_xp600	Guild XP Gift	350	locked	false	bought	false	count	nil
+SHOP	cash1	Pocket Cash	60	locked	false	bought	false	count	nil
+SHOP	finish	Free Finish Wax	150	locked	false	bought	false	count	1
+SHOP	xp300	Guild XP Gift	200	locked	false	bought	false	count	nil
+SHOP	wax10	Speedy Wax	250	locked	false	bought	false	count	nil
+SHOP	potion3	Mini Cash Potion	250	locked	false	bought	false	count	nil
+SHOP	luck10	Lucky Pulls	300	locked	false	bought	false	count	nil
+SHOP	glaze10	Golden Touch	300	locked	false	bought	false	count	nil
+SHOP	xp1000	Big Guild XP Gift	600	locked	false	bought	false	count	nil
+SHOP	waxParty	Wax Party	900	locked	false	bought	false	count	nil
+SHOP	luckParty	Lucky Party	1100	locked	false	bought	false	count	nil
+SHOP	glazeParty	Golden Party	900	locked	false	bought	false	count	nil
+restock	1798243200
+
+#1798203639583 trashgame6o9 OK in 0.00s
+ACC	trashgame6o9	07:00:44	cash	6.180168953541827e+29	ips	2.4461955295257575e+26	best	Sleepover	pts	1210	range	11|15	weather	Snowfall	flakes	1040	ready	0	dice	0
+OBS	{"Ra":4,"Fr":5,"Di":3,"Sm":1,"n":404}	WEATHER	{"Snowfall":{"n":3}}	dur	595
+GOLD	06:55:27 DinoNugget	GP	06:55:25 1 | 06:55:26 0
+ST	1798203070 5 ON FrostedAnimalCookie 13460 | 1798203127 6 ON FrostedAnimalCookie 13461 | 1798203337 12 ON FrostedAnimalCookie 26922 | 1798203400 16 ON FrostedAnimalCookie 26922 | 1798203401 13 ON FrostedAnimalCookie 26922 | 1798203409 19 ON FrostedAnimalCookie 13460
