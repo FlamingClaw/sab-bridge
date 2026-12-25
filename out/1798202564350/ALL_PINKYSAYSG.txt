@@ -1,0 +1,62 @@
+#1798202564350 FlamedYou2 OK in 0.00s
+FlamedYou2	job	2b1ee16c	up	4m	| farm	true	team v102	run	true	reason	rolled Mochi Butter [Mythic] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire on	kind	private	| fps	15	guard	5	mem	268	heap	56	| held	nil	wax	8	$/s	4.883481732568359e+25	gold	0	saved	potion:10:2=1,potion:15:2=3,potion:20:2=3,potion:120:2=1
+  players	FlamedYou2,Trashgame6o9o,o_oFlame3,trashgame6o9,PINKYSAYSG
+  	06:38:16 TEAM v102: FlamedYou2 as alt
+  	06:38:17 TEAM: wax speed weight in the farm team set to 2
+  	06:38:17 TEAM: gift reveal blocked (1 game listener(s) off)
+  	06:38:25 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  	06:38:25 TEAM WRAP REWARD: FreeReindeer started: 🦌 Your Huge Reindeer is in My Pets, locked to keep it safe!
+  	06:38:27 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	06:40:30 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798202564350 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	job	2b1ee16c	up	4m	| farm	true	team v102	run	true	reason	rolled Tanghulu Butter [Legendary] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	14	guard	5	mem	355	heap	45	| held	nil	wax	6	$/s	1.7398244481591808e+25	gold	0	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1
+  players	PINKYSAYSG,trashgame6o9,FlamedYou2,o_oFlame3,Trashgame6o9o
+  	06:39:04 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	06:39:13 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+  	06:39:13 TEAM GUILD: passed FrostedAnimalCookieButter to FlamedYou2 for the guild quest
+  	06:39:21 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given)
+  	06:39:21 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:36 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (3 given)
+  	06:39:36 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:49 TEAM: could not give FrostedAnimalCookieButter to FlamedYou2
+  	06:41:30 TEAM: claimed 1 Christmas pass rank reward(s)
+
+#1798202564350 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	job	2b1ee16c	up	4m	| farm	true	team v102	run	true	reason	rolled Mozzarella Butter [Mythic] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	15	guard	5	mem	301	heap	49	| held	nil	wax	6	$/s	8.889208278881848e+24	gold	0	saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,potion:120:2=1
+  players	Trashgame6o9o,FlamedYou2,o_oFlame3,trashgame6o9,PINKYSAYSG
+  	06:39:42 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	06:39:52 TEAM: could not give FrostedAnimalCookieButter to PINKYSAYSG
+  	06:40:07 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	06:40:08 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given)
+  	06:40:08 TEAM GUILD: passed FrostedAnimalCookieButter to trashgame6o9 for the guild quest
+  	06:41:14 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (3 given)
+  	06:41:14 TEAM GUILD: passed FrostedAnimalCookieButter to PINKYSAYSG for the guild quest
+  	06:41:15 TEAM LIMITED: claimed rank 20 - ChristmasTreeButter is in hand, taking it to the main
+  	06:41:15 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+
+#1798202564350 o_oFlame3 OK in 0.00s
+o_oFlame3	job	2b1ee16c	up	4m	| farm	true	team v102	run	true	reason	rolled Royal Butter [Mythic] - not ticked (sold out)	mode	farming here: rolling for frostedanimalcookie (20 of my stations free)	kind	private	| fps	14	guard	5	mem	270	heap	118	| held	nil	wax	4	$/s	5.170679296874986e+27	gold	7	saved	potion:15:2=3,potion:20:2=3,potion:120:2=1
+  players	o_oFlame3,Trashgame6o9o,FlamedYou2,trashgame6o9,PINKYSAYSG
+  	06:39:14 TEAM: could not give FrostedAnimalCookieButter to FlamedYou2
+  	06:39:14 TEAM: cleared 31 old bridge folders / dumps
+  	06:39:18 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+  	06:39:18 TEAM WRAP REWARD: SnowDay started: 🌨️ Snow Day is on! Your own snowfall + 1.5x money for 30 min!
+  	06:39:32 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+  	06:39:40 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  	06:40:33 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+  	06:41:35 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+  	06:42:36 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+
+#1798202564350 trashgame6o9 OK in 0.00s
+trashgame6o9	job	2b1ee16c	up	4m	| farm	true	team v102	run	true	reason	rolled Dubai Butter [Legendary] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	14	guard	5	mem	412	heap	108	| held	nil	wax	5	$/s	1.9569564236206053e+25	gold	0	saved	potion:10:2=5,potion:15:2=6,potion:20:2=4,potion:120:2=1
+  players	trashgame6o9,o_oFlame3,FlamedYou2,Trashgame6o9o,PINKYSAYSG
+  	06:39:01 TEAM LIMITED: claimed rank 20 - ChristmasTreeButter is in hand, taking it to the main
+  	06:39:01 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	06:39:01 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+  	06:39:10 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (1 given)
+  	06:39:10 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:24 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (2 given)
+  	06:39:24 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:33 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (3 given)
+  	06:39:33 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
