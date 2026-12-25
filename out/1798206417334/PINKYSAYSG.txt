@@ -1,0 +1,88 @@
+#1798206417334 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	samples	4	busy	nil
+1	heapMB	71	n	365560	function=51018 nil=124969 userdata=61607 table=127966	took	14
+2	heapMB	73	n	426294	function=55817 nil=58552 userdata=117823 table=194102	took	18
+3	heapMB	75	n	352241	function=42903 nil=177645 userdata=57919 table=73774	took	13
+4	heapMB	67	n	323699	function=38275 nil=120984 userdata=99371 table=65069	took	11
+GROWTH bytes KB
+  	5057	KB	5057	n	1	was	0	A number>function>=1k
+  	636	KB	650	n	16651	was	360	userdata Vector2
+  	459	KB	1444	n	36977	was	25212	userdata Instance
+  	405	KB	714	n	18284	was	7913	userdata CFrame
+  	375	KB	1191	n	70	was	53	S big40
+  	175	KB	1516	n	5709	was	5050	S at,class,hi,lo,names,path
+  	87	KB	88	n	2255	was	26	userdata UDim
+  	45	KB	394	n	5051	was	4466	A number>string2
+  	45	KB	394	n	5054	was	4473	A number>number2
+  	35	KB	42	n	1097	was	177	userdata TweenInfo
+  	33	KB	33	n	1	was	0	A Instance>string>=1k
+  	32	KB	50	n	1296	was	465	userdata UDim2
+  	28	KB	28	n	480	was	0	F loadstring:453 
+  	25	KB	25	n	432	was	0	F LocalScript.PitcherHandler:124 
+  	18	KB	50	n	8	was	4	A Instance>Vector3<1k
+  	16	KB	494	n	49	was	47	A Instance>boolean<1k
+  	10	KB	21	n	80	was	40	S a,k,n,s,t,u
+  	10	KB	19	n	72	was	32	S butter,duration,endsAt,floor,n,name
+  	8	KB	8	n	1	was	0	A Instance>string<1k
+  	8	KB	157	n	177	was	168	S big27
+  	7	KB	15	n	40	was	20	S bought,exclusive,id,kind,level,locked
+  	7	KB	22	n	41	was	28	S big16
+  	6	KB	59	n	1519	was	1341	userdata Color3
+  	5	KB	5	n	91	was	0	F loadstring:755 
+  	5	KB	130	n	271	was	238	A number>number<64
+  	5	KB	6	n	157	was	20	userdata RBXScriptSignal
+  	5	KB	87	n	619	was	581	S Mesh,SolidWax,Wax
+  	5	KB	10	n	40	was	20	S a,c,l,n,t,u
+  	4	KB	54	n	864	was	797	A number>string1
+  	4	KB	82	n	128	was	121	S big19
+  	4	KB	12	n	2	was	1	A Instance>CFrame<1k
+  	3	KB	3	n	58	was	0	F CameraModule.Poppercam:56 extrapolate
+  	3	KB	50	n	808	was	748	A number>number1
+  	3	KB	75	n	9	was	9	A Instance>table<1k
+  	3	KB	11	n	28	was	20	S canSquish,hitbox,incomeGui,incomeTweenIn,incomeTweenOut,isStacked
+  	3	KB	3	n	60	was	0	F loadstring:698 
+  	2	KB	1499	n	13711	was	13685	S gone,home
+  	2	KB	4	n	12	was	6	S amount,bought,exclusive,id,kind,level
+  	2	KB	23	n	394	was	353	F LocalScript.PotatoModeHandler:48 
+  	2	KB	832	n	14206	was	14168	F PotatoWorld.Hold:86 
+GROWTH count
+  	16291	KB	650	n	16651	was	360	userdata Vector2
+  	11765	KB	1444	n	36977	was	25212	userdata Instance
+  	10371	KB	714	n	18284	was	7913	userdata CFrame
+  	2229	KB	88	n	2255	was	26	userdata UDim
+  	920	KB	42	n	1097	was	177	userdata TweenInfo
+  	831	KB	50	n	1296	was	465	userdata UDim2
+  	659	KB	1516	n	5709	was	5050	S at,class,hi,lo,names,path
+  	585	KB	394	n	5051	was	4466	A number>string2
+  	581	KB	394	n	5054	was	4473	A number>number2
+  	480	KB	28	n	480	was	0	F loadstring:453 
+  	432	KB	25	n	432	was	0	F LocalScript.PitcherHandler:124 
+  	178	KB	59	n	1519	was	1341	userdata Color3
+  	137	KB	6	n	157	was	20	userdata RBXScriptSignal
+  	91	KB	5	n	91	was	0	F loadstring:755 
+  	67	KB	54	n	864	was	797	A number>string1
+  	60	KB	3	n	60	was	0	F loadstring:698 
+  	60	KB	50	n	808	was	748	A number>number1
+  	58	KB	3	n	58	was	0	F CameraModule.Poppercam:56 extrapolate
+  	41	KB	23	n	394	was	353	F LocalScript.PotatoModeHandler:48 
+  	41	KB	23	n	394	was	353	F LocalScript.PotatoModeHandler:55 
+  	40	KB	19	n	72	was	32	S butter,duration,endsAt,floor,n,name
+  	40	KB	21	n	80	was	40	S a,k,n,s,t,u
+  	38	KB	87	n	619	was	581	S Mesh,SolidWax,Wax
+  	38	KB	832	n	14206	was	14168	F PotatoWorld.Hold:86 
+  	33	KB	130	n	271	was	238	A number>number<64
+  	28	KB	34	n	588	was	560	F LocalScript.ToppingCullHandler:596 
+  	27	KB	1	n	27	was	0	F loadstring:1123 
+  	26	KB	1499	n	13711	was	13685	S gone,home
+  	24	KB	15	n	258	was	234	F LocalScript.SquishyHandler:563 
+  	20	KB	10	n	40	was	20	S a,c,l,n,t,u
+  	20	KB	5	n	38	was	18	S center,prompt,radius
+  	20	KB	15	n	40	was	20	S bought,exclusive,id,kind,level,locked
+  	18	KB	105	n	1795	was	1777	F LocalScript.LockedFloorCull:59 
+  	18	KB	16	n	275	was	257	F LocalScript.LocalToppingsHandler:238 
+  	18	KB	16	n	275	was	257	F LocalScript.LocalToppingsHandler:225 
+  	18	KB	37	n	405	was	387	A number>number3
+  	17	KB	1191	n	70	was	53	S big40
+  	17	KB	26	n	286	was	269	A number>RBXScriptConnection3
+  	17	KB	1	n	17	was	0	S t,text
+  	17	KB	22	n	284	was	267	S connections
