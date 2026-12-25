@@ -1,0 +1,17 @@
+#1798204944930 FlamedYou2 OK in 0.00s
+FlamedYou2	reroll	false	chg	nil	saved	potion:15:2=6,potion:20:2=3,potion:120:2=1	perk	nil	fin	0	placed	24	hot	true
+
+#1798204944930 Lightning_God121 OK in 0.00s
+Lightning_God121	reroll	false	chg	nil	saved	potion:10:2=4,potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1	perk	nil	fin	19	placed	40	hot	false
+
+#1798204944930 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	reroll	false	chg	2	saved	potion:10:2=4,potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1	perk	nil	fin	0	placed	23	hot	false
+
+#1798204944930 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	reroll	false	chg	nil	saved	potion:10:2=2,potion:15:2=9,potion:20:2=2,potion:30:2=1,potion:120:2=1	perk	nil	fin	16	placed	194	hot	true
+
+#1798204944930 o_oFlame3 OK in 0.00s
+o_oFlame3	reroll	false	chg	nil	saved	potion:15:2=6,potion:20:2=3,potion:120:2=1	perk	nil	fin	13	placed	35	hot	true
+
+#1798204944930 trashgame6o9 OK in 0.00s
+trashgame6o9	reroll	false	chg	nil	saved	potion:10:2=4,potion:15:2=12,potion:20:2=4,potion:120:2=1	perk	nil	fin	14	placed	32	hot	false
