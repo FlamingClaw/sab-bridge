@@ -1,0 +1,46 @@
+#1798206698544 FlamedYou2 ERROR in 0.00s
+ERROR: cmd1798206698544:5: attempt to index function with 'on'
+loadstring:471
+cmd1798206698544:5
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798206698544 Lightning_God121 ERROR in 0.00s
+ERROR: cmd1798206698544:5: attempt to index function with 'on'
+loadstring:471
+cmd1798206698544:5
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798206698544 PINKYSAYSG ERROR in 0.00s
+ERROR: cmd1798206698544:5: attempt to index function with 'on'
+loadstring:471
+cmd1798206698544:5
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798206698544 Trashgame6o9o ERROR in 0.00s
+ERROR: cmd1798206698544:5: attempt to index function with 'on'
+loadstring:471
+cmd1798206698544:5
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798206698544 o_oFlame3 ERROR in 0.00s
+ERROR: cmd1798206698544:5: attempt to index function with 'on'
+loadstring:471
+cmd1798206698544:5
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798206698544 trashgame6o9 ERROR in 0.00s
+ERROR: cmd1798206698544:5: attempt to index function with 'on'
+loadstring:471
+cmd1798206698544:5
+loadstring:471
+loadstring:471 function runCmd
