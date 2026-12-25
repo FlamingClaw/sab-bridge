@@ -1,4 +1,4 @@
---id:1798232363490
+--id:1798232406170
 --to:FlamedYou2,PINKYSAYSG
 local G=getgenv() local O,T,S=G.DWO,G.SAB_TEAM,G.SAB local LP=game.Players.LocalPlayer local now=os.time() local m=(now-O.t0)/60
 local free=0 local a={} for id,e in pairs(O.ids) do local k=e.n a[k]=a[k] or {placed=0,run=0,done=0,secs=0,full=0,tf=0,main=0} local x=a[k] if not e.old then x.placed=x.placed+1 end if now-e.last<=3 then x.run=x.run+1 elseif not e.old then x.done=x.done+1 x.secs=x.secs+(e.last-e.t) end if e.full and not e.old then x.full=x.full+1 x.tf=x.tf+(e.full-e.t) end if e.main and not e.old then x.main=x.main+1 end end
