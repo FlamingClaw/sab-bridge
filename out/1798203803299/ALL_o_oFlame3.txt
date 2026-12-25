@@ -1,0 +1,29 @@
+#1798203803299 FlamedYou2 OK in 0.13s
+x
+DinoNuggetButter/=1 FrostedAnimalCookieButter/=103 FrostedAnimalCookieButter/Golden=6 FruityCerealButter/=1 MooncakeButter/=10 MooncakeButter/Choco=1 MooncakeButter/Golden=26 RainbowBeltButter/=1 SmoresButter/=1 st:MooncakeButter/=199
+chg	nil	weather	nil
+
+#1798203803299 Lightning_God121 OK in 0.13s
+x
+DinoNuggetButter/Golden=1 FrostedAnimalCookieButter/=84 FrostedAnimalCookieButter/Choco=2 FrostedAnimalCookieButter/Golden=5 FruityCerealButter/=1 MooncakeButter/=30 MooncakeButter/Brûlée=2 MooncakeButter/Choco=2 MooncakeButter/Golden=21 RainbowBeltButter/=1 SmoresButter/=1 st:MooncakeButter/=126
+chg	nil	weather	nil
+
+#1798203803299 PINKYSAYSG OK in 0.13s
+x
+DinoNuggetButter/=1 FrostedAnimalCookieButter/=91 FrostedAnimalCookieButter/Brûlée=1 FrostedAnimalCookieButter/Choco=1 FrostedAnimalCookieButter/Golden=5 FruityCerealButter/=1 MooncakeButter/=16 MooncakeButter/Choco=4 MooncakeButter/Golden=28 RainbowBeltButter/=1 SmoresButter/=1 st:MooncakeButter/=145
+chg	2	weather	nil
+
+#1798203803299 Trashgame6o9o OK in 1.20s
+stopped luck	100	gp	nil	gl	nil	want restored	true
+DinoNuggetButter/=1 FrostedAnimalCookieButter/=98 FrostedAnimalCookieButter/Golden=5 FruityCerealButter/=1 MooncakeButter/=23 MooncakeButter/Brûlée=2 MooncakeButter/Choco=2 MooncakeButter/Golden=16 RainbowBeltButter/=1 SmoresButter/=1 st:MooncakeButter/=137
+chg	nil	weather	nil
+
+#1798203803299 o_oFlame3 OK in 0.13s
+x
+FrostedAnimalCookieButter/=108 FrostedAnimalCookieButter/Brûlée=2 FrostedAnimalCookieButter/Choco=16 FrostedAnimalCookieButter/Golden=6 st:DinoNuggetButter/=1 st:DinoNuggetButter/Golden=1 st:FrostedAnimalCookieButter/=131 st:FruityCerealButter/Choco=1 st:MooncakeButter/=567 st:MooncakeButter/Brûlée=8 st:MooncakeButter/Choco=25 st:MooncakeButter/Golden=27 st:RainbowBeltButter/=1 st:SmoresButter/=1
+chg	nil	weather	nil
+
+#1798203803299 trashgame6o9 OK in 0.13s
+x
+DinoNuggetButter/=1 FrostedAnimalCookieButter/=101 FrostedAnimalCookieButter/Choco=1 FrostedAnimalCookieButter/Golden=9 FruityCerealButter/=1 MooncakeButter/=22 MooncakeButter/Golden=12 RainbowBeltButter/=1 RainbowBeltButter/Golden=1 SmoresButter/Golden=1 st:MooncakeButter/=155
+chg	nil	weather	nil
