@@ -1,0 +1,89 @@
+#1798203737868 FlamedYou2 OK in 0.00s
+FlamedYou2	n	2	dead	33433	->	33131	rate/min	-69.4	len	68454	heap	75	function=30167 number=3418 table=920 thread=33949
+   	30092	+-491	Players.FlamedYou2.PlayerScripts.LocalScript
+   	2289	+136	yers.FlamedYou2.PlayerScripts.LocalScript.ToppingCullHandler
+   	254	+49	medYou2.PlayerScripts.LocalScript.SettingsHandler.HourTimers
+   	199	+0	execenv
+   	67	+0	Players.FlamedYou2.PlayerScripts.RbxCharacterSounds
+   	53	+0	Players.FlamedYou2.PlayerScripts.LocalScript.TopbarIcon
+   	39	+0	Players.FlamedYou2.PlayerScripts.PlayerModule.CameraModule
+   	36	+0	layers.FlamedYou2.PlayerScripts.LocalScript.ShopHandler.Util
+   	24	+0	ayers.FlamedYou2.PlayerScripts.LocalScript.ShopHandler.Modal
+   	18	+0	lamedYou2.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+   	16	+0	layerScripts.PlayerModule.CameraModule.ZoomController.Popper
+   	11	+0	Players.FlamedYou2.PlayerScripts.LocalScript.JoinQueue
+
+#1798203737868 Lightning_God121 OK in 0.00s
+Lightning_God121	n	2	dead	32680	->	31515	rate/min	-267.1	len	78980	heap	56	function=28783 number=16820 table=925 thread=32452
+   	28428	+-1376	Players.Lightning_God121.PlayerScripts.LocalScript
+   	2257	+136	ightning_God121.PlayerScripts.LocalScript.ToppingCullHandler
+   	314	+70	_God121.PlayerScripts.LocalScript.SettingsHandler.HourTimers
+   	216	+2	execenv
+   	62	+0	Players.Lightning_God121.PlayerScripts.RbxCharacterSounds
+   	55	+0	layers.Lightning_God121.PlayerScripts.LocalScript.TopbarIcon
+   	36	+0	.Lightning_God121.PlayerScripts.LocalScript.ShopHandler.Util
+   	27	+0	ers.Lightning_God121.PlayerScripts.PlayerModule.CameraModule
+   	25	+0	1.PlayerScripts.LocalScript.SettingsHandler.WaxTracker.Panel
+   	24	+0	Lightning_God121.PlayerScripts.LocalScript.ShopHandler.Modal
+   	21	+0	ng_God121.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+   	15	+0	Players.Lightning_God121.PlayerScripts.LocalScript.JoinQueue
+
+#1798203737868 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	n	2	dead	32649	->	32233	rate/min	-95.6	len	68106	heap	61	function=29104 number=5012 table=920 thread=33070
+   	29155	+-607	Players.PINKYSAYSG.PlayerScripts.LocalScript
+   	2244	+138	yers.PINKYSAYSG.PlayerScripts.LocalScript.ToppingCullHandler
+   	322	+49	KYSAYSG.PlayerScripts.LocalScript.SettingsHandler.HourTimers
+   	203	+0	execenv
+   	66	+0	Players.PINKYSAYSG.PlayerScripts.RbxCharacterSounds
+   	55	+0	Players.PINKYSAYSG.PlayerScripts.LocalScript.TopbarIcon
+   	36	+0	layers.PINKYSAYSG.PlayerScripts.LocalScript.ShopHandler.Util
+   	35	+0	Players.PINKYSAYSG.PlayerScripts.PlayerModule.CameraModule
+   	25	+0	G.PlayerScripts.LocalScript.SettingsHandler.WaxTracker.Panel
+   	24	+0	ayers.PINKYSAYSG.PlayerScripts.LocalScript.ShopHandler.Modal
+   	21	+0	INKYSAYSG.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+   	9	+0	layerScripts.PlayerModule.CameraModule.ZoomController.Popper
+
+#1798203737868 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	n	2	dead	34654	->	34083	rate/min	-131.5	len	75857	heap	59	function=30968 number=9063 table=920 thread=34906
+   	31026	+-746	Players.Trashgame6o9o.PlayerScripts.LocalScript
+   	2186	+128	s.Trashgame6o9o.PlayerScripts.LocalScript.ToppingCullHandler
+   	331	+47	ame6o9o.PlayerScripts.LocalScript.SettingsHandler.HourTimers
+   	204	+0	execenv
+   	68	+0	Players.Trashgame6o9o.PlayerScripts.RbxCharacterSounds
+   	54	+0	Players.Trashgame6o9o.PlayerScripts.LocalScript.TopbarIcon
+   	41	+0	layers.Trashgame6o9o.PlayerScripts.PlayerModule.CameraModule
+   	36	+-4	ers.Trashgame6o9o.PlayerScripts.LocalScript.ShopHandler.Util
+   	25	+0	o.PlayerScripts.LocalScript.SettingsHandler.WaxTracker.Panel
+   	24	+0	rs.Trashgame6o9o.PlayerScripts.LocalScript.ShopHandler.Modal
+   	21	+0	hgame6o9o.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+   	15	+0	layerScripts.PlayerModule.CameraModule.ZoomController.Popper
+
+#1798203737868 o_oFlame3 OK in 0.00s
+o_oFlame3	n	2	dead	70127	->	70537	rate/min	93.4	len	127786	heap	112	function=53094 number=2414 table=920 thread=71358
+   	67383	+220	Players.o_oFlame3.PlayerScripts.LocalScript
+   	2287	+137	ayers.o_oFlame3.PlayerScripts.LocalScript.ToppingCullHandler
+   	321	+49	oFlame3.PlayerScripts.LocalScript.SettingsHandler.HourTimers
+   	204	+1	execenv
+   	68	+0	Players.o_oFlame3.PlayerScripts.RbxCharacterSounds
+   	55	+0	Players.o_oFlame3.PlayerScripts.LocalScript.TopbarIcon
+   	38	+0	Players.o_oFlame3.PlayerScripts.PlayerModule.CameraModule
+   	36	+0	Players.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.Util
+   	25	+0	3.PlayerScripts.LocalScript.SettingsHandler.WaxTracker.Panel
+   	24	+0	layers.o_oFlame3.PlayerScripts.LocalScript.ShopHandler.Modal
+   	21	+0	o_oFlame3.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+   	20	+-3	Players.o_oFlame3.PlayerScripts.LocalScript.JoinQueue
+
+#1798203737868 trashgame6o9 OK in 0.00s
+trashgame6o9	n	2	dead	68686	->	68482	rate/min	-46.9	len	129309	heap	117	number=7109 function=51915 table=920 thread=69365
+   	65502	+-410	Players.trashgame6o9.PlayerScripts.LocalScript
+   	2117	+131	rs.trashgame6o9.PlayerScripts.LocalScript.ToppingCullHandler
+   	368	+72	game6o9.PlayerScripts.LocalScript.SettingsHandler.HourTimers
+   	201	+0	execenv
+   	64	+0	Players.trashgame6o9.PlayerScripts.RbxCharacterSounds
+   	55	+0	Players.trashgame6o9.PlayerScripts.LocalScript.TopbarIcon
+   	35	+0	yers.trashgame6o9.PlayerScripts.LocalScript.ShopHandler.Util
+   	31	+0	Players.trashgame6o9.PlayerScripts.PlayerModule.CameraModule
+   	25	+0	9.PlayerScripts.LocalScript.SettingsHandler.WaxTracker.Panel
+   	23	+0	ers.trashgame6o9.PlayerScripts.LocalScript.ShopHandler.Modal
+   	20	+0	shgame6o9.PlayerScripts.LocalScript.ShopHandler.GamepadFocus
+   	6	+1	Workspace.trashgame6o9.Animate
