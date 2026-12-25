@@ -1,6 +1,4 @@
---id:1798203246939
---to:o_oFlame3,Trashgame6o9o
-local LP=game.Players.LocalPlayer local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM
-local a={} for i=math.max(1,#T.log-25),#T.log do a[#a+1]=T.log[i] end print(LP.Name,"v",T.version,"asked",T.gold and T.gold.asked,"ps",LP:GetAttribute("GoldenPulls")) print(table.concat(a,"\n"))
-local m={} for i=math.max(1,#SAB.logAll-70),#SAB.logAll do m[#m+1]=SAB.logAll[i] end print(table.concat(m,"\n"))
-local at={} for _,k in ipairs({"FinishCredits","FinishAllCredits","WaxBoostEnds","GuildPoints","FinishAllProduct"}) do at[#at+1]=k.."="..tostring(LP:GetAttribute(k)) end print(table.concat(at," "),"pts",T.clan.points)
+--id:1798203261435
+--to:o_oFlame3,Lightning_God121,PINKYSAYSG,Trashgame6o9o,trashgame6o9
+local G=getgenv() local T=G.SAB_TEAM for _,l in ipairs(T.log) do if l:find("LIMITED") or l:find("GIFT") then print("  T",l:sub(1,160)) end end
+for _,e in ipairs(G.SAB.logAll or {}) do local t=(type(e)=="table" and (e.t or "") or tostring(e)) if t:find("ChristmasTree") or t:find("Christmas Tree") or t:find("GIFT") then print("  C",t:sub(1,140)) end end print(B.me)
