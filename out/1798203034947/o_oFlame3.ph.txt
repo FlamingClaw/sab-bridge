@@ -1,0 +1,2217 @@
+--- PresentHandler
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.PresentHandler
+-- Decompile time: 9.66 ms
+
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local u36 = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PresentConfig"))
+local Panel = require(script:WaitForChild("Panel"))
+local Swap = require(script:WaitForChild("Swap"))
+local Countdown = require(script:WaitForChild("Countdown"))
+local JoinQueue = require(script.Parent:WaitForChild("JoinQueue"))
+local PresentAction = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PresentAction")
+local v1 = {}
+local u75 = {}
+
+local function clock(a1) -- Line: 50; upvalues: u36 (val); types: a1: number
+    local v1 = math.max(0, (math.floor(a1)))
+
+    if v1 <= u36.countdownSeconds then
+        return u36.clock(v1)
+    end
+
+    local v2 = v1 // 86400
+    local v3 = v1 % 86400 // 3600
+    local v4 = v1 % 3600 // 60
+
+    if v2 > 0 then
+        return (("%*d %*h"):format(v2, v3))
+    end
+
+    return (("%*h %*m"):format(v3, v4))
+end
+
+local function promptOpens(a1, a2, a3) -- Line: 68; types: a1: number, a2: number, a3: boolean
+    if a3 and a1 > 0 then
+        return "panel"
+    end
+
+    if a2 > 0 then
+        return "card"
+    end
+
+    return nil
+end
+
+local function countText(a1, a2) -- Line: 75; types: a1: number, a2: number
+    if a2 <= 0 then
+        return (("%* Regular Present%*"):format(a1, if a1 ~= 1 then "s" else ""))
+    end
+
+    if a1 <= a2 then
+        return (("%* Special Present%*"):format(a1, if a1 ~= 1 then "s" else ""))
+    end
+
+    return (("%* Special + %* Regular"):format(a2, a1 - a2))
+end
+
+local function paint(a1, a2) -- Line: 82; upvalues: LocalPlayer (val), u36 (val); types: a1: userdata, a2: number
+    local v1 = a1:GetAttribute("Count") or 0
+    local v2 = a1:GetAttribute("Special") or 0
+    local v3 = a1:GetAttribute("Extras") or 0
+    local v4 = (a1:GetAttribute("OwnerId")) == LocalPlayer.UserId
+    local v5 = u36.openTime() <= a2
+    local PresentsPrompt = a1:FindFirstChild("PresentsPrompt", true)
+
+    if PresentsPrompt and PresentsPrompt:IsA("ProximityPrompt") then
+        local v6
+        PresentsPrompt.Enabled = (if not v4 then
+            nil
+        else
+            if not v5 then
+                if not (v3 > 0) then nil else "card"
+            else
+                if not (v1 > 0) then if not (v3 > 0) then nil else "card" else "panel")
+            ~= nil
+        PresentsPrompt.ActionText = if v6 ~= "card" then "Open presents" else "Check presents"
+        PresentsPrompt.ObjectText = "Presents"
+    end
+
+    local Sign = a1:FindFirstChild("Sign")
+    local PileGui = Sign and Sign:FindFirstChild("PileGui")
+
+    if not PileGui then
+        return
+    end
+
+    PileGui.Enabled = v4 and (not v5 or v1 > 0)
+
+    if PileGui.Enabled and v5 then
+        PileGui.Title.Text = ("🎁 %*"):format(if v2 <= 0 then ("%* Regular Present%*"):format(v1, if v1 ~= 1 then "s" else "") else if not (v1 <= v2) then ("%* Special + %* Regular"):format(v2, v1 - v2) else ("%* Special Present%*"):format(v1, if v1 ~= 1 then "s" else ""))
+        PileGui.Countdown.Text = "Open me!"
+        PileGui.Countdown.Visible = true
+
+        return
+    end
+
+    if PileGui.Enabled then
+        local v7, v8, v9
+        local v10 = math.max(0, (math.floor((u36.shownLeft(a2)))))
+
+        if not (v10 <= u36.countdownSeconds) then
+            v4 = v10 // 86400
+            v9 = v10 % 86400 // 3600
+            local v11 = v10 % 3600 // 60
+            v8 = if not (v4 > 0) then ("%*h %*m"):format(v9, v11) else ("%*d %*h"):format(v4, v9)
+        else
+            v8 = u36.clock(v10)
+        end
+
+        local v12 = ("Opens in %*"):format(v8)
+        local Title_2 = PileGui.Title
+
+        if not (0 < v1 + v3) then
+            v7 = ("🎁 %*"):format(v12)
+        else
+            v9 = v1 + v3
+            v7 = ("🎁 %*"):format(if v2 <= 0 then ("%* Regular Present%*"):format(v9, if v9 ~= 1 then "s" else "") else if not (v9 <= v2) then ("%* Special + %* Regular"):format(v2, v9 - v2) else ("%* Special Present%*"):format(v9, if v9 ~= 1 then "s" else ""))
+        end
+
+        Title_2.Text = v7
+        PileGui.Countdown.Text = v12
+        PileGui.Countdown.Visible = 0 < v1 + v3
+    end
+end
+
+local function myPile(a1) -- Line: 121; upvalues: CollectionService (val), LocalPlayer (val); types: a1: userdata
+    local v1 = a1:FindFirstAncestorWhichIsA("Model")
+
+    while v1 do
+        if CollectionService:HasTag(v1, "ChristmasPresentPile") then
+            break
+        end
+
+        v1 = v1:FindFirstAncestorWhichIsA("Model")
+    end
+
+    if v1 and (v1:GetAttribute("OwnerId")) == LocalPlayer.UserId then
+        return v1
+    end
+
+    return nil
+end
+
+local function christmasMorning(a1)
+    -- Line: 132
+    -- upvalues: RunService (val), ReplicatedStorage (val), u36 (val)
+    -- types: a1: number
+    if RunService:IsStudio() and ReplicatedStorage:GetAttribute(u36.studioMorningAttribute) == true then
+        return true
+    end
+
+    local v1 = false
+
+    if u36.openTime() <= a1 then
+        v1 = a1 < u36.autoOpenAt
+    end
+
+    return v1
+end
+
+local function readyCount() -- Line: 138; upvalues: LocalPlayer (val), u36 (val)
+    local Attribute = LocalPlayer:GetAttribute(u36.readyAttribute)
+
+    if typeof(Attribute) == "number" then
+        return Attribute
+    end
+
+    return 0
+end
+
+local function startNudge()
+    -- Line: 145
+    -- upvalues: LocalPlayer (val), u36 (val), ReplicatedStorage (val), RunService (val), JoinQueue (val), Panel (val)
+    -- upvalues: PresentAction (val)
+    local PresentOpenGui = ((LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")):WaitForChild("PresentOpenGui")
+    local u13 = false
+    local ServerTimeNow = workspace:GetServerTimeNow()
+    local u22 = u36.openTime() <= ServerTimeNow
+
+    local function try()
+        -- Line: 151
+        -- upvalues: u22 (ref), ReplicatedStorage (upval), u36 (upval), u13 (ref), LocalPlayer (upval)
+        -- upvalues: RunService (upval), JoinQueue (upval), Panel (upval), PresentAction (upval), PresentOpenGui (val)
+        if not u22 and ReplicatedStorage:GetAttribute(u36.studioMorningAttribute) ~= true then
+            return
+        end
+
+        if not u13 then
+            local Attribute = LocalPlayer:GetAttribute(u36.readyAttribute)
+            local v1 = if typeof(Attribute) ~= "number" then 0 else Attribute
+
+            if not (v1 <= 0) then
+                local ServerTimeNow = workspace:GetServerTimeNow()
+
+                if not RunService:IsStudio()
+                    or ReplicatedStorage:GetAttribute(u36.studioMorningAttribute) ~= true then
+                    v1 = false
+
+                    if u36.openTime() <= ServerTimeNow then
+                        v1 = ServerTimeNow < u36.autoOpenAt
+                    end
+                else
+                    v1 = true
+                end
+
+                if v1 then
+                    u13 = true
+                    JoinQueue.request(
+                        "ChristmasPresents",
+                        {
+                            doneOnHide = true,
+                            open = function()
+                                -- Line: 157
+                                -- upvalues: LocalPlayer (upval), u36 (upval), JoinQueue (upval), Panel (upval)
+                                -- upvalues: PresentAction (upval)
+                                local Attribute = LocalPlayer:GetAttribute(u36.readyAttribute)
+
+                                if (if typeof(Attribute) ~= "number" then 0 else Attribute) <= 0 then
+                                    JoinQueue.done("ChristmasPresents")
+                                    return
+                                end
+
+                                Panel.open()
+
+                                task.spawn(function() -- Line: 167; upvalues: PresentAction (upval)
+                                    local success, err = pcall(function()
+                                        -- Line: 168
+                                        -- upvalues: PresentAction (upval)
+                                        return PresentAction:InvokeServer("nudged")
+                                    end)
+
+                                    if not success then
+                                        warn((("[PresentHandler] couldn't save the Christmas morning nudge: %*"):format(err)))
+                                    end
+                                end)
+                            end,
+                            shown = function() -- Line: 177; upvalues: PresentOpenGui (upval)
+                                return PresentOpenGui.Visible
+                            end,
+                        }
+                    )
+                end
+            end
+        end
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal(u36.readyAttribute)):Connect(try)
+    ;(ReplicatedStorage:GetAttributeChangedSignal(u36.studioMorningAttribute)):Connect(try)
+
+    task.spawn(function() -- Line: 188; upvalues: u36 (upval), u22 (ref), try (val)
+        local ServerTimeNow = workspace:GetServerTimeNow()
+
+        if u36.openTime() <= ServerTimeNow then
+            return
+        end
+
+        while true do
+            if not ((workspace:GetServerTimeNow()) < u36.openTime()) then
+                break
+            end
+
+            task.wait(1)
+        end
+
+        task.wait(u36.nudgeDelay)
+
+        u22 = true
+        try()
+    end)
+
+    try()
+end
+
+local function startBought() -- Line: 206; upvalues: LocalPlayer (val), u36 (val), Panel (val), JoinQueue (val)
+    local PresentOpenGui = ((LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")):WaitForChild("PresentOpenGui")
+    local u19 = LocalPlayer:GetAttribute(u36.boughtAttribute) or 0
+    local u20 = (-1 / 0)
+
+    ;(LocalPlayer:GetAttributeChangedSignal(u36.purchaseAttribute)):Connect(function()
+        -- Line: 211
+        -- upvalues: u20 (ref), Panel (upval)
+        u20 = os.clock()
+        task.wait(0.25)
+        Panel.open("bought")
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal(u36.boughtAttribute)):Connect(function()
+        -- Line: 220
+        -- upvalues: LocalPlayer (upval), u36 (upval), u19 (ref), u20 (ref), Panel (upval), JoinQueue (upval)
+        -- upvalues: PresentOpenGui (val)
+        local v1 = LocalPlayer:GetAttribute(u36.boughtAttribute) or 0
+        local v2 = u19 < v1
+        u19 = v1
+
+        if not v2 then
+            return
+        end
+
+        task.wait(5)
+
+        if not LocalPlayer:GetAttribute(u36.buyingAttribute)
+            and not (os.clock() - u20 < 10)
+            and not Panel.isOpen()
+            and not (Panel.count() <= 0) then
+            JoinQueue.request(
+                "ChristmasPresents",
+                {
+                    doneOnHide = true,
+                    open = function() -- Line: 234; upvalues: Panel (upval), JoinQueue (upval)
+                        if Panel.count() <= 0 then
+                            JoinQueue.done("ChristmasPresents")
+                            return
+                        end
+
+                        Panel.open("bought")
+                    end,
+                    shown = function() -- Line: 242; upvalues: PresentOpenGui (upval)
+                        return PresentOpenGui.Visible
+                    end,
+                }
+            )
+        end
+    end)
+end
+
+function v1.init(a1)
+    -- Line: 250
+    -- upvalues: startBought (val), Countdown (val), startNudge (val), Panel (val), Swap (val)
+    -- upvalues: ProximityPromptService (val), LocalPlayer (val), myPile (val), u36 (val), u75 (val), paint (val)
+    -- upvalues: CollectionService (val)
+    local err, success
+
+    for i, j in {["Robux presents"] = startBought, ["the timer"] = Countdown.init} do
+        task.spawn(function() -- Line: 252; upvalues: j (val), i (val)
+            local success, err = pcall(j)
+
+            if not success then
+                warn((("[PresentHandler] %* failed to start: %*"):format(i, err)))
+            end
+        end)
+    end
+
+    task.spawn(function() -- Line: 261; upvalues: startNudge (upval)
+        local success, err = pcall(startNudge)
+
+        if not success then
+            warn((("[PresentHandler] Christmas morning nudge failed to start: %*"):format(err)))
+        end
+    end)
+
+    for k, n in {Panel = Panel, Swap = Swap} do
+        success, err = pcall(n.init)
+
+        if not success then
+            warn((("[PresentHandler] %* failed to start: %*"):format(k, err)))
+        end
+    end
+
+    ProximityPromptService.PromptTriggered:Connect(function(a1, a2)
+        -- Line: 278
+        -- upvalues: LocalPlayer (upval), myPile (upval), u36 (upval), Panel (upval), Swap (upval)
+        if a2 == LocalPlayer and a1.Name == "PresentsPrompt" then
+            local v1
+            local v2 = myPile(a1)
+
+            if not v2 then
+                return
+            end
+
+            local v3 = v2:GetAttribute("Count") or 0
+            local v4 = v2:GetAttribute("Extras") or 0
+            local ServerTimeNow = workspace:GetServerTimeNow()
+
+            if (if not (u36.openTime() <= ServerTimeNow) then
+                if not (v4 > 0) then nil else "card"
+            else
+                if not (v3 > 0) then if not (v4 > 0) then nil else "card" else "panel")
+                == "panel" then
+                Panel.open()
+                return
+            end
+
+            if v1 == "card" then
+                Swap.open()
+            end
+        end
+    end)
+
+    ;(CollectionService:GetInstanceAddedSignal("ChristmasPresentPile")):Connect(function(a1)
+        -- Line: 293
+        -- upvalues: u75 (upval), paint (upval)
+        -- types: a1: userdata
+        u75[a1] = true
+        paint(a1, workspace:GetServerTimeNow())
+    end)
+
+    ;(CollectionService:GetInstanceRemovedSignal("ChristmasPresentPile")):Connect(function(a1)
+        -- Line: 299
+        -- upvalues: u75 (upval)
+        u75[a1] = nil
+    end)
+
+    for m, i5 in CollectionService:GetTagged("ChristmasPresentPile") do
+        u75[i5] = true
+        paint(i5, workspace:GetServerTimeNow())
+    end
+
+    task.spawn(function() -- Line: 307; upvalues: u75 (upval), paint (upval)
+        local ServerTimeNow, err, success
+
+        while true do
+            task.wait(1)
+
+            ServerTimeNow = workspace:GetServerTimeNow()
+
+            for i in u75 do
+                success, err = pcall(paint, i, ServerTimeNow)
+
+                if not success then
+                    warn((("[PresentHandler] sign update failed: %*"):format(err)))
+                end
+            end
+        end
+    end)
+end
+
+return v1
+--- Panel
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.PresentHandler.Panel
+-- Decompile time: 20.60 ms
+
+local ContextActionService = game:GetService("ContextActionService")
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local v1 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local PresentConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PresentConfig"))
+local Parent = script.Parent.Parent
+local Util = require((Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Gift = require(Parent.ShopHandler:WaitForChild("Gift"))
+local Buy = require((Parent.ShopHandler:WaitForChild("Presents")):WaitForChild("Buy"))
+local Odds = require(Parent.ShopHandler.Presents:WaitForChild("Odds"))
+local Hud = require((Parent:WaitForChild("GiftRevealHandler")):WaitForChild("Hud"))
+local u106 = require(script:WaitForChild("Box"))
+local Fx = require(script:WaitForChild("Fx"))
+local Beats = require(script:WaitForChild("Beats"))
+local Reveal = require(script:WaitForChild("Reveal"))
+local Reel = require(script:WaitForChild("Reel"))
+local Grid = require(script:WaitForChild("Grid"))
+local PresentOpenGui = v1:WaitForChild("PresentOpenGui")
+local u150 = PresentOpenGui:WaitForChild("Stage")
+local Tap = PresentOpenGui:WaitForChild("Tap")
+local Tabs = PresentOpenGui:WaitForChild("Tabs")
+local OpenButtons = PresentOpenGui:WaitForChild("OpenButtons")
+local Buy_2 = PresentOpenGui:WaitForChild("Buy")
+local EmptyLabel = PresentOpenGui:WaitForChild("EmptyLabel")
+local OddsButton = PresentOpenGui:WaitForChild("OddsButton")
+local Grid_2 = PresentOpenGui:WaitForChild("Grid")
+local ExitButton = PresentOpenGui:WaitForChild("ExitButton")
+local PresentAction = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PresentAction")
+local u196 = TweenInfo.new(0.25, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local u200 = Vector2.new(0.36, 0.36)
+local u201 = {}
+u201.free = Color3.fromRGB(255, 255, 255)
+u201.bought = Color3.fromRGB(150, 214, 255)
+local u212 = {free = "Regular", bought = "Special"}
+local u213 = {"Rays", "Glow", "Shadow", "BoxBack", "BoxFront"}
+local u223 = Color3.fromRGB(96, 90, 104)
+local u228 = Color3.new(1, 1, 1)
+local v2 = {}
+local u230 = "closed"
+local u231 = 0
+local u232 = "free"
+local u233 = {free = 0, bought = 0}
+local u234 = nil
+local u235 = 0
+local u236 = false
+local u237 = false
+local u238 = false
+local u239 = nil
+local u240 = nil
+
+local function left() -- Line: 108; upvalues: u233 (val)
+    return u233.free + u233.bought
+end
+
+local function invoke(a1, a2, a3)
+    -- Line: 112
+    -- upvalues: PresentAction (val)
+    -- types: a1: string, a2: string?, a3: number?
+    local success, err = pcall(function() -- Line: 113; upvalues: PresentAction (upval), a1 (val), a2 (val), a3 (val)
+        return PresentAction:InvokeServer(a1, a2, a3)
+    end)
+
+    if not success then
+        warn((("[PresentHandler] presents %* failed: %*"):format(a1, err)))
+        return nil
+    end
+
+    if type(err) == "table" then
+        return err
+    end
+
+    return nil
+end
+
+local function tellBoosts() -- Line: 126; upvalues: u235 (ref), Util (val), u236 (ref)
+    if u235 > 0 then
+        Util.alert(if u235 ~= 1 then ("%* x99 Luck Rolls are waiting on your lever!"):format(u235) else "Your x99 Luck Roll is waiting on your lever!")
+    end
+
+    if u236 then
+        Util.alert("Your potion is on!")
+    end
+
+    u235 = 0
+    u236 = false
+end
+
+local function ask(a1)
+    -- Line: 139
+    -- upvalues: invoke (val), u232 (ref), u233 (val), u235 (ref), u236 (ref)
+    -- types: a1: number
+    local v1 = invoke("open", u232, a1)
+    local result = if not v1 then nil else if not v1.ok then nil else v1.result
+
+    if result then
+        u233.free = result.left
+        u233.bought = result.leftBought
+
+        for i, j in result.rewards do
+            if j.kind == "goldenpull" then
+                u235 = u235 + j.amount
+            elseif j.kind == "potion" and not j.saved then
+                u236 = true
+            end
+        end
+    end
+
+    return if not result then nil else if not (0 < result.count) then nil else result,
+        v1 and v1.text
+            or result and result.text or "Your presents got stuck, try again in a moment!"
+end
+
+local function emptyText() -- Line: 160; upvalues: LocalPlayer (val), PresentConfig (val)
+    local v1 = LocalPlayer:GetAttribute(PresentConfig.todayAttribute) or 0
+
+    if v1 <= 0 then
+        return "All opened!"
+    end
+
+    if #PresentConfig.dailyAt <= v1 then
+        return (("Play today to get up to %*!"):format(v1))
+    end
+
+    return (("Play today to get %* more!"):format(v1))
+end
+
+local function paint()
+    -- Line: 168
+    -- upvalues: u230 (ref), u233 (val), u232 (ref), Tabs (val), u212 (val), u238 (ref), u237 (ref), Buy_2 (val)
+    -- upvalues: u239 (ref), OpenButtons (val), EmptyLabel (val), LocalPlayer (val), PresentConfig (val)
+    -- upvalues: OddsButton (val), u150 (val), ExitButton (val), u223 (val), u228 (val), Grid_2 (val)
+    local TextLabel_3, v1, v2, v3, v4, v5
+    local v6 = true
+
+    if u230 ~= "waiting" then
+        v6 = u230 == "dropping"
+    end
+
+    local v7 = u233[u232]
+    local v8 = false
+
+    if u230 == "waiting" then
+        v8 = v7 > 0
+    end
+
+    Tabs.Visible = v6 or u230 == "playing"
+    local v9 = nil
+    local v10 = nil
+
+    for i, j in u212, v9, v10 do
+        v4 = Tabs[j]
+        v1 = i == u232
+
+        if not v1 then
+            v1 = v6
+
+            if v1 then
+                v1 = true
+
+                if i ~= "free" then
+                    v1 = u238 or 0 < u233.bought
+                end
+            end
+        end
+
+        v4.Visible = v1
+        v2 = if not v5 then 0.86 else 1
+        v4.UIScale.Scale = v2
+        v4.Dim.Visible = not v5
+        TextLabel_3 = v4.Face.TextLabel
+
+        if not v6 then
+            v2 = ("%* Present"):format(j)
+        else
+            v3 = u233[i]
+            v2 = ("%* %*"):format(j, v3)
+        end
+
+        TextLabel_3.Text = v2
+    end
+
+    local v11 = false
+
+    if u230 == "waiting" then
+        v11 = false
+
+        if u232 == "bought" then
+            v11 = u238 and (u237 or v7 <= 0)
+        end
+    end
+
+    if v11 and not Buy_2.Visible then
+        u239()
+    end
+
+    Tabs.Plus.Visible = v6 and u238 and 0 < u233.bought
+    Buy_2.Visible = v11
+    OpenButtons.Visible = v8 and not v11
+    OpenButtons.Many.Visible = v7 > 1
+    OpenButtons.Many.Face.TextLabel.Text = ("Open %*"):format((math.min(v7, 10)))
+    v10 = false
+
+    if u230 == "waiting" then
+        v10 = false
+
+        if u232 == "free" then
+            v10 = v7 <= 0
+        end
+    end
+
+    EmptyLabel.Visible = v10
+    v11 = LocalPlayer:GetAttribute(PresentConfig.todayAttribute) or 0
+    EmptyLabel.Text = if not (v11 <= 0) then
+        if not (#PresentConfig.dailyAt <= v11) then
+            ("Play today to get %* more!"):format(v11)
+        else
+            ("Play today to get up to %*!"):format(v11)
+    else
+        "All opened!"
+    OddsButton.Visible = v6
+    u150.TapLabel.Visible = u230 == "shown"
+    u150.TapLabel.Text = if not (0 < u233.free + u233.bought) then
+        "Tap to finish"
+    else
+        "Tap for the next one"
+    v10 = false
+
+    if u230 ~= "playing" then
+        v10 = u230 ~= "grid"
+    end
+
+    ExitButton.Visible = v10
+    v8 = v6
+
+    if v8 then
+        v8 = false
+
+        if u232 == "free" then
+            v8 = v7 <= 0
+        end
+    end
+
+    v10 = if not v8 then u228 else u223
+    u150.BoxBack.ImageColor3 = v10
+    v10 = if not v8 then u228 else u223
+    u150.BoxFront.ImageColor3 = v10
+
+    if u230 == "landed" then
+        Grid_2.Buttons.More.Visible = v7 > 0
+        Grid_2.Buttons.More.Face.TextLabel.Text = ("Open %* more"):format((math.min(v7, 10)))
+    end
+end
+
+local function setState(a1) -- Line: 215; upvalues: u230 (ref), u231 (ref), paint (val); types: a1: string
+    u230 = a1
+    u231 = os.clock()
+
+    paint()
+end
+
+local function showBig(a1)
+    -- Line: 221
+    -- upvalues: u213 (val), u150 (val), TweenService (val), PresentOpenGui (val), u196 (val)
+    -- types: a1: boolean
+    for i, j in u213 do
+        u150[j].Visible = a1
+    end
+
+    TweenService:Create(
+        PresentOpenGui,
+        u196,
+        {BackgroundTransparency = if not a1 then 0.06 else 0.25}
+    ):Play()
+end
+
+local function close()
+    -- Line: 231
+    -- upvalues: u230 (ref), u231 (ref), paint (val), ContextActionService (val), Util (val), PresentOpenGui (val)
+    -- upvalues: invoke (val), u235 (ref), u236 (ref), TweenService (val), u196 (val), u150 (val), Grid (val)
+    -- upvalues: u234 (ref), Fx (val), Reveal (val), Reel (val), Hud (val), GuiService (val)
+    if u230 == "closed" then
+        return
+    end
+
+    u230 = "closed"
+    u231 = os.clock()
+
+    paint()
+    ContextActionService:UnbindAction("PresentOpenTap")
+    Util.releaseGamepad(PresentOpenGui)
+    task.spawn(invoke, "ready")
+
+    if u235 > 0 then
+        Util.alert(if u235 ~= 1 then ("%* x99 Luck Rolls are waiting on your lever!"):format(u235) else "Your x99 Luck Roll is waiting on your lever!")
+    end
+
+    if u236 then
+        Util.alert("Your potion is on!")
+    end
+
+    u235 = 0
+    u236 = false
+    local v1 = TweenService:Create(
+        PresentOpenGui,
+        u196,
+        {BackgroundTransparency = 1}
+    )
+    u150.Visible = false
+
+    Grid.hide()
+
+    v1.Completed:Once(function()
+        -- Line: 246
+        -- upvalues: u230 (upval), PresentOpenGui (upval), u234 (upval), Fx (upval), Reveal (upval), Reel (upval)
+        if u230 ~= "closed" then
+            return
+        end
+
+        PresentOpenGui.Visible = false
+
+        if u234 then
+            u234:Disconnect()
+
+            u234 = nil
+        end
+
+        Fx.reset()
+        Reveal.clear()
+        Reel.clear()
+    end)
+
+    v1:Play()
+    Hud.show()
+
+    GuiService.TouchControlsEnabled = true
+end
+
+local function loadReel() -- Line: 266; upvalues: u232 (ref), Odds (val), u230 (ref), Reel (val)
+    local v1 = u232
+    local v2 = Odds.get()
+
+    if v2 and u230 ~= "closed" and u232 == v1 then
+        Reel.load(v2[v1])
+    end
+end
+
+local function drop()
+    -- Line: 276
+    -- upvalues: Grid (val), showBig (val), u230 (ref), u231 (ref), paint (val), u106 (val), u232 (ref), Fx (val)
+    -- upvalues: u201 (val), Beats (val), u233 (val), Reveal (val)
+    Grid.hide()
+    showBig(true)
+
+    u230 = "dropping"
+    u231 = os.clock()
+
+    paint()
+    u106.setSpecial(u232 == "bought")
+    Fx.setBase(u201[u232])
+    Fx.setLight(0)
+    Fx.setPower(0)
+    u106.reset()
+
+    u106.drop(function()
+        -- Line: 285
+        -- upvalues: Beats (upval), Fx (upval), u232 (upval), u233 (upval), Reveal (upval), u230 (upval), u231 (upval)
+        -- upvalues: paint (upval)
+        Beats.land()
+        Fx.shake(0.012)
+        Fx.punch(0.3)
+
+        if u232 == "bought" and 0 < u233.bought then
+            Reveal.glitter()
+        end
+
+        if u230 == "dropping" then
+            u230 = "waiting"
+            u231 = os.clock()
+
+            paint()
+        end
+    end)
+end
+
+local function openOne()
+    -- Line: 300
+    -- upvalues: u230 (ref), u231 (ref), paint (val), Reveal (val), ask (val), Reel (val), u232 (ref), loadReel (val)
+    -- upvalues: Util (val), u233 (val), close (val)
+    u230 = "playing"
+    u231 = os.clock()
+
+    paint()
+
+    local u5 = "Your presents got stuck, try again in a moment!"
+    local play = Reveal.play
+    local v1 = u232 == "bought"
+
+    if not play(
+        function() -- Line: 304; upvalues: u5 (ref), ask (upval), Reel (upval)
+            local v1, v2 = ask(1)
+            u5 = v2
+            local v3 = v1
+
+            if v3 then
+                if v3.odds then
+                    Reel.setOdds(v3.odds)
+                end
+            end
+
+            v1 = v3
+
+            if v1 then
+                v1 = v3.prizes[1]
+            end
+
+            return v1
+        end,
+        v1
+    ) then
+        Util.alert(u5)
+
+        if not (0 < u233.free + u233.bought) then
+            close()
+        else
+            u230 = "waiting"
+            u231 = os.clock()
+
+            paint()
+        end
+    else
+        u230 = "shown"
+        u231 = os.clock()
+
+        paint()
+        task.spawn(loadReel)
+    end
+end
+
+local function openMany()
+    -- Line: 331
+    -- upvalues: u233 (val), u232 (ref), u230 (ref), u231 (ref), paint (val), Odds (val), ask (val), Util (val)
+    -- upvalues: drop (val), close (val), showBig (val), Grid (val), Grid_2 (val)
+    local v1 = math.min(u233[u232], 10)
+
+    if v1 <= 0 then
+        return
+    end
+
+    u230 = "grid"
+    u231 = os.clock()
+
+    paint()
+
+    local v2 = u232
+    local v3 = Odds.get()
+    local v4, v5 = ask(v1)
+
+    if v4 and v3 then
+        showBig(false)
+        Grid.play(v2 == "bought", v4.prizes, v3[v2])
+        task.wait(0.35)
+
+        u230 = "landed"
+        u231 = os.clock()
+
+        paint()
+
+        Grid_2.Buttons.Visible = true
+        Util.focusGamepad(if not Grid_2.Buttons.More.Visible then Grid_2.Buttons.Done else Grid_2.Buttons.More)
+
+        return
+    end
+
+    Util.alert(v5)
+
+    if 0 < u233.free + u233.bought then
+        drop()
+        return
+    end
+
+    close()
+end
+
+local function nextPresent()
+    -- Line: 361
+    -- upvalues: u233 (val), close (val), u232 (ref), loadReel (val), u230 (ref), u231 (ref), paint (val), u106 (val)
+    -- upvalues: Reveal (val), drop (val)
+    if u233.free + u233.bought <= 0 then
+        close()
+        return
+    end
+
+    if u233[u232] <= 0 then
+        u232 = if u232 ~= "free" then "free" else "bought"
+        task.spawn(loadReel)
+    end
+
+    u230 = "dropping"
+    u231 = os.clock()
+
+    paint()
+    u106.leave()
+    Reveal.clear(true)
+
+    if u230 == "dropping" then
+        drop()
+    end
+end
+
+local function show(a1)
+    -- Line: 383
+    -- upvalues: u230 (ref), u232 (ref), u237 (ref), paint (val), drop (val), loadReel (val)
+    -- types: a1: string
+    if u230 ~= "waiting" and u230 ~= "dropping" then
+        return
+    end
+
+    local v1 = u232 ~= a1
+    u232 = a1
+    u237 = false
+
+    if not v1 then
+        paint()
+        return
+    end
+
+    drop()
+    task.spawn(loadReel)
+end
+
+local function askBuy() -- Line: 401; upvalues: u238 (ref), Buy (val), u230 (ref), paint (val)
+    u238 = Buy.allowed()
+
+    if u230 ~= "closed" then
+        paint()
+    end
+end
+
+local function tap()
+    -- Line: 409
+    -- upvalues: u230 (ref), u233 (val), u232 (ref), Buy_2 (val), openOne (val), Reveal (val), Grid (val), u231 (ref)
+    -- upvalues: nextPresent (val)
+    if u230 == "waiting" then
+        if 0 < u233[u232] and not Buy_2.Visible then
+            task.spawn(openOne)
+            return
+        end
+
+        return
+    end
+
+    if u230 == "playing" then
+        Reveal.tap()
+        return
+    end
+
+    if u230 == "grid" then
+        Grid.tap()
+        return
+    end
+
+    if u230 == "shown" and 0.6 <= os.clock() - u231 then
+        task.spawn(nextPresent)
+    end
+end
+
+local function sync()
+    -- Line: 424
+    -- upvalues: u230 (ref), u233 (val), LocalPlayer (val), PresentConfig (val), paint (val)
+    if u230 ~= "playing" and u230 ~= "grid" then
+        u233.free = LocalPlayer:GetAttribute(PresentConfig.freeAttribute) or 0
+        u233.bought = LocalPlayer:GetAttribute(PresentConfig.boughtAttribute) or 0
+
+        if u230 ~= "closed" then
+            paint()
+        end
+    end
+end
+
+function v2.count() -- Line: 435; upvalues: LocalPlayer (val), PresentConfig (val)
+    return (LocalPlayer:GetAttribute(PresentConfig.freeAttribute) or 0)
+        + (LocalPlayer:GetAttribute(PresentConfig.boughtAttribute) or 0)
+end
+
+function v2.canBuy() -- Line: 440; upvalues: u238 (ref)
+    return u238
+end
+
+function v2.isOpen() -- Line: 444; upvalues: u230 (ref)
+    return u230 ~= "closed"
+end
+
+function v2.open(a1)
+    -- Line: 450
+    -- upvalues: u230 (ref), u233 (val), LocalPlayer (val), PresentConfig (val), paint (val), u232 (ref), u237 (ref)
+    -- upvalues: drop (val), loadReel (val), Util (val), u238 (ref), askBuy (val), invoke (val), Fx (val), Reveal (val)
+    -- upvalues: Grid (val), u150 (val), PresentOpenGui (val), Hud (val), GuiService (val), u234 (ref), RunService (val)
+    -- upvalues: u106 (val), ContextActionService (val), u240 (ref), Buy_2 (val), close (val), openMany (val)
+    -- upvalues: Tabs (val), u212 (val), tap (val)
+    -- types: a1: string?
+    if u230 ~= "playing" and u230 ~= "grid" then
+        u233.free = LocalPlayer:GetAttribute(PresentConfig.freeAttribute) or 0
+        u233.bought = LocalPlayer:GetAttribute(PresentConfig.boughtAttribute) or 0
+
+        if u230 ~= "closed" then
+            paint()
+        end
+    end
+
+    if u230 ~= "closed" then
+        if a1 then
+            if u230 ~= "waiting" and u230 ~= "dropping" then
+                return
+            end
+
+            local v1 = u232 ~= a1
+            u232 = a1
+            u237 = false
+
+            if not v1 then
+                paint()
+                return
+            end
+
+            drop()
+            task.spawn(loadReel)
+        end
+
+        return
+    end
+
+    if Util.blocked() then
+        return
+    end
+
+    if u233.free + u233.bought <= 0
+        and (workspace:GetServerTimeNow()) < PresentConfig.openTime() then
+        return
+    end
+
+    u232 = a1
+        or (if 0 < u233.bought then
+            "bought"
+        else
+            if not (u233.free <= 0) then "free" else if not u238 then "free" else "bought")
+    u237 = false
+
+    task.spawn(askBuy)
+
+    if 0 < (LocalPlayer:GetAttribute(PresentConfig.readyAttribute) or 0) then
+        task.spawn(invoke, "nudged")
+    end
+
+    Fx.reset()
+    Reveal.clear()
+    Grid.hide()
+
+    u150.Visible = true
+    PresentOpenGui.BackgroundTransparency = 1
+    PresentOpenGui.Visible = true
+
+    Hud.hide()
+
+    GuiService.TouchControlsEnabled = false
+
+    if not u234 then
+        u234 = RunService.RenderStepped:Connect(function(a1)
+            -- Line: 482
+            -- upvalues: u106 (upval), Fx (upval), Reveal (upval)
+            u106.step(a1)
+            Fx.step(a1)
+            Reveal.step()
+        end)
+    end
+
+    local ButtonA = Enum.KeyCode.ButtonA
+    local ButtonB = Enum.KeyCode.ButtonB
+    local ButtonX = Enum.KeyCode.ButtonX
+    local ButtonY = Enum.KeyCode.ButtonY
+    local ButtonL1 = Enum.KeyCode.ButtonL1
+    local ButtonR1 = Enum.KeyCode.ButtonR1
+    local Space = Enum.KeyCode.Space
+
+    ContextActionService:BindActionAtPriority(
+        "PresentOpenTap",
+        function(a1, a2, a3)
+            -- Line: 490
+            -- upvalues: u240 (upval), PresentOpenGui (upval), u230 (upval), Buy_2 (upval), close (upval), u233 (upval)
+            -- upvalues: u232 (upval), openMany (upval), Tabs (upval), u212 (upval), u237 (upval), paint (upval)
+            -- upvalues: drop (upval), loadReel (upval), tap (upval)
+            if not u240.gui.Visible
+                and not PresentOpenGui.GiftPicker.Visible
+                and u230 ~= "landed" then
+                if Buy_2.Visible and a3.KeyCode == Enum.KeyCode.ButtonA then
+                    return Enum.ContextActionResult.Pass
+                end
+
+                if a2 ~= Enum.UserInputState.Begin then
+                    return Enum.ContextActionResult.Sink
+                end
+
+                if a3.KeyCode ~= Enum.KeyCode.ButtonB then
+                    if a3.KeyCode ~= Enum.KeyCode.ButtonY then
+                        if a3.KeyCode ~= Enum.KeyCode.ButtonX then
+                            local v1, v2
+
+                            if a3.KeyCode == Enum.KeyCode.ButtonL1 then
+                                v1 = if u232 ~= "free" then "free" else "bought"
+
+                                if Tabs[u212[v1]].Visible then
+                                    if u230 == "waiting" or u230 == "dropping" then
+                                        v2 = u232 ~= v1
+                                        u232 = v1
+                                        u237 = false
+
+                                        if v2 then
+                                            drop()
+                                            task.spawn(loadReel)
+                                        else
+                                            paint()
+                                        end
+                                    end
+                                end
+                            elseif a3.KeyCode ~= Enum.KeyCode.ButtonR1 then
+                                tap()
+                            else
+                                v1 = if u232 ~= "free" then "free" else "bought"
+
+                                if Tabs[u212[v1]].Visible then
+                                    if u230 == "waiting" or u230 == "dropping" then
+                                        v2 = u232 ~= v1
+                                        u232 = v1
+                                        u237 = false
+
+                                        if v2 then
+                                            drop()
+                                            task.spawn(loadReel)
+                                        else
+                                            paint()
+                                        end
+                                    end
+                                end
+                            end
+                        elseif u230 == "waiting" then
+                            task.spawn(u240.open, u232)
+                        end
+                    elseif u230 == "waiting" and 1 < u233[u232] and not Buy_2.Visible then
+                        task.spawn(openMany)
+                    end
+                elseif u230 ~= "playing" and u230 ~= "grid" then
+                    close()
+                end
+
+                return Enum.ContextActionResult.Sink
+            end
+
+            return Enum.ContextActionResult.Pass
+        end,
+        false,
+        3000,
+        ButtonA,
+        ButtonB,
+        ButtonX,
+        ButtonY,
+        ButtonL1,
+        ButtonR1,
+        Space
+    )
+
+    drop()
+    task.spawn(loadReel)
+end
+
+local function onPress(a1, a2) -- Line: 525; types: a1: userdata, a2: function
+    a1.InputBegan:Connect(function(a1) -- Line: 526; upvalues: a2 (val)
+        if a1.UserInputType == Enum.UserInputType.MouseButton1
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            a2(a1)
+        end
+    end)
+end
+
+function v2.init()
+    -- Line: 533
+    -- upvalues: PresentOpenGui (val), Reveal (val), Fx (val), u106 (val), u150 (val), Grid (val), u240 (ref)
+    -- upvalues: Odds (val), u239 (ref), Buy (val), Buy_2 (val), Gift (val), PresentConfig (val), u238 (ref), u230 (ref)
+    -- upvalues: paint (val), Util (val), close (val), Tap (val), u200 (val), tap (val), OpenButtons (val)
+    -- upvalues: openOne (val), openMany (val), u212 (val), Tabs (val), u232 (ref), u237 (ref), drop (val)
+    -- upvalues: loadReel (val), Grid_2 (val), OddsButton (val), ExitButton (val), LocalPlayer (val), sync (val)
+    -- upvalues: askBuy (val)
+    local v1
+    PresentOpenGui.Visible = false
+
+    Reveal.init(PresentOpenGui)
+    Fx.init(PresentOpenGui)
+    u106.init(u150.BoxBack, u150.BoxFront)
+    Grid.init(PresentOpenGui)
+
+    u240 = Odds.attach(PresentOpenGui)
+    u239 = Buy.attach(Buy_2, Gift.attach(PresentOpenGui))
+
+    task.spawn(function()
+        -- Line: 542
+        -- upvalues: PresentConfig (upval), u238 (upval), Buy (upval), u230 (upval), paint (upval)
+        while true do
+            if not ((workspace:GetServerTimeNow()) < PresentConfig.saleEndsAt + 20) then
+                break
+            end
+
+            u238 = Buy.allowed()
+
+            if u230 ~= "closed" then
+                paint()
+            end
+
+            task.wait(20)
+        end
+    end)
+
+    Util.registerExclusive(PresentOpenGui, close)
+
+    local function u42(a1) -- Line: 552; upvalues: u230 (upval), u150 (upval), u200 (upval), tap (upval)
+        if u230 ~= "waiting" then
+            tap()
+            return
+        end
+
+        local v1 = ((Vector2.new(a1.Position.X, a1.Position.Y))
+            - u150.AbsolutePosition)
+            / u150.AbsoluteSize
+            - Vector2.new(0.5, 0.5)
+        local v2 = math.abs(v1.X)
+
+        if not (u200.X < v2) then
+            v2 = math.abs(v1.Y)
+
+            if not (u200.Y < v2) then
+                tap()
+            end
+        end
+    end
+
+    Tap.InputBegan:Connect(function(a1) -- Line: 526; upvalues: u42 (val)
+        if a1.UserInputType == Enum.UserInputType.MouseButton1
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            u42(a1)
+        end
+    end)
+
+    local One = OpenButtons.One
+
+    local function u50() -- Line: 561; upvalues: u230 (upval), Util (upval), openOne (upval)
+        if u230 ~= "waiting" then
+            return
+        end
+
+        Util.click()
+        task.spawn(openOne)
+    end
+
+    One.InputBegan:Connect(function(a1) -- Line: 526; upvalues: u50 (val)
+        if a1.UserInputType == Enum.UserInputType.MouseButton1
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            u50(a1)
+        end
+    end)
+
+    local Many = OpenButtons.Many
+
+    local function u58() -- Line: 567; upvalues: u230 (upval), Util (upval), openMany (upval)
+        if u230 ~= "waiting" then
+            return
+        end
+
+        Util.click()
+        task.spawn(openMany)
+    end
+
+    Many.InputBegan:Connect(function(a1) -- Line: 526; upvalues: u58 (val)
+        if a1.UserInputType == Enum.UserInputType.MouseButton1
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            u58(a1)
+        end
+    end)
+
+    for i, j in u212 do
+        v1 = Tabs[j]
+
+        local function u151()
+            -- Line: 575
+            -- upvalues: i (val), u232 (upval), u237 (upval), Util (upval), u230 (upval), paint (upval), drop (upval)
+            -- upvalues: loadReel (upval)
+            if i == u232 and not u237 then
+                return
+            end
+
+            Util.click()
+
+            local v1 = i
+
+            if u230 ~= "waiting" and u230 ~= "dropping" then
+                return
+            end
+
+            local v2 = u232 ~= v1
+            u232 = v1
+            u237 = false
+
+            if not v2 then
+                paint()
+                return
+            end
+
+            drop()
+            task.spawn(loadReel)
+        end
+
+        v1.InputBegan:Connect(function(a1) -- Line: 526; upvalues: u151 (val)
+            if a1.UserInputType == Enum.UserInputType.MouseButton1
+                or a1.UserInputType == Enum.UserInputType.Touch then
+                u151(a1)
+            end
+        end)
+    end
+
+    local Plus = Tabs.Plus
+
+    local function u76()
+        -- Line: 583
+        -- upvalues: u230 (upval), Util (upval), u232 (upval), u237 (upval), paint (upval), drop (upval)
+        -- upvalues: loadReel (upval)
+        if u230 ~= "waiting" then
+            return
+        end
+
+        Util.click()
+
+        local v1 = false
+
+        if u232 == "bought" then
+            v1 = u237
+        end
+
+        local v2 = not v1
+
+        if u230 == "waiting" or u230 == "dropping" then
+            v1 = u232 ~= "bought"
+            u232 = "bought"
+            u237 = false
+
+            if v1 then
+                drop()
+                task.spawn(loadReel)
+            else
+                paint()
+            end
+        end
+
+        u237 = v2
+        paint()
+    end
+
+    Plus.InputBegan:Connect(function(a1) -- Line: 526; upvalues: u76 (val)
+        if a1.UserInputType == Enum.UserInputType.MouseButton1
+            or a1.UserInputType == Enum.UserInputType.Touch then
+            u76(a1)
+        end
+    end)
+
+    Grid_2.Buttons.More.Activated:Connect(function()
+        -- Line: 595
+        -- upvalues: u230 (upval), Util (upval), openMany (upval)
+        if u230 ~= "landed" then
+            return
+        end
+
+        Util.click()
+        task.spawn(openMany)
+    end)
+
+    Grid_2.Buttons.Done.Activated:Connect(function() -- Line: 601; upvalues: Util (upval), close (upval)
+        Util.click()
+        close()
+    end)
+
+    OddsButton.Activated:Connect(function() -- Line: 605; upvalues: Util (upval), u240 (upval), u232 (upval)
+        Util.click()
+        u240.open(u232)
+    end)
+
+    ExitButton.Activated:Connect(function() -- Line: 609; upvalues: Util (upval), close (upval)
+        Util.click()
+        close()
+    end)
+
+    ;(LocalPlayer:GetAttributeChangedSignal(PresentConfig.freeAttribute)):Connect(sync)
+    ;(LocalPlayer:GetAttributeChangedSignal(PresentConfig.boughtAttribute)):Connect(sync)
+    ;(LocalPlayer:GetAttributeChangedSignal(PresentConfig.todayAttribute)):Connect(sync)
+    ;(LocalPlayer:GetAttributeChangedSignal("PaidRandomRestricted")):Connect(askBuy)
+end
+
+return v2
+--- Swap
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.PresentHandler.Swap
+-- Decompile time: 7.92 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local v1 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local PrettyNumber = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PrettyNumber"))
+local PresentConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PresentConfig"))
+local Parent = script.Parent.Parent
+local Util = require((Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local Unwrap = require((Parent:WaitForChild("AdventHandler")):WaitForChild("Unwrap"))
+local PresentSwapGui = v1:WaitForChild("PresentSwapGui")
+local u81 = PresentSwapGui:WaitForChild("Card")
+local Reveal = PresentSwapGui:WaitForChild("Reveal")
+local RevealNote = PresentSwapGui:WaitForChild("RevealNote")
+local PresentAction = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PresentAction")
+local u103 = Color3.fromRGB(200, 45, 50)
+local u108 = Color3.fromRGB(255, 205, 80)
+local u113 = Color3.fromRGB(255, 214, 70)
+local u118 = TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local u119 = {}
+local u120 = nil
+local u121 = false
+local u122 = false
+local Position = Reveal.Position
+
+local function plural(a1, a2) -- Line: 61; upvalues: PrettyNumber (val); types: a1: number, a2: string
+    return (("%* %*%*"):format(PrettyNumber(a1), a2, if a1 ~= 1 then "s" else ""))
+end
+
+local function attribute(a1) -- Line: 65; upvalues: LocalPlayer (val); types: a1: string
+    local Attribute = LocalPlayer:GetAttribute(a1)
+
+    if type(Attribute) == "number" then
+        return Attribute
+    end
+
+    return 0
+end
+
+local function fill() -- Line: 72; upvalues: LocalPlayer (val), PresentConfig (val), PrettyNumber (val), u81 (val)
+    local v1, v2
+    local Attribute = LocalPlayer:GetAttribute("PresentsExtras")
+    local Attribute_2 = LocalPlayer:GetAttribute("PresentsKept")
+    local v3 = if type(Attribute_2) ~= "number" then 0 else Attribute_2
+    local Attribute_3 = LocalPlayer:GetAttribute("PresentsGingerbread")
+    local v4 = if type(Attribute_3) ~= "number" then 0 else Attribute_3
+    local v5 = #PresentConfig.dailyAt
+    local v6 = PresentConfig.fairCount((workspace:GetServerTimeNow()))
+    local v7 = if not (v3 > 0) then
+        if not (v3 > 0) then
+            ""
+        else
+            (" You keep your %*."):format((("%* present%*"):format(PrettyNumber(v3), if v3 ~= 1 then "s" else "")))
+    else
+        if v3 == v6 then
+            (" You keep %*: %* for each day so far."):format(("%* present%*"):format(PrettyNumber(v3), if v3 ~= 1 then "s" else ""), v5)
+        else
+            if not (v3 > 0) then
+                ""
+            else
+                (" You keep your %*."):format((("%* present%*"):format(PrettyNumber(v3), if v3 ~= 1 then "s" else "")))
+    v6 = if not (v4 > 0) then "" else (" and %* 🍪 Gingerbread"):format((PrettyNumber(v4)))
+    u81.Body.Text = ("Presents were meant to come a couple a day, not every hour.%*"):format(v7)
+    local Amount = u81.Gain.Amount
+    local v8 = ("%* extra present%*"):format(PrettyNumber(if type(Attribute) ~= "number" then 0 else Attribute), if v1 ~= 1 then "s" else "")
+    v7 = LocalPlayer:GetAttribute("PresentsTickets")
+    local v9 = ("%* dice roll%*"):format(PrettyNumber(if type(v7) ~= "number" then 0 else v7), if v2 ~= 1 then "s" else "")
+    Amount.Text = ("Your %* %* into 🎲 %*%*!"):format(v8, if v1 ~= 1 then "turn" else "turns", v9, v6)
+end
+
+local function showCard() -- Line: 88; upvalues: u81 (val), Reveal (val), Position (val), RevealNote (val)
+    u81.Visible = true
+    Reveal.Visible = false
+    Reveal.Position = Position
+    RevealNote.Visible = false
+end
+
+local function flyTicket() -- Line: 96; upvalues: Reveal (val), TweenService (val), u118 (val), Debris (val)
+    local v1 = Reveal.Ticket:Clone()
+    v1.Name = "FlyingTicket"
+    v1.Visible = true
+    v1.Rotation = math.random(-25, 25)
+    v1.Parent = Reveal
+
+    TweenService:Create(
+        v1,
+        u118,
+        {
+            Rotation = 0,
+            TextTransparency = 0.4,
+            Position = Reveal.Reward.Position
+                + UDim2.fromScale(0, Reveal.Reward.Size.Y.Scale / 2),
+            Size = UDim2.fromScale(0.07, 0.07),
+        }
+    ):Play()
+
+    Debris:AddItem(v1, u118.Time)
+end
+
+local function invoke() -- Line: 112; upvalues: PresentAction (val)
+    local success, err = pcall(function() -- Line: 113; upvalues: PresentAction (upval)
+        return PresentAction:InvokeServer("convert")
+    end)
+
+    if not success then
+        warn((("[PresentHandler] bonus presents convert failed: %*"):format(err)))
+        return nil
+    end
+
+    if type(err) == "table" then
+        return err
+    end
+
+    return nil
+end
+
+local function openBonus()
+    -- Line: 126
+    -- upvalues: u121 (ref), Unwrap (val), LocalPlayer (val), u81 (val), Reveal (val), PrettyNumber (val), invoke (val)
+    -- upvalues: Position (val), RevealNote (val), Util (val), flyTicket (val)
+    if not u121 and not Unwrap.playing then
+        local result, v1, v2
+        local Attribute = LocalPlayer:GetAttribute("PresentsExtras")
+
+        if (if type(Attribute) ~= "number" then 0 else Attribute) <= 0 then
+            return
+        end
+
+        u121 = true
+        u81.Visible = false
+        Reveal.Visible = true
+        Reveal.PlayButton.Visible = false
+        Reveal.Reward.Visible = false
+        Reveal.Icon.Visible = false
+        Reveal.View.Visible = false
+        Reveal.Present.Visible = true
+        Reveal.Status.Sub.Text = ("%* left"):format((("%* extra present%*"):format(PrettyNumber(v1), if v1 ~= 1 then "s" else "")))
+
+        Unwrap.reset(Reveal.Present, 1)
+
+        v1 = Unwrap.begin(Reveal.Present)
+        local v3 = os.clock()
+        local v4 = invoke()
+
+        if not (if not v4 then nil else if not v4.ok then nil else v4.result) then
+            v1()
+            Unwrap.done()
+            Unwrap.reset(Reveal.Present, 1)
+
+            u121 = false
+            u81.Visible = true
+            Reveal.Visible = false
+            Reveal.Position = Position
+            RevealNote.Visible = false
+
+            Util.alert(v4 and v4.text or "Your presents got stuck, try again in a moment!")
+
+            return
+        end
+
+        Unwrap.wait(Unwrap.ANTICIPATE_SECONDS - (os.clock() - v3))
+        v1()
+
+        local tickets = result.tickets
+        v3 = math.clamp(result.extras, 1, 10)
+
+        for i = 1, v3 do
+            if i > 1 then
+                Unwrap.done()
+                Unwrap.reset(Reveal.Present, 1)
+
+                v1 = Unwrap.begin(Reveal.Present)
+                Unwrap.wait(0.1)
+                v1()
+            end
+
+            Unwrap.burst(Reveal, 1)
+            flyTicket()
+
+            v2 = result.extras - math.round(result.extras * i / v3)
+            Reveal.Reward.Visible = true
+            Reveal.Reward.Text = ("🎲 +%*"):format((math.round(tickets * i / v3)))
+            Reveal.Status.Sub.Text = if not (v2 > 0) then
+                "All open!"
+            else
+                ("%* left"):format((("%* extra present%*"):format(PrettyNumber(v2), if v2 ~= 1 then "s" else "")))
+
+            Unwrap.wait(0.14)
+        end
+
+        task.wait(0.2)
+
+        Reveal.Position = Position
+        Reveal.Present.Visible = false
+        Reveal.Icon.Visible = true
+        Reveal.Reward.Text = ("🎲 +%* dice rolls!"):format(tickets)
+
+        Unwrap.popReward(
+            Reveal,
+            2,
+            function(a1) -- Line: 193; upvalues: tickets (val); types: a1: number
+                return (("🎲 +%* dice rolls!"):format((math.round(tickets * a1))))
+            end
+        )
+
+        Unwrap.done()
+
+        Reveal.Status.Sub.Text = ("%* for Santa's Dice Board!"):format((("%* dice roll%*"):format(PrettyNumber(tickets), if tickets ~= 1 then "s" else "")))
+        RevealNote.Text = ("+ %* 🍪 Gingerbread too!"):format((PrettyNumber(result.gingerbread or 0)))
+        RevealNote.Visible = 0 < (result.gingerbread or 0)
+        Reveal.PlayButton.Visible = true
+        u121 = false
+    end
+end
+
+local function playDice() -- Line: 206; upvalues: u120 (ref), Parent (val)
+    u120.close()
+
+    local DiceHandler = Parent:FindFirstChild("DiceHandler")
+
+    if not DiceHandler then
+        return
+    end
+
+    local success, err = pcall(function() -- Line: 212; upvalues: DiceHandler (val)
+        local v1 = require(DiceHandler)
+
+        if type(v1.open) == "function" then
+            v1.open()
+        end
+    end)
+
+    if not success then
+        warn((("[PresentHandler] opening the Dice Board failed: %*"):format(err)))
+    end
+end
+
+local function noticeOnce()
+    -- Line: 226
+    -- upvalues: u122 (ref), LocalPlayer (val), Util (val), PresentSwapGui (val), u119 (val)
+    if not u122 then
+        local Attribute = LocalPlayer:GetAttribute("PresentsExtras")
+
+        if not ((if type(Attribute) ~= "number" then 0 else Attribute) <= 0) then
+            u122 = true
+
+            while not LocalPlayer:GetAttribute("Loaded") do
+                task.wait(0.5)
+            end
+
+            task.wait(4)
+
+            while true do
+                if Util.blocked() then
+                    task.wait(1)
+                    continue
+                end
+
+                if not Util.anyPanelOpen("PresentSwapGui") then
+                    break
+                end
+
+                task.wait(1)
+            end
+
+            local Attribute_2 = LocalPlayer:GetAttribute("PresentsExtras")
+
+            if 0 < (if type(Attribute_2) ~= "number" then 0 else Attribute_2)
+                and not PresentSwapGui.Visible then
+                u119.open()
+            end
+        end
+    end
+end
+
+function u119.pending() -- Line: 247; upvalues: LocalPlayer (val)
+    local Attribute = LocalPlayer:GetAttribute("PresentsExtras")
+    return 0 < (if type(Attribute) ~= "number" then 0 else Attribute)
+end
+
+function u119.open()
+    -- Line: 252
+    -- upvalues: u121 (ref), Util (val), LocalPlayer (val), fill (val), u81 (val), Reveal (val), Position (val)
+    -- upvalues: RevealNote (val), u120 (ref)
+    if not u121 and not Util.blocked() then
+        local Attribute = LocalPlayer:GetAttribute("PresentsExtras")
+
+        if not ((if type(Attribute) ~= "number" then 0 else Attribute) <= 0) then
+            fill()
+
+            u81.Visible = true
+            Reveal.Visible = false
+            Reveal.Position = Position
+            RevealNote.Visible = false
+
+            u120.open()
+        end
+    end
+end
+
+function u119.init()
+    -- Line: 260
+    -- upvalues: PresentSwapGui (val), u120 (ref), Util (val), Unwrap (val), Reveal (val), u103 (val), u108 (val)
+    -- upvalues: u113 (val), u81 (val), openBonus (val), playDice (val), u121 (ref), Position (val), RevealNote (val)
+    -- upvalues: LocalPlayer (val), fill (val), noticeOnce (val)
+    PresentSwapGui.Visible = false
+    u120 = Util.newPanel("PresentSwapGui", PresentSwapGui)
+
+    Unwrap.init(Reveal)
+
+    local Art = Reveal.Present.Art
+
+    for i, j in {Art.Box, Art.Lid} do
+        j.BackgroundColor3 = u103
+        j.RibbonV.BackgroundColor3 = u108
+    end
+
+    Art.Box.RibbonH.BackgroundColor3 = u108
+    Art.Box.Tag.BackgroundColor3 = u113
+
+    u81.OpenButton.Activated:Connect(function() -- Line: 276; upvalues: Util (upval), openBonus (upval)
+        Util.click()
+        task.spawn(openBonus)
+    end)
+
+    Reveal.PlayButton.Activated:Connect(function() -- Line: 281; upvalues: Util (upval), playDice (upval)
+        Util.click()
+        playDice()
+    end)
+
+    ;(PresentSwapGui:GetPropertyChangedSignal("Visible")):Connect(function()
+        -- Line: 287
+        -- upvalues: PresentSwapGui (upval), u121 (upval), u81 (upval), Reveal (upval), Position (upval)
+        -- upvalues: RevealNote (upval)
+        if not PresentSwapGui.Visible and not u121 then
+            u81.Visible = true
+            Reveal.Visible = false
+            Reveal.Position = Position
+            RevealNote.Visible = false
+        end
+    end)
+
+    for k, n in {"PresentsExtras", "PresentsKept", "PresentsTickets", "PresentsGingerbread"} do
+        (LocalPlayer:GetAttributeChangedSignal(n)):Connect(function()
+            -- Line: 295
+            -- upvalues: PresentSwapGui (upval), u81 (upval), u121 (upval), fill (upval)
+            if PresentSwapGui.Visible and u81.Visible and not u121 then
+                fill()
+            end
+        end)
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("PresentsExtras")):Connect(function()
+        -- Line: 302
+        -- upvalues: noticeOnce (upval)
+        task.spawn(noticeOnce)
+    end)
+
+    task.spawn(noticeOnce)
+end
+
+return u119
+--- Countdown
+-- Script path: game:GetService("Players").o_oFlame3.PlayerScripts.LocalScript.PresentHandler.Countdown
+-- Decompile time: 9.25 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local u24 = (LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local PresentConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PresentConfig"))
+local Parent = script.Parent.Parent
+local u42 = TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u54 = ColorSequence.new(Color3.fromRGB(140, 240, 100), Color3.fromRGB(62, 192, 64))
+local u59 = Color3.fromRGB(22, 78, 28)
+local v1 = {}
+
+local function pop(a1, a2) -- Line: 33; upvalues: TweenService (val), u42 (val); types: a1: userdata, a2: number
+    a1.Scale = a2
+    TweenService:Create(
+        a1,
+        u42,
+        {Scale = 1}
+    ):Play()
+end
+
+function v1.init()
+    -- Line: 40
+    -- upvalues: u24 (val), Parent (val), ReplicatedStorage (val), PresentConfig (val), u54 (val), u59 (val)
+    -- upvalues: LocalPlayer (val), TweenService (val), u42 (val)
+    local Attribute, Color, Color_2, Color_3, Panel, PresentTimer, ServerTimeNow, UIGradient, UIScale, UIScale_2,
+        UIStroke, UIStroke_2, UIStroke_3, Util, look, show, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13,
+        v14, v15, v16, v17, v18, wait
+    local dispatch = 0
+
+    while true do
+        if dispatch < 41 then
+            if dispatch < 20 then
+                if dispatch < 10 then
+                    if dispatch < 5 then
+                        if dispatch < 2 then
+                            if dispatch < 1 then
+                                PresentTimer = u24:WaitForChild("PresentTimer")
+                                Util = require((Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+                                Panel = require(script.Parent:WaitForChild("Panel"))
+                                v12 = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("TickSound"):Clone()
+                                v13 = nil
+                                v14 = nil
+                                v15 = 0
+                                v16 = nil
+                                v17 = -1
+                                v18 = false
+                                Color = PresentTimer.UIGradient.Color
+                                Color_2 = PresentTimer.UIStroke.Color
+                                Color_3 = PresentTimer.Label.UIStroke.Color
+                                v12.Volume = 1.4
+                                v12.Parent = workspace
+
+                                PresentTimer.Activated:Connect(function()
+                                    -- Line: 57
+                                    -- upvalues: Util (val), PresentConfig (upval), Panel (val), Parent (upval)
+                                    Util.click()
+
+                                    local v1 = PresentConfig.openTime() - workspace:GetServerTimeNow()
+
+                                    if v1 <= 0 then
+                                        Panel.open()
+                                        return
+                                    end
+
+                                    if v1 <= PresentConfig.countdownSeconds then
+                                        require(Parent:WaitForChild("ShopHandler")):open()
+                                    end
+                                end)
+
+                                function show(a1, a2)
+                                    -- Line: 71
+                                    -- upvalues: PresentTimer (val)
+                                    -- types: a1: string, a2: string
+                                    PresentTimer.Label.Text = a1
+                                    PresentTimer.Clock.Text = a2
+                                end
+
+                                function look(a1)
+                                    -- Line: 77
+                                    -- upvalues: PresentTimer (val), u54 (upval), Color (val), u59 (upval)
+                                    -- upvalues: Color_2 (val), Color_3 (val)
+                                    -- types: a1: boolean
+                                    local v1 = if not a1 then Color else u54
+                                    PresentTimer.UIGradient.Color = v1
+                                    v1 = if not a1 then Color_2 else u59
+                                    PresentTimer.UIStroke.Color = v1
+                                    v1 = if not a1 then Color_3 else u59
+                                    PresentTimer.Label.UIStroke.Color = v1
+                                    v1 = if not a1 then Color_3 else u59
+                                    PresentTimer.Clock.UIStroke.Color = v1
+                                    PresentTimer.Label.UIGradient.Enabled = not a1
+                                end
+
+                                dispatch = 1
+                            else
+                                wait = task.wait
+                                dispatch = if not v13 then 3 else 2
+                            end
+                        elseif dispatch < 3 then
+                            v2 = 0.25
+                            dispatch = 4
+                        elseif dispatch < 4 then
+                            v2 = 0
+                            dispatch = 4
+                        else
+                            v1 = wait(v2)
+                            v2 = PresentConfig.openTime() - workspace:GetServerTimeNow()
+                            dispatch = if v2 <= 0 then 6 else 5
+                        end
+                    elseif dispatch < 7 then
+                        v3 = not (dispatch < 6)
+                        dispatch = 7
+                    elseif dispatch < 8 then
+                        Attribute = ReplicatedStorage:GetAttribute(PresentConfig.timerShowAttribute)
+                        dispatch = if not v3 then 9 else 8
+                    else
+                        v4 = if dispatch < 9 then Panel.count() else 0
+                        dispatch = 10
+                    end
+                elseif dispatch < 15 then
+                    if not (dispatch < 12) then
+                        dispatch = if dispatch < 13 then
+                            if -PresentConfig.openNoteSeconds < v2 then 16 else 13
+                        else
+                            if dispatch < 14 then
+                                if v4 > 0 then 16 else 14
+                            else
+                                if Panel.canBuy() then 16 else 15
+                    elseif dispatch < 11 then
+                        v5 = false
+                        dispatch = if ReplicatedStorage:GetAttribute(PresentConfig.flag) ~= true then
+                            17
+                        else
+                            11
+                    else
+                        dispatch = if not v3 then 16 else 12
+                    end
+                elseif not (dispatch < 17) then
+                    dispatch = if dispatch < 18 then
+                        if not v5 then 27 else 18
+                    else
+                        if dispatch < 19 then
+                            if typeof(Attribute) ~= "number" then 27 else 19
+                        else
+                            if v3 then 27 else 20
+                elseif dispatch < 16 then
+                    v5 = false
+                    dispatch = if not (0
+                        < (LocalPlayer:GetAttribute(PresentConfig.todayAttribute) or 0)) then
+                        17
+                    else
+                        16
+                else
+                    v5 = not LocalPlayer:GetAttribute("InTutorial")
+                    dispatch = 17
+                end
+            elseif dispatch < 30 then
+                if dispatch < 25 then
+                    if dispatch < 22 then
+                        if dispatch < 21 then
+                            v6 = v14 or v2
+                            v7 = (Attribute - v6) * math.min(1, v1 * 9)
+                            dispatch = if not ((math.abs(Attribute - v6)) < 0.5) then 22 else 21
+                        else
+                            v14 = Attribute
+                            dispatch = 23
+                        end
+                    elseif dispatch < 23 then
+                        v14 = v6 + v7
+                        dispatch = 23
+                    elseif dispatch < 24 then
+                        v8 = PresentConfig.clock(v14)
+                        PresentTimer.Label.Text = "Presents open in"
+                        PresentTimer.Clock.Text = v8
+                        v6 = math.clamp(math.log10((math.abs(v7)) / (math.max(v1, 0.001)) + 1) / 4, 0, 1)
+                        PresentTimer.Rotation = (math.random() - 0.5) * 4 * v6
+                        PresentTimer.UIScale.Scale = v6 * 0.16 + 1
+                        dispatch = if not (v6 > 0.12) then 26 else 24
+                    else
+                        dispatch = if not (0.07 < os.clock() - v15) then 26 else 25
+                    end
+                elseif dispatch < 27 then
+                    if dispatch < 26 then
+                        v15 = os.clock()
+                        v12.PlaybackSpeed = v6 * 0.8 + 0.9
+
+                        v12:Play()
+
+                        dispatch = 26
+                    else
+                        v16 = nil
+                        dispatch = 79
+                    end
+                elseif dispatch < 28 then
+                    dispatch = if not v5 then 79 else 28
+                elseif dispatch < 29 then
+                    dispatch = if not v14 then 30 else 29
+                else
+                    v14 = nil
+                    PresentTimer.Rotation = 0
+                    PresentTimer.UIScale.Scale = 1
+                    dispatch = 30
+                end
+            elseif dispatch < 35 then
+                if dispatch < 32 then
+                    if dispatch < 31 then
+                        dispatch = if not v3 then 32 else 31
+                    else
+                        v6 = 0
+                        dispatch = 33
+                    end
+                elseif dispatch < 33 then
+                    v6 = math.ceil(v2)
+                    dispatch = 33
+                elseif dispatch < 34 then
+                    v7 = v3
+                    dispatch = if not v7 then 38 else 34
+                else
+                    v7 = false
+                    dispatch = if not (-PresentConfig.openNoteSeconds < v2) then 38 else 35
+                end
+            elseif not (dispatch < 38) then
+                dispatch = if dispatch < 39 then
+                    if v7 ~= v18 then 43 else 39
+                else
+                    if dispatch < 40 then
+                        if v6 ~= v16 then 43 else 40
+                    else
+                        if v13 ~= v3 then 43 else 41
+            elseif dispatch < 36 then
+                dispatch = if v4 == 0 then 37 else 36
+            else
+                v7 = not (dispatch < 37)
+                dispatch = 38
+            end
+        elseif dispatch < 61 then
+            if dispatch < 51 then
+                if dispatch < 46 then
+                    if dispatch < 43 then
+                        dispatch = if dispatch < 42 then
+                            if v4 ~= v17 then 43 else 42
+                        else
+                            if PresentTimer.Visible then 79 else 43
+                    elseif dispatch < 44 then
+                        v8 = false
+                        dispatch = if not (v17 >= 0) then 47 else 44
+                    elseif dispatch < 45 then
+                        dispatch = if v17 < v4 then 46 else 45
+                    else
+                        v8 = false
+                        dispatch = 47
+                    end
+                elseif dispatch < 48 then
+                    if dispatch < 47 then
+                        v8 = true
+                        dispatch = 47
+                    else
+                        v16 = v6
+                        v17 = v4
+                        v18 = v7
+                        v9 = v3
+                        dispatch = if not v9 then 49 else 48
+                    end
+                elseif dispatch < 49 then
+                    v9 = not v7
+                    dispatch = 49
+                elseif dispatch < 50 then
+                    UIGradient = PresentTimer.UIGradient
+                    dispatch = if not v9 then 51 else 50
+                else
+                    v11 = u54
+                    dispatch = 52
+                end
+            elseif dispatch < 56 then
+                if dispatch < 53 then
+                    if dispatch < 52 then
+                        v11 = Color
+                        dispatch = 52
+                    else
+                        UIGradient.Color = v11
+                        UIStroke = PresentTimer.UIStroke
+                        dispatch = if not v9 then 54 else 53
+                    end
+                elseif dispatch < 54 then
+                    v11 = u59
+                    dispatch = 55
+                elseif dispatch < 55 then
+                    v11 = Color_2
+                    dispatch = 55
+                else
+                    UIStroke.Color = v11
+                    UIStroke_2 = PresentTimer.Label.UIStroke
+                    dispatch = if not v9 then 57 else 56
+                end
+            elseif dispatch < 58 then
+                v11 = if dispatch < 57 then u59 else Color_3
+                dispatch = 58
+            elseif dispatch < 59 then
+                UIStroke_2.Color = v11
+                UIStroke_3 = PresentTimer.Clock.UIStroke
+                dispatch = if not v9 then 60 else 59
+            else
+                v11 = if dispatch < 60 then u59 else Color_3
+                dispatch = 61
+            end
+        elseif dispatch < 71 then
+            if dispatch < 66 then
+                if dispatch < 63 then
+                    if dispatch < 62 then
+                        UIStroke_3.Color = v11
+                        PresentTimer.Label.UIGradient.Enabled = not v9
+                        dispatch = if not (v4 > 0) then 63 else 62
+                    else
+                        v9 = ("(%*)"):format(v4)
+                        PresentTimer.Label.Text = "Open presents"
+                        PresentTimer.Clock.Text = v9
+                        dispatch = 68
+                    end
+                elseif dispatch < 64 then
+                    dispatch = if not v7 then 65 else 64
+                elseif dispatch < 65 then
+                    PresentTimer.Label.Text = "Presents are"
+                    PresentTimer.Clock.Text = "OPEN!"
+                    dispatch = 68
+                else
+                    dispatch = if not v3 then 67 else 66
+                end
+            elseif not (dispatch < 68) then
+                dispatch = if dispatch < 69 then
+                    if not PresentTimer.Visible then 72 else 69
+                else
+                    if dispatch < 70 then if v8 then 72 else 70 else if v13 == nil then 76 else 71
+            else
+                if dispatch < 67 then
+                    PresentTimer.Label.Text = "Presents"
+                    PresentTimer.Clock.Text = "Open"
+                else
+                    v9 = PresentConfig.clock(v2)
+                    PresentTimer.Label.Text = "Presents open in"
+                    PresentTimer.Clock.Text = v9
+                end
+
+                dispatch = 68
+            end
+        elseif dispatch < 76 then
+            if dispatch < 73 then
+                if dispatch < 72 then
+                    dispatch = if v13 == v3 then 76 else 72
+                else
+                    UIScale_2 = PresentTimer.UIScale
+                    dispatch = if not PresentTimer.Visible then 74 else 73
+                end
+            elseif dispatch < 74 then
+                v10 = 1.45
+                dispatch = 75
+            elseif dispatch < 75 then
+                v10 = 0
+                dispatch = 75
+            else
+                UIScale_2.Scale = v10
+                TweenService:Create(
+                    UIScale_2,
+                    u42,
+                    {Scale = 1}
+                ):Play()
+
+                dispatch = 79
+            end
+        elseif dispatch < 79 then
+            if dispatch < 77 then
+                dispatch = if v3 then 79 else 77
+            elseif dispatch < 78 then
+                dispatch = if not (v2 <= 10) then 79 else 78
+            else
+                UIScale = PresentTimer.UIScale
+                UIScale.Scale = 1.15
+
+                TweenService:Create(
+                    UIScale,
+                    u42,
+                    {Scale = 1}
+                ):Play()
+
+                dispatch = 79
+            end
+        elseif dispatch < 80 then
+            v13 = v3
+            PresentTimer.Visible = v5
+            ServerTimeNow = workspace:GetServerTimeNow()
+            dispatch = if PresentConfig.autoOpenAt <= ServerTimeNow then 81 else 80
+        else
+            if not (dispatch < 81) then
+                PresentTimer.Visible = false
+                v12:Destroy()
+
+                return
+            end
+
+            dispatch = 1
+        end
+    end
+end
+
+return v1
