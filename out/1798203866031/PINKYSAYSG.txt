@@ -1,0 +1,86 @@
+#1798203866031 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	samples	2	busy	nil
+1	heapMB	71	n	365560	function=51018 nil=124969 userdata=61607 table=127966	took	14
+2	heapMB	73	n	426294	function=55817 nil=58552 userdata=117823 table=194102	took	18
+GROWTH bytes KB
+  	2414	KB	2432	n	476	was	5	A number>Instance<1k
+  	1696	KB	3812	n	34857	was	19346	S _cleaning,_objects
+  	1526	KB	1765	n	45194	was	6110	userdata CFrame
+  	1317	KB	2949	n	37754	was	20894	A number>table2
+  	1270	KB	2725	n	2684	was	1433	S big31
+  	948	KB	6660	n	1	was	1	A number>function>=1k
+  	883	KB	913	n	2113	was	110	A number>Instance<64
+  	845	KB	2467	n	52648	was	34614	A empty
+  	475	KB	661	n	16928	was	4744	userdata Vector2
+  	417	KB	542	n	75	was	45	S big40
+  	311	KB	1252	n	4715	was	3543	S at,class,hi,lo,names,path
+  	265	KB	586	n	12	was	12	A number>table>=1k
+  	260	KB	264	n	1883	was	29	A number>Instance6
+  	254	KB	543	n	2678	was	1426	S AddObject,Destroy,InnerScope,RemoveObject,ScopedObjects
+  	232	KB	238	n	898	was	22	S ends,helps,id,long,name,st
+  	178	KB	201	n	2153	was	254	A number>string3
+  	105	KB	105	n	964	was	2	S NebulaSeahorse,StarWhale
+  	99	KB	339	n	4345	was	3067	A number>number2
+  	97	KB	210	n	2700	was	1448	S __index
+  	88	KB	326	n	4177	was	3050	A number>string2
+  	73	KB	156	n	2679	was	1431	F Memory.Scope:162 AddObject
+  	73	KB	156	n	2679	was	1431	F Memory.Scope:181 Destroy
+  	73	KB	156	n	2679	was	1431	F Memory.Scope:140 InnerScope
+  	73	KB	156	n	2679	was	1431	F Memory.Scope:65 __index
+  	73	KB	156	n	2679	was	1431	F Memory.Scope:171 RemoveObject
+  	65	KB	65	n	1120	was	0	F loadstring:453 
+  	61	KB	61	n	1044	was	0	F LocalScript.PitcherHandler:124 
+  	60	KB	67	n	1718	was	177	userdata TweenInfo
+  	56	KB	213	n	2735	was	2016	S __tostring
+  	52	KB	77	n	1993	was	655	userdata UDim
+  	44	KB	50	n	250	was	30	S __index,__metatable,__newindex,__type
+  	42	KB	160	n	2733	was	2014	F Modules.Symbol:11 
+  	41	KB	42	n	1076	was	4	userdata Ray
+  	37	KB	37	n	270	was	2	S extrapolate,posVelocity,rotVelocity
+  	36	KB	37	n	477	was	9	S CFrame
+  	35	KB	35	n	150	was	0	S glaze,id,limited,name,perSecond,refund
+  	33	KB	107	n	2740	was	1881	userdata userdata
+  	32	KB	33	n	306	was	11	A number>Instance4
+  	24	KB	37	n	297	was	102	A number>Instance5
+  	22	KB	78	n	31	was	24	A number>table<1k
+GROWTH count
+  	39084	KB	1765	n	45194	was	6110	userdata CFrame
+  	18034	KB	2467	n	52648	was	34614	A empty
+  	16860	KB	2949	n	37754	was	20894	A number>table2
+  	15511	KB	3812	n	34857	was	19346	S _cleaning,_objects
+  	12184	KB	661	n	16928	was	4744	userdata Vector2
+  	2003	KB	913	n	2113	was	110	A number>Instance<64
+  	1899	KB	201	n	2153	was	254	A number>string3
+  	1854	KB	264	n	1883	was	29	A number>Instance6
+  	1541	KB	67	n	1718	was	177	userdata TweenInfo
+  	1338	KB	77	n	1993	was	655	userdata UDim
+  	1278	KB	339	n	4345	was	3067	A number>number2
+  	1252	KB	543	n	2678	was	1426	S AddObject,Destroy,InnerScope,RemoveObject,ScopedObjects
+  	1252	KB	210	n	2700	was	1448	S __index
+  	1251	KB	2725	n	2684	was	1433	S big31
+  	1248	KB	156	n	2679	was	1431	F Memory.Scope:65 __index
+  	1248	KB	156	n	2679	was	1431	F Memory.Scope:162 AddObject
+  	1248	KB	156	n	2679	was	1431	F Memory.Scope:140 InnerScope
+  	1248	KB	156	n	2679	was	1431	F Memory.Scope:171 RemoveObject
+  	1248	KB	156	n	2679	was	1431	F Memory.Scope:181 Destroy
+  	1172	KB	1252	n	4715	was	3543	S at,class,hi,lo,names,path
+  	1127	KB	326	n	4177	was	3050	A number>string2
+  	1120	KB	65	n	1120	was	0	F loadstring:453 
+  	1072	KB	42	n	1076	was	4	userdata Ray
+  	1044	KB	61	n	1044	was	0	F LocalScript.PitcherHandler:124 
+  	962	KB	105	n	964	was	2	S NebulaSeahorse,StarWhale
+  	876	KB	238	n	898	was	22	S ends,helps,id,long,name,st
+  	859	KB	107	n	2740	was	1881	userdata userdata
+  	719	KB	160	n	2733	was	2014	F Modules.Symbol:11 
+  	719	KB	213	n	2735	was	2016	S __tostring
+  	471	KB	2432	n	476	was	5	A number>Instance<1k
+  	468	KB	37	n	477	was	9	S CFrame
+  	295	KB	33	n	306	was	11	A number>Instance4
+  	268	KB	37	n	270	was	2	S extrapolate,posVelocity,rotVelocity
+  	244	KB	14	n	245	was	1	F CameraModule.Poppercam:56 extrapolate
+  	220	KB	50	n	250	was	30	S __index,__metatable,__newindex,__type
+  	220	KB	9	n	240	was	20	userdata Connection
+  	204	KB	22	n	205	was	1	S high,low
+  	195	KB	37	n	297	was	102	A number>Instance5
+  	157	KB	26	n	454	was	297	F [C]:-1 
+  	156	KB	54	n	877	was	721	A number>string1
