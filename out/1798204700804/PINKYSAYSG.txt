@@ -1,0 +1,9 @@
+#1798204700804 PINKYSAYSG OK in 0.00s
+before Sounds=39 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=110 BaseParts=161 Instances=84 LuaHeap=134 total=549
+before Sounds=39 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=111 BaseParts=163 Instances=85 LuaHeap=134 total=564
+sounds cleared 268
+after sounds Sounds=20 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=111 BaseParts=167 Instances=86 LuaHeap=135 total=745
+images cleared 1083
+after images Sounds=19 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=103 BaseParts=129 Instances=75 LuaHeap=131 total=655
+now	Sounds=18 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=98 BaseParts=116 Instances=69 LuaHeap=131 total=700	true
+shown	420	default style	0	per min	139.13937511641757
