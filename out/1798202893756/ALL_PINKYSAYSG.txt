@@ -1,0 +1,120 @@
+#1798202893756 FlamedYou2 OK in 0.00s
+=	FlamedYou2	v	102	bridge	4	os	1798202898	srv	1798202897	date	Fri 06:48 -0600
+running	true	busy	true	reason	rolled Blossom Butter [Legendary] - not ticked (sold out)	hidden	false	root	400, 360	alt.vis	false
+mode	best only: frostedanimalcookie, campfire on	tickAge	3	fps	14	mem	630	gc	69553	join age	608
+MainGui	false	MoneyStatLabel:295x149 TeleportGui:512x81 MoneyGamepassButton:191x54 SquishyIndexButton:52x52 AlertGui:1280x405 TimeSkipGui:191x54 FriendBoostLabel:256x44 CrateAccessLabel:25x12 ShopButton:52x52 PetsButton:52x52 ClansButton:52x52 BoostTimers:326x68 WaxTrackerButton:72x72 AdventButton:52x52 AwayButterGui:560x350 PresentTimer:296x47 DiceButton:52x52
+ScreenGuis	SABFarmGui(1) SABBlack(1)
+AwayButterGui	true	AwayButterGui.ExitButton+ AwayButterGui.Well.InventoryButton- AwayButterGui.Well.OkButton+
+OfflineEarningsGui	false	OfflineEarningsGui.Panel.ClaimButton+ OfflineEarningsGui.Panel.DoubleButton+ OfflineEarningsGui.Panel.CloseButton+
+BoostCardGui	false	BoostCardGui.Dialog.StoreButton+ BoostCardGui.Dialog.UseButton+ BoostCardGui.Dialog.ExitButton+
+UpdateLogGui	false	UpdateLogGui.ExitButton+
+
+#1798202893756 Lightning_God121 OK in 0.00s
+=	Lightning_God121	v	102	bridge	4	os	1798202898	srv	1798202897	date	Fri 06:48 -0600
+running	true	busy	true	reason	rolled Cookie Butter [Legendary] - not ticked (sold out)	hidden	false	root	400, 360	alt.vis	false
+mode	best only: frostedanimalcookie, campfire waits	tickAge	5	fps	15	mem	517	gc	48781	join age	260
+MainGui	false	MoneyStatLabel:295x149 TeleportGui:512x81 MoneyGamepassButton:191x54 SquishyIndexButton:52x52 AlertGui:1280x405 TimeSkipGui:191x54 FriendBoostLabel:256x44 CrateAccessLabel:25x12 ShopButton:52x52 PetsButton:52x52 ClansButton:52x52 BoostTimers:326x68 WaxTrackerButton:72x72 AdventButton:52x52 AwayButterGui:560x350 PresentTimer:296x47 DiceButton:52x52
+ScreenGuis	SABFarmGui(1) SABBlack(1)
+AwayButterGui	true	AwayButterGui.ExitButton+ AwayButterGui.Well.InventoryButton- AwayButterGui.Well.OkButton+
+OfflineEarningsGui	false	OfflineEarningsGui.Panel.ClaimButton+ OfflineEarningsGui.Panel.DoubleButton+ OfflineEarningsGui.Panel.CloseButton+
+BoostCardGui	false	BoostCardGui.Dialog.StoreButton+ BoostCardGui.Dialog.UseButton+ BoostCardGui.Dialog.ExitButton+
+UpdateLogGui	false	UpdateLogGui.ExitButton+
+
+#1798202893756 PINKYSAYSG OK in 0.00s
+=	PINKYSAYSG	v	102	bridge	4	os	1798202897	srv	1798202896	date	Fri 06:48 -0600
+running	true	busy	true	reason	rolled Souffle Pancake Butter [Divine] - not ticked (sold out)	hidden	false	root	400, 360	alt.vis	false
+mode	best only: frostedanimalcookie, campfire waits	tickAge	3	fps	14	mem	555	gc	47336	join age	576
+MainGui	false	MoneyStatLabel:295x149 TeleportGui:512x81 MoneyGamepassButton:191x54 SquishyIndexButton:52x52 AlertGui:1280x405 TimeSkipGui:191x54 FriendBoostLabel:256x44 CrateAccessLabel:25x12 ShopButton:52x52 AutoRollGui:588x77 PetsButton:52x52 ClansButton:52x52 BoostTimers:326x68 WaxTrackerButton:72x72 AdventButton:52x52 PresentTimer:296x47 DiceButton:52x52
+ScreenGuis	SABFarmGui(1) SABBlack(1)
+AwayButterGui	false	AwayButterGui.ExitButton+ AwayButterGui.Well.InventoryButton+ AwayButterGui.Well.OkButton+
+OfflineEarningsGui	false	OfflineEarningsGui.Panel.ClaimButton+ OfflineEarningsGui.Panel.DoubleButton+ OfflineEarningsGui.Panel.CloseButton+
+BoostCardGui	false	BoostCardGui.Dialog.StoreButton+ BoostCardGui.Dialog.UseButton+ BoostCardGui.Dialog.ExitButton+
+UpdateLogGui	false	UpdateLogGui.ExitButton+
+
+#1798202893756 Trashgame6o9o OK in 0.00s
+=	Trashgame6o9o	v	102	bridge	4	os	1798202897	srv	1798202897	date	Fri 06:48 -0600
+running	true	busy	true	reason	rolled Mozzarella Butter [Mythic] - not ticked (sold out)	hidden	false	root	400, 360	alt.vis	false
+mode	best only: frostedanimalcookie, campfire on	tickAge	4	fps	15	mem	551	gc	55609	join age	606
+MainGui	false	MoneyStatLabel:295x149 TeleportGui:512x81 MoneyGamepassButton:191x54 SquishyIndexButton:52x52 AlertGui:1280x405 TimeSkipGui:191x54 FriendBoostLabel:256x44 CrateAccessLabel:25x12 ShopButton:52x52 PetsButton:52x52 ClansButton:52x52 BoostTimers:326x68 WaxTrackerButton:72x72 AdventButton:52x52 AwayButterGui:560x350 PresentTimer:296x47 DiceButton:52x52
+ScreenGuis	SABFarmGui(1) SABBlack(1)
+AwayButterGui	true	AwayButterGui.ExitButton+ AwayButterGui.Well.InventoryButton- AwayButterGui.Well.OkButton+
+OfflineEarningsGui	false	OfflineEarningsGui.Panel.ClaimButton+ OfflineEarningsGui.Panel.DoubleButton+ OfflineEarningsGui.Panel.CloseButton+
+BoostCardGui	false	BoostCardGui.Dialog.StoreButton+ BoostCardGui.Dialog.UseButton+ BoostCardGui.Dialog.ExitButton+
+UpdateLogGui	false	UpdateLogGui.ExitButton+
+
+#1798202893756 o_oFlame3 OK in 0.03s
+=	o_oFlame3	v	102	bridge	4	os	1798202897	srv	1798202896	date	Fri 06:48 -0600
+running	true	busy	true	reason	waxing Rainbow Belt Butter (13 free)	hidden	false	root	400, 360	alt.vis	false
+mode	waxing the FrostedAnimalCookieButter here (my stack: 161/150 best)	tickAge	0	fps	15	mem	742	gc	121271	join age	603
+MainGui	true	MoneyStatLabel:295x149 TeleportGui:512x81 MoneyGamepassButton:191x54 SquishyIndexButton:52x52 AlertGui:1280x405 SellButton:256x56 TimeSkipGui:191x54 FriendBoostLabel:256x44 CrateAccessLabel:25x12 ShopButton:52x52 PetsButton:52x52 ClansButton:52x52 FloorTeleportGui:588x77 BoostTimers:326x68 WaxTrackerButton:72x72 AdventButton:52x52 PresentTimer:296x47 DiceButton:52x52 PresentOpenGui:1280x811
+ScreenGuis	MainGui(2)
+AwayButterGui	false	AwayButterGui.ExitButton+ AwayButterGui.Well.InventoryButton- AwayButterGui.Well.OkButton+
+OfflineEarningsGui	false	OfflineEarningsGui.Panel.ClaimButton+ OfflineEarningsGui.Panel.DoubleButton+ OfflineEarningsGui.Panel.CloseButton+
+BoostCardGui	false	BoostCardGui.Dialog.StoreButton+ BoostCardGui.Dialog.UseButton+ BoostCardGui.Dialog.ExitButton+
+UpdateLogGui	false	UpdateLogGui.ExitButton+
+SAB\team\advent_hand.txt 27; SAB\team\autofarmcash0.txt 778; SAB\team\econ.txt 51; SAB\team\FlamedYou2.txt 751; SAB\team\given_autofarmcash0.txt 220; SAB\team\given_FlamedYou2.txt 223; SAB\team\given_GrayHairedFairy.txt 218; SAB\team\given_Lightning_God121.txt 217; SAB\team\given_o_oFlame3.txt 224; SAB\team\given_PINKYSAYSG.txt 223; SAB\team\given_SeatOnMyPickle.txt 219; SAB\team\given_trashgame6o9.txt 221; SAB\team\given_Trashgame6o9o.txt 220; SAB\team\given_YourSeniorPapi.txt 219; SAB\team\goislands_autofarmcash0.txt 0; SAB\team\goislands_FlamedYou2.txt 0; SAB\team\goislands_GrayHairedFairy.txt 0; SAB\team\goislands_Lightning_God121.txt 0; SAB\team\goislands_o_oFlame3.txt 0; SAB\team\goislands_PINKYSAYSG.txt 0; SAB\team\goislands_trashgame6o9.txt 0; SAB\team\goislands_Trashgame6o9o.txt 0; SAB\team\goislands_YourSeniorPapi.txt 0; SAB\team\GrayHairedFairy.txt 728; SAB\team\gxp_on_autofarmcash0.txt 54; SAB\team\gxp_on_FlamedYou2.txt 54; SAB\team\gxp_on_GrayHairedFairy.txt 54; SAB\team\gxp_on_Lightning_God121.txt 54; SAB\team\gxp_on_o_oFlame3.txt 54; SAB\team\gxp_on_PINKYSAYSG.txt 54; SAB\team\gxp_on_SeatOnMyPickle.txt 54; SAB\team\gxp_on_trashgame6o9.txt 54; SAB\team\gxp_on_Trashgame6o9o.txt 54; SAB\team\gxp_on_YourSeniorPapi.txt 54; SAB\team\Lightning_God121.txt 752; SAB\team\owed.txt 0; SAB\team\o_oFlame3.txt 930; SAB\team\PINKYSAYSG.txt 754; SAB\team\SeatOnMyPickle.txt 780; SAB\team\si_known.txt 1051; SAB\team\stall_o_oFlame3.txt 35; SAB\team\stall_SeatOnMyPickle.txt 39; SAB\team\stall_Trashgame6o9o.txt 37; SAB\team\trade_autofarmcash0.txt 0; SAB\team\trade_FlamedYou2.txt 0; SAB\team\trade_GrayHairedFairy.txt 0; SAB\team\trade_Lightning_God121.txt 0; SAB\team\trade_PINKYSAYSG.txt 0; SAB\team\trade_SeatOnMyPickle.txt 0; SAB\team\trade_trashgame6o9.txt 0; SAB\team\trade_Trashgame6o9o.txt 0; SAB\team\trade_YourSeniorPapi.txt 0; SAB\team\trashgame6o9.txt 751; SAB\team\Trashgame6o9o.txt 750; SAB\team\YourSeniorPapi.txt 780
+AAC	true	{
+  EndsAt = 0,
+  EventId = "",
+  Kind = "",
+  NextKind = "both",
+  NextStartsAt = 1798308000,
+  Phase = "Idle",
+  Script = "",
+  StartsAt = 0,
+}
+WS	
+RS	AdventDay=25; AdventNextAt=1798243200; BuildVersion=11; ChristmasButter=true; ChristmasElfDaily=true; ChristmasElfJobs=true; ChristmasPresents=true; ChristmasReveal=3; ChristmasSeasonPass=true; ChristmasSnowflakes=true; ChristmasWorkshop=true; ChristmasWrapping=true; CodesActive=true; FestiveMap=true; FestiveMapAt=1798171266; FreeAutoRoll=true; FreeAutoRollWait=3.375; GiftOfflineEnabled=true; GuildPresetsEnabled=true; GuildServerMode=false; LimitedRerollEnabled=true; PotionPauseOffline=true; PresentsOpenAt=1798171266; PresentsOpenLoaded=true; StackRaiseLive=true; WeatherCycle=[]; WishMaxEnabled=true
+t=1798202897
+role=main
+job=2b1ee16c-f010-40f2-ab14-a4ec0f9e7077
+free=13
+stations=24
+fill=161
+fcap=150
+claimwait=false
+pause=false
+holding=FrostedAnimalCookieButter
+seated=false
+open=0
+rank=20
+points=4540
+boost=25
+gifts=0
+mode=waxing the FrostedAnimalCookieButter here (my stack: 161/150 best)
+ready=0
+cash=1.0380870291389476e+32
+upmax=true
+want=
+takes=
+guild=5/6
+gname=Dawg [DEE] lv10
+gpts=2115
+gcap=true
+gid=5cd12399d619
+graw=Dawg
+plan=BobaAxolotl,Capybara,Eagle,Elephant,Goat,Goldfish,Jellyfish,Kangaroo,Kitsune,Parrot,Snail,StarWhale,Tiger,Triceratops,Unicorn
+goal=BobaAxolotl:0/0/1;Capybara:0/0/2;Eagle:0/0/1;Elephant:0/0/1;Goat:0/0/2;Goldfish:0/0/1;Jellyfish:0/0/1;Kangaroo:0/0/1;Kitsune:0/0/1;Parrot:0/0/1;Snail:0/0/1;StarWhale:0/0/1;Tiger:0/0/1;Triceratops:0/0/1;Unicorn:0/0/3;NebulaSeahorse:0/0/1
+pets=215
+petMax=270
+petScore=26975
+slots=6
+trading=false
+inc=2.2874196498870792e+27
+dpts=27798
+glaze=false
+home=1
+srv=private
+derbyEnds	1798250400	xp	175993	192000	lvl	10	bank	150
+append	function	isfile	function	delfile	function	notif	function
+
+#1798202893756 trashgame6o9 OK in 0.00s
+=	trashgame6o9	v	102	bridge	4	os	1798202898	srv	1798202897	date	Fri 06:48 -0600
+running	true	busy	false	reason	rolled Peach Butter [Divine] - not ticked (sold out)	hidden	false	root	400, 360	alt.vis	false
+mode	best only: frostedanimalcookie, campfire on	tickAge	3	fps	14	mem	701	gc	125252	join age	288
+MainGui	false	MoneyStatLabel:295x149 TeleportGui:512x81 MoneyGamepassButton:191x54 SquishyIndexButton:52x52 AlertGui:1280x405 TimeSkipGui:191x54 FriendBoostLabel:256x44 CrateAccessLabel:25x12 ShopButton:52x52 PetsButton:52x52 ClansButton:52x52 BoostTimers:326x68 WaxTrackerButton:72x72 AdventButton:52x52 PresentTimer:296x47 DiceButton:52x52
+ScreenGuis	SABFarmGui(1) SABBlack(1)
+AwayButterGui	false	AwayButterGui.ExitButton+ AwayButterGui.Well.InventoryButton+ AwayButterGui.Well.OkButton+
+OfflineEarningsGui	false	OfflineEarningsGui.Panel.ClaimButton+ OfflineEarningsGui.Panel.DoubleButton+ OfflineEarningsGui.Panel.CloseButton+
+BoostCardGui	false	BoostCardGui.Dialog.StoreButton+ BoostCardGui.Dialog.UseButton+ BoostCardGui.Dialog.ExitButton+
+UpdateLogGui	false	UpdateLogGui.ExitButton+
