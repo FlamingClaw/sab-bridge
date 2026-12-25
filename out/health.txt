@@ -1,25 +1,26 @@
-SAB HEALTH t=1798220113 Fri 11:35 by o_oFlame3 team v108
-6 of 6 connected, 1 problem(s)
+SAB HEALTH t=1798220505 Fri 11:41 by o_oFlame3 team v108
+6 of 6 connected, 2 problem(s)
 
-! trashgame6o9: no roll for 8 min
+! trashgame6o9: no roll for 15 min
+! Trashgame6o9o: no roll for 8 min
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     2.25Oc 174/150 24/24  0  b10  1.1K   15  500
-FlamedYou2    97.3Sp 173/150 24/24  0  b11 1.16K   15  372
-Lightning_God 16.7Sp 145/150 24/24  0  b18 1.17K   15  438
-trashgame6o9  25.3Sp 158/150 24/24  0  b22 1.26K   15  388
-PINKYSAYSG    18.9Sp 161/150 24/24  0  b17  1.1K   15  339
-Trashgame6o9o 8.43Sp 149/150 24/24  0  b16  1.7K   15  269
+o_oFlame3     1.41Oc 174/150 21/24  0  b10  1.1K   15  738
+FlamedYou2    97.9Sp 174/150 24/24  0  b11 1.16K   15  623
+Lightning_God 16.8Sp 146/150 24/24  0  b18 1.17K   15  553
+trashgame6o9  25.3Sp 158/150 24/24  0  b22 1.26K   15  622
+PINKYSAYSG      19Sp 162/150 24/24  0  b17 1.19K   15  577
+Trashgame6o9o 8.43Sp 149/150 24/24  0  b16  1.7K   15  569
 
-o_oFlame3: campfire | last 4h: income x1.19, +0 best (+53 glazed), guild XP 705/h
+o_oFlame3: waxing the FrostedAnimalCookieButter here (my stack: 174/150 best) | last 4h: income x1.19, +0 best (+53 glazed), guild XP 705/h
 FlamedYou2: holding the FrostedAnimalCookieButter for an account that needs it (my stack is full of th | last 4h: income x1.91, +40 best (-12 glazed), guild XP 289/h
 Lightning_God121: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on | last 4h: income x1.34, +31 best (+5 glazed), guild XP 287/h
 trashgame6o9: holding the FrostedAnimalCookieButter for an account that needs it (my stack is full of th | last 4h: income x1.24, +23 best (+7 glazed), guild XP 300/h
-PINKYSAYSG: holding the FrostedAnimalCookieButter for an account that needs it (my stack is full of th | last 4h: income x1.41, +39 best (-16 glazed), guild XP 309/h
+PINKYSAYSG: holding the FrostedAnimalCookieButter for an account that needs it (my stack is full of th | last 4h: income x1.42, +40 best (-17 glazed), guild XP 295/h
 Trashgame6o9o: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on | last 4h: income x1.23, +22 best (+5 glazed), guild XP 303/h
 
-in 25m: campfire + Comet (1.5x Roll Luck)
-in 6h24: daily reset
-in 6h24: new things in the Snowflake shop
-in 8h24: Derby week ends
-in 24h24: admin show + game update: the servers restart, rejoin by hand
+in 19m: campfire + Comet (1.5x Roll Luck)
+in 6h18: daily reset
+in 6h18: new things in the Snowflake shop
+in 8h18: Derby week ends
+in 24h18: admin show + game update: the servers restart, rejoin by hand
 in 4d6h: Christmas pass quests end
