@@ -1,0 +1,17 @@
+#1798207867742 FlamedYou2 OK in 0.00s
+FlamedYou2	v108	leak cleaned: scopes	7913	troves	102869	0.1 ms	popups off	true	snd	149	heap	60	mem	274	pulls	162	glazed	5/9
+
+#1798207867742 Lightning_God121 OK in 0.00s
+Lightning_God121	v108	leak cleaned: scopes	6527	troves	84851	0.1 ms	popups off	true	snd	144	heap	49	mem	217	pulls	126	glazed	0/5
+
+#1798207867742 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v108	leak cleaned: scopes	165	troves	2145	0.1 ms	popups off	true	snd	155	heap	61	mem	266	pulls	178	glazed	2/6
+
+#1798207867742 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	v108	leak cleaned: scopes	4948	troves	64324	0.1 ms	popups off	true	snd	147	heap	52	mem	355	pulls	162	glazed	2/7
+
+#1798207867742 o_oFlame3 OK in 0.00s
+o_oFlame3	v108	leak cleaned: scopes	701	troves	9113	0.4 ms	popups off	false	snd	153	heap	137	mem	314	pulls	0	glazed	5/18
+
+#1798207867742 trashgame6o9 OK in 0.00s
+trashgame6o9	v108	leak cleaned: scopes	6317	troves	82121	0.1 ms	popups off	true	snd	146	heap	105	mem	266	pulls	167	glazed	2/7
