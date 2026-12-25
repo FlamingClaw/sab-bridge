@@ -1,19 +1,10 @@
---id:1798203320850
---to:FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local G=getgenv() local LP=game.Players.LocalPlayer local RS=game:GetService("ReplicatedStorage") local R=RS.Remotes local HS=game:GetService("HttpService")
-if G.PRO and #G.PRO>0 then print(B.me,"already ran") return end G.PRO={}
-local function snap() local v=R.EditStack:InvokeServer("State",nil) local st=v and v.state or {} local s,t={},{} for _,e in ipairs(st.entries or {}) do local k=e.name..":"..tostring(e.glaze or "") s[k]=(s[k] or 0)+1 end for _,e in ipairs(st.stored or {}) do local k=tostring(e.name)..":"..tostring(e.glaze or "") t[k]=(t[k] or 0)+(tonumber(e.count) or 1) end return s,t end
-local function diff(a,b) local o={} for k,n in pairs(b) do if n~=(a[k] or 0) then o[#o+1]=k..("%+d"):format(n-(a[k] or 0)) end end for k,n in pairs(a) do if not b[k] then o[#o+1]=k..("%+d"):format(-n) end end return table.concat(o,",") end
-local n=0
-while n<(MAXN or 18) do
-  local s0,t0=snap() local h0=LP:GetAttribute("SquishyEquipped")
-  local ok,v=pcall(function() return R.PresentAction:InvokeServer("open","free",1) end)
-  if not ok or type(v)~="table" or not v.ok then print("  stop",ok and HS:JSONEncode(v) or tostring(v)) break end
-  n=n+1 local r=v.result and v.result.rewards and v.result.rewards[1] or {}
-  local line=(r.kind and HS:JSONEncode(r) or ("RAW "..HS:JSONEncode(v))):sub(1,330)
-  if r.kind=="butter" then task.wait(1) local s1,t1=snap() line=line.." | hand "..tostring(h0).."->"..tostring(LP:GetAttribute("SquishyEquipped")).." | stack "..diff(s0,s1).." | stored "..diff(t0,t1) end
-  G.PRO[#G.PRO+1]=line print("  ",n,line)
-  if v.result and (v.result.left or 0)<=0 then break end
-  task.wait(0.6)
-end
-print(B.me,"opened",n,"left",LP:GetAttribute("PresentsFree"),"saved",LP:GetAttribute("SavedBoosts"),"gold",LP:GetAttribute("GoldenPulls"))
+--id:1798203348458
+--to:all
+local ok,st=pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State") end)
+st=type(st)=="table" and (type(st.state)=="table" and st.state or st) or {}
+local k={} for a,b in pairs(st) do k[#k+1]=tostring(a).."="..(type(b)=="table" and ("#"..#b) or tostring(b)) end
+local out={table.concat(k," ")}
+local h={} for _,e in ipairs(st.entries or {}) do local n=e.name..(e.glaze and e.glaze~="" and ("/"..e.glaze) or "") h[n]=(h[n] or 0)+1 end local z={} for a,b in pairs(h) do z[#z+1]=a.."="..b end out[#out+1]="stack "..table.concat(z," ")
+z={} local tot=0 for _,e in ipairs(st.stored or {}) do tot=tot+(e.count or 1) z[#z+1]=e.name.."/"..tostring(e.glaze).."="..tostring(e.count) end out[#out+1]="inv "..tot.." "..table.concat(z," "):sub(1,1500)
+if st.stored and st.stored[1] then local q={} for a,b in pairs(st.stored[1]) do q[#q+1]=a.."="..tostring(b) end out[#out+1]="row "..table.concat(q,",") end
+print(B.me,table.concat(out,"\n"))
