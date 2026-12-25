@@ -1,0 +1,332 @@
+#1798203034947 o_oFlame3 OK in 0.27s
+=	o_oFlame3	PresentsVisitBusy	true	PresentsReady	0	gui	true	Frame
+Stage	Frame	V		811x811
+Stage.Rays	ImageLabel	V		960x960
+Stage.Glow	ImageLabel	V		703x703
+Stage.Shadow	Frame	V		324x72
+Stage.BoxBack	ViewportFrame	V		1216x1216
+Stage.Beams	Frame	V		811x811
+Stage.Beams.Beam1	Frame	-		24x160
+Stage.Beams.Beam2	Frame	-		24x199
+Stage.Beams.Beam3	Frame	-		24x186
+Stage.Beams.Beam4	Frame	-		24x145
+Stage.Beams.Beam5	Frame	-		24x156
+Stage.Beams.Beam6	Frame	-		24x197
+Stage.Beams.Beam7	Frame	-		24x189
+Stage.Item	Frame	-		486x486
+Stage.Item.Halo	ImageLabel	V		632x632
+Stage.Item.View	ViewportFrame	V		608x608
+Stage.Item.Picture	ImageLabel	V		301x301
+Stage.Item.Reel	Frame	-		486x486
+Stage.Item.Reel.Picture	ImageLabel	V		243x243
+Stage.BoxFront	ViewportFrame	V		1216x1216
+Stage.Fx	Frame	V		811x811
+Stage.TapLabel	TextLabel	-	'Tap for the next one'	567x47
+Stage.NameLabel	TextLabel	-	'Christmas Party Butter'	1013x81
+Stage.Rarity	Frame	-		275x50
+Stage.Rarity.Text	TextLabel	V	'Limited'	237x36
+Tap	TextButton	V	''	1280x811
+Tabs	Frame	V		896x68
+Tabs.Regular	TextButton	V	''	317x68
+Tabs.Regular.Face	Frame	V		317x59
+Tabs.Regular.Face.TextLabel	TextLabel	V	'Regular 18'	272x42
+Tabs.Regular.Dim	Frame	-		317x68
+Tabs.Special	TextButton	V	''	272x59
+Tabs.Special.Face	Frame	V		272x50
+Tabs.Special.Face.TextLabel	TextLabel	V	'Special 0'	234x36
+Tabs.Special.Dim	Frame	V		272x59
+Tabs.Plus	TextButton	-	''	72x68
+Tabs.Plus.Face	Frame	V		72x59
+Tabs.Plus.Face.TextLabel	TextLabel	V	'+'	68x62
+Buy	Frame	-		947x69
+Buy.Buy1	Frame	V		210x69
+Buy.Buy1.Face	Frame	V		210x59
+Buy.Buy1.Face.Count	TextLabel	V	'1'	37x44
+Buy.Buy1.Face.Model	ViewportFrame	V		48x59
+Buy.Buy1.Face.PriceLabel	TextLabel	V	' 129'	105x51
+Buy.Gift1	Frame	V		75x69
+Buy.Gift1.Face	Frame	V		75x59
+Buy.Gift1.Face.Icon	ImageLabel	V		60x50
+Buy.Buy3	Frame	V		210x69
+Buy.Buy3.Face	Frame	V		210x59
+Buy.Buy3.Face.Count	TextLabel	V	'3'	37x44
+Buy.Buy3.Face.Model	ViewportFrame	V		48x59
+Buy.Buy3.Face.PriceLabel	TextLabel	V	' 349'	105x51
+Buy.Gift3	Frame	V		75x69
+Buy.Gift3.Face	Frame	V		75x59
+Buy.Gift3.Face.Icon	ImageLabel	V		60x50
+Buy.Buy10	Frame	V		210x69
+Buy.Buy10.Face	Frame	V		210x59
+Buy.Buy10.Face.Count	TextLabel	V	'10'	37x44
+Buy.Buy10.Face.Model	ViewportFrame	V		48x59
+Buy.Buy10.Face.PriceLabel	TextLabel	V	' 999'	105x51
+Buy.Gift10	Frame	V		75x69
+Buy.Gift10.Face	Frame	V		75x59
+Buy.Gift10.Face.Icon	ImageLabel	V		60x50
+EmptyLabel	TextLabel	-	'Play today to get 1 more!'	768x56
+OpenButtons	Frame	V		896x85
+OpenButtons.One	TextButton	V	''	281x85
+OpenButtons.One.Face	Frame	V		281x73
+OpenButtons.One.Face.TextLabel	TextLabel	V	'Open 1'	241x52
+OpenButtons.Many	TextButton	V	''	281x85
+OpenButtons.Many.Face	Frame	V		281x73
+OpenButtons.Many.Face.TextLabel	TextLabel	V	'Open 10'	241x52
+OddsButton	TextButton	V	''	132x63
+OddsButton.Face	Frame	V		132x54
+OddsButton.Face.TextLabel	TextLabel	V	'Odds'	114x39
+Grid	Frame	-		1280x811
+Grid.Cells	Frame	V		1152x665
+Grid.Cells.Cell1	Frame	V		230x230
+Grid.Cells.Cell1.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell1.Inside	Frame	V		115x23
+Grid.Cells.Cell1.Item	Frame	-		105x105
+Grid.Cells.Cell1.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell1.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell1.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell1.Box	Frame	V		115x71
+Grid.Cells.Cell1.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell1.Lid	Frame	V		133x32
+Grid.Cells.Cell1.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell1.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell1.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell1.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell1.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell1.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell2	Frame	V		230x230
+Grid.Cells.Cell2.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell2.Inside	Frame	V		115x23
+Grid.Cells.Cell2.Item	Frame	-		105x105
+Grid.Cells.Cell2.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell2.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell2.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell2.Box	Frame	V		115x71
+Grid.Cells.Cell2.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell2.Lid	Frame	V		133x32
+Grid.Cells.Cell2.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell2.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell2.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell2.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell2.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell2.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell3	Frame	V		230x230
+Grid.Cells.Cell3.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell3.Inside	Frame	V		115x23
+Grid.Cells.Cell3.Item	Frame	-		105x105
+Grid.Cells.Cell3.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell3.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell3.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell3.Box	Frame	V		115x71
+Grid.Cells.Cell3.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell3.Lid	Frame	V		133x32
+Grid.Cells.Cell3.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell3.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell3.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell3.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell3.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell3.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell4	Frame	V		230x230
+Grid.Cells.Cell4.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell4.Inside	Frame	V		115x23
+Grid.Cells.Cell4.Item	Frame	-		105x105
+Grid.Cells.Cell4.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell4.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell4.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell4.Box	Frame	V		115x71
+Grid.Cells.Cell4.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell4.Lid	Frame	V		133x32
+Grid.Cells.Cell4.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell4.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell4.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell4.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell4.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell4.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell5	Frame	V		230x230
+Grid.Cells.Cell5.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell5.Inside	Frame	V		115x23
+Grid.Cells.Cell5.Item	Frame	-		105x105
+Grid.Cells.Cell5.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell5.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell5.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell5.Box	Frame	V		115x71
+Grid.Cells.Cell5.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell5.Lid	Frame	V		133x32
+Grid.Cells.Cell5.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell5.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell5.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell5.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell5.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell5.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell6	Frame	V		230x230
+Grid.Cells.Cell6.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell6.Inside	Frame	V		115x23
+Grid.Cells.Cell6.Item	Frame	-		105x105
+Grid.Cells.Cell6.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell6.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell6.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell6.Box	Frame	V		115x71
+Grid.Cells.Cell6.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell6.Lid	Frame	V		133x32
+Grid.Cells.Cell6.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell6.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell6.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell6.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell6.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell6.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell7	Frame	V		230x230
+Grid.Cells.Cell7.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell7.Inside	Frame	V		115x23
+Grid.Cells.Cell7.Item	Frame	-		105x105
+Grid.Cells.Cell7.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell7.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell7.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell7.Box	Frame	V		115x71
+Grid.Cells.Cell7.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell7.Lid	Frame	V		133x32
+Grid.Cells.Cell7.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell7.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell7.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell7.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell7.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell7.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell8	Frame	V		230x230
+Grid.Cells.Cell8.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell8.Inside	Frame	V		115x23
+Grid.Cells.Cell8.Item	Frame	-		105x105
+Grid.Cells.Cell8.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell8.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell8.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell8.Box	Frame	V		115x71
+Grid.Cells.Cell8.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell8.Lid	Frame	V		133x32
+Grid.Cells.Cell8.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell8.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell8.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell8.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell8.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell8.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell9	Frame	V		230x230
+Grid.Cells.Cell9.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell9.Inside	Frame	V		115x23
+Grid.Cells.Cell9.Item	Frame	-		105x105
+Grid.Cells.Cell9.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell9.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell9.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell9.Box	Frame	V		115x71
+Grid.Cells.Cell9.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell9.Lid	Frame	V		133x32
+Grid.Cells.Cell9.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell9.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell9.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell9.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell9.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell9.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Cells.Cell10	Frame	V		230x230
+Grid.Cells.Cell10.Glow	ImageLabel	-		218x218
+Grid.Cells.Cell10.Inside	Frame	V		115x23
+Grid.Cells.Cell10.Item	Frame	-		105x105
+Grid.Cells.Cell10.Item.Picture	ImageLabel	V		100x100
+Grid.Cells.Cell10.Item.View	ViewportFrame	-		174x116
+Grid.Cells.Cell10.Item.Rolling	ImageLabel	-		78x78
+Grid.Cells.Cell10.Box	Frame	V		115x71
+Grid.Cells.Cell10.Box.Ribbon	Frame	V		19x71
+Grid.Cells.Cell10.Lid	Frame	V		133x32
+Grid.Cells.Cell10.Lid.BowLeft	Frame	V		40x19
+Grid.Cells.Cell10.Lid.BowRight	Frame	V		40x19
+Grid.Cells.Cell10.Lid.Top	Frame	V		133x32
+Grid.Cells.Cell10.Lid.Top.Ribbon	Frame	V		21x32
+Grid.Cells.Cell10.Lid.Knot	Frame	V		17x16
+Grid.Cells.Cell10.NameLabel	TextLabel	-	'2x Potion, 1 hour'	258x27
+Grid.Buttons	Frame	-		896x81
+Grid.Buttons.More	TextButton	V	''	332x81
+Grid.Buttons.More.Face	Frame	V		332x69
+Grid.Buttons.More.Face.TextLabel	TextLabel	V	'Open 10 more'	285x50
+Grid.Buttons.Done	TextButton	V	''	243x81
+Grid.Buttons.Done.Face	Frame	V		243x69
+Grid.Buttons.Done.Face.TextLabel	TextLabel	V	'Done'	209x50
+ExitButton	TextButton	V	''	77x77
+ExitButton.TextLabel	TextLabel	V	'X'	52x52
+GiftPicker	Frame	-		1280x811
+GiftPicker.Panel	Frame	V		793x632
+GiftPicker.Panel.TitleLabel	TextLabel	V	'Gift to...'	555x75
+GiftPicker.Panel.EmptyLabel	TextLabel	-	'No one else is in this server'	634x50
+GiftPicker.Panel.Players	ScrollingFrame	V		714x430
+GiftPicker.Panel.CloseButton	TextButton	V	''	82x82
+GiftPicker.Panel.CloseButton.TextLabel	TextLabel	V	'X'	55x55
+GiftPicker.Panel.InfoLabel	TextLabel	-	''	682x31
+GiftPicker.Panel.Confirm	Frame	-		714x436
+GiftPicker.Panel.Confirm.BackButton	Frame	V		214x82
+GiftPicker.Panel.Confirm.BackButton.Face	Frame	V		214x71
+GiftPicker.Panel.Confirm.BackButton.Face.TextLabel	TextLabel	V	'BACK'	184x52
+GiftPicker.Panel.Confirm.GiftButton	Frame	V		442x96
+GiftPicker.Panel.Confirm.GiftButton.Face	Frame	V		442x82
+GiftPicker.Panel.Confirm.GiftButton.Face.TextLabel	TextLabel	V	'GIFT'	380x61
+GiftPicker.Panel.Confirm.Card	Frame	V		214x252
+GiftPicker.Panel.Confirm.Card.Avatar	ImageLabel	V		154x171
+GiftPicker.Panel.Confirm.Card.NameLabel	TextLabel	V	'Player'	192x45
+GiftPicker.Panel.Confirm.GetsLabel	TextLabel	V	'wex gets'	442x56
+GiftPicker.Panel.Confirm.AmountLabel	TextLabel	V	'+$1.2Qn'	457x130
+GiftPicker.Panel.Confirm.DetailLabel	TextLabel	V	'10 min of <font color="#E2469C"><b>THEIR</b></font> income'	457x56
+GiftPicker.Panel.ByNameButton	Frame	-		396x63
+GiftPicker.Panel.ByNameButton.Face	Frame	V		396x54
+GiftPicker.Panel.ByNameButton.Face.TextLabel	TextLabel	V	'GIFT BY USERNAME'	341x40
+GiftPicker.Panel.ByName	Frame	-		714x436
+GiftPicker.Panel.ByName.BackButton	Frame	V		214x82
+GiftPicker.Panel.ByName.BackButton.Face	Frame	V		214x71
+GiftPicker.Panel.ByName.BackButton.Face.TextLabel	TextLabel	V	'BACK'	184x52
+GiftPicker.Panel.ByName.FindButton	Frame	V		214x82
+GiftPicker.Panel.ByName.FindButton.Face	Frame	V		214x71
+GiftPicker.Panel.ByName.FindButton.Face.TextLabel	TextLabel	V	'FIND'	184x52
+GiftPicker.Panel.ByName.StatusLabel	TextLabel	V	'Type their Roblox username'	685x43
+GiftPicker.Panel.ByName.NameBox	TextBox	V		471x74
+GiftPicker.Panel.ByName.Found	Frame	-		714x436
+GiftPicker.Panel.ByName.Found.GiftButton	Frame	V		442x96
+GiftPicker.Panel.ByName.Found.GiftButton.Face	Frame	V		442x82
+GiftPicker.Panel.ByName.Found.GiftButton.Face.TextLabel	TextLabel	V	'GIFT'	380x61
+GiftPicker.Panel.ByName.Found.Card	Frame	V		155x183
+GiftPicker.Panel.ByName.Found.Card.Avatar	ImageLabel	V		112x124
+GiftPicker.Panel.ByName.Found.Card.NameLabel	TextLabel	V	'Player'	140x32
+GiftPicker.Panel.ByName.Found.DisplayLabel	TextLabel	V	'Display Name'	442x56
+GiftPicker.Panel.ByName.Found.UsernameLabel	TextLabel	V	'@username'	442x39
+GiftPicker.Panel.ByName.Found.NoteLabel	TextLabel	V	'They get it next time they join'	442x34
+GiftPicker.EntryTemplate	Frame	-		1280x811
+GiftPicker.EntryTemplate.Avatar	ImageLabel	V		921x551
+GiftPicker.EntryTemplate.NameLabel	TextLabel	V	'Player'	1152x145
+Flash	Frame	V		1280x811
+PresentOdds	Frame	-		1280x811
+PresentOdds.Panel	Frame	V		1177x713
+PresentOdds.Panel.TitleLabel	TextLabel	V	'Special Present odds'	706x60
+PresentOdds.Panel.CloseButton	TextButton	V	''	92x92
+PresentOdds.Panel.CloseButton.TextLabel	TextLabel	V	'X'	63x63
+PresentOdds.Panel.EndsLabel	TextLabel	V	''	306x42
+PresentOdds.Panel.GuaranteeLabel	TextLabel	V	''	1106x47
+PresentOdds.Panel.PauseLabel	TextLabel	V	''	1106x77
+PresentOdds.Panel.List	ScrollingFrame	V		1118x476
+PresentOdds.Panel.List.limitedHeading	Frame	V		1096x75
+PresentOdds.Panel.List.limitedHeading.NameLabel	TextLabel	V	'Christmas Limiteds'	679x65
+PresentOdds.Panel.List.limitedHeading.Chance	TextLabel	V	'0%'	328x60
+PresentOdds.Panel.List.limitedRow	Frame	-		1096x105
+PresentOdds.Panel.List.limitedRow.NameLabel	TextLabel	V	'Christmas Limiteds'	548x61
+PresentOdds.Panel.List.limitedRow.Chance	TextLabel	V	'0%'	328x61
+PresentOdds.Panel.List.limitedRow.View	ViewportFrame	V		153x105
+PresentOdds.Panel.List.limitedRow.Picture	ImageLabel	V		153x90
+PresentOdds.Panel.List.butterHeading	Frame	V		1096x75
+PresentOdds.Panel.List.butterHeading.NameLabel	TextLabel	V	'Butters'	679x65
+PresentOdds.Panel.List.butterHeading.Chance	TextLabel	V	'0%'	328x60
+PresentOdds.Panel.List.butterRow	Frame	-		1096x105
+PresentOdds.Panel.List.butterRow.NameLabel	TextLabel	V	'Butters'	548x61
+PresentOdds.Panel.List.butterRow.Chance	TextLabel	V	'0%'	328x61
+PresentOdds.Panel.List.butterRow.View	ViewportFrame	V		153x105
+PresentOdds.Panel.List.butterRow.Picture	ImageLabel	V		153x90
+PresentOdds.Panel.List.boostHeading	Frame	V		1096x75
+PresentOdds.Panel.List.boostHeading.NameLabel	TextLabel	V	'Boosts'	679x65
+PresentOdds.Panel.List.boostHeading.Chance	TextLabel	V	'0%'	328x60
+PresentOdds.Panel.List.boostRow	Frame	-		1096x105
+PresentOdds.Panel.List.boostRow.NameLabel	TextLabel	V	'Boosts'	548x61
+PresentOdds.Panel.List.boostRow.Chance	TextLabel	V	'0%'	328x61
+PresentOdds.Panel.List.boostRow.View	ViewportFrame	V		153x105
+PresentOdds.Panel.List.boostRow.Picture	ImageLabel	V		153x90
+PresentOdds.Panel.List.GuaranteedNote	Frame	V		1096x104
+PresentOdds.Panel.List.GuaranteedNote.Text	TextLabel	V	''	1063x89
+PH	Panel,Swap,Countdown
+exit panels:	SquishyIndexGui DailyGui PetsGui PerformancePromptGui ClansGui BaseSkinsGui AutoRollSheet VipOfferGui UpdateLogGui StatsGui PetWishGui TradeGui TradeInviteGui WaxHelpBackGui TradeResultGui BaseSlotsGui StackSlotsGui ShopGui FullPerformancePromptGui FullPerformanceKeepGui WaxTrackerGui AdventGui ChristmasGui IslandsGui AwayButterGui PresentSwapGui DiceGui LimitedRerollGui PresentOpenGui
+T.wc	0	x11	dice 0, presents opened when out
