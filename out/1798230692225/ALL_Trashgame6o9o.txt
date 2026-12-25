@@ -1,0 +1,17 @@
+#1798230692225 FlamedYou2 OK in 0.06s
+FlamedYou2	14:31	v108	stack	150/150	best plain	124	best glazed	26	|	FrostedAnimalCookie=150	| inventory	1000	| waxing	24	mins left	4,8,13,21,34,41,45,45,46,46,67,104,113,134,141,143,213,226,229,244,251,261,261,269	| $/s	9.91e+25	held	nil	run	true	up	470m	glazed	10/63	mem	738	cash	$5.543N
+
+#1798230692225 Lightning_God121 OK in 0.07s
+Lightning_God121	14:31	v108	stack	150/150	best plain	129	best glazed	17	|	FrostedAnimalCookie=146 FruityCereal=1 Smores=1 RainbowBelt=1 DinoNugget=1	| inventory	875	| waxing	24	mins left	11,13,13,19,22,33,34,47,52,53,72,103,137,146,173,176,177,197,212,225,239,241,248,291	| $/s	2.03e+25	held	nil	run	true	up	464m	glazed	5/54	mem	724	cash	$1.005N
+
+#1798230692225 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	14:31	v108	stack	150/150	best plain	129	best glazed	21	|	FrostedAnimalCookie=150	| inventory	917	| waxing	24	mins left	0,13,13,16,21,23,25,25,30,46,47,49,54,71,118,133,142,143,183,199,238,263,266,290	| $/s	2.09e+25	held	nil	run	true	up	469m	glazed	7/59	mem	622	cash	$1.309N
+
+#1798230692225 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	14:31	v108	stack	150/150	best plain	134	best glazed	16	|	FrostedAnimalCookie=150	| inventory	1000	| waxing	24	mins left	16,24,24,27,59,66,73,75,144,147,147,163,165,172,187,197,198,201,234,237,239,259,292,307	| $/s	1.01e+25	held	nil	run	true	up	470m	glazed	8/49	mem	578	cash	$510.347Oc
+
+#1798230692225 o_oFlame3 OK in 0.14s
+o_oFlame3	14:31	v108	stack	150/150	best plain	29	best glazed	103	|	FrostedAnimalCookie=132 ChristmasTree=6 GingerbreadHouse=5 PecanPie=4 Nutcracker=2 Keyboard=1	| inventory	1000	| waxing	24	mins left	1,10,10,10,11,11,12,12,12,13,13,16,18,19,20,20,25,25,41,43,44,49,50,55	| $/s	2.41e+27	held	FrostedAnimalCookieButter	run	true	up	469m	glazed	69/183	mem	755	cash	$215.729N
+
+#1798230692225 trashgame6o9 OK in 0.13s
+trashgame6o9	14:31	v108	stack	150/150	best plain	126	best glazed	24	|	FrostedAnimalCookie=150	| inventory	903	| waxing	24	mins left	13,19,26,36,36,43,49,49,73,76,80,112,165,171,177,188,189,244,253,265,267,268,270,271	| $/s	2.85e+25	held	nil	run	true	up	464m	glazed	12/47	mem	698	cash	$1.581N
