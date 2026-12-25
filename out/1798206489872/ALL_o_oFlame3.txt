@@ -1,0 +1,8 @@
+#1798206489872 PINKYSAYSG OK in 20.07s
+PINKYSAYSG	wears	Huge StarWhale, Huge Eagle, Huge Goldfish	| sw20s	0	| cur	full	| lastBuild	78	| pets	65	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HStarWhale+HEagle+HGoldfish] full[HStarWhale+HEagle+HGoldfish] glaze[HGoldfish+HUnicorn+HUnicorn] wax[HGoat+HGoat+HCapybara]	| lua	63MB	tot	512	recv	13	inst	149647
+
+#1798206489872 Trashgame6o9o OK in 20.07s
+Trashgame6o9o	wears	Huge StarWhale, Huge Eagle, Huge BobaAxolotl	| sw20s	0	| cur	full	| lastBuild	79	| pets	63	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HStarWhale+HEagle+HBobaAxolotl] full[HStarWhale+HEagle+HBobaAxolotl] glaze[HBobaAxolotl+HUnicorn+HUnicorn] wax[HGoat+HGoat+HCapybara]	| lua	106MB	tot	510	recv	17	inst	149787
+
+#1798206489872 o_oFlame3 OK in 20.06s
+o_oFlame3	wears	Huge Capybara, Huge Eagle, Huge Capybara, Huge Kangaroo, Huge Snail, Huge Snail	| sw20s	0	| cur	full	| lastBuild	73	| pets	215	|	PetSocialWax=0.35000000000000003 SocialAfk=true	|	farm[HCapybara+HKitsune+HEagle+HCapybara+HStarWhale+HKangaroo] wax[HCapybara+HCapybara+HSnail+HTriceratops+HGoat+HGoat] glaze[HUnicorn+HUnicorn+HUnicorn+HParrot+HUnicorn+HParrot] full[HCapybara+HEagle+HCapybara+HKangaroo+HSnail+HSnail]	| lua	123MB	tot	658	recv	9	inst	150165
