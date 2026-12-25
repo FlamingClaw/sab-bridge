@@ -1,0 +1,17 @@
+#1798203538798 FlamedYou2 OK in 1.53s
+FlamedYou2	panel was	false	now	false	MainGui on	false	open:	MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,AlertGui,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,PetsButton,ClansButton,BoostTimers,WaxTrackerButton,AdventButton,AwayButterGui,PresentTimer,DiceButton
+
+#1798203538798 Lightning_God121 OK in 1.54s
+Lightning_God121	panel was	false	now	false	MainGui on	false	open:	MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,AlertGui,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,AutoRollGui,PetsButton,ClansButton,FloorTeleportGui,BoostTimers,WaxTrackerButton,AdventButton,AwayButterGui,PresentTimer,DiceBut
+
+#1798203538798 PINKYSAYSG OK in 1.53s
+PINKYSAYSG	panel was	false	now	false	MainGui on	false	open:	MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,AlertGui,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,AutoRollGui,PetsButton,ClansButton,FloorTeleportGui,BoostTimers,WaxTrackerButton,AdventButton,PresentTimer,DiceButton
+
+#1798203538798 Trashgame6o9o OK in 1.54s
+Trashgame6o9o	panel was	false	now	false	MainGui on	false	open:	MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,AlertGui,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,PetsButton,ClansButton,BoostTimers,WaxTrackerButton,AdventButton,AwayButterGui,PresentTimer,DiceButton
+
+#1798203538798 o_oFlame3 OK in 1.53s
+o_oFlame3	panel was	true	now	false	MainGui on	true	open:	MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,PetsButton,ClansButton,FloorTeleportGui,BoostTimers,WaxTrackerButton,AdventButton,PresentTimer,DiceButton,BoostCardGui
+
+#1798203538798 trashgame6o9 OK in 1.53s
+trashgame6o9	panel was	false	now	false	MainGui on	false	open:	MoneyStatLabel,TeleportGui,MoneyGamepassButton,SquishyIndexButton,AlertGui,TimeSkipGui,FriendBoostLabel,CrateAccessLabel,ShopButton,PetsButton,ClansButton,BoostTimers,WaxTrackerButton,AdventButton,PresentTimer,DiceButton
