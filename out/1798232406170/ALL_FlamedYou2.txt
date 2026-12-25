@@ -1,0 +1,11 @@
+#1798232406170 FlamedYou2 OK in 0.00s
+FlamedYou2	v109 5.5 min | pulls/min 44.2 | glaze team 0% | fps 15.008914475471942 | mode at the campfire (event: +cash for every camper) - best only: frostedanimalcookie (my stack is full of them: 173/150, none waxed here), campfire on
+   	FrostedAnimalCookieButter	running	23	placed	0	done	0		3 helps	0		main helped	0
+   	DubaiButter	running	1	placed	1	done	0		3 helps	1	after 7s	main helped	1
+   held:	DubaiButter=2s
+   dw:	1 of 6 stations wax Legendary | 2 waxed, 6 helps | set by hand	n	6	tier	1	err	nil	can	true
+
+#1798232406170 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v108 11.3 min | pulls/min 43.0 | glaze team 6% | fps 15.042793223433083 | mode at the campfire (event: +cash for every camper) - best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campfire on
+   	FrostedAnimalCookieButter	running	24	placed	5	done	0		3 helps	5	after 8s	main helped	3
+   held:	FrostedAnimalCookieButter=8s
