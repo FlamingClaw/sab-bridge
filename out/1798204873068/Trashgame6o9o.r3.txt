@@ -1,0 +1,75 @@
+t 221 phase R alive true luck 0 bought 182 placed 180 hold nil chg nil guild 0.02 perk nil
+W 17 ChocolateButter 13.60 23.73 0.000 nil
+W 20 ChocolateButter 21.94 32.67 0.000 nil
+W 19 SugarButter 26.94 37.66 0.263 nil
+W 17 SugarButter 31.13 41.80 0.263 nil
+W 20 ChocolateButter 42.80 53.75 0.000 nil
+W 18 NeedohButter 2.26 55.73 0.263 nil
+W 17 ChocolateButter 48.33 58.73 0.263 nil
+W 15 CakePopButter 6.86 60.73 0.263 nil
+W 20 SaltedButter 58.73 69.73 0.000 nil
+W 18 PeanutButter 65.73 75.66 0.263 nil
+W 15 ChocolateButter 70.94 81.68 0.000 nil
+W 20 SugarButter 78.26 88.67 0.000 nil
+W 18 SugarButter 82.06 92.67 0.000 nil
+W 17 SaltedButter 84.47 94.66 0.000 nil
+W 20 PeanutButter 94.87 105.60 0.263 nil
+W 17 ChocolateButter 100.07 110.60 0.000 nil
+W 24 PeanutButter 102.67 113.60 0.000 nil
+W 23 SaltedButter 114.00 124.80 0.263 nil
+W 17 ChocolateButter 117.60 127.80 0.000 nil
+W 23 PeanutButter 129.00 139.60 0.263 nil
+W 15 StrawberryButter 87.07 140.80 0.000 nil
+W 19 CakePopButter 89.66 142.60 0.000 nil
+W 17 ChocolateButter 133.20 143.80 0.000 nil
+W 24 CakePopButter 120.40 147.80 0.000 nil
+W 18 StrawberryButter 97.47 150.73 0.000 nil
+W 21 BlueberryButter 106.80 160.73 0.000 nil
+W 17 SugarButter 152.94 163.73 0.263 nil
+W 20 CakePopButter 110.00 163.73 0.263 nil
+W 18 ChocolateButter 159.53 169.67 0.263 nil
+W 19 PeanutButter 164.53 174.66 0.263 nil
+W 20 PeanutButter 171.07 181.80 0.263 nil
+W 18 ChocolateButter 175.06 185.60 0.263 nil
+W 23 MarshmellowButter 143.80 197.80 0.000 nil
+W 15 StrawberryButter 148.81 202.60 0.263 nil
+W 20 SugarButter 201.41 211.80 0.000 nil
+L 0.1 PHASE R
+L 0.1 ARM 1
+L 23.9 GOT NeedohButter|+1
+L 27.9 GOT ChocolateButter|+1
+L 36.0 GOT ChocolateButter|+1
+L 40.9 GOT SugarButter|+1
+L 45.1 GOT SugarButter|+1
+L 58.1 GOT ChocolateButter|+1
+L 59.3 GOT NeedohButter|+1
+L 61.9 GOT ChocolateButter|+1
+L 64.5 GOT CakePopButter|+1
+L 73.4 GOT SaltedButter|+1
+L 78.9 GOT PeanutButter|Choco+1
+L 80.0 ARM 2
+L 85.4 GOT ChocolateButter|+1
+L 92.0 GOT SugarButter|+1
+L 95.8 GOT SugarButter|+1
+L 98.5 GOT SaltedButter|+1
+L 109.1 GOT PeanutButter|+1
+L 114.5 GOT ChocolateButter|+1
+L 117.3 GOT PeanutButter|+1
+L 127.9 GOT SaltedButter|+1
+L 131.9 GOT ChocolateButter|+1
+L 143.7 GOT StrawberryButter|+1,PeanutButter|+1
+L 146.5 GOT CakePopButter|+1
+L 147.7 GOT ChocolateButter|+1
+L 151.7 GOT CakePopButter|+1
+L 154.5 GOT StrawberryButter|+1
+L 160.1 ARM 1
+L 164.7 GOT BlueberryButter|+1
+L 167.1 GOT CakePopButter|Golden+1,SugarButter|+1
+L 173.8 GOT ChocolateButter|+1
+L 179.0 GOT PeanutButter|+1
+L 185.3 GOT PeanutButter|+1
+L 189.3 GOT ChocolateButter|+1
+L 200.9 GOT MarshmellowButter|Golden+1
+L 206.1 GOT StrawberryButter|Golden+1
+L 215.5 GOT SugarButter|+1
+H 0.06:0.263:0.000 0.47:0.000:0.000 24.13:0.263:0.000 31.46:0.000:0.000 32.86:0.263:0.000 49.53:0.000:0.000 53.94:0.263:0.000 68.53:0.000:0.000 70.13:0.263:0.000 80.27:0.000:0.000 102.47:0.263:0.000 105.84:0.000:0.000 121.40:0.263:0.000 125.00:0.000:0.000 135.40:0.263:0.000 140.00:0.000:0.000 158.53:0.263:0.000 160.33:0.000:0.000 161.73:0.263:0.000 193.40:0.000:0.000 198.00:0.263:0.000 210.40:0.000:0.000 212.00:0.263:0.000 219.40:0.000:0.000
