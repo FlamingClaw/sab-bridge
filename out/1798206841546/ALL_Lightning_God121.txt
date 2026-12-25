@@ -1,0 +1,47 @@
+#1798206841546 FlamedYou2 OK in 0.00s
+FlamedYou2	clock	4576	dp	at=0 off=false asked=0 lastAt=4336.957553099986 nextAt=4337.290066499991 offAt=4587.756806099991 pulls=131	| pad		| hand	FrostedAnimalCookieButter
+   	07:49:18 Sleepover Crate is waiting on your stand
+   	07:50:07 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	07:50:15 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+   	07:51:13 COLLECTED (CollectorPart) +$8.03Oc
+   	07:53:13 COLLECTED (CollectorPart) +$8.24Oc
+
+#1798206841546 Lightning_God121 OK in 0.00s
+Lightning_God121	clock	4230	dp	at=0 off=false asked=0 nextAt=0 offAt=4252.690906199976 pulls=0	| pad		| hand	FrostedAnimalCookieButter
+   	07:47:16 collect pad: Collector.CollectorPart (score 80)
+   	07:47:17 COLLECTED (CollectorPart) +$1.95Oc
+   	07:49:17 COLLECTED (CollectorPart) +$1.51Oc
+   	07:51:17 COLLECTED (CollectorPart) +$1.5Oc
+   	07:53:17 COLLECTED (CollectorPart) +$1.5Oc
+
+#1798206841546 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	clock	4542	dp	at=0 off=false asked=0 lastAt=4110.416287600005 nextAt=4110.749772400013 offAt=4584.477989000006 pulls=36	| pad		| hand	FrostedAnimalCookieButter
+   	07:47:27 collect pad: Collector.CollectorPart (score 80)
+   	07:47:28 COLLECTED (CollectorPart) +$3.08Oc
+   	07:49:29 COLLECTED (CollectorPart) +$1.61Oc
+   	07:51:29 COLLECTED (CollectorPart) +$1.61Oc
+   	07:53:29 COLLECTED (CollectorPart) +$1.61Oc
+
+#1798206841546 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	clock	4569	dp	at=0 off=false asked=0 lastAt=4163.209815000009 nextAt=4163.544695499993 offAt=4602.339058500016 pulls=42	| pad		| hand	FrostedAnimalCookieButter
+   	07:47:24 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+   	07:47:34 HELPED Dee's wax (station 21)
+   	07:49:14 COLLECTED (CollectorPart) +$826.14Sp
+   	07:51:14 COLLECTED (CollectorPart) +$823.07Sp
+   	07:53:14 COLLECTED (CollectorPart) +$823.07Sp
+
+#1798206841546 o_oFlame3 OK in 0.00s
+o_oFlame3	clock	4578	dp	at=0 off=false asked=0 nextAt=0 offAt=0 pulls=0	| pad		| hand	nil
+   	07:50:33 OPENED Sleepover Crate -> Frosted Animal Cookie Butter (no window)
+   	07:50:36 SOLD Frosted Animal Cookie Butter
+   	07:52:34 Sleepover Crate is waiting on your stand
+   	07:52:35 OPENED Sleepover Crate -> S'mores Butter (no window)
+   	07:52:38 SOLD S'mores Butter
+
+#1798206841546 trashgame6o9 OK in 0.00s
+trashgame6o9	clock	4249	dp	at=0 off=false asked=0 nextAt=0 offAt=4282.0006098999875 pulls=0	| pad		| hand	FrostedAnimalCookieButter
+   	07:47:24 COLLECTED (CollectorPart) +$2.93Oc
+   	07:47:27 HELPED Dee's wax (station 21)
+   	07:49:24 COLLECTED (CollectorPart) +$2.45Oc
+   	07:51:24 COLLECTED (CollectorPart) +$2.39Oc
+   	07:53:25 COLLECTED (CollectorPart) +$2.45Oc
