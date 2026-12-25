@@ -1,0 +1,1 @@
+{ATTRIBUTE=SavedBoosts,MAX=30,decode=fn,describe=fn,does=fn,encode=fn,endsAttribute=fn,icon=fn,idOf=fn,isCount=fn,list=fn,name=fn,parse=fn,total=fn}

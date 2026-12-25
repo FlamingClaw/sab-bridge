@@ -1,0 +1,1 @@
+{capped=fn,count=fn,list=fn,newLuck=fn,pausedFor=fn,percent=fn,roll=fn,untilGuarantee=fn}

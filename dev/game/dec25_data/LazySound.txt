@@ -1,0 +1,1 @@
+{ATTRIBUTE=LazySoundId,TAG=LazySound,ready=fn,release=fn,start=fn,waitLoaded=fn}

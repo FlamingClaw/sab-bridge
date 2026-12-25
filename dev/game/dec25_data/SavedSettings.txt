@@ -1,0 +1,1 @@
+{10=WaxHelp,11=TradeRequests,12=PetSort,13=ShowStaffRank,14=ShowPartnerRank,15=ShowArtistRank,16=RankTag,17=ShowVipTag,18=ReceiveGifts,19=PetAlerts,1=Music,20=WaxTracker,21=DarkMode,22=PantryAutoPlace,23=PetTeamBar,24=HourTimers,25=PetFollow,26=PetButton,2=ChristmasMusic,3=SoundEffects,4=Vibrations,5=PerformanceMode,6=GraphicsMode,7=ConsoleCursor,8=NightMode,9=RollConfirmMode}

@@ -2395,11 +2395,81 @@ S.v96_derby_team_unknown = function()
   expect(W.T.derbyTeamOn() == true, "in a guild: yes")
 end
 S.v96_social = function()
-  local W = world({})
-  expect(W.T.socialBonus({ { name = "BobaAxolotl", variant = "Huge" } }) == 0.2, "FlamedYou2 shares the Boba")
-  expect(W.T.socialBonus({ { name = "Elephant", variant = "Huge" } }) == 0, "not the Elephant")
-  local M = world({ me = "o_oFlame3" })
-  expect(M.T.socialBonus({ { name = "BobaAxolotl", variant = "Huge" } }) == 0, "not the main")
+  local B = { { name = "BobaAxolotl", variant = "Huge" } }
+  expect(world({ me = "Trashgame6o9o" }).T.socialBonus(B) == 0.2, "Trashgame6o9o (money x1) shares the Boba")
+  expect(world({ me = "FlamedYou2" }).T.socialBonus(B) == 0, "FlamedYou2 (money x7) keeps its Capybara")
+  expect(world({ me = "PINKYSAYSG" }).T.socialBonus({ { name = "Goldfish", variant = "Huge" } }) == 0.2, "PINKYSAYSG the Goldfish")
+  expect(world({ me = "Lightning_God121" }).T.socialBonus({ { name = "Elephant", variant = "Huge" } }) == 0.2, "Lightning the Elephant")
+  expect(world({ me = "o_oFlame3" }).T.socialBonus(B) == 0, "not the main")
+end
+S.zz_gifts = function()
+  local W = world({ me = "o_oFlame3" })
+  local FU = W.SAB.FU
+  FU.stats = function(l) return {}, { socialIncome = l.own or 0 }, {}, {} end
+  local seenIn
+  FU.plan = function() local _, soc = FU.stats({}) seenIn = soc return { "x" }, 5 end
+  W.SAB.TM.speedOf = function() local _, soc = FU.stats({}) return soc.socialWax or 0 end
+  W.SAB.CF.due = function() end
+  W.T.derbyHooks()
+  W.me:SetAttribute("GuildPetGifts", "socialIncome|0.175|A|BobaAxolotl\nsocialWax|0.35|B|Elephant")
+  FU.lastBuild = 77
+  expect(W.T.shareTick() and FU.lastBuild == 0, "new gifts: the teams are looked at again")
+  local a, b = FU.plan()
+  expect(a[1] == "x" and b == 5 and seenIn.socialIncome == 0.175 and seenIn.socialWax == 0.35, "FU.plan counts what the others share")
+  local _, soc = FU.stats({ own = 0.1 })
+  expect(soc.socialIncome == 0.1 and soc.socialWax == nil, "nothing else does (pets to own, sell, hand out)")
+  expect(W.SAB.TM.speedOf("glaze") == 0.35, "the wax speed of a saved team counts them")
+  W.me:SetAttribute("GuildPetGifts", "") CLOCK = CLOCK + 60
+  expect(not W.T.shareTick() and W.T.shr.now.socialIncome == 0.175, "gone for a moment: kept")
+  CLOCK = CLOCK + 900
+  expect(W.T.shareTick() and next(W.T.shr.now) == nil, "gone for 15 min: forgotten")
+  FU.plan = FU._origPlan FU._origPlan = function() error("boom") end W.SAB.QX._dpT = nil W.T.derbyHooks()
+  expect(not pcall(FU.plan) and next(W.T.shr.co) == nil, "an error in the search leaves nothing on")
+  W.me:SetAttribute("GuildPetGifts", "socialLuck|4|C|Goldfish") GENV.SAB_TEAM_GIFTS = false CLOCK = CLOCK + 60
+  W.T.shareTick() expect(next(W.T.shr.now) == nil, "off switch")
+end
+S.zz_giver_keeps_pet = function()
+  local W = world({ me = "PINKYSAYSG" })
+  local FU = W.SAB.FU
+  FU.score = function(role) return role == "glaze" and 0.1 or 0 end
+  W.SAB.CF.due = function() end
+  W.T.derbyHooks()
+  local gf = { { name = "Goldfish", variant = "Huge" } }
+  expect(math.abs(FU.score("glaze", gf) - 0.3) < 1e-9 and FU.score("wax", gf) == 0, "on in the glaze team too, not for the seconds of placing")
+  FU.dreaming = true
+  expect(FU.score("glaze", gf) == 0.1, "not in the plan of pets to own")
+end
+S.zz_away_team = function()
+  local W = world({ me = "FlamedYou2" })
+  local FU, TM = W.SAB.FU, W.SAB.TM
+  W.SAB.CFG.Collect, W.SAB.CFG.Teams = false, true
+  local wore
+  FU.owned = function() return { { id = "n", name = "NebulaSeahorse", variant = "Huge" } } end
+  FU.best = function(role) return { role .. "1" } end
+  FU.wear = function(ids) wore = ids[1] return true end
+  W.T.goOffline(true) W.T.offlineOn()
+  W.me:SetAttribute("SquishyEquipped", "CookieButter")
+  W.T.offTick() expect(wore == nil, "not while something is in the hands")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  expect(not W.T.offTick() and W.T.off.msg:find("putting on", 1, true), "being put on: not ready yet")
+  SPAWNED[#SPAWNED].f() W.T.offTick()
+  expect(wore == "away1" and TM.editing == true and W.T.off.msg == "ready", "the away team is on, CHURN's switching rests: " .. W.T.off.msg)
+  W.T.goOffline(false) W.T.offlineOn()
+  expect(TM.editing == false and TM.nextTry == 0 and W.T.off.away == nil, "cancelled: CHURN's team comes back")
+  wore = nil GENV.SAB_TEAM_AWAYTEAM = false W.T.goOffline(true) W.T.offlineOn() W.T.offTick()
+  expect(wore == nil and W.T.off.msg == "ready", "off switch")
+end
+S.zz_away_score = function()
+  local W = world({ me = "FlamedYou2" })
+  W.me:SetAttribute("WaxingCount", 24)
+  local V = { NebulaSeahorse = { "offline", 1.3125 }, Unicorn = { "glaze", 0.0875 }, Capybara = { "income", 0.35 } }
+  local FU = { caps = function() return { offline = 1, glaze = 0.25, glazeUp = 0.5 } end, hcaps = function() return { offline = 1.25, glaze = 0.3, glazeUp = 0.6 } end,
+    cosmic = function() return { NebulaSeahorse = 0.25 } end, glazeGain = function(g) return 0.0123 + g * 0.62 end,
+    stats = function(l) local s, hk, cos = {}, {}, {} for _, n in ipairs(l) do local k, v = V[n][1], V[n][2] s[k] = (s[k] or 0) + v hk[k] = true if n == "NebulaSeahorse" then cos[k] = { [n] = (cos[k] and cos[k][n] or 0) + v } end end return s, {}, hk, cos end }
+  local function sc(...) return W.T.awayScore(FU, { ... }) end
+  expect(sc("NebulaSeahorse", "Unicorn", "Unicorn") > sc("Unicorn", "Unicorn", "Unicorn"), "a Seahorse before the third Unicorn")
+  expect(sc("NebulaSeahorse", "Unicorn", "Unicorn") > sc("NebulaSeahorse", "NebulaSeahorse", "Unicorn"), "one is enough with 24 waxes on")
+  expect(sc("NebulaSeahorse", "Unicorn", "Unicorn") > sc("NebulaSeahorse", "Capybara", "Capybara"), "income pets do nothing while away")
 end
 local function mkGB()
   local costs, gates = {3000,6000,12000,24000,48000}, {4,8,12,16,20}
@@ -2478,6 +2548,21 @@ S.v99_boosts = function()
   W.T.campFirst = false W.T.fill.best = 10
   W.me:SetAttribute("SavedBoosts", "potion:10:2=14,potion:15:2=11")
   b = W.T.boostPick(TIME) expect(b and b.kind == "potion", "bag nearly full: used anywhere")
+end
+S.glaze_soon = function() -- Golden Glaze counts for the waxes that finish while it runs
+  local W = world({})
+  W.me:SetAttribute("SavedBoosts", "glaze:15=1")
+  W.me:SetAttribute("WaxingCount", 20)
+  GENV.SAB.TM = GENV.SAB.TM or {}
+  local function ends(...) local l = {} for i, s in ipairs({ ... }) do l[i] = { ends = TIME + s } end GENV.SAB.TM.list = l end
+  ends(5000, 5100, 5200, 5300, 5400, 5500, 100, 800)
+  expect(W.T.boostPick(TIME) == nil, "20 waxes on, only two finish within 15 min: kept")
+  ends(60, 200, 400, 700, 890, 5000)
+  local b = W.T.boostPick(TIME) expect(b and b.id == "glaze:15", "five finish within 15 min: used")
+  GENV.SAB_TEAM_GLAZESOON = false
+  ends(5000)
+  b = W.T.boostPick(TIME) expect(b and b.id == "glaze:15", "switched off: 12+ waxes on, as before")
+  GENV.SAB_TEAM_GLAZESOON = nil
 end
 S.v99_boost_card = function()
   local W = world({})

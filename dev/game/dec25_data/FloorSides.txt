@@ -1,0 +1,1 @@
+{Sides={1=Left,2=Right},getFloor=fn,getRingCenter=fn,getSide=fn,getSpot=fn}

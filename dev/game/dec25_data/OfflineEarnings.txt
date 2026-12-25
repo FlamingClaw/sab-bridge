@@ -1,0 +1,1 @@
+{capSeconds=43200,doubleProductId=3717522758,getLeaveScreenPayout=fn,getPayout=fn,getRewardSeconds=fn,incomeShare=0.1,leaveScreenSeconds=28800,minSeconds=1800,shouldShowPopup=fn}

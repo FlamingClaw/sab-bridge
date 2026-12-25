@@ -1,0 +1,1 @@
+{ISLAND_ATTRIBUTE=Island,MAX_ISLANDS=5,MODE_ATTRIBUTE=GuildServerMode,active=fn,current=fn,isHere=fn,isHomeHere=fn,isIsland1Name=fn,isPlayerHere=fn,islandOf=fn,neighbours=fn,onChanged=fn,onPlayerChanged=fn,playerIsland=fn,plaza=fn}

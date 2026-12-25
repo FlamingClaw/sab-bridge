@@ -1,0 +1,1 @@
+{children=fn,clear=fn,each=fn,onIslandBuilt=fn,place=fn,watch=fn}

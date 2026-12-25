@@ -658,3 +658,19 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   trashgame6o9 17:52, 17:58). Why: 16:41-17:41 only 3 of 71 finishes with the glaze team on came out glazed. Set it again after the rejoin
   (dev/probes/glazeplace_test.lua); 4+ glazed of 20 = make it the default.
 - First real test of the autoexec pair is the next join.
+
+## Dec 25 07:50 - team v107, CHURN v44 (9df4ad8) live on all six; Christmas morning, 6 agents
+- Autoexec pair works (farm up by itself after the 06:38 rejoin). Gingerbread House claimed, 5 Christmas Trees + 4 Gingerbread Houses on the main.
+- GAME PATCH overnight (fresh code in dev/game/dec25_data): presents open since Dec 24 22:01 (ReplicatedStorage.PresentsOpenAt), PresentAction "open","free",1
+  -> result.prizes (a butter, comes into the HAND) or result.rewards. Free: 12% best butter, 4% Gingerbread House, 1.5% Tree... T.openPresents.
+- GLAZE, measured (151 short waxes): rolled when the butter LANDS ON THE STACK, ~3 s after the station clears: glaze team on then 28/78, off 2/73.
+  TM.lead 4 s, TM.tail 7 s, counts read after 6 s. (Dec 24's "3 of 71" was read too early.)
+- Mission control (ALTS tab), problem detector, out/health.txt (dev/bridge/health.sh), SAB/stats/*.csv, "I'm closing the laptop" button
+  (T.goOffline, SAB/going_offline.txt) with away pets (T.awayWear), leftover game panels closed (T.panelTick).
+- Golden Pull run fixed (T.gold.run); hold for Saturday's tier (T.tierSoon, from 36 h before Sat 12:00): potions, main's Golden Pulls, Snowflakes for them.
+- Shared pets: T.SOCIAL = Trashgame6o9o Boba, Lightning_God121 Elephant, PINKYSAYSG Goldfish; FU.plan counts shared boosts (T.shr).
+- Income model (exact): stack/3 x money tier x VIP x pets x Boba 1.175 x guild 1.14 x index x friends 1.25 x snow x potion x fire 4.
+- Derby 07:29: Dawg 200,993 at ~300/min; LOHO 291,484 at ~42/min; ends 20:00. Guild Weekly Cash #121, #100 at 1.83e32 (~15:00 at this rate).
+- USER'S DECISIONS open (dev/pending): derbywax.diff (cheap Legendaries on idle stations, breaks best-only), finish_wax.diff (270 Guild Points,
+  prompt becomes Robux without a free one), phone alerts, night FPS 10, best butters of alts to the main, main asks the guild, promo codes.
+- Memory growth on alts: agent still on it.

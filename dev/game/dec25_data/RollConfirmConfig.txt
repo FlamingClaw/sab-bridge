@@ -1,0 +1,1 @@
+{DefaultMode=NewBest,Descriptions={NewBest=Asks before you roll away a new best,Off=Never asks before a roll,Top10=Asks before you roll away a top 10 butter,Upgrade=Asks before you roll away an upgrade},Labels={NewBest=New best,Off=Off,Top10=Top 10,Upgrade=Upgrade},Modes={1=Off,2=NewBest,3=Top10,4=Upgrade},TopCount=10,askReason=fn,isMode=fn,minRarity=Rare}

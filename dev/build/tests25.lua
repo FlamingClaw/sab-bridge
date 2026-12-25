@@ -2019,9 +2019,9 @@ S.team_glaze = function()
     sim(5)
     expect(W.petTeamName() == "money", "money team back after it finished")
 end
-S.team_lead_cap = function() -- (Dec 24) the lead is capped at 20 s unless switched off
+S.team_lead_cap = function() -- (Dec 24) the lead is capped (20 s here; 4 s since Dec 25: team_tail) unless switched off
     local W, SAB = teamWorld()
-    GENV.SAB_GLAZELEAD = nil
+    GENV.SAB_GLAZELEAD = 20
     runWax(W, 3, 100)
     sim(70) -- 30 s left
     expect(W.petTeamName() == "money", "money team still on with 30 s left")
@@ -2036,6 +2036,39 @@ S.team_lead_cap = function() -- (Dec 24) the lead is capped at 20 s unless switc
     expect(#W.glazeRolls == 2 and W.glazeRolls[2].team == "glaze", "after a help to 60 s too")
     sim(5)
     expect(W.petTeamName() == "money", "money team back")
+end
+S.team_tail = function() -- (Dec 25) the glaze is rolled when the butter lands, ~3 s after the station clears
+    local function world(tail, waxes)
+        local W, SAB = teamWorld()
+        GENV.SAB_GLAZELEAD, GENV.SAB_GLAZETAIL = nil, tail
+        for i, s in ipairs(waxes) do runWax(W, i + 1, s) end
+        return W, SAB
+    end
+    local W = world(nil, { 60 })
+    sim(45)
+    expect(W.petTeamName() == "money", "15 s left: the money team is still on")
+    sim(26)
+    local l = W.glazeLands or {}
+    expect(#l == 1 and l[1].team == "glaze", "glaze team on when the butter lands (" .. tostring(l[1] and l[1].team) .. ")")
+    sim(5)
+    expect(W.petTeamName() == "money", "money team back after the landing")
+    local W2 = world(nil, { 60, 61, 64, 90 })
+    sim(115)
+    local n = 0
+    for _, x in ipairs(W2.glazeLands or {}) do if x.team == "glaze" then n = n + 1 end end
+    expect(#(W2.glazeLands or {}) == 4 and n == 4, "finishes close together: every landing covered (" .. n .. "/4)")
+    local W3 = world(nil, {}) -- no countdown to read: nobody covers the finish, the tail still covers the landing
+    local st = runWax(W3, 4, 50)
+    W3.labelFrozen = { [st] = true }
+    sim(65)
+    l = W3.glazeLands or {}
+    expect(#l == 1 and l[1].team == "glaze", "an uncovered finish: glaze team on before it lands (" .. tostring(l[1] and l[1].team) .. ")")
+    GENV.SAB_GLAZEANY = false
+    local W4 = world(1.5, { 60 })
+    sim(75)
+    l = W4.glazeLands or {}
+    expect(#l == 1 and l[1].team == "money", "switched off: off again 1.5 s after the finish, as before")
+    GENV.SAB_GLAZETAIL, GENV.SAB_GLAZEANY = nil, nil
 end
 S.team_help = function() -- a help drops a long wax to 60 s left: the glaze team still makes it
     local W, SAB = teamWorld()

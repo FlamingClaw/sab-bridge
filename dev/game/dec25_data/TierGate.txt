@@ -1,0 +1,1 @@
+{ITEMS={CatCafeCrate=Cat Cafe,CatTrees=Cat Cafe,KittenBaskets=Cat Cafe,PawGarland=Cat Cafe,PawPads=Cat Cafe},SKINS={CatCafe=Cat Cafe},TIERS={},isOpen=fn,itemOpen=fn,onChange=fn,skinOpen=fn}

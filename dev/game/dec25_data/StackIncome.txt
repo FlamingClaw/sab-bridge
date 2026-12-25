@@ -1,0 +1,1 @@
+{getBest=fn,getButterBase=fn,getGlazeMult=fn,getStackBase=fn,getTick=fn,tickSeconds=3}

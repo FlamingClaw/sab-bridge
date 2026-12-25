@@ -719,6 +719,11 @@ function buildWorld(o)
             if st:GetAttribute("PourId") ~= id then return end
             W.glazeRolls[#W.glazeRolls + 1] = { st = st.Name, at = CLOCK, glaze = tonumber(PLAYER:GetAttribute("PetGlazeBonus")) or 0,
                 team = W.petTeamName and W.petTeamName() or nil }
+            -- (measured Dec 25: the glaze is rolled when the butter lands on the stack, ~3 s after the station clears)
+            W.glazeLands = W.glazeLands or {}
+            task.delay(3, function()
+                W.glazeLands[#W.glazeLands + 1] = { st = st.Name, at = CLOCK, team = W.petTeamName and W.petTeamName() or nil }
+            end)
             if lab then lab.Text = "0-1:59" end
             W.pours[st] = nil
             for _, a in ipairs({ "PourId", "PourOwner", "PourEnd", "PourFull", "PourLong", "Helpers" }) do st:SetAttribute(a, nil) end
