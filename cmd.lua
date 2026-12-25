@@ -1,7 +1,8 @@
---id:1798204742954
---to:all
-local SAB = getgenv().SAB local TM = SAB.TM local LP = game:GetService("Players").LocalPlayer
-local n, g = TM.glazeCount() local k = {} for a, b in pairs(g or {}) do k[#k + 1] = a .. b end
-local l = {} for i = math.max(1, #SAB.logAll - 80), #SAB.logAll do local s = tostring(SAB.logAll[i]) if s:find("GLAZED") or s:find("no glaze") then l[#l + 1] = s:sub(1, 8) .. (s:find("GLAZED") and "G" or "-") .. (s:match("station (%d+)") or "") end end
-local e = {} local t = workspace:GetServerTimeNow() for _, w in ipairs(TM.list or {}) do e[#e + 1] = math.floor((w.ends - t) / 60) end
-print(B.me, os.date("%H:%M:%S"), "TM finished", TM.finished, "glazed", TM.glazed, "stack glazed", n, table.concat(k, " "), "log", table.concat(l, " "), "ends", table.concat(e, ","), "ver", getgenv().SAB_TEAM.version, "money", LP.leaderstats.Money.Value)
+--id:1798204770196
+--to:Trashgame6o9o
+local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
+o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
+for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
+for _,l in ipairs(X.log) do o[#o+1]="L "..l end
+o[#o+1]="H "..table.concat(X.hist," ")
+B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
