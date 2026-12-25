@@ -1,0 +1,12 @@
+#1798206595477 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	root objects	37	dead scopes	2	live	1	other	34	heap	53	job min	70	
+  prompt gui kids	1	desc	16
+MainRotationSpringDampening{Destroy:function}	SubTextColor{Destroy:function}
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.StationsHandler.Finder	329	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.FinishAllPill	701	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.FinishAllPill	624	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.PetHandler.HoverCard	134	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.AutoRollHandler	452	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.PromptHighlightHandler	89	true
+  PromptShown listener	ReplicatedStorage.Packages.ExpressivePrompts	415	true
+  PromptShown listener	invalid argument #1 to 'info' (function or level expected)	nil	true
