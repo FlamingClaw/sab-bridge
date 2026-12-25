@@ -1,8 +1,8 @@
---id:1798203419599
---to:Trashgame6o9o
-local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
-o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s gp %s gl %s hold %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(G.SAB_GLAZEPLACE),tostring(G.SAB_GLAZELEAD),tostring(LP:GetAttribute("SquishyEquipped")))
-for _,c in ipairs(X.w) do o[#o+1]=("W %s st%s %s %s p%.1f b%.3f/%.3f dur%.0f f%.1f b%.3f/%.3f ph2 %s ahead %s"):format(c.ph,c.st,tostring(c.name),c.id:sub(1,4),c.tp,c.bpp,c.bp,c.dur,c.tf,c.bf,c.bf2,c.ph2,tostring(c.ahead)) end
-for _,l in ipairs(X.log) do o[#o+1]=l end
-for _,l in ipairs(X.ahead) do o[#o+1]="AHEAD "..l end
-local lg=G.SAB.S.log or G.SAB.LOG B.post("r1",table.concat(o,"\n")) print(B.me,o[1],#X.w)
+--id:1798203428047
+--to:Lightning_God121
+local o=getgenv().DOBS local rows={} for i=math.max(1,#o.rows-12),#o.rows do rows[#rows+1]=o.rows[i] end
+local S=getgenv().SAB.S
+local out={}
+for _,p in ipairs(S.plot.Parent:GetChildren()) do local ws=p:FindFirstChild("WaxStations") local b,n,f=0,0,0 for _,st in ipairs(ws and ws:GetChildren() or {}) do n=n+1 if st:GetAttribute("HasSquishy") then b=b+1 if st:GetAttribute("PourFull") then f=f+1 end end end out[#out+1]=p.Name..":"..b.."/"..n.." full "..f end
+local d={} for k,v in pairs(getgenv().DPAD and getgenv().DPAD.n or {}) do local t=0 for _,c in pairs(v) do t=t+c end d[#d+1]=k.."="..t end
+print(B.me,os.time(),"\n"..table.concat(rows,"\n").."\n"..table.concat(out," | ").."\npads since "..tostring(getgenv().DPAD and getgenv().DPAD.t0).." "..table.concat(d," "))
