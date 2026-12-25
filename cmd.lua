@@ -1,9 +1,6 @@
---id:1798206779475
---to:PINKYSAYSG,FlamedYou2
-local G=getgenv() local LP=game.Players.LocalPlayer local RS=game:GetService("ReplicatedStorage")
-local EP=require(RS.Packages.ExpressivePrompts) local root for _,u in pairs(debug.getupvalues(EP.Init)) do if type(u)=="table" and rawget(u,"Trove") and rawget(u,"InnerScope") then root=u end end
-local function c() return #rawget(root,"Trove")._objects,LP:GetAttribute("PetPullCount") end
-local sh=0 local cn=game:GetService("ProximityPromptService").PromptShown:Connect(function() sh=sh+1 end)
-local a,p=c() local t=os.clock() task.wait(40) local a2,p2=c() cn:Disconnect() local m=(os.clock()-t)/60
-local on for _,x in ipairs(getconnections(game:GetService("ProximityPromptService").PromptShown)) do local ok,s=pcall(debug.info,x.Function,"s") if ok and tostring(s):find("ExpressivePrompts",1,true) then on=x.Enabled end end
-print(B.me,("root %d -> %d (%.0f/min) prompts shown %.0f/min pulls %.0f/min popup listener %s"):format(a,a2,(a2-a)/m,sh/m,(p2-p)/m,tostring(on)))
+--id:1798206841546
+--to:all
+local G=getgenv() local S,T=G.SAB,G.SAB_TEAM local LP=game.Players.LocalPlayer local o={} for k,v in pairs(T.dp or {}) do if type(v)~="table" and type(v)~="function" then o[#o+1]=k.."="..tostring(v) end end
+local pl=S.S.plot local rs=pl and pl:FindFirstChild("RolledSquishy") local m={} for _,c in ipairs(rs and rs:GetChildren() or {}) do m[#m+1]=c.Name end
+print(B.me,"clock",math.floor(os.clock()),"dp",table.concat(o," "),"| pad",table.concat(m,","),"| hand",LP:GetAttribute("SquishyEquipped"))
+local l=S.logAll or {} for i=math.max(1,#l-4),#l do print("   ",tostring(type(l[i])=="table" and (l[i].text or l[i][1]) or l[i]):sub(1,170)) end
