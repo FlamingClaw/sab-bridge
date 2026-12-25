@@ -1,0 +1,68 @@
+#1798202846511 FlamedYou2 OK in 0.00s
+ACC	FlamedYou2	1798202851	v	102	mode	best only: frostedanimalcookie, campfire on	fill	120	role	alt	mem	727
+AtOwnRoller=true ; AutoRoll=false ; AutoRollFree=true ; AutoRollOn=false ; AutoRollRules= ; AutoRollStop=Sleepover ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; FriendBoost=25 ; GoldenPulls=0 ; GuildUpGlaze=0.02 ; GuildUpLuck=10 ; GuildUpMoney=0.04 ; GuildUpWax=0.04 ; LimitedRerollReady=false ; LuckPercent=100 ; LuckRange=11|15 ; OfflineBoosts=+15% guild ; PetCratePulls=9 ; PetDiscoverSpace=20 ; PetEquipBought=0 ; PetExtraRolls=0 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1 ; PetIndexRows=Exotic,Cosmic ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=187408 ; PetRollSpeed=0.6 ; PetSlotEarned=false ; PetSocialWax=0.35000000000000003 ; PetWaxSpeed=0 ; PetWishCredits=0 ; SavedBoosts=potion:10:2=1,potion:15:2=3,potion:20:2=3,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":t ; Snowflakes=850 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=3950
+need	
+disc	kiwi=true pannacotta=true guava=true fruitpop=true mooncake=true rainbowbelt=true smores=true fruitycereal=true dinonugget=true frostedanimalcookie=true
+weather	nil	srvluck	nil	cyc	[]
+RS	PotionPauseOffline	true
+RS	FestiveMapAt	1798171266
+RS	PresentsOpenLoaded	true
+RS	CodesActive	true
+RS	AdventNextAt	1798243200
+RS	BuildVersion	11
+RS	ChristmasReveal	3
+RS	ChristmasElfJobs	true
+RS	PresentsOpenAt	1798171266
+RS	ChristmasWrapping	true
+RS	WishMaxEnabled	true
+RS	ChristmasSeasonPass	true
+RS	StackRaiseLive	true
+RS	GiftOfflineEnabled	true
+RS	AdventDay	25
+RS	WeatherCycle	[]
+RS	LimitedRerollEnabled	true
+RS	GuildServerMode	false
+RS	ChristmasElfDaily	true
+RS	FreeAutoRoll	true
+RS	GuildPresetsEnabled	true
+RS	FreeAutoRollWait	3.375
+RS	ChristmasButter	true
+RS	ChristmasPresents	true
+RS	FestiveMap	true
+RS	ChristmasWorkshop	true
+RS	ChristmasSnowflakes	true
+
+#1798202846511 Lightning_God121 OK in 0.00s
+ACC	Lightning_God121	1798202851	v	102	mode	best only: frostedanimalcookie, campfire waits	fill	97	role	alt	mem	590
+AtOwnRoller=true ; AutoRoll=false ; AutoRollFree=true ; AutoRollOn=false ; AutoRollRules= ; AutoRollStop=Sleepover ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; FriendBoost=25 ; GoldenPulls=0 ; GuildUpGlaze=0.02 ; GuildUpLuck=10 ; GuildUpMoney=0.04 ; GuildUpWax=0.04 ; LimitedRerollReady=false ; LuckPercent=100 ; LuckRange=11|15 ; OfflineBoosts=+15% guild ; PetCratePulls=9 ; PetDiscoverSpace=20 ; PetEquipBought=0 ; PetExtraRolls=0 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1 ; PetIndexRows=Exotic,Cosmic ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=188595 ; PetRollSpeed=0.6 ; PetSlotEarned=false ; PetSocialWax=0.35000000000000003 ; PetWaxSpeed=0 ; PetWishCredits=0 ; SavedBoosts=potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":t ; Snowflakes=900 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4000
+need	
+disc	kiwi=true pannacotta=true guava=true fruitpop=true mooncake=true rainbowbelt=true smores=true fruitycereal=true dinonugget=true frostedanimalcookie=true
+weather	nil	srvluck	nil	cyc	[]
+
+#1798202846511 PINKYSAYSG OK in 0.00s
+ACC	PINKYSAYSG	1798202851	v	102	mode	best only: frostedanimalcookie, campfire waits	fill	104	role	alt	mem	616
+AtOwnRoller=true ; AutoRoll=false ; AutoRollFree=true ; AutoRollOn=false ; AutoRollRules= ; AutoRollStop=Sleepover ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; FriendBoost=25 ; GoldenPulls=0 ; GuildUpGlaze=0.02 ; GuildUpLuck=10 ; GuildUpMoney=0.04 ; GuildUpWax=0.04 ; LimitedRerollReady=false ; LuckPercent=100 ; LuckRange=11|15 ; OfflineBoosts=+15% guild ; PetCratePulls=9 ; PetDiscoverSpace=20 ; PetEquipBought=0 ; PetExtraRolls=0 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1.35 ; PetIndexRows=Exotic,Cosmic ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=188705 ; PetRollSpeed=0.6 ; PetSlotEarned=false ; PetSocialWax=0.35000000000000003 ; PetWaxSpeed=0 ; PetWishCredits=0 ; SavedBoosts=potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false} ; Snowflakes=925 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4025
+need	
+disc	kiwi=true pannacotta=true guava=true fruitpop=true mooncake=true rainbowbelt=true smores=true fruitycereal=true dinonugget=true frostedanimalcookie=true
+weather	nil	srvluck	nil	cyc	[]
+
+#1798202846511 Trashgame6o9o OK in 0.00s
+ACC	Trashgame6o9o	1798202851	v	102	mode	best only: frostedanimalcookie, campfire waits	fill	115	role	alt	mem	551
+AtOwnRoller=true ; AutoRoll=false ; AutoRollFree=true ; AutoRollOn=false ; AutoRollRules= ; AutoRollStop=Sleepover ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; FriendBoost=25 ; GoldenPulls=0 ; GuildUpGlaze=0.02 ; GuildUpLuck=10 ; GuildUpMoney=0.04 ; GuildUpWax=0.04 ; LimitedRerollReady=false ; LuckPercent=100 ; LuckRange=11|15 ; OfflineBoosts=+15% guild ; PetCratePulls=9 ; PetDiscoverSpace=20 ; PetEquipBought=0 ; PetExtraRolls=0 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1.35 ; PetIndexRows=Exotic,Cosmic ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=190861 ; PetRollSpeed=0.6 ; PetSlotEarned=false ; PetSocialWax=0.35000000000000003 ; PetWaxSpeed=0 ; PetWishCredits=0 ; SavedBoosts=potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false} ; Snowflakes=70 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4270
+need	
+disc	kiwi=true pannacotta=true guava=true fruitpop=true mooncake=true rainbowbelt=true smores=true fruitycereal=true dinonugget=true frostedanimalcookie=true
+weather	nil	srvluck	nil	cyc	[]
+
+#1798202846511 o_oFlame3 OK in 0.00s
+ACC	o_oFlame3	1798202851	v	102	mode	farming here: rolling for frostedanimalcookie (14 of my stations free)	fill	160	role	main	mem	719
+AtOwnRoller=false ; AutoRoll=true ; AutoRollFree=false ; AutoRollOn=true ; AutoRollRules=adv:;butters:FrostedAnimalCookieButter;crates:SleepoverCrate ; AutoRollStop=Sleepover ; DailyBoostEndsAt=1798202736 ; DailyBoostMult=2 ; FriendBoost=25 ; GoldenPulls=5 ; GuildUpGlaze=0.02 ; GuildUpLuck=10 ; GuildUpMoney=0.04 ; GuildUpWax=0.04 ; LimitedRerollReady=false ; LuckPercent=100 ; LuckRange=15|15 ; OfflineBoosts=+50% VIP · +15% guild ; PetCratePulls=9 ; PetDiscoverSpace=60 ; PetEquipBought=3 ; PetExtraRolls=4 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1.6 ; PetInventory100=true ; PetInventory50=true ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=315224 ; PetRollSpeed=0.6 ; PetSlotEarned=false ; PetSocialWax=0.35000000000000003 ; PetWaxSpeed=0 ; PetWishCredits=0 ; SavedBoosts=potion:15:2=4,potion:20:2=3,potion:120:2=1 ; SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"NightMode":false,"HourTimers":true,"WaxTracker":true,"Sho ; Snowflakes=1770 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=3220 ; WrapSnowDayEnds=1798204158
+need	
+disc	kiwi=true pannacotta=true guava=true fruitpop=true mooncake=true rainbowbelt=true smores=true fruitycereal=true dinonugget=true frostedanimalcookie=true
+weather	nil	srvluck	nil	cyc	[]
+
+#1798202846511 trashgame6o9 OK in 0.00s
+ACC	trashgame6o9	1798202851	v	102	mode	best only: frostedanimalcookie, campfire waits	fill	117	role	alt	mem	646
+AtOwnRoller=true ; AutoRoll=false ; AutoRollFree=true ; AutoRollOn=false ; AutoRollRules= ; AutoRollStop=Sleepover ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; FriendBoost=25 ; GoldenPulls=0 ; GuildUpGlaze=0.02 ; GuildUpLuck=10 ; GuildUpMoney=0.04 ; GuildUpWax=0.04 ; LimitedRerollReady=false ; LuckPercent=100 ; LuckRange=11|15 ; OfflineBoosts=+15% guild ; PetCratePulls=9 ; PetDiscoverSpace=20 ; PetEquipBought=0 ; PetExtraRolls=0 ; PetGlazeBonus=0 ; PetGlazeUp=0 ; PetIncomeMult=1.35 ; PetIndexRows=Exotic,Cosmic ; PetLongWax=0 ; PetOfflineMult=1 ; PetPriceMult=1 ; PetPullCount=185256 ; PetRollSpeed=0.6 ; PetSlotEarned=false ; PetSocialWax=0.35000000000000003 ; PetWaxSpeed=0 ; PetWishCredits=0 ; SavedBoosts=potion:10:2=5,potion:15:2=6,potion:20:2=4,potion:120:2=1 ; SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"HourTimers":true,"WaxTracker":true,"PerformanceMode":true ; Snowflakes=870 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=3970
+need	
+disc	kiwi=true pannacotta=true guava=true fruitpop=true mooncake=true rainbowbelt=true smores=true fruitycereal=true dinonugget=true frostedanimalcookie=true
+weather	nil	srvluck	nil	cyc	[]
