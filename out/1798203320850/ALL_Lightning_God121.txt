@@ -1,0 +1,87 @@
+#1798203320850 FlamedYou2 OK in 12.53s
+  	1	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	2	{"text":"x99 Luck Roll","kind":"goldenpull","amount":1}
+  	3	{"text":"$36.626Oc","kind":"income","amount":3.662611299426269e28}
+  	4	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	5	{"text":"x99 Luck Roll","kind":"goldenpull","amount":1}
+  	6	{"text":"$31.171Oc","kind":"income","amount":3.117115999511718e28}
+  	7	{"text":"$31.171Oc","kind":"income","amount":3.117115999511718e28}
+  	8	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	9	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	10	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	11	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	12	{"text":"$36.626Oc","kind":"income","amount":3.662611299426269e28}
+  	13	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	14	{"text":"$36.626Oc","kind":"income","amount":3.662611299426269e28}
+  	15	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+FlamedYou2	opened	15	left	0	saved	potion:10:2=1,potion:15:2=6,potion:20:2=3,potion:120:2=1	gold	0
+
+#1798203320850 Lightning_God121 OK in 11.00s
+  	1	{"text":"$9.008Oc","kind":"income","amount":9.00819571069337e27}
+  	2	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	3	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	4	{"text":"$7.666Oc","kind":"income","amount":7.666549541015634e27}
+  	5	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	6	{"text":"$7.666Oc","kind":"income","amount":7.666549541015634e27}
+  	7	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	8	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	9	{"text":"$9.008Oc","kind":"income","amount":9.00819571069337e27}
+  	10	{"text":"$9.008Oc","kind":"income","amount":9.00819571069337e27}
+  	11	RAW {"result":{"prizes":[{"text":"Gingerbread House Butter","butter":"GingerbreadHouseButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutc
+  	12	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	13	{"text":"$9.008Oc","kind":"income","amount":9.00819571069337e27}
+Lightning_God121	opened	13	left	0	saved	potion:10:2=4,potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1	gold	0
+
+#1798203320850 PINKYSAYSG OK in 12.53s
+  	1	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	2	{"text":"$13.048Oc","kind":"income","amount":1.3048683361193855e28}
+  	3	{"text":"$13.048Oc","kind":"income","amount":1.3048683361193855e28}
+  	4	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	5	{"text":"$11.105Oc","kind":"income","amount":1.11052624350586e28}
+  	6	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	7	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	8	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	9	{"text":"$13.048Oc","kind":"income","amount":1.3048683361193855e28}
+  	10	{"text":"$13.048Oc","kind":"income","amount":1.3048683361193855e28}
+  	11	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	12	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	13	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	14	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+PINKYSAYSG	opened	14	left	0	saved	potion:10:2=4,potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1	gold	0
+
+#1798203320850 Trashgame6o9o OK in 11.67s
+  	1	{"text":"$6.666Oc","kind":"income","amount":6.666906209161387e27}
+  	2	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	3	RAW {"result":{"prizes":[{"text":"Gingerbread House Butter","butter":"GingerbreadHouseButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutc
+  	4	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	5	{"text":"$5.673Oc","kind":"income","amount":5.67396273120118e27}
+  	6	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	7	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	8	{"text":"$4.202Oc","kind":"income","amount":4.202935356445319e27}
+  	9	{"text":"$6.666Oc","kind":"income","amount":6.666906209161387e27}
+  	10	{"text":"$6.666Oc","kind":"income","amount":6.666906209161387e27}
+  	11	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"had":true,"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":0},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butt
+  	12	{"text":"$6.666Oc","kind":"income","amount":6.666906209161387e27}
+  	13	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	14	{"text":"$4.938Oc","kind":"income","amount":4.938449043823248e27}
+Trashgame6o9o	opened	14	left	0	saved	potion:10:2=2,potion:15:2=9,potion:20:2=2,potion:30:2=1,potion:120:2=1	gold	0
+
+#1798203320850 trashgame6o9 OK in 14.60s
+  	1	{"text":"$14.677Oc","kind":"income","amount":1.4677173177154547e28}
+  	2	{"text":"x99 Luck Roll","kind":"goldenpull","amount":1}
+  	3	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	4	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutcra
+  	5	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	6	{"text":"$12.491Oc","kind":"income","amount":1.2491211214599607e28}
+  	7	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	8	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	9	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	10	{"text":"$14.677Oc","kind":"income","amount":1.4677173177154547e28}
+  	11	RAW {"result":{"prizes":[{"text":"Gingerbread House Butter","butter":"GingerbreadHouseButter","kind":"butter"}],"odds":[{"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":4},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butter":"Nutc
+  	12	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	13	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	14	{"text":"$10.871Oc","kind":"income","amount":1.0871980131225586e28}
+  	15	RAW {"result":{"prizes":[{"text":"Rainbow Belt Butter","butter":"FrostedAnimalCookieButter","kind":"butter"}],"odds":[{"had":true,"group":"limited","kind":"butter","butter":"GingerbreadHouseButter","chance":0},{"group":"limited","kind":"butter","butter":"ChristmasTreeButter","chance":1.5},{"group":"limited","kind":"butter","butt
+  	16	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	17	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+trashgame6o9	opened	17	left	0	saved	potion:10:2=5,potion:15:2=12,potion:20:2=4,potion:120:2=1	gold	0
