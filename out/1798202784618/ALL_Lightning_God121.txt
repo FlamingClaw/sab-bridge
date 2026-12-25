@@ -1,0 +1,35 @@
+#1798202784618 FlamedYou2 OK in 0.00s
+FlamedYou2	job time	8	min | heap,inst,total,luaheap,instMB,sigMB:	0 60.9 147880 674 137.2 88.3 30.1 0
+  cfg	Lite=true Calm=true NoRender=true HideHud=true HideBases=true HideMine=true FpsCap=15 NcHook=false	quiet	8	reel	2	calmed	9
+  tags	Internal=799 Instances=88 Signals=30 LuaHeap=137 Script=17 BaseParts=181 GraphicsMeshParts=12 GraphicsParticles=15 GraphicsParts=10 GraphicsTexture=117 GraphicsTextureCharacter=25 Sounds=37 Gui=113
+  remotes with no live / disabled listeners (on/off):	AddSquishyToStack:0/0 CountSquishyStack:0/1 SquishyRollAnimation:2/1 SellSquishy:0/0 PromptMultMoneyGamepass:0/0 FinishSquishy:0/0 GiveSquishy:0/0 PromptTimeSkip:0/0 PromptDoubleOfflineEarnings:0/0 ClaimOfflineEarnings:0/0 PromptLimitedSquishy:0/0 PromptServerLuck:0/0 AutoRollAction:0/0 PromptGift:0/0 GiftReceived:1/1 GiftThanks:0/0 SaveSetting:0/0 CreatorTagToggle:0/0 PromptShopCrate:0/0 HalloweenPush:0/0 FloorTeleport:0/0 LuckSlider:0/0 IntroCutscene:0/0 ThanksgivingPush:0/0 LeaveSeat:0/0 FreecamFocus:0/0 FairyAction:0/0 PresentsVisit:0/0
+
+#1798202784618 Lightning_God121 OK in 0.00s
+Lightning_God121	job time	2	min | heap,inst,total,luaheap,instMB,sigMB:	0 56 148179 631 339.7 63.7 27.1 0
+  cfg	Lite=true Calm=true NoRender=true HideHud=true HideBases=true HideMine=true FpsCap=15 NcHook=false	quiet	7	reel	2	calmed	10
+  tags	Internal=797 Instances=63 Signals=27 LuaHeap=339 Script=19 BaseParts=106 GraphicsMeshParts=11 GraphicsParticles=15 GraphicsParts=10 GraphicsTexture=115 GraphicsTextureCharacter=29 Sounds=34 Gui=91
+  remotes with no live / disabled listeners (on/off):	AddSquishyToStack:0/0 CountSquishyStack:0/1 SquishyRollAnimation:2/1 SellSquishy:0/0 PromptMultMoneyGamepass:0/0 FinishSquishy:0/0 GiveSquishy:0/0 PromptTimeSkip:0/0 PromptDoubleOfflineEarnings:0/0 ClaimOfflineEarnings:0/0 PromptLimitedSquishy:0/0 PromptServerLuck:0/0 AutoRollAction:0/0 PromptGift:0/0 GiftReceived:1/1 GiftThanks:0/0 SaveSetting:0/0 CreatorTagToggle:0/0 PromptShopCrate:0/0 HalloweenPush:0/0 FloorTeleport:0/0 LuckSlider:0/0 IntroCutscene:0/0 ThanksgivingPush:0/0 LeaveSeat:0/0 FreecamFocus:0/0 FairyAction:0/0 PresentsVisit:0/0
+
+#1798202784618 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	job time	7	min | heap,inst,total,luaheap,instMB,sigMB:	0 63.4 147031 652 133.9 78.6 29.1 0
+  cfg	Lite=true Calm=true NoRender=true HideHud=true HideBases=true HideMine=true FpsCap=15 NcHook=false	quiet	8	reel	2	calmed	10
+  tags	Internal=781 Instances=78 Signals=29 LuaHeap=133 Script=17 BaseParts=152 GraphicsMeshParts=11 GraphicsParticles=15 GraphicsParts=10 GraphicsTexture=111 GraphicsTextureCharacter=25 Sounds=37 Gui=106
+  remotes with no live / disabled listeners (on/off):	AddSquishyToStack:0/0 CountSquishyStack:0/1 SquishyRollAnimation:2/1 SellSquishy:0/0 PromptMultMoneyGamepass:0/0 FinishSquishy:0/0 GiveSquishy:0/0 PromptTimeSkip:0/0 PromptDoubleOfflineEarnings:0/0 ClaimOfflineEarnings:0/0 PromptLimitedSquishy:0/0 PromptServerLuck:0/0 AutoRollAction:0/0 PromptGift:0/0 GiftReceived:1/1 GiftThanks:0/0 SaveSetting:0/0 CreatorTagToggle:0/0 PromptShopCrate:0/0 HalloweenPush:0/0 FloorTeleport:0/0 LuckSlider:0/0 IntroCutscene:0/0 ThanksgivingPush:0/0 LeaveSeat:0/0 FreecamFocus:0/0 FairyAction:0/0 PresentsVisit:0/0
+
+#1798202784618 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	job time	8	min | heap,inst,total,luaheap,instMB,sigMB:	0 47.3 147576 645 127.1 66.5 27.7 0
+  cfg	Lite=true Calm=true NoRender=true HideHud=true HideBases=true HideMine=true FpsCap=15 NcHook=false	quiet	8	reel	2	calmed	9
+  tags	Internal=792 Instances=66 Signals=27 LuaHeap=127 Script=17 BaseParts=130 GraphicsMeshParts=12 GraphicsParticles=15 GraphicsParts=9 GraphicsTexture=114 GraphicsTextureCharacter=25 Sounds=37 Gui=86
+  remotes with no live / disabled listeners (on/off):	AddSquishyToStack:0/0 CountSquishyStack:0/1 SquishyRollAnimation:2/1 SellSquishy:0/0 PromptMultMoneyGamepass:0/0 FinishSquishy:0/0 GiveSquishy:0/0 PromptTimeSkip:0/0 PromptDoubleOfflineEarnings:0/0 ClaimOfflineEarnings:0/0 PromptLimitedSquishy:0/0 PromptServerLuck:0/0 AutoRollAction:0/0 PromptGift:0/0 GiftReceived:1/1 GiftThanks:0/0 SaveSetting:0/0 CreatorTagToggle:0/0 PromptShopCrate:0/0 HalloweenPush:0/0 FloorTeleport:0/0 LuckSlider:0/0 IntroCutscene:0/0 ThanksgivingPush:0/0 LeaveSeat:0/0 FreecamFocus:0/0 FairyAction:0/0 PresentsVisit:0/0
+
+#1798202784618 o_oFlame3 OK in 0.00s
+o_oFlame3	job time	8	min | heap,inst,total,luaheap,instMB,sigMB:	0 112 147221 765 126.3 76.8 26.7 0
+  cfg	Lite=true Calm=true NoRender=true HideHud=false HideBases=true HideMine=true FpsCap=15 NcHook=false	quiet	8	reel	2	calmed	10
+  tags	Internal=1244 Instances=76 Signals=26 LuaHeap=126 Script=17 BaseParts=134 GraphicsMeshParts=15 GraphicsParticles=15 GraphicsParts=11 GraphicsTexture=115 GraphicsTextureCharacter=27 Sounds=37 Gui=91 Animation=8
+  remotes with no live / disabled listeners (on/off):	AddSquishyToStack:0/0 CountSquishyStack:0/1 SquishyRollAnimation:2/1 SellSquishy:0/0 PromptMultMoneyGamepass:0/0 FinishSquishy:0/0 GiveSquishy:0/0 PromptTimeSkip:0/0 PromptDoubleOfflineEarnings:0/0 ClaimOfflineEarnings:0/0 PromptLimitedSquishy:0/0 PromptServerLuck:0/0 AutoRollAction:0/0 PromptGift:0/0 GiftReceived:1/1 GiftThanks:0/0 SaveSetting:0/0 CreatorTagToggle:0/0 PromptShopCrate:0/0 HalloweenPush:0/0 FloorTeleport:0/0 LuckSlider:0/0 IntroCutscene:0/0 ThanksgivingPush:0/0 LeaveSeat:0/0 FreecamFocus:0/0 FairyAction:0/0 PresentsVisit:0/0
+
+#1798202784618 trashgame6o9 OK in 0.00s
+trashgame6o9	job time	3	min | heap,inst,total,luaheap,instMB,sigMB:	0 93.3 146956 624 126.1 75.1 29.8 0
+  cfg	Lite=true Calm=true NoRender=true HideHud=true HideBases=true HideMine=true FpsCap=15 NcHook=false	quiet	7	reel	2	calmed	9
+  tags	Internal=731 Instances=75 Signals=29 LuaHeap=126 Script=17 BaseParts=135 GraphicsMeshParts=10 GraphicsParticles=15 GraphicsParts=11 GraphicsTexture=107 GraphicsTextureCharacter=23 Sounds=37 Gui=96
+  remotes with no live / disabled listeners (on/off):	AddSquishyToStack:0/0 CountSquishyStack:0/1 SquishyRollAnimation:2/1 SellSquishy:0/0 PromptMultMoneyGamepass:0/0 FinishSquishy:0/0 GiveSquishy:0/0 PromptTimeSkip:0/0 PromptDoubleOfflineEarnings:0/0 ClaimOfflineEarnings:0/0 PromptLimitedSquishy:0/0 PromptServerLuck:0/0 AutoRollAction:0/0 PromptGift:0/0 GiftReceived:1/1 GiftThanks:0/0 SaveSetting:0/0 CreatorTagToggle:0/0 PromptShopCrate:0/0 HalloweenPush:0/0 FloorTeleport:0/0 LuckSlider:0/0 IntroCutscene:0/0 ThanksgivingPush:0/0 LeaveSeat:0/0 FreecamFocus:0/0 FairyAction:0/0 PresentsVisit:0/0
