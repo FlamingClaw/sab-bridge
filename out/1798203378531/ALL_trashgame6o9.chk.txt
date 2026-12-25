@@ -1,0 +1,11 @@
+===== o_oFlame3 =====
+count=1 glaze= index=236 limited=false name=DinoNuggetButter unwaxed=false
+count=1 glaze=Golden index=238 limited=false name=DinoNuggetButter unwaxed=false
+count=128 glaze= index=239 limited=false name=FrostedAnimalCookieButter unwaxed=false
+entry1 refund=100000000000 name=KeyboardButter perSecond=2.9922912597655872e+26 id=1 limited=true glaze=Choco
+DP 0 held nil waxing 19 pulls 315522 t 1798203382.11113
+
+===== trashgame6o9 =====
+obs 145s place 1 fin 0 glzflag true
+PLACE st12 FrostedAnimalCookieButter +100s prev 0.2625 gb 0 left 26922 | HasSquishy:true;OnDeck:true;PourEnd:1798222183.0769231;PourFull:true;PourId:1a7903880213;PourLong:true;PourOwner:8024437793;Unlocked:true kids:Pitcher,SquishyPlaceHolder
+DP 550 held nil waxing 11 pulls 185638 t 1798203382.049753
