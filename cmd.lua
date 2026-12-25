@@ -1,6 +1,7 @@
---id:1798204915790
---to:o_oFlame3
-local G=getgenv() local SAB,T,LP=G.SAB,G.SAB_TEAM,game.Players.LocalPlayer local TM=SAB.TM
-print(B.me,os.date("%H:%M:%S"),"v"..tostring(T.version),"hot patched:",tostring(TM._gt0~=nil),"tail",tostring(TM.tail~=nil),"GP",tostring(G.SAB_GLAZEPLACE),"fin",TM.finished,"gl",TM.glazed,"cur",tostring(TM.cur),"want",tostring(TM.want),"waxing",tostring(LP:GetAttribute("WaxingCount")))
-local n,g,c,cap=TM.glazeCount() local k={} for a,b in pairs(g or {}) do k[#k+1]=a.."="..b end print("stack glazed",n,table.concat(k," "),c,cap)
-local l={} for i,w in ipairs(TM.waxes()) do l[#l+1]=math.floor(w.ends-SAB.PX.srv()) end print("ends",table.concat(l," "))
+--id:1798204932398
+--to:trashgame6o9
+local E = getgenv().INC_EP
+local n, g, s = E.count()
+local LP = game:GetService("Players").LocalPlayer
+local O = getgenv().INC_OBS
+print(B.me, "arm", E.arm, ("%ds"):format(os.clock() - E.t0), "alive", tostring(E.alive), "placed", E.place, "finished", E.fin, "stored", E.n0, "->", n, "glazed", E.g0, "->", g, s, "|", table.concat(E.log, " "), "| waxing", LP:GetAttribute("WaxingCount"), "held", tostring(LP:GetAttribute("SquishyEquipped")), "S.running", tostring(getgenv().SAB.S.running), "obs", O and #O.place, "pulls", LP:GetAttribute("PetPullCount"), "pad", tostring(getgenv().SAB_TEAM.padName and getgenv().SAB_TEAM.padName()), "camp", tostring(LP:GetAttribute("CampfireBoost")), "open", tostring(E.open), "want", tostring(getgenv().SAB.IX.want("cookie")), tostring(getgenv().SAB.IX.want("popcorn")), "mode", tostring(getgenv().SAB_TEAM.mode))
