@@ -1,0 +1,8 @@
+#1798231411935 FlamedYou2 OK in 0.07s
+attrs	PourFull=true PourEnd=1798236994.891738 PourOwner=5507762954 PourId=a2a1c2f1bcb5 HasSquishy=true Helpers=4893404409,8027318236,720728579 Unlocked=true PourLong=true
+8027318236|FrostedAnimalCookieButter|long=true|full=true	24
+8024437793|FrostedAnimalCookieButter|long=true|full=true	24
+720728579|FrostedAnimalCookieButter|long=true|full=true	23
+4893404409|FrostedAnimalCookieButter|long=true|full=true	24
+5507762954|FrostedAnimalCookieButter|long=true|full=true	23
+471277440|FrostedAnimalCookieButter|long=true|full=true	22
