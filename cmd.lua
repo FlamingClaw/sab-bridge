@@ -1,8 +1,10 @@
---id:1798203780456
---to:Lightning_God121
-local o=getgenv().DOBS local rows={} for i=math.max(1,#o.rows-9),#o.rows do rows[#rows+1]=o.rows[i] end
-local S=getgenv().SAB.S local X=getgenv().DEXP
-local out={}
-for _,p in ipairs(S.plot.Parent:GetChildren()) do local ws=p:FindFirstChild("WaxStations") local b,n,f,e=0,0,0,{} for _,st in ipairs(ws and ws:GetChildren() or {}) do n=n+1 if st:GetAttribute("HasSquishy") then b=b+1 if st:GetAttribute("PourFull") then f=f+1 end e[#e+1]=math.floor(((st:GetAttribute("PourEnd") or 0)-os.time())/60) end end table.sort(e) out[#out+1]=p.Name..":"..b.."/"..n.." full "..f.." min "..table.concat(e,",") end
-local L={} for i=math.max(1,#X.log-22),#X.log do L[#L+1]=X.log[i] end
-print(B.me,os.time(),"\n"..table.concat(rows,"\n").."\n"..table.concat(out,"\n").."\n"..table.concat(L,"\n").."\nnow "..X.inv().." mode "..tostring(getgenv().SAB_TEAM.mode).." seats "..tostring(workspace:FindFirstChild("NightSeats")))
+--id:1798203788057
+--to:o_oFlame3,trashgame6o9,FlamedYou2
+local RS = game:GetService("ReplicatedStorage")
+local LP = game:GetService("Players").LocalPlayer
+local a = function(k) return tostring(LP:GetAttribute(k)) end
+local w = {} for k, v in pairs(workspace:GetAttributes()) do if tostring(k):find("eather") then w[#w + 1] = k .. "=" .. tostring(v):sub(1, 120) end end
+for k, v in pairs(RS:GetAttributes()) do if tostring(k):find("eather") then w[#w + 1] = "RS." .. k .. "=" .. tostring(v):sub(1, 160) end end
+local s = ""
+if B.me == "trashgame6o9" then local ok, d = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) d = ok and d.data or {} local function ser(v, n) if type(v) ~= "table" then return tostring(v) end if n > 3 then return ".." end local p = {} for k, x in pairs(v) do p[#p + 1] = tostring(k) .. "=" .. ser(x, n + 1) end table.sort(p) return "{" .. table.concat(p, ",") .. "}" end s = "\nWEEK " .. ser(d.week, 0):sub(1, 2500) .. "\nSTATS " .. ser(d.stats, 0):sub(1, 1500) .. "\nLAST " .. ser(d.lastWeek, 0):sub(1, 600) end
+print(B.me, os.date("%H:%M:%S"), "inc", a("IncomePerSecond"), "steady", a("SteadyIncomePerSecond"), "camp", a("CampfireBoost"), "boost", a("DailyBoostEndsAt"), "snow", a("WrapSnowDayEnds"), "pet", a("PetIncomeMult"), "t", workspace:GetServerTimeNow(), table.concat(w, " "), s)
