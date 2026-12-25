@@ -1,10 +1,15 @@
---id:1798206489872
---to:o_oFlame3,Trashgame6o9o,PINKYSAYSG
-local SAB,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
-local d=SAB.PX.data() local by={} for _,p in ipairs(d.pets or {}) do by[tostring(p.id)]=p end
-local w={} for _,id in ipairs(d.equipped or {}) do local p=by[tostring(id)] w[#w+1]=p and ((p.variant or "").." "..p.name) or "?" end
-local tm={} for _,t in ipairs(d.teams or {}) do local l={} for _,id in ipairs(t.pets or {}) do local p=by[tostring(id)] l[#l+1]=p and (((p.variant or ""):sub(1,1))..p.name) or "?" end tm[#tm+1]=t.name.."["..table.concat(l,"+").."]" end
-local s0=SAB.TM.switches
-local ps=game:GetService("Stats") task.wait(20)
-local a={} for k,v in pairs(LP:GetAttributes()) do if k:find("Social") then a[#a+1]=k.."="..tostring(v) end end
-print(B.me,"wears",table.concat(w,", "),"| sw20s",SAB.TM.switches-s0,"| cur",SAB.TM.cur,"| lastBuild",math.floor((tick()-(SAB.FU.lastBuild or 0))),"| pets",#d.pets,"|",table.concat(a," "),"|",table.concat(tm," "),"| lua",math.floor(gcinfo()/1024).."MB","tot",math.floor(ps:GetTotalMemoryUsageMb()),"recv",math.floor(ps.DataReceiveKbps),"inst",ps.InstanceCount)
+--id:1798206595477
+--to:PINKYSAYSG
+local G=getgenv() local RS=game:GetService("ReplicatedStorage")
+local EP=require(RS.Packages.ExpressivePrompts) local ups=debug.getupvalues(EP.Init)
+local root for i,u in pairs(ups) do if type(u)=="table" and rawget(u,"Trove") and rawget(u,"InnerScope") then root=u end end
+if not root then print(B.me,"no root") return end
+local objs=rawget(root,"Trove")._objects local n,dead,live,other=0,0,0,0
+for _,e in ipairs(objs) do n=n+1 local o=e[1] if type(o)=="table" and rawget(o,"InnerScope") then if rawget(o,"Trove")==nil then dead=dead+1 else live=live+1 end else other=other+1 end end
+local prev=G.MEMROOT G.MEMROOT={t=os.clock(),dead=dead}
+-- who depends on the shared Config values
+local dep={} for k,v in pairs(EP.Config) do if type(v)=="table" then local ks={} for kk,vv in next,v do ks[#ks+1]=tostring(kk):sub(1,24)..":"..(type(vv)=="table" and "t"..(function() local c=0 for _ in next,vv do c=c+1 end return c end)() or type(vv)) end table.sort(ks) dep[#dep+1]=k.."{"..table.concat(ks,",").."}" end end
+local St=game:GetService("Stats")
+print(B.me,"root objects",n,"dead scopes",dead,"live",live,"other",other,"heap",math.floor(collectgarbage("count")/1024),"job min",math.floor(workspace.DistributedGameTime/60),prev and ("rate/min "..math.floor((dead-prev.dead)/(os.clock()-prev.t)*600)/10) or "")
+local g=game.Players.LocalPlayer.PlayerGui:FindFirstChild("ExpressivePromptsGui") print("  prompt gui kids",g and #g:GetChildren(),"desc",g and #g:GetDescendants())
+if B.me=="PINKYSAYSG" then print(dep[1],dep[2]) local cs=getconnections(game:GetService("ProximityPromptService").PromptShown) for _,c in ipairs(cs) do local a,s,l=pcall(debug.info,c.Function,"sl") print("  PromptShown listener",s,l,c.Enabled) end end
