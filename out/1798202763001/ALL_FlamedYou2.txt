@@ -1,0 +1,70 @@
+#1798202763001 FlamedYou2 OK in 0.00s
+FlamedYou2	job	2b1ee16c	up	7m	| farm	true	team v102	run	true	reason	rolled Popcorn Butter [Epic] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire on	kind	private	| fps	15	guard	5	mem	595	heap	56	| held	nil	wax	10	$/s	5.086960138092041e+25	gold	0	saved	potion:10:2=1,potion:15:2=3,potion:20:2=3,potion:120:2=1
+  players	FlamedYou2,Trashgame6o9o,o_oFlame3,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	06:38:16 TEAM v102: FlamedYou2 as alt
+  	06:38:17 TEAM: wax speed weight in the farm team set to 2
+  	06:38:17 TEAM: gift reveal blocked (1 game listener(s) off)
+  	06:38:25 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  	06:38:25 TEAM WRAP REWARD: FreeReindeer started: 🦌 Your Huge Reindeer is in My Pets, locked to keep it safe!
+  	06:38:27 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	06:40:30 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	06:45:40 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+
+#1798202763001 Lightning_God121 OK in 0.00s
+Lightning_God121	job	2b1ee16c	up	2m	| farm	true	team v102	run	true	reason	rolled Purin Butter [Celestial] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	15	guard	5	mem	621	heap	41	| held	nil	wax	5	$/s	1.251138293151857e+25	gold	0	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1
+  players	Lightning_God121,trashgame6o9,FlamedYou2,Trashgame6o9o,PINKYSAYSG,o_oFlame3
+  	06:44:13 TEAM v102: Lightning_God121 as alt
+  	06:44:14 TEAM: wax speed weight in the farm team set to 2
+  	06:44:14 TEAM: gift reveal blocked (1 game listener(s) off)
+  	06:44:22 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  	06:44:22 TEAM WRAP REWARD: FreeReindeer started: 🦌 Your Huge Reindeer is in My Pets, locked to keep it safe!
+  	06:44:24 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	06:44:31 TEAM LIMITED: claimed rank 20 - ChristmasTreeButter is in hand, taking it to the main
+  	06:44:37 TEAM LIMITED: the main did not take ChristmasTreeButter yet (try 1) - trying again
+  	06:44:50 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+
+#1798202763001 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	job	2b1ee16c	up	7m	| farm	true	team v102	run	true	reason	rolled Strawberry Matcha Butter [Celestial] - not ticked (so	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	14	guard	5	mem	486	heap	49	| held	nil	wax	6	$/s	1.8123171334991463e+25	gold	0	saved	potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1
+  players	PINKYSAYSG,FlamedYou2,o_oFlame3,Trashgame6o9o,trashgame6o9,Lightning_God121
+  	06:39:04 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	06:39:13 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+  	06:39:13 TEAM GUILD: passed FrostedAnimalCookieButter to FlamedYou2 for the guild quest
+  	06:39:21 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given)
+  	06:39:21 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:36 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (3 given)
+  	06:39:36 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:49 TEAM: could not give FrostedAnimalCookieButter to FlamedYou2
+  	06:41:30 TEAM: claimed 1 Christmas pass rank reward(s)
+
+#1798202763001 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	job	2b1ee16c	up	7m	| farm	true	team v102	run	true	reason	rolled Honey Toast Butter [Dream] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	14	guard	5	mem	575	heap	64	| held	nil	wax	11	$/s	9.259591957168593e+24	gold	0	saved	potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,potion:120:2=1
+  players	Trashgame6o9o,FlamedYou2,o_oFlame3,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	06:40:08 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given)
+  	06:40:08 TEAM GUILD: passed FrostedAnimalCookieButter to trashgame6o9 for the guild quest
+  	06:41:14 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (3 given)
+  	06:41:14 TEAM GUILD: passed FrostedAnimalCookieButter to PINKYSAYSG for the guild quest
+  	06:41:15 TEAM LIMITED: claimed rank 20 - ChristmasTreeButter is in hand, taking it to the main
+  	06:41:15 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+  	06:44:26 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (4 given)
+  	06:44:26 TEAM ASK: answered Axilomary's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:46:00 TEAM DICE: 2 free roll(s) on Santa's board, 0 left
+
+#1798202763001 o_oFlame3 OK in 0.00s
+o_oFlame3	job	2b1ee16c	up	7m	| farm	true	team v102	run	true	reason	target on pad but Buy is off	mode	farming here: rolling for frostedanimalcookie (16 of my stations free)	kind	private	| fps	15	guard	5	mem	674	heap	79	| held	nil	wax	8	$/s	2.7110158813476493e+27	gold	6	saved	potion:15:2=3,potion:20:2=3,potion:120:2=1
+  players	o_oFlame3,Trashgame6o9o,FlamedYou2,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	06:39:40 TEAM: claimed 1 Christmas pass rank reward(s): Claimed 1 prize!
+  	06:40:33 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+  	06:41:35 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+  	06:42:36 TEAM GOLD: 8 Golden Pull(s) ready - pulling the lever by hand
+  	06:43:38 TEAM GOLD: 7 Golden Pull(s) ready - pulling the lever by hand
+  	06:44:35 TEAM LIMITED: hands kept free for Lightning_God121's ChristmasTreeButter (farm paused)
+  	06:44:52 TEAM LIMITED: ChristmasTreeButter is in - waxing it here (farm on)
+  	06:44:56 TEAM GOLD: 7 Golden Pull(s) ready - pulling the lever by hand
+  	06:45:57 TEAM GOLD: 6 Golden Pull(s) ready - pulling the lever by hand
+
+#1798202763001 trashgame6o9 OK in 0.00s
+trashgame6o9	job	2b1ee16c	up	2m	| farm	true	team v102	run	true	reason	rolled Dubai Butter [Legendary] - not ticked (sold out)	mode	best only: frostedanimalcookie, campfire waits	kind	private	| fps	14	guard	5	mem	531	heap	86	| held	nil	wax	6	$/s	2.0384962746047976e+25	gold	0	saved	potion:10:2=5,potion:15:2=6,potion:20:2=4,potion:120:2=1
+  players	trashgame6o9,PINKYSAYSG,Trashgame6o9o,FlamedYou2,o_oFlame3,Lightning_God121
+  	06:43:42 TEAM v102: trashgame6o9 as alt
+  	06:43:42 TEAM: wax speed weight in the farm team set to 2
+  	06:43:43 TEAM: gift reveal blocked (1 game listener(s) off)
