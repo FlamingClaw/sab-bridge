@@ -1,0 +1,43 @@
+t 244 phase A alive true luck 0 bought 45 placed 43 gp true gl 0 hold nil
+W A st18 StrawberryButter 21de p10.7 b0.263/0.263 dur53 f65.4 b0.000/0.000 ph2 A ahead nil
+W A st15 StrawberryButter 4959 p21.5 b0.263/0.263 dur53 f76.4 b0.000/0.000 ph2 A ahead nil
+W A st20 StrawberryButter b45a p32.4 b0.263/0.263 dur52 f86.4 b0.000/0.000 ph2 A ahead nil
+W A st17 MarshmellowButter 85a6 p35.1 b0.263/0.263 dur52 f89.4 b0.000/0.263 ph2 A ahead nil
+W A st22 NeedohButter 8aa4 p50.7 b0.263/0.000 dur53 f105.5 b0.263/0.263 ph2 A ahead nil
+W A st19 StrawberryButter f57a p57.8 b0.263/0.263 dur53 f111.3 b0.263/0.263 ph2 A ahead nil
+W A st24 NeedohButter cda1 p66.4 b0.263/0.263 dur53 f120.3 b0.263/0.263 ph2 A ahead nil
+W A st18 BlueberryButter 0ab9 p71.6 b0.263/0.263 dur53 f125.5 b0.000/0.000 ph2 A ahead nil
+W A st21 CakePopButter 0f80 p106.3 b0.263/0.263 dur26 f133.3 b0.000/0.000 ph2 A ahead nil
+W A st15 BlueberryButter b11c p81.6 b0.263/0.263 dur53 f135.5 b0.000/0.000 ph2 A ahead nil
+W A st20 BlueberryButter da05 p91.6 b0.263/0.263 dur53 f145.5 b0.000/0.000 ph2 A ahead nil
+W A st17 NeedohButter 8a93 p102.1 b0.263/0.263 dur52 f155.4 b0.000/0.000 ph2 A ahead nil
+W A st22 StrawberryButter 5f3e p113.3 b0.263/0.263 dur52 f166.3 b0.263/0.263 ph2 A ahead nil
+W A st19 StrawberryButter a53a p117.8 b0.263/0.263 dur53 f171.3 b0.000/0.000 ph2 A ahead nil
+W A st23 CakePopButter 9bfa p122.3 b0.263/0.263 dur52 f175.4 b0.263/0.263 ph2 A ahead nil
+W A st18 StrawberryButter dd3e p143.9 b0.263/0.263 dur53 f197.3 b0.263/0.263 ph2 A ahead nil
+W A st15 BlueberryButter eb82 p157.6 b0.263/0.263 dur53 f211.5 b0.263/0.263 ph2 A ahead nil
+W A st20 NeedohButter 9c1c p166.3 b0.263/0.263 dur53 f220.3 b0.000/0.000 ph2 A ahead nil
+W A st17 StrawberryButter 6384 p170.3 b0.263/0.263 dur52 f223.5 b0.000/0.000 ph2 A ahead nil
+W A st19 MarshmellowButter e2e4 p188.2 b0.263/0.263 dur52 f241.4 b0.000/0.000 ph2 A ahead nil
+0.1 PHASE A
+1.1 luck 0 range 11|15
+67.1 GOT 
+78.1 GOT StrawberryButter|+1
+88.1 GOT StrawberryButter|+1
+91.1 GOT StrawberryButter|+1
+107.2 GOT MarshmellowButter|+1
+113.0 GOT NeedohButter|+1
+122.0 GOT StrawberryButter|+1
+127.1 GOT NeedohButter|+1
+135.0 GOT BlueberryButter|+1
+137.2 GOT CakePopButter|+1
+147.2 GOT BlueberryButter|+1
+157.1 GOT BlueberryButter|Golden+1
+168.1 GOT NeedohButter|+1
+173.0 GOT StrawberryButter|+1
+177.2 GOT StrawberryButter|+1
+199.1 GOT CakePopButter|+1
+213.2 GOT StrawberryButter|+1
+222.0 GOT BlueberryButter|+1
+225.1 GOT NeedohButter|+1
+243.1 GOT StrawberryButter|+1
