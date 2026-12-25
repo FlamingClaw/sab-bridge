@@ -1,0 +1,61 @@
+===== o_oFlame3 =====
+GuildPetGifts=socialIncome|0.17500000000000002|PremiumCurry|BobaAxolotl / socialWax|0.35000000000000003|Axilomary|Elephant ; IncomePerSecond=2.7110158813476493e+27 ; SteadyIncomePerSecond=1.4458751367187466e+27 ; PetIncomeMult=1.6 ; FriendBoost=25 ; CampfireBoost=nil ; MoneyMult=50 ; DailyBoostEndsAt=1798202736 ; WrapSnowDayEnds=1798204158 ; BoardValueStackIncome=5.5297851562499865e+26 ; PetSocialWax=0.35000000000000003 ; PetOfflineMult=1 ; GuildPerkWax=nil ; GuildPerkLuck=nil
+CLAN raw=Dawg resetsAt=1798243200 known=true gpoints=2115 level=10 derbyMine=27893 count=11 points=2115 n=6 id=5cd12399d619 derbyEnds=1798250400 open=1 xpTo=192000 at=708.0325544999796 xp=176017 name=Dawg [DEE] lv10 inClan=true done=5 need=false
+o_oFlame3.PlayerGui.MainGui.MoneyGamepassButton.2xMoneyLabel :: 75x Money
+ui.MainGui.SquishyIndexGui.ScrollingFrame.CommonLabel.RowTag :: +1% Cash
+yerGui.MainGui.SquishyIndexGui.PetsFrame.Hamster.IncomeLabel :: +5% money
+yerGui.MainGui.SquishyIndexGui.PetsFrame.Chicken.IncomeLabel :: +10% money while you're away
+rGui.MainGui.SquishyIndexGui.PetsFrame.GuineaPig.IncomeLabel :: +10% money
+ayerGui.MainGui.SquishyIndexGui.PetsFrame.Turtle.IncomeLabel :: +25% money while you're away
+erGui.MainGui.SquishyIndexGui.PetsFrame.Capybara.IncomeLabel :: +20% money
+yerGui.MainGui.SquishyIndexGui.PetsFrame.Peacock.IncomeLabel :: +35% money while you're away
+.PlayerGui.MainGui.SquishyIndexGui.PetsFrame.Bat.IncomeLabel :: +50% money while you're away
+ui.MainGui.SquishyIndexGui.PetsFrame.BobaAxolotl.IncomeLabel :: +10% money for you and guildmates nearby
+MainGui.SquishyIndexGui.PetsFrame.NebulaSeahorse.IncomeLabel :: +75% money while you're away
+ers.o_oFlame3.PlayerGui.MainGui.OfflineInfoGui.EarningsLabel :: Come Back Tommorrow For <font color = 'rgb(40, 255, 29)'>$1.0M</font> Offline Earnings!
+PlayerGui.MainGui.OfflineEarningsGui.Panel.Header.TitleLabel :: Offline Earnings
+Players.o_oFlame3.PlayerGui.MainGui.FriendBoostAlert :: ✅ Friend joined! Friend Boost is now +25% Money! ✅
+layers.o_oFlame3.PlayerGui.MainGui.PetsGui.Detail.BoostLabel :: +50% offline earnings
+Players.o_oFlame3.PlayerGui.MainGui.PetsGui.Detail.MaxLabel :: Pets maxed at +50% income
+ayerGui.MainGui.PetsGui.GiftPicker.Panel.Confirm.DetailLabel :: 10 min of <font color="#E2469C"><b>THEIR</b></font> income
+s.o_oFlame3.PlayerGui.MainGui.ClansGui.Overlay.ReqEdit.Title :: Min income to join
+3.PlayerGui.MainGui.ClansGui.Overlay.ReqEdit.Chip_mine.Label :: 💖 My income
+s.o_oFlame3.PlayerGui.MainGui.ClansGui.Overlay.LookPost.Hint :: Leaders see your name and income and can invite you. Pick up to 2:
+erGui.MainGui.ClansGui.Overlay.LevelList.Templates.Line.Text :: +2% money
+me3.PlayerGui.MainGui.VipOfferGui.Well.Perks.Money.TextLabel :: +50% money forever
+erGui.MainGui.StatsGui.Well.GroupTemplate.Header.Description :: Every boost multiplies your stack's income
+s.o_oFlame3.PlayerGui.MainGui.ShopGui.List.VipCard.DescLabel :: +50% money, custom bases, VIP tags + Fairy Lights!
+.ChristmasGui.Tabs.Gifts.Rows.GoalsRow.Cards.Milestone2.Desc :: Your own snowfall + 1.5x money for 30 min
+BOARDS 
+desc 28127
+
+===== trashgame6o9 =====
+GuildPetGifts=socialIncome|0.17500000000000002|PremiumCurry|BobaAxolotl / socialLuck|4|Dee|Goldfish / socialWax|0.35000000000000003|Axilomary|Elephant ; IncomePerSecond=2.0384962746047976e+25 ; SteadyIncomePerSecond=1.6307970196838384e+25 ; PetIncomeMult=1.35 ; FriendBoost=25 ; CampfireBoost=nil ; MoneyMult=2 ; DailyBoostEndsAt=0 ; WrapSnowDayEnds=nil ; BoardValueStackIncome=7.707926432291667e+24 ; PetSocialWax=0.35000000000000003 ; PetOfflineMult=1 ; GuildPerkWax=nil ; GuildPerkLuck=nil
+CLAN raw=Dawg resetsAt=1798243200 known=true count=11 points=1210 derbyMine=32034 n=6 xpTo=192000 xp=176017 level=10 gpoints=1210 inClan=true done=6 need=false derbyEnds=1798250400 at=394.40555979998317 name=Dawg [DEE] lv10 id=5cd12399d619 open=0
+shgame6o9.PlayerGui.MainGui.MoneyGamepassButton.2xMoneyLabel :: 4x Money
+ui.MainGui.SquishyIndexGui.ScrollingFrame.CommonLabel.RowTag :: +1% Cash
+yerGui.MainGui.SquishyIndexGui.PetsFrame.Hamster.IncomeLabel :: +5% money
+yerGui.MainGui.SquishyIndexGui.PetsFrame.Chicken.IncomeLabel :: +10% money while you're away
+rGui.MainGui.SquishyIndexGui.PetsFrame.GuineaPig.IncomeLabel :: +10% money
+ayerGui.MainGui.SquishyIndexGui.PetsFrame.Turtle.IncomeLabel :: +25% money while you're away
+erGui.MainGui.SquishyIndexGui.PetsFrame.Capybara.IncomeLabel :: +20% money
+yerGui.MainGui.SquishyIndexGui.PetsFrame.Peacock.IncomeLabel :: +35% money while you're away
+.PlayerGui.MainGui.SquishyIndexGui.PetsFrame.Bat.IncomeLabel :: +50% money while you're away
+ui.MainGui.SquishyIndexGui.PetsFrame.BobaAxolotl.IncomeLabel :: +10% money for you and guildmates nearby
+MainGui.SquishyIndexGui.PetsFrame.NebulaSeahorse.IncomeLabel :: +75% money while you're away
+.trashgame6o9.PlayerGui.MainGui.OfflineInfoGui.EarningsLabel :: Come Back Tommorrow For <font color = 'rgb(40, 255, 29)'>$1.0M</font> Offline Earnings!
+PlayerGui.MainGui.OfflineEarningsGui.Panel.Header.TitleLabel :: Offline Earnings
+Players.trashgame6o9.PlayerGui.MainGui.FriendBoostAlert :: ✅ Friend joined! Friend Boost is now +25% Money! ✅
+ers.trashgame6o9.PlayerGui.MainGui.PetsGui.Detail.BoostLabel :: +50% offline earnings
+ayers.trashgame6o9.PlayerGui.MainGui.PetsGui.Detail.MaxLabel :: Pets maxed at +50% income
+ayerGui.MainGui.PetsGui.GiftPicker.Panel.Confirm.DetailLabel :: 10 min of <font color="#E2469C"><b>THEIR</b></font> income
+rashgame6o9.PlayerGui.MainGui.ClansGui.Overlay.ReqEdit.Title :: Min income to join
+9.PlayerGui.MainGui.ClansGui.Overlay.ReqEdit.Chip_mine.Label :: 💖 My income
+rashgame6o9.PlayerGui.MainGui.ClansGui.Overlay.LookPost.Hint :: Leaders see your name and income and can invite you. Pick up to 2:
+erGui.MainGui.ClansGui.Overlay.LevelList.Templates.Line.Text :: +2% money
+6o9.PlayerGui.MainGui.VipOfferGui.Well.Perks.Money.TextLabel :: +50% money forever
+erGui.MainGui.StatsGui.Well.GroupTemplate.Header.Description :: Every boost multiplies your stack's income
+rashgame6o9.PlayerGui.MainGui.ShopGui.List.VipCard.DescLabel :: +50% money, custom bases, VIP tags + Fairy Lights!
+.ChristmasGui.Tabs.Gifts.Rows.GoalsRow.Cards.Milestone2.Desc :: Your own snowfall + 1.5x money for 30 min
+BOARDS 
+desc 28141
