@@ -1,0 +1,2 @@
+#1798202747878 Lightning_God121 OK in 0.13s
+Lightning_God121	ready	12	->	12	{"ok":false}	|	PresentsToday=2 PresentsVisitBusy=false PresentsReady=12 PresentsFree=12 PresentsGuarantee=10 PresentsBought=0
