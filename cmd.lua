@@ -1,6 +1,6 @@
---id:1798204817968
---to:all
-local LP=game.Players.LocalPlayer local G=getgenv() local c=LP:GetAttribute("PetPullCount") local p=G.MEMPULL G.MEMPULL={c=c,t=os.clock()} print(B.me,"pulls",c,p and ("per min %.1f over %.0f s"):format((c-p.c)/(os.clock()-p.t)*60,os.clock()-p.t) or "", "heap",math.floor(collectgarbage("count")/1024))
+--id:1798204866427
+--to:PINKYSAYSG
 if B.me~="PINKYSAYSG" then return end
-local S=G.MEMDROP if not S.restored then local n=0 for i,id in pairs(S.img) do if i.Parent and i.Image=="" then i.Image=id n=n+1 end end S.restored=true print("images restored",n) end
-if not S.q0 then local ok,q=pcall(function() return settings().Rendering.QualityLevel end) print("quality",ok,tostring(q)) S.q0=ok and q print("before",S.tags()) pcall(function() settings().Rendering.QualityLevel=Enum.QualityLevel.Level01 end) print("cam",tostring(workspace.CurrentCamera.ViewportSize)) else print("quality now",tostring(settings().Rendering.QualityLevel),S.tags()) end
+local G=getgenv() local S=G.MEMDROP local n,back,by=0,0,{} for s,id in pairs(S.snd) do n=n+1 if s.SoundId~="" then back=back+1 end local p=s.Parent and s.Parent:GetFullName() or "nil" p=p:sub(1,40) by[p]=(by[p] or 0)+1 end
+print("cleared",n,"set again by the game",back,S.tags()) local l={} for k,v in pairs(by) do l[#l+1]={v,k} end table.sort(l,function(a,b) return a[1]>b[1] end) for i=1,math.min(14,#l) do print("  ",l[i][1],l[i][2]) end
+local M=G.MEMT.s local o={} for i=math.max(1,#M-12),#M do o[#o+1]=math.floor(M[i][2]) end print("heap last",table.concat(o," "),"prune",G.MEMPRUNE.runs,G.MEMPRUNE.scopes,G.MEMPRUNE.troves,G.MEMPRUNE.ms) print("offc",tostring(G.MEMOFFC and G.MEMOFFC.Enabled),"shown",G.MEMSHOW.n)
