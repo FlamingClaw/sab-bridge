@@ -1,0 +1,103 @@
+t 321 phase R alive true luck 0 bought 245 placed 242 hold ChocolateButter chg nil guild 0.02 perk nil
+W 19 PeanutButter 22.46 33.26 0.000 nil
+W 21 PeanutButter 26.06 36.26 0.263 nil
+W 23 PeanutButter 30.06 40.26 0.263 nil
+W 19 SugarButter 37.26 48.06 0.263 nil
+W 21 ChocolateButter 42.46 53.06 0.263 nil
+W 24 CakePopButter 3.73 57.06 0.263 nil
+W 17 CakePopButter 8.93 62.06 0.263 nil
+W 19 SugarButter 56.87 67.12 0.263 nil
+W 15 CakePopButter 15.92 69.13 0.263 nil
+W 20 StrawberryButter 18.47 72.12 0.263 nil
+W 18 ChocolateButter 64.40 75.14 0.263 nil
+W 17 ChocolateButter 69.95 80.13 0.263 nil
+W 18 PeanutButter 82.33 93.13 0.263 nil
+W 15 SugarButter 87.13 98.12 0.000 nil
+W 20 SugarButter 95.12 105.13 0.000 nil
+W 23 MarshmellowButter 51.46 105.13 0.000 nil
+W 18 PeanutButter 100.12 110.13 0.000 nil
+W 15 SaltedButter 104.32 115.13 0.000 nil
+W 20 ChocolateButter 112.72 123.13 0.263 nil
+W 17 SugarButter 123.53 134.13 0.263 nil
+W 19 SugarButter 135.13 145.32 0.263 nil
+W 17 SugarButter 138.92 149.19 0.000 nil
+W 21 SaltedButter 148.07 158.26 0.263 nil
+W 17 ChocolateButter 154.86 166.26 0.000 nil
+W 18 StrawberryButter 116.93 173.19 0.263 nil
+W 21 PeanutButter 162.46 177.19 0.263 nil
+W 15 MarshmellowButter 120.73 178.19 0.000 nil
+W 20 BlueberryButter 129.13 188.19 0.000 nil
+W 17 ChocolateButter 175.59 189.19 0.000 nil
+W 18 SugarButter 181.79 193.19 0.263 nil
+W 24 StrawberryButter 143.12 202.32 0.000 nil
+W 18 SugarButter 197.92 208.32 0.263 nil
+W 19 CakePopButter 159.06 218.32 0.000 nil
+W 24 ChocolateButter 209.93 220.32 0.263 nil
+W 18 SaltedButter 215.13 225.26 0.263 nil
+W 19 SaltedButter 224.12 235.26 0.000 nil
+W 15 CakePopButter 185.79 239.19 0.263 nil
+W 21 BlueberryButter 189.99 243.19 0.000 nil
+W 20 BlueberryButter 193.72 247.32 0.000 nil
+W 24 SugarButter 236.88 247.32 0.000 nil
+W 17 CakePopButter 204.32 258.32 0.263 nil
+W 17 SugarButter 264.12 274.27 0.263 nil
+W 23 CakePopButter 220.72 274.27 0.263 nil
+W 23 ChocolateButter 281.26 292.19 0.263 nil
+W 15 StrawberryButter 244.52 298.19 0.000 nil
+W 19 CakePopButter 247.32 301.19 0.000 nil
+W 20 CakePopButter 255.52 309.25 0.263 nil
+W 15 SugarButter 306.40 317.26 0.263 nil
+W 24 CakePopButter 266.85 320.19 0.000 nil
+L 0.1 PHASE R
+L 0.3 ARM 1
+L 33.4 GOT BlueberryButter|+1,CakePopButter|+1,ChocolateButter|+2
+L 37.1 GOT PeanutButter|+1
+L 39.8 GOT PeanutButter|+1
+L 44.0 GOT PeanutButter|+1
+L 51.9 GOT SugarButter|+1
+L 57.2 GOT StrawberryButter|+1,ChocolateButter|+1
+L 61.0 GOT CakePopButter|+1
+L 66.5 GOT CakePopButter|+1
+L 70.3 GOT SugarButter|+1
+L 72.9 GOT CakePopButter|Golden+1
+L 75.4 GOT StrawberryButter|Golden+1
+L 79.5 GOT ChocolateButter|+1
+L 80.1 ARM 2
+L 83.4 GOT ChocolateButter|+1
+L 96.7 GOT PeanutButter|+1
+L 101.9 GOT SugarButter|+1
+L 108.2 GOT SugarButter|+1,MarshmellowButter|+1
+L 113.3 GOT PeanutButter|+1
+L 118.5 GOT SaltedButter|+1
+L 126.3 GOT ChocolateButter|+1
+L 138.1 GOT SugarButter|+1
+L 148.4 GOT SugarButter|+1
+L 152.4 GOT SugarButter|+1
+L 160.1 ARM 1
+L 161.6 GOT SaltedButter|+1
+L 169.6 GOT ChocolateButter|+1
+L 176.3 GOT StrawberryButter|Golden+1
+L 180.3 GOT PeanutButter|Golden+1
+L 181.7 GOT MarshmellowButter|Golden+1
+L 191.7 GOT BlueberryButter|+1
+L 193.1 GOT ChocolateButter|Golden+1
+L 197.1 GOT SugarButter|+1
+L 206.5 GOT StrawberryButter|Golden+1
+L 211.9 GOT SugarButter|+1
+L 222.3 GOT CakePopButter|+1
+L 223.7 GOT ChocolateButter|Golden+1
+L 228.9 GOT SaltedButter|+1
+L 238.3 GOT SaltedButter|Golden+1
+L 240.1 ARM 2
+L 243.5 GOT CakePopButter|+1
+L 246.2 GOT BlueberryButter|+1
+L 251.5 GOT BlueberryButter|+1,SugarButter|+1
+L 262.2 GOT CakePopButter|+1
+L 278.1 GOT SugarButter|Golden+1,CakePopButter|+1
+L 296.3 GOT ChocolateButter|+1
+L 301.7 GOT StrawberryButter|+1
+L 304.3 GOT CakePopButter|+1
+L 313.4 GOT CakePopButter|+1
+L 320.1 ARM 1
+L 320.9 GOT SugarButter|+1
+H 0.13:0.263:0.000 0.93:0.000:0.000 35.06:0.263:0.000 36.46:0.000:0.000 38.06:0.263:0.000 40.48:0.000:0.000 42.06:0.263:0.000 48.06:0.000:0.000 49.86:0.263:0.000 53.26:0.000:0.000 54.66:0.263:0.000 57.26:0.000:0.000 58.86:0.263:0.000 62.46:0.000:0.000 63.79:0.263:0.000 67.33:0.000:0.000 68.73:0.263:0.000 69.95:0.000:0.000 70.93:0.263:0.000 72.32:0.000:0.000 73.92:0.263:0.000 75.32:0.000:0.000 76.73:0.263:0.000 80.32:0.000:0.000 81.34:0.263:0.000 82.33:0.000:0.000 87.73:0.263:0.000 94.73:0.000:0.000 98.32:0.263:0.000 99.93:0.000:0.000 105.52:0.263:0.000 106.92:0.000:0.000 110.32:0.263:0.000 111.73:0.000:0.000 115.32:0.263:0.000 116.93:0.000:0.000 122.92:0.263:0.000 124.92:0.000:0.000 130.92:0.263:0.000 135.93:0.000:0.000 141.92:0.263:0.000 147.06:0.000:0.000 149.40:0.263:0.000 150.86:0.000:0.000 156.86:0.263:0.000 160.06:0.000:0.000 161.07:0.263:0.000 166.06:0.000:0.000 168.06:0.263:0.000 173.40:0.000:0.000 174.80:0.263:0.000 177.39:0.000:0.000 179.79:0.263:0.000 185.99:0.000:0.000 190.99:0.263:0.000 193.39:0.000:0.000 194.92:0.263:0.000 200.92:0.000:0.000 204.12:0.263:0.000 208.53:0.000:0.000 210.12:0.263:0.000 216.13:0.000:0.000 220.12:0.263:0.000 221.13:0.000:0.000 222.12:0.263:0.000 225.46:0.000:0.000 226.86:0.263:0.000 233.05:0.000:0.000 236.88:0.263:0.000 239.40:0.000:0.000 240.79:0.263:0.000 241.79:0.000:0.000 243.59:0.263:0.000 244.93:0.000:0.000 247.52:0.263:0.000 249.12:0.000:0.000 255.12:0.263:0.000 260.12:0.000:0.000 266.05:0.263:0.000 276.05:0.000:0.000 281.86:0.263:0.000 293.79:0.000:0.000 298.40:0.263:0.000 299.99:0.000:0.000 301.39:0.263:0.000 302.99:0.000:0.000 308.86:0.263:0.000 311.06:0.000:0.000 316.86:0.263:0.000 318.99:0.000:0.000 320.19:0.263:0.000
