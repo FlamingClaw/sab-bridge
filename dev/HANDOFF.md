@@ -649,3 +649,12 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   17:00 fire: the main rolled 36.5/min seated (was 0): the campfire crate fix works.
 - OPEN: Lua heap on alts ~10.5 h in the server 520-720 MB (main 220, trashgame6o9 fresh 105-129): ~40 MB/h, cause not found, survives a
   reload, a rejoin clears it. Next test: one alt with SAB_TEAM_DERBYPULL=false for a night.
+
+## Dec 24 18:10 - team v102, CHURN v42 (479b8f9); the user closed the laptop at ~18:07 (all clients closed)
+- v102: alts' Derby team has a Huge Eagle (SAB_TEAM_EAGLE), T.goldTick (main's Golden Pulls by hand, SAB_TEAM_GOLD), TM.placeTeam (SAB_GLAZEPLACE).
+- PENDING at the close: the main had 20 Advent doors, butterReady=true, Gingerbread House NOT claimed yet, and a ChristmasTreeButter in hand
+  (from FlamedYou2's pass rank 20). Check both first after the rejoin (dev/probes/advbutter.lua). All six opened door 25.
+- TEST not finished: SAB_GLAZEPLACE (glaze team while PLACING) was on only in memory for o_oFlame3 + trashgame6o9 (4 placements: main 17:55, 17:59;
+  trashgame6o9 17:52, 17:58). Why: 16:41-17:41 only 3 of 71 finishes with the glaze team on came out glazed. Set it again after the rejoin
+  (dev/probes/glazeplace_test.lua); 4+ glazed of 20 = make it the default.
+- First real test of the autoexec pair is the next join.

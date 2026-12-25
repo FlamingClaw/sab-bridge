@@ -1176,6 +1176,13 @@ S.derby_team_score = function()
   expect(best > sc("StarWhale", "Capybara", "Kitsune"), "whale + 2 income over whale + income + luck")
   expect(sc("StarWhale", "Capybara", "Kitsune") > sc("Kitsune", "Eagle", "Elephant"), "over the old luck team")
   expect(sc("Capybara", "Capybara", "Kitsune") < best, "the whale counts")
+  local eagle = sc("StarWhale", "Capybara", "Eagle")
+  expect(eagle > best, "Dec 24: an Eagle in place of the second income pet")
+  expect(eagle > sc("StarWhale", "Eagle", "Kitsune"), "one income pet stays")
+  expect(eagle > sc("Capybara", "Capybara", "Eagle"), "the whale stays")
+  GENV.SAB_TEAM_EAGLE = false
+  expect(sc("StarWhale", "Capybara", "Capybara") > sc("StarWhale", "Capybara", "Eagle"), "off switch: as before")
+  GENV.SAB_TEAM_EAGLE = nil
 end
 S.seahorse_goals = function()
   -- v59 (the user, Dec 10): a Huge Nebula Seahorse on every account, 7 on one alt (trashgame6o9), never more
@@ -3047,6 +3054,33 @@ S.advent_butter_soon = function()
   expect(not W.butterClaims and W.T.adv.at - CLOCK <= 21, "hands full: again in 20 s (" .. tostring(W.T.adv.at - CLOCK) .. ")")
   W.me:SetAttribute("SquishyEquipped", nil) CLOCK = CLOCK + 25
   W.T.adventTick() expect(W.butterClaims == 1, "claimed with empty hands")
+end
+
+S.golden_main = function()
+  local W = world({ me = "o_oFlame3" })
+  W.SAB.CFG.Quests, W.SAB.QX.pullLeft = true, 0
+  W.T.goldTick()
+  expect(W.SAB.QX.pullLeft == 0, "no Golden Pull: nothing")
+  W.me:SetAttribute("GoldenPulls", 2)
+  CLOCK = CLOCK + 100
+  W.me:SetAttribute("SquishyEquipped", "MooncakeButter")
+  expect(not W.T.goldTick(), "not with full hands")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  CLOCK = CLOCK + 100
+  W.T.campFirst = true
+  expect(not W.T.goldTick(), "not during the campfire")
+  W.T.campFirst = false
+  CLOCK = CLOCK + 100
+  GENV.SAB_TEAM_GOLD = false
+  expect(not W.T.goldTick(), "off switch")
+  GENV.SAB_TEAM_GOLD = nil
+  expect(W.T.goldTick() and W.SAB.QX.pullLeft == 2, "2 ready: 2 pulls by hand (" .. tostring(W.SAB.QX.pullLeft) .. ")")
+  CLOCK = CLOCK + 100
+  expect(not W.T.goldTick(), "not while those are still to be pulled")
+  local A = world({})
+  A.SAB.CFG.Quests, A.SAB.QX.pullLeft = true, 0
+  A.me:SetAttribute("GoldenPulls", 2)
+  expect(not A.T.goldTick(), "alts: their Derby pulls use them already")
 end
 
 -- run
