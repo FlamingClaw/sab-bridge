@@ -1,7 +1,5 @@
---id:1798205692208
---to:trashgame6o9
-local E = getgenv().INC_EP
-local n, g, s = E.count()
-local LP = game:GetService("Players").LocalPlayer
-local O = getgenv().INC_OBS
-print(B.me, "arm", E.arm, ("%ds"):format(os.clock() - E.t0), "alive", tostring(E.alive), "placed", E.place, "finished", E.fin, "stored", E.n0, "->", n, "glazed", E.g0, "->", g, s, "|", table.concat(E.log, " "), "| waxing", LP:GetAttribute("WaxingCount"), "held", tostring(LP:GetAttribute("SquishyEquipped")), "S.running", tostring(getgenv().SAB.S.running), "obs", O and #O.place, "pulls", LP:GetAttribute("PetPullCount"), "pad", tostring(getgenv().SAB_TEAM.padName and getgenv().SAB_TEAM.padName()), "camp", tostring(LP:GetAttribute("CampfireBoost")), "open", tostring(E.open), "want", tostring(getgenv().SAB.IX.want("cookie")), tostring(getgenv().SAB.IX.want("popcorn")), "mode", tostring(getgenv().SAB_TEAM.mode))
+--id:1798205711348
+--to:o_oFlame3,FlamedYou2
+local TM=getgenv().SAB.TM local a=getgenv().GT0 local g=0 pcall(function() g=TM.glazeCount() end)
+print(B.me,os.date("%H:%M"),"finished since",TM.doneN-(a and a.done or 0),"glazed since",tostring((TM.glazed or 0)-(a and a.g or 0)),"in stack",tostring(g),TM.msg,"$/s",game.Players.LocalPlayer:GetAttribute("IncomePerSecond"))
+for _,e in ipairs(getgenv().SAB.logAll or {}) do local t=(type(e)=="table" and (e.t or "") or tostring(e)) if t:find("wax done") then print("   ",t:sub(1,130)) end end
