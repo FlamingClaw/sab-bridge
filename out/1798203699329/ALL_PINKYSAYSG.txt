@@ -1,0 +1,44 @@
+#1798203699329 FlamedYou2 OK in 0.01s
+FlamedYou2	ms healthCheck	0.05	teamView	0.30	own:		rolls	900	srv	private
+
+#1798203699329 Lightning_God121 OK in 0.01s
+Lightning_God121	ms healthCheck	0.04	teamView	0.28	own:		rolls	625	srv	private
+
+#1798203699329 PINKYSAYSG OK in 0.01s
+PINKYSAYSG	ms healthCheck	0.05	teamView	0.36	own:		rolls	881	srv	private
+
+#1798203699329 Trashgame6o9o OK in 0.01s
+Trashgame6o9o	ms healthCheck	0.05	teamView	0.25	own:		rolls	770	srv	private
+
+#1798203699329 o_oFlame3 OK in 0.01s
+o_oFlame3	ms healthCheck	0.05	teamView	0.36	own:		rolls	777	srv	private
+healthText ms	0.26
+SAB HEALTH t=1798203704 Fri 07:01 by o_oFlame3 team v102
+6 of 6 connected, 0 problem(s)
+
+account          $/s    best   wax GP   2x Dby/h  FPS   MB
+o_oFlame3     33.6Oc 170/150 20/24  0   b0     -  nil  nil
+FlamedYou2     610Sp 132/150 23/24  0   b0     -  nil  nil
+Lightning_God 75.1Sp 102/150 19/24  0   b0     -  nil  nil
+trashgame6o9   245Sp 125/150 14/24  0   b0     -  nil  nil
+PINKYSAYSG     109Sp 111/150 13/24  0   b0     -  nil  nil
+Trashgame6o9o 55.6Sp 119/150 16/24  0   b0     -  nil  nil
+
+o_oFlame3: at the campfire (event: +cash for every camper) - farming here: rolling for frostedanimalc
+FlamedYou2: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire
+Lightning_God121: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire
+trashgame6o9: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire
+PINKYSAYSG: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire
+Trashgame6o9o: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, campfire
+
+in 59m: campfire + Snowfall (1.5x Money)
+in 10h58: daily reset
+in 10h58: new things in the Snowflake shop
+in 12h58: Derby week ends
+in 28h58: admin show + game update: the servers restart, rejoin by hand
+in 4d10h: Christmas pass quests end
+predicted now:	Comet	| live:	Snowfall	nil	{"endsAt":1798204080,"startsAt":1798203600,"id":"Snowfall"}	campfire	true	now	07:01:44
+G.SAB_TEAM untouched:	true	true
+
+#1798203699329 trashgame6o9 OK in 0.01s
+trashgame6o9	ms healthCheck	0.07	teamView	0.36	own:		rolls	703	srv	private
