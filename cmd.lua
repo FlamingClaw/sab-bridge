@@ -1,7 +1,6 @@
---id:1798204323560
---to:trashgame6o9
-local E = getgenv().INC_EP
-local n, g, s = E.count()
-local LP = game:GetService("Players").LocalPlayer
-local O = getgenv().INC_OBS
-print(B.me, "arm", E.arm, ("%ds"):format(os.clock() - E.t0), "alive", tostring(E.alive), "placed", E.place, "finished", E.fin, "stored", E.n0, "->", n, "glazed", E.g0, "->", g, s, "|", table.concat(E.log, " "), "| waxing", LP:GetAttribute("WaxingCount"), "held", tostring(LP:GetAttribute("SquishyEquipped")), "S.running", tostring(getgenv().SAB.S.running), "obs", O and #O.place, "pulls", LP:GetAttribute("PetPullCount"), "pad", tostring(getgenv().SAB_TEAM.padName and getgenv().SAB_TEAM.padName()), "camp", tostring(LP:GetAttribute("CampfireBoost")), "open", tostring(E.open), "want", tostring(getgenv().SAB.IX.want("cookie")), tostring(getgenv().SAB.IX.want("popcorn")), "mode", tostring(getgenv().SAB_TEAM.mode))
+--id:1798204331457
+--to:PINKYSAYSG
+local G=getgenv() if B.me~="PINKYSAYSG" then return end
+local L=getgc(true) local N=#L local sc,tr,t2=0,0,0 local RunS=game:GetService("RunService") local t=os.clock() local rest={}
+for i=1,N do local o=L[i] if type(o)=="table" then if rawget(o,"InnerScope") and rawget(o,"ScopedObjects") then sc=sc+1 elseif rawget(o,"_cleaning")~=nil then tr=tr+1 end end if i%80==0 and os.clock()-t>0.003 then RunS.Heartbeat:Wait() t=os.clock() end end
+L=nil print("scopes in heap",sc,"troves",tr,"N",N,"heap",collectgarbage("count")/1024,"low after prune",G.MEMPRUNE and G.MEMPRUNE.lo40,"pruned",G.MEMPRUNE and G.MEMPRUNE.n)
