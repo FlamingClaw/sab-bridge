@@ -1,25 +1,24 @@
-SAB HEALTH t=1798206170 Fri 07:42 by o_oFlame3 team v105
-6 of 6 connected, 1 problem(s)
+SAB HEALTH t=1798206404 Fri 07:46 by o_oFlame3 team v107
+6 of 6 connected, 0 problem(s)
 
-! trashgame6o9: runs team v106, not v105
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     1.92Oc 174/150 24/24  0  b10  2.5K   15  705
-FlamedYou2    50.9Sp 133/150 24/24  0  b11     -   15  684
-Lightning_God 12.5Sp 115/150 24/24  0  b18     -   15  626
-trashgame6o9  20.4Sp 134/150 23/24  0  b22     -   15  752
-PINKYSAYSG    18.1Sp 122/150 24/24  0   b0     -  nil  nil
-Trashgame6o9o 9.26Sp 127/150 24/24  0   b0     -  nil  nil
+o_oFlame3     1.92Oc 174/150 24/24  0  b10     -   15  767
+FlamedYou2    68.7Sp 133/150 24/24  0  b11     -   15  624
+Lightning_God 12.5Sp 115/150 24/24  0  b18     -   15  575
+trashgame6o9  20.4Sp 135/150 24/24  0  b22     -   15  618
+PINKYSAYSG    13.4Sp 122/150 24/24  0  b17     -   15  616
+Trashgame6o9o 6.86Sp 127/150 24/24  0  b16     -   15  629
 
-o_oFlame3: feeding trashgame6o9
+o_oFlame3: campfire
 FlamedYou2: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on
 Lightning_God121: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on
-trashgame6o9: best only: frostedanimalcookie, campfire on
-PINKYSAYSG: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on
-Trashgame6o9o: best only: frostedanimalcookie, campfire on
+trashgame6o9: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on
+PINKYSAYSG: best only: frostedanimalcookie, campfire waits
+Trashgame6o9o: holding the FrostedAnimalCookieButter (no station free anywhere) - rolling on
 
-in 18m: campfire + Golden Hour (2x Wax Speed)
-in 10h17: daily reset
-in 10h17: new things in the Snowflake shop
-in 12h17: Derby week ends
-in 28h17: admin show + game update: the servers restart, rejoin by hand
+in 14m: campfire + Golden Hour (2x Wax Speed)
+in 10h13: daily reset
+in 10h13: new things in the Snowflake shop
+in 12h13: Derby week ends
+in 28h13: admin show + game update: the servers restart, rejoin by hand
 in 4d10h: Christmas pass quests end
