@@ -1,6 +1,28 @@
---id:1798204339281
---to:o_oFlame3
-local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
-print(B.me,"job",game.JobId:sub(1,8),"up",math.floor(workspace.DistributedGameTime/60).."m","| farm",tostring(SAB~=nil),"team v"..tostring(T and T.version),"run",tostring(SAB and SAB.S.running),"reason",tostring(SAB and SAB.S.reason):sub(1,60),"mode",tostring(T and T.mode):sub(1,80),"kind",T and T.serverKind and tostring(T.serverKind()),"| fps",tostring(SAB and math.floor(SAB.PF.fps or 0)),"guard",tostring(G.SAB_NOROBUX and G.SAB_NOROBUX.on),"mem",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"heap",math.floor(gcinfo()/1024),"| held",tostring(LP:GetAttribute("SquishyEquipped")),"wax",tostring(LP:GetAttribute("WaxingCount")),"$/s",tostring(LP:GetAttribute("IncomePerSecond")),"gold",tostring(LP:GetAttribute("GoldenPulls")),"saved",tostring(LP:GetAttribute("SavedBoosts")))
-local n={} for _,p in ipairs(game.Players:GetPlayers()) do n[#n+1]=p.Name end print("  players",table.concat(n,","))
-if T then for i=math.max(1,#T.log-8),#T.log do print("  ",T.log[i]:sub(1,170)) end end
+--id:1798204347183
+--to:trashgame6o9
+-- trashgame6o9: wear Nebula + 2 Unicorns for a few seconds, read the game's own "Away money", put the farm team back
+if B.me ~= "trashgame6o9" then print("no") return end
+local SAB = getgenv().SAB local FU, PX, TM = SAB.FU, SAB.PX, SAB.TM
+local LP = game:GetService("Players").LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+local d = PX.data()
+local was = {} for _, id in ipairs(d.equipped or {}) do was[#was + 1] = id end
+local by = {} for _, p in ipairs(d.pets) do if p.variant == "Huge" then by[p.name] = by[p.name] or {} table.insert(by[p.name], p.id) end end
+local function stat()
+  local r = RS.Remotes.GetStats:InvokeServer() local o = {}
+  for _, g in ipairs(r.groups or r) do if g.key == "Away" or g.key == "Glaze" then local s = {} for _, x in ipairs(g.sources) do s[#s + 1] = tostring(x.name) .. " " .. tostring(x.value) end o[#o + 1] = g.key .. " total " .. tostring(g.total) .. " (" .. table.concat(s, "; ") .. ")" end end
+  o[#o + 1] = "offMult " .. tostring(LP:GetAttribute("PetOfflineMult")) .. " OfflineBoosts " .. tostring(LP:GetAttribute("OfflineBoosts"))
+  return table.concat(o, " | ")
+end
+local out = {}
+TM.editing, TM.editingSince = true, (type(tick) == "function" and tick or os.clock)()
+local ok, e = pcall(function()
+  local t0 = os.clock()
+  out[#out + 1] = "wear " .. tostring(FU.wear({ by.NebulaSeahorse[1], by.Unicorn[1], by.Unicorn[2] })) .. (" %.1fs"):format(os.clock() - t0)
+  task.wait(1) out[#out + 1] = stat()
+  out[#out + 1] = "wear2 " .. tostring(FU.wear({ by.NebulaSeahorse[1], by.NebulaSeahorse[2], by.Unicorn[2] }))
+  task.wait(1) out[#out + 1] = stat()
+end)
+local back = FU.wear(was)
+TM.editing, TM.nextTry = false, 0
+print(B.me, tostring(ok), tostring(e or ""), "restored", tostring(back), "\n" .. table.concat(out, "\n"))
