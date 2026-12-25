@@ -1,3 +1,7 @@
---id:1798204944930
---to:all
-local LP=game.Players.LocalPlayer print(B.me,"reroll",tostring(LP:GetAttribute("LimitedRerollReady")),"chg",tostring(LP:GetAttribute("GlazeCharges")),"saved",tostring(LP:GetAttribute("SavedBoosts")),"perk",tostring(LP:GetAttribute("GuildPerkGlaze")),"fin",getgenv().SAB.TM.finished,"placed",getgenv().SAB.S.placed,"hot",tostring(getgenv().SAB.TM._gt0~=nil))
+--id:1798204971749
+--to:Lightning_God121
+local G=getgenv() local T=G.SAB_TEAM
+local r=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local ok,a=pcall(function() return r:InvokeServer("state") end)
+local s="" for _,x in ipairs(a.data.gw.derby.standings) do s=s..x.tg.."="..x.s.." " end
+print(B.me,os.time(),tostring(G.DWDONE),"left:",tostring(G.DWX),tostring(G.DOBS),tostring(T.derbyWax),T.dw and (T.dw.live.." live "..T.dw.sold.." sold") or "", s)
