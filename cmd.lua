@@ -1,6 +1,8 @@
---id:1798202564350
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local G=getgenv() local T,SAB,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
-print(B.me,"job",game.JobId:sub(1,8),"up",math.floor(workspace.DistributedGameTime/60).."m","| farm",tostring(SAB~=nil),"team v"..tostring(T and T.version),"run",tostring(SAB and SAB.S.running),"reason",tostring(SAB and SAB.S.reason):sub(1,60),"mode",tostring(T and T.mode):sub(1,80),"kind",T and T.serverKind and tostring(T.serverKind()),"| fps",tostring(SAB and math.floor(SAB.PF.fps or 0)),"guard",tostring(G.SAB_NOROBUX and G.SAB_NOROBUX.on),"mem",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"heap",math.floor(gcinfo()/1024),"| held",tostring(LP:GetAttribute("SquishyEquipped")),"wax",tostring(LP:GetAttribute("WaxingCount")),"$/s",tostring(LP:GetAttribute("IncomePerSecond")),"gold",tostring(LP:GetAttribute("GoldenPulls")),"saved",tostring(LP:GetAttribute("SavedBoosts")))
-local n={} for _,p in ipairs(game.Players:GetPlayers()) do n[#n+1]=p.Name end print("  players",table.concat(n,","))
-if T then for i=math.max(1,#T.log-8),#T.log do print("  ",T.log[i]:sub(1,170)) end end
+--id:1798202622606
+--to:o_oFlame3
+local G=getgenv() local T,LP,R=G.SAB_TEAM,game.Players.LocalPlayer,G.GPR
+local ok,v=pcall(function() return game:GetService("ReplicatedStorage").Remotes.AdventAction:InvokeServer("state") end)
+local lim={} if B.me=="o_oFlame3" then local e=game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State",nil) for _,x in ipairs(e.state.entries) do if x.limited then lim[#lim+1]=x.name end end end
+print(B.me,os.date("%H:%M"),"| adv",T.adv.msg,"butter",ok and tostring(v.butter),"ready",ok and tostring(v.butterReady),"| held",tostring(LP:GetAttribute("SquishyEquipped")),"gold",tostring(LP:GetAttribute("GoldenPulls")),"wax",LP:GetAttribute("WaxingCount"),"fill",T.fill.best,"run",tostring(G.SAB.S.running),"mode",tostring(T.mode):sub(1,70),"| lim",table.concat(lim,","))
+for i=math.max(1,#T.log-9),#T.log do print("   ",T.log[i]:sub(1,170)) end
+local L=G.SAB.logAll or {} for i=1,#L do local l=L[i] local t=(type(l)=="table" and (l.t or "") or tostring(l)) if t:find("Christmas") or t:find("Gingerbread") or t:find("House") then print("   C",t:sub(1,150)) end end
