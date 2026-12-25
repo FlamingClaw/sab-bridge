@@ -1,0 +1,43 @@
+===== o_oFlame3 =====
+o_oFlame3 06:46:56 v102 GP
+ A PetSocialWax 0.35000000000000003
+ A SuperFastWax true
+ A WaxHelpWasOff false
+ A PetLongWax 0
+ A PetGlazeBonus 0
+ A LimitedRerollReady false
+ A WaxingCount 9
+ A WaxStations 24
+ A GuildUpGlaze 0.02
+ A PetWaxSpeed 0
+ A GuildUpWax 0.04
+ A GoldenPulls 6
+ A WaxLongest 37800
+ A PetGlazeUp 0
+ A WaxHelpOff false
+ A FastWax true
+ teams farm | full | glaze | wax
+ ST 1 PourFull=true,PourEnd=1798205106.769943,PourOwner=471277440,PourId=b91f934e5d2a,HasSquishy=true,Helpers=8024437793,8027318236,4893404409,Unlocked=true,PourLong=true PH PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui[38:10]-,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 6 Unlocked=true,HasSquishy=false PH PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PitcherDefault:Attachment,TimerGui:BillboardGui[00:00]-
+ ST 4 PourFull=true,PourEnd=1798205290.595869,PourOwner=471277440,PourId=cd576d919d90,HasSquishy=true,Helpers=4893404409,8027318236,5507762954,Unlocked=true,PourLong=true PH PitcherDefault:Attachment,TimerGui:BillboardGui[41:14]-,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 5 PourFull=true,PourEnd=1798205467.30698,PourOwner=471277440,PourId=384173e73169,HasSquishy=true,Helpers=5507762954,8024437793,720728579,Unlocked=true,PourLong=true PH PitcherDefault:Attachment,TimerGui:BillboardGui[44:11]-,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 3 PourFull=true,PourEnd=1798205268.9866097,PourOwner=471277440,PourId=32e5c76b1dc0,HasSquishy=true,Helpers=4893404409,8024437793,5507762954,Unlocked=true,PourLong=true PH PitcherDefault:Attachment,TimerGui:BillboardGui[40:52]-,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 2 PourFull=true,HasSquishy=true,PourOwner=471277440,PourId=87ef42bb9f9d,Helpers=8024437793,8027318236,5507762954,PourEnd=1798205084.9588318,Unlocked=true,PourLong=true PH FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui[37:48]-,PlacePrompt:ProximityPrompt,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 7 PourOwner=471277440,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798205318.0495725,HasSquishy=true,Helpers=8027318236,4893404409,8024437793,PourLong=true,PourId=ab2183877813 PH FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,TimerGui:BillboardGui[41:42]-,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 8 PourOwner=471277440,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798211868.8625355,HasSquishy=true,Helpers=8027318236,5507762954,4893404409,PourLong=true,PourId=8123658b7dbe PH TimerGui:BillboardGui[2:30:52]-,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,FinishWaxAttachment:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 9 HasSquishy=false,Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,TimerGui:BillboardGui[00:00]-,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment
+ ST 10 PourOwner=471277440,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798205361.794017,HasSquishy=true,Helpers=8027318236,8024437793,4893404409,PourLong=true,PourId=52f5ad76a55c PH FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui[42:25]-,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 11 HasSquishy=false,Unlocked=true,OnDeck=true PH FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,TimerGui:BillboardGui[00:00]-
+ ST 12 HasSquishy=false,Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[00:00]-,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PitcherDefault:Attachment
+ ST 13 Unlocked=true,OnDeck=true PH FinishWaxAttachment:Attachment,TimerGui:BillboardGui[0:59]-,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,PitcherDefault:Attachment
+ ST 14 PourOwner=471277440,OnDeck=true,Unlocked=true,PourFull=true,HasSquishy=true,Helpers=8027318236,8024437793,720728579,PourEnd=1798205398.6680908,PourLong=true,PourId=013d81abeba3 PH FinishWaxAttachment:Attachment,TimerGui:BillboardGui[43:02]-,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,PitcherDefault:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 15 HasSquishy=false,Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[00:00]-,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment
+ ST 16 HasSquishy=false,Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,TimerGui:BillboardGui[00:00]-,PitcherDefault:Attachment
+ ST 17 HasSquishy=false,Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,TimerGui:BillboardGui[00:00]-,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,FinishWaxAttachment:Attachment
+ ST 18 HasSquishy=false,Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[00:00]-,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PitcherPouring:Attachment
+ ST 19 HasSquishy=false,Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[00:00]-,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,FinishWaxAttachment:Attachment
+ ST 20 HasSquishy=false,Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui[00:00]-
+ ST 21 HasSquishy=false,Unlocked=true,OnDeck=true PH FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui[00:00]-,PitcherPouring:Attachment
+ ST 22 HasSquishy=false,Unlocked=true,OnDeck=true PH FinishWaxAttachment:Attachment,TimerGui:BillboardGui[00:00]-,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment
+ ST 23 HasSquishy=false,Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[00:00]-,PitcherDefault:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment
+ ST 24 HasSquishy=false,Unlocked=true,OnDeck=true PH PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherPouring:Attachment,TimerGui:BillboardGui[00:00]-
