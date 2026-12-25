@@ -1,0 +1,23 @@
+#1798230804263 FlamedYou2 OK in 0.12s
+FlamedYou2	stored	1000	glazed	112	Mooncake=236 FunnelCake=222 FruitPop=67 PannaCotta=66 Guava=64 Kiwi=36 Ramen=23 Lychee=23	|	capacity=150 incomePerSecond=9.913227937316892e+25	|	plain:124@6.03e+23 Brûlée:1@1.51e+24 Golden:24@9.04e+23 Choco:1@1.21e+24
+  fields	refund=9.765625000000001e+25 name=FrostedAnimalCookieButter perSecond=9.039417572021487e+23 id=190 limited=false glaze=Golden
+
+#1798230804263 Lightning_God121 OK in 0.13s
+Lightning_God121	stored	875	glazed	94	FunnelCake=202 Mooncake=181 PannaCotta=78 FruitPop=75 Guava=71 Kiwi=35 Sushi=21 Ramen=13	|	capacity=150 incomePerSecond=2.0302818832397437e+25	|	Golden:11@1.91e+23 Brûlée:1@3.19e+23 plain:129@1.28e+23 Choco:5@2.55e+23
+  fields	refund=4.8828125000000004e+25 name=DinoNuggetButter perSecond=9.565521240234375e+22 id=961 limited=false glaze=Golden
+
+#1798230804263 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	stored	918	glazed	99	FunnelCake=215 Mooncake=193 FruitPop=75 Guava=74 PannaCotta=67 Kiwi=45 Cookie=13 Blueberry=12	|	capacity=150 incomePerSecond=2.085283630371092e+25	|	Golden:17@1.91e+23 plain:129@1.28e+23 Brûlée:2@3.19e+23 Choco:2@2.55e+23
+  fields	refund=9.765625000000001e+25 name=FrostedAnimalCookieButter perSecond=1.27540283203125e+23 id=654 limited=false glaze=
+
+#1798230804263 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	stored	1000	glazed	104	FunnelCake=209 Mooncake=138 PannaCotta=81 Guava=65 FruitPop=60 Chocolate=44 Kiwi=41 Sugar=37	|	capacity=150 incomePerSecond=1.0139452514648428e+25	|	plain:134@6.38e+22 Golden:14@9.57e+22 Choco:2@1.28e+23
+  fields	refund=9.765625000000001e+25 name=FrostedAnimalCookieButter perSecond=9.565521240234375e+22 id=301 limited=false glaze=Golden
+
+#1798230804263 o_oFlame3 OK in 0.13s
+o_oFlame3	stored	1000	glazed	133	Mooncake=627 FrostedAnimalCookie=294 FunnelCake=70 DinoNugget=2 RainbowBelt=1 PannaCotta=1 FruitPop=1 Guava=1	|	capacity=150 incomePerSecond=2.4137816162109371e+27	|	Brûlée:8@1.99e+25 plain:29@7.98e+24 Golden:33@1.2e+25 Choco:62@1.6e+25
+  fields	refund=100000000000 name=KeyboardButter perSecond=1.994860839843756e+26 id=1 limited=true glaze=Choco
+
+#1798230804263 trashgame6o9 OK in 0.13s
+trashgame6o9	stored	903	glazed	106	FunnelCake=206 Mooncake=189 Guava=91 PannaCotta=80 FruitPop=76 Kiwi=27 Popcorn=19 Sushi=16	|	capacity=150 incomePerSecond=2.8495687774658193e+25	|	Golden:18@2.58e+23 Brûlée:1@4.3e+23 plain:126@1.72e+23 Choco:5@3.44e+23
+  fields	refund=9.765625000000001e+25 name=FrostedAnimalCookieButter perSecond=1.7217938232421878e+23 id=795 limited=false glaze=
