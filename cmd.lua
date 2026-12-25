@@ -1,17 +1,47 @@
---id:1798203960466
---to:PINKYSAYSG
-if B.me~="PINKYSAYSG" then return end
-local RS=game:GetService("ReplicatedStorage") local P=RS.Packages
-local o={} for _,d in ipairs(P:GetChildren()) do o[#o+1]=d.Name..":"..d.ClassName end print("Packages",table.concat(o," "))
-local s=P:FindFirstChild("Seam") if s then local o={} for _,d in ipairs(s:GetDescendants()) do if d:IsA("LuaSourceContainer") then o[#o+1]=d:GetFullName():gsub("ReplicatedStorage.Packages.Seam.","") end end print("Seam",table.concat(o," ")) end
--- who refers to it: scripts by source
-local hits={} local n=0
-local G=getgenv()
-local dc=decompile
-local cand={} for _,root in ipairs({RS,game.Players.LocalPlayer.PlayerScripts,game:GetService("ReplicatedFirst"),game:GetService("StarterPlayer"),game.Players.LocalPlayer.PlayerGui}) do for _,d in ipairs(root:GetDescendants()) do if (d:IsA("ModuleScript") or d:IsA("LocalScript")) and not d:IsDescendantOf(P) and not d:GetFullName():find("PlayerScripts.LocalScript",1,true) then cand[#cand+1]=d end end end
-for _,d in ipairs(cand) do o[#o+1]=d:GetFullName() end
-print("scripts outside main tree",#cand)
-local seen={} for _,d in ipairs(cand) do local f=d:GetFullName() if not f:find("ReplicatedStorage.Modules",1,true) then seen[#seen+1]=f end end print(table.concat(seen,"\n"):sub(1,5000))
--- seam scope sample: what properties/instances its tables hold
-local L=getgc(true) local sc for i=#L,1,-1 do local x=L[i] if type(x)=="table" and rawget(x,"InnerScope") and rawget(x,"ScopedObjects") then sc=x break end end L=nil
-if sc then local n=0 for k,v in next,sc.ScopedObjects do n=n+1 if n<=31 then local ks={} if type(v)=="table" then for kk,vv in next,v do local t=typeof(vv) ks[#ks+1]=tostring(kk):sub(1,20).."="..(t=="Instance" and vv:GetFullName() or (t=="string" or t=="number" or t=="boolean") and tostring(vv):sub(1,60) or t) end end print("  ",tostring(k):sub(1,20),typeof(v),table.concat(ks," "):sub(1,260)) end end end
+--id:1798203969719
+--to:trashgame6o9
+-- trashgame6o9 only. ARM = "A" (glaze team at placing and finish) / "B" (wax team at placing, glaze team at finish)
+if B.me ~= "trashgame6o9" then print("no") return end
+local ARM, SECS = "A", 330
+local G = getgenv()
+local LP = game:GetService("Players").LocalPlayer
+local RS = game:GetService("ReplicatedStorage")
+local SAB = G.SAB
+if G.INC_EP then G.INC_EP.alive = false task.wait(0.5) end
+local E = { alive = true, arm = ARM, t0 = os.clock(), log = {}, prevGP = G.SAB_GLAZEPLACE }
+G.INC_EP = E
+G.SAB_GLAZEPLACE = (ARM == "A") and true or nil
+local EP = { cake = true, orange = true, macaron = true, grape = true, popcorn = true, muffin = true }
+local NM = { CakeButter = 1, OrangeButter = 1, MacaronButter = 1, GrapeButter = 1, PopcornButter = 1, MuffinButter = 1 }
+function E.count()
+  local ok, v = pcall(function() return RS.Remotes.EditStack:InvokeServer("State", nil) end)
+  local g, n, s = 0, 0, {}
+  if ok and type(v) == "table" and v.state then for _, e in ipairs(v.state.stored or {}) do if NM[e.name] and not e.unwaxed then local c = tonumber(e.count) or 1 n = n + c if (e.glaze or "") ~= "" then g = g + c s[#s + 1] = e.name .. "/" .. e.glaze .. "x" .. c end end end end
+  return n, g, table.concat(s, ",")
+end
+E.n0, E.g0, E.s0 = E.count()
+E.place, E.fin = 0, 0
+local seen = {}
+task.spawn(function()
+  while E.alive and G.INC_EP == E do
+    pcall(function()
+      local gb = LP:GetAttribute("PetGlazeBonus") or 0
+      local free = (tonumber(LP:GetAttribute("WaxStations")) or 24) - (tonumber(LP:GetAttribute("WaxingCount")) or 24)
+      local open = os.clock() - E.t0 < SECS and free > 3
+      for k in pairs(EP) do if open then SAB.CFG.Targets[k] = true elseif E.open then SAB.CFG.Targets[k] = nil end end
+      E.open = open
+      local live = {}
+      for _, w in ipairs(SAB.TM.list or {}) do
+        if NM[w.name] and w.id then live[w.id] = true
+          if not seen[w.id] then seen[w.id] = { gb = math.max(gb, E.last or 0) } E.place = E.place + 1 E.log[#E.log + 1] = ("P%.2f"):format(seen[w.id].gb) end
+        end
+      end
+      for id, s in pairs(seen) do if not live[id] and not s.done then s.done = true E.fin = E.fin + 1 E.log[#E.log + 1] = ("F%.2f"):format(math.max(gb, E.last or 0)) end end
+      E.last = gb
+    end)
+    if os.clock() - E.t0 > SECS + 420 then E.alive = false end
+    task.wait(0.25)
+  end
+  for k in pairs(EP) do SAB.CFG.Targets[k] = nil end
+end)
+print(B.me, "arm", ARM, "stored epics", E.n0, "glazed", E.g0)
