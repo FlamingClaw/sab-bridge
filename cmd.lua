@@ -1,3 +1,4 @@
---id:1798230997664
---to:o_oFlame3
-local ok,v=pcall(function() return game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") end) local d=v.data.gw.derby local s="" for _,x in ipairs(d.standings or {}) do s=s..tostring(x.nm).."="..tostring(x.s).."  " end print(B.me,os.date("%H:%M:%S"),s)
+--id:1798231401142
+--to:Lightning_God121
+local X=getgenv().DEXP if not X then print(B.me,"no log") return end B.post("dexp",table.concat(X.log,"\n")) print(B.me,#X.log,X.n)
+for i=1,math.min(70,#X.log) do print(X.log[i]:sub(1,170)) end
