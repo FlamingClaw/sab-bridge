@@ -1,50 +1,32 @@
---id:1798202860791
---to:all
--- read-only: every number attribute, the stack by butter+glaze, pets, teams, weather
-local LP = game:GetService("Players").LocalPlayer
-local RS = game:GetService("ReplicatedStorage")
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
-local FU, PX, CFG = SAB.FU, SAB.PX, SAB.CFG
-local o = {}
-local function add(k, v) o[#o + 1] = k .. "=" .. tostring(v) end
-add("t", workspace:GetServerTimeNow())
-local at = {}
-for k, v in pairs(LP:GetAttributes()) do if type(v) == "number" or type(v) == "boolean" or (type(v) == "string" and #v < 80) then at[#at + 1] = k .. ":" .. tostring(v) end end
-table.sort(at) add("ATTR", table.concat(at, ";"))
-local wa = {}
-for k, v in pairs(workspace:GetAttributes()) do wa[#wa + 1] = k .. ":" .. tostring(v) end
-for k, v in pairs(RS:GetAttributes()) do if type(v) ~= "table" then wa[#wa + 1] = "RS." .. k .. ":" .. tostring(v) end end
-table.sort(wa) add("WORLD", table.concat(wa, ";"):sub(1, 3000))
-local ls = LP:FindFirstChild("leaderstats") local l = {}
-if ls then for _, v in ipairs(ls:GetChildren()) do l[#l + 1] = v.Name .. ":" .. tostring(v.Value) end end
-add("LS", table.concat(l, ";"))
--- stack
-local cnt, n = {}, 0
-local plot = T.myPlot and T.myPlot()
-local ok, H = pcall(function() return require(LP.PlayerScripts.LocalScript.SquishyHandler) end)
-local st = ok and type(H) == "table" and H.SquishyStack
-add("stacksrc", type(st))
-if type(st) == "table" then
-  local SI = require(RS.Modules.StackIncome)
-  add("base", SI.getStackBase(st)) add("best", SI.getBest(st))
-  for _, e in ipairs(st) do
-    local mw = e:GetAttribute("MadeWith") or ""
-    local k = e.Name .. "/" .. tostring(e:GetAttribute("Glaze") or "") .. (tostring(mw):find("|", 1, true) and "/signed" or "")
-    cnt[k] = (cnt[k] or 0) + 1 n = n + 1
+--id:1798202887181
+--to:Lightning_God121
+-- live wax picture of all six + obs rows
+local P=game:GetService("Players")
+local o=getgenv().DOBS
+local out={}
+for _,r in ipairs(o and o.rows or {}) do out[#out+1]=r end
+local bases=workspace:FindFirstChild("Plots") or workspace:FindFirstChild("Bases")
+local S=getgenv().SAB and getgenv().SAB.S
+local cont=S and S.plot and S.plot.Parent
+for _,p in ipairs(cont:GetChildren()) do
+ local ws=p:FindFirstChild("WaxStations")
+ if ws then
+  local n,busy,long,full,hist,own,ends=0,0,0,0,{},nil,{}
+  for _,st in ipairs(ws:GetChildren()) do n=n+1
+   if st:GetAttribute("HasSquishy") then busy=busy+1 end
+   if st:GetAttribute("PourLong")==true then long=long+1 end
+   if st:GetAttribute("PourFull")==true then full=full+1 end
+   own=own or st:GetAttribute("PourOwner")
+   if st:GetAttribute("HasSquishy") then local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("[^,%s]+") do h=h+1 end hist[h]=(hist[h] or 0)+1 ends[#ends+1]=math.floor(((tonumber(st:GetAttribute("PourEnd")) or 0)-os.time())/60) end
   end
+  table.sort(ends)
+  if busy>0 then local s="" for h,c in pairs(hist) do s=s..h.."h:"..c.." " end
+  out[#out+1]=("%s own=%s st=%d busy=%d long=%d full=%d | %s | mins left %s"):format(p.Name,tostring(own),n,busy,long,full,s,table.concat(ends,",")) end
+ end
 end
-local c = {} for k, v in pairs(cnt) do c[#c + 1] = k .. "x" .. v end table.sort(c)
-add("STACK" .. n, table.concat(c, ";"))
-local d = PX.data() or {}
-local by, pc = {}, {}
-for _, p in ipairs(d.pets or {}) do by[tostring(p.id)] = p local k = (p.variant or "") .. p.name pc[k] = (pc[k] or 0) + 1 end
-local function nm(id) local p = by[tostring(id)] return p and ((p.variant or "") .. p.name) or "?" end
-local function lst(t) local x = {} for _, id in ipairs(t or {}) do x[#x + 1] = nm(id) end return table.concat(x, ",") end
-c = {} for k, v in pairs(pc) do c[#c + 1] = k .. "x" .. v end table.sort(c)
-add("PETS", table.concat(c, ";")) add("slots", d.slots) add("WORN", lst(d.equipped))
-for i, t in ipairs(d.teams or {}) do add("TEAM" .. i .. ":" .. tostring(t.name), lst(t.pets)) end
-add("CFGT", table.concat({ tostring(CFG.TeamNormal), tostring(CFG.TeamFull), tostring(CFG.TeamGlaze), tostring(CFG.TeamWax), "AutoBuild", tostring(CFG.AutoBuild) }, ","))
-local dk = {} for k, v in pairs(d) do if type(v) ~= "table" then dk[#dk + 1] = k .. ":" .. tostring(v) end end add("DKEYS", table.concat(dk, ";"))
-add("TMmsg", SAB.TM and SAB.TM.msg)
-B.post("state", table.concat(o, "\n"))
-print(B.me, "inc", LP:GetAttribute("IncomePerSecond"), "stack", n)
+local st=S.plot.WaxStations:GetChildren()[1]
+local a="" for k,v in pairs(st:GetAttributes()) do a=a..k.."="..tostring(v).."; " end out[#out+1]=a
+for _,p in ipairs(P:GetPlayers()) do out[#out+1]=p.Name.." "..p.UserId end
+local HX=getgenv().SAB.HX
+out[#out+1]="HX "..tostring(HX.msg).." n="..tostring(HX.n).." calls "..tostring(getgenv().SAB_TEAM.calls.msg).." all="..tostring(getgenv().SAB_TEAM.calls.helpedAll)
+print(B.me,os.time(),"\n"..table.concat(out,"\n"))
