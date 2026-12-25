@@ -1,0 +1,19 @@
+#1798205152603 FlamedYou2 OK in 0.13s
+07:25:57	fin	0	glcount	0	hot	true
+glazed	33	Golden=32 Choco=1	150	waxing	24
+
+#1798205152603 Lightning_God121 OK in 0.12s
+07:25:57	fin	21	glcount	0	hot	false
+glazed	33	Golden=27 Brûlée=2 Choco=4	150	waxing	21
+
+#1798205152603 PINKYSAYSG OK in 0.07s
+07:25:56	fin	0	glcount	0	hot	false
+glazed	39	Golden=33 Brûlée=1 Choco=5	150	waxing	23
+
+#1798205152603 o_oFlame3 OK in 0.12s
+07:25:57	fin	16	glcount	0	hot	true
+glazed	30	Golden=8 Brûlée=2 Choco=20	150	waxing	22
+
+#1798205152603 trashgame6o9 OK in 0.13s
+07:25:57	fin	20	glcount	0	hot	false
+glazed	24	Golden=23 Choco=1	150	waxing	21
