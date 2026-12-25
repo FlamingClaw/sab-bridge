@@ -1,8 +1,8 @@
---id:1798204402645
---to:PINKYSAYSG
-local G=getgenv() if B.me~="PINKYSAYSG" then return end local S=G.MEMS local a,b=S[MEMA or 1],S[#S]
-print(B.me,"samples",#S,"busy",tostring(S.busy))
-for i,r in ipairs(S) do local ty={} for k,v in pairs(r.ty) do ty[#ty+1]=k.."="..v end print(i,"heapMB",math.floor(r.heap/1024),"n",r.n,table.concat(ty," "),"took",r.done-r.t) end
-local function top(f,n) local l={} for k in pairs(b.c) do local v=f(k) if v>0 then l[#l+1]={v,k} end end table.sort(l,function(x,y) return x[1]>y[1] end) for i=1,math.min(n,#l) do local k=l[i][2] print("  ",l[i][1],"KB",math.floor(b.b[k]/1024),"n",b.c[k],"was",a.c[k] or 0,k:sub(1,110)) end end
-if #S==1 then print("TOP bytes") top(function(k) return math.floor(b.b[k]/1024) end,45) print("THREADS") top(function(k) return k:sub(1,1)=="T" and b.c[k] or 0 end,25)
-else print("GROWTH bytes KB") top(function(k) return math.floor((b.b[k]-(a.b[k] or 0))/1024) end,40) print("GROWTH count") top(function(k) return b.c[k]-(a.c[k] or 0) end,40) end
+--id:1798204410166
+--to:Trashgame6o9o
+local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
+o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
+for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
+for _,l in ipairs(X.log) do o[#o+1]="L "..l end
+o[#o+1]="H "..table.concat(X.hist," ")
+B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
