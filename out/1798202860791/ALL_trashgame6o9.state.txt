@@ -1,0 +1,121 @@
+===== FlamedYou2 =====
+t=1798202863.609767
+ATTR=AdventReady:0;AtOwnLever:true;AtOwnRoller:true;AutoRoll:false;AutoRollFree:true;AutoRollOn:false;AutoRollRules:;AutoRollStop:Sleepover;BaseSkin:Classic;BestRarity:Sleepover;BoardHideAt:0;BoardHideEver:false;BoardHideOn:false;BoardPlaceMoney:0;BoardPlaceStackIncome:0;BoardValueMoney:1.8059606239849886e+30;BoardValueStackIncome:2.596687825520833e+25;ChristmasPassRank:20;ChristmasPassReady:0;CmdrAdmin:false;DailyBoostEndsAt:0;DailyBoostMult:2;DailyButter:FrostedAnimalCookieButter;DailyClaimable:false;DailyDay:7;DailyWeeks:2;DiceNextFree:0;DiceTickets:0;EditStackUnlockAt:5;EditStackUnlocked:true;ElfJobsReady:false;FinishAllCredits:0;FinishAllProduct:3729574186;FinishCredits:0;FriendBoost:25;GiftsOff:false;GiftsWrapped:326;GoldenPulls:0;GraphicsLow:true;GraphicsPotato:true;GuildPetGifts:socialLuck|4|Dee|Goldfish
+socialWax|0.35000000000000003|Axilomary|Elephant;GuildUpGlaze:0.02;GuildUpLuck:10;GuildUpMoney:0.04;GuildUpWax:0.04;HalloweenRank:1;HalloweenReady:0;InWorkshop:false;IncomePerSecond:5.086960138092041e+25;LimitedRerollReady:false;Loaded:true;LuckPercent:100;LuckRange:11|15;MoneyMult:7;MoneyMultLevel:3;MusicOn:false;NightMode:true;OfflineBoosts:+15% guild;OfflineEarnings:0;OfflineSeconds:45023;PaidRandomRestricted:false;PantryAutoOff:false;PantryCount:0;PantrySize:6;PerfPromptDeclinedAt:0;PetCratePulls:9;PetDiscoverSpace:20;PetEquipBought:0;PetExtraRolls:0;PetGlazeBonus:0;PetGlazeUp:0;PetIncomeMult:1;PetIndexRows:Exotic,Cosmic;PetLongWax:0;PetOfflineMult:1;PetPriceMult:1;PetPullCount:187418;PetRollSpeed:0.6;PetSlotEarned:false;PetSocialWax:0.35000000000000003;PetWaxSpeed:0;PetWishCredits:0;PlotNumber:1;PresentsBought:0;PresentsFree:15;PresentsGuarantee:10;PresentsReady:15;PresentsToday:1;PresentsVisitBusy:false;SavedBoosts:potion:10:2=1,potion:15:2=3,potion:20:2=3,potion:120:2=1;SeeCrates:true;Snowflakes:850;SnowflakesPrizeClaimed:false;SnowflakesTotal:3950;SocialAfk:true;StackCapacity:150;StackMode:Tower;StackPacks:10;StarterPackBought:false;SteadyIncomePerSecond:4.069568110473632e+25;ThanksgivingRank:20;ThanksgivingReady:0;TradeRequestsOff:false;UpdateLogNew:true;WaxHelpOff:false;WaxHelpWasOff:false;WaxLongest:37800;WaxStations:24;WaxingCount:11;WrapClaimed:FasterWax,SnowDay,FreeReindeer;WrapReady:
+WORLD=RS.AdventDay:25;RS.AdventNextAt:1798243200;RS.BuildVersion:11;RS.ChristmasButter:true;RS.ChristmasElfDaily:true;RS.ChristmasElfJobs:true;RS.ChristmasPresents:true;RS.ChristmasReveal:3;RS.ChristmasSeasonPass:true;RS.ChristmasSnowflakes:true;RS.ChristmasWorkshop:true;RS.ChristmasWrapping:true;RS.CodesActive:true;RS.FestiveMap:true;RS.FestiveMapAt:1798171266;RS.FreeAutoRoll:true;RS.FreeAutoRollWait:3.375;RS.GiftOfflineEnabled:true;RS.GuildPresetsEnabled:true;RS.GuildServerMode:false;RS.LimitedRerollEnabled:true;RS.PotionPauseOffline:true;RS.PresentsOpenAt:1798171266;RS.PresentsOpenLoaded:true;RS.StackRaiseLive:true;RS.WeatherCycle:[];RS.WishMaxEnabled:true
+LS=Money:$1.805N
+stacksrc=table
+base=1.1128662109375e+25
+best=1.4648437500000002e+23
+STACK150=DinoNuggetButter/x1;FrostedAnimalCookieButter/Goldenx6;FrostedAnimalCookieButter/x103;FruityCerealButter/x1;MooncakeButter/Chocox1;MooncakeButter/Goldenx26;MooncakeButter/x10;RainbowBeltButter/x1;SmoresButter/x1
+PETS=HugeBobaAxolotlx1;HugeCapybarax2;HugeEaglex32;HugeElephantx24;HugeGoatx2;HugeGoldfishx1;HugeKitsunex1;HugeNebulaSeahorsex2;HugeReindeerx1;HugeSnailx3;HugeStarWhalex1;HugeTriceratopsx1;HugeUnicornx3
+slots=3
+WORN=HugeStarWhale,HugeBobaAxolotl,HugeEagle
+TEAM1:farm=HugeStarWhale,HugeBobaAxolotl,HugeEagle
+TEAM2:full=HugeStarWhale,HugeBobaAxolotl,HugeEagle
+TEAM3:glaze=HugeUnicorn,HugeUnicorn,HugeUnicorn
+TEAM4:wax=HugeTriceratops,HugeGoat,HugeGoat
+CFGT=farm,full,glaze,wax,AutoBuild,true
+DKEYS=slots:3;maxOwned:80;teamsMax:6
+TMmsg=on: farm | next wax done in 1:21:48 (st 1)
+
+===== Lightning_God121 =====
+t=1798202863.444326
+ATTR=AdventReady:0;AtOwnLever:true;AtOwnRoller:true;AutoRoll:false;AutoRollFree:true;AutoRollOn:false;AutoRollRules:;AutoRollStop:Sleepover;BaseSkin:Classic;BestRarity:Sleepover;BoardHideAt:0;BoardHideEver:false;BoardHideOn:false;BoardPlaceMoney:0;BoardPlaceStackIncome:0;BoardValueMoney:3.838917113566476e+29;BoardValueStackIncome:6.386555989583341e+24;ChristmasPassRank:20;ChristmasPassReady:0;CmdrAdmin:false;DailyBoostEndsAt:0;DailyBoostMult:2;DailyButter:FrostedAnimalCookieButter;DailyClaimable:false;DailyDay:5;DailyWeeks:2;DiceNextFree:1798203080;DiceTickets:0;EditStackUnlockAt:5;EditStackUnlocked:true;ElfJobsReady:false;FinishAllCredits:0;FinishAllProduct:3729573529;FinishCredits:0;FriendBoost:25;GiftsOff:false;GiftsWrapped:326;GoldenPulls:0;GraphicsLow:true;GraphicsPotato:true;GuildUpGlaze:0.02;GuildUpLuck:10;GuildUpMoney:0.04;GuildUpWax:0.04;HalloweenRank:0;HalloweenReady:0;InWorkshop:false;IncomePerSecond:1.251138293151857e+25;LimitedRerollReady:false;Loaded:true;LuckPercent:100;LuckRange:11|15;MoneyMult:2;MoneyMultLevel:1;MusicOn:false;NightMode:true;OfflineBoosts:+15% guild;OfflineEarnings:0;OfflineSeconds:45375;PaidRandomRestricted:false;PantryAutoOff:false;PantryCount:0;PantrySize:6;PerfPromptDeclinedAt:0;PetCratePulls:9;PetDiscoverSpace:20;PetEquipBought:0;PetExtraRolls:0;PetGlazeBonus:0;PetGlazeUp:0;PetIncomeMult:1;PetIndexRows:Exotic,Cosmic;PetLongWax:0;PetOfflineMult:1;PetPriceMult:1;PetPullCount:188605;PetRollSpeed:0.6;PetSlotEarned:false;PetSocialWax:0.35000000000000003;PetWaxSpeed:0;PetWishCredits:0;PlotNumber:6;PresentsBought:0;PresentsFree:13;PresentsGuarantee:10;PresentsReady:13;PresentsToday:1;PresentsVisitBusy:false;SavedBoosts:potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1;SeeCrates:true;Snowflakes:900;SnowflakesPrizeClaimed:false;SnowflakesTotal:4000;SocialAfk:true;StackCapacity:150;StackMode:Tower;StackPacks:10;StarterPackBought:false;SteadyIncomePerSecond:1.0009106345214856e+25;ThanksgivingRank:20;ThanksgivingReady:0;TradeRequestsOff:false;UpdateLogNew:true;WaxHelpOff:false;WaxHelpWasOff:false;WaxLongest:37800;WaxStations:24;WaxingCount:6;WrapClaimed:FasterWax,SnowDay,FreeReindeer;WrapReady:
+WORLD=RS.AdventDay:25;RS.AdventNextAt:1798243200;RS.BuildVersion:11;RS.ChristmasButter:true;RS.ChristmasElfDaily:true;RS.ChristmasElfJobs:true;RS.ChristmasPresents:true;RS.ChristmasReveal:3;RS.ChristmasSeasonPass:true;RS.ChristmasSnowflakes:true;RS.ChristmasWorkshop:true;RS.ChristmasWrapping:true;RS.CodesActive:true;RS.FestiveMap:true;RS.FestiveMapAt:1798171266;RS.FreeAutoRoll:true;RS.FreeAutoRollWait:3.375;RS.GiftOfflineEnabled:true;RS.GuildPresetsEnabled:true;RS.GuildServerMode:false;RS.LimitedRerollEnabled:true;RS.PotionPauseOffline:true;RS.PresentsOpenAt:1798171266;RS.PresentsOpenLoaded:true;RS.StackRaiseLive:true;RS.WeatherCycle:[];RS.WishMaxEnabled:true
+LS=Money:$383.891Oc
+stacksrc=table
+base=9.579833984375011e+24
+best=1.953125e+23
+STACK150=DinoNuggetButter/Goldenx1;FrostedAnimalCookieButter/Chocox2;FrostedAnimalCookieButter/Goldenx5;FrostedAnimalCookieButter/x84;FruityCerealButter/x1;MooncakeButter/Brûléex2;MooncakeButter/Chocox2;MooncakeButter/Goldenx21;MooncakeButter/x30;RainbowBeltButter/x1;SmoresButter/x1
+PETS=HugeBobaAxolotlx1;HugeCapybarax2;HugeEaglex20;HugeElephantx9;HugeGoatx2;HugeGoldfishx16;HugeKitsunex1;HugeNebulaSeahorsex4;HugeReindeerx1;HugeSnailx6;HugeStarWhalex1;HugeTriceratopsx1;HugeUnicornx3
+slots=3
+WORN=HugeStarWhale,HugeElephant,HugeEagle
+TEAM1:farm=HugeStarWhale,HugeElephant,HugeEagle
+TEAM2:full=HugeStarWhale,HugeElephant,HugeEagle
+TEAM3:glaze=HugeUnicorn,HugeUnicorn,HugeUnicorn
+TEAM4:wax=HugeTriceratops,HugeGoat,HugeGoat
+CFGT=farm,full,glaze,wax,AutoBuild,true
+DKEYS=slots:3;maxOwned:80;teamsMax:6
+TMmsg=on: farm | next wax done in 1:26:31 (st 1)
+
+===== PINKYSAYSG =====
+t=1798202865.307161
+ATTR=AdventReady:0;AtOwnLever:true;AtOwnRoller:true;AutoRoll:false;AutoRollFree:true;AutoRollOn:false;AutoRollRules:;AutoRollStop:Sleepover;BaseSkin:Classic;BestRarity:Sleepover;BoardHideAt:0;BoardHideEver:false;BoardHideOn:false;BoardPlaceMoney:0;BoardPlaceStackIncome:0;BoardValueMoney:5.865198967588073e+29;BoardValueStackIncome:6.85270182291667e+24;ChristmasPassRank:19;ChristmasPassReady:0;CmdrAdmin:false;DailyBoostEndsAt:0;DailyBoostMult:2;DailyButter:FrostedAnimalCookieButter;DailyClaimable:false;DailyDay:6;DailyWeeks:2;DiceNextFree:0;DiceTickets:0;EditStackUnlockAt:5;EditStackUnlocked:true;ElfJobsReady:false;FinishAllCredits:0;FinishAllProduct:3729573529;FinishCredits:0;FriendBoost:25;GiftsOff:false;GiftsWrapped:328;GlazeCharges:2;GoldenPulls:0;GraphicsLow:true;GraphicsPotato:true;GuildUpGlaze:0.02;GuildUpLuck:10;GuildUpMoney:0.04;GuildUpWax:0.04;HalloweenRank:0;HalloweenReady:0;InWorkshop:false;IncomePerSecond:1.8123171334991463e+25;LimitedRerollReady:false;Loaded:true;LuckPercent:100;LuckRange:11|15;MoneyMult:2;MoneyMultLevel:1;MusicOn:false;NightMode:false;OfflineBoosts:+15% guild;OfflineEarnings:0;OfflineSeconds:45051;PaidRandomRestricted:false;PantryAutoOff:false;PantryCount:0;PantrySize:6;PerfPromptDeclinedAt:0;PetCratePulls:9;PetDiscoverSpace:20;PetEquipBought:0;PetExtraRolls:0;PetGlazeBonus:0;PetGlazeUp:0;PetIncomeMult:1.35;PetIndexRows:Exotic,Cosmic;PetLongWax:0;PetOfflineMult:1;PetPriceMult:1;PetPullCount:188716;PetRollSpeed:0.6;PetSlotEarned:false;PetSocialWax:0.35000000000000003;PetWaxSpeed:0;PetWishCredits:0;PlotNumber:5;PresentsBought:0;PresentsFree:14;PresentsGuarantee:10;PresentsReady:14;PresentsToday:1;PresentsVisitBusy:false;SavedBoosts:potion:10:2=4,potion:15:2=4,potion:20:2=3,potion:30:2=1,potion:120:2=1;SeeCrates:true;Snowflakes:925;SnowflakesPrizeClaimed:false;SnowflakesTotal:4025;SocialAfk:true;StackCapacity:150;StackMode:Tower;StackPacks:10;StarterPackBought:false;SteadyIncomePerSecond:1.4498537067993172e+25;ThanksgivingRank:20;ThanksgivingReady:0;TradeRequestsOff:false;UpdateLogNew:true;WaxHelpOff:false;WaxHelpWasOff:false;WaxLongest:37800;WaxStations:24;WaxingCount:6;WrapClaimed:FasterWax,SnowDay,FreeReindeer;WrapReady:
+WORLD=RS.AdventDay:25;RS.AdventNextAt:1798243200;RS.BuildVersion:11;RS.ChristmasButter:true;RS.ChristmasElfDaily:true;RS.ChristmasElfJobs:true;RS.ChristmasPresents:true;RS.ChristmasReveal:3;RS.ChristmasSeasonPass:true;RS.ChristmasSnowflakes:true;RS.ChristmasWorkshop:true;RS.ChristmasWrapping:true;RS.CodesActive:true;RS.FestiveMap:true;RS.FestiveMapAt:1798171266;RS.FreeAutoRoll:true;RS.FreeAutoRollWait:3.375;RS.GiftOfflineEnabled:true;RS.GuildPresetsEnabled:true;RS.GuildServerMode:false;RS.LimitedRerollEnabled:true;RS.PotionPauseOffline:true;RS.PresentsOpenAt:1798171266;RS.PresentsOpenLoaded:true;RS.StackRaiseLive:true;RS.WeatherCycle:[];RS.WishMaxEnabled:true
+LS=Money:$586.519Oc
+stacksrc=table
+base=1.0279052734375005e+25
+best=2.44140625e+23
+STACK150=DinoNuggetButter/x1;FrostedAnimalCookieButter/Brûléex1;FrostedAnimalCookieButter/Chocox1;FrostedAnimalCookieButter/Goldenx5;FrostedAnimalCookieButter/x91;FruityCerealButter/x1;MooncakeButter/Chocox4;MooncakeButter/Goldenx28;MooncakeButter/x16;RainbowBeltButter/x1;SmoresButter/x1
+PETS=HugeBobaAxolotlx1;HugeCapybarax2;HugeEaglex15;HugeGoatx2;HugeGoldfishx27;HugeKitsunex1;HugeNebulaSeahorsex8;HugeReindeerx1;HugeSnailx3;HugeStarWhalex1;HugeTriceratopsx1;HugeUnicornx3
+slots=3
+WORN=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM1:farm=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM2:full=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM3:glaze=HugeUnicorn,HugeUnicorn,HugeUnicorn
+TEAM4:wax=HugeTriceratops,HugeGoat,HugeGoat
+CFGT=farm,full,glaze,wax,AutoBuild,true
+DKEYS=slots:3;maxOwned:80;teamsMax:6
+TMmsg=on: farm | next wax done in 1:22:20 (st 2)
+
+===== Trashgame6o9o =====
+t=1798202863.727621
+ATTR=AdventReady:0;AtOwnLever:true;AtOwnRoller:true;AutoRoll:false;AutoRollFree:true;AutoRollOn:false;AutoRollRules:;AutoRollStop:Sleepover;BaseSkin:Classic;BestRarity:Sleepover;BoardHideAt:0;BoardHideEver:false;BoardHideOn:false;BoardPlaceMoney:0;BoardPlaceStackIncome:0;BoardValueMoney:1.9693723025457906e+29;BoardValueStackIncome:3.501220703125005e+24;ChristmasPassRank:20;ChristmasPassReady:0;CmdrAdmin:false;DailyBoostEndsAt:0;DailyBoostMult:2;DailyButter:FrostedAnimalCookieButter;DailyClaimable:false;DailyDay:5;DailyWeeks:2;DiceNextFree:0;DiceTickets:0;EditStackUnlockAt:5;EditStackUnlocked:true;ElfJobsReady:false;FinishAllCredits:0;FinishAllProduct:3729574207;FinishCredits:0;FriendBoost:25;GiftsOff:false;GiftsWrapped:326;GlazeCharges:1;GoldenPulls:0;GraphicsLow:true;GraphicsPotato:true;GuildUpGlaze:0.02;GuildUpLuck:10;GuildUpMoney:0.04;GuildUpWax:0.04;HalloweenRank:0;HalloweenReady:0;InWorkshop:false;IncomePerSecond:9.259591957168593e+24;LimitedRerollReady:false;Loaded:true;LuckPercent:100;LuckRange:11|15;MoneyMult:1;MoneyMultLevel:0;MusicOn:false;NightMode:false;OfflineBoosts:+15% guild;OfflineEarnings:0;OfflineSeconds:45025;PaidRandomRestricted:false;PantryAutoOff:false;PantryCount:0;PantrySize:6;PerfPromptDeclinedAt:0;PetCratePulls:9;PetDiscoverSpace:20;PetEquipBought:0;PetExtraRolls:0;PetGlazeBonus:0;PetGlazeUp:0;PetIncomeMult:1.35;PetIndexRows:Exotic,Cosmic;PetLongWax:0;PetOfflineMult:1;PetPriceMult:1;PetPullCount:190871;PetRollSpeed:0.6;PetSlotEarned:false;PetSocialWax:0.35000000000000003;PetWaxSpeed:0;PetWishCredits:0;PlotNumber:2;PresentsBought:0;PresentsFree:14;PresentsGuarantee:10;PresentsReady:14;PresentsToday:1;PresentsVisitBusy:false;SavedBoosts:potion:10:2=2,potion:15:2=4,potion:20:2=2,potion:30:2=1,potion:120:2=1;SeeCrates:true;Snowflakes:70;SnowflakesPrizeClaimed:false;SnowflakesTotal:4270;SocialAfk:true;StackCapacity:150;StackMode:Tower;StackPacks:10;StarterPackBought:false;SteadyIncomePerSecond:7.407673565734874e+24;ThanksgivingRank:15;ThanksgivingReady:0;TradeRequestsOff:false;UpdateLogNew:true;WaxHelpOff:false;WaxHelpWasOff:false;WaxLongest:37800;WaxStations:24;WaxingCount:13;WrapClaimed:FasterWax,SnowDay,FreeReindeer;WrapReady:
+WORLD=RS.AdventDay:25;RS.AdventNextAt:1798243200;RS.BuildVersion:11;RS.ChristmasButter:true;RS.ChristmasElfDaily:true;RS.ChristmasElfJobs:true;RS.ChristmasPresents:true;RS.ChristmasReveal:3;RS.ChristmasSeasonPass:true;RS.ChristmasSnowflakes:true;RS.ChristmasWorkshop:true;RS.ChristmasWrapping:true;RS.CodesActive:true;RS.FestiveMap:true;RS.FestiveMapAt:1798171266;RS.FreeAutoRoll:true;RS.FreeAutoRollWait:3.375;RS.GiftOfflineEnabled:true;RS.GuildPresetsEnabled:true;RS.GuildServerMode:false;RS.LimitedRerollEnabled:true;RS.PotionPauseOffline:true;RS.PresentsOpenAt:1798171266;RS.PresentsOpenLoaded:true;RS.StackRaiseLive:true;RS.WeatherCycle:[];RS.WishMaxEnabled:true
+LS=Money:$196.937Oc
+stacksrc=table
+base=1.0503662109375014e+25
+best=1.4648437500000002e+23
+STACK150=DinoNuggetButter/x1;FrostedAnimalCookieButter/Goldenx5;FrostedAnimalCookieButter/x98;FruityCerealButter/x1;MooncakeButter/Brûléex2;MooncakeButter/Chocox2;MooncakeButter/Goldenx16;MooncakeButter/x23;RainbowBeltButter/x1;SmoresButter/x1
+PETS=HugeBobaAxolotlx1;HugeCapybarax2;HugeEaglex7;HugeElephantx14;HugeGoatx2;HugeGoldfishx24;HugeKitsunex1;HugeNebulaSeahorsex3;HugeReindeerx1;HugeSnailx3;HugeStarWhalex1;HugeTriceratopsx1;HugeUnicornx3
+slots=3
+WORN=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM1:farm=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM2:full=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM3:glaze=HugeUnicorn,HugeUnicorn,HugeUnicorn
+TEAM4:wax=HugeTriceratops,HugeGoat,HugeGoat
+CFGT=farm,full,glaze,wax,AutoBuild,true
+DKEYS=slots:3;maxOwned:80;teamsMax:6
+TMmsg=on: farm | next wax done in 1:22:56 (st 1)
+
+===== o_oFlame3 =====
+t=1798202865.234148
+ATTR=AdventReady:0;AtOwnLever:false;AtOwnRoller:false;AutoRoll:true;AutoRollFree:false;AutoRollOn:true;AutoRollRules:adv:;butters:FrostedAnimalCookieButter;crates:SleepoverCrate;AutoRollStop:Sleepover;BaseSkin:Legendary;BestRarity:Sleepover;BoardHideAt:1797171954;BoardHideEver:true;BoardHideOn:false;BoardPlaceMoney:386;BoardPlaceStackIncome:256;BoardValueMoney:1.0380967947639475e+32;BoardValueStackIncome:5.5297851562499865e+26;ChristmasPassRank:20;ChristmasPassReady:0;CmdrAdmin:false;DailyBoostEndsAt:1798202736;DailyBoostMult:2;DailyButter:FrostedAnimalCookieButter;DailyClaimable:false;DailyDay:4;DailyWeeks:4;DiceNextFree:0;DiceTickets:0;EditStackUnlockAt:5;EditStackUnlocked:true;ElfJobsReady:false;FastWax:true;FinishAllCredits:0;FinishAllProduct:3729574186;FinishCredits:0;FriendBoost:25;FusePass:true;GiftsOff:false;GiftsWrapped:156;GoldenPulls:5;GraphicsLow:true;GraphicsPotato:true;GuildUpGlaze:0.02;GuildUpLuck:10;GuildUpMoney:0.04;GuildUpWax:0.04;HalloweenRank:12;HalloweenReady:0;InWorkshop:false;IncomePerSecond:2.7110158813476493e+27;LimitedRerollReady:false;Loaded:true;LuckPercent:100;LuckRange:15|15;MoneyMult:50;MoneyMultLevel:7;MusicOn:false;NightMode:false;OfflineBoosts:+50% VIP · +15% guild;OfflineEarnings:0;OfflineSeconds:45025;PaidRandomRestricted:false;PantryAutoOff:false;PantryCount:0;PantrySize:6;PerfPromptDeclinedAt:0;PetCratePulls:9;PetDiscoverSpace:60;PetEquipBought:3;PetExtraRolls:4;PetGlazeBonus:0;PetGlazeUp:0;PetIncomeMult:1.6;PetIndexRows:Common,Rare,Epic,Legendary,Mythic,Exotic,Cosmic;PetInventory100:true;PetInventory50:true;PetLongWax:0;PetOfflineMult:1;PetPriceMult:1;PetPullCount:315233;PetRollSpeed:0.6;PetSlotEarned:false;PetSocialWax:0.35000000000000003;PetWaxSpeed:0;PetWishCredits:0;PlotNumber:3;PresentsBought:0;PresentsFree:18;PresentsGuarantee:10;PresentsReady:0;PresentsToday:1;PresentsVisitBusy:true;SavedBoosts:potion:15:2=4,potion:20:2=3,potion:120:2=1;SeeCrates:true;Snowflakes:1770;SnowflakesPrizeClaimed:false;SnowflakesTotal:3220;SocialAfk:true;StackCapacity:150;StackMode:Tower;StackPacks:10;StarterPackBought:false;SteadyIncomePerSecond:1.4458751367187466e+27;SuperFastWax:true;ThanksgivingRank:20;ThanksgivingReady:0;TradeRequestsOff:false;UpdateLogNew:false;VIP:true;WaxHelpOff:false;WaxHelpWasOff:false;WaxLongest:37800;WaxStations:24;WaxingCount:11;WrapClaimed:FasterWax,SnowDay;WrapReady:;WrapSnowDayEnds:1798204158
+WORLD=RS.AdventDay:25;RS.AdventNextAt:1798243200;RS.BuildVersion:11;RS.ChristmasButter:true;RS.ChristmasElfDaily:true;RS.ChristmasElfJobs:true;RS.ChristmasPresents:true;RS.ChristmasReveal:3;RS.ChristmasSeasonPass:true;RS.ChristmasSnowflakes:true;RS.ChristmasWorkshop:true;RS.ChristmasWrapping:true;RS.CodesActive:true;RS.FestiveMap:true;RS.FestiveMapAt:1798171266;RS.FreeAutoRoll:true;RS.FreeAutoRollWait:3.375;RS.GiftOfflineEnabled:true;RS.GuildPresetsEnabled:true;RS.GuildServerMode:false;RS.LimitedRerollEnabled:true;RS.PotionPauseOffline:true;RS.PresentsOpenAt:1798171266;RS.PresentsOpenLoaded:true;RS.StackRaiseLive:true;RS.WeatherCycle:[];RS.WishMaxEnabled:true
+LS=Money:$103.809N
+stacksrc=table
+base=2.2119140624999944e+25
+best=2.44140625e+23
+STACK150=ChristmasTreeButter/x5;FrostedAnimalCookieButter/Brûléex2;FrostedAnimalCookieButter/Chocox16;FrostedAnimalCookieButter/Goldenx6;FrostedAnimalCookieButter/x113;GingerbreadHouseButter/x1;KeyboardButter/Chocox1;NutcrackerButter/Chocox1;NutcrackerButter/x1;PecanPieButter/Chocox1;PecanPieButter/x3
+PETS=BigNebulaSeahorsex3;BigParrotx1;BigUnicornx2;HugeBobaAxolotlx1;HugeCapybarax2;HugeEaglex1;HugeElephantx2;HugeGoatx2;HugeGoldfishx1;HugeJellyfishx1;HugeKangaroox1;HugeKitsunex1;HugeNebulaSeahorsex1;HugeParrotx10;HugeSnailx39;HugeStarWhalex50;HugeTigerx1;HugeTriceratopsx63;HugeUnicornx30;NebulaSeahorsex1;StarWhalex2
+slots=6
+WORN=HugeCapybara,HugeKitsune,HugeEagle,HugeGoldfish,HugeCapybara,HugeStarWhale
+TEAM1:farm=HugeCapybara,HugeKitsune,HugeEagle,HugeGoldfish,HugeCapybara,HugeStarWhale
+TEAM2:wax=HugeCapybara,HugeElephant,HugeSnail,HugeTriceratops,HugeGoat,HugeGoat
+TEAM3:glaze=HugeUnicorn,HugeUnicorn,HugeUnicorn,HugeParrot,HugeUnicorn,HugeParrot
+TEAM4:full=HugeCapybara,HugeCapybara,HugeBobaAxolotl,HugeElephant,HugeSnail,HugeKangaroo
+CFGT=farm,full,glaze,wax,AutoBuild,true
+DKEYS=slots:6;maxOwned:270;teamsMax:6
+TMmsg=on: farm | next wax done in 36:56 (st 2)
+
+===== trashgame6o9 =====
+t=1798202863.169856
+ATTR=AdventReady:0;AtOwnLever:false;AtOwnRoller:false;AutoRoll:false;AutoRollFree:true;AutoRollOn:false;AutoRollRules:;AutoRollStop:Sleepover;BaseSkin:Classic;BestRarity:Sleepover;BoardHideAt:0;BoardHideEver:false;BoardHideOn:false;BoardPlaceMoney:0;BoardPlaceStackIncome:0;BoardValueMoney:5.573061988941422e+29;BoardValueStackIncome:7.707926432291667e+24;ChristmasPassRank:20;ChristmasPassReady:0;CmdrAdmin:false;DailyBoostEndsAt:0;DailyBoostMult:2;DailyButter:FrostedAnimalCookieButter;DailyClaimable:false;DailyDay:5;DailyWeeks:2;DiceNextFree:0;DiceTickets:0;EditStackUnlockAt:5;EditStackUnlocked:true;ElfJobsReady:false;FinishAllCredits:0;FinishAllProduct:3729573529;FinishCredits:0;FriendBoost:25;GiftsOff:false;GiftsWrapped:326;GoldenPulls:0;GraphicsLow:true;GraphicsPotato:true;GuildUpGlaze:0.02;GuildUpLuck:10;GuildUpMoney:0.04;GuildUpWax:0.04;HalloweenRank:0;HalloweenReady:0;IncomePerSecond:2.0384962746047976e+25;LimitedRerollReady:false;Loaded:true;LuckPercent:100;LuckRange:11|15;MoneyMult:2;MoneyMultLevel:1;MusicOn:false;NightMode:true;OfflineBoosts:+15% guild;OfflineEarnings:0;OfflineSeconds:16;PaidRandomRestricted:false;PantryAutoOff:false;PantryCount:0;PantrySize:6;PerfPromptDeclinedAt:0;PetCratePulls:9;PetDiscoverSpace:20;PetEquipBought:0;PetExtraRolls:0;PetGlazeBonus:0;PetGlazeUp:0;PetIncomeMult:1.35;PetIndexRows:Exotic,Cosmic;PetLongWax:0;PetOfflineMult:1;PetPriceMult:1;PetPullCount:185264;PetRollSpeed:0.6;PetSlotEarned:false;PetSocialWax:0.35000000000000003;PetWaxSpeed:0;PetWishCredits:0;PlotNumber:4;PresentsBought:0;PresentsFree:17;PresentsGuarantee:10;PresentsReady:0;PresentsToday:1;PresentsVisitBusy:false;SavedBoosts:potion:10:2=5,potion:15:2=6,potion:20:2=4,potion:120:2=1;SeeCrates:true;Snowflakes:870;SnowflakesPrizeClaimed:false;SnowflakesTotal:3970;SocialAfk:true;StackCapacity:150;StackMode:Tower;StackPacks:10;StarterPackBought:false;SteadyIncomePerSecond:1.6307970196838384e+25;ThanksgivingRank:15;ThanksgivingReady:0;TradeRequestsOff:false;UpdateLogNew:true;WaxHelpOff:false;WaxHelpWasOff:false;WaxLongest:37800;WaxStations:24;WaxingCount:6;WrapClaimed:FasterWax,SnowDay,FreeReindeer;WrapReady:
+WORLD=RS.AdventDay:25;RS.AdventNextAt:1798243200;RS.BuildVersion:11;RS.ChristmasButter:true;RS.ChristmasElfDaily:true;RS.ChristmasElfJobs:true;RS.ChristmasPresents:true;RS.ChristmasReveal:3;RS.ChristmasSeasonPass:true;RS.ChristmasSnowflakes:true;RS.ChristmasWorkshop:true;RS.ChristmasWrapping:true;RS.CodesActive:true;RS.FestiveMap:true;RS.FestiveMapAt:1798171266;RS.FreeAutoRoll:true;RS.FreeAutoRollWait:3.375;RS.GiftOfflineEnabled:true;RS.GuildPresetsEnabled:true;RS.GuildServerMode:false;RS.LimitedRerollEnabled:true;RS.PotionPauseOffline:true;RS.PresentsOpenAt:1798171266;RS.PresentsOpenLoaded:true;RS.StackRaiseLive:true;RS.WeatherCycle:[];RS.WishMaxEnabled:true
+LS=Money:$557.306Oc
+stacksrc=table
+base=1.15618896484375e+25
+best=1.953125e+23
+STACK150=DinoNuggetButter/x1;FrostedAnimalCookieButter/Chocox1;FrostedAnimalCookieButter/Goldenx9;FrostedAnimalCookieButter/x101;FruityCerealButter/x1;MooncakeButter/Goldenx12;MooncakeButter/x22;RainbowBeltButter/Goldenx1;RainbowBeltButter/x1;SmoresButter/Goldenx1
+PETS=HugeBobaAxolotlx1;HugeCapybarax2;HugeEaglex5;HugeGoatx2;HugeGoldfishx14;HugeKitsunex1;HugeNebulaSeahorsex11;HugeReindeerx1;HugeSnailx8;HugeStarWhalex1;HugeTriceratopsx1;HugeUnicornx3
+slots=3
+WORN=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM1:Taem=HugeStarWhale,HugeCapybara,HugeCapybara
+TEAM2:full=HugeStarWhale,HugeCapybara,HugeEagle
+TEAM3:glaze=HugeUnicorn,HugeUnicorn,HugeUnicorn
+TEAM4:wax=HugeTriceratops,HugeGoat,HugeGoat
+TEAM5:farm=HugeStarWhale,HugeCapybara,HugeEagle
+CFGT=farm,full,glaze,wax,AutoBuild,true
+DKEYS=slots:3;maxOwned:80;teamsMax:6
+TMmsg=on: farm | next wax done in 1:22:32 (st 1)
