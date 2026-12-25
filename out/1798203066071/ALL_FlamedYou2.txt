@@ -1,0 +1,17 @@
+#1798203066071 FlamedYou2 OK in 0.00s
+FlamedYou2	1798203070	PresentsToday=1 PresentsVisitBusy=false PresentsReady=15 PresentsFree=15 PresentsGuarantee=10 PresentsBought=0	|	PresentsVisit.Yes=0 PresentsVisit.Busy=false PresentsVisit.No=0 PresentsVisit.PollUntil=0 PresentsVisit.Result= ReplicatedStorage.PresentsOpenLoaded=true ReplicatedStorage.PresentsOpenAt=1798171266 ReplicatedStorage.ChristmasPresents=true
+
+#1798203066071 Lightning_God121 OK in 0.00s
+Lightning_God121	1798203070	PresentsToday=1 PresentsVisitBusy=false PresentsReady=13 PresentsFree=13 PresentsGuarantee=10 PresentsBought=0	|	PresentsVisit.Yes=0 PresentsVisit.Busy=false PresentsVisit.No=0 PresentsVisit.PollUntil=0 PresentsVisit.Result= ReplicatedStorage.PresentsOpenLoaded=true ReplicatedStorage.PresentsOpenAt=1798171266 ReplicatedStorage.ChristmasPresents=true
+
+#1798203066071 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	1798203071	PresentsToday=1 PresentsVisitBusy=false PresentsReady=14 PresentsFree=14 PresentsGuarantee=10 PresentsBought=0	|	PresentsVisit.Yes=0 PresentsVisit.Busy=false PresentsVisit.No=0 PresentsVisit.PollUntil=0 PresentsVisit.Result= ReplicatedStorage.PresentsOpenLoaded=true ReplicatedStorage.PresentsOpenAt=1798171266 ReplicatedStorage.ChristmasPresents=true
+
+#1798203066071 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	1798203070	PresentsToday=1 PresentsVisitBusy=false PresentsReady=14 PresentsFree=14 PresentsGuarantee=10 PresentsBought=0	|	PresentsVisit.Yes=0 PresentsVisit.Busy=false PresentsVisit.No=0 PresentsVisit.PollUntil=0 PresentsVisit.Result= ReplicatedStorage.PresentsOpenLoaded=true ReplicatedStorage.PresentsOpenAt=1798171266 ReplicatedStorage.ChristmasPresents=true
+
+#1798203066071 o_oFlame3 OK in 0.00s
+o_oFlame3	1798203070	PresentsToday=1 PresentsVisitBusy=true PresentsReady=0 PresentsFree=18 PresentsGuarantee=10 PresentsBought=0	|	PresentsVisit.Yes=0 PresentsVisit.Busy=false PresentsVisit.No=0 PresentsVisit.PollUntil=0 PresentsVisit.Result= ReplicatedStorage.PresentsOpenLoaded=true ReplicatedStorage.PresentsOpenAt=1798171266 ReplicatedStorage.ChristmasPresents=true
+
+#1798203066071 trashgame6o9 OK in 0.00s
+trashgame6o9	1798203070	PresentsToday=1 PresentsVisitBusy=false PresentsReady=0 PresentsFree=17 PresentsGuarantee=10 PresentsBought=0	|	PresentsVisit.Yes=0 PresentsVisit.Busy=false PresentsVisit.No=0 PresentsVisit.PollUntil=0 PresentsVisit.Result= ReplicatedStorage.PresentsOpenLoaded=true ReplicatedStorage.PresentsOpenAt=1798171266 ReplicatedStorage.ChristmasPresents=true
