@@ -1,8 +1,6 @@
---id:1798204770196
---to:Trashgame6o9o
-local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
-o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
-for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
-for _,l in ipairs(X.log) do o[#o+1]="L "..l end
-o[#o+1]="H "..table.concat(X.hist," ")
-B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
+--id:1798204817968
+--to:all
+local LP=game.Players.LocalPlayer local G=getgenv() local c=LP:GetAttribute("PetPullCount") local p=G.MEMPULL G.MEMPULL={c=c,t=os.clock()} print(B.me,"pulls",c,p and ("per min %.1f over %.0f s"):format((c-p.c)/(os.clock()-p.t)*60,os.clock()-p.t) or "", "heap",math.floor(collectgarbage("count")/1024))
+if B.me~="PINKYSAYSG" then return end
+local S=G.MEMDROP if not S.restored then local n=0 for i,id in pairs(S.img) do if i.Parent and i.Image=="" then i.Image=id n=n+1 end end S.restored=true print("images restored",n) end
+if not S.q0 then local ok,q=pcall(function() return settings().Rendering.QualityLevel end) print("quality",ok,tostring(q)) S.q0=ok and q print("before",S.tags()) pcall(function() settings().Rendering.QualityLevel=Enum.QualityLevel.Level01 end) print("cam",tostring(workspace.CurrentCamera.ViewportSize)) else print("quality now",tostring(settings().Rendering.QualityLevel),S.tags()) end
