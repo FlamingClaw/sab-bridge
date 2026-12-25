@@ -1,0 +1,34 @@
+#1798203226605 o_oFlame3 OK in 0.13s
+o_oFlame3	limited in stack	13	ChristmasTreeButter,ChristmasTreeButter,ChristmasTreeButter,ChristmasTreeButter,ChristmasTreeButter,GingerbreadHouseButter,KeyboardButter,NutcrackerButter,NutcrackerButter,PecanPieButter,PecanPieButter,PecanPieButter,PecanPieButter	
+  stored	17	FunnelCakeButterx31:Golden FunnelCakeButterx32:Choco FunnelCakeButterx7:Brûlée KiwiButterx1: PannaCottaButterx1:Golden GuavaButterx1: FruitPopButterx1: MooncakeButterx567: MooncakeButterx27:Golden MooncakeButterx25:Choco MooncakeButterx8:Brûlée RainbowBeltButterx1: SmoresButterx1: DinoNuggetButterx1: FruityCerealButterx1:Choco DinoNuggetButterx1:Golden FrostedAnimalCookieButterx126:	
+  	PresentsToday=1 PresentsVisitBusy=true PresentsReady=0 PresentsFree=0 PresentsGuarantee=10 PresentsBought=0
+  C	06:51:41 TEAM: Auto Roll was stuck (stopped) - pulled the lever
+  C	06:51:59 TEAM: Auto Roll was stuck (stopped) - pulled the lever
+  C	06:52:04 HELPED PremiumCurry's wax (station 11)
+  C	06:52:07 TEAM GOLD: 1 Golden Pull(s) ready - pulling the lever by hand
+  C	06:52:07 Auto Roll switched OFF (pulling the lever for a quest)
+  C	06:52:07 QUEST: pulling the lever 1 times (Auto Roll's own pulls do not count)
+  C	06:52:12 Auto Roll switched ON (lever quests done)
+  C	06:52:25 Sleepover Crate is waiting on your stand
+  C	06:52:25 TEAM: Auto Roll was stuck (stopped) - pulled the lever
+  C	06:52:25 OPENED Sleepover Crate -> Rainbow Belt Butter (no window)
+  C	06:52:29 team: wax - placing a butter
+  C	06:52:32 WAXED Rainbow Belt Butter #20 at 13 via zap
+  C	06:52:32 team: farm
+  C	06:52:37 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+  C	06:52:38 team: wax - placing a butter
+  C	06:52:39 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  C	06:52:42 WAXED Rainbow Belt Butter #21 at 16 via zap
+  C	06:52:43 team: farm
+  C	06:53:06 HELPED PremiumCurry's wax (station 16)
+  C	06:53:10 TEAM GOLD: 1 Golden Pull(s) ready - pulling the lever by hand
+  C	06:53:10 Auto Roll switched OFF (pulling the lever for a quest)
+  C	06:53:10 QUEST: pulling the lever 1 times (Auto Roll's own pulls do not count)
+  C	06:53:14 Auto Roll switched ON (lever quests done)
+  C	06:53:27 TEAM SNOWFLAKES: unlocked the decoration Gingerbread Fence for 1800
+  C	06:53:33 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+  C	06:53:34 team: wax - placing a butter
+  C	06:53:35 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+  C	06:53:39 WAXED Rainbow Belt Butter #22 at 18 via zap
+  C	06:53:39 team: farm
+  backpack	
