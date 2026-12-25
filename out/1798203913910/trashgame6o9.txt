@@ -1,0 +1,14 @@
+#1798203913910 trashgame6o9 OK in 0.80s
+trashgame6o9	true		FarmSpeed	2	HugeFirst	true	
+now farm 1.2116 [HugeCapybara,HugeEagle,HugeStarWhale]
+now full 1.2116 [HugeCapybara,HugeEagle,HugeStarWhale]
+now glaze 0.1755 [HugeUnicorn,HugeUnicorn,HugeUnicorn]
+now wax 0.4117 [HugeGoat,HugeGoat,HugeTriceratops]
+gifts3 farm 1.3826 [HugeCapybara,HugeEagle,HugeStarWhale]
+gifts3 full 1.3826 [HugeCapybara,HugeEagle,HugeStarWhale]
+gifts3 glaze 0.1756 [HugeUnicorn,HugeUnicorn,HugeUnicorn]
+gifts3 wax 0.4122 [HugeGoat,HugeGoat,HugeTriceratops]
+gifts2 farm 1.2922 [HugeCapybara,HugeEagle,HugeStarWhale]
+gifts2 full 1.2922 [HugeCapybara,HugeEagle,HugeStarWhale]
+gifts2 glaze 0.1756 [HugeUnicorn,HugeUnicorn,HugeUnicorn]
+gifts2 wax 0.4122 [HugeGoat,HugeGoat,HugeTriceratops]
