@@ -1,9 +1,4 @@
---id:1798207775224
+--id:1798207867742
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local R=game:GetService("ReplicatedStorage").Remotes local n,buy=0,0
-local c=R.SquishyRollAnimation.OnClientEvent:Connect(function() n=n+1 end)
-local f,t0=0,os.clock() local h=game:GetService("RunService").RenderStepped:Connect(function() f=f+1 end)
-local d0=tonumber(T.clan.derbyMine) or 0
-task.wait(75) c:Disconnect() h:Disconnect() local dt=os.clock()-t0
-print(B.me,"v"..T.version,("rolls/min %.1f"):format(n*60/dt),("fps %.1f"):format(f/dt),"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),"free",T.freeStations and T.freeStations() or "?","heap",math.floor(gcinfo()/1024),"mode",tostring(T.mode):sub(1,60))
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer print(B.me,"v"..T.version,"leak cleaned: scopes",T.pf.scopes,"troves",T.pf.troves,("%.1f ms"):format(T.pf.ms),"popups off",tostring(T.pf.off),"snd",tostring(T.strip.freed),"heap",math.floor(gcinfo()/1024),"mem",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"pulls",T.dp.pulls,"glazed",getgenv().SAB.TM.glazed.."/"..getgenv().SAB.TM.doneN)
+for _,l in ipairs(T.log) do if l:lower():find("error") then print("   ERR",l:sub(1,170)) end end
