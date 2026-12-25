@@ -1,24 +1,24 @@
-SAB HEALTH t=1798207240 Fri 08:00 by o_oFlame3 team v108
+SAB HEALTH t=1798208144 Fri 08:15 by o_oFlame3 team v108
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     7.72Oc 174/150 24/24  0  b10     -   15  681
-FlamedYou2     275Sp 133/150 24/24  0  b11     -   15  592
-Lightning_God   50Sp 115/150 24/24  0  b18     -   15  589
-trashgame6o9  81.5Sp 135/150 24/24  0  b22     -   15  715
-PINKYSAYSG    53.7Sp 122/150 24/24  0  b17   489   15  545
-Trashgame6o9o 27.4Sp 127/150 24/24  0  b16     -   15  573
+o_oFlame3     1.96Oc 166/150 16/24  0  b10 1.87K   15  691
+FlamedYou2    77.9Sp 138/150 17/24  0  b11 1.57K   15  637
+Lightning_God 13.3Sp 121/150 24/24  0  b18 1.28K   15  613
+trashgame6o9  22.7Sp 138/150 17/24  0  b22   885   15  626
+PINKYSAYSG    14.4Sp 128/150 23/24  0  b17   622   15  625
+Trashgame6o9o 7.42Sp 133/150 22/24  0  b16   924   15  554
 
-o_oFlame3: at the campfire (event: +cash for every camper) - campfire
-FlamedYou2: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to 
-Lightning_God121: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to 
-trashgame6o9: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to 
-PINKYSAYSG: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to 
-Trashgame6o9o: at the campfire (event: +cash for every camper) - best only: frostedanimalcookie, gift to 
+o_oFlame3: farming here: rolling for frostedanimalcookie (8 of my stations free) | last 1h: income x1.05, -13 best (+14 glazed), guild XP 1944/h
+FlamedYou2: best only: frostedanimalcookie, campfire on | last 1h: income x1.51, +2 best (+6 glazed), guild XP 0/h
+Lightning_God121: best only: frostedanimalcookie, campfire on | last 1h: income x1.05, +6 best (+0 glazed), guild XP 0/h
+trashgame6o9: best only: frostedanimalcookie, campfire on
+PINKYSAYSG: best only: frostedanimalcookie, campfire on
+Trashgame6o9o: best only: frostedanimalcookie, campfire on
 
-in 60m: campfire + Cozy Night (1.5x Roll Luck)
-in 9h59: daily reset
-in 9h59: new things in the Snowflake shop
-in 11h59: Derby week ends
-in 27h59: admin show + game update: the servers restart, rejoin by hand
+in 45m: campfire + Cozy Night (1.5x Roll Luck)
+in 9h44: daily reset
+in 9h44: new things in the Snowflake shop
+in 11h44: Derby week ends
+in 27h44: admin show + game update: the servers restart, rejoin by hand
 in 4d9h: Christmas pass quests end
