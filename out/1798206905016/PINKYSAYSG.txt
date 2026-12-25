@@ -1,0 +1,4 @@
+#1798206905016 PINKYSAYSG OK in 40.13s
+as deployed 15 s: pulls	0	holdPull calls	75	hand	FrostedAnimalCookieButter
+FASTPULL=false 25 s: pulls	16	holdPull calls	67	hand	FrostedAnimalCookieButter
+restored	nil
