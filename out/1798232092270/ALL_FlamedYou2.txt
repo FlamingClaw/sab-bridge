@@ -1,0 +1,11 @@
+#1798232092270 FlamedYou2 OK in 0.00s
+FlamedYou2	v109 0.2 min | pulls/min 50.8 | glaze team 0% | fps 14.589825473514269 | mode best only: frostedanimalcookie (my stack is full of them: 173/150, none waxed here), campfire on
+   	FrostedAnimalCookieButter	running	23	placed	0	done	0		3 helps	0		main helped	0
+   	DubaiButter	running	1	placed	0	done	0		3 helps	0		main helped	0
+   held:	
+   dw:	1 of 6 stations wax Legendary | 1 waxed, 3 helps | set by hand	n	6	tier	1	err	nil	can	true
+
+#1798232092270 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v108 6.1 min | pulls/min 44.0 | glaze team 4% | fps 15.114615817394512 | mode best only: frostedanimalcookie (my stack is full of them: 173/150, none waxed here), campfire on
+   	FrostedAnimalCookieButter	running	24	placed	2	done	0		3 helps	2	after 6s	main helped	0
+   held:	FrostedAnimalCookieButter=3s
