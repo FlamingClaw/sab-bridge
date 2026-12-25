@@ -1,0 +1,42 @@
+===== FlamedYou2 =====
+vis true body: 20 butters finished waxing while you were away! / 20 went on your tower, replacing 20 cheaper ones (now in your Inventory). / Open Edit Stack at your plate to see them.
+1 On your tower (20)
+2 NameLabel:Rainbow Belt Butter | CountLabel:x20
+3 Now in your Inventory (20)
+4 NameLabel:Mooncake Butter | CountLabel:x20
+OFFL TitleLabel:Offline Earnings | SubtitleLabel:You were away for 12h 30m and earned... (+15% guild) | CurrentLabel:CURRENT | CurrentAmount:$106.8Oc | DoubleLabel:DOUBLE | DoubleAmount:$213.6Oc | TextLabel:Claim | TextLabel:Double It! | MultLabel:x2 | PriceLabel: 29 | TextLabel:X
+
+===== Lightning_God121 =====
+vis true body: 17 butters finished waxing while you were away! / 17 went on your tower, replacing 17 cheaper ones (now in your Inventory). / Open Edit Stack at your plate to see them.
+1 On your tower (17)
+2 NameLabel:Rainbow Belt Butter | CountLabel:x15
+3 NameLabel:Golden Rainbow Belt Butter | CountLabel:x2
+4 Now in your Inventory (17)
+5 NameLabel:Mooncake Butter | CountLabel:x17
+OFFL TitleLabel:Offline Earnings | SubtitleLabel:You were away for 12h 36m and earned... (+15% guild) | CurrentLabel:CURRENT | CurrentAmount:$26Oc | DoubleLabel:DOUBLE | DoubleAmount:$52Oc | TextLabel:Claim | TextLabel:Double It! | MultLabel:x2 | PriceLabel: 29 | TextLabel:X
+
+===== PINKYSAYSG =====
+vis false body: 
+OFFL TitleLabel:Offline Earnings | SubtitleLabel:You were away for 12h 30m and earned... (+15% guild) | CurrentLabel:CURRENT | CurrentAmount:$27.1Oc | DoubleLabel:DOUBLE | DoubleAmount:$54.1Oc | TextLabel:Claim | TextLabel:Double It! | MultLabel:x2 | PriceLabel: 29 | TextLabel:X
+
+===== Trashgame6o9o =====
+vis true body: 15 butters finished waxing while you were away! / 15 went on your tower, replacing 15 cheaper ones (now in your Inventory). / Open Edit Stack at your plate to see them.
+1 On your tower (15)
+2 NameLabel:Rainbow Belt Butter | CountLabel:x15
+3 Now in your Inventory (15)
+4 NameLabel:Mooncake Butter | CountLabel:x15
+OFFL TitleLabel:Offline Earnings | SubtitleLabel:You were away for 12h 30m and earned... (+15% guild) | CurrentLabel:CURRENT | CurrentAmount:$15Oc | DoubleLabel:DOUBLE | DoubleAmount:$30Oc | TextLabel:Claim | TextLabel:Double It! | MultLabel:x2 | PriceLabel: 29 | TextLabel:X
+
+===== o_oFlame3 =====
+vis false body: 21 butters finished waxing while you were away! / 5 went on your tower, replacing 5 cheaper ones (now in your Inventory). / 16 weren't better than your tower, so they went to your Inventory. / Open Edit Stack at your plate to see them.
+1 On your tower (5)
+2 NameLabel:Brûlée Rainbow Belt Butter | CountLabel:x1
+3 NameLabel:Choco Rainbow Belt Butter | CountLabel:x3
+4 NameLabel:Golden Rainbow Belt Butter | CountLabel:x1
+5 Now in your Inventory (21)
+6 NameLabel:Rainbow Belt Butter | CountLabel:x21
+OFFL TitleLabel:Offline Earnings | SubtitleLabel:You were away for 12h 30m and earned... (+50% VIP · +15% guild) | CurrentLabel:CURRENT | CurrentAmount:$2.6N | DoubleLabel:DOUBLE | DoubleAmount:$5.2N | TextLabel:Claim | TextLabel:Double It! | MultLabel:x2 | PriceLabel: 29 | TextLabel:X
+
+===== trashgame6o9 =====
+vis false body: 
+OFFL TitleLabel:Offline Earnings | SubtitleLabel:You were away for 8h 12m and earned... | CurrentLabel:CURRENT | CurrentAmount:$0 | DoubleLabel:DOUBLE | DoubleAmount:$0 | TextLabel:Claim | TextLabel:Double It! | MultLabel:x2 | TextLabel:X
