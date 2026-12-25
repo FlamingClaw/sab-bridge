@@ -1,0 +1,8 @@
+t 41 phase V alive true luck 0 bought 134 placed 131 hold StrawberryButter chg nil guild 0.02 perk nil
+W 15 SugarButter 14.27 19.20 0.263 nil
+W 18 BlueberryButter 10.68 38.20 0.263 nil
+L 0.1 PHASE V
+L 19.3 GOT SugarButter|Golden+1
+L 23.3 GOT SugarButter|+1
+L 29.9 GOT StrawberryButter|+1
+H 0.07:0.263:0.000 8.66:0.000:0.000 14.46:0.263:0.000
