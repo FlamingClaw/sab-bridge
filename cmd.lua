@@ -1,8 +1,22 @@
---id:1798203190437
---to:PINKYSAYSG
-local G=getgenv() if B.me~="PINKYSAYSG" then return end local S=G.MEMS local a,b=S[MEMA or 1],S[#S]
-print(B.me,"samples",#S,"busy",tostring(S.busy))
-for i,r in ipairs(S) do local ty={} for k,v in pairs(r.ty) do ty[#ty+1]=k.."="..v end print(i,"heapMB",math.floor(r.heap/1024),"n",r.n,table.concat(ty," "),"took",r.done-r.t) end
-local function top(f,n) local l={} for k in pairs(b.c) do local v=f(k) if v>0 then l[#l+1]={v,k} end end table.sort(l,function(x,y) return x[1]>y[1] end) for i=1,math.min(n,#l) do local k=l[i][2] print("  ",l[i][1],"KB",math.floor(b.b[k]/1024),"n",b.c[k],"was",a.c[k] or 0,k:sub(1,110)) end end
-if #S==1 then print("TOP bytes") top(function(k) return math.floor(b.b[k]/1024) end,45) print("THREADS") top(function(k) return k:sub(1,1)=="T" and b.c[k] or 0 end,25)
-else print("GROWTH bytes KB") top(function(k) return math.floor((b.b[k]-(a.b[k] or 0))/1024) end,40) print("GROWTH count") top(function(k) return b.c[k]-(a.c[k] or 0) end,40) end
+--id:1798203197880
+--to:Lightning_God121
+-- log pad rolls of all six bases for the rest of the session (read-only)
+local G=getgenv() local S=G.SAB.S
+G.DPAD=G.DPAD or {} local D=G.DPAD
+if D.conns then for _,c in ipairs(D.conns) do pcall(function() c:Disconnect() end) end end
+D.conns={} D.n=D.n or {} D.t0=D.t0 or os.time()
+local seen=""
+for _,p in ipairs(S.plot.Parent:GetChildren()) do
+ local r=p:FindFirstChild("RolledSquishy") or p:FindFirstChild("RolledSquishy",true)
+ if r then seen=seen..p.Name..":"..r.ClassName.." "
+  D.n[p.Name]=D.n[p.Name] or {}
+  D.conns[#D.conns+1]=r.ChildAdded:Connect(function(c) local t=D.n[p.Name] t[c.Name]=(t[c.Name] or 0)+1 end)
+ end
+end
+print(B.me,seen)
+-- the EditStack State: capacity, inventory
+local ok,st=pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State") end)
+local k={} if type(st)=="table" then for a,b in pairs(st) do k[#k+1]=a.."="..(type(b)=="table" and ("#"..#b) or tostring(b)) end end
+print(table.concat(k," "))
+if type(st)=="table" then local h={} for _,e in ipairs(st.entries or {}) do h[e.name]=(h[e.name] or 0)+1 end local z={} for a,b in pairs(h) do z[#z+1]=a.."="..b end print("stack",table.concat(z," "))
+ z={} local tot=0 for _,e in ipairs(st.stored or {}) do tot=tot+(e.count or 1) z[#z+1]=e.name.."/"..tostring(e.glaze).."="..tostring(e.count) end print("inventory",tot,table.concat(z," "):sub(1,1800)) end
