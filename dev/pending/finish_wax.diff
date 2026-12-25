@@ -1,0 +1,109 @@
+--- a/team.lua
++++ b/team.lua
+@@ -4664,6 +4664,96 @@
+   return true
+ end
+ 
++---------------------------------------------------------------- Free Finish Wax on update day
++-- The new tier opens for an account only once its first butter of it has FINISHED (main ~78 min, alts ~2.6 h),
++-- and the main's Limiteds (27x its best butter) wait for the first best one, another wax later. The guild
++-- shop's "Free Finish Wax" (150 points, daily deal 120, each once a day) ends one wax at once.
++--  - bought from 36 h before the update: the main what the shop has, an alt one if it has none
++--  - used only in a new tier's first 48 h: on the first butter of the tier, then on the first best one (the glaze
++--    team on for it). Never else: a wax's prompt is fired only while it reads "Free ..." - without a free one it
++--    is the Robux offer.
++-- OFF unless getgenv().SAB_TEAM_FINISHWAX = true (it costs Guild Points: the user's OK).
++T.fw = { at = 0, buyAt = 0, used = 0, bought = 0 }
++local function finishPrompt(st)
++  for _, d in ipairs(st:GetDescendants()) do if d:IsA("ProximityPrompt") and d.Name == "FinishWaxPrompt" then return d end end
++end
++local function isFree(p) return p ~= nil and p.Enabled and tostring(p.ActionText):lower():find("^free") ~= nil end
++T.finishFree = isFree
++function T.finishPick()
++  if not T.tierNew then return nil end
++  local p = myPlot()
++  local ws = p and p:FindFirstChild("WaxStations")
++  local IX = G.SAB and G.SAB.IX
++  local locked = T.tierLocked()
++  if not (ws and IX and IX.disc) or (not locked and IX.disc[BEST]) then return nil end
++  for _, st in ipairs(ws:GetChildren()) do
++    if st:GetAttribute("HasSquishy") and (tonumber(st:GetAttribute("PourEnd")) or 0) - workspace:GetServerTimeNow() > 120 then
++      local n
++      for _, d in ipairs(st:GetDescendants()) do if d:IsA("Model") and SI[d.Name] then n = d.Name break end end
++      if n and ((locked and SI[n].rarity == BESTRAR) or key(n) == BEST) then
++        local pr = finishPrompt(st)
++        if isFree(pr) then return st, pr, n end
++      end
++    end
++  end
++end
++function T.finishBuy()
++  local F = T.fw
++  local soon = T.tierSoon()
++  if not soon or os.clock() < F.buyAt or not T.clan.inClan or type(T.clan.shop) ~= "table" then return false end
++  F.buyAt = os.clock() + 120
++  if T.role == "alt" then
++    local p = myPlot()
++    for _, st in ipairs(p and p:FindFirstChild("WaxStations") and p.WaxStations:GetChildren() or {}) do if isFree(finishPrompt(st)) then return false end end
++    if F.bought > 0 then return false end
++  end
++  for _, l in ipairs({ T.clan.shop.daily or {}, T.clan.shop.list or {} }) do
++    for _, it in ipairs(l) do
++      local price = type(it) == "table" and it.kind == "finish" and tonumber(it.price)
++      if price and not it.bought and not it.locked and price <= (tonumber(T.clan.points) or 0) then
++        local ok, v = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("buy", it.id) end)
++        local good = ok and type(v) == "table" and v.ok
++        if good then F.bought = F.bought + 1 else F.buyAt = os.clock() + 1800 end
++        note(("TEAM FINISH: %s for %d Guild Points - %s"):format(tostring(it.text or it.id), price, good and "bought, kept for the new tier" or ("no: " .. tostring(type(v) == "table" and (v.reason or v.text) or v))))
++        T.refreshClan()
++        return true
++      end
++    end
++  end
++  return false
++end
++function T.finishTick()
++  local F = T.fw
++  if G.SAB_TEAM_FINISHWAX ~= true or T.tr.active or T.campFirst then return false end
++  if T.finishBuy() then return true end
++  if os.clock() < F.at then return false end
++  local st, pr, n = T.finishPick()
++  if not st then F.armed = nil return false end
++  local SAB = G.SAB
++  if not F.armed then -- the glaze team first (CHURN's own switch for the admin snap), the finish 6 s later
++    F.armed = os.clock() + 6
++    if SAB.IX then SAB.IX.snapAt = workspace:GetServerTimeNow() + 8 end
++    return true
++  end
++  if os.clock() < F.armed then return false end
++  F.armed, F.at = nil, os.clock() + 30
++  local hrp = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
++  local part = pr.Parent and pr.Parent:IsA("Attachment") and pr.Parent.Parent or pr.Parent
++  if not (hrp and part and part:IsA("BasePart")) then return false end
++  local run = SAB.S.running
++  SAB.S.running = false
++  if seated() then standUp() task.wait(0.3) end
++  pcall(function() hrp.CFrame = CFrame.new(part.Position + Vector3.new(0, 2, 4)) end)
++  task.wait(0.6)
++  local fired = isFree(pr) -- (read again right before it)
++  if fired then pcall(fireproximityprompt, pr) task.wait(2) end
++  SAB.S.running = run
++  local done = fired and st:GetAttribute("HasSquishy") ~= true
++  if done then F.used = F.used + 1 else F.at = os.clock() + 300 end
++  note(("TEAM FINISH: %s on station %s %s"):format(tostring(n), tostring(st.Name), done and "finished with a free Finish Wax" or "not finished - again in 5 min"))
++  return done
++end
++
+ ---------------------------------------------------------------- Snowflakes (Gingerbread) shop
+ -- (v73, the user Dec 12 15:32: "u can spend the stuff but make sure to spend wisely. Spend in the best
+ -- possible way only".) ChristmasAction "buy", id, qty / "prize". The free prize (5 Golden Pulls, 2x cash
+@@ -6339,6 +6429,9 @@
+       if not okCa then note("TEAM CALLS error: " .. tostring(errCa)) end
+       T.stepName = "T.snowTick"
+       pcall(T.goldTick)
++      T.stepName = "T.finishTick"
++      local okFw, errFw = pcall(T.finishTick)
++      if not okFw then note("TEAM FINISH error: " .. tostring(errFw)) end
+       local okSn, errSn = pcall(T.snowTick)
+       if not okSn then note("TEAM SNOWFLAKES error: " .. tostring(errSn)) end
+       if not T.campFirst then

@@ -3079,13 +3079,281 @@ S.golden_main = function()
   GENV.SAB_TEAM_GOLD = false
   expect(not W.T.goldTick(), "off switch")
   GENV.SAB_TEAM_GOLD = nil
-  expect(W.T.goldTick() and W.SAB.QX.pullLeft == 2, "2 ready: 2 pulls by hand (" .. tostring(W.SAB.QX.pullLeft) .. ")")
+  expect(W.T.goldTick() and W.SAB.QX.pullLeft == 3, "2 ready: 2 pulls by hand + 1 that clears the pad (" .. tostring(W.SAB.QX.pullLeft) .. ")")
   CLOCK = CLOCK + 100
   expect(not W.T.goldTick(), "not while those are still to be pulled")
   local A = world({})
   A.SAB.CFG.Quests, A.SAB.QX.pullLeft = true, 0
   A.me:SetAttribute("GoldenPulls", 2)
   expect(not A.T.goldTick(), "alts: their Derby pulls use them already")
+end
+
+-- ---- Dec 25: leftover panels, mission control, going offline
+local function uiKit(W) -- just enough of CHURN's window kit
+  local U = { C = setmetatable({}, { __index = function(_, k) return k end }), FT = { mono = "mono" }, made = 0, shown = {} }
+  U.alt = new("ScrollingFrame", "alt", nil, { Visible = true })
+  local function mk(cl, parent, props) U.made = U.made + 1 props = props or {} props.Visible = true return new(cl, cl, parent, props) end
+  U.mk = mk
+  U.card = function(p) return mk("Frame", p) end
+  U.row = function(p) return mk("Frame", p) end
+  U.lbl = function(p, t) return mk("TextLabel", p, { Text = t }) end
+  U.line = function(p) local r = mk("Frame", p) return mk("TextLabel", r, { Text = "" }), mk("Frame", r) end
+  U.grow = function(p) return mk("TextLabel", p, { Text = "" }) end
+  U.button = function(p, t) return mk("TextButton", p, { Text = t }) end
+  U.click = function(b, f) b._click = f end
+  U.put = function(o, t) o.Text = t end
+  W.SAB.U = U
+  return U
+end
+local function peerFile(n, o)
+  local L = { "t=" .. (o.t or TIME), "role=" .. (o.role or "alt"), "job=" .. (o.job or "") }
+  for k, v in pairs(o) do if k ~= "t" and k ~= "role" and k ~= "job" then L[#L + 1] = k .. "=" .. tostring(v) end end
+  FS["SAB/team/" .. n .. ".txt"] = table.concat(L, "\n")
+end
+S.zz_panels = function()
+  local W = world({ me = "o_oFlame3" })
+  local mg = W.pg.MainGui
+  local away = new("Frame", "AwayButterGui", mg, { Visible = true })
+  local ok = new("TextButton", "OkButton", new("Frame", "Well", away, { Visible = true }), { Visible = true })
+  ok.Activated:Connect(function() away.Visible = false end)
+  local pr = new("Frame", "PresentOpenGui", mg, { Visible = true })
+  local ex = new("TextButton", "ExitButton", pr, { Visible = false })
+  ex.Activated:Connect(function() pr.Visible = false end)
+  local buy = new("TextButton", "Buy", pr, { Visible = true })
+  buy.Activated:Connect(function() W.bad = true end)
+  expect(not W.T.panelTick() and away.Visible, "not at once: the user may be reading it")
+  CLOCK = CLOCK + 25
+  expect(W.T.panelTick() and not away.Visible and pr.Visible, "away card closed after 20 s, presents still open")
+  CLOCK = CLOCK + 80
+  expect(not W.T.panelTick() and pr.Visible, "never while its own close button is hidden (a present is opening)")
+  ex.Visible = true
+  CLOCK = CLOCK + 11 W.T.panelTick()
+  CLOCK = CLOCK + 95
+  expect(W.T.panelTick() and not pr.Visible and not W.bad, "presents screen closed by its own X, no other button")
+  GENV.SAB_TEAM_PANELS = false
+  away.Visible = true CLOCK = CLOCK + 100 W.T.panelTick() CLOCK = CLOCK + 100
+  expect(not W.T.panelTick() and away.Visible, "off switch")
+end
+S.zz_health_own = function()
+  local W = world({ me = "FlamedYou2", busy = 4 })
+  GENV.SAB_BRIDGE = { alive = true, last = "ok" }
+  W.SAB.S.rolls = 1
+  expect(#W.T.healthCheck() == 0, "a healthy account: nothing (" .. table.concat(W.T.hl.own, ";") .. ")")
+  W.me:SetAttribute("SquishyEquipped", "CookieButter")
+  W.T.healthCheck() CLOCK = CLOCK + 200
+  expect(#W.T.healthCheck() == 0, "holding for 200 s is normal")
+  CLOCK = CLOCK + 100
+  expect(table.concat(W.T.healthCheck(), ";"):find("holding Cookie for 5 min", 1, true), "5 min with a free station is not (" .. table.concat(W.T.hl.own, ";") .. ")")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  CLOCK = CLOCK + 200
+  expect(table.concat(W.T.healthCheck(), ";"):find("no roll for 8 min", 1, true), "rolls stopped (" .. table.concat(W.T.hl.own, ";") .. ")")
+  W.SAB.S.rolls = 2
+  expect(#W.T.healthCheck() == 0, "a roll clears it")
+  GENV.SAB_BRIDGE.alive = false
+  W.T.healthCheck() CLOCK = CLOCK + 130 W.SAB.S.rolls = 3
+  expect(table.concat(W.T.healthCheck(), ";"):find("bridge off", 1, true), "bridge gone")
+  GENV.SAB_BRIDGE.alive = true
+  for _ = 1, 3 do W.T.note("TEAM TEST error: boom") end
+  expect(table.concat(W.T.healthCheck(), ";"):find("3 script errors", 1, true), "errors counted")
+end
+S.zz_mission_view = function()
+  local W = world({ me = "o_oFlame3" })
+  GENV.SAB_BRIDGE = { alive = true, last = "" }
+  W.SAB.S.rolls = 1
+  local up = {}
+  GENV.SAB_BRIDGE.upload = function(p, t) up[#up + 1] = { p, t } end
+  W.T.writeMe()
+  local V = W.T.teamView()
+  expect(V.n == 6 and V.ok == 1 and #V.probs == 5 and V.probs[1][2] == "not connected", "alone: five missing (" .. V.ok .. ", " .. #V.probs .. ")")
+  for _, n in ipairs({ "FlamedYou2", "Lightning_God121", "trashgame6o9", "PINKYSAYSG" }) do new("Player", n, W.Players) peerFile(n, { ver = W.T.version, free = 4, stations = 24, inc = 2e25, dph = 1900 }) end
+  peerFile("Trashgame6o9o", { t = TIME - 720, ver = W.T.version })
+  peerFile("PINKYSAYSG", { t = TIME - 300, ver = W.T.version })
+  peerFile("FlamedYou2", { ver = W.T.version, prob = "no roll for 9 min" })
+  V = W.T.teamView()
+  local txt = {} for _, p in ipairs(V.probs) do txt[#txt + 1] = p[1] .. ": " .. p[2] end txt = table.concat(txt, "\n")
+  expect(V.ok == 4 and txt:find("Trashgame6o9o: not connected (last seen 12m ago)", 1, true), "gone: " .. txt)
+  expect(txt:find("PINKYSAYSG: in the server, but its farm has been silent for 5m", 1, true), "frozen: " .. txt)
+  expect(txt:find("FlamedYou2: no roll for 9 min", 1, true), "its own problem: " .. txt)
+  -- the file: once it has stayed the same for 90 s, then not again until something changes / 15 min
+  W.T.beatTick()
+  expect(#up == 0, "not at once")
+  local function fresh() for _, n in ipairs({ "FlamedYou2", "Lightning_God121", "trashgame6o9" }) do local f = FS["SAB/team/" .. n .. ".txt"] FS["SAB/team/" .. n .. ".txt"] = f:gsub("t=%d+", "t=" .. TIME, 1) end W.T.writeMe() end
+  local function pass(s) for _ = 1, s / 30 do CLOCK, TIME = CLOCK + 30, TIME + 30 W.SAB.S.rolls = W.SAB.S.rolls + 1 fresh() W.T.beatTick() end end
+  pass(120)
+  expect(#up == 1 and up[1][1] == "out/health.txt" and up[1][2]:find("4 of 6 connected, 3 problem(s)", 1, true), "sent once: " .. #up .. " " .. tostring(up[1] and up[1][2]))
+  pass(600)
+  expect(#up == 1, "the minutes in the text do not count as a change (" .. #up .. ")")
+  pass(400)
+  expect(#up == 2, "again after 15 min")
+  FS["SAB/team/FlamedYou2.txt"] = FS["SAB/team/FlamedYou2.txt"]:gsub("prob=[^\n]*", "prob=")
+  pass(150)
+  expect(#up == 3 and not up[3][2]:find("no roll", 1, true), "a solved problem is sent within 2.5 min")
+  GENV.SAB_TEAM_BEAT = false pass(1800)
+  expect(#up == 3, "off switch")
+end
+S.zz_mission_lead = function()
+  local W = world({ me = "FlamedYou2" })
+  peerFile("o_oFlame3", { role = "main" }) new("Player", "o_oFlame3", W.Players)
+  expect(not W.T.isLead(), "the main leads")
+  peerFile("o_oFlame3", { role = "main", t = TIME - 200 })
+  expect(W.T.isLead(), "without the main the first by name")
+end
+S.zz_mission_paint = function()
+  local W = world({ me = "o_oFlame3" })
+  local U = uiKit(W)
+  W.T.writeMe()
+  W.T.paint()
+  expect(W.T.ui.mc and W.T.ui.mc.Text:find("1 of 6 connected", 1, true), "headline: " .. tostring(W.T.ui.mc and W.T.ui.mc.Text))
+  expect(W.T.ui.mcRows[1].Text:find("o_oFlame3", 1, true) and W.T.ui.mcRows[2].Text:find("not connected", 1, true), "rows: " .. W.T.ui.mcRows[1].Text)
+  expect(W.T.ui.mcNext.Text:find("campfire", 1, true), "next events: " .. W.T.ui.mcNext.Text)
+  local mc = U.made
+  GENV = GENV
+  local O = world({ me = "o_oFlame3" })
+  GENV.SAB_TEAM_MISSION = false
+  local U2 = uiKit(O)
+  O.T.writeMe() O.T.paint()
+  expect(not O.T.ui.mc and O.T.ui.rows[1].l.Text:find("o_oFlame3", 1, true), "off switch: the old cards")
+  print(("  window objects made by the module: %d with mission control, %d with the old cards"):format(mc, U2.made))
+end
+S.zz_history = function()
+  local W = world({ me = "FlamedYou2" })
+  W.me:SetAttribute("SteadyIncomePerSecond", 1e25)
+  W.T.fill.best, W.T.clan.derbyMine, W.T.clan.xp = 10, 1000, 500
+  W.T.histTick()
+  expect(FS["SAB/stats/FlamedYou2.csv"] == nil, "nothing before the first reading")
+  for i = 0, 6 do
+    CLOCK, TIME = CLOCK + 601, TIME + 601
+    W.T.fill.best, W.T.clan.derbyMine, W.T.clan.xp = 10 + i, 1000 + 300 * i, 500 + 150 * i
+    W.me:SetAttribute("SteadyIncomePerSecond", 1e25 * (1 + i))
+    W.T.histTick()
+  end
+  local f = FS["SAB/stats/FlamedYou2.csv"]
+  local _, lines = f:gsub("\n", "")
+  expect(lines == 7 and #f < 7 * 70, "one short line per 10 min (" .. lines .. ", " .. #f .. " bytes)")
+  expect(math.abs(W.T.rates.dph - 1797) <= 10, "Derby per hour " .. tostring(W.T.rates.dph))
+  expect(W.T.rates.text:find("income x7", 1, true) and W.T.rates.text:find("+6 best", 1, true), W.T.rates.text)
+  CLOCK, TIME = CLOCK + 601, TIME + 601
+  W.T.clan.derbyMine = 5
+  W.T.histTick()
+  expect(W.T.rates.dph == "", "a new Derby week is not a negative rate")
+  W.T.hist = { at = 0 }
+  W.T.histTick()
+  expect(#W.T.hist.list == 8, "read back after a reload (" .. #W.T.hist.list .. ")")
+end
+S.zz_events = function()
+  local wx = { CycleOrder = { "Comet", "Snowfall", "GoldenHour" }, RotateFrom = 1795287600, Weathers = { { Id = "Comet", Name = "Comet", Effect = "1.5x Roll Luck" }, { Id = "Snowfall", Name = "Snowfall", Effect = "1.5x Money" }, { Id = "GoldenHour", Name = "Golden Hour", Effect = "2x Wax Speed" } } }
+  local W = world({ me = "o_oFlame3", mods = { WeatherConfig = wx }, time = 1795287600 + 600 })
+  W.SAB.IX.aac = { GetState = function() return { NextStartsAt = 1795287600 + 7300 } end }
+  W.T.clan.derbyEnds = 1795287600 + 7200
+  local E = W.T.events(TIME)
+  expect(E[1].text == "campfire + Golden Hour (2x Wax Speed)" and E[1].t == 1795287600 + 3600, "next hour's weather: " .. E[1].text)
+  W.RS:SetAttribute("WeatherCycle", '{"endsAt":1795288080,"startsAt":1795287600,"id":"Comet"}')
+  expect(W.T.events(TIME)[1].text == "campfire + Snowfall (1.5x Money)", "the running weather corrects the order")
+  W.RS:SetAttribute("WeatherCycle", "[]")
+  expect(W.T.events(TIME)[1].text == "campfire + Snowfall (1.5x Money)", "and is remembered")
+  expect(E[2].text == "Derby week ends" and E[3].text:find("admin show", 1, true), "in order")
+  expect(W.T.span(754) == "13m" and W.T.span(11100) == "3h05" and W.T.span(190000) == "2d4h", "spans")
+end
+S.zz_offline = function()
+  local W = world({ me = "FlamedYou2", busy = 3, held = "CookieButter" })
+  W.T.clan.inClan = true
+  W.SAB.CFG.Collect = true
+  W.SAB.S.lastCollect = CLOCK
+  expect(not W.T.offlineOn() and W.T.derbyPullOn(), "normal: pulls on")
+  FS["SAB/going_offline.txt"] = "t=" .. (TIME - 60) .. " by=x"
+  expect(not W.T.offlineOn(), "a flag from before this script started does not count")
+  W.T.goOffline(true)
+  expect(W.T.offlineOn() and not W.T.derbyPullOn(), "on: no new pulls")
+  expect(not W.T.offTick() and W.T.off.msg:find("holding Cookie", 1, true), "waits for the hands: " .. W.T.off.msg)
+  W.me:SetAttribute("SquishyEquipped", nil)
+  expect(not W.T.offTick() and W.T.off.msg == "collecting the cash", "waits for the cash: " .. W.T.off.msg)
+  W.SAB.S.lastCollect = CLOCK
+  expect(W.T.offTick() and W.T.off.msg == "ready" and W.SAB.S.running, "ready, CHURN still running")
+  W.T.writeMe()
+  local n, wait = W.T.offCount()
+  expect(n == 1 and #wait == 0, "counted: " .. n .. "/" .. #wait)
+  TIME = TIME + 1300
+  expect(not W.T.offlineOn() and W.T.derbyPullOn(), "not closed in 20 min: farming again")
+  W.T.goOffline(true) W.T.goOffline(false)
+  expect(not W.T.offlineOn(), "cancelled")
+  W.T.goOffline(true) GENV.SAB_TEAM_OFFLINE = false
+  expect(not W.T.offlineOn(), "off switch")
+end
+
+S.zz_gold_run_survives_refresh = function()
+  local W = world({ me = "o_oFlame3" })
+  local QX = W.SAB.QX
+  W.SAB.CFG.Quests, QX.pullLeft, QX.pulls = true, 0, 7
+  QX.refresh = function() QX.pullLeft = 0 end -- (CHURN: no open lever quest)
+  QX.pullDue = function() return QX.pullLeft > 0 end
+  QX.pull = function() QX.pulls, QX.pullLeft = QX.pulls + 1, QX.pullLeft - 1 end
+  W.SAB.CF.due = function() return false end
+  W.T.elfHooks() W.T.derbyHooks()
+  W.me:SetAttribute("GoldenPulls", 2) CLOCK = CLOCK + 100
+  expect(W.T.goldTick(), "asked for") QX.refresh()
+  expect(QX.pullLeft == 3, "the refresh keeps the run (" .. tostring(QX.pullLeft) .. ")")
+  QX.pull() QX.refresh() expect(QX.pullLeft == 2, "one done, two left")
+  local rolled = W.SAB.S.plot:FindFirstChild("RolledSquishy")
+  local m = new("Model", "PecanPieButter", rolled)
+  QX.pull() expect(QX.pulls == 8, "a butter the farm wants is not pulled over")
+  rolled._kids = {}
+  QX.pull() QX.pull() QX.refresh()
+  expect(QX.pulls == 10 and QX.pullLeft == 0 and W.T.gold.run == nil, "all done: Auto Roll may come back")
+  CLOCK = CLOCK + 100 W.T.goldTick() CLOCK = CLOCK + 70 QX.refresh()
+  expect(QX.pullLeft == 0, "never longer than a minute")
+  GENV.SAB_TEAM_GOLDRUN = false CLOCK = CLOCK + 100 W.T.goldTick()
+  expect(QX.pullLeft == 2 and W.T.gold.run == nil, "off switch: the old way")
+end
+local function arr(top) -- the game's roll table with `top` tiers
+  local keys = { "Common", "Rare", "Epic", "Picnic", "Dotonbori", "Bakery" }
+  local tierOf = {}
+  for n, v in pairs(SI) do if type(v) == "table" then for i = 1, top do if v.rarity == keys[i] then tierOf[n] = keys[i] end end end end
+  return { tierOf = tierOf, rankOf = function(r) for i = 1, top do if keys[i] == r then return i end end return 0 end }
+end
+S.zz_uphold_window = function()
+  local sat = 1798308000
+  local W = world({ me = "o_oFlame3", time = sat - 20 * 3600 })
+  local T = W.T
+  expect(T.tierSoon(sat - 37 * 3600) == false, "37 h before: not yet")
+  expect(T.tierSoon(sat - 35 * 3600) and T.tierSoon(sat + 3600), "35 h before and an hour after without a tier: kept")
+  expect(T.tierSoon(sat + 7 * 3600) == false, "7 h after: given up")
+  expect(T.tierSoon(sat + 604800 - 3600), "every week")
+  W.me:SetAttribute("SavedBoosts", "potion:20:2=1")
+  T.campFirst = true W.SAB.CF.seat = function() return true end T.fill = { best = 150, cap = 150 }
+  expect(T.boostPick(TIME) == nil, "the day before: the potion is kept")
+  expect(T.boostPick(sat - 40 * 3600) ~= nil, "earlier in the week: used at the fire")
+  W.me:SetAttribute("SavedBoosts", "potion:20:2=25")
+  expect(T.boostPick(TIME) ~= nil, "the bag nearly full: used all the same")
+  T.campFirst = false W.SAB.CFG.Quests, W.SAB.QX.pullLeft = true, 0
+  W.me:SetAttribute("GoldenPulls", 3)
+  expect(not T.goldTick(), "Golden Pulls are kept")
+  W.me:SetAttribute("SavedBoosts", "potion:20:2=1") T.campFirst = true
+  GENV.SAB_TEAM_UPHOLD = false
+  expect(T.boostPick(TIME) ~= nil, "off switch")
+end
+S.zz_tier_new = function()
+  local sat = 1798308000
+  local W = world({ me = "o_oFlame3", best = true, time = sat + 600, mods = { AutoRollRules = arr(5) } })
+  expect(FS["SAB/tier_o_oFlame3.txt"] ~= nil and not W.T.tierNew, "the first load only writes down the tier")
+  local fs = { ["SAB/tier_o_oFlame3.txt"] = "4 0 X" }
+  W = world({ me = "o_oFlame3", best = true, time = sat + 600, fs = fs, mods = { AutoRollRules = arr(5) } })
+  expect(W.T.tierNew and W.T.tierSoon(TIME) == false, "a higher tier than last time: new, the waiting is over")
+  W.me:SetAttribute("LuckRange", "15|4") expect(W.T.tierLocked() and W.T.goldHold(), "not rolled yet: Golden Pulls still kept")
+  W.me:SetAttribute("LuckRange", "15|5") expect(not W.T.tierLocked() and not W.T.goldHold(), "its first butter is in: used")
+  local txt = FS["SAB/tier_o_oFlame3.txt"]
+  W = world({ me = "o_oFlame3", best = true, time = sat + 3 * 86400, fs = { ["SAB/tier_o_oFlame3.txt"] = txt }, mods = { AutoRollRules = arr(5) } })
+  expect(not W.T.tierNew, "three days later: not new any more")
+end
+S.zz_tier_gate = function()
+  local shut = true
+  local gate = { isOpen = function(r) return not (shut and r == "Dotonbori") end }
+  local W = world({ me = "o_oFlame3", best = true, mods = { AutoRollRules = arr(5), TierGate = gate } })
+  expect(W.T.gated == "Dotonbori" and SI[W.T.BESTNAME].rarity == "Picnic", "a closed tier is not the best butter (" .. tostring(W.T.BESTNAME) .. ")")
+  expect(not W.T.gateTick(), "still closed")
+  shut = false
+  expect(W.T.gateTick() and not W.T.gateTick(), "open: loaded again, once")
+  GENV.SAB_TEAM_TIERGATE = false shut = true
+  expect(W.T.tierOpen("Dotonbori"), "off switch")
 end
 
 -- run
