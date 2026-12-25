@@ -1,0 +1,32 @@
+#1798206273395 FlamedYou2 OK in 0.01s
+FlamedYou2	root objects	7228	dead scopes	7193	live	1	other	34	heap	118	job min	66	rate/min 109.4
+  prompt gui kids	1	desc	16
+
+#1798206273395 Lightning_God121 OK in 0.01s
+Lightning_God121	root objects	6233	dead scopes	6198	live	1	other	34	heap	115	job min	60	rate/min 116
+  prompt gui kids	1	desc	16
+
+#1798206273395 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	root objects	34	dead scopes	0	live	0	other	34	heap	59	job min	65	rate/min 0
+  prompt gui kids	0	desc	0
+MainRotationSpringDampening{Destroy:function}	SubTextColor{Destroy:function}
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.StationsHandler.Finder	329	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.FinishAllPill	701	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.FinishAllPill	624	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.PetHandler.HoverCard	134	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.AutoRollHandler	452	true
+  PromptShown listener	Players.PINKYSAYSG.PlayerScripts.LocalScript.PromptHighlightHandler	89	true
+  PromptShown listener	ReplicatedStorage.Packages.ExpressivePrompts	415	false
+  PromptShown listener	invalid argument #1 to 'info' (function or level expected)	nil	true
+
+#1798206273395 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	root objects	4737	dead scopes	4700	live	1	other	36	heap	74	job min	66	rate/min 81.1
+  prompt gui kids	1	desc	16
+
+#1798206273395 o_oFlame3 OK in 0.00s
+o_oFlame3	root objects	544	dead scopes	508	live	2	other	34	heap	125	job min	65	rate/min 13.2
+  prompt gui kids	2	desc	32
+
+#1798206273395 trashgame6o9 OK in 0.01s
+trashgame6o9	root objects	6035	dead scopes	6000	live	1	other	34	heap	152	job min	60	rate/min 104.1
+  prompt gui kids	1	desc	16
