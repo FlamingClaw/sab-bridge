@@ -1,0 +1,18 @@
+#1798204817968 FlamedYou2 OK in 0.00s
+FlamedYou2	pulls	188480	per min 40.8 over 104 s	heap	110
+
+#1798204817968 Lightning_God121 OK in 0.00s
+Lightning_God121	pulls	189531	per min 37.5 over 102 s	heap	63
+
+#1798204817968 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pulls	189806	per min 44.0 over 102 s	heap	69
+quality now	Enum.QualityLevel.Level01	Sounds=18 GraphicsTexture=111 GraphicsTextureCharacter=25 Gui=98 BaseParts=137 Instances=74 LuaHeap=128 total=538
+
+#1798204817968 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pulls	191507	per min 17.0 over 102 s	heap	75
+
+#1798204817968 o_oFlame3 OK in 0.00s
+o_oFlame3	pulls	315976	per min 17.2 over 105 s	heap	85
+
+#1798204817968 trashgame6o9 OK in 0.00s
+trashgame6o9	pulls	186212	per min 33.3 over 104 s	heap	125
