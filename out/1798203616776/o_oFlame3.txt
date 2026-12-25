@@ -1,0 +1,27 @@
+#1798203616776 o_oFlame3 OK in 0.00s
+o_oFlame3
+.GlazesLabel = Glazes
+.GlazesLabel.InfoButton.TextLabel = ?
+.BoostsLabel = Boosted by your Guild Glaze upgrade
+.GlazeInfo = Glazes roll when a wax finishes. Glazed butters earn more!
+.Golden.NameLabel = Golden
+.Golden.IncomeLabel = x1.5 money
+.Golden.ChanceLabel = 2.3% chance
+.Golden.ChanceLabel = 10.7%
+.Golden.WishTag = ★ WISHED
+.Choco.NameLabel = Choco
+.Choco.IncomeLabel = x2 money
+.Choco.ChanceLabel = 0.05% chance
+.Choco.ChanceLabel = 10.7%
+.Choco.WishTag = ★ WISHED
+.Brûlée.NameLabel = Brûlée
+.Brûlée.IncomeLabel = x2.5 money
+.Brûlée.ChanceLabel = 0.02% chance
+.Brûlée.ChanceLabel = 10.7%
+.Brûlée.WishTag = ★ WISHED
+.Matcha.NameLabel = Matcha
+.Matcha.IncomeLabel = x1.5 money
+.Matcha.ChanceLabel = Admin Abuse only
+.Matcha.ChanceLabel = 10.7%
+.Matcha.WishTag = ★ WISHED
+asset nil
