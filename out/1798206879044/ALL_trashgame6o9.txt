@@ -1,0 +1,8 @@
+#1798206879044 FlamedYou2 OK in 0.00s
+FlamedYou2	clock	4613		|	derbyPullOn=true rollWanted=nil rollingNow=true ghostBusy=true	| lever	true	AtOwnLever	false
+
+#1798206879044 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	clock	4579		|	derbyPullOn=true rollWanted=nil rollingNow=true ghostBusy=true	| lever	true	AtOwnLever	false
+
+#1798206879044 trashgame6o9 OK in 0.00s
+trashgame6o9	clock	4286		|	derbyPullOn=true rollWanted=nil rollingNow=true ghostBusy=true	| lever	true	AtOwnLever	false
