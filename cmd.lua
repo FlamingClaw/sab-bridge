@@ -1,15 +1,15 @@
---id:1798206273395
---to:all
-local G=getgenv() local RS=game:GetService("ReplicatedStorage")
-local EP=require(RS.Packages.ExpressivePrompts) local ups=debug.getupvalues(EP.Init)
-local root for i,u in pairs(ups) do if type(u)=="table" and rawget(u,"Trove") and rawget(u,"InnerScope") then root=u end end
-if not root then print(B.me,"no root") return end
-local objs=rawget(root,"Trove")._objects local n,dead,live,other=0,0,0,0
-for _,e in ipairs(objs) do n=n+1 local o=e[1] if type(o)=="table" and rawget(o,"InnerScope") then if rawget(o,"Trove")==nil then dead=dead+1 else live=live+1 end else other=other+1 end end
-local prev=G.MEMROOT G.MEMROOT={t=os.clock(),dead=dead}
--- who depends on the shared Config values
-local dep={} for k,v in pairs(EP.Config) do if type(v)=="table" then local ks={} for kk,vv in next,v do ks[#ks+1]=tostring(kk):sub(1,24)..":"..(type(vv)=="table" and "t"..(function() local c=0 for _ in next,vv do c=c+1 end return c end)() or type(vv)) end table.sort(ks) dep[#dep+1]=k.."{"..table.concat(ks,",").."}" end end
-local St=game:GetService("Stats")
-print(B.me,"root objects",n,"dead scopes",dead,"live",live,"other",other,"heap",math.floor(collectgarbage("count")/1024),"job min",math.floor(workspace.DistributedGameTime/60),prev and ("rate/min "..math.floor((dead-prev.dead)/(os.clock()-prev.t)*600)/10) or "")
-local g=game.Players.LocalPlayer.PlayerGui:FindFirstChild("ExpressivePromptsGui") print("  prompt gui kids",g and #g:GetChildren(),"desc",g and #g:GetDescendants())
-if B.me=="PINKYSAYSG" then print(dep[1],dep[2]) local cs=getconnections(game:GetService("ProximityPromptService").PromptShown) for _,c in ipairs(cs) do local a,s,l=pcall(debug.info,c.Function,"sl") print("  PromptShown listener",s,l,c.Enabled) end end
+--id:1798206299392
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG
+local G = getgenv()
+local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
+task.spawn(function()
+  task.wait(d)
+  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/9df4ad81427a7e61c8408efd468dce2afa8b4db4/"
+  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
+  G.R96 = "start"
+  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
+  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
+end)
+print(B.me, "reload queued in", d)
