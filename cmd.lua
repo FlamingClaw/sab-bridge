@@ -1,15 +1,19 @@
---id:1798205417985
---to:Lightning_God121
-local G = getgenv()
-local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
-task.spawn(function()
-  task.wait(d)
-  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/f61da7386619c399e92c59e97ce4290d394b5932/"
-  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
-  G.R96 = "start"
-  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
-  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
-end)
-print(B.me, "reload queued in", d)
+--id:1798205452448
+--to:trashgame6o9
+local RS = game:GetService("ReplicatedStorage")
+local LP = game:GetService("Players").LocalPlayer
+local o = {}
+local function ser(v, d) if type(v) ~= "table" then return tostring(v) end if d > 4 then return "..." end local p = {} for k, x in pairs(v) do p[#p + 1] = tostring(k) .. "=" .. ser(x, d + 1) end table.sort(p) return "{" .. table.concat(p, ",") .. "}" end
+local R = RS.Remotes.ClanRequest
+local ok, s = pcall(function() return R:InvokeServer("state") end)
+if ok and type(s) == "table" then
+  local d = s.data or s
+  o[#o + 1] = "WEEKLY " .. ser(d.weekly, 0)
+  local ks = {} for k, v in pairs(d) do ks[#ks + 1] = k .. ":" .. type(v) end table.sort(ks) o[#o + 1] = "KEYS " .. table.concat(ks, " ")
+  if d.clan then local c = {} for k, v in pairs(d.clan) do if type(v) ~= "table" then c[#c + 1] = k .. "=" .. tostring(v) end end table.sort(c) o[#o + 1] = "CLAN " .. table.concat(c, " ") o[#o + 1] = "MEM " .. ser(d.clan.members, 0):sub(1, 5000) end
+end
+task.wait(1.5)
+local ok2, b = pcall(function() return R:InvokeServer("best") end)
+local bs = ser(b, 0)
+o[#o + 1] = "BEST len " .. #bs .. " " .. bs:sub(1, 9000)
+B.post("week", table.concat(o, "\n")) print(B.me, "ok", #bs)
