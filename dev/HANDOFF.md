@@ -680,3 +680,10 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   (seen 07:44-07:57; also possible Dec 24 evening). holdPullStep now calls T.derbyPull(true). After: 41-46 rolls/min on all six.
 - MEMORY LEAK found: ReplicatedStorage.Packages.ExpressivePrompts (Seam) keeps every prompt it ever showed (~8 KB each; alts 80-140 a minute).
   T.promptTick prunes once a minute, pop-ups off on alts with 3D off; muted sounds unloaded. Total memory 08:00 -> 08:11: 545-715 MB -> 217-355 MB.
+
+## Dec 25 15:10 - PAUSED by the user (laptop off). Derby waxes = team v109, NOT live
+- User's OK (14:42) to build it: full alts set stations aside for Legendary waxes when the Derby needs it. sab-farm branch wip-v109 (24251cc), tests dev/pending/teamtests_v109.lua (948 pass; copy over dev/build/teamtests.lua when merging). dev = v108 is what loads at the rejoin.
+- Reviews of the butter flow and the tests are merged. The Derby decision simulation was stopped half way (dev/pending/dwsim).
+- Canary on FlamedYou2 14:54-15:09 (first version, by hand 6 stations): 45 pulls/min as before, glaze team not triggered, 2-3 waxed, full of helps in 7 s; stations free up slowly.
+- Next: finish the simulation (T.derbyWaxNeed), canary 24251cc on FlamedYou2 (getgenv().SAB_TEAM_DERBYWAX=6), then merge to dev and load on all six with the switch nil. The main needs it too (it is what makes it skip helping these waxes).
+- 15:09 standings: LOHO 311,779, Dawg 295,731, BIG DAWGS 293,571. Ends 20:00. No Finish Wax from Guild Points; phone alerts left for now (user 14:31).
