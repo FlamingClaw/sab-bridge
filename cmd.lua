@@ -1,10 +1,9 @@
---id:1798203788057
---to:o_oFlame3,trashgame6o9,FlamedYou2
-local RS = game:GetService("ReplicatedStorage")
-local LP = game:GetService("Players").LocalPlayer
-local a = function(k) return tostring(LP:GetAttribute(k)) end
-local w = {} for k, v in pairs(workspace:GetAttributes()) do if tostring(k):find("eather") then w[#w + 1] = k .. "=" .. tostring(v):sub(1, 120) end end
-for k, v in pairs(RS:GetAttributes()) do if tostring(k):find("eather") then w[#w + 1] = "RS." .. k .. "=" .. tostring(v):sub(1, 160) end end
-local s = ""
-if B.me == "trashgame6o9" then local ok, d = pcall(function() return RS.Remotes.ClanRequest:InvokeServer("state") end) d = ok and d.data or {} local function ser(v, n) if type(v) ~= "table" then return tostring(v) end if n > 3 then return ".." end local p = {} for k, x in pairs(v) do p[#p + 1] = tostring(k) .. "=" .. ser(x, n + 1) end table.sort(p) return "{" .. table.concat(p, ",") .. "}" end s = "\nWEEK " .. ser(d.week, 0):sub(1, 2500) .. "\nSTATS " .. ser(d.stats, 0):sub(1, 1500) .. "\nLAST " .. ser(d.lastWeek, 0):sub(1, 600) end
-print(B.me, os.date("%H:%M:%S"), "inc", a("IncomePerSecond"), "steady", a("SteadyIncomePerSecond"), "camp", a("CampfireBoost"), "boost", a("DailyBoostEndsAt"), "snow", a("WrapSnowDayEnds"), "pet", a("PetIncomeMult"), "t", workspace:GetServerTimeNow(), table.concat(w, " "), s)
+--id:1798203803299
+--to:o_oFlame3,Trashgame6o9o,trashgame6o9,FlamedYou2,Lightning_God121,PINKYSAYSG
+local G=getgenv() if B.me=="Trashgame6o9o" and G.GLX then G.GLX.stop("manual") task.wait(1) local LP=game.Players.LocalPlayer print("stopped luck",LP:GetAttribute("LuckPercent"),"gp",tostring(G.SAB_GLAZEPLACE),"gl",tostring(G.SAB_GLAZELEAD),"want restored",tostring(G.SAB.IX.want==G.GLX.want0)) else print("x") end
+local r=game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State",nil) local c={}
+for _,e in ipairs(r.state.entries) do local k=e.name.."/"..tostring(e.glaze) c[k]=(c[k] or 0)+1 end
+for _,e in ipairs(r.state.stored) do local k="st:"..e.name.."/"..tostring(e.glaze) c[k]=(c[k] or 0)+(e.count or 1) end
+local o={} for k,v in pairs(c) do if k:find("Frosted") or k:find("RainbowBelt") or k:find("Smores") or k:find("DinoN") or k:find("FruityC") or k:find("Mooncake") then o[#o+1]=k.."="..v end end table.sort(o)
+local LP=game.Players.LocalPlayer
+print(table.concat(o," ")) print("chg",tostring(LP:GetAttribute("GlazeCharges")),"weather",tostring(workspace:GetAttribute("Weather")))
