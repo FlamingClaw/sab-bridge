@@ -1,0 +1,53 @@
+#1798202920345 FlamedYou2 OK in 0.00s
+FlamedYou2	heap	57.5	inst	147238	t	136	start	60.9	147880
+  SQUISHY u14	entries	165	parentless	0	topping pieces held	328
+  	165	RenderStepped LocalScript.SquishyHandler:1421#14 OFF
+  	94	Heartbeat loadstring:1465#2
+  	94	Heartbeat loadstring:1466#1
+  	92	RenderStepped LocalScript.SquishyHandler:1421#19 OFF
+  	44	Heartbeat LocalScript.PresentsVisitHandler:34#4
+
+#1798202920345 Lightning_God121 OK in 0.00s
+Lightning_God121	heap	52.1	inst	147554	t	136	start	56	148179
+  SQUISHY u14	entries	160	parentless	0	topping pieces held	620
+  	160	RenderStepped LocalScript.SquishyHandler:1421#14 OFF
+  	94	Heartbeat loadstring:1465#2
+  	94	Heartbeat loadstring:1466#1
+  	92	RenderStepped LocalScript.SquishyHandler:1421#19 OFF
+  	44	Heartbeat LocalScript.PresentsVisitHandler:34#4
+
+#1798202920345 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	heap	46.3	inst	147545	t	134	start	63.4	147031
+  SQUISHY u14	entries	160	parentless	0	topping pieces held	305
+  	160	RenderStepped LocalScript.SquishyHandler:1421#14 OFF
+  	94	Heartbeat loadstring:1465#2
+  	94	Heartbeat loadstring:1466#1
+  	92	RenderStepped LocalScript.SquishyHandler:1421#19 OFF
+  	44	Heartbeat LocalScript.PresentsVisitHandler:34#4
+
+#1798202920345 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	heap	68.3	inst	147610	t	136	start	47.3	147576
+  SQUISHY u14	entries	168	parentless	0	topping pieces held	263
+  	168	RenderStepped LocalScript.SquishyHandler:1421#14 OFF
+  	94	Heartbeat loadstring:1465#2
+  	94	Heartbeat loadstring:1466#1
+  	92	RenderStepped LocalScript.SquishyHandler:1421#19 OFF
+  	44	Heartbeat LocalScript.PresentsVisitHandler:34#4
+
+#1798202920345 o_oFlame3 OK in 0.00s
+o_oFlame3	heap	99.4	inst	147675	t	134	start	112	147221
+  SQUISHY u14	entries	165	parentless	0	topping pieces held	319
+  	165	RenderStepped LocalScript.SquishyHandler:1421#14 OFF
+  	93	Heartbeat loadstring:1465#2
+  	93	Heartbeat loadstring:1466#1
+  	92	RenderStepped LocalScript.SquishyHandler:1421#19 OFF
+  	44	Heartbeat LocalScript.PresentsVisitHandler:34#4
+
+#1798202920345 trashgame6o9 OK in 0.00s
+trashgame6o9	heap	117.2	inst	147574	t	134	start	93.3	146956
+  SQUISHY u14	entries	160	parentless	0	topping pieces held	307
+  	160	RenderStepped LocalScript.SquishyHandler:1421#14 OFF
+  	94	Heartbeat loadstring:1465#2
+  	94	Heartbeat loadstring:1466#1
+  	92	RenderStepped LocalScript.SquishyHandler:1421#19 OFF
+  	44	Heartbeat LocalScript.PresentsVisitHandler:34#4
