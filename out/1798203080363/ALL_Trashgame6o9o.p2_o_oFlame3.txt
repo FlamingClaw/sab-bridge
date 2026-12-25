@@ -1,0 +1,136 @@
+===== o_oFlame3 =====
+o_oFlame3 06:51:25
+ S pantry table 2
+ S stored table 17
+ S capacity 150
+ S incomePerSecond 2.7110158813476493e+27
+ S entries table 150
+ E PecanPieButter/Choco 1
+ E NutcrackerButter/ 1
+ E PecanPieButter/ 3
+ E GingerbreadHouseButter/ 1
+ E ChristmasTreeButter/ 5
+ E KeyboardButter/Choco 1
+ E FrostedAnimalCookieButter/Choco 16
+ E FrostedAnimalCookieButter/Golden 6
+ E FrostedAnimalCookieButter/Brûlée 2
+ E NutcrackerButter/Choco 1
+ E FrostedAnimalCookieButter/ 113
+ D unwaxed=false,count=31,name=FunnelCakeButter,index=1,limited=false,glaze=Golden
+ D unwaxed=false,count=32,name=FunnelCakeButter,index=26,limited=false,glaze=Choco
+ D unwaxed=false,count=7,name=FunnelCakeButter,index=47,limited=false,glaze=Brûlée
+ D unwaxed=false,count=1,name=KiwiButter,index=54,limited=false,glaze=
+ D unwaxed=false,count=1,name=PannaCottaButter,index=55,limited=false,glaze=Golden
+ D unwaxed=false,count=1,name=GuavaButter,index=56,limited=false,glaze=
+ D unwaxed=false,count=1,name=FruitPopButter,index=57,limited=false,glaze=
+ D unwaxed=false,count=567,name=MooncakeButter,index=58,limited=false,glaze=
+ D unwaxed=false,count=27,name=MooncakeButter,index=182,limited=false,glaze=Golden
+ D unwaxed=false,count=25,name=MooncakeButter,index=206,limited=false,glaze=Choco
+ D unwaxed=false,count=8,name=MooncakeButter,index=227,limited=false,glaze=Brûlée
+ D unwaxed=false,count=1,name=RainbowBeltButter,index=234,limited=false,glaze=
+ D unwaxed=false,count=1,name=SmoresButter,index=235,limited=false,glaze=
+ D unwaxed=false,count=1,name=DinoNuggetButter,index=236,limited=false,glaze=
+ D unwaxed=false,count=1,name=FruityCerealButter,index=237,limited=false,glaze=Choco
+ D unwaxed=false,count=1,name=DinoNuggetButter,index=238,limited=false,glaze=Golden
+ D unwaxed=false,count=126,name=FrostedAnimalCookieButter,index=239,limited=false,glaze=
+ F BlackKittenButter hiddenAfter 1794787200
+ F BlackKittenButter incomeType MultBest
+ F BlackKittenButter rarity Limited
+ F BlackKittenButter income 1
+ F BlackKittenButter price 700000000000
+ F BlackKittenButter name BlackKittenButter
+ F BlackKittenButter waxDuration 15
+ F BlackKittenButter displayName Black Kitten Butter
+ I BlackKittenButter Limited 1 700000000000 nil
+ I PecanPieButter Limited 1 500000000000 nil
+ I GingerbreadCakeButter Limited 1 250000000000 nil
+ I ChristmasTreeButter Limited 1 225000000000 nil
+ I GingerbreadHouseButter Limited 1 230000000000 nil
+ I PopItButter Limited 1 900000000000 nil
+ I GingerbreadCookieButter Limited 1 300000000000 nil
+ I StrawberrySantaButter Limited 2 400000000000 nil
+ I TurkeyButter Limited 2 600000000000 nil
+ I NutcrackerButter Limited 2 240000000000 nil
+ I WitchyPumpkinButter Limited 2 800000000000 nil
+ I SugarPlumButter Limited 5 350000000000 nil
+ I ChristmasPartyButter Limited 5 350000000000 nil
+ I SaltedButter Common 5 50 nil
+ I KeyboardButter Limited 5 1000000000000 nil
+ I SugarButter Common 10 100 nil
+ I ChocolateButter Common 20 200 nil
+ I BlueberryButter Rare 25 2500 nil
+ I PeanutButter Common 40 400 nil
+ I StrawberryButter Rare 50 5000 nil
+ I MarshmellowButter Rare 100 10000 nil
+ I NeedohButter Rare 200 20000 nil
+ I CakePopButter Rare 400 40000 nil
+ I OrangeButter Epic 625 125000 nil
+ I GrapeButter Epic 1250 250000 nil
+ I CakeButter Epic 2500 500000 nil
+ I MacaronButter Epic 3750 750000 nil
+ I PopcornButter Epic 5000 1000000 nil
+ I DubaiButter Legendary 10000 6250000 nil
+ I MuffinButter Epic 10000 2000000 nil
+ I GummyButter Legendary 20000 12500000 nil
+ I BlossomButter Legendary 40000 25000000 nil
+ I CottonCandyButter Mythic 50000 312500000 nil
+ I TanghuluButter Legendary 60000 37500000 nil
+ I CookieButter Legendary 80000 50000000 nil
+ I BobaButter Mythic 100000 625000000 nil
+ I SpicyButter Legendary 160000 100000000 nil
+ I IcecreamButter Mythic 200000 1250000000 nil
+ I MochiButter Mythic 300000 1875000000 nil
+ I RoyalButter Mythic 400000 2500000000 nil
+ I MozzarellaButter Mythic 800000 5000000000 nil
+ I MatchaButter Mythic 1600000 10000000000 nil
+ I WatermelonButter Celestial 5000000 31250000000 nil
+ I StrawberryMatchaButter Celestial 10000000 62500000000 nil
+ I DragonfruitButter Celestial 20000000 125000000000 nil
+ I PurinButter Celestial 40000000 250000000000 nil
+ I UbeButter Celestial 80000000 500000000000 nil
+ I PeachButter Divine 156250000 1562500000000 nil
+ I PistachioButter Divine 312500000 3125000000000 nil
+ I SoufflePancakeButter Divine 625000000 6250000000000 nil
+ I MintChocoButter Divine 1250000000 12500000000000 nil
+ I StrawberryDaifukuButter Divine 2500000000 25000000000000 nil
+ I ChurroButter Dream 7812500000 78125000000000 nil
+ I StrawberryDonutButter Dream 15625000000 156250000000000 nil
+ I HoneyToastButter Dream 31250000000 312500000000000 nil
+ I ChocolateFountainButter Dream 62500000000 625000000000000 nil
+ I CremeBruleeButter Dream 125000000000 1250000000000000 nil
+ I CherryButter Sugar Rush 390625000000 3906250000000000 nil
+ I StrawberryCrepeButter Sugar Rush 781250000000 7812500000000000 nil
+ I CreamPuffButter Sugar Rush 1562500000000 15625000000000000 nil
+ I CheesecakeButter Sugar Rush 3125000000000 31250000000000000 nil
+ I TiramisuButter Sugar Rush 6250000000000 62500000000000000 nil
+ I CantaloupeButter Picnic 19531250000000 195312500000000000 nil
+ I CinnamonRollButter Picnic 39062500000000 390625000000000000 nil
+ I StrawberryShortcakeButter Picnic 78125000000000 781250000000000000 nil
+ I BreakfastButter Picnic 156250000000000 1562500000000000000 nil
+ I ApplePieButter Picnic 312500000000000 3125000000000000000 nil
+ I StarfruitButter Night Market 976562500000000 9765625000000000000 nil
+ I LycheeButter Night Market 1953125000000000 19531250000000000000 nil
+ I SoupDumplingButter Night Market 3906250000000000 39062500000000000000 nil
+ I RamenButter Night Market 7812500000000000 78125000000000000000 nil
+ I SushiButter Night Market 15625000000000000 156250000000000000000 nil
+ I CroissantButter Bakery 48828125000000000 488281250000000000000 nil
+ I CupcakeButter Bakery 97656250000000000 976562500000000000000 nil
+ I BrownieButter Bakery 195312500000000000 1.953125e+21 nil
+ I PizzaButter Bakery 390625000000000000 3.90625e+21 nil
+ I BlueberryPieButter Bakery 781250000000000000 7.8125e+21 nil
+ I CandyAppleButter Carnival 2441406250000000500 2.44140625e+22 nil
+ I ToasterTartButter Carnival 4882812500000001000 4.8828125e+22 nil
+ I FruitJellyButter Carnival 9765625000000002000 9.765625e+22 nil
+ I DangoButter Carnival 19531250000000004000 1.953125e+23 nil
+ I FunnelCakeButter Carnival 39062500000000010000 3.90625e+23 nil
+ I KiwiButter Cat Cafe 122070312500000000000 1.220703125e+24 nil
+ I PannaCottaButter Cat Cafe 244140625000000000000 2.44140625e+24 nil
+ I GuavaButter Cat Cafe 488281250000000000000 4.8828125e+24 nil
+ I FruitPopButter Cat Cafe 976562500000000000000 9.765625e+24 nil
+ I MooncakeButter Cat Cafe 1.953125e+21 1.953125e+25 nil
+ I RainbowBeltButter Sleepover 6.103515625e+21 6.103515625e+25 nil
+ I SmoresButter Sleepover 1.220703125e+22 1.220703125e+26 nil
+ I FruityCerealButter Sleepover 2.44140625e+22 2.44140625e+26 nil
+ I DinoNuggetButter Sleepover 4.8828125e+22 4.8828125e+26 nil
+ I FrostedAnimalCookieButter Sleepover 9.765625e+22 9.765625e+26 nil
+ log
