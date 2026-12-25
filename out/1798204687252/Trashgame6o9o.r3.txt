@@ -1,0 +1,8 @@
+t 34 phase R alive true luck 0 bought 148 placed 146 hold nil chg nil guild 0.02 perk nil
+W 17 ChocolateButter 13.60 23.73 0.000 nil
+W 20 ChocolateButter 21.94 32.67 0.000 nil
+L 0.1 PHASE R
+L 0.1 ARM 1
+L 23.9 GOT NeedohButter|+1
+L 27.9 GOT ChocolateButter|+1
+H 0.06:0.263:0.000 0.47:0.000:0.000 24.13:0.263:0.000 31.46:0.000:0.000 32.86:0.263:0.000
