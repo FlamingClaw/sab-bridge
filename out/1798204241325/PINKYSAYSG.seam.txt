@@ -1,0 +1,1816 @@
+
+=====FILE ReplicatedStorage.Packages.Seam.Modules.StateManager
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Modules.StateManager
+-- Decompile time: 2.08 ms
+
+local v1 = {}
+local Trove = require(script.Parent.Trove)
+local IsValueChanged = require(script.Parent.IsValueChanged)
+local UpdateSignals = require(script.Parent.UpdateSignals)
+local CreateDeepTraceback = require(script.Parent.CreateDeepTraceback)
+
+local function GetObjectType(a1) -- Line: 11
+    if typeof(a1) == "Instance" then
+        return "Instance"
+    end
+
+    if typeof(a1) == "table" and a1.__SEAM_OBJECT then
+        return "SeamObject"
+    end
+
+    return "unknown"
+end
+
+function v1.AttachStateToObject(a1, a2, a3)
+    -- Line: 23
+    -- upvalues: Trove (val), IsValueChanged (val), CreateDeepTraceback (val), UpdateSignals (val)
+    local v1 = if typeof(a2) ~= "Instance" then
+        if typeof(a2) ~= "table" then
+            "unknown"
+        else
+            if not a2.__SEAM_OBJECT then "unknown" else "SeamObject"
+    else
+        "Instance"
+    local u15 = Trove.new()
+    local v2 = nil
+
+    if v1 == "Instance" then
+        local u19 = nil
+
+        function v2()
+            -- Line: 32
+            -- upvalues: a3 (val), u19 (ref), IsValueChanged (upval), a2 (val), CreateDeepTraceback (upval)
+            local Value = a3.Value
+
+            if typeof(Value) == "function" then
+                Value = Value()
+            end
+
+            if u19 ~= nil and not IsValueChanged(u19, Value) then
+                return
+            end
+
+            if (typeof(a2[a3.PropertyName])) ~= typeof(Value) then
+                warn((("%* expected type %* for attached state value, got a value of type %*\n%*"):format(a2:GetFullName(), typeof(a2[a3.PropertyName]), typeof(Value), (CreateDeepTraceback()))))
+                return
+            end
+
+            a2[a3.PropertyName] = Value
+            u19 = Value
+        end
+
+        task.defer(function() -- Line: 52; upvalues: u15 (val), a2 (val)
+            u15:Add(
+                (a2.AncestryChanged:Connect(function() -- Line: 53; upvalues: a2 (upval), u15 (upval)
+                    if not a2:IsDescendantOf(game) then
+                        u15:Destroy()
+                    end
+                end))
+            )
+        end)
+    elseif v1 ~= "SeamObject" then
+        error("Attempted to attach non-state to object:\n" .. CreateDeepTraceback())
+    else
+        local u28 = nil
+
+        function v2() -- Line: 62; upvalues: a3 (val), u28 (ref), IsValueChanged (upval), a2 (val)
+            local Value = a3.Value
+
+            if typeof(Value) == "function" then
+                Value = Value()
+            end
+
+            if u28 ~= nil and not IsValueChanged(u28, Value) then
+                return
+            end
+
+            a2[a3.PropertyName] = Value
+            u28 = Value
+        end
+    end
+
+    local Changed = a3.Changed
+
+    if Changed == nil then
+        u15:Add((UpdateSignals.OnFrameUpdate:Connect(v2)))
+    else
+        u15:Add((Changed:Connect(v2)))
+    end
+
+    task.spawn(v2)
+
+    return u15
+end
+
+return v1
+=====FILE ReplicatedStorage.Packages.Seam.Modules.UpdateSignals
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Modules.UpdateSignals
+-- Decompile time: 0.29 ms
+
+local v1 = {}
+local RunService = game:GetService("RunService")
+
+if RunService:IsClient() then
+    v1.OnFrameUpdate = RunService.RenderStepped
+    v1.OnFramePreUpdate = RunService.PreRender
+
+    return v1
+end
+
+v1.OnFrameUpdate = RunService.Heartbeat
+v1.OnFramePreUpdate = RunService.Heartbeat
+
+return v1
+=====FILE ReplicatedStorage.Packages.Seam.Modules.Batch
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Modules.Batch
+-- Decompile time: 1.49 ms
+
+local u0 = {}
+local u1 = 0
+local u2 = {}
+local u3 = {}
+
+local function FlushPendingSignals() -- Line: 18; upvalues: u3 (val), u2 (val)
+    local v1, v2
+    local v3 = nil
+    local v4 = nil
+
+    for i, j in u3, v3, v4 do
+        v1 = u2[j]
+
+        if v1 ~= nil then
+            v2 = table.unpack(v1, 1, v1.n)
+            j:Fire(v2)
+        end
+
+        u2[j] = nil
+    end
+
+    table.clear(u3)
+end
+
+function u0.Begin() -- Line: 32; upvalues: u1 (ref)
+    u1 = u1 + 1
+end
+
+function u0.End() -- Line: 36; upvalues: u1 (ref), FlushPendingSignals (val)
+    if u1 <= 0 then
+        error("Seam.Batch.End() called without a matching Begin()")
+    end
+
+    u1 = u1 - 1
+
+    if u1 == 0 then
+        FlushPendingSignals()
+    end
+end
+
+function u0:Fire(...) -- Line: 48; upvalues: u1 (ref), u2 (val), u3 (val)
+    if u1 <= 0 then
+        self:Fire(...)
+        return
+    end
+
+    if u2[self] == nil then
+        table.insert(u3, self)
+    end
+
+    u2[self] = (table.pack(...))
+end
+
+function u0.__call(a1, a2, ...) -- Line: 61; upvalues: u0 (val); types: a1: table, a2: function
+    u0.Begin()
+
+    local v1 = table.pack(pcall(a2, ...))
+    u0.End()
+
+    if not v1[1] then
+        error(v1[2], 2)
+    end
+
+    return table.unpack(v1, 2, v1.n)
+end
+
+function u0.__index(a1, a2) -- Line: 75; upvalues: u0 (val); types: a1: table, a2: string
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return false
+    end
+
+    return (rawget(u0, a2))
+end
+
+return (setmetatable(
+    {},
+    u0
+))
+=====FILE ReplicatedStorage.Packages.Seam.Modules.Signal
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Modules.Signal
+-- Decompile time: 3.66 ms
+
+local u0 = {}
+u0.__index = u0
+local Connection = require(script.Connection)
+local u5 = nil
+
+local function AcquireRunnerThreadAndCallEventHandler(a1, ...) -- Line: 28; upvalues: u5 (ref)
+    local v1 = u5
+    u5 = nil
+
+    a1(...)
+
+    u5 = v1
+end
+
+local function RunEventHandlerInFreeThread(...) -- Line: 36; upvalues: AcquireRunnerThreadAndCallEventHandler (val)
+    AcquireRunnerThreadAndCallEventHandler(...)
+
+    while true do
+        AcquireRunnerThreadAndCallEventHandler(coroutine.yield())
+    end
+end
+
+function u0.new() -- Line: 44; upvalues: u0 (val)
+    return (setmetatable(
+        {_HandlerListHead = false},
+        u0
+    ))
+end
+
+function u0.Wrap(a1) -- Line: 54; upvalues: u0 (val); types: a1: userdata
+    local v1 = "Argument #1 to Signal.Wrap must be a RBXScriptSignal; got " .. (typeof(a1))
+    assert(typeof(a1) == "RBXScriptSignal", v1)
+
+    local u17 = u0.new()
+    u17._ProxyHandler = a1:Connect(function(...) -- Line: 61; upvalues: u17 (val)
+        u17:Fire(...)
+    end)
+
+    return u17
+end
+
+function u0.Is(a1) -- Line: 68; upvalues: u0 (val)
+    local v1 = false
+
+    if type(a1) == "table" then
+        v1 = (getmetatable(a1)) == u0
+    end
+
+    return v1
+end
+
+function u0:Connect(a2) -- Line: 72; upvalues: Connection (val); types: self: table
+    local v1 = {Connected = true, _Next = false, _Signal = self, _Fn = a2}
+    local v2 = setmetatable(v1, Connection)
+
+    if not self._HandlerListHead then
+        self._HandlerListHead = v2
+        return v2
+    end
+
+    v2._Next = self._HandlerListHead
+    self._HandlerListHead = v2
+
+    return v2
+end
+
+function u0.ConnectOnce(a1, a2) -- Line: 90; types: a1: table
+    return a1:Once(a2)
+end
+
+function u0:Once(a2) -- Line: 94; types: self: table
+    local u2 = nil
+    local u3 = false
+    u2 = (self:Connect(function(...) -- Line: 98; upvalues: u3 (ref), u2 (ref), a2 (val)
+        if u3 then
+            return
+        end
+
+        u3 = true
+        u2:Disconnect()
+        a2(...)
+    end))
+
+    return u2
+end
+
+function u0.GetConnections(a1) -- Line: 111; types: a1: table
+    local v1 = {}
+    local _HandlerListHead = a1._HandlerListHead
+
+    while _HandlerListHead do
+        table.insert(v1, _HandlerListHead)
+
+        _HandlerListHead = _HandlerListHead._Next
+    end
+
+    return v1
+end
+
+function u0:DisconnectAll() -- Line: 123; types: self: table
+    local _HandlerListHead = self._HandlerListHead
+
+    while _HandlerListHead do
+        _HandlerListHead.Connected = false
+        _HandlerListHead = _HandlerListHead._Next
+    end
+
+    self._HandlerListHead = false
+    local v1 = rawget(self, "_YieldedThreads")
+
+    if v1 then
+        for i in v1 do
+            if coroutine.status(i) == "suspended" then
+                warn(debug.traceback(i, "signal disconnected; yielded thread cancelled", 2))
+                task.cancel(i)
+            end
+        end
+
+        table.clear(self._YieldedThreads)
+    end
+end
+
+function u0:Fire(...) -- Line: 143; upvalues: u5 (ref), RunEventHandlerInFreeThread (val); types: self: table
+    local _HandlerListHead = self._HandlerListHead
+
+    while _HandlerListHead do
+        if _HandlerListHead.Connected then
+            if not u5 then
+                u5 = coroutine.create(RunEventHandlerInFreeThread)
+            end
+
+            task.spawn(u5, _HandlerListHead._Fn, ...)
+        end
+
+        _HandlerListHead = _HandlerListHead._Next
+    end
+end
+
+function u0.FireDeferred(a1, ...) -- Line: 156; types: a1: table
+    local _HandlerListHead = a1._HandlerListHead
+
+    while _HandlerListHead do
+        local u3 = _HandlerListHead
+        task.defer(
+            function(...) -- Line: 160; upvalues: u3 (val)
+                if u3.Connected then
+                    u3._Fn(...)
+                end
+            end,
+            ...
+        )
+
+        _HandlerListHead = _HandlerListHead._Next
+    end
+end
+
+function u0.Wait(a1) -- Line: 169; types: a1: table
+    local u5 = rawget(a1, "_YieldedThreads")
+
+    if not u5 then
+        u5 = {}
+        local v1 = u5
+
+        rawset(a1, "_YieldedThreads", v1)
+    end
+
+    local u12 = coroutine.running()
+    u5[u12] = true
+
+    a1:Once(function(...) -- Line: 179; upvalues: u5 (ref), u12 (val)
+        u5[u12] = nil
+
+        if coroutine.status(u12) == "suspended" then
+            task.spawn(u12, ...)
+        end
+    end)
+
+    return (coroutine.yield())
+end
+
+function u0.Destroy(a1) -- Line: 190; types: a1: table
+    a1:DisconnectAll()
+
+    local v1 = rawget(a1, "_ProxyHandler")
+
+    if v1 then
+        v1:Disconnect()
+    end
+end
+
+local v1 = {
+    __index = function(a1, a2) -- Line: 201
+        error(("Attempt to get Signal::%s (not a valid member)"):format((tostring(a2))), 2)
+    end,
+    __newindex = function(a1, a2, a3) -- Line: 204
+        error(("Attempt to set Signal::%s (not a valid member)"):format((tostring(a2))), 2)
+    end,
+}
+
+setmetatable(u0, v1)
+
+return u0
+=====FILE ReplicatedStorage.Packages.Seam.Modules.Signal.Connection
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Modules.Signal.Connection
+-- Decompile time: 0.67 ms
+
+local v1 = {}
+v1.__index = v1
+
+function v1.Disconnect(a1) -- Line: 26; types: a1: table
+    if not a1.Connected then
+        return
+    end
+
+    a1.Connected = false
+
+    if a1._Signal._HandlerListHead == a1 then
+        a1._Signal._HandlerListHead = a1._Next
+        return
+    end
+
+    local _HandlerListHead = a1._Signal._HandlerListHead
+
+    while _HandlerListHead do
+        if _HandlerListHead._Next == a1 then
+            break
+        end
+
+        _HandlerListHead = _HandlerListHead._Next
+    end
+
+    if _HandlerListHead then
+        _HandlerListHead._Next = a1._Next
+    end
+end
+
+v1.Destroy = v1.Disconnect
+local v2 = {
+    __index = function(a1, a2) -- Line: 51
+        error(("Attempt to get Connection::%s (not a valid member)"):format((tostring(a2))), 2)
+    end,
+    __newindex = function(a1, a2, a3) -- Line: 54
+        error(("Attempt to set Connection::%s (not a valid member)"):format((tostring(a2))), 2)
+    end,
+}
+
+setmetatable(v1, v2)
+
+return v1
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.States.Computed
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.States.Computed
+-- Decompile time: 2.85 ms
+
+local v1 = {}
+local Modules = script.Parent.Parent.Parent.Modules
+local Batch = require(Modules.Batch)
+local StateManager = require(Modules.StateManager)
+local Trove = require(Modules.Trove)
+local Signal = require(Modules.Signal)
+
+require(Modules.Types)
+
+local Symbol = require(Modules.Symbol)
+require(script.Parent.Value)
+
+local u37 = require(script.Parent.Parent.Utilities.GetValue)
+local IsState = require(script.Parent.Parent.Utilities.IsState)
+local Computed = Symbol.new("Computed")
+
+function v1.__call(a1, a2)
+    -- Line: 24
+    -- upvalues: Trove (val), Signal (val), Symbol (val), IsState (val), u37 (val), Batch (val), StateManager (val)
+    -- types: a1: table, a2: function
+    local u4 = Trove.new()
+    local u7 = Signal.new()
+    local u8 = {}
+    local u9 = nil
+    local u10 = false
+    local u13 = Signal.new()
+    local ComputedInstance = Symbol.new("ComputedInstance")
+    local u18 = false
+    local u19 = nil
+
+    local function CleanupDependencyConnections() -- Line: 36; upvalues: u8 (val)
+        for i, j in u8 do
+            if j.Connected then
+                j:Disconnect()
+            end
+        end
+
+        table.clear(u8)
+    end
+
+    local function RecomputeCore()
+        -- Line: 46
+        -- upvalues: u18 (ref), IsState (upval), u8 (val), u19 (ref), u37 (upval), u9 (ref), a2 (val), u10 (ref)
+        if u18 then
+            return
+        end
+
+        u18 = true
+        local u28 = {}
+        u9 = a2(function(a1) -- Line: 55; upvalues: IsState (upval), u28 (val), u8 (upval), u19 (upval), u37 (upval)
+            if a1 ~= nil and IsState(a1) then
+                u28[a1] = true
+
+                if u8[a1] == nil then
+                    u8[a1] = (a1.Changed:Connect(function() -- Line: 62; upvalues: u19 (upval)
+                        u19()
+                    end))
+                end
+            end
+
+            return u37(a1)
+        end)
+        u10 = true
+        local v1 = nil
+        local v2 = nil
+
+        for i, j in u8, v1, v2 do
+            if not u28[i] then
+                if j.Connected then
+                    j:Disconnect()
+                end
+
+                u8[i] = nil
+            end
+        end
+
+        u18 = false
+    end
+
+    function u19() -- Line: 87; upvalues: RecomputeCore (val), Batch (upval), u7 (val), u9 (ref)
+        RecomputeCore()
+        Batch.Fire(u7, "Value", u9)
+    end
+
+    local function RecomputeSilently() -- Line: 92; upvalues: RecomputeCore (val)
+        RecomputeCore()
+    end
+
+    local u24 = nil
+    local v1 = {
+        Destroy = function() -- Line: 97; upvalues: u8 (val), u4 (val)
+            for i, j in u8 do
+                if j.Connected then
+                    j:Disconnect()
+                end
+            end
+
+            table.clear(u8)
+            u4:Destroy()
+        end,
+    }
+    local v2 = {
+        __call = function(a1, a2, a3)
+            -- Line: 102
+            -- upvalues: u13 (val), u4 (val), StateManager (upval), u10 (ref), RecomputeCore (val), u9 (ref), u24 (ref)
+            -- types: a2: userdata, a3: string
+            u13:Fire(a2)
+
+            u4:Add(
+                (StateManager:AttachStateToObject(
+                    a2,
+                    {
+                        Value = function() -- Line: 106; upvalues: u10 (upval), RecomputeCore (upval), u9 (upval)
+                            if not u10 then
+                                RecomputeCore()
+                            end
+
+                            return u9
+                        end,
+                        PropertyName = a3,
+                    }
+                ))
+            )
+
+            return u24
+        end,
+        __index = function(a1, a2)
+            -- Line: 123
+            -- upvalues: ComputedInstance (val), u10 (ref), RecomputeCore (val), u9 (ref), u7 (val), u13 (val)
+            -- types: a2: string
+            if a2 == "__SEAM_OBJECT" then
+                return ComputedInstance
+            end
+
+            if a2 == "Value" then
+                if not u10 then
+                    RecomputeCore()
+                end
+
+                return u9
+            end
+
+            if a2 == "Changed" then
+                if not u10 then
+                    RecomputeCore()
+                end
+
+                return u7
+            end
+
+            if a2 == "AttachedToInstance" then
+                return u13
+            end
+
+            return nil
+        end,
+    }
+    u24 = (setmetatable(v1, v2))
+
+    return u24
+end
+
+function v1.__index(a1, a2) -- Line: 153; upvalues: Computed (val); types: a1: table, a2: string
+    if a2 == "__SEAM_INDEX" then
+        return Computed
+    end
+
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return true
+    end
+
+    return nil
+end
+
+return (setmetatable(
+    {},
+    v1
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.States.Value
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.States.Value
+-- Decompile time: 3.54 ms
+
+local v1 = {}
+local Modules = script.Parent.Parent.Parent.Modules
+local Batch = require(Modules.Batch)
+local StateManager = require(Modules.StateManager)
+local Trove = require(Modules.Trove)
+local Signal = require(Modules.Signal)
+
+require(Modules.Types)
+
+local IsValueChanged = require(Modules.IsValueChanged)
+local Symbol = require(Modules.Symbol)
+local u30 = Symbol.new("Value")
+
+function v1.__call(a1, a2)
+    -- Line: 28
+    -- upvalues: Trove (val), Signal (val), Symbol (val), IsValueChanged (val), Batch (val), StateManager (val)
+    local u4 = Trove.new()
+    local u7 = Signal.new()
+    local u10 = Signal.new()
+    local Value = Symbol.new("Value")
+    local u15 = false
+    local u19 = if a2 == nil then nil else typeof(a2)
+
+    if u19 == "table" then
+        a2 = table.clone(a2)
+    end
+
+    local function CloneTableToPath(a1) -- Line: 41; upvalues: a2 (ref); types: a1: table?
+        local v1, v2, v3
+
+        if typeof(a2) ~= "table" then
+            error("TableInsert, TableRemove, and TableSet can only be used when Value is a table")
+        end
+
+        if typeof(
+            if a1 == nil then {} else a1
+        ) ~= "table" then
+            error("Path must be a table of keys")
+        end
+
+        local v4 = a2
+        local v5 = table.clone(v4)
+        local v6 = v4
+        v4 = v5
+        local v7 = nil
+        local v8 = nil
+
+        for i, j in v1, v7, v8 do
+            v2 = v6[j]
+
+            if typeof(v2) ~= "table" then
+                error("Path points to a non-table value")
+            end
+
+            v3 = table.clone(v2)
+            v4[j] = v3
+            v6 = v2
+            v4 = v3
+        end
+
+        return v5, v4
+    end
+
+    local function CloneTableToParentPath(a1) -- Line: 73; upvalues: a2 (ref); types: a1: table
+        local v1, v2, v3
+
+        if typeof(a2) ~= "table" then
+            error("TableSet with a path can only be used when Value is a table")
+        end
+
+        if #a1 == 0 then
+            error("Path must contain at least one key")
+        end
+
+        local v4 = a2
+        local v5 = table.clone(v4)
+        local v6 = v4
+        v4 = v5
+        local v7 = #a1 - 1
+        local v8 = a1
+
+        for i = 1, v7 do
+            v1 = v8[i]
+            v2 = v6[v1]
+
+            if typeof(v2) ~= "table" then
+                error("Path points to a non-table value")
+            end
+
+            v3 = table.clone(v2)
+            v4[v1] = v3
+            v6 = v2
+            v4 = v3
+        end
+
+        return v5, v6, v4, v8[#v8]
+    end
+
+    local u29 = nil
+    local v1 = {
+        Destroy = function(a1) -- Line: 111; upvalues: u4 (val)
+            u4:Destroy()
+        end,
+    }
+    local v2 = {
+        __index = function(a1, a2_2)
+            -- Line: 115
+            -- upvalues: Value (val), a2 (ref), u7 (val), u10 (val), CloneTableToPath (val), u29 (ref)
+            -- upvalues: CloneTableToParentPath (val)
+            -- types: a2_2: string
+            if a2_2 == "__SEAM_OBJECT" then
+                return Value
+            end
+
+            if a2_2 == "Value" then
+                return a2
+            end
+
+            if a2_2 == "Changed" then
+                return u7
+            end
+
+            if a2_2 == "AttachedToInstance" then
+                return u10
+            end
+
+            if a2_2 == "TableInsert" then
+                return function(a1, a2, a3)
+                    -- Line: 125
+                    -- upvalues: CloneTableToPath (upval), u29 (upval)
+                    -- types: a3: table?
+                    local v1, v2 = CloneTableToPath(a3)
+                    table.insert(v2, a2)
+
+                    u29.Value = v1
+                end
+            end
+
+            if a2_2 == "TableRemove" then
+                return function(a1, a2, a3)
+                    -- Line: 133
+                    -- upvalues: CloneTableToPath (upval), u29 (upval)
+                    -- types: a2: number, a3: table?
+                    if typeof(a2) ~= "number" then
+                        error("RemovedValueIndex must be a number")
+                    end
+
+                    local v1, v2 = CloneTableToPath(a3)
+                    table.remove(v2, a2)
+
+                    u29.Value = v1
+                end
+            end
+
+            if a2_2 == "TableSet" then
+                return function(a1, a2, a3)
+                    -- Line: 145
+                    -- upvalues: u29 (upval), CloneTableToParentPath (upval)
+                    -- types: a3: table?
+                    local v1, v2, v3, v4
+
+                    if typeof(
+                        if a3 == nil then {} else a3
+                    ) ~= "table" then
+                        error("Path must be a table of keys")
+                    end
+
+                    if #v1 == 0 then
+                        u29.Value = a2
+                        return
+                    end
+
+                    v2, _, v3, v4 = CloneTableToParentPath(v1)
+                    v3[v4] = a2
+                    u29.Value = v2
+                end
+            end
+
+            return nil
+        end,
+        __newindex = function(a1, a2_2, a3)
+            -- Line: 166
+            -- upvalues: u15 (ref), u19 (ref), IsValueChanged (upval), a2 (ref), Batch (upval), u7 (val), u29 (ref)
+            -- upvalues: Value (val)
+            -- types: a2_2: string
+            if a2_2 ~= "Value" then
+                if a2_2 == "__LOCKED" then
+                    if a3 ~= true then
+                        error("Can not unlock values.")
+                        return
+                    end
+
+                    u15 = true
+                    u29:Destroy()
+
+                    return
+                end
+
+                if a2_2 == "__SEAM_OBJECT" then
+                    return Value
+                end
+
+                error("Ran into an unexpected error")
+
+                return
+            end
+
+            if u15 then
+                error("Attempt to modify value when locked.")
+            end
+
+            if u19 == nil then
+                if a3 ~= nil then
+                    u19 = typeof(a3)
+                end
+            elseif a3 ~= nil and (typeof(a3)) ~= u19 then
+                error("Invalid value type! Expected " .. u19 .. ", got " .. typeof(a3))
+            end
+
+            if not IsValueChanged(a2, a3) then
+                return
+            end
+
+            Batch.Fire(u7, "Value", a3)
+        end,
+        __call = function(a1, a2_2, a3)
+            -- Line: 204
+            -- upvalues: a2 (ref), u10 (val), u4 (val), StateManager (upval)
+            -- types: a3: string
+            if not a2_2 or not a3 then
+                return
+            end
+
+            if typeof(a2) ~= "table" or a2 == nil then
+                a2_2[a3] = a2
+            else
+                a2_2[a3] = (table.clone(a2))
+            end
+
+            u10:Fire(a2_2)
+
+            u4:Add(
+                (StateManager:AttachStateToObject(
+                    a2_2,
+                    {
+                        Value = function() -- Line: 222; upvalues: a2 (upval)
+                            if typeof(a2) == "table" and a2 ~= nil then
+                                return table.clone(a2)
+                            end
+
+                            return a2
+                        end,
+                        PropertyName = a3,
+                    }
+                ))
+            )
+        end,
+    }
+    u29 = (setmetatable(v1, v2))
+
+    return u29
+end
+
+function v1.__index(a1, a2) -- Line: 238; upvalues: u30 (val); types: a1: table, a2: string
+    if a2 == "__SEAM_INDEX" then
+        return u30
+    end
+
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return true
+    end
+
+    return nil
+end
+
+return (setmetatable(
+    {},
+    v1
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.States.Animation.Spring
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.States.Animation.Spring
+-- Decompile time: 7.73 ms
+
+local v1 = {}
+local Parent = script.Parent.Parent.Parent
+local Modules = Parent.Parent.Modules
+local Batch = require(Modules.Batch)
+local GetValue = require(Parent.Utilities.GetValue)
+local u17 = require(Modules.StateManager)
+local ValuePacker = require(Modules.ValuePacker)
+local Trove = require(Modules.Trove)
+local Signal = require(Modules.Signal)
+
+require(Modules.Types)
+
+local IsValueChanged = require(Modules.IsValueChanged)
+local Symbol = require(Modules.Symbol)
+local UpdateSignals = require(Modules.UpdateSignals)
+local u42 = Symbol.new("Spring")
+
+local function GetPositionAndVelocity(a1, a2, a3, a4, a5, a6)
+    -- Line: 33
+    -- types: a1: number, a2: number, a3: number, a4: number, a5: number, a6: number
+    local v1, v2, v3, v4
+    local v5 = (os.clock() - a6) * a5
+    local v6 = a4 ^ 2
+
+    if v6 < 1 then
+        v3 = (1 - v6) ^ 0.5
+        v2 = math.exp(-a4 * v5) / v3
+        v4 = v2 * math.cos(v3 * v5)
+        v1 = v2 * math.sin(v3 * v5)
+    elseif v6 ~= 1 then
+        v3 = (v6 - 1) ^ 0.5
+        v4 = (math.exp((-a4 + v3) * v5)) / (2 * v3)
+            + (math.exp((-a4 - v3) * v5)) / (2 * v3)
+        v1 = (math.exp((-a4 + v3) * v5)) / (2 * v3)
+            - (math.exp((-a4 - v3) * v5)) / (2 * v3)
+    else
+        v3 = 1
+        v2 = math.exp(-a4 * v5)
+        v4 = v2
+        v1 = v2 * v5
+    end
+
+    v5 = {v3 * v4 + a4 * v1, 1 - (v3 * v4 + a4 * v1), v1 / a5}
+    v6 = {-a5 * v1, a5 * v1, v3 * v4 - a4 * v1}
+
+    return v5[1] * a1 + v5[2] * a3 + v5[3] * a2, v6[1] * a1 + v6[2] * a3 + v6[3] * a2
+end
+
+local function ConvertValueToUnpackedSprings(a1) -- Line: 83; upvalues: ValuePacker (val)
+    local v1
+    local v2 = ValuePacker.UnpackValue(a1, (typeof(a1)))
+
+    for i, j in v2 do
+        v1 = {Velocity = 0, StartingPosition = j, StartingTime = os.clock(), Target = j}
+        v2[i] = v1
+    end
+
+    return v2
+end
+
+function v1.__call(a1, a2, a3, a4)
+    -- Line: 99
+    -- upvalues: GetValue (val), ConvertValueToUnpackedSprings (val), Trove (val), Signal (val), Symbol (val)
+    -- upvalues: UpdateSignals (val), GetPositionAndVelocity (val), ValuePacker (val), IsValueChanged (val), Batch (val)
+    -- upvalues: u17 (val)
+    local u6 = GetValue(a2)
+    local u9 = typeof(u6)
+    local u12 = ConvertValueToUnpackedSprings(u6)
+    local u15 = Trove.new()
+    local u18 = Signal.new()
+    local u21 = Signal.new()
+    local u22 = u6
+    local u23 = u6
+    local Spring = Symbol.new("Spring")
+    local u28 = false
+    local v1 = UpdateSignals.OnFramePreUpdate:Connect(function()
+        -- Line: 111
+        -- upvalues: u28 (ref), GetValue (upval), a4 (ref), a3 (ref), u12 (ref), GetPositionAndVelocity (upval)
+        -- upvalues: u22 (ref), ValuePacker (upval), u9 (val), IsValueChanged (upval), u23 (ref), Batch (upval)
+        -- upvalues: u21 (val)
+        local Target_2, v1
+
+        if u28 then
+            return
+        end
+
+        local v2 = {}
+        local v3 = GetValue(a4)
+        local v4 = GetValue(a3)
+        local v5 = true
+        local v6 = nil
+        local v7 = nil
+
+        for i, j in u12, v6, v7 do
+            Target_2, v1 = GetPositionAndVelocity(j.StartingPosition, j.Velocity, j.Target, v3, v4, j.StartingTime)
+
+            if (math.abs(Target_2)) <= 0.001 then
+                Target_2 = 0
+            elseif (math.abs(Target_2 - j.Target)) <= 0.001 then
+                Target_2 = j.Target
+            end
+
+            if 0.001 < (math.abs(Target_2 - j.Target)) or 0.001 < (math.abs(v1)) then
+                v5 = false
+            end
+
+            v2[i] = Target_2
+        end
+
+        if v5 then
+            for k, n in u12 do
+                n.StartingPosition = n.Target
+                n.Velocity = 0
+                n.StartingTime = os.clock()
+                v2[k] = n.Target
+            end
+        end
+
+        u22 = ValuePacker.PackValue(v2, u9)
+
+        if IsValueChanged(u23, u22) then
+            Batch.Fire(u21, "Value")
+        end
+
+        u23 = u22
+
+        if v5 then
+            u28 = true
+        end
+    end)
+
+    u15:Add(v1)
+
+    local u38 = nil
+    v1 = {
+        Destroy = function() -- Line: 160; upvalues: u12 (ref), u15 (ref)
+            u12 = nil
+            u15:Destroy()
+
+            u15 = nil
+        end,
+    }
+    local v2 = {
+        __index = function(a1, a2)
+            -- Line: 166
+            -- upvalues: Spring (val), u22 (ref), u12 (ref), GetPositionAndVelocity (upval), GetValue (upval), a4 (ref)
+            -- upvalues: a3 (ref), ValuePacker (upval), u9 (val), u21 (val), u18 (val)
+            -- types: a2: string
+            if a2 == "__SEAM_OBJECT" then
+                return Spring
+            end
+
+            if a2 == "Value" then
+                return u22
+            end
+
+            if a2 == "Velocity" then
+                local v1
+                local v2 = {}
+
+                for i, j in u12 do
+                    _, v1 = GetPositionAndVelocity(j.StartingPosition, j.Velocity, j.Target, GetValue(a4), GetValue(a3), j.StartingTime)
+                    v2[i] = v1
+                end
+
+                return ValuePacker.PackValue(v2, u9)
+            end
+
+            if a2 == "Changed" then
+                return u21
+            end
+
+            if a2 == "AttachedToInstance" then
+                return u18
+            end
+
+            if a2 == "Speed" then
+                return a3
+            end
+
+            if a2 == "Dampening" then
+                return a4
+            end
+
+            return nil
+        end,
+        __newindex = function(a1, a2, a3_2)
+            -- Line: 194
+            -- upvalues: u28 (ref), u6 (ref), GetValue (upval), ValuePacker (upval), u9 (val), u12 (ref)
+            -- upvalues: GetPositionAndVelocity (upval), a4 (ref), a3 (ref)
+            -- types: a2: string
+            local v1, v2, v3
+
+            if a2 == "Target" then
+                u28 = false
+                u6 = GetValue(a3_2)
+                v2 = ValuePacker.UnpackValue(u6, u9)
+
+                for m, i5 in u12 do
+                    v3, v1 = GetPositionAndVelocity(i5.StartingPosition, i5.Velocity, i5.Target, GetValue(a4), GetValue(a3), i5.StartingTime)
+                    i5.StartingPosition = v3
+                    i5.Velocity = v1
+                    i5.StartingTime = os.clock()
+                    i5.Target = v2[m]
+                end
+
+                return
+            end
+
+            if a2 == "Value" then
+                u28 = false
+                v2 = ValuePacker.UnpackValue(a3_2, u9)
+
+                for k, n in u12 do
+                    _, v1 = GetPositionAndVelocity(n.StartingPosition, n.Velocity, n.Target, GetValue(a4), GetValue(a3), n.StartingTime)
+                    n.StartingPosition = v2[k]
+                    n.Velocity = v1
+                    n.StartingTime = os.clock()
+                end
+
+                return
+            end
+
+            if a2 == "Dampening" then
+                u28 = false
+                a4 = a3_2
+
+                return
+            end
+
+            if a2 == "Speed" then
+                u28 = false
+                a3 = a3_2
+
+                return
+            end
+
+            if a2 == "Velocity" then
+                u28 = false
+                v2 = ValuePacker.UnpackValue(a3_2, u9)
+
+                for i, j in u12 do
+                    v3 = GetPositionAndVelocity(j.StartingPosition, j.Velocity, j.Target, GetValue(a4), GetValue(a3), j.StartingTime)
+                    j.Velocity = v2[i]
+                    j.StartingPosition = v3
+                    j.StartingTime = os.clock()
+                end
+            end
+        end,
+        __call = function(a1, a2, a3)
+            -- Line: 240
+            -- upvalues: u18 (val), u15 (ref), u17 (upval), Batch (upval), u21 (val), u38 (ref)
+            -- types: a3: string
+            u18:Fire(a2)
+
+            u15:Add(
+                (u17:AttachStateToObject(
+                    a2,
+                    {
+                        Value = function() -- Line: 244; upvalues: Batch (upval), u21 (upval), a1 (val)
+                            Batch.Fire(u21, "Value")
+                            return a1.Value
+                        end,
+                        PropertyName = a3,
+                    }
+                ))
+            )
+
+            return u38
+        end,
+    }
+    u38 = setmetatable(v1, v2)
+
+    if typeof(a2) == "table" and a2.__SEAM_OBJECT then
+        a2(u38, "Target")
+    end
+
+    return u38
+end
+
+function v1.__index(a1, a2) -- Line: 263; upvalues: u42 (val); types: a1: table, a2: string
+    if a2 == "__SEAM_OBJECT" then
+        return u42
+    end
+
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return true
+    end
+
+    return nil
+end
+
+return (setmetatable(
+    {},
+    v1
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.States.Animation.Tween
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.States.Animation.Tween
+-- Decompile time: 3.79 ms
+
+local v1 = {}
+local TweenService = game:GetService("TweenService")
+local Parent = script.Parent.Parent.Parent
+local Modules = Parent.Parent.Modules
+local Batch = require(Modules.Batch)
+local GetValue = require(Parent.Utilities.GetValue)
+local u22 = require(Modules.StateManager)
+local ValuePacker = require(Modules.ValuePacker)
+local Trove = require(Modules.Trove)
+local Signal = require(Modules.Signal)
+
+require(Modules.Types)
+
+local IsValueChanged = require(Modules.IsValueChanged)
+local Symbol = require(Modules.Symbol)
+local UpdateSignals = require(Modules.UpdateSignals)
+local u47 = Symbol.new("Tween")
+
+local function ConvertValueToUnpackedTweens(a1) -- Line: 35; upvalues: ValuePacker (val)
+    local v1
+    local v2 = ValuePacker.UnpackValue(a1, (typeof(a1)))
+
+    for i, j in v2 do
+        v1 = {Position0 = j, Position1 = j, Tick0 = os.clock()}
+        v2[i] = v1
+    end
+
+    return v2
+end
+
+local function GetTweenPosition(a1, a2) -- Line: 46; upvalues: TweenService (val); types: a2: userdata
+    local v1 = math.clamp((os.clock() - a1.Tick0) / a2.Time, 0, 1)
+    local Value = TweenService:GetValue(v1, a2.EasingStyle, a2.EasingDirection)
+    local Position0_2 = a1.Position0 + (a1.Position1 - a1.Position0) * Value
+
+    if (math.abs(Position0_2)) <= 0.001 then
+        Position0_2 = 0
+    elseif (math.abs(Position0_2 - a1.Position0)) <= 0.001 then
+        Position0_2 = a1.Position0
+    end
+
+    return Position0_2, v1
+end
+
+function v1.__call(a1, a2, a3)
+    -- Line: 60
+    -- upvalues: GetValue (val), ConvertValueToUnpackedTweens (val), Trove (val), Signal (val), Symbol (val)
+    -- upvalues: UpdateSignals (val), GetTweenPosition (val), ValuePacker (val), IsValueChanged (val), Batch (val)
+    -- upvalues: u22 (val)
+    local u5 = GetValue(a2)
+    local u8 = typeof(u5)
+    local u11 = ConvertValueToUnpackedTweens(u5)
+    local u14 = Trove.new()
+    local u17 = Signal.new()
+    local u20 = Signal.new()
+    local u21 = u5
+    local u22_2 = u5
+    local Tween = Symbol.new("Tween")
+    local u27 = false
+    local v1 = UpdateSignals.OnFramePreUpdate:Connect(function()
+        -- Line: 72
+        -- upvalues: u27 (ref), GetValue (upval), a3 (ref), u11 (ref), GetTweenPosition (upval), u21 (ref)
+        -- upvalues: ValuePacker (upval), u8 (val), IsValueChanged (upval), u22_2 (ref), Batch (upval), u20 (val)
+        local v1, v2
+
+        if u27 then
+            return
+        end
+
+        local v3 = {}
+        local v4 = GetValue(a3)
+        local v5 = true
+        local v6 = nil
+        local v7 = nil
+
+        for i, j in u11, v6, v7 do
+            v1, v2 = GetTweenPosition(j, v4)
+
+            if v2 < 1 or 0.001 < (math.abs(v1 - j.Position1)) then
+                v5 = false
+            end
+
+            v3[i] = v1
+        end
+
+        u21 = ValuePacker.PackValue(v3, u8)
+
+        if IsValueChanged(u22_2, u21) then
+            Batch.Fire(u20, "Value")
+        end
+
+        u22_2 = u21
+
+        if v5 then
+            u27 = true
+        end
+    end)
+
+    u14:Add(v1)
+
+    local u37 = nil
+    v1 = {
+        Destroy = function() -- Line: 105; upvalues: u11 (ref), u14 (ref)
+            u11 = nil
+            u14:Destroy()
+
+            u14 = nil
+        end,
+    }
+    local v2 = {
+        __index = function(a1, a2)
+            -- Line: 111
+            -- upvalues: Tween (val), u21 (ref), u20 (val), u17 (val), a3 (ref)
+            -- types: a2: string
+            if a2 == "__SEAM_OBJECT" then
+                return Tween
+            end
+
+            if a2 == "Value" then
+                return u21
+            end
+
+            if a2 == "Changed" then
+                return u20
+            end
+
+            if a2 == "AttachedToInstance" then
+                return u17
+            end
+
+            if a2 == "TweenInfo" then
+                return a3
+            end
+
+            return nil
+        end,
+        __newindex = function(a1, a2, a3_2)
+            -- Line: 127
+            -- upvalues: u27 (ref), u5 (ref), GetValue (upval), a3 (ref), ValuePacker (upval), u8 (val), u11 (ref)
+            -- upvalues: GetTweenPosition (upval)
+            -- types: a2: string
+            local v1
+
+            if a2 == "Target" then
+                u27 = false
+                u5 = GetValue(a3_2)
+                v1 = GetValue(a3)
+                local v2 = ValuePacker.UnpackValue(u5, u8)
+
+                for k, n in u11 do
+                    n.Position0 = GetTweenPosition(n, v1)
+                    n.Position1 = v2[k]
+                    n.Tick0 = os.clock()
+                end
+
+                return
+            end
+
+            if a2 ~= "Value" then
+                if a2 == "TweenInfo" then
+                    u27 = false
+                    a3 = a3_2
+                end
+
+                return
+            end
+
+            u27 = false
+            v1 = ValuePacker.UnpackValue(a3_2, u8)
+
+            for i, j in u11 do
+                j.Position0 = v1[i]
+                j.Position1 = v1[i]
+                j.Tick0 = os.clock()
+            end
+        end,
+        __call = function(a1, a2, a3) -- Line: 156; upvalues: u17 (val), u14 (ref), u22 (upval), u37 (ref); types: a3: string
+            u17:Fire(a2)
+
+            u14:Add(
+                (u22:AttachStateToObject(
+                    a2,
+                    {
+                        Value = function() -- Line: 160; upvalues: a1 (val)
+                            return a1.Value
+                        end,
+                        PropertyName = a3,
+                    }
+                ))
+            )
+
+            return u37
+        end,
+    }
+    u37 = setmetatable(v1, v2)
+
+    if typeof(a2) == "table" and a2.__SEAM_OBJECT then
+        a2(u37, "Target")
+    end
+
+    return u37
+end
+
+function v1.__index(a1, a2) -- Line: 178; upvalues: u47 (val); types: a1: table, a2: string
+    if a2 == "__SEAM_OBJECT" then
+        return u47
+    end
+
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return true
+    end
+
+    return nil
+end
+
+return (setmetatable(
+    {},
+    v1
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.States.Rendered
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.States.Rendered
+-- Decompile time: 1.65 ms
+
+local v1 = {}
+local Modules = script.Parent.Parent.Parent.Modules
+local Batch = require(Modules.Batch)
+local StateManager = require(Modules.StateManager)
+local Trove = require(Modules.Trove)
+local Signal = require(Modules.Signal)
+
+require(Modules.Types)
+
+local Symbol = require(Modules.Symbol)
+local UpdateSignals = require(Modules.UpdateSignals)
+local u30 = Symbol.new("Rendered")
+
+function v1.__call(a1, a2)
+    -- Line: 22
+    -- upvalues: Trove (val), Signal (val), Symbol (val), UpdateSignals (val), Batch (val), StateManager (val)
+    -- types: a1: table, a2: function
+    local u4 = Trove.new()
+    local u7 = Signal.new()
+    local u10 = Signal.new()
+    local RenderedInstance = Symbol.new("RenderedInstance")
+    local u15 = nil
+    local u16 = false
+    local u18 = os.clock()
+
+    local function v1() -- Line: 32; upvalues: u18 (ref), a2 (val)
+        local v1 = os.clock() - u18
+        u18 = os.clock()
+
+        return a2(v1)
+    end
+
+    u4:Add(
+        (UpdateSignals.OnFramePreUpdate:Connect(function()
+            -- Line: 39
+            -- upvalues: u15 (ref), u18 (ref), a2 (val), u16 (ref), Batch (upval), u7 (val)
+            local v1 = os.clock() - u18
+            u18 = os.clock()
+            u15 = a2(v1)
+            u16 = true
+
+            Batch.Fire(u7, "Value", u15)
+        end))
+    )
+
+    local u29 = nil
+    local v2 = {
+        Destroy = function() -- Line: 46; upvalues: u4 (val)
+            u4:Destroy()
+        end,
+    }
+    local v3 = {
+        __call = function(a1, a2, a3)
+            -- Line: 50
+            -- upvalues: u10 (val), u4 (val), StateManager (upval), u29 (ref)
+            -- types: a2: userdata, a3: string
+            u10:Fire(a2)
+
+            u4:Add(
+                (StateManager:AttachStateToObject(
+                    a2,
+                    {
+                        Value = function() -- Line: 54; upvalues: a1 (val)
+                            return a1.Value
+                        end,
+                        PropertyName = a3,
+                    }
+                ))
+            )
+
+            return u29
+        end,
+        __index = function(a1, a2_2)
+            -- Line: 63
+            -- upvalues: RenderedInstance (val), u16 (ref), u15 (ref), u18 (ref), a2 (val), u7 (val), u10 (val)
+            -- types: a2_2: string
+            if a2_2 == "__SEAM_OBJECT" then
+                return RenderedInstance
+            end
+
+            if a2_2 ~= "Value" then
+                if a2_2 == "Changed" then
+                    return u7
+                end
+
+                if a2_2 == "AttachedToInstance" then
+                    return u10
+                end
+
+                return nil
+            end
+
+            if not u16 then
+                local v1 = os.clock() - u18
+                u18 = os.clock()
+                u15 = a2(v1)
+                u16 = true
+            end
+
+            return u15
+        end,
+    }
+    u29 = (setmetatable(v2, v3))
+
+    return u29
+end
+
+function v1.__index(a1, a2) -- Line: 86; upvalues: u30 (val); types: a1: table, a2: string
+    if a2 == "__SEAM_INDEX" then
+        return u30
+    end
+
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return true
+    end
+
+    return nil
+end
+
+return (setmetatable(
+    {},
+    v1
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.Declarations.New
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.Declarations.New
+-- Decompile time: 1.31 ms
+
+local v1 = {}
+local Modules = script.Parent.Parent.Parent.Modules
+local Symbol = require(Modules.Symbol)
+local CreateDeepTraceback = require(Modules.CreateDeepTraceback)
+
+require(script.Parent.Parent.Memory.Scope)
+
+local u25 = require(script.Parent.Children)
+local New = Symbol.new("New")
+
+function v1.__call(a1, a2, a3, a4)
+    -- Line: 18
+    -- upvalues: CreateDeepTraceback (val), u25 (val)
+    -- types: a1: table, a3: table
+    local v1 = nil
+
+    if typeof(a2) == "Instance" then
+        v1 = a2
+    elseif typeof(a2) == "string" then
+        v1 = Instance.new(a2)
+    elseif typeof(a2) ~= "table" or not a2.__SEAM_COMPONENT then
+        error((("Invalid class type! Expected string or instance, got %*: %*"):format(typeof(a2), (CreateDeepTraceback()))))
+    else
+        v1 = nil
+    end
+
+    if not v1 then
+        return (a2(a4, a3))
+    end
+
+    for i, j in a3 do
+        if typeof(i) ~= "table" then
+            if typeof(i) == "number" then
+                u25(v1, j)
+            elseif typeof(j) ~= "table" then
+                v1[i] = j
+            elseif not j.__SEAM_OBJECT then
+                error((("Invalid property type! Expected Seam object or string, got table: %*"):format((CreateDeepTraceback()))))
+            else
+                j(v1, i)
+            end
+        elseif not i.__SEAM_INDEX then
+            error((("Object hydration recieved invalid index type! Expected Seam object or string, got table (%*); %*"):format(v1:GetFullName(), (CreateDeepTraceback()))))
+        else
+            i(v1, j)
+        end
+    end
+
+    return v1
+end
+
+function v1.__index(a1, a2) -- Line: 66; upvalues: New (val); types: a1: table, a2: string
+    if a2 == "__SEAM_OBJECT" then
+        return New
+    end
+
+    if a2 == "__SEAM_CAN_BE_SCOPED" then
+        return true
+    end
+
+    return nil
+end
+
+return (setmetatable(
+    {},
+    v1
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.Connections.OnEvent
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.Connections.OnEvent
+-- Decompile time: 0.62 ms
+
+return (setmetatable(
+    {},
+    {
+        __call = function(a1, a2) -- Line: 8; types: a1: table, a2: string
+            local u2 = nil
+            return (setmetatable(
+                {
+                    Destroy = function() -- Line: 12; upvalues: u2 (ref)
+                        if u2 and u2.Connected then
+                            u2:Disconnect()
+                        end
+                    end,
+                },
+                {
+                    __call = function(a1, a2_2, a3)
+                        -- Line: 18
+                        -- upvalues: u2 (ref), a2 (val)
+                        -- types: a2_2: userdata, a3: function
+                        if u2 then
+                            return
+                        end
+
+                        u2 = a2_2[a2]:Connect(a3)
+
+                        return u2
+                    end,
+                    __index = function(a1, a2) -- Line: 30; types: a2: string
+                        if a2 == "__SEAM_INDEX" then
+                            return "OnEvent"
+                        end
+
+                        return nil
+                    end,
+                }
+            ))
+        end,
+        __index = function(a1, a2) -- Line: 42; types: a1: table, a2: string
+            if a2 == "__SEAM_CAN_BE_SCOPED" then
+                return true
+            end
+
+            return nil
+        end,
+    }
+))
+=====FILE ReplicatedStorage.Packages.Seam.Constructors.Declarations.FollowProperty
+-- Script path: game:GetService("ReplicatedStorage").Packages.Seam.Constructors.Declarations.FollowProperty
+-- Decompile time: 1.64 ms
+
+local v1 = {}
+local Modules = script.Parent.Parent.Parent.Modules
+
+require(Modules.Types)
+
+local u15 = require(Modules.Symbol).new("FollowProperty")
+
+function v1.__call(a1, a2) -- Line: 16; upvalues: u15 (val); types: a1: table, a2: string
+    local u5 = setmetatable(
+        {},
+        {__mode = "k"}
+    )
+
+    local function CleanupObjectConnection(a1) -- Line: 19; upvalues: u5 (val); types: a1: userdata
+        local v1 = u5[a1]
+
+        if v1 == nil then
+            return
+        end
+
+        if v1.PropertyConnection ~= nil and v1.PropertyConnection.Connected then
+            v1.PropertyConnection:Disconnect()
+        end
+
+        if v1.DestroyingConnection ~= nil and v1.DestroyingConnection.Connected then
+            v1.DestroyingConnection:Disconnect()
+        end
+
+        u5[a1] = nil
+    end
+
+    return (setmetatable(
+        {
+            Destroy = function() -- Line: 38; upvalues: u5 (val)
+                local v1
+                local v2 = nil
+                local v3 = nil
+
+                for i in u5, v2, v3 do
+                    v1 = u5[i]
+
+                    if v1 ~= nil then
+                        if v1.PropertyConnection ~= nil and v1.PropertyConnection.Connected then
+                            v1.PropertyConnection:Disconnect()
+                        end
+
+                        if v1.DestroyingConnection ~= nil and v1.DestroyingConnection.Connected then
+                            v1.DestroyingConnection:Disconnect()
+                        end
+
+                        u5[i] = nil
+                    end
+                end
+            end,
+        },
+        {
+            __call = function(a1, a2_2, a3) -- Line: 44; upvalues: u5 (val), a2 (val); types: a2_2: userdata
+                local v1 = u5[a2_2]
+
+                if v1 ~= nil then
+                    if v1.PropertyConnection ~= nil and v1.PropertyConnection.Connected then
+                        v1.PropertyConnection:Disconnect()
+                    end
+
+                    if v1.DestroyingConnection ~= nil and v1.DestroyingConnection.Connected then
+                        v1.DestroyingConnection:Disconnect()
+                    end
+
+                    u5[a2_2] = nil
+                end
+
+                v1 = (a2_2:GetPropertyChangedSignal(a2)):Connect(function()
+                    -- Line: 48
+                    -- upvalues: a2_2 (val), a2 (upval), a3 (val)
+                    if a2_2[a2] ~= a3.Value then
+                        a3.Value = a2_2[a2]
+                    end
+
+                    a3.Value = a2_2[a2]
+                end)
+                local v2 = a2_2.Destroying:Connect(function() -- Line: 56; upvalues: a2_2 (val), u5 (upval)
+                    local v1 = a2_2
+                    local v2 = u5[v1]
+
+                    if v2 == nil then
+                        return
+                    end
+
+                    if v2.PropertyConnection ~= nil and v2.PropertyConnection.Connected then
+                        v2.PropertyConnection:Disconnect()
+                    end
+
+                    if v2.DestroyingConnection ~= nil and v2.DestroyingConnection.Connected then
+                        v2.DestroyingConnection:Disconnect()
+                    end
+
+                    u5[v1] = nil
+                end)
+                u5[a2_2] = {PropertyConnection = v1, DestroyingConnection = v2}
+            end,
+            __index = function(a1, a2) -- Line: 66; upvalues: u15 (upval); types: a2: string
+                if a2 == "__SEAM_INDEX" then
+                    return u15
+                end
+
+                if a2 == "__SEAM_CAN_BE_SCOPED" then
+                    return false
+                end
+
+                return nil
+            end,
+        }
+    ))
+end
+
+return (setmetatable(
+    {},
+    v1
+))
