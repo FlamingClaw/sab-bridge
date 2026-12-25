@@ -1,0 +1,4 @@
+#1798204915790 o_oFlame3 OK in 0.06s
+o_oFlame3	07:22:01	v104	hot patched:	true	tail	false	GP	nil	fin	12	gl	0	cur	glaze	want	glaze	waxing	23
+stack glazed	28	Golden=7 Brûlée=2 Choco=19	150	150
+ends	4 166 188 215 259 296 364 416 448 493 635 746 759 816 863 931 947 1154 1654 1716 1723 6766 8601
