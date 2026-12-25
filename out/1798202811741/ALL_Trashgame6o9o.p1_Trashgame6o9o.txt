@@ -1,0 +1,42 @@
+===== Trashgame6o9o =====
+Trashgame6o9o 06:46:55 v102 GP
+ A PetSocialWax 0.35000000000000003
+ A WaxHelpWasOff false
+ A PetLongWax 0
+ A PetGlazeBonus 0
+ A GoldenPulls 0
+ A WaxingCount 12
+ A GuildUpGlaze 0.02
+ A LimitedRerollReady false
+ A WaxStations 24
+ A PetWaxSpeed 0
+ A GuildUpWax 0.04
+ A GlazeCharges 1
+ A WaxLongest 37800
+ A PetGlazeUp 0
+ A WaxHelpOff false
+ teams farm | full | glaze | wax
+ ST 1 PourFull=true,PourEnd=1798207840.225071,PourOwner=8027318236,PourId=1d178474fa2b,HasSquishy=true,Helpers=5507762954,8024437793,4893404409,Unlocked=true,PourLong=true PH TimerGui:BillboardGui[83:46]-,FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 6 PourFull=true,PourEnd=1798208103.5954416,PourOwner=8027318236,PourId=415a6d495148,HasSquishy=true,Helpers=4893404409,8024437793,471277440,Unlocked=true,PourLong=true PH FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,TimerGui:BillboardGui[88:09]-,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 4 PourFull=true,PourEnd=1798207854.7806268,PourOwner=8027318236,PourId=cd8c8148b29c,HasSquishy=true,Helpers=5507762954,471277440,8024437793,Unlocked=true,PourLong=true PH FinishWaxAttachment:Attachment,TimerGui:BillboardGui[84:00]-,PitcherDefault:Attachment,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 5 PourFull=true,PourEnd=1798208000.1139598,PourOwner=8027318236,PourId=d95f3e97de5d,HasSquishy=true,Helpers=5507762954,4893404409,471277440,Unlocked=true,PourLong=true PH PitcherDefault:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,TimerGui:BillboardGui[86:26]-,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 3 PourFull=true,PourEnd=1798221314.0398865,PourOwner=8027318236,PourId=f713e7f178d0,HasSquishy=true,Helpers=5507762954,471277440,4893404409,Unlocked=true,PourLong=true PH FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PitcherDefault:Attachment,TimerGui:BillboardGui[308:20]-,PlacePrompt:ProximityPrompt,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 2 PourFull=true,PourEnd=1798221306.6324787,PourOwner=8027318236,PourId=40cd041295c4,HasSquishy=true,Helpers=8024437793,471277440,5507762954,Unlocked=true,PourLong=true PH PitcherDefault:Attachment,TimerGui:BillboardGui[308:12]-,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 7 PourOwner=8027318236,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798207977.373219,HasSquishy=true,Helpers=471277440,4893404409,5507762954,PourLong=true,PourId=d34ad080f444 PH PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,TimerGui:BillboardGui[86:03]-,FinishWaxAttachment:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 8 PourOwner=8027318236,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798207847.373219,HasSquishy=true,Helpers=4893404409,8024437793,471277440,PourLong=true,PourId=808cc7da183a PH PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,TimerGui:BillboardGui[83:53]-,FinishWaxAttachment:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 9 PourOwner=8027318236,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798221588.5954416,HasSquishy=true,Helpers=471277440,5507762954,720728579,PourLong=true,PourId=aa0a8e32c508 PH TimerGui:BillboardGui[312:54]-,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 10 PourOwner=8027318236,OnDeck=true,Unlocked=true,PourFull=true,HasSquishy=true,Helpers=5507762954,471277440,4893404409,PourEnd=1798221319.965812,PourLong=true,PourId=97a149493c60 PH TimerGui:BillboardGui[308:25]-,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment,PitcherDefault:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 11 HasSquishy=false,Unlocked=true,OnDeck=true PH FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui[00:00]-,PitcherDefault:Attachment
+ ST 12 PourOwner=8027318236,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798221627.0769231,HasSquishy=true,Helpers=5507762954,720728579,471277440,PourLong=true,PourId=9fa5588c1caf PH PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,TimerGui:BillboardGui[313:33]-,FinishWaxAttachment:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 13 HasSquishy=false,Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[00:00]-,PlacePrompt:ProximityPrompt,PitcherDefault:Attachment,FinishWaxAttachment:Attachment,PitcherPouring:Attachment
+ ST 14 PourOwner=8027318236,OnDeck=true,Unlocked=true,PourFull=true,PourEnd=1798221445.5213678,HasSquishy=true,Helpers=4893404409,5507762954,471277440,PourLong=true,PourId=c29a576bf6ab PH PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,TimerGui:BillboardGui[310:31]-,PitcherPouring:Attachment,PitcherDefault:Attachment,FrostedAnimalCookieButter:Model{RBX_ReimportId=9bb9dcb3-d62e-407f-a2ec-9cd85b10efd1}{HasEditableMesh=true}{LocalToppings=true}{HasWax=true}
+ ST 15 Unlocked=true,OnDeck=true PH PlacePrompt:ProximityPrompt,TimerGui:BillboardGui[0:59]-,PitcherPouring:Attachment,PitcherDefault:Attachment,FinishWaxAttachment:Attachment
+ ST 16 HasSquishy=false,Unlocked=true,OnDeck=true PH PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherPouring:Attachment,PitcherDefault:Attachment,TimerGui:BillboardGui[00:00]-
+ ST 17 Unlocked=true,OnDeck=true PH PlacePrompt:ProximityPrompt,TimerGui:BillboardGui[0:59]-,PitcherPouring:Attachment,FinishWaxAttachment:Attachment,PitcherDefault:Attachment
+ ST 18 Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,TimerGui:BillboardGui[0:59]-,FinishWaxAttachment:Attachment,PitcherDefault:Attachment
+ ST 19 Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,TimerGui:BillboardGui[0:59]-,PitcherDefault:Attachment
+ ST 20 HasSquishy=false,Unlocked=true,OnDeck=true PH PitcherPouring:Attachment,TimerGui:BillboardGui[00:00]-,PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,PitcherDefault:Attachment
+ ST 21 Unlocked=true,OnDeck=true PH PlacePrompt:ProximityPrompt,FinishWaxAttachment:Attachment,TimerGui:BillboardGui[0:59]-,PitcherDefault:Attachment,PitcherPouring:Attachment
+ ST 22 Unlocked=true,OnDeck=true PH FinishWaxAttachment:Attachment,TimerGui:BillboardGui[0:59]-,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment
+ ST 23 Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[0:59]-,PitcherDefault:Attachment,FinishWaxAttachment:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment
+ ST 24 Unlocked=true,OnDeck=true PH TimerGui:BillboardGui[0:59]-,FinishWaxAttachment:Attachment,PitcherDefault:Attachment,PlacePrompt:ProximityPrompt,PitcherPouring:Attachment
