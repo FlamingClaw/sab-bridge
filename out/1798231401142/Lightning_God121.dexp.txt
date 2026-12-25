@@ -1,0 +1,66 @@
+0s start inv=816 [DubaiButter/=2 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=6 SpicyButter/=7 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1] stack=150 best=91 cheapInStack=0
+8s held -> CookieButter
+9s held -> nil
+9s placed CookieButter on 12: left 901s long=true busy=3 pulls=583
+9s helpers CookieButter 12 =  left 901
+18s helpers CookieButter 12 = 5507762954 left 526
+18s helpers CookieButter 12 = 5507762954,8027318236 left 393
+18s helpers CookieButter 12 = 5507762954,8027318236,4893404409 left 260
+24s held -> DubaiButter
+26s held -> nil
+26s placed DubaiButter on 9: left 900s long=true busy=5 pulls=592
+26s helpers DubaiButter 9 =  left 900
+35s held -> CookieButter
+35s helpers DubaiButter 9 = 471277440 left 709
+36s helpers DubaiButter 9 = 471277440,5507762954 left 528
+36s helpers DubaiButter 9 = 471277440,5507762954,8027318236 left 348
+36s held -> nil
+36s placed CookieButter on 11: left 900s long=true busy=4 pulls=597
+36s helpers CookieButter 11 =  left 900
+37s helpers CookieButter 11 = 471277440 left 719
+37s helpers CookieButter 11 = 471277440,8024437793 left 399
+38s helpers CookieButter 11 = 471277440,8024437793,5507762954 left 265
+41s held -> SpicyButter
+43s held -> nil
+43s placed SpicyButter on 16: left 900s long=true busy=1 pulls=599
+43s helpers SpicyButter 16 =  left 900
+49s held -> DubaiButter
+50s held -> nil
+50s placed DubaiButter on 18: left 901s long=true busy=1 pulls=602
+50s helpers DubaiButter 18 =  left 901
+54s helpers SpicyButter 16 = 4893404409 left 524
+55s helpers SpicyButter 16 = 4893404409,471277440 left 390
+55s helpers SpicyButter 16 = 4893404409,471277440,8024437793 left 257
+56s helpers DubaiButter 18 = 5507762954 left 529
+57s helpers DubaiButter 18 = 5507762954,471277440 left 395
+57s helpers DubaiButter 18 = 5507762954,471277440,4893404409 left 262
+59s held -> SpicyButter
+61s held -> nil
+61s placed SpicyButter on 15: left 900s long=true busy=3 pulls=607
+61s helpers SpicyButter 15 =  left 900
+66s held -> BlossomButter
+67s held -> nil
+67s placed BlossomButter on 20: left 1335s long=true busy=1 pulls=609
+67s helpers BlossomButter 20 =  left 1335
+75s helpers BlossomButter 20 = 5507762954 left 1194
+75s helpers SpicyButter 15 = 4893404409 left 520
+75s helpers BlossomButter 20 = 5507762954,471277440 left 1061
+76s helpers BlossomButter 20 = 5507762954,471277440,8024437793 left 927
+77s helpers SpicyButter 15 = 4893404409,471277440 left 385
+78s helpers SpicyButter 15 = 4893404409,471277440,5507762954 left 339
+78s held -> SpicyButter
+80s held -> nil
+80s placed SpicyButter on 17: left 900s long=true busy=3 pulls=616
+80s helpers SpicyButter 17 =  left 900
+80s targets off
+80s helpers SpicyButter 17 = 5507762954 left 720
+93s helpers SpicyButter 17 = 5507762954,4893404409 left 388
+94s helpers SpicyButter 17 = 5507762954,4893404409,471277440 left 254
+290s finished CookieButter on 12 after 281s helpers 5507762954,8027318236,4893404409 | inv=816 [DubaiButter/=2 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=6 SpicyButter/=7 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1] stack=150 best=91 cheapInStack=0
+309s finished DubaiButter on 9 after 283s helpers 471277440,5507762954,8027318236 | inv=817 [DubaiButter/=2 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=7 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1] stack=150 best=91 cheapInStack=0
+322s finished CookieButter on 11 after 286s helpers 471277440,8024437793,5507762954 | inv=818 [DubaiButter/=3 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=7 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1] stack=150 best=91 cheapInStack=0
+331s finished SpicyButter on 16 after 288s helpers 4893404409,471277440,8024437793 | inv=819 [DubaiButter/=3 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=7 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1 CookieButter/Brûlée=1] stack=150 best=91 cheapInStack=0
+340s finished DubaiButter on 18 after 290s helpers 5507762954,471277440,4893404409 | inv=820 [DubaiButter/=3 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=8 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1 CookieButter/Brûlée=1] stack=150 best=91 cheapInStack=0
+352s finished SpicyButter on 15 after 291s helpers 4893404409,471277440,5507762954 | inv=821 [DubaiButter/=4 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=8 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1 CookieButter/Brûlée=1] stack=150 best=91 cheapInStack=0
+375s finished SpicyButter on 17 after 295s helpers 5507762954,4893404409,471277440 | inv=822 [DubaiButter/=4 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=9 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1 CookieButter/Brûlée=1] stack=150 best=91 cheapInStack=0
+421s end inv=823 [DubaiButter/=4 GummyButter/=2 BlossomButter/=3 TanghuluButter/=8 CookieButter/=7 SpicyButter/=10 SpicyButter/Golden=1 DubaiButter/Golden=1 CookieButter/Golden=1 BlossomButter/Golden=1 CookieButter/Brûlée=1] stack=150 best=91 cheapInStack=0
