@@ -1,0 +1,2 @@
+#1798204519272 PINKYSAYSG OK in 0.00s
+disabled	1	rolls attr	AutoRollStop=Sleepover PetRollSpeed=0.6 AtOwnRoller=true AutoRollFree=true AutoRollOn=false PetPullCount=189582 GoldenPulls=0 AutoRollRules= AutoRoll=false PetCratePulls=9 PetExtraRolls=0
