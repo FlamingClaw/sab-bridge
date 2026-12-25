@@ -1,7 +1,15 @@
---id:1798205388128
---to:trashgame6o9
-local E = getgenv().INC_EP
-local n, g, s = E.count()
-local LP = game:GetService("Players").LocalPlayer
-local O = getgenv().INC_OBS
-print(B.me, "arm", E.arm, ("%ds"):format(os.clock() - E.t0), "alive", tostring(E.alive), "placed", E.place, "finished", E.fin, "stored", E.n0, "->", n, "glazed", E.g0, "->", g, s, "|", table.concat(E.log, " "), "| waxing", LP:GetAttribute("WaxingCount"), "held", tostring(LP:GetAttribute("SquishyEquipped")), "S.running", tostring(getgenv().SAB.S.running), "obs", O and #O.place, "pulls", LP:GetAttribute("PetPullCount"), "pad", tostring(getgenv().SAB_TEAM.padName and getgenv().SAB_TEAM.padName()), "camp", tostring(LP:GetAttribute("CampfireBoost")), "open", tostring(E.open), "want", tostring(getgenv().SAB.IX.want("cookie")), tostring(getgenv().SAB.IX.want("popcorn")), "mode", tostring(getgenv().SAB_TEAM.mode))
+--id:1798205417985
+--to:Lightning_God121
+local G = getgenv()
+local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
+task.spawn(function()
+  task.wait(d)
+  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/f61da7386619c399e92c59e97ce4290d394b5932/"
+  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
+  G.R96 = "start"
+  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
+  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
+end)
+print(B.me, "reload queued in", d)
