@@ -674,3 +674,9 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - USER'S DECISIONS open (dev/pending): derbywax.diff (cheap Legendaries on idle stations, breaks best-only), finish_wax.diff (270 Guild Points,
   prompt becomes Robux without a free one), phone alerts, night FPS 10, best butters of alts to the main, main asks the guild, promo codes.
 - Memory growth on alts: agent still on it.
+
+## Dec 25 08:15 - team v108 (b0ee436) live on all six
+- REGRESSION of v101 found and fixed: T.derbyPull's look at the hands also stopped T.holdPullStep, so alts with every station busy did not pull at all
+  (seen 07:44-07:57; also possible Dec 24 evening). holdPullStep now calls T.derbyPull(true). After: 41-46 rolls/min on all six.
+- MEMORY LEAK found: ReplicatedStorage.Packages.ExpressivePrompts (Seam) keeps every prompt it ever showed (~8 KB each; alts 80-140 a minute).
+  T.promptTick prunes once a minute, pop-ups off on alts with 3D off; muted sounds unloaded. Total memory 08:00 -> 08:11: 545-715 MB -> 217-355 MB.

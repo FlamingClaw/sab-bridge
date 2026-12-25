@@ -1842,6 +1842,18 @@ S.ar_unstick = function()
   W3.T.arUnstick() CLOCK = CLOCK + 30
   expect(not W3.T.arUnstick(), "full hands: not pulled")
 end
+S.hold_roll_pulls = function() -- (Dec 25) every station busy, the best butter in hand: the lever is really pulled
+  local W = world({ best = true, held = "CroissantButter", busy = 24, stations = 24 })
+  W.T.clan.inClan = true
+  W.SAB.S.running = true
+  W.pulls = 0
+  W.T.derbyPullOn = function() return true end
+  W.leverPrompt._props.Enabled = true
+  W.T.dp.nextAt = 0
+  expect(W.T.holdPullStep() == true and W.pulls == 1, "pulled with the butter in hand (" .. tostring(W.pulls) .. ")")
+  W.T.derbyPull()
+  expect(W.pulls == 1, "CHURN's own empty-handed pull still stops for full hands")
+end
 S.derby_fast_pull = function() -- (Dec 24) pulls the moment the lever is ready, never over a wanted butter
   local W = world({})
   W.T.clan.inClan = true
@@ -2776,6 +2788,60 @@ S.hud_strip = function()
   W.T.stripOne(pe) W.T.stripOne(tg)
   expect(pe._props.Enabled == false, "particles off")
   expect(tg._props.Enabled == true, "the wax timers CHURN reads stay")
+end
+S.prompt_leak = function()
+  -- Dec 25: the game's prompt pop-up keeps every prompt it showed; dead entries out, live ones stay
+  local W = world({})
+  local T = W.T
+  local function trove(...) return { _cleaning = false, _objects = { ... } } end
+  local function scope(alive) return { InnerScope = function() end, Trove = alive and trove() or nil } end
+  local live, thing = scope(true), {}
+  local root = trove({ scope(false), "Destroy" }, { live, "Destroy" }, { scope(false), "Destroy" }, { thing, "Destroy" })
+  local busy = trove({ {}, "Disconnect" })
+  local val = trove({ trove(), "Destroy" }, { busy, "Destroy" }, { trove(), "Destroy" })
+  T.pf.root, T.pf.vals, T.pf.at = root, { val }, 0
+  W.SAB.CFG.NoRender = true
+  local c = { Function = "pop", Enabled = true }
+  function c:Disable() self.Enabled = false end
+  function c:Enable() self.Enabled = true end
+  local other = { Function = "other", Enabled = true, Disable = function(self) self.Enabled = false end }
+  local oGC, oInfo, oSv = getconnections, debug.info, SERVICES.ProximityPromptService
+  SERVICES.ProximityPromptService = { PromptShown = {} }
+  getconnections = function() return { c, other } end
+  debug.info = function(f, w) if f == "pop" then return "ReplicatedStorage.Packages.ExpressivePrompts" elseif f == "other" then return "Finder" end return oInfo and oInfo(f, w) end
+  expect(T.promptTick() == true, "swept")
+  expect(#root._objects == 2 and root._objects[1][1] == live and root._objects[2][1] == thing, "dead scopes out, the live one and other things stay in order")
+  expect(#val._objects == 1 and val._objects[1][1] == busy, "emptied Troves out, one in use stays")
+  expect(T.pf.scopes == 2 and T.pf.troves == 2, "counted")
+  expect(c.Enabled == false and other.Enabled == true, "alt, 3D off: only the pop-up listener is paused")
+  expect(T.promptTick() == false, "once a minute")
+  root._cleaning = true root._objects[1] = { scope(false), "Destroy" } T.pf.at = 0 T.promptTick()
+  expect(#root._objects == 2, "a list being cleaned is left alone")
+  W.SAB.CFG.NoRender = false T.pf.at = 0 T.promptTick()
+  expect(c.Enabled == true, "3D on: pop-ups back")
+  W.SAB.CFG.NoRender = true GENV.SAB_TEAM_PROMPTFIX = false T.pf.at = 0
+  expect(T.promptTick() == false and c.Enabled == true, "switched off: nothing done")
+  GENV.SAB_TEAM_PROMPTFIX = nil
+  local Wm = world({ me = "o_oFlame3" })
+  Wm.SAB.CFG.NoRender = true Wm.T.pf.root, Wm.T.pf.vals, Wm.T.pf.at = trove(), {}, 0
+  Wm.T.promptTick()
+  expect(c.Enabled == true, "the main keeps its pop-ups")
+  getconnections, debug.info, SERVICES.ProximityPromptService = oGC, oInfo, oSv
+end
+S.sound_free = function()
+  local W = world({})
+  local Inst = getmetatable(W.me) Inst.FindFirstAncestor = Inst.FindFirstAncestor or function() return nil end
+  local s1 = new("Sound", "Pop", W.SAB.S.plot, { Volume = 1, SoundId = "rbxassetid://1" })
+  local s2 = new("Sound", "Song", W.SAB.S.plot, { Volume = 1, SoundId = "rbxassetid://2" })
+  s2._attrs.LazySoundId = "rbxassetid://2"
+  W.T.stripOne(s1) W.T.stripOne(s2)
+  expect(s1._props.Volume == 0 and s2._props.Volume == 0, "both muted")
+  expect(s1._props.SoundId == "" and s2._props.SoundId == "rbxassetid://2", "audio dropped, a lazy song keeps its id")
+  GENV.SAB_TEAM_SNDFREE = false
+  local s3 = new("Sound", "Pop", W.SAB.S.plot, { Volume = 1, SoundId = "rbxassetid://1" })
+  W.T.stripOne(s3)
+  GENV.SAB_TEAM_SNDFREE = nil
+  expect(s3._props.SoundId == "rbxassetid://1", "off switch")
 end
 S.alt_glaze_own_first = function()
   -- v79 (the user Dec 12 20:19): a full alt glaze-farms on its own free stations, the main busy or not
