@@ -1,0 +1,17 @@
+#1798206240374 FlamedYou2 OK in 0.00s
+FlamedYou2	10-min windows low/avg MB:	52/66 67/80 58/75 68/89 79/96 97/112	n	58
+
+#1798206240374 Lightning_God121 OK in 0.00s
+Lightning_God121	10-min windows low/avg MB:	42/54 52/65 51/63 67/77 69/88 84/102	n	58
+
+#1798206240374 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	10-min windows low/avg MB:	49/66 58/73 48/64 46/52 47/59 46/55	n	58
+
+#1798206240374 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	10-min windows low/avg MB:	47/60 56/66 59/69 62/72 66/81 73/82	n	58
+
+#1798206240374 o_oFlame3 OK in 0.00s
+o_oFlame3	10-min windows low/avg MB:	81/104 91/108 85/98 85/102 90/108 90/105	n	58
+
+#1798206240374 trashgame6o9 OK in 0.00s
+trashgame6o9	10-min windows low/avg MB:	87/106 100/121 95/117 104/120 112/140 114/140	n	58
