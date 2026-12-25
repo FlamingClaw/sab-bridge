@@ -1,0 +1,2 @@
+#1798204156889 PINKYSAYSG OK in 1.54s
+scopes in heap	2870	troves	39504	N	435253	heap	91.9833984375	low after prune	nil	pruned	nil
