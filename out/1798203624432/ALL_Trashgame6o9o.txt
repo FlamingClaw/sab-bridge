@@ -1,0 +1,77 @@
+#1798203624432 FlamedYou2 OK in 0.00s
+FlamedYou2	job	2b1ee16c	up	22m	| farm	true	team v102	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie	kind	private	| fps	15	guard	5	mem	668	heap	78	| held	nil	wax	23	$/s	6.104352165710449e+26	gold	0	saved	potion:15:2=6,potion:20:2=3,potion:120:2=1
+  players	FlamedYou2,Trashgame6o9o,o_oFlame3,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	06:38:17 TEAM: gift reveal blocked (1 game listener(s) off)
+  	06:38:25 TEAM WRAP: wrapped 38 stored butters for Santa's sleigh: +300 Snowflakes (today 300/300)
+  	06:38:25 TEAM WRAP REWARD: FreeReindeer started: 🦌 Your Huge Reindeer is in My Pets, locked to keep it safe!
+  	06:38:27 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	06:40:30 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	06:45:40 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+  	07:00:03 TEAM CAMPFIRE: sat at island 1's fire (+150% cash)
+  	07:00:05 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	07:00:05 TEAM BOOST: potion:10:2 used: 2x Cash Potion is on! +10 min
+
+#1798203624432 Lightning_God121 OK in 0.00s
+Lightning_God121	job	2b1ee16c	up	16m	| farm	true	team v102	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie	kind	private	| fps	15	guard	5	mem	767	heap	73	| held	nil	wax	19	$/s	7.506829758911144e+25	gold	0	saved	potion:10:2=4,potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1
+  players	Lightning_God121,trashgame6o9,FlamedYou2,Trashgame6o9o,PINKYSAYSG,o_oFlame3
+  	06:44:31 TEAM LIMITED: claimed rank 20 - ChristmasTreeButter is in hand, taking it to the main
+  	06:44:37 TEAM LIMITED: the main did not take ChristmasTreeButter yet (try 1) - trying again
+  	06:44:50 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+  	06:51:39 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+  	06:52:24 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	06:56:44 TEAM LIMITED: the main did not take GingerbreadHouseButter yet (try 1) - trying again
+  	06:56:57 TEAM LIMITED: gave GingerbreadHouseButter to the main (o_oFlame3)
+  	07:00:03 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	07:00:05 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+
+#1798203624432 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	job	2b1ee16c	up	21m	| farm	true	team v102	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie	kind	private	| fps	15	guard	5	mem	735	heap	69	| held	nil	wax	13	$/s	1.0873902800994878e+26	gold	0	saved	potion:10:2=4,potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1
+  players	PINKYSAYSG,FlamedYou2,o_oFlame3,Trashgame6o9o,trashgame6o9,Lightning_God121
+  	06:39:21 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:36 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (3 given)
+  	06:39:36 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:39:49 TEAM: could not give FrostedAnimalCookieButter to FlamedYou2
+  	06:41:30 TEAM: claimed 1 Christmas pass rank reward(s)
+  	06:46:22 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+  	06:55:47 TEAM SNOWFLAKES: bought 3 Golden Pulls for 1100
+  	07:00:06 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	07:00:07 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
+
+#1798203624432 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	job	2b1ee16c	up	22m	| farm	true	team v102	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie	kind	private	| fps	14	guard	5	mem	593	heap	59	| held	nil	wax	16	$/s	5.555755174301155e+25	gold	0	saved	potion:10:2=2,potion:15:2=9,potion:20:2=2,potion:30:2=1,potion:120:2=1
+  players	Trashgame6o9o,FlamedYou2,o_oFlame3,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	06:41:14 TEAM GUILD: passed FrostedAnimalCookieButter to PINKYSAYSG for the guild quest
+  	06:41:15 TEAM LIMITED: claimed rank 20 - ChristmasTreeButter is in hand, taking it to the main
+  	06:41:15 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+  	06:44:26 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (4 given)
+  	06:44:26 TEAM ASK: answered Axilomary's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	06:46:00 TEAM DICE: 2 free roll(s) on Santa's board, 0 left
+  	06:56:37 TEAM LIMITED: gave GingerbreadHouseButter to the main (o_oFlame3)
+  	07:00:02 TEAM CAMPFIRE: sat at island 1's fire (+50% cash)
+  	07:00:02 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1798203624432 o_oFlame3 OK in 0.00s
+o_oFlame3	job	2b1ee16c	up	22m	| farm	true	team v102	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - farming here: rolling for fros	kind	private	| fps	14	guard	5	mem	712	heap	112	| held	nil	wax	20	$/s	3.3609415429687437e+28	gold	0	saved	potion:15:2=6,potion:20:2=3,potion:120:2=1
+  players	o_oFlame3,Trashgame6o9o,FlamedYou2,PINKYSAYSG,trashgame6o9,Lightning_God121
+  	06:55:30 TEAM GOLD: 1 Golden Pull(s) ready - pulling the lever by hand
+  	06:56:43 TEAM LIMITED: hands kept free for trashgame6o9's GingerbreadHouseButter (farm paused)
+  	06:56:47 TEAM LIMITED: GingerbreadHouseButter is in - waxing it here (farm on)
+  	06:56:51 TEAM LIMITED: hands kept free for Lightning_God121's GingerbreadHouseButter (farm paused)
+  	06:57:00 TEAM LIMITED: GingerbreadHouseButter is in - waxing it here (farm on)
+  	06:59:05 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:15:2=7,potion:20:2=3,potion:120:2=1
+  	07:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	07:00:05 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+  	07:00:08 TEAM BOOST: potion:15:2 used: 2x Cash Potion is on! +15 min
+
+#1798203624432 trashgame6o9 OK in 0.00s
+trashgame6o9	job	2b1ee16c	up	16m	| farm	true	team v102	run	true	reason	at the campfire: +300% cash (jobs that walk wait)	mode	at the campfire (event: +cash for every camper) - best only: frostedanimalcookie	kind	private	| fps	15	guard	5	mem	618	heap	106	| held	nil	wax	14	$/s	2.4461955295257575e+26	gold	0	saved	potion:10:2=4,potion:15:2=12,potion:20:2=4,potion:120:2=1
+  players	trashgame6o9,PINKYSAYSG,Trashgame6o9o,FlamedYou2,o_oFlame3,Lightning_God121
+  	06:43:42 TEAM: wax speed weight in the farm team set to 2
+  	06:43:43 TEAM: gift reveal blocked (1 game listener(s) off)
+  	06:46:52 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+  	06:54:58 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	06:56:41 TEAM LIMITED: holding GingerbreadHouseButter - the main is busy with another Limited, waiting
+  	06:56:46 TEAM LIMITED: gave GingerbreadHouseButter to the main (o_oFlame3)
+  	07:00:03 TEAM CAMPFIRE: sat at island 1's fire (+150% cash)
+  	07:00:03 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	07:00:04 TEAM BOOST: potion:10:2 used: 2x Cash Potion is on! +10 min
