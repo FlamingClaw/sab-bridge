@@ -1,22 +1,18 @@
---id:1798203197880
---to:Lightning_God121
--- log pad rolls of all six bases for the rest of the session (read-only)
-local G=getgenv() local S=G.SAB.S
-G.DPAD=G.DPAD or {} local D=G.DPAD
-if D.conns then for _,c in ipairs(D.conns) do pcall(function() c:Disconnect() end) end end
-D.conns={} D.n=D.n or {} D.t0=D.t0 or os.time()
-local seen=""
-for _,p in ipairs(S.plot.Parent:GetChildren()) do
- local r=p:FindFirstChild("RolledSquishy") or p:FindFirstChild("RolledSquishy",true)
- if r then seen=seen..p.Name..":"..r.ClassName.." "
-  D.n[p.Name]=D.n[p.Name] or {}
-  D.conns[#D.conns+1]=r.ChildAdded:Connect(function(c) local t=D.n[p.Name] t[c.Name]=(t[c.Name] or 0)+1 end)
- end
+--id:1798203204934
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer local H=game:GetService("HttpService")
+local SAB,T=getgenv().SAB,getgenv().SAB_TEAM local SI=require(RS.Modules.SquishyInfo) local AS=require(RS.Modules.AdminShowConfig)
+local ok,v=pcall(function() return RS.Remotes.EditStack:InvokeServer("State",nil) end)
+local st=ok and v and v.state or {} local by,M,plain,best={},0,0,0
+for _,e in ipairs(st.entries or {}) do local i=SI[e.name] or {} local g=AS.Glazes[e.glaze or ""] and AS.Glazes[e.glaze].Mult or 1
+  local k=tostring(e.name):gsub("Butter$","").."|"..tostring(e.glaze or "") by[k]=(by[k] or 0)+1
+  if i.incomeType=="MultBest" then M=M+(i.income or 0)*g else plain=plain+(i.income or 0)*g best=math.max(best,(i.income or 0)*g) end end
+local l={} for k,c in pairs(by) do l[#l+1]=c.."x"..k end table.sort(l)
+print("STACK",LP.Name,#(st.entries or {}),st.capacity,"M",M,"plain/bestE",plain/(SI.FrostedAnimalCookieButter.income),"best/E",best/(SI.FrostedAnimalCookieButter.income),table.concat(l,", "))
+print("ips",LP:GetAttribute("IncomePerSecond"),"WrapReady",LP:GetAttribute("WrapReady"),"fastEnds",LP:GetAttribute("WrapFastWaxEnds"),"free",T.freeStations and T.freeStations(),"waxing",LP:GetAttribute("WaxingCount"),"os",os.time())
+local O=getgenv().UBO local s={} for k,w in pairs(O.min) do s[#s+1]=k..":"..H:JSONEncode(w) end table.sort(s)
+print("OBS n",O.n,H:JSONEncode(O.by)) print("MIN",table.concat(s," "):sub(1,3500)) print("GOLD",table.concat(O.gold," | "),"GP",table.concat(O.gp," | ")) print("ST",table.concat(O.st," | "))
+if LP.Name=="o_oFlame3" then
+ local li={} for n,i in pairs(SI) do if i.incomeType then li[#li+1]=n..":"..tostring(i.income)..":"..i.incomeType..":"..tostring(i.waxDuration) end end table.sort(li) print("MULT",table.concat(li," "))
+ local m={} for _,s2 in ipairs(SAB.logAll) do if s2:find("INDEX") then m[#m+1]=s2 end end print("IDX",table.concat(m," || "):sub(1,1500))
 end
-print(B.me,seen)
--- the EditStack State: capacity, inventory
-local ok,st=pcall(function() return game.ReplicatedStorage.Remotes.EditStack:InvokeServer("State") end)
-local k={} if type(st)=="table" then for a,b in pairs(st) do k[#k+1]=a.."="..(type(b)=="table" and ("#"..#b) or tostring(b)) end end
-print(table.concat(k," "))
-if type(st)=="table" then local h={} for _,e in ipairs(st.entries or {}) do h[e.name]=(h[e.name] or 0)+1 end local z={} for a,b in pairs(h) do z[#z+1]=a.."="..b end print("stack",table.concat(z," "))
- z={} local tot=0 for _,e in ipairs(st.stored or {}) do tot=tot+(e.count or 1) z[#z+1]=e.name.."/"..tostring(e.glaze).."="..tostring(e.count) end print("inventory",tot,table.concat(z," "):sub(1,1800)) end
