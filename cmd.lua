@@ -1,6 +1,7 @@
---id:1798204220659
---to:PINKYSAYSG
-local G=getgenv() if B.me~="PINKYSAYSG" then return end
-local L=getgc(true) local N=#L local sc,tr,t2=0,0,0 local RunS=game:GetService("RunService") local t=os.clock() local rest={}
-for i=1,N do local o=L[i] if type(o)=="table" then if rawget(o,"InnerScope") and rawget(o,"ScopedObjects") then sc=sc+1 elseif rawget(o,"_cleaning")~=nil then tr=tr+1 end end if i%80==0 and os.clock()-t>0.003 then RunS.Heartbeat:Wait() t=os.clock() end end
-L=nil print("scopes in heap",sc,"troves",tr,"N",N,"heap",collectgarbage("count")/1024,"low after prune",G.MEMPRUNE and G.MEMPRUNE.lo40,"pruned",G.MEMPRUNE and G.MEMPRUNE.n)
+--id:1798204233980
+--to:Lightning_God121
+local o=getgenv().DOBS local rows={} for i=math.max(1,#o.rows-7),#o.rows do rows[#rows+1]=o.rows[i] end
+local X=getgenv().DWX local T=getgenv().SAB_TEAM
+local S=getgenv().SAB.S local out={}
+for _,p in ipairs(S.plot.Parent:GetChildren()) do local ws=p:FindFirstChild("WaxStations") local b,n=0,0 for _,st in ipairs(ws and ws:GetChildren() or {}) do n=n+1 if st:GetAttribute("HasSquishy") then b=b+1 end end out[#out+1]=p.Name..":"..b.."/"..n end
+print(B.me,os.time(),"\n"..table.concat(rows,"\n").."\n"..table.concat(out," ").."\n"..table.concat(X.log,"\n").."\nnotes "..table.concat(X.notes," ; ").."\nnow "..X.inv().." | "..T.dw.msg.." fails "..T.dw.fails)
