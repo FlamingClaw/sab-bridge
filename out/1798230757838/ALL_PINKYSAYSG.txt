@@ -1,0 +1,65 @@
+#1798230757838 FlamedYou2 OK in 0.00s
+FlamedYou2	80	entries
+  	12:19:40 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+  	12:19:58 TEAM: could not give FrostedAnimalCookieButter to o_oFlame3
+  	12:20:37 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (23 given)
+  	12:20:37 TEAM: no free station here - passed FrostedAnimalCookieButter to o_oFlame3
+  	12:22:24 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (24 given)
+  	12:22:24 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	12:44:34 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (25 given)
+  	12:44:34 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	12:45:51 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (26 given)
+  	12:45:51 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	12:54:28 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+  	12:54:35 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (27 given)
+  	12:54:35 TEAM: no free station here - passed FrostedAnimalCookieButter to o_oFlame3
+  	12:58:45 TEAM TRADE with the main: Traded with Dee!
+  	13:00:01 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	13:00:02 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+  	13:32:26 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (28 given)
+  	13:32:26 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	13:40:00 TEAM TRADE with the main: Traded with Dee!
+  	14:00:03 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+  	14:00:06 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	14:08:20 TEAM TRADE with the main: Traded with Dee!
+  	14:10:16 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (29 given)
+  	14:10:16 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	14:10:25 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (30 given)
+  	14:10:25 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to Trashgame6o9o (rolling on)
+  	14:17:07 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (31 given)
+  	14:17:07 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	14:24:49 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+hist	at=28534.061905199982 saved=true
+
+#1798230757838 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	80	entries
+  	12:53:30 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  	12:54:25 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  	12:54:45 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+  	12:54:52 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (18 given)
+  	12:54:52 TEAM: no free station here - passed FrostedAnimalCookieButter to o_oFlame3
+  	12:56:39 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (19 given)
+  	12:56:39 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	12:59:25 TEAM TRADE with the main: Traded with Dee!
+  	13:00:02 TEAM CAMPFIRE: sat at island 1's fire (+150% cash)
+  	13:00:02 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	13:08:12 TEAM TRADE with the main: Traded with Dee!
+  	13:09:27 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  	13:22:58 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  	13:36:19 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (20 given)
+  	13:36:19 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	13:36:40 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (21 given)
+  	13:36:40 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to FlamedYou2 (rolling on)
+  	13:40:12 TEAM TRADE with the main: Traded with Dee!
+  	13:41:21 TEAM TRADE with the main: Traded with Dee!
+  	14:00:01 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	14:00:13 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
+  	14:09:04 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (22 given)
+  	14:09:04 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	14:09:14 TEAM TRADE with the main: Traded with Dee!
+  	14:10:03 TEAM TRADE with the main: Traded with Dee!
+  	14:11:28 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (23 given)
+  	14:11:28 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+  	14:19:24 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (24 given)
+  	14:19:24 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+hist	at=28999.844588000007 saved=true
