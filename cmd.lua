@@ -1,15 +1,9 @@
---id:1798204101259
---to:all
-local G=getgenv() local RS=game:GetService("ReplicatedStorage")
-local EP=require(RS.Packages.ExpressivePrompts) local ups=debug.getupvalues(EP.Init)
-local root for i,u in pairs(ups) do if type(u)=="table" and rawget(u,"Trove") and rawget(u,"InnerScope") then root=u end end
-if not root then print(B.me,"no root") return end
-local objs=rawget(root,"Trove")._objects local n,dead,live,other=0,0,0,0
-for _,e in ipairs(objs) do n=n+1 local o=e[1] if type(o)=="table" and rawget(o,"InnerScope") then if rawget(o,"Trove")==nil then dead=dead+1 else live=live+1 end else other=other+1 end end
-local prev=G.MEMROOT G.MEMROOT={t=os.clock(),dead=dead}
--- who depends on the shared Config values
-local dep={} for k,v in pairs(EP.Config) do if type(v)=="table" then local ks={} for kk,vv in next,v do ks[#ks+1]=tostring(kk):sub(1,24)..":"..(type(vv)=="table" and "t"..(function() local c=0 for _ in next,vv do c=c+1 end return c end)() or type(vv)) end table.sort(ks) dep[#dep+1]=k.."{"..table.concat(ks,",").."}" end end
-local St=game:GetService("Stats")
-print(B.me,"root objects",n,"dead scopes",dead,"live",live,"other",other,"heap",math.floor(collectgarbage("count")/1024),"job min",math.floor(workspace.DistributedGameTime/60),prev and ("rate/min "..math.floor((dead-prev.dead)/(os.clock()-prev.t)*600)/10) or "")
-local g=game.Players.LocalPlayer.PlayerGui:FindFirstChild("ExpressivePromptsGui") print("  prompt gui kids",g and #g:GetChildren(),"desc",g and #g:GetDescendants())
-if B.me=="PINKYSAYSG" then print(dep[1],dep[2]) local cs=getconnections(game:GetService("ProximityPromptService").PromptShown) for _,c in ipairs(cs) do local a,s,l=pcall(debug.info,c.Function,"sl") print("  PromptShown listener",s,l,c.Enabled) end end
+--id:1798204141851
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer local H=game:GetService("HttpService")
+local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM local O=G.UBO
+local t={n=0} for k,w in pairs(O.min) do for a,b in pairs(w) do if type(b)=="number" and a~="l" then t[a]=(t[a] or 0)+b end end end
+print(LP.Name,os.date("%H:%M:%S"),"v",T.version,"OBS",H:JSONEncode(t),"dur",os.time()-O.t0,"alive",O.alive,"GOLD",table.concat(O.gold," | "),"gp",LP:GetAttribute("GoldenPulls"))
+print("  saved",LP:GetAttribute("SavedBoosts"),"passReady",LP:GetAttribute("ChristmasPassReady"),"passRank",LP:GetAttribute("ChristmasPassRank"),"fill",T.fill.best,"dice",LP:GetAttribute("DiceTickets"),"flakes",LP:GetAttribute("Snowflakes"))
+local tg=RS.Modules:FindFirstChild("TierGate") local ok,m=pcall(require,tg) local l={} if ok then for k,v in pairs(m.TIERS) do l[#l+1]=k.."="..tostring(v) end end print("  gate",table.concat(l,","),"files",pcall(readfile,"SAB/tier_"..LP.Name..".txt"))
+for _,c in ipairs(O.c) do pcall(function() c:Disconnect() end) end O.alive=false G.UBO=nil
