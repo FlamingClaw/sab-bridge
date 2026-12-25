@@ -1,0 +1,20 @@
+#1798203168398 o_oFlame3 OK in 15.06s
+  	1	{"text":"$1.301N","kind":"income","amount":1.301287623046872e30}
+  	2	{"text":"$1.301N","kind":"income","amount":1.301287623046872e30}
+  	3	[]
+  	4	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	5	{"text":"$1.107N","kind":"income","amount":1.1074788281249974e30}
+  	6	{"text":"x99 Luck Roll","kind":"goldenpull","amount":1}
+  	7	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	8	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	9	[]
+  	10	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	11	{"text":"75 Gingerbread","kind":"snowflakes","amount":75}
+  	12	{"text":"$1.301N","kind":"income","amount":1.301287623046872e30}
+  	13	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	14	{"text":"$1.301N","kind":"income","amount":1.301287623046872e30}
+  	15	{"text":"$1.301N","kind":"income","amount":1.301287623046872e30}
+  	16	{"saved":true,"text":"2x Cash Potion for 15 min","kind":"potion","amount":15}
+  	17	{"text":"$1.301N","kind":"income","amount":1.301287623046872e30}
+  	18	[]
+o_oFlame3	opened	18	left	0	saved	potion:15:2=7,potion:20:2=3,potion:120:2=1	gold	1
