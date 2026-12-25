@@ -1,0 +1,11 @@
+#1798203788057 FlamedYou2 OK in 0.00s
+FlamedYou2	07:03:13	inc	6.104352165710449e+26	steady	4.069568110473632e+25	camp	300	boost	1798204204	snow	nil	pet	1	t	1798203792.712129	RS.AdminShowWeatherAt=1798203600 RS.WeatherCycle={"endsAt":1798204080,"startsAt":1798203600,"id":"Snowfall"} RS.AdminShowWeather=Snowfall RS.CurrentWeather=Snowfall	
+
+#1798203788057 o_oFlame3 OK in 0.00s
+o_oFlame3	07:03:12	inc	3.3609415429687437e+28	steady	1.493751796874997e+27	camp	300	boost	1798204508	snow	1798204158	pet	1.6	t	1798203791.670618	RS.AdminShowWeatherAt=1798203600 RS.WeatherCycle={"endsAt":1798204080,"startsAt":1798203600,"id":"Snowfall"} RS.AdminShowWeather=Snowfall RS.CurrentWeather=Snowfall	
+
+#1798203788057 trashgame6o9 OK in 0.13s
+trashgame6o9	07:03:13	inc	2.4461955295257575e+26	steady	1.6307970196838384e+25	camp	300	boost	1798204203	snow	nil	pet	1.35	t	1798203793.135044	RS.AdminShowWeatherAt=1798203600 RS.WeatherCycle={"endsAt":1798204080,"startsAt":1798203600,"id":"Snowfall"} RS.AdminShowWeather=Snowfall RS.CurrentWeather=Snowfall	
+WEEK {ends=1798250400,rest=false}
+STATS {bestRank=129,total=1.0275691476659832e+32,week=1.0273981143184283e+32}
+LAST {from=1797055200,ids={10311907740=points,471277440=cash,4893404409=time},mvp={1={id=cash,n=Dee,title=Top Earner,u=471277440,v=1.1112563663247758e+30},2={id=time,n=PINKYSAYSG,title=Most Active,u=4893404409,v=57480},3={id=points,n=YouBuggin,title=Quest Star,u=10311907740,v=201},4={id=hearts,n=PINKYSAYSG,title=Most helpful,u=4893404409,v=755}},rows={10={cash=3.9418466688379693e+27,h=641,hint=false,n=YourSeniorPapi,p=200,t=57120,u=8300687005},11={cash=4.030848292307509e+24,h=0,hint=false,n=cheeks,p=192,t=6210,u=3469542638},1={cash=1.1112563663247758e+30,h=626,hint=false,n=Dee,p=164,t=50280,u=47127
