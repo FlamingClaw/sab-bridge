@@ -1,0 +1,5 @@
+#1798203921705 PINKYSAYSG OK in 20.54s
+done	true	scopes	2679	janitors	34857	jan code	ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355 ; ReplicatedStorage.Packages.Seam.Modules.Trove:355
+src	ReplicatedStorage.Packages.Seam.Constructors.Memory.Scope
+  	2679	functionx1,tablex30
+      	Destroy=function ScopedObjects=table AddObject=function RemoveObject=function InnerScope=function
