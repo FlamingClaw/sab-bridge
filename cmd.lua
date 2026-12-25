@@ -1,6 +1,8 @@
---id:1798204866427
---to:PINKYSAYSG
-if B.me~="PINKYSAYSG" then return end
-local G=getgenv() local S=G.MEMDROP local n,back,by=0,0,{} for s,id in pairs(S.snd) do n=n+1 if s.SoundId~="" then back=back+1 end local p=s.Parent and s.Parent:GetFullName() or "nil" p=p:sub(1,40) by[p]=(by[p] or 0)+1 end
-print("cleared",n,"set again by the game",back,S.tags()) local l={} for k,v in pairs(by) do l[#l+1]={v,k} end table.sort(l,function(a,b) return a[1]>b[1] end) for i=1,math.min(14,#l) do print("  ",l[i][1],l[i][2]) end
-local M=G.MEMT.s local o={} for i=math.max(1,#M-12),#M do o[#o+1]=math.floor(M[i][2]) end print("heap last",table.concat(o," "),"prune",G.MEMPRUNE.runs,G.MEMPRUNE.scopes,G.MEMPRUNE.troves,G.MEMPRUNE.ms) print("offc",tostring(G.MEMOFFC and G.MEMOFFC.Enabled),"shown",G.MEMSHOW.n)
+--id:1798204873068
+--to:Trashgame6o9o
+local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
+o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
+for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
+for _,l in ipairs(X.log) do o[#o+1]="L "..l end
+o[#o+1]="H "..table.concat(X.hist," ")
+B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
