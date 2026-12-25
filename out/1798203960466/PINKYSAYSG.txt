@@ -1,0 +1,141 @@
+#1798203960466 PINKYSAYSG OK in 0.22s
+Packages	Seam:ModuleScript ExpressivePrompts:ModuleScript CameraShaker:ModuleScript ClientEffects:ModuleScript BridgeKet:ModuleScript SitService:ModuleScript
+Seam	Constructors.Connections.OnAttributeChanged Constructors.Connections.OnEvent Constructors.Connections.OnChanged Constructors.Connections.OnAttached Constructors.Declarations.Component Constructors.Declarations.Tags Constructors.Declarations.Lifetime Constructors.Declarations.Children Constructors.Declarations.Attribute Constructors.Declarations.EventSequence Constructors.Declarations.StyleSheet Constructors.Declarations.FollowProperty Constructors.Declarations.FollowAttribute Constructors.Declarations.Destroyed Constructors.Declarations.New Constructors.Memory.Scope Constructors.States.Computed Constructors.States.ForPairs Constructors.States.Value Constructors.States.Bezier Constructors.States.Resource Constructors.States.Rendered Constructors.States.Animation.Spring Constructors.States.Animation.Tween Constructors.Utilities.GetValue Constructors.Utilities.IsComponent Constructors.Utilities.Inspect Constructors.Utilities.SetValue Constructors.Utilities.LockValue Constructors.Utilities.IsState Modules.Signal Modules.Signal.Connection Modules.ValuePacker Modules.ValuePacker.Oklab Modules.Types Modules.IsValueChanged Modules.Trove Modules.UpdateSignals Modules.Symbol Modules.StateManager Modules.Batch Modules.CreateDeepTraceback
+scripts outside main tree	505
+ReplicatedStorage.CmdrClient
+ReplicatedStorage.CmdrClient.DefaultEventHandlers
+ReplicatedStorage.CmdrClient.CmdrInterface
+ReplicatedStorage.CmdrClient.CmdrInterface.Window
+ReplicatedStorage.CmdrClient.CmdrInterface.AutoComplete
+ReplicatedStorage.CmdrClient.Commands.help
+ReplicatedStorage.CmdrClient.Commands.thru
+ReplicatedStorage.CmdrClient.Commands.version
+ReplicatedStorage.CmdrClient.Commands.fetch
+ReplicatedStorage.CmdrClient.Commands.position
+ReplicatedStorage.CmdrClient.Commands.getPlayerPlaceInstance
+ReplicatedStorage.CmdrClient.Commands.blink
+ReplicatedStorage.CmdrClient.Commands.uptime
+ReplicatedStorage.CmdrClient.Commands.bind
+ReplicatedStorage.CmdrClient.Commands.convertTimestamp
+ReplicatedStorage.CmdrClient.Commands.var
+ReplicatedStorage.CmdrClient.Commands.edit
+ReplicatedStorage.CmdrClient.Commands.history
+ReplicatedStorage.CmdrClient.Commands.jsonArrayDecode
+ReplicatedStorage.CmdrClient.Commands.resolve
+ReplicatedStorage.CmdrClient.Commands.runLines
+ReplicatedStorage.CmdrClient.Commands.replace
+ReplicatedStorage.CmdrClient.Commands.math
+ReplicatedStorage.CmdrClient.Commands.len
+ReplicatedStorage.CmdrClient.Commands.echo
+ReplicatedStorage.CmdrClient.Commands.rand
+ReplicatedStorage.CmdrClient.Commands.runif
+ReplicatedStorage.CmdrClient.Commands.hover
+ReplicatedStorage.CmdrClient.Commands.alias
+ReplicatedStorage.CmdrClient.Commands.pick
+ReplicatedStorage.CmdrClient.Commands.varSet
+ReplicatedStorage.CmdrClient.Commands.clear
+ReplicatedStorage.CmdrClient.Commands.unbind
+ReplicatedStorage.CmdrClient.Commands.jsonArrayEncode
+ReplicatedStorage.CmdrClient.Commands.run
+ReplicatedStorage.CmdrClient.Commands.kick
+ReplicatedStorage.CmdrClient.Commands.teleport
+ReplicatedStorage.CmdrClient.Commands.kill
+ReplicatedStorage.CmdrClient.Commands.respawn
+ReplicatedStorage.CmdrClient.Commands.gotoPlace
+ReplicatedStorage.CmdrClient.Commands.announce
+ReplicatedStorage.CmdrClient.Commands.givemoney
+ReplicatedStorage.CmdrClient.Commands.setmoney
+ReplicatedStorage.CmdrClient.Commands.resetdata
+ReplicatedStorage.CmdrClient.Commands.roll
+ReplicatedStorage.CmdrClient.Commands.givesquishy
+ReplicatedStorage.CmdrClient.Commands.finishwax
+ReplicatedStorage.CmdrClient.Commands.setmoneymult
+ReplicatedStorage.CmdrClient.Commands.globalmessage
+ReplicatedStorage.CmdrClient.Commands.crate
+ReplicatedStorage.CmdrClient.Commands.globalvote
+ReplicatedStorage.CmdrClient.Commands.weather
+ReplicatedStorage.CmdrClient.Commands.audit
+ReplicatedStorage.CmdrClient.Commands.simhelp
+ReplicatedStorage.CmdrClient.Commands.testplace
+ReplicatedStorage.CmdrClient.Commands.simweek
+ReplicatedStorage.CmdrClient.Commands.showcase
+ReplicatedStorage.CmdrClient.Commands.showcaseguild
+ReplicatedStorage.CmdrClient.Commands.intro
+ReplicatedStorage.CmdrClient.Commands.raisestack
+ReplicatedStorage.CmdrClient.Commands.unraisestack
+ReplicatedStorage.CmdrClient.Commands.stackfill
+ReplicatedStorage.CmdrClient.Commands.storagereset
+ReplicatedStorage.CmdrClient.Commands.stackoverflow
+ReplicatedStorage.CmdrClient.Commands.storagefill
+ReplicatedStorage.CmdrClient.Commands.petfill
+ReplicatedStorage.CmdrClient.Commands.petgo
+ReplicatedStorage.CmdrClient.Commands.petreset
+ReplicatedStorage.CmdrClient.Commands.boosttimer
+ReplicatedStorage.CmdrClient.Commands.glazecharges
+ReplicatedStorage.CmdrClient.Commands.askbot
+ReplicatedStorage.CmdrClient.Commands.glazestack
+ReplicatedStorage.CmdrClient.Commands.glazestackreset
+ReplicatedStorage.CmdrClient.Commands.petgive
+ReplicatedStorage.CmdrClient.Commands.petfuseready
+ReplicatedStorage.CmdrClient.Commands.petpowerreset
+ReplicatedStorage.CmdrClient.Commands.petwish
+ReplicatedStorage.CmdrClient.Commands.petwishreset
+ReplicatedStorage.CmdrClient.Commands.questroll
+ReplicatedStorage.CmdrClient.Commands.questdone
+ReplicatedStorage.CmdrClient.Commands.questreset
+ReplicatedStorage.CmdrClient.Commands.guildtestreset
+ReplicatedStorage.CmdrClient.Commands.guildcall
+ReplicatedStorage.CmdrClient.Commands.guildseekersreset
+ReplicatedStorage.CmdrClient.Commands.guildseekers
+ReplicatedStorage.CmdrClient.Commands.addfriends
+ReplicatedStorage.CmdrClient.Commands.addfriendsreset
+ReplicatedStorage.CmdrClient.Commands.floorteleport
+ReplicatedStorage.CmdrClient.Commands.decorbug
+ReplicatedStorage.CmdrClient.Commands.padmode
+ReplicatedStorage.CmdrClient.Commands.vipreset
+ReplicatedStorage.CmdrClient.Commands.squishtest
+ReplicatedStorage.CmdrClient.Commands.stacktestreset
+ReplicatedStorage.CmdrClient.Commands.slotsgive
+ReplicatedStorage.CmdrClient.Commands.floor4give
+ReplicatedStorage.CmdrClient.Commands.floor4ready
+ReplicatedStorage.CmdrClient.Commands.jboy
+ReplicatedStorage.CmdrClient.Commands.jboyshow
+ReplicatedStorage.CmdrClient.Commands.jboyreset
+ReplicatedStorage.CmdrClient.Commands.stationfill
+ReplicatedStorage.CmdrClient.Commands.pantryfill
+ReplicatedStorage.CmdrClient.Commands.stationreset
+ReplicatedStorage.CmdrClient.Commands.decorgive
+ReplicatedStorage.CmdrClient.Commands.decorput
+ReplicatedStorage.CmdrClient.Commands.decorshop
+ReplicatedStor
+  	Tween	table	
+  	Computed	table	
+  	Resource	table	
+  	OnAttributeChanged	table	
+  	Destroyed	table	
+  	Bezier	table	
+  	Spring	table	
+  	Component	function	
+  	FollowProperty	table	
+  	FollowAttribute	table	
+  	Lifetime	table	
+  	Value	table	
+  	Inspect	table	
+  	EventSequence	table	
+  	New	table	
+  	IsState	table	
+  	LockValue	table	
+  	OnChanged	table	
+  	GetValue	table	
+  	Scope	table	
+  	OnEvent	table	
+  	Tags	table	
+  	ForPairs	table	
+  	IsComponent	table	
+  	OnAttached	table	
+  	Batch	table	
+  	Rendered	table	
+  	Attribute	table	
+  	StyleSheet	table	
+  	Children	table	
+  	SetValue	table	
