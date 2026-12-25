@@ -1,0 +1,5 @@
+#1798231563641 o_oFlame3 OK in 0.13s
+ST	[{"tg":"LOHO","s":310829,"co":2,"id":"b4ef4ce2bd49","lv":13,"nm":"Lohofua","em":5},{"tg":"DAWGS","s":293466,"co":2,"id":"5624709209c6","lv":17,"nm":"BIG DAWGS","em":"c:90691221056957"},{"tg":"DEE","me":true,"s":290561,"co":1,"id":"5cd12399d619","lv":10,"nm":"Dawg","em":9},{"tg":"SWAY","s":220953,"co":1,"id":"a5adc510630c","lv":16,"nm":"Dandeloosha","em":"c:3014785413"},{"tg":"PUPS","s":126173,"co":1,"id":"b9d15d230702","lv":10,"nm":"Task Force 98","em":"c:18482634999"},{"tg":"EBK","s":100682,"co":1,"id":"2277d384a766","lv":12,"nm":"zeal team 6","em":9}]
+KEYS	heat:boolean win:boolean up:number leagueName:string racers:number mine:number endsAt:number flags:table league:number standings:table over:boolean mineK:table points:table down:number score:number
+clan	Dawg	5cd12399d619	cnt	14
+names readable	134	unreadable	0
