@@ -1,0 +1,9 @@
+#1798232054589 FlamedYou2 OK in 0.00s
+FlamedYou2	v108 5.5 min | pulls/min 44.9 | glaze team 4% | fps 15.553032892753174 | mode best only: frostedanimalcookie (my stack is full of them: 173/150, glaze-farming them here: the main's stations are all busy), campfire on
+   	FrostedAnimalCookieButter	running	23	placed	1	done	0		3 helps	1	after 15s	main helped	1
+   held:	
+
+#1798232054589 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v108 5.5 min | pulls/min 44.6 | glaze team 4% | fps 15.026894588502204 | mode best only: frostedanimalcookie (my stack is full of them: 173/150, glaze-farming them here: the main's stations are all busy), campfire on
+   	FrostedAnimalCookieButter	running	23	placed	1	done	0		3 helps	1	after 5s	main helped	0
+   held:	FrostedAnimalCookieButter=2s
