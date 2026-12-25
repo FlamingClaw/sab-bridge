@@ -1,12 +1,8 @@
---id:1798204173839
---to:PINKYSAYSG
-local G=getgenv() if B.me~="PINKYSAYSG" then return end
-local EP=require(game:GetService("ReplicatedStorage").Packages.ExpressivePrompts) local root
-for _,u in pairs(debug.getupvalues(EP.Init)) do if type(u)=="table" and rawget(u,"Trove") and rawget(u,"InnerScope") then root=u end end
-local P={n=0,runs=0,on=true} G.MEMPRUNE=P
-function P.run() local objs=rawget(root,"Trove")._objects local w,n=0,#objs
-  for i=1,n do local e=objs[i] local o=e[1] if type(o)=="table" and rawget(o,"InnerScope")~=nil and rawget(o,"Trove")==nil then P.n=P.n+1 else w=w+1 if w~=i then objs[w]=e end end end
-  for i=n,w+1,-1 do objs[i]=nil end P.runs=P.runs+1 return n,w end
-local h0=collectgarbage("count") local t=os.clock() local n,w=P.run() print("pruned",n,"->",w,"ms",(os.clock()-t)*1000,"heap",h0/1024)
-task.spawn(function() local lo=1e9 for i=1,40 do task.wait(1) lo=math.min(lo,collectgarbage("count")) end P.lo40=lo/1024
- while P.on and G.MEMPRUNE==P do task.wait(60) if P.on then pcall(P.run) end end end)
+--id:1798204180652
+--to:Trashgame6o9o
+local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
+o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
+for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
+for _,l in ipairs(X.log) do o[#o+1]="L "..l end
+o[#o+1]="H "..table.concat(X.hist," ")
+B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
