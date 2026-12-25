@@ -1,27 +1,15 @@
---id:1798204363106
---to:PINKYSAYSG
--- one getgc sample on this account, classified 3 ms per frame; keeps only counts
-local G=getgenv() if B.me~="PINKYSAYSG" then print(B.me,"skip") return end
-G.MEMS=G.MEMS or {} if G.MEMS.busy then print("busy") return end G.MEMS.busy=true
-local h0=collectgarbage("count")
-local c0=os.clock() local ok,L=pcall(getgc,true) local dt=os.clock()-c0
-if not ok then G.MEMS.busy=nil print("getgc failed",L) return end
-local N=#L local rec={t=os.time(),heap=h0,n=N,call=dt,c={},b={},ty={}}
-local RunS=game:GetService("RunService")
-task.spawn(function()
-  local C,Bt=rec.c,rec.b local t=os.clock()
-  local short=function(s) s=tostring(s) return s:match("[^%.]+%.[^%.]+$") or s:sub(-40) end
-  for i=1,N do local o=L[i] local ty=type(o) rec.ty[ty]=(rec.ty[ty] or 0)+1 local k,sz
-    if ty=="function" then local okI,s,l,n=pcall(debug.info,o,"sln") k="F "..(okI and (short(s)..":"..tostring(l).." "..tostring(n)) or "?") sz=60
-    elseif ty=="thread" then local okI,s,l=pcall(debug.info,o,1,"sl") local st=coroutine.status(o) if okI and s=="[C]" then local a,s2,l2=pcall(debug.info,o,2,"sl") if a and s2 then s,l=s2,l2 end end k="T "..st.." "..(okI and s and short(s)..":"..tostring(l) or "-") sz=1000
-    elseif ty=="table" then local n,arr=0,rawlen(o) local ks={} for kk,vv in next,o do n=n+1 if type(kk)=="string" and #ks<40 then ks[#ks+1]=kk end if n>=5000 then break end end
-      local nk=n-arr if #ks>0 and #ks<=12 then table.sort(ks) k="S "..table.concat(ks,",",1,math.min(#ks,6)) elseif #ks>12 then k="S big"..#ks else local fk,fv=next(o) k="A "..(n==0 and "empty" or (typeof(fk)..">"..typeof(fv)..(n<8 and n or n<64 and "<64" or n<1000 and "<1k" or ">=1k"))) end
-      sz=48+arr*16+math.max(0,nk)*32
-    else k=ty.." "..typeof(o) sz=40 end
-    C[k]=(C[k] or 0)+1 Bt[k]=(Bt[k] or 0)+sz
-    if i%50==0 and os.clock()-t>0.003 then RunS.Heartbeat:Wait() t=os.clock() end
-  end
-  L=nil rec.done=os.time() G.MEMS[#G.MEMS+1]=rec G.MEMS.busy=nil
-end)
-L=L
-print(B.me,"objects",N,"getgc took",math.floor(dt*1000),"ms heap MB",math.floor(h0/1024),"after",math.floor(collectgarbage("count")/1024))
+--id:1798204371130
+--to:o_oFlame3,Trashgame6o9o,PINKYSAYSG
+local G=getgenv() local SAB,T,LP=G.SAB,G.SAB_TEAM,game.Players.LocalPlayer
+local FU,TM,PX=SAB.FU,SAB.TM,SAB.PX local o={} local function p(...) local t=table.pack(...) for i=1,t.n do t[i]=tostring(t[i]) end o[#o+1]=table.concat(t," ") end
+local list,d=TM.teams()
+for _,tm in ipairs(list) do local pets,n={}, {} for _,id in ipairs(tm.pets or {}) do for _,q in ipairs(d.pets) do if tostring(q.id)==tostring(id) then pets[#pets+1]=q n[#n+1]=(q.variant or "").." "..q.name end end end
+ local s,soc=FU.stats(pets) p("team",tm.name,#pets,"glaze",s.glaze,"up",s.glazeUp,"inc",s.income,"wax",s.waxSpeed,"luck",s.luck,"|",table.concat(n,", ")) end
+p("slots",d.slots)
+local c={} for _,q in ipairs(d.pets) do local k,v=FU.value(q.name,q.variant or "") if k=="glaze" or k=="glazeUp" then local z=(q.variant or "").." "..q.name.."("..k.." "..v..")" c[z]=(c[z] or 0)+1 end end
+for k,v in pairs(c) do p(" own",k,v) end
+for _,g in ipairs({{.263,0},{.25,.25},{.25,.5},{.3,.5},{.3,.6},{0,0}}) do p(" gain",g[1],g[2],FU.glazeGain(g[1],g[2])) end
+p("placed",SAB.S.placed,"bought",SAB.S.bought,"fin",TM.finished,"gl",TM.glazed,"up min",math.floor(((type(tick)=="function" and tick() or os.clock())-(SAB.S.t0 or SAB.S.started or 0))/60),"inc",LP:GetAttribute("IncomePerSecond"))
+for _,w in ipairs(TM.waxes()) do p(" wx",w.st.Name,w.name,math.floor(w.ends-PX.srv())) end
+local b=T and T.boostState p("boost",tostring(LP:GetAttribute("BoostBag")))
+print(table.concat(o,"\n"))
