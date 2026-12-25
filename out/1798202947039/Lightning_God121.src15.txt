@@ -1,0 +1,2448 @@
+@@@FILE PlayerScripts.LocalScript.ChatRoom
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.ChatRoom
+-- Decompile time: 5.71 ms
+
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+local TextChatService = game:GetService("TextChatService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local MainGui = (Players.LocalPlayer:WaitForChild("PlayerGui")):WaitForChild("MainGui")
+local u38 = MainGui:WaitForChild("MoneyStatLabel")
+local HudHandler = require(script.Parent:WaitForChild("HudHandler"))
+local u47 = {
+    "AdventButton",
+    "DiceButton",
+    "ClansButton",
+    "QuickCallButton",
+    "QuickCallMenu",
+    "ShopButton",
+    "SquishyIndexButton",
+    "PetsButton",
+}
+local u56 = {QuickCallMenu = true}
+local u61 = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local v1 = {}
+local u63 = {}
+local u64 = {}
+
+for i, j in u47 do
+    u64[j] = MainGui:WaitForChild(j).Size
+end
+
+local u75 = 0
+local u76 = 0
+local u77 = false
+
+local function chatOpen() -- Line: 49; upvalues: StarterGui (val), u77 (ref)
+    local success, err = pcall(StarterGui.GetCore, StarterGui, "ChatActive")
+
+    if not success and not u77 then
+        u77 = true
+        warn((("[ChatRoom] couldn't read whether the chat is open: %*"):format(err)))
+    end
+
+    return success and err == true
+end
+
+local function learnHomes() -- Line: 61; upvalues: u47 (val), MainGui (val), HudHandler (val), u63 (val)
+    local Position, v1, v2
+    local v3 = nil
+    local v4 = nil
+
+    for i, j in u47, v3, v4 do
+        v1 = MainGui[j]
+
+        if not HudHandler:owns(j) then
+            Position = u63[j] or v1.Position
+            u63[j] = Position
+        else
+            v2 = HudHandler:homeOf(v1)
+
+            if not v2 then
+                return false
+            end
+
+            u63[j] = v2
+        end
+    end
+
+    return true
+end
+
+local function halfSize(a1, a2) -- Line: 79; upvalues: u64 (val), MainGui (val); types: a1: string, a2: userdata
+    local v1 = u64[a1]
+    local Y_2 = if MainGui[a1].SizeConstraint ~= Enum.SizeConstraint.RelativeYY then
+        a2.X
+    else
+        a2.Y
+
+    return Vector2.one
+        * math.min(v1.X.Scale * Y_2, v1.Y.Scale * a2.Y)
+        / 2
+end
+
+local function wantedShift()
+    -- Line: 87
+    -- upvalues: MainGui (val), u47 (val), u56 (val), u63 (val), u64 (val), UserInputService (val), StarterGui (val)
+    -- upvalues: u77 (ref), TextChatService (val), u38 (val)
+    local Y_4, v1, v2, v3
+    local AbsoluteSize = MainGui.AbsoluteSize
+    local AbsolutePosition = MainGui.AbsolutePosition
+    local v4 = (1 / 0)
+    local v5 = 0
+    local v6 = {}
+    local v7 = u47
+    local v8 = nil
+    local v9 = nil
+
+    for i, j in v7, v8, v9 do
+        v1 = MainGui[j]
+
+        if not u56[j] and v1.Visible then
+            v1 = u63[j]
+            v3 = u64[j]
+            Y_4 = if MainGui[j].SizeConstraint ~= Enum.SizeConstraint.RelativeYY then
+                AbsoluteSize.X
+            else
+                AbsoluteSize.Y
+            v2 = Vector2.one
+                * math.min(v3.X.Scale * Y_4, v3.Y.Scale * AbsoluteSize.Y)
+                / 2
+            v3 = AbsoluteSize * Vector2.new(v1.X.Scale, v1.Y.Scale)
+            v4 = math.min(v4, v3.Y - v2.Y)
+            v5 = math.max(v5, v3.Y + v2.Y)
+
+            table.insert(
+                v6,
+                {low = v3 - v2, high = v3 + v2}
+            )
+        end
+    end
+
+    if #v6 == 0 then
+        return nil
+    end
+
+    if UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
+        local success, err = pcall(StarterGui.GetCore, StarterGui, "ChatActive")
+
+        if not success and not u77 then
+            u77 = true
+            warn((("[ChatRoom] couldn't read whether the chat is open: %*"):format(err)))
+        end
+
+        v7 = success and err == true
+
+        if v7 then
+            local v10, v11
+            v7 = 0
+            v8 = false
+            v9 = {"ChatWindowConfiguration", "ChatInputBarConfiguration"}
+            local v12 = nil
+            local v13 = nil
+
+            for k, n in v9, v12, v13 do
+                v3 = TextChatService:FindFirstChild(n)
+
+                if v3
+                    and v3.Enabled
+                    and not (v3.AbsoluteSize.X <= 0)
+                    and not (v3.AbsoluteSize.Y <= 0) then
+                    v10 = v3.AbsolutePosition - AbsolutePosition
+                    v11 = v10 + v3.AbsoluteSize
+                    v7 = math.max(v7, v11.Y)
+
+                    for m, i5 in v6 do
+                        if i5.low.X < v11.X
+                            and v10.X < i5.high.X
+                            and i5.low.Y < v11.Y
+                            and v10.Y < i5.high.Y then
+                            v8 = true
+                        end
+                    end
+                end
+            end
+
+            if not v8 then
+                return 0
+            end
+
+            v8 = v7 + 6 - v4
+            v6 = u38.AbsolutePosition.Y - AbsolutePosition.Y
+                + u38.AbsoluteSize.Y / 2
+                - math.min(u38.AbsoluteSize.Y, 100) / 2
+
+            if not (v8 <= 0) then
+                v9 = v5 + v8
+
+                if not (v6 - 12 < v9) then
+                    return v8 / AbsoluteSize.Y
+                end
+            end
+
+            return 0
+        end
+    end
+
+    return 0
+end
+
+local function spotOf(a1) -- Line: 143; upvalues: u63 (val), u75 (ref); types: a1: string
+    return u63[a1] + UDim2.fromScale(0, u75)
+end
+
+function v1.update()
+    -- Line: 147
+    -- upvalues: learnHomes (val), wantedShift (val), u75 (ref), u76 (ref), u61 (val), u47 (val), TweenService (val)
+    -- upvalues: MainGui (val), u63 (val)
+    if not learnHomes() then
+        return
+    end
+
+    local v1 = wantedShift()
+
+    if not v1 then
+        return
+    end
+
+    if 0.0005 < (math.abs(v1 - u75)) then
+        u76 = os.clock() + u61.Time
+
+        for m, i5 in u47 do
+            TweenService:Create(
+                MainGui[i5],
+                u61,
+                {Position = u63[i5] + UDim2.fromScale(0, v1)}
+            ):Play()
+        end
+
+        return
+    end
+
+    if v1 == 0 and u75 ~= 0 then
+        u76 = os.clock() + u61.Time
+
+        for i, j in u47 do
+            TweenService:Create(
+                MainGui[j],
+                u61,
+                {Position = u63[j] + UDim2.fromScale(0, v1)}
+            ):Play()
+        end
+
+        return
+    end
+
+    if u75 ~= 0 and not (os.clock() <= u76) then
+        local v2
+
+        for k, n in u47 do
+            v1 = MainGui[n]
+            v2 = u63[n] + UDim2.fromScale(0, u75)
+
+            if 0.0005 < (math.abs(v1.Position.Y.Scale - v2.Y.Scale)) then
+                v1.Position = v2
+            end
+        end
+    end
+end
+
+return v1
+@@@FILE PlayerScripts.LocalScript.PresentsVisitHandler
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.PresentsVisitHandler
+-- Decompile time: 3.23 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local u25 = LocalPlayer:WaitForChild("PlayerGui")
+local PresentConfig = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("PresentConfig"))
+local Poll = require(script:WaitForChild("Poll"))
+local u47 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local v1 = {}
+
+local function followTimer(a1)
+    -- Line: 28
+    -- upvalues: RunService (val), ReplicatedStorage (val), PresentConfig (val), TweenService (val), u47 (val)
+    local Clock = a1.Clock
+    local UIScale = a1.UIScale
+    a1.Visible = false
+    local u4 = 0
+
+    RunService.Heartbeat:Connect(function(a1_2)
+        -- Line: 34
+        -- upvalues: ReplicatedStorage (upval), a1 (val), u4 (ref), PresentConfig (upval), Clock (val), UIScale (val)
+        -- upvalues: TweenService (upval), u47 (upval)
+        local v1
+        local Attribute = ReplicatedStorage:GetAttribute("PresentsTimerShow")
+
+        if typeof(Attribute) ~= "number" then
+            a1.Visible = false
+            return
+        end
+
+        local v2 = if (math.ceil(Attribute)) <= 10 then
+            Attribute
+        else
+            if a1.Visible then
+                u4 + (Attribute - u4) * (1 - math.exp(-a1_2 * 12))
+            else
+                Attribute
+        v2 = if not v1 then
+            PresentConfig.clock(v2)
+        else
+            tostring((math.max(1, (math.ceil(Attribute)))))
+
+        if not a1.Visible or v1 and Clock.Text ~= v2 then
+            UIScale.Scale = if not v1 then 0.6 else 1.35
+            TweenService:Create(
+                UIScale,
+                u47,
+                {Scale = 1}
+            ):Play()
+        end
+
+        Clock.Text = v2
+        a1.Visible = true
+    end)
+end
+
+function v1.init()
+    -- Line: 55
+    -- upvalues: u25 (val), Poll (val), RunService (val), ReplicatedStorage (val), PresentConfig (val)
+    -- upvalues: TweenService (val), u47 (val), LocalPlayer (val)
+    local Visible
+    local PresentsVisit = u25:WaitForChild("PresentsVisit")
+    local MainGui = u25:WaitForChild("MainGui")
+
+    Poll.init(PresentsVisit:WaitForChild("Poll"))
+
+    local Timer = PresentsVisit:WaitForChild("Timer")
+    local Clock = Timer.Clock
+    local UIScale = Timer.UIScale
+    Timer.Visible = false
+    local u24 = 0
+
+    RunService.Heartbeat:Connect(function(a1)
+        -- Line: 34
+        -- upvalues: ReplicatedStorage (upval), Timer (val), u24 (ref), PresentConfig (upval), Clock (val)
+        -- upvalues: UIScale (val), TweenService (upval), u47 (upval)
+        local v1
+        local Attribute = ReplicatedStorage:GetAttribute("PresentsTimerShow")
+
+        if typeof(Attribute) ~= "number" then
+            Timer.Visible = false
+            return
+        end
+
+        local v2 = if (math.ceil(Attribute)) <= 10 then
+            Attribute
+        else
+            if Timer.Visible then
+                u24 + (Attribute - u24) * (1 - math.exp(-a1 * 12))
+            else
+                Attribute
+        v2 = if not v1 then
+            PresentConfig.clock(v2)
+        else
+            tostring((math.max(1, (math.ceil(Attribute)))))
+
+        if not Timer.Visible or v1 and Clock.Text ~= v2 then
+            UIScale.Scale = if not v1 then 0.6 else 1.35
+            TweenService:Create(
+                UIScale,
+                u47,
+                {Scale = 1}
+            ):Play()
+        end
+
+        Clock.Text = v2
+        Timer.Visible = true
+    end)
+
+    local Screen = require(((script.Parent:WaitForChild("WeatherHandler")):WaitForChild("Campers")):WaitForChild("Screen"))
+    local PresentOpenGui = MainGui:WaitForChild("PresentOpenGui")
+    local LoadingScreen = MainGui:WaitForChild("LoadingScreen")
+    local ShopGui = MainGui:WaitForChild("ShopGui")
+    local v1 = Screen.panelCheck(u25, MainGui)
+
+    while true do
+        Visible = LocalPlayer:GetAttribute("InTutorial")
+            or LoadingScreen.Visible or PresentOpenGui.Visible
+        PresentsVisit.Enabled = not (Visible or v1())
+
+        LocalPlayer:SetAttribute("PresentsVisitBusy", if Visible then true else if LocalPlayer:GetAttribute("PresentsBuying") then true else not not ShopGui.Visible)
+        task.wait(0.2)
+    end
+end
+
+return v1
+@@@FILE PlayerScripts.LocalScript.PresentsVisitHandler.Poll
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.PresentsVisitHandler.Poll
+-- Decompile time: 6.54 ms
+
+local ContextActionService = game:GetService("ContextActionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+local u35 = ReplicatedStorage:WaitForChild("PresentsVisit")
+local PresentsVisit = (ReplicatedStorage:WaitForChild("Remotes")):WaitForChild("PresentsVisit")
+local Util = require((script.Parent.Parent:WaitForChild("ShopHandler")):WaitForChild("Util"))
+local GamepadGlyph = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("GamepadGlyph"))
+local u67 = {Yes = Enum.KeyCode.ButtonL1, No = Enum.KeyCode.ButtonR1}
+local u70 = {}
+u70.Yes = {
+    Full = Color3.fromRGB(246, 146, 130),
+    Empty = Color3.fromRGB(255, 225, 216),
+    Edge = Color3.fromRGB(122, 44, 44),
+}
+u70.No = {
+    Full = Color3.fromRGB(120, 172, 240),
+    Empty = Color3.fromRGB(218, 234, 255),
+    Edge = Color3.fromRGB(28, 56, 118),
+}
+u70.Won = {
+    Full = Color3.fromRGB(255, 205, 84),
+    Empty = Color3.fromRGB(255, 240, 200),
+    Edge = Color3.fromRGB(128, 78, 10),
+}
+local u123 = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local u128 = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+local v1 = {}
+local u130 = nil
+local u131 = ""
+local u132 = false
+local u133 = nil
+local u134 = 0
+local u135 = {Yes = 0, No = 0}
+local u136 = {Yes = 0, No = 0}
+
+local function secondsLeft() -- Line: 64; upvalues: u35 (val)
+    return (math.max(0, (math.ceil((u35:GetAttribute("PollUntil") or 0) - (workspace:GetServerTimeNow())))))
+end
+
+local function open() -- Line: 68; upvalues: u132 (ref), u35 (val)
+    local v1 = u132
+
+    if v1 then
+        v1 = false
+
+        if u35:GetAttribute("Result") == "" then
+            v1 = 0
+                < (math.max(0, (math.ceil((u35:GetAttribute("PollUntil") or 0) - (workspace:GetServerTimeNow())))))
+        end
+    end
+
+    return v1
+end
+
+local function vote(a1)
+    -- Line: 72
+    -- upvalues: u132 (ref), u35 (val), u134 (ref), Util (val), u130 (ref), TweenService (val), u123 (val), u133 (ref)
+    -- upvalues: PresentsVisit (val)
+    -- types: a1: string
+    local u2 = os.clock()
+    local v1 = u132
+
+    if v1 then
+        v1 = false
+
+        if u35:GetAttribute("Result") == "" then
+            v1 = 0
+                < (math.max(0, (math.ceil((u35:GetAttribute("PollUntil") or 0) - (workspace:GetServerTimeNow())))))
+        end
+    end
+
+    if v1 then
+        v1 = u2 - u134
+
+        if not (v1 < 0.35) then
+            u134 = u2
+            Util.click()
+
+            v1 = u130[a1]
+            v1.UIScale.Scale = 0.94
+
+            TweenService:Create(
+                v1.UIScale,
+                u123,
+                {Scale = 1}
+            ):Play()
+
+            u133 = a1
+            PresentsVisit:FireServer(a1)
+
+            task.delay(
+                1.5,
+                function() -- Line: 87; upvalues: u134 (upval), u2 (val), u133 (upval)
+                    if u134 == u2 then
+                        u133 = nil
+                    end
+                end
+            )
+        end
+    end
+end
+
+local function paintRow(a1, a2, a3)
+    -- Line: 94
+    -- upvalues: u130 (ref), u70 (val), u135 (val), u136 (val)
+    -- types: a1: string, a2: string, a3: string?
+    local v1 = u130[a1]
+    local Won = if a2 ~= a1 then u70[a1] else u70.Won
+    local v2 = math.clamp(u135[a1], 0, 1)
+    local v3 = math.clamp(v2, 0.001, 0.998)
+    v1.Fill.Share.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Won.Full),
+        ColorSequenceKeypoint.new(v3, Won.Full),
+        ColorSequenceKeypoint.new(v3 + 0.001, Won.Empty),
+        (ColorSequenceKeypoint.new(1, Won.Empty)),
+    })
+    v1.Fill.UIStroke.Color = Won.Edge
+    v1.Fill.UIStroke.Thickness = if a3 ~= a1 then 0.035 else 0.07
+    v1.Label.TextColor3 = Won.Edge
+    v1.Percent.TextColor3 = Won.Edge
+    v1.Votes.TextColor3 = Won.Edge
+    v1.Yours.Visible = a3 == a1
+    v1.Yours.BackgroundColor3 = Won.Edge
+    v1.Percent.Text = ("%*%%"):format((math.floor(v2 * 100 + 0.5)))
+    v3 = math.floor(u136[a1] + 0.5)
+    v1.Votes.Text = if v3 ~= 1 then ("%* votes"):format(v3) else "1 vote"
+end
+
+local function step(a1)
+    -- Line: 118
+    -- upvalues: u132 (ref), u35 (val), u135 (val), u136 (val), u133 (ref), LocalPlayer (val), paintRow (val)
+    -- upvalues: u130 (ref), u131 (ref)
+    -- types: a1: number
+    if not u132 then
+        return
+    end
+
+    local v1 = u35:GetAttribute("Yes") or 0
+    local v2 = u35:GetAttribute("No") or 0
+    local v3 = v1 + v2
+    local v4 = 1 - math.exp(-a1 * 6)
+    local v5 = u135
+    local Yes = v5.Yes
+    v5.Yes = Yes + ((if not (v3 > 0) then 0 else v1 / v3) - u135.Yes) * v4
+    v5 = u135
+    local No = v5.No
+    v5.No = No + ((if not (v3 > 0) then 0 else v2 / v3) - u135.No) * v4
+    u136.Yes = u136.Yes + (v1 - u136.Yes) * v4
+    u136.No = u136.No + (v2 - u136.No) * v4
+    v4 = u35:GetAttribute("Result") or ""
+    v3 = math.max(0, (math.ceil((u35:GetAttribute("PollUntil") or 0) - (workspace:GetServerTimeNow()))))
+    v2 = u133 or LocalPlayer:GetAttribute("PresentsVote")
+
+    paintRow("Yes", v4, v2)
+    paintRow("No", v4, v2)
+
+    u130.Question.Text = if not (v3 <= 0) then u131 else if v4 ~= "" then u131 else "Counting votes..."
+    u130.Tag.Visible = v3 > 0
+    u130.Tag.Label.Text = ("%*s"):format(v3)
+    u130.Tag.UIScale.Scale = if not (v3 > 0) or not (v3 <= 5) then
+        1
+    else
+        math.abs((math.sin((os.clock()) * 3.141592653589793))) * 0.14 + 1
+end
+
+local function hints() -- Line: 142; upvalues: u67 (val), u130 (ref), UserInputService (val), GamepadGlyph (val)
+    local Hint
+    local v1 = nil
+    local v2 = nil
+
+    for i, j in u67, v1, v2 do
+        Hint = u130[i].Hint
+        Hint.Visible = UserInputService:GetLastInputType().Name:match("^Gamepad") ~= nil
+        u130[i].Hint.Text = GamepadGlyph.name(j)
+    end
+end
+
+local function show()
+    -- Line: 149
+    -- upvalues: u132 (ref), u133 (ref), u135 (val), u136 (val), step (val), u130 (ref), TweenService (val), u123 (val)
+    -- upvalues: hints (val), ContextActionService (val), u35 (val), vote (val), u67 (val)
+    u132 = true
+    u133 = nil
+    u135.Yes = 0
+    u135.No = 0
+    u136.Yes = 0
+    u136.No = 0
+
+    step(0)
+
+    u130.UIScale.Scale = 0.6
+    u130.Visible = true
+
+    TweenService:Create(
+        u130.UIScale,
+        u123,
+        {Scale = 1}
+    ):Play()
+
+    hints()
+
+    local Value = Enum.ContextActionPriority.High.Value
+    local Yes = u67.Yes
+    local No = u67.No
+
+    ContextActionService:BindActionAtPriority(
+        "PresentsVisitVote",
+        function(a1, a2, a3)
+            -- Line: 160
+            -- upvalues: u132 (upval), u35 (upval), u130 (upval), vote (upval), u67 (upval)
+            local v1 = u132
+
+            if v1 then
+                v1 = false
+
+                if u35:GetAttribute("Result") == "" then
+                    v1 = 0
+                        < (math.max(0, (math.ceil((u35:GetAttribute("PollUntil") or 0) - (workspace:GetServerTimeNow())))))
+                end
+            end
+
+            if v1 and u130.Parent.Enabled then
+                if a2 == Enum.UserInputState.Begin then
+                    vote(if a3.KeyCode ~= u67.Yes then "No" else "Yes")
+                end
+
+                return Enum.ContextActionResult.Sink
+            end
+
+            return Enum.ContextActionResult.Pass
+        end,
+        false,
+        Value,
+        Yes,
+        No
+    )
+end
+
+local function hide()
+    -- Line: 171
+    -- upvalues: u132 (ref), ContextActionService (val), TweenService (val), u130 (ref), u128 (val)
+    u132 = false
+    ContextActionService:UnbindAction("PresentsVisitVote")
+
+    local v1 = TweenService:Create(
+        u130.UIScale,
+        u128,
+        {Scale = 0}
+    )
+    v1.Completed:Once(function() -- Line: 177; upvalues: u132 (upval), u130 (upval)
+        if not u132 then
+            u130.Visible = false
+        end
+    end)
+
+    v1:Play()
+end
+
+local function refresh() -- Line: 185; upvalues: u35 (val), u132 (ref), show (val), hide (val)
+    local v1 = 0 < (u35:GetAttribute("PollUntil") or 0)
+
+    if v1 ~= u132 then
+        if v1 then
+            show()
+            return
+        end
+
+        hide()
+    end
+end
+
+function v1.init(a1)
+    -- Line: 196
+    -- upvalues: u130 (ref), u131 (ref), vote (val), u132 (ref), u35 (val), TweenService (val), u128 (val)
+    -- upvalues: GamepadGlyph (val), hints (val), RunService (val), step (val), refresh (val), show (val), hide (val)
+    u130 = a1
+    u131 = u130.Question.Text
+    u130.Visible = false
+
+    for i, j in {"Yes", "No"} do
+        local u53 = u130[j]
+        u53.Activated:Connect(function() -- Line: 202; upvalues: vote (upval), j (val)
+            vote(j)
+        end)
+
+        u53.MouseEnter:Connect(function()
+            -- Line: 205
+            -- upvalues: u132 (upval), u35 (upval), TweenService (upval), u53 (val), u128 (upval)
+            local v1 = u132
+
+            if v1 then
+                v1 = false
+
+                if u35:GetAttribute("Result") == "" then
+                    v1 = 0
+                        < (math.max(0, (math.ceil((u35:GetAttribute("PollUntil") or 0) - (workspace:GetServerTimeNow())))))
+                end
+            end
+
+            if v1 then
+                TweenService:Create(
+                    u53.UIScale,
+                    u128,
+                    {Scale = 1.03}
+                ):Play()
+            end
+        end)
+
+        u53.MouseLeave:Connect(function() -- Line: 212; upvalues: TweenService (upval), u53 (val), u128 (upval)
+            TweenService:Create(
+                u53.UIScale,
+                u128,
+                {Scale = 1}
+            ):Play()
+        end)
+    end
+
+    GamepadGlyph.onChanged(hints)
+    RunService.Heartbeat:Connect(step)
+    ;(u35:GetAttributeChangedSignal("PollUntil")):Connect(refresh)
+
+    local v1 = 0 < (u35:GetAttribute("PollUntil") or 0)
+
+    if v1 ~= u132 then
+        if v1 then
+            show()
+            return
+        end
+
+        hide()
+    end
+end
+
+return v1
+@@@FILE PlayerScripts.LocalScript.FestiveMapHandler
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.FestiveMapHandler
+-- Decompile time: 5.64 ms
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Reveal = require(script:WaitForChild("Reveal"))
+local Snowfall = require(script:WaitForChild("Snowfall"))
+local LocalPlayer = Players.LocalPlayer
+local v1 = {}
+local u26 = nil
+local u27 = nil
+local u28 = {}
+local u29 = false
+local u30 = {}
+
+local function highestTier() -- Line: 40; upvalues: LocalPlayer (val)
+    if LocalPlayer:GetAttribute("GraphicsPotato") == true then
+        return 0
+    end
+
+    if LocalPlayer:GetAttribute("GraphicsLow") == true then
+        return 1
+    end
+
+    return 2
+end
+
+local function tierOf(a1) -- Line: 46; types: a1: userdata
+    return tonumber((a1:GetAttribute("Tier"))) or 0
+end
+
+local function applyTiers() -- Line: 50; upvalues: u26 (ref), LocalPlayer (val), u28 (val)
+    local v1 = u26
+
+    if not v1 then
+        return
+    end
+
+    local v2 = if LocalPlayer:GetAttribute("GraphicsPotato") ~= true then
+        if LocalPlayer:GetAttribute("GraphicsLow") ~= true then 2 else 1
+    else
+        0
+
+    for i in u28 do
+        if (tonumber((i:GetAttribute("Tier"))) or 0) <= v2 then
+            u28[i] = nil
+            i.Parent = v1
+        end
+    end
+
+    for j, k in v1:GetChildren() do
+        if v2 < (tonumber((k:GetAttribute("Tier"))) or 0) then
+            u28[k] = true
+            k.Parent = nil
+        end
+    end
+end
+
+local function onGraphics() -- Line: 72; upvalues: Reveal (val), applyTiers (val)
+    Reveal.stop()
+    applyTiers()
+end
+
+local function undim() -- Line: 77; upvalues: u30 (val)
+    for i, j in u30 do
+        i.Color = j
+    end
+
+    table.clear(u30)
+end
+
+local function twinkle() -- Line: 86; upvalues: u29 (ref), u26 (ref), u30 (val), LocalPlayer (val), Reveal (val)
+    if u29 then
+        return
+    end
+
+    u29 = true
+    task.spawn(function()
+        -- Line: 91
+        -- upvalues: u26 (upval), u30 (upval), LocalPlayer (upval), Reveal (upval), u29 (upval)
+        local Attribute, Color, Position, v1, v2
+        local v3 = 0
+
+        while u26 do
+            task.wait(0.8)
+
+            for i, j in u30 do
+                i.Color = j
+            end
+
+            table.clear(u30)
+
+            if u26
+                and not ((if LocalPlayer:GetAttribute("GraphicsPotato") ~= true then
+                    if LocalPlayer:GetAttribute("GraphicsLow") ~= true then 2 else 1
+                else
+                    0)
+                    < 2)
+                and not Reveal.running() then
+                v3 = v3 + 1
+                Position = workspace.CurrentCamera.CFrame.Position
+
+                for k, n in u26:GetChildren() do
+                    Attribute = n:GetAttribute("Kind")
+
+                    if Attribute == "String" then
+                        if not (95 < (n:GetAttribute("Centre") - Position).Magnitude) then
+                            for m, i5 in n:GetChildren() do
+                                v2 = i5:GetAttribute("I")
+
+                                if v2 and i5:IsA("BasePart") and (v2 + v3) % 3 == 0 then
+                                    u30[i5] = i5.Color
+                                    Color = i5.Color
+                                    v1 = Color3.new(0.12, 0.1, 0.08)
+                                    i5.Color = Color:Lerp(v1, 0.44999999999999996)
+                                end
+                            end
+                        end
+                    elseif Attribute == "Tree"
+                        and not (95 < (n:GetAttribute("Centre") - Position).Magnitude) then
+                        for i6, i7 in n:GetChildren() do
+                            v2 = i7:GetAttribute("I")
+
+                            if v2 and i7:IsA("BasePart") and (v2 + v3) % 3 == 0 then
+                                u30[i7] = i7.Color
+                                Color = i7.Color
+                                v1 = Color3.new(0.12, 0.1, 0.08)
+                                i7.Color = Color:Lerp(v1, 0.44999999999999996)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        table.clear(u30)
+
+        u29 = false
+    end)
+end
+
+local function hubIn(a1)
+    -- Line: 125
+    -- upvalues: u26 (ref), ReplicatedStorage (val), applyTiers (val), LocalPlayer (val), Reveal (val), u27 (ref)
+    -- upvalues: u28 (val), u29 (ref), u30 (val)
+    -- types: a1: userdata
+    u26 = a1
+    local v1 = tonumber((ReplicatedStorage:GetAttribute("FestiveMapAt"))) or 0
+    local v2 = workspace:GetServerTimeNow() - v1
+
+    applyTiers()
+
+    if v2 <= 12
+        and 0
+            < (if LocalPlayer:GetAttribute("GraphicsPotato") ~= true then
+                if LocalPlayer:GetAttribute("GraphicsLow") ~= true then 2 else 1
+            else
+                0) then
+        Reveal.start(a1, v1)
+    end
+
+    u27 = a1.ChildAdded:Connect(function(a1)
+        -- Line: 138
+        -- upvalues: LocalPlayer (upval), u28 (upval), applyTiers (upval)
+        local v1 = tonumber((a1:GetAttribute("Tier"))) or 0
+
+        if (if LocalPlayer:GetAttribute("GraphicsPotato") ~= true then
+                if LocalPlayer:GetAttribute("GraphicsLow") ~= true then 2 else 1
+            else
+                0)
+                < v1
+            and not u28[a1] then
+            task.defer(applyTiers)
+        end
+    end)
+
+    if u29 then
+        return
+    end
+
+    u29 = true
+    task.spawn(function()
+        -- Line: 91
+        -- upvalues: u26 (upval), u30 (upval), LocalPlayer (upval), Reveal (upval), u29 (upval)
+        local Attribute, Color, Position, v1, v2
+        local v3 = 0
+
+        while u26 do
+            task.wait(0.8)
+
+            for i, j in u30 do
+                i.Color = j
+            end
+
+            table.clear(u30)
+
+            if u26
+                and not ((if LocalPlayer:GetAttribute("GraphicsPotato") ~= true then
+                    if LocalPlayer:GetAttribute("GraphicsLow") ~= true then 2 else 1
+                else
+                    0)
+                    < 2)
+                and not Reveal.running() then
+                v3 = v3 + 1
+                Position = workspace.CurrentCamera.CFrame.Position
+
+                for k, n in u26:GetChildren() do
+                    Attribute = n:GetAttribute("Kind")
+
+                    if Attribute == "String" then
+                        if not (95 < (n:GetAttribute("Centre") - Position).Magnitude) then
+                            for m, i5 in n:GetChildren() do
+                                v2 = i5:GetAttribute("I")
+
+                                if v2 and i5:IsA("BasePart") and (v2 + v3) % 3 == 0 then
+                                    u30[i5] = i5.Color
+                                    Color = i5.Color
+                                    v1 = Color3.new(0.12, 0.1, 0.08)
+                                    i5.Color = Color:Lerp(v1, 0.44999999999999996)
+                                end
+                            end
+                        end
+                    elseif Attribute == "Tree"
+                        and not (95 < (n:GetAttribute("Centre") - Position).Magnitude) then
+                        for i6, i7 in n:GetChildren() do
+                            v2 = i7:GetAttribute("I")
+
+                            if v2 and i7:IsA("BasePart") and (v2 + v3) % 3 == 0 then
+                                u30[i7] = i7.Color
+                                Color = i7.Color
+                                v1 = Color3.new(0.12, 0.1, 0.08)
+                                i7.Color = Color:Lerp(v1, 0.44999999999999996)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        table.clear(u30)
+
+        u29 = false
+    end)
+end
+
+local function hubOut() -- Line: 146; upvalues: u27 (ref), u26 (ref), Reveal (val), u28 (val)
+    if u27 then
+        u27:Disconnect()
+
+        u27 = nil
+    end
+
+    u26 = nil
+    Reveal.stop()
+
+    for i in u28 do
+        i:Destroy()
+    end
+
+    table.clear(u28)
+end
+
+local function followSnow() -- Line: 162; upvalues: Snowfall (val), ReplicatedStorage (val), LocalPlayer (val)
+    local set = Snowfall.set
+    local v1 = false
+
+    if ReplicatedStorage:GetAttribute("FestiveMap") == true then
+        v1 = LocalPlayer:GetAttribute("InWorkshop") ~= true
+    end
+
+    set(v1)
+end
+
+function v1.init(a1)
+    -- Line: 166
+    -- upvalues: hubIn (val), u26 (ref), hubOut (val), LocalPlayer (val), onGraphics (val), followSnow (val)
+    -- upvalues: ReplicatedStorage (val), Snowfall (val)
+    workspace.ChildAdded:Connect(function(a1) -- Line: 167; upvalues: hubIn (upval)
+        if a1.Name == "FestiveHub" then
+            hubIn(a1)
+        end
+    end)
+
+    workspace.ChildRemoved:Connect(function(a1) -- Line: 172; upvalues: u26 (upval), hubOut (upval)
+        if a1 == u26 then
+            hubOut()
+        end
+    end)
+
+    local FestiveHub = workspace:FindFirstChild("FestiveHub")
+
+    if FestiveHub then
+        hubIn(FestiveHub)
+    end
+
+    ;(LocalPlayer:GetAttributeChangedSignal("GraphicsLow")):Connect(onGraphics)
+    ;(LocalPlayer:GetAttributeChangedSignal("GraphicsPotato")):Connect(onGraphics)
+    ;(LocalPlayer:GetAttributeChangedSignal("InWorkshop")):Connect(followSnow)
+    ;(ReplicatedStorage:GetAttributeChangedSignal("FestiveMap")):Connect(followSnow)
+
+    local set = Snowfall.set
+    local v1 = false
+
+    if ReplicatedStorage:GetAttribute("FestiveMap") == true then
+        v1 = LocalPlayer:GetAttribute("InWorkshop") ~= true
+    end
+
+    set(v1)
+end
+
+return v1
+@@@FILE PlayerScripts.LocalScript.FestiveMapHandler.Reveal
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.FestiveMapHandler.Reveal
+-- Decompile time: 5.08 ms
+
+local Debris = game:GetService("Debris")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local AdminShow = (ReplicatedStorage:WaitForChild("SFX")):WaitForChild("AdminShow")
+local LazySound = require((ReplicatedStorage:WaitForChild("Modules")):WaitForChild("LazySound"))
+local v1 = {}
+local u39 = {}
+local u40 = {}
+local u41 = {}
+local u42 = nil
+local u43 = false
+
+local function sound(a1, a2)
+    -- Line: 47
+    -- upvalues: AdminShow (val), LazySound (val), SoundService (val), Debris (val)
+    -- types: a1: string, a2: number
+    local v1 = AdminShow:FindFirstChild(a1)
+
+    if not v1 then
+        return
+    end
+
+    local v2 = v1:Clone()
+    LazySound.ready(v2)
+
+    v2.Volume = a2
+    v2.Parent = SoundService
+
+    v2:Play()
+    Debris:AddItem(v2, 12)
+end
+
+local function timing(a1, a2, a3) -- Line: 60; types: a1: userdata, a2: userdata, a3: number
+    local v1
+    local Attribute = a1:GetAttribute("Kind")
+
+    if Attribute == "Star" then
+        return 6.2, 0
+    end
+
+    if Attribute == "Tree" then
+        v1 = math.clamp((a2.Position.Y - a3) / 31, 0, 1)
+
+        if a2.Name ~= "Ornament" and a2.Name ~= "Bulb" then
+            return v1 * 1.3, 2.5
+        end
+
+        return v1 * 1.4 + 4.5, 0
+    end
+
+    local v2 = math.clamp(((tonumber((a1:GetAttribute("Far")))) or 0) / 125, 0, 1) * 3.45 + 0.9
+
+    if Attribute == "String" then
+        v1 = a2:GetAttribute("I")
+        return if not v1 then v2 else v2 + 0.5 + v1 * 0.045, 0
+    end
+
+    if Attribute ~= "Snow" and Attribute ~= "Cap" then
+        return v2, 1.8
+    end
+
+    return v2 + math.random() * 0.35, 3.5
+end
+
+local function startRing(a1) -- Line: 88; upvalues: u42 (ref); types: a1: vector
+    local Attachment, ParticleEmitter, v1
+    local Part = Instance.new("Part")
+    Part.Name = "FestiveWave"
+    Part.Anchored = true
+    Part.CanCollide = false
+    Part.CanQuery = false
+    Part.CanTouch = false
+    Part.Transparency = 1
+    Part.Size = Vector3.new(1, 1, 1)
+    Part.CFrame = CFrame.new(a1 + Vector3.new(0, 1, 0))
+
+    for i = 1, 18 do
+        Attachment = Instance.new("Attachment")
+        v1 = i / 18 * 3.141592653589793 * 2
+        Attachment.Name = "Point"
+
+        Attachment:SetAttribute("Way", (Vector3.new(math.cos(v1), 0, (math.sin(v1)))))
+
+        ParticleEmitter = Instance.new("ParticleEmitter")
+        ParticleEmitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+        ParticleEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 252, 244), Color3.fromRGB(255, 226, 170))
+        ParticleEmitter.LightEmission = 0.8
+        ParticleEmitter.Rate = 26
+        ParticleEmitter.Lifetime = NumberRange.new(0.7, 1.3)
+        ParticleEmitter.Speed = NumberRange.new(4, 9)
+        ParticleEmitter.SpreadAngle = Vector2.new(50, 50)
+        ParticleEmitter.Acceleration = Vector3.new(0, -7, 0)
+        ParticleEmitter.Size = NumberSequence.new(1.1, 0)
+        ParticleEmitter.Parent = Attachment
+        Attachment.Parent = Part
+    end
+
+    Part.Parent = workspace
+    u42 = Part
+end
+
+local function finish() -- Line: 124; upvalues: u41 (val), u39 (val), u40 (val), u42 (ref), Debris (val), u43 (ref)
+    for i, j in u41 do
+        j:Disconnect()
+    end
+
+    table.clear(u41)
+
+    local v1 = nil
+    local v2 = nil
+
+    for k, n in u39, v1, v2 do
+        n.part.LocalTransparencyModifier = 0
+        n.part.CFrame = n.home
+
+        if n.picture then
+            n.picture.LocalTransparencyModifier = 0
+        end
+
+        if n.light then
+            n.light.Enabled = true
+        end
+    end
+
+    table.clear(u39)
+    table.clear(u40)
+
+    if u42 then
+        for m, i5 in u42:GetDescendants() do
+            if i5:IsA("ParticleEmitter") then
+                i5.Enabled = false
+            end
+        end
+
+        Debris:AddItem(u42, 2)
+
+        u42 = nil
+    end
+
+    u43 = false
+end
+
+function v1.running() -- Line: 161; upvalues: u43 (ref)
+    return u43
+end
+
+function v1.stop() -- Line: 165; upvalues: u43 (ref), finish (val)
+    if u43 then
+        finish()
+    end
+end
+
+function v1.start(a1, a2)
+    -- Line: 171
+    -- upvalues: u43 (ref), timing (val), u40 (val), u39 (val), u41 (val), sound (val), startRing (val)
+    -- upvalues: RunService (val), u42 (ref), finish (val)
+    -- types: a1: userdata, a2: number
+    if u43 then
+        return
+    end
+
+    u43 = true
+    local u11 = math.max(a2 + 1.2, (workspace:GetServerTimeNow()) + 0.3)
+    local Attribute = a1:WaitForChild("Tree"):GetAttribute("Centre")
+    local u20 = false
+
+    local function add(a1_2)
+        -- Line: 182
+        -- upvalues: a1 (val), timing (upval), u40 (upval), u39 (upval)
+        -- types: a1_2: userdata
+        if not a1_2:IsA("BasePart") then
+            return
+        end
+
+        local Parent = a1_2.Parent
+
+        if Parent and Parent.Parent == a1 then
+            local v1, v2 = timing(Parent, a1_2, 0)
+            local v3 = a1_2:FindFirstChildWhichIsA("Light", true)
+
+            if v3 then
+                v3.Enabled = false
+            end
+
+            local Decal = a1_2:FindFirstChildOfClass("Decal")
+
+            if Decal then
+                Decal.LocalTransparencyModifier = 1
+            end
+
+            a1_2.LocalTransparencyModifier = 1
+            local v4 = {
+                part = a1_2,
+                home = a1_2.CFrame,
+                from = v2,
+                at = v1,
+                light = v3,
+                picture = Decal,
+            }
+            u40[a1_2] = v4
+
+            table.insert(u39, v4)
+        end
+    end
+
+    for i, j in a1:GetDescendants() do
+        add(j)
+    end
+
+    table.insert(
+        u41,
+        (a1.DescendantAdded:Connect(function(a1) -- Line: 219; upvalues: add (val), u40 (upval)
+            add(a1)
+
+            local v1 = a1:FindFirstAncestorWhichIsA("BasePart")
+            local v2 = v1 and u40[v1]
+
+            if not v2 then
+                return
+            end
+
+            if a1:IsA("Light") then
+                a1.Enabled = false
+                v2.light = a1
+
+                return
+            end
+
+            if a1:IsA("Decal") then
+                a1.LocalTransparencyModifier = 1
+                v2.picture = a1
+            end
+        end))
+    )
+
+    task.delay(
+        u11 - workspace:GetServerTimeNow(),
+        function() -- Line: 236; upvalues: u43 (upval), sound (upval), startRing (upval), Attribute (val)
+            if not u43 then
+                return
+            end
+
+            sound("Whoosh", 0.5)
+            sound("SleighBells", 0.45)
+            startRing((Vector3.new(Attribute.X, 0, Attribute.Z)))
+        end
+    )
+
+    table.insert(
+        u41,
+        (RunService.Heartbeat:Connect(function()
+            -- Line: 244
+            -- upvalues: u11 (val), u39 (upval), u40 (upval), u42 (upval), u20 (ref), sound (upval), finish (upval)
+            local part, v1, v2, v3
+            local v4 = (workspace:GetServerTimeNow()) - u11
+
+            if v4 < 0 then
+                return
+            end
+
+            local v5 = {}
+            local v6 = {}
+
+            for i = #u39, 1, -1 do
+                v1 = u39[i]
+                v2 = (v4 - v1.at) / 0.75
+
+                if not (v2 < 0) then
+                    part = v1.part
+
+                    if v2 >= 1 then
+                        part.LocalTransparencyModifier = 0
+
+                        if v1.from ~= 0 then
+                            table.insert(v5, part)
+                            table.insert(v6, v1.home)
+                        end
+
+                        if v1.light then
+                            v1.light.Enabled = true
+                        end
+
+                        if v1.picture then
+                            v1.picture.LocalTransparencyModifier = 0
+                        end
+
+                        u40[part] = nil
+                        u39[i] = u39[#u39]
+                        u39[#u39] = nil
+                    elseif v1.from ~= 0 then
+                        v3 = (1 - v2) ^ 3
+                        part.LocalTransparencyModifier = math.clamp(1 - v2 * 2.5, 0, 1)
+
+                        table.insert(v5, part)
+                        table.insert(v6, v1.home + (Vector3.new(0, v1.from * v3, 0)))
+                    else
+                        part.LocalTransparencyModifier = 0
+
+                        if v1.from ~= 0 then
+                            table.insert(v5, part)
+                            table.insert(v6, v1.home)
+                        end
+
+                        if v1.light then
+                            v1.light.Enabled = true
+                        end
+
+                        if v1.picture then
+                            v1.picture.LocalTransparencyModifier = 0
+                        end
+
+                        u40[part] = nil
+                        u39[i] = u39[#u39]
+                        u39[#u39] = nil
+                    end
+                end
+            end
+
+            if #v5 > 0 then
+                workspace:BulkMoveTo(v5, v6, Enum.BulkMoveMode.FireCFrameChanged)
+            end
+
+            if u42 then
+                v6 = math.clamp((v4 - 0.9 + 0.35) / 3.45, 0, 1) * 125
+
+                for j, k in u42:GetChildren() do
+                    if k:IsA("Attachment") then
+                        k.Position = k:GetAttribute("Way") * v6
+                    end
+                end
+
+                if v6 >= 125 then
+                    for n, m in u42:GetDescendants() do
+                        if m:IsA("ParticleEmitter") then
+                            m.Enabled = false
+                        end
+                    end
+                end
+            end
+
+            if v4 >= 6.2 and not u20 then
+                u20 = true
+                sound("Harp", 0.9)
+            end
+
+            if v4 >= 7.2 then
+                finish()
+            end
+        end))
+    )
+end
+
+return v1
+@@@FILE PlayerScripts.LocalScript.FestiveMapHandler.Snowfall
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.LocalScript.FestiveMapHandler.Snowfall
+-- Decompile time: 2.08 ms
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local WeatherDensity = require(Modules:WaitForChild("WeatherDensity"))
+local Show = require(Modules:WaitForChild("AdminShowConfig")).Show
+local FestiveFirst = require(Modules:WaitForChild("FestiveFirst"))
+local v1 = {}
+local u34 = false
+local u35 = nil
+local u36 = nil
+
+local function build() -- Line: 22; upvalues: WeatherDensity (val)
+    local Part = Instance.new("Part")
+    Part.Name = "FestiveSnowfall"
+    Part.Anchored = true
+    Part.CanCollide = false
+    Part.CanQuery = false
+    Part.CanTouch = false
+    Part.CastShadow = false
+    Part.Transparency = 1
+    Part.Size = Vector3.new(110, 1, 110)
+    local ParticleEmitter = Instance.new("ParticleEmitter")
+    ParticleEmitter.Name = "Flakes"
+    ParticleEmitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+    ParticleEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 252, 246))
+    ParticleEmitter.LightEmission = 0.5
+    ParticleEmitter.LightInfluence = 0.3
+    ParticleEmitter.Rate = 14
+    ParticleEmitter.Speed = NumberRange.new(1.6, 2.8)
+    ParticleEmitter.Lifetime = NumberRange.new(10, 14)
+    ParticleEmitter.EmissionDirection = Enum.NormalId.Bottom
+    ParticleEmitter.SpreadAngle = Vector2.new(20, 20)
+    ParticleEmitter.Acceleration = Vector3.new(0.30000001192092896, -0.05000000074505806, 0.18000000715255737)
+    ParticleEmitter.Rotation = NumberRange.new(0, 360)
+    ParticleEmitter.RotSpeed = NumberRange.new(-30, 30)
+    ParticleEmitter.Size = NumberSequence.new(0.45, 0.35)
+    ParticleEmitter.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 1),
+        NumberSequenceKeypoint.new(0.1, 0.15),
+        NumberSequenceKeypoint.new(0.85, 0.25),
+        (NumberSequenceKeypoint.new(1, 1)),
+    })
+
+    ParticleEmitter:SetAttribute("KeepOnLow", true)
+    WeatherDensity.add(ParticleEmitter)
+
+    ParticleEmitter.Parent = Part
+
+    return Part
+end
+
+local function refresh()
+    -- Line: 62
+    -- upvalues: u34 (ref), ReplicatedStorage (val), Show (val), FestiveFirst (val), u35 (ref), build (val), u36 (ref)
+    -- upvalues: RunService (val)
+    local v1 = u34
+
+    if v1 then
+        v1 = true
+
+        if ReplicatedStorage:GetAttribute(Show.WeatherAttribute) == "Snowfall" then
+            v1 = FestiveFirst.active()
+        end
+    end
+
+    if v1 and not u35 then
+        local u14 = build()
+        u35 = u14
+        u14.Parent = workspace
+        u36 = RunService.RenderStepped:Connect(function() -- Line: 69; upvalues: u14 (val)
+            u14.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 24, 0))
+        end)
+
+        return
+    end
+
+    if not v1 and u35 then
+        if u36 then
+            u36:Disconnect()
+
+            u36 = nil
+        end
+
+        u35:Destroy()
+
+        u35 = nil
+    end
+end
+
+function v1.set(a1) -- Line: 83; upvalues: u34 (ref), refresh (val); types: a1: boolean
+    u34 = a1
+    refresh()
+end
+
+;(ReplicatedStorage:GetAttributeChangedSignal(Show.WeatherAttribute)):Connect(refresh)
+FestiveFirst.watch(refresh)
+
+return v1
+@@@FILE PlayerScripts.RbxCharacterSounds
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.RbxCharacterSounds
+-- Decompile time: 9.09 ms
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local AtomicBinding = require(script:WaitForChild("AtomicBinding"))
+
+local function loadFlag(a1) -- Line: 12; types: a1: string
+    local success, err = pcall(function() -- Line: 13; upvalues: a1 (val)
+        return UserSettings():IsUserFeatureEnabled(a1)
+    end)
+    return success and err
+end
+
+local u23 = "UserSoundsUseRelativeVelocity2"
+local success, err = pcall(function() -- Line: 13; upvalues: u23 (val)
+    return UserSettings():IsUserFeatureEnabled(u23)
+end)
+local u28 = success and err
+local u29 = "UserNewCharacterSoundsApi3"
+local success_2, err_2 = pcall(function() -- Line: 13; upvalues: u29 (val)
+    return UserSettings():IsUserFeatureEnabled(u29)
+end)
+local u34 = success_2 and err_2
+local u35 = "UserFixCharSoundsEmitters"
+local success_3, err_3 = pcall(function() -- Line: 13; upvalues: u35 (val)
+    return UserSettings():IsUserFeatureEnabled(u35)
+end)
+local u40 = success_3 and err_3
+local u41 = "UserFixCharSoundsEmitterRootPart"
+local success_4, err_4 = pcall(function() -- Line: 13; upvalues: u41 (val)
+    return UserSettings():IsUserFeatureEnabled(u41)
+end)
+local u46 = success_4 and err_4
+local u47 = {
+    Climbing = {SoundId = "rbxasset://sounds/action_footsteps_plastic.mp3", Looped = true},
+    Died = {SoundId = "rbxasset://sounds/uuhhh.mp3"},
+    FreeFalling = {SoundId = "rbxasset://sounds/action_falling.ogg", Looped = true},
+    GettingUp = {SoundId = "rbxasset://sounds/action_get_up.mp3"},
+    Jumping = {SoundId = "rbxasset://sounds/action_jump.mp3"},
+    Landing = {SoundId = "rbxasset://sounds/action_jump_land.mp3"},
+    Running = {SoundId = "rbxasset://sounds/action_footsteps_plastic.mp3", Looped = true, Pitch = 1.85},
+    Splash = {SoundId = "rbxasset://sounds/impact_water.mp3"},
+    Swimming = {SoundId = "rbxasset://sounds/action_swim.mp3", Looped = true, Pitch = 1.6},
+}
+local u57 = {
+    Climbing = {AssetId = "rbxasset://sounds/action_footsteps_plastic.mp3", Looping = true},
+    Died = {AssetId = "rbxasset://sounds/uuhhh.mp3"},
+    FreeFalling = {AssetId = "rbxasset://sounds/action_falling.ogg", Looping = true},
+    GettingUp = {AssetId = "rbxasset://sounds/action_get_up.mp3"},
+    Jumping = {AssetId = "rbxasset://sounds/action_jump.mp3"},
+    Landing = {AssetId = "rbxasset://sounds/action_jump_land.mp3"},
+    Running = {AssetId = "rbxasset://sounds/action_footsteps_plastic.mp3", Looping = true, PlaybackSpeed = 1.85},
+    Splash = {AssetId = "rbxasset://sounds/impact_water.mp3"},
+    Swimming = {AssetId = "rbxasset://sounds/action_swim.mp3", Looping = true, PlaybackSpeed = 1.6},
+}
+
+local function map(a1, a2, a3, a4, a5) -- Line: 97; types: a1: number, a2: number, a3: number, a4: number, a5: number
+    return (a1 - a2) * (a5 - a4) / (a3 - a2) + a4
+end
+
+local function getRelativeVelocity(a1, a2) -- Line: 101
+    if not a1 then
+        return a2
+    end
+
+    local ActiveController = a1.ActiveController
+        and (a1.ActiveController:IsA("GroundController") and a1.GroundSensor
+            or a1.ActiveController:IsA("ClimbController") and a1.ClimbSensor)
+
+    if ActiveController and ActiveController.SensedPart then
+        return a2 - ActiveController.SensedPart:GetVelocityAtPosition(a1.RootPart.Position)
+    end
+
+    return a2
+end
+
+local function playSound(a1, a2) -- Line: 118; upvalues: u34 (val); types: a1: userdata, a2: boolean?
+    if not a2 then
+        a1.TimePosition = 0
+    end
+
+    if u34 and a1:IsA("AudioPlayer") then
+        a1:Play()
+        return
+    end
+
+    a1.Playing = true
+end
+
+local function stopSound(a1) -- Line: 129; upvalues: u34 (val); types: a1: userdata
+    if u34 and a1:IsA("AudioPlayer") then
+        a1:Stop()
+        return
+    end
+
+    a1.Playing = false
+end
+
+local function playSoundIf(a1, a2) -- Line: 137; upvalues: u34 (val); types: a1: userdata, a2: boolean
+    if u34 and a1:IsA("AudioPlayer") then
+        if a1.IsPlaying and not a2 then
+            a1:Stop()
+            return
+        end
+
+        if not a1.IsPlaying and a2 then
+            a1:Play()
+            return
+        end
+
+        return
+    end
+
+    a1.Playing = a2
+end
+
+local function setSoundLooped(a1, a2) -- Line: 149; upvalues: u34 (val); types: a1: userdata, a2: boolean
+    if u34 and a1:IsA("AudioPlayer") then
+        a1.Looping = a2
+        return
+    end
+
+    a1.Looped = a2
+end
+
+local function shallowCopy(a1) -- Line: 157
+    local v1 = {}
+
+    for k, v in pairs(a1) do
+        v1[k] = v
+    end
+
+    return v1
+end
+
+local u78 = AtomicBinding.new(
+    {humanoid = "Humanoid", rootPart = "HumanoidRootPart"},
+    function(a1)
+        -- Line: 165
+        -- upvalues: u28 (val), u34 (val), SoundService (val), u40 (val), u46 (val), Players (val), u57 (val), u47 (val)
+        -- upvalues: getRelativeVelocity (val), RunService (val)
+        -- types: a1: table
+        local Sound
+        local humanoid = a1.humanoid
+        local rootPart = a1.rootPart
+        local u259 = nil
+        local u261 = nil
+
+        if u28 then
+            u261 = humanoid.Parent:FindFirstChild("ControllerManager")
+        end
+
+        local u252 = {}
+
+        if not u34 then
+            for k, v in pairs(u47) do
+                Sound = Instance.new("Sound")
+                Sound.Name = k
+                Sound.Archivable = false
+                Sound.RollOffMinDistance = 5
+                Sound.RollOffMaxDistance = 150
+                Sound.Volume = 0.65
+
+                for k2, i in pairs(v) do
+                    Sound[k2] = i
+                end
+
+                Sound.Parent = rootPart
+                u252[k] = Sound
+            end
+        elseif SoundService.CharacterSoundsUseNewApi ~= Enum.RolloutState.Enabled then
+            for k3, j in pairs(u47) do
+                Sound = Instance.new("Sound")
+                Sound.Name = k3
+                Sound.Archivable = false
+                Sound.RollOffMinDistance = 5
+                Sound.RollOffMaxDistance = 150
+                Sound.Volume = 0.65
+
+                for k4, k5 in pairs(j) do
+                    Sound[k4] = k5
+                end
+
+                Sound.Parent = rootPart
+                u252[k3] = Sound
+            end
+        else
+            local v1
+            local Character = nil
+            local RootPart_2 = nil
+
+            if not u40 then
+                Character = Players.LocalPlayer.Character
+            else
+                RootPart_2 = if not u46 then
+                    humanoid.RootPart
+                else
+                    humanoid.RootPart or humanoid.Parent
+            end
+
+            local v2 = {}
+            local v3 = 5
+
+            while v3 < 150 do
+                v2[v3] = 5 / v3
+                v3 = v3 * 1.25
+            end
+
+            v2[150] = 0
+            u259 = if not u40 then
+                Instance.new("AudioEmitter", Character)
+            else
+                Instance.new("AudioEmitter", RootPart_2)
+            u259.Name = "RbxCharacterSoundsEmitter"
+
+            u259:SetDistanceAttenuation(v2)
+
+            for k6, n in pairs(u57) do
+                v3 = Instance.new("AudioPlayer")
+                v1 = Instance.new("Wire")
+                v3.Name = k6
+                v1.Name = k6 .. "Wire"
+                v3.Archivable = false
+                v3.Volume = 0.65
+
+                for k7, m in pairs(n) do
+                    v3[k7] = m
+                end
+
+                v3.Parent = rootPart
+                v1.Parent = v3
+                v1.SourceInstance = v3
+                v1.TargetInstance = u259
+                u252[k6] = v3
+            end
+        end
+
+        local u132 = {}
+
+        local function stopPlayingLoopedSounds(a1)
+            -- Line: 241
+            -- upvalues: u132 (val), u34 (upval)
+            -- types: a1: userdata?
+            local v1 = a1 or nil
+            local _pairs = pairs
+            local v2 = {}
+
+            for k, v in pairs(u132) do
+                v2[k] = v
+            end
+
+            for k2 in _pairs(v2) do
+                if k2 ~= v1 then
+                    if not u34 or not k2:IsA("AudioPlayer") then
+                        k2.Playing = false
+                    else
+                        k2:Stop()
+                    end
+
+                    u132[k2] = nil
+                end
+            end
+        end
+
+        local u134 = {}
+        local FallingDown = Enum.HumanoidStateType.FallingDown
+
+        u134[FallingDown] = function() -- Line: 253; upvalues: stopPlayingLoopedSounds (val)
+            stopPlayingLoopedSounds()
+        end
+
+        local GettingUp = Enum.HumanoidStateType.GettingUp
+
+        u134[GettingUp] = function() -- Line: 257; upvalues: stopPlayingLoopedSounds (val), u252 (val), u34 (upval)
+            stopPlayingLoopedSounds()
+
+            local GettingUp = u252.GettingUp
+            GettingUp.TimePosition = 0
+
+            if u34 and GettingUp:IsA("AudioPlayer") then
+                GettingUp:Play()
+                return
+            end
+
+            GettingUp.Playing = true
+        end
+
+        local Jumping = Enum.HumanoidStateType.Jumping
+
+        u134[Jumping] = function() -- Line: 262; upvalues: stopPlayingLoopedSounds (val), u252 (val), u34 (upval)
+            stopPlayingLoopedSounds()
+
+            local Jumping = u252.Jumping
+            Jumping.TimePosition = 0
+
+            if u34 and Jumping:IsA("AudioPlayer") then
+                Jumping:Play()
+                return
+            end
+
+            Jumping.Playing = true
+        end
+
+        local Swimming = Enum.HumanoidStateType.Swimming
+
+        u134[Swimming] = function()
+            -- Line: 267
+            -- upvalues: rootPart (val), u252 (val), u34 (upval), stopPlayingLoopedSounds (val), u132 (val)
+            local v1 = math.abs(rootPart.AssemblyLinearVelocity.Y)
+
+            if v1 > 0.1 then
+                u252.Splash.Volume = math.clamp((v1 - 100) * 0.72 / 250 + 0.28, 0, 1)
+                local Splash_2 = u252.Splash
+                Splash_2.TimePosition = 0
+
+                if not u34 or not Splash_2:IsA("AudioPlayer") then
+                    Splash_2.Playing = true
+                else
+                    Splash_2:Play()
+                end
+            end
+
+            stopPlayingLoopedSounds(u252.Swimming)
+
+            local Swimming = u252.Swimming
+
+            if not u34 or not Swimming:IsA("AudioPlayer") then
+                Swimming.Playing = true
+            else
+                Swimming:Play()
+            end
+
+            u132[u252.Swimming] = true
+        end
+
+        local Freefall = Enum.HumanoidStateType.Freefall
+
+        u134[Freefall] = function()
+            -- Line: 278
+            -- upvalues: u252 (val), stopPlayingLoopedSounds (val), u34 (upval), u132 (val)
+            u252.FreeFalling.Volume = 0
+            stopPlayingLoopedSounds(u252.FreeFalling)
+
+            local FreeFalling = u252.FreeFalling
+
+            if not u34 or not FreeFalling:IsA("AudioPlayer") then
+                FreeFalling.Looped = true
+            else
+                FreeFalling.Looping = true
+            end
+
+            if u252.FreeFalling:IsA("Sound") then
+                u252.FreeFalling.PlaybackRegionsEnabled = true
+            end
+
+            u252.FreeFalling.LoopRegion = NumberRange.new(2, 9)
+            local FreeFalling_2 = u252.FreeFalling
+            FreeFalling_2.TimePosition = 0
+
+            if not u34 or not FreeFalling_2:IsA("AudioPlayer") then
+                FreeFalling_2.Playing = true
+            else
+                FreeFalling_2:Play()
+            end
+
+            u132[u252.FreeFalling] = true
+        end
+
+        local Landed = Enum.HumanoidStateType.Landed
+
+        u134[Landed] = function()
+            -- Line: 292
+            -- upvalues: stopPlayingLoopedSounds (val), rootPart (val), u252 (val), u34 (upval)
+            stopPlayingLoopedSounds()
+
+            local v1 = math.abs(rootPart.AssemblyLinearVelocity.Y)
+
+            if v1 > 75 then
+                u252.Landing.Volume = math.clamp((v1 - 50) * 1 / 50 + 0, 0, 1)
+                local Landing_2 = u252.Landing
+                Landing_2.TimePosition = 0
+
+                if u34 and Landing_2:IsA("AudioPlayer") then
+                    Landing_2:Play()
+                    return
+                end
+
+                Landing_2.Playing = true
+            end
+        end
+
+        local Running = Enum.HumanoidStateType.Running
+
+        u134[Running] = function()
+            -- Line: 301
+            -- upvalues: stopPlayingLoopedSounds (val), u252 (val), u34 (upval), u132 (val)
+            stopPlayingLoopedSounds(u252.Running)
+
+            local Running = u252.Running
+
+            if not u34 or not Running:IsA("AudioPlayer") then
+                Running.Playing = true
+            else
+                Running:Play()
+            end
+
+            u132[u252.Running] = true
+        end
+
+        local Climbing = Enum.HumanoidStateType.Climbing
+
+        u134[Climbing] = function()
+            -- Line: 307
+            -- upvalues: u252 (val), rootPart (val), u28 (upval), getRelativeVelocity (upval), u261 (ref), u34 (upval)
+            -- upvalues: stopPlayingLoopedSounds (val), u132 (val)
+            local Climbing = u252.Climbing
+            local AssemblyLinearVelocity = rootPart.AssemblyLinearVelocity
+
+            if not (0.1
+                < (math.abs((if not u28 then AssemblyLinearVelocity else getRelativeVelocity(u261, AssemblyLinearVelocity)).Y))) then
+                stopPlayingLoopedSounds()
+            else
+                if not u34 or not Climbing:IsA("AudioPlayer") then
+                    Climbing.Playing = true
+                else
+                    Climbing:Play()
+                end
+
+                stopPlayingLoopedSounds(Climbing)
+            end
+
+            u132[Climbing] = true
+        end
+
+        local Seated = Enum.HumanoidStateType.Seated
+
+        u134[Seated] = function() -- Line: 320; upvalues: stopPlayingLoopedSounds (val)
+            stopPlayingLoopedSounds()
+        end
+
+        local Dead = Enum.HumanoidStateType.Dead
+
+        u134[Dead] = function() -- Line: 324; upvalues: stopPlayingLoopedSounds (val), u252 (val), u34 (upval)
+            stopPlayingLoopedSounds()
+
+            local Died = u252.Died
+            Died.TimePosition = 0
+
+            if u34 and Died:IsA("AudioPlayer") then
+                Died:Play()
+                return
+            end
+
+            Died.Playing = true
+        end
+
+        local u168 = {}
+
+        u168[u252.Climbing] = function(a1, a2, a3)
+            -- Line: 332
+            -- upvalues: u28 (upval), getRelativeVelocity (upval), u261 (ref), u34 (upval)
+            -- types: a1: number, a2: userdata, a3: vector
+            local v1 = 0.1 < (if not u28 then a3 else getRelativeVelocity(u261, a3)).Magnitude
+
+            if u34 and a2:IsA("AudioPlayer") then
+                if a2.IsPlaying and not v1 then
+                    a2:Stop()
+                    return
+                end
+
+                if not a2.IsPlaying and v1 then
+                    a2:Play()
+                    return
+                end
+
+                return
+            end
+
+            a2.Playing = v1
+        end
+
+        u168[u252.FreeFalling] = function(a1, a2, a3) -- Line: 337; types: a1: number, a2: userdata, a3: vector
+            if 75 < a3.Magnitude then
+                a2.Volume = math.clamp(a2.Volume + a1 * 0.9, 0, 1)
+                return
+            end
+
+            a2.Volume = 0
+        end
+
+        u168[u252.Running] = function(a1, a2, a3)
+            -- Line: 345
+            -- upvalues: humanoid (val), u34 (upval)
+            -- types: a1: number, a2: userdata, a3: vector
+            local v1 = false
+
+            if 0.5 < a3.Magnitude then
+                v1 = 0.5 < humanoid.MoveDirection.Magnitude
+            end
+
+            if u34 and a2:IsA("AudioPlayer") then
+                if a2.IsPlaying and not v1 then
+                    a2:Stop()
+                    return
+                end
+
+                if not a2.IsPlaying and v1 then
+                    a2:Play()
+                    return
+                end
+
+                return
+            end
+
+            a2.Playing = v1
+        end
+
+        local u183 = {}
+        u183[Enum.HumanoidStateType.RunningNoPhysics] = Enum.HumanoidStateType.Running
+        local State = u183[humanoid:GetState()]
+
+        if not State then
+            State = humanoid:GetState()
+        end
+
+        local function transitionTo(a1) -- Line: 357; upvalues: u134 (val), State (ref)
+            local v1 = u134[a1]
+
+            if v1 then
+                v1()
+            end
+
+            State = a1
+        end
+
+        local v4 = State
+        local v5 = u134[v4]
+
+        if v5 then
+            v5()
+        end
+
+        State = v4
+        local u211 = humanoid.StateChanged:Connect(function(a1, a2)
+            -- Line: 369
+            -- upvalues: u183 (val), State (ref), u134 (val)
+            local v1 = u183[a2] or a2
+
+            if v1 ~= State then
+                local v2 = u134[v1]
+
+                if v2 then
+                    v2()
+                end
+
+                State = v1
+            end
+        end)
+        local u223 = RunService.Stepped:Connect(function(a1, a2)
+            -- Line: 377
+            -- upvalues: u132 (val), u168 (val), rootPart (val)
+            -- types: a2: number
+            local v1
+
+            for k in pairs(u132) do
+                v1 = u168[k]
+
+                if v1 then
+                    v1(a2, k, rootPart.AssemblyLinearVelocity)
+                end
+            end
+        end)
+
+        return function() -- Line: 388; upvalues: u211 (val), u223 (val), u46 (upval), u259 (ref), u252 (val)
+            u211:Disconnect()
+            u223:Disconnect()
+
+            if u46 and u259 then
+                u259:Destroy()
+            end
+
+            for k, v in pairs(u252) do
+                v:Destroy()
+            end
+
+            table.clear(u252)
+        end
+    end
+)
+local u79 = {}
+
+local function characterAdded(a1) -- Line: 415; upvalues: u78 (val)
+    u78:bindRoot(a1)
+end
+
+local function characterRemoving(a1) -- Line: 419; upvalues: u78 (val)
+    u78:unbindRoot(a1)
+end
+
+local function playerAdded(a1)
+    -- Line: 423
+    -- upvalues: u79 (val), u78 (val), characterAdded (val), characterRemoving (val)
+    -- types: a1: userdata
+    local v1 = u79[a1]
+
+    if not v1 then
+        u79[a1] = {}
+    end
+
+    if a1.Character then
+        u78:bindRoot(a1.Character)
+    end
+
+    table.insert(v1, (a1.CharacterAdded:Connect(characterAdded)))
+    table.insert(v1, (a1.CharacterRemoving:Connect(characterRemoving)))
+end
+
+for i, v in ipairs(Players:GetPlayers()) do
+    task.spawn(playerAdded, v)
+end
+
+Players.PlayerAdded:Connect(playerAdded)
+
+Players.PlayerRemoving:Connect(function(a1) -- Line: 437; upvalues: u79 (val), u78 (val); types: a1: userdata
+    local v1 = u79[a1]
+
+    if v1 then
+        for i, v in ipairs(v1) do
+            v:Disconnect()
+        end
+
+        u79[a1] = nil
+    end
+
+    if a1.Character then
+        u78:unbindRoot(a1.Character)
+    end
+end)
+@@@FILE PlayerScripts.RbxCharacterSounds.AtomicBinding
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.RbxCharacterSounds.AtomicBinding
+-- Decompile time: 4.11 ms
+
+local unbindNodeDescend
+
+local function parsePath(a1) -- Line: 4
+    local v1 = string.split(a1, "/")
+
+    for i = #v1, 1, -1 do
+        if v1[i] == "" then
+            table.remove(v1, i)
+        end
+    end
+
+    return v1
+end
+
+local function isManifestResolved(a1, a2) -- Line: 14
+    local v1 = 0
+
+    for k in pairs(a1) do
+        v1 = v1 + 1
+    end
+
+    assert(v1 <= a2, v1)
+
+    return v1 == a2
+end
+
+function unbindNodeDescend(a1, a2) -- Line: 24; upvalues: unbindNodeDescend (val)
+    if a1.instance == nil then
+        return
+    end
+
+    a1.instance = nil
+    local connections = a1.connections
+
+    if connections then
+        for i, v in ipairs(connections) do
+            v:Disconnect()
+        end
+
+        table.clear(connections)
+    end
+
+    if a2 and a1.alias then
+        a2[a1.alias] = nil
+    end
+
+    local children = a1.children
+
+    if children then
+        for k, i2 in pairs(children) do
+            unbindNodeDescend(i2, a2)
+        end
+    end
+end
+
+local u3 = {}
+u3.__index = u3
+
+function u3.new(a1, a2) -- Line: 54; upvalues: parsePath (val), u3 (val)
+    local v1 = {}
+    local v2 = 1
+
+    for k, v in pairs(a1) do
+        v1[k] = (parsePath(v))
+        v2 = v2 + 1
+    end
+
+    return (setmetatable(
+        {
+            _boundFn = a2,
+            _parsedManifest = v1,
+            _manifestSizeTarget = v2,
+            _dtorMap = {},
+            _connections = {},
+            _rootInstToRootNode = {},
+            _rootInstToManifest = {},
+        },
+        u3
+    ))
+end
+
+function u3:_startBoundFn(a2, a3) -- Line: 80
+    local _boundFn = self._boundFn
+    local _dtorMap = self._dtorMap
+    local v1 = _dtorMap[a2]
+
+    if v1 then
+        v1()
+
+        _dtorMap[a2] = nil
+    end
+
+    v1 = _boundFn(a3)
+
+    if v1 then
+        _dtorMap[a2] = v1
+    end
+end
+
+function u3:_stopBoundFn(a2) -- Line: 96
+    local _dtorMap = self._dtorMap
+    local v1 = _dtorMap[a2]
+
+    if v1 then
+        v1()
+
+        _dtorMap[a2] = nil
+    end
+end
+
+function u3.bindRoot(a1, a2) -- Line: 106; upvalues: unbindNodeDescend (val)
+    local children, connections, processNode, v1, v2, v3
+    debug.profilebegin("AtomicBinding:BindRoot")
+
+    local _parsedManifest = a1._parsedManifest
+    local _rootInstToRootNode = a1._rootInstToRootNode
+    local _rootInstToManifest = a1._rootInstToManifest
+    local _manifestSizeTarget = a1._manifestSizeTarget
+
+    assert(_rootInstToManifest[a2] == nil)
+
+    local u162 = {}
+    _rootInstToManifest[a2] = u162
+
+    debug.profilebegin("BuildTree")
+
+    local v4 = {alias = "root", instance = a2}
+
+    if next(_parsedManifest) then
+        v4.children = {}
+        v4.connections = {}
+    end
+
+    _rootInstToRootNode[a2] = v4
+
+    for k, v in pairs(_parsedManifest) do
+        v3 = v4
+
+        for i, i2 in ipairs(v) do
+            v1 = i == #v
+            v2 = v3.children[i2] or {}
+
+            if not v1 then
+                children = v2.children or {}
+                v2.children = children
+                connections = v2.connections or {}
+                v2.connections = connections
+            else
+                if v2.alias ~= nil then
+                    error("Multiple aliases assigned to one instance")
+                end
+
+                v2.alias = k
+            end
+
+            v3.children[i2] = v2
+            v3 = v2
+        end
+    end
+
+    debug.profileend()
+
+    function processNode(a1_2)
+        -- Line: 160
+        -- upvalues: u162 (val), processNode (val), a1 (val), a2 (val), unbindNodeDescend (upval)
+        -- upvalues: _manifestSizeTarget (val)
+        local u3 = assert(a1_2.instance)
+        local children = a1_2.children
+        local alias = a1_2.alias
+        local v1 = not children
+
+        if alias then
+            u162[alias] = u3
+        end
+
+        if not v1 then
+            local v2
+
+            for i, v in ipairs(u3:GetChildren()) do
+                v2 = children[v.Name]
+
+                if v2 and v2.instance == nil then
+                    v2.instance = v
+                    processNode(v2)
+                end
+            end
+
+            table.insert(
+                a1_2.connections,
+                (u3.ChildAdded:Connect(function(a1) -- Line: 172; upvalues: children (val), processNode (upval)
+                    local v1 = children[a1.Name]
+
+                    if v1 and v1.instance == nil then
+                        v1.instance = a1
+                        processNode(v1)
+                    end
+                end))
+            )
+
+            table.insert(
+                a1_2.connections,
+                (u3.ChildRemoved:Connect(function(a1_2)
+                    -- Line: 183
+                    -- upvalues: children (val), a1 (upval), a2 (upval), unbindNodeDescend (upval), u162 (upval)
+                    -- upvalues: u3 (val), processNode (upval)
+                    local Name = a1_2.Name
+                    local v1 = children[Name]
+
+                    if not v1 or v1.instance ~= a1_2 then
+                        return
+                    end
+
+                    a1:_stopBoundFn(a2)
+                    unbindNodeDescend(v1, u162)
+                    assert(v1.instance == nil)
+
+                    v1 = u3:FindFirstChild(Name)
+
+                    if v1 then
+                        local v2 = children[v1.Name]
+
+                        if v2 then
+                            if v2.instance ~= nil then
+                                return
+                            end
+
+                            v2.instance = v1
+                            processNode(v2)
+                        end
+                    end
+                end))
+            )
+        end
+
+        if v1 then
+            local v3 = _manifestSizeTarget
+            local v4 = 0
+
+            for k in pairs(u162) do
+                v4 = v4 + 1
+            end
+
+            assert(v4 <= v3, v4)
+
+            if v4 == v3 then
+                a1:_startBoundFn(a2, u162)
+            end
+        end
+    end
+
+    debug.profilebegin("ResolveTree")
+    processNode(v4)
+    debug.profileend()
+    debug.profileend()
+end
+
+function u3.unbindRoot(a1, a2) -- Line: 236; upvalues: unbindNodeDescend (val)
+    local _rootInstToRootNode = a1._rootInstToRootNode
+    local _rootInstToManifest = a1._rootInstToManifest
+
+    a1:_stopBoundFn(a2)
+
+    local v1 = _rootInstToRootNode[a2]
+
+    if v1 then
+        unbindNodeDescend(v1, (assert(_rootInstToManifest[a2])))
+
+        _rootInstToRootNode[a2] = nil
+    end
+
+    _rootInstToManifest[a2] = nil
+end
+
+function u3:destroy() -- Line: 252; upvalues: unbindNodeDescend (val)
+    local v1
+    debug.profilebegin("AtomicBinding:destroy")
+
+    for k, v in pairs(self._dtorMap) do
+        v:destroy()
+    end
+
+    table.clear(self._dtorMap)
+
+    for i, i2 in ipairs(self._connections) do
+        i2:Disconnect()
+    end
+
+    table.clear(self._connections)
+
+    local _rootInstToManifest = self._rootInstToManifest
+
+    for k2, j in pairs(self._rootInstToRootNode) do
+        v1 = assert(_rootInstToManifest[k2])
+        unbindNodeDescend(j, v1)
+    end
+
+    table.clear(self._rootInstToManifest)
+    table.clear(self._rootInstToRootNode)
+    debug.profileend()
+end
+
+return u3
+@@@FILE PlayerScripts.PlayerScriptsLoader
+-- Script path: game:GetService("Players").Lightning_God121.PlayerScripts.PlayerScriptsLoader
+-- Decompile time: 0.16 ms
+
+require(script.Parent:WaitForChild("PlayerModule"))
