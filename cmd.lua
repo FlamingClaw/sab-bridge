@@ -1,15 +1,6 @@
---id:1798206299392
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG
-local G = getgenv()
-local d = ({ o_oFlame3 = 0, FlamedYou2 = 6, Lightning_God121 = 12, trashgame6o9 = 18, PINKYSAYSG = 24 })[B.me] or 0
-task.spawn(function()
-  task.wait(d)
-  local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/9df4ad81427a7e61c8408efd468dce2afa8b4db4/"
-  G.SAB_ALT_BOOT, G.SAB_BOOTING = nil, nil
-  G.R96 = "start"
-  local ok, e = pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  G.R96 = "churn " .. tostring(ok) .. " " .. tostring(e)
-  local ok2, e2 = pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-  G.R96 = G.R96 .. " | boot " .. tostring(ok2) .. " " .. tostring(e2)
-end)
-print(B.me, "reload queued in", d)
+--id:1798206313333
+--to:all
+local LP=game.Players.LocalPlayer local G=getgenv() local c=LP:GetAttribute("PetPullCount") local p=G.MEMPULL G.MEMPULL={c=c,t=os.clock()} print(B.me,"pulls",c,p and ("per min %.1f over %.0f s"):format((c-p.c)/(os.clock()-p.t)*60,os.clock()-p.t) or "", "heap",math.floor(collectgarbage("count")/1024))
+if B.me~="PINKYSAYSG" then return end
+local S=G.MEMDROP if not S.restored then local n=0 for i,id in pairs(S.img) do if i.Parent and i.Image=="" then i.Image=id n=n+1 end end S.restored=true print("images restored",n) end
+if not S.q0 then local ok,q=pcall(function() return settings().Rendering.QualityLevel end) print("quality",ok,tostring(q)) S.q0=ok and q print("before",S.tags()) pcall(function() settings().Rendering.QualityLevel=Enum.QualityLevel.Level01 end) print("cam",tostring(workspace.CurrentCamera.ViewportSize)) else print("quality now",tostring(settings().Rendering.QualityLevel),S.tags()) end
