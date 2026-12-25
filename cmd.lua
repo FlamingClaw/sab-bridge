@@ -1,11 +1,5 @@
---id:1798230804263
+--id:1798230819279
 --to:FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o,o_oFlame3
-local G=getgenv() local LP=game.Players.LocalPlayer
-local v=game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State",nil) local st=v.state
-local by,gl,tot={},0,0 for _,e in ipairs(st.stored or {}) do local c=tonumber(e.count) or 1 tot=tot+c local n=e.name:gsub("Butter$","") by[n]=(by[n] or 0)+c if e.glaze and e.glaze~="" then gl=gl+c end end
-local o={} for k,n in pairs(by) do o[#o+1]={k,n} end table.sort(o,function(a,b) return a[2]>b[2] end) local s={} for i=1,math.min(8,#o) do s[i]=o[i][1].."="..o[i][2] end
-local k={} for a,b in pairs(st) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end table.sort(k)
-local gz={} for _,e in ipairs(st.entries) do if e.name:find("FrostedAnimal") then local g=(e.glaze and e.glaze~="") and e.glaze or "plain" gz[g]=gz[g] or {0,0} gz[g][1]=gz[g][1]+1 gz[g][2]=tonumber(e.income or e.perSecond or 0) or 0 end end
-local z={} for a,b in pairs(gz) do z[#z+1]=a..":"..b[1].."@"..("%.3g"):format(b[2]) end
-print(B.me,"stored",tot,"glazed",gl,table.concat(s," "),"|",table.concat(k," "),"|",table.concat(z," ")) 
-local f={} for a,b in pairs(st.entries[1]) do f[#f+1]=a.."="..tostring(b) end print("  fields",table.concat(f," "))
+local LP=game.Players.LocalPlayer local T=getgenv().SAB_TEAM local t0=os.clock() local idle,n,mx=0,0,0 local g0=T.nGiven
+while os.clock()-t0<150 do local w=LP:GetAttribute("WaxingCount") or 24 local f=24-w idle=idle+f n=n+1 if f>mx then mx=f end task.wait(1) end
+print(B.me,"avg free stations",("%.2f"):format(idle/n),"most at once",mx)
