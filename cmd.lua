@@ -1,8 +1,4 @@
---id:1798204410166
---to:Trashgame6o9o
-local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
-o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s hold %s chg %s guild %s perk %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(LP:GetAttribute("SquishyEquipped")),tostring(LP:GetAttribute("GlazeCharges")),tostring(LP:GetAttribute("GuildUpGlaze")),tostring(LP:GetAttribute("GuildPerkGlaze")))
-for _,c in ipairs(X.w) do o[#o+1]=("W %s %s %.2f %.2f %.3f %s"):format(c.st,tostring(c.name),c.tp,c.tf,c.bf,tostring(c.ahead)) end
-for _,l in ipairs(X.log) do o[#o+1]="L "..l end
-o[#o+1]="H "..table.concat(X.hist," ")
-B.post("r3",table.concat(o,"\n")) print(B.me,o[1],#X.w,"ahead",#X.ahead)
+--id:1798204417928
+--to:all
+local M=getgenv().MEMT local o={} for i,s in ipairs(M.s) do if i==1 or i%3==0 or i==#M.s then o[#o+1]=s[1]//60 ..":"..math.floor(s[2]).."/"..s[3].."/"..s[4].."/"..math.floor(s[5]).."/"..math.floor(s[7]) end end
+print(B.me,"min:heap/inst/total/luatag/signals",table.concat(o," "))
