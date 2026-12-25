@@ -1,0 +1,30 @@
+#1798203472926 FlamedYou2 OK in 0.00s
+FlamedYou2	held	nil	presents	0	gold	0
+
+#1798203472926 Lightning_God121 OK in 0.00s
+Lightning_God121	held	nil	presents	0	gold	0
+   	06:56:44 TEAM LIMITED: the main did not take GingerbreadHouseButter yet (try 1) - trying again
+   	06:56:57 TEAM LIMITED: gave GingerbreadHouseButter to the main (o_oFlame3)
+
+#1798203472926 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	held	nil	presents	0	gold	0
+
+#1798203472926 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	held	nil	presents	0	gold	0
+   	06:56:37 TEAM LIMITED: gave GingerbreadHouseButter to the main (o_oFlame3)
+
+#1798203472926 o_oFlame3 OK in 0.00s
+o_oFlame3	held	nil	presents	0	gold	0
+   	06:56:43 TEAM LIMITED: hands kept free for trashgame6o9's GingerbreadHouseButter (farm paused)
+   	06:56:45 wax done on station 22: Gingerbread House Butter, no glaze (stack 150/150)
+   	06:56:46 GIFT from trashgame6o9: GingerbreadHouseButter - it will not be waxed
+   	06:56:47 TEAM LIMITED: GingerbreadHouseButter is in - waxing it here (farm on)
+   	06:56:48 WAXED Gingerbread House Butter #29 at 22 via zap
+   	06:56:51 TEAM LIMITED: hands kept free for Lightning_God121's GingerbreadHouseButter (farm paused)
+   	06:56:54 wax done on station 22: Gingerbread House Butter, no glaze (stack 150/150)
+   	06:56:57 GIFT from Axilomary: GingerbreadHouseButter - it will not be waxed
+
+#1798203472926 trashgame6o9 OK in 0.00s
+trashgame6o9	held	nil	presents	0	gold	0
+   	06:56:41 TEAM LIMITED: holding GingerbreadHouseButter - the main is busy with another Limited, waiting
+   	06:56:46 TEAM LIMITED: gave GingerbreadHouseButter to the main (o_oFlame3)
