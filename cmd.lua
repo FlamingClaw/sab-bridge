@@ -1,14 +1,8 @@
---id:1798203392923
---to:all
-local G=getgenv() local RunS=game:GetService("RunService") local reg=getreg()
-local me=B.me=="PINKYSAYSG" local tenv=type(gettenv)=="function" and gettenv or nil
-print(B.me,"reg len",rawlen(reg),"gettenv",tostring(tenv~=nil),"heap",math.floor(collectgarbage("count")/1024),"t(min) in job",math.floor(workspace.DistributedGameTime/60))
-local D={hist={}} G.DEADW={d=D}
-local function pass() local r={t=os.clock(),len=rawlen(reg),dead=0,ty={},env={}} local t=os.clock()
-  for i=1,r.len do local o=rawget(reg,i) local ty=type(o) r.ty[ty]=(r.ty[ty] or 0)+1
-    if ty=="thread" and coroutine.status(o)=="dead" then r.dead=r.dead+1
-      if tenv then local ok,e=pcall(tenv,o) local k="?" if ok and type(e)=="table" then local s=rawget(e,"script") if typeof(s)=="Instance" then k=s:GetFullName():sub(-60) elseif e==G then k="GENV" elseif rawget(e,"getgenv") or getmetatable(e) then k="execenv" end end r.env[k]=(r.env[k] or 0)+1 end end
-    if i%60==0 and os.clock()-t>0.002 then RunS.Heartbeat:Wait() t=os.clock() end
-  end return r end
-D.pass=pass
-task.spawn(function() for i=1,2 do local ok,r=pcall(pass) if ok then D.hist[#D.hist+1]=r else D.err=r end task.wait(20) end D.done=true end)
+--id:1798203419599
+--to:Trashgame6o9o
+local G=getgenv() local X=G.GLX local LP=game.Players.LocalPlayer local o={}
+o[#o+1]=("t %.0f phase %s alive %s luck %s bought %s placed %s gp %s gl %s hold %s"):format(os.clock()-X.t0,X.phase,tostring(X.alive),tostring(LP:GetAttribute("LuckPercent")),tostring(G.SAB.S.bought),tostring(G.SAB.S.placed),tostring(G.SAB_GLAZEPLACE),tostring(G.SAB_GLAZELEAD),tostring(LP:GetAttribute("SquishyEquipped")))
+for _,c in ipairs(X.w) do o[#o+1]=("W %s st%s %s %s p%.1f b%.3f/%.3f dur%.0f f%.1f b%.3f/%.3f ph2 %s ahead %s"):format(c.ph,c.st,tostring(c.name),c.id:sub(1,4),c.tp,c.bpp,c.bp,c.dur,c.tf,c.bf,c.bf2,c.ph2,tostring(c.ahead)) end
+for _,l in ipairs(X.log) do o[#o+1]=l end
+for _,l in ipairs(X.ahead) do o[#o+1]="AHEAD "..l end
+local lg=G.SAB.S.log or G.SAB.LOG B.post("r1",table.concat(o,"\n")) print(B.me,o[1],#X.w)
