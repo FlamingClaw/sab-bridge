@@ -1,3 +1,3 @@
---id:1798244858608
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T=getgenv().SAB_TEAM local n=0 for _,l in ipairs(T.log) do if tostring(l):find("pad was stuck") or tostring(l):find("rror") then n=n+1 print(B.me,"v"..T.version,tostring(l):sub(1,130)) end end print(B.me,"v"..T.version,"total",n,"since",tostring(T.log[1]):sub(1,8))
+--id:1798244889555
+--to:FlamedYou2
+local h=game:GetService("HttpService") local H=getgenv().SAB_DERBYHIST writefile("SAB/derbyhist_seed.txt",h:JSONEncode(H)) print(B.me,"samples",#H.list,"span",H.list[#H.list].t-H.list[1].t,"own",H.list[1].own,H.list[#H.list].own,"w",H.w,"up",T and T.clan and T.clan.derby and T.clan.derby.up or getgenv().SAB_TEAM.clan.derby.up)
