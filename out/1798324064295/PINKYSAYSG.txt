@@ -1,0 +1,150 @@
+#1798324064295 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	events	127	waxes	164	min	10.6
+E -0.1 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E -0.1 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E -0.1 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E -0.1 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E -0.1 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E -0.1 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 1.2 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 5.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 16.7 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1.35 gnil
+E 18.1 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 21.8 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 22.2 PINKYSAYSG hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 22.2 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0 in1 gnil
+E 22.2 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 22.2 FlamedYou2 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 22.2 o_oFlame3 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.6 gAxilomary
+E 22.2 Trashgame6o9o hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 26.0 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 26.0 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 26.0 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 26.0 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 26.0 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 26.0 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 46.6 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 58.7 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 62.6 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1.35 gnil
+E 63.5 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 67.6 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 79.6 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 110.3 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 111.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 115.2 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 119.4 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 140.9 PINKYSAYSG hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 140.9 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0 in1 gnil
+E 140.9 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 140.9 FlamedYou2 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 140.9 o_oFlame3 hs0 sh0 sw0 lw0.35000000000000003 ws0 rs0 in1.6 gAxilomary
+E 140.9 Trashgame6o9o hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 144.5 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gnil
+E 145.0 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 145.0 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 145.0 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 145.0 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 145.0 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 145.0 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 145.4 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 146.8 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 150.2 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 155.7 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 155.7 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1.35 gnil
+E 157.0 PINKYSAYSG hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 157.0 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0 in1 gnil
+E 157.0 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0 in1.35 gAxilomary
+E 157.0 FlamedYou2 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 157.0 o_oFlame3 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.6 gAxilomary
+E 157.0 Trashgame6o9o hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 159.3 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 159.8 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gnil
+E 161.1 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 161.1 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 161.1 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 161.1 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 161.1 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 161.1 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 292.5 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 295.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 302.0 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 302.4 PINKYSAYSG hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 302.4 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0 in1 gnil
+E 302.4 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 302.4 FlamedYou2 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 302.4 o_oFlame3 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.6 gAxilomary
+E 302.4 Trashgame6o9o hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 306.0 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gnil
+E 306.5 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 306.5 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 306.5 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 306.5 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 306.5 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 306.5 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 421.9 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 422.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 423.2 PINKYSAYSG hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 423.2 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0 in1 gnil
+E 423.2 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 423.2 FlamedYou2 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 423.2 o_oFlame3 hs0 sh0 sw0 lw0.35000000000000003 ws0 rs0 in1.6 gAxilomary
+E 423.2 Trashgame6o9o hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 424.1 o_oFlame3 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.6 gAxilomary
+E 425.9 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gnil
+E 427.2 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 427.2 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 427.2 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 427.2 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 427.2 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 427.2 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 433.6 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1.35 gnil
+E 437.2 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 442.1 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 444.3 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 452.9 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 457.4 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 484.6 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 488.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 586.4 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 586.8 PINKYSAYSG hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 586.8 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0 in1 gnil
+E 586.8 trashgame6o9 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 586.8 FlamedYou2 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.35 gAxilomary
+E 586.8 o_oFlame3 hs0 sh0 sw0 lw0 ws0 rs0.6 in1.6 gAxilomary
+E 586.8 Trashgame6o9o hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gAxilomary
+E 590.3 Lightning_God121 hs0 sh0 sw0 lw0 ws0 rs0.6 in1 gnil
+E 590.7 PINKYSAYSG hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 590.7 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 590.7 trashgame6o9 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 590.7 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 590.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 590.7 Trashgame6o9o hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1 gnil
+E 606.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 608.0 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 616.5 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 622.7 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0.35000000000000003 ws0 rs0 in1.6 gnil
+E 627.5 Lightning_God121 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1 gnil
+E 628.9 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.35 gnil
+E 628.9 o_oFlame3 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0.6 in1.6 gnil
+E 632.9 FlamedYou2 hs0 sh0 sw0.35000000000000003 lw0 ws0 rs0 in1.35 gnil
+W 5.3 o_oFlame3 GummyButter l0=667 L=true h=3 th=14 lh=456 done=476 lastL=-0 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
+W 17.2 Trashgame6o9o TanghuluButter l0=1335 L=true h=3 th=4 lh=932 done=run lastL=325 | PetIncomeMult=1.35 PetSocialWax=0.35000000000000003
+W 25.5 Lightning_God121 GummyButter l0=901 L=true h=3 th=14 lh=255 done=272 lastL=-0 | PetIncomeMult=1
+W 63.5 Trashgame6o9o GummyButter l0=1335 L=true h=3 th=9 lh=926 done=run lastL=370 | PetIncomeMult=1 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+W 110.7 o_oFlame3 FireNoodlesButter l0=5223 L=true h=3 th=11 lh=2808 done=run lastL=2290 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
+W 119.4 o_oFlame3 BlossomButter l0=666 L=true h=3 th=4 lh=465 done=475 lastL=-1 | PetExtraRolls=4 PetIncomeMult=1.6 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+W 144.5 Lightning_God121 SpicyButter l0=901 L=true h=3 th=13 lh=345 done=272 lastL=-1 | PetIncomeMult=1 PetRollSpeed=0.6
+W 145.0 o_oFlame3 TanghuluButter l0=667 L=true h=3 th=14 lh=614 done=473 lastL=-0 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
+W 150.2 o_oFlame3 DubaiButter l0=335 L=true h=3 th=6 lh=131 done=139 lastL=-1 | PetExtraRolls=4 PetIncomeMult=1.6 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+W 159.3 Lightning_God121 TanghuluButter l0=1803 L=true h=3 th=10 lh=927 done=run lastL=464 | PetIncomeMult=1
+W 159.3 trashgame6o9 TanghuluButter l0=901 L=true h=3 th=5 lh=262 done=271 lastL=-1 | PetIncomeMult=1.35 PetRollSpeed=0.6 g=Axilomary
+W 295.2 o_oFlame3 CookieButter l0=667 L=true h=3 th=10 lh=620 done=run lastL=132 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
+W 305.6 Lightning_God121 CookieButter l0=901 L=true h=3 th=3 lh=266 done=271 lastL=-0 | PetIncomeMult=1
+W 425.4 Lightning_God121 CookieButter l0=901 L=true h=3 th=10 lh=259 done=run lastL=61 | PetIncomeMult=1
+W 437.2 trashgame6o9 CookieButter l0=667 L=true h=3 th=12 lh=257 done=run lastL=71 | PetIncomeMult=1.35 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+W 444.3 o_oFlame3 DubaiButter l0=666 L=true h=3 th=11 lh=457 done=run lastL=279 | PetExtraRolls=4 PetIncomeMult=1.6 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+W 456.9 o_oFlame3 SpicyButter l0=667 L=true h=3 th=10 lh=459 done=run lastL=292 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
+W 488.7 o_oFlame3 GummyButter l0=334 L=true h=3 th=11 lh=125 done=138 lastL=0 | PetExtraRolls=4 PetIncomeMult=1.6 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+W 590.3 Lightning_God121 BlossomButter l0=901 L=true h=3 th=11 lh=257 done=run lastL=223 | PetIncomeMult=1 PetRollSpeed=0.6
+W 607.6 o_oFlame3 TanghuluButter l0=334 L=true h=3 th=7 lh=129 done=run lastL=109 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
+W 628.4 o_oFlame3 BlossomButter l0=334 L=true h=3 th=4 lh=132 done=run lastL=130 | PetIncomeMult=1.6 PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003
