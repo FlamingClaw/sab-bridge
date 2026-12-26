@@ -1,8 +1,8 @@
---id:1798246116702
---to:o_oFlame3,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local ev={} local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function(...) ev[#ev+1]=os.clock() end)
-local t0=os.clock() local st={} while os.clock()-t0<120 do local last=ev[#ev] or t0 if os.clock()-last>2.2 then local a=S.S.busy and ("busy:"..tostring(S.S.busyText)) or "idle" local k=a:sub(1,40).." | pad "..tostring(T.padName()).." | crate "..tostring(S.CRATE and S.CRATE.waiting or LP:GetAttribute("CrateOpen")).." | "..tostring(S.S.status or S.S.text or ""):sub(1,60) st[k]=(st[k] or 0)+1 end task.wait(0.2) end c:Disconnect()
-local g={} for i=2,#ev do g[#g+1]=ev[i]-ev[i-1] end table.sort(g) local function q(x) return ("%.2f"):format(g[math.max(1,math.floor(#g*x))] or 0) end
-print(B.me,"rolls",#ev,"gap p10",q(.1),"p50",q(.5),"p75",q(.75),"p90",q(.9),"max",q(1),"AutoRollOn",tostring(LP:GetAttribute("AutoRollOn")),"PetRollSpeed",tostring(LP:GetAttribute("PetRollSpeed")),"team",tostring(S.TM.cur),"seated",tostring(LP.Character and LP.Character:FindFirstChildOfClass("Humanoid") and LP.Character:FindFirstChildOfClass("Humanoid").Sit))
-local o={} for k,v in pairs(st) do o[#o+1]={k,v} end table.sort(o,function(a,b) return a[2]>b[2] end) for i=1,math.min(7,#o) do print("   ",("%.0fs"):format(o[i][2]/5),o[i][1]) end
+--id:1798246300675
+--to:PINKYSAYSG
+-- does a best butter that finishes count for the rare quest? (read only, 40 min, in getgenv().QEV)
+local G=getgenv() local id={} G.QEV={id=id,log={}} local X=G.QEV
+task.spawn(function() local T,S=G.SAB_TEAM,G.SAB local run,lr,ls={},nil,nil local t0=os.time()
+while G.QEV and G.QEV.id==id and os.time()-t0<2400 do T=G.SAB_TEAM local cur={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local p=st:GetAttribute("HasSquishy") and st:GetAttribute("PourId") if p then cur[p]=run[p] or (T.waxName(st) or "?") end end
+for p,n in pairs(run) do if not cur[p] then X.log[#X.log+1]=os.date("%H:%M:%S").." finished "..n end end run=cur
+local r,s=T.clan.left.rare,T.clan.left.stack if r~=lr or s~=ls then X.log[#X.log+1]=os.date("%H:%M:%S").." quests left rare="..tostring(r).." stack="..tostring(s).." slots="..tostring(T.qs.stored) lr,ls=r,s end task.wait(1) end end) print(B.me,"watching")
