@@ -1,0 +1,17 @@
+#1798277310875 FlamedYou2 OK in 0.00s
+FlamedYou2	03:28:35	memTot	503	lua	39	Internal=722 Instances=78 Signals=27 LuaHeap=133 Script=17 BaseParts=154 GraphicsParticles=15 GraphicsTexture=112 GraphicsTextureCharacter=27 Sounds=26 Gui=95	wax	7	glazed	40	| offline file:	t=1798232938 by=FlamedYou2	25 15:08:58	| glazeHere	true
+
+#1798277310875 Lightning_God121 OK in 0.00s
+Lightning_God121	03:28:35	memTot	597	lua	53	Internal=721 Instances=66 Signals=26 LuaHeap=128 Script=17 BaseParts=116 GraphicsParticles=15 GraphicsTexture=114 GraphicsTextureCharacter=23 Sounds=30 Gui=90	wax	9	glazed	31	| offline file:	t=1798232938 by=FlamedYou2	25 15:08:58	| glazeHere	true
+
+#1798277310875 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	03:28:35	memTot	502	lua	43	Internal=711 Instances=69 Signals=26 LuaHeap=124 Script=17 BaseParts=128 GraphicsParticles=15 GraphicsTexture=119 GraphicsTextureCharacter=23 Sounds=26 Gui=92	wax	8	glazed	29	| offline file:	t=1798232938 by=FlamedYou2	25 15:08:58	| glazeHere	true
+
+#1798277310875 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	03:28:37	memTot	520	lua	51	Internal=710 Instances=61 Signals=25 LuaHeap=127 Script=17 BaseParts=103 GraphicsParticles=15 GraphicsTexture=114 GraphicsTextureCharacter=23 Sounds=29 Gui=88	wax	11	glazed	24	| offline file:	t=1798232938 by=FlamedYou2	25 15:08:58	| glazeHere	true
+
+#1798277310875 o_oFlame3 OK in 0.00s
+o_oFlame3	03:28:36	memTot	626	lua	132	Internal=766 Instances=101 Signals=31 LuaHeap=133 Script=17 BaseParts=189 GraphicsMeshParts=17 GraphicsParticles=15 GraphicsTexture=212 GraphicsTextureCharacter=23 Sounds=28 Gui=125	wax	10	glazed	134	| offline file:	t=1798232938 by=FlamedYou2	25 15:08:58	| glazeHere	nil
+
+#1798277310875 trashgame6o9 OK in 0.00s
+trashgame6o9	03:28:36	memTot	694	lua	98	Internal=783 Instances=77 Signals=30 LuaHeap=127 Script=17 BaseParts=137 GraphicsParticles=15 GraphicsTexture=113 GraphicsTextureCharacter=23 Sounds=29 Gui=93	wax	9	glazed	34	| offline file:	t=1798232938 by=FlamedYou2	25 15:08:58	| glazeHere	true
