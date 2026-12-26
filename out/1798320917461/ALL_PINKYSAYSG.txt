@@ -1,0 +1,72 @@
+#1798320917461 FlamedYou2 OK in 0.00s
+FlamedYou2	PetEquipBought=0 | PetsData={"pets":[{"growBase":840,"ageSeconds":16800,"name":"Goat","variant":"Huge","id":"115","gender":"M","traded":true},{"growBase":14700,"ageSeconds":408270,"name":"Capybara","variant":"Huge","id":"119","gender":"M","traded":true},{"growBase":840,"ageSeconds":16740 | SquishyEquipped=FireNoodlesButter
+   team	farm	1095+259+119	
+   team	full	1095+259+119	
+   team	glaze	238+252+291	
+   team	wax	233+115+124	
+   speedOf	farm	true	[1.35,1.35]
+   speedOf	full	true	[1.35,1.35]
+   speedOf	wax	true	[1.35,1.35]
+   speedOf	glaze	true	[1.35,1.35]
+   cap	full	IncomePerSecond	4.364596227035525e+26
+
+#1798320917461 Lightning_God121 OK in 0.00s
+Lightning_God121	PetEquipBought=0 | PetsData={"pets":[{"growBase":360,"ageSeconds":8430,"name":"Goat","variant":"Huge","id":"115","gender":"F","traded":true},{"growBase":23100,"ageSeconds":331470,"name":"Capybara","variant":"Huge","id":"120","gender":"F","traded":true},{"growBase":360,"ageSeconds":8430," | SquishyEquipped=FireNoodlesButter
+   team	farm	1080+1366+222	
+   team	full	1080+1366+222	
+   team	glaze	1366+238+250	
+   team	wax	115+124+120	
+   speedOf	farm	true	[1.35,1.35]
+   speedOf	full	true	[1.35,1.35]
+   speedOf	wax	true	[1,1]
+   speedOf	glaze	true	[1.35,1.35]
+   cap	full	IncomePerSecond	2.1928057250976562e+26
+
+#1798320917461 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	PetEquipBought=0 | PetsData={"pets":[{"growBase":390,"ageSeconds":7560,"name":"Goat","variant":"Huge","id":"132","gender":"F","traded":true},{"growBase":12030,"ageSeconds":321720,"name":"Capybara","variant":"Huge","id":"136","gender":"M","traded":true},{"growBase":390,"ageSeconds":7560," | SquishyEquipped=FireNoodlesButter
+   team	farm	806+235+221	
+   team	full	806+235+221	
+   team	glaze	221+256+264	
+   team	wax	132+138+136	
+   speedOf	farm	true	[1.35,1.35]
+   speedOf	full	true	[1.35,1.35]
+   speedOf	wax	true	[1.35,1.35]
+   speedOf	glaze	true	[1.35,1.35]
+   cap	full	IncomePerSecond	1.691662431335449e+26
+
+#1798320917461 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	PetEquipBought=0 | PetsData={"pets":[{"growBase":480,"ageSeconds":8010,"name":"Goat","variant":"Huge","id":"114","gender":"M","traded":true},{"growBase":14790,"ageSeconds":314910,"name":"Capybara","variant":"Huge","id":"118","gender":"M","traded":true},{"growBase":480,"ageSeconds":8010," | SquishyEquipped=FireNoodlesButter
+   team	farm	860+228+187	
+   team	full	860+228+187	
+   team	glaze	187+208+246	
+   team	wax	114+123+118	
+   speedOf	farm	true	[1.35,1.35]
+   speedOf	full	true	[1.35,1.35]
+   speedOf	wax	true	[1.35,1.35]
+   speedOf	glaze	true	[1.35,1.35]
+   cap	full	IncomePerSecond	7.003769760131835e+25
+
+#1798320917461 o_oFlame3 OK in 0.00s
+o_oFlame3	PetEquipBought=3 | PetsData={"pets":[{"growBase":128700,"ageSeconds":712620,"name":"Capybara","variant":"Huge","id":"285","gender":"F"},{"growBase":24360,"ageSeconds":182400,"name":"Elephant","variant":"Huge","id":"319","gender":"F"},{"growBase":990,"ageSeconds":22050,"name":"Goat","vari
+   team	farm	285+379+357+3634+2084+10330	
+   team	wax	285+3634+1693+405+328+5746	
+   team	glaze	1849+2257+3542+372+3828+3656	
+   team	full	285+357+3634+10348+1693+336	
+   speedOf	farm	true	[1.35,1.35]
+   speedOf	full	true	[1.35,1.7550000000000002]
+   speedOf	wax	true	[1.35,1.7550000000000002]
+   speedOf	glaze	true	[1.35,1.35]
+   cap	full	IncomePerSecond	7.250569601440422e+28
+
+#1798320917461 trashgame6o9 OK in 0.00s
+trashgame6o9	PetEquipBought=0 | PetsData={"pets":[{"growBase":420,"ageSeconds":7890,"name":"Goat","variant":"Huge","id":"118","gender":"M","traded":true},{"growBase":13770,"ageSeconds":407850,"name":"Capybara","variant":"Huge","id":"123","gender":"F","traded":true},{"growBase":390,"ageSeconds":7830," | SquishyEquipped=FireNoodlesButter
+   team	Taem	842+123+462	
+   team	full	842+123+201	
+   team	glaze	236+248+278	
+   team	wax	123+118+126	
+   team	farm	842+123+201	
+   speedOf	farm	true	[1.35,1.35]
+   speedOf	full	true	[1.35,1.35]
+   speedOf	wax	true	[1.35,1.35]
+   speedOf	glaze	true	[1.35,1.35]
+   cap	full	IncomePerSecond	2.2853515951538087e+26
