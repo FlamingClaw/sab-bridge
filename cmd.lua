@@ -1,5 +1,4 @@
---id:1798321260169
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local now=workspace:GetServerTimeNow() local a,b={},{}
-for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local l=math.floor(S.TM.left and S.TM.left(st) or ((st:GetAttribute("PourEnd") or 0)-now)) local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end if n:find("FrostedAnimal") then b[#b+1]=math.floor(l/60) else a[#a+1]=n:gsub("Butter","").." "..l.."s h"..h..(st:GetAttribute("PourLong") and "L" or "").." e"..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end end table.sort(b)
-print(B.me,os.date("%H:%M:%S"),"team",tostring(S.TM.cur),"wax speed",tostring(LP:GetAttribute("PetWaxSpeed")),"long",tostring(LP:GetAttribute("PetLongWax")),"soc",tostring(LP:GetAttribute("PetSocialWax")),"roll",tostring(LP:GetAttribute("PetRollSpeed")),"|",table.concat(a,"; "),"| best min:",table.concat(b,","))
+--id:1798321291194
+--to:all
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local g=function(k) return tostring(LP:GetAttribute(k)) end
+print(B.me,"WrapReady",g("WrapReady"),"fastEnds",g("WrapFastWaxEnds"),"snow",g("WrapSnowDayEnds"),"dice",g("DiceTickets"),"presents",g("PresentsExtras"),"flakes",g("Snowflakes"),"golden",g("GoldenPullsLeft"),g("GoldenPull"),"| wrap",tostring(T.wrap and T.wrap.msg),"| x11",tostring(T.x11 and T.x11.msg),"| bst",tostring(T.bst and T.bst.msg),"| gold",tostring(T.gold and T.gold.msg))
