@@ -1,0 +1,23 @@
+#1798321110619 FlamedYou2 OK in 100.34s
+FlamedYou2	shr.now	{"socialLuck":4,"socialIncome":0.35000000000000006,"socialWax":0.35000000000000006,"socialHeadStart":0.35000000000000006}	MemLimit	1600	PF.mem	709.88671875	HX	helped 138 waxes here | none to help right now
+  gifts seen	socialLuck 100%, socialIncome 100%, socialWax 100%	| station free	0%
+
+#1798321110619 Lightning_God121 OK in 100.27s
+Lightning_God121	shr.now	{"socialLuck":4,"socialIncome":0.35000000000000006,"socialHeadStart":0.35000000000000006}	MemLimit	1600	PF.mem	738.78515625	HX	helped 130 waxes here | none to help right now
+  gifts seen	socialLuck 100%, socialIncome 100%	| station free	0%
+
+#1798321110619 PINKYSAYSG OK in 100.01s
+PINKYSAYSG	shr.now	{"socialIncome":0.35000000000000006,"socialWax":0.35000000000000006,"socialHeadStart":0.35000000000000006}	MemLimit	1600	PF.mem	737.15625	HX	helped 122 waxes here | none to help right now
+  gifts seen	socialIncome 100%, socialWax 100%	| station free	0%
+
+#1798321110619 Trashgame6o9o OK in 100.33s
+Trashgame6o9o	shr.now	{"socialLuck":4,"socialIncome":0.35000000000000006,"socialWax":0.35000000000000006,"socialHeadStart":0.35000000000000006}	MemLimit	1600	PF.mem	608.08203125	HX	helped 123 waxes here | none to help right now
+  gifts seen	socialLuck 100%, socialIncome 100%, socialWax 100%	| station free	0%
+
+#1798321110619 o_oFlame3 OK in 100.40s
+o_oFlame3	shr.now	{"socialLuck":4,"socialWax":0.35000000000000006,"socialHeadStart":0.35000000000000006}	MemLimit	1600	PF.mem	767.9921875	HX	helped 91 waxes here | none to help right now
+  gifts seen	socialLuck 100%, socialWax 100%	| station free	0%
+
+#1798321110619 trashgame6o9 OK in 100.53s
+trashgame6o9	shr.now	{"socialLuck":4,"socialIncome":0.35000000000000006,"socialWax":0.35000000000000006,"socialHeadStart":0.35000000000000006}	MemLimit	1600	PF.mem	767.9765625	HX	helped 125 waxes here | none to help right now
+  gifts seen	socialLuck 100%, socialIncome 100%, socialWax 100%	| station free	0%
