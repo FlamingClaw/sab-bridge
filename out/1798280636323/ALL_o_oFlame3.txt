@@ -1,0 +1,17 @@
+#1798280636323 FlamedYou2 OK in 0.00s
+FlamedYou2	04:23:59	v111	srv	private	run	true	up	80m	wax	24	/	24	stack	174/150	held	nil	pulls	626	fps	15.040736634282926	mem	529	$/s	1.04e+26	off	false	|	best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campf
+
+#1798280636323 Lightning_God121 OK in 0.00s
+Lightning_God121	04:23:59	v111	srv	private	run	true	up	80m	wax	24	/	24	stack	174/150	held	nil	pulls	627	fps	14.919414677733409	mem	539	$/s	2.18e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campf
+
+#1798280636323 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	04:24:00	v111	srv	private	run	true	up	80m	wax	24	/	24	stack	174/150	held	nil	pulls	624	fps	14.966751660342878	mem	646	$/s	2.16e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campf
+
+#1798280636323 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	04:23:59	v111	srv	private	run	true	up	81m	wax	24	/	24	stack	174/150	held	nil	pulls	592	fps	15.000306001587454	mem	477	$/s	1.04e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campf
+
+#1798280636323 o_oFlame3 OK in 0.00s
+o_oFlame3	04:23:59	v111	srv	private	run	false	up	80m	wax	24	/	24	stack	174/150	held	FrostedAnimalCookieButter	pulls	7	fps	15.01568137128987	mem	767	$/s	2.67e+27	off	false	|	holding a FrostedAnimalCookieButter for the next free station (20 s)
+
+#1798280636323 trashgame6o9 OK in 0.00s
+trashgame6o9	04:24:00	v111	srv	private	run	true	up	80m	wax	24	/	24	stack	174/150	held	nil	pulls	626	fps	15.03342512741441	mem	618	$/s	2.99e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campf
