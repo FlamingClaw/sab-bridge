@@ -1,24 +1,24 @@
-SAB HEALTH t=1798284267 Sat 05:24 by o_oFlame3 team v112
+SAB HEALTH t=1798285171 Sat 05:39 by o_oFlame3 team v112
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     2.69Oc 174/150 24/24  0  b13 2.61K   15  767
-FlamedYou2     104Sp 171/150 24/24  0  b13     -   15  642
-Lightning_God   22Sp 160/150 24/24  0  b20     -   15  756
-trashgame6o9  30.1Sp 168/150 24/24  0  b23     -   15  767
-PINKYSAYSG    21.8Sp 167/150 24/24  0  b19     -   15  592
-Trashgame6o9o 10.5Sp 170/150 24/24  0  b20     -   15  530
+o_oFlame3     2.69Oc 168/150 24/24  0  b13 3.13K   15  767
+FlamedYou2     104Sp 170/150 24/24  0  b13 3.37K   15  673
+Lightning_God 29.7Sp 160/150 24/24  0  b20  3.1K   15  653
+trashgame6o9  30.1Sp 168/150 24/24  0  b23 3.17K   15  714
+PINKYSAYSG    29.4Sp 165/150 24/24  0  b19 3.25K   15  612
+Trashgame6o9o 10.5Sp 169/150 24/24  0  b20 3.22K   15  612
 
-o_oFlame3: ALL IN for the Derby until 12:00: 0 stations wax for help points | last 22h: income x1.44, +0 best (+107 glazed), guild XP 1703/h
-FlamedYou2: ALL IN for the Derby until 12:00: 1 stations wax for help points
-Lightning_God121: ALL IN for the Derby until 12:00: 14 stations wax for help points
-trashgame6o9: ALL IN for the Derby until 12:00: 5 stations wax for help points
-PINKYSAYSG: ALL IN for the Derby until 12:00: 6 stations wax for help points
-Trashgame6o9o: ALL IN for the Derby until 12:00: 4 stations wax for help points
+o_oFlame3: ALL IN for the Derby until 12:00: 6 stations wax for help points | last 22h: income x1.44, -1 best (+107 glazed), guild XP 1691/h
+FlamedYou2: ALL IN for the Derby until 12:00: 3 stations wax for help points | last 22h: income x2.05, +37 best (+9 glazed), guild XP 1630/h
+Lightning_God121: ALL IN for the Derby until 12:00: 13 stations wax for help points | last 22h: income x2.37, +46 best (+1 glazed), guild XP 1628/h
+trashgame6o9: ALL IN for the Derby until 12:00: 6 stations wax for help points | last 22h: income x1.48, +33 best (+13 glazed), guild XP 1641/h
+PINKYSAYSG: ALL IN for the Derby until 12:00: 9 stations wax for help points | last 22h: income x1.62, +43 best (-8 glazed), guild XP 1647/h
+Trashgame6o9o: ALL IN for the Derby until 12:00: 5 stations wax for help points | last 22h: income x1.53, +42 best (+1 glazed), guild XP 1644/h
 
-in 36m: campfire + Comet (1.5x Roll Luck)
-in 6h35: admin show + game update: the servers restart, rejoin by hand
-in 12h35: daily reset
+in 21m: campfire + Comet (1.5x Roll Luck)
+in 6h20: admin show + game update: the servers restart, rejoin by hand
+in 12h20: daily reset
 in 3d12h: Christmas pass quests end
 in 3d20h: last claims of the Christmas pass
 in 6d14h: Derby week ends
