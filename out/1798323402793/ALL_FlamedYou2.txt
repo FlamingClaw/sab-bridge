@@ -1,0 +1,23 @@
+#1798323402793 FlamedYou2 OK in 0.08s
+FlamedYou2	entries	150	cap	150	stored	105	F	9	22	150	FireNoodlesButter=9 FrostedAnimalCookieButter=139 TornadoPotatoButter=1 TteokbokkiButter=1
+FlamedYou2	eff/real	0	dwcan	false	1 of 12 stations wax Legendary | 3 waxed, 9 helps | share until Jan 01 20:00	ups	24
+
+#1798323402793 Lightning_God121 OK in 0.07s
+Lightning_God121	entries	150	cap	150	stored	109	F	24	42	150	CheesyPretzelButter=1 FireNoodlesButter=24 FrostedAnimalCookieButter=122 IceCupButter=1 TornadoPotatoButter=1 TteokbokkiButter=1
+Lightning_God121	eff/real	0	dwcan	false	3 of 12 stations wax Legendary | 10 waxed, 30 helps | share until Jan 01 20:00	ups	24
+
+#1798323402793 PINKYSAYSG OK in 0.11s
+PINKYSAYSG	entries	150	cap	150	stored	99	F	17	34	150	CheesyPretzelButter=1 FireNoodlesButter=17 FrostedAnimalCookieButter=130 IceCupButter=1 TteokbokkiButter=1
+PINKYSAYSG	eff/real	0	dwcan	false	0 of 12 stations wax Legendary | 0 waxed, 0 helps | share until Jan 01 20:00	ups	24
+
+#1798323402793 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	entries	150	cap	150	stored	113	F	16	35	150	CheesyPretzelButter=1 FireNoodlesButter=16 FrostedAnimalCookieButter=130 IceCupButter=1 TornadoPotatoButter=1 TteokbokkiButter=1
+Trashgame6o9o	eff/real	0	dwcan	false	2 of 12 stations wax Legendary | 5 waxed, 15 helps | share until Jan 01 20:00	ups	24
+
+#1798323402793 o_oFlame3 OK in 0.07s
+o_oFlame3	entries	150	cap	150	stored	17	F	89	107	150	CheesyPretzelButter=1 ChristmasTreeButter=7 FireNoodlesButter=70 FrostedAnimalCookieButter=57 GingerbreadHouseButter=5 IceCupButter=1 KeyboardButter=1 NutcrackerButter=2 PecanPieButter=4 TornadoPotatoButter=1 TteokbokkiButter=1
+o_oFlame3	eff/real	0	dwcan	false	4 of 6 stations wax Legendary | 22 waxed, 64 helps | share until Jan 01 20:00	ups	24
+
+#1798323402793 trashgame6o9 OK in 0.13s
+trashgame6o9	entries	150	cap	150	stored	105	F	18	37	150	CheesyPretzelButter=1 FireNoodlesButter=18 FrostedAnimalCookieButter=130 TteokbokkiButter=1
+trashgame6o9	eff/real	0	dwcan	false	1 of 12 stations wax Legendary | 3 waxed, 9 helps | share until Jan 01 20:00	ups	24
