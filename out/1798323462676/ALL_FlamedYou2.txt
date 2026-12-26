@@ -1,0 +1,18 @@
+#1798323462676 FlamedYou2 OK in 0.00s
+==	FlamedYou2	v	113	log#	48
+sample	16:16:44 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+churn log#	150
+
+#1798323462676 PINKYSAYSG OK in 0.00s
+==	PINKYSAYSG	v	113	log#	50
+sample	16:17:13 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+churn log#	150
+
+#1798323462676 o_oFlame3 OK in 0.00s
+==	o_oFlame3	v	113	log#	17
+sample	16:17:37 TEAM: Auto Roll was stuck (pad: RoyalButter) - pulled the lever
+churn log#	150
+CH	16:16:26 SOLD Ice Cup Butter
+CH	16:14:27 SOLD Ice Cup Butter
+CH	16:12:26 SOLD Tornado Potato Butter
+CH	16:10:23 SOLD Ice Cup Butter
