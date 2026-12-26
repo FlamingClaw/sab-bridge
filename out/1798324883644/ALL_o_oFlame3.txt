@@ -1,0 +1,278 @@
+#1798324883644 PINKYSAYSG OK in 3.33s
+===== PINKYSAYSG now 1798324888
+ChristmasPassRank=20 | ChristmasPassReady=1 | DailyBoostEndsAt=0 | DailyBoostMult=2 | DiceNextFree=0 | DiceTickets=0 | ElfJobsReady=false | GiftsOff=false | GiftsWrapped=366 | GoldenPulls=0 | GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialWax|0.35000000000000003|Axilomary|Elephant | LuckRange=11|16 | PresentsBought=0 | PresentsFree=0 | PresentsGuarantee=10 | PresentsReady=0 | PresentsToday=0 | PresentsVisitBusy=false | SavedBoosts=potion:10:2=4,potion:15:2=9,potion:20:2=3,potion:30:2=2,potion:120:2=1 | Snowflakes=530 | SnowflakesPrizeClaimed=false | SnowflakesTotal=4730 | WaxingCount=24 | WrapClaimed=FasterWax,SnowDay,FreeReindeer | WrapReady=
+RS ChristmasWorkshop=true | ChristmasSnowflakes=true | ChristmasButter=true | ChristmasPresents=true | ChristmasReveal=3 | ChristmasElfJobs=true | ChristmasWrapping=true | ChristmasSeasonPass=true | GiftOfflineEnabled=true | ChristmasElfDaily=true
+WRAP cap=300 day=20813 loaded=true today=300 wrapped=366 open=true
+ R RainbowBeltButter best=false count=2 favorites=0 glaze= last=true rarity=Sleepover snowflakes=9
+ R SmoresButter best=false count=2 favorites=0 glaze= last=true rarity=Sleepover snowflakes=9
+ R FruityCerealButter best=false count=3 favorites=0 glaze= last=true rarity=Sleepover snowflakes=9
+ R FrostedAnimalCookieButter best=false count=70 favorites=0 glaze= last=false rarity=Sleepover snowflakes=9
+ R DinoNuggetButter best=false count=1 favorites=0 glaze= last=true rarity=Sleepover snowflakes=9
+ R FruitPopButter best=false count=71 favorites=0 glaze= last=false rarity=Cat Cafe snowflakes=8
+ R FruitPopButter best=true count=4 favorites=0 glaze=Golden last=false rarity=Cat Cafe snowflakes=8
+ R GuavaButter best=false count=65 favorites=0 glaze= last=false rarity=Cat Cafe snowflakes=8
+ R GuavaButter best=false count=7 favorites=0 glaze=Golden last=false rarity=Cat Cafe snowflakes=8
+ R GuavaButter best=true count=2 favorites=0 glaze=Choco last=false rarity=Cat Cafe snowflakes=8
+ R KiwiButter best=false count=42 favorites=0 glaze= last=false rarity=Cat Cafe snowflakes=8
+ R KiwiButter best=false count=2 favorites=0 glaze=Golden last=false rarity=Cat Cafe snowflakes=8
+ R KiwiButter best=true count=1 favorites=0 glaze=Matcha last=false rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=false count=123 favorites=0 glaze= last=false rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=false count=25 favorites=0 glaze=Golden last=false rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=true count=4 favorites=0 glaze=Choco last=false rarity=Cat Cafe snowflakes=8
+ R PannaCottaButter best=false count=60 favorites=0 glaze= last=false rarity=Cat Cafe snowflakes=8
+ R PannaCottaButter best=false count=6 favorites=0 glaze=Golden last=false rarity=Cat Cafe snowflakes=8
+ R PannaCottaButter best=true count=1 favorites=0 glaze=Choco last=false rarity=Cat Cafe snowflakes=8
+ R CandyAppleButter best=true count=1 favorites=0 glaze=Golden last=true rarity=Carnival snowflakes=7
+ R DangoButter best=false count=1 favorites=0 glaze= last=true rarity=Carnival snowflakes=7
+ R FruitJellyButter best=false count=1 favorites=0 glaze= last=true rarity=Carnival snowflakes=7
+ R FunnelCakeButter best=false count=200 favorites=0 glaze= last=false rarity=Carnival snowflakes=7
+ R FunnelCakeButter best=false count=13 favorites=0 glaze=Golden last=false rarity=Carnival snowflakes=7
+ R FunnelCakeButter best=true count=2 favorites=0 glaze=Choco last=false rarity=Carnival snowflakes=7
+ R ToasterTartButter best=false count=2 favorites=0 glaze= last=true rarity=Carnival snowflakes=7
+ R BlueberryPieButter best=true count=8 favorites=0 glaze=Golden last=true rarity=Bakery snowflakes=6
+ R BrownieButter best=false count=1 favorites=0 glaze= last=true rarity=Bakery snowflakes=6
+ R CupcakeButter best=false count=1 favorites=0 glaze= last=true rarity=Bakery snowflakes=6
+ R LycheeButter best=true count=1 favorites=0 glaze=Golden last=true rarity=Night Market snowflakes=6
+ R SushiButter best=true count=6 favorites=0 glaze=Golden last=true rarity=Night Market snowflakes=6
+ R PizzaButter best=false count=1 favorites=0 glaze= last=true rarity=Bakery snowflakes=6
+ R RamenButter best=true count=1 favorites=0 glaze=Golden last=true rarity=Night Market snowflakes=6
+ R SoupDumplingButter best=false count=1 favorites=0 glaze= last=true rarity=Night Market snowflakes=6
+ R StarfruitButter best=true count=2 favorites=0 glaze=Golden last=true rarity=Night Market snowflakes=6
+ R CroissantButter best=true count=1 favorites=0 glaze=Golden last=true rarity=Bakery snowflakes=6
+ R ApplePieButter best=false count=3 favorites=0 glaze= last=true rarity=Picnic snowflakes=5
+ R BreakfastButter best=false count=1 favorites=0 glaze= last=false rarity=Picnic snowflakes=5
+ R BreakfastButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Picnic snowflakes=5
+ R CantaloupeButter best=false count=2 favorites=0 glaze= last=true rarity=Picnic snowflakes=5
+ R CheesecakeButter best=false count=1 favorites=0 glaze= last=true rarity=Sugar Rush snowflakes=5
+ R CherryButter best=false count=1 favorites=0 glaze= last=true rarity=Sugar Rush snowflakes=5
+ R CinnamonRollButter best=false count=4 favorites=0 glaze= last=true rarity=Picnic snowflakes=5
+ R CreamPuffButter best=false count=1 favorites=0 glaze= last=true rarity=Sugar Rush snowflakes=5
+ R StrawberryCrepeButter best=true count=1 favorites=0 glaze=Golden last=true rarity=Sugar Rush snowflakes=5
+ R StrawberryShortcakeButter best=false count=3 favorites=0 glaze= last=true rarity=Picnic snowflakes=5
+ R TiramisuButter best=false count=1 favorites=0 glaze= last=true rarity=Sugar Rush snowflakes=5
+ R ChocolateFountainButter best=false count=2 favorites=0 glaze= last=true rarity=Dream snowflakes=4
+ R ChurroButter best=false count=2 favorites=0 glaze= last=true rarity=Dream snowflakes=4
+ R CremeBruleeButter best=false count=1 favorites=0 glaze= last=false rarity=Dream snowflakes=4
+ R CremeBruleeButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Dream snowflakes=4
+ R HoneyToastButter best=false count=2 favorites=0 glaze= last=true rarity=Dream snowflakes=4
+ R MintChocoButter best=false count=1 favorites=0 glaze= last=true rarity=Divine snowflakes=4
+ R PeachButter best=false count=1 favorites=0 glaze= last=true rarity=Divine snowflakes=4
+ R PistachioButter best=false count=2 favorites=0 glaze= last=true rarity=Divine snowflakes=4
+ R SoufflePancakeButter best=false count=2 favorites=0 glaze= last=true rarity=Divine snowflakes=4
+ R StrawberryDaifukuButter best=false count=2 favorites=0 glaze= last=true rarity=Divine snowflakes=4
+ R StrawberryDonutButter best=false count=1 favorites=0 glaze= last=true rarity=Dream snowflakes=4
+ R BobaButter best=false count=5 favorites=0 glaze= last=true rarity=Mythic snowflakes=3
+ R CottonCandyButter best=false count=4 favorites=0 glaze= last=true rarity=Mythic snowflakes=3
+ R DragonfruitButter best=false count=3 favorites=0 glaze= last=false rarity=Celestial snowflakes=3
+ R DragonfruitButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Celestial snowflakes=3
+ R IcecreamButter best=false count=6 favorites=0 glaze= last=false rarity=Mythic snowflakes=3
+ R IcecreamButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Mythic snowflakes=3
+ R MatchaButter best=false count=7 favorites=0 glaze= last=true rarity=Mythic snowflakes=3
+ R MochiButter best=false count=7 favorites=0 glaze= last=true rarity=Mythic snowflakes=3
+ R MozzarellaButter best=false count=7 favorites=0 glaze= last=false rarity=Mythic snowflakes=3
+ R MozzarellaButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Mythic snowflakes=3
+ R PurinButter best=false count=2 favorites=0 glaze= last=true rarity=Celestial snowflakes=3
+ R RoyalButter best=false count=5 favorites=0 glaze= last=false rarity=Mythic snowflakes=3
+ R RoyalButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Mythic snowflakes=3
+ R StrawberryMatchaButter best=false count=2 favorites=0 glaze= last=true rarity=Celestial snowflakes=3
+ R UbeButter best=false count=3 favorites=0 glaze= last=true rarity=Celestial snowflakes=3
+ R WatermelonButter best=false count=3 favorites=0 glaze= last=true rarity=Celestial snowflakes=3
+ R BlossomButter best=false count=5 favorites=0 glaze= last=true rarity=Legendary snowflakes=2
+ R CakeButter best=false count=1 favorites=0 glaze= last=true rarity=Epic snowflakes=2
+ R CookieButter best=false count=24 favorites=0 glaze= last=false rarity=Legendary snowflakes=2
+ R CookieButter best=true count=2 favorites=0 glaze=Golden last=false rarity=Legendary snowflakes=2
+ R DubaiButter best=false count=9 favorites=0 glaze= last=true rarity=Legendary snowflakes=2
+ R GrapeButter best=false count=2 favorites=0 glaze= last=true rarity=Epic snowflakes=2
+ R GummyButter best=false count=7 favorites=0 glaze= last=true rarity=Legendary snowflakes=2
+ R MacaronButter best=false count=2 favorites=0 glaze= last=false rarity=Epic snowflakes=2
+ R MacaronButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Epic snowflakes=2
+ R MuffinButter best=false count=4 favorites=0 glaze= last=true rarity=Epic snowflakes=2
+ R OrangeButter best=false count=3 favorites=0 glaze= last=true rarity=Epic snowflakes=2
+ R PopcornButter best=false count=3 favorites=0 glaze= last=true rarity=Epic snowflakes=2
+ R SpicyButter best=false count=15 favorites=0 glaze= last=false rarity=Legendary snowflakes=2
+ R SpicyButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Legendary snowflakes=2
+ R TanghuluButter best=false count=17 favorites=0 glaze= last=false rarity=Legendary snowflakes=2
+ R TanghuluButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Legendary snowflakes=2
+ R BlueberryButter best=false count=12 favorites=0 glaze= last=true rarity=Rare snowflakes=1
+ R CakePopButter best=false count=3 favorites=0 glaze= last=true rarity=Rare snowflakes=1
+ R ChocolateButter best=false count=9 favorites=0 glaze= last=true rarity=Common snowflakes=1
+ R MarshmellowButter best=false count=5 favorites=0 glaze= last=true rarity=Rare snowflakes=1
+ R NeedohButter best=false count=7 favorites=0 glaze= last=true rarity=Rare snowflakes=1
+ R PeanutButter best=false count=10 favorites=0 glaze= last=true rarity=Common snowflakes=1
+ R SaltedButter best=false count=12 favorites=0 glaze= last=true rarity=Common snowflakes=1
+ R StrawberryButter best=false count=8 favorites=0 glaze= last=true rarity=Rare snowflakes=1
+ R SugarButter best=false count=5 favorites=0 glaze= last=true rarity=Common snowflakes=1
+STACK pantry=#0 stored=#99 capacity=150 incomePerSecond=1.7634648971557615e+26 entries=#150
+stored1 unwaxed=false count=12 name=SaltedButter index=1 limited=false glaze=
+entries TteokbokkiButterx1 IceCupButter*x1 FireNoodlesButterx12 FrostedAnimalCookieButterx91 FireNoodlesButter*x5 CheesyPretzelButter*x1 FrostedAnimalCookieButter*x39
+ S SaltedButter x12 g= rar=Common lim=false fav=nil unw=false
+ S SugarButter x5 g= rar=Common lim=false fav=nil unw=false
+ S ChocolateButter x9 g= rar=Common lim=false fav=nil unw=false
+ S BlueberryButter x12 g= rar=Rare lim=false fav=nil unw=false
+ S PeanutButter x10 g= rar=Common lim=false fav=nil unw=false
+ S StrawberryButter x8 g= rar=Rare lim=false fav=nil unw=false
+ S MarshmellowButter x5 g= rar=Rare lim=false fav=nil unw=false
+ S NeedohButter x7 g= rar=Rare lim=false fav=nil unw=false
+ S CakePopButter x3 g= rar=Rare lim=false fav=nil unw=false
+ S OrangeButter x3 g= rar=Epic lim=false fav=nil unw=false
+ S GrapeButter x2 g= rar=Epic lim=false fav=nil unw=false
+ S CakeButter x1 g= rar=Epic lim=false fav=nil unw=false
+ S MacaronButter x2 g= rar=Epic lim=false fav=nil unw=false
+ S PopcornButter x3 g= rar=Epic lim=false fav=nil unw=false
+ S DubaiButter x9 g= rar=Legendary lim=false fav=nil unw=false
+ S MuffinButter x4 g= rar=Epic lim=false fav=nil unw=false
+ S GummyButter x7 g= rar=Legendary lim=false fav=nil unw=false
+ S BlossomButter x5 g= rar=Legendary lim=false fav=nil unw=false
+ S CottonCandyButter x4 g= rar=Mythic lim=false fav=nil unw=false
+ S TanghuluButter x17 g= rar=Legendary lim=false fav=nil unw=false
+ S CookieButter x24 g= rar=Legendary lim=false fav=nil unw=false
+ S BobaButter x5 g= rar=Mythic lim=false fav=nil unw=false
+ S SpicyButter x15 g= rar=Legendary lim=false fav=nil unw=false
+ S IcecreamButter x6 g= rar=Mythic lim=false fav=nil unw=false
+ S CookieButter x2 g=Golden rar=Legendary lim=false fav=nil unw=false
+ S MochiButter x7 g= rar=Mythic lim=false fav=nil unw=false
+ S IcecreamButter x1 g=Golden rar=Mythic lim=false fav=nil unw=false
+ S RoyalButter x5 g= rar=Mythic lim=false fav=nil unw=false
+ S MozzarellaButter x7 g= rar=Mythic lim=false fav=nil unw=false
+ S MozzarellaButter x1 g=Golden rar=Mythic lim=false fav=nil unw=false
+ S MatchaButter x7 g= rar=Mythic lim=false fav=nil unw=false
+ S WatermelonButter x3 g= rar=Celestial lim=false fav=nil unw=false
+ S StrawberryMatchaButter x2 g= rar=Celestial lim=false fav=nil unw=false
+ S DragonfruitButter x3 g= rar=Celestial lim=false fav=nil unw=false
+ S PurinButter x2 g= rar=Celestial lim=false fav=nil unw=false
+ S UbeButter x3 g= rar=Celestial lim=false fav=nil unw=false
+ S PeachButter x1 g= rar=Divine lim=false fav=nil unw=false
+ S PistachioButter x2 g= rar=Divine lim=false fav=nil unw=false
+ S SoufflePancakeButter x2 g= rar=Divine lim=false fav=nil unw=false
+ S MintChocoButter x1 g= rar=Divine lim=false fav=nil unw=false
+ S StrawberryDaifukuButter x2 g= rar=Divine lim=false fav=nil unw=false
+ S ChurroButter x2 g= rar=Dream lim=false fav=nil unw=false
+ S StrawberryDonutButter x1 g= rar=Dream lim=false fav=nil unw=false
+ S HoneyToastButter x2 g= rar=Dream lim=false fav=nil unw=false
+ S ChocolateFountainButter x2 g= rar=Dream lim=false fav=nil unw=false
+ S CremeBruleeButter x1 g=Golden rar=Dream lim=false fav=nil unw=false
+ S CherryButter x1 g= rar=Sugar Rush lim=false fav=nil unw=false
+ S StrawberryCrepeButter x1 g=Golden rar=Sugar Rush lim=false fav=nil unw=false
+ S CreamPuffButter x1 g= rar=Sugar Rush lim=false fav=nil unw=false
+ S CheesecakeButter x1 g= rar=Sugar Rush lim=false fav=nil unw=false
+ S TiramisuButter x1 g= rar=Sugar Rush lim=false fav=nil unw=false
+ S CantaloupeButter x2 g= rar=Picnic lim=false fav=nil unw=false
+ S CinnamonRollButter x4 g= rar=Picnic lim=false fav=nil unw=false
+ S StrawberryShortcakeButter x3 g= rar=Picnic lim=false fav=nil unw=false
+ S BreakfastButter x1 g=Golden rar=Picnic lim=false fav=nil unw=false
+ S ApplePieButter x3 g= rar=Picnic lim=false fav=nil unw=false
+ S StarfruitButter x2 g=Golden rar=Night Market lim=false fav=nil unw=false
+ S LycheeButter x1 g=Golden rar=Night Market lim=false fav=nil unw=false
+ S SoupDumplingButter x1 g= rar=Night Market lim=false fav=nil unw=false
+ S RamenButter x1 g=Golden rar=Night Market lim=false fav=nil unw=false
+ S SushiButter x6 g=Golden rar=Night Market lim=false fav=nil unw=false
+ S CroissantButter x1 g=Golden rar=Bakery lim=false fav=nil unw=false
+ S CupcakeButter x1 g= rar=Bakery lim=false fav=nil unw=false
+ S BrownieButter x1 g= rar=Bakery lim=false fav=nil unw=false
+ S PizzaButter x1 g= rar=Bakery lim=false fav=nil unw=false
+ S BlueberryPieButter x8 g=Golden rar=Bakery lim=false fav=nil unw=false
+ S CandyAppleButter x1 g=Golden rar=Carnival lim=false fav=nil unw=false
+ S ToasterTartButter x2 g= rar=Carnival lim=false fav=nil unw=false
+ S FruitJellyButter x1 g= rar=Carnival lim=false fav=nil unw=false
+ S DangoButter x1 g= rar=Carnival lim=false fav=nil unw=false
+ S FunnelCakeButter x200 g= rar=Carnival lim=false fav=nil unw=false
+ S MacaronButter x1 g=Golden rar=Epic lim=false fav=nil unw=false
+ S FunnelCakeButter x13 g=Golden rar=Carnival lim=false fav=nil unw=false
+ S FunnelCakeButter x2 g=Choco rar=Carnival lim=false fav=nil unw=false
+ S KiwiButter x42 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S KiwiButter x1 g=Matcha rar=Cat Cafe lim=false fav=nil unw=false
+ S KiwiButter x2 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S PannaCottaButter x60 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S PannaCottaButter x6 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S GuavaButter x65 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S PannaCottaButter x1 g=Choco rar=Cat Cafe lim=false fav=nil unw=false
+ S GuavaButter x7 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S FruitPopButter x71 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S GuavaButter x2 g=Choco rar=Cat Cafe lim=false fav=nil unw=false
+ S FruitPopButter x4 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S MooncakeButter x123 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S TanghuluButter x1 g=Golden rar=Legendary lim=false fav=nil unw=false
+ S CremeBruleeButter x1 g= rar=Dream lim=false fav=nil unw=false
+ S MooncakeButter x28 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S MooncakeButter x4 g=Choco rar=Cat Cafe lim=false fav=nil unw=false
+ S RainbowBeltButter x2 g= rar=Sleepover lim=false fav=nil unw=false
+ S SmoresButter x2 g= rar=Sleepover lim=false fav=nil unw=false
+ S FruityCerealButter x3 g= rar=Sleepover lim=false fav=nil unw=false
+ S DinoNuggetButter x1 g= rar=Sleepover lim=false fav=nil unw=false
+ S FrostedAnimalCookieButter x71 g= rar=Sleepover lim=false fav=nil unw=false
+ S DragonfruitButter x1 g=Golden rar=Celestial lim=false fav=nil unw=false
+ S RoyalButter x1 g=Golden rar=Mythic lim=false fav=nil unw=false
+ S BreakfastButter x1 g= rar=Picnic lim=false fav=nil unw=false
+ S SpicyButter x1 g=Golden rar=Legendary lim=false fav=nil unw=false
+stored total 1000
+XMAS bought GoldenPull1=5 GoldenPull3=2
+XMAS owned 
+XMAS floorLocked 
+XMAS open true
+XMAS prizeClaimed false
+T alt best FireNoodlesButter rar Snack Run wrap wrapped the day's 300 0 snow 530 Snowflakes, saving for GoldenPull5 (530/1700) goldhold false tierAt 1798310883 soon false elf elf jobs 5/5, today 3/3 qs 0 0 step wait camp false
+off flags WRAP nil SNOW nil
+
+#1798324883644 o_oFlame3 OK in 3.40s
+===== o_oFlame3 now 1798324887
+ChristmasPassRank=20 | ChristmasPassReady=0 | DailyBoostEndsAt=0 | DailyBoostMult=2 | DiceNextFree=0 | DiceTickets=0 | ElfJobsReady=false | GiftsOff=false | GiftsWrapped=300 | GoldenPulls=0 | GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialLuck|4|PINKYSAYSG|Goldfish
+socialWax|0.35000000000000003|Axilomary|Elephant | InWorkshop=false | LuckRange=15|16 | PetInventory100=true | PetInventory50=true | PresentsBought=0 | PresentsFree=0 | PresentsGuarantee=10 | PresentsReady=0 | PresentsToday=0 | PresentsVisitBusy=false | SavedBoosts=potion:15:2=7,potion:20:2=4,potion:30:2=2,potion:120:2=1 | Snowflakes=630 | SnowflakesPrizeClaimed=false | SnowflakesTotal=3880 | WaxingCount=23 | WrapClaimed=FasterWax,SnowDay,FreeReindeer | WrapReady=
+RS ChristmasWorkshop=true | ChristmasSnowflakes=true | ChristmasButter=true | ChristmasPresents=true | ChristmasReveal=3 | ChristmasElfJobs=true | ChristmasWrapping=true | ChristmasSeasonPass=true | GiftOfflineEnabled=true | ChristmasElfDaily=true
+WRAP cap=300 day=20813 loaded=true today=300 wrapped=300 open=true
+ R RainbowBeltButter best=false count=1 favorites=0 glaze= last=true rarity=Sleepover snowflakes=9
+ R SmoresButter best=false count=1 favorites=0 glaze= last=true rarity=Sleepover snowflakes=9
+ R FrostedAnimalCookieButter best=false count=331 favorites=0 glaze= last=false rarity=Sleepover snowflakes=9
+ R FrostedAnimalCookieButter best=false count=2 favorites=0 glaze=Choco last=false rarity=Sleepover snowflakes=9
+ R DinoNuggetButter best=false count=1 favorites=0 glaze= last=false rarity=Sleepover snowflakes=9
+ R DinoNuggetButter best=true count=1 favorites=0 glaze=Golden last=false rarity=Sleepover snowflakes=9
+ R FruitPopButter best=false count=1 favorites=0 glaze= last=true rarity=Cat Cafe snowflakes=8
+ R GuavaButter best=false count=1 favorites=0 glaze= last=true rarity=Cat Cafe snowflakes=8
+ R KiwiButter best=false count=1 favorites=0 glaze= last=true rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=false count=422 favorites=0 glaze= last=false rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=false count=27 favorites=0 glaze=Golden last=false rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=false count=25 favorites=0 glaze=Choco last=false rarity=Cat Cafe snowflakes=8
+ R MooncakeButter best=true count=8 favorites=0 glaze=Brûlée last=false rarity=Cat Cafe snowflakes=8
+ R PannaCottaButter best=true count=1 favorites=0 glaze=Golden last=true rarity=Cat Cafe snowflakes=8
+ R FunnelCakeButter best=false count=31 favorites=0 glaze=Golden last=false rarity=Carnival snowflakes=7
+ R FunnelCakeButter best=false count=32 favorites=0 glaze=Choco last=false rarity=Carnival snowflakes=7
+ R FunnelCakeButter best=true count=7 favorites=0 glaze=Brûlée last=false rarity=Carnival snowflakes=7
+ R BlossomButter best=false count=3 favorites=0 glaze= last=true rarity=Legendary snowflakes=2
+ R CookieButter best=false count=2 favorites=0 glaze= last=true rarity=Legendary snowflakes=2
+ R DubaiButter best=false count=2 favorites=0 glaze= last=true rarity=Legendary snowflakes=2
+ R SpicyButter best=false count=1 favorites=0 glaze= last=false rarity=Legendary snowflakes=2
+STACK pantry=#0 stored=#22 capacity=150 incomePerSecond=8.625006315307618e+28 entries=#150
+stored1 unwaxed=false count=31 name=FunnelCakeButter index=1 limited=false glaze=Golden
+entries KeyboardButter*x1 NutcrackerButterx1 FireNoodlesButterx49 CheesyPretzelButter*x1 TornadoPotatoButter*x1 PecanPieButter*x1 PecanPieButterx3 NutcrackerButter*x1 TteokbokkiButter*x1 FrostedAnimalCookieButter*x51 GingerbreadHouseButterx5 FireNoodlesButter*x27 IceCupButterx1 ChristmasTreeButterx7
+ S FunnelCakeButter x31 g=Golden rar=Carnival lim=false fav=nil unw=false
+ S FunnelCakeButter x32 g=Choco rar=Carnival lim=false fav=nil unw=false
+ S FunnelCakeButter x7 g=Brûlée rar=Carnival lim=false fav=nil unw=false
+ S KiwiButter x1 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S PannaCottaButter x1 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S GuavaButter x1 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S FruitPopButter x1 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S MooncakeButter x423 g= rar=Cat Cafe lim=false fav=nil unw=false
+ S MooncakeButter x27 g=Golden rar=Cat Cafe lim=false fav=nil unw=false
+ S MooncakeButter x25 g=Choco rar=Cat Cafe lim=false fav=nil unw=false
+ S MooncakeButter x8 g=Brûlée rar=Cat Cafe lim=false fav=nil unw=false
+ S RainbowBeltButter x1 g= rar=Sleepover lim=false fav=nil unw=false
+ S SmoresButter x1 g= rar=Sleepover lim=false fav=nil unw=false
+ S DinoNuggetButter x1 g= rar=Sleepover lim=false fav=nil unw=false
+ S FruityCerealButter x1 g=Choco rar=Sleepover lim=false fav=nil unw=false
+ S DinoNuggetButter x1 g=Golden rar=Sleepover lim=false fav=nil unw=false
+ S FrostedAnimalCookieButter x332 g= rar=Sleepover lim=false fav=nil unw=false
+ S FrostedAnimalCookieButter x2 g=Choco rar=Sleepover lim=false fav=nil unw=false
+ S BlossomButter x3 g= rar=Legendary lim=false fav=nil unw=false
+ S SpicyButter x1 g= rar=Legendary lim=false fav=nil unw=false
+ S CookieButter x2 g= rar=Legendary lim=false fav=nil unw=false
+ S DubaiButter x2 g= rar=Legendary lim=false fav=nil unw=false
+stored total 904
+XMAS bought Potion30=1 Snowmen=1 GingerbreadFence=1
+XMAS owned TwinkleLights=true KnitPillars=true Snowmen=true GingerbreadFence=true
+XMAS floorLocked 
+XMAS open true
+XMAS prizeClaimed false
+T main best FireNoodlesButter rar Snack Run wrap wrapped the day's 300 0 snow 630 Snowflakes, saving for the decoration Snowy Pines (630/2000) goldhold false tierAt 1798310875 soon false elf elf jobs 5/5, today 3/3 qs 0 0 step wait camp false
+off flags WRAP nil SNOW nil
+LOG	16:37:44 TEAM WRAP REWARD: FreeReindeer started: 🦌 Your Huge Reindeer is in My Pets, locked to keep it safe!
