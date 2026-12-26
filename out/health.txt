@@ -1,23 +1,23 @@
-SAB HEALTH t=1798316702 Sat 14:25 by o_oFlame3 team v112
+SAB HEALTH t=1798317606 Sat 14:40 by o_oFlame3 team v112
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     58.4Oc  73/150 24/24  0  b14 2.55K   15  767
-FlamedYou2     233Sp  16/150 24/24  0  b13 2.87K   15  717
-Lightning_God  132Sp  31/150 24/24  0  b20 2.78K   15  697
-trashgame6o9  97.2Sp  25/150 24/24  0  b23 2.83K   15  767
-PINKYSAYSG     115Sp  27/150 24/24  0  b19 2.84K   15  549
-Trashgame6o9o 42.8Sp  27/150 24/24  0  b20 2.87K   15  516
+o_oFlame3     61.6Oc  79/150 24/24  0  b14 2.32K   15  767
+FlamedYou2     233Sp  16/150 24/24  0  b13 3.02K   15  637
+Lightning_God  132Sp  31/150 24/24  0  b20 2.85K   15  639
+trashgame6o9   107Sp  26/150 24/24  0  b23 2.89K   15  742
+PINKYSAYSG     115Sp  27/150 24/24  0  b19 2.96K   15  690
+Trashgame6o9o 46.5Sp  28/150 24/24  0  b20 2.95K   15  547
 
-o_oFlame3: campfire | last 24h: income x25, -102 best (+23 glazed), guild XP 1633/h
-FlamedYou2: best only: firenoodles, campfire on | last 24h: income x2.38, -158 best (+36 glazed), guild XP 1633/h
+o_oFlame3: campfire | last 24h: income x26, -98 best (+20 glazed), guild XP 1633/h
+FlamedYou2: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x2.79, -158 best (+36 glazed), guild XP 1634/h
 Lightning_God121: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x7.36, -139 best (+21 glazed), guild XP 1633/h
-trashgame6o9: best only: firenoodles, campfire on | last 24h: income x3.61, -149 best (+22 glazed), guild XP 1633/h
-PINKYSAYSG: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x5.88, -147 best (+25 glazed), guild XP 1631/h
-Trashgame6o9o: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x4.75, -146 best (+18 glazed), guild XP 1633/h
+trashgame6o9: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x3.59, -149 best (+22 glazed), guild XP 1633/h
+PINKYSAYSG: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x5.84, -147 best (+26 glazed), guild XP 1631/h
+Trashgame6o9o: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x4.7, -147 best (+18 glazed), guild XP 1633/h
 
-in 35m: campfire + Cozy Night (1.5x Roll Luck)
-in 3h34: daily reset
+in 20m: campfire + Cozy Night (1.5x Roll Luck)
+in 3h19: daily reset
 in 3d3h: Christmas pass quests end
 in 3d11h: last claims of the Christmas pass
 in 4d4h: admin show + game update: the servers restart, rejoin by hand
