@@ -1,0 +1,58 @@
+#1798276864529 FlamedYou2 OK in 0.14s
+FlamedYou2	03:21:10	pantry:t0 stored:t105 capacity:150 incomePerSecond:1.0365198815917979e+26 entries:t150
+  	pantry	best	0	LIMITED	
+  	stored	best	13	LIMITED	
+  	entries	best	150	LIMITED	
+   stations limited:		held	nil
+   LOG	03:03:09	A new version of TopbarPlus (v3.5.0) is available: https://devforum.roblox.com/t/topbarplus/1017485
+   LOG	03:03:14	altboot: FlamedYou2 (alt) ready
+   open now	TeleportGui,AlertGui,TimeSkipGui
+
+#1798276864529 Lightning_God121 OK in 0.07s
+Lightning_God121	03:21:10	pantry:t0 stored:t109 capacity:150 incomePerSecond:2.1809388427734365e+25 entries:t150
+  	pantry	best	0	LIMITED	
+  	stored	best	56	LIMITED	
+  	entries	best	150	LIMITED	
+   stations limited:		held	nil
+   LOG	03:02:26	A new version of TopbarPlus (v3.5.0) is available: https://devforum.roblox.com/t/topbarplus/1017485
+   LOG	03:02:31	TestService: [Bridge] hello busy (409), retry 1
+   LOG	03:02:39	altboot: Lightning_God121 (alt) ready
+   open now	TeleportGui,AlertGui,TimeSkipGui,AutoRollGui
+
+#1798276864529 PINKYSAYSG OK in 0.14s
+PINKYSAYSG	03:21:09	pantry:t0 stored:t98 capacity:150 incomePerSecond:2.1554307861328114e+25 entries:t150
+  	pantry	best	0	LIMITED	
+  	stored	best	59	LIMITED	
+  	entries	best	150	LIMITED	
+   stations limited:		held	nil
+   LOG	03:02:30	A new version of TopbarPlus (v3.5.0) is available: https://devforum.roblox.com/t/topbarplus/1017485
+   LOG	03:02:51	altboot: PINKYSAYSG (alt) ready
+   open now	TeleportGui,AlertGui,TimeSkipGui
+
+#1798276864529 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	03:21:10	pantry:t0 stored:t113 capacity:150 incomePerSecond:1.0426418151855468e+25 entries:t150
+  	pantry	best	0	LIMITED	
+  	stored	best	24	LIMITED	
+  	entries	best	150	LIMITED	
+   stations limited:		held	nil
+   LOG	03:02:19	A new version of TopbarPlus (v3.5.0) is available: https://devforum.roblox.com/t/topbarplus/1017485
+   LOG	03:02:50	altboot: Trashgame6o9o (alt) ready
+   open now	TeleportGui,AlertGui,TimeSkipGui
+
+#1798276864529 o_oFlame3 OK in 0.14s
+o_oFlame3	03:21:09	pantry:t0 stored:t17 capacity:150 incomePerSecond:2.653164916992186e+27 entries:t150
+  	pantry	best	0	LIMITED	
+  	stored	best	332	LIMITED	
+  	entries	best	131	LIMITED	PecanPieButter=4, NutcrackerButter=2, KeyboardButter=1, GingerbreadHouseButter=5, ChristmasTreeButter=7
+   stations limited:		held	nil
+   open now	TeleportGui,AlertGui,TimeSkipGui,ClansGui,FloorTeleportGui
+
+#1798276864529 trashgame6o9 OK in 0.13s
+trashgame6o9	03:21:10	pantry:t0 stored:t105 capacity:150 incomePerSecond:2.987312283325195e+25 entries:t150
+  	pantry	best	0	LIMITED	
+  	stored	best	64	LIMITED	
+  	entries	best	150	LIMITED	
+   stations limited:		held	nil
+   LOG	03:02:23	A new version of TopbarPlus (v3.5.0) is available: https://devforum.roblox.com/t/topbarplus/1017485
+   LOG	03:02:42	altboot: trashgame6o9 (alt) ready
+   open now	TeleportGui,AlertGui,TimeSkipGui
