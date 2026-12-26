@@ -1,0 +1,47 @@
+#1798323270684 FlamedYou2 OK in 0.00s
+FlamedYou2	16:14:35	v113	run	true	n	12	live	1	free	0/0	held	nil	best	nil	stack	9/22	placed	2	helps	6	err	nil	CheesyPretzel=1 Cookie=1 FireNoodles=13 FrostedAnimalCookie=8 IceCup=1
+   	1 of 12 stations wax Legendary | 2 waxed, 6 helps | share until Jan 01 20:00	|	best only: firenoodles, campfire on | Derby waxes 1/12
+    	16:11:27 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+    	16:11:21 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000
+    	16:10:12 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+    	16:10:12 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+
+#1798323270684 Lightning_God121 OK in 0.00s
+Lightning_God121	16:14:35	v113	run	true	n	12	live	3	free	0/0	held	nil	best	nil	stack	24/42	placed	8	helps	24	err	nil	Cookie=2 FireNoodles=18 FrostedAnimalCookie=3 Spicy=1
+   	3 of 12 stations wax Legendary | 8 waxed, 24 helps | share until Jan 01 20:00	|	best only: firenoodles, campfire on | Derby waxes 3/12
+    	16:11:18 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+    	16:11:18 TEAM: gave FireNoodlesButter to o_oFlame3 (2 given)
+    	16:08:58 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4
+    	16:08:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+
+#1798323270684 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	16:14:35	v113	run	true	n	12	live	0	free	0/0	held	nil	best	nil	stack	17/34	placed	0	helps	0	err	nil	FireNoodles=17 FrostedAnimalCookie=6 TornadoPotato=1
+   	0 of 12 stations wax Legendary | 0 waxed, 0 helps | share until Jan 01 20:00	|	best only: firenoodles, campfire on | Derby waxes 0/12
+    	16:11:26 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+    	16:11:19 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+    	16:09:09 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+    	16:09:02 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+
+#1798323270684 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	16:14:36	v113	run	true	n	12	live	1	free	0/1	held	nil	best	nil	stack	15/34	placed	4	helps	12	err	nil	Cookie=1 FireNoodles=19 FrostedAnimalCookie=3
+   	1 of 12 stations wax Legendary | 4 waxed, 12 helps | share until Jan 01 20:00	|	best only: firenoodles, campfire on | Derby waxes 1/12
+    	16:10:10 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000
+    	16:00:03 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+    	16:00:03 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+    	15:57:53 TEAM: the pad was stuck (pad: TornadoPotatoButter) - pulled the lever
+
+#1798323270684 o_oFlame3 OK in 0.00s
+o_oFlame3	16:14:36	v113	run	true	n	6	live	6	free	0/0	held	nil	best	nil	stack	88/106	placed	20	helps	60	err	nil	Cookie=1 FireNoodles=18 Gummy=1 Spicy=2 Tanghulu=2
+   	6 of 6 stations wax Legendary | 20 waxed, 60 helps | share until Jan 01 20:00	|	campfire | Derby waxes 6/6
+    	16:10:09 TEAM: Auto Roll was stuck (pad: IcecreamButter) - pulled the lever
+    	16:06:46 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
+    	16:06:42 TEAM CAMPFIRE: up for the FireNoodlesButter, then back to the log
+    	16:00:04 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+
+#1798323270684 trashgame6o9 OK in 0.00s
+trashgame6o9	16:14:35	v113	run	true	n	12	live	1	free	0/0	held	nil	best	nil	stack	18/37	placed	2	helps	6	err	nil	FireNoodles=19 FrostedAnimalCookie=2 IceCup=1 Tanghulu=1 TornadoPotato=1
+   	1 of 12 stations wax Legendary | 2 waxed, 6 helps | share until Jan 01 20:00	|	best only: firenoodles, campfire on | Derby waxes 1/12
+    	16:08:58 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+    	16:08:46 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000
+    	16:08:39 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+    	16:08:33 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000
