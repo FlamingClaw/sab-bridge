@@ -1,3 +1,3 @@
---id:1798276493185
---to:o_oFlame3,FlamedYou2
-local D=getgenv().SAB_TEAM.dw print(B.me,"on",tostring(D.on),D.n,D.why,tostring(D.err))
+--id:1798276506900
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T=getgenv().SAB_TEAM local n=0 for _,l in ipairs(T.log) do if tostring(l):find("pad was stuck") or tostring(l):find("rror") then n=n+1 print(B.me,"v"..T.version,tostring(l):sub(1,130)) end end print(B.me,"v"..T.version,"total",n,"since",tostring(T.log[1]):sub(1,8))
