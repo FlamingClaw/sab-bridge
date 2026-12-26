@@ -1,0 +1,74 @@
+#1798245837475 FlamedYou2 OK in 0.00s
+FlamedYou2	18:44:03	v109	dw	false	the top 2 without them (about 42358 ahead at the end); first place without them (about 11863 ahead at the end)	| left stack	nil	rare	nil	nil	stored	0	want	0	rank	1
+   	18:29:36 TEAM v109: FlamedYou2 as alt
+   	18:37:43 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	18:38:39 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+
+#1798245837475 Lightning_God121 OK in 0.00s
+Lightning_God121	18:44:03	v109	dw	false	the top 2 without them (about 40663 ahead at the end); first place without them (about 10188 ahead at the end)	| left stack	nil	rare	nil	nil	stored	0	want	0	rank	1
+   	18:28:21 TEAM v109: Lightning_God121 as alt
+   	18:30:19 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	18:40:07 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+   	18:40:07 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+
+#1798245837475 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	18:44:02	v109	dw	false	the top 2 without them (about 40208 ahead at the end); first place without them (about 9652 ahead at the end)	| left stack	nil	rare	3	Carnival	stored	3	want	3	rank	13
+   	18:29:37 TEAM v109: PINKYSAYSG as alt
+   	18:30:18 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+   	18:30:18 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to FlamedYou2 (rolling on)
+   	18:30:25 TEAM: every station busy and none free anywhere - holding RainbowBeltButter, rolling on
+   	18:31:32 TEAM: no free station for RainbowBeltButter - selling it
+   	18:32:29 TEAM: every station busy and none free anywhere - holding DinoNuggetButter, rolling on
+   	18:33:36 TEAM: no free station for DinoNuggetButter - selling it
+   	18:33:44 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+   	18:37:45 TEAM: gave FrostedAnimalCookieButter to o_oFlame3 (2 given)
+   	18:37:45 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to o_oFlame3 (rolling on)
+   	18:38:06 TEAM: gave DinoNuggetButter to trashgame6o9 (3 given)
+   	18:38:06 TEAM: every station busy - bought DinoNuggetButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:38:40 TEAM: gave FruityCerealButter to trashgame6o9 (4 given)
+   	18:38:40 TEAM: every station busy - bought FruityCerealButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:39:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	18:40:40 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (5 given)
+   	18:40:40 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:41:13 TEAM: gave RainbowBeltButter to trashgame6o9 (6 given)
+   	18:41:13 TEAM: every station busy - bought RainbowBeltButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:41:33 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (7 given)
+   	18:41:33 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to Trashgame6o9o (rolling on)
+   	18:42:38 TEAM: gave ToasterTartButter to trashgame6o9 (8 given)
+   	18:42:38 TEAM: every station busy - bought ToasterTartButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:43:23 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (9 given)
+   	18:43:23 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:43:32 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (10 given)
+   	18:43:32 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to FlamedYou2 (rolling on)
+   	18:43:50 TEAM: could not give FrostedAnimalCookieButter to trashgame6o9
+   	18:43:50 TEAM: every station busy and none free anywhere - holding FrostedAnimalCookieButter, rolling on
+
+#1798245837475 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	18:44:03	v109	dw	false	the top 2 without them (about 40312 ahead at the end); first place without them (about 9728 ahead at the end)	| left stack	nil	rare	nil	nil	stored	0	want	0	rank	1
+   	18:29:37 TEAM v109: Trashgame6o9o as alt
+   	18:36:37 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=3,potion:15:2=11,potion:20:2=2,potion:30:2=1,potion:120:2=1
+   	18:36:42 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	18:38:52 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	18:39:44 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (1 given)
+   	18:39:44 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+   	18:39:55 TEAM: could not give FrostedAnimalCookieButter to trashgame6o9
+   	18:40:03 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (2 given)
+   	18:40:03 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+
+#1798245837475 o_oFlame3 OK in 0.00s
+o_oFlame3	18:44:03	v109	dw	false	the top 2 without them (about 42286 ahead at the end); first place without them (about 11814 ahead at the end)	| left stack	nil	rare	nil	nil	stored	0	want	0	rank	1
+   	18:30:20 TEAM v109: o_oFlame3 as main
+   	18:32:22 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+   	18:32:22 TEAM: no free station here - passed FrostedAnimalCookieButter to FlamedYou2
+   	18:37:38 TEAM: farming here (1 station(s) free)
+   	18:41:47 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (2 given)
+   	18:41:47 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to trashgame6o9 (rolling on)
+   	18:44:00 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (3 given)
+   	18:44:00 TEAM: every station busy - bought FrostedAnimalCookieButter off the pad and gave it to trashgame6o9 (rolling on)
+
+#1798245837475 trashgame6o9 OK in 0.00s
+trashgame6o9	18:44:03	v109	dw	false	the top 2 without them (about 41912 ahead at the end); first place without them (about 11505 ahead at the end)	| left stack	nil	rare	nil	nil	stored	0	want	0	rank	1
+   	18:29:36 TEAM v109: trashgame6o9 as alt
+   	18:38:58 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	18:39:49 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (1 given)
+   	18:39:49 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
