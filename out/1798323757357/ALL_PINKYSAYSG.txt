@@ -1,0 +1,17 @@
+#1798323757357 FlamedYou2 OK in 100.08s
+FlamedYou2	16:24:23	rolls/min 46.2	pullcount/min	45.6	FN	1	helped+	0	placed+	0	camp	false	Celestial=6 Divine=4 Dream=1 Epic=6 Legendary=16 Mythic=29 Picnic=1 Rare=1 Snack Run=12	args	string:DubaiButter,string:Legendary,boolean:false
+
+#1798323757357 Lightning_God121 OK in 100.07s
+Lightning_God121	16:24:21	rolls/min 43.8	pullcount/min	43.2	FN	2	helped+	0	placed+	0	camp	false	Celestial=4 Divine=4 Dream=1 Epic=9 Legendary=19 Mythic=30 Picnic=1 Snack Run=2 Sugar Rush=2	args	string:CookieButter,string:Legendary,boolean:false
+
+#1798323757357 PINKYSAYSG OK in 100.01s
+PINKYSAYSG	16:24:21	rolls/min 46.8	pullcount/min	46.2	FN	0	helped+	0	placed+	0	camp	false	Celestial=7 Divine=3 Dream=4 Epic=6 Legendary=19 Mythic=26 Snack Run=10 Sugar Rush=2	args	string:TornadoPotatoButter,string:Snack Run,boolean:false
+
+#1798323757357 Trashgame6o9o OK in 100.06s
+Trashgame6o9o	16:24:21	rolls/min 45.6	pullcount/min	45.0	FN	0	helped+	0	placed+	0	camp	false	Celestial=10 Divine=4 Dream=1 Epic=3 Legendary=23 Mythic=28 Night Market=1 Picnic=2 Rare=1 Snack Run=2	args	string:PurinButter,string:Celestial,boolean:false
+
+#1798323757357 o_oFlame3 OK in 100.07s
+o_oFlame3	16:24:21	rolls/min 43.8	pullcount/min	43.8	FN	1	helped+	0	placed+	0	camp	false	Celestial=9 Divine=3 Dream=1 Epic=3 Legendary=29 Mythic=27 Snack Run=1	args	string:TanghuluButter,string:Legendary,boolean:false
+
+#1798323757357 trashgame6o9 OK in 100.01s
+trashgame6o9	16:24:22	rolls/min 46.2	pullcount/min	45.6	FN	2	helped+	0	placed+	0	camp	false	Bakery=2 Celestial=2 Divine=7 Dream=3 Epic=10 Legendary=17 Mythic=19 Night Market=1 Rare=2 Snack Run=13	args	string:BobaButter,string:Mythic,boolean:false
