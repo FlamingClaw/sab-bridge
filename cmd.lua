@@ -1,5 +1,6 @@
---id:1798324196679
---to:o_oFlame3,FlamedYou2
-local r=game.ReplicatedStorage.Remotes.WrappingAction local ok,st=pcall(function() return r:InvokeServer("state") end) local o={} for k,v in pairs(type(st)=="table" and st or {}) do if type(v)=="table" and k~="rows" then local q={} for a,b in pairs(v) do if type(b)=="table" then local z={} for c,d in pairs(b) do z[#z+1]=tostring(c)..":"..tostring(d) end b="{"..table.concat(z,",").."}" end q[#q+1]=tostring(a).."="..tostring(b) end v="{"..table.concat(q,";").."}" end if k~="rows" then o[#o+1]=k.."="..tostring(v) end end print(B.me,table.concat(o," "):sub(1,900))
-if B.me=="o_oFlame3" then local c={} for _,x in ipairs(st.rows or {}) do c[#c+1]=x.name:gsub("Butter$","").."/"..tostring(x.glaze).."="..x.count.."*"..tostring(x.snowflakes)..(x.last and "L" or "")..(x.best and "B" or "") end print("  rows",table.concat(c," "):sub(1,1500)) end
-local P=getgenv().SAB.PX and getgenv().SAB.PX.data() local n={} for id,p in pairs(P and P.pets or {}) do local nm=tostring(p.name or p.n or p.pet) if nm=="Reindeer" then n[#n+1]=tostring(p.size or p.s or p.tier) end end print("  reindeer",#n,table.concat(n,",")) 
+--id:1798324210373
+--to:PINKYSAYSG
+local O=getgenv().PTO local now=workspace:GetServerTimeNow() print(B.me,"events",#O.ev,"waxes",#O.ord,"min",(os.time()-O.t0)/60)
+local C=PTC_FROM or 1
+for i=math.max(C,1),#O.ev do local e=O.ev[i] print(("E %.1f %s %s"):format(e[1]-O.t0,e[2],e[3])) end
+for _,q in ipairs(O.ord) do local e=O.w[q] if not e.old then local a={} for k,v in pairs(e.a) do a[#a+1]=k.."="..tostring(v) end table.sort(a) print(("W %.1f %s %s l0=%.0f L=%s h=%d th=%s lh=%s done=%s lastL=%.0f | %s"):format(e.t-O.t0,e.o,tostring(e.n),e.l0,tostring(e.L),e.h,e.th and ("%.0f"):format(e.th) or "-",e.lh and ("%.0f"):format(e.lh) or "-",e.done and ("%.0f"):format(e.done) or "run",e.lastL or 0,table.concat(a," "))) end end
