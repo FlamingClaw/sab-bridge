@@ -4858,6 +4858,155 @@ S.v112_audit = dw(function()
   expect(seen ~= true, "D the older rule starts fresh (" .. tostring(seen) .. ")")
 end)
 
+-- v113 (the user, Dec 26 15:18): a fixed share of the stations waxes for Derby points on all six, full stack or not
+S.v113_share = dw(function()
+  local cfg = "alt=12 main=6 altfull=18 mainfull=12 until="
+  local function mk(o, c) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD = nil FS["SAB/team_derbyshare.txt"] = (c or cfg) .. (TIME + 36000) W.T.ds.at = -1e9 return W end
+  local function mt(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.Players.LocalPlayer:GetAttribute("SquishyEquipped")) end
+  local short = stackOf(10, "CroissantButter")
+  local noRoom = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 0, fill = 20 } }
+  -- an alt still short of the best, 2 stations free, none for points yet
+  local A = mk({ busy = 22, stack = short, peers = noRoom }) dwTick(A) dwTick(A, 6)
+  local T = A.T
+  expect(T.dw.on and T.dw.share and T.dw.n == 12 and not T.full, "alt short of the best: 12 (" .. tostring(T.dw.n) .. " " .. T.dw.why .. ")")
+  expect(dwTargets(A) and A.CFG.WaxOk.spicy and A.CFG.NoWax == true, "Legendaries wax")
+  expect(not A.CFG.Targets.croissant and not A.CFG.WaxOk.croissant, "best one rolled past: no station of its share, nobody has room")
+  expect(not T.dm.on, "not the all-in mode")
+  -- its share is full: best ones only
+  local B = mk({ busy = 0, stack = short, peers = noRoom })
+  local ws = dwStations(B) for _, st in ipairs(ws:GetChildren()) do dwClear(st) end
+  for i = 1, 12 do dwPut(ws, "SpicyButter", "L" .. i) end
+  for i = 1, 5 do dwPut(ws, "CroissantButter", "C" .. i) end
+  dwTick(B) dwTick(B, 6)
+  expect(B.T.dw.live == 12 and (B.T.freeStations()) == 7, "12 on, 7 for the best (" .. tostring(B.T.dw.live) .. "/" .. tostring((B.T.freeStations())) .. ")")
+  expect(B.CFG.Targets.croissant and B.CFG.WaxOk.croissant and dwNone(B), "best ones only")
+  -- both open
+  local st1 for _, st in ipairs(ws:GetChildren()) do if st:GetAttribute("PourId") == "L1" then st1 = st end end
+  dwClear(st1) dwTick(B, 6)
+  expect(B.CFG.Targets.croissant and B.CFG.WaxOk.croissant and dwTargets(B) and (B.T.freeStations()) == 7, "one of the share free: both kinds")
+  -- in hand, nobody has room: 8 s, then a station
+  local H = mk({ busy = 22, stack = short, peers = noRoom, held = "CroissantButter" }) dwTick(H) dwTick(H, 1)
+  expect(H.CFG.Targets.croissant and not H.CFG.WaxOk.croissant, "in hand: kept, not waxed at once")
+  dwTick(H, 6) dwTick(H, 6)
+  expect(H.CFG.WaxOk.croissant == true, "then it takes a station")
+  -- the main has room: carried there
+  local P = mk({ busy = 22, stack = short, peers = { { name = "o_oFlame3", role = "main", free = 3, fill = 20 } } }) dwTick(P) dwTick(P, 6)
+  expect(P.CFG.Targets.croissant and not P.CFG.WaxOk.croissant, "room at the main: picked up for it, not waxed here")
+  -- a full alt: the other number
+  local F = mk({ busy = 22, peers = noRoom }) dwTick(F) dwTick(F, 6)
+  expect(F.T.full and F.T.dw.n == 18 and F.T.dw.share, "full: 18 (" .. tostring(F.T.dw.n) .. ")")
+  -- a Limited
+  local X = mk({ busy = 20, stack = short, pad = "PecanPieButter", peers = noRoom }) dwTick(X) dwTick(X, 6)
+  expect(X.T.rollWanted() == "PecanPieButter" and not X.CFG.WaxOk.pecanpie, "a Limited: kept, never waxed on an alt")
+  -- the main
+  local alts = { { name = "FlamedYou2", free = 0, fill = 20 } }
+  local M = mk({ me = "o_oFlame3", busy = 22, stack = short, peers = alts }) mt(M) mt(M, 6)
+  expect(M.T.dw.share and M.T.dw.n == 6 and dwTargets(M) and M.CFG.WaxOk.spicy and M.CFG.AutoIndex == true, "main: 6 (" .. tostring(M.T.dw.n) .. ")")
+  expect(not M.CFG.Targets.croissant and not M.CFG.WaxOk.croissant, "main: best rolled past while its share is short")
+  M.T.mainTick() expect(not M.CFG.WaxOk.croissant and not M.CFG.Targets.croissant, "mainTick alone does not open it")
+  local M2 = mk({ me = "o_oFlame3", busy = 10, stack = short, peers = alts }) mt(M2) mt(M2, 6)
+  expect(M2.CFG.Targets.croissant and M2.CFG.WaxOk.croissant and dwTargets(M2), "main: 14 free, both kinds")
+  local M3 = mk({ me = "o_oFlame3", busy = 22, stack = short, peers = { { name = "FlamedYou2", free = 3, fill = 20 } } }) mt(M3) mt(M3, 6)
+  expect(M3.CFG.Targets.croissant and not M3.CFG.WaxOk.croissant, "main: an alt has room, picked up for it")
+  -- the main's rolling team
+  local TM = M.SAB.TM or {} M.SAB.TM = TM TM._origWaxes, TM._origAllBusy = nil, nil
+  TM.waxes = function() return { { id = "x", name = "CroissantButter" } } end TM.allBusy = function() return true end
+  M.SAB.HX = M.SAB.HX or {} M.SAB.HX.list = M.SAB.HX.list or function() return {} end M.SAB.HX._dwT = nil
+  M.T.derbyWaxHooks()
+  expect(TM.allBusy() == false and #TM.waxes() == 1, "main: rolling team on, glaze pets as ever")
+  -- switches and the end
+  B = mk({ busy = 10, stack = short, peers = noRoom }) dwTick(B) dwTick(B, 6) expect(B.T.dw.n == 12, "on")
+  GENV.SAB_TEAM_DERBYSHARE = false B.T.dw.at = -1e9 FS["SAB/team_derbyshare.txt"] = cfg .. (TIME + 36000)
+  dwTick(B, 1) dwTick(B, 6) expect(not B.T.dw.on and B.T.dw.n == 0 and B.CFG.NoWax == false and dwNone(B), "switched off here")
+  GENV.SAB_TEAM_DERBYSHARE = nil B.T.dw.at = -1e9 dwTick(B, 1) expect(B.T.dw.n == 12, "and on again")
+  TIME = TIME + 36001 CLOCK = CLOCK + 31 dwTick(B, 1) dwTick(B, 6)
+  expect(not B.T.dw.on and not B.T.dw.share and dwNone(B) and B.CFG.Targets.croissant and B.CFG.NoWax == false, "over at its time")
+  M2 = mk({ me = "o_oFlame3", busy = 10, stack = short, peers = alts }) mt(M2) mt(M2, 6) TIME = TIME + 36001 mt(M2, 40)
+  expect(not M2.T.dw.on and M2.T.dw.n == 0 and M2.CFG.WaxOk.croissant and dwNone(M2), "main: over too")
+  -- all in on top of it, and back to the share
+  local Z = mk({ busy = 20, peers = noRoom }) FS["SAB/team_derbymax.txt"] = "until=" .. (TIME + 600) Z.T.dm.at = -1e9
+  dwTick(Z) dwTick(Z, 6) expect(Z.T.dm.on and Z.T.dw.n == 24 and not Z.T.dw.share, "all in goes first")
+  TIME = TIME + 601 CLOCK = CLOCK + 10 dwTick(Z, 1) dwTick(Z, 6)
+  expect(not Z.T.dm.on and Z.T.dw.share and Z.T.dw.n == 18, "then the share (" .. tostring(Z.T.dw.n) .. ")")
+  Z.T.setDerbyShare({ alt = 6, till = TIME + 100 }) expect(FS["SAB/team_derbyshare.txt"]:find("alt=6 until=" .. (TIME + 100), 1, true) ~= nil, "written")
+  Z.T.setDerbyShare(nil) expect(FS["SAB/team_derbyshare.txt"] == "", "cleared")
+  FS["SAB/team_derbymax.txt"], FS["SAB/team_derbyshare.txt"] = nil, nil
+end)
+
+-- the review of v113: nothing sold, no hands locked
+S.v113_review = dw(function()
+  local function mk(o) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD = nil FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 altfull=18 mainfull=12 until=" .. (TIME + 36000) W.T.ds.at = -1e9 return W end
+  local function mt(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.me:GetAttribute("SquishyEquipped")) end
+  local function st(W, k) local C = W.CFG
+    local tgt = C.Targets[k] or (C.AutoIndex and W.SAB.IX.need and W.SAB.IX.need[k])
+    return not tgt and "SELL" or (not C.NoWax or (type(C.WaxOk) == "table" and C.WaxOk[k])) and "place" or "HOLD" end
+  local short = stackOf(10, "CroissantButter")
+  local noRoom = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 0, fill = 20 } }
+  local one = { { name = "FlamedYou2", free = 0, fill = 20 } }
+  for _, busy in ipairs({ 24, 22 }) do
+    local A = mk({ busy = busy, stack = short, peers = noRoom }) dwTick(A) dwTick(A, 6)
+    A.me:SetAttribute("SquishyEquipped", "CroissantButter") A.T.derbyWaxGuard()
+    expect(st(A, "croissant") ~= "SELL", "a best one put in an alt's hand is never sold, busy " .. busy)
+    local M = mk({ me = "o_oFlame3", busy = busy, stack = short, peers = one }) mt(M) mt(M, 4)
+    M.me:SetAttribute("SquishyEquipped", "CroissantButter") M.T.derbyWaxGuard()
+    expect(st(M, "croissant") ~= "SELL", "nor the main's, busy " .. busy)
+  end
+  local B = mk({ busy = 22, stack = short, held = "CroissantButter", peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 3, fill = 20 } } })
+  dwTick(B) dwTick(B, 6) dwTick(B, 6) dwTick(B, 6)
+  expect(st(B, "croissant") == "place", "only another alt has room: waxed here, hands free again")
+  local I = mk({ busy = 20, stack = short, held = "PizzaButter", peers = noRoom }) I.SAB.IX.need = { pizza = true }
+  dwTick(I) dwTick(I, 6) dwTick(I, 6)
+  expect(st(I, "pizza") == "place", "an index butter still waxes")
+  local K = mk({ busy = 20, stack = short, peers = noRoom }) K.T.askBestOpen = function() return true end
+  dwTick(K) dwTick(K, 6) expect(K.CFG.Targets.spicy, "an ask for the best one does not stop the Legendaries")
+  local O = mk({ me = "o_oFlame3", busy = 10, stack = short, held = "CroissantButter", peers = one }) mt(O) mt(O, 4)
+  O.T.off.on = true pcall(O.T.offTick) expect(st(O, "croissant") == "place", "closing the laptop: the main's last one is placed")
+end)
+
+-- (the review's 8-hour run: 24 best ones at the start; how many wax for points, how many stations stand empty, none sold)
+S.v113_share_sim = dw(function()
+  local short = stackOf(10, "CroissantButter")
+  local function run(role, peers, pBest, seed)
+    math.randomseed(seed)
+    local W = dwAlt({ me = role == "main" and "o_oFlame3" or nil, busy = 0, stack = short, peers = peers }) GENV.SAB_TEAM_ALTHOLD = nil
+    FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 until=" .. (TIME + 1e6) W.T.ds.at = -1e9
+    local ws, C, T, fin, id = dwStations(W), W.CFG, W.T, {}, 0
+    for i = 1, 24 do dwPut(ws, "CroissantButter", "c" .. i) fin[i] = CLOCK + i * 1125 end
+    local sold, hold, legT, bestT, empT, n, maxl, waxed, given = 0, 0, 0, 0, 0, 0, 0, 0, 0
+    for step = 1, 14400 do
+      CLOCK, TIME = CLOCK + 2, TIME + 2
+      for i, s in ipairs(ws:GetChildren()) do if fin[i] and CLOCK >= fin[i] then dwClear(s) fin[i] = nil end end
+      if step % 3 == 0 then
+        for _, q in ipairs(peers) do local f = "SAB/team/" .. q.name .. ".txt" FS[f] = FS[f]:gsub("^t=%d+", "t=" .. TIME) end T.peerCache = nil
+        if role == "main" then T.mainTick() T.derbyWax(C, W.me:GetAttribute("SquishyEquipped")) T.heldUnstick()
+        else T.altTick() T.heldUnstick() T.bestPass() end
+        W.SAB.S.running = true
+      end
+      local h = W.me:GetAttribute("SquishyEquipped")
+      local free for i, s in ipairs(ws:GetChildren()) do if not s:GetAttribute("HasSquishy") then free = i end end
+      if h then
+        local k = h == "CroissantButter" and "croissant" or "spicy"
+        if not C.Targets[k] then sold = sold + (k == "croissant" and 1 or 0) W.me:SetAttribute("SquishyEquipped", nil) T.derbyWaxGuard()
+        elseif (not C.NoWax or C.WaxOk and C.WaxOk[k]) and free then id = id + 1 dwPut(ws, h, "n" .. id, { st = ws:GetChildren()[free] })
+          fin[free] = CLOCK + (k == "croissant" and 27000 or 290) if k == "croissant" then waxed = waxed + 1 end W.me:SetAttribute("SquishyEquipped", nil) T.derbyWaxGuard()
+        else hold = hold + 2 end
+      elseif free then
+        local x = math.random() local r = x < pBest and "CroissantButter" or x < pBest + 0.2 and "SpicyButter" or nil
+        if r and C.Targets[r == "CroissantButter" and "croissant" or "spicy"] then W.me:SetAttribute("SquishyEquipped", r) T.derbyWaxGuard() end
+      end
+      if step > 7200 then local l = T.derbyWaxLive() maxl = math.max(maxl, l) n = n + 1 legT = legT + l
+        for _, s in ipairs(ws:GetChildren()) do if not s:GetAttribute("HasSquishy") then empT = empT + 1 end end end
+    end
+    local want, what = role == "main" and 6 or 12, ("%s, best %.3f%s"):format(role, pBest, (peers[2] and peers[2].free or 0) > 0 and ", an alt with room" or "")
+    expect(sold == 0, what .. ": no best one sold (" .. sold .. ")")
+    expect(maxl <= want and legT / n >= want - 1.5, ("%s: %.1f of %d for points, never more (%d)"):format(what, legT / n, want, maxl))
+    expect(waxed > 0 and empT / n < (pBest < 0.01 and 20 or 2), ("%s: %d best ones waxed, %.1f stations empty"):format(what, waxed, empT / n))
+  end
+  local nr = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 0, fill = 20 } }
+  local ar = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 3, fill = 20 } }
+  for _, p in ipairs({ 0.002, 0.02 }) do run("alt", nr, p, 1) run("alt", ar, p, 1) run("main", { { name = "FlamedYou2", free = 0, fill = 20 } }, p, 1) end
+end)
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
