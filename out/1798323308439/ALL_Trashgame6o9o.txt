@@ -1,0 +1,17 @@
+#1798323308439 FlamedYou2 OK in 0.13s
+FlamedYou2	rank	20	ready	2	progress=330 prize={count:1,kind:goldenpull} claimed=0 waiting=2	boosts	potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1
+
+#1798323308439 Lightning_God121 OK in 0.11s
+Lightning_God121	rank	20	ready	2	progress=110 prize={count:1,kind:goldenpull} claimed=0 waiting=2	boosts	potion:10:2=4,potion:15:2=10,potion:20:2=3,potion:30:2=2,potion:120:2=1
+
+#1798323308439 PINKYSAYSG OK in 0.06s
+PINKYSAYSG	rank	20	ready	1	progress=120 prize={count:1,kind:goldenpull} claimed=0 waiting=1	boosts	potion:10:2=4,potion:15:2=9,potion:20:2=3,potion:30:2=2,potion:120:2=1
+
+#1798323308439 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	rank	20	ready	1	progress=340 prize={count:1,kind:goldenpull} claimed=0 waiting=1	boosts	potion:10:2=3,potion:15:2=12,potion:20:2=2,potion:30:2=2,potion:120:2=1
+
+#1798323308439 o_oFlame3 OK in 0.13s
+o_oFlame3	rank	20	ready	0	progress=40 prize={count:3,kind:glaze} claimed=2 waiting=0	boosts	potion:15:2=7,potion:20:2=4,potion:30:2=2,potion:120:2=1
+
+#1798323308439 trashgame6o9 OK in 0.13s
+trashgame6o9	rank	20	ready	2	progress=50 prize={count:1,kind:goldenpull} claimed=0 waiting=2	boosts	potion:10:2=2,potion:15:2=15,potion:20:2=4,potion:30:2=1,potion:120:2=1
