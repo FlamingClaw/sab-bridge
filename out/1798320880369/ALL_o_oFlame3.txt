@@ -1,0 +1,41 @@
+#1798320880369 FlamedYou2 OK in 0.00s
+FlamedYou2	HasSquishy=true Helpers=8027318236,8024437793,4893404409 PourEnd=1798330029.6467226 PourFull=true PourId=52d19fdf62ee PourLong=true PourOwner=5507762954 Unlocked=true
+  gifts	socialIncome|0.35000000000000003|Dee|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  worn	true	
+  FUkeys	CAPKEY,CAPS,HCAPS,ROLENAME,ROLES,ROUND,SIZE,buildMsg,builds,dreamSig,dreamT,dreamTeams,dreaming,fuseMsg,fused,lastBuild,rsCache,rsN,sig
+  TM	full	guildwax	nil	now	1798320884.938939
+
+#1798320880369 Lightning_God121 OK in 0.00s
+Lightning_God121	HasSquishy=true Helpers=4893404409,8027318236,471277440 PourEnd=1798337921.2763531 PourFull=true PourId=f36e4d8c940b PourLong=true PourOwner=720728579 Unlocked=true
+  gifts	socialIncome|0.35000000000000003|Dee|Swan ; socialLuck|4|PINKYSAYSG|Goldfish
+  worn	true	
+  FUkeys	CAPKEY,CAPS,HCAPS,ROLENAME,ROLES,ROUND,SIZE,buildMsg,builds,dreamSig,dreamT,dreamTeams,dreaming,fuseMsg,fused,lastBuild,rsCache,rsN,sig
+  TM	full	guildwax	nil	now	1798320884.027597
+
+#1798320880369 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	HasSquishy=true Helpers=8024437793,5507762954,8027318236 PourEnd=1798332843.6837595 PourFull=true PourId=3bf4e8a3cf17 PourLong=true PourOwner=4893404409 Unlocked=true
+  gifts	socialIncome|0.35000000000000003|Dee|Swan ; socialWax|0.35000000000000003|Axilomary|Elephant
+  worn	true	
+  FUkeys	CAPKEY,CAPS,HCAPS,ROLENAME,ROLES,ROUND,SIZE,buildMsg,builds,dreamSig,dreamT,dreamTeams,dreaming,fuseMsg,fused,lastBuild,rsCache,rsN,sig
+  TM	full	guildwax	nil	now	1798320885.142831
+
+#1798320880369 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	HasSquishy=true Helpers=471277440,8024437793,5507762954 PourEnd=1798331515.3133893 PourFull=true PourId=0c52eb642828 PourLong=true PourOwner=8027318236 Unlocked=true
+  gifts	socialIncome|0.35000000000000003|Dee|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  worn	true	
+  FUkeys	CAPKEY,CAPS,HCAPS,ROLENAME,ROLES,ROUND,SIZE,buildMsg,builds,dreamSig,dreamT,dreamTeams,dreaming,fuseMsg,fused,lastBuild,rsCache,rsN,sig
+  TM	full	guildwax	nil	now	1798320884.041585
+
+#1798320880369 o_oFlame3 OK in 0.00s
+o_oFlame3	HasSquishy=true Helpers=720728579,4893404409,5507762954 PourEnd=1798326987.0104463 PourFull=true PourId=eddfe529448a PourLong=true PourOwner=471277440 Unlocked=true
+  gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  worn	true	
+  FUkeys	CAPKEY,CAPS,HCAPS,ROLENAME,ROLES,ROUND,SIZE,blocked,buildMsg,builds,dreamSig,dreamT,dreamTeams,dreaming,failUntil,fuseMsg,fused,lastBuild,rsCache,rsN,sig
+  TM	full	guildwax	nil	now	1798320883.897731
+
+#1798320880369 trashgame6o9 OK in 0.00s
+trashgame6o9	HasSquishy=true Helpers=471277440,720728579,4893404409 PourEnd=1798332597.7207963 PourFull=true PourId=faecf1bbb383 PourLong=true PourOwner=8024437793 Unlocked=true
+  gifts	socialIncome|0.35000000000000003|Dee|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  worn	true	
+  FUkeys	CAPKEY,CAPS,HCAPS,ROLENAME,ROLES,ROUND,SIZE,buildMsg,builds,dreamSig,dreamT,dreamTeams,dreaming,fuseMsg,fused,lastBuild,rsCache,rsN,sig
+  TM	full	guildwax	nil	now	1798320883.994365
