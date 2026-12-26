@@ -1,8 +1,7 @@
---id:1798276962187
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local h=game:GetService("HttpService") local T=getgenv().SAB_TEAM local LP=game.Players.LocalPlayer
-local v=game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") local d=v.data local dd=d.gw.derby
-local b={} for _,l in ipairs({d.shop.daily,d.shop.list}) do for _,x in ipairs(l) do if x.bought then b[#b+1]=x.id end end end
-local a={} for k,x in pairs(LP:GetAttributes()) do local y=k:lower() if y:find("finish") then a[#a+1]=k.."="..tostring(x) end end
-print(B.me,os.time(),"mine",dd.mine,"k",h:JSONEncode(dd.mineK),"pts",d.points,"xp",d.clan.xp,"boughtToday",#b,table.concat(b,","),"finish",table.concat(a," "),"card",tostring(d.gw.card),"dw",T.dw.why,"open",T.clan.open,"stuck",#T.clan.texts)
-if B.me=="o_oFlame3" then local s="" for _,x in ipairs(dd.standings) do s=s..x.nm.."="..x.s.." " end print("ST",dd.score,s,"rank",d.weekly.rank,"flags",h:JSONEncode(dd.flags)) end
+--id:1798277055986
+--to:o_oFlame3
+local h=game:GetService("HttpService") local v=game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") local d=v.data
+local k={} for a,b in pairs(d) do k[#k+1]=a..":"..typeof(b) end table.sort(k) print("keys",table.concat(k," "))
+for _,n in ipairs({"shop","store","gshop","stock","items","buys","league"}) do if d[n]~=nil then print(n,(type(d[n])=="table" and h:JSONEncode(d[n]) or tostring(d[n])):sub(1,2500)) end end
+local c={} for a,b in pairs(d.clan or {}) do if type(b)~="table" then c[#c+1]=a.."="..tostring(b) end end print("clan",table.concat(c," "))
+for _,g in ipairs(game.Players.LocalPlayer.PlayerGui:GetDescendants()) do if g:IsA("TextLabel") and (g.Text:lower():find("league") or g.Text:lower():find("shop")) and #g.Text<160 then print("GUI",g:GetFullName():sub(-90),"=",g.Text) end end
