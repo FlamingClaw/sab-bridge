@@ -1,0 +1,59 @@
+#1798323510254 FlamedYou2 OK in 0.14s
+FlamedYou2	16:18:36	STACK	FireNoodles|-=8 FireNoodles|Golden=1 FrostedAnimalCookie|-=82 FrostedAnimalCookie|Brûlée=1 FrostedAnimalCookie|Choco=3 FrostedAnimalCookie|Golden=53 TornadoPotato|Golden=1 Tteokbokki|-=1
+STORED	CookieButter|Chocox1 CherryButter|Goldenx1 CinnamonRollButter|Brûléex1 MochiButter|Goldenx1 LycheeButter|Goldenx2 CantaloupeButter|Chocox1 SoupDumplingButter|Chocox2 RamenButter|Goldenx3 SushiButter|Goldenx20 SushiButter|Matchax1 SushiButter|Brûléex1 CroissantButter|Goldenx2 BlueberryPieButter|G
+ATTR	AutoRollStop=Snack Run GoldenPulls=0 GuildUpGlaze=0.02 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 PetCratePulls=9 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetLongWax=0 PetPullCount=236218 PetRollSpeed=0.6 PetWaxSpeed=0
+TEAMS	TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+INC	4.094102875328067e+26	3.275282300262453e+26	TMcur	full	rates	22h: income x4.74, -139 best (+33 glazed), guild XP 1490/h
+ME dpts	76385	dwh	9	placed	3	live	1
+FN total s	1798324047,1798324943,1798325106,1798331698,1798332558,1798332790,1798332810,1798333018,1798333061,1798333113,1798333132,1798338350,1798338510
+ST	PourFull=true PourEnd=1798330045.2022786 PourOwner=5507762954 PourId=52d19fdf62ee HasSquishy=true Helpers=8027318236,8024437793,4893404409 Unlocked=true PourLong=true
+
+#1798323510254 Lightning_God121 OK in 0.12s
+Lightning_God121	16:18:36	STACK	CheesyPretzel|Golden=1 FireNoodles|-=14 FireNoodles|Brûlée=1 FireNoodles|Golden=9 FrostedAnimalCookie|-=80 FrostedAnimalCookie|Brûlée=2 FrostedAnimalCookie|Choco=7 FrostedAnimalCookie|Golden=33 IceCup|-=1 TornadoPotato|Golden=1 Tteokbokki|-=1
+STORED	SpicyButter|Goldenx1 RoyalButter|Goldenx1 LycheeButter|Chocox1 RamenButter|Goldenx2 SushiButter|Goldenx6 CroissantButter|Goldenx2 BlueberryPieButter|Goldenx5 BlueberryPieButter|Brûléex1 GrapeButter|Goldenx1 DubaiButter|Goldenx2 CookieButter|Goldenx1 RoyalButter|Chocox1 CakeButter|Goldenx1 CakePopB
+ATTR	AutoRollStop=Snack Run GoldenPulls=0 GuildUpGlaze=0.02 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 PetCratePulls=9 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetLongWax=0 PetPullCount=236454 PetRollSpeed=0.6 PetWaxSpeed=0
+TEAMS	TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+INC	2.192826251220703e+26	1.7542610009765627e+26	TMcur	full	rates	22h: income x10.8, -120 best (+36 glazed), guild XP 1479/h
+ME dpts	74092	dwh	33	placed	11	live	3
+FN total s	1798324059,1798324288,1798324943,1798324976,1798325179,1798325764,1798331026,1798332536,1798333242,1798333533,1798333626,1798334198,1798335567,1798335836,1798335880,1798337936,1798339253,1798339605
+ST	PourFull=true PourEnd=1798337936.8319092 PourOwner=720728579 PourId=f36e4d8c940b HasSquishy=true Helpers=4893404409,8027318236,471277440 Unlocked=true PourLong=true
+
+#1798323510254 PINKYSAYSG OK in 0.12s
+PINKYSAYSG	16:18:36	STACK	CheesyPretzel|Golden=1 FireNoodles|-=12 FireNoodles|Choco=1 FireNoodles|Golden=4 FrostedAnimalCookie|-=91 FrostedAnimalCookie|Brûlée=4 FrostedAnimalCookie|Choco=3 FrostedAnimalCookie|Golden=32 IceCup|Golden=1 Tteokbokki|-=1
+STORED	CookieButter|Goldenx2 IcecreamButter|Goldenx1 MozzarellaButter|Goldenx1 CremeBruleeButter|Goldenx1 StrawberryCrepeButter|Goldenx1 BreakfastButter|Goldenx1 StarfruitButter|Goldenx2 LycheeButter|Goldenx1 RamenButter|Goldenx1 SushiButter|Goldenx6 CroissantButter|Goldenx1 BlueberryPieButter|Goldenx8 Can
+ATTR	AutoRollStop=Snack Run GoldenPulls=0 GuildUpGlaze=0.02 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 PetCratePulls=9 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetLongWax=0 PetPullCount=236882 PetRollSpeed=0.6 PetWaxSpeed=0
+TEAMS	TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+INC	1.5348675956726075e+26	1.2278940765380857e+26	TMcur	full	rates	22h: income x7.36, -129 best (+25 glazed), guild XP 1479/h
+ME dpts	75836	dwh	0	placed	0	live	0
+FN total s	1798324943,1798325029,1798325042,1798325213,1798327714,1798331140,1798332859,1798332953,1798333039,1798333096,1798333111,1798333254,1798333256,1798333348,1798333817,1798335691,1798339526
+ST	PourFull=true PourEnd=1798332859.2393155 PourOwner=4893404409 PourId=3bf4e8a3cf17 HasSquishy=true Helpers=8024437793,5507762954,8027318236 Unlocked=true PourLong=true
+
+#1798323510254 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	16:18:34	STACK	CheesyPretzel|Golden=1 FireNoodles|-=13 FireNoodles|Golden=4 FrostedAnimalCookie|-=94 FrostedAnimalCookie|Choco=4 FrostedAnimalCookie|Golden=31 IceCup|Golden=1 TornadoPotato|Golden=1 Tteokbokki|Golden=1
+STORED	BobaButter|Goldenx1 StrawberryDonutButter|Goldenx1 RoyalButter|Goldenx2 CinnamonRollButter|Goldenx1 StarfruitButter|Goldenx1 StarfruitButter|Chocox1 LycheeButter|Goldenx1 LycheeButter|Chocox1 SoupDumplingButter|Goldenx1 SoupDumplingButter|Chocox1 RamenButter|Goldenx2 RamenButter|Matchax1 SushiButter
+ATTR	AutoRollStop=Snack Run GoldenPulls=0 GuildUpGlaze=0.02 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 PetCratePulls=9 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetLongWax=0 PetPullCount=238221 PetRollSpeed=0.6 PetWaxSpeed=0
+TEAMS	TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+INC	7.517239280700682e+25	6.013791424560546e+25	TMcur	full	rates	22h: income x7.41, -131 best (+26 glazed), guild XP 1479/h
+ME dpts	75083	dwh	21	placed	7	live	3
+FN total s	1798324144,1798324943,1798331530,1798332825,1798332856,1798332887,1798332974,1798333237,1798333493,1798333556,1798333688,1798333710,1798333805,1798334142,1798334436,1798338316,1798339498,1798339624
+ST	PourFull=true PourEnd=1798331530.8689456 PourOwner=8027318236 PourId=0c52eb642828 HasSquishy=true Helpers=471277440,8024437793,5507762954 Unlocked=true PourLong=true
+
+#1798323510254 o_oFlame3 OK in 0.13s
+o_oFlame3	16:18:35	STACK	CheesyPretzel|Golden=1 ChristmasTree|-=7 FireNoodles|-=46 FireNoodles|Brûlée=5 FireNoodles|Choco=11 FireNoodles|Golden=9 FrostedAnimalCookie|Brûlée=15 FrostedAnimalCookie|Choco=41 GingerbreadHouse|-=5 IceCup|-=1 Keyboard|Choco=1 Nutcracker|-=1 Nutcracker|Choco=1 PecanPie|-=3 PecanPie|Choco=1 TornadoPotato|Choco=1 Tteokbokki|Golden=1
+STORED	FunnelCakeButter|Goldenx31 FunnelCakeButter|Chocox32 FunnelCakeButter|Brûléex7 PannaCottaButter|Goldenx1 MooncakeButter|Goldenx27 MooncakeButter|Chocox25 MooncakeButter|Brûléex8 FruityCerealButter|Chocox1 DinoNuggetButter|Goldenx1
+ATTR	AutoRollStop=Snack Run GoldenPulls=0 GuildUpGlaze=0.02 GuildUpLuck=8 LuckPercent=100 LuckRange=15|16 PetCratePulls=9 PetExtraRolls=4 PetGlazeBonus=0 PetGlazeUp=0 PetLongWax=0 PetPullCount=352811 PetRollSpeed=0.6 PetWaxSpeed=0
+TEAMS	TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+INC	4.533460755729675e+28	3.62676860458374e+28	TMcur	farm	rates	22h: income x29.6, -46 best (-19 glazed), guild XP 1488/h
+ME dpts	75842	dwh	78	placed	26	live	6
+FN total s	1798324185,1798324328,1798324395,1798324593,1798324865,1798325001,1798325895,1798326313,1798326923,1798327104,1798327227,1798327262,1798328060,1798331994,1798332218,1798332663,1798333264
+ST	PourFull=true PourEnd=1798324865.9992876 PourOwner=471277440 PourId=af2cb20e05db HasSquishy=true Helpers=4893404409,8024437793,8027318236 Unlocked=true PourLong=true
+
+#1798323510254 trashgame6o9 OK in 0.13s
+trashgame6o9	16:18:34	STACK	CheesyPretzel|Golden=1 FireNoodles|-=11 FireNoodles|Choco=3 FireNoodles|Golden=4 FrostedAnimalCookie|-=85 FrostedAnimalCookie|Brûlée=3 FrostedAnimalCookie|Choco=8 FrostedAnimalCookie|Golden=34 Tteokbokki|-=1
+STORED	BlossomButter|Brûléex1 BobaButter|Goldenx1 TiramisuButter|Goldenx1 CookieButter|Goldenx2 SoupDumplingButter|Goldenx1 RamenButter|Goldenx2 SushiButter|Goldenx13 SushiButter|Matchax1 SushiButter|Chocox2 CroissantButter|Goldenx3 BlueberryPieButter|Goldenx12 BlueberryPieButter|Brûléex2 RoyalButter|G
+ATTR	AutoRollStop=Snack Run GoldenPulls=0 GuildUpGlaze=0.02 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 PetCratePulls=9 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetLongWax=0 PetPullCount=232231 PetRollSpeed=0.6 PetWaxSpeed=0
+TEAMS	TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+INC	2.330017491302491e+26	1.8640139930419923e+26	TMcur	full	rates	22h: income x8.18, -128 best (+29 glazed), guild XP 1479/h
+ME dpts	73684	dwh	9	placed	3	live	1
+FN total s	1798324942,1798325019,1798325202,1798325315,1798325544,1798326048,1798332613,1798333222,1798333292,1798333575,1798333857,1798334000,1798334209,1798334260,1798336867,1798339234,1798339276,1798339776,1798339935
+ST	PourFull=true PourEnd=1798332613.2763524 PourOwner=8024437793 PourId=faecf1bbb383 HasSquishy=true Helpers=471277440,720728579,4893404409 Unlocked=true PourLong=true
