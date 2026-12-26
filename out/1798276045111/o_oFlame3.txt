@@ -1,0 +1,7 @@
+#1798276045111 o_oFlame3 OK in 0.13s
+now	1798276050	clan	Dawg	level	11
+DERBY	down=2 endsAt=1798855200 heat=true league=4 leagueName=Honey mine=28 over=false racers=4 score=1337 up=2 win=true
+T	flags	[{"got":false,"icon":"💵","at":3000},{"got":false,"icon":"🧪","at":8000},{"got":false,"icon":"🍀","at":16000}]
+T	standings	[{"tg":">:3","s":3389,"co":2,"id":"53843fed590b","lv":15,"nm":"meow","em":"c:12981741032"},{"tg":"BADUS","s":1416,"co":3,"id":"7db784d1e0e8","lv":13,"nm":"strawbusy","em":3},{"tg":"STARZ","s":1389,"co":5,"id":"6b01e044ef08","lv":14,"nm":"AKI MASS","em":3},{"tg":"DEE","me":true,"s":1337,"co":1,"id":"5cd12399d619","lv":11,"nm":"Dawg","em":9},{"tg":"LOP","s":793,"co":2,"id":"312d1584d596","lv":13,"nm":"폐급의삶","em":"c:3236490291"},{"tg":"STS","s":637,"co":2,"id":"a612e74b9b57","lv":16,"nm":"Sweet Tooth Society","em":5},{"tg":"AFK","s":480,"co":3,"id":"8b39a0643f73","lv":15,"nm":"Night Mode","em":"c:9158926514"},{"tg":"BBB","s":14,"co":1,"id":"2e46939c926e","lv":14,"nm":"Big Butter Bros","em":"c:115374081645200"}]
+T	mineK	{"r":28}
+GW	tip:false info:false derbyOn:true startsAt:1796450400 derby:table week:2973
