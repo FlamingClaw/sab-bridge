@@ -1,6 +1,10 @@
---id:1798316180299
---to:o_oFlame3
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local SI=require(game.ReplicatedStorage.Modules.SquishyInfo) local n,by=0,{} for k,v in pairs(SI) do if type(v)=="table" and v.rarity then n=n+1 by[v.rarity]=(by[v.rarity] or 0)+1 end end
-local top={} for k,v in pairs(SI) do if type(v)=="table" and v.rarity~="Limited" and tonumber(v.income) then top[#top+1]={k,v.rarity,v.income,v.price,v.waxDuration,v.displayName} end end table.sort(top,function(a,b) return a[3]>b[3] end)
-print("place version",game.PlaceVersion,"butters",n,"BEST",tostring(T.BEST),tostring(T.BESTNAME),"up",math.floor(workspace.DistributedGameTime/60).."m") for i=1,6 do local x=top[i] print("  top",x[1],x[2],("%.3g"):format(x[3]),"price",("%.3g"):format(x[4] or 0),"wax",tostring(x[5]),tostring(x[6])) end
-local L={} for k,v in pairs(SI) do if type(v)=="table" and v.rarity=="Limited" then L[#L+1]=k end end table.sort(L) print("limited",#L,table.concat(L," ")) local r={} for k,c in pairs(by) do r[#r+1]=k.."="..c end table.sort(r) print("rarities",table.concat(r," "))
+--id:1798316205487
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local function key(n) return (tostring(n):lower():gsub("butter$",""):gsub("%W","")) end
+local t0,n,blkH,blkP,held,by=os.clock(),0,0,0,0,{} local p0=T.dp.pulls local rolls=0
+local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
+while os.clock()-t0<150 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local pn=T.padName() local w=T.rollWanted() local _,real=T.freeStations()
+ if h then held=held+1 end if w then if h then blkH=blkH+1 by["hold "..h.." / pad "..w]=(by["hold "..h.." / pad "..w] or 0)+1 elseif real<=0 then blkP=blkP+1 by["pad "..w]=(by["pad "..w] or 0)+1 end end task.wait(0.25) end c:Disconnect()
+local o={} for k,v in pairs(by) do o[#o+1]=k.." "..math.floor(v/4).."s" end table.sort(o)
+print(B.me,"rolls/min",("%.1f"):format(rolls/2.5),"hands full",math.floor(held/n*100).."%","BLOCKED holding",math.floor(blkH/n*100).."%","blocked empty, no station",math.floor(blkP/n*100).."%","|",table.concat(o,"; "):sub(1,300))
