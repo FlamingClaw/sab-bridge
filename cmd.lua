@@ -1,11 +1,6 @@
---id:1798322123264
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local LP=game.Players.LocalPlayer local a={} for k,v in pairs(LP:GetAttributes()) do local l=k:lower() if l:find("finish") or l:find("credit") then a[#a+1]=k.."="..tostring(v) end end
-local S=getgenv().SAB.S local c={} local ex for _,st in ipairs(S.plot.WaxStations:GetChildren()) do for _,p in ipairs(st:GetDescendants()) do if p.Name=="FinishWaxPrompt" then local k=p.ActionText.."/"..tostring(p.Enabled).."/"..p.ObjectText c[k]=(c[k] or 0)+1 ex=p end end end
-local o={} for k,v in pairs(c) do o[#o+1]=k.." x"..v end
-print(B.me,table.concat(a," "),"| buttons:",table.concat(o,"; "),"| wax gui credits")
-local r=game.ReplicatedStorage.Remotes.ClanRequest local ok,x,y=pcall(function() return r:InvokeServer("state") end) local d=type(y)=="table" and y or type(x)=="table" and (x.data or x) or {}
-for k,v in pairs(d) do if type(v)~="table" and tostring(k):lower():find("cred") or tostring(k):lower():find("finish") then print("   ",k,tostring(v)) end end
-if type(d.stats)=="table" then local q={} for k,v in pairs(d.stats) do q[#q+1]=k.."="..tostring(v) end print("    stats",table.concat(q," "):sub(1,300)) end
-for _,v in ipairs(LP:GetDescendants()) do if v:IsA("ValueBase") and (v.Name:lower():find("finish") or v.Name:lower():find("credit")) then print("    value",v:GetFullName(),tostring(v.Value)) end end
-for _,g in ipairs(LP.PlayerGui:GetDescendants()) do if g:IsA("TextLabel") and g.Visible and (g.Text:lower():find("free finish") or g.Text:lower():find("finish wax")) then print("    gui",g:GetFullName():sub(-90),g.Text:sub(1,80)) end end
+--id:1798322170412
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
