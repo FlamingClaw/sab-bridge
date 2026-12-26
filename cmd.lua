@@ -1,6 +1,3 @@
---id:1798320615420
---to:FlamedYou2
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+--id:1798320622148
+--to:all
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local a={} for k,v in pairs(LP:GetAttributes()) do if (k:find("Boost") or k:find("Potion") or k:find("Until") or k:find("Luck")) and v~=0 and v~="" and v~=false then a[#a+1]=k.."="..tostring(v):sub(1,24) end end table.sort(a) print(B.me,table.concat(a," "):sub(1,700)) print("   first log",tostring(T.log[1]):sub(1,80)) for _,l in ipairs(T.log) do local x=tostring(l) if x:lower():find("potion") or x:lower():find("boost") or x:find("new tier") then print("   ",x:sub(1,150)) end end
