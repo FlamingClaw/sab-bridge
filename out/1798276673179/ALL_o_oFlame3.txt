@@ -1,0 +1,53 @@
+#1798276673179 FlamedYou2 OK in 0.13s
+FlamedYou2	03:17:57	log	17
+  	03:03:16 TEAM GUILD: Derby result of week 2972 collected: ok (Guild Points 3169 -> 3169)
+  	03:03:16 TEAM: gift reveal blocked (1 game listener(s) off)
+  	03:04:20 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:08:57 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (1 given)
+  	03:09:16 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (2 given)
+  stack	true	table
+   	BreakfastButter=2, CupcakeButter=1, DubaiButter=2, SaltedButter=1, RoyalButter=1, LycheeButter=2, CherryButter=1, OrangeButter=2, PurinButter=1, RainbowBeltButter=1, SoupDumplingButter=2, ChurroButter=1, PeanutButter=1, PeachButter=1, MochiButter=2, CakePopButter=1, MooncakeButter=3, PopcornButter=1, NeedohButter=1, SugarButter=1, StrawberryDonutButter=1, BlueberryButter=1, TiramisuButter=1, CottonCandyButter=1, TanghuluButter=2, StarfruitButter=1, CheesecakeButter=1, PannaCottaButter=2, IcecreamButter=1, MuffinButter=1, StrawberryButter=1, GuavaButter=2, ChocolateFountainButter=1, MarshmellowButter=1, FruityCerealButter=1, StrawberryMatchaButter=1, PizzaButter=1, KiwiButter=2, BlueberryPieButter=2, GummyButter=1, MatchaButter=1, StrawberryShortcakeButter=1, PistachioButter=1, GrapeButter=1, SushiButter=3, WatermelonButter=1, HoneyToastButter=1, SoufflePancakeButter=1, RamenButter=2, Toa
+  	SAB/boot_ref.txt	d2a9e04688c59c7801b8d471ebace757146465b6 1798275747
+
+#1798276673179 Lightning_God121 OK in 0.13s
+Lightning_God121	03:17:57	log	13
+  	03:02:41 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:41 TEAM: gift reveal blocked (1 game listener(s) off)
+  	03:09:02 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+  stack	true	table
+   	BreakfastButter=1, CupcakeButter=1, ApplePieButter=1, SaltedButter=1, RoyalButter=3, LycheeButter=1, CreamPuffButter=1, OrangeButter=1, PurinButter=1, RainbowBeltButter=1, SoupDumplingButter=1, ChurroButter=1, PeanutButter=1, PeachButter=1, ChocolateButter=1, CakePopButter=2, MooncakeButter=4, PopcornButter=1, NeedohButter=1, SugarButter=1, StrawberryDonutButter=1, BlueberryButter=1, TiramisuButter=1, CottonCandyButter=1, TanghuluButter=1, StarfruitButter=1, CheesecakeButter=1, PannaCottaButter=3, IcecreamButter=1, MuffinButter=1, StrawberryButter=1, GuavaButter=3, ChocolateFountainButter=1, CakeButter=2, FruityCerealButter=1, StrawberryMatchaButter=1, PizzaButter=1, KiwiButter=4, BlueberryPieButter=2, GummyButter=2, MatchaButter=1, StrawberryShortcakeButter=1, PistachioButter=1, GrapeButter=2, SushiButter=2, WatermelonButter=1, HoneyToastButter=1, SoufflePancakeButter=1, RamenButter=2, 
+  	SAB/boot_ref.txt	d2a9e04688c59c7801b8d471ebace757146465b6 1798275747
+
+#1798276673179 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	03:17:57	log	14
+  	03:02:52 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:52 TEAM: gift reveal blocked (1 game listener(s) off)
+  	03:03:18 TEAM: closed the game's leftover panel AwayButterGui
+  	03:09:20 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (1 given)
+  stack	true	table
+   	BreakfastButter=2, CupcakeButter=1, DubaiButter=1, SaltedButter=1, RoyalButter=2, LycheeButter=1, CherryButter=1, OrangeButter=1, PurinButter=1, RainbowBeltButter=1, SoupDumplingButter=1, ChurroButter=1, PeanutButter=1, PeachButter=1, MochiButter=1, CakePopButter=1, MooncakeButter=3, PopcornButter=1, NeedohButter=1, SugarButter=1, StrawberryDonutButter=1, BlueberryButter=1, TiramisuButter=1, CottonCandyButter=1, TanghuluButter=2, StarfruitButter=1, CheesecakeButter=1, PannaCottaButter=3, IcecreamButter=2, MuffinButter=1, StrawberryButter=1, GuavaButter=3, ChocolateFountainButter=1, MarshmellowButter=1, FruityCerealButter=1, StrawberryMatchaButter=1, PizzaButter=1, KiwiButter=3, BlueberryPieButter=1, GummyButter=1, MatchaButter=1, StrawberryShortcakeButter=1, PistachioButter=1, GrapeButter=1, SushiButter=1, WatermelonButter=1, HoneyToastButter=1, SoufflePancakeButter=1, RamenButter=1, Toa
+  	SAB/boot_ref.txt	d2a9e04688c59c7801b8d471ebace757146465b6 1798275747
+
+#1798276673179 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	03:17:57	log	13
+  	03:02:51 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:51 TEAM: gift reveal blocked (1 game listener(s) off)
+  	03:09:26 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (1 given)
+  stack	true	table
+   	BreakfastButter=1, CupcakeButter=1, DubaiButter=1, SaltedButter=2, RoyalButter=2, LycheeButter=3, CherryButter=1, OrangeButter=1, PurinButter=1, SoupDumplingButter=2, ChurroButter=1, PeanutButter=3, PeachButter=1, MochiButter=1, CakePopButter=2, MooncakeButter=1, PopcornButter=1, NeedohButter=2, SugarButter=2, StrawberryDonutButter=1, BlueberryButter=3, TiramisuButter=1, CottonCandyButter=1, TanghuluButter=1, StarfruitButter=2, CheesecakeButter=1, PannaCottaButter=3, IcecreamButter=1, MuffinButter=1, StrawberryButter=3, GuavaButter=4, ChocolateFountainButter=1, MarshmellowButter=2, StrawberryMatchaButter=2, PizzaButter=1, KiwiButter=2, BlueberryPieButter=2, GummyButter=1, MatchaButter=1, StrawberryShortcakeButter=1, PistachioButter=1, GrapeButter=1, SushiButter=4, WatermelonButter=1, HoneyToastButter=1, SoufflePancakeButter=1, RamenButter=2, ToasterTartButter=1, FruitPopButter=4, CremeBr
+  	SAB/boot_ref.txt	d2a9e04688c59c7801b8d471ebace757146465b6 1798275747
+
+#1798276673179 o_oFlame3 OK in 0.13s
+o_oFlame3	03:17:57	log	11
+  	03:02:30 TEAM: gift reveal blocked (1 game listener(s) off)
+  stack	true	table
+   	DinoNuggetButter=2, NutcrackerButter=2(LIMITED), GuavaButter=1, GingerbreadHouseButter=5(LIMITED), ChristmasTreeButter=7(LIMITED), RainbowBeltButter=1, FunnelCakeButter=3, MooncakeButter=4, KiwiButter=1, PecanPieButter=4(LIMITED), KeyboardButter=1(LIMITED), PannaCottaButter=1, SmoresButter=1, FrostedAnimalCookieButter=132, FruityCerealButter=1, FruitPopButter=1
+  	SAB/boot_ref.txt	d2a9e04688c59c7801b8d471ebace757146465b6 1798275747
+
+#1798276673179 trashgame6o9 OK in 0.13s
+trashgame6o9	03:17:57	log	11
+  	03:02:43 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:43 TEAM: gift reveal blocked (1 game listener(s) off)
+  stack	true	table
+   	BreakfastButter=1, CupcakeButter=1, DubaiButter=2, RoyalButter=2, LycheeButter=1, CherryButter=1, OrangeButter=2, PurinButter=1, RainbowBeltButter=2, SoupDumplingButter=1, ChurroButter=1, DangoButter=1, PeachButter=1, MochiButter=1, CakePopButter=2, MooncakeButter=2, PopcornButter=2, NeedohButter=1, StrawberryDonutButter=1, BlueberryButter=1, TiramisuButter=1, CottonCandyButter=1, TanghuluButter=1, StarfruitButter=1, CheesecakeButter=1, PannaCottaButter=3, IcecreamButter=2, MuffinButter=2, StrawberryButter=1, GuavaButter=3, ChocolateFountainButter=1, MarshmellowButter=1, FruityCerealButter=1, StrawberryMatchaButter=1, PizzaButter=1, KiwiButter=4, BlueberryPieButter=2, GummyButter=1, MatchaButter=1, StrawberryShortcakeButter=1, PistachioButter=1, GrapeButter=1, SushiButter=3, WatermelonButter=1, HoneyToastButter=1, SoufflePancakeButter=1, RamenButter=2, MintChocoButter=1, DinoNuggetButter
+  	SAB/boot_ref.txt	d2a9e04688c59c7801b8d471ebace757146465b6 1798275747
