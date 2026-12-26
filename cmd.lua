@@ -1,7 +1,8 @@
---id:1798320917461
---to:all
-local S,LP=getgenv().SAB,game.Players.LocalPlayer
-local a={} for k,v in pairs(LP:GetAttributes()) do if tostring(v):find("Star") or k:lower():find("equip") or k:lower():find("team") then a[#a+1]=k.."="..tostring(v):sub(1,260):gsub("\n",";") end end table.sort(a) print(B.me,table.concat(a," | "):sub(1,900))
-local ok,t=pcall(S.TM.teams) if ok then for i,x in ipairs(t) do local o={} for _,p in ipairs(x.pets or x.list or {}) do o[#o+1]=type(p)=="table" and (tostring(p.variant or "").." "..tostring(p.name)) or tostring(p) end print("   team",x.name,table.concat(o,"+"),#o==0 and game:GetService("HttpService"):JSONEncode(x):sub(1,300) or "") end end
-for _,n in ipairs({"farm","full","wax","glaze"}) do local ok2,v,w=pcall(S.TM.speedOf,n) print("   speedOf",n,ok2,type(v)=="table" and game:GetService("HttpService"):JSONEncode(v) or tostring(v)) end
-print("   cap",S.TM.cur,"IncomePerSecond",LP:GetAttribute("IncomePerSecond"))
+--id:1798320945080
+--to:FlamedYou2
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB local C=S.CFG
+local ws,c=S.S.plot.WaxStations,{} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=(T.waxName(st) or "?"):gsub("Butter$","") c[n]=(c[n] or 0)+1 end end
+local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end table.sort(o)
+local e,r=T.freeStations()
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"run",tostring(S.S.running),"n",T.dw.n,"live",tostring(T.dw.live),"free",e.."/"..r,"held",tostring(LP:GetAttribute("SquishyEquipped")),"best",tostring(C.Targets[T.BEST]),"stack",tostring(T.fill.inStack).."/"..tostring(T.fill.best),"placed",T.dw.placed,"helps",T.dw.helped,"err",tostring(T.dw.err),table.concat(o," "))
+print("   ",T.dw.msg,"|",tostring(T.mode):sub(1,120)) for i=0,3 do local l=T.log[#T.log-i] if l then print("    ",tostring(l):sub(1,150)) end end
