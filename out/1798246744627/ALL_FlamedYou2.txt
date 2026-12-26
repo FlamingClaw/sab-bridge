@@ -1,0 +1,14 @@
+#1798246744627 FlamedYou2 OK in 0.13s
+FlamedYou2	v109	in stack	150	/	150	empty	0	lesser:		| rare	nil	stack	nil
+
+#1798246744627 Lightning_God121 OK in 0.06s
+Lightning_God121	v109	in stack	150	/	150	empty	0	lesser:		| rare	nil	stack	nil
+
+#1798246744627 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	v110	in stack	147	/	150	empty	3	lesser:		| rare	3	stack	nil
+
+#1798246744627 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	v109	in stack	150	/	150	empty	0	lesser:		| rare	nil	stack	nil
+
+#1798246744627 trashgame6o9 OK in 0.13s
+trashgame6o9	v109	in stack	150	/	150	empty	0	lesser:		| rare	nil	stack	nil
