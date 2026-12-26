@@ -4699,6 +4699,64 @@ S.v110_rare_slots = dw(function()
   expect(150 - #st.entries >= 2, "D1 rare quest wants 2, its slots hold Legendaries: empty slots " .. (150 - #st.entries) .. ", stored " .. W.T.qs.stored)
 end)
 
+-- v111 (the user, Dec 26 04:02): the main gets up for a best butter at the campfire, waxes it and comes back
+S.v111_camp_trip = dw(function()
+  local function mk(o)
+    o.me, o.campfire, o.seated = "o_oFlame3", true, o.seated ~= false
+    o.peers = { { name = "FlamedYou2", free = 0, fill = 150 } }
+    local W = dwAlt(o)
+    W.T.campFirst = true
+    W.T.paused = false
+    W.SAB.S.running, W.SAB.S.busy = true, false
+    W.SAB.CF = W.SAB.CF or {}
+    W.SAB.CF.sitAt, W.SAB.CF.lost = 5, 1
+    if not workspace:FindFirstChild("NightSeats") then new("Folder", "NightSeats", workspace, {}) end
+    W.CFG.Targets.croissant = true
+    W.hum = W.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+    return W
+  end
+  local function go(W) CLOCK = CLOCK + 0.5 local a = W.T.campTrip() CLOCK = CLOCK + 0.5 return a or W.T.campTrip() end
+  local W = mk({ busy = 22, pad = "CroissantButter" })
+  expect(go(W) == true and W.hum.Sit == false and W.T.trip.n == 1, "best one on the pad, 2 stations free: up")
+  expect(W.SAB.CF.sitAt == nil and W.SAB.CF.lost == 1, "not counted as a lost seat")
+  CLOCK = CLOCK + 2
+  expect(W.T.campTrip() == false and W.T.trip.n == 1, "on the way: nothing more")
+  W.hum.Sit = true
+  CLOCK = CLOCK + 2
+  W.T.campTrip()
+  expect(W.T.trip.out == nil and W.T.trip.bad == 0, "back on the log")
+  CLOCK = CLOCK + 5
+  expect(go(W) == true and W.T.trip.n == 2, "and again for the next one")
+  -- not back twice: no more this fire
+  CLOCK = CLOCK + 31 W.T.campTrip()
+  expect(W.T.trip.bad == 1 and W.SAB.CF.nextAt == 0, "not back after 30 s")
+  W.hum.Sit = true CLOCK = CLOCK + 7
+  expect(go(W) == true, "one more try") CLOCK = CLOCK + 31 W.T.campTrip() W.hum.Sit = true CLOCK = CLOCK + 7
+  expect(not go(W), "twice not back: it stays seated")
+  W.T.campFirst = false W.T.campTrip() W.T.campFirst = true CLOCK = CLOCK + 7
+  expect(go(W) == true, "the next fire starts afresh")
+  expect(not go(mk({ busy = 24, pad = "CroissantButter" })), "no station free: seated")
+  expect(not go(mk({ busy = 20, pad = "BobaButter" })), "a lesser one: seated")
+  expect(not go(mk({ busy = 20, pad = "CroissantButter", seated = false })), "not seated: nothing to do")
+  expect(not go(mk({ busy = 20, pad = "CroissantButter", cash = 0 })), "short of money: never")
+  local W2 = mk({ busy = 20, pad = "CroissantButter" })
+  W2.SAB.TM = W2.SAB.TM or {} W2.SAB.TM.glazeSoon = function() return true end
+  expect(not go(W2), "a wax is finishing under the glaze pets: after it")
+  W2.SAB.TM.glazeSoon = function() return false end
+  expect(go(W2) == true, "then")
+  expect(go(mk({ busy = 20, held = "CroissantButter" })) == true, "one in hand: up to wax it")
+  expect(not go(mk({ busy = 24, held = "CroissantButter" })), "one in hand, no station: seated")
+  local W3 = mk({ busy = 20, pad = "CroissantButter" }) W3.SAB.S.busy = true
+  expect(not go(W3), "busy: later")
+  local W4 = mk({ busy = 20, pad = "CroissantButter" }) W4.T.off = { on = true }
+  expect(not go(W4), "closing the laptop: no")
+  local W5 = mk({ busy = 20, pad = "CroissantButter" }) GENV.SAB_TEAM_CAMPTRIP = false
+  expect(not go(W5), "switched off")
+  GENV.SAB_TEAM_CAMPTRIP = nil
+  local W6 = mk({ busy = 20, pad = "CroissantButter" }) W6.T.role = "alt"
+  expect(not go(W6), "the alts stay seated (they do not roll there)")
+end)
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end

@@ -705,3 +705,9 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - The 10:20-11:10 slowdown of Dec 25 (6-8 pulls/min on all) fits (1): every stack full, every station busy. Not proven.
 - The main at 17-18 rolls/min with its stations full is by design (v57 note: income pets on, no roll speed; same before v110).
 - Derby 19:16: Dawg 324,024, LOHO 322,784. v109 rule still off (first by ~14,000 without it).
+
+## Dec 26 04:27 - team v111 (8177f03) live on all six
+- User 04:02: the main gets up at the campfire for a best butter on the pad, waxes it, sits down again: T.campTrip (from T.holdPullLoop). Tried by hand at 04:05:34: 4.0 s, seat lost counter untouched. Its own first run is not seen yet (needs a station free during a fire). Off: SAB_TEAM_CAMPTRIP=false. Tests 1029 pass.
+- Last week's Derby: Dawg 1st, 342,526 points, now Honey league. New one ends Fri Jan 1 20:00.
+- Global Derby top (ClanRequest "gw","top"; probe derby_top.lua) 04:24: 1 BXLeir183 126,276 (482/min), 2 Midnight Meadows 121,850 (507), 3 sugarmoon 84,851 (306), 4 BUNNY$ 83,884 (192), 5 Sweet Eclair 81,155 (343), 6 Ponyverse 81,130 (199); Dawg 19th 24,578 (326). Averages since Fri 20:00: 250/241/168/166/161.
+- Christmas Party Butter ("Shop" in the index) = 2,499 Robux product, no guild or league condition (user asked).
