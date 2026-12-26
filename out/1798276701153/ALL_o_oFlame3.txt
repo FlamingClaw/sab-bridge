@@ -1,0 +1,507 @@
+#1798276701153 FlamedYou2 OK in 135.20s
+FlamedYou2	03:20:42	rolls/min	45.8	pulls	104	longest gap	2.7s	held	0%	held w/ free st	0% max	0.0s	blk hold	0	blk pad	0	of	505
+  wax	2	->	2	| team time	farm 100%	| cur~=want	0	max	0.0s	| gifts seen	socialIncome 97%; socialLuck 94%; socialWax 100%	| pad	
+  CHURN log	78
+   	03:03:14 loaded config acct_FlamedYou2
+   	03:03:14 v44 loaded
+   	03:03:14 NO ANIMATIONS: 9 of the game's animation loops switched off, 2 stuck pet walks cleared
+   	03:03:14 catalog: 92 butters in 17 rarities
+   	03:03:14 START
+   	03:03:14 started by itself
+   	03:03:14 NO ANIMATIONS: 0 of the game's animation loops switched off
+   	03:03:14 TEAM v110: FlamedYou2 as alt
+   	03:03:14 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+   	03:03:15 TEAM: wax speed weight in the farm team set to 2
+   	03:03:16 SAT at the campfire (+300% cash)
+   	03:03:16 TEAM GUILD: Derby result of week 2972 collected: ok (Guild Points 3169 -> 3169)
+   	03:03:16 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	03:03:16 TEAM: gift reveal blocked (1 game listener(s) off)
+   	03:03:18 TEAM: prompt pop-ups off on this alt (3D is off)
+   	03:03:28 TEAM wax rebuilt (pets changed): Huge Triceratops, Huge Goat, Huge Goat
+   	03:03:28 team: farm
+   	03:04:20 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+   	03:08:02 collect pad: Collector.CollectorPart (score 80)
+   	03:08:03 COLLECTED (CollectorPart) +$125.07Oc
+   	03:08:05 Sleepover Crate is waiting on your stand
+   	03:08:06 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+   	03:08:06 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 so
+   	03:08:10 TEAM wax rebuilt (check): Huge Goat, Huge Goat, Huge Capybara
+   	03:08:10 team: farm
+   	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	03:08:19 HELPED Dee's wax (station 1)
+   	03:08:22 help refused for Dee's wax: This wax has lots of help already!
+   	03:08:50 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:08:57 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (1 given)
+   	03:08:57 TEAM ASK: answered Axilomary's ask for FrostedAnimalCookieButter (+25 Guild Points)
+   	03:09:02 GIFT from Axilomary: FrostedAnimalCookieButter - it will not be waxed
+   	03:09:09 TEAM: could not give FrostedAnimalCookieButter to Lightning_God121
+   	03:09:15 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+   	03:09:16 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (2 given)
+   	03:09:16 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+   	03:09:59 HELPED Dee's wax (station 2)
+   	03:10:01 HELPED PINKYSAYSG's wax (station 1)
+   	03:10:04 COLLECTED (CollectorPart) +$13.37Oc
+   	03:10:05 Sleepover Crate is waiting on your stand
+   	03:10:50 HELPED PINKYSAYSG's wax (station 2)
+   	03:11:24 HELPED PINKYSAYSG's wax (station 8)
+   	03:12:04 COLLECTED (CollectorPart) +$12.44Oc
+   	03:12:06 Cat Café Crate is waiting on your stand
+   	03:12:29 HELPED trashgame6o9's wax (station 1)
+   	03:13:33 HELPED Axilomary's wax (station 1)
+   	03:13:47 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:13:48 team: wax - placing a butter
+   	03:13:48 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:13:49 WAXED Rainbow Belt Butter #1 at 1 via zap
+   	03:13:49 team: farm
+   	03:13:51 HELPED Axilomary's wax (station 2)
+   	03:14:05 COLLECTED (CollectorPart) +$12.44Oc
+   	03:14:06 Sleepover Crate is waiting on your stand
+   	03:14:41 HELPED trashgame6o9's wax (station 8)
+   	03:14:59 help refused for Axilomary's wax: This wax has lots of help already!
+   	03:15:33 help refused for trashgame6o9's wax: This wax has lots of help already!
+   	03:15:36 HELPED trashgame6o9's wax (station 4)
+   	03:15:38 HELPED Axilomary's wax (station 3)
+   	03:16:05 COLLECTED (CollectorPart) +$12.39Oc
+   	03:16:07 Sleepover Crate is waiting on your stand
+   	03:16:27 help refused for Spiked's wax: This wax has lots of help already!
+   	03:16:46 HELPED Spiked's wax (station 4)
+   	03:17:04 help refused for Axilomary's wax: This wax has lots of help already!
+   	03:17:23 HELPED Spiked's wax (station 10)
+   	03:17:41 HELPED Spiked's wax (station 7)
+   	03:17:57 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:17:58 team: wax - placing a butter
+   	03:17:59 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:18:00 WAXED Rainbow Belt Butter #2 at 2 via hold
+   	03:18:01 team: farm
+   	03:18:06 COLLECTED (CollectorPart) +$12.02Oc
+   	03:18:08 Sleepover Crate is waiting on your stand
+   	03:19:49 HELPED Spiked's wax (station 5)
+   	03:20:07 COLLECTED (CollectorPart) +$12.39Oc
+   	03:20:08 HELPED Dee's wax (station 7)
+   	03:20:09 Sleepover Crate is waiting on your stand
+   	03:20:41 HELPED trashgame6o9's wax (station 7)
+
+#1798276701153 Lightning_God121 OK in 135.21s
+Lightning_God121	03:20:42	rolls/min	46.2	pulls	104	longest gap	2.3s	held	0%	held w/ free st	0% max	0.0s	blk hold	0	blk pad	0	of	504
+  wax	6	->	6	| team time	farm 100%	| cur~=want	0	max	0.0s	| gifts seen	socialIncome 97%; socialLuck 94%	| pad	
+  CHURN log	80
+   	03:02:41 TEAM: gift reveal blocked (1 game listener(s) off)
+   	03:02:41 WISH x2 on Star Whale ($5.4Qi)
+   	03:02:42 TEAM: prompt pop-ups off on this alt (3D is off)
+   	03:02:47 WISH x4 on Star Whale ($48.6Qi)
+   	03:02:53 TEAM wax rebuilt (pets changed): Huge Triceratops, Huge Goat, Huge Goat
+   	03:02:53 team: farm
+   	03:02:54 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4
+   	03:03:01 TEAM wax rebuilt (check): Huge Goat, Huge Goat, Huge Capybara
+   	03:03:01 team: farm
+   	03:08:02 collect pad: Collector.CollectorPart (score 80)
+   	03:08:03 COLLECTED (CollectorPart) +$29.1Oc
+   	03:08:05 Sleepover Crate is waiting on your stand
+   	03:08:07 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+   	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	03:08:19 help refused for Dee's wax: This wax has lots of help already!
+   	03:08:22 help refused for Dee's wax: This wax has lots of help already!
+   	03:08:57 GIFT from PremiumCurry: FrostedAnimalCookieButter - it will not be waxed
+   	03:09:02 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+   	03:09:02 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+   	03:09:08 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+   	03:09:42 HELPED trashgame6o9's wax (station 2)
+   	03:10:01 HELPED PINKYSAYSG's wax (station 1)
+   	03:10:04 COLLECTED (CollectorPart) +$2.81Oc
+   	03:10:06 Sleepover Crate is waiting on your stand
+   	03:11:23 HELPED PINKYSAYSG's wax (station 8)
+   	03:12:05 COLLECTED (CollectorPart) +$2.62Oc
+   	03:12:07 Cat Café Crate is waiting on your stand
+   	03:12:27 HELPED trashgame6o9's wax (station 1)
+   	03:13:17 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:13:18 team: wax - placing a butter
+   	03:13:20 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:13:21 WAXED Rainbow Belt Butter #1 at 1 via hold
+   	03:13:22 team: farm
+   	03:13:44 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:13:45 team: wax - placing a butter
+   	03:13:47 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:13:49 WAXED Rainbow Belt Butter #2 at 2 via hold
+   	03:13:49 team: farm
+   	03:13:49 HELPED PremiumCurry's wax (station 1)
+   	03:14:06 COLLECTED (CollectorPart) +$2.71Oc
+   	03:14:07 Sleepover Crate is waiting on your stand
+   	03:14:38 HELPED trashgame6o9's wax (station 8)
+   	03:14:43 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:14:44 team: wax - placing a butter
+   	03:14:46 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:14:48 WAXED Rainbow Belt Butter #3 at 8 via hold
+   	03:14:48 team: farm
+   	03:15:28 HELPED trashgame6o9's wax (station 3)
+   	03:15:31 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:15:32 team: wax - placing a butter
+   	03:15:34 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:15:36 WAXED Rainbow Belt Butter #4 at 3 via hold
+   	03:15:36 team: farm
+   	03:16:01 HELPED Spiked's wax (station 1)
+   	03:16:04 HELPED trashgame6o9's wax (station 10)
+   	03:16:07 COLLECTED (CollectorPart) +$2.65Oc
+   	03:16:09 Sleepover Crate is waiting on your stand
+   	03:16:23 HELPED Spiked's wax (station 2)
+   	03:16:41 HELPED Spiked's wax (station 8)
+   	03:16:44 HELPED Spiked's wax (station 4)
+   	03:16:48 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:16:50 team: wax - placing a butter
+   	03:16:52 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:16:53 WAXED Rainbow Belt Butter #5 at 4 via hold
+   	03:16:53 team: farm
+   	03:17:02 HELPED Spiked's wax (station 3)
+   	03:17:20 HELPED Spiked's wax (station 10)
+   	03:17:27 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:17:28 team: wax - placing a butter
+   	03:17:30 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:17:32 WAXED Rainbow Belt Butter #6 at 10 via hold
+   	03:17:32 team: farm
+   	03:17:39 HELPED Spiked's wax (station 14)
+   	03:17:42 HELPED Spiked's wax (station 7)
+   	03:18:08 COLLECTED (CollectorPart) +$2.66Oc
+   	03:18:10 Sleepover Crate is waiting on your stand
+   	03:19:49 HELPED Dee's wax (station 4)
+   	03:19:52 HELPED PINKYSAYSG's wax (station 3)
+   	03:20:09 COLLECTED (CollectorPart) +$2.61Oc
+   	03:20:11 Cat Café Crate is waiting on your stand
+
+#1798276701153 PINKYSAYSG OK in 135.13s
+PINKYSAYSG	03:20:41	rolls/min	42.7	pulls	98	longest gap	6.3s	held	2%	held w/ free st	2% max	1.4s	blk hold	0	blk pad	0	of	504
+  wax	3	->	5	| team time	farm 94.2%; wax 5.7%	| cur~=want	6	max	0.3s	| gifts seen	socialIncome 97.2%; socialWax 100%	| pad	buying FrostedAnimalCookieButter 6s
+  CHURN log	80
+   	03:02:50 loaded config acct_PINKYSAYSG
+   	03:02:51 v44 loaded
+   	03:02:51 NO ANIMATIONS: 9 of the game's animation loops switched off, 4 stuck pet walks cleared
+   	03:02:51 catalog: 92 butters in 17 rarities
+   	03:02:51 START
+   	03:02:51 started by itself
+   	03:02:51 NO ANIMATIONS: 0 of the game's animation loops switched off
+   	03:02:51 TEAM v110: PINKYSAYSG as alt
+   	03:02:51 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+   	03:02:51 TEAM: wax speed weight in the farm team set to 2
+   	03:02:51 SAT at the campfire (+250% cash)
+   	03:02:52 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+   	03:02:52 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002
+   	03:02:52 TEAM: gift reveal blocked (1 game listener(s) off)
+   	03:02:53 TEAM: prompt pop-ups off on this alt (3D is off)
+   	03:03:06 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.350
+   	03:03:18 TEAM: closed the game's leftover panel AwayButterGui
+   	03:08:02 collect pad: Collector.CollectorPart (score 80)
+   	03:08:03 COLLECTED (CollectorPart) +$28.19Oc
+   	03:08:04 Sleepover Crate is waiting on your stand
+   	03:08:06 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+   	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	03:08:19 HELPED Dee's wax (station 1)
+   	03:08:22 HELPED Dee's wax (station 3)
+   	03:09:06 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+   	03:09:17 GIFT from PremiumCurry: FrostedAnimalCookieButter - it will not be waxed
+   	03:09:20 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (1 given)
+   	03:09:20 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
+   	03:09:42 HELPED trashgame6o9's wax (station 2)
+   	03:09:54 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:09:55 team: wax - placing a butter
+   	03:09:57 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:09:59 WAXED Rainbow Belt Butter #1 at 1 via hold
+   	03:09:59 team: farm
+   	03:09:59 HELPED Dee's wax (station 2)
+   	03:10:03 COLLECTED (CollectorPart) +$2.8Oc
+   	03:10:04 Sleepover Crate is waiting on your stand
+   	03:10:33 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:10:34 team: wax - placing a butter
+   	03:10:36 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:10:38 WAXED Rainbow Belt Butter #2 at 2 via hold
+   	03:10:38 team: farm
+   	03:11:07 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:11:08 team: wax - placing a butter
+   	03:11:10 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:11:12 WAXED Rainbow Belt Butter #3 at 8 via hold
+   	03:11:12 team: farm
+   	03:12:03 COLLECTED (CollectorPart) +$2.65Oc
+   	03:12:05 Sleepover Crate is waiting on your stand
+   	03:12:38 HELPED Dee's wax (station 8)
+   	03:13:27 HELPED Axilomary's wax (station 1)
+   	03:14:04 COLLECTED (CollectorPart) +$2.52Oc
+   	03:14:05 Cat Café Crate is waiting on your stand
+   	03:15:34 HELPED trashgame6o9's wax (station 4)
+   	03:15:37 HELPED Axilomary's wax (station 3)
+   	03:16:04 COLLECTED (CollectorPart) +$2.58Oc
+   	03:16:06 Sleepover Crate is waiting on your stand
+   	03:16:09 HELPED trashgame6o9's wax (station 10)
+   	03:16:27 HELPED Spiked's wax (station 2)
+   	03:16:46 HELPED Spiked's wax (station 4)
+   	03:17:04 HELPED Axilomary's wax (station 4)
+   	03:17:22 HELPED Spiked's wax (station 10)
+   	03:17:40 help refused for Axilomary's wax: This wax has lots of help already!
+   	03:18:05 COLLECTED (CollectorPart) +$2.56Oc
+   	03:18:07 Sleepover Crate is waiting on your stand
+   	03:19:40 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:19:41 team: wax - placing a butter
+   	03:19:43 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:19:44 WAXED Rainbow Belt Butter #4 at 3 via hold
+   	03:19:45 team: farm
+   	03:19:48 HELPED Dee's wax (station 4)
+   	03:20:07 COLLECTED (CollectorPart) +$2.62Oc
+   	03:20:07 HELPED Dee's wax (station 7)
+   	03:20:09 Sleepover Crate is waiting on your stand
+   	03:20:10 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:20:12 team: wax - placing a butter
+   	03:20:14 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:20:15 WAXED Rainbow Belt Butter #5 at 4 via hold
+   	03:20:15 team: farm
+   	03:20:41 HELPED trashgame6o9's wax (station 7)
+
+#1798276701153 Trashgame6o9o OK in 135.00s
+Trashgame6o9o	03:20:42	rolls/min	44.4	pulls	101	longest gap	6.1s	held	1%	held w/ free st	1% max	1.3s	blk hold	0	blk pad	0	of	504
+  wax	8	->	9	| team time	farm 97.2%; wax 2.7%	| cur~=want	3	max	0.3s	| gifts seen	socialLuck 94%; socialWax 100%	| pad	buying FrostedAnimalCookieButter 3s
+  CHURN log	80
+   	03:09:06 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+   	03:09:20 GIFT from PINKYSAYSG: FrostedAnimalCookieButter - it will not be waxed
+   	03:09:26 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (1 given)
+   	03:09:26 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+   	03:09:43 help refused for trashgame6o9's wax: This wax has lots of help already!
+   	03:10:01 HELPED PINKYSAYSG's wax (station 1)
+   	03:10:04 COLLECTED (CollectorPart) +$1.35Oc
+   	03:10:06 Sleepover Crate is waiting on your stand
+   	03:10:51 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+   	03:11:25 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+   	03:12:05 COLLECTED (CollectorPart) +$1.25Oc
+   	03:12:06 Cat Café Crate is waiting on your stand
+   	03:12:45 HELPED Dee's wax (station 8)
+   	03:13:33 help refused for Axilomary's wax: This wax has lots of help already!
+   	03:13:52 HELPED PremiumCurry's wax (station 1)
+   	03:14:06 COLLECTED (CollectorPart) +$1.25Oc
+   	03:14:07 Cat Café Crate is waiting on your stand
+   	03:14:41 HELPED trashgame6o9's wax (station 8)
+   	03:14:59 HELPED Axilomary's wax (station 8)
+   	03:15:33 HELPED trashgame6o9's wax (station 3)
+   	03:15:35 HELPED trashgame6o9's wax (station 4)
+   	03:15:38 HELPED Axilomary's wax (station 3)
+   	03:15:53 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:15:54 team: wax - placing a butter
+   	03:15:56 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:15:58 WAXED Rainbow Belt Butter #1 at 1 via hold
+   	03:15:58 team: farm
+   	03:16:06 COLLECTED (CollectorPart) +$1.26Oc
+   	03:16:08 Sleepover Crate is waiting on your stand
+   	03:16:15 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:16:16 team: wax - placing a butter
+   	03:16:18 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:16:20 WAXED Rainbow Belt Butter #2 at 2 via hold
+   	03:16:20 team: farm
+   	03:16:25 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:16:26 team: wax - placing a butter
+   	03:16:28 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:16:30 WAXED Rainbow Belt Butter #3 at 8 via hold
+   	03:16:30 team: farm
+   	03:16:38 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:16:39 team: wax - placing a butter
+   	03:16:41 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:16:43 WAXED Rainbow Belt Butter #4 at 4 via hold
+   	03:16:43 team: farm
+   	03:16:45 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:16:46 team: wax - placing a butter
+   	03:16:48 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:16:50 WAXED Rainbow Belt Butter #5 at 3 via hold
+   	03:16:50 team: farm
+   	03:17:01 HELPED Axilomary's wax (station 4)
+   	03:17:14 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:17:15 team: wax - placing a butter
+   	03:17:17 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:17:18 WAXED Rainbow Belt Butter #6 at 10 via hold
+   	03:17:19 team: farm
+   	03:17:23 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:17:24 team: wax - placing a butter
+   	03:17:26 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:17:28 WAXED Rainbow Belt Butter #7 at 7 via hold
+   	03:17:28 team: farm
+   	03:17:31 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:17:32 team: wax - placing a butter
+   	03:17:34 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:17:36 WAXED Rainbow Belt Butter #8 at 14 via hold
+   	03:17:36 team: farm
+   	03:17:36 HELPED Axilomary's wax (station 10)
+   	03:18:07 COLLECTED (CollectorPart) +$1.29Oc
+   	03:18:08 Cat Café Crate is waiting on your stand
+   	03:18:09 HELPED PremiumCurry's wax (station 2)
+   	03:19:29 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:19:30 team: wax - placing a butter
+   	03:19:32 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:19:34 WAXED Rainbow Belt Butter #9 at 5 via hold
+   	03:19:34 team: farm
+   	03:19:45 HELPED Dee's wax (station 4)
+   	03:19:48 HELPED PINKYSAYSG's wax (station 3)
+   	03:20:06 HELPED Dee's wax (station 7)
+   	03:20:07 COLLECTED (CollectorPart) +$1.26Oc
+   	03:20:09 Cat Café Crate is waiting on your stand
+   	03:20:24 HELPED PINKYSAYSG's wax (station 4)
+
+#1798276701153 o_oFlame3 OK in 135.06s
+o_oFlame3	03:20:41	rolls/min	42.7	pulls	0	longest gap	2.7s	held	1%	held w/ free st	1% max	1.6s	blk hold	0	blk pad	0	of	501
+  wax	4	->	6	| team time	farm 96.6%; wax 3.3%	| cur~=want	7	max	0.3s	| gifts seen	socialIncome 97%; socialLuck 94%; socialWax 100%	| pad	buying FrostedAnimalCookieButter 6s
+  CHURN log	80
+   	03:02:45 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	03:02:45 TEAM wax rebuilt (pets changed): Huge Triceratops, Huge Goat, Huge Goat, Huge Capybara, Huge Snail, Huge Capybara
+   	03:02:45 team: farm
+   	03:02:53 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 so
+   	03:02:55 TEAM farm rebuilt (check): Huge Eagle, Huge Kitsune, Huge Star Whale, Huge Capybara, Huge Capybara, Huge Kangaroo
+   	03:02:58 TEAM full rebuilt (check): Huge Capybara, Huge Capybara, Huge Snail, Huge Kangaroo, Huge Eagle, Huge Snail
+   	03:02:58 team: farm
+   	03:03:14 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:03:30 TEAM: cleared 22 old bridge folders / dumps
+   	03:08:02 auto roll now stops on 1 butters and 1 crates
+   	03:08:02 team: wax - placing a butter
+   	03:08:05 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:08:05 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+   	03:08:06 WAXED Rainbow Belt Butter #1 at 1 via hold
+   	03:08:07 team: farm
+   	03:08:07 Sleepover Crate is waiting on your stand
+   	03:08:08 OPENED Sleepover Crate -> Rainbow Belt Butter (no window)
+   	03:08:11 team: wax - placing a butter
+   	03:08:12 WAXED Rainbow Belt Butter #2 at 3 via hold
+   	03:08:12 team: farm
+   	03:09:06 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+   	03:09:37 HELPED trashgame6o9's wax (station 2)
+   	03:09:41 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:09:42 team: wax - placing a butter
+   	03:09:45 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:09:46 WAXED Rainbow Belt Butter #3 at 2 via hold
+   	03:09:47 team: farm
+   	03:10:07 Sleepover Crate is waiting on your stand
+   	03:10:07 OPENED Sleepover Crate -> Frosted Animal Cookie Butter (no window)
+   	03:10:10 SOLD Frosted Animal Cookie Butter
+   	03:10:40 HELPED PINKYSAYSG's wax (station 2)
+   	03:12:07 Cat Café Crate is waiting on your stand
+   	03:12:07 Cat Café Crate is not ticked - leaving it to the game
+   	03:12:26 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:12:27 HELPED trashgame6o9's wax (station 1)
+   	03:12:27 team: wax - placing a butter
+   	03:12:29 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:12:31 WAXED Rainbow Belt Butter #4 at 8 via hold
+   	03:12:31 collect pad: Collector.CollectorPart (score 80)
+   	03:12:31 team: farm
+   	03:12:32 COLLECTED (CollectorPart) +$4.23No
+   	03:13:33 HELPED Axilomary's wax (station 1)
+   	03:13:50 HELPED Axilomary's wax (station 2)
+   	03:14:08 Cat Café Crate is waiting on your stand
+   	03:14:08 Cat Café Crate is not ticked - leaving it to the game
+   	03:14:41 help refused for trashgame6o9's wax: This wax has lots of help already!
+   	03:14:58 HELPED Axilomary's wax (station 8)
+   	03:15:29 HELPED trashgame6o9's wax (station 3)
+   	03:16:01 HELPED Spiked's wax (station 1)
+   	03:16:03 HELPED trashgame6o9's wax (station 10)
+   	03:16:09 Sleepover Crate is waiting on your stand
+   	03:16:13 Sleepover Crate found waiting on your stand
+   	03:16:13 OPENED Sleepover Crate -> Frosted Animal Cookie Butter (no window)
+   	03:16:16 SOLD Frosted Animal Cookie Butter
+   	03:16:35 HELPED Spiked's wax (station 8)
+   	03:16:52 HELPED Spiked's wax (station 3)
+   	03:17:39 HELPED Axilomary's wax (station 10)
+   	03:17:40 HELPED Spiked's wax (station 14)
+   	03:17:56 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+   	03:18:09 Sleepover Crate is waiting on your stand
+   	03:18:09 OPENED Sleepover Crate -> Dino Nugget Butter (no window)
+   	03:18:12 HELPED PremiumCurry's wax (station 2)
+   	03:18:13 SOLD Dino Nugget Butter
+   	03:19:32 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:19:33 team: wax - placing a butter
+   	03:19:34 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+   	03:19:34 WAXED Rainbow Belt Butter #5 at 4 via hold
+   	03:19:35 team: farm
+   	03:19:44 HELPED Spiked's wax (station 5)
+   	03:19:46 HELPED PINKYSAYSG's wax (station 3)
+   	03:19:58 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:19:59 team: wax - placing a butter
+   	03:20:00 BOUGHT Rainbow Belt Butter for $976.56Sp via hold
+   	03:20:02 WAXED Rainbow Belt Butter #6 at 7 via zap
+   	03:20:02 team: farm
+   	03:20:10 Cat Café Crate is waiting on your stand
+   	03:20:10 Cat Café Crate is not ticked - leaving it to the game
+   	03:20:18 HELPED PINKYSAYSG's wax (station 4)
+   	03:20:40 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:20:41 team: wax - placing a butter
+
+#1798276701153 trashgame6o9 OK in 135.00s
+trashgame6o9	03:20:42	rolls/min	44.4	pulls	100	longest gap	5.4s	held	1%	held w/ free st	1% max	1.4s	blk hold	0	blk pad	0	of	503
+  wax	6	->	7	| team time	farm 97%; full 0.1%; wax 2.7%	| cur~=want	2	max	0.0s	| gifts seen	socialIncome 97%; socialLuck 94%; socialWax 100%	| pad	buying FrostedAnimalCookieButter 3s
+  CHURN log	80
+   	03:02:45 TEAM: prompt pop-ups off on this alt (3D is off)
+   	03:02:47 WISH x5 on Star Whale ($145.8Qi)
+   	03:02:55 TEAM wax rebuilt (pets changed): Huge Triceratops, Huge Goat, Huge Goat
+   	03:02:56 team: farm
+   	03:08:02 collect pad: Collector.CollectorPart (score 80)
+   	03:08:03 COLLECTED (CollectorPart) +$79.19Oc
+   	03:08:03 TEAM PETS: adopt + wish on 0 pet(s), off on 2 (not needed)
+   	03:08:04 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+   	03:08:05 Sleepover Crate is waiting on your stand
+   	03:08:19 HELPED Dee's wax (station 1)
+   	03:08:22 HELPED Dee's wax (station 3)
+   	03:09:05 TEAM PETS: adopt + wish on 2 pet(s), off on 0 (not needed)
+   	03:09:27 GIFT from Spiked: FrostedAnimalCookieButter - it will not be waxed
+   	03:09:27 team: wax - placing a butter
+   	03:09:29 WAXED Rainbow Belt Butter #1 at 2 via zap
+   	03:09:29 team: farm
+   	03:09:59 HELPED Dee's wax (station 2)
+   	03:10:01 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+   	03:10:04 COLLECTED (CollectorPart) +$7.71Oc
+   	03:10:05 Cat Café Crate is waiting on your stand
+   	03:10:51 HELPED PINKYSAYSG's wax (station 2)
+   	03:11:25 HELPED PINKYSAYSG's wax (station 8)
+   	03:12:05 COLLECTED (CollectorPart) +$5.47Oc
+   	03:12:06 Sleepover Crate is waiting on your stand
+   	03:12:20 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:12:21 team: wax - placing a butter
+   	03:12:21 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:12:23 WAXED Rainbow Belt Butter #2 at 1 via hold
+   	03:12:23 team: farm
+   	03:12:28 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 so
+   	03:12:33 TEAM wax rebuilt (check): Huge Goat, Huge Goat, Huge Capybara
+   	03:12:33 team: farm
+   	03:12:45 HELPED Dee's wax (station 8)
+   	03:13:49 HELPED PremiumCurry's wax (station 1)
+   	03:13:52 HELPED Axilomary's wax (station 2)
+   	03:14:06 COLLECTED (CollectorPart) +$3.56Oc
+   	03:14:07 Sleepover Crate is waiting on your stand
+   	03:14:28 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:14:30 team: wax - placing a butter
+   	03:14:32 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:14:33 WAXED Rainbow Belt Butter #3 at 8 via hold
+   	03:14:34 team: farm
+   	03:14:56 HELPED Axilomary's wax (station 8)
+   	03:15:17 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:15:18 team: wax - placing a butter
+   	03:15:20 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:15:22 WAXED Rainbow Belt Butter #4 at 3 via hold
+   	03:15:22 team: farm
+   	03:15:26 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:15:27 team: wax - placing a butter
+   	03:15:29 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:15:31 WAXED Rainbow Belt Butter #5 at 4 via hold
+   	03:15:31 team: farm
+   	03:15:57 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:15:58 team: wax - placing a butter
+   	03:16:00 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:16:02 WAXED Rainbow Belt Butter #6 at 10 via hold
+   	03:16:02 team: farm
+   	03:16:02 HELPED Spiked's wax (station 1)
+   	03:16:07 COLLECTED (CollectorPart) +$3.57Oc
+   	03:16:09 Sleepover Crate is waiting on your stand
+   	03:16:21 HELPED Spiked's wax (station 2)
+   	03:16:40 HELPED Spiked's wax (station 8)
+   	03:16:58 HELPED Spiked's wax (station 3)
+   	03:17:01 HELPED Axilomary's wax (station 4)
+   	03:17:34 HELPED Spiked's wax (station 7)
+   	03:17:37 HELPED Spiked's wax (station 14)
+   	03:17:40 HELPED Axilomary's wax (station 10)
+   	03:18:08 COLLECTED (CollectorPart) +$3.46Oc
+   	03:18:09 Cat Café Crate is waiting on your stand
+   	03:18:14 HELPED PremiumCurry's wax (station 2)
+   	03:19:49 HELPED Spiked's wax (station 5)
+   	03:20:09 COLLECTED (CollectorPart) +$3.57Oc
+   	03:20:10 Sleepover Crate is waiting on your stand
+   	03:20:25 HELPED PINKYSAYSG's wax (station 4)
+   	03:20:31 ROLL FrostedAnimalCookieButter [Sleepover] = TARGET
+   	03:20:32 team: wax - placing a butter
+   	03:20:35 BOUGHT Rainbow Belt Butter for $976.56Sp via zap
+   	03:20:36 WAXED Rainbow Belt Butter #7 at 7 via hold
+   	03:20:36 team: farm
