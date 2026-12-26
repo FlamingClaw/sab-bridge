@@ -1,6 +1,6 @@
---id:1798325196170
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+--id:1798325224616
+--to:all
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local a={} for k,v in pairs(LP:GetAttributes()) do local l=k:lower() if l:find("glaz") or l:find("guarant") or l:find("^pet") then a[#a+1]=k.."="..tostring(v) end end table.sort(a)
+print(B.me,os.date("%H:%M:%S"),"placed",T.dw.placed,"helps",T.dw.helped,"live",T.dw.live,"dpts",T.clan.derbyMine,"placedAt",T.dw.onAt,table.concat(a," "):sub(1,1100))
+local ok,e=pcall(function() local c={} local FU=S.FU local L=FU.owned and FU.owned() or FU.pets or (T.petList and T.petList()) or {} for _,p in pairs(L) do local n=tostring(p.name or p.pet or p.id) if n:find("Snail") or n:find("Swan") or n:find("Tricer") then c[n]=(c[n] or 0)+1 end end local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end print("PETS",table.concat(o," ")) end) if not ok then print("pets?",e) end
