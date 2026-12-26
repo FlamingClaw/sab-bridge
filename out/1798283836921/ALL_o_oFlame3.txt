@@ -1,0 +1,26 @@
+#1798283836921 FlamedYou2 OK in 0.06s
+petfields	growBase=840 ageSeconds=14160 name=Goat variant=Huge id=115 gender=M traded=true
+FlamedYou2	team	farm	[3]	 Capybarax1,  Eaglex1,  StarWhalex1
+FlamedYou2	team	full	[3]	 Capybarax1,  Eaglex1,  StarWhalex1
+FlamedYou2	team	glaze	[3]	 Unicornx3
+FlamedYou2	team	wax	[3]	 Goatx2,  Triceratopsx1
+   best for wax now:	 Goatx2,  Triceratopsx1
+   owns:	BobaAxolotl/socialIncome=1 Capybara/income=2 Eagle/newFind=32 Elephant/socialWax=24 Goat/headStart=2 Goldfish/socialLuck=1 Kitsune/luck=1 NebulaSeahorse/offline=2 Reindeer/rollSpeed=1 Snail/longWax=3 StarWhale/rollSpeed=1 Triceratops/socialHeadStart=1 Unicorn/glaze=3
+
+#1798283836921 PINKYSAYSG OK in 0.06s
+petfields	growBase=390 ageSeconds=4350 name=Goat variant=Huge id=132 gender=F traded=true
+PINKYSAYSG	team	farm	[3]	 Goldfishx1,  Eaglex1,  StarWhalex1
+PINKYSAYSG	team	full	[3]	 Goldfishx1,  Eaglex1,  StarWhalex1
+PINKYSAYSG	team	glaze	[3]	 Goldfishx1,  Unicornx2
+PINKYSAYSG	team	wax	[3]	 Goatx2,  Capybarax1
+   best for wax now:	 Goatx2,  Triceratopsx1
+   owns:	BobaAxolotl/socialIncome=1 Capybara/income=2 Eagle/newFind=15 Goat/headStart=2 Goldfish/socialLuck=34 Kitsune/luck=1 NebulaSeahorse/offline=9 Reindeer/rollSpeed=1 Snail/longWax=4 StarWhale/rollSpeed=1 Triceratops/socialHeadStart=1 Unicorn/glaze=3
+
+#1798283836921 o_oFlame3 OK in 0.07s
+petfields	growBase=128700 ageSeconds=676530 name=Capybara variant=Huge id=285 gender=F
+o_oFlame3	team	farm	[6]	 Capybarax2,  Kangaroox1,  StarWhalex1,  Eaglex1,  Kitsunex1
+o_oFlame3	team	wax	[6]	 Snailx1,  Triceratopsx1,  Goatx2,  Capybarax2
+o_oFlame3	team	glaze	[6]	 Unicornx4,  Parrotx2
+o_oFlame3	team	full	[6]	 Capybarax2,  Kangaroox1,  Eaglex1,  Snailx2
+   best for wax now:	 Capybarax1,  Triceratopsx1,  Goatx2,  Snailx1,  Elephantx1
+   owns:	BobaAxolotl/socialIncome=1 Capybara/income=2 Eagle/newFind=1 Elephant/socialWax=1 Goat/headStart=2 Goldfish/socialLuck=2 Jellyfish/glaze=1 Kangaroo/cashGift=1 Kitsune/luck=1 NebulaSeahorse/offline=5 Parrot/glazeUp=11 Snail/longWax=33 StarWhale/rollSpeed=58 Tiger/glazeUp=1 Triceratops/socialHeadStart=63 Unicorn/glaze=32
