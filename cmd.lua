@@ -1,3 +1,3 @@
---id:1798319982879
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local ok,s=pcall(readfile,"SAB/stats/"..B.me..".csv") local L=s:split("\n") print(B.me,"HEADER",L[1]) for i=2,#L do local t=tonumber(L[i]:match("^(%d+)")) if t and t>1798281600 then print(B.me,os.date("%H:%M",t),L[i]) end end
+--id:1798320000039
+--to:o_oFlame3,FlamedYou2,PINKYSAYSG
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer local y={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local p=st:GetPivot().Position local k=math.floor(p.Y/3+0.5)*3 y[k]=(y[k] or 0)+1 end local o={} for k,n in pairs(y) do o[#o+1]=("height %d: %d"):format(k,n) end table.sort(o) print(B.me,"stations by floor",table.concat(o," | "))
