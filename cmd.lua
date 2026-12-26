@@ -1,9 +1,8 @@
---id:1798324977742
---to:all
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local a=T.clan.derbyMine local k0=T.clan.derby and T.clan.derby.mineK or {} local c0,t0,p0,q0=os.time(),os.clock(),LP:GetAttribute("PetPullCount") or 0,T.dw.placed
-local fin,pl={},{} local cn={}
-for _,x in ipairs(S.S.plot.WaxStations:GetChildren()) do cn[#cn+1]=x:GetAttributeChangedSignal("PourId"):Connect(function() task.wait(1.5) if x:GetAttribute("HasSquishy") then local n=T.waxName(x) or "?" if n~="FireNoodlesButter" then pl[#pl+1]=n:gsub("Butter$","")..":"..math.floor((x:GetAttribute("PourEnd") or 0)-workspace:GetServerTimeNow()) task.wait(12) pl[#pl]=pl[#pl]..">"..math.floor((x:GetAttribute("PourEnd") or 0)-workspace:GetServerTimeNow()) end end end) end
-task.wait(140) for _,c in ipairs(cn) do c:Disconnect() end
-local m=(os.clock()-t0)/60
-print(B.me,os.date("%H:%M:%S"),("pulls/min %.1f"):format(((LP:GetAttribute("PetPullCount") or 0)-p0)/m),"placed",T.dw.placed-q0,"live",T.dw.live,"new",table.concat(pl," "))
+--id:1798325180516
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB local C=S.CFG
+local ws,c=S.S.plot.WaxStations,{} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=(T.waxName(st) or "?"):gsub("Butter$","") c[n]=(c[n] or 0)+1 end end
+local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end table.sort(o)
+local e,r=T.freeStations()
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"run",tostring(S.S.running),"n",T.dw.n,"live",tostring(T.dw.live),"free",e.."/"..r,"held",tostring(LP:GetAttribute("SquishyEquipped")),"best",tostring(C.Targets[T.BEST]),"stack",tostring(T.fill.inStack).."/"..tostring(T.fill.best),"placed",T.dw.placed,"helps",T.dw.helped,"err",tostring(T.dw.err),table.concat(o," "))
+print("   ",T.dw.msg,"|",tostring(T.mode):sub(1,120)) for i=0,3 do local l=T.log[#T.log-i] if l then print("    ",tostring(l):sub(1,150)) end end
