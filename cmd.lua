@@ -1,4 +1,6 @@
---id:1798320845202
---to:PINKYSAYSG,o_oFlame3
-local T,S=getgenv().SAB_TEAM,getgenv().SAB
-print(B.me,"T.log",#T.log) for i,l in ipairs(T.log) do local x=tostring(l) if i<=3 or x:find("FireNoodles") or x:find("could not") then print("  ",x:sub(1,170)) end if i>60 then break end end
+--id:1798320860104
+--to:FlamedYou2
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/0fcf7e7ee7b88426a3a6504323cf60073c38f54d/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
