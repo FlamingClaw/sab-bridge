@@ -1,3 +1,5 @@
---id:1798283758622
---to:Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local e,r=T.freeStations() print(B.me,os.date("%H:%M:%S"),"dw",T.dw.n,"live",tostring(T.dw.live),"real free",r,"placed",T.dw.placed,"helps",T.dw.helped,"held",tostring(LP:GetAttribute("SquishyEquipped")),"ask",tostring(T.askBest),"room",tostring(T.derbyWaxRoom(T.derbyWaxLive(),r)),"want",tostring(T.dw.want),"team",tostring(S.TM.cur),"mode",tostring(T.mode):sub(1,60))
+--id:1798283785156
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local now=workspace:GetServerTimeNow() local a,b={},{}
+for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local l=math.floor(S.TM.left and S.TM.left(st) or ((st:GetAttribute("PourEnd") or 0)-now)) local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end if n:find("FrostedAnimal") then b[#b+1]=math.floor(l/60) else a[#a+1]=n:gsub("Butter","").." "..l.."s h"..h..(st:GetAttribute("PourLong") and "L" or "").." e"..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end end table.sort(b)
+print(B.me,os.date("%H:%M:%S"),"team",tostring(S.TM.cur),"wax speed",tostring(LP:GetAttribute("PetWaxSpeed")),"long",tostring(LP:GetAttribute("PetLongWax")),"soc",tostring(LP:GetAttribute("PetSocialWax")),"roll",tostring(LP:GetAttribute("PetRollSpeed")),"|",table.concat(a,"; "),"| best min:",table.concat(b,","))
