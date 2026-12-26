@@ -1,0 +1,5 @@
+#1798321014470 FlamedYou2 OK in 0.00s
+FlamedYou2	AtOwnRoller=true AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Snack Run GuildPetGifts=socialIncome|0.35000000000000003|Dee|Swan;socialLuck|4|PINKY GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetExtraRolls=0 PetLongWax=0 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 PetWaxSpeed=0 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=39600 WaxStations=24 WaxingCount=24
+
+#1798321014470 o_oFlame3 OK in 0.00s
+o_oFlame3	AtOwnRoller=false AutoRoll=true AutoRollFree=false AutoRollOn=true AutoRollRules=adv:;crates:SnackRunCrate AutoRollStop=Snack Run FastWax=true GuildPetGifts=socialLuck|4|PINKYSAYSG|Goldfish;socialWax|0.350000000000000 GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetExtraRolls=4 PetLongWax=0 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 PetWaxSpeed=0 SuperFastWax=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=39600 WaxStations=24 WaxingCount=24
