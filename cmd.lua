@@ -1,5 +1,5 @@
---id:1798244970809
---to:FlamedYou2,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+--id:1798245015459
+--to:o_oFlame3
 do local G=getgenv() G.SAB_TEAM_DERBYWAX=nil local h=game:GetService("HttpService") local ok,H=pcall(function() return h:JSONDecode(readfile("SAB/derbyhist_seed.txt")) end)
 if ok and type(H)=="table" and H.list and B.me~="FlamedYou2" then H.by={} G.SAB_DERBYHIST=H end end
 -- baseline / test counters on this account: 1 s samples kept in getgenv().DWO (read only)
