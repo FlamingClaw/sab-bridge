@@ -1,0 +1,17 @@
+#1798276479436 FlamedYou2 OK in 0.00s
+FlamedYou2	03:14:44	v110	srv	private	run	true	up	11m	wax	1	/	24	stack	151/150	held	nil	pulls	291	fps	14.981511996723404	mem	513	$/s	1.04e+26	off	false	|	best only: frostedanimalcookie (my stack is full of them: 151/150, glaze-farming them here
+
+#1798276479436 Lightning_God121 OK in 0.00s
+Lightning_God121	03:14:45	v110	srv	private	run	true	up	12m	wax	2	/	24	stack	152/150	held	nil	pulls	298	fps	15.042273965890601	mem	544	$/s	2.18e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 152/150, glaze-farming them here
+
+#1798276479436 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	03:14:44	v110	srv	private	run	true	up	12m	wax	3	/	24	stack	153/150	held	nil	pulls	298	fps	14.959757104061811	mem	540	$/s	2.16e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 153/150, glaze-farming them here
+
+#1798276479436 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	03:14:45	v110	srv	private	run	true	up	12m	wax	0	/	24	stack	150/150	held	nil	pulls	305	fps	15.02830120441187	mem	541	$/s	1.04e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 150/150, glaze-farming them here
+
+#1798276479436 o_oFlame3 OK in 0.00s
+o_oFlame3	03:14:43	v110	srv	private	run	true	up	12m	wax	4	/	24	stack	154/150	held	nil	pulls	0	fps	14.963170934880676	mem	684	$/s	2.65e+27	off	false	|	farming here: rolling for frostedanimalcookie (20 of my stations free)
+
+#1798276479436 trashgame6o9 OK in 0.00s
+trashgame6o9	03:14:45	v110	srv	private	run	true	up	12m	wax	3	/	24	stack	152/150	held	nil	pulls	301	fps	15.029536416840532	mem	679	$/s	2.99e+25	off	false	|	best only: frostedanimalcookie (my stack is full of them: 152/150, glaze-farming them here
