@@ -1,0 +1,23 @@
+#1798321879355 FlamedYou2 OK in 0.00s
+FlamedYou2	LP	AutoRollFree=true DiceNextFree=0 FinishAllCredits=0 FinishAllProduct=3729574207 FinishCredits=0 PetWishCredits=0 PresentsFree=0
+  	1	FinishWaxPrompt	1.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	en	true	obj		act	Free Finish Wax	hold	0.20000000298023224	dist	16
+     attrs	
+  	1	PlacePrompt	1.SquishyPlaceHolder.PlacePrompt	en	false	obj		act	Place Squishy	hold	0	dist	16
+     attrs	
+  	6	BuyWaxPrompt	6.Pitcher.Mesh.BuyWaxPrompt	en	false	obj		act	Buy Wax Station	hold	0.30000001192092896	dist	14
+     attrs	
+  	6	FinishWaxPrompt	6.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	en	true	obj		act	Free Finish Wax	hold	0.20000000298023224	dist	16
+     attrs	
+  station attrs	HasSquishy=true Helpers=8027318236,8024437793,4893404409 PourEnd=1798332888.3230762 PourFull=true PourId=52d19fdf62ee PourLong=true PourOwner=5507762954 Unlocked=true
+
+#1798321879355 o_oFlame3 OK in 0.00s
+o_oFlame3	LP	AutoRollFree=false DiceNextFree=0 FinishAllCredits=0 FinishAllProduct=3729574207 FinishCredits=0 PetWishCredits=0 PresentsFree=0
+  	1	FinishWaxPrompt	1.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	en	true	obj		act	Finish Wax	hold	0.20000000298023224	dist	16
+     attrs	
+  	1	PlacePrompt	1.SquishyPlaceHolder.PlacePrompt	en	false	obj		act	Place Squishy	hold	0	dist	16
+     attrs	
+  	6	BuyWaxPrompt	6.Pitcher.Mesh.BuyWaxPrompt	en	false	obj		act	Buy Wax Station	hold	0.30000001192092896	dist	14
+     attrs	
+  	6	FinishWaxPrompt	6.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt	en	true	obj		act	Finish Wax	hold	0.20000000298023224	dist	16
+     attrs	
+  station attrs	HasSquishy=true Helpers=720728579,4893404409,5507762954 PourEnd=1798331614.7190375 PourFull=true PourId=eddfe529448a PourLong=true PourOwner=471277440 Unlocked=true
