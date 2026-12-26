@@ -1,0 +1,17 @@
+#1798283799319 FlamedYou2 OK in 0.00s
+FlamedYou2	TeamNormal	farm	short x1.35 long x1.35
+FlamedYou2	TeamFull	full	short x1.35 long x1.35
+FlamedYou2	TeamGlaze	glaze	short x1.35 long x1.35
+FlamedYou2	TeamWax	wax	short x1.35 long x1.35
+
+#1798283799319 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	TeamNormal	farm	short x1.35 long x1.35
+PINKYSAYSG	TeamFull	full	short x1.35 long x1.35
+PINKYSAYSG	TeamGlaze	glaze	short x1.35 long x1.35
+PINKYSAYSG	TeamWax	wax	short x1.35 long x1.35
+
+#1798283799319 o_oFlame3 OK in 0.00s
+o_oFlame3	TeamNormal	farm	short x1.35 long x1.35
+o_oFlame3	TeamFull	full	short x1.35 long x1.76
+o_oFlame3	TeamGlaze	glaze	short x1.35 long x1.35
+o_oFlame3	TeamWax	wax	short x1.35 long x1.76
