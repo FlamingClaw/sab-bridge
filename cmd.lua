@@ -1,11 +1,6 @@
---id:1798320790614
---to:all
-local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
-local a={} for k,v in pairs(LP:GetAttributes()) do if k:find("^Pet") and v~=0 and v~="" and v~=false and #tostring(v)<60 then a[#a+1]=k.."="..tostring(v) end end table.sort(a)
-print(B.me,table.concat(a," "):sub(1,900))
-local FU=S.FU local t={} pcall(function() for n,l in pairs(FU.teams or FU.cur or {}) do local o={} for _,p in ipairs(type(l)=="table" and (l.list or l.pets or l) or {}) do if type(p)=="table" then o[#o+1]=tostring(p.variant or "").." "..tostring(p.name) else o[#o+1]=tostring(p) end end t[#t+1]=tostring(n)..":"..table.concat(o,"+") end end) print("  teams",table.concat(t," | "):sub(1,600))
-print("  boosts",LP:GetAttribute("SavedBoosts"),"dice",tostring(LP:GetAttribute("Dice") or LP:GetAttribute("SavedDice")))
-print("  help",S.HX.msg,"n",S.HX.n,"fails",S.HX.fails,"waits",S.HX.waits,"skip",S.HX.skipN,"| dw",T.dw.msg)
-local v=require(game.ReplicatedStorage.Modules.SquishyInfo).FireNoodlesButter print("  FN",v and game:GetService("HttpService"):JSONEncode({v.waxDuration,v.rarity,v.price,v.income}))
-for i=math.max(1,#T.log-0),#T.log do end
-local n=0 for _,l in ipairs(T.log) do local x=tostring(l) if x:find("could not give") or x:find("rror") or x:find("stuck") then n=n+1 if n<=5 then print("   L",x:sub(1,170)) end end end
+--id:1798320817826
+--to:FlamedYou2
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
