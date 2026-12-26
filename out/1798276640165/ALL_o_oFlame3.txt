@@ -1,0 +1,137 @@
+#1798276640165 FlamedYou2 OK in 0.00s
+FlamedYou2	csv lines	67
+  	25-08:01	5.494e+25,133,35304,181043,33,519
+  	25-10:02	7.262e+25,160,40324,182193,22,697
+  	25-12:02	7.834e+25,174,43172,182193,22,516
+  	25-14:03	7.931e+25,174,48648,182193,26,585
+  	25-18:00	8.196e+25,161,51726,189547,36,712
+  	25-20:01	8.244e+25,173,56953,209563,38,462
+  	26-03:05	8.292e+25,150,0,216520,40,341
+  	26-03:15	8.292e+25,151,376,216520,40,418
+ LOG	17
+  	03:03:14 TEAM v110: FlamedYou2 as alt
+  	03:03:14 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	03:03:15 TEAM: wax speed weight in the farm team set to 2
+  	03:03:16 TEAM GUILD: Derby result of week 2972 collected: ok (Guild Points 3169 -> 3169)
+  	03:03:16 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+  	03:03:18 TEAM: prompt pop-ups off on this alt (3D is off)
+  	03:04:20 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:08:06 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+  	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	03:08:57 TEAM: gave FrostedAnimalCookieButter to Lightning_God121 (1 given)
+  	03:08:57 TEAM ASK: answered Axilomary's ask for FrostedAnimalCookieButter (+25 Guild Points)
+  	03:09:09 TEAM: could not give FrostedAnimalCookieButter to Lightning_God121
+  	03:09:16 TEAM: gave FrostedAnimalCookieButter to PINKYSAYSG (2 given)
+  	03:09:16 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+ S logs:	nil
+
+#1798276640165 Lightning_God121 OK in 0.00s
+Lightning_God121	csv lines	65
+  	25-08:01	1.001e+25,115,34561,181043,33,548
+  	25-10:02	1.242e+25,136,38533,182193,37,611
+  	25-12:02	1.406e+25,151,42082,182193,33,505
+  	25-14:03	1.595e+25,168,47629,182193,19,506
+  	25-18:00	1.699e+25,162,50646,189759,24,693
+  	25-20:01	1.745e+25,172,56616,209563,31,448
+  	26-03:04	1.745e+25,150,0,216520,31,476
+  	26-03:14	2.355e+25,152,336,216520,31,550
+ LOG	13
+  	03:02:39 TEAM v110: Lightning_God121 as alt
+  	03:02:39 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	03:02:39 TEAM: wax speed weight in the farm team set to 2
+  	03:02:41 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:41 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4
+  	03:02:42 TEAM: prompt pop-ups off on this alt (3D is off)
+  	03:02:54 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4
+  	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	03:09:02 TEAM: gave FrostedAnimalCookieButter to FlamedYou2 (1 given)
+  	03:09:02 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+ S logs:	nil
+
+#1798276640165 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	csv lines	64
+  	25-08:00	1.074e+25,122,35706,181043,39,251
+  	25-10:00	1.403e+25,152,40071,182193,30,364
+  	25-12:01	1.557e+25,165,43092,182193,20,598
+  	25-14:01	1.663e+25,173,48602,182193,20,593
+  	25-18:00	1.694e+25,163,51589,189759,25,354
+  	25-20:00	1.694e+25,168,57219,209563,25,147
+  	26-03:04	1.724e+25,150,0,216520,29,499
+  	26-03:14	1.724e+25,153,356,216520,29,559
+ LOG	14
+  	03:02:51 TEAM v110: PINKYSAYSG as alt
+  	03:02:51 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	03:02:51 TEAM: wax speed weight in the farm team set to 2
+  	03:02:52 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:52 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002
+  	03:02:53 TEAM: prompt pop-ups off on this alt (3D is off)
+  	03:03:06 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  	03:03:18 TEAM: closed the game's leftover panel AwayButterGui
+  	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	03:09:20 TEAM: gave FrostedAnimalCookieButter to Trashgame6o9o (1 given)
+  	03:09:20 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
+ S logs:	nil
+
+#1798276640165 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	csv lines	63
+  	25-08:01	5.487e+24,127,35320,181043,25,502
+  	25-10:02	6.465e+24,144,39357,182193,29,533
+  	25-12:03	7.162e+24,154,42536,182193,24,514
+  	25-14:03	7.997e+24,171,48108,182193,13,553
+  	25-18:00	8.214e+24,166,51210,189759,20,339
+  	25-20:01	8.29e+24,173,56858,209563,22,442
+  	26-03:04	8.341e+24,150,0,216520,24,469
+  	26-03:14	8.341e+24,150,360,216520,24,556
+ LOG	13
+  	03:02:50 TEAM v110: Trashgame6o9o as alt
+  	03:02:50 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	03:02:50 TEAM: wax speed weight in the farm team set to 2
+  	03:02:51 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:51 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+  	03:02:52 TEAM: prompt pop-ups off on this alt (3D is off)
+  	03:03:29 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	03:09:26 TEAM: gave FrostedAnimalCookieButter to trashgame6o9 (1 given)
+  	03:09:26 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+ S logs:	nil
+
+#1798276640165 o_oFlame3 OK in 0.00s
+o_oFlame3	csv lines	68
+  	25-08:01	1.545e+27,174,30385,181043,36,668
+  	25-10:02	1.66e+27,173,33836,182193,59,616
+  	25-12:02	1.832e+27,172,36278,182193,88,627
+  	25-14:03	1.905e+27,173,39616,182193,101,670
+  	25-18:00	1.985e+27,153,41357,189547,114,649
+  	25-20:02	2.078e+27,171,45918,209563,131,755
+  	26-03:04	2.123e+27,150,28,216520,134,652
+  	26-03:14	2.123e+27,154,314,216520,134,669
+ LOG	10
+  	03:02:29 TEAM v110: o_oFlame3 as main
+  	03:02:29 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	03:02:30 TEAM: farming here (24 station(s) free)
+  	03:02:30 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+  	03:02:45 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+  	03:02:53 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+  	03:03:30 TEAM: cleared 22 old bridge folders / dumps
+ S logs:	nil
+
+#1798276640165 trashgame6o9 OK in 0.00s
+trashgame6o9	csv lines	64
+  	25-08:01	1.631e+25,135,34920,181043,24,552
+  	25-10:02	1.97e+25,154,38479,182193,32,565
+  	25-12:02	2.024e+25,158,41398,182193,31,726
+  	25-14:03	2.273e+25,174,46897,182193,23,628
+  	25-18:00	2.3e+25,165,49960,189759,26,721
+  	25-20:01	2.383e+25,173,55619,209563,33,536
+  	26-03:04	2.39e+25,150,0,216520,34,548
+  	26-03:14	2.39e+25,152,380,216520,34,692
+ LOG	11
+  	03:02:42 TEAM v110: trashgame6o9 as alt
+  	03:02:42 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+  	03:02:42 TEAM: wax speed weight in the farm team set to 2
+  	03:02:43 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+  	03:02:43 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+  	03:02:45 TEAM: prompt pop-ups off on this alt (3D is off)
+  	03:08:04 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+  	03:12:28 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.3500000000
+ S logs:	nil
