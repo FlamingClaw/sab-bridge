@@ -1,0 +1,77 @@
+#1798323537541 FlamedYou2 OK in 0.00s
+==	FlamedYou2	role	alt	cash	nil	FNprice	4.88e+28	mode	best only: firenoodles, campfire on | Derby waxes 1/12	waxing	24	24	full	false	fill	22	9	150	boost	0	mempull	0
+stations	nilx24
+attrs	PourFull=true PourEnd=1798330045.2022786 PourOwner=5507762954 PourId=52d19fdf62ee HasSquishy=true Helpers=8027318236,8024437793,4893404409 Unlocked=true PourLong=true
+CH	16:00:06 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+CH	16:00:02 TEAM CAMPFIRE: sat at island 1's fire (+200% cash)
+FN lines	2
+TL	15:34:38 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+luck	nil	nil	nil
+
+#1798323537541 Lightning_God121 OK in 0.00s
+==	Lightning_God121	role	alt	cash	nil	FNprice	4.88e+28	mode	best only: firenoodles, campfire on | Derby waxes 3/12	waxing	24	24	full	false	fill	42	24	150	boost	0	mempull	0
+stations	nilx24
+attrs	PourFull=true PourEnd=1798337936.8319092 PourOwner=720728579 PourId=f36e4d8c940b HasSquishy=true Helpers=4893404409,8027318236,471277440 Unlocked=true PourLong=true
+CH	16:00:14 TEAM CAMPFIRE: sat at island 1's fire (+300% cash)
+CH	16:00:07 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+CH	15:54:13 INDEX: Fire Noodles Butter (Golden) is in your Index now
+CH	15:50:45 wax done on station 23: Fire Noodles Butter, no glaze (stack 150/150)
+FN lines	4
+TL	15:36:00 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+luck	nil	nil	nil
+
+#1798323537541 PINKYSAYSG OK in 0.00s
+==	PINKYSAYSG	role	alt	cash	nil	FNprice	4.88e+28	mode	best only: firenoodles, campfire on | Derby waxes 0/12	waxing	24	24	full	false	fill	34	17	150	boost	0	mempull	0
+stations	nilx24
+attrs	PourFull=true PourEnd=1798332859.2393155 PourOwner=4893404409 PourId=3bf4e8a3cf17 HasSquishy=true Helpers=8024437793,5507762954,8027318236 Unlocked=true PourLong=true
+CH	16:00:03 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+CH	16:00:02 TEAM CAMPFIRE: sat at island 1's fire (+150% cash)
+CH	15:54:23 WAXED Fire Noodles Butter #38 at 23 via zap
+FN lines	3
+TL	15:36:02 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+luck	nil	nil	nil
+
+#1798323537541 Trashgame6o9o OK in 0.00s
+==	Trashgame6o9o	role	alt	cash	nil	FNprice	4.88e+28	mode	best only: firenoodles, campfire on | Derby waxes 3/12	waxing	24	24	full	false	fill	35	17	150	boost	0	mempull	0
+stations	nilx24
+attrs	PourFull=true PourEnd=1798331530.8689456 PourOwner=8027318236 PourId=0c52eb642828 HasSquishy=true Helpers=471277440,8024437793,5507762954 Unlocked=true PourLong=true
+CH	16:18:11 GLAZED! Fire Noodles Butter on station 10 finished glazed (43 glazed now: Golden 39, Choco 4)
+CH	16:18:08 INDEX: Fire Noodles Butter (Golden) is in your Index now
+CH	16:14:37 wax done on station 8: Fire Noodles Butter, no glaze (stack 150/150)
+CH	16:00:03 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+CH	16:00:03 TEAM CAMPFIRE: sat at island 1's fire (+250% cash)
+CH	15:48:26 WAXED Fire Noodles Butter #39 at 19 via zap
+CH	15:48:23 wax done on station 19: Fire Noodles Butter, no glaze (stack 150/150)
+FN lines	7
+TL	15:36:01 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+luck	nil	nil	nil
+
+#1798323537541 o_oFlame3 OK in 0.00s
+==	o_oFlame3	role	main	cash	nil	FNprice	4.88e+28	mode	farming here: rolling for firenoodles (1 of my stations free) | Derby waxes 6/6	waxing	22	24	full	nil	fill	107	90	150	boost	0	mempull	4
+stations	nilx24
+attrs	PourFull=true PourEnd=1798324865.9992876 PourOwner=471277440 PourId=af2cb20e05db HasSquishy=true Helpers=4893404409,8024437793,8027318236 Unlocked=true PourLong=true
+CH	16:18:32 wax done on station 12: Fire Noodles Butter, no glaze (stack 150/150)
+CH	16:18:29 INDEX: Fire Noodles Butter (Brûlée) is in your Index now
+CH	16:16:38 WAXED Fire Noodles Butter #113 at 7 via hold
+CH	16:16:36 BOUGHT Fire Noodles Butter for $0 via zap
+CH	16:16:30 wax done on station 14: Fire Noodles Butter, no glaze (stack 150/150)
+CH	16:16:27 INDEX: Fire Noodles Butter (Golden) is in your Index now
+CH	16:11:21 WAXED Fire Noodles Butter #111 at 15 via zap
+CH	16:09:59 wax done on station 15: Fire Noodles Butter, no glaze (stack 150/150)
+FN lines	14
+TL	15:36:00 TEAM DERBY: 6 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+luck	nil	nil	nil
+
+#1798323537541 trashgame6o9 OK in 0.00s
+==	trashgame6o9	role	alt	cash	nil	FNprice	4.88e+28	mode	best only: firenoodles, campfire on | Derby waxes 1/12	waxing	24	24	full	false	fill	37	18	150	boost	0	mempull	0
+stations	nilx24
+attrs	PourFull=true PourEnd=1798332613.2763524 PourOwner=8024437793 PourId=faecf1bbb383 HasSquishy=true Helpers=471277440,720728579,4893404409 Unlocked=true PourLong=true
+CH	16:00:06 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+CH	16:00:02 TEAM CAMPFIRE: sat at island 1's fire (+100% cash)
+CH	15:54:15 INDEX: Fire Noodles Butter (Choco) is in your Index now
+CH	15:42:59 WAXED Fire Noodles Butter #41 at 9 via hold
+CH	15:42:56 GLAZED! Fire Noodles Butter on station 9 finished glazed (52 glazed now: Golden 39, Brûlée 3, Choco 10)
+CH	15:42:53 INDEX: Fire Noodles Butter (Choco) is in your Index now
+FN lines	6
+TL	15:36:01 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+luck	nil	nil	nil
