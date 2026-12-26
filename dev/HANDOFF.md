@@ -697,3 +697,11 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Tests 979 pass. Simulation dev/build/dwsim: `NF=1 texlua sim.lua new.lua 60 1` (NF = without the first-place goal).
 - 18:32 decision: off (first place by ~8,000 without it). User: no Finish Wax from Guild Points, no phone alerts for now.
 - OPEN (old, not from v109): during the daily stack/rare quests every rarity is ticked; with all stations busy the pad waits 60 s ("the pad was stuck") a few times per alt. Not fixed, told the user.
+
+## Dec 25 19:20 - team v110 (d2a9e04) live on all six
+- FIXED (user 18:43 "fix everything"): (1) since v101 T.derbyPull asked T.rollWanted with full hands too: a held butter + a ticked one on the pad = no pull for up to 60 s (PINKYSAYSG 36% of its time blocked, 26.8 rolls/min). T.rollWanted(holding): with full hands only a Limited stops the pulls, or a best butter for 8 s when somebody can take the held one.
+  (2) quest butters are no longer bought / waited for with every station busy (T.indexMisses: the index ones still are). (3) guild stack quests wax only rarities up to Legendary and only as many as missing (T.questShort); a rare quest gets none: a finished BEST butter counts for it (seen live 19:14:11 -> rare 3 to 2). (4) a rare quest's freed slots are cleared of lesser butters (before: it could block itself until the reset).
+- After: all alts 45-46 rolls/min, 0% blocked. Switches: SAB_TEAM_PADFIX=false, SAB_TEAM_QUESTSLOW=true. Tests 1008 pass.
+- The 10:20-11:10 slowdown of Dec 25 (6-8 pulls/min on all) fits (1): every stack full, every station busy. Not proven.
+- FOUND, not changed: the main's Auto Roll gives 17-18 rolls/min with its stations full, the alts' lever pulls 45-46.
+- Derby 19:16: Dawg 324,024, LOHO 322,784. v109 rule still off (first by ~14,000 without it).

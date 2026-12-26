@@ -4565,6 +4565,140 @@ S.derby_wax_quest_butter = dw(function()
   expect((W.T.freeStations()) == 0 and W.T.freeFor("CroissantButter") == 0 and W.T.freeFor("PizzaButter") == 4, "closed to the best one only")
 end)
 
+-- v110 (the user, Dec 25 18:43): a quest's butter blocked hands, pad and pulls of a full alt with every station busy
+S.v110_hold_rolls_over = dw(function()
+  local W = dwAlt({ busy = 24, held = "CroissantButter", pad = "CroissantButter" })
+  local T = W.T
+  W.CFG.Targets.croissant = true
+  expect(T.rollWanted() == "CroissantButter", "hands empty: the best one on the pad is waited for")
+  expect(T.rollWanted(true) == nil, "hands full, nobody with room: rolled over")
+  GENV.SAB_TEAM_PADFIX = false
+  expect(T.rollWanted(true) == "CroissantButter", "switched off: as in v101")
+  GENV.SAB_TEAM_PADFIX = nil
+  -- somebody has room: a moment for it
+  local W2 = dwAlt({ busy = 24, held = "CroissantButter", pad = "CroissantButter", peers = { { name = "o_oFlame3", role = "main", free = 3, fill = 174 } } })
+  W2.CFG.Targets.croissant = true
+  W2.T.unstick.pad, W2.T.unstick.padSince = "CroissantButter", CLOCK
+  expect(W2.T.rollWanted(true) == "CroissantButter", "the main has room: 8 s for handing over")
+  CLOCK = CLOCK + 9
+  expect(W2.T.rollWanted(true) == nil, "not longer")
+  -- a Limited is never rolled away
+  local W3 = dwAlt({ busy = 24, held = "CroissantButter", pad = "PecanPieButter" })
+  expect(W3.T.rollWanted(true) == "PecanPieButter" and W3.T.rollWanted() == "PecanPieButter", "a Limited stops them always")
+end)
+S.v110_no_station = dw(function()
+  local W = dwAlt({ busy = 24, pad = "PizzaButter" })
+  W.CFG.Targets.pizza = true
+  expect(W.T.rollWanted() == nil, "a lesser one and no station: rolled past at once")
+  W.CFG.Targets.croissant = true
+  local bought = W.T.padFlow()
+  expect(bought == false and not W.me:GetAttribute("SquishyEquipped"), "and not bought to be held")
+  local W2 = dwAlt({ busy = 23, pad = "PizzaButter" })
+  W2.CFG.Targets.pizza = true
+  expect(W2.T.rollWanted() == "PizzaButter", "a station free: waited for")
+  -- set-aside stations are open to it
+  local W3 = dwAlt({ busy = 20, sw = 6, pad = "PizzaButter" })
+  dwTick(W3) dwTick(W3, 6)
+  W3.CFG.Targets.pizza = true
+  expect((W3.T.freeStations()) == 0 and W3.T.rollWanted() == "PizzaButter", "one set aside counts")
+  -- what its index still misses is kept
+  local W4 = dwAlt({ busy = 24, pad = "PizzaButter" })
+  W4.SAB.IX = W4.SAB.IX or {}
+  W4.SAB.IX.need = { pizza = true } W4.SAB.IX.want = function(k) return k == "pizza" end
+  expect(W4.T.rollWanted() == "PizzaButter", "one its index misses: waited for as before")
+end)
+S.v110_quest_quick = dw(function()
+  local function quest(o, want, rank)
+    local W = dwAlt(o)
+    W.T.bestFill()
+    W.T.qs.stored, W.T.qs.want, W.T.qs.rank = want, want, rank or 1
+    dwTick(W)
+    return W
+  end
+  local slow = { "boba", "peach", "ube" } -- (this mock's pizza waxes in 650 s)
+  local function anySlow(W) for _, k in ipairs(slow) do if W.CFG.Targets[k] then return k end end return nil end
+  local W = quest({ busy = 20 }, 3)
+  expect(W.CFG.Targets.spicy == true and W.CFG.WaxOk.spicy == true and W.CFG.Targets.cake == true, "3 to stack, 4 stations: the quick ones")
+  expect(anySlow(W) == nil, "none that waxes for hours (" .. tostring(anySlow(W)) .. ")")
+  expect(W.CFG.Targets.croissant == true and W.CFG.WaxOk.croissant == true, "the best one as ever")
+  -- enough on the way: no more
+  local ws = dwStations(W)
+  for i = 1, 3 do dwPut(ws, "SpicyButter", "q" .. i):SetAttribute("PourEnd", TIME + 280) end
+  dwTick(W, 6)
+  expect(W.T.questShort() == 0 and not W.CFG.Targets.spicy, "3 on the way: no fourth")
+  -- the best ones about to finish count, those with hours to go do not
+  local W2 = dwAlt({ busy = 0 })
+  local w2 = dwStations(W2)
+  W2.T.qs.stored, W2.T.qs.want, W2.T.qs.rank = 5, 5, 1
+  for i = 1, 2 do dwPut(w2, "CroissantButter", "b" .. i):SetAttribute("PourEnd", TIME + 600) end
+  for i = 3, 9 do dwPut(w2, "CroissantButter", "b" .. i):SetAttribute("PourEnd", TIME + 9000) end
+  expect(W2.T.questShort() == 3, "5 wanted, 2 best ones done in 10 min: 3 short (" .. W2.T.questShort() .. ")")
+  -- a rare quest: nothing extra
+  local W3 = quest({ busy = 20 }, 3, 13)
+  expect(not W3.CFG.Targets.spicy and anySlow(W3) == nil and W3.CFG.Targets.croissant == true, "rare: the best ones fill it")
+  -- no station: nothing extra
+  local W4 = quest({ busy = 24 }, 3)
+  expect(not W4.CFG.Targets.spicy and anySlow(W4) == nil, "every station busy: none")
+  -- one in hand with its station still free is placed, without one let go
+  local W5 = quest({ busy = 23, held = "SpicyButter" }, 1)
+  expect(W5.CFG.Targets.spicy == true and W5.CFG.WaxOk.spicy == true, "in hand: placed")
+  local W6 = quest({ busy = 24, held = "SpicyButter" }, 1)
+  expect(not W6.CFG.Targets.spicy, "in hand, no station: not held")
+  GENV.SAB_TEAM_QUESTSLOW = true
+  local W7 = dwAlt({ busy = 20 })
+  GENV.SAB_TEAM_QUESTSLOW = true
+  W7.T.bestFill() W7.T.qs.stored, W7.T.qs.want, W7.T.qs.rank = 3, 3, 1
+  dwTick(W7)
+  expect(anySlow(W7) ~= nil, "the old way by its switch")
+  GENV.SAB_TEAM_QUESTSLOW = nil
+end)
+
+local function realWant(W) -- CHURN's own IX.want (SAB_Farm_readable.lua:3900, Best = 0)
+  W.SAB.IX.need = W.SAB.IX.need or {}
+  W.SAB.IX.want = function(k) if W.CFG.Targets[k] then return true end return W.CFG.AutoIndex == true and W.SAB.IX.need[k] == true end
+end
+S.v110_real_want = dw(function()
+  local W = dwAlt({ busy = 24, pad = "PizzaButter" }) realWant(W)
+  W.CFG.Targets.pizza = true
+  expect(W.T.rollWanted() == nil, "A1 real IX.want: lesser, no station: rolled past")
+  local b = W.T.padFlow()
+  expect(not b and not W.me:GetAttribute("SquishyEquipped"), "A2 real IX.want: not bought to be held")
+  local W2 = dwAlt({ busy = 24, pad = "PizzaButter" }) realWant(W2) W2.SAB.IX.need.pizza = true
+  expect(W2.T.rollWanted() == "PizzaButter", "A3 index one kept")
+end)
+S.v110_grace = dw(function()
+  local W = dwAlt({ busy = 24, held = "CroissantButter", pad = "CroissantButter", peers = { { name = "o_oFlame3", role = "main", free = 3, fill = 174 } } }) realWant(W)
+  W.T.bestFill() dwTick(W)
+  W.T.unstick.pad, W.T.unstick.padSince = "SpicyButter", CLOCK - 2 -- as the 6 s loop left it before this one landed
+  expect(W.T.rollWanted(true) == "CroissantButter", "B1 best just landed, main has room: waited for")
+  CLOCK = CLOCK + 9
+  expect(W.T.rollWanted(true) == nil, "B2 8 s at most")
+  local W2 = dwAlt({ busy = 24, held = "CroissantButter", pad = "CroissantButter" }) realWant(W2)
+  expect(W2.T.rollWanted(true) == nil, "B3 nobody: rolled over")
+end)
+S.v110_countdown = dw(function()
+  local W = dwAlt({ busy = 0 })
+  local w = dwStations(W)
+  W.T.qs.stored, W.T.qs.want, W.T.qs.rank = 3, 3, 1
+  for i = 1, 6 do dwPut(w, "CroissantButter", "b" .. i):SetAttribute("PourEnd", TIME - 100) end
+  W.SAB.TM = W.SAB.TM or {} W.SAB.TM.left = function() return 9000 end
+  expect(W.T.questShort() == 3, "C1 PourEnd past, 2.5 h on the countdown: still 3 short (" .. W.T.questShort() .. ")")
+end)
+S.v110_rare_slots = dw(function()
+  local st = stackOf(148, "CroissantButter")
+  st.stored = { { name = "CroissantButter", count = 5, index = 1 } }
+  for i = 1, 2 do st.entries[#st.entries + 1] = { name = "SpicyButter", glaze = "" } end
+  local W = dwAlt({ busy = 20, stack = st }) realWant(W)
+  W.rem:FindFirstChild("EditStack")._invoke = function(what, a)
+    if what == "Store" then table.remove(st.entries, a.index) return { ok = true } end
+    return { state = st }
+  end
+  W.T.bestFill() W.T.full = true
+  W.T.clan.inClan, W.T.clan.left, W.T.clan.rareRar = true, { rare = 2 }, "Bakery"
+  for i = 1, 5 do W.T.questSlots() CLOCK = CLOCK + 31 end
+  expect(150 - #st.entries >= 2, "D1 rare quest wants 2, its slots hold Legendaries: empty slots " .. (150 - #st.entries) .. ", stored " .. W.T.qs.stored)
+end)
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
