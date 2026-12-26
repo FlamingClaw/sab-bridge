@@ -1,8 +1,5 @@
---id:1798324089022
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local function g() local v=R:InvokeServer("state") return v.data.gw.derby end
-local names={} for _,p in ipairs(game.Players:GetPlayers()) do names[tostring(p.UserId)]=p.Name end
-local d=g() local a={} for _,p in ipairs(d.points or {}) do a[tostring(p.u)]=p end local t=os.clock() if not B.x then print("raw",(h:JSONEncode(d.points[1])):sub(1,300)) end
-task.wait(100) local e=g() local m=(os.clock()-t)/60
-for _,p in ipairs(e.points or {}) do local o=a[tostring(p.u)] if o and names[tostring(p.u)] then local s=names[tostring(p.u)]..": " for k,v in pairs(p) do if type(v)=="table" then for kk,vv in pairs(v) do local ov=type(o[k])=="table" and o[k][kk] or 0 if tonumber(vv) and vv~=ov then s=s..kk.."="..("%.1f"):format((vv-ov)/m).." " end end elseif tonumber(v) and k~="u" and v~=o[k] then s=s..k.."="..("%.1f"):format((v-(o[k] or 0))/m).." " end end print(s) end end print("per minute over",m)
+--id:1798324196679
+--to:o_oFlame3,FlamedYou2
+local r=game.ReplicatedStorage.Remotes.WrappingAction local ok,st=pcall(function() return r:InvokeServer("state") end) local o={} for k,v in pairs(type(st)=="table" and st or {}) do if type(v)=="table" and k~="rows" then local q={} for a,b in pairs(v) do if type(b)=="table" then local z={} for c,d in pairs(b) do z[#z+1]=tostring(c)..":"..tostring(d) end b="{"..table.concat(z,",").."}" end q[#q+1]=tostring(a).."="..tostring(b) end v="{"..table.concat(q,";").."}" end if k~="rows" then o[#o+1]=k.."="..tostring(v) end end print(B.me,table.concat(o," "):sub(1,900))
+if B.me=="o_oFlame3" then local c={} for _,x in ipairs(st.rows or {}) do c[#c+1]=x.name:gsub("Butter$","").."/"..tostring(x.glaze).."="..x.count.."*"..tostring(x.snowflakes)..(x.last and "L" or "")..(x.best and "B" or "") end print("  rows",table.concat(c," "):sub(1,1500)) end
+local P=getgenv().SAB.PX and getgenv().SAB.PX.data() local n={} for id,p in pairs(P and P.pets or {}) do local nm=tostring(p.name or p.n or p.pet) if nm=="Reindeer" then n[#n+1]=tostring(p.size or p.s or p.tier) end end print("  reindeer",#n,table.concat(n,",")) 
