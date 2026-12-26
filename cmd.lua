@@ -1,3 +1,3 @@
---id:1798320622148
+--id:1798320649344
 --to:all
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local a={} for k,v in pairs(LP:GetAttributes()) do if (k:find("Boost") or k:find("Potion") or k:find("Until") or k:find("Luck")) and v~=0 and v~="" and v~=false then a[#a+1]=k.."="..tostring(v):sub(1,24) end end table.sort(a) print(B.me,table.concat(a," "):sub(1,700)) print("   first log",tostring(T.log[1]):sub(1,80)) for _,l in ipairs(T.log) do local x=tostring(l) if x:lower():find("potion") or x:lower():find("boost") or x:find("new tier") then print("   ",x:sub(1,150)) end end
+local ok,s=pcall(readfile,"SAB/stats/"..B.me..".csv") local L=s:split("\n") print(B.me,"HEADER",L[1]) for i=2,#L do local t=tonumber(L[i]:match("^(%d+)")) if t and t>1798281600 then print(B.me,os.date("%H:%M",t),L[i]) end end
