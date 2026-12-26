@@ -1,0 +1,29 @@
+#1798324580603 FlamedYou2 OK in 0.00s
+FlamedYou2	pads	469	best	4	leg	136
+FlamedYou2	observers off
+
+#1798324580603 Lightning_God121 OK in 0.00s
+Lightning_God121	pads	425	best	3	leg	149
+Lightning_God121	observers off
+
+#1798324580603 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	elephant off 13 times, 41 s of 1152
+  hs	FlamedYou2	0	of	2
+  hs	Trashgame6o9o	2	of	7
+  hs	trashgame6o9	3	of	3
+  hs	Lightning_God121	12	of	14
+  hs	o_oFlame3	9	of	20
+PINKYSAYSG	pads	489	best	1	leg	137
+PINKYSAYSG	observers off
+
+#1798324580603 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pads	460	best	8	leg	139
+Trashgame6o9o	observers off
+
+#1798324580603 o_oFlame3 OK in 0.00s
+o_oFlame3	pads	390	best	7	leg	101
+o_oFlame3	observers off
+
+#1798324580603 trashgame6o9 OK in 0.00s
+trashgame6o9	pads	468	best	8	leg	128
+trashgame6o9	observers off
