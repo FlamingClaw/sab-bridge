@@ -1,6 +1,8 @@
---id:1798286442621
+--id:1798286450747
 --to:o_oFlame3
 local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+local function g() local v=R:InvokeServer("state") return v.data.gw.derby end
+local names={} for _,p in ipairs(game.Players:GetPlayers()) do names[tostring(p.UserId)]=p.Name end
+local d=g() local a={} for _,p in ipairs(d.points or {}) do a[tostring(p.u)]=p end local t=os.clock() if not B.x then print("raw",(h:JSONEncode(d.points[1])):sub(1,300)) end
+task.wait(100) local e=g() local m=(os.clock()-t)/60
+for _,p in ipairs(e.points or {}) do local o=a[tostring(p.u)] if o and names[tostring(p.u)] then local s=names[tostring(p.u)]..": " for k,v in pairs(p) do if type(v)=="table" then for kk,vv in pairs(v) do local ov=type(o[k])=="table" and o[k][kk] or 0 if tonumber(vv) and vv~=ov then s=s..kk.."="..("%.1f"):format((vv-ov)/m).." " end end elseif tonumber(v) and k~="u" and v~=o[k] then s=s..k.."="..("%.1f"):format((v-(o[k] or 0))/m).." " end end print(s) end end print("per minute over",m)
