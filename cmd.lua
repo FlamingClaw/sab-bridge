@@ -1,7 +1,6 @@
---id:1798283222762
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local now=workspace:GetServerTimeNow()
-local l={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" if n:find("FrostedAnimal") then l[#l+1]=math.floor((S.TM.left and S.TM.left(st) or ((st:GetAttribute("PourEnd") or 0)-now))/60) end end end table.sort(l)
-local si=require(game.ReplicatedStorage.Modules.SquishyInfo)[T.BESTNAME or "FrostedAnimalCookieButter"]
-local cash=S.S.cash local ls=LP:FindFirstChild("leaderstats") print(B.me,os.date("%H:%M:%S"),"best waxing",#l,"min left:",table.concat(l,","),"| cash",tostring(LP:GetAttribute("Cash") or LP:GetAttribute("Money") or (ls and ls:GetChildren()[1] and ls:GetChildren()[1].Value)),"inc",("%.3g"):format(LP:GetAttribute("IncomePerSecond") or 0),"best price",("%.3g"):format(si and si.price or 0))
-for i=1,#T.log do local x=tostring(T.log[i]) if x:find("CAMPFIRE") or x:find("not back") then print("   ",x:sub(1,120)) end end
+--id:1798283237142
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
