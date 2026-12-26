@@ -1,5 +1,6 @@
---id:1798286660546
+--id:1798316159137
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local now=workspace:GetServerTimeNow() local a,b={},{}
-for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local l=math.floor(S.TM.left and S.TM.left(st) or ((st:GetAttribute("PourEnd") or 0)-now)) local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end if n:find("FrostedAnimal") then b[#b+1]=math.floor(l/60) else a[#a+1]=n:gsub("Butter","").." "..l.."s h"..h..(st:GetAttribute("PourLong") and "L" or "").." e"..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end end table.sort(b)
-print(B.me,os.date("%H:%M:%S"),"team",tostring(S.TM.cur),"wax speed",tostring(LP:GetAttribute("PetWaxSpeed")),"long",tostring(LP:GetAttribute("PetLongWax")),"soc",tostring(LP:GetAttribute("PetSocialWax")),"roll",tostring(LP:GetAttribute("PetRollSpeed")),"|",table.concat(a,"; "),"| best min:",table.concat(b,","))
+local G=getgenv() local T,S,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
+if not T then print(B.me,"no team yet") return end
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"srv",T.serverKind(),"run",tostring(S.S.running),"up",math.floor(workspace.DistributedGameTime/60).."m","wax",LP:GetAttribute("WaxingCount"),"/",LP:GetAttribute("WaxStations"),"stack",T.fill.best.."/"..T.fill.cap,"held",tostring(LP:GetAttribute("SquishyEquipped")),"pulls",T.dp.pulls,"fps",tostring(S.PF.fps),"mem",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"$/s",("%.3g"):format(LP:GetAttribute("IncomePerSecond") or 0),"off",tostring(T.off.on),"|",tostring(T.mode):sub(1,90))
+for _,l in ipairs(T.log) do if l:lower():find("error") then print("   ERR",l:sub(1,150)) end end
