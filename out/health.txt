@@ -1,23 +1,23 @@
-SAB HEALTH t=1798321029 Sat 15:37 by o_oFlame3 team v113
+SAB HEALTH t=1798321933 Sat 15:52 by o_oFlame3 team v113
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     72.5Oc 100/150 24/24  0  b14     -   15  716
-FlamedYou2     436Sp  22/150 24/24  0  b13 2.73K   15  546
-Lightning_God  219Sp  41/150 24/24  0  b20     -   15  538
-trashgame6o9   229Sp  36/150 24/24  0  b23     -   15  733
-PINKYSAYSG     169Sp  33/150 24/24  0  b19     -   15  537
-Trashgame6o9o   70Sp  34/150 24/24  0  b20     -   15  510
+o_oFlame3     65.8Oc 100/150 24/24  0  b14 1.79K   15  756
+FlamedYou2     380Sp  22/150 24/24  0  b13 2.68K   15  572
+Lightning_God  210Sp  42/150 24/24  0  b20 2.62K   15  532
+trashgame6o9   216Sp  37/150 24/24  0  b23 2.71K   15  625
+PINKYSAYSG     147Sp  33/150 24/24  0  b19 2.73K   16  654
+Trashgame6o9o 64.1Sp  35/150 24/24  0  b20 2.65K   15  511
 
-o_oFlame3: campfire | Derby waxes 0/6
-FlamedYou2: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 22h: income x4.4, -139 best (+33 glazed), guild XP 1503/h
-Lightning_God121: holding the FireNoodlesButter (no station free anywhere) - rolling on
-trashgame6o9: holding the FireNoodlesButter (no station free anywhere) - rolling on
-PINKYSAYSG: holding the FireNoodlesButter (no station free anywhere) - rolling on
-Trashgame6o9o: holding the FireNoodlesButter (no station free anywhere) - rolling on
+o_oFlame3: campfire | Derby waxes 4/6 | last 22h: income x27.7, -53 best (-11 glazed), guild XP 1490/h
+FlamedYou2: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 22h: income x3.83, -139 best (+33 glazed), guild XP 1492/h
+Lightning_God121: best only: firenoodles, campfire on | Derby waxes 2/12 | last 22h: income x9.63, -121 best (+33 glazed), guild XP 1481/h
+trashgame6o9: best only: firenoodles, campfire on | Derby waxes 0/12 | last 22h: income x7.6, -128 best (+29 glazed), guild XP 1481/h
+PINKYSAYSG: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 22h: income x7.13, -130 best (+28 glazed), guild XP 1481/h
+Trashgame6o9o: best only: firenoodles, campfire on | Derby waxes 0/12 | last 22h: income x6.17, -132 best (+29 glazed), guild XP 1481/h
 
-in 23m: campfire + Cotton Candy (25% off Butters)
-in 2h22: daily reset
+in 8m: campfire + Cotton Candy (25% off Butters)
+in 2h07: daily reset
 in 3d2h: Christmas pass quests end
 in 3d10h: last claims of the Christmas pass
 in 4d3h: admin show + game update: the servers restart, rejoin by hand
