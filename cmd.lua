@@ -1,5 +1,5 @@
---id:1798322024164
---to:Trashgame6o9o
+--id:1798322046191
+--to:Lightning_God121,trashgame6o9,FlamedYou2,PINKYSAYSG,o_oFlame3
 -- one time, by hand (user Dec 26 15:42): buy ONE Free Finish Wax with guild points, use it on the longest wax
 local G=getgenv() local T,LP=G.SAB_TEAM,game.Players.LocalPlayer local S=G.SAB.S local r=game.ReplicatedStorage.Remotes.ClanRequest
 if G.SAB_FW1226=="used" or (G.SAB_FW1226 and B.me~="Lightning_God121") then print(B.me,"already done:",G.SAB_FW1226) return end
