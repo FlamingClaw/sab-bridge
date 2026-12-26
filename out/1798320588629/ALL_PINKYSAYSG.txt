@@ -1,0 +1,41 @@
+#1798320588629 FlamedYou2 OK in 0.00s
+FlamedYou2	WORN	Huge Capybara, Huge Eagle, Huge StarWhale	| SOCIAL	nil	derbyPull	true
+FlamedYou2	PRES n	1	butters	1	snow	1305 Snowflakes, saving for GoldenPull5 (1305/1700)	xmasAt	0	clock	44817.51740249997
+FlamedYou2	INDEXWANT	IceCupButter=false TornadoPotatoButter=false CheesyPretzelButter=false TteokbokkiButter=false FireNoodlesButter=false
+FlamedYou2	LOG	80	
+FlamedYou2	PRESATTR	PresentsToday=0 SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":true} SavedBoosts=potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1 GoldenPulls=0
+
+#1798320588629 Lightning_God121 OK in 0.00s
+Lightning_God121	WORN	Huge Eagle, Huge Elephant, Huge StarWhale	| SOCIAL	Elephant	derbyPull	true
+Lightning_God121	PRES n	1	butters	1	snow	1330 Snowflakes, saving for GoldenPull5 (1330/1700)	xmasAt	0	clock	44865.364759599965
+Lightning_God121	INDEXWANT	IceCupButter=false TornadoPotatoButter=false CheesyPretzelButter=false TteokbokkiButter=false FireNoodlesButter=false
+Lightning_God121	LOG	80	14:23:44 TEAM PETS: sold 1 spare pet(s): 1x Big Swan
+Lightning_God121	PRESATTR	PresentsToday=0 SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Music":false,"PerformanceMode":true} SavedBoosts=potion:10:2=4,potion:15:2=10,potion:20:2=3,potion:30:2=2,potion:120:2=1 GoldenPulls=0
+
+#1798320588629 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	WORN	Huge Eagle, Huge Goldfish, Huge StarWhale	| SOCIAL	Goldfish	derbyPull	true
+PINKYSAYSG	PRES n	1	butters	1	snow	530 Snowflakes, saving for GoldenPull5 (530/1700)	xmasAt	0	clock	44860.368530999986
+PINKYSAYSG	INDEXWANT	IceCupButter=false TornadoPotatoButter=false CheesyPretzelButter=false TteokbokkiButter=false FireNoodlesButter=false
+PINKYSAYSG	LOG	80	
+PINKYSAYSG	PRESATTR	PresentsToday=0 SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false} SavedBoosts=potion:10:2=4,potion:15:2=9,potion:20:2=3,potion:30:2=2,potion:120:2=1 GoldenPulls=0
+
+#1798320588629 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	WORN	Huge BobaAxolotl, Huge Eagle, Huge StarWhale	| SOCIAL	BobaAxolotl	derbyPull	true
+Trashgame6o9o	PRES n	1	butters	1	snow	505 Snowflakes, saving for GoldenPull5 (505/1700)	xmasAt	0	clock	44868.632822000014
+Trashgame6o9o	INDEXWANT	IceCupButter=false TornadoPotatoButter=false CheesyPretzelButter=false TteokbokkiButter=false FireNoodlesButter=false
+Trashgame6o9o	LOG	73	12:57:40 TEAM PRESENTS: opened 1 - 75 Gingerbread
+Trashgame6o9o	PRESATTR	PresentsToday=0 SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":true,"Music":false} SavedBoosts=potion:10:2=3,potion:15:2=12,potion:20:2=2,potion:30:2=2,potion:120:2=1 GoldenPulls=0
+
+#1798320588629 o_oFlame3 OK in 0.00s
+o_oFlame3	WORN	Huge Capybara, Huge Capybara, Huge Eagle, Huge Kangaroo, Huge Snail, Huge Swan	| SOCIAL	nil	derbyPull	false
+o_oFlame3	PRES n	1	butters	1	snow	630 Snowflakes, saving for the decoration Snowy Pines (630/2000)	xmasAt	0	clock	44877.12037000002
+o_oFlame3	INDEXWANT	IceCupButter=false TornadoPotatoButter=false CheesyPretzelButter=false TteokbokkiButter=false FireNoodlesButter=false
+o_oFlame3	LOG	80	14:22:06 TEAM FUSE: 3 Swan -> Big Swan (copies from the team) || 14:23:04 TEAM FUSE: 3 Swan -> Big Swan (copies from the team) || 14:23:12 TEAM FUSE: 3 Big Swan -> Huge Swan (for an account's plan)
+o_oFlame3	PRESATTR	PresentsToday=0 SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"NightMode":false,"HourTimers":true,"WaxTracker":true,"ShowVipTag":true,"PerformanceMode":true,"Music":false,"Vibrations":false,"GraphicsMode":"Potato"} SavedBoosts=potion:15:2=7,potion:20:2=4,potion:30:2=2,potion:120:2=1 GoldenPulls=0
+
+#1798320588629 trashgame6o9 OK in 0.00s
+trashgame6o9	WORN	Huge Capybara, Huge Eagle, Huge StarWhale	| SOCIAL	nil	derbyPull	true
+trashgame6o9	PRES n	1	butters	1	snow	1400 Snowflakes, saving for GoldenPull5 (1400/1700)	xmasAt	0	clock	44870.73892799998
+trashgame6o9	INDEXWANT	IceCupButter=false TornadoPotatoButter=false CheesyPretzelButter=false TteokbokkiButter=false FireNoodlesButter=false
+trashgame6o9	LOG	80	
+trashgame6o9	PRESATTR	PresentsToday=0 SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"HourTimers":true,"WaxTracker":true,"PerformanceMode":true,"Music":false,"NightMode":true,"GraphicsMode":"Potato"} SavedBoosts=potion:10:2=2,potion:15:2=15,potion:20:2=4,potion:30:2=1,potion:120:2=1 GoldenPulls=0
