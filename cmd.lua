@@ -1,6 +1,5 @@
---id:1798324210373
---to:PINKYSAYSG
-local O=getgenv().PTO local now=workspace:GetServerTimeNow() print(B.me,"events",#O.ev,"waxes",#O.ord,"min",(os.time()-O.t0)/60)
-local C=PTC_FROM or 1
-for i=math.max(C,1),#O.ev do local e=O.ev[i] print(("E %.1f %s %s"):format(e[1]-O.t0,e[2],e[3])) end
-for _,q in ipairs(O.ord) do local e=O.w[q] if not e.old then local a={} for k,v in pairs(e.a) do a[#a+1]=k.."="..tostring(v) end table.sort(a) print(("W %.1f %s %s l0=%.0f L=%s h=%d th=%s lh=%s done=%s lastL=%.0f | %s"):format(e.t-O.t0,e.o,tostring(e.n),e.l0,tostring(e.L),e.h,e.th and ("%.0f"):format(e.th) or "-",e.lh and ("%.0f"):format(e.lh) or "-",e.done and ("%.0f"):format(e.done) or "run",e.lastL or 0,table.concat(a," "))) end end
+--id:1798324216976
+--to:all
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local now=workspace:GetServerTimeNow() local a,b={},{}
+for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local l=math.floor(S.TM.left and S.TM.left(st) or ((st:GetAttribute("PourEnd") or 0)-now)) local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end if n:find("FrostedAnimal") then b[#b+1]=math.floor(l/60) else a[#a+1]=n:gsub("Butter","").." "..l.."s h"..h..(st:GetAttribute("PourLong") and "L" or "").." e"..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end end table.sort(b)
+print(B.me,os.date("%H:%M:%S"),"team",tostring(S.TM.cur),"wax speed",tostring(LP:GetAttribute("PetWaxSpeed")),"long",tostring(LP:GetAttribute("PetLongWax")),"soc",tostring(LP:GetAttribute("PetSocialWax")),"roll",tostring(LP:GetAttribute("PetRollSpeed")),"|",table.concat(a,"; "),"| best min:",table.concat(b,","))
