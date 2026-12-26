@@ -1,24 +1,26 @@
---id:1798276612775
+--id:1798276626480
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local h=game:GetService("HttpService") local G=getgenv() local T=G.SAB_TEAM local LP=game.Players.LocalPlayer
-local ok,v=pcall(function() return game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") end)
-local d=ok and v and v.data or {} local gw=d.gw or {} local dd=gw.derby or {}
-print(B.me,os.time(),"mine",dd.mine,"score",dd.score,"pts",d.points,"card",gw.card and h:JSONEncode(gw.card):sub(1,700) or "nil")
-local q={} for _,x in ipairs(d.tasks and d.tasks.list or {}) do q[#q+1]=tostring(x.id or x.kind).." "..tostring(x.progress).."/"..tostring(x.goal)..(x.done and " DONE" or "").." ["..tostring(x.desc).."]" end
-print(B.me,"Q",table.concat(q," ; "),"bonus",tostring(d.tasks and d.tasks.bonus),"resets",d.tasks and d.tasks.resetsAt)
-if T then
-print(B.me,"left",h:JSONEncode(T.clan.left),"rareRar",tostring(T.clan.rareRar),"stored",tostring(T.qs.stored),"want",tostring(T.qs.want),"bank",tostring(T.bankT.msg),"don",T.bankT.donated,"bought",T.bankT.bought,"shopbought",T.g.bought,"save",tostring(G.SAB_TEAM_GUILDSAVE),"xpbuy",tostring(G.SAB and G.SAB.CFG and G.SAB.CFG.GuildXpBuy))
-local H=G.SAB_DERBYHIST print(B.me,"dw",tostring(T.dw.on),T.dw.why,"sw",tostring(G.SAB_TEAM_DERBYWAX),"hist",H and #H.list or "nil",H and H.ends,H and H.list[1] and H.list[1].t,H and H.list[1] and H.list[#H.list].t)
-for _,l in ipairs(T.log) do local x=tostring(l) local y=x:lower() if y:find("derby") or y:find("guild") or y:find("week") then print(B.me,"LOG",x:sub(1,170)) end end
-local ok2,b=pcall(readfile,"SAB/stats/"..LP.Name..".csv") if ok2 then local a={} for l in b:gmatch("[^\n]+") do a[#a+1]=l end print(B.me,"CSV",#a) for i=math.max(1,#a-16),#a do print(B.me,a[i]) end end
-end
-if LP.Name=="o_oFlame3" then
-local function cut(x) local o={} for k,y in pairs(x or {}) do if k~="derby" then o[tostring(k)]=y end end return o end
-print("GWREST",h:JSONEncode(cut(gw)):sub(1,3500))
-local o={} for k,y in pairs(dd) do if k~="points" then o[tostring(k)]=y end end print("DERBY",h:JSONEncode(o):sub(1,5000))
-print("POINTS",h:JSONEncode(dd.points or {}):sub(1,4000))
-print("BANK",h:JSONEncode(d.bank or {}):sub(1,4000))
-local c={} for k,y in pairs(d.clan or {}) do c[k]=type(y)=="table" and (h:JSONEncode(y)):sub(1,900) or y end print("CLAN",h:JSONEncode(c):sub(1,5000))
-local ks={} for k,y in pairs(d) do ks[#ks+1]=k..":"..type(y) end print("KEYS",table.concat(ks," "))
-print("NEWS",h:JSONEncode(d.news or {}):sub(1,2500))
-end
+local G=getgenv() local T,SAB=G.SAB_TEAM,G.SAB local LP=game.Players.LocalPlayer
+if not T then print(B.me,"no team") return end
+local function s(x) return tostring(x) end
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"PV",game.PlaceVersion,"place",game.PlaceId,"job",game.JobId:sub(1,8),"srv",T.serverKind(),"boot",G.SAB_ALT_BOOT and os.date("%H:%M:%S",G.SAB_ALT_BOOT) or "nil","ref",s(G.SAB_ALT_REF):sub(1,7),"up",math.floor(workspace.DistributedGameTime).."s","teamLoaded",math.floor(os.clock()-(T.loadedAt or 0)).."s ago")
+local pl={} for _,p in ipairs(game.Players:GetPlayers()) do pl[#pl+1]=p.Name end
+print("  players",#pl,table.concat(pl,","))
+print("  BEST",s(T.BESTNAME),s(T.BESTRAR),"gated",s(T.gated),"tierRank",s(T.tierRank),"tierNew",s(T.tierNew),"tierSoon",s(T.tierSoon()))
+local NR=G.SAB_NOROBUX or {} print("  robux n",s(NR.n),"last",s(NR.last),"watch",s(NR.on),"err",s(NR.err))
+pcall(function() if setthreadidentity then setthreadidentity(8) end end)
+pcall(function() local g=game:GetService("CoreGui"):FindFirstChild("PurchasePromptApp") local n=g and #g:GetDescendants() or -1 print("  purchaseApp",g and s(g.Enabled) or "none","desc",n) end)
+pcall(function() local g=game:GetService("CoreGui"):FindFirstChild("RobloxPromptGui") local o=g and g:FindFirstChild("promptOverlay") local e=o and o:FindFirstChild("ErrorPrompt") print("  errorPrompt",s(e and e.Visible)) end)
+local L={} for k,v in pairs(LP:GetAttributes()) do local v2=s(v) if #v2>90 then v2=v2:sub(1,90).."~" end
+ if k:find("Present") or k:find("Wrap") or k:find("Dice") or k:find("Snow") or k:find("Advent") or k:find("Pass") or k:find("Boost") or k:find("Daily") or k:find("Gift") or k:find("Golden") or k:find("Ready") or k:find("Claim") or k:find("Elf") or k:find("Saved") or k:find("Card") or k=="SquishyEquipped" or k:find("Starter") or k:find("Lucky") then L[#L+1]=k.."="..v2 end end table.sort(L)
+print("  ATTR",table.concat(L," ; "))
+local P=T.pass or {} print("  pass live",s(P.live),"rank",s(P.rank),"pts",s(P.points),"open",s(P.open),"| adv",s(T.adv and T.adv.msg),"| snow",s(T.snow and T.snow.msg),"bought",s(T.snow and T.snow.bought),"| x11",s(T.x11 and T.x11.msg),"rolls",s(T.x11 and T.x11.rolls),"fails",s(T.x11 and T.x11.dieFails),"| pres",s(T.pres and T.pres.n),"| boosts used",s(T.bst and T.bst.used),"| lim",s(T.lim.msg),"| popups",s(T.pops and T.pops.n),"panels",s(T.pn and T.pn.n),"| wc",s(T.wc.n),"card",s(T.clan.card and T.clan.card.week))
+-- visible big panels
+local pg=LP.PlayerGui local GS=game:GetService("GuiService")
+for _,g in ipairs(pg:GetChildren()) do if g:IsA("ScreenGui") and g.Enabled and g.Name~="MainGui" then
+ local n=0 for _,c in ipairs(g:GetChildren()) do if c:IsA("GuiObject") and c.Visible and c.AbsoluteSize.X>60 then n=n+1 end end
+ if n>0 then print("   GUI",g.Name,n) end end end
+local mg=pg:FindFirstChild("MainGui") if mg then print("  MainGui enabled",s(mg.Enabled))
+ for _,c in ipairs(mg:GetChildren()) do if c:IsA("GuiObject") and c.Visible and c.AbsoluteSize.X>150 and c.AbsoluteSize.Y>100 then
+  local t={} for _,d in ipairs(c:GetDescendants()) do if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Visible and #d.Text>1 and #t<8 then t[#t+1]=d.Text:sub(1,28) end end
+  print("   MAIN",c.Name,math.floor(c.AbsoluteSize.X).."x"..math.floor(c.AbsoluteSize.Y),table.concat(t," / "):gsub("\n"," ")) end end end
