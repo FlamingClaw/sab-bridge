@@ -1,14 +1,8 @@
---id:1798243469511
---to:FlamedYou2
--- baseline / test counters on this account: 1 s samples kept in getgenv().DWO (read only)
-local G=getgenv() local LP=game.Players.LocalPlayer local id={} 
-local r=G.SAB_TEAM.dp.pulls G.DWO={id=id,t0=os.time(),ids={},p0=r,rolls0=LP:GetAttribute("Rolls") or 0,glz=0,n=0,held={},log={}}
-local O=G.DWO task.spawn(function() while G.DWO and G.DWO.id==id and os.time()-O.t0<5400 do local T,S=G.SAB_TEAM,G.SAB
- O.n=O.n+1 if S.TM.cur==S.CFG.TeamGlaze then O.glz=O.glz+1 end local h=LP:GetAttribute("SquishyEquipped") if h and h~="" then O.held[h]=(O.held[h] or 0)+1 end
- for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local p=st:GetAttribute("HasSquishy") and st:GetAttribute("PourId") if p then local e=O.ids[p] if not e then local nm for _,c in ipairs(st.SquishyPlaceHolder:GetChildren()) do if c:IsA("Model") then nm=c.Name break end end if nm then e={n=nm,t=os.time(),st=st.Name,old=O.n<4,left0=(st:GetAttribute("PourEnd") or 0)-os.time()} O.ids[p]=e end end if e then e.last=os.time() e.long=st:GetAttribute("PourLong") local k=0 for x in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do k=k+1 if x=="471277440" then e.main=true end end if k>=3 and not e.full then e.full=os.time() end e.h=k end end end
- task.wait(1) end end) print(B.me,"observer on, pulls",r)
-getgenv().SAB_TEAM_DERBYWAX=6
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/d86de5b3547bcb2941267e7b429bd46b0339969f/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+--id:1798243511338
+--to:FlamedYou2,PINKYSAYSG
+local G=getgenv() local O,T,S=G.DWO,G.SAB_TEAM,G.SAB local LP=game.Players.LocalPlayer local now=os.time() local m=(now-O.t0)/60
+local free=0 local a={} for id,e in pairs(O.ids) do local k=e.n a[k]=a[k] or {placed=0,run=0,done=0,secs=0,full=0,tf=0,main=0} local x=a[k] if not e.old then x.placed=x.placed+1 end if now-e.last<=3 then x.run=x.run+1 elseif not e.old then x.done=x.done+1 x.secs=x.secs+(e.last-e.t) end if e.full and not e.old then x.full=x.full+1 x.tf=x.tf+(e.full-e.t) end if e.main and not e.old then x.main=x.main+1 end end
+print(B.me,("v%s %.1f min | pulls/min %.1f | glaze team %.0f%% | fps %s | mode %s"):format(T.version,m,(T.dp.pulls-(O.p1 or O.p0))/((now-(O.t1 or O.t0))/60),O.glz/math.max(1,O.n)*100,tostring(S.PF.fps),tostring(T.mode):sub(1,150)))
+for k,x in pairs(a) do print("   ",k,"running",x.run,"placed",x.placed,"done",x.done,x.done>0 and ("avg %.0fs"):format(x.secs/x.done) or "","3 helps",x.full,x.full>0 and ("after %.0fs"):format(x.tf/x.full) or "","main helped",x.main) end
+local h={} for k,v in pairs(O.held) do h[#h+1]=k.."="..v.."s" end print("   held:",table.concat(h," "))
+if T.dw then print("   dw:",T.dw.msg,"n",T.dw.n,"tier",T.dw.tier,"err",tostring(T.dw.err),"can",tostring(T.dw.can)) end
