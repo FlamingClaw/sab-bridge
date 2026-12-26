@@ -1,5 +1,5 @@
---id:1798244798011
---to:FlamedYou2,PINKYSAYSG
+--id:1798244833423
+--to:FlamedYou2
 local SI=require(game.ReplicatedStorage.Modules.SquishyInfo) local O=getgenv().DWO local T,S=getgenv().SAB_TEAM,getgenv().SAB local a={} local now=os.time() local mn=math.max(1,(now-O.t0)/60)
 for _,e in pairs(O.ids) do local i=SI[e.n] or {} local k=(e.n==T.BESTNAME or e.n:find("FrostedAnimal")) and "BEST" or tostring(i.rarity) a[k]=a[k] or {new=0,run=0,done=0,secs=0,help=0} local x=a[k] if not e.old then x.new=x.new+1 x.help=x.help+(e.h or 0) end if now-e.last<=3 then x.run=x.run+1 elseif not e.old then x.done=x.done+1 x.secs=x.secs+e.last-e.t end end
 local s={} for k,x in pairs(a) do s[#s+1]=("%s run %d new %d done %d%s helps %d"):format(k,x.run,x.new,x.done,x.done>0 and (" avg %ds"):format(x.secs/x.done) or "",x.help) end
