@@ -1,8 +1,4 @@
---id:1798246679810
+--id:1798246726931
 --to:PINKYSAYSG
--- does a best butter that finishes count for the rare quest? (read only, 40 min, in getgenv().QEV)
-local G=getgenv() local id={} G.QEV={id=id,log={}} local X=G.QEV
-task.spawn(function() local T,S=G.SAB_TEAM,G.SAB local run,lr,ls={},nil,nil local t0=os.time()
-while G.QEV and G.QEV.id==id and os.time()-t0<2400 do T=G.SAB_TEAM local cur={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local p=st:GetAttribute("HasSquishy") and st:GetAttribute("PourId") if p then cur[p]=run[p] or (T.waxName(st) or "?") end end
-for p,n in pairs(run) do if not cur[p] then X.log[#X.log+1]=os.date("%H:%M:%S").." finished "..n end end run=cur
-local r,s=T.clan.left.rare,T.clan.left.stack if r~=lr or s~=ls then X.log[#X.log+1]=os.date("%H:%M:%S").." quests left rare="..tostring(r).." stack="..tostring(s).." slots="..tostring(T.qs.stored) lr,ls=r,s end task.wait(1) end end) print(B.me,"watching")
+local T=getgenv().SAB_TEAM print(B.me,os.date("%H:%M:%S"),"v"..T.version,"dw",tostring(T.dw.on),T.dw.why:sub(1,110),"| left stack",tostring(T.clan.left.stack),"rare",tostring(T.clan.left.rare),tostring(T.clan.rareRar),"stored",T.qs.stored,"want",T.qs.want,"rank",T.qs.rank)
+for _,l in ipairs(T.log) do local x=tostring(l) if not x:find("pets the others") and not x:find("gift reveal") and not x:find("PETS") then print("   ",x:sub(1,165)) end end
