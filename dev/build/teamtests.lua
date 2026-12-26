@@ -3507,6 +3507,1064 @@ S.zz_tier_gate = function()
   expect(W.T.tierOpen("Dotonbori"), "off switch")
 end
 
+---------------------------------------------------------------- Derby waxes (v109, Dec 25)
+-- the user: alts "that have all best butters in stack already" may wax the lowest butter that still earns full help
+-- points on stations set aside for it, only when the Derby needs it, and never anything of it on the main
+local DWSI = {
+  CakeButter = { rarity = "Epic", price = 5e5, income = 1e-15, waxDuration = 375 },
+  SpicyButter = { rarity = "Legendary", price = 1e8, income = 1e-13, waxDuration = 1875 },
+  BlossomButter = { rarity = "Legendary", price = 1e8, income = 1e-13, waxDuration = 1875 },
+  EventTestButter = { rarity = "Legendary", price = 1, income = 1, incomeType = "MultBest", waxDuration = 1875 },
+  OldTestButter = { rarity = "Legendary", price = 1, income = 1e-13, hiddenAfter = 1, waxDuration = 1875 },
+  BobaButter = { rarity = "Mythic", price = 6e8, income = 1e-12, waxDuration = 3200 },
+  UbeButter = { rarity = "Celestial", price = 6e9, income = 1e-11, waxDuration = 5400 },
+  PeachButter = { rarity = "Divine", price = 6e10, income = 1e-10, waxDuration = 9000 },
+  GingerbreadTestButter = { rarity = "Limited", price = 1, waxDuration = 700 },
+  PizzaButter = { rarity = "Bakery", price = 1e18, income = 10, waxDuration = 650 }, -- (the best's own rarity)
+}
+local function dw(f) -- the game's wax times are in the catalogue for this test only
+  return function()
+    for n, v in pairs(DWSI) do SI[n] = v end
+    SI.CroissantButter.waxDuration = 27000
+    local ok, err = pcall(f)
+    for n in pairs(DWSI) do SI[n] = nil end
+    SI.CroissantButter.waxDuration = nil
+    if not ok then error(err, 0) end
+  end
+end
+local function dwStations(W) return W.SAB.S.plot:FindFirstChild("WaxStations") end
+-- a butter on a station of `ws` (a new one, or the busy one `st`)
+local function dwPut(ws, name, id, o)
+  o = o or {}
+  local st = o.st or new("Model", tostring(#ws:GetChildren() + 1), ws)
+  st:SetAttribute("HasSquishy", true) st:SetAttribute("PourId", id)
+  st:SetAttribute("PourLong", o.long ~= false) st:SetAttribute("PourOwner", o.owner) st:SetAttribute("Helpers", o.helpers)
+  local ph = new("Part", "SquishyPlaceHolder", st)
+  new("Model", name, ph)
+  return st
+end
+local function dwClear(st) st:SetAttribute("HasSquishy", false) st._kids = {} end
+-- a full alt in a guild, as live (it glaze-farms on its own free stations); o.sw: the switch
+local function dwAlt(o)
+  o = o or {}
+  local W = world({ best = true, altglaze = true, stations = o.stations or 24, busy = o.busy or 24, held = o.held, pad = o.pad, me = o.me,
+    cash = o.cash, stack = o.stack or stackOf(150, "CroissantButter"), mods = o.mods, seated = o.seated, noGuild = o.noGuild,
+    peers = o.peers or { { name = "o_oFlame3", role = "main", free = 0, fill = 174 }, { name = "PINKYSAYSG", free = 0, fill = 150 } } })
+  GENV.SAB_TEAM_DERBYWAX = o.sw
+  return W
+end
+local function dwTick(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.altTick() end
+local function dwCount(W, s) local n = 0 for _, l in ipairs(W.T.log) do if l:find(s, 1, true) then n = n + 1 end end return n end
+local function dwPeer(name, extra) local f = "SAB/team/" .. name .. ".txt" FS[f] = FS[f] .. "\n" .. extra end
+-- which of the cheap ones CHURN would stop on / wax now
+local function dwTargets(W) return W.CFG.Targets.spicy == true and W.CFG.Targets.blossom == true end
+local function dwNone(W)
+  for _, k in ipairs({ "cake", "spicy", "blossom", "eventtest", "oldtest", "boba", "ube", "peach", "pizza" }) do
+    if W.CFG.Targets[k] or (type(W.CFG.WaxOk) == "table" and W.CFG.WaxOk[k]) then return false, k end
+  end
+  return true
+end
+
+S.derby_wax_tiers = dw(function()
+  local T = dwAlt().T
+  local names = {}
+  for i, t in ipairs(T.DW_TIERS) do names[i] = t.rar end
+  local L = table.concat(names, ",")
+  expect(L == "Legendary,Mythic,Celestial,Divine", "fastest first, no Epic, no Limited, not the best's own rarity (" .. L .. ")")
+  local K = T.DW_TIERS[1].keys
+  expect(K.spicy == "SpicyButter" and K.blossom == "BlossomButter", "the Legendary ones")
+  expect(not K.eventtest and not K.oldtest, "none that earns by event or is out of the game")
+  expect(T.isDerbyWax("SpicyButter") and T.isDerbyWax("spicy") and not T.isDerbyWax("CakeButter") and not T.isDerbyWax("BobaButter")
+    and not T.isDerbyWax("CroissantButter") and not T.isDerbyWax("PizzaButter") and not T.isDerbyWax("GingerbreadTestButter")
+    and not T.isDerbyWax(nil) and not T.isDerbyWax(""), "isDerbyWax: the tier in use only")
+  expect(T.maybeDerbyWax("BobaButter") and T.maybeDerbyWax("UbeButter") and not T.maybeDerbyWax("PeachButter")
+    and not T.maybeDerbyWax("CroissantButter") and not T.maybeDerbyWax("CakeButter"), "what another alt may be on: up to the slowest allowed")
+  -- a butter an event names as its free one is a Limited whatever its rarity says
+  T = dwAlt({ mods = { EventConfig = { freeButter = "BlossomButter" } } }).T
+  expect(T.DW_TIERS[1].keys.spicy and not T.DW_TIERS[1].keys.blossom, "an event's free butter is never one")
+  -- the game's own limit is read
+  T = dwAlt({ mods = { ClanConfig = { help = { minSeconds = 300 } } } }).T
+  expect(T.DW_TIERS[1].rar == "Epic", "helps from 300 s on: Epic would do (" .. tostring(T.DW_TIERS[1].rar) .. ")")
+  T = dwAlt({ mods = { ClanConfig = { help = { minSeconds = 1876 } } } }).T
+  expect(T.DW_TIERS[1].rar == "Mythic", "Legendary too short: Mythic")
+  -- only what Auto Roll can stop on
+  T = dwAlt({ mods = { AutoRollRules = { tierOf = { CroissantButter = "Bakery", SpicyButter = "Legendary" }, rankOf = function() return 1 end } } }).T
+  expect(#T.DW_TIERS == 1 and not T.DW_TIERS[1].keys.blossom, "only butters Auto Roll can stop on")
+end)
+
+S.derby_wax_tier_up = dw(function()
+  local W = dwAlt({ busy = 0, sw = 8 })
+  local T, ws = W.T, dwStations(W)
+  dwTick(W)
+  local function short(n, long)
+    local st = dwPut(ws, SI[n] and n, "u" .. #ws:GetChildren(), { long = long })
+    T.derbyWaxLive() CLOCK = CLOCK + 3 T.derbyWaxCount()
+    local early = T.dw.bad
+    CLOCK = CLOCK + 3 T.derbyWaxCount()
+    return st, early
+  end
+  local _, early = short("SpicyButter", false)
+  expect(early == 0 and T.dw.bad == 1, "PourLong is looked at 5 s after it was placed, not before")
+  T.derbyWaxCount() T.derbyWaxCount()
+  expect(T.dw.bad == 1, "each one counted once")
+  short("SpicyButter", false)
+  expect(T.dw.tier == 1 and T.dw.bad == 2, "two short ones: still Legendary")
+  short("SpicyButter", true)
+  expect(T.dw.bad == 0, "one that can be helped starts the count again")
+  for _ = 1, 3 do short("BlossomButter", false) end
+  expect(T.dw.tier == 2 and dwCount(W, "too fast to be helped now - Mythic") == 1, "three in a row: Mythic from here on")
+  expect(T.isDerbyWax("BobaButter") and T.isDerbyWax("SpicyButter"), "one placed before is still one")
+  for _, st in ipairs(ws:GetChildren()) do dwClear(st) end
+  dwTick(W, 31)
+  expect(W.CFG.Targets.boba == true and not W.CFG.Targets.spicy and W.CFG.WaxOk.boba == true, "the targets are the new tier's")
+  for _ = 1, 3 do short("BobaButter", false) end
+  expect(T.dw.tier == 3, "and again")
+  for _ = 1, 4 do short("UbeButter", false) end
+  expect(T.dw.tier == 3 and not T.isDerbyWax("PeachButter"), "never past the slowest allowed (" .. T.dw.tier .. ")")
+end)
+
+S.derby_wax_off_default = dw(function()
+  local W = dwAlt({ busy = 20 })
+  dwTick(W)
+  local ok, k = dwNone(W)
+  expect(W.T.dw.n == 0 and ok, "no Derby known: none of them wanted (" .. tostring(k) .. ")")
+  local eff, real = W.T.freeStations()
+  expect(eff == 4 and real == 4 and W.T.glazeHere == true and W.CFG.WaxOk.croissant == true, "every free station is the best butter's")
+  expect(W.T.dw.can == true and W.T.dw.why == "no Derby", "it could (" .. W.T.dw.why .. ")")
+  -- the off switch, also with a Derby that needs them
+  W.T.derbyWaxNeed = function() return 5, "short" end
+  W.T.clan.derby = { endsAt = TIME + 7200, score = 5 }
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W, 31)
+  expect(W.T.dw.n == 0 and dwNone(W) and W.T.dw.why == "switched off", "SAB_TEAM_DERBYWAX = false: off")
+  GENV.SAB_TEAM_DERBYWAX = nil
+  dwTick(W, 31)
+  expect(W.T.dw.n == 5 and dwTargets(W), "no switch: the Derby decides")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W, 1)
+  expect(W.T.dw.n == 0 and dwNone(W), "switched off while on: gone with the next tick")
+end)
+
+S.derby_wax_switch_number = dw(function()
+  for _, c in ipairs({ { 5, 5 }, { 20, 8 }, { 1, 1 }, { 2.9, 2 }, { 0, 0 }, { -3, 0 }, { "4", 4 } }) do
+    local W = dwAlt({ busy = 10, sw = c[1] })
+    dwTick(W)
+    expect(W.T.dw.n == c[2] and dwTargets(W) == (c[2] > 0), ("switch %s: %s stations"):format(tostring(c[1]), tostring(W.T.dw.n)))
+  end
+  local W = dwAlt({ busy = 10, sw = 3 })
+  dwTick(W)
+  expect(W.CFG.WaxOk.spicy == true and W.CFG.WaxOk.blossom == true and W.CFG.NoWax == true, "and CHURN may wax them on a full alt")
+  expect(W.CFG.Targets.cake == nil and W.CFG.Targets.boba == nil and W.CFG.Targets.pizza == nil, "nothing but the Legendary ones")
+  expect(W.CFG.Targets.croissant == true and W.CFG.Targets.pecanpie == true, "the best and the Limiteds as before")
+  expect(W.T.mode:find("Derby waxes 0/3", 1, true) ~= nil, "mode says so (" .. tostring(W.T.mode) .. ")")
+  GENV.SAB_TEAM_DERBYWAX = 6
+  dwTick(W, 1)
+  expect(W.T.dw.n == 6, "a changed switch counts at once")
+end)
+
+S.derby_wax_only_full_stack = dw(function()
+  -- 146 in the stack and 24 waxing: full by the old count, but the 24 may still be sold or given: not here yet
+  local st = stackOf(146, "CroissantButter")
+  local W = dwAlt({ busy = 0, sw = 5, stack = st })
+  for i = 1, 24 do dwPut(dwStations(W), "CroissantButter", "c" .. i) end
+  dwTick(W)
+  expect(W.T.full == true and W.T.fill.best == 170 and W.T.fill.inStack == 146, "146 + 24 waxing: full for the best butter")
+  expect(W.T.dw.n == 0 and dwNone(W) and W.T.dw.can == false and W.T.dw.why == "stack 146/150", "but no Derby waxes (" .. W.T.dw.why .. ")")
+  for i = 147, 150 do st.entries[i] = { name = "CroissantButter", glaze = "" } end
+  dwTick(W, 61)
+  expect(W.T.dw.n == 5 and W.T.dw.can == true, "150 in it: yes")
+  -- a cheaper one in it is not a best one; a Limited (0.95x) counts as one
+  st.entries[150] = { name = "SushiButter", glaze = "" }
+  dwTick(W, 61)
+  expect(W.T.dw.n == 0 and dwNone(W), "one lesser butter in it: off at once")
+  st.entries[150] = { name = "PecanPieButter", glaze = "", limited = true }
+  dwTick(W, 61)
+  expect(W.T.dw.n == 5, "a Limited in it is fine")
+  st.capacity = 160
+  dwTick(W, 61)
+  expect(W.T.dw.n == 0, "a bigger stack to fill: off")
+  local W2 = dwAlt({ busy = 0, sw = 5, stack = stackOf(150, "SushiButter") }) -- (last week's best)
+  dwTick(W2)
+  expect(W2.T.dw.n == 0 and dwNone(W2), "full of last week's best: off (a new tier)")
+end)
+
+S.derby_wax_who = dw(function()
+  local function off(o, f, msg)
+    o.sw = 4
+    local X = dwAlt(o)
+    if f then f(X) end
+    dwTick(X)
+    expect(X.T.dw.n == 0 and dwNone(X), msg .. " (" .. tostring(X.T.dw.why) .. ")")
+  end
+  off({ busy = 5, noGuild = true }, nil, "no guild: no")
+  off({ busy = 5, stations = 11 }, nil, "11 stations: no")
+  off({ busy = 5 }, function(X) X.T.paused = true end, "wax pause: no")
+  off({ busy = 5 }, function(X) X.CFG.AutoStart = false X.SAB.S.running = false end, "the user pressed STOP: no")
+  off({ busy = 5 }, function(X) X.T.off.on = true end, "going offline: no")
+  local Y = dwAlt({ busy = 5, stations = 12, sw = 4 }) dwTick(Y)
+  expect(Y.T.dw.n == 4, "12 stations: yes")
+end)
+
+S.derby_wax_set_aside = dw(function()
+  -- 20 best ones waxing, 4 stations empty, 4 set aside: for everything about the best butter this alt has none free
+  local main = { name = "o_oFlame3", role = "main", free = 3, fill = 174 }
+  local W = dwAlt({ busy = 20, sw = 4, peers = { main } })
+  dwTick(W)
+  local eff, real = W.T.freeStations()
+  expect(eff == 0 and real == 4, "0 free, 4 real (" .. eff .. "/" .. real .. ")")
+  dwTick(W, 6)
+  expect(W.T.glazeHere == false and not W.CFG.WaxOk.croissant and W.CFG.Targets.croissant == true, "the best is not waxed here, but still kept")
+  W.T.writeMe()
+  local body = FS["SAB/team/FlamedYou2.txt"]
+  expect(body:find("\nfree=0\n", 1, true) ~= nil, "the others read free=0")
+  -- so no account sends one here
+  local M = world({ best = true, me = "o_oFlame3", held = "CroissantButter", busy = 24, peers = { { name = "FlamedYou2", free = 5 } } })
+  FS["SAB/team/FlamedYou2.txt"] = body:gsub("^t=%d+", "t=" .. TIME)
+  expect(M.T.takerFor("croissant") == nil and M.T.takerFor("sushi") == nil, "takerFor on the main: nobody")
+  M.T.heldUnstick()
+  expect(M.givenTo == nil, "nothing given to it")
+  -- 6 real, 4 aside: two for the best butter as ever
+  local W2 = dwAlt({ busy = 18, sw = 4, peers = { main } })
+  dwTick(W2) dwTick(W2, 6)
+  expect(W2.T.freeStations() == 2 and W2.T.glazeHere == true and W2.CFG.WaxOk.croissant == true and dwTargets(W2), "6 empty: 2 of them for the best butter")
+  -- the ones waxing take up the stations set aside, not more
+  for i = 1, 3 do dwPut(dwStations(W2), "SpicyButter", "s" .. i) end
+  local e2, r2 = W2.T.freeStations()
+  expect(e2 == 2 and r2 == 3, "3 of them waxing: 1 left aside, 2 for the best (" .. e2 .. "/" .. r2 .. ")")
+  -- fewer empty than wanted: they come free one by one, none is ever taken off a best butter
+  local W3 = dwAlt({ busy = 24, sw = 4, peers = { main } })
+  dwTick(W3)
+  expect(W3.T.freeStations() == 0 and dwNone(W3) and W3.T.dw.n == 4, "all busy: waits, nothing wanted yet")
+  dwStations(W3):GetChildren()[1]:SetAttribute("HasSquishy", false)
+  dwTick(W3, 6)
+  expect(dwTargets(W3) and W3.T.freeStations() == 0 and W3.T.glazeHere == false, "the first one that empties is theirs")
+end)
+
+S.derby_wax_best_to_main = dw(function()
+  local main = { name = "o_oFlame3", role = "main", free = 3, fill = 174 }
+  -- on the pad: bought and passed to the main although stations here are empty
+  local W = dwAlt({ busy = 20, sw = 4, pad = "CroissantButter", peers = { main } })
+  dwTick(W) dwTick(W, 6)
+  expect(W.T.bestPass() == true and W.me:GetAttribute("SquishyEquipped") == "CroissantButter", "a best on the pad is bought to pass on")
+  dwTick(W, 30)
+  expect(not (W.CFG.WaxOk and W.CFG.WaxOk.croissant), "not waxed on a station set aside")
+  W.T.bestPass()
+  expect(W.givenTo and W.givenTo[1] == "o_oFlame3:CroissantButter", "and goes to the main (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  -- the other two ways it gets there
+  local W2 = dwAlt({ busy = 20, sw = 4, held = "CroissantButter", peers = { main } })
+  dwTick(W2) dwTick(W2, 6)
+  W2.T.heldUnstick()
+  expect(W2.givenTo and W2.givenTo[1] == "o_oFlame3:CroissantButter", "heldUnstick: one in hand to the main")
+  local W3 = dwAlt({ busy = 20, sw = 4, pad = "CroissantButter", peers = { main } })
+  dwTick(W3) dwTick(W3, 6)
+  expect(W3.T.padFlow() == true and W3.givenTo and W3.givenTo[1] == "o_oFlame3:CroissantButter", "padFlow: bought and given to the main")
+  -- the cheap ones never move
+  local W4 = dwAlt({ busy = 20, sw = 4, pad = "SpicyButter", peers = { main, { name = "PINKYSAYSG", free = 9, fill = 150 } } })
+  dwTick(W4)
+  expect(W4.T.padFlow() == false and W4.T.bestPass() == false and W4.me:GetAttribute("SquishyEquipped") == nil, "a cheap one on the pad is CHURN's")
+  local W5 = dwAlt({ busy = 20, sw = 4, held = "SpicyButter", peers = { main, { name = "PINKYSAYSG", free = 9, fill = 150 } } })
+  dwTick(W5)
+  W5.T.bestPass()
+  expect(W5.T.heldUnstick() == false and W5.T.holdPullStep() == false and W5.givenTo == nil, "one in hand is not passed on nor pulled over")
+end)
+
+S.derby_wax_main_unchanged = dw(function()
+  -- the main with every station busy and a lesser butter in hand hands it to an alt with room, as before v109
+  local W = world({ me = "o_oFlame3", best = true, held = "SpicyButter", busy = 24, peers = { { name = "PINKYSAYSG", free = 5 } } })
+  W.T.heldUnstick()
+  expect(W.givenTo and W.givenTo[1] == "PINKYSAYSG:SpicyButter", "main: heldUnstick as it was (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+end)
+
+S.derby_wax_guard = dw(function()
+  -- between two ticks
+  local W = dwAlt({ busy = 19, sw = 4 })
+  dwTick(W) dwTick(W, 6)
+  expect(W.CFG.WaxOk.croissant == true and W.T.glazeHere == true, "5 empty, 4 aside: one best may be waxed")
+  W.T.derbyWaxGuard()
+  expect(W.CFG.WaxOk.croissant == true, "the guard leaves it while there is one")
+  local st = dwPut(dwStations(W), "CroissantButter", "b1")
+  W.T.derbyWaxGuard()
+  expect(not W.CFG.WaxOk.croissant and W.T.glazeHere == false, "it is on: no second one on a station set aside")
+  expect(W.CFG.WaxOk.spicy == true and dwTargets(W) and W.CFG.Targets.croissant == true, "the cheap ones still may, the best is still kept")
+  -- no more than n
+  for i = 1, 3 do dwPut(dwStations(W), "SpicyButter", "g" .. i) end
+  W.T.derbyWaxGuard()
+  expect(dwTargets(W), "3 of 4: one more")
+  W.me:SetAttribute("SquishyEquipped", "SpicyButter")
+  local s4 = dwPut(dwStations(W), "BlossomButter", "g4")
+  W.T.derbyWaxGuard()
+  expect(dwTargets(W), "something in hand: left as it is (never sold on the way)")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  W.T.derbyWaxGuard()
+  expect(not W.CFG.Targets.spicy and not W.CFG.Targets.blossom and W.CFG.Targets.croissant == true, "4 of 4: no more are bought")
+  -- run by itself as soon as the hands change (the hook)
+  local W2 = dwAlt({ busy = 19, sw = 4 })
+  W2.SAB.TM.waxes, W2.SAB.HX = function() return {} end, { can = function() return true end, list = function() return {} end }
+  expect(W2.T.derbyWaxHooks() == true, "hooks in")
+  dwTick(W2) dwTick(W2, 6)
+  W2.me:SetAttribute("SquishyEquipped", "CroissantButter")
+  expect(W2.CFG.WaxOk.croissant == true, "in hand: may be placed")
+  dwPut(dwStations(W2), "CroissantButter", "b1")
+  W2.me:SetAttribute("SquishyEquipped", nil)
+  expect(not W2.CFG.WaxOk.croissant, "placed: the next one may not, without waiting for a tick")
+end)
+
+S.derby_wax_no_more_than_n = dw(function()
+  local W = dwAlt({ busy = 10, sw = 3 })
+  local ws = dwStations(W)
+  dwTick(W)
+  for i = 1, 3 do
+    expect(dwTargets(W), "before number " .. i .. ": wanted")
+    dwPut(ws, i == 2 and "BlossomButter" or "SpicyButter", "n" .. i)
+    dwTick(W, 6)
+  end
+  expect(dwNone(W) and W.T.derbyWaxLive() == 3 and W.T.dw.want == false, "3 of 3 on: none wanted")
+  local eff, real = W.T.freeStations()
+  expect(eff == 11 and real == 11, "the other 11 are the best butter's")
+  dwClear(ws:GetChildren()[11])
+  dwTick(W, 6)
+  expect(W.T.derbyWaxLive() == 2 and dwTargets(W) and W.T.freeStations() == 11, "one finished: its station gets the next")
+  -- one bought meanwhile goes to a station
+  local W2 = dwAlt({ busy = 10, sw = 1, held = "SpicyButter" })
+  dwPut(dwStations(W2), "SpicyButter", "x1")
+  dwTick(W2)
+  expect(W2.CFG.Targets.spicy == true and W2.CFG.WaxOk.spicy == true, "one in hand is waxed, not sold")
+  -- none free at all: not kept
+  local W3 = dwAlt({ busy = 24, sw = 4, held = "SpicyButter" })
+  dwTick(W3)
+  expect(not W3.CFG.Targets.spicy, "no station at all for the one in hand: sold like any other")
+end)
+
+S.derby_wax_release = dw(function()
+  local W = dwAlt({ busy = 18, sw = 4 })
+  dwTick(W) dwTick(W, 6)
+  dwPut(dwStations(W), "SpicyButter", "r1") dwPut(dwStations(W), "SpicyButter", "r2")
+  dwTick(W, 6)
+  expect(W.T.freeStations() == 2, "on: 4 empty, 2 of them aside")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W, 6)
+  local eff, real = W.T.freeStations()
+  expect(W.T.dw.n == 0 and dwNone(W) and eff == 4 and real == 4, "off: every empty station is the best butter's again")
+  expect(W.T.glazeHere == true and W.CFG.WaxOk.croissant == true, "with that very tick")
+  expect(W.T.derbyWaxLive() == 2 and not W.T.mode:find("Derby waxes", 1, true), "the two on finish by themselves")
+  -- the best butter gets the set-aside stations back in the tick it goes off, not one later
+  local W1 = dwAlt({ busy = 20, sw = 4 })
+  dwTick(W1) dwTick(W1, 6)
+  expect(W1.T.glazeHere == false, "4 empty, all aside")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W1, 6) dwTick(W1, 6)
+  expect(W1.T.glazeHere == true and W1.CFG.WaxOk.croissant == true and W1.T.freeStations() == 4, "back within two ticks at most")
+  -- one in hand when it goes off still goes to a station (20 s), later ones are sold
+  local W2 = dwAlt({ busy = 18, sw = 4 })
+  dwTick(W2)
+  W2.me:SetAttribute("SquishyEquipped", "SpicyButter")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W2, 6)
+  expect(W2.CFG.Targets.spicy == true and W2.CFG.WaxOk.spicy == true, "bought before it went off: waxed")
+  expect(not W2.CFG.Targets.blossom, "but nothing else is bought any more")
+  W2.me:SetAttribute("SquishyEquipped", nil)
+  dwTick(W2, 6)
+  expect(dwNone(W2), "nothing after that")
+  W2.me:SetAttribute("SquishyEquipped", "SpicyButter")
+  dwTick(W2, 60)
+  expect(dwNone(W2), "one that turns up later is sold like any other")
+  -- the Derby over
+  local W3 = dwAlt({ busy = 18 })
+  W3.T.clan.derby = { endsAt = TIME + 100, score = 5 }
+  W3.T.derbyWaxNeed = function(dd, _, now) return now < dd.endsAt and 4 or 0, "x" end
+  dwTick(W3)
+  expect(W3.T.dw.n == 4, "on")
+  dwTick(W3, 101)
+  expect(W3.T.dw.n == 0 and dwNone(W3), "the Derby over: off")
+end)
+
+S.derby_wax_campfire_ask = dw(function()
+  local W = dwAlt({ busy = 10, sw = 4 })
+  W.T.campFirst = true
+  dwTick(W)
+  expect(dwNone(W) and W.T.dw.n == 4 and W.T.dw.want == false, "campfire: none bought")
+  expect(W.T.freeStations() == 10, "the stations stay aside")
+  W.me:SetAttribute("SquishyEquipped", "SpicyButter")
+  dwTick(W, 6)
+  expect(W.CFG.Targets.spicy == true, "one in hand is still waxed")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  W.T.campFirst = false
+  dwTick(W, 6)
+  expect(dwTargets(W), "after it: again")
+  -- a guildmate here asked for the best butter
+  local W2 = dwAlt({ busy = 10, sw = 4 })
+  dwTick(W2)
+  W2.T.clan.asks = { rows = { { id = "a1", u = 99, n = "Pal", b = "CroissantButter", here = true, left = 9000 } } }
+  dwTick(W2, 6)
+  expect(W2.T.askBest == true and dwNone(W2), "an open ask: the pad is kept for the best butter")
+  expect(W2.CFG.Targets.croissant == true, "which is still wanted")
+  W2.T.clan.asks = { rows = {} }
+  dwTick(W2, 6)
+  expect(dwTargets(W2), "answered: again")
+end)
+
+S.derby_wax_pace = dw(function()
+  -- more stations at once, fewer only after 10 min of asking for fewer
+  local W = dwAlt({ busy = 10 })
+  local T, n = W.T, 3
+  T.clan.derby = { endsAt = TIME + 7200, score = 5 }
+  T.derbyWaxNeed = function() return n, "short" end
+  dwTick(W)
+  expect(T.dw.n == 3, "on with 3")
+  n = 7 dwTick(W, 10)
+  expect(T.dw.n == 3, "looked at every 30 s")
+  dwTick(W, 21)
+  expect(T.dw.n == 7, "more: at once")
+  n = 4 dwTick(W, 31)
+  expect(T.dw.n == 7, "fewer: not yet")
+  dwTick(W, 300) expect(T.dw.n == 7, "5 min later: not yet")
+  n = 7 dwTick(W, 31) n = 4 dwTick(W, 31)
+  dwTick(W, 400) expect(T.dw.n == 7, "asked for 7 in between: the 10 min start again")
+  dwTick(W, 250) expect(T.dw.n == 4, "10 min of fewer: fewer")
+  n = 0 dwTick(W, 31)
+  expect(T.dw.n == 0, "none needed: off at once")
+  expect(dwCount(W, "TEAM DERBY: 3 of my stations wax Legendary") == 1, "said once when it goes on")
+  expect(dwCount(W, "TEAM DERBY: back to the best butter only") == 1, "and once when it goes off")
+  expect(dwCount(W, "TEAM DERBY") == 2, "nothing in between (" .. dwCount(W, "TEAM DERBY") .. ")")
+  for _ = 1, 5 do dwTick(W, 31) end
+  expect(dwCount(W, "TEAM DERBY") == 2, "nor while it stays off")
+  -- an error in the plan: off, said once, the alt goes on
+  T.derbyWaxNeed = function() error("boom") end
+  for _ = 1, 4 do dwTick(W, 31) end
+  expect(T.dw.n == 0 and dwNone(W) and dwCount(W, "boom") == 1, "an error is off and said once")
+end)
+
+S.derby_wax_glaze_team = dw(function()
+  local W = dwAlt({ busy = 0, sw = 4 })
+  local TM, ws = W.SAB.TM, dwStations(W)
+  W.SAB.HX = { can = function() return true end, list = function() return {} end }
+  TM.running = {}
+  TM.waxes = function()
+    local out = {}
+    for _, st in ipairs(ws:GetChildren()) do
+      if st:GetAttribute("HasSquishy") then out[#out + 1] = { st = st, id = st:GetAttribute("PourId"), name = st:FindFirstChild("SquishyPlaceHolder"):GetChildren()[1].Name } end
+    end
+    return out
+  end
+  W.T.derbyWaxHooks()
+  dwTick(W)
+  dwPut(ws, "CroissantButter", "c1") dwPut(ws, "SpicyButter", "s1") dwPut(ws, "CroissantButter", "c2")
+  dwTick(W, 6)
+  TM.running = { c1 = true, s1 = true, c2 = true }
+  local L = TM.waxes()
+  expect(#L == 2 and L[1].id == "c1" and L[2].id == "c2", "the glaze team sees only the best ones (" .. #L .. ")")
+  expect(TM.running.s1 == nil and TM.running.c1 and TM.running.c2, "and does not wait for the cheap one's end")
+  -- one that waxes as part of the index (not off a Derby run) before the rule ever ran is seen as ever
+  local W2 = dwAlt({ busy = 0 })
+  W2.SAB.HX = { can = function() return true end, list = function() return {} end }
+  W2.SAB.TM.waxes = function() return { { id = "s9", name = "SpicyButter" } } end
+  W2.T.derbyWaxHooks()
+  expect(#W2.SAB.TM.waxes() == 1, "nothing of ours known: CHURN's list as it is")
+end)
+
+-- helpers of the help tests: three plots of others and CHURN's HX as it is used here
+local function dwHelp(W, alts)
+  local ids, players = {}, {}
+  for i, p in ipairs(alts) do
+    local pl = W.Players:FindFirstChild(p) or new("Player", p, W.Players)
+    pl._props.UserId = 100 + i
+    players[100 + i], ids[p] = pl, 100 + i
+  end
+  W.Players._props.GetPlayerByUserId = function(_, id) return players[id] end
+  local far = new("Folder", "FarStations", nil)
+  local HX = { asked = 0, listed = 0 }
+  HX.can = function(st) HX.asked = HX.asked + 1 if st:GetAttribute("Skip") then return false end return true, players[st:GetAttribute("PourOwner")], st:GetAttribute("PourId") end
+  HX.list = function()
+    HX.listed = HX.listed + 1
+    local out = {}
+    for _, st in ipairs(far:GetChildren()) do local ok, p, id = HX.can(st, TIME) if ok then out[#out + 1] = { st = st, p = p, id = id } end end
+    return out
+  end
+  W.SAB.HX, W.SAB.TM.waxes = HX, function() return {} end
+  return HX, far, ids
+end
+local function dwIds(L) local t = {} for i, w in ipairs(L) do t[i] = tostring(w.id) end table.sort(t) return table.concat(t, ",") end
+
+S.derby_wax_main_helps = dw(function()
+  local W = dwAlt({ me = "o_oFlame3", busy = 24, peers = { { name = "FlamedYou2", free = 0 }, { name = "PINKYSAYSG", free = 0 } } })
+  local HX, far, id = dwHelp(W, { "FlamedYou2", "PINKYSAYSG", "Stranger" })
+  expect(W.T.derbyWaxHooks() == true, "hooks in")
+  local cheap = dwPut(far, "SpicyButter", "a", { owner = id.FlamedYou2 })
+  local mythic = dwPut(far, "BobaButter", "b", { owner = id.PINKYSAYSG })
+  local best = dwPut(far, "CroissantButter", "c", { owner = id.FlamedYou2 })
+  local other = dwPut(far, "SpicyButter", "d", { owner = id.Stranger })
+  local gone = dwPut(far, "SpicyButter", "e", { owner = 555 })
+  -- (the user, Dec 25 18:14: the main may take part)
+  expect((HX.can(cheap, TIME)) == true and (HX.can(mythic, TIME)) == true, "the main may help the cheap ones too")
+  local ok, p, pid = HX.can(best, TIME)
+  expect(ok == true and p and p.Name == "FlamedYou2" and pid == "c", "its best ones as ever, everything passed through")
+  expect((HX.can(other, TIME)) == true, "a stranger's Legendary as ever")
+  expect((HX.can(gone, TIME)) == true, "an owner who left: CHURN decides")
+  best:SetAttribute("Skip", true)
+  expect(HX.can(best, TIME) == false, "CHURN's own no stays a no")
+  best:SetAttribute("Skip", nil)
+  expect(dwIds(HX.list()) == "c", "but the best ones first (" .. dwIds(HX.list()) .. ")")
+  best:SetAttribute("Skip", true)
+  expect(dwIds(HX.list()) == "a,b,d,e", "then the rest (" .. dwIds(HX.list()) .. ")")
+end)
+
+S.derby_wax_alts_help_order = dw(function()
+  local W = dwAlt({ busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 0 }, { name = "PINKYSAYSG", free = 0 } } })
+  local HX, far, id = dwHelp(W, { "o_oFlame3", "PINKYSAYSG", "Stranger" })
+  W.T.derbyWaxHooks()
+  local c1 = dwPut(far, "SpicyButter", "cheap1", { owner = id.PINKYSAYSG })
+  local c2 = dwPut(far, "BlossomButter", "cheap2", { owner = id.PINKYSAYSG })
+  local b1 = dwPut(far, "CroissantButter", "best1", { owner = id.PINKYSAYSG })
+  local b2 = dwPut(far, "CroissantButter", "best2", { owner = id.Stranger })
+  local m1 = dwPut(far, "CroissantButter", "main1", { owner = id.o_oFlame3 })
+  local m2 = dwPut(far, "SushiButter", "main2", { owner = id.o_oFlame3 })
+  expect(dwIds(HX.list()) == "main1,main2", "the main's first (" .. dwIds(HX.list()) .. ")")
+  m1:SetAttribute("Skip", true) m2:SetAttribute("Skip", true)
+  expect(dwIds(HX.list()) == "best1,best2", "then the best ones (" .. dwIds(HX.list()) .. ")")
+  b1:SetAttribute("Skip", true) b2:SetAttribute("Skip", true)
+  expect(dwIds(HX.list()) == "cheap1,cheap2", "then the cheap ones")
+  c1:SetAttribute("Skip", true)
+  expect(dwIds(HX.list()) == "cheap2", "one alone")
+  c2:SetAttribute("Skip", true)
+  expect(#HX.list() == 0, "none: none")
+  expect((HX.can(dwPut(far, "SpicyButter", "x", { owner = id.PINKYSAYSG }), TIME)) == true, "an alt may help a cheap one")
+end)
+
+S.derby_wax_hooks_reload = dw(function()
+  local W = dwAlt({ busy = 0, sw = 4, peers = { { name = "o_oFlame3", role = "main", free = 0 }, { name = "PINKYSAYSG", free = 0 } } })
+  local HX, far, id = dwHelp(W, { "o_oFlame3", "PINKYSAYSG" })
+  local TM, seen = W.SAB.TM, 0
+  local oCan, oList = HX.can, HX.list
+  local oWaxes = function() seen = seen + 1 return { { id = "s1", name = "SpicyButter" }, { id = "c1", name = "CroissantButter" } } end
+  TM.waxes = oWaxes
+  expect(W.T.derbyWaxHooks() == true, "in")
+  local wCan = HX.can
+  expect(W.T.derbyWaxHooks() == false and HX.can == wCan, "a second call changes nothing")
+  local T1 = W.T
+  local T2 = loadfile(FILE)()
+  expect(GENV.SAB_TEAM == T2 and T2 ~= T1 and T1.alive == false, "team.lua loaded a second time")
+  -- until the new one is in, the old wrappers let everything through
+  seen = 0
+  expect(#TM.waxes() == 2 and seen == 1, "the old module's wrapper steps aside")
+  expect(T2.derbyWaxHooks() == true, "the new one hooks in")
+  expect(HX.can == oCan and HX._origList == oList and TM._origWaxes == oWaxes, "round CHURN's own functions, not the old wrappers")
+  dwPut(far, "SpicyButter", "h1", { owner = id.PINKYSAYSG })
+  seen, HX.asked, HX.listed = 0, 0, 0
+  TM.waxes() HX.can(far:GetChildren()[1], TIME)
+  expect(seen == 1 and HX.asked == 1, "each called once")
+  HX.list()
+  expect(HX.listed == 1, "and the list once")
+  -- CHURN itself loaded again: fresh tables are hooked again
+  W.SAB.HX, W.SAB.TM = { can = oCan, list = oList }, { waxes = oWaxes }
+  expect(T2.derbyWaxHooks() == true and W.SAB.HX.list ~= oList, "a new CHURN is hooked too")
+  W.SAB.HX = nil
+  expect(T2.derbyWaxHooks() == false, "no CHURN help: nothing")
+end)
+
+S.derby_wax_off_no_chain = dw(function()
+  -- switched off with one in hand: it is waxed, and in the seconds before the next tick no other one is bought
+  local W = dwAlt({ busy = 18, sw = 4 })
+  dwHelp(W, { "o_oFlame3" })
+  W.T.derbyWaxHooks()
+  dwTick(W)
+  W.me:SetAttribute("SquishyEquipped", "SpicyButter")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W, 6)
+  expect(W.CFG.Targets.spicy == true, "the one in hand goes to a station")
+  dwPut(dwStations(W), "SpicyButter", "z1")
+  W.me:SetAttribute("SquishyEquipped", nil)
+  expect(not W.CFG.Targets.spicy and not W.CFG.Targets.blossom, "placed: no next one (it would keep itself going, 20 s at a time)")
+end)
+
+S.derby_wax_held_not_sold = dw(function()
+  -- one in hand waits longer than a minute (a campfire, 5 min): its station is there, it is not sold
+  local W = dwAlt({ busy = 20, sw = 4, held = "SpicyButter" })
+  for _ = 1, 20 do dwTick(W, 6) end
+  expect(W.CFG.Targets.spicy == true and dwCount(W, "no free station for Spicy") == 0, "2 min in hand, 4 stations set aside for it: still wanted")
+end)
+
+S.derby_wax_reload_counts = dw(function()
+  -- team.lua loaded again (every deploy): the helps its last run counted are not counted once more
+  local W = dwAlt({ busy = 0, sw = 4 })
+  dwTick(W)
+  local a = dwPut(dwStations(W), "SpicyButter", "p1", { helpers = "101,102,103" })
+  dwTick(W, 6)
+  expect(W.T.dw.helped == 3, "3 helps")
+  W.T = loadfile(FILE)()
+  dwTick(W, 6) dwTick(W, 6)
+  expect(W.T.dw.n == 4 and W.T.derbyWaxLive() == 1, "on again, and the one waxing is known")
+  expect(W.T.dw.helped == 0, "nothing new since (" .. W.T.dw.helped .. " counted again)")
+  dwClear(a)
+  dwPut(dwStations(W), "SpicyButter", "p2", { helpers = "101,102" })
+  dwTick(W, 6)
+  expect(W.T.dw.helped == 2, "new ones count (" .. W.T.dw.helped .. ")")
+end)
+
+S.derby_wax_quiet_guild = dw(function()
+  -- the guild's real members are not called for them
+  local W = dwAlt({ busy = 0, sw = 4 })
+  local ws = dwStations(W)
+  local sent = 0
+  local orig = W.clan._props._invoke
+  W.clan._props._invoke = function(a, ...) if a == "callSend" then sent = sent + 1 return { ok = true } end return orig(a, ...) end
+  dwTick(W)
+  for i = 1, 4 do dwPut(ws, "SpicyButter", "q" .. i) end
+  dwPut(ws, "CroissantButter", "qb")
+  dwTick(W, 6)
+  expect(W.T.helpableWaxes() == 1, "only the best one counts (" .. W.T.helpableWaxes() .. ")")
+  for i = 1, 4 do dwPut(ws, "CroissantButter", "qc" .. i) end
+  CLOCK = CLOCK + 500
+  expect(W.T.callTick() == false and sent == 0, "no call at all while it is on")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W, 6)
+  expect(W.T.helpableWaxes() == 5, "off: the cheap ones still waxing are not called for")
+  CLOCK = CLOCK + 500
+  expect(W.T.callTick() == false and sent == 0, "nor while one of them still runs (Help all would take the main to it)")
+  for _, st in ipairs(ws:GetChildren()) do
+    local ph = st:FindFirstChild("SquishyPlaceHolder")
+    if ph and ph:FindFirstChild("SpicyButter") then st:SetAttribute("HasSquishy", nil) st:SetAttribute("PourId", nil) end
+  end
+  dwTick(W, 6)
+  CLOCK = CLOCK + 500
+  expect(W.T.callTick() == true and sent == 1, "the calls for the best ones are back")
+end)
+
+S.derby_wax_counters = dw(function()
+  local W = dwAlt({ busy = 0, sw = 8 })
+  local T, ws = W.T, dwStations(W)
+  dwTick(W)
+  local a = dwPut(ws, "SpicyButter", "k1")
+  dwPut(ws, "CroissantButter", "k2", { helpers = "1,2,3" })
+  for _ = 1, 4 do dwTick(W, 6) end
+  expect(T.dw.placed == 1 and T.dw.helped == 0, "one placed, however often it is looked at; a best one never")
+  a:SetAttribute("Helpers", "101") dwTick(W, 6)
+  expect(T.dw.helped == 1, "one help")
+  a:SetAttribute("Helpers", "101,102,103") dwTick(W, 6) dwTick(W, 6)
+  expect(T.dw.helped == 3, "three, not four (" .. T.dw.helped .. ")")
+  dwClear(a) dwTick(W, 6)
+  dwPut(ws, "BlossomButter", "k3", { st = a, helpers = "101" }) dwTick(W, 6) dwTick(W, 6)
+  expect(T.dw.placed == 2 and T.dw.helped == 4, "the next on the same station is a new one (" .. T.dw.placed .. "/" .. T.dw.helped .. ")")
+  -- the 400-id clean-up: what is waxing now is not counted again
+  for i = 1, 420 do
+    a:SetAttribute("PourId", "m" .. i)
+    a:SetAttribute("Helpers", "101,102,103")
+    T.derbyWaxLive() T.derbyWaxCount()
+  end
+  expect(T.dw.seen < 400 and T.dw.placed == 422 and T.dw.helped == 4 + 3 * 420, ("420 more: each once (%d placed, %d helps, %d kept)"):format(T.dw.placed, T.dw.helped, T.dw.seen))
+  local n = 0 for _ in pairs(T.dw.ids) do n = n + 1 end
+  expect(n < 400, "the list does not grow (" .. n .. ")")
+  -- the clean-up while others keep waxing
+  local W2 = dwAlt({ busy = 0, sw = 8 })
+  local T2, ws2 = W2.T, dwStations(W2)
+  dwTick(W2)
+  for i = 1, 3 do dwPut(ws2, "SpicyButter", "stay" .. i, { helpers = "101,102,103" }) end
+  T2.derbyWaxLive() T2.derbyWaxCount()
+  local r = dwPut(ws2, "SpicyButter", "go0", { helpers = "101" })
+  for i = 1, 900 do r:SetAttribute("PourId", "go" .. i) T2.derbyWaxLive() T2.derbyWaxCount() end
+  expect(T2.dw.placed == 903 and T2.dw.helped == 9 + 900, ("the three that stay are counted once over two clean-ups (%d, %d)"):format(T2.dw.placed, T2.dw.helped))
+  expect(T2.derbyWaxLive() == 4, "and still known")
+  -- off: one of them (an index butter) is not counted as a Derby wax
+  local W3 = dwAlt({ busy = 0 })
+  dwPut(dwStations(W3), "SpicyButter", "i1", { helpers = "101" })
+  dwTick(W3) dwTick(W3, 6)
+  expect(W3.T.dw.placed == 0 and W3.T.dw.helped == 0, "off: nothing counted")
+end)
+
+local function dwH(ends, a, z, w0, w1) -- two samples an hour apart
+  return { ends = ends, list = { { t = z.t - 3600, own = a.own, w = w0 or 0, oth = a.oth }, { t = z.t, own = z.own, w = w1 or 0, oth = z.oth } } }
+end
+S.derby_wax_need = dw(function()
+  local T = dwAlt().T
+  GENV.SAB_TEAM_DERBYFIRST = false -- (the first place: S.derby_wax_first)
+  local now = 1798200000
+  local ends = now + 3 * 3600
+  local dd = { endsAt = ends, up = 2, over = false }
+  local function need(o)
+    local H = dwH(o.ends or ends, { own = o.own0, oth = o.oth0 }, { t = now, own = o.own, oth = o.oth }, o.w0, o.w1)
+    return T.derbyWaxNeed({ endsAt = o.ends or ends, up = o.up or 2, over = o.over }, H, now, o.alts or 5, o.on == true)
+  end
+  local base = { own0 = 10000, own = 10600, oth0 = { A = 20000, B = 14000, C = 13000 }, oth = { A = 21000, B = 14800, C = 13100 } }
+  local function with(o) local c = {} for k, v in pairs(base) do c[k] = v end for k, v in pairs(o) do c[k] = v end return need(c) end
+  -- mine 12400 at the end, the 2nd 17200, cushion 500: 5300 short; one station brings 280 x 2.7 h = 756
+  local n, why = with({})
+  expect(n == 3 and why == "about 5300 short of the top 2 at the end", ("5 alts: 2 would do, 3 at least (%d, %s)"):format(n, why))
+  expect((with({ alts = 2 })) == 4, "2 alts: 4 each (" .. with({ alts = 2 }) .. ")")
+  expect((with({ alts = 1 })) == 8, "1 alt: all 8 (" .. with({ alts = 1 }) .. ")")
+  -- safe
+  n, why = with({ own0 = 15000, own = 16000 })
+  expect(n == 0 and why:find("top 2 without them", 1, true), "top 2 by itself: not needed (" .. why .. ")")
+  n = with({ up = 3 }) expect(n == 3, "top 3 would be 13400: the cushion wants a little help (" .. n .. ")")
+  -- the cushion once on: off only when it is safe twice over
+  local close = { own0 = 14000, own = 15000 } -- (18000 at the end: 800 ahead; cushion 500)
+  expect((with(close)) == 0, "800 ahead: not switched on")
+  close.on = true
+  expect((with(close)) == 3, "but not switched off either")
+  expect((with({ own0 = 14100, own = 15200, on = true })) == 0, "1300 ahead: off")
+  -- what the Derby waxes brought does not hide why they are on
+  expect((with({ own0 = 14000, own = 16000, w0 = 0, w1 = 1800, on = true })) == 3, "2000 in the last hour, 1800 by them: still needed")
+  -- an account that loaded again starts at 0
+  local H = dwH(ends, { own = 14000, oth = base.oth0 }, { t = now, own = 16000, oth = base.oth }, 3000, 400)
+  table.insert(H.list, 2, { t = now - 1800, own = 15000, w = 4400, oth = base.oth0 })
+  n = T.derbyWaxNeed(dd, H, now, 5, true)
+  expect(n == 3, "3000 -> 4400 -> 0 -> 400 counts as 1400, not as -2600 (" .. n .. ")")
+  -- out of reach
+  n, why = with({ oth0 = { A = 90000, B = 80000 }, oth = { A = 91000, B = 81000 } })
+  expect(n == 0 and why:find("out of reach", 1, true), "out of reach: not at all (" .. why .. ")")
+  -- the end
+  expect((with({ over = true })) == 0 and (with({ ends = now - 5, on = true })) == 0, "over: off")
+  expect((with({ ends = now + 800 })) == 0, "not switched on for the last 15 min")
+  expect((with({ ends = now + 800, on = true, oth = { A = 21000, B = 11500 }, oth0 = { A = 20000, B = 11400 } })) >= 3, "but not switched off for them")
+  expect((with({ ends = now + 50, on = true })) == 0, "the last minute: off")
+  expect((T.derbyWaxNeed(nil, H, now, 5, true)) == 0 and (T.derbyWaxNeed({}, H, now, 5, true)) == 0, "no Derby: off")
+  -- too early, and sooner when 6 h are not enough
+  n, why = with({ ends = now + 25 * 3600 })
+  expect(n == 0 and why == "too early", "25 h before: too early")
+  n, why = with({ ends = now + 10 * 3600 })
+  expect(n == 0 and why:find("not yet", 1, true), "10 h before, a little short: not yet (" .. why .. ")")
+  local far = { ends = now + 10 * 3600, oth0 = { A = 70000, B = 60000 }, oth = { A = 71000, B = 61000 } }
+  n, why = with(far)
+  expect(n == 5, ("10 h before, 54900 short: 6 h would not be enough, it starts now (%d, %s)"):format(n, why))
+  far.ends = now + 5.9 * 3600
+  expect((with(far)) == 7, "5.9 h before, 53260 short: 7 each (" .. with(far) .. ")")
+  -- once on it does not go off again because it is early
+  expect((with({ ends = now + 10 * 3600, on = true })) == 3, "on early: stays on while it is needed")
+  -- nothing to go by
+  n, why = T.derbyWaxNeed(dd, { list = {} }, now, 5, false)
+  expect(n == 0 and why == "watching the pace", "no samples yet")
+  n = T.derbyWaxNeed(dd, { list = { { t = now - 1100, own = 1, w = 0, oth = base.oth }, { t = now, own = 2, w = 0, oth = base.oth } } }, now, 5, false)
+  expect(n == 0, "less than 20 min of samples: not yet")
+  expect((with({ oth0 = {}, oth = {} })) == 0 and (with({ oth0 = { A = 1 }, oth = { A = 90000 } })) == 0, "no standings, or fewer guilds than places: off")
+  expect((T.derbyWaxNeed({ endsAt = ends }, dwH(ends, { own = 10000, oth = base.oth0 }, { t = now, own = 10600, oth = base.oth }), now, 5, false)) == 3, "without `up` it is 2")
+  -- a guild that only just showed up in the standings counts with what it has
+  expect((with({ oth = { A = 21000, B = 14800, D = 17150 } })) == 3, "a new guild in the list")
+  -- once on, given up only when it is twice as far as they can bring (5 alts x 8 x 280 x 2.7 h = 30240)
+  local farm = { oth0 = { A = 90000, B = 55000 }, oth = { A = 91000, B = 55500 } }
+  expect((with(farm)) == 0, "44600 short: not begun")
+  farm.on = true
+  expect((with(farm)) == 8, "but not given up half way")
+  farm.oth0, farm.oth = { A = 90000, B = 80000 }, { A = 91000, B = 81000 }
+  expect((with(farm)) == 0, "71600 short: given up")
+  GENV.SAB_TEAM_DERBYFIRST = nil
+end)
+
+S.derby_wax_first = dw(function()
+  -- Dec 25 18:03: LOHO 319526 (45/min), Dawg 298093 (204/min), BIG DAWGS 294020 (2/min), 117 min left
+  local T = dwAlt().T
+  local now = 1798243383
+  local ends = now + 117 * 60
+  local function need(o)
+    o = o or {}
+    local l, d, b = o.l or 319526, o.d or 298093, o.b or 294020
+    local z = { t = now, own = d, oth = { L = l, B = b, S = 222499 } }
+    local H = dwH(o.ends or ends, { own = d - (o.dr or 204) * 60, oth = { L = l - 45 * 60, B = b - 2 * 60, S = 222300 } }, z)
+    return T.derbyWaxNeed({ endsAt = o.ends or ends, up = o.up or 2 }, H, now, o.alts or 5, o.on == true)
+  end
+  local n, why = need()
+  expect(n == 3 and why:find("first place", 1, true) ~= nil, ("second safe, the first a coin flip: on (%d, %s)"):format(n, why))
+  n, why = need({ dr = 400 })
+  expect(n == 0 and why:find("top 2", 1, true) and why:find("first place without", 1, true), "first by itself: off (" .. why .. ")")
+  n, why = need({ l = 390000 })
+  expect(n == 0 and why:find("first place is out of reach", 1, true) ~= nil, "too far for the first, second safe: off (" .. why .. ")")
+  n, why = need({ b = 335000 })
+  expect(n > 0 and why:find("top 2", 1, true) ~= nil, "second not safe: that comes first (" .. why .. ")")
+  n, why = need({ b = 420000, l = 430000 })
+  expect(n == 0 and why:find("top 2 is out of reach", 1, true) ~= nil, "nothing to win: off (" .. why .. ")")
+  n = need({ ends = now + 8 * 3600, l = 395000 })
+  expect(n == 0, "for the first place never before the last 6 h")
+  n = need({ up = 1 }) expect(n == 3, "a league where only one moves up")
+  GENV.SAB_TEAM_DERBYFIRST = false
+  n = need() expect(n == 0, "switched off: only the top 2")
+  GENV.SAB_TEAM_DERBYFIRST = nil
+end)
+
+S.derby_wax_sample = dw(function()
+  local W = dwAlt()
+  local T = W.T
+  local now = 1798200000
+  local dd = { endsAt = now + 7200, score = 100, standings = { { me = true, id = "us", s = 111 }, { id = "A", nm = "Aa", s = 500 }, { nm = "Bb", s = 400 } } }
+  local H = T.derbyWaxSample(dd, now, { a = 36 })
+  local z = H.list[1]
+  expect(#H.list == 1 and z.own == 111 and z.w == 0 and z.oth.A == 500 and z.oth.Bb == 400 and z.oth.us == nil, "own and the others' points")
+  T.derbyWaxSample(dd, now + 60, { a = 72, b = 500 })
+  expect(H.w == 36, "what an account brought before it was first seen is not new (" .. H.w .. ")")
+  T.derbyWaxSample(dd, now + 70, { b = 536 })
+  T.derbyWaxSample(dd, now + 80, { a = 12, b = 536 })
+  expect(H.w == 84, "one was late, one loaded again and brought 12 since (" .. H.w .. ")")
+  expect(#H.list == 1, "one every ~2 min")
+  for i = 1, 100 do T.derbyWaxSample(dd, now + i * 120, { a = 12 }) end
+  local L = H.list
+  expect(L[#L].t - L[1].t >= 5400 and L[#L].t - L[1].t <= 5640 and #L < 50, ("the last 90 min are kept (%d, %d s)"):format(#L, L[#L].t - L[1].t))
+  -- kept over a reload of team.lua
+  local T2 = loadfile(FILE)()
+  expect(T2.derbyWaxSample(dd, now + 12001, {}) == H, "a reload goes on with them")
+  -- the next week starts at nothing
+  local H2 = T2.derbyWaxSample({ endsAt = dd.endsAt + 604800, score = 3, standings = { { id = "A", s = 1 } } }, now + 12200, {})
+  expect(H2 ~= H and #H2.list == 1 and H2.list[1].own == 3 and GENV.SAB_DERBYHIST == H2, "a new week: new samples")
+  GENV.SAB_DERBYHIST = nil
+  expect(#T2.derbyWaxSample({ endsAt = 6, score = 9, standings = {} }, now, {}).list == 0, "no table: no sample")
+  expect(#T2.derbyWaxSample({ endsAt = 5 }, now, {}).list == 0, "no points in it: no sample")
+end)
+
+S.derby_wax_end_to_end = dw(function()
+  -- as the server sends it: 25 min of standings, on; the guild pulls ahead, off; next week, off
+  local W = dwAlt({ busy = 10, peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 174 }, { name = "PINKYSAYSG", free = 0, fill = 150 } } })
+  local T = W.T
+  local ends = TIME + 3 * 3600
+  local own, oth, over = 10000, 14000, false
+  local orig = W.clan._props._invoke
+  W.clan._props._invoke = function(a, b)
+    local v = orig(a, b)
+    if a == "state" then v.data.gw = { derby = { endsAt = ends, up = 2, over = over, score = own, mine = 5,
+      standings = { { id = "us", me = true, s = own }, { id = "A", s = 30000 }, { id = "B", s = oth }, { id = "C", s = 9000 } } } } end
+    return v
+  end
+  local function min(n, a, b) for _ = 1, n do own, oth = own + a, oth + b CLOCK = CLOCK + 48 TIME = TIME + 48 FS["SAB/team/PINKYSAYSG.txt"] = FS["SAB/team/PINKYSAYSG.txt"]:gsub("^t=%d+", "t=" .. TIME) dwTick(W, 12) end end
+  min(15, 10, 14)
+  expect(T.dw.n == 0 and T.dw.why == "watching the pace" and dwNone(W), "15 min: watching (" .. T.dw.why .. ")")
+  min(12, 10, 14)
+  expect(T.dw.n >= 3 and dwTargets(W), "27 min, short of the 2nd: on (" .. T.dw.n .. ", " .. T.dw.why .. ")")
+  min(1, 9000, 14) min(3, 10, 14)
+  expect(T.dw.n == 0 and dwNone(W), "far ahead: off (" .. T.dw.why .. ")")
+  ends, own, oth = ends + 604800, 0, 0
+  min(30, 1, 200)
+  expect(T.dw.n == 0 and T.dw.why == "too early", "next week: too early (" .. T.dw.why .. ")")
+end)
+
+S.derby_wax_stale_peer = dw(function()
+  -- an alt whose status is late for a minute did not earn its helps a second time when it is back
+  local W = dwAlt({ busy = 10 })
+  local T = W.T
+  dwPeer("PINKYSAYSG", "dwcan=true\ndwh=200")
+  local f = "SAB/team/PINKYSAYSG.txt"
+  local function stamp(t) FS[f] = FS[f]:gsub("^t=%d+", "t=" .. t) end
+  local dd = { endsAt = TIME + 3 * 3600, score = 1000, standings = { { id = "A", s = 1 } } }
+  T.clan.inClan, T.clan.derby = true, dd
+  T.bestFill()
+  stamp(TIME) T.derbyWaxPlan()
+  local H = GENV.SAB_DERBYHIST
+  TIME = TIME + 120 T.derbyWaxPlan() -- (its file is 120 s old)
+  TIME = TIME + 120 stamp(TIME) T.derbyWaxPlan()
+  local got = 0
+  for i = 2, #H.list do got = got + math.max(0, H.list[i].w - H.list[i - 1].w) end
+  expect(#H.list == 3 and got == 0, ("no new helps: %d points counted"):format(got))
+end)
+
+S.derby_wax_status = dw(function()
+  local W = dwAlt({ busy = 10, sw = 4 })
+  dwTick(W)
+  local a = dwPut(dwStations(W), "SpicyButter", "w1", { helpers = "101,102" })
+  dwTick(W, 6)
+  W.T.writeMe()
+  local body = FS["SAB/team/FlamedYou2.txt"]
+  expect(body:find("\ndw=4\n", 1, true) and body:find("\ndwcan=true\n", 1, true) and (body .. "\n"):find("\ndwh=2\n", 1, true), "dw=4 dwcan=true dwh=2")
+  GENV.SAB_TEAM_DERBYWAX = false
+  dwTick(W, 6) W.T.writeMe()
+  body = FS["SAB/team/FlamedYou2.txt"]
+  expect(body:find("\ndw=0\n", 1, true) and body:find("\ndwcan=true\n", 1, true) and (body .. "\n"):find("\ndwh=2\n", 1, true), "off: dw=0, it still could, the count stays")
+  local M = world({ me = "o_oFlame3", best = true, busy = 10 })
+  M.T.writeMe()
+  body = FS["SAB/team/o_oFlame3.txt"]
+  expect(body:find("\ndw=0\n", 1, true) and body:find("\ndwcan=false\n", 1, true) and (body .. "\n"):find("\ndwh=0\n", 1, true), "the main: 0, false, 0")
+  -- the others read them: alts that can share the work, the helps of all of them count
+  local W2 = dwAlt({ busy = 10, peers = { { name = "o_oFlame3", role = "main" }, { name = "PINKYSAYSG" }, { name = "Trashgame6o9o" } } })
+  dwPeer("PINKYSAYSG", "dwcan=true\ndwh=10") dwPeer("Trashgame6o9o", "dwcan=false\ndwh=5") dwPeer("o_oFlame3", "dwcan=true\ndwh=99")
+  local alts, w
+  W2.T.derbyWaxNeed = function(_, H, _, n) alts, w = n, H.list[#H.list].w return 0, "x" end
+  W2.T.clan.derby = { endsAt = TIME + 7200, score = 5, standings = { { id = "A", s = 1 } } }
+  dwTick(W2)
+  TIME = TIME + 120
+  for n, x in pairs({ PINKYSAYSG = { "dwh=10", "dwh=20" }, Trashgame6o9o = { "dwh=5", "dwh=10" }, o_oFlame3 = { "dwh=99", "dwh=199" } }) do
+    local f = "SAB/team/" .. n .. ".txt"
+    FS[f] = FS[f]:gsub("^t=%d+", "t=" .. TIME):gsub(x[1], x[2])
+  end
+  CLOCK = CLOCK + 40
+  W2.T.derbyWaxPlan()
+  expect(alts == 2, "me and the one that can (" .. tostring(alts) .. ")")
+  expect(w == 1380, "115 more helps of the alts and the main = 1380 points (" .. tostring(w) .. ")")
+end)
+
+-- ===== flow review
+local function dwWorld(o)
+  SI.CookieButter = { rarity = "Legendary", price = 5e7, income = 1e-9, waxDuration = 1875 }
+  SI.CroissantButter.waxDuration = 27000
+  o.best, o.altglaze, o.mainown, o.stations = true, true, true, 24
+  o.stack = o.stack or stackOf(150, "CroissantButter")
+  local W = world(o)
+  local ws = W.SAB.S.plot:FindFirstChild("WaxStations")
+  W.st = {}
+  for i = 1, 24 do
+    local s = ws:FindFirstChild(tostring(i)) or new("Model", tostring(i), ws)
+    new("Part", "SquishyPlaceHolder", s)
+    W.st[i] = s
+    if s:GetAttribute("HasSquishy") then s:SetAttribute("PourId", "b" .. i) new("Model", "CroissantButter", s.SquishyPlaceHolder) end
+  end
+  W.T.clan.inClan = true
+  W.clear = function(i) W.st[i]:SetAttribute("HasSquishy", nil) W.st[i]:SetAttribute("PourId", nil) W.st[i].SquishyPlaceHolder._kids = {} end
+  W.put = function(i, n, id) W.st[i]:SetAttribute("HasSquishy", true) W.st[i]:SetAttribute("PourId", id) new("Model", n, W.st[i].SquishyPlaceHolder) end
+  -- what CHURN's decide() does with the thing in hand
+  W.act = function()
+    local h = W.me:GetAttribute("SquishyEquipped")
+    if not h then return "empty" end
+    local k = h:lower():gsub("butter$", "")
+    if not W.CFG.Targets[k] then return "SELL" end
+    if W.CFG.NoWax and not (type(W.CFG.WaxOk) == "table" and W.CFG.WaxOk[k]) then return "hold" end
+    local busy = 0 for i = 1, 24 do if W.st[i]:GetAttribute("HasSquishy") then busy = busy + 1 end end
+    return busy < 24 and "place" or "hold"
+  end
+  return W
+end
+local need = { { name = "o_oFlame3", role = "main", free = 0, fill = 174 }, { name = "PINKYSAYSG", free = 0, fill = 100 } }
+local allfull = { { name = "o_oFlame3", role = "main", free = 0, fill = 174 }, { name = "PINKYSAYSG", free = 0, fill = 170 } }
+local function fresh() for _, n in ipairs({ "o_oFlame3", "PINKYSAYSG" }) do local f = "SAB/team/" .. n .. ".txt" FS[f] = FS[f]:gsub("^t=%d+", "t=" .. TIME) end end
+local function run(W, secs) for _ = 1, math.floor(secs / 6) do CLOCK = CLOCK + 6 TIME = TIME + 6 fresh() W.T.altTick() W.T.heldUnstick() W.T.bestPass() end W.T.altTick() end
+S.dwf_deadlock = function()
+  for _, n in ipairs({ 0, 8 }) do
+    local W = dwWorld({ busy = 24, held = "CroissantButter", peers = need })
+    GENV.SAB_TEAM_DERBYWAX = n > 0 and n or false
+    run(W, 60)
+    local at
+    for f = 1, 10 do W.clear(f) run(W, 120) if os.getenv("DBG") then print(f, n, W.act(), W.T.dw.n, tostring(W.T.glazeHere), tostring(W.T.full), W.T.freeStations(), W.T.mode, tostring(W.me:GetAttribute("SquishyEquipped"))) end if not at and W.act() == "place" then at = f end if at then break end end
+    print(("  n=%d: the best in hand gets a station after %s finishes"):format(n, tostring(at)))
+    expect(at == 1, "n=" .. n .. ": placed at the first free station")
+  end
+end
+S.dwf_sold = function()
+  local W = dwWorld({ busy = 23, held = "CroissantButter", peers = allfull })
+  GENV.SAB_TEAM_DERBYWAX = false
+  W.T.altTick() print("  rule off, 1 free: " .. W.act())
+  GENV.SAB_TEAM_DERBYWAX = 3
+  W.T.altTick() print("  turn-on tick: " .. W.act() .. " n=" .. W.T.dw.n)
+  CLOCK = CLOCK + 6 TIME = TIME + 6 fresh() W.T.altTick() print("  next tick: " .. W.act())
+  expect(W.act() ~= "SELL", "a best butter in hand is not sold")
+end
+S.dwf_chain = function()
+  local W = dwWorld({ busy = 16, held = "CookieButter", peers = need })
+  GENV.SAB_TEAM_DERBYWAX = 3 W.T.altTick()
+  GENV.SAB_TEAM_DERBYWAX = false
+  CLOCK = CLOCK + 6 W.T.altTick()
+  print("  n=" .. W.T.dw.n .. " hand=" .. W.act() .. " cookie ticked")
+  local k = 0
+  for i = 17, 22 do -- each tick finds a new one in hand (bought because still ticked)
+    W.me:SetAttribute("SquishyEquipped", nil) W.put(i, "CookieButter", "c" .. i) W.T.derbyWaxGuard()
+    if not W.CFG.Targets.cookie then break end
+    k = k + 1 W.me:SetAttribute("SquishyEquipped", "CookieButter") CLOCK = CLOCK + 6 W.T.altTick()
+    if W.act() ~= "place" then break end
+  end
+  local other = 0 for kk in pairs(W.T.derbyWaxKeys()) do if kk ~= "cookie" and W.CFG.Targets[kk] then other = other + 1 end end
+  print("  waxed after the rule was off: " .. k)
+  expect(k <= 1, "back to the best only at once")
+end
+S.dwf_off = function()
+  local W = dwWorld({ busy = 21, held = "CroissantButter", peers = need })
+  GENV.SAB_TEAM_DERBYWAX = 3 W.T.altTick()
+  W.SAB.CFG.Collect = false GENV.SAB_TEAM_AWAYTEAM = false W.T.off.on = true
+  W.T.offTick()
+  print("  n=" .. W.T.dw.n .. " " .. W.act() .. " / " .. tostring(W.T.off.msg) .. " / cookie ticked: " .. tostring(W.CFG.Targets.cookie))
+  expect(W.act() == "place" and W.T.dw.n == 0 and not W.CFG.Targets.cookie, "going offline gives the stations back")
+end
+S.dwf_quest = function()
+  local W = dwWorld({ busy = 21, peers = need })
+  GENV.SAB_TEAM_DERBYWAX = 3 W.T.altTick() print("  before: n=" .. W.T.dw.n)
+  W.T.qs.stored, W.o.stack.entries = 20, stackOf(130, "CroissantButter").entries W.T.fill.at = -1e9
+  W.T.altTick() print("  20 stored for a stack quest: n=" .. W.T.dw.n .. " full=" .. tostring(W.T.full) .. " " .. W.T.dw.msg)
+end
+S.dwf_hooks = function()
+  local W = dwWorld({ busy = 24, peers = need })
+  local base = function() return { { name = "CroissantButter", id = "b1" }, { name = "CookieButter", id = "c1" } } end
+  W.SAB.TM.waxes = base W.SAB.HX = { can = function() return true end, list = function() return {} end }
+  W.T.derbyWaxHooks() local w1 = W.SAB.TM.waxes
+  W.clear(1) W.put(1, "CookieButter", "c1") W.T.derbyWaxLive()
+  expect(#W.SAB.TM.waxes() == 1, "cheap one hidden, the best one kept")
+  local old = W.T old.stop() GENV.SAB_TEAM = nil
+  local T2 = loadfile(FILE)() T2.derbyWaxHooks() T2.derbyWaxHooks()
+  expect(W.SAB.TM._origWaxes == base and W.SAB.TM.waxes ~= w1, "reload wraps the original")
+  T2.derbyWaxLive() expect(#W.SAB.TM.waxes() == 1, "and still hides it")
+end
+
+S.derby_wax_main = dw(function()
+  -- the user, Dec 25 18:14: "i dont mind if the main also has to hop on this method ... just make sure there are still
+  -- dedicated stations for glaze farms": only on stations that stand empty, the best butter first
+  local function mk(o)
+    o.me = "o_oFlame3"
+    o.peers = o.peers or { { name = "FlamedYou2", free = 0, fill = 150 }, { name = "PINKYSAYSG", free = 0, fill = 150 } }
+    return dwAlt(o)
+  end
+  local function tick(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.Players.LocalPlayer:GetAttribute("SquishyEquipped")) end
+  local W = mk({ busy = 10, sw = 6 })
+  tick(W) tick(W, 6)
+  local T = W.T
+  expect(T.dw.on and T.dw.n == 0 and dwTargets(W) and W.CFG.WaxOk.spicy == true, "14 stations empty: on (" .. T.dw.msg .. ")")
+  expect((T.freeStations()) == 14 and T.freeFor("CroissantButter") == 14, "none set aside: the best butter sees all of them")
+  expect(W.CFG.Targets.croissant == true and W.CFG.WaxOk.croissant == true, "the best one is still taken and waxed")
+  T.derbyWaxGuard()
+  expect(W.CFG.WaxOk.croissant == true and dwTargets(W), "the guard leaves both")
+  expect(W.CFG.Targets.pizza == nil and W.CFG.Targets.boba == nil, "nothing dearer")
+  local ws = dwStations(W)
+  for i = 1, 4 do dwPut(ws, "SpicyButter", "m" .. i, { helpers = "101,102,103" }) end
+  T.derbyWaxGuard()
+  expect(dwNone(W) or not W.CFG.Targets.spicy, "4 of them: no more, at once")
+  tick(W, 6)
+  expect(not W.CFG.Targets.spicy and T.dw.live == 4 and T.dw.helped == 12, "nor at the next tick (" .. T.dw.live .. ", " .. T.dw.helped .. ")")
+  -- two stay free for the best ones
+  local W2 = mk({ busy = 22, sw = 6 })
+  tick(W2) tick(W2, 6)
+  expect(W2.T.dw.on and dwNone(W2), "2 empty: they are for the best butter")
+  local W3 = mk({ busy = 21, sw = 6 })
+  tick(W3) tick(W3, 6)
+  expect(dwNone(W3), "3 empty: not begun (one more could be on its way)")
+  local W3b = mk({ busy = 20, sw = 6 })
+  tick(W3b) tick(W3b, 6)
+  expect(dwTargets(W3b), "4 empty: one may be used")
+  local W4 = mk({ busy = 24, sw = 6 })
+  tick(W4) tick(W4, 6)
+  expect(dwNone(W4) and (W4.T.freeStations()) == 0, "all on best butters: the glaze farm is not touched")
+  -- its Auto Roll stopped on one as the last place went: that one is taken
+  local W5 = mk({ busy = 22, sw = 6, pad = "SpicyButter" })
+  tick(W5) tick(W5, 6)
+  expect(dwNone(W5), "one on the pad never takes one of the two kept free")
+  local W5b = mk({ busy = 21, sw = 6, pad = "SpicyButter" })
+  tick(W5b) tick(W5b, 6)
+  expect(W5b.CFG.Targets.spicy == true and W5b.CFG.Targets.blossom == nil, "3 empty: the one on the pad is taken, no other")
+  -- one in hand goes to a station; with none it is let go
+  local W6 = mk({ busy = 23, sw = 6, held = "SpicyButter" })
+  tick(W6) tick(W6, 6)
+  expect(W6.CFG.Targets.spicy == true and W6.CFG.WaxOk.spicy == true and W6.CFG.Targets.blossom == nil, "in hand, one empty: placed, no other one")
+  local W7 = mk({ busy = 24, sw = 6, held = "SpicyButter" })
+  tick(W7) tick(W7, 6)
+  expect(not W7.CFG.Targets.spicy, "in hand, none empty: sold, the hands stay free for the best ones")
+  -- a Limited on its way
+  local W8 = mk({ busy = 5, sw = 6, peers = { { name = "FlamedYou2", free = 0, fill = 150, holding = "PecanPieButter" } } })
+  dwPeer("FlamedYou2", "holding=PecanPieButter")
+  tick(W8) tick(W8, 6)
+  expect(dwNone(W8), "an alt brings a Limited: hands kept free")
+  -- off again: gone at the next tick, and nothing before it is on
+  GENV.SAB_TEAM_DERBYWAX = 6
+  local W9 = mk({ busy = 10, sw = 6 })
+  tick(W9) tick(W9, 6)
+  GENV.SAB_TEAM_DERBYWAX = false
+  tick(W9, 6)
+  expect(not W9.T.dw.on and dwNone(W9) and W9.CFG.Targets.croissant == true, "off: best only")
+  local W10 = mk({ busy = 10 })
+  tick(W10) tick(W10, 40)
+  expect(not W10.T.dw.on and dwNone(W10), "no need: nothing")
+  -- its own switch, and a stack that is not full yet
+  local W11 = mk({ busy = 10, sw = 6 })
+  GENV.SAB_TEAM_DERBYMAIN = false
+  tick(W11) tick(W11, 6)
+  expect(not W11.T.dw.on and dwNone(W11), "switched off for the main")
+  GENV.SAB_TEAM_DERBYMAIN = nil
+  local W12 = mk({ busy = 10, sw = 6, stack = stackOf(146, "CroissantButter") })
+  tick(W12) tick(W12, 6)
+  expect(not W12.T.dw.on and dwNone(W12), "its stack first")
+end)
+
+S.derby_wax_quest_butter = dw(function()
+  -- a guild quest's butter may use a set-aside station, the best one may not
+  local W = dwAlt({ busy = 20, sw = 6 })
+  dwTick(W) dwTick(W, 6)
+  expect((W.T.freeStations()) == 0 and W.T.freeFor("CroissantButter") == 0 and W.T.freeFor("PizzaButter") == 4, "closed to the best one only")
+end)
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end

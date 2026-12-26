@@ -687,3 +687,13 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Canary on FlamedYou2 14:54-15:09 (first version, by hand 6 stations): 45 pulls/min as before, glaze team not triggered, 2-3 waxed, full of helps in 7 s; stations free up slowly.
 - Next: finish the simulation (T.derbyWaxNeed), canary 24251cc on FlamedYou2 (getgenv().SAB_TEAM_DERBYWAX=6), then merge to dev and load on all six with the switch nil. The main needs it too (it is what makes it skip helping these waxes).
 - 15:09 standings: LOHO 311,779, Dawg 295,731, BIG DAWGS 293,571. Ends 20:00. No Finish Wax from Guild Points; phone alerts left for now (user 14:31).
+
+## Dec 25 18:35 - team v109 (c5d75d9) live on all six: Derby waxes
+- WHAT: alts whose stack is full of the best set 3-8 stations aside for LEGENDARY waxes (lowest rarity over the 600 s help minimum; Epic 375 s earns nothing) when the Derby needs it.
+  T.derbyWaxNeed: last 6 h (sooner if 6 h is not enough), top 2 at risk and reachable, or second safe and first reachable (SAB_TEAM_DERBYFIRST=false: top 2 only). Rechecked every 30 s; 90 min of pace in getgenv().SAB_DERBYHIST.
+- Set-aside stations are invisible to freeStations(): the best-butter logic runs as with all stations busy. T.freeFor(name): quest/index butters may use them.
+- MAIN (user 18:14: "i dont mind if the main also has to hop on"): only idle stations, 4 at most, two always kept free (T.derbyWaxRoom), SAB_TEAM_DERBYMAIN=false off. Tested in the harness only: live it had 24/24 on best butters.
+- Switches: SAB_TEAM_DERBYWAX=false off, =N by hand. Numbers live (FlamedYou2, 6 stations): 273-281 s a wax, 3 helps each, 35 rolls/min against 28-45 on the other alts.
+- Tests 979 pass. Simulation dev/build/dwsim: `NF=1 texlua sim.lua new.lua 60 1` (NF = without the first-place goal).
+- 18:32 decision: off (first place by ~8,000 without it). User: no Finish Wax from Guild Points, no phone alerts for now.
+- OPEN (old, not from v109): during the daily stack/rare quests every rarity is ticked; with all stations busy the pad waits 60 s ("the pad was stuck") a few times per alt. Not fixed, told the user.
