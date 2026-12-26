@@ -1,0 +1,19 @@
+#1798246116702 Trashgame6o9o OK in 120.07s
+Trashgame6o9o	rolls	79	gap p10	1.20	p50	1.27	p75	1.33	p90	1.34	max	9.99	AutoRollOn	false	PetRollSpeed	0.6	team	full	seated	false
+   	4s	idle | pad FrostedAnimalCookieButter | crate nil | 
+   	3s	busy:waxing... | pad nil | crate nil | 
+   	2s	busy:pulling the lever for a quest... | pad nil | crate nil | 
+   	2s	idle | pad nil | crate nil | 
+   	1s	busy:buying... | pad FrostedAnimalCookieButter | crate nil | 
+   	1s	busy:collecting money... | pad nil | crate nil | 
+   	0s	busy:buying... | pad nil | crate nil | 
+
+#1798246116702 o_oFlame3 OK in 120.20s
+o_oFlame3	rolls	70	gap p10	1.27	p50	1.34	p75	1.40	p90	3.26	max	5.20	AutoRollOn	true	PetRollSpeed	0.6	team	farm	seated	false
+   	2s	idle | pad nil | crate nil | 
+   	1s	idle | pad MochiButter | crate nil | 
+   	1s	idle | pad BlossomButter | crate nil | 
+   	1s	idle | pad CheesecakeButter | crate nil | 
+   	1s	idle | pad DragonfruitButter | crate nil | 
+   	1s	idle | pad CinnamonRollButter | crate nil | 
+   	1s	idle | pad BobaButter | crate nil | 
