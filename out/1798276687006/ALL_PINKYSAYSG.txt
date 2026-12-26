@@ -1,0 +1,29 @@
+#1798276687006 FlamedYou2 OK in 0.00s
+FlamedYou2	1798276692	attr	[]
+FlamedYou2	LOG	03:03:14 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+FlamedYou2	mode	best only: frostedanimalcookie (my stack is full of them: 152/150, glaze-farming them here: the main's stations are all busy), campfire on	pulls	447	free	22	campFirst	false
+
+#1798276687006 Lightning_God121 OK in 0.00s
+Lightning_God121	1798276692	attr	[]
+Lightning_God121	LOG	03:02:39 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+Lightning_God121	mode	best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here: the main's stations are all busy), campfire on	pulls	446	free	18	campFirst	false
+
+#1798276687006 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	1798276691	attr	[]
+PINKYSAYSG	LOG	03:02:51 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+PINKYSAYSG	mode	best only: frostedanimalcookie (my stack is full of them: 153/150, glaze-farming them here: the main's stations are all busy), campfire on	pulls	457	free	21	campFirst	false
+
+#1798276687006 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	1798276692	attr	[]
+Trashgame6o9o	LOG	03:02:50 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+Trashgame6o9o	mode	best only: frostedanimalcookie (my stack is full of them: 158/150, glaze-farming them here: the main's stations are all busy), campfire on	pulls	438	free	16	campFirst	false
+
+#1798276687006 o_oFlame3 OK in 0.00s
+o_oFlame3	1798276691	attr	[]
+o_oFlame3	LOG	03:02:29 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+o_oFlame3	mode	farming here: rolling for frostedanimalcookie (20 of my stations free)	pulls	0	free	20	campFirst	false
+
+#1798276687006 trashgame6o9 OK in 0.00s
+trashgame6o9	1798276692	attr	[]
+trashgame6o9	LOG	03:02:42 TEAM: campfire event - everyone to the campfire (+cash for every camper)
+trashgame6o9	mode	best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here: the main's stations are all busy), campfire on	pulls	449	free	18	campFirst	false
