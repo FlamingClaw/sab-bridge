@@ -1,0 +1,64 @@
+#1798276879092 o_oFlame3 OK in 0.13s
+H	1798275750	1309	w	0	AKI MASS=1287 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=580 meow=3227 strawbusy=1413 폐급의삶=712
+H	1798275879	1337	w	0	AKI MASS=1295 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=609 meow=3227 strawbusy=1413 폐급의삶=712
+H	1798276011	1337	w	0	AKI MASS=1295 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=609 meow=3227 strawbusy=1413 폐급의삶=712
+H	1798276142	1552	w	0	AKI MASS=1389 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=637 meow=3389 strawbusy=1416 폐급의삶=793
+H	1798276273	2191	w	0	AKI MASS=1389 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=637 meow=3531 strawbusy=1423 폐급의삶=821
+H	1798276405	2850	w	0	AKI MASS=1515 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=757 meow=3666 strawbusy=1423 폐급의삶=868
+H	1798276536	3562	w	0	AKI MASS=1515 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=757 meow=3666 strawbusy=1423 폐급의삶=868
+H	1798276667	4401	w	0	AKI MASS=1550 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=800 meow=3799 strawbusy=1585 폐급의삶=925
+H	1798276799	5575	w	0	AKI MASS=1606 Big Butter Bros=14 Night Mode=480 Sweet Tooth Society=833 meow=3947 strawbusy=1585 폐급의삶=980
+need	0	too early	left h	160.64333333333335
+can	true
+NOW	1798276884	score	6107	xp	216520	weekly	{"endsAt":1798855200,"me":"in","last":{"band":3,"rules":"new","week":2972,"rank":90},"next":2,"week":2973,"rules":"new","band":3,"rank":100}
+PTS	[{"u":8024437793,"d":836,"k":{"r":584,"h":252}},{"u":720728579,"d":810,"k":{"r":582,"h":228}},{"u":5507762954,"d":802,"k":{"r":586,"h":216}},{"u":471277440,"d":795,"k":{"r":591,"h":204}},{"u":4893404409,"d":793,"k":{"r":589,"h":204}},{"u":8027318236,"d":762,"k":{"r":570,"h":192}},{"u":3583533340,"d":722,"k":{"r":50,"h":672}},{"u":10340255705,"d":575,"k":{"h":420,"s":3,"r":100,"g":48,"x":4}},{"u":11226495553,"d":12,"k":{"h":12}}]
+ST	Dawg=6107 meow=4081 AKI MASS=1638 strawbusy=1585 폐급의삶=1036 Sweet Tooth Society=833 Night Mode=480 Big Butter Bros=14 
+F	SAB\autoload_autofarmcash0.txt
+F	SAB\autoload_FlamedYou2.txt
+F	SAB\autoload_GrayHairedFairy.txt
+F	SAB\autoload_Lightning_God121.txt
+F	SAB\autoload_o_oFlame3.txt
+F	SAB\autoload_PINKYSAYSG.txt
+F	SAB\autoload_SeatOnMyPickle.txt
+F	SAB\autoload_trashgame6o9.txt
+F	SAB\autoload_Trashgame6o9o.txt
+F	SAB\autoload_YourSeniorPapi.txt
+F	SAB\boot_ref.txt
+F	SAB\bridge
+F	SAB\cache
+F	SAB\configs
+F	SAB\derbycfg.txt
+F	SAB\derbyhist_seed.txt
+F	SAB\going_offline.txt
+F	SAB\guildbank_Bank.txt
+F	SAB\islands.txt
+F	SAB\stats
+F	SAB\stk_Confirm.lua
+F	SAB\stk_Detail.lua
+F	SAB\stk_EditStackHandler.lua
+F	SAB\stk_Gamepad.lua
+F	SAB\stk_GlazeTag.lua
+F	SAB\stk_JoinQueue.lua
+F	SAB\stk_List.lua
+F	SAB\stk_LocalScript.lua
+F	SAB\stk_Modal.lua
+F	SAB\stk_Paint.lua
+F	SAB\stk_PanelBlurHandler.lua
+F	SAB\stk_PanelCover.lua
+F	SAB\stk_Pantry.lua
+F	SAB\stk_Prompt.lua
+F	SAB\stk_RollConfirmHandler.lua
+F	SAB\stk_SellPicker.lua
+F	SAB\stk_Sheet.lua
+F	SAB\stk_Stored.lua
+F	SAB\stk_TabText.lua
+F	SAB\stk_View.lua
+F	SAB\team
+F	SAB\team_asks
+F	SAB\team_health.txt
+F	SAB\tier_FlamedYou2.txt
+F	SAB\tier_Lightning_God121.txt
+F	SAB\tier_o_oFlame3.txt
+F	SAB\tier_PINKYSAYSG.txt
+F	SAB\tier_trashgame6o9.txt
+F	SAB\tier_Trashgame6o9o.txt
