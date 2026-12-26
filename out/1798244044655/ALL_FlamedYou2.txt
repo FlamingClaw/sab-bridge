@@ -1,0 +1,34 @@
+#1798244044655 FlamedYou2 OK in 0.00s
+FlamedYou2	v109 9.6 min | pulls/min 0.6 | glaze team 9% | fps 15.368560627833848 | mode holding the MacaronButter (no station free anywhere) - rolling on
+   	CookieButter	running	1	placed	1	done	0		3 helps	1	after 6s	main helped	1
+   	BlossomButter	running	0	placed	1	done	1	avg 275s	3 helps	1	after 4s	main helped	1
+   	OrangeButter	running	0	placed	0	done	0		3 helps	0		main helped	0
+   	MozzarellaButter	running	2	placed	2	done	0		3 helps	2	after 19s	main helped	2
+   	SpicyButter	running	1	placed	1	done	0		3 helps	1	after 10s	main helped	1
+   	DubaiButter	running	2	placed	2	done	0		3 helps	2	after 16s	main helped	2
+   	BreakfastButter	running	1	placed	1	done	0		3 helps	1	after 16s	main helped	1
+   	HoneyToastButter	running	1	placed	1	done	0		3 helps	1	after 4s	main helped	1
+   	MacaronButter	running	0	placed	1	done	1	avg 273s	3 helps	0		main helped	0
+   	FrostedAnimalCookieButter	running	11	placed	0	done	0		3 helps	0		main helped	0
+   	IcecreamButter	running	2	placed	2	done	0		3 helps	2	after 10s	main helped	2
+   	StrawberryDaifukuButter	running	1	placed	1	done	0		3 helps	1	after 15s	main helped	1
+   	StrawberryMatchaButter	running	1	placed	1	done	0		3 helps	1	after 11s	main helped	1
+   held:	CookieButter=4s BlossomButter=2s BobaButter=2s BreakfastButter=1s SpicyButter=2s StrawberryMatchaButter=2s MozzarellaButter=1s IcecreamButter=69s MacaronButter=34s FrostedAnimalCookieButter=3s StrawberryDaifukuButter=3s HoneyToastButter=2s OrangeButter=3s
+   dw:	4 of 6 stations wax Legendary | 5 waxed, 15 helps | set by hand	n	6	tier	1	err	nil	can	true
+
+#1798244044655 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v108 9.7 min | pulls/min 3.0 | glaze team 8% | fps 15.090267455964051 | mode best only: frostedanimalcookie (my stack is full of them: 155/150, none waxed here), campfire waits
+   	CookieButter	running	1	placed	2	done	1	avg 276s	3 helps	2	after 19s	main helped	2
+   	MochiButter	running	1	placed	1	done	0		3 helps	1	after 9s	main helped	1
+   	OrangeButter	running	0	placed	1	done	1	avg 275s	3 helps	0		main helped	0
+   	MozzarellaButter	running	1	placed	1	done	0		3 helps	1	after 12s	main helped	1
+   	PistachioButter	running	1	placed	1	done	0		3 helps	1	after 10s	main helped	0
+   	CantaloupeButter	running	1	placed	1	done	0		3 helps	1	after 10s	main helped	0
+   	TanghuluButter	running	1	placed	1	done	0		3 helps	0		main helped	0
+   	RoyalButter	running	1	placed	1	done	0		3 helps	1	after 6s	main helped	0
+   	BreakfastButter	running	1	placed	1	done	0		3 helps	1	after 11s	main helped	1
+   	FrostedAnimalCookieButter	running	13	placed	0	done	0		3 helps	0		main helped	0
+   	SpicyButter	running	1	placed	1	done	0		3 helps	1	after 20s	main helped	1
+   	IcecreamButter	running	1	placed	1	done	0		3 helps	1	after 7s	main helped	1
+   	DragonfruitButter	running	1	placed	1	done	0		3 helps	1	after 23s	main helped	1
+   held:	CookieButter=67s MochiButter=44s RoyalButter=67s MozzarellaButter=4s PistachioButter=2s TanghuluButter=24s BobaButter=1s DragonfruitButter=2s
