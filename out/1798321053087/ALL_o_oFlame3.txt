@@ -1,0 +1,49 @@
+#1798321053087 FlamedYou2 OK in 0.00s
+FlamedYou2	worn	Huge Capybara+Huge Eagle+Huge StarWhale	| own	Huge Capybarax2, Huge Eaglex30, Huge Elephantx24, Huge Goatx2, Huge Goldfishx1, Huge Kitsunex1, Huge NebulaSeahorsex2, Huge Reindeerx1, Huge Snailx5, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+   	farm	Huge StarWhale+Huge Eagle+Huge Capybara
+   	full	Huge StarWhale+Huge Eagle+Huge Capybara
+   	glaze	Huge Unicorn+Huge Unicorn+Huge Unicorn
+   	wax	Huge Capybara+Huge Goat+Huge Goat
+  dice/snack	nil	nil	nil	0
+
+#1798321053087 Lightning_God121 OK in 0.00s
+Lightning_God121	worn	Huge Eagle+Huge StarWhale+Huge Elephant	| own	Huge Capybarax2, Huge Eaglex19, Huge Elephantx10, Huge Goatx2, Huge Goldfishx20, Huge Kitsunex1, Huge NebulaSeahorsex5, Huge Reindeerx1, Huge Snailx10, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+   	farm	Huge StarWhale+Huge Elephant+Huge Eagle
+   	full	Huge StarWhale+Huge Elephant+Huge Eagle
+   	glaze	Huge Elephant+Huge Unicorn+Huge Unicorn
+   	wax	Huge Goat+Huge Goat+Huge Capybara
+  dice/snack	nil	nil	nil	0
+
+#1798321053087 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	worn	Huge Goldfish+Huge Eagle+Huge StarWhale	| own	Huge Capybarax2, Huge Eaglex15, Huge Goatx2, Huge Goldfishx34, Huge Kitsunex1, Huge NebulaSeahorsex9, Huge Reindeerx1, Huge Snailx4, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+   	farm	Huge StarWhale+Huge Eagle+Huge Goldfish
+   	full	Huge StarWhale+Huge Eagle+Huge Goldfish
+   	glaze	Huge Goldfish+Huge Unicorn+Huge Unicorn
+   	wax	Huge Goat+Huge Goat+Huge Capybara
+  dice/snack	nil	nil	nil	0
+
+#1798321053087 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	worn	Huge BobaAxolotl+Huge Eagle+Huge StarWhale	| own	Huge BobaAxolotlx1, Huge Capybarax2, Huge Eaglex7, Huge Elephantx14, Huge Goatx2, Huge Goldfishx26, Huge Kitsunex1, Huge NebulaSeahorsex7, Huge Reindeerx1, Huge Snailx7, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+   	farm	Huge StarWhale+Huge Eagle+Huge BobaAxolotl
+   	full	Huge StarWhale+Huge Eagle+Huge BobaAxolotl
+   	glaze	Huge BobaAxolotl+Huge Unicorn+Huge Unicorn
+   	wax	Huge Goat+Huge Goat+Huge Capybara
+  dice/snack	nil	nil	nil	0
+
+#1798321053087 o_oFlame3 OK in 0.00s
+o_oFlame3	worn	Huge Capybara+Huge Eagle+Huge Kitsune+Huge StarWhale+Huge Capybara+Huge Swan	| own	Big StarWhalex2, Huge Capybarax2, Huge Eaglex4, Huge Elephantx1, Huge Goatx2, Huge Goldfishx1, Huge Jellyfishx1, Huge Kangaroox1, Huge Kitsunex1, Huge NebulaSeahorsex1, Huge Parrotx10, Huge Snailx25, Huge StarWhalex60, Huge Swanx1, Huge Tigerx1, Huge Triceratopsx63, Huge Unicornx30, StarWhalex2
+   	farm	Huge Capybara+Huge Kitsune+Huge Eagle+Huge Capybara+Huge StarWhale+Huge Swan
+   	wax	Huge Capybara+Huge Swan+Huge Triceratops+Huge Goat+Huge Goat+Huge Snail
+   	glaze	Huge Unicorn+Huge Unicorn+Huge Unicorn+Huge Parrot+Huge Unicorn+Huge Parrot
+   	full	Huge Capybara+Huge Eagle+Huge Capybara+Huge Swan+Huge Snail+Huge Kangaroo
+  guild pts	3183	nil	11	bank	nil	nil
+  dice/snack	nil	nil	nil	0
+
+#1798321053087 trashgame6o9 OK in 0.00s
+trashgame6o9	worn	Huge Capybara+Huge Eagle+Huge StarWhale	| own	Huge Capybarax2, Huge Eaglex5, Huge Goatx2, Huge Goldfishx1, Huge Kitsunex1, Huge NebulaSeahorsex13, Huge Reindeerx1, Huge Snailx11, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+   	Taem	Huge StarWhale+Huge Capybara+Huge Capybara
+   	full	Huge StarWhale+Huge Capybara+Huge Eagle
+   	glaze	Huge Unicorn+Huge Unicorn+Huge Unicorn
+   	wax	Huge Capybara+Huge Goat+Huge Goat
+   	farm	Huge StarWhale+Huge Capybara+Huge Eagle
+  dice/snack	nil	nil	nil	0
