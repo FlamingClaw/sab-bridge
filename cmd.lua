@@ -1,12 +1,8 @@
---id:1798323757357
---to:all
--- listens 100 s only: what lands on this account's pad
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local SI=require(game.ReplicatedStorage.Modules.SquishyInfo)
-local P0=LP:GetAttribute("PetPullCount") local d0=tonumber(T.clan.derbyMine) or 0 local h0,p0=T.dw.helped,T.dw.placed
-local R=game:GetService("ReplicatedStorage").Remotes local n,c,b=0,{},0 local arg
-local cn=R.SquishyRollAnimation.OnClientEvent:Connect(function(...) n=n+1 for _,x in ipairs({...}) do local nm=type(x)=="string" and x or type(x)=="table" and (x.name or x.Name or x.result) or typeof(x)=="Instance" and x.Name or nil if nm and SI[nm] then local r=SI[nm].rarity c[r]=(c[r] or 0)+1 if nm:find("FireNoodles") then b=b+1 end break end end arg=arg or {...} end)
-local t0=os.clock() task.wait(100) cn:Disconnect() local m=(os.clock()-t0)/60
-local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end table.sort(o)
-local as={} for i,x in pairs(arg or {}) do as[#as+1]=typeof(x)..":"..tostring(x):sub(1,30) end
-print(B.me,os.date("%H:%M:%S"),("rolls/min %.1f"):format(n/m),"pullcount/min",("%.1f"):format(((LP:GetAttribute("PetPullCount") or 0)-(P0 or 0))/m),"FN",b,"helped+",T.dw.helped-h0,"placed+",T.dw.placed-p0,"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),table.concat(o," "),"args",table.concat(as,","))
+--id:1798323884966
+--to:PINKYSAYSG
+local G=getgenv() local Pl=game.Players local S,T=G.SAB,G.SAB_TEAM local id={}
+G.PTO2={id=id,t0=os.time(),ev={}} local O=G.PTO2 local folder=S.S.plot.Parent
+local function num(p,k) return tonumber(p:GetAttribute(k)) or 0 end
+task.spawn(function() local prev={} while G.PTO2 and G.PTO2.id==id and os.time()-O.t0<900 do pcall(function() local now=workspace:GetServerTimeNow()
+ local cur={} for _,pl in ipairs(folder:GetChildren()) do local ws=pl:FindFirstChild("WaxStations") for _,st in ipairs(ws and ws:GetChildren() or {}) do local q=st:GetAttribute("HasSquishy") and st:GetAttribute("PourId") if q then local p=Pl:GetPlayerByUserId(st:GetAttribute("PourOwner") or 0) if p then local c=cur[p.Name] or {l={}} cur[p.Name]=c c.l[q]={(st:GetAttribute("PourEnd") or 0),T.maybeDerbyWax(T.waxName(st)),st.Name} c.lw,c.sw,c.ws=num(p,"PetLongWax"),num(p,"PetSocialWax"),num(p,"PetWaxSpeed") end end end end
+ for n,c in pairs(cur) do local b=prev[n] if b then local s={} local k=0 for q,e in pairs(c.l) do local f=b.l[q] if f and math.abs(e[1]-f[1])>1 and k<4 then k=k+1 s[#s+1]=(e[2] and "L" or "B")..("%.0f>%.0f"):format(f[1]-now,e[1]-now) end end if (#s>0 or b.lw~=c.lw or b.sw~=c.sw) and #O.ev<600 then O.ev[#O.ev+1]=("%.1f %s lw%.2f>%.2f sw%.2f>%.2f %s"):format(now-O.t0,n,b.lw,c.lw,b.sw,c.sw,table.concat(s," ")) end end end prev=cur end) task.wait(0.25) end end) print(B.me,"obs2 on")
