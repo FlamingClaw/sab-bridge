@@ -1,17 +1,10 @@
---id:1798276701153
---to:all
-local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local TM=SAB.TM
-local t0,p0=os.clock(),T.dp.pulls local rolls,n,held,blkH,blkP,idle=0,0,0,0,0,0 local cur,mis,misMax,misAt={},0,0,nil local gift={} local by={} local gaps,lastR,maxGap={},os.clock(),0
-local wax0=LP:GetAttribute("WaxingCount") local heldFree,hfMax,hfAt=0,0,nil local inc={}
-local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 local x=os.clock() maxGap=math.max(maxGap,x-lastR) lastR=x end)
-while os.clock()-t0<135 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local f,real=T.freeStations() local w=T.rollWanted(h~=nil)
- if h then held=held+1 if real>0 then heldFree=heldFree+1 hfAt=hfAt or os.clock() hfMax=math.max(hfMax,os.clock()-hfAt) else hfAt=nil end else hfAt=nil end
- if w then local k if h then blkH=blkH+1 k="hold "..h.."/pad "..tostring(w) elseif real<=0 then blkP=blkP+1 k="pad "..tostring(w) else k="buying "..tostring(w) end by[k]=(by[k] or 0)+1 end
- cur[TM.cur or "nil"]=(cur[TM.cur or "nil"] or 0)+1
- if TM.want~="" and TM.cur~=TM.want then mis=mis+1 misAt=misAt or os.clock() misMax=math.max(misMax,os.clock()-misAt) else misAt=nil end
- local g=tostring(LP:GetAttribute("GuildPetGifts") or "") for _,k in ipairs({"socialIncome","socialLuck","socialWax"}) do if g:find(k,1,true) then gift[k]=(gift[k] or 0)+1 end end
- task.wait(0.25) end c:Disconnect()
-local function sh(t,s) local o={} for k,v in pairs(t) do o[#o+1]=k.." "..(s and math.floor(v/n*1000)/10 .."%" or ("%.0fs"):format(v/n*135)) end table.sort(o) return table.concat(o,"; ") end
-print(B.me,os.date("%H:%M:%S"),"rolls/min",("%.1f"):format(rolls/2.25),"pulls",T.dp.pulls-p0,"longest gap",("%.1fs"):format(maxGap),"held",math.floor(held/n*100).."%","held w/ free st",math.floor(heldFree/n*100).."% max",("%.1fs"):format(hfMax),"blk hold",blkH,"blk pad",blkP,"of",n)
-print("  wax",wax0,"->",LP:GetAttribute("WaxingCount"),"| team time",sh(cur,1),"| cur~=want",mis,"max",("%.1fs"):format(misMax),"| gifts seen",sh(gift,1),"| pad",sh(by):sub(1,260))
-print("  CHURN log",#SAB.logAll) for i=1,#SAB.logAll do print("   ",tostring(SAB.logAll[i]):sub(1,130)) end
+--id:1798276864529
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T=getgenv().SAB_TEAM local LP=game.Players.LocalPlayer
+local v=game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State",nil).state
+local ks={} for k,x in pairs(v) do ks[#ks+1]=k..":"..(type(x)=="table" and ("t"..#x) or tostring(x):sub(1,40)) end print(B.me,os.date("%H:%M:%S"),table.concat(ks," "))
+local function lim(n) return type(n)=="string" and T.LIMITED[n:lower():gsub("butter$","")]==true end
+for k,x in pairs(v) do if type(x)=="table" then local c,fr={},0 for _,e in pairs(x) do local n=type(e)=="table" and (e.name or e.id) or e if lim(n) then c[n]=(c[n] or 0)+(type(e)=="table" and tonumber(e.count) or 1) elseif n==T.BESTNAME then fr=fr+(type(e)=="table" and tonumber(e.count) or 1) end end local o={} for n,q in pairs(c) do o[#o+1]=n.."="..q end print("  ",k,"best",fr,"LIMITED",table.concat(o,", ")) end end
+local ws={} for _,st in ipairs(getgenv().SAB.S.plot.WaxStations:GetChildren()) do local h=st:GetAttribute("HasSquishy") if h then for k,a in pairs(st:GetAttributes()) do if lim(a) then ws[#ws+1]=tostring(a) end end end end print("   stations limited:",table.concat(ws,","),"held",tostring(LP:GetAttribute("SquishyEquipped")))
+local n=0 for _,h in ipairs(game:GetService("LogService"):GetLogHistory()) do local m=tostring(h.message) local w=m:lower() if (w:find("altboot") or w:find("sab ") or w:find("http") or w:find("retry") or w:find("autoexec") or w:find("try ")) and n<12 then n=n+1 print("   LOG",os.date("%H:%M:%S",math.floor(h.timestamp)),m:sub(1,150)) end end
+local pg=LP.PlayerGui.MainGui local V={} for _,c in ipairs(pg:GetChildren()) do if c:IsA("GuiObject") and c.Visible and c.Name:find("Gui") then V[#V+1]=c.Name end end print("   open now",table.concat(V,","))
