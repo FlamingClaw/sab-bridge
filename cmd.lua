@@ -1,4 +1,3 @@
---id:1798246726931
---to:PINKYSAYSG
-local T=getgenv().SAB_TEAM print(B.me,os.date("%H:%M:%S"),"v"..T.version,"dw",tostring(T.dw.on),T.dw.why:sub(1,110),"| left stack",tostring(T.clan.left.stack),"rare",tostring(T.clan.left.rare),tostring(T.clan.rareRar),"stored",T.qs.stored,"want",T.qs.want,"rank",T.qs.rank)
-for _,l in ipairs(T.log) do local x=tostring(l) if not x:find("pets the others") and not x:find("gift reveal") and not x:find("PETS") then print("   ",x:sub(1,165)) end end
+--id:1798246744627
+--to:FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local v=game:GetService("ReplicatedStorage").Remotes.EditStack:InvokeServer("State",nil).state local by={} for _,e in ipairs(v.entries) do if not e.name:find("FrostedAnimal") then by[#by+1]=e.name:gsub("Butter$","")..(e.glaze and e.glaze~="" and "("..e.glaze..")" or "") end end local T=getgenv().SAB_TEAM print(B.me,"v"..T.version,"in stack",#v.entries,"/",v.capacity,"empty",v.capacity-#v.entries,"lesser:",table.concat(by," "),"| rare",tostring(T.clan.left.rare),"stack",tostring(T.clan.left.stack))
