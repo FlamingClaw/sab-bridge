@@ -1,0 +1,54 @@
+#1798276903866 FlamedYou2 OK in 0.21s
+FILE	SAB/derbyhist_seed.txt	{"list":[{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319662,"a5adc510630c":222533,"2277d384a766":101068},"t":1798243475,"w":0,"own":298093},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319662,"a5adc510630c":222533,"2277d384a766":101068},"t":1798243586,"w":0,"own":298093},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319662,"a5adc510630c":222533,"2277d384a766":101068},"t":1798243698,"w":0,"own":298097},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319933,"a5adc510630c":222757,"2277d384a766":101068},"t":1798243809,"w":108,"own":299601},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319933,"a5adc510630c":222757,"2277d384a766":101068},"t":1798243922,"w":144,"own":300193},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320069,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244032,"w":180,"own":300869},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320069,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244142,"w":180,"own":301457},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320069,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244252,"w":180,"own":301765},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320205,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244363,"w":180,"own":302587},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320341,"a5adc510630c":2228
+FILE	SAB/team_health.txt	SAB HEALTH t=1798276783 Sat 03:19 by o_oFlame3 team v110
+6 of 6 connected, 0 problem(s)
+
+account          $/s    best   wax GP   2x Dby/h  FPS   MB
+o_oFlame3     2.65Oc 155/150  5/24  3  b13 1.71K   15  725
+FlamedYou2     104Sp 152/150  2/24  0  b13 2.24K   15  525
+Lightning_God 21.8Sp 156/150  6/24  0  b20 2.01K   15  507
+trashgame6o9  29.9Sp 156/150  6/24  0  b23 2.27K   15  577
+PINKYSAYSG    21.6Sp 153/150  3/24  0  b19 2.13K   15  473
+Trashgame6o9o 10.4Sp 158/150  9/24  0  b20 2.15K   15  437
+
+o_oFlame3: farming here: rolling for frostedanimalcookie (19 of my stations free) | last 20h: income x1.42, -20 best (+107 glazed), guild XP 1866/h
+FlamedYou2: best only: frostedanimalcookie (my stack is full of them: 152/150, glaze-farming them here | last 20h: income x2.04, +18 best (+7 glazed), guild XP 1802/h
+Lightning_God121: best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here | last 20h: income x2.35, +38 best (-2 glazed), guild XP 1800/h
+trashgame6o9: best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here | last 20h: income x1.47, +17 best (+10 glazed), guild XP 1816/h
+PINKYSAYSG: best only: frostedanimalcookie (my stack is full of them: 153/150, glaze-farming them here | last 19h: income x1.61, +31 best (-10 glazed), guild XP 1823/h
+Trashgame6o9o: best only: frostedanimalcookie (my stack is full of them: 158/150, glaze-farming them here | last 19h: income x1.52, +23 best (-1 glazed), guild XP 1820/h
+
+
+GC	{"score":342526,"co":1,"place":1,"mine":56953,"prizes":[{"sub":"⭐ 50","text":"$62.1Oc","main":"💵 $62.1Oc","kind":"cash"},{"sub":"💵 $124Oc  ⭐ 100","text":"2x Potion 15m","main":"🧪 2x 15m","kind":"potion"},{"sub":"💵 $186Oc  ⭐ 150","text":"1 Luck Roll","main":"🍀 x1","kind":"luck"}],"lv":11,"bonus":{"sub":"💵 $373Oc  ⭐ 200","text":"2 Luck Rolls","main":"🍀 x2","kind":"luck"},"derby":true,"move":1,"league":3,"level":11,"rewards":["💵 +$746Oc","⭐ 500","🍀 x3","🧪 2x 15m"],"icons":["💵","🧪","🍀"],"color":1,"flags":3,"week":2972,"name":"Dawg","count":6,"emblem":9,"kind":"derby","at":[750,2000,4000],"em":9}
+gc cards	1
+PEERS	Lightning_God121 gpts=2997 d=816 | o_oFlame3 gpts=3158 d=774 | PINKYSAYSG gpts=3406 d=808 | trashgame6o9 gpts=2355 d=844 | Trashgame6o9o gpts=3373 d=739 | 
+NOW	1798276909	score	6219	weekly	100
+PTS	[{"u":8024437793,"d":855,"k":{"r":603,"h":252}},{"u":720728579,"d":828,"k":{"r":600,"h":228}},{"u":5507762954,"d":821,"k":{"r":605,"h":216}},{"u":471277440,"d":813,"k":{"r":609,"h":204}},{"u":4893404409,"d":812,"k":{"r":608,"h":204}},{"u":8027318236,"d":781,"k":{"r":589,"h":192}},{"u":3583533340,"d":722,"k":{"r":50,"h":672}},{"u":10340255705,"d":575,"k":{"h":420,"s":3,"r":100,"g":48,"x":4}},{"u":11226495553,"d":12,"k":{"h":12}}]
+ST	Dawg=6219 meow=4081 AKI MASS=1638 strawbusy=1585 폐급의삶=1036 Sweet Tooth Society=833 Night Mode=480 Big Butter Bros=14 
+
+#1798276903866 o_oFlame3 OK in 0.26s
+FILE	SAB/derbyhist_seed.txt	{"list":[{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319662,"a5adc510630c":222533,"2277d384a766":101068},"t":1798243475,"w":0,"own":298093},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319662,"a5adc510630c":222533,"2277d384a766":101068},"t":1798243586,"w":0,"own":298093},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319662,"a5adc510630c":222533,"2277d384a766":101068},"t":1798243698,"w":0,"own":298097},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319933,"a5adc510630c":222757,"2277d384a766":101068},"t":1798243809,"w":108,"own":299601},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":319933,"a5adc510630c":222757,"2277d384a766":101068},"t":1798243922,"w":144,"own":300193},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320069,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244032,"w":180,"own":300869},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320069,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244142,"w":180,"own":301457},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320069,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244252,"w":180,"own":301765},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320205,"a5adc510630c":222854,"2277d384a766":101068},"t":1798244363,"w":180,"own":302587},{"oth":{"b9d15d230702":126206,"5624709209c6":294020,"b4ef4ce2bd49":320341,"a5adc510630c":2228
+FILE	SAB/team_health.txt	SAB HEALTH t=1798276783 Sat 03:19 by o_oFlame3 team v110
+6 of 6 connected, 0 problem(s)
+
+account          $/s    best   wax GP   2x Dby/h  FPS   MB
+o_oFlame3     2.65Oc 155/150  5/24  3  b13 1.71K   15  725
+FlamedYou2     104Sp 152/150  2/24  0  b13 2.24K   15  525
+Lightning_God 21.8Sp 156/150  6/24  0  b20 2.01K   15  507
+trashgame6o9  29.9Sp 156/150  6/24  0  b23 2.27K   15  577
+PINKYSAYSG    21.6Sp 153/150  3/24  0  b19 2.13K   15  473
+Trashgame6o9o 10.4Sp 158/150  9/24  0  b20 2.15K   15  437
+
+o_oFlame3: farming here: rolling for frostedanimalcookie (19 of my stations free) | last 20h: income x1.42, -20 best (+107 glazed), guild XP 1866/h
+FlamedYou2: best only: frostedanimalcookie (my stack is full of them: 152/150, glaze-farming them here | last 20h: income x2.04, +18 best (+7 glazed), guild XP 1802/h
+Lightning_God121: best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here | last 20h: income x2.35, +38 best (-2 glazed), guild XP 1800/h
+trashgame6o9: best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here | last 20h: income x1.47, +17 best (+10 glazed), guild XP 1816/h
+PINKYSAYSG: best only: frostedanimalcookie (my stack is full of them: 153/150, glaze-farming them here | last 19h: income x1.61, +31 best (-10 glazed), guild XP 1823/h
+Trashgame6o9o: best only: frostedanimalcookie (my stack is full of them: 158/150, glaze-farming them here | last 19h: income x1.52, +23 best (-1 glazed), guild XP 1820/h
+
+
+gc cards	0
+PEERS	FlamedYou2 gpts=3219 d=819 | Lightning_God121 gpts=2997 d=816 | PINKYSAYSG gpts=3406 d=808 | trashgame6o9 gpts=2355 d=844 | Trashgame6o9o gpts=3373 d=739 | 
+NOW	1798276908	score	6219	weekly	100
+PTS	[{"u":8024437793,"d":855,"k":{"r":603,"h":252}},{"u":720728579,"d":828,"k":{"r":600,"h":228}},{"u":5507762954,"d":821,"k":{"r":605,"h":216}},{"u":471277440,"d":813,"k":{"r":609,"h":204}},{"u":4893404409,"d":812,"k":{"r":608,"h":204}},{"u":8027318236,"d":781,"k":{"r":589,"h":192}},{"u":3583533340,"d":722,"k":{"r":50,"h":672}},{"u":10340255705,"d":575,"k":{"h":420,"s":3,"r":100,"g":48,"x":4}},{"u":11226495553,"d":12,"k":{"h":12}}]
+ST	Dawg=6219 meow=4081 AKI MASS=1638 strawbusy=1585 폐급의삶=1036 Sweet Tooth Society=833 Night Mode=480 Big Butter Bros=14 
