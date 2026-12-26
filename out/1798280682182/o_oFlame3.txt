@@ -1,0 +1,11 @@
+#1798280682182 o_oFlame3 OK in 120.12s
+o_oFlame3	04:26:45	rolls/min	18.5	hands full	22%	own pulls	12	hold pulls	18	AR	true	wax	23	team	glaze
+   	24.8s	empty busy=false lever=true paused=nil pad=other next=false step=wait
+   	7.1s	empty busy=false lever=true paused=nil pad=nil next=false step=wait
+   	3.5s	full busy=false lever=true paused=nil pad=other next=false step=wait
+   	1.5s	full busy=false lever=false paused=nil pad=nil next=false step=wait
+   	1.1s	empty busy=false lever=true paused=Auto Roll paused: take the butter from your opened crate first! pad=nil next=false step=wait
+   	1.0s	full busy=false lever=true paused=nil pad=nil next=false step=wait
+   	1.0s	full busy=waxing... lever=true paused=nil pad=other next=false step=wait
+   	0.8s	empty busy=opening crate... lever=true paused=nil pad=nil next=false step=wait
+   	0.7s	empty busy=opening crate... lever=true paused=Auto Roll paused: take the butter from your opened crate first! pad=nil next=false step=wait
