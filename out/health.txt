@@ -1,24 +1,26 @@
-SAB HEALTH t=1798318510 Sat 14:55 by o_oFlame3 team v112
-6 of 6 connected, 0 problem(s)
+SAB HEALTH t=1798319204 Sat 15:06 by o_oFlame3 team v112
+6 of 6 connected, 2 problem(s)
 
+! FlamedYou2: holding FireNoodles for 5 min although a station is free
+! trashgame6o9: holding FireNoodles for 6 min although a station is free
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     65.4Oc  86/150 24/24  0  b14 1.57K   15  766
-FlamedYou2     250Sp  17/150 24/24  0  b13 2.76K   15  593
-Lightning_God  147Sp  33/150 24/24  0  b20 2.68K   15  638
-trashgame6o9   107Sp  26/150 24/24  0  b23 2.63K   15  767
-PINKYSAYSG     115Sp  27/150 24/24  0  b19 2.73K   15  636
-Trashgame6o9o 53.7Sp  30/150 24/24  0  b20 2.64K   15  651
+o_oFlame3      237Oc  89/150 22/24  0  b14 1.48K   15  767
+FlamedYou2    1.22Oc  19/150 23/24  0  b13 2.69K   15  638
+Lightning_God  757Sp  34/150 23/24  0  b20 2.63K   15  605
+trashgame6o9   610Sp  26/150 19/24  0  b23 2.62K   15  715
+PINKYSAYSG     608Sp  27/150 22/24  0  b19 2.66K   15  642
+Trashgame6o9o  200Sp  31/150 24/24  0  b20 2.62K   15  599
 
-o_oFlame3: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x44.1, -89 best (+9 glazed), guild XP 1635/h
-FlamedYou2: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x2.38, -157 best (+36 glazed), guild XP 1635/h
-Lightning_God121: best only: firenoodles, campfire on | last 24h: income x7.58, -142 best (+23 glazed), guild XP 1635/h
-trashgame6o9: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x3.93, -147 best (+24 glazed), guild XP 1635/h
-PINKYSAYSG: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x5.75, -147 best (+27 glazed), guild XP 1634/h
-Trashgame6o9o: holding the FireNoodlesButter (no station free anywhere) - rolling on | last 24h: income x5.3, -145 best (+22 glazed), guild XP 1635/h
+o_oFlame3: at the campfire (event: +cash for every camper) - farming here: rolling for firenoodles (2 | last 24h: income x28.1, -85 best (+5 glazed), guild XP 1647/h
+FlamedYou2: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x2.4, -154 best (+36 glazed), guild XP 1639/h
+Lightning_God121: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x8.25, -140 best (+23 glazed), guild XP 1647/h
+trashgame6o9: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x4.46, -147 best (+25 glazed), guild XP 1647/h
+PINKYSAYSG: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x5.72, -147 best (+28 glazed), guild XP 1645/h
+Trashgame6o9o: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x6.07, -143 best (+22 glazed), guild XP 1647/h
 
-in 5m: campfire + Cozy Night (1.5x Roll Luck)
-in 3h04: daily reset
-in 3d3h: Christmas pass quests end
-in 3d11h: last claims of the Christmas pass
-in 4d4h: admin show + game update: the servers restart, rejoin by hand
-in 6d5h: Derby week ends
+in 54m: campfire + Cotton Candy (25% off Butters)
+in 2h53: daily reset
+in 3d2h: Christmas pass quests end
+in 3d10h: last claims of the Christmas pass
+in 4d3h: admin show + game update: the servers restart, rejoin by hand
+in 6d4h: Derby week ends
