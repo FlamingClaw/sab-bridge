@@ -1,6 +1,6 @@
---id:1798277310875
---to:all
-local T,SAB,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local St=game:GetService("Stats")
-local ok,s=pcall(readfile,"SAB/going_offline.txt") s=ok and s or "none" local t=tonumber(s:match("t=(%d+)"))
-local by={} for _,k in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do local v=St:GetMemoryUsageMbForTag(k) if v>15 then by[#by+1]=k.Name.."="..math.floor(v) end end
-print(B.me,os.date("%H:%M:%S"),"memTot",math.floor(St:GetTotalMemoryUsageMb()),"lua",math.floor(gcinfo()/1024),table.concat(by," "),"wax",LP:GetAttribute("WaxingCount"),"glazed",T.fill.glazed,"| offline file:",s:gsub("\n"," "):sub(1,120),t and os.date("%d %H:%M:%S",t) or "","| glazeHere",tostring(T.glazeHere))
+--id:1798279371841
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
