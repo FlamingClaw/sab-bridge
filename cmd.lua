@@ -1,6 +1,8 @@
---id:1798323699675
---to:o_oFlame3,PINKYSAYSG
-local G=getgenv() local T=G.SAB_TEAM local LP=game:GetService("Players").LocalPlayer
-local q={} for k,v in pairs(LP:GetAttributes()) do local l=k:lower() if l:find("glaz") or l:find("charge") or l:find("boost") or l:find("roll") or l:find("luck") or l:find("best") or l:find("cash") or l:find("money") then q[#q+1]=k.."="..tostring(v):sub(1,80) end end table.sort(q) print("==",LP.Name,table.concat(q," | "))
-print("wrapmsg",T.wrap.msg,"inWorkshop",LP:GetAttribute("InWorkshop"),"notestats",T.stats and "y")
-local ok,files=pcall(listfiles,"SAB") if ok then local n={} for _,f in ipairs(files) do n[#n+1]=f:match("[^/\\]+$") end print("files",table.concat(n," "):sub(1,1500)) end
+--id:1798323713795
+--to:all
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
+local F=T.bestFill and T.bestFill() or {} local a={} for k,v in pairs(F) do if type(v)~="table" then a[#a+1]=k.."="..tostring(v) end end table.sort(a)
+print(B.me,"fill",table.concat(a," "),"full",T.full,"dw",T.dw.msg) 
+local now=workspace:GetServerTimeNow() local L={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) L[#L+1]=(T.maybeDerbyWax(n) and "L" or (n=="FireNoodlesButter" and "B" or "o"))..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end print("  ",table.concat(L," "))
+local n=S.FU.needFor("") print("   fuse",n,S.FU.needFor("Big"),"pets",#S.PX.data().pets,"cash",LP.leaderstats and LP.leaderstats:FindFirstChildWhichIsA("ValueBase") and LP.leaderstats:FindFirstChildWhichIsA("ValueBase").Value)
+local ok,s=pcall(readfile,"SAB/team_derbyshare.txt") print("   share",s)
