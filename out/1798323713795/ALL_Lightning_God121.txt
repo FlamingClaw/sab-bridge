@@ -1,0 +1,35 @@
+#1798323713795 FlamedYou2 OK in 0.00s
+FlamedYou2	fill	at=47915.552505499974 best=22 cap=150 entries=150 glazed=59 inStack=9	full	false	dw	1 of 12 stations wax Legendary | 3 waxed, 9 helps | share until Jan 01 20:00
+  	o6329 B14634 B331 o3357 o2703 o3104 B8842 B7982 B1390 o9473 B9094 B9074 B1227 o3263 B9302 B14794 B9345 L519 o3966 o3922 o4158 B9397 B9416 o4189
+   fuse	7	7	pets	74	cash	$18.277N
+   share	alt=12 main=6 altfull=18 mainfull=12 until=1798855200 by=FlamedYou2
+
+#1798323713795 Lightning_God121 OK in 0.00s
+Lightning_God121	fill	at=47932.46233069996 best=42 cap=150 entries=150 glazed=54 inStack=24	full	false	dw	3 of 12 stations wax Legendary | 13 waxed, 39 helps | share until Jan 01 20:00
+  	B14222 B9818 B8821 B15538 B344 o3081 B1261 B9528 B1464 B573 o3766 B9912 B15890 B1228 B11853 L130 B7311 o4471 B12122 B2049 B12165 B10483 L12 L811
+   fuse	7	7	pets	76	cash	$3.736N
+   share	alt=12 main=6 altfull=18 mainfull=12 until=1798855200 by=FlamedYou2
+
+#1798323713795 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	fill	at=47962.67579800001 best=34 cap=150 entries=150 glazed=46 inStack=17	full	false	dw	0 of 12 stations wax Legendary | 0 waxed, 0 helps | share until Jan 01 20:00
+  	B9144 B9396 B1498 o3750 o3367 B9238 o3607 B9324 B9542 B9381 B1228 B9540 o4654 o3672 B1314 o4529 o6414 B11976 B1327 B9633 B7426 B10102 B4000 B15811
+   fuse	7	7	pets	74	cash	$3.806N
+   share	alt=12 main=6 altfull=18 mainfull=12 until=1798855200 by=FlamedYou2
+
+#1798323713795 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	fill	at=47987.99603800004 best=35 cap=150 entries=150 glazed=43 inStack=17	full	false	dw	3 of 12 stations wax Legendary | 7 waxed, 21 helps | share until Jan 01 20:00
+  	B7815 B15909 B9778 B9973 B1228 B9522 o3525 L502 B14601 L717 B10427 B9110 o4350 B429 B9141 o4064 B9259 B10722 L672 B9172 B9995 B9841 B10090 B15783
+   fuse	7	7	pets	74	cash	$384.909Oc
+   share	alt=12 main=6 altfull=18 mainfull=12 until=1798855200 by=FlamedYou2
+
+#1798323713795 o_oFlame3 OK in 0.00s
+o_oFlame3	fill	at=47995.36540110002 best=108 cap=150 entries=150 glazed=87 inStack=90	full	nil	dw	6 of 6 stations wax Legendary | 29 waxed, 87 helps | share until Jan 01 20:00
+  	B1146 L330 B873 L163 B4341 B2593 B9544 B8944 B1281 L133 B8498 L306 B3203 B2645 B2175 L4 B608 B3384 B466 B8274 B3507 L194 B675 B3542
+   fuse	3	3	pets	215	cash	$1.455Dc
+   share	alt=12 main=6 altfull=18 mainfull=12 until=1798855200 by=FlamedYou2
+
+#1798323713795 trashgame6o9 OK in 0.00s
+trashgame6o9	fill	at=47976.29902209999 best=37 cap=150 entries=150 glazed=53 inStack=18	full	false	dw	1 of 12 stations wax Legendary | 4 waxed, 12 helps | share until Jan 01 20:00
+  	B8898 o3957 o3203 B10142 B1304 o9110 B15561 B1227 L142 B9860 o5860 B2333 B1487 B15519 B9577 B9507 B1829 B13152 B16061 B1600 B10494 B10285 B10545 B16220
+   fuse	7	7	pets	42	cash	$5.321N
+   share	alt=12 main=6 altfull=18 mainfull=12 until=1798855200 by=FlamedYou2
