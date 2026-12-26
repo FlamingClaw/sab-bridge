@@ -1,24 +1,24 @@
-SAB HEALTH t=1798309584 Sat 12:26 by o_oFlame3 team v112
+SAB HEALTH t=1798310488 Sat 12:41 by o_oFlame3 team v112
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     2.69Oc 165/150 16/24  0  b13 8.15K   15  766
-FlamedYou2     105Sp 163/150 13/24  0  b13  8.4K   15  590
-Lightning_God   22Sp 162/150 12/24  0  b20 8.27K   15  546
-trashgame6o9  30.1Sp 157/150  7/24  0  b23 7.83K   15  549
-PINKYSAYSG    21.8Sp 156/150  7/24  0  b19 8.08K   15  519
-Trashgame6o9o 10.5Sp 158/150  8/24  0  b20  7.7K   15  500
+o_oFlame3     2.69Oc 174/150 24/24  0  b13 6.68K   15  646
+FlamedYou2     105Sp 174/150 24/24  0  b13 6.06K   15  532
+Lightning_God   22Sp 166/150 16/24  0  b20 6.14K   15  497
+trashgame6o9  30.1Sp 161/150 11/24  0  b23 5.78K   15  565
+PINKYSAYSG    21.8Sp 163/150 14/24  0  b19 5.97K   15  508
+Trashgame6o9o 10.5Sp 167/150 17/24  0  b20 5.67K   15  478
 
-o_oFlame3: farming here: rolling for frostedanimalcookie (8 of my stations free) | last 24h: income x2.02, -9 best (+68 glazed), guild XP 1489/h
-FlamedYou2: best only: frostedanimalcookie (my stack is full of them: 163/150, glaze-farming them here | last 24h: income x1.1, -20 best (+22 glazed), guild XP 1453/h
-Lightning_God121: best only: frostedanimalcookie (my stack is full of them: 162/150, glaze-farming them here | last 24h: income x1.34, +3 best (-4 glazed), guild XP 1453/h
-trashgame6o9: best only: frostedanimalcookie (my stack is full of them: 157/150, glaze-farming them here | last 24h: income x1.22, -9 best (+5 glazed), guild XP 1454/h
-PINKYSAYSG: best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here | last 24h: income x1.18, -13 best (+4 glazed), guild XP 1462/h
-Trashgame6o9o: best only: frostedanimalcookie (my stack is full of them: 158/150, glaze-farming them here | last 24h: income x1.29, -4 best (-3 glazed), guild XP 1454/h
+o_oFlame3: campfire | last 24h: income x1.26, -3 best (+68 glazed), guild XP 1489/h
+FlamedYou2: best only: frostedanimalcookie (my stack is full of them: 174/150, none waxed here), campf | last 24h: income x1.1, +0 best (+22 glazed), guild XP 1487/h
+Lightning_God121: best only: frostedanimalcookie (my stack is full of them: 166/150, glaze-farming them here | last 24h: income x1.34, +11 best (-4 glazed), guild XP 1487/h
+trashgame6o9: best only: frostedanimalcookie (my stack is full of them: 161/150, glaze-farming them here | last 24h: income x1.2, -6 best (+5 glazed), guild XP 1487/h
+PINKYSAYSG: best only: frostedanimalcookie (my stack is full of them: 163/150, glaze-farming them here | last 24h: income x1.18, -4 best (+4 glazed), guild XP 1496/h
+Trashgame6o9o: best only: frostedanimalcookie (my stack is full of them: 167/150, glaze-farming them here | last 24h: income x1.27, +5 best (-4 glazed), guild XP 1487/h
 
-in 34m: admin show + game update: the servers restart, rejoin by hand
-in 34m: campfire + Snowfall (1.5x Money)
-in 5h33: daily reset
+in 19m: admin show + game update: the servers restart, rejoin by hand
+in 19m: campfire + Snowfall (1.5x Money)
+in 5h18: daily reset
 in 3d5h: Christmas pass quests end
 in 3d13h: last claims of the Christmas pass
 in 6d7h: Derby week ends
