@@ -1,0 +1,53 @@
+#1798284577654 FlamedYou2 OK in 60.26s
+FlamedYou2	05:30:43	v112	max	true	12:00	live	4	free	0	placed	9	helps	18	rolls/min	46	held	nil	pad	MochiButter	team	full	seat	false	wax	24	nil	|	ALL IN for the Derby until 12:00: 4 stations wax for help points
+    	05:22:29 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+    	05:22:29 TEAM: gift reveal blocked (0 game listener(s) off)
+    	05:22:36 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.
+    	05:25:23 TEAM: the pad was stuck (pad: PopcornButter) - pulled the lever
+    	05:30:07 TEAM: the pad was stuck (pad: SpicyButter) - pulled the lever
+    	05:30:19 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798284577654 Lightning_God121 OK in 60.06s
+Lightning_God121	05:30:43	v112	max	true	12:00	live	13	free	0	placed	30	helps	54	rolls/min	31	held	nil	pad	nil	team	full	seat	false	wax	24	nil	|	ALL IN for the Derby until 12:00: 13 stations wax for help points
+    	05:22:28 TEAM v112: Lightning_God121 as alt
+    	05:22:29 TEAM DERBY: all in for Derby points until 12:00
+    	05:22:29 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (all in until 12:00)
+    	05:22:29 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4
+    	05:22:29 TEAM: gift reveal blocked (0 game listener(s) off)
+    	05:24:15 TEAM: the pad was stuck (pad: SoufflePancakeButter) - pulled the lever
+
+#1798284577654 PINKYSAYSG OK in 60.07s
+PINKYSAYSG	05:30:42	v112	max	true	12:00	live	9	free	0	placed	15	helps	21	rolls/min	42	held	nil	pad	nil	team	full	seat	false	wax	24	nil	|	ALL IN for the Derby until 12:00: 9 stations wax for help points
+    	05:22:27 TEAM v112: PINKYSAYSG as alt
+    	05:22:28 TEAM DERBY: all in for Derby points until 12:00
+    	05:22:28 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (all in until 12:00)
+    	05:22:28 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+    	05:22:28 TEAM: gift reveal blocked (0 game listener(s) off)
+    	05:22:41 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.3500000000000
+
+#1798284577654 Trashgame6o9o OK in 60.20s
+Trashgame6o9o	05:30:43	v112	max	true	12:00	live	5	free	0	placed	8	helps	15	rolls/min	47	held	nil	pad	nil	team	full	seat	false	wax	24	nil	|	ALL IN for the Derby until 12:00: 5 stations wax for help points
+    	05:22:29 TEAM v112: Trashgame6o9o as alt
+    	05:22:29 TEAM DERBY: all in for Derby points until 12:00
+    	05:22:29 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (all in until 12:00)
+    	05:22:29 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+    	05:22:30 TEAM: gift reveal blocked (0 game listener(s) off)
+    	05:22:37 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+
+#1798284577654 o_oFlame3 OK in 60.13s
+o_oFlame3	05:30:42	v112	max	true	12:00	live	1	free	0	placed	2	helps	6	rolls/min	44	held	nil	pad	CremeBruleeButter	team	farm	seat	false	wax	24	nil	|	ALL IN for the Derby until 12:00: 1 stations wax for help points
+    	05:21:17 TEAM: gift reveal blocked (0 game listener(s) off)
+    	05:22:20 TEAM: cleared 13 old bridge folders / dumps
+    	05:22:36 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.
+    	05:24:28 TEAM HEALTH: all good again
+    	05:25:42 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+    	05:26:24 TEAM: Auto Roll was stuck (pad: MochiButter) - pulled the lever
+
+#1798284577654 trashgame6o9 OK in 60.20s
+trashgame6o9	05:30:42	v112	max	true	12:00	live	6	free	0	placed	10	helps	15	rolls/min	46	held	nil	pad	nil	team	full	seat	false	wax	24	nil	|	ALL IN for the Derby until 12:00: 6 stations wax for help points
+    	05:22:28 TEAM DERBY: all in for Derby points until 12:00
+    	05:22:28 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (all in until 12:00)
+    	05:22:28 TEAM: pets the others share with me: socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+    	05:22:28 TEAM: gift reveal blocked (0 game listener(s) off)
+    	05:23:24 TEAM: pets the others share with me: socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.
+    	05:24:13 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
