@@ -1,0 +1,17 @@
+#1798316205487 FlamedYou2 OK in 150.06s
+FlamedYou2	rolls/min	46.0	hands full	0%	BLOCKED holding	0%	blocked empty, no station	0%	|	
+
+#1798316205487 Lightning_God121 OK in 150.21s
+Lightning_God121	rolls/min	44.4	hands full	24%	BLOCKED holding	0%	blocked empty, no station	4%	|	pad FireNoodlesButter 5s
+
+#1798316205487 PINKYSAYSG OK in 150.05s
+PINKYSAYSG	rolls/min	46.0	hands full	87%	BLOCKED holding	1%	blocked empty, no station	1%	|	hold FireNoodlesButter / pad FireNoodlesButter 1s; pad FireNoodlesButter 1s
+
+#1798316205487 Trashgame6o9o OK in 150.20s
+Trashgame6o9o	rolls/min	46.0	hands full	100%	BLOCKED holding	0%	blocked empty, no station	0%	|	hold FireNoodlesButter / pad FireNoodlesButter 1s
+
+#1798316205487 o_oFlame3 OK in 150.12s
+o_oFlame3	rolls/min	20.8	hands full	57%	BLOCKED holding	0%	blocked empty, no station	0%	|	
+
+#1798316205487 trashgame6o9 OK in 150.06s
+trashgame6o9	rolls/min	46.4	hands full	0%	BLOCKED holding	0%	blocked empty, no station	0%	|	
