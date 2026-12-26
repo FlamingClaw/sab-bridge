@@ -1,6 +1,3 @@
---id:1798277107164
+--id:1798277127863
 --to:o_oFlame3
-local RS=game:GetService("ReplicatedStorage") local h=game:GetService("HttpService") local LP=game.Players.LocalPlayer
-local a={} for k,v in pairs(LP:GetAttributes()) do local l=k:lower() if l:find("christmas") or l:find("limited") or l:find("nutcr") or l:find("party") then a[#a+1]=k.."="..tostring(v) end end table.sort(a) print("attrs",table.concat(a," "):sub(1,900))
-local r={} for k,v in pairs(RS:GetAttributes()) do local l=k:lower() if l:find("christmas") or l:find("limited") then r[#r+1]=k.."="..tostring(v) end end for k,v in pairs(workspace:GetAttributes()) do local l=k:lower() if l:find("christmas") or l:find("limited") then r[#r+1]="ws."..k.."="..tostring(v) end end print("server",table.concat(r," "):sub(1,900))
-for _,g in ipairs(LP.PlayerGui:GetDescendants()) do if (g:IsA("TextLabel") or g:IsA("TextButton")) then local t=g.Text:lower() if (t:find("christmas party") or t:find("nutcracker") or t:find("limited")) and #t<200 then print("GUI",g:GetFullName():gsub("^Players%.[^%.]+%.PlayerGui%.",""):sub(-110),"=",g.Text) local p=g.Parent for _,c in ipairs(p:GetDescendants()) do if c~=g and (c:IsA("TextLabel") or c:IsA("TextButton")) and c.Text~="" and #c.Text<60 and #p:GetDescendants()<60 then print("     ",c.Name,"=",c.Text) end end end end end
+local M=game:GetService("MarketplaceService") for _,id in ipairs({3746731138,3740009153}) do local ok,i=pcall(function() return M:GetProductInfo(id,Enum.InfoType.Product) end) if ok then print(id,i.Name,"price",tostring(i.PriceInRobux),"forsale",tostring(i.IsForSale),(tostring(i.Description)):sub(1,150)) else print(id,"err",tostring(i):sub(1,120)) end end
