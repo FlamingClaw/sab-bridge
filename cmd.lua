@@ -1,6 +1,12 @@
---id:1798323564749
---to:PINKYSAYSG
-local O=getgenv().PTO local now=workspace:GetServerTimeNow() print(B.me,"events",#O.ev,"waxes",#O.ord,"min",(os.time()-O.t0)/60)
-local C=PTC_FROM or 1
-for i=math.max(C,1),#O.ev do local e=O.ev[i] print(("E %.1f %s %s"):format(e[1]-O.t0,e[2],e[3])) end
-for _,q in ipairs(O.ord) do local e=O.w[q] if not e.old then local a={} for k,v in pairs(e.a) do a[#a+1]=k.."="..tostring(v) end table.sort(a) print(("W %.1f %s %s l0=%.0f L=%s h=%d th=%s lh=%s done=%s lastL=%.0f | %s"):format(e.t-O.t0,e.o,tostring(e.n),e.l0,tostring(e.L),e.h,e.th and ("%.0f"):format(e.th) or "-",e.lh and ("%.0f"):format(e.lh) or "-",e.done and ("%.0f"):format(e.done) or "run",e.lastL or 0,table.concat(a," "))) end end
+--id:1798323572401
+--to:all
+-- listens 100 s only: what lands on this account's pad
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local SI=require(game.ReplicatedStorage.Modules.SquishyInfo)
+local P0=LP:GetAttribute("PetPullCount") local d0=tonumber(T.clan.derbyMine) or 0 local h0,p0=T.dw.helped,T.dw.placed
+local R=game:GetService("ReplicatedStorage").Remotes local n,c,b=0,{},0 local arg
+local cn=R.SquishyRollAnimation.OnClientEvent:Connect(function(...) n=n+1 for _,x in ipairs({...}) do local nm=type(x)=="string" and x or type(x)=="table" and (x.name or x.Name or x.result) or typeof(x)=="Instance" and x.Name or nil if nm and SI[nm] then local r=SI[nm].rarity c[r]=(c[r] or 0)+1 if nm:find("FireNoodles") then b=b+1 end break end end arg=arg or {...} end)
+local t0=os.clock() task.wait(100) cn:Disconnect() local m=(os.clock()-t0)/60
+local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end table.sort(o)
+local as={} for i,x in pairs(arg or {}) do as[#as+1]=typeof(x)..":"..tostring(x):sub(1,30) end
+print(B.me,os.date("%H:%M:%S"),("rolls/min %.1f"):format(n/m),"pullcount/min",("%.1f"):format(((LP:GetAttribute("PetPullCount") or 0)-(P0 or 0))/m),"FN",b,"helped+",T.dw.helped-h0,"placed+",T.dw.placed-p0,"camp",tostring(workspace:FindFirstChild("NightSeats")~=nil),table.concat(o," "),"args",table.concat(as,","))
