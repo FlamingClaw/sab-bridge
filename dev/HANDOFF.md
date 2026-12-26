@@ -703,5 +703,5 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
   (2) quest butters are no longer bought / waited for with every station busy (T.indexMisses: the index ones still are). (3) guild stack quests wax only rarities up to Legendary and only as many as missing (T.questShort); a rare quest gets none: a finished BEST butter counts for it (seen live 19:14:11 -> rare 3 to 2). (4) a rare quest's freed slots are cleared of lesser butters (before: it could block itself until the reset).
 - After: all alts 45-46 rolls/min, 0% blocked. Switches: SAB_TEAM_PADFIX=false, SAB_TEAM_QUESTSLOW=true. Tests 1008 pass.
 - The 10:20-11:10 slowdown of Dec 25 (6-8 pulls/min on all) fits (1): every stack full, every station busy. Not proven.
-- FOUND, not changed: the main's Auto Roll gives 17-18 rolls/min with its stations full, the alts' lever pulls 45-46.
+- The main at 17-18 rolls/min with its stations full is by design (v57 note: income pets on, no roll speed; same before v110).
 - Derby 19:16: Dawg 324,024, LOHO 322,784. v109 rule still off (first by ~14,000 without it).
