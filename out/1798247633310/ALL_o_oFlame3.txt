@@ -1,0 +1,13 @@
+#1798247633310 FlamedYou2 OK in 120.00s
+FlamedYou2	19:15:58	rolls/min	46	hands full	0%	own pulls	92	hold pulls	0	AR	false	wax	24	team	full
+   	0.2s	empty busy=pulling the lever for a quest... lever=true paused=nil pad=other next=false step=wait
+   	0.1s	empty busy=false lever=true paused=nil pad=other next=false step=wait
+   	0.1s	empty busy=collecting money... lever=true paused=nil pad=other next=false step=wait
+
+#1798247633310 o_oFlame3 OK in 120.00s
+o_oFlame3	19:15:58	rolls/min	18	hands full	0%	own pulls	0	hold pulls	0	AR	true	wax	24	team	full
+   	34.4s	empty busy=false lever=true paused=nil pad=other next=false step=wait
+   	9.5s	empty busy=false lever=true paused=nil pad=nil next=false step=wait
+   	0.1s	empty busy=false lever=true paused=nil pad=other next=false step=T.role
+   	0.1s	empty busy=false lever=true paused=nil pad=other next=false step=T.snowTick
+   	0.1s	empty busy=false lever=true paused=nil pad=other next=false step=T.elfTick
