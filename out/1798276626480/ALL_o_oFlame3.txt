@@ -1,0 +1,103 @@
+#1798276626480 FlamedYou2 OK in 0.00s
+FlamedYou2	03:17:11	v110	PV	1520	place	80959592833753	job	6c85a920	srv	private	boot	03:03:14	ref	d2a9e04	up	837s	teamLoaded	836s ago
+  players	6	FlamedYou2,PINKYSAYSG,Lightning_God121,Trashgame6o9o,trashgame6o9,o_oFlame3
+  BEST	FrostedAnimalCookieButter	Sleepover	gated	nil	tierRank	15	tierNew	false	tierSoon	true
+  robux n	0	last		watch	5	err	nil
+  purchaseApp	false	desc	6
+  errorPrompt	nil
+  ATTR	AdventReady=0 ; ChristmasPassRank=20 ; ChristmasPassReady=0 ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; DailyButter=FrostedAnimalCookieButter ; DailyClaimable=false ; DailyDay=1 ; DailyWeeks=3 ; DiceNextFree=0 ; DiceTickets=0 ; ElfJobsReady=false ; FriendBoost=25 ; GiftsOff=false ; GiftsWrapped=364 ; GoldenPulls=0 ; GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialLuck|4|PINKYSAYSG|Goldfish
+socia~ ; HalloweenReady=0 ; LimitedRerollReady=false ; OfflineBoosts=+25% guild ; PresentsBought=0 ; PresentsFree=0 ; PresentsGuarantee=10 ; PresentsReady=0 ; PresentsToday=0 ; PresentsVisitBusy=false ; SavedBoosts=potion:15:2=8,potion:20:2=3,potion:30:2=1,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Mu~ ; Snowflakes=1305 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4405 ; StarterPackBought=false ; ThanksgivingReady=0 ; WrapClaimed=FasterWax,SnowDay,FreeReindeer ; WrapReady=
+  pass live	true	rank	20	pts	5430	open	0	| adv	advent: 17 opened, today 25	| snow	1305 Snowflakes, saving for GoldenPull5 (1305/1700)	bought	0	| x11	dice 0, presents opened when out	rolls	0	fails	0	| pres	0	| boosts used	0	| lim		| popups	4	panels	0	| wc	1	card	nil
+   GUI	SABBlack	1
+   GUI	SABFarmGui	1
+  MainGui enabled	false
+   MAIN	MoneyStatLabel	295x149		0
+   MAIN	AlertGui	1280x405		0
+
+#1798276626480 Lightning_God121 OK in 0.00s
+Lightning_God121	03:17:11	v110	PV	1520	place	80959592833753	job	6c85a920	srv	private	boot	03:02:39	ref	d2a9e04	up	878s	teamLoaded	871s ago
+  players	6	Lightning_God121,o_oFlame3,Trashgame6o9o,trashgame6o9,PINKYSAYSG,FlamedYou2
+  BEST	FrostedAnimalCookieButter	Sleepover	gated	nil	tierRank	15	tierNew	false	tierSoon	true
+  robux n	0	last		watch	5	err	nil
+  purchaseApp	false	desc	6
+  errorPrompt	nil
+  ATTR	AdventReady=0 ; ChristmasPassRank=20 ; ChristmasPassReady=0 ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; DailyButter=FrostedAnimalCookieButter ; DailyClaimable=false ; DailyDay=6 ; DailyWeeks=2 ; DiceNextFree=0 ; DiceTickets=0 ; ElfJobsReady=false ; FriendBoost=25 ; GiftsOff=false ; GiftsWrapped=364 ; GoldenPulls=0 ; GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialLuck|4|PINKYSAYSG|Goldfish ; HalloweenReady=0 ; LimitedRerollReady=false ; OfflineBoosts=+25% guild ; PresentsBought=0 ; PresentsFree=0 ; PresentsGuarantee=10 ; PresentsReady=0 ; PresentsToday=0 ; PresentsVisitBusy=false ; SavedBoosts=potion:10:2=4,potion:15:2=10,potion:20:2=3,potion:30:2=2,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"NightMode":true,"Mu~ ; Snowflakes=1330 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4430 ; StarterPackBought=false ; ThanksgivingReady=0 ; WrapClaimed=FasterWax,SnowDay,FreeReindeer ; WrapReady=
+  pass live	true	rank	20	pts	5210	open	0	| adv	advent: 17 opened, today 25	| snow	1330 Snowflakes, saving for GoldenPull5 (1330/1700)	bought	0	| x11	dice 0, presents opened when out	rolls	0	fails	0	| pres	0	| boosts used	0	| lim		| popups	2	panels	0	| wc	0	card	nil
+   GUI	SABBlack	1
+   GUI	SABFarmGui	1
+  MainGui enabled	false
+   MAIN	MoneyStatLabel	295x149		0
+   MAIN	AlertGui	1280x405		0
+
+#1798276626480 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	03:17:10	v110	PV	1520	place	80959592833753	job	6c85a920	srv	private	boot	03:02:51	ref	d2a9e04	up	875s	teamLoaded	859s ago
+  players	6	PINKYSAYSG,Lightning_God121,trashgame6o9,o_oFlame3,Trashgame6o9o,FlamedYou2
+  BEST	FrostedAnimalCookieButter	Sleepover	gated	nil	tierRank	15	tierNew	false	tierSoon	true
+  robux n	0	last		watch	5	err	nil
+  purchaseApp	false	desc	6
+  errorPrompt	nil
+  ATTR	AdventReady=0 ; ChristmasPassRank=20 ; ChristmasPassReady=0 ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; DailyButter=FrostedAnimalCookieButter ; DailyClaimable=false ; DailyDay=7 ; DailyWeeks=2 ; DiceNextFree=0 ; DiceTickets=0 ; ElfJobsReady=false ; FriendBoost=25 ; GiftsOff=false ; GiftsWrapped=366 ; GoldenPulls=0 ; GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialWax|0.35000000000000003|Axilomar~ ; HalloweenReady=0 ; LimitedRerollReady=false ; OfflineBoosts=+25% guild ; PresentsBought=0 ; PresentsFree=0 ; PresentsGuarantee=10 ; PresentsReady=0 ; PresentsToday=0 ; PresentsVisitBusy=false ; SavedBoosts=potion:10:2=4,potion:15:2=9,potion:20:2=3,potion:30:2=2,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":tr~ ; Snowflakes=455 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4655 ; StarterPackBought=false ; ThanksgivingReady=0 ; WrapClaimed=FasterWax,SnowDay,FreeReindeer ; WrapReady=
+  pass live	true	rank	20	pts	4820	open	0	| adv	advent: 17 opened, today 25	| snow	455 Snowflakes, saving for GoldenPull5 (455/1700)	bought	0	| x11	dice 0, presents opened when out	rolls	0	fails	0	| pres	0	| boosts used	0	| lim		| popups	4	panels	1	| wc	0	card	nil
+   GUI	SABFarmGui	1
+   GUI	SABBlack	1
+  MainGui enabled	false
+   MAIN	MoneyStatLabel	295x149		0
+   MAIN	AlertGui	1280x405		0
+
+#1798276626480 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	03:17:11	v110	PV	1520	place	80959592833753	job	6c85a920	srv	private	boot	03:02:50	ref	d2a9e04	up	882s	teamLoaded	861s ago
+  players	6	Trashgame6o9o,trashgame6o9,o_oFlame3,Lightning_God121,PINKYSAYSG,FlamedYou2
+  BEST	FrostedAnimalCookieButter	Sleepover	gated	nil	tierRank	15	tierNew	false	tierSoon	true
+  robux n	0	last		watch	5	err	nil
+  purchaseApp	false	desc	6
+  errorPrompt	nil
+  ATTR	AdventReady=0 ; ChristmasPassRank=20 ; ChristmasPassReady=0 ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; DailyButter=FrostedAnimalCookieButter ; DailyClaimable=false ; DailyDay=6 ; DailyWeeks=2 ; DiceNextFree=0 ; DiceTickets=0 ; ElfJobsReady=false ; FriendBoost=25 ; GiftsOff=false ; GiftsWrapped=364 ; GoldenPulls=0 ; GuildPetGifts=socialLuck|4|PINKYSAYSG|Goldfish
+socialWax|0.35000000000000003|Axilomary|Elephant ; HalloweenReady=0 ; LimitedRerollReady=false ; OfflineBoosts=+25% guild ; PresentsBought=0 ; PresentsFree=0 ; PresentsGuarantee=10 ; PresentsReady=0 ; PresentsToday=0 ; PresentsVisitBusy=false ; SavedBoosts=potion:10:2=3,potion:15:2=12,potion:20:2=2,potion:30:2=2,potion:120:2=1 ; SavedSettings={"GraphicsMode":"Potato","RollConfirmMode":"Off","SoundEffects":false,"PerformanceMode":tr~ ; Snowflakes=430 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4630 ; StarterPackBought=false ; ThanksgivingReady=0 ; WrapClaimed=FasterWax,SnowDay,FreeReindeer ; WrapReady=
+  pass live	true	rank	20	pts	5040	open	0	| adv	advent: 17 opened, today 25	| snow	430 Snowflakes, saving for GoldenPull5 (430/1700)	bought	0	| x11	dice 0, presents opened when out	rolls	0	fails	0	| pres	0	| boosts used	0	| lim		| popups	3	panels	0	| wc	0	card	nil
+   GUI	SABFarmGui	1
+   GUI	SABBlack	1
+  MainGui enabled	false
+   MAIN	MoneyStatLabel	295x149		0
+   MAIN	AlertGui	1280x405		0
+
+#1798276626480 o_oFlame3 OK in 0.01s
+o_oFlame3	03:17:10	v110	PV	1520	place	80959592833753	job	6c85a920	srv	private	boot	03:02:29	ref	d2a9e04	up	875s	teamLoaded	881s ago
+  players	6	o_oFlame3,trashgame6o9,Trashgame6o9o,Lightning_God121,PINKYSAYSG,FlamedYou2
+  BEST	FrostedAnimalCookieButter	Sleepover	gated	nil	tierRank	15	tierNew	false	tierSoon	true
+  robux n	0	last		watch	5	err	nil
+  purchaseApp	false	desc	6
+  errorPrompt	nil
+  ATTR	AdventReady=0 ; ChristmasPassRank=20 ; ChristmasPassReady=0 ; DailyBoostEndsAt=0 ; DailyBoostMult=2 ; DailyButter=FrostedAnimalCookieButter ; DailyClaimable=false ; DailyDay=5 ; DailyWeeks=4 ; DiceNextFree=0 ; DiceTickets=0 ; ElfJobsReady=false ; FriendBoost=25 ; FusePass=true ; GiftsOff=false ; GiftsWrapped=194 ; GoldenPulls=3 ; GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialLuck|4|PINKYSAYSG|Goldfish
+socia~ ; HalloweenReady=0 ; LimitedRerollReady=false ; OfflineBoosts=+50% VIP · +25% guild ; PresentsBought=0 ; PresentsFree=0 ; PresentsGuarantee=10 ; PresentsReady=0 ; PresentsToday=0 ; PresentsVisitBusy=false ; SavedBoosts=potion:15:2=7,potion:20:2=4,potion:30:2=1,potion:120:2=1 ; SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"NightMode":false,"HourTimer~ ; Snowflakes=630 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=3880 ; StarterPackBought=false ; ThanksgivingReady=0 ; WrapClaimed=FasterWax,SnowDay ; WrapReady=
+  pass live	true	rank	20	pts	5140	open	0	| adv	advent: 20 opened, today 25, butter claimed	| snow	630 Snowflakes, saving for the decoration Snowy Pines (630/2000)	bought	0	| x11	dice 0, presents opened when out	rolls	0	fails	0	| pres	0	| boosts used	0	| lim		| popups	5	panels	0	| wc	0	card	nil
+   GUI	TopbarCentered	1
+   GUI	ServerGui	1
+   GUI	AdminShow	2
+   GUI	WeatherBanner	1
+   GUI	TopbarCenteredClipped	1
+   GUI	TopbarStandard	1
+  MainGui enabled	true
+   MAIN	MoneyStatLabel	295x149		0
+   MAIN	AlertGui	1280x405		0
+   MAIN	EditStackGui	1280x811	Edit Stack / 150/150 butters / $2.7Oc/s income / Limiteds are never replaced / Tower / Inventory (1000) / Top of tower / Bottom (on your plate)	0
+
+#1798276626480 trashgame6o9 OK in 0.00s
+trashgame6o9	03:17:11	v110	PV	1520	place	80959592833753	job	6c85a920	srv	private	boot	03:02:42	ref	d2a9e04	up	879s	teamLoaded	869s ago
+  players	6	trashgame6o9,Trashgame6o9o,o_oFlame3,Lightning_God121,PINKYSAYSG,FlamedYou2
+  BEST	FrostedAnimalCookieButter	Sleepover	gated	nil	tierRank	15	tierNew	false	tierSoon	true
+  robux n	0	last		watch	5	err	nil
+  purchaseApp	false	desc	6
+  errorPrompt	nil
+  ATTR	AdventReady=0 ; ChristmasPassRank=20 ; ChristmasPassReady=0 ; DailyBoostEndsAt=1798276262 ; DailyBoostMult=2 ; DailyButter=FrostedAnimalCookieButter ; DailyClaimable=false ; DailyDay=6 ; DailyWeeks=2 ; DiceNextFree=0 ; DiceTickets=0 ; ElfJobsReady=false ; FriendBoost=25 ; GiftsOff=false ; GiftsWrapped=364 ; GoldenPulls=0 ; GuildPetGifts=socialIncome|0.17500000000000002|Spiked|BobaAxolotl
+socialLuck|4|PINKYSAYSG|Goldfish
+socia~ ; HalloweenReady=0 ; LimitedRerollReady=false ; OfflineBoosts=+25% guild ; PresentsBought=0 ; PresentsFree=0 ; PresentsGuarantee=10 ; PresentsReady=0 ; PresentsToday=0 ; PresentsVisitBusy=false ; SavedBoosts=potion:10:2=3,potion:15:2=14,potion:20:2=4,potion:30:2=1,potion:120:2=1 ; SavedSettings={"RollConfirmMode":"Off","SoundEffects":false,"DarkMode":true,"HourTimers":true,"WaxTracke~ ; Snowflakes=1400 ; SnowflakesPrizeClaimed=false ; SnowflakesTotal=4500 ; StarterPackBought=false ; ThanksgivingReady=0 ; WrapClaimed=FasterWax,SnowDay,FreeReindeer ; WrapReady=
+  pass live	true	rank	20	pts	5150	open	0	| adv	advent: 18 opened, today 25	| snow	1400 Snowflakes, saving for GoldenPull5 (1400/1700)	bought	0	| x11	dice 0, presents opened when out	rolls	0	fails	0	| pres	0	| boosts used	0	| lim		| popups	5	panels	0	| wc	0	card	nil
+   GUI	SABBlack	1
+   GUI	SABFarmGui	1
+  MainGui enabled	false
+   MAIN	MoneyStatLabel	295x149		0
+   MAIN	AlertGui	1280x405		0
