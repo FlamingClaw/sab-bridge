@@ -1,5 +1,8 @@
---id:1798323436103
---to:all
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local now=workspace:GetServerTimeNow() local a,b={},{}
-for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local l=math.floor(S.TM.left and S.TM.left(st) or ((st:GetAttribute("PourEnd") or 0)-now)) local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end if n:find("FrostedAnimal") then b[#b+1]=math.floor(l/60) else a[#a+1]=n:gsub("Butter","").." "..l.."s h"..h..(st:GetAttribute("PourLong") and "L" or "").." e"..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end end table.sort(b)
-print(B.me,os.date("%H:%M:%S"),"team",tostring(S.TM.cur),"wax speed",tostring(LP:GetAttribute("PetWaxSpeed")),"long",tostring(LP:GetAttribute("PetLongWax")),"soc",tostring(LP:GetAttribute("PetSocialWax")),"roll",tostring(LP:GetAttribute("PetRollSpeed")),"|",table.concat(a,"; "),"| best min:",table.concat(b,","))
+--id:1798323462676
+--to:o_oFlame3,FlamedYou2,PINKYSAYSG
+local G=getgenv() local T=G.SAB_TEAM local LP=game:GetService("Players").LocalPlayer
+print("==",LP.Name,"v",T.version,"log#",#T.log)
+local n=0 for i=#T.log,1,-1 do local l=T.log[i] if type(l)=="table" then l=l.t or l.text or l.msg or l[2] or l[1] end l=tostring(l) if l:find("WRAP") or l:find("SNOWFL") or l:find("PRESENT") then n=n+1 print("LOG",l:sub(1,220)) if n>9 then break end end end
+print("sample",tostring(T.log[#T.log]):sub(1,150))
+for _,f in ipairs((listfiles and pcall(listfiles,"SAB") and listfiles("SAB")) or {}) do if f:lower():find("log") and f:find(LP.Name) then print("F",f) end end
+local SAB=G.SAB print("churn log#",#(SAB.logAll or {})) local k=0 for i=#(SAB.logAll or {}),1,-1 do local l=SAB.logAll[i] l=type(l)=="table" and (l.t or "") or tostring(l) if l:lower():find("inventor") or l:lower():find("storage") or l:lower():find("sold") then k=k+1 print("CH",l:sub(1,200)) if k>5 then break end end end
