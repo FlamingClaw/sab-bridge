@@ -1,4 +1,4 @@
---id:1798322177457
+--id:1798323270684
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB local C=S.CFG
 local ws,c=S.S.plot.WaxStations,{} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=(T.waxName(st) or "?"):gsub("Butter$","") c[n]=(c[n] or 0)+1 end end
