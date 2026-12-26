@@ -1,6 +1,6 @@
---id:1798316173647
+--id:1798316180299
 --to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local SI=require(game.ReplicatedStorage.Modules.SquishyInfo) local n,by=0,{} for k,v in pairs(SI) do if type(v)=="table" and v.rarity then n=n+1 by[v.rarity]=(by[v.rarity] or 0)+1 end end
+local top={} for k,v in pairs(SI) do if type(v)=="table" and v.rarity~="Limited" and tonumber(v.income) then top[#top+1]={k,v.rarity,v.income,v.price,v.waxDuration,v.displayName} end end table.sort(top,function(a,b) return a[3]>b[3] end)
+print("place version",game.PlaceVersion,"butters",n,"BEST",tostring(T.BEST),tostring(T.BESTNAME),"up",math.floor(workspace.DistributedGameTime/60).."m") for i=1,6 do local x=top[i] print("  top",x[1],x[2],("%.3g"):format(x[3]),"price",("%.3g"):format(x[4] or 0),"wax",tostring(x[5]),tostring(x[6])) end
+local L={} for k,v in pairs(SI) do if type(v)=="table" and v.rarity=="Limited" then L[#L+1]=k end end table.sort(L) print("limited",#L,table.concat(L," ")) local r={} for k,c in pairs(by) do r[#r+1]=k.."="..c end table.sort(r) print("rarities",table.concat(r," "))
