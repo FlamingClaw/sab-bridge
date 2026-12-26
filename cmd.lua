@@ -1,5 +1,6 @@
---id:1798286558142
+--id:1798286632847
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local e,r=T.freeStations() local c,r0=0,0 local cn=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() c=c+1 end) local t=os.clock() local stop,pads=0,{} while os.clock()-t<60 do task.wait(0.25) end cn:Disconnect()
-local e2,r2=T.freeStations() print(B.me,os.date("%H:%M:%S"),"v"..T.version,"max",tostring(T.dm.on),os.date("%H:%M",T.dm.till),"live",T.dw.live,"free",r2,"placed",T.dw.placed,"helps",T.dw.helped,"rolls/min",c,"held",tostring(LP:GetAttribute("SquishyEquipped")),"pad",tostring(T.padName()),"team",tostring(S.TM.cur),"seat",tostring(LP.Character.Humanoid.Sit),"wax",LP:GetAttribute("WaxingCount"),tostring(T.dw.err),"|",T.mode:sub(1,90))
-for i=math.max(1,#T.log-5),#T.log do print("    ",tostring(T.log[i]):sub(1,140)) end
+local G=getgenv() local T,S,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer
+if not T then print(B.me,"no team yet") return end
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"srv",T.serverKind(),"run",tostring(S.S.running),"up",math.floor(workspace.DistributedGameTime/60).."m","wax",LP:GetAttribute("WaxingCount"),"/",LP:GetAttribute("WaxStations"),"stack",T.fill.best.."/"..T.fill.cap,"held",tostring(LP:GetAttribute("SquishyEquipped")),"pulls",T.dp.pulls,"fps",tostring(S.PF.fps),"mem",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"$/s",("%.3g"):format(LP:GetAttribute("IncomePerSecond") or 0),"off",tostring(T.off.on),"|",tostring(T.mode):sub(1,90))
+for _,l in ipairs(T.log) do if l:lower():find("error") then print("   ERR",l:sub(1,150)) end end
