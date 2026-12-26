@@ -1,0 +1,72 @@
+#1798276579016 FlamedYou2 OK in 4.07s
+FlamedYou2	03:16:29	v110	fps	15.0	memTot	513	lua	41	luaHeapTag	148	up	13m	ping	52
+ inc	8.821e+25	steady	7.057156640625007e+25	wax	1	/	24	free	23	23	held	nil	pad	nil	pulls	370	best	151	inStack	150	glazed	40	entries	150	cap	150	off	false	nil	run	true
+ team cur	farm	want	farm	editing	false	|	on: farm | next wax done in 1:27:07 (st 1)	| N	farm	W	wax	G	glaze	F	full
+ worn	3	H.Capybara,H.Eagle,H.StarWhale
+  T[farm]	H.Capybara,H.Eagle,H.StarWhale
+  T[full]	H.Capybara,H.Eagle,H.StarWhale
+  T[glaze]	H.Unicorn,H.Unicorn,H.Unicorn
+  T[wax]	H.Capybara,H.Goat,H.Goat
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant	| shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+ mode	best only: frostedanimalcookie (my stack is full of them: 151/150, glaze-farming them here: the main's stations are all busy), campfire on	| reason	rolled Tiramisu Butter [Sugar Rush] - not ticked (sold out)
+
+#1798276579016 Lightning_God121 OK in 4.01s
+Lightning_God121	03:16:29	v110	fps	15.0	memTot	494	lua	38	luaHeapTag	133	up	13m	ping	49
+ inc	1.856e+25	steady	1.4848945312499992e+25	wax	4	/	24	free	20	20	held	nil	pad	nil	pulls	373	best	154	inStack	150	glazed	31	entries	150	cap	150	off	false	nil	run	true
+ team cur	farm	want	farm	editing	false	|	on: farm | next wax done in 1:28:05 (st 8)	| N	farm	W	wax	G	glaze	F	full
+ worn	3	H.Eagle,H.Elephant,H.StarWhale
+  T[farm]	H.Eagle,H.Elephant,H.StarWhale
+  T[full]	H.Eagle,H.Elephant,H.StarWhale
+  T[glaze]	H.Elephant,H.Unicorn,H.Unicorn
+  T[wax]	H.Capybara,H.Goat,H.Goat
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish	| shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4
+ mode	best only: frostedanimalcookie (my stack is full of them: 154/150, glaze-farming them here: the main's stations are all busy), campfire on	| reason	rolled Macaron Butter [Epic] - not ticked (sold out)
+
+#1798276579016 PINKYSAYSG OK in 4.00s
+PINKYSAYSG	03:16:28	v110	fps	15.0	memTot	489	lua	37	luaHeapTag	132	up	13m	ping	48
+ inc	2.155e+25	steady	1.7243446289062495e+25	wax	3	/	24	free	21	21	held	nil	pad	nil	pulls	378	best	153	inStack	150	glazed	29	entries	150	cap	150	off	false	nil	run	true
+ team cur	farm	want	farm	editing	nil	|	on: farm | next wax done in 1:23:20 (st 1)	| N	farm	W	wax	G	glaze	F	full
+ worn	3	H.Eagle,H.Goldfish,H.StarWhale
+  T[farm]	H.Eagle,H.Goldfish,H.StarWhale
+  T[full]	H.Eagle,H.Goldfish,H.StarWhale
+  T[glaze]	H.Goldfish,H.Unicorn,H.Unicorn
+  T[wax]	H.Capybara,H.Goat,H.Goat
+ gifts	socialWax|0.35000000000000003|Axilomary|Elephant	| shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+ mode	best only: frostedanimalcookie (my stack is full of them: 153/150, glaze-farming them here: the main's stations are all busy), campfire on	| reason	on pad: Gummy Butter [Legendary] - not ticked
+
+#1798276579016 Trashgame6o9o OK in 4.06s
+Trashgame6o9o	03:16:29	v110	fps	15.0	memTot	442	lua	37	luaHeapTag	123	up	14m	ping	50
+ inc	1.198e+25	steady	9.583431152343747e+24	wax	2	/	24	free	22	22	held	FrostedAnimalCookieButter	pad	nil	pulls	375	best	150	inStack	150	glazed	24	entries	150	cap	150	off	false	nil	run	true
+ team cur	wax	want	wax	editing	false	|	on: wax | next wax done in 1:29:13 (st 1)	| N	farm	W	wax	G	glaze	F	full
+ worn	3	H.Capybara,H.Goat,H.Goat
+  T[farm]	H.BobaAxolotl,H.Eagle,H.StarWhale
+  T[full]	H.BobaAxolotl,H.Eagle,H.StarWhale
+  T[glaze]	H.BobaAxolotl,H.Unicorn,H.Unicorn
+  T[wax]	H.Capybara,H.Goat,H.Goat
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant	| shr	socialHeadStart=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+ mode	best only: frostedanimalcookie (my stack is full of them: 150/150, glaze-farming them here: the main's stations are all busy), campfire on	| reason	waxing Rainbow Belt Butter (22 free)
+
+#1798276579016 o_oFlame3 OK in 4.06s
+o_oFlame3	03:16:28	v110	fps	15.0	memTot	742	lua	100	luaHeapTag	127	up	13m	ping	54
+ inc	2.653e+27	steady	2.1225319335937488e+27	wax	4	/	24	free	20	20	held	nil	pad	nil	pulls	0	best	154	inStack	150	glazed	134	entries	150	cap	150	off	false	nil	run	true
+ team cur	farm	want	farm	editing	false	|	on: farm | next wax done in 36:31 (st 1)	| N	farm	W	wax	G	glaze	F	full
+ worn	6	H.Capybara,H.Capybara,H.Eagle,H.Kangaroo,H.Kitsune,H.StarWhale
+  T[farm]	H.Capybara,H.Capybara,H.Eagle,H.Kangaroo,H.Kitsune,H.StarWhale
+  T[wax]	H.Capybara,H.Capybara,H.Goat,H.Goat,H.Snail,H.Triceratops
+  T[glaze]	H.Parrot,H.Parrot,H.Unicorn,H.Unicorn,H.Unicorn,H.Unicorn
+  T[full]	H.Capybara,H.Capybara,H.Eagle,H.Kangaroo,H.Snail,H.Snail
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant	| shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+ mode	farming here: rolling for frostedanimalcookie (20 of my stations free)	| reason	rolled Spicy Butter [Legendary] - not ticked (sold out)
+
+#1798276579016 trashgame6o9 OK in 4.07s
+trashgame6o9	03:16:29	v110	fps	15.0	memTot	618	lua	100	luaHeapTag	129	up	13m	ping	47
+ inc	2.542e+25	steady	2.0339147460937503e+25	wax	6	/	24	free	18	18	held	nil	pad	nil	pulls	370	best	156	inStack	150	glazed	34	entries	150	cap	150	off	false	nil	run	true
+ team cur	farm	want	farm	editing	false	|	on: farm | next wax done in 1:22:49 (st 2)	| N	farm	W	wax	G	glaze	F	full
+ worn	3	H.Capybara,H.Eagle,H.StarWhale
+  T[Taem]	H.Capybara,H.Capybara,H.StarWhale
+  T[full]	H.Capybara,H.Eagle,H.StarWhale
+  T[glaze]	H.Unicorn,H.Unicorn,H.Unicorn
+  T[wax]	H.Capybara,H.Goat,H.Goat
+  T[farm]	H.Capybara,H.Eagle,H.StarWhale
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant	| shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+ mode	best only: frostedanimalcookie (my stack is full of them: 156/150, glaze-farming them here: the main's stations are all busy), campfire on	| reason	rolled Macaron Butter [Epic] - not ticked (sold out)
