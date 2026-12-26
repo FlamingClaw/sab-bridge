@@ -1,6 +1,7 @@
---id:1798283865806
---to:Lightning_God121,PINKYSAYSG,trashgame6o9,o_oFlame3
--- watch every placement: which pets were worn when the station took it (150 s, read only)
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local seen={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then seen[tostring(st:GetAttribute("PourId"))]=true end end
-local t0=os.clock() local hs={} while os.clock()-t0<150 do local h=tonumber(LP:GetAttribute("PetHeadStart") or LP:GetAttribute("PetSocialHeadStart")) hs[#hs+1]={os.clock(),h,S.TM.cur} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local id=st:GetAttribute("HasSquishy") and tostring(st:GetAttribute("PourId")) if id and not seen[id] then seen[id]=true local s=hs[math.max(1,#hs-3)] print(B.me,os.date("%H:%M:%S"),"placed",tostring(T.waxName(st)),"left",math.floor((st:GetAttribute("PourEnd") or 0)-workspace:GetServerTimeNow()),"headstart now",tostring(h),"0.3s before",tostring(s[2]),"team",tostring(S.TM.cur),"before",tostring(s[3]),"want",tostring(S.TM.want)) end end task.wait(0.1) end
-local a={} for k,v in pairs(LP:GetAttributes()) do if k:find("Pet") and tonumber(v) and v~=0 then a[#a+1]=k.."="..tostring(v) end end table.sort(a) print(B.me,"attrs",table.concat(a," ")) local L=S.S.log or {} for i=math.max(1,#L-14),#L do print("   C",tostring(L[i]):sub(1,120)) end
+--id:1798284073345
+--to:o_oFlame3
+pcall(writefile,"SAB/team_derbymax.txt","until=1798308000 by=user") getgenv().SAB_TEAM_DERBYWAX=nil
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/868f31bc4f33d346fc2ccb668aba45923f1ce28d/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
