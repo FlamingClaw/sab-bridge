@@ -1,0 +1,7 @@
+#1798316521327 FlamedYou2 OK in 0.00s
+FlamedYou2	DailyBoostMult=2 FriendBoost=25 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 OfflineBoosts=+25% guild SavedBoosts=potion:15:2=8,potion:20:
+   first log	13:10:09 TEAM: pets the others share with me: socialHeadStart=0.3500000000000000
+
+#1798316521327 o_oFlame3 OK in 0.00s
+o_oFlame3	DailyBoostMult=2 FriendBoost=25 GuildUpLuck=8 LuckPercent=100 LuckRange=11|16 OfflineBoosts=+50% VIP · +25% guild SavedBoosts=potion:15:2=7,potion:20:
+   first log	13:46:52 TEAM FUSE: 3 Swan -> Big Swan (copies from the team)
