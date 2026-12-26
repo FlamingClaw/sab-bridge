@@ -1,0 +1,17 @@
+#1798320090919 FlamedYou2 OK in 0.00s
+FlamedYou2	15:21:34	v112	srv	private	run	true	up	151m	wax	24	/	24	stack	22/150	held	nil	pulls	4984	fps	14.945000087965653	mem	690	$/s	4.36e+26	off	false	|	best only: firenoodles, campfire on
+
+#1798320090919 Lightning_God121 OK in 0.00s
+Lightning_God121	15:21:37	v112	srv	private	run	true	up	151m	wax	23	/	24	stack	40/150	held	nil	pulls	5257	fps	14.937682255718574	mem	759	$/s	2.19e+26	off	false	|	best only: firenoodles, campfire on
+
+#1798320090919 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	15:21:36	v112	srv	private	run	true	up	147m	wax	24	/	24	stack	33/150	held	FireNoodlesButter	pulls	5545	fps	15.074268365603581	mem	729	$/s	1.69e+26	off	false	|	holding the FireNoodlesButter (no station free anywhere) - rolling on
+
+#1798320090919 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	15:21:36	v112	srv	private	run	true	up	152m	wax	24	/	24	stack	34/150	held	nil	pulls	5432	fps	14.978034522450544	mem	609	$/s	7e+25	off	false	|	best only: firenoodles, campfire on
+
+#1798320090919 o_oFlame3 OK in 0.00s
+o_oFlame3	15:21:36	v112	srv	private	run	true	up	151m	wax	24	/	24	stack	96/150	held	nil	pulls	1037	fps	14.992109294349168	mem	767	$/s	7.03e+28	off	false	|	feeding Lightning_God121
+
+#1798320090919 trashgame6o9 OK in 0.00s
+trashgame6o9	15:21:36	v112	srv	private	run	true	up	151m	wax	23	/	24	stack	34/150	held	nil	pulls	5538	fps	15.126836535208302	mem	767	$/s	2.19e+26	off	false	|	best only: firenoodles, campfire on
