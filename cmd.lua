@@ -1,10 +1,8 @@
---id:1798245921757
---to:FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o,o_oFlame3
+--id:1798246116702
+--to:o_oFlame3,Trashgame6o9o
 local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local function key(n) return (tostring(n):lower():gsub("butter$",""):gsub("%W","")) end
-local t0,n,blkH,blkP,held,by=os.clock(),0,0,0,0,{} local p0=T.dp.pulls local rolls=0
-local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
-while os.clock()-t0<150 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local pn=T.padName() local w=T.rollWanted() local _,real=T.freeStations()
- if h then held=held+1 end if w then if h then blkH=blkH+1 by["hold "..h.." / pad "..w]=(by["hold "..h.." / pad "..w] or 0)+1 elseif real<=0 then blkP=blkP+1 by["pad "..w]=(by["pad "..w] or 0)+1 end end task.wait(0.25) end c:Disconnect()
-local o={} for k,v in pairs(by) do o[#o+1]=k.." "..math.floor(v/4).."s" end table.sort(o)
-print(B.me,"rolls/min",("%.1f"):format(rolls/2.5),"hands full",math.floor(held/n*100).."%","BLOCKED holding",math.floor(blkH/n*100).."%","blocked empty, no station",math.floor(blkP/n*100).."%","|",table.concat(o,"; "):sub(1,300))
+local ev={} local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function(...) ev[#ev+1]=os.clock() end)
+local t0=os.clock() local st={} while os.clock()-t0<120 do local last=ev[#ev] or t0 if os.clock()-last>2.2 then local a=S.S.busy and ("busy:"..tostring(S.S.busyText)) or "idle" local k=a:sub(1,40).." | pad "..tostring(T.padName()).." | crate "..tostring(S.CRATE and S.CRATE.waiting or LP:GetAttribute("CrateOpen")).." | "..tostring(S.S.status or S.S.text or ""):sub(1,60) st[k]=(st[k] or 0)+1 end task.wait(0.2) end c:Disconnect()
+local g={} for i=2,#ev do g[#g+1]=ev[i]-ev[i-1] end table.sort(g) local function q(x) return ("%.2f"):format(g[math.max(1,math.floor(#g*x))] or 0) end
+print(B.me,"rolls",#ev,"gap p10",q(.1),"p50",q(.5),"p75",q(.75),"p90",q(.9),"max",q(1),"AutoRollOn",tostring(LP:GetAttribute("AutoRollOn")),"PetRollSpeed",tostring(LP:GetAttribute("PetRollSpeed")),"team",tostring(S.TM.cur),"seated",tostring(LP.Character and LP.Character:FindFirstChildOfClass("Humanoid") and LP.Character:FindFirstChildOfClass("Humanoid").Sit))
+local o={} for k,v in pairs(st) do o[#o+1]={k,v} end table.sort(o,function(a,b) return a[2]>b[2] end) for i=1,math.min(7,#o) do print("   ",("%.0fs"):format(o[i][2]/5),o[i][1]) end
