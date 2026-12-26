@@ -1,6 +1,9 @@
---id:1798323935559
+--id:1798324037460
 --to:all
--- read-only: counts what lands on my own pad for 40 min (getgenv().PTP)
-local G=getgenv() local S,T=G.SAB,G.SAB_TEAM local id={} G.PTP={id=id,t0=os.time(),n=0,by={},pulls0=T.dp.pulls,tm={},k=0} local O=G.PTP
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
 local SI=require(game.ReplicatedStorage.Modules.SquishyInfo)
-task.spawn(function() local last while G.PTP and G.PTP.id==id and os.time()-O.t0<2400 do pcall(function() local n=T.padName() O.k=O.k+1 local c=S.TM.cur or "" O.tm[c]=(O.tm[c] or 0)+1 if n~=last then last=n if n and n~="" and SI[n] then O.n=O.n+1 local r=(n=="FireNoodlesButter") and "BEST" or SI[n].rarity O.by[r]=(O.by[r] or 0)+1 end end end) task.wait(0.15) end end) print(B.me,"pad on",tostring(T.padName()))
+local Cn=T.clan or {} local L={} for k,v in pairs(Cn.left or {}) do L[#L+1]=k.."="..tostring(v) end table.sort(L)
+local c=0 pcall(function() c=S.QX and S.QX.cash and S.QX.cash() or 0 end)
+local m={} for _,x in ipairs({LP:FindFirstChild("leaderstats")}) do for _,y in ipairs(x:GetChildren()) do m[#m+1]=y.Name.."="..tostring(y.Value) end end
+print(B.me,os.date("%H:%M:%S"),"cash",LP:GetAttribute("Cash") or c,table.concat(m," "),"inc",LP:GetAttribute("IncomePerSecond"),"quests",table.concat(L," "),"rareRar",tostring(Cn.rareRar),"qs",T.qs.stored,T.qs.want,"full",tostring(T.full),"left",T.dw.left or "")
+if B.me=="o_oFlame3" then for _,n in ipairs({"ChristmasTreeButter","GingerbreadHouseButter","NutcrackerButter","PecanPieButter","KeyboardButter","FireNoodlesButter","TteokbokkiButter","FrostedAnimalCookieButter"}) do local v=SI[n] print(n,v and v.income,v and v.incomeType,v and v.waxDuration) end end
