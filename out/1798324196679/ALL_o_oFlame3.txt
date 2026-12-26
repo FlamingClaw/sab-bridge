@@ -1,0 +1,8 @@
+#1798324196679 FlamedYou2 OK in 0.13s
+FlamedYou2	cap=300 day=20813 loaded=true today=300 wrapped=364 open=true
+  reindeer	1	nil
+
+#1798324196679 o_oFlame3 OK in 0.07s
+o_oFlame3	cap=300 day=20813 loaded=true today=300 wrapped=194 open=true
+  rows	RainbowBelt/=1*9L Smores/=1*9L FrostedAnimalCookie/=331*9 DinoNugget/=1*9 DinoNugget/Golden=1*9B FruitPop/=1*8L Guava/=1*8L Kiwi/=1*8L Mooncake/=528*8 Mooncake/Golden=27*8 Mooncake/Choco=25*8 Mooncake/Brûlée=8*8B PannaCotta/Golden=1*8LB FunnelCake/Golden=31*7 FunnelCake/Choco=32*7 FunnelCake/Brûlée=7*7B
+  reindeer	0	
