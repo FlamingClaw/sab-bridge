@@ -711,3 +711,11 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Last week's Derby: Dawg 1st, 342,526 points, now Honey league. New one ends Fri Jan 1 20:00.
 - Global Derby top (ClanRequest "gw","top"; probe derby_top.lua) 04:24: 1 BXLeir183 126,276 (482/min), 2 Midnight Meadows 121,850 (507), 3 sugarmoon 84,851 (306), 4 BUNNY$ 83,884 (192), 5 Sweet Eclair 81,155 (343), 6 Ponyverse 81,130 (199); Dawg 19th 24,578 (326). Averages since Fri 20:00: 250/241/168/166/161.
 - Christmas Party Butter ("Shop" in the index) = 2,499 Robux product, no guild or league condition (user asked).
+
+## Dec 26 05:33 - team v112 (868f31b) live on all six: all in for Derby points until 12:00
+- User 05:05: Legendary waxes on alts AND main, "just farm derby points as much as we can until the admin abuse", then back to normal. File SAB/team_derbymax.txt "until=1798308000" (12:00 Edmonton); ends by itself, also over a rejoin; T.setDerbyMax(0) stops it.
+- In the mode: every freed station waxes a helpable butter (Legendary; slower ones only with 4+ free), no new best butters, no glaze pets, no campfire, main on its roll-speed team (18 -> 44-57 rolls/min).
+- Points: 330-345/min before (no campfire in it), 501/min at 05:32 (79-89 per account). More to come as the best butters still waxing (alts up to ~5 h, main ~2 h) free their stations.
+- CORRECTION: a Legendary takes ~270 s only when head start hits (50% chance, half the wax skipped), else ~935 s; about 10 min on average. The 273-281 s of Dec 25 counted only finished (quick) ones. T.DW_PER = 280 is therefore too high for T.derbyWaxNeed - look at it again.
+- v111 campfire trips worked by themselves at 05:00 (4 trips, 2-4 s).
+- 06:00: report to the user (scheduled message).

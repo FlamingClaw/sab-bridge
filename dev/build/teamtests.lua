@@ -4757,6 +4757,107 @@ S.v111_camp_trip = dw(function()
   expect(not go(W6), "the alts stay seated (they do not roll there)")
 end)
 
+-- v112 (the user, Dec 26 05:05): all in for Derby points until the admin abuse, on all six, then as before
+S.v112_derby_max = dw(function()
+  local function on(min) FS["SAB/team_derbymax.txt"] = min and ("until=%d by=x"):format(TIME + min * 60) or "" end
+  local dwAlt0, live = dwAlt, 60 -- (world() empties the files)
+  local function dwAlt(o) local W = dwAlt0(o) on(live) W.T.dm.at = -1e9 return W end
+  local function mainTick(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.Players.LocalPlayer:GetAttribute("SquishyEquipped")) end
+  local W = dwAlt({ busy = 21 })
+  dwTick(W) dwTick(W, 6)
+  local T = W.T
+  expect(T.dm.on and T.dw.on and T.dw.n == 24, "on, every station (" .. T.dw.n .. ", " .. T.dw.why .. ")")
+  expect((T.freeStations()) == 0 and dwTargets(W) and not W.CFG.Targets.boba, "3 free: Legendary only")
+  expect(W.CFG.Targets.croissant == nil and not W.CFG.WaxOk.croissant, "no new best ones")
+  expect(W.CFG.Campfire == false, "no campfire")
+  local W1 = dwAlt({ busy = 10 })
+  dwTick(W1) dwTick(W1, 6)
+  expect(W1.CFG.Targets.spicy and W1.CFG.Targets.boba and W1.CFG.Targets.ube and not W1.CFG.Targets.peach and not W1.CFG.Targets.cake, "14 free: slower ones too, never one nobody can help or that takes hours")
+  expect(W1.T.isDerbyWax("BobaButter") and not W1.T.isDerbyWax("CroissantButter") and not W1.T.isDerbyWax("PecanPieButter"), "what counts as one")
+  -- a best one in hand is waxed, not kept in the way
+  local W2 = dwAlt({ busy = 20, held = "CroissantButter" })
+  dwTick(W2) dwTick(W2, 6)
+  expect(W2.CFG.Targets.croissant == true and W2.CFG.WaxOk.croissant == true, "a best one in hand: placed")
+  -- a Limited goes its own way
+  local W3 = dwAlt({ busy = 20, pad = "PecanPieButter" })
+  dwTick(W3) dwTick(W3, 6)
+  expect(W3.T.rollWanted() == "PecanPieButter" and not (W3.CFG.WaxOk or {}).pecanpie, "a Limited: never rolled away, never waxed on an alt")
+  -- the glaze pets and the main's team
+  local TM = W.SAB.TM or {} W.SAB.TM = TM
+  TM._origWaxes, TM._origAllBusy = nil, nil
+  TM.waxes = function() return { { id = "x", name = "CroissantButter" } } end
+  TM.allBusy = function() return true end
+  TM.running, TM.glazeFor = { x = 1 }, { id = "x" }
+  W.SAB.HX = W.SAB.HX or {} W.SAB.HX.list = W.SAB.HX.list or function() return {} end W.SAB.HX._dwT = nil
+  T.derbyWaxHooks()
+  expect(#TM.waxes() == 0 and TM.glazeFor == nil and next(TM.running) == nil, "no glaze pets")
+  T.role = "main" expect(TM.allBusy() == false, "the main keeps its rolling team") T.role = "alt" expect(TM.allBusy() == true, "the alts as ever")
+  -- its end
+  TIME = TIME + 3601 CLOCK = CLOCK + 10
+  dwTick(W, 1)
+  expect(not T.dm.on and T.dw.n == 0 and not T.dw.on and dwNone(W), "over at its time (" .. T.dw.why .. ")")
+  expect(#TM.waxes() == 1, "glaze pets back")
+  dwTick(W, 6)
+  expect(W.CFG.Targets.croissant == true or T.dropBest, "best only again")
+  -- the main
+  on(60)
+  local M = dwAlt({ me = "o_oFlame3", busy = 20, peers = { { name = "FlamedYou2", free = 0, fill = 150 } } })
+  mainTick(M) mainTick(M, 6)
+  expect(M.T.dm.on and M.T.dw.n == 24 and dwTargets(M) and M.CFG.Targets.croissant == nil and M.CFG.Campfire == false, "the main: all in too")
+  expect(M.CFG.WaxOk.spicy == true, "and waxes them")
+  local M2 = dwAlt({ me = "o_oFlame3", busy = 23, held = "CroissantButter", peers = { { name = "FlamedYou2", free = 0, fill = 150 } } })
+  mainTick(M2) mainTick(M2, 6)
+  expect(M2.CFG.Targets.croissant == true and M2.CFG.WaxOk.croissant == true, "a best one in its hand is waxed")
+  TIME = TIME + 3601 CLOCK = CLOCK + 10
+  mainTick(M, 1) mainTick(M, 6)
+  expect(not M.T.dm.on and M.T.dw.n == 0 and dwNone(M) and M.CFG.Targets.croissant == true and M.CFG.WaxOk.croissant == true, "the main: best ones again")
+  -- a new tier: the stack is not full of the best any more
+  on(60)
+  local N = dwAlt({ busy = 10, stack = stackOf(3, "CroissantButter") })
+  dwTick(N) dwTick(N, 6)
+  expect(not N.T.dm.on and N.CFG.Targets.croissant == true and dwNone(N), "a stack not full of the best: farming first")
+  -- stopped by hand, and never without the file
+  N.T.setDerbyMax(0)
+  expect(FS["SAB/team_derbymax.txt"] == "", "stopped by hand")
+  live = nil
+  local W4 = dwAlt({ busy = 10 }) dwTick(W4) dwTick(W4, 6)
+  expect(not W4.T.dm.on and dwNone(W4), "no file: nothing")
+  FS["SAB/team_derbymax.txt"] = nil
+end)
+
+
+S.v112_audit = dw(function()
+  local function on(min) FS["SAB/team_derbymax.txt"] = "until=" .. (TIME + min*60) end
+  local function mk(o) o.me = "o_oFlame3" o.peers = { { name = "FlamedYou2", free = 0, fill = 150 } } local W = dwAlt(o) on(60) W.T.dm.at = -1e9 return W end
+  local function mt(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.Players.LocalPlayer:GetAttribute("SquishyEquipped")) end
+  local M = mk({ busy = 20 }) mt(M) mt(M, 4) mt(M, 4)
+  expect(M.CFG.AutoIndex == true, "A main AutoIndex on, so IX.on() syncs the ticks (free " .. M.T.freeStations() .. ")")
+  expect(M.CFG.Targets.boba == true, "B0 slower ones with 4+ free")
+  local ws = dwStations(M)
+  for i = 1, 3 do dwPut(ws, "SpicyButter", "new" .. i) end
+  local _, real = M.T.freeStations()
+  mt(M, 4) mt(M, 4)
+  expect(not M.CFG.Targets.boba and not M.CFG.Targets.ube, "B slower ones unticked with " .. real .. " free")
+  local H = mk({ busy = 22, held = "CroissantButter" }) mt(H) mt(H, 4)
+  expect(H.CFG.Targets.croissant == true, "C0 in hand: ticked")
+  H.Players.LocalPlayer:SetAttribute("SquishyEquipped", nil) H.T.derbyWaxGuard()
+  expect(not H.CFG.Targets.croissant and not H.CFG.WaxOk.croissant, "C placed: no second best before the next tick")
+  local M3 = mk({ busy = 22 }) mt(M3) mt(M3, 4) M3.T.mainTick()
+  expect(not M3.CFG.Targets.croissant, "C2 mainTick itself does not tick the best")
+  local O = mk({ busy = 22 }) mt(O) mt(O, 4)
+  O.T.off.on = true pcall(O.T.offTick)
+  expect(not O.T.dm.on and O.CFG.Targets.croissant == true, "E closing the laptop: over, best ticked")
+  -- D: hysteresis
+  local seen
+  local A = dwAlt({ busy = 21 }) on(60) A.T.dm.at = -1e9
+  dwTick(A) dwTick(A, 6)
+  A.T.clan.derby = A.T.clan.derby or { endsAt = TIME + 36000 }
+  A.T.derbyWaxNeed = function(_, _, _, _, o) seen = o return 0, "x" end
+  TIME = TIME + 3601 CLOCK = CLOCK + 10
+  A.T.derbyMax() A.T.derbyWaxPlan()
+  expect(seen ~= true, "D the older rule starts fresh (" .. tostring(seen) .. ")")
+end)
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
