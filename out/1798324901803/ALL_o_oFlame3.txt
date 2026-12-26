@@ -1,0 +1,70 @@
+#1798324901803 FlamedYou2 OK in 0.00s
+FlamedYou2	16:41:46	dm	until=1798308000 by=user	dpts	77806	dwpl	5	h	15	live	2	TM	full	camp	false	loaded	
+WS	IceCup:1798330058/5153h3 FireNoodles:1798338364/13458h3 Tanghulu:1798325013/108h3 FrostedAnimalCookie:1798327086/2181h3 FrostedAnimalCookie:1798326433/1528h3 FrostedAnimalCookie:1798326834/1929h3 FireNoodles:1798332572/7666h3 FireNoodles:1798331712/6807h3 FireNoodles:1798325120/214h3 CheesyPretzel:1798333202/8297h3 FireNoodles:1798332823/7918h3 FireNoodles:1798332803/7898h3 FireNoodles:1798324957/52h3 FrostedAnimalCookie:1798326992/2087h3 FireNoodles:1798333031/8126h3 FireNoodles:1798338524/13619h3 FireNoodles:1798333074/8169h3 Cookie:1798325202/297h3 FrostedAnimalCookie:1798327696/2791h3 FrostedAnimalCookie:1798327651/2746h3 FrostedAnimalCookie:1798327888/2983h3 FireNoodles:1798333126/8221h3 FireNoodles:1798333145/8240h3 FrostedAnimalCookie:1798327919/3014h3
+rates	23h: income x4.57, -139 best (+33 glazed), guild XP 1468/h	histn	0
+DERBY	heat=true win=true up=2 leagueName=Honey racers=20 mine=77806 endsAt=1798855200 flags{1=?:?,2=?:?,3=?:?} league=4 standings{1=Dawg:468171,2=meow:56198,3=AKI MASS:43567,4=Night Mode:17853,5=Big Butter Bros:11546,6=strawbusy:7922,7=폐급의삶:5604,8=Sweet Tooth Society:5221} over=false mineK{h=42852,s=1947,r=30399,g=12,x=2596} points{1=5507762954:?,2=4893404409:?,3=471277440:?,4=8027318236:?,5=720728579:?,6=8024437793:?,7=65976608:?,8=3678487889:?,9=10340255705:?,10=3583533340:?,11=8107912985:?,12=11656570371:?,13=8528455430:?,14=7377778014:?,15=3995636403:?,16=4045587072:?,17=2870211952:?,18=5203714088:?,19=11942106604:?,20=112} down=2 score=468171
+
+#1798324901803 Lightning_God121 OK in 0.00s
+Lightning_God121	16:41:46	dm	until=1798308000 by=user	dpts	75598	dwpl	28	h	84	live	5	TM	full	camp	false	loaded	
+WS	FireNoodles:1798337950/13045h3 FireNoodles:1798333546/8641h3 FireNoodles:1798332550/7644h3 FireNoodles:1798339267/14361h3 FrostedAnimalCookie:1798326809/1904h3 FireNoodles:1798324990/84h3 FireNoodles:1798333256/8351h3 FireNoodles:1798325193/287h3 Spicy:1798325130/224h3 FrostedAnimalCookie:1798327494/2589h3 FireNoodles:1798333640/8735h3 FireNoodles:1798339618/14713h3 FireNoodles:1798324957/51h3 FireNoodles:1798335581/10676h3 Tanghulu:1798324971/66h3 FireNoodles:1798331039/6134h3 FrostedAnimalCookie:1798328199/3294h3 FireNoodles:1798335850/10945h3 FireNoodles:1798325777/872h3 FireNoodles:1798335893/10988h3 FireNoodles:1798334211/9306h3 Blossom:1798325249/343h3 Cookie:1798325089/184h3
+rates	23h: income x11.8, -120 best (+36 glazed), guild XP 1457/h	histn	0
+DERBY	heat=true win=true up=2 leagueName=Honey racers=20 mine=75598 endsAt=1798855200 flags{1=?:?,2=?:?,3=?:?} league=4 standings{1=Dawg:468514,2=meow:56198,3=AKI MASS:43567,4=Night Mode:17853,5=Big Butter Bros:11546,6=strawbusy:7922,7=폐급의삶:5604,8=Sweet Tooth Society:5221} over=false mineK{h=39516,s=2727,r=29707,g=12,x=3636} points{1=5507762954:?,2=4893404409:?,3=471277440:?,4=8027318236:?,5=720728579:?,6=8024437793:?,7=65976608:?,8=3678487889:?,9=10340255705:?,10=3583533340:?,11=8107912985:?,12=11656570371:?,13=8528455430:?,14=7377778014:?,15=3995636403:?,16=4045587072:?,17=2870211952:?,18=5203714088:?,19=11942106604:?,20=112} down=2 score=468514
+
+#1798324901803 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	16:41:47	dm	until=1798308000 by=user	dpts	77443	dwpl	0	h	0	live	0	TM	full	camp	false	loaded	
+WS	FireNoodles:1798332872/7967h3 FireNoodles:1798333124/8219h3 FireNoodles:1798325226/321h3 FrostedAnimalCookie:1798327478/2572h3 FrostedAnimalCookie:1798327095/2189h3 FireNoodles:1798332966/8061h3 FrostedAnimalCookie:1798327335/2429h3 FireNoodles:1798333052/8147h3 FireNoodles:1798333270/8364h3 FireNoodles:1798333109/8204h3 FireNoodles:1798324957/51h3 FireNoodles:1798333268/8362h3 FrostedAnimalCookie:1798328382/3476h3 FrostedAnimalCookie:1798327400/2494h3 FireNoodles:1798325043/137h3 FrostedAnimalCookie:1798328257/3351h3 TornadoPotato:1798330143/5237h3 FireNoodles:1798335705/10799h3 FireNoodles:1798325056/150h3 FireNoodles:1798333362/8456h3 FireNoodles:1798331154/6248h3 FireNoodles:1798333831/8925h3 FireNoodles:1798327728/2822h3 FireNoodles:1798339539/14634h3
+rates	23h: income x7.36, -129 best (+25 glazed), guild XP 1457/h	histn	0
+DERBY	heat=true win=true up=2 leagueName=Honey racers=20 mine=77443 endsAt=1798855200 flags{1=?:?,2=?:?,3=?:?} league=4 standings{1=Dawg:468451,2=meow:56198,3=AKI MASS:43567,4=Night Mode:17853,5=Big Butter Bros:11546,6=strawbusy:7922,7=폐급의삶:5604,8=Sweet Tooth Society:5221} over=false mineK{h=41640,x=2940,s=2205,r=30658} points{1=5507762954:?,2=4893404409:?,3=471277440:?,4=8027318236:?,5=720728579:?,6=8024437793:?,7=65976608:?,8=3678487889:?,9=10340255705:?,10=3583533340:?,11=8107912985:?,12=11656570371:?,13=8528455430:?,14=7377778014:?,15=3995636403:?,16=4045587072:?,17=2870211952:?,18=5203714088:?,19=11942106604:?,20=112} down=2 score=468451
+
+#1798324901803 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	16:41:48	dm	until=1798308000 by=user	dpts	76506	dwpl	13	h	39	live	4	TM	full	camp	false	loaded	
+WS	FireNoodles:1798331544/6637h3 FireNoodles:1798339638/14731h3 FireNoodles:1798333506/8600h3 FireNoodles:1798333702/8795h3 FireNoodles:1798324957/50h3 FireNoodles:1798333250/8344h3 FrostedAnimalCookie:1798327253/2346h3 Cookie:1798325179/272h3 FireNoodles:1798338330/13423h3 Tanghulu:1798325391/484h3 FireNoodles:1798334156/9249h3 FireNoodles:1798332838/7932h3 FrostedAnimalCookie:1798328078/3171h3 Cookie:1798325383/476h3 FireNoodles:1798332869/7963h3 FrostedAnimalCookie:1798327792/2885h3 FireNoodles:1798332987/8081h3 FireNoodles:1798334450/9543h3 Tanghulu:1798324960/53h3 FireNoodles:1798332900/7994h3 FireNoodles:1798333724/8817h3 FireNoodles:1798333570/8663h3 FireNoodles:1798333819/8912h3 FireNoodles:1798339511/14605h3
+rates	23h: income x7.72, -131 best (+27 glazed), guild XP 1457/h	histn	0
+DERBY	heat=true win=true up=2 leagueName=Honey racers=20 mine=76506 endsAt=1798855200 flags{1=?:?,2=?:?,3=?:?} league=4 standings{1=Dawg:468514,2=meow:56198,3=AKI MASS:43567,4=Night Mode:17853,5=Big Butter Bros:11546,6=strawbusy:7922,7=폐급의삶:5604,8=Sweet Tooth Society:5221} over=false mineK{h=41052,s=2121,r=30493,g=12,x=2828} points{1=5507762954:?,2=4893404409:?,3=471277440:?,4=8027318236:?,5=720728579:?,6=8024437793:?,7=65976608:?,8=3678487889:?,9=10340255705:?,10=3583533340:?,11=8107912985:?,12=11656570371:?,13=8528455430:?,14=7377778014:?,15=3995636403:?,16=4045587072:?,17=2870211952:?,18=5203714088:?,19=11942106604:?,20=112} down=2 score=468514
+L	15:36:01 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+
+#1798324901803 o_oFlame3 OK in 0.07s
+o_oFlame3	16:41:46	dm	until=1798308000 by=user	dpts	77105	dwpl	53	h	158	live	6	TM	farm	camp	false	loaded	
+WS	Spicy:1798325323/418h3 FireNoodles:1798334062/9157h3 FireNoodles:1798334459/9554h3 FireNoodles:1798334727/9822h3 FireNoodles:1798328035/3130h3 FireNoodles:1798326288/1383h3 FireNoodles:1798333239/8334h3 FireNoodles:1798332638/7733h3 FireNoodles:1798324976/71h3 Tanghulu:1798325275/370h3 FireNoodles:1798332193/7288h3 Spicy:1798325294/389h3 FireNoodles:1798326898/1993h3 FireNoodles:1798326340/1435h3 FireNoodles:1798325870/965h3 Spicy:1798325169/264h3 FireNoodles:1798334189/9284h3 FireNoodles:1798327079/2174h3 Tanghulu:1798325362/457h3 FireNoodles:1798331969/7064h3 FireNoodles:1798327202/2297h3 Spicy:1798325020/115h3 FireNoodles:1798327237/2332h3 FireNoodles:1798327237/2332h3
+rates	23h: income x35.4, -41 best (-22 glazed), guild XP 1466/h	histn	0
+DERBY	heat=true win=true up=2 leagueName=Honey racers=20 mine=77105 endsAt=1798855200 flags{1=?:?,2=?:?,3=?:?} league=4 standings{1=Dawg:468115,2=meow:56198,3=AKI MASS:43567,4=Night Mode:17853,5=Big Butter Bros:11546,6=strawbusy:7922,7=폐급의삶:5604,8=Sweet Tooth Society:5221} over=false mineK{h=33612,s=7710,r=25479,g=24,x=10280} points{1=5507762954:?,2=4893404409:?,3=471277440:?,4=8027318236:?,5=720728579:?,6=8024437793:?,7=65976608:?,8=3678487889:?,9=10340255705:?,10=3583533340:?,11=8107912985:?,12=11656570371:?,13=8528455430:?,14=7377778014:?,15=3995636403:?,16=4045587072:?,17=2870211952:?,18=5203714088:?,19=11942106604:?,20=112} down=2 score=468115
+L	15:36:00 TEAM DERBY: 6 of my stations wax Legendary butters for help points now (share until Jan 01 20:00)
+STACK	CheesyPretzelButter|Golden=1 ChristmasTreeButter|=7 FireNoodlesButter|=49 FireNoodlesButter|Brûlée=5 FireNoodlesButter|Choco=12 FireNoodlesButter|Golden=10 FrostedAnimalCookieButter|Brûlée=15 FrostedAnimalCookieButter|Choco=36 GingerbreadHouseButter|=5 IceCupButter|=1 KeyboardButter|Choco=1 NutcrackerButter|=1 NutcrackerButter|Choco=1 PecanPieButter|=3 PecanPieButter|Choco=1 TornadoPotatoButter|Choco=1 TteokbokkiButter|Golden=1
+shop	1799020800	5000
+IT	CashChest	700	1798243200	income	nil
+IT	Potion30	250	0	potion	nil
+IT	CashSack	300	0	income	nil
+IT	TwinkleLights	1500	0	decor	nil
+IT	GoldenPull3	1100	1797638400	goldenpull	3
+IT	GoldenPull1	400	0	goldenpull	1
+IT	GoldenPull5	1700	1798243200	goldenpull	5
+IT	Potion60	450	1797638400	potion	nil
+IT	CocoaMugs	2200	1798243200	decor	nil
+IT	Glaze8	350	1797638400	glaze	8
+IT	GingerbreadFence	1800	1797638400	decor	nil
+IT	KnitPillars	2500	1798243200	decor	nil
+IT	SnowyPines	2000	1797638400	decor	nil
+IT	Glaze3	150	0	glaze	3
+IT	Snowmen	1200	0	decor	nil
+W	wrappedAttribute	GiftsWrapped
+W	reach	45
+W	flag	ChristmasWrapping
+W	claimedAttribute	WrapClaimed
+W	snowDayMoney	1.5
+W	endsAt	1799020800
+W	dataKey	wrapping
+W	milestones	1=table: 0x4c9ca790871fc5e1 2=table: 0xc974bee25517eab6 3=table: 0x3b733eeeb0dbf535
+W	maxPerWrap	25
+W	dailySnowflakeCap	300
+W	defaultSnowflakes	1
+W	readyAttribute	WrapReady
+W	snowflakes	Sleepover=9 Night Market=6 Dream=4 Common=1 Mythic=3 Snack Run=10 Celestial=3 Rare=1 Carnival=7 Legendary=2 Cat Cafe=8 Bakery=6 Epic=2 Picnic=5 Sugar Rush=5 Divine=4
+W	cooldown	1
+W	dotAttribute	WrapDot
+UPDAY	1798308000	goldHold	false
+
+#1798324901803 trashgame6o9 OK in 0.00s
+trashgame6o9	16:41:47	dm	until=1798308000 by=user	dpts	75194	dwpl	6	h	18	live	0	TM	full	camp	false	loaded	
+WS	FireNoodles:1798332627/7720h3 FrostedAnimalCookie:1798327686/2780h3 FrostedAnimalCookie:1798326931/2025h3 FireNoodles:1798333871/8964h3 FireNoodles:1798325033/126h3 TornadoPotato:1798332838/7932h3 FireNoodles:1798339290/14384h3 FireNoodles:1798324955/49h3 FireNoodles:1798330078/5172h3 FireNoodles:1798333589/8683h3 IceCup:1798329589/4683h3 FireNoodles:1798326062/1156h3 FireNoodles:1798325215/309h3 FireNoodles:1798339248/14341h3 FireNoodles:1798333306/8400h3 FireNoodles:1798333235/8329h3 FireNoodles:1798325558/652h3 FireNoodles:1798336881/11974h3 FireNoodles:1798339790/14884h3 FireNoodles:1798325328/422h3 FireNoodles:1798334223/9317h3 FireNoodles:1798334014/9107h3 FireNoodles:1798334274/9368h3 FireNoodles:1798339949/15043h3
+rates	23h: income x8.18, -127 best (+29 glazed), guild XP 1457/h	histn	0
+DERBY	heat=true win=true up=2 leagueName=Honey racers=20 mine=75194 endsAt=1798855200 flags{1=?:?,2=?:?,3=?:?} league=4 standings{1=Dawg:468553,2=meow:56198,3=AKI MASS:43567,4=Night Mode:17853,5=Big Butter Bros:11546,6=strawbusy:7922,7=폐급의삶:5604,8=Sweet Tooth Society:5221} over=false mineK{h=39132,x=3160,s=2370,r=30532} points{1=5507762954:?,2=4893404409:?,3=471277440:?,4=8027318236:?,5=720728579:?,6=8024437793:?,7=65976608:?,8=3678487889:?,9=10340255705:?,10=3583533340:?,11=8107912985:?,12=11656570371:?,13=8528455430:?,14=7377778014:?,15=3995636403:?,16=4045587072:?,17=2870211952:?,18=5203714088:?,19=11942106604:?,20=112} down=2 score=468553
