@@ -1,0 +1,85 @@
+#1798277070963 FlamedYou2 OK in 10.07s
+FlamedYou2	03:24:46	fps	15.0	worst frame ms	93	memTot	632	lua	52	tag	135
+ inc	1.037e+26	steady	8.292e+25	wax	5	free	19	19	held	nil	pulls	741	best	154	inStack	150	glazed	40	cur	farm	want	farm	|	on: farm | next wax done in 1:18:52 (st 1)
+ T.errs	0	H	-	logN	85
+  gap	25-15:06	8.027e+25,172,51414,182531,29,634
+  gap	25-15:09	8.027e+25,172,51493,182531,29,183
+  gap	25-18:00	8.196e+25,161,51726,189547,36,712
+  gap	25-20:01	8.244e+25,173,56953,209563,38,462
+  gap	25-20:11	8.292e+25,171,56953,209563,40,493
+  gap	26-03:05	8.292e+25,150,0,216520,40,341
+  last	26-03:05	8.292e+25,150,0,216520,40,341
+  last	26-03:15	8.292e+25,151,376,216520,40,418
+ console errors kinds	0
+  L	03:09:09 TEAM: could not give FrostedAnimalCookieButter to Lightning_God121
+
+#1798277070963 Lightning_God121 OK in 10.06s
+Lightning_God121	03:24:44	fps	15.0	worst frame ms	100	memTot	653	lua	52	tag	125
+ inc	2.181e+25	steady	1.745e+25	wax	7	free	17	17	held	nil	pulls	745	best	156	inStack	150	glazed	31	cur	farm	want	farm	|	on: farm | next wax done in 1:19:51 (st 8)
+ T.errs	0	H	-	logN	97
+  gap	25-15:03	1.658e+25,174,50347,182531,18,580
+  gap	25-15:09	1.663e+25,172,50384,182531,19,143
+  gap	25-18:00	1.699e+25,162,50646,189759,24,693
+  gap	25-20:01	1.745e+25,172,56616,209563,31,448
+  gap	25-20:11	1.745e+25,172,56616,209563,31,592
+  gap	26-03:04	1.745e+25,150,0,216520,31,476
+  last	26-03:04	1.745e+25,150,0,216520,31,476
+  last	26-03:14	2.355e+25,152,336,216520,31,550
+ console errors kinds	0
+
+#1798277070963 PINKYSAYSG OK in 10.07s
+PINKYSAYSG	03:24:46	fps	15.0	worst frame ms	92	memTot	515	lua	50	tag	127
+ inc	2.155e+25	steady	1.724e+25	wax	6	free	18	18	held	nil	pulls	751	best	156	inStack	150	glazed	29	cur	farm	want	farm	|	on: farm | next wax done in 1:15:04 (st 1)
+ T.errs	0	H	-	logN	80
+  gap	25-15:01	1.668e+25,174,51309,182531,21,600
+  gap	25-15:09	1.668e+25,173,51316,182531,21,526
+  gap	25-18:00	1.694e+25,163,51589,189759,25,354
+  gap	25-20:00	1.694e+25,168,57219,209563,25,147
+  gap	25-20:10	1.719e+25,164,57249,209563,28,758
+  gap	26-03:04	1.724e+25,150,0,216520,29,499
+  last	26-03:04	1.724e+25,150,0,216520,29,499
+  last	26-03:14	1.724e+25,153,356,216520,29,559
+ console errors kinds	0
+
+#1798277070963 Trashgame6o9o OK in 10.07s
+Trashgame6o9o	03:24:46	fps	15.0	worst frame ms	113	memTot	572	lua	55	tag	127
+ inc	1.043e+25	steady	8.341e+24	wax	10	free	14	14	held	nil	pulls	734	best	160	inStack	150	glazed	24	cur	farm	want	farm	|	on: farm | next wax done in 1:20:58 (st 1)
+ T.errs	0	H	-	logN	108
+  gap	25-15:03	8.137e+24,174,50929,182531,17,563
+  gap	25-15:09	8.137e+24,174,50929,182531,17,673
+  gap	25-18:00	8.214e+24,166,51210,189759,20,339
+  gap	25-20:01	8.29e+24,173,56858,209563,22,442
+  gap	25-20:11	8.341e+24,170,56858,209563,24,584
+  gap	26-03:04	8.341e+24,150,0,216520,24,469
+  last	26-03:04	8.341e+24,150,0,216520,24,469
+  last	26-03:14	8.341e+24,150,360,216520,24,556
+ console errors kinds	0
+
+#1798277070963 o_oFlame3 OK in 10.07s
+o_oFlame3	03:24:46	fps	15.0	worst frame ms	89	memTot	767	lua	146	tag	130
+ inc	2.653e+27	steady	2.123e+27	wax	7	free	17	17	held	nil	pulls	0	best	157	inStack	150	glazed	134	cur	farm	want	farm	|	on: farm | next wax done in 28:13 (st 1)
+ T.errs	0	H	-	logN	107
+  gap	25-15:03	1.947e+27,173,41081,182531,108,437
+  gap	25-15:09	1.947e+27,174,41125,182531,108,732
+  gap	25-18:00	1.985e+27,153,41357,189547,114,649
+  gap	25-20:02	2.078e+27,171,45918,209563,131,755
+  gap	25-20:12	2.094e+27,168,45918,209563,134,741
+  gap	26-03:04	2.123e+27,150,28,216520,134,652
+  last	26-03:14	2.123e+27,154,314,216520,134,669
+  last	26-03:24	2.123e+27,157,944,216520,134,767
+ console errors kinds	0
+
+#1798277070963 trashgame6o9 OK in 10.06s
+trashgame6o9	03:24:46	fps	15.0	worst frame ms	105	memTot	634	lua	117	tag	122
+ inc	2.987e+25	steady	2.39e+25	wax	8	free	16	16	held	nil	pulls	745	best	158	inStack	150	glazed	34	cur	farm	want	farm	|	on: farm | next wax done in 1:14:34 (st 2)
+ T.errs	0	H	-	logN	99
+  gap	25-15:03	2.293e+25,173,49670,182531,25,617
+  gap	25-15:09	2.3e+25,172,49711,182531,26,210
+  gap	25-18:00	2.3e+25,165,49960,189759,26,721
+  gap	25-20:01	2.383e+25,173,55619,209563,33,536
+  gap	25-20:11	2.39e+25,168,55619,209563,34,531
+  gap	26-03:04	2.39e+25,150,0,216520,34,548
+  last	26-03:04	2.39e+25,150,0,216520,34,548
+  last	26-03:14	2.39e+25,152,380,216520,34,692
+ console errors kinds	1
+  E x1	loadstring:31: attempt to index nil with 'Name'     Stack Begin     Script 'loadstring', Line 31     Script '', Line 1     Stack E
