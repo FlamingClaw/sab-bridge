@@ -1,7 +1,6 @@
---id:1798325262023
---to:all
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local d=game:GetService("HttpService"):JSONDecode(LP:GetAttribute("PetsData")) local c={} for _,p in ipairs(d.pets) do local n=p.variant.." "..p.name if n:find("Snail") or n:find("Swan") or n:find("Tricer") or n:find("Elephant") then c[n]=(c[n] or 0)+1 end end
-local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end table.sort(o)
-local eq={} for _,p in ipairs(d.pets) do for _,e in ipairs(d.equipped or {}) do if e==p.id then eq[#eq+1]=p.name end end end
-print(B.me,os.date("%H:%M:%S"),table.concat(o," "),"EQ",table.concat(eq,"+"),"TM",S.TM.cur,"passReady",LP:GetAttribute("ChristmasPassReady"),"flakesTotal",LP:GetAttribute("SnowflakesTotal"),"flakes",LP:GetAttribute("Snowflakes"),"GP",LP:GetAttribute("GoldenPulls"),"glzch",LP:GetAttribute("GlazeCharges"),"wrap",T.wrap.msg,"placed",T.dw.placed)
+--id:1798325289631
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
