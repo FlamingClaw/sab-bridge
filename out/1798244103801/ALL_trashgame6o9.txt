@@ -1,0 +1,17 @@
+#1798244103801 FlamedYou2 OK in 20.06s
+FlamedYou2	18:15:28	v109	quests left:	pull=37 giveTo=1 stack=3 minutes=1	rareRar	nil	| slots stored	3	want	3	rank	1	| stack	147	158	free	0	0	wax	24	held	MochiButter	| rolls/20s	nil	| run	true	|	holding the MochiButter (no station free anywhere) - rolling on
+
+#1798244103801 Lightning_God121 OK in 20.08s
+Lightning_God121	18:15:28	v108	quests left:	buy=6 give=1	rareRar	Cat Cafe	| slots stored	0	want	0	rank	1	| stack	?	165	free	0	0	wax	18	held	nil	| rolls/20s	nil	| run	true	|	best only: frostedanimalcookie (my stack is full of them: 165/150, glaze-farming
+
+#1798244103801 PINKYSAYSG OK in 20.06s
+PINKYSAYSG	18:15:29	v108	quests left:	rare=5 stack=1	rareRar	Carnival	| slots stored	6	want	6	rank	1	| stack	?	157	free	0	0	wax	24	held	MozzarellaButter	| rolls/20s	nil	| run	true	|	holding the MozzarellaButter (no station free anywhere) - rolling on
+
+#1798244103801 Trashgame6o9o OK in 20.06s
+Trashgame6o9o	18:15:28	v108	quests left:	pull=17 together=15 minutes=45 stack=2	rareRar	nil	| slots stored	4	want	2	rank	1	| stack	?	160	free	0	0	wax	24	held	IcecreamButter	| rolls/20s	nil	| run	true	|	holding the IcecreamButter (no station free anywhere) - rolling on
+
+#1798244103801 o_oFlame3 OK in 20.07s
+o_oFlame3	18:15:28	v108	quests left:	giveTo=3 stack=1 together=1	rareRar	Sleepover	| slots stored	0	want	0	rank	1	| stack	?	162	free	0	0	wax	12	held	nil	| rolls/20s	nil	| run	true	|	farming here: rolling for frostedanimalcookie (12 of my stations free)
+
+#1798244103801 trashgame6o9 OK in 20.07s
+trashgame6o9	18:15:28	v108	quests left:	minutes=15 pull=29 stack=2 buy=9 rare=2	rareRar	Carnival	| slots stored	6	want	4	rank	1	| stack	?	156	free	0	0	wax	24	held	SpicyButter	| rolls/20s	nil	| run	true	|	holding the SpicyButter (no station free anywhere) - rolling on
