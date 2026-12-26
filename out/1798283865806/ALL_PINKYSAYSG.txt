@@ -1,0 +1,17 @@
+#1798283865806 Lightning_God121 OK in 150.06s
+Lightning_God121	05:18:02	placed	TanghuluButter	left	1802	headstart now	nil	0.3s before	nil	team	wax	before	wax	want	wax
+Lightning_God121	05:18:38	placed	TanghuluButter	left	901	headstart now	nil	0.3s before	nil	team	wax	before	wax	want	wax
+Lightning_God121	05:19:43	placed	DubaiButter	left	1802	headstart now	nil	0.3s before	nil	team	wax	before	wax	want	wax
+Lightning_God121	05:20:03	placed	SpicyButter	left	901	headstart now	nil	0.3s before	nil	team	wax	before	wax	want	wax
+Lightning_God121	attrs	PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 PetPullCount=212716 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+
+#1798283865806 PINKYSAYSG OK in 150.07s
+PINKYSAYSG	05:17:59	placed	TanghuluButter	left	1335	headstart now	nil	0.3s before	nil	team	wax	before	wax	want	full
+PINKYSAYSG	05:19:57	placed	TanghuluButter	left	667	headstart now	nil	0.3s before	nil	team	wax	before	wax	want	wax
+PINKYSAYSG	attrs	PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 PetPullCount=212366 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+
+#1798283865806 o_oFlame3 OK in 150.07s
+o_oFlame3	attrs	PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=4 PetIncomeMult=1.6 PetOfflineMult=1 PetPriceMult=1 PetPullCount=332685 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
+
+#1798283865806 trashgame6o9 OK in 150.04s
+trashgame6o9	attrs	PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1.35 PetOfflineMult=1 PetPriceMult=1 PetPullCount=207786 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003
