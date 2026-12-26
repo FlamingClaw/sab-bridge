@@ -1,24 +1,24 @@
-SAB HEALTH t=1798314592 Sat 13:49 by o_oFlame3 team v112
+SAB HEALTH t=1798315496 Sat 14:04 by o_oFlame3 team v112
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3     39.3Oc  53/150 24/24  0  b14 3.05K   15  720
-FlamedYou2     233Sp  15/150 23/24  0  b13 2.41K   15  560
-Lightning_God 88.3Sp  22/150 22/24  0  b20 2.75K   15  576
-trashgame6o9    97Sp  17/150 18/24  0  b23 2.85K   15  661
-PINKYSAYSG     112Sp  25/150 23/24  0  b19 2.75K   15  570
-Trashgame6o9o 39.1Sp  23/150 23/24  0  b20 2.83K   15  566
+o_oFlame3      188Oc  60/150 18/24  0  b14 2.83K   15  632
+FlamedYou2     811Sp  16/150 24/24  0  b13 2.91K   15  466
+Lightning_God  308Sp  25/150 24/24  0  b20 2.82K   15  470
+trashgame6o9   338Sp  24/150 23/24  0  b23  2.9K   15  527
+PINKYSAYSG     388Sp  26/150 24/24  0  b19 2.87K   15  596
+Trashgame6o9o  137Sp  26/150 24/24  0  b20 2.91K   15  450
 
-o_oFlame3: feeding FlamedYou2 | last 24h: income x26.5, -125 best (+47 glazed), guild XP 1561/h
-FlamedYou2: best only: firenoodles, campfire on | last 24h: income x2.37, -155 best (+35 glazed), guild XP 1561/h
-Lightning_God121: best only: firenoodles, campfire on | last 24h: income x5.17, -150 best (+10 glazed), guild XP 1561/h
-trashgame6o9: best only: firenoodles, campfire on | last 24h: income x3.83, -155 best (+14 glazed), guild XP 1561/h
-PINKYSAYSG: best only: firenoodles, campfire on | last 24h: income x5.86, -153 best (+22 glazed), guild XP 1559/h
-Trashgame6o9o: best only: firenoodles, campfire on | last 24h: income x4.65, -153 best (+10 glazed), guild XP 1561/h
+o_oFlame3: at the campfire (event: +cash for every camper) - farming here: rolling for firenoodles (6 | last 24h: income x18.3, -115 best (+36 glazed), guild XP 1583/h
+FlamedYou2: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x2.38, -158 best (+36 glazed), guild XP 1583/h
+Lightning_God121: at the campfire (event: +cash for every camper) - best only: firenoodles, campfire on | last 24h: income x5.03, -143 best (+14 glazed), guild XP 1583/h
+trashgame6o9: at the campfire (event: +cash for every camper) - best only: firenoodles, gift to wax, cam | last 24h: income x3.83, -150 best (+15 glazed), guild XP 1583/h
+PINKYSAYSG: at the campfire (event: +cash for every camper) - best only: firenoodles, campfire on | last 24h: income x5.73, -147 best (+24 glazed), guild XP 1581/h
+Trashgame6o9o: at the campfire (event: +cash for every camper) - best only: firenoodles, campfire on | last 24h: income x4.38, -145 best (+17 glazed), guild XP 1583/h
 
-in 11m: campfire + Golden Hour (2x Wax Speed)
-in 4h10: daily reset
-in 3d4h: Christmas pass quests end
-in 3d12h: last claims of the Christmas pass
-in 4d5h: admin show + game update: the servers restart, rejoin by hand
-in 6d6h: Derby week ends
+in 56m: campfire + Cozy Night (1.5x Roll Luck)
+in 3h55: daily reset
+in 3d3h: Christmas pass quests end
+in 3d11h: last claims of the Christmas pass
+in 4d4h: admin show + game update: the servers restart, rejoin by hand
+in 6d5h: Derby week ends
