@@ -1,9 +1,6 @@
---id:1798283836921
---to:FlamedYou2,PINKYSAYSG,o_oFlame3
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local FU,TM,PX=S.FU,S.TM,S.PX local list,d=TM.teams()
-local function nm(p) return (p.huge and "Huge " or p.big and "Big " or "")..tostring(p.name or p.n) end
-local byId={} for _,p in ipairs(d.pets or {}) do byId[tostring(p.id)]=p end
-if not B.f then B.f=true local p=d.pets[1] local a={} for k,v in pairs(p) do a[#a+1]=k.."="..tostring(v) end print("petfields",table.concat(a," ")) end
-for _,tm in ipairs(list) do local c={} for _,id in ipairs(tm.pets or {}) do local p=byId[tostring(id)] local n=p and (tostring(p.size or p.tier or "").." "..tostring(p.name or p.pet or p.kind)) or "MISSING" c[n]=(c[n] or 0)+1 end local o={} for k,v in pairs(c) do o[#o+1]=k.."x"..v end print(B.me,"team",tm.name,"["..tostring(#(tm.pets or {})).."]",table.concat(o,", ")) end
-local own=FU.owned(d) local slots=FU.slots() local ok,ids=pcall(FU.best,"wax",own,slots) if ok then local c={} for _,id in ipairs(ids or {}) do local p=byId[tostring(id)] local n=p and (tostring(p.size or p.tier or "").." "..tostring(p.name or p.pet or p.kind)) or "?" c[n]=(c[n] or 0)+1 end local o={} for k,v in pairs(c) do o[#o+1]=k.."x"..v end print("   best for wax now:",table.concat(o,", ")) else print("best err",tostring(ids):sub(1,100)) end
-local PI=require(game.ReplicatedStorage.Modules.PetInfo) local inv={} for _,p in ipairs(d.pets or {}) do local n=tostring(p.name or p.pet or p.kind) local i=(PI.Pets or PI)[n] local k=i and (i.boost or i.kind or i.boostKind) or "?" if type(k)=="table" then k=k.kind or "tbl" end local q=n.."/"..tostring(k) inv[q]=(inv[q] or 0)+1 end local o={} for k,v in pairs(inv) do o[#o+1]=k.."="..v end table.sort(o) print("   owns:",table.concat(o," "):sub(1,900))
+--id:1798283865806
+--to:Lightning_God121,PINKYSAYSG,trashgame6o9,o_oFlame3
+-- watch every placement: which pets were worn when the station took it (150 s, read only)
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local seen={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then seen[tostring(st:GetAttribute("PourId"))]=true end end
+local t0=os.clock() local hs={} while os.clock()-t0<150 do local h=tonumber(LP:GetAttribute("PetHeadStart") or LP:GetAttribute("PetSocialHeadStart")) hs[#hs+1]={os.clock(),h,S.TM.cur} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local id=st:GetAttribute("HasSquishy") and tostring(st:GetAttribute("PourId")) if id and not seen[id] then seen[id]=true local s=hs[math.max(1,#hs-3)] print(B.me,os.date("%H:%M:%S"),"placed",tostring(T.waxName(st)),"left",math.floor((st:GetAttribute("PourEnd") or 0)-workspace:GetServerTimeNow()),"headstart now",tostring(h),"0.3s before",tostring(s[2]),"team",tostring(S.TM.cur),"before",tostring(s[3]),"want",tostring(S.TM.want)) end end task.wait(0.1) end
+local a={} for k,v in pairs(LP:GetAttributes()) do if k:find("Pet") and tonumber(v) and v~=0 then a[#a+1]=k.."="..tostring(v) end end table.sort(a) print(B.me,"attrs",table.concat(a," ")) local L=S.S.log or {} for i=math.max(1,#L-14),#L do print("   C",tostring(L[i]):sub(1,120)) end
