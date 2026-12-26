@@ -1,0 +1,244 @@
+#1798323354016 FlamedYou2 OK in 0.00s
+FlamedYou2	v	113	slots	3	cur	full	want	full	sw	87	full	false	cfg	farm	full	glaze	wax	FarmSpeed	2
+  on:	Huge StarWhale + Huge Eagle + Huge Capybara
+  team	farm	Huge StarWhale + Huge Eagle + Huge Capybara
+  team	full	Huge StarWhale + Huge Eagle + Huge Capybara
+  team	glaze	Huge Unicorn + Huge Unicorn + Huge Unicorn
+  team	wax	Huge Capybara + Huge Goat + Huge Goat
+  own	Huge Capybarax2, Huge Eaglex30, Huge Elephantx24, Huge Goatx2, Huge Goldfishx1, Huge Kitsunex1, Huge NebulaSeahorsex2, Huge Reindeerx1, Huge Snailx5, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+  gifts	socialIncome|0.17500000000000002|Spiked|BobaAxolotl ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+    seen	socialLuck	4	6s ago
+    seen	socialHeadStart	0.35000000000000003	49s ago
+    seen	socialWax	0.35000000000000003	6s ago
+    seen	socialIncome	0.17500000000000002	6s ago
+  attrs	GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1.35 PetIndexRows=Exotic,Cosmic PetOfflineMult=1 PetPriceMult=1 PetPullCount=236102 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 WaxLongest=39600 WaxStations=24 WaxingCount=24
+   st 1 IceCupButter base 39600 left 6685 end +6685 long true full true helps 3 id 52d19fdf
+   st 6 FireNoodlesButter base 39600 left 14990 end +14990 long true full true helps 3 id 2920b19a
+   st 4 FireNoodlesButter base 39600 left 687 end +687 long true full true helps 3 id c3dad097
+   st 5 FrostedAnimalCookieButter base 37800 left 3713 end +3713 long true full true helps 3 id 9a3f973b
+   st 3 FrostedAnimalCookieButter base 37800 left 3059 end +3059 long true full true helps 3 id 070b67ed
+   st 2 FrostedAnimalCookieButter base 37800 left 3460 end +3460 long true full true helps 3 id 06a772e5
+   st 7 FireNoodlesButter base 39600 left 9198 end +9198 long true full true helps 3 id 5e9cad70
+   st 8 FireNoodlesButter base 39600 left 8338 end +8338 long true full true helps 3 id ac9f5aca
+   st 9 FireNoodlesButter base 39600 left 1746 end +1746 long true full true helps 3 id 99886830
+   st 10 CheesyPretzelButter base 39600 left 9829 end +9829 long true full true helps 3 id 080343e2
+   st 11 FireNoodlesButter base 39600 left 9450 end +9450 long true full true helps 3 id d50683bd
+   st 12 FireNoodlesButter base 39600 left 9430 end +9430 long true full true helps 3 id fab84cf8
+   st 13 FireNoodlesButter base 39600 left 1583 end +1583 long true full true helps 3 id f2daf838
+   st 14 FrostedAnimalCookieButter base 37800 left 3619 end +3619 long true full true helps 3 id 83b7e872
+   st 15 FireNoodlesButter base 39600 left 9658 end +9658 long true full true helps 3 id 1c84a61d
+   st 16 FireNoodlesButter base 39600 left 15150 end +15150 long true full true helps 3 id f53fc5fb
+   st 17 FireNoodlesButter base 39600 left 9701 end +9701 long true full true helps 3 id be61c8df
+   st 18 CookieButter base 1875 left 875 end +875 long true full true helps 3 id ed38ccd6
+   st 19 FrostedAnimalCookieButter base 37800 left 4322 end +4323 long true full true helps 3 id 8e28b5c2
+   st 20 FrostedAnimalCookieButter base 37800 left 4278 end +4278 long true full true helps 3 id 92cd4eb7
+   st 21 FrostedAnimalCookieButter base 37800 left 4514 end +4515 long true full true helps 3 id 8a1f19e4
+   st 22 FireNoodlesButter base 39600 left 9753 end +9753 long true full true helps 3 id fb3068a8
+   st 23 FireNoodlesButter base 39600 left 9772 end +9772 long true full true helps 3 id dc7f5fdd
+   st 24 FrostedAnimalCookieButter base 37800 left 4545 end +4546 long true full true helps 3 id 53c90b8e
+  st attrs	PourFull=true PourEnd=1798330044.1652415 PourOwner=5507762954 PourId=52d19fdf62ee HasSquishy=true Helpers=8027318236,8024437793,48934044 Unlocked=true PourLong=true
+
+#1798323354016 Lightning_God121 OK in 0.00s
+Lightning_God121	v	113	slots	3	cur	full	want	full	sw	168	full	false	cfg	farm	full	glaze	wax	FarmSpeed	2
+  on:	Huge StarWhale + Huge Elephant + Huge Eagle
+  team	farm	Huge StarWhale + Huge Elephant + Huge Eagle
+  team	full	Huge StarWhale + Huge Elephant + Huge Eagle
+  team	glaze	Huge Elephant + Huge Unicorn + Huge Unicorn
+  team	wax	Huge Triceratops + Huge Goat + Huge Goat
+  own	Huge Capybarax2, Huge Eaglex19, Huge Elephantx10, Huge Goatx2, Huge Goldfishx20, Huge Kitsunex1, Huge NebulaSeahorsex5, Huge Reindeerx1, Huge Snailx10, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+  gifts	socialIncome|0.17500000000000002|Spiked|BobaAxolotl ; socialLuck|4|PINKYSAYSG|Goldfish
+  shr	socialIncome=0.17500000000000002 socialLuck=4
+    seen	socialLuck	4	4s ago
+    seen	socialHeadStart	0.35000000000000003	1480s ago
+    seen	socialIncome	0.17500000000000002	4s ago
+  attrs	GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=40 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetOfflineMult=1 PetPriceMult=1 PetPullCount=236339 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 WaxLongest=39600 WaxStations=24 WaxingCount=24
+   st 1 FireNoodlesButter base 39600 left 14578 end +14579 long true full true helps 3 id f36e4d8c
+   st 6 FireNoodlesButter base 39600 left 10175 end +10175 long true full true helps 3 id a66a5304
+   st 4 FireNoodlesButter base 39600 left 9178 end +9178 long true full true helps 3 id 358b40f3
+   st 5 FireNoodlesButter base 39600 left 15895 end +15895 long true full true helps 3 id a6c6857e
+   st 3 FireNoodlesButter base 39600 left 701 end +701 long true full true helps 3 id 06448d9a
+   st 2 FrostedAnimalCookieButter base 37800 left 3437 end +3437 long true full true helps 3 id db502e5f
+   st 7 FireNoodlesButter base 39600 left 1618 end +1618 long true full true helps 3 id bbd77aa5
+   st 8 FireNoodlesButter base 39600 left 9884 end +9885 long true full true helps 3 id d247abd4
+   st 9 FireNoodlesButter base 39600 left 1821 end +1821 long true full true helps 3 id 2c8f4af6
+   st 10 FireNoodlesButter base 39600 left 930 end +930 long true full true helps 3 id b9f0c129
+   st 11 FrostedAnimalCookieButter base 37800 left 4123 end +4123 long true full true helps 3 id 564c12eb
+   st 12 FireNoodlesButter base 39600 left 10268 end +10268 long true full true helps 3 id f0d7d77e
+   st 13 FireNoodlesButter base 39600 left 16247 end +16247 long true full true helps 3 id b66c2e09
+   st 14 FireNoodlesButter base 39600 left 1585 end +1585 long true full true helps 3 id d31528f6
+   st 15 FireNoodlesButter base 39600 left 12209 end +12210 long true full true helps 3 id 9d36a1aa
+   st 16 TanghuluButter base 1875 left 207 end +207 long true full true helps 3 id f08b967e
+   st 17 FireNoodlesButter base 39600 left 7668 end +7668 long true full true helps 3 id 88a272e9
+   st 18 FrostedAnimalCookieButter base 37800 left 4827 end +4828 long true full true helps 3 id 53a6e535
+   st 19 FireNoodlesButter base 39600 left 12478 end +12479 long true full true helps 3 id 3f2ca9e8
+   st 20 FireNoodlesButter base 39600 left 2406 end +2406 long true full true helps 3 id f91c6b69
+   st 21 FireNoodlesButter base 39600 left 12522 end +12522 long true full true helps 3 id 20294dec
+   st 22 FireNoodlesButter base 39600 left 10840 end +10840 long true full true helps 3 id 858e4d2f
+   st 23 SpicyButter base 1875 left 84 end +84 long true full true helps 3 id d69c5101
+   st 24 TanghuluButter base 1875 left 220 end +220 long true full true helps 3 id 04f6dd60
+  st attrs	PourFull=true PourEnd=1798337935.7948723 PourOwner=720728579 PourId=f36e4d8c940b HasSquishy=true Helpers=4893404409,8027318236,47127744 Unlocked=true PourLong=true
+
+#1798323354016 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v	113	slots	3	cur	full	want	full	sw	113	full	false	cfg	farm	full	glaze	wax	FarmSpeed	2
+  on:	Huge StarWhale + Huge Eagle + Huge Goldfish
+  team	farm	Huge StarWhale + Huge Eagle + Huge Goldfish
+  team	full	Huge StarWhale + Huge Eagle + Huge Goldfish
+  team	glaze	Huge Goldfish + Huge Unicorn + Huge Unicorn
+  team	wax	Huge Goat + Huge Goat + Huge Capybara
+  own	Huge Capybarax2, Huge Eaglex15, Huge Goatx2, Huge Goldfishx34, Huge Kitsunex1, Huge NebulaSeahorsex9, Huge Reindeerx1, Huge Snailx4, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+  gifts	socialIncome|0.17500000000000002|Spiked|BobaAxolotl ; socialWax|0.35000000000000003|Axilomary|Elephant
+  shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialWax=0.35000000000000003
+    seen	socialHeadStart	0.35000000000000003	49s ago
+    seen	socialWax	0.35000000000000003	6s ago
+    seen	socialIncome	0.17500000000000002	6s ago
+  attrs	GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetOfflineMult=1 PetPriceMult=1 PetPullCount=236761 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 WaxLongest=39600 WaxStations=24 WaxingCount=24
+   st 1 FireNoodlesButter base 39600 left 9501 end +9501 long true full true helps 3 id 3bf4e8a3
+   st 6 FireNoodlesButter base 39600 left 9753 end +9753 long true full true helps 3 id 8055d694
+   st 4 FireNoodlesButter base 39600 left 1855 end +1855 long true full true helps 3 id a8494238
+   st 5 FrostedAnimalCookieButter base 37800 left 4106 end +4106 long true full true helps 3 id bf56bf10
+   st 3 FrostedAnimalCookieButter base 37800 left 3724 end +3723 long true full true helps 3 id df0c19f0
+   st 2 FireNoodlesButter base 39600 left 9595 end +9595 long true full true helps 3 id 1cd54c99
+   st 7 FrostedAnimalCookieButter base 37800 left 3963 end +3963 long true full true helps 3 id e8993fdd
+   st 8 FireNoodlesButter base 39600 left 9681 end +9681 long true full true helps 3 id 7c2a3200
+   st 9 FireNoodlesButter base 39600 left 9898 end +9898 long true full true helps 3 id b818c69e
+   st 10 FireNoodlesButter base 39600 left 9738 end +9738 long true full true helps 3 id 870103cc
+   st 11 FireNoodlesButter base 39600 left 1585 end +1585 long true full true helps 3 id 8e39140c
+   st 12 FireNoodlesButter base 39600 left 9896 end +9896 long true full true helps 3 id 17c4e826
+   st 13 FrostedAnimalCookieButter base 37800 left 5010 end +5010 long true full true helps 3 id 6ba066fe
+   st 14 FrostedAnimalCookieButter base 37800 left 4028 end +4028 long true full true helps 3 id fd66c818
+   st 15 FireNoodlesButter base 39600 left 1671 end +1671 long true full true helps 3 id 848942ef
+   st 16 FrostedAnimalCookieButter base 37800 left 4885 end +4885 long true full true helps 3 id ae31f5fb
+   st 17 TornadoPotatoButter base 39600 left 6771 end +6771 long true full true helps 3 id 01f1a962
+   st 18 FireNoodlesButter base 39600 left 12333 end +12333 long true full true helps 3 id b8ae11a3
+   st 19 FireNoodlesButter base 39600 left 1684 end +1684 long true full true helps 3 id 84f2c8e4
+   st 20 FireNoodlesButter base 39600 left 9990 end +9990 long true full true helps 3 id 95cfe47d
+   st 21 FireNoodlesButter base 39600 left 7782 end +7782 long true full true helps 3 id 75a2812c
+   st 22 FireNoodlesButter base 39600 left 10459 end +10459 long true full true helps 3 id de54d95e
+   st 23 FireNoodlesButter base 39600 left 4356 end +4356 long true full true helps 3 id 32b9d0eb
+   st 24 FireNoodlesButter base 39600 left 16168 end +16168 long true full true helps 3 id 1442b4b3
+  st attrs	PourFull=true PourEnd=1798332858.2022784 PourOwner=4893404409 PourId=3bf4e8a3cf17 HasSquishy=true Helpers=8024437793,5507762954,80273182 Unlocked=true PourLong=true
+
+#1798323354016 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	v	113	slots	3	cur	full	want	full	sw	131	full	false	cfg	farm	full	glaze	wax	FarmSpeed	2
+  on:	Huge StarWhale + Huge Eagle + Huge BobaAxolotl
+  team	farm	Huge StarWhale + Huge Eagle + Huge BobaAxolotl
+  team	full	Huge StarWhale + Huge Eagle + Huge BobaAxolotl
+  team	glaze	Huge BobaAxolotl + Huge Unicorn + Huge Unicorn
+  team	wax	Huge Goat + Huge Goat + Huge Capybara
+  own	Huge BobaAxolotlx1, Huge Capybarax2, Huge Eaglex7, Huge Elephantx14, Huge Goatx2, Huge Goldfishx26, Huge Kitsunex1, Huge NebulaSeahorsex7, Huge Reindeerx1, Huge Snailx7, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+  gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  shr	socialHeadStart=0.35000000000000003 socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+    seen	socialLuck	4	5s ago
+    seen	socialHeadStart	0.35000000000000003	49s ago
+    seen	socialWax	0.35000000000000003	5s ago
+    seen	socialIncome	0.35000000000000003	280s ago
+  attrs	GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetOfflineMult=1 PetPriceMult=1 PetPullCount=238112 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 WaxLongest=39600 WaxStations=24 WaxingCount=24
+   st 1 FireNoodlesButter base 39600 left 8172 end +8172 long true full true helps 3 id 0c52eb64
+   st 6 FireNoodlesButter base 39600 left 16266 end +16266 long true full true helps 3 id 7d9100b4
+   st 4 FireNoodlesButter base 39600 left 10135 end +10134 long true full true helps 3 id 2b707201
+   st 5 FireNoodlesButter base 39600 left 10330 end +10330 long true full true helps 3 id 7b65ff87
+   st 3 FireNoodlesButter base 39600 left 1585 end +1585 long true full true helps 3 id f4c74cd8
+   st 2 FireNoodlesButter base 39600 left 9879 end +9878 long true full true helps 3 id 557bfc2d
+   st 7 FrostedAnimalCookieButter base 37800 left 3881 end +3881 long true full true helps 3 id ba6df132
+   st 8 TanghuluButter base 1875 left 859 end +859 long true full true helps 3 id 5c900197
+   st 9 FireNoodlesButter base 39600 left 14958 end +14957 long true full true helps 3 id 89ab3e0b
+   st 10 FireNoodlesButter base 39600 left 125 end +125 long true full true helps 3 id 54f0ce40
+   st 11 FireNoodlesButter base 39600 left 10784 end +10784 long true full true helps 3 id 4153dcb1
+   st 12 FireNoodlesButter base 39600 left 9467 end +9466 long true full true helps 3 id 9e31754b
+   st 13 FrostedAnimalCookieButter base 37800 left 4706 end +4706 long true full true helps 3 id 83c9a0e2
+   st 14 FireNoodlesButter base 39600 left 786 end +785 long true full true helps 3 id 6d1a517f
+   st 15 FireNoodlesButter base 39600 left 9498 end +9497 long true full true helps 3 id 0b1a77a5
+   st 16 FrostedAnimalCookieButter base 37800 left 4420 end +4420 long true full true helps 3 id 013bc447
+   st 17 FireNoodlesButter base 39600 left 9616 end +9615 long true full true helps 3 id b1454054
+   st 18 FireNoodlesButter base 39600 left 11078 end +11078 long true full true helps 3 id 7eee781c
+   st 19 CookieButter base 1875 left 88 end +88 long true full true helps 3 id 31e85cf7
+   st 20 FireNoodlesButter base 39600 left 9529 end +9528 long true full true helps 3 id d88c0c74
+   st 21 FireNoodlesButter base 39600 left 10352 end +10352 long true full true helps 3 id 2319d778
+   st 22 FireNoodlesButter base 39600 left 10198 end +10198 long true full true helps 3 id 7ac72849
+   st 23 FireNoodlesButter base 39600 left 10447 end +10447 long true full true helps 3 id 9ba6a9be
+   st 24 FireNoodlesButter base 39600 left 16140 end +16139 long true full true helps 3 id 8c089bc5
+  st attrs	PourFull=true PourEnd=1798331529.8319085 PourOwner=8027318236 PourId=0c52eb642828 HasSquishy=true Helpers=471277440,8024437793,550776295 Unlocked=true PourLong=true
+
+#1798323354016 o_oFlame3 OK in 0.00s
+o_oFlame3	v	113	slots	6	cur	farm	want	farm	sw	370	full	nil	cfg	farm	full	glaze	wax	FarmSpeed	0.1
+  on:	Huge Capybara + Huge Kitsune + Huge Eagle + Huge Capybara + Huge StarWhale + Huge Eagle
+  team	farm	Huge Capybara + Huge Kitsune + Huge Eagle + Huge Capybara + Huge StarWhale + Huge Eagle
+  team	wax	Huge Capybara + Huge Capybara + Huge Goat + Huge Goat + Huge Snail + Huge Swan
+  team	glaze	Huge Unicorn + Huge Unicorn + Huge Unicorn + Huge Parrot + Huge Unicorn + Huge Parrot
+  team	full	Huge Capybara + Huge Eagle + Huge Capybara + Huge Swan + Huge Snail + Huge Kangaroo
+  own	Huge Capybarax2, Huge Eaglex4, Huge Elephantx1, Huge Goatx2, Huge Goldfishx1, Huge Jellyfishx1, Huge Kangaroox1, Huge Kitsunex1, Huge NebulaSeahorsex1, Huge Parrotx10, Huge Snailx25, Huge StarWhalex60, Huge Swanx1, Huge Tigerx1, Huge Triceratopsx63, Huge Unicornx30
+  gifts	socialIncome|0.17500000000000002|Spiked|BobaAxolotl ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+    seen	socialLuck	4	2s ago
+    seen	socialIncome	0.17500000000000002	2s ago
+    seen	socialHeadStart	0.35000000000000003	51s ago
+    seen	socialWax	0.35000000000000003	2s ago
+  attrs	FastWax=true GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=4 PetIncomeMult=1.6 PetIndexRows=Common,Rare,Epic,Legendary,Mythic,Exotic,Cosmic PetInventory100=true PetInventory50=true PetOfflineMult=1 PetPriceMult=1 PetPullCount=352729 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 SuperFastWax=true WaxLongest=39600 WaxStations=24 WaxingCount=24
+   st 1 FireNoodlesButter base 39600 left 1516 end +1516 long true full true helps 3 id af2cb20e
+   st 6 GummyButter base 1875 left 43 end +44 long true full true helps 3 id a68e5c68
+   st 4 FireNoodlesButter base 39600 left 1243 end +1243 long true full true helps 3 id c283ee0d
+   st 5 CookieButter base 1875 left 32 end +33 long true full true helps 3 id 1a7399a3
+   st 3 FireNoodlesButter base 39600 left 4710 end +4711 long true full true helps 3 id 7470fa00
+   st 2 FireNoodlesButter base 39600 left 2963 end +2963 long true full true helps 3 id 4bf42bf1
+   st 7 TanghuluButter base 1875 left 26 end +27 long true full true helps 3 id 9efb5e9c
+   st 8 FireNoodlesButter base 39600 left 9313 end +9314 long true full true helps 3 id f0a35a5a
+   st 9 FireNoodlesButter base 39600 left 1651 end +1651 long true full true helps 3 id 2b27fee1
+   st 10 TanghuluButter base 1875 left 13 end +14 long true full true helps 3 id 2a5a8a8f
+   st 11 FireNoodlesButter base 39600 left 8868 end +8868 long true full true helps 3 id 4df9a525
+   st 12 FireNoodlesButter base 39600 left 154 end +155 long true full true helps 3 id 8946ebc8
+   st 13 FireNoodlesButter base 39600 left 3573 end +3573 long true full true helps 3 id 45ff2f8a
+   st 14 FireNoodlesButter base 39600 left 25 end +25 long true full true helps 3 id 82fe9180
+   st 15 FireNoodlesButter base 39600 left 2545 end +2545 long true full true helps 3 id b5ba7149
+   st 16 SpicyButter base 1875 left 49 end +50 long true full true helps 3 id 03d6e2db
+   st 17 FireNoodlesButter base 39600 left 978 end +978 long true full true helps 3 id 36fe0e4e
+   st 18 FireNoodlesButter base 39600 left 3754 end +3754 long true full true helps 3 id 54d0613e
+   st 19 FireNoodlesButter base 39600 left 835 end +836 long true full true helps 3 id 35ec4ed0
+   st 20 FireNoodlesButter base 39600 left 8644 end +8644 long true full true helps 3 id bda7cac6
+   st 21 FireNoodlesButter base 39600 left 3877 end +3877 long true full true helps 3 id f27ba3d3
+   st 22 SpicyButter base 1875 left 57 end +58 long true full true helps 3 id eb00418f
+   st 23 FireNoodlesButter base 39600 left 1045 end +1045 long true full true helps 3 id 3f3b7bcc
+   st 24 FireNoodlesButter base 39600 left 3912 end +3912 long true full true helps 3 id 8e09e739
+  st attrs	PourFull=true PourEnd=1798324874.0622509 PourOwner=471277440 PourId=af2cb20e05db HasSquishy=true Helpers=4893404409,8024437793,80273182 Unlocked=true PourLong=true
+
+#1798323354016 trashgame6o9 OK in 0.00s
+trashgame6o9	v	113	slots	3	cur	full	want	full	sw	132	full	false	cfg	farm	full	glaze	wax	FarmSpeed	2
+  on:	Huge StarWhale + Huge Capybara + Huge Eagle
+  team	Taem	Huge StarWhale + Huge Capybara + Huge Capybara
+  team	full	Huge StarWhale + Huge Capybara + Huge Eagle
+  team	glaze	Huge Unicorn + Huge Unicorn + Huge Unicorn
+  team	wax	Huge Capybara + Huge Goat + Huge Goat
+  team	farm	Huge StarWhale + Huge Capybara + Huge Eagle
+  own	Huge Capybarax2, Huge Eaglex5, Huge Goatx2, Huge Goldfishx1, Huge Kitsunex1, Huge NebulaSeahorsex13, Huge Reindeerx1, Huge Snailx11, Huge StarWhalex1, Huge Swanx1, Huge Triceratopsx1, Huge Unicornx3
+  gifts	socialIncome|0.17500000000000002|Spiked|BobaAxolotl ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+  shr	socialHeadStart=0.35000000000000003 socialIncome=0.17500000000000002 socialLuck=4 socialWax=0.35000000000000003
+    seen	socialLuck	4	2s ago
+    seen	socialHeadStart	0.35000000000000003	65s ago
+    seen	socialWax	0.35000000000000003	2s ago
+    seen	socialIncome	0.17500000000000002	2s ago
+  attrs	GuildUpGlaze=0.02 GuildUpLuck=8 GuildUpMoney=0.04 GuildUpWax=0.04 PetCratePulls=9 PetDiscoverSpace=20 PetIncomeMult=1.35 PetIndexRows=Exotic,Cosmic PetOfflineMult=1 PetPriceMult=1 PetPullCount=232121 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 WaxLongest=39600 WaxStations=24 WaxingCount=24
+   st 1 FireNoodlesButter base 39600 left 9255 end +9254 long true full true helps 3 id faecf1bb
+   st 6 FrostedAnimalCookieButter base 37800 left 4314 end +4314 long true full true helps 3 id 1b4b80ff
+   st 4 FrostedAnimalCookieButter base 37800 left 3560 end +3559 long true full true helps 3 id 4dc4fce2
+   st 5 FireNoodlesButter base 39600 left 10499 end +10499 long true full true helps 3 id 04023bd2
+   st 3 FireNoodlesButter base 39600 left 1661 end +1660 long true full true helps 3 id de9a873e
+   st 2 TornadoPotatoButter base 39600 left 9467 end +9466 long true full true helps 3 id f7612d71
+   st 7 FireNoodlesButter base 39600 left 15918 end +15918 long true full true helps 3 id a360587f
+   st 8 FireNoodlesButter base 39600 left 1584 end +1583 long true full true helps 3 id b0155cda
+   st 9 CookieButter base 1875 left 222 end +222 long true full true helps 3 id 700dda9c
+   st 10 FireNoodlesButter base 39600 left 10217 end +10217 long true full true helps 3 id 4886a452
+   st 11 IceCupButter base 39600 left 6217 end +6217 long true full true helps 3 id 25c1707b
+   st 12 FireNoodlesButter base 39600 left 2690 end +2690 long true full true helps 3 id 94aae266
+   st 13 FireNoodlesButter base 39600 left 1844 end +1843 long true full true helps 3 id 16f0c527
+   st 14 FireNoodlesButter base 39600 left 15876 end +15875 long true full true helps 3 id 99a83a86
+   st 15 FireNoodlesButter base 39600 left 9934 end +9934 long true full true helps 3 id e81ce09c
+   st 16 FireNoodlesButter base 39600 left 9864 end +9863 long true full true helps 3 id b87353e1
+   st 17 FireNoodlesButter base 39600 left 2186 end +2186 long true full true helps 3 id ae8b3145
+   st 18 FireNoodlesButter base 39600 left 13509 end +13509 long true full true helps 3 id a6061654
+   st 19 FireNoodlesButter base 39600 left 16418 end +16418 long true full true helps 3 id c1c0aba0
+   st 20 FireNoodlesButter base 39600 left 1957 end +1956 long true full true helps 3 id c252b1e5
+   st 21 FireNoodlesButter base 39600 left 10851 end +10851 long true full true helps 3 id ddb17451
+   st 22 FireNoodlesButter base 39600 left 10642 end +10642 long true full true helps 3 id 593c1bdf
+   st 23 FireNoodlesButter base 39600 left 10902 end +10902 long true full true helps 3 id bb98b2df
+   st 24 FireNoodlesButter base 39600 left 16577 end +16577 long true full true helps 3 id 476e384d
+  st attrs	PourFull=true PourEnd=1798332612.2393153 PourOwner=8024437793 PourId=faecf1bbb383 HasSquishy=true Helpers=471277440,720728579,4893404409 Unlocked=true PourLong=true
