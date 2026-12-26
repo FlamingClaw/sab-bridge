@@ -1,0 +1,23 @@
+#1798320117959 FlamedYou2 OK in 0.13s
+FlamedYou2	entries	150	cap	150	stored	105	F	8	22	150	FireNoodlesButter=8 FrostedAnimalCookieButter=140 TornadoPotatoButter=1 TteokbokkiButter=1
+FlamedYou2	eff/real	0	dwcan	false	off - stack 8/150	ups	24
+
+#1798320117959 Lightning_God121 OK in 0.13s
+Lightning_God121	entries	150	cap	150	stored	109	F	20	40	150	CheesyPretzelButter=1 FireNoodlesButter=20 FrostedAnimalCookieButter=126 IceCupButter=1 TornadoPotatoButter=1 TteokbokkiButter=1
+Lightning_God121	eff/real	0	dwcan	false	off - stack 20/150	ups	24
+
+#1798320117959 PINKYSAYSG OK in 0.19s
+PINKYSAYSG	entries	150	cap	150	stored	99	F	16	33	150	CheesyPretzelButter=1 FireNoodlesButter=16 FrostedAnimalCookieButter=131 IceCupButter=1 TteokbokkiButter=1
+PINKYSAYSG	eff/real	0	dwcan	false	off - stack 16/150	ups	24
+
+#1798320117959 Trashgame6o9o OK in 0.14s
+Trashgame6o9o	entries	150	cap	150	stored	113	F	13	34	150	CheesyPretzelButter=1 FireNoodlesButter=13 FrostedAnimalCookieButter=133 IceCupButter=1 TornadoPotatoButter=1 TteokbokkiButter=1
+Trashgame6o9o	eff/real	0	dwcan	false	off - stack 13/150	ups	24
+
+#1798320117959 o_oFlame3 OK in 0.13s
+o_oFlame3	entries	150	cap	150	stored	17	F	72	96	150	CheesyPretzelButter=1 ChristmasTreeButter=7 FireNoodlesButter=53 FrostedAnimalCookieButter=74 GingerbreadHouseButter=5 IceCupButter=1 KeyboardButter=1 NutcrackerButter=2 PecanPieButter=4 TornadoPotatoButter=1 TteokbokkiButter=1
+o_oFlame3	eff/real	0	dwcan	false	off - stack 72/150	ups	24
+
+#1798320117959 trashgame6o9 OK in 0.07s
+trashgame6o9	entries	150	cap	150	stored	105	F	15	34	150	CheesyPretzelButter=1 FireNoodlesButter=15 FrostedAnimalCookieButter=133 TteokbokkiButter=1
+trashgame6o9	eff/real	1	dwcan	false	off - stack 15/150	ups	24
