@@ -1,3 +1,3 @@
---id:1798247590111
---to:PINKYSAYSG
-local X=getgenv().QEV print(B.me,#X.log) for i=1,#X.log do print("  ",X.log[i]) end
+--id:1798247596569
+--to:o_oFlame3
+local ok,v=pcall(function() return game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") end) local d=v.data.gw.derby local s="" for _,x in ipairs(d.standings or {}) do s=s..tostring(x.nm).."="..tostring(x.s).."  " end print(B.me,os.date("%H:%M:%S"),s)
