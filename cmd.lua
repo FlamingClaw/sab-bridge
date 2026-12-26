@@ -1,5 +1,5 @@
---id:1798244103801
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+--id:1798244264522
+--to:o_oFlame3,FlamedYou2,PINKYSAYSG,trashgame6o9
 local G=getgenv() local T,S,LP=G.SAB_TEAM,G.SAB,game.Players.LocalPlayer local Cn=T.clan
 local l={} for k,v in pairs(Cn.left or {}) do l[#l+1]=k.."="..tostring(v) end
 local eff,real=0,0 if T.freeStations then eff,real=T.freeStations() end
