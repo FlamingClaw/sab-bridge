@@ -1,3 +1,8 @@
---id:1798320710520
+--id:1798320717864
 --to:o_oFlame3
-local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer local y={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local p=st:GetPivot().Position local k=math.floor(p.Y/3+0.5)*3 y[k]=(y[k] or 0)+1 end local o={} for k,n in pairs(y) do o[#o+1]=("height %d: %d"):format(k,n) end table.sort(o) print(B.me,"stations by floor",table.concat(o," | "))
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby
+local names={} for _,p in ipairs(game.Players:GetPlayers()) do names[tostring(p.UserId)]=p.Name end
+print(os.date("%H:%M:%S"),"score",d.score,"ends",d.endsAt)
+for _,p in ipairs(d.points or {}) do print(names[tostring(p.u)] or "guildmate",h:JSONEncode({d=p.d,k=p.k})) end
+local T=getgenv().SAB_TEAM print(B.me, T.dw.placed,T.dw.helped,T.dw.msg)
