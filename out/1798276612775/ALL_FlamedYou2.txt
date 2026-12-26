@@ -1,0 +1,166 @@
+#1798276612775 FlamedYou2 OK in 0.07s
+FlamedYou2	1798276616	mine	529	score	4439	pts	3219	card	nil
+FlamedYou2	Q	giveTo3 3/3 DONE [Give butters to 3 different players] ; help3 2/2 DONE [Help 2 waxes] ; together15 10/10 DONE [Play for 10 minutes with a guild member] ; play30 15/15 DONE [Play for 15 minutes] ; stack25 6/6 DONE [Add 6 butters to your stack] ; pull60 60/60 DONE [Pull the lever 60 times]	bonus	true	resets	1798329600
+FlamedYou2	left	[]	rareRar	nil	stored	0	want	0	bank	bank 872 + ours 18508, saving for money 3 (12000) at guild level 12	don	0	bought	0	shopbought	0	save	nil	xpbuy	false
+FlamedYou2	dw	false	too early	sw	nil	hist	7	1798855200	1798275795	1798276544
+FlamedYou2	LOG	03:03:16 TEAM GUILD: Derby result of week 2972 collected: ok (Guild Points 3169 -> 3169)
+FlamedYou2	LOG	03:04:20 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+FlamedYou2	LOG	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+FlamedYou2	LOG	03:08:57 TEAM ASK: answered Axilomary's ask for FrostedAnimalCookieButter (+25 Guild Points)
+FlamedYou2	LOG	03:09:16 TEAM ASK: answered PINKYSAYSG's ask for FrostedAnimalCookieButter (+25 Guild Points)
+FlamedYou2	CSV	66
+FlamedYou2	1798243213,8.196e+25,161,51726,189547,36,712
+FlamedYou2	1798243599,8.196e+25,161,51726,190085,36,318
+FlamedYou2	1798244203,8.051e+25,158,52159,196869,36,375
+FlamedYou2	1798244530,8.148e+25,160,52317,199835,36,679
+FlamedYou2	1798245101,6.071e+25,163,52789,203593,36,191
+FlamedYou2	1798245703,8.196e+25,168,53282,203661,36,719
+FlamedYou2	1798246306,8.196e+25,171,53878,203887,36,710
+FlamedYou2	1798246909,8.196e+25,173,54342,204800,36,544
+FlamedYou2	1798247478,8.196e+25,173,54511,204806,36,603
+FlamedYou2	1798248078,8.22e+25,172,54944,205906,36,524
+FlamedYou2	1798248684,8.22e+25,172,55548,208556,37,609
+FlamedYou2	1798249287,8.244e+25,173,55975,208556,38,689
+FlamedYou2	1798249889,8.244e+25,173,56499,209537,38,549
+FlamedYou2	1798250490,8.244e+25,173,56953,209563,38,462
+FlamedYou2	1798251092,8.292e+25,171,56953,209563,40,493
+FlamedYou2	1798275921,8.292e+25,150,0,216520,40,341
+FlamedYou2	1798276525,8.292e+25,151,376,216520,40,418
+
+#1798276612775 Lightning_God121 OK in 0.07s
+Lightning_God121	1798276617	mine	526	score	4440	pts	2997	card	nil
+Lightning_God121	Q	pull60 60/60 DONE [Pull the lever 60 times] ; rareTop 2/2 DONE [Stack 2 Cat Cafe butters or rarer] ; give1 1/1 DONE [Hold a butter and Give it to another player] ; buy50 15/15 DONE [Buy 15 butters] ; play30 15/15 DONE [Play for 15 minutes] ; help6 4/4 DONE [Help 4 waxes]	bonus	true	resets	1798329600
+Lightning_God121	left	[]	rareRar	nil	stored	0	want	0	bank	bank 872 + ours 18508, saving for money 3 (12000) at guild level 12	don	0	bought	0	shopbought	0	save	nil	xpbuy	false
+Lightning_God121	dw	false	too early	sw	nil	hist	7	1798855200	1798275760	1798276505
+Lightning_God121	LOG	03:02:41 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+Lightning_God121	LOG	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+Lightning_God121	LOG	03:09:02 TEAM ASK: answered PremiumCurry's ask for FrostedAnimalCookieButter (+25 Guild Points)
+Lightning_God121	CSV	64
+Lightning_God121	1798232941,1.663e+25,172,50384,182531,19,143
+Lightning_God121	1798243230,1.699e+25,162,50646,189759,24,693
+Lightning_God121	1798243834,1.689e+25,161,50941,193120,24,196
+Lightning_God121	1798244435,1.709e+25,169,51605,198311,26,767
+Lightning_God121	1798245026,1.709e+25,171,52221,203587,26,767
+Lightning_God121	1798245631,1.714e+25,171,52823,203661,27,739
+Lightning_God121	1798246236,1.719e+25,170,53384,203885,28,750
+Lightning_God121	1798246837,1.719e+25,171,53927,204800,28,664
+Lightning_God121	1798247478,1.719e+25,171,54087,204806,28,534
+Lightning_God121	1798248080,1.735e+25,171,54542,205906,29,528
+Lightning_God121	1798248684,1.735e+25,171,55101,207456,29,635
+Lightning_God121	1798249287,1.735e+25,171,55654,208569,29,514
+Lightning_God121	1798249889,1.745e+25,172,56179,209537,31,541
+Lightning_God121	1798250491,1.745e+25,172,56616,209563,31,448
+Lightning_God121	1798251093,1.745e+25,172,56616,209563,31,592
+Lightning_God121	1798275885,1.745e+25,150,0,216520,31,476
+Lightning_God121	1798276486,2.355e+25,152,336,216520,31,550
+
+#1798276612775 PINKYSAYSG OK in 0.07s
+PINKYSAYSG	1798276618	mine	527	score	4462	pts	3406	card	nil
+PINKYSAYSG	Q	play30 15/15 DONE [Play for 15 minutes] ; help6 4/4 DONE [Help 4 waxes] ; pull50 10/10 DONE [Pull the lever 10 times] ; stack10 3/3 DONE [Add 3 butters to your stack] ; rare5 5/5 DONE [Stack 5 Carnival butters or rarer] ; give1 1/1 DONE [Hold a butter and Give it to another player]	bonus	true	resets	1798329600
+PINKYSAYSG	left	[]	rareRar	nil	stored	0	want	0	bank	bank 872 + ours 18508, saving for money 3 (12000) at guild level 12	don	0	bought	0	shopbought	0	save	nil	xpbuy	false
+PINKYSAYSG	dw	false	too early	sw	nil	hist	7	1798855200	1798275771	1798276516
+PINKYSAYSG	LOG	03:02:52 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+PINKYSAYSG	LOG	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+PINKYSAYSG	LOG	03:09:20 TEAM ASK: answered Spiked's ask for FrostedAnimalCookieButter (+25 Guild Points)
+PINKYSAYSG	CSV	63
+PINKYSAYSG	1798243241,1.694e+25,163,51589,189759,25,354
+PINKYSAYSG	1798243845,1.612e+25,155,51714,194032,25,456
+PINKYSAYSG	1798244447,1.653e+25,159,52307,198311,25,451
+PINKYSAYSG	1798245099,1.653e+25,159,52992,203593,25,614
+PINKYSAYSG	1798245700,1.663e+25,163,53534,203661,26,630
+PINKYSAYSG	1798246304,1.663e+25,163,53976,203887,26,709
+PINKYSAYSG	1798246538,1.663e+25,164,54248,203893,27,705
+PINKYSAYSG	1798246794,1.663e+25,164,54503,204800,25,489
+PINKYSAYSG	1798247394,1.663e+25,164,54556,204806,25,180
+PINKYSAYSG	1798247996,1.673e+25,165,55068,205906,25,161
+PINKYSAYSG	1798248602,1.694e+25,166,55580,206306,25,278
+PINKYSAYSG	1798249205,1.694e+25,168,56152,208556,25,375
+PINKYSAYSG	1798249808,1.694e+25,168,56711,209537,25,255
+PINKYSAYSG	1798250410,1.694e+25,168,57219,209563,25,147
+PINKYSAYSG	1798251012,1.719e+25,164,57249,209563,28,758
+PINKYSAYSG	1798275896,1.724e+25,150,0,216520,29,499
+PINKYSAYSG	1798276498,1.724e+25,153,356,216520,29,559
+
+#1798276612775 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	1798276617	mine	490	score	4443	pts	3373	card	nil
+Trashgame6o9o	Q	give1 1/1 DONE [Hold a butter and Give it to another player] ; together45 30/30 DONE [Play for 30 minutes with a guild member] ; stack25 6/6 DONE [Add 6 butters to your stack] ; help3 2/2 DONE [Help 2 waxes] ; pull60 60/60 DONE [Pull the lever 60 times] ; play120 60/60 DONE [Play for 1 hour]	bonus	true	resets	1798329600
+Trashgame6o9o	left	[]	rareRar	nil	stored	0	want	0	bank	bank 872 + ours 18508, saving for money 3 (12000) at guild level 12	don	0	bought	0	shopbought	0	save	nil	xpbuy	false
+Trashgame6o9o	dw	false	too early	sw	nil	hist	7	1798855200	1798275770	1798276510
+Trashgame6o9o	LOG	03:02:51 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+Trashgame6o9o	LOG	03:08:11 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+Trashgame6o9o	LOG	03:09:26 TEAM ASK: answered trashgame6o9's ask for FrostedAnimalCookieButter (+25 Guild Points)
+Trashgame6o9o	CSV	62
+Trashgame6o9o	1798232940,8.137e+24,174,50929,182531,17,673
+Trashgame6o9o	1798243240,8.214e+24,166,51210,189759,20,339
+Trashgame6o9o	1798243846,8.01e+24,160,51498,194294,20,515
+Trashgame6o9o	1798244451,8.163e+24,163,51832,198311,20,403
+Trashgame6o9o	1798245101,8.214e+24,167,52507,203593,20,259
+Trashgame6o9o	1798245702,8.265e+24,168,53089,203661,21,551
+Trashgame6o9o	1798246306,8.265e+24,174,53655,203887,21,693
+Trashgame6o9o	1798246907,8.265e+24,174,54105,204800,21,508
+Trashgame6o9o	1798247477,8.29e+24,173,54279,204806,22,562
+Trashgame6o9o	1798248079,8.29e+24,174,54743,205906,22,467
+Trashgame6o9o	1798248685,8.29e+24,173,55294,207456,22,557
+Trashgame6o9o	1798249289,8.29e+24,174,55814,208569,22,473
+Trashgame6o9o	1798249894,8.29e+24,174,56406,209537,22,502
+Trashgame6o9o	1798250496,8.29e+24,173,56858,209563,22,442
+Trashgame6o9o	1798251098,8.341e+24,170,56858,209563,24,584
+Trashgame6o9o	1798275895,8.341e+24,150,0,216520,24,469
+Trashgame6o9o	1798276498,8.341e+24,150,360,216520,24,556
+
+#1798276612775 o_oFlame3 OK in 0.13s
+o_oFlame3	1798276618	mine	534	score	4460	pts	3158	card	nil
+o_oFlame3	Q	help10 8/8 DONE [Help 8 waxes] ; giveTo3 3/3 DONE [Give butters to 3 different players] ; together30 15/15 DONE [Play for 15 minutes with a guild member] ; rare1 1/1 DONE [Stack a Cat Cafe butter or rarer] ; stack10 3/3 DONE [Add 3 butters to your stack] ; pull50 10/10 DONE [Pull the lever 10 times]	bonus	true	resets	1798329600
+o_oFlame3	left	[]	rareRar	nil	stored	0	want	0	bank	bank 872 + ours 18508, saving for money 3 (12000) at guild level 12	don	0	bought	0	shopbought	0	save	nil	xpbuy	false
+o_oFlame3	dw	false	too early	sw	nil	hist	7	1798855200	1798275750	1798276536
+o_oFlame3	CSV	67
+o_oFlame3	1798243202,1.985e+27,153,41357,189547,114,649
+o_oFlame3	1798243804,1.985e+27,154,41557,192448,114,763
+o_oFlame3	1798244408,1.995e+27,169,42512,198305,114,649
+o_oFlame3	1798245010,1.995e+27,174,43036,202237,114,738
+o_oFlame3	1798245142,1.995e+27,174,43089,203593,114,731
+o_oFlame3	1798245744,1.998e+27,174,43440,203666,115,746
+o_oFlame3	1798246345,2.011e+27,174,43900,203889,118,744
+o_oFlame3	1798246946,2.04e+27,174,44197,204800,123,582
+o_oFlame3	1798247516,2.04e+27,174,44388,204806,123,410
+o_oFlame3	1798248119,1.279e+27,174,44658,205906,124,288
+o_oFlame3	1798248722,2.068e+27,174,45033,208556,126,287
+o_oFlame3	1798249322,2.068e+27,174,45309,208569,128,158
+o_oFlame3	1798249924,2.068e+27,174,45581,209537,128,747
+o_oFlame3	1798250526,2.078e+27,171,45918,209563,131,755
+o_oFlame3	1798251130,2.094e+27,168,45918,209563,134,741
+o_oFlame3	1798275875,2.123e+27,150,28,216520,134,652
+o_oFlame3	1798276478,2.123e+27,154,314,216520,134,669
+GWREST	{"tip":false,"info":false,"derbyOn":true,"week":2973,"startsAt":1796450400}
+DERBY	{"heat":true,"leagueName":"Honey","up":2,"racers":9,"mine":534,"score":4460,"flags":[{"got":true,"icon":"💵","at":3000},{"got":false,"icon":"🧪","at":8000},{"got":false,"icon":"🍀","at":16000}],"endsAt":1798855200,"standings":[{"tg":"DEE","me":true,"s":4460,"co":1,"id":"5cd12399d619","lv":11,"nm":"Dawg","em":9},{"tg":">:3","s":3799,"co":2,"id":"53843fed590b","lv":15,"nm":"meow","em":"c:12981741032"},{"tg":"BADUS","s":1585,"co":3,"id":"7db784d1e0e8","lv":13,"nm":"strawbusy","em":3},{"tg":"STARZ","s":1550,"co":5,"id":"6b01e044ef08","lv":14,"nm":"AKI MASS","em":3},{"tg":"LOP","s":925,"co":2,"id":"312d1584d596","lv":13,"nm":"폐급의삶","em":"c:3236490291"},{"tg":"STS","s":800,"co":2,"id":"a612e74b9b57","lv":16,"nm":"Sweet Tooth Society","em":5},{"tg":"AFK","s":480,"co":3,"id":"8b39a0643f73","lv":15,"nm":"Night Mode","em":"c:9158926514"},{"tg":"BBB","s":14,"co":1,"id":"2e46939c926e","lv":14,"nm":"Big Butter Bros","em":"c:115374081645200"}],"over":false,"mineK":{"r":402,"h":132},"league":4,"down":2,"win":true}
+POINTS	[{"u":3583533340,"d":722,"k":{"r":50,"h":672}},{"u":10340255705,"d":575,"k":{"h":420,"s":3,"r":100,"g":48,"x":4}},{"u":8024437793,"d":541,"k":{"r":385,"h":156}},{"u":471277440,"d":534,"k":{"r":402,"h":132}},{"u":5507762954,"d":531,"k":{"r":387,"h":144}},{"u":720728579,"d":527,"k":{"r":383,"h":144}},{"u":4893404409,"d":527,"k":{"r":395,"h":132}},{"u":8027318236,"d":491,"k":{"r":383,"h":108}},{"u":11226495553,"d":12,"k":{"h":12}}]
+BANK	{"log":[{"a":422,"s":180,"u":10340255705,"un":"castor_i","t":1798231396,"k":"d","n":"Twilight_Sparkle"},{"a":6000,"x":"Guild Glaze 2","s":179,"u":471277440,"un":"o_oFlame3","t":1798116695,"k":"b","n":"Dee"},{"a":1331,"s":178,"u":8024437793,"un":"trashgame6o9","t":1798116628,"k":"d","n":"trashgame6o9"},{"a":50,"s":177,"u":7086725442,"un":"GrayHairedFairy","t":1797163943,"k":"d","n":"GrayHairedFairy"},{"a":50,"s":176,"u":8027318236,"un":"Trashgame6o9o","t":1797163908,"k":"d","n":"Spiked"},{"a":50,"s":175,"u":720728579,"un":"Lightning_God121","t":1797162816,"k":"d","n":"Axilomary"},{"a":50,"s":174,"u":10311907740,"un":"autofarmcash0","t":1797162742,"k":"d","n":"YouBuggin"},{"a":50,"s":173,"u":5507762954,"un":"FlamedYou2","t":1797162660,"k":"d","n":"PremiumCurry"},{"a":50,"s":172,"u":4893404409,"un":"PINKYSAYSG","t":1797149318,"k":"d","n":"PINKYSAYSG"},{"a":50,"s":171,"u":720728579,"un":"Lightning_God121","t":1797149305,"k":"d","n":"Axilomary"},{"a":50,"s":170,"u":471277440,"un":"o_oFlame3","t":1797148916,"k":"d","n":"Dee"},{"a":50,"s":169,"u":8024437793,"un":"trashgame6o9","t":1797148854,"k":"d","n":"trashgame6o9"},{"a":50,"s":168,"u":8027318236,"un":"Trashgame6o9o","t":1797148594,"k":"d","n":"Spiked"},{"a":50,"s":167,"u":471277440,"un":"o_oFlame3","t":1797148241,"k":"d","n":"Dee"},{"a":50,"s":166,"u":8117984744,"un":"roblox_user_8117984744","t":1797137753,"k":"d","n":"・・・"},{"a":50,"s":165,"u":8300687005,"un":"YourSeniorPapi","t":1797134133,"k":"d","n":"YourSeniorPapi"},{"a":165,"s":164,"u":5507762954,"un":"FlamedYou2","t":1797128429,"k":"d","n":"PremiumCurry"},{"a":173,"s":163,"u":8300687005,"un":"YourSeniorPapi","t":1797128146,"k":"d","n":"YourSeniorPapi"},{"a":173,"s":162,"u":720728579,"un":"Lightning_God121","t":1797128061,"k":"d","n":"Axilomary"},{"a":120,"s":161,"u":8300687005,"un":"YourSeniorPapi","t":1797127697,"k":"d","n":"YourSeniorPapi"}],"up":{"money":2,"wax":2,"luck":1,"glaze":2},"boosts":[],"donors":[{"a":4764,"c":12,"u":471277440,"un":"o_oFlame3","t":1797148916,"l":50,"n":"Dee"},{"a":4288,"c":17,"u":8024437793,"un":"trashgame6o9","t":1798116628,"l":1331,"n":"trashgame6o9"},{"a":2880,"c":18,"u":5507762954,"un":"FlamedYou2","t":1797162660,"l":50,"n":"PremiumCurry"},{"a":2769,"c":18,"u":720728579,"un":"Lightning_God121","t":1797162816,"l":50,"n":"Axilomary"},{"a":2690,"c":19,"u":8027318236,"un":"Trashgame6o9o","t":1797163908,"l":50,"n":"Spiked"},{"a":2385,"c":18,"u":7086725442,"un":"GrayHairedFairy","t":1797163943,"l":50,"n":"GrayHairedFairy"},{"a":2354,"c":15,"u":10311907740,"un":"autofarmcash0","t":1797162742,"l":50,"n":"YouBuggin"},{"a":2350,"c":20,"u":8117984744,"un":"roblox_user_8117984744","t":1797137753,"l":50,"n":"・・・"},{"a":2227,"c":16,"u":4893404409,"un":"PINKYSAYSG","t":1797149318,"l":50,"n":"PINKYSAYSG"},{"a":2183,"c":19,"u":8300687005,"un":"YourSeniorPapi","t":1797134133,"l":50,"n":"YourSeniorPapi"},{"a":422,"c":1,"u":10340255705,"un":"castor_i","t":1798231396,"l":422,"n":"Twilight_Sparkle"}],"viceOff":false,"captain":true,"pending":0,"captainName":"Dee","bank":872,"vice":false}
+CLAN	{"setting":"anyone","viceBuy":true,"color":1,"times1":0,"xpFrom":192000,"canInvite":true,"level":11,"myRole":"head","joined":1798114129,"id":"5cd12399d619","xp":216520,"xpTo":260000,"perks":"{\"luckEvery\":1,\"income\":10,\"offline\":25,\"border\":4,\"luckRolls\":0}","leader":true,"count":11,"butterInvite":false,"emblem":9,"name":"Dawg","max":20,"tag":"DEE"}
+KEYS	note:table gs:table islandsSeen:boolean tasks:table lastWeek:table weekly:table stats:table calls:table shop:table goal:table clan:table req:table points:number votes:table asks:table gw:table createCash:number loaded:boolean helpedOnce:boolean inClan:boolean invites:table members:table invitesOff:boolean hall:table week:table createCredits:number bank:table createRobux:boolean board:table history:table bar:number
+NEWS	[]
+
+#1798276612775 trashgame6o9 OK in 0.13s
+trashgame6o9	1798276616	mine	528	score	4439	pts	2355	card	nil
+trashgame6o9	Q	play60 30/30 DONE [Play for 30 minutes] ; rare5 5/5 DONE [Stack 5 Carnival butters or rarer] ; buy30 30/30 DONE [Buy 30 butters] ; help3 2/2 DONE [Help 2 waxes] ; pull60 60/60 DONE [Pull the lever 60 times] ; stack50 10/10 DONE [Add 10 butters to your stack]	bonus	true	resets	1798329600
+trashgame6o9	left	[]	rareRar	nil	stored	0	want	0	bank	bank 872 + ours 18508, saving for money 3 (12000) at guild level 12	don	0	bought	0	shopbought	0	save	nil	xpbuy	false
+trashgame6o9	dw	false	too early	sw	nil	hist	7	1798855200	1798275762	1798276502
+trashgame6o9	LOG	03:02:43 TEAM GUILD: Weekly Cash card of week 2972 collected: ok
+trashgame6o9	LOG	03:08:04 TEAM ASK: asked the guild for FrostedAnimalCookieButter
+trashgame6o9	CSV	63
+trashgame6o9	1798232943,2.3e+25,172,49711,182531,26,210
+trashgame6o9	1798243227,2.3e+25,165,49960,189759,26,721
+trashgame6o9	1798243829,2.163e+25,153,50202,193120,26,766
+trashgame6o9	1798244433,2.293e+25,160,50785,198311,27,749
+trashgame6o9	1798245100,2.321e+25,162,51330,203593,27,226
+trashgame6o9	1798245706,2.321e+25,166,51887,203661,27,278
+trashgame6o9	1798246308,2.321e+25,172,52500,203889,27,288
+trashgame6o9	1798246910,2.321e+25,172,52931,204800,27,180
+trashgame6o9	1798247478,2.321e+25,172,53088,204806,27,595
+trashgame6o9	1798248080,2.321e+25,171,53559,205906,27,585
+trashgame6o9	1798248684,2.335e+25,172,54118,207456,28,636
+trashgame6o9	1798249286,2.342e+25,172,54681,208569,28,613
+trashgame6o9	1798249888,2.362e+25,172,55189,209537,32,658
+trashgame6o9	1798250491,2.383e+25,173,55619,209563,33,536
+trashgame6o9	1798251093,2.39e+25,168,55619,209563,34,531
+trashgame6o9	1798275887,2.39e+25,150,0,216520,34,548
+trashgame6o9	1798276489,2.39e+25,152,380,216520,34,692
