@@ -1,0 +1,46 @@
+#1798322123264 FlamedYou2 OK in 0.31s
+FlamedYou2	FinishCredits=0 FinishAllCredits=0 FinishAllProduct=3729574207 PetWishCredits=0	| buttons:	Finish Wax/true/ x24	| wax gui credits
+   	createCredits	0
+    stats	week=9.082789732698721e+32 total=1.152732118344141e+33 bestRank=51
+    gui	rs.FlamedYou2.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily2.Desc	Wax 8 butters (no Finish Wax)
+    gui	rs.FlamedYou2.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily3.Desc	Wax 3 Rare or better butters (no Finish Wax)
+
+#1798322123264 Lightning_God121 OK in 0.31s
+Lightning_God121	FinishCredits=0 FinishAllCredits=0 FinishAllProduct=3729574207 PetWishCredits=0	| buttons:	Finish Wax/true/ x24	| wax gui credits
+   	createCredits	0
+    stats	week=9.082789732698721e+32 total=1.152732118344141e+33 bestRank=51
+    gui	htning_God121.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily2.Desc	Wax 8 butters (no Finish Wax)
+    gui	htning_God121.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily3.Desc	Wax 3 Rare or better butters (no Finish Wax)
+
+#1798322123264 PINKYSAYSG OK in 0.32s
+PINKYSAYSG	FinishCredits=0 FinishAllCredits=0 FinishAllProduct=3729574207 PetWishCredits=0	| buttons:	Finish Wax/true/ x24	| wax gui credits
+   	createCredits	0
+    stats	week=9.082789732698721e+32 total=1.152732118344141e+33 bestRank=51
+    gui	rs.PINKYSAYSG.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily2.Desc	Wax 8 butters (no Finish Wax)
+    gui	rs.PINKYSAYSG.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily3.Desc	Wax 3 Rare or better butters (no Finish Wax)
+
+#1798322123264 Trashgame6o9o OK in 0.31s
+Trashgame6o9o	FinishCredits=0 FinishAllCredits=0 FinishAllProduct=3729574207 PetWishCredits=0	| buttons:	Finish Wax/true/ x24	| wax gui credits
+   	createCredits	0
+    stats	week=9.082789732698721e+32 total=1.152732118344141e+33 bestRank=51
+    gui	Trashgame6o9o.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily2.Desc	Wax 8 butters (no Finish Wax)
+    gui	Trashgame6o9o.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily3.Desc	Wax 3 Rare or better butters (no Finish Wax)
+
+#1798322123264 o_oFlame3 OK in 0.33s
+o_oFlame3	FinishCredits=0 FinishAllCredits=0 FinishAllProduct=3729574207 PetWishCredits=0	| buttons:	Finish Wax/true/ x23; Finish Wax/false/ x1	| wax gui credits
+   	createCredits	0
+    stats	week=9.080735176647413e+32 total=1.1525266627390102e+33 bestRank=51
+    gui	Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Shop.List.DailyRow1.d_finish.Type.Label	Finish Wax
+    gui	Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Shop.List.DailyRow1.d_finish.Title	Free Finish Wax
+    gui	Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Shop.List.RewardsRow1.finish.Type.Label	Finish Wax
+    gui	Players.o_oFlame3.PlayerGui.MainGui.ClansGui.Pages.Shop.List.RewardsRow1.finish.Title	Free Finish Wax
+    gui	ers.o_oFlame3.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily2.Desc	Wax 8 butters (no Finish Wax)
+    gui	ers.o_oFlame3.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily3.Desc	Wax 3 Rare or better butters (no Finish Wax)
+    gui	xStations.16.SquishyPlaceHolder.FinishWaxAttachment.FinishWaxPrompt.CanvasGroup.ActionText	Finish Wax
+
+#1798322123264 trashgame6o9 OK in 0.30s
+trashgame6o9	FinishCredits=0 FinishAllCredits=0 FinishAllProduct=3729574207 PetWishCredits=0	| buttons:	Finish Wax/true/ x24	| wax gui credits
+   	createCredits	0
+    stats	week=9.080735176647413e+32 total=1.1525266627390102e+33 bestRank=51
+    gui	.trashgame6o9.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily2.Desc	Wax 8 butters (no Finish Wax)
+    gui	.trashgame6o9.PlayerGui.MainGui.ChristmasGui.Tabs.ElfJobs.JobsCard.DailyScroll.Daily3.Desc	Wax 3 Rare or better butters (no Finish Wax)
