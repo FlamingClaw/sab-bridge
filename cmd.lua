@@ -1,8 +1,6 @@
---id:1798323908706
+--id:1798323935559
 --to:all
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB local C=S.CFG
-local ws,c=S.S.plot.WaxStations,{} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=(T.waxName(st) or "?"):gsub("Butter$","") c[n]=(c[n] or 0)+1 end end
-local o={} for k,v in pairs(c) do o[#o+1]=k.."="..v end table.sort(o)
-local e,r=T.freeStations()
-print(B.me,os.date("%H:%M:%S"),"v"..T.version,"run",tostring(S.S.running),"n",T.dw.n,"live",tostring(T.dw.live),"free",e.."/"..r,"held",tostring(LP:GetAttribute("SquishyEquipped")),"best",tostring(C.Targets[T.BEST]),"stack",tostring(T.fill.inStack).."/"..tostring(T.fill.best),"placed",T.dw.placed,"helps",T.dw.helped,"err",tostring(T.dw.err),table.concat(o," "))
-print("   ",T.dw.msg,"|",tostring(T.mode):sub(1,120)) for i=0,3 do local l=T.log[#T.log-i] if l then print("    ",tostring(l):sub(1,150)) end end
+-- read-only: counts what lands on my own pad for 40 min (getgenv().PTP)
+local G=getgenv() local S,T=G.SAB,G.SAB_TEAM local id={} G.PTP={id=id,t0=os.time(),n=0,by={},pulls0=T.dp.pulls,tm={},k=0} local O=G.PTP
+local SI=require(game.ReplicatedStorage.Modules.SquishyInfo)
+task.spawn(function() local last while G.PTP and G.PTP.id==id and os.time()-O.t0<2400 do pcall(function() local n=T.padName() O.k=O.k+1 local c=S.TM.cur or "" O.tm[c]=(O.tm[c] or 0)+1 if n~=last then last=n if n and n~="" and SI[n] then O.n=O.n+1 local r=(n=="FireNoodlesButter") and "BEST" or SI[n].rarity O.by[r]=(O.by[r] or 0)+1 end end end) task.wait(0.15) end end) print(B.me,"pad on",tostring(T.padName()))
