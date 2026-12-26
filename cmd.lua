@@ -1,8 +1,10 @@
---id:1798276896964
---to:o_oFlame3
-local RS=game.ReplicatedStorage local m={} for _,c in ipairs(RS.Modules:GetChildren()) do if c:IsA("ModuleScript") then m[#m+1]=c.Name end end table.sort(m)
-local SI=require(RS.Modules.SquishyInfo) local n,r=0,{} for k,v in pairs(SI) do if type(v)=="table" and v.rarity then n=n+1 r[v.rarity]=(r[v.rarity] or 0)+1 end end local o={} for k,q in pairs(r) do o[#o+1]=k.."="..q end table.sort(o)
-print(B.me,"butters",n,table.concat(o," ")) print("MODS",table.concat(m,","))
-local ok,u=pcall(require,RS.Modules.UpdateLog) if ok then local function d(t,l) if type(t)~="table" then return tostring(t):sub(1,80) end if l>2 then return "{}" end local q={} for k,v in pairs(t) do if #q<6 then q[#q+1]=tostring(k).."="..d(v,l+1) end end return "{"..table.concat(q,",").."}" end print("UL",d(u,0):sub(1,900)) end
-local T=getgenv().SAB_TEAM for _,l in ipairs(getgenv().SAB.S.log or {}) do local x=tostring(l) if x:lower():find("robux") then print(x) end end
-print("wrap",T.savedCount(),"panel",tostring(game.Players.LocalPlayer.PlayerGui.MainGui.ClansGui.Visible))
+--id:1798276903866
+--to:o_oFlame3,FlamedYou2
+local h=game:GetService("HttpService") local G=getgenv() local T=G.SAB_TEAM
+for _,f in ipairs({"SAB/derbyhist_seed.txt","SAB/team_health.txt"}) do local ok,b=pcall(readfile,f) print("FILE",f,ok and b:sub(1,1500)) end
+local seen,n={},0 local function scan(t,d) if d>3 or seen[t] or n>40 then return end seen[t]=true for k,x in pairs(t) do if type(x)=="table" then if rawget(x,"place") and rawget(x,"kind")=="derby" then n=n+1 print("CARD",h:JSONEncode(x):sub(1,900)) end scan(x,d+1) end end end
+pcall(function() scan(T.clan,0) end)
+pcall(function() if getgc then local c=0 for _,x in ipairs(getgc(true)) do if type(x)=="table" and rawget(x,"week")==2972 and (rawget(x,"place") or rawget(x,"move")) then c=c+1 if c<4 then print("GC",h:JSONEncode(x):sub(1,900)) end end end print("gc cards",c) end end)
+local s="" for _,p in ipairs(T.peers()) do s=s..p.name.." gpts="..tostring(p.gpts).." d="..tostring(p.derby or p.dpts).." | " end print("PEERS",s)
+local v=game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") local dd=v.data.gw.derby
+print("NOW",os.time(),"score",dd.score,"weekly",v.data.weekly.rank) print("PTS",h:JSONEncode(dd.points)) local s="" for _,x in ipairs(dd.standings) do s=s..x.nm.."="..x.s.." " end print("ST",s)
