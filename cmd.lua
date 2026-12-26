@@ -1,4 +1,9 @@
---id:1798316479659
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S=getgenv().SAB_TEAM,getgenv().SAB print(B.me,"dm",tostring(T.dm.on),"dw",T.dw.why,"err",tostring(T.dw.err),"quests",tostring(T.clan.left.stack),tostring(T.clan.left.rare),"slots",T.qs.stored,"tripErr",tostring(T.trip.err),"robux blocked",tostring(S.NR and (S.NR.blocked or S.NR.n)))
-local c={} for _,l in ipairs(T.log) do local x=tostring(l) local k=x:sub(10):gsub("%d+","#"):sub(1,70) c[k]=(c[k] or 0)+1 if x:lower():find("error") or x:find("could not") or x:find("not back") or x:find("NEW") or x:find("tier") or x:find("all in") then print("   ",x:sub(1,170)) end end
+--id:1798316494170
+--to:o_oFlame3
+local RS=game:GetService("ReplicatedStorage") local T,S=getgenv().SAB_TEAM,getgenv().SAB local LP=game.Players.LocalPlayer
+local SI=require(RS.Modules.SquishyInfo) local rk={} for k,v in pairs(T.RANK or {}) do rk[k]=v end print("rank of Snack Run",tostring(rk["Snack Run"]),"BESTRAR",tostring(T.BESTRAR),"GOOD",tostring(T.GOOD_RAR and T.GOOD_RAR["Snack Run"]))
+local PI=require(RS.Modules.PetInfo) local n={} for k,v in pairs(PI.Pets or {}) do n[#n+1]=k end table.sort(n) print("PETS",#n,table.concat(n," "))
+local m={} for _,x in ipairs(RS.Modules:GetChildren()) do m[#m+1]=x.Name end table.sort(m) print("MODS",table.concat(m," "))
+local r={} for _,x in ipairs(RS.Remotes:GetChildren()) do r[#r+1]=x.Name end table.sort(r) print("REMS",table.concat(r," "))
+local ok,CI=pcall(function() return require(RS.Modules.CrateInfo) end) if ok then local c={} for k,v in pairs(CI.Crates or CI) do if type(v)=="table" then c[#c+1]=tostring(k) end end table.sort(c) print("CRATES",table.concat(c," ")) end
+print("AR",tostring(LP:GetAttribute("AutoRollRules")):sub(1,200),tostring(LP:GetAttribute("AutoRollStop"))) print("SQUISHES",(function() local a={} for k in pairs(SI) do a[#a+1]=k end table.sort(a) return table.concat(a," ") end)())
