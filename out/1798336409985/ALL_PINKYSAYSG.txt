@@ -1,0 +1,25 @@
+#1798336409985 FlamedYou2 OK in 0.00s
+FlamedYou2	19:53:34	v116	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge StarWhale, Huge Elephant,  PolarBear	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (82/100 pets)	| wish:	running: Polar Bear x5 4m
+
+#1798336409985 Lightning_God121 OK in 0.00s
+Lightning_God121	19:53:34	v116	run	true	polar	1	Big	0	Huge	0	worn	false	| wanted	PolarBear	tick	true	true	|	Huge Goat, Huge Goat, Huge Triceratops	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (88/100 pets)	| wish:	running: Polar Bear x5 4m
+
+#1798336409985 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	19:53:33	v116	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Goldfish, Huge StarWhale,  PolarBear	| live	13/12	campSkip	true	err	nil
+   pen:	watching the pen (65/100 pets)	| wish:	running: Polar Bear x5 4m
+
+#1798336409985 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	19:53:35	v116	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge StarWhale, Huge Swan,  PolarBear	| live	13/12	campSkip	true	err	nil
+   pen:	watching the pen (74/100 pets)	| wish:	running: Polar Bear x5 4m
+
+#1798336409985 o_oFlame3 OK in 0.00s
+o_oFlame3	19:53:33	v116	run	true	polar	2	Big	1	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Capybara, Huge Eagle, Huge Snail, Huge StarWhale, Huge Capybara, Big PolarBear	| live	10/10	campSkip	true	err	nil
+   pen:	watching the pen (215/270 pets)	| wish:	running: Polar Bear x5 4m
+    	19:52:41 TEAM TRADE with trashgame6o9: got 1, gave 0
+    	19:53:01 TEAM TRADE with FlamedYou2: got 0, gave 1
+
+#1798336409985 trashgame6o9 OK in 0.00s
+trashgame6o9	19:53:35	v116	run	true	polar	0	Big	0	Huge	1	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Capybara, Huge StarWhale, Huge PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (43/100 pets)	| wish:	running: Polar Bear x5 4m
