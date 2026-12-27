@@ -1,4 +1,6 @@
---id:1798335133012
---to:o_oFlame3,FlamedYou2
-local T,S=getgenv().SAB_TEAM,getgenv().SAB local d=S.PX.data() local o={} for k,v in pairs(d) do if type(v)~="table" then o[#o+1]=k.."="..tostring(v) else local n=0 for _ in pairs(v) do n=n+1 end o[#o+1]=k.."{"..n.."}" end end print(B.me,table.concat(o," "):sub(1,500)) print("   pets on",tostring(S.CFG.PetAuto),tostring(S.CFG.AutoPets),"msg",tostring(S.PX.msg),"money",tostring(game.Players.LocalPlayer.leaderstats and (function() local q={} for _,x in ipairs(game.Players.LocalPlayer.leaderstats:GetChildren()) do q[#q+1]=x.Name.."="..tostring(x.Value) end return table.concat(q,",") end)())) for i=#T.log,math.max(1,#T.log-400),-1 do local l=tostring(T.log[i]) if l:find("PETS") or l:find("FUSE") or l:find("TRADE") then print("    ",l:sub(1,150)) end end
-local L=S.S.log or S.LOG or {} local c=0 for i=#L,1,-1 do local l=tostring(L[i]) if (l:lower():find("adopt") or l:lower():find("wish")) and c<5 then c=c+1 print("    C",l:sub(1,140)) end end
+--id:1798335285564
+--to:o_oFlame3
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/b61d4709f4f232bfcdbbb715d9dc7e4c6dbfa563/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
