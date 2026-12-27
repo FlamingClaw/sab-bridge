@@ -1,6 +1,6 @@
---id:1798409087729
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB
-local e,r=T.freeStations() print(B.me,"v"..T.version,"run",tostring(S.S.running),"derby",T.dw.n,"tier",T.dw.tier,"free",tostring(e).."/"..tostring(r),"stack",T.fill.best,"held",tostring(LP:GetAttribute("SquishyEquipped")),"srv",tostring(T.serverKind()))
-for _,l in ipairs(T.log) do l=tostring(l) if l:lower():find("error") or l:find("attempt") then print("   ",l:sub(1,200)) end end
-if T.role=="main" then local n={} for k in pairs(T.econ.sell or {}) do n[#n+1]=k..":"..#T.econ.sell[k] end print("   sell list",table.concat(n," ")) end
+--id:1798409107894
+--to:o_oFlame3
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer
+for _,t in ipairs(T.DW_TIERS) do local n=0 for _ in pairs(t.keys) do n=n+1 end print(t.rar,t.secs,n) end
+for _,l in ipairs(T.log) do l=tostring(l) if l:find("DERBY") or l:find("Derby") then print("  ",l:sub(1,190)) end end
+for _,st in ipairs(getgenv().SAB.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" if not n:find("Fire") then local a={} for k,v in pairs(st:GetAttributes()) do a[#a+1]=k.."="..tostring(v):sub(1,30) end print(n,table.concat(a," ")) end end end
