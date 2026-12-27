@@ -1,0 +1,17 @@
+#1798407102108 FlamedYou2 OK in 0.00s
+FlamedYou2	pid?	false	vp	1280x811	root	400x360 at 243,-58 vis true	sg	true	n	930	ver	nil	insets	58
+
+#1798407102108 Lightning_God121 OK in 0.00s
+Lightning_God121	pid?	false	vp	1280x811	root	400x360 at 291,-58 vis true	sg	true	n	930	ver	nil	insets	58
+
+#1798407102108 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pid?	false	vp	1280x811	root	400x360 at 186,-58 vis true	sg	true	n	930	ver	nil	insets	58
+
+#1798407102108 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pid?	false	vp	1280x811	root	400x360 at 177,-58 vis true	sg	true	n	930	ver	nil	insets	58
+
+#1798407102108 o_oFlame3 OK in 0.00s
+o_oFlame3	pid?	true	vp	1280x811	root	400x360 at 406,-58 vis false	sg	true	n	934	ver	nil	insets	58
+
+#1798407102108 trashgame6o9 OK in 0.00s
+trashgame6o9	pid?	false	vp	1280x811	root	400x360 at 245,-58 vis true	sg	true	n	930	ver	nil	insets	58
