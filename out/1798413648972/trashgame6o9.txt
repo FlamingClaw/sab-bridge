@@ -1,0 +1,6 @@
+#1798413648972 trashgame6o9 OK in 8.68s
+Large	clicked 1	root {0, 260}, {0, 135} 912.000061, 648 scale 1.2000000476837158	canvas	693.600098, 1524	693.600037, 579.600037
+  scrolls to	0, 944.399963
+Compact	clicked 1	root {0, 260}, {0, 135} 640, 460 scale 1	canvas	582, 1270	582, 403
+Normal	clicked 1	root {0, 260}, {0, 135} 760, 540 scale 1	canvas	578, 1270	578, 483
+uiErrs	0
