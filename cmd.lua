@@ -1,3 +1,10 @@
---id:1798347694477
+--id:1798347708652
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S=getgenv().SAB_TEAM,getgenv().SAB local e=T.role=="main" and T.econ or T.econRead() local w,sh={},{} for k in pairs(e and e.wanted or {}) do w[#w+1]=k end for n,x in pairs(e and e.short or {}) do for a,h in pairs(x) do sh[#sh+1]=n..":"..a..":"..h.H.."/"..h.B end end local on={} for n,x in pairs(S.CFG.Pets) do if x.b or x.w then on[#on+1]=n end end print(B.me,"v"..T.version,"farming:",table.concat(on,","),"| wanted",table.concat(w,","),"| short",table.concat(sh," "),"| wish:",tostring(S.PX.wishMsg):sub(1,60),"| moves",tostring(T.pet.msg)) if T.role=="main" then print("  goal",T.goalText()) end
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
+local function key(n) return (tostring(n):lower():gsub("butter$",""):gsub("%W","")) end
+local t0,n,blkH,blkP,held,by=os.clock(),0,0,0,0,{} local p0=T.dp.pulls local rolls=0
+local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
+while os.clock()-t0<150 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local pn=T.padName() local w=T.rollWanted() local _,real=T.freeStations()
+ if h then held=held+1 end if w then if h then blkH=blkH+1 by["hold "..h.." / pad "..w]=(by["hold "..h.." / pad "..w] or 0)+1 elseif real<=0 then blkP=blkP+1 by["pad "..w]=(by["pad "..w] or 0)+1 end end task.wait(0.25) end c:Disconnect()
+local o={} for k,v in pairs(by) do o[#o+1]=k.." "..math.floor(v/4).."s" end table.sort(o)
+print(B.me,"rolls/min",("%.1f"):format(rolls/2.5),"hands full",math.floor(held/n*100).."%","BLOCKED holding",math.floor(blkH/n*100).."%","blocked empty, no station",math.floor(blkP/n*100).."%","|",table.concat(o,"; "):sub(1,300))
