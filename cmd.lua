@@ -1,8 +1,5 @@
---id:1798338067497
+--id:1798338092805
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local d=S.PX.data() local n={} local w=false local eq={} for _,x in ipairs(d.equipped or {}) do eq[tostring(x)]=true end
-for _,p in ipairs(d.pets or {}) do if p.name=="PolarBear" then local v=p.variant or "" n[v]=(n[v] or 0)+1 if eq[tostring(p.id)] then w=true end end end
-local names={} for _,p in ipairs(d.pets or {}) do if eq[tostring(p.id)] then names[#names+1]=(p.variant or "").." "..p.name end end
-local e=T.role=="main" and T.econ or T.econRead() local wt={} for k in pairs(e and e.wanted or {}) do wt[#wt+1]=k end
-local W=S.CFG.Pets.PolarBear or {}
-print(B.me,os.date("%H:%M:%S"),"v"..T.version,"run",tostring(S.S.running),"polar",n[""] or 0,"Big",n.Big or 0,"Huge",n.Huge or 0,"worn",tostring(w),"| wanted",table.concat(wt,","),"tick",tostring(W.b),tostring(W.w),"|",table.concat(names,", "),"| live",T.dw.live.."/"..T.dw.n,"campSkip",tostring(T.campSkip()),"err",tostring(T.dw.err)) print("   pen:",tostring(S.PX.buyMsg),"| wish:",tostring(S.PX.wishMsg)) local c=0 for _,l in ipairs(T.log) do l=tostring(l) if (l:find("sold") or l:find("FUSE") or l:find("TRADE") or l:find("rror") or l:find("BOOST")) and c<4 then c=c+1 print("    ",l:sub(1,140)) end end
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local ok,w=pcall(function() return game.ReplicatedStorage.Remotes.WrappingAction:InvokeServer("state") end) local q={} for k,v in pairs(T.clan.left or {}) do q[#q+1]=k.."="..tostring(v) end
+local e=0 local ex={} for _,l in ipairs(T.log) do l=tostring(l) if l:lower():find("error") or l:find("refused") or l:find("gave up") or l:find("stopped:") or l:find("could not") or l:find("sold") then e=e+1 if #ex<4 then ex[#ex+1]=l:sub(1,150) end end end
+print(B.me,"wrap",type(w)=="table" and tostring(w.today).."/"..tostring(w.cap),"GB",tostring(LP:GetAttribute("Snowflakes")),"quests left",table.concat(q," "),"robux",tostring(getgenv().SAB_NOROBUX and getgenv().SAB_NOROBUX.n),"problems",e,table.concat(ex," || "))
