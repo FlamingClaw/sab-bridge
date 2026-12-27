@@ -1,0 +1,59 @@
+#1798405978629 FlamedYou2 OK in 0.00s
+FlamedYou2	server	private	players	6	place v	1522	fps	60	up	6 min
+   gap	00:02	->	15:09
+    	15:10:42 TEAM ASK: PINKYSAYSG could not take the FireNoodlesButter three times - back to the usual rules
+    	15:10:42 TEAM: could not give FireNoodlesButter to PINKYSAYSG
+    	15:10:31 TEAM: could not give FireNoodlesButter to PINKYSAYSG
+    	15:10:19 TEAM: could not give FireNoodlesButter to PINKYSAYSG
+    	15:08:03 TEAM: closed the game's leftover panel AwayButterGui
+    	15:07:57 TEAM: could not give FireNoodlesButter to Lightning_God121
+
+#1798405978629 Lightning_God121 OK in 0.00s
+Lightning_God121	server	private	players	6	place v	1522	fps	60	up	6 min
+   gap	00:02	->	15:09
+    	15:07:44 TEAM: closed the game's leftover panel AwayButterGui
+    	15:07:38 TEAM ASK: answered Spiked's ask for FireNoodlesButter (+25 Guild Points)
+    	15:07:38 TEAM: gave FireNoodlesButter to Trashgame6o9o (1 given)
+    	15:07:17 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+    	15:07:17 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000000000
+    	15:07:11 TEAM: the pad was stuck (pad: MochiButter) - pulled the lever
+
+#1798405978629 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	server	private	players	6	place v	1522	fps	60	up	4 min
+   gap	00:02	->	15:11
+    	15:09:30 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+    	15:09:30 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003 (best butte
+    	15:09:23 TEAM ASK: asked the guild for FireNoodlesButter
+    	15:09:18 TEAM: prompt pop-ups off on this alt (3D is off)
+    	15:09:17 TEAM: gift reveal blocked (1 game listener(s) off)
+    	15:09:16 TEAM: pets the others share with me: socialWax=0.35000000000000003 (best butters short: luck first)
+
+#1798405978629 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	server	private	players	6	place v	1522	fps	60	up	6 min
+   gap	00:02	->	15:09
+    	15:07:43 TEAM ASK: answered trashgame6o9's ask for FireNoodlesButter (+25 Guild Points)
+    	15:07:43 TEAM: gave FireNoodlesButter to trashgame6o9 (1 given)
+    	15:07:17 TEAM ASK: asked the guild for FireNoodlesButter
+    	15:07:13 TEAM: prompt pop-ups off on this alt (3D is off)
+    	15:07:11 TEAM: gift reveal blocked (1 game listener(s) off)
+    	15:07:11 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first
+
+#1798405978629 o_oFlame3 OK in 0.00s
+o_oFlame3	server	private	players	6	place v	1522	fps	60	up	6 min
+   gap	00:02	->	15:09
+    	15:09:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck fi
+    	15:08:52 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+    	15:07:58 TEAM: cleared 21 old bridge folders / dumps
+    	15:07:13 TEAM: pets the others share with me: socialIncome=0.35000000000000003 (best butters short: luck first)
+    	15:06:59 TEAM: gift reveal blocked (1 game listener(s) off)
+    	15:06:58 TEAM: pets the others share with me:  (best butters short: luck first)
+
+#1798405978629 trashgame6o9 OK in 0.00s
+trashgame6o9	server	private	players	6	place v	1522	fps	60	up	6 min
+   gap	00:02	->	15:09
+    	15:12:46 TEAM ASK: answered PINKYSAYSG's ask for FireNoodlesButter (+25 Guild Points)
+    	15:12:46 TEAM: gave FireNoodlesButter to PINKYSAYSG (2 given)
+    	15:07:49 TEAM ASK: answered PremiumCurry's ask for FireNoodlesButter (+25 Guild Points)
+    	15:07:49 TEAM: gave FireNoodlesButter to FlamedYou2 (1 given)
+    	15:07:23 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000000000
+    	15:07:17 TEAM ASK: asked the guild for FireNoodlesButter
