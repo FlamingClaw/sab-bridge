@@ -1,0 +1,118 @@
+#1798407280454 FlamedYou2 OK in 0.00s
+=== FlamedYou2	12-27 15:34:44	v118	srvNow	1798407284	placeV	1522	up	1664
+ATTR	AtOwnLever=true AtOwnRoller=true AutoRollFree=true AutoRollStop=Snack Run BaseSkin=Classic BestRarity=Snack Run BoardValueMoney=6.05573901059896e+31 BoardValueStackIncome=8.422444661458331e+26 CampfireBonus=3.607357815753936e+28 ChristmasPassRank=20 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyDay=2 DailyWeeks=3 EditStackUnlockAt=5 EditStackUnlocked=true FinishAllProduct=3729574207 FriendBoost=25 GiftsWrapped=400 GraphicsLow=true GraphicsPotato=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 HalloweenRank=1 IncomePerSecond=1.4783495992024736e+27 Loaded=true LuckPercent=100 LuckRange=11|16 MoneyMult=7 MoneyMultLevel=3 NightMode=true OfflineBoosts=+131% pets · +25% guild OfflineSeconds=54196 PantrySize=6 PetCratePulls=9 PetDiscoverSpace=40 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetOfflineMult=1 PetPriceMult=1 PetPullCount=253192 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PlotNumber=3 PresentsGuarantee=10 SavedBoosts=potion:15:2=9,potion:20:2=3,potion:30:2=2,potion:120:2=1 SeeCrates=true Snowflakes=1690 SnowflakesTotal=4790 SocialAfk=true StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=1.1826796793619789e+27 ThanksgivingRank=20 UpdateLogNew=true WaxLongest=39600 WaxStations=24 WaxingCount=22 WrapClaimed=FasterWax,SnowDay,FreeReindeer
+T.up	at=1708.448485300003 bought=0 dailyAt=1837.3319756999845 max=true msg=all 24 stations offline=true
+T.pass	at=1659.8491760999896 live=true need=false open=0 points=6040 pro=false rank=20
+T.xb	at=0 got=0
+T.clan	at=1641.382184999995 count=17 derbyEnds=1798855200 derbyMine=136329 done=6 gpoints=264 id=5cd12399d619 inClan=true known=true level=12 n=6 name=Dawg [DEE] lv12 need=false open=0 points=264 raw=Dawg resetsAt=1798416000 xp=264116 xpTo=348000
+T.g	at=0 bought=0 buys=0 gives=0 msg=all guild quests done pulls=0 shopAt=0
+T.dw	at=1671.981647699955 bad=0 base=12 can=false heldOk=1661.5174271999858 helped=243 live=12 max=false msg=12 of 12 stations wax Legendary | 82 waxed, 243 helps | share until Jan 08 19:00 n=12 on=true placed=82 seen=92 share=true tier=1 want=false why=share until Jan 08 19:00
+T.ds	alt=12 altfull=24 at=1694.1149046999635 main=10 mainfull=12 minefull=20 till=1799460000
+T.dm	at=1696.4488275999902 main=false on=false till=1798308000
+T.fx	at=34.87036860000808 extra=0 idle=2 short=true
+T.rg	n=0
+T.tops	at=1598.4502217999543 stripped=0
+T.feed	globalWait=268.39622269995743 on=true since=0 standing=false
+T.home	at=1700.4519591999706 n=0
+T.fill	at=1678.0479172999621 best=73 cap=150 entries=150 glazed=75 inStack=63
+T.bp	at=0 held=false
+T.hu	bought=0 passed=0 pulls=0 sold=0
+T.trip	at=-1000000000 bad=0 n=0
+T.pet	auto=true fused=0 got=0 msg= nextAt=0 sent=0 tickAt=1690.2624372999999 trades=0
+T.sold	at=1718.1184520999668 cash=0 n=0
+T.lim	busy=false msg= tries=0
+T.mem	asked=0 noteAt=-1000000000
+T.adv	at=1861.7203259999515 msg=advent: 17 opened, today 25 opened=0
+T.cas	at=0 gifts=0 pulls=0
+T.self	at=0 pulls=0
+T.ask	answered=1 at=156.9975371999899 made=1 msg=answered Axilomary's ask for FireNoodlesButter (+25 Guild Points) padSeen=223.20523679995677 total=871
+T.dp	asked=0 at=0 lastAt=1697.7166513999691 nextAt=1698.050994099991 off=false offAt=1720.7142272999627 pulls=900
+T.shr	at=1701.451914299978 sig=socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (bes
+T.ar	at=0 stopAt=0
+T.unstick	at=823.5937358000083 pad=MatchaButter padSince=1696.4519877999555 pulls=2
+T.cc	at=0 n=0
+T.qs	at=1279.3866091999807 cap=150 lookAt=1849.3866091999807 rank=1 stored=0 want=0
+T.bankT	at=1711.4493330999976 bought=0 donated=3544 msg=bank 0 + ours 10086, saving for money 4 (24000) at guild level 16
+T.pops	n=12 thanks=14
+T.pn	at=1706.4485763999983 n=1
+T.gift	blocked=1 hidden=0 hooked=true
+T.elf	at=1629.1165365999914 msg=elf jobs 5/5, today 3/3
+T.wrap	at=1843.1254140000092 day=-1 done=0 msg=wrapped the day's 300
+T.gold	asked=0 at=0
+T.snow	at=1780.3828106999863 bought=0 msg=1690 Snowflakes, saving for GoldenPull5 (1690/1700)
+T.pres	butters=0 n=0
+T.x11	at=1750.382850199996 dieFails=0 msg=dice 0, presents opened when out rolls=0
+T.wc	at=1756.4519019 n=0 tries=0 week=true
+T.bst	at=1706.4524821999948 hooked=true used=0
+T.calls	at=0 helpedAll=0 msg= sent=0 single=0
+T.gh	lastPos=-155.27902221679688, 3.2993457317352295, 120.3534164428711 pauseUntil=827.603673799953 released=3
+T.strip	at=1704.1846438999637 freed=813 hudNoted=true n=40980 on=true sounds=1190
+T.pf	at=1750.3824664999847 ms=0.04710000939667225 off=true scopes=2 tries=1 troves=26
+T.camp	msg= travelAt=0
+T.goal	n=0
+T.fz	lastTry=-1000000000 miss=0 msg= tries=0
+T.isl	at=0 msg= tries=0
+T.beat	at=1702.3167278000037 n=0 sentAt=-1000000000
+T.off	msg= on=false
+T.hk	cleanAt=94.30048309999984 saveAt=1958.797005600005
+T0	ADVENT_HAND=SAB/team/advent_hand.txt ALT_FARM_SPEED=2 BOOST_FULL=24 DMFILE=SAB/team_derbymax.txt DW_PER=280 DW_SLOWEST=7200 GONE=90 HISTDIR=SAB/stats LONGMIN=3 MAIN_CAP=200 PAUSE_UNTIL=1796515200 PLACE_MAIN=80959592833753 QS_SLOWEST=1875 QS_SOON=1000 TEAM_URL=https://raw.githubusercontent.com/FlamingClaw/sab-farm/dev/t bestOnly=true bornAt=1798405620 claimAltPecan=true dtWas=true fillHeld=false full=false glazeHere=false mode=best only: firenoodles, no campfire | Derby waxes 12/12 role=alt srv=private starter=false takes=firenoodles tierAt=1798310879 tierRank=16 xmasClaimEnd=1798617600
+
+#1798407280454 o_oFlame3 OK in 0.00s
+=== o_oFlame3	12-27 15:34:43	v118	srvNow	1798407283	placeV	1522	up	1665
+ATTR	AutoRoll=true AutoRollOn=true AutoRollRules=adv:;butters:FireNoodlesButter;crates:SnackRunCrate AutoRollStop=Snack Run BaseSkin=Legendary BestRarity=Snack Run BoardHideAt=1797171954 BoardHideEver=true BoardPlaceMoney=116 BoardPlaceStackIncome=140 BoardValueMoney=8.116108123172763e+33 BoardValueStackIncome=3.393554687500004e+28 ChristmasPassRank=20 DailyBoostEndsAt=1798410410 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyDay=6 DailyWeeks=4 EditStackUnlockAt=5 EditStackUnlocked=true FastWax=true FinishAllProduct=3729574207 FriendBoost=25 FusePass=true GiftsWrapped=334 GraphicsLow=true GraphicsPotato=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 HalloweenRank=12 IncomePerSecond=2.2631558944702176e+29 Loaded=true LuckPercent=100 LuckRange=11|16 MoneyMult=50 MoneyMultLevel=7 OfflineBoosts=+50% VIP · +25% guild OfflineSeconds=43 PantrySize=6 PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetIncomeMult=1.35 PetIndexRows=Common,Rare,Epic,Legendary,Mythic,Exotic,Cosmic PetInventory100=true PetInventory50=true PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=368560 PetRollSpeed=0.6 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PlotNumber=4 PresentsGuarantee=10 SeeCrates=true Snowflakes=990 SnowflakesTotal=4240 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=9.05262357788087e+28 SuperFastWax=true ThanksgivingRank=20 UpdateLogNew=true VIP=true WaxLongest=39600 WaxStations=24 WaxingCount=23 WrapClaimed=FasterWax,SnowDay,FreeReindeer
+T.up	at=1707.2233469000203 bought=0 dailyAt=1835.7514220000012 max=true msg=all 24 stations offline=true
+T.pass	at=1687.0731964000151 live=true need=false open=0 points=5700 pro=false rank=20
+T.xb	at=0 got=0
+T.clan	at=1650.0755054000183 count=17 derbyEnds=1798855200 derbyMine=140711 done=6 gpoints=3475 id=5cd12399d619 inClan=true known=true level=12 n=6 name=Dawg [DEE] lv12 need=false open=0 points=3475 raw=Dawg resetsAt=1798416000 xp=264116 xpTo=348000
+T.g	at=0 bought=0 buys=0 gives=0 msg= pulls=0 shopAt=0
+T.dw	at=1674.7428158000112 bad=0 base=12 can=true heldOk=1719.2777263000025 helped=291 live=11 max=false msg=11 of 12 stations wax Mythic | 97 waxed, 291 helps | share until Jan 08 19:00 n=12 on=true placed=97 seen=109 share=true tier=2 want=true why=share until Jan 08 19:00
+T.ds	alt=12 altfull=24 at=1697.1504550999962 main=10 mainfull=12 till=1799460000
+T.dm	at=1695.2265875000157 main=false on=false till=1798308000
+T.fx	at=939.8285003000055 extra=0 idle=0 short=false
+T.rg	n=0
+T.tops	at=1593.0173324000207 stripped=0
+T.feed	globalWait=1462.2120197999757 on=true since=1678.8140686000115 standing=true
+T.home	at=1703.2779309999896 n=0
+T.fill	at=1650.2107354999753 best=162 cap=150 entries=150 glazed=77 inStack=150
+T.bp	at=0 held=false
+T.hu	bought=0 passed=0 pulls=18 sold=0
+T.trip	at=-1000000000 bad=0 n=0
+T.pet	auto=true fused=0 got=0 msg=nothing to trade nextAt=1703.1456325000036 sent=0 tickAt=1641.9404771000263 trades=0
+T.econ	exoRoom=0 reserved=0 t=1798407188
+T.sold	at=1718.8154895000043 cash=0 n=0
+T.lim	busy=false msg= tries=0
+T.mem	asked=0 noteAt=-1000000000
+T.adv	at=1851.9500944999745 msg=advent: 20 opened, today 25, butter claimed opened=0
+T.cas	at=0 gifts=0 pulls=0
+T.self	at=0 pulls=0
+T.ask	answered=0 at=0 made=0 msg= total=0
+T.dp	asked=0 at=0 lastAt=1520.617648000014 nextAt=1520.949192399974 off=false offAt=0 pulls=17
+T.shr	at=1700.227111699991 sig=socialIncome=0.35000000000000003 socialLuck=4
+T.ar	at=0 stopAt=0
+T.unstick	at=0 pad=CookieButter padSince=1699.2779533999856 pulls=0
+T.cc	at=0 n=0
+T.qs	at=0 rank=1 stored=0 want=0
+T.bankT	at=1714.2778365000268 bought=1 donated=0 msg=bank 0 + ours 10086, saving for money 4 (24000) at guild level 16 tried=up:glaze:3 triedAt=1332.346646399994
+T.pops	n=17 thanks=14
+T.pn	at=1701.1426913000178 n=0
+T.gift	blocked=1 hidden=0 hooked=true
+T.elf	at=1629.5683912999812 msg=elf jobs 5/5, today 3/3
+T.wrap	at=1850.1553184000077 day=-1 done=0 msg=wrapped the day's 300
+T.gold	asked=0 at=1714.2796309000114
+T.snow	at=1760.6132975000073 bought=0 msg=990 Snowflakes, saving for the decoration Snowy Pines (990/2000)
+T.pres	butters=0 n=0
+T.x11	at=1759.279670000018 dieFails=0 msg=dice 0, presents opened when out rolls=0
+T.wc	at=0 n=0 tries=0
+T.bst	at=1709.2796420999803 hooked=true used=0
+T.calls	at=0 helpedAll=0 msg= sent=0 single=0
+T.gh	lastPos=-155.27902221679688, 3.2993457317352295, 120.3534164428711 pauseUntil=0 released=0
+T.strip	at=1707.0764772000257 freed=827 n=41511 on=true sounds=1277
+T.pf	at=1759.2786352999974 ms=0.7421999471262097 off=false scopes=972 tries=1 troves=12636
+T.camp	msg= travelAt=0
+T.goal	n=0
+T.fz	lastTry=-1000000000 miss=0 msg= tries=0
+T.isl	at=0 msg= tries=0
+T.beat	at=1702.8141479999758 key= keyAt=196.0255940000061 n=2 sentAt=1160.4828063999885 sentKey=
+T.off	msg= on=false
+T.hk	cleanAt=3695.823462900007 saveAt=1957.227461499977
+T0	ADVENT_HAND=SAB/team/advent_hand.txt ALT_FARM_SPEED=2 BESTRAR=Snack Run BOOST_FULL=24 DMFILE=SAB/team_derbymax.txt DW_PER=280 DW_SLOWEST=7200 GONE=90 HISTDIR=SAB/stats LONGMIN=3 MAIN_CAP=200 PAUSE_UNTIL=1796515200 PLACE_ISLANDS=97201694246494 PLACE_MAIN=80959592833753 QS_SLOWEST=1875 QS_SOON=1000 SNOW_PULLCALL=43200 bornAt=1798405618 claimAltPecan=true claimed=0 econBusy=false fillHeld=false fpsHi=0 mode=feeding FlamedYou2 | Derby waxes 11/12 role=main sellOn=true srv=private tierAt=1798310875 tierRank=16 xmasClaimEnd=1798617600
