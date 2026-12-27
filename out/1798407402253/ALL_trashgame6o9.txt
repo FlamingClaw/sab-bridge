@@ -1,0 +1,71 @@
+#1798407402253 FlamedYou2 OK in 45.34s
+FlamedYou2	secs	45	frames	680	fps 15.0 p50 66.7 p95 75.7 p99 86.9 max 100.5 ms	>100ms	1	>200ms	0
+ hbMs	2.444(max 3.63)	phys	0.766(max 1.12)	renderCPU s	0.000(max 0.01)	renderGPU s	0.000(max 0.00)
+ heap alloc 971 KB/s, big GCs 4, heap 53->52 MB, total 554->316
+ ws add/s 312.0 rem/s 310.1, PlayerGui add/s 0.2, UI text/min 177 colour+visible/min 29, rolls/min 40
+ uiBy	sPlaced=1 log=13 sFree=3 tgt=3 reason=32 helpL=6 campL=12 info=62 sColl=1 sBought=1
+ statusWrites	FlamedYou2=9.3/min Trashgame6o9o=10.6/min PINKYSAYSG=9.3/min trashgame6o9=9.3/min Lightning_God121=9.3/min o_oFlame3=14.6/min
+ RenderStepped	Modules.StateManager=6 ?=6 LocalScript.SquishyThrowHandler=2 GoldenPullHandler.Reveal=1 LocalScript.GiftRevealHandler=1 LocalScript.TutorialHandler=1 EditStackHandler.List=1 LocalScript.CrateHandler=1 LocalScript.AdventHandler=1 FestiveMapHandler.Snowfall=1 ShopHandler.Crates=1 LocalScript.GoldenPullHandler=1 AdminShowHandler.Shower=1 LocalScript.PlotHandler=1
+ PreRender	LocalScript.PrivateRankTagHandler=1
+ Heartbeat	?=38 loadstring=2 LocalScript.StairsGateHandler=1 LocalScript.WorkshopHandler=1 LocalScript.PresentsVisitHandler=1 PresentsVisitHandler.Poll=1 StationsHandler.Finder=1 LocalScript.PlotHandler=1
+ time healthText 1.319ms	24 stations 2 attrs 0.017ms	farmTab puts 0.009ms	scan stack 0.453ms
+
+#1798407402253 Lightning_God121 OK in 45.48s
+Lightning_God121	secs	45	frames	682	fps 15.0 p50 66.7 p95 76.5 p99 89.0 max 102.4 ms	>100ms	1	>200ms	0
+ hbMs	2.663(max 5.96)	phys	0.745(max 1.08)	renderCPU s	0.001(max 0.01)	renderGPU s	0.000(max 0.00)
+ heap alloc 1017 KB/s, big GCs 4, heap 48->50 MB, total 532->432
+ ws add/s 321.4 rem/s 317.8, PlayerGui add/s 0.3, UI text/min 206 colour+visible/min 32, rolls/min 25
+ uiBy	sPlaced=2 log=23 sFree=4 tgt=3 reason=38 helpL=8 campL=13 info=62 sColl=1 sBought=2
+ statusWrites	FlamedYou2=9.2/min Trashgame6o9o=10.6/min PINKYSAYSG=9.2/min trashgame6o9=9.2/min Lightning_God121=9.2/min o_oFlame3=14.5/min
+ RenderStepped	Modules.StateManager=6 ?=5 LocalScript.SquishyThrowHandler=2 GoldenPullHandler.Reveal=1 LocalScript.GiftRevealHandler=1 LocalScript.TutorialHandler=1 EditStackHandler.List=1 LocalScript.CrateHandler=1 LocalScript.AdventHandler=1 FestiveMapHandler.Snowfall=1 ShopHandler.Crates=1 LocalScript.GoldenPullHandler=1 AdminShowHandler.Shower=1 LocalScript.PlotHandler=1
+ PreRender	LocalScript.PrivateRankTagHandler=1
+ Heartbeat	?=38 loadstring=2 LocalScript.StairsGateHandler=1 LocalScript.WorkshopHandler=1 LocalScript.PresentsVisitHandler=1 PresentsVisitHandler.Poll=1 StationsHandler.Finder=1 LocalScript.PlotHandler=1
+ time healthText 1.456ms	24 stations 2 attrs 0.012ms	farmTab puts 0.005ms	scan stack 0.406ms
+
+#1798407402253 PINKYSAYSG OK in 45.41s
+PINKYSAYSG	secs	45	frames	681	fps 15.0 p50 66.7 p95 75.5 p99 90.8 max 103.6 ms	>100ms	1	>200ms	0
+ hbMs	2.474(max 3.53)	phys	0.849(max 1.45)	renderCPU s	0.002(max 0.02)	renderGPU s	0.000(max 0.00)
+ heap alloc 984 KB/s, big GCs 2, heap 47->52 MB, total 552->446
+ ws add/s 316.1 rem/s 315.3, PlayerGui add/s 0.1, UI text/min 214 colour+visible/min 36, rolls/min 34
+ uiBy	sPlaced=2 log=16 sFree=4 tgt=4 reason=45 helpL=8 campL=18 info=63 sBought=2
+ statusWrites	FlamedYou2=9.3/min Lightning_God121=9.3/min PINKYSAYSG=9.3/min Trashgame6o9o=9.3/min trashgame6o9=9.3/min o_oFlame3=14.5/min
+ RenderStepped	Modules.StateManager=6 ?=4 LocalScript.TutorialHandler=1 LocalScript.GiftRevealHandler=1 FestiveMapHandler.Snowfall=1 LocalScript.AdventHandler=1 LocalScript.CrateHandler=1 EditStackHandler.List=1 GoldenPullHandler.Reveal=1 ShopHandler.Crates=1 LocalScript.GoldenPullHandler=1 AdminShowHandler.Shower=1 LocalScript.PlotHandler=1 LocalScript.SquishyThrowHandler=1
+ PreRender	LocalScript.PrivateRankTagHandler=1
+ Heartbeat	?=37 loadstring=2 LocalScript.StairsGateHandler=1 LocalScript.WorkshopHandler=1 LocalScript.PresentsVisitHandler=1 PresentsVisitHandler.Poll=1 StationsHandler.Finder=1 LocalScript.PlotHandler=1
+ time healthText 0.971ms	24 stations 2 attrs 0.011ms	farmTab puts 0.006ms	scan stack 0.262ms
+
+#1798407402253 Trashgame6o9o OK in 45.20s
+Trashgame6o9o	secs	45	frames	678	fps 15.0 p50 66.8 p95 75.8 p99 87.8 max 103.0 ms	>100ms	2	>200ms	0
+ hbMs	2.441(max 3.86)	phys	0.728(max 1.03)	renderCPU s	0.000(max 0.01)	renderGPU s	0.000(max 0.00)
+ heap alloc 957 KB/s, big GCs 5, heap 46->48 MB, total 508->267
+ ws add/s 316.2 rem/s 312.9, PlayerGui add/s 0.2, UI text/min 216 colour+visible/min 27, rolls/min 35
+ uiBy	sPlaced=2 log=20 sFree=4 tgt=4 reason=41 helpL=8 campL=18 info=63 sColl=1 sBought=2
+ statusWrites	FlamedYou2=9.3/min Trashgame6o9o=10.6/min PINKYSAYSG=9.3/min trashgame6o9=9.3/min Lightning_God121=9.3/min o_oFlame3=14.6/min
+ RenderStepped	Modules.StateManager=6 ?=4 LocalScript.SquishyThrowHandler=2 GoldenPullHandler.Reveal=1 LocalScript.GiftRevealHandler=1 LocalScript.TutorialHandler=1 EditStackHandler.List=1 LocalScript.CrateHandler=1 LocalScript.AdventHandler=1 FestiveMapHandler.Snowfall=1 ShopHandler.Crates=1 LocalScript.GoldenPullHandler=1 AdminShowHandler.Shower=1 LocalScript.PlotHandler=1
+ PreRender	LocalScript.PrivateRankTagHandler=1
+ Heartbeat	?=38 loadstring=2 LocalScript.StairsGateHandler=1 LocalScript.WorkshopHandler=1 LocalScript.PresentsVisitHandler=1 PresentsVisitHandler.Poll=1 StationsHandler.Finder=1 LocalScript.PlotHandler=1
+ time healthText 0.185ms	24 stations 2 attrs 0.011ms	farmTab puts 0.005ms	scan stack 0.366ms
+
+#1798407402253 o_oFlame3 OK in 45.59s
+o_oFlame3	secs	45	frames	684	fps 15.0 p50 66.7 p95 76.8 p99 89.9 max 104.6 ms	>100ms	1	>200ms	0
+ hbMs	2.927(max 4.36)	phys	0.762(max 1.07)	renderCPU s	0.004(max 0.02)	renderGPU s	0.000(max 0.00)
+ heap alloc 1627 KB/s, big GCs 5, heap 102->112 MB, total 704->537
+ ws add/s 308.0 rem/s 306.8, PlayerGui add/s 13.8, UI text/min 0 colour+visible/min 0, rolls/min 37
+ uiBy	
+ statusWrites	FlamedYou2=9.2/min Lightning_God121=10.5/min PINKYSAYSG=10.5/min Trashgame6o9o=9.2/min trashgame6o9=9.2/min o_oFlame3=14.5/min
+ RenderStepped	Modules.StateManager=120 ?=4 LocalScript.SquishyThrowHandler=2 LocalScript.AdventHandler=1 GoldenPullHandler.Reveal=1 LocalScript.TutorialHandler=1 EditStackHandler.List=1 LocalScript.CrateHandler=1 FloorTeleportHandler.SignDodge=1 ShopHandler.Crates=1 LocalScript.GiftRevealHandler=1 FestiveMapHandler.Snowfall=1 LocalScript.PlotHandler=1 AdminShowHandler.Shower=1
+ PreRender	Animation.Spring=27 LocalScript.PrivateRankTagHandler=1 SettingsHandler.DarkMode=1
+ Heartbeat	?=38 loadstring=2 LocalScript.StairsGateHandler=1 LocalScript.WorkshopHandler=1 LocalScript.PresentsVisitHandler=1 PresentsVisitHandler.Poll=1 StationsHandler.Finder=1 LocalScript.PlotHandler=1
+ time healthText 1.080ms	24 stations 2 attrs 0.011ms	farmTab puts 0.007ms	scan stack 0.275ms
+
+#1798407402253 trashgame6o9 OK in 45.18s
+trashgame6o9	secs	45	frames	677	fps 15.0 p50 66.6 p95 76.0 p99 90.4 max 104.1 ms	>100ms	2	>200ms	0
+ hbMs	2.650(max 4.26)	phys	0.859(max 1.23)	renderCPU s	0.000(max 0.00)	renderGPU s	0.000(max 0.00)
+ heap alloc 965 KB/s, big GCs 5, heap 124->121 MB, total 594->447
+ ws add/s 315.1 rem/s 306.6, PlayerGui add/s 0.1, UI text/min 171 colour+visible/min 31, rolls/min 41
+ uiBy	sPlaced=1 log=9 sFree=2 tgt=2 reason=33 helpL=4 campL=8 info=68 sColl=1 sBought=1
+ statusWrites	FlamedYou2=9.3/min Trashgame6o9o=10.6/min PINKYSAYSG=9.3/min trashgame6o9=9.3/min Lightning_God121=9.3/min o_oFlame3=14.6/min
+ RenderStepped	Modules.StateManager=6 ?=5 LocalScript.SquishyThrowHandler=2 GoldenPullHandler.Reveal=1 LocalScript.GiftRevealHandler=1 LocalScript.TutorialHandler=1 EditStackHandler.List=1 LocalScript.CrateHandler=1 LocalScript.AdventHandler=1 FestiveMapHandler.Snowfall=1 ShopHandler.Crates=1 LocalScript.GoldenPullHandler=1 AdminShowHandler.Shower=1 LocalScript.PlotHandler=1
+ PreRender	SettingsHandler.DarkMode=1 LocalScript.PrivateRankTagHandler=1
+ Heartbeat	?=38 loadstring=2 LocalScript.StairsGateHandler=1 LocalScript.WorkshopHandler=1 LocalScript.PresentsVisitHandler=1 PresentsVisitHandler.Poll=1 StationsHandler.Finder=1 LocalScript.PlotHandler=1
+ time healthText 0.240ms	24 stations 2 attrs 0.013ms	farmTab puts 0.006ms	scan stack 0.389ms
