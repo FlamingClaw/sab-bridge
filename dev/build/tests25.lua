@@ -424,15 +424,19 @@ S.picker = function()
     for i, k in ipairs(CAT.members.Picnic) do pic[i] = k end
     expect(table.concat(pic, ",") == "cantaloupe,cinnamonroll,strawberryshortcake,breakfast,applepie",
         "Picnic butters worst to best: " .. table.concat(pic, ","))
-    -- rows exist and are in the same order
-    local rows, heads = {}, 0
-    for _, ch in ipairs(SAB.U.but:GetDescendants()) do -- a butter row is a button holding its tick box
-        if ch.ClassName == "TextButton" and ch:FindFirstChildWhichIsA("TextButton") then rows[#rows + 1] = ch end
-        if ch.ClassName == "TextLabel" and ch.Text == ch.Text:upper() and ch.Text:find("%a") then
-            for _, r in ipairs(ro) do if ch.Text == r:upper() then heads = heads + 1 end end
-        end
-    end
-    expect(#rows == 30 and heads == 10, "a row per butter plus a header per rarity (" .. #rows .. " rows, " .. heads .. " headers)")
+    -- (v45) a group's rows exist only while it is open; at the start: the groups that hold a tick
+    local LST = SAB.U.LST
+    local function count(t) local n = 0 for _ in pairs(t) do n = n + 1 end return n end
+    expect(count(LST.rows) == 5 and count(LST.heads) == 10, "10 rarities, only Picnic (Apple Pie is ticked) is open: " .. count(LST.rows) .. ", " .. count(LST.heads))
+    for _, r in ipairs(ro) do LST.open[r] = true end
+    SAB.U.butRender()
+    expect(count(LST.rows) == 30, "every group open: a row per butter (" .. count(LST.rows) .. ")")
+    local heads = {}
+    for _, ch in ipairs(SAB.U.butList:GetChildren()) do if ch.ClassName == "TextButton" then heads[#heads + 1] = ch end end
+    expect(heads[1] == LST.heads.Picnic.btn and heads[#heads] == LST.heads.Common.btn, "best rarity on top")
+    SAB.U.LST.bar.box.Text = "apple"
+    sim(0.4) -- (it waits 0.25 s for the next letter)
+    expect(count(LST.rows) == 1 and LST.rows.applepie ~= nil, "searching shows what matches")
     expect(SAB.CFG.Targets.applepie == true, "Apple Pie is ticked by default")
 end
 
@@ -442,10 +446,7 @@ S.picker_click = function()
     click(SAB.U.tabBut)
     sim(0.5)
     -- find the Breakfast Butter row button and tap it
-    local target
-    for _, ch in ipairs(SAB.U.but:GetDescendants()) do
-        if ch.ClassName == "TextLabel" and ch.Text:find("Breakfast") then target = ch.Parent end
-    end
+    local target = SAB.U.LST.rows.breakfast and SAB.U.LST.rows.breakfast.b
     expect(target ~= nil, "found the Breakfast Butter row")
     click(target)
     sim(0.2)
@@ -454,12 +455,7 @@ S.picker_click = function()
     sim(0.2)
     expect(SAB.CFG.Targets.breakfast == nil, "tapping again unticks it")
     -- ALL on the Picnic header
-    local allB
-    for _, ch in ipairs(SAB.U.but:GetDescendants()) do
-        if ch.ClassName == "TextLabel" and ch.Text:find("PICNIC") then
-            for _, s in ipairs(ch.Parent:GetChildren()) do if s.ClassName == "TextButton" then allB = s end end
-        end
-    end
+    local allB = SAB.U.LST.heads.Picnic.all
     expect(allB ~= nil, "found the PICNIC header ALL button")
     click(allB)
     sim(0.2)
@@ -859,7 +855,7 @@ S.hide_drag = function() -- a real phone touch lands on the button (it covers th
     W.uis.InputChanged:Fire({ UserInputType = "UserInputType.Touch", Position = Vector3.new(400, 400, 0) })
     sim(0.1)
     expect(SAB.U.tgRoot.Position.X.Offset == p0.X.Offset + 140, "after the release it stops following the finger")
-    expect(SAB.U.tgRoot.Size.X.Offset == 42, "the button is the small 42 px size")
+    expect(SAB.U.tgRoot.Size.X.Offset == 52, "the button is 52 px (v45)")
 end
 
 S.cfg_save_load = function()
@@ -1456,7 +1452,7 @@ S.crate_menu = function()
         if d.ClassName == "TextLabel" and d.Text:find("Crate") and d.Parent and d.Parent.ClassName == "TextButton" then titles[#titles + 1] = d.Text:gsub("^%s+", "") end
     end
     expect(#titles == 10, "all ten crates are listed (" .. #titles .. ")")
-    expect(titles[1] == "Snack Crate" and titles[#titles] == "Picnic Crate", "worst first, best last: " .. tostring(titles[1]) .. " ... " .. tostring(titles[#titles]))
+    expect(titles[1] == "Picnic Crate" and titles[#titles] == "Snack Crate", "best first (v45): " .. tostring(titles[1]) .. " ... " .. tostring(titles[#titles]))
     expect(next(SAB.CFG.CrateTicks) == nil, "no crate ticked by default (v38: BEST CRATE picks the best one)")
     -- tap Sugar Rush Crate's row
     local row
@@ -1474,7 +1470,7 @@ S.crate_menu = function()
     for _, d in ipairs(SAB.U.crt:GetDescendants()) do
         if d.ClassName == "TextLabel" and d.Text:find("Crate") and d.Parent and d.Parent.ClassName == "TextButton" then titles[#titles + 1] = d.Text:gsub("^%s+", "") end
     end
-    expect(titles[#titles] == "Galaxy Crate", "a new crate appears, last because it costs the most: " .. tostring(titles[#titles]))
+    expect(titles[1] == "Galaxy Crate", "a new crate appears, on top because its rarity is new: " .. tostring(titles[1]))
     -- saved and loaded with a config, including "none ticked"
     SAB.CFG.CrateTicks = {}
     SAB.U.cfgName.Text = "nocrates"
@@ -2171,11 +2167,12 @@ S.ui_pets = function()
     sim(1)
     local PX = SAB.PX
     expect(PX.built and PX.rows and PX.rows.Snail ~= nil, "the PETS list was built")
+    click(PX.rows.Koala.b) -- (v45: one chip, off -> any size -> Big only -> off)
+    expect(SAB.CFG.Pets.Koala and SAB.CFG.Pets.Koala.b and not SAB.CFG.Pets.Koala.g and PX.rows.Koala.b.Text == "Any size", "first tap: any size")
     click(PX.rows.Koala.b)
-    click(PX.rows.Koala.g)
     click(PX.rows.Snail.w)
     expect(SAB.CFG.Pets.Koala and SAB.CFG.Pets.Koala.b and SAB.CFG.Pets.Koala.g, "BUY and BIG set on the Koala")
-    expect(PX.rows.Koala.g.Text == "BIG", "the button reads BIG")
+    expect(PX.rows.Koala.b.Text == "Big only" and PX.rows.Koala.st.b == "BIG", "the chip reads Big only")
     expect(SAB.CFG.Pets.Snail and SAB.CFG.Pets.Snail.w, "WISH set on the Snail")
     click(PX.rows.Snail.w)
     expect(SAB.CFG.Pets.Snail == nil, "and cleared again")
@@ -2299,7 +2296,7 @@ S.perf_cfg = function()
     click(SAB.U.pfLite)
     click(SAB.U.pfFps)
     SAB.U.pfMem.Text = "3000"
-    click(SAB.U.pfMemSet)
+    SAB.U.pfMem.FocusLost:Fire() -- (v45: no SET button, leaving the field sets it)
     SAB.U.cfgName.Text = "night"
     click(SAB.U.cfgSave)
     sim(1)
@@ -3083,9 +3080,9 @@ S.cfg_fuse = function()
     local W, SAB = fuseWorld()
     click(SAB.U.tabPet)
     sim(1)
-    expect(SAB.PX.rows.Kitsune.f.Text == "AUTO", "FUSE starts on AUTO: " .. SAB.PX.rows.Kitsune.f.Text)
+    expect(SAB.PX.rows.Kitsune.st.f == "AUTO", "FUSE starts on AUTO: " .. SAB.PX.rows.Kitsune.st.f)
     click(SAB.PX.rows.Kitsune.f)
-    expect(SAB.CFG.Pets.Kitsune and SAB.CFG.Pets.Kitsune.f == -1 and SAB.PX.rows.Kitsune.f.Text == "KEEP", "then KEEP (never fused)")
+    expect(SAB.CFG.Pets.Kitsune and SAB.CFG.Pets.Kitsune.f == -1 and SAB.PX.rows.Kitsune.st.f == "KEEP", "then KEEP (never fused)")
     click(SAB.PX.rows.Kitsune.f)
     expect(SAB.CFG.Pets.Kitsune == nil or SAB.CFG.Pets.Kitsune.f == nil, "and back to AUTO")
     click(SAB.PX.rows.Kitsune.f)
@@ -3299,6 +3296,353 @@ S.ix_snap = function() -- the admin snap finishes every wax at once: glaze team 
     expect(W.petTeamName() == "glaze", "glaze team 15 s before the snap")
     sim(30)
     expect(W.petTeamName() == "money", "money team again after it")
+end
+
+-- ---------------------------------------------------------------- v45: the new window
+local function texts(root) local o = {} for _, d in ipairs(root:GetDescendants()) do local t = rawget(d, "_p").Text if type(t) == "string" and t ~= "" then o[#o + 1] = t end end return table.concat(o, "\n") end
+local TABS = { "tabAlt", "tabRun", "tabBut", "tabCrt", "tabPet", "tabTeam", "tabSrv", "tabAdm", "tabSet", "tabFarm" }
+local function guiCount(W) local pg = W.player.PlayerGui return #pg.SABFarmGui:GetDescendants() + #pg.SABToggle:GetDescendants() end
+S.v45_pages = function() -- every page opens without an error; only the open one exists; no connections pile up
+    local W, SAB = petWorld({ teams = TEAMS, equipped = { "1", "2" }, teamAttrs = TATTR })
+    local most, first = 0, nil
+    for round = 1, 3 do
+        for _, t in ipairs(TABS) do click(SAB.U[t]) sim(1.2) most = math.max(most, guiCount(W)) end
+        local n = 0 for _, l in pairs(SAB.U.conns) do n = n + #l end
+        first = first or { guiCount(W), n }
+        if round == 3 then expect(guiCount(W) - first[1] <= 15 and n == first[2], "three rounds later: the same (+ up to 5 log lines) instances and connections (" .. first[1] .. ", " .. first[2] .. " -> " .. guiCount(W) .. ", " .. n .. ")") end
+    end
+    expect(most < 700, "never more than 700 instances here (" .. most .. ")")
+    local open = 0 for _ in pairs(SAB.U.built) do open = open + 1 end
+    expect(open == 1 and SAB.U.built.farm, "only the open page is built")
+    expect(not has(table.concat(SAB.logAll, "\n"), "UI ERR") and SAB.S.uiErrs == 0, "no UI error")
+    expect(not texts(W.player.PlayerGui.SABFarmGui):lower():find("phone", 1, true), "no word about a phone")
+end
+S.v45_inset = function() -- Roblox counts AbsolutePosition from under its top bar (58 px): places must not creep
+    FS = {}
+    local W, SAB = setup({ vpx = 1280, vpy = 811 })
+    sim(1)
+    local U = SAB.U
+    for _, f in ipairs({ U.root, U.tgRoot }) do rawget(f, "_p").AbsolutePosition = Vector3.new(0, -58, 0) end
+    U.root.Position, U.tgRoot.Position = UDim2.new(0, 100, 0, 200), UDim2.new(0, 30, 0, 300)
+    U.cfgName.Text = "p"
+    for _ = 1, 4 do click(U.cfgSave) sim(0.2) click(U.cfgLoad) sim(0.3) end
+    expect(U.root.Position.X.Offset == 100 and U.root.Position.Y.Offset == 200, "the window stays after 4 saves (y " .. U.root.Position.Y.Offset .. ")")
+    expect(U.tgRoot.Position.Y.Offset == 300, "the button too (y " .. U.tgRoot.Position.Y.Offset .. ")")
+    FS["SAB/configs/old.txt"] = "V|1\nW|5|0\nG|10|0"
+    U.cfgName.Text = "old" click(U.cfgLoad) sim(0.3)
+    expect(U.root.Position.Y.Offset == 200, "the crept places in a v44 file are not used")
+end
+S.v45_hide_kill = function() -- X hides, the minus gives the bar, shutting down asks first
+    local W, SAB = setup({})
+    start(SAB) sim(1)
+    local U = SAB.U
+    click(U.xB) sim(0.2)
+    expect(SAB.S.alive and SAB.S.running and not U.root.Visible and U.tgRoot.Visible ~= false, "X only hides: the farm goes on")
+    expect(has(texts(W.player.PlayerGui.SABToggle), "Tap the butter button"), "and says how to get it back, once")
+    sim(5) expect(not has(texts(W.player.PlayerGui.SABToggle), "Tap the butter button"), "for 4 s")
+    click(U.tgBtn) sim(0.2) click(U.minB) sim(0.2)
+    expect(U.mini.Visible and not U.root.Visible and not U.farm.Visible, "the minus: only the bar")
+    click(U.miniB) sim(0.2) expect(not SAB.S.running, "Stop on the bar") click(U.miniB) sim(0.2) expect(SAB.S.running, "and Start")
+    click(U.miniO) sim(0.2) expect(U.root.Visible and not U.mini.Visible and U.farm.Visible, "and back to the window")
+    click(U.tabSet) sim(0.2)
+    click(U.killAsk) sim(0.2)
+    expect(SAB.S.alive and U.killB.Visible and not U.killAsk.Visible, "Shut down asks for a second tap")
+    sim(5) expect(U.killAsk.Visible and not U.killB.Visible, "which runs out after 4 s")
+    click(U.killAsk) sim(0.2) click(U.killB) sim(0.5)
+    expect(not SAB.S.alive and findGui(W) == nil, "the second tap shuts down")
+end
+S.v45_outside = function() -- a setting something else changes shows by itself
+    local W, SAB = setup({})
+    local U, CFG = SAB.U, SAB.CFG
+    click(U.tabSrv) sim(0.5)
+    CFG.Help, CFG.Campfire = not CFG.Help, not CFG.Campfire sim(1.2)
+    expect(U.helpT.Text == "HELP WAXES: " .. (CFG.Help and "ON" or "OFF") and U.campT.Text == "CAMPFIRE: " .. (CFG.Campfire and "ON" or "OFF"), "switches follow CFG")
+    click(U.tabBut) sim(0.5)
+    CFG.Targets.breakfast, CFG.Targets.applepie = true, nil sim(1.2)
+    expect(U.LST.rows.breakfast.on == true and U.LST.rows.applepie.on == false, "ticks too")
+    click(U.tabRun) CFG.Every = 77 sim(1.2)
+    expect(U.secB.Text == "77", "and numbers")
+    U.secB.Text = "abc" U.secB.FocusLost:Fire() sim(1)
+    expect(CFG.Every == 77 and U.secB.Text == "77", "a word is not taken, the old number comes back")
+    U.secB.Text = "90" U.secB.FocusLost:Fire() sim(0.2)
+    expect(CFG.Every == 90, "leaving the field sets it")
+end
+S.v45_managed = function() -- the team module's settings: a lock, the reason, and a tap changes nothing
+    local W, SAB = setup({})
+    local U, CFG = SAB.U, SAB.CFG
+    CFG.Rejoin = false
+    GENV.SAB_TEAM = { alive = true, managedUI = function(u) u.managed("rejT", "Kept off, it would land in a public server.") u.managed("ghostT", "The team keeps you hidden.") u.managed(u.pfMem, "The team keeps this at 1600.") end }
+    sim(1.2)
+    click(U.tabSet) sim(0.3)
+    click(U.rejT) sim(0.2)
+    expect(CFG.Rejoin == false and U.rejT.Text == "AUTO REJOIN: OFF", "a tap changes nothing")
+    expect(has(U.toastText or "", "public server") and has(texts(U.rejT), "public server"), "the row and the toast say why")
+    expect(U.pfMem.TextEditable == false, "a locked field cannot be typed in")
+    click(U.tgGhost) sim(0.2) expect(not CFG.Ghost and not CFG.GhostHelps and has(U.toastText, "hidden"), "the ghost label is locked with its setting")
+    click(U.tabSrv) sim(0.3) click(U.tabSet) sim(0.3)
+    expect(U.sw[U.rejT].locked ~= nil, "still locked when the page is opened again")
+    GENV.SAB_TEAM.alive = false sim(1.2)
+    expect(U.sw[U.rejT].locked == nil and U.pfMem.TextEditable == true, "the module stopped: open again")
+    click(U.rejT) sim(0.2) expect(CFG.Rejoin == true, "and it works")
+    GENV.SAB_TEAM = { alive = true } sim(1.2) expect(next(U.locks) == nil, "an older module without the call: no locks, no error")
+    GENV.SAB_TEAM = nil
+end
+S.v45_autosave = function() -- a tap is kept in the setup this account loads at launch
+    FS = {}
+    local W, SAB = setup({})
+    sim(1)
+    click(SAB.U.sellT) sim(4)
+    expect(next(FS) == nil or not has(table.concat((function() local o = {} for k in pairs(FS) do o[#o + 1] = k end return o end)(), ","), "configs/"), "without a setup at launch nothing is written")
+    click(SAB.U.sellT)
+    SAB.U.cfgName.Text = "mine" click(SAB.U.cfgSave) click(SAB.U.cfgAuto) sim(0.5)
+    SAB.S.config = "night"
+    click(SAB.U.sellT) sim(1)
+    expect(has(FS["SAB/configs/mine.txt"], "B|SellJunk|1"), "not at once")
+    sim(3)
+    expect(has(FS["SAB/configs/mine.txt"], "B|SellJunk|0") and SAB.S.config == "night", "a moment later, the setup in use stays the one you picked")
+    GENV.SAB_TEAM = { alive = true, hk = { saveAt = 1e9 } }
+    click(SAB.U.sellT) sim(4)
+    expect(GENV.SAB_TEAM.hk.saveAt == 0 and has(FS["SAB/configs/mine.txt"], "B|SellJunk|0"), "with the team module its own housekeeping writes it (without the Derby ticks)")
+    GENV.SAB_TEAM = nil
+end
+S.v45_says_why = function() -- buttons that cannot act say so
+    FS, QUEUED = {}, {}
+    local W, SAB = setup({})
+    addTeleport(W) sim(1)
+    local U = SAB.U
+    click(U.startB) sim(0.2)
+    SAB.S.rejoining = true
+    click(U.rejB) sim(0.5) expect(has(U.toastText, "lready rejoining"), "Rejoin: " .. U.toastText)
+    click(U.plB) sim(0.5) expect(has(U.toastText, "nothing in your hands"), "Wax: " .. U.toastText)
+    click(U.crateB) sim(0.5) expect(has(U.toastText, "no crate"), "Open: " .. U.toastText)
+    W.give("ApplePieButter") sim(1) SAB.S.running = false
+    click(U.sellB) sim(0.5) expect(has(U.toastText, "is ticked, so it is not sold") or SAB.S.placed > 0, "Sell: " .. U.toastText)
+    SAB.S.busy, SAB.S.busyText = true, "collecting money..."
+    click(U.buyB) sim(0.2) expect(has(U.toastText, "Busy right now: collecting cash"), "busy: " .. U.toastText)
+    SAB.S.busy = false
+    GENV.SAB_ALT_BOOT = 1
+    click(U.autoB) sim(0.3)
+    expect(FS["autoexec/SAB_autoload.lua"] == nil and has(U.toastText, "Already installed"), "started by altboot: the other loader is not offered")
+    GENV.SAB_ALT_BOOT = nil
+end
+S.v45_sizes = function() -- three sizes, kept; the phone layout; never bigger than the screen
+    FS = {}
+    local W, SAB = setup({ vpx = 1280, vpy = 811 })
+    sim(1)
+    local U = SAB.U
+    expect(U.root.Size.X.Offset == 760 and U.root.Size.Y.Offset == 540 and U.root.Position.X.Offset == 260, "760 x 540, centred")
+    click(U.tabSet) sim(0.3)
+    local segs = U.sw[U.lit.set.size].opts
+    click(segs.Compact) sim(0.5)
+    expect(U.root.Size.X.Offset == 640 and not U.tabsAll[1].l.Visible and U.set.Visible, "Compact: icons only, same page")
+    click(U.sw[U.lit.set.size].opts.Large) sim(0.5)
+    expect(U.root.Size.X.Offset == 760 and U.scaler.Scale == 1.2, "Large: 1.2 times")
+    U.cfgName.Text = "big" click(U.cfgSave) sim(0.3)
+    expect(has(FS["SAB/configs/big.txt"], "S|WinSize|Large"), "saved")
+    click(U.sw[U.lit.set.size].opts.Normal) sim(0.5) U.cfgName.Text = "big" click(U.cfgLoad) sim(0.5)
+    expect(U.scaler.Scale == 1.2 and SAB.S.winSize == "Large", "and loaded")
+    W_CAM.ViewportSize = Vector3.new(742, 360, 0) W_CAM:GetPropertyChangedSignal("ViewportSize"):Fire() sim(1)
+    expect(U.root.Size.X.Offset == 556 and U.root.Size.Y.Offset == 344 and U.scaler.Scale == 1 and U.L.phone, "a small screen: the phone layout")
+end
+S.v45_quiet = function() -- what a repaint writes when nothing changed
+    local W, SAB = petWorld({ teams = TEAMS, equipped = { "1", "2" }, teamAttrs = TATTR })
+    runWax(W, 4, 5000)
+    click(SAB.U.startB) sim(1)
+    local mt = getmetatable(SAB.U.root)
+    local old, n, on = mt.__newindex, 0, false
+    local gui = { SABFarmGui = 1, SABToggle = 1 }
+    mt.__newindex = function(o, k, v) if on then local p = o while p do if gui[rawget(p, "_p").Name] then n = n + 1 break end p = rawget(p, "_parent") end end return old(o, k, v) end
+    local worst, out = 0, {}
+    for _, t in ipairs(TABS) do
+        click(SAB.U[t]) sim(3)
+        n, on = 0, true sim(5) on = false
+        out[#out + 1] = t:sub(4) .. " " .. n worst = math.max(worst, n)
+    end
+    click(SAB.U.xB) sim(5) n, on = 0, true sim(6) on = false
+    mt.__newindex = old
+    expect(worst <= 25, "at most a few writes a second on an open page (in 5 s: " .. table.concat(out, ", ") .. ")")
+    expect(n == 0, "none while hidden (" .. n .. ")")
+end
+S.v45_old_kit = function() -- a team module of v118 or older draws its cards with the old calls
+    local W, SAB = setup({})
+    local U = SAB.U
+    local C = U.C
+    U.altShown = nil
+    click(U.tabAlt) sim(0.3)
+    expect(has(texts(U.alt), "team module is not running"), "without the module: a note")
+    U.altNote.Text = "" U.altNote.Parent.Parent.Visible = false
+    local m = U.card(U.alt, "Mission control", "all accounts, now")
+    m:SetAttribute("SABTeam", true)
+    local l, d = U.line(m, C.good)
+    local r = U.lbl(U.row(m, 12), "account", 9, C.faint, false)
+    r.Font = U.FT.mono
+    local g = U.grow(m, 10, C.warn)
+    local b, hit = U.button(U.row(m, 26), "", C.panel2, 10, UDim2.new(0, 0, 0, 0), UDim2.new(1, 0, 1, 0)), 0
+    U.click(b, function() hit = hit + 1 end)
+    U.put(l, "6 of 6") U.put(g, "x: y") click(b) sim(0.1)
+    expect(l.Text == "6 of 6" and d ~= nil and g.Visible == true and hit == 1, "the old calls still work")
+    l.Parent.Visible = false expect(l.Parent.ClassName == "Frame", "a line's label sits in its row")
+    for _, k in ipairs({ "accent", "accent2", "bad", "dim", "faint", "good", "info", "ink", "panel2", "text", "warn" }) do if C[k] == nil then expect(false, "colour " .. k) end end
+    expect(r.TextSize >= 15 and r.Parent.Size.Y.Offset >= 20, "its tiny text is brought up to size")
+end
+S.v45_accounts = function() -- the numbers of the new module on the Accounts page
+    local W, SAB = setup({})
+    local U = SAB.U
+    local v = dofile(DIR .. "view_alt.lua")
+    GENV.SAB_TEAM = { alive = true, paint = function() U.altPaint(v) end }
+    U.altPaint(v) expect(U.lit.alt == nil, "nothing is drawn while another page is open")
+    click(U.tabAlt) sim(0.5)
+    local t = texts(U.alt)
+    expect(has(t, "o_oFlame3") and has(t, "168 Oc") and has(t, "Get ready") and has(t, "Offline for 12 min"), "accounts, numbers, the laptop button")
+    click(U.lit.alt.rows[5].b) sim(0.1) expect(has(U.toastText, "although a station is free"), "a tap on a problem says all of it")
+    v.off.title, v.off.sub, v.off.ready = "Getting ready, 3 of 6", "Waiting for x", false
+    U.altPaint(v) expect(has(texts(U.alt), "Getting ready, 3 of 6"), "repainted in place")
+    click(U.tabFarm) sim(0.3) click(U.tabAlt) sim(0.3)
+    expect(#U.alt:GetChildren() < 20 and has(texts(U.alt), "o_oFlame3"), "drawn again after leaving")
+    GENV.SAB_TEAM = nil
+end
+S.v45_memreal = function() -- the real memory: shown, never acted on
+    local W, SAB = setup({})
+    sim(1) expect(SAB.PF.memReal == nil, "not readable here: nothing shown, no error")
+    local ED = rawget(Enum, "DeveloperMemoryTag")
+    rawset(Enum, "DeveloperMemoryTag", { GetEnumItems = function() return { 1, 2, 3 } end })
+    game:GetService("Stats")._p.GetMemoryUsageMbForTag = function(_, t) return 1000 end
+    W.memMb = 700
+    local r0 = W.sameServer
+    sim(35)
+    expect(SAB.PF.memReal == 3000 and SAB.PF.mem == 700, "3.0 GB really, the limit still looks at 700 MB")
+    click(SAB.U.tabSet) sim(1.2) expect(has(SAB.U.pfInfo.Text, "2.9 GB in use"), "shown: " .. SAB.U.pfInfo.Text)
+    expect(W.sameServer == r0, "no rejoin from it")
+    rawset(Enum, "DeveloperMemoryTag", ED)
+end
+
+S.v45_stop_unlocks = function() -- Stop frees the ghost, the frame rate and the game menus; Start locks them again
+    local W, SAB = setup({})
+    local U, S, CFG = SAB.U, SAB.S, SAB.CFG
+    local T = { alive = true, userStop = function() return CFG.AutoStart == false and S.running == false end }
+    T.managedUI = function(u)
+        u.managed("rejT", "Kept off.")
+        if not T.userStop() then u.managed("ghostT", "The team keeps you hidden.") u.managed("pfFps", "15.") end
+    end
+    GENV.SAB_TEAM = T
+    start(SAB) SAB.PF.setGhost(2) sim(4)
+    expect(U.locks.ghostT and U.locks.pfFps and SAB.PF.hold ~= nil, "farming: locked, under the ground")
+    click(U.padB) sim(0.2) expect(has(U.toastText, "Tap Stop, switch the ghost off"), "the spot button says the way out: " .. U.toastText)
+    click(U.startB) sim(0.3)
+    expect(not S.running and not U.locks.ghostT and not U.locks.pfFps and U.locks.rejT, "Stop: free at once, the rest stays")
+    click(U.tgGhost) sim(3)
+    expect(not CFG.Ghost and SAB.PF.hold == nil, "the ghost label works: back up")
+    click(U.startB) sim(0.3) expect(U.locks.ghostT ~= nil, "Start: locked again")
+    GENV.SAB_TEAM = nil
+end
+S.v45_rows_freed = function() -- rows of closed pages are let go, also by a Lua without ephemerons (Luau)
+    local W, SAB = petWorld({ teams = TEAMS, equipped = { "1", "2" }, teamAttrs = TATTR })
+    local U = SAB.U
+    local keep = {} for b, s in pairs(U.sw) do keep[b] = s end
+    setmetatable(U.sw, {})
+    for _ = 1, 5 do for _, t in ipairs(TABS) do click(U[t]) sim(0.2) end end
+    local dead = 0 for b in pairs(U.sw) do if rawget(b, "_destroyed") or not b.Parent then dead = dead + 1 end end
+    expect(dead == 0, "no row of a closed page is held (" .. dead .. ")")
+    click(U.tabBut) sim(0.5)
+    local c0 = #U.conns.but + #U.conns.butList
+    for i = 1, 40 do U.LST.bar.box.Text = i % 2 == 0 and "a" or "ap" sim(0.4) end
+    U.LST.bar.box.Text = "" sim(0.4)
+    expect(#U.conns.but + #U.conns.butList <= c0, "40 searches leave no connections behind (" .. c0 .. " -> " .. #U.conns.but + #U.conns.butList .. ")")
+end
+S.v45_legend = function() -- the four kinds of stations at once fit under the meter, on every size
+    local W, SAB = setup({ vpx = 1280, vpy = 811 })
+    local U = SAB.U
+    for _, v in ipairs({ { 1280, 811 }, { 800, 600 }, { 742, 360 } }) do
+        W_CAM.ViewportSize = Vector3.new(v[1], v[2], 0) W_CAM:GetPropertyChangedSignal("ViewportSize"):Fire() sim(1)
+        for _, m in ipairs({ { 10, 8, 4, 2 }, { 0, 20, 4, 0 }, { 24, 0, 0, 0 }, { 12, 12, 10, 14 } }) do
+            local H = U.lit.home
+            U.meter(H, U.L, m[1], m[2], m[3], m[4])
+            local room, low, shown = (U.L.inner - U.L.gap) / 2 - U.L.spad, 0, 0
+            for i, e in ipairs(H.keys) do
+                if e.l.Visible then
+                    shown = shown + 1
+                    low = math.max(low, e.l.Position.Y.Offset + 16)
+                    if e.l.Position.X.Offset + e.l.Size.X.Offset > room then expect(false, "legend too wide on " .. v[1] .. ": " .. e.l.Text) end
+                end
+                if (m[i] > 0) ~= e.l.Visible then expect(false, "only what there is: " .. i) end
+            end
+            local cells = H.cell[#H.cell]
+            if not (H.next.Position.Y.Offset >= low and H.next.Position.Y.Offset + 16 < H.two.Size.Y.Offset and 45 + cells.Position.Y.Offset + cells.Size.Y.Offset <= H.keys[2].l.Position.Y.Offset + (m[2] == 0 and 999 or 0)) then expect(false, "lines overlap on " .. v[1]) end
+        end
+    end
+    expect(true, "every size, every mix")
+end
+S.v45_save_stopped = function() -- after Stop a tap is still kept, and Stop itself is not written as "do not start"
+    FS = {}
+    local W, SAB = setup({})
+    sim(1)
+    local U = SAB.U
+    local f = "SAB/configs/acct_x.txt"
+    start(SAB) sim(0.5)
+    SAB.saveConfig("acct_x") SAB.setAutoload("acct_x")
+    click(U.startB) sim(0.3) click(U.sellT) sim(4)
+    expect(not SAB.S.running and has(FS[f], "B|SellJunk|0") and has(FS[f], "B|AutoStart|1"), "without the team module: the tap is saved, start-at-launch is as before")
+    expect(SAB.CFG.AutoStart == false, "and it stays stopped now")
+    local called
+    GENV.SAB_TEAM = { alive = true, hk = { saveAt = 1e9 }, userStop = function() return true end, uiSave = function(n) called = n SAB.saveConfig(n) end }
+    click(U.sellT) sim(4)
+    expect(called == "acct_x" and has(FS[f], "B|SellJunk|1") and has(FS[f], "B|AutoStart|1") and GENV.SAB_TEAM.hk.saveAt == 1e9, "with it: saved too, through the module")
+    GENV.SAB_TEAM = nil
+    click(U.startT) sim(4) click(U.startT) sim(4)
+    expect(has(FS[f], "B|AutoStart|" .. (SAB.CFG.AutoStart and "1" or "0")), "a tap on the switch itself is for good")
+end
+S.v45_job_pause = function() -- a job of the team module pauses the farm: that is not a Stop
+    local W, SAB = setup({})
+    local U, S, CFG = SAB.U, SAB.S, SAB.CFG
+    start(SAB) sim(0.5)
+    GENV.SAB_TEAM = { alive = true, mode = "x", modeWords = function() return "Bringing butters to FlamedYou2. 17 of 18 Derby stations waxing" end, userStop = function() return CFG.AutoStart == false and S.running == false end }
+    S.running = false sim(1.2)
+    local t = texts(U.farm)
+    expect(has(t, "Bringing butters to FlamedYou2") and not has(t, "Stopped") and U.startB.Text == "Stop", "Home says what is being done, with Stop")
+    click(U.startB) sim(0.3) expect(CFG.AutoStart == false and U.startB.Text == "Start", "Stop during the job")
+    S.running = true sim(2.5) expect(S.running == false, "holds when the job ends")
+    click(U.startB) sim(2.5) expect(S.running and CFG.AutoStart, "until Start")
+    GENV.SAB_TEAM = nil
+end
+S.v45_menu = function() -- lists sit under their field and close by themselves
+    local W, SAB = setup({ vpx = 1280, vpy = 811 })
+    local U = SAB.U
+    FS["SAB/configs/a.txt"], FS["SAB/configs/b.txt"] = "V|1", "V|1"
+    for _, z in ipairs({ "Normal", "Compact", "Large" }) do
+        SAB.S.winSize = z U.restyle() click(U.tabSet) sim(0.3)
+        local k = U.L.scale
+        local function put(o, x, y, w, h) local p = rawget(o, "_p") p.AbsolutePosition, p.AbsoluteSize = Vector3.new(x, y, 0), Vector3.new(w, h, 0) end
+        put(U.body, 100, 50, U.L.w * k, U.L.h * k) -- (what Roblox would measure)
+        put(U.cfgName, 100 + 300 * k, 50 + 200 * k, 190 * k, 36 * k)
+        click(U.cfgPick) sim(0.1)
+        local f for _, c in ipairs(U.menuF:GetChildren()) do if c.ClassName == "Frame" then f = c end end
+        expect(math.abs(f.Position.X.Offset - 300) < 0.01 and math.abs(f.Position.Y.Offset - 240) < 0.01 and math.abs(f.Size.X.Offset - 190) < 0.01, z .. ": 4 px under the field, as wide (" .. f.Position.X.Offset .. ", " .. f.Position.Y.Offset .. ")")
+        U.set.CanvasPosition = Vector2.new(0, 30) sim(0.1) expect(U.menuF == nil, "scrolling closes it")
+        click(U.cfgPick) sim(0.1) click(U.tabRun) sim(0.1) expect(U.menuF == nil, "another page too") click(U.tabSet) sim(0.2)
+        click(U.cfgPick) sim(0.1) click(U.menuF) sim(0.1) expect(U.menuF == nil, "a tap beside it")
+        click(U.cfgPick) sim(0.1)
+        W.uis.InputBegan:Fire({ UserInputType = Enum.UserInputType.MouseButton1, Position = Vector3.new(300, 300, 0) }) sim(0.1) expect(U.menuF ~= nil, "a press inside is the window's own")
+        W.uis.InputBegan:Fire({ UserInputType = Enum.UserInputType.MouseButton1, Position = Vector3.new(20, 20, 0) }) sim(0.1) expect(U.menuF == nil and #U.conns.menu == 0, "a press in the game")
+    end
+end
+S.v45_small = function() -- the rest of the Dec 27 review
+    local W, SAB = petWorld({ teams = TEAMS, equipped = { "1", "2" }, teamAttrs = TATTR })
+    local U, CFG = SAB.U, SAB.CFG
+    GENV.SAB_TEAM = { alive = true, managedUI = function(u) u.managed("pfMem", "kept") end } sim(1.2)
+    click(U.tabSet) sim(0.3) local m = CFG.MemLimit
+    U.pfMem.Text = "5" U.pfMem.FocusLost:Fire() sim(1) expect(CFG.MemLimit == m and U.pfMem.Text == tostring(m), "a locked field takes nothing")
+    expect(has(texts(U.set), "Pause helping when memory passes"), "the memory line says what the number does here")
+    click(U.tabPet) sim(1.2)
+    local r = SAB.PX.rows.Koala
+    click(r.b) click(r.w) sim(0.1) expect(CFG.Pets.Koala == nil and has(U.toastText, "team sets this"), "Adopt and Wish belong to the team")
+    click(r.f) sim(0.1) click(r.w) sim(0.1) expect(CFG.Pets.Koala.f == -1 and CFG.Pets.Koala.w, "but for a pet on Keep")
+    click(U.tabTeam) sim(0.5) expect(has(texts(U.team), "Goes on 4 s before a wax finishes"), "the glaze lead that really counts")
+    U.toast("PINKYSAYSG: holding Strawberry Shortcake for 6 min although a station is free; memory 1500 MB; not answering for a while", "warn")
+    local n = 0 for _, d in ipairs(U.toastF:GetDescendants()) do if rawget(d, "_p").TextWrapped then n = n + 1 end end
+    expect(n == 1 and U.toastF.Size.Y.Offset >= 56 and U.toastF.Size.X.Offset <= U.L.w - U.L.side - 32, "a long message wraps")
+    W_CAM.ViewportSize = Vector3.new(742, 360, 0) W_CAM:GetPropertyChangedSignal("ViewportSize"):Fire() sim(1)
+    expect(U.title.Position.X.Offset == U.L.side, "phone: the drag strip starts beside the tabs")
+    GENV.SAB_TEAM = nil
 end
 
 local fn = S[name]

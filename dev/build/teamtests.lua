@@ -5363,6 +5363,108 @@ S.v119_give_claim = function()
   FS[f] = nil
 end
 
+-- ---- CHURN v45's window: the numbers of the Accounts page (T.altView), the locked settings (T.managedUI)
+S.zz_v45_accounts = function()
+  local wx = { CycleOrder = { "Comet", "CottonCandy", "GoldenHour" }, RotateFrom = 1795287600, Weathers = { { Id = "Comet", Name = "Comet", Effect = "1.5x Roll Luck" }, { Id = "CottonCandy", Name = "Cotton Candy", Effect = "25% off butters" }, { Id = "GoldenHour", Name = "Golden Hour", Effect = "2x Wax Speed" } } }
+  local W = world({ me = os.getenv("VIEWME") or "trashgame6o9", mods = { WeatherConfig = wx }, time = 1795287600 + 1920 })
+  local T, now = W.T, TIME
+  local st = workspace:GetServerTimeNow()
+  local function acc(n, o) if n ~= W.me.Name then if not o.t then new("Player", n, W.Players) end o.ver, o.stations = T.version, 24 peerFile(n, o) end end
+  acc("o_oFlame3", { role = "main", fill = 162, fcap = 150, inc = 1.68e29, free = 0, dph = 13300, dpts = 250000, cashx = st + 3300 })
+  acc("FlamedYou2", { fill = 73, fcap = 150, inc = 2e27, free = 2, dph = 11100, dpts = 120000, bag = 15, off = "ready" })
+  acc("Lightning_God121", { fill = 91, fcap = 150, inc = 5.74e26, free = 1, dph = 11100, dpts = 120000, bag = 23, off = "ready" })
+  acc("trashgame6o9", { fill = 82, fcap = 150, inc = 5.52e26, free = 2, dph = 10900, dpts = 120000, bag = 23 })
+  acc("PINKYSAYSG", { fill = 76, fcap = 150, inc = 4.72e26, free = 2, dph = 10100, dpts = 103000, bag = 9, prob = "holding Cookie for 6 min although a station is free" })
+  acc("Trashgame6o9o", { t = now - 720, fill = 79, dph = 11400, dpts = 100000, bag = 22 })
+  W.me:SetAttribute("IncomePerSecond", 5.52e26) W.me:SetAttribute("PetRollSpeed", 0.6)
+  T.fill.at, T.fill.best = 0, 82
+  T.savedCount = function() return 23 end
+  T.clan.inClan, T.clan.name, T.clan.done, T.clan.n, T.clan.points, T.clan.derbyMine = true, "Dawg [DEE] lv12", 6, 6, 2799, 132455
+  T.rates = { dph = 10900, text = "24h: income x8.83, +45 best (+25 glazed), guild XP 1756/h" }
+  T.dp.pulls, T.ask.made, T.ask.answered, T.gifts, T.up.max = 751, 1, 2, 2, true
+  T.pass = { at = 1e9, live = true, rank = 20, points = 5670, open = 0 }
+  T.mode = "best only: applepie, no campfire | Derby waxes 17/18"
+  T.log = {}
+  for _, l in ipairs({ "TEAM ASK: asked the guild for Fire Noodles", "TEAM: gave FireNoodlesButter to FlamedYou2", "TEAM: gave FireNoodlesButter to PINKYSAYSG", "TEAM ASK: answered PINKYSAYSG's ask for Fire Noodles - 25 Guild Points" }) do T.note(l) end
+  T.writeMe()
+  local got
+  local U = uiKit(W)
+  U.altPaint = function(v) got = v end
+  T.paint()
+  expect(got and T.ui.built and U.made == 0 and U.altShown, "the new window draws itself: no cards made here")
+  expect(got.connected:find("5 of 6", 1, true) and #got.rows == 6, "connected: " .. got.connected)
+  local by = {} for _, r in ipairs(got.rows) do by[r.name] = r end
+  expect(by.o_oFlame3.sub == "Main, 2x cash 55 min" and by.o_oFlame3.best == 162 and by.o_oFlame3.inc == "168 Oc", "main row: " .. by.o_oFlame3.sub .. " / " .. by.o_oFlame3.inc)
+  expect(by.trashgame6o9.sub == "23 boosts" and by.trashgame6o9.me and not by.FlamedYou2.me and by.trashgame6o9.stations:find("/ ", 1, true), "own row: " .. by.trashgame6o9.sub)
+  expect(by.PINKYSAYSG.state == "warn" and by.PINKYSAYSG.sub == "Stuck with Cookie, 6 min" and by.PINKYSAYSG.why:find("although", 1, true), "a problem in short, the rest for the tap: " .. by.PINKYSAYSG.sub)
+  expect(by.Trashgame6o9o.state == "gone" and by.Trashgame6o9o.sub == "Offline for 12 min" and by.Trashgame6o9o.inc == "-", "gone: " .. by.Trashgame6o9o.sub)
+  local me = {} for _, r in ipairs(got.me) do me[r[1]] = r[2] end
+  expect(me.Doing == "Collecting Apple Pie. 17 of 18 Derby stations waxing", "doing: " .. tostring(me.Doing))
+  expect(me["Last 24 h"] == "Income up 8.83 times, 45 more best butters (25 glazed), 1,756 guild XP an hour", "day: " .. tostring(me["Last 24 h"]))
+  expect(me.Guild == "Dawg [DEE], level 12. Quests 6 of 6. 2,799 Guild Points", "guild: " .. tostring(me.Guild))
+  expect(got.next[1][1] == "In 28 min" and got.next[1][2]:find("Campfire, with", 1, true), "next: " .. got.next[1][1] .. " " .. got.next[1][2])
+  expect(got.log[1][2] == "Answered PINKYSAYSG's ask for Fire Noodles, 25 Guild Points", "log, newest first: " .. got.log[1][2])
+  expect(got.feed == nil and got.off.title == "Get ready", "no sharing switch on an alt")
+  if os.getenv("VIEWOUT") then
+    local function ser(x)
+      if type(x) == "table" then local o = {} for k, y in pairs(x) do if type(y) ~= "function" then o[#o + 1] = "[" .. ser(k) .. "]=" .. ser(y) end end return "{" .. table.concat(o, ",") .. "}" end
+      return type(x) == "string" and ("%q"):format(x) or tostring(x)
+    end
+    local f = io.open(os.getenv("VIEWOUT"), "w") f:write("return " .. ser(got)) f:close()
+  end
+  got.off.act()
+  expect(got.off.title:find("Getting ready", 1, true) and T.offlineOn(), "get ready: " .. got.off.title .. " / " .. got.off.sub)
+  got.off.act()
+  expect(got.off.title == "Get ready" and not T.offlineOn(), "tapped again: cancelled")
+  W.SAB.S.hidden = true got = nil T.paint()
+  expect(got == nil, "nothing is worked out while the window is hidden")
+end
+S.zz_v45_feed = function()
+  local W = world({ me = "o_oFlame3" })
+  local U, got = uiKit(W), nil
+  U.altPaint = function(v) got = v end
+  W.T.writeMe() W.T.paint()
+  expect(got.feed and got.feed.on == true and got.who == "o_oFlame3, main", "the main has the sharing switch")
+  got.feed.act()
+  expect(W.T.feed.on == false and got.feed.on == false, "a tap shows at once")
+end
+S.zz_v45_managed = function()
+  local function locks(me, set) local W = world({ me = me }) if set then set(W) end local L, U = {}, {} U.managed = function(n, why) L[n] = why end return L, W.T.managedUI(U), W end
+  local a, ok = locks("trashgame6o9")
+  expect(ok and a.rejT and a.pfFps == "The team keeps this at 15." and a.pfMem == "Kept at 1600: helping pauses at 90% of it." and a.ghostT and a.shT and a.campT and a.ixT and a.helpGT, "locked on every account")
+  expect(a.bestT and a.pfHud and a.arT, "alts: best butter, game menus, Auto Roll too")
+  local m = locks("o_oFlame3")
+  expect(m.rejT and not m.bestT and not m.pfHud and not m.arT, "the main keeps those")
+  expect(not a.crateT and not a.gxpT and not a.helpT and not a.colT and not a.startT, "what stays yours is not locked")
+  local g = locks("trashgame6o9", function() GENV.SAB_TEAM_GHOST = false end)
+  expect(not g.ghostT, "a rule that is switched off locks nothing")
+  local s = locks("trashgame6o9", function(W) W.SAB.CFG.AutoStart, W.SAB.S.running = false, false end)
+  expect(not s.ghostT and not s.pfFps and not s.pfHud, "after the user's Stop the ghost, the frame rate and the game menus are free")
+  expect(s.rejT and s.arT, "what holds whatever happens stays locked")
+  local j = locks("trashgame6o9", function(W) W.SAB.CFG.AutoStart, W.SAB.S.running = true, false end)
+  expect(j.ghostT and j.pfFps and j.pfHud, "a job's own pause is not a Stop")
+  local W = world({})
+  expect(W.T.managedUI({}) == false, "an older CHURN has no locks: nothing happens")
+end
+S.zz_v45_problems = function()
+  local W = world({})
+  for p, want in pairs({ ["not connected"] = "Offline", ["not connected (last seen 3h05 ago)"] = "Offline for 3 h 05 min", ["in the server, but its farm has been silent for 5m: rejoin it"] = "Silent for 5 min",
+    ["runs team v118, not v120"] = "Old version, v118", ["memory 1500 of 1600 MB: rejoin it when you can"] = "Memory at 1500 MB", ["income down to 40% of the last day's best"] = "Income at 40% of best",
+    ["no roll for 9 min; bridge off: Claude cannot reach it"] = "No roll for 9 min", ["slow: 5 FPS"] = "Slow, 5 FPS" }) do
+    expect(W.T.shortProb(p) == want, p .. " -> " .. W.T.shortProb(p))
+  end
+end
+S.zz_v45_stop_save = function() -- a setting tapped after Stop is saved without the Derby ticks
+  local W = world({})
+  local got
+  W.SAB.CFG.Targets = { applepie = true }
+  local dk = next(W.T.DW_TIERS[1].keys)
+  W.SAB.CFG.Targets[dk] = true W.T.dw.want = true
+  W.SAB.saveConfig = function(n) got = { n, W.SAB.CFG.Targets.applepie, W.SAB.CFG.Targets[dk] } return true end
+  W.T.uiSave("acct_x")
+  expect(got[1] == "acct_x" and got[2] and got[3] == nil and W.SAB.CFG.Targets[dk] == true, "the file without " .. tostring(dk) .. ", the farm keeps it")
+end
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end

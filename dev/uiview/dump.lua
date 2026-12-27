@@ -1,5 +1,6 @@
+getgenv().UIVIEWS = {"farm","alt"}
 -- dump the CHURN window as it really is on screen (Roblox's own layout): one JSON per view
-local B = ...
+
 local HS = game:GetService("HttpService")
 local function c3(c) return { math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5) } end
 local function shown(o)
@@ -65,7 +66,7 @@ local function snap(name)
 end
 local function tap(b) for _, c in ipairs(getconnections(b.MouseButton1Click)) do c:Fire() end end
 local VIEWS = getgenv().UIVIEWS or { "farm" }
-local tabsBtn = { farm = "tabFarm", run = "tabRun", but = "tabBut", crt = "tabCrt", pet = "tabPet", team = "tabTeam", srv = "tabSrv", adm = "tabAdm", set = "tabSet" }
+local tabsBtn = { farm = "tabFarm", run = "tabRun", but = "tabBut", crt = "tabCrt", pet = "tabPet", team = "tabTeam", srv = "tabSrv", adm = "tabAdm", set = "tabSet", alt = "tabAlt" }
 local made = {}
 for _, v in ipairs(VIEWS) do
     local tabName, page = v:match("^(%a+)(%d*)$")

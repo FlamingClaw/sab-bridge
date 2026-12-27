@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Churn window, design mock</title>
+<style>
+:root{--win:#1C1B19;--side:#161513;--surf:#282723;--ctl:#36342F;--ctl2:#444139;--well:#171614;--hair:#312F2B;
+--t1:#F6F3EC;--t2:#B9B4A8;--t3:#979286;--butter:#FFD65A;--ink:#2B2106;--cream:#A89F89;--good:#8FD6A0;--warn:#F5AE63;--bad:#F78A7B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 14px/1.3 Inter,sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased;background:#0d0d0c}
+body.game{background:linear-gradient(180deg,#86b7dc 0,#bcd8e6 44%,#93b573 44.2%,#6f985a 100%)}
+.win{position:relative;display:flex;background:var(--win);border-radius:16px;overflow:hidden}
+.win.shadow{box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 0 4px rgba(0,0,0,.10),0 10px 0 10px rgba(0,0,0,.07)}
+.side{width:176px;background:var(--side);display:flex;flex-direction:column;padding:16px 10px 12px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;height:28px;padding:0 8px;margin-bottom:16px}
+.mark{display:flex;gap:2px;flex:none}.mark i{display:block;height:16px;background:var(--butter)}
+.mark i:first-child{width:14px;border-radius:4px}.mark i:last-child{width:5px;border-radius:2px}
+.brand b{font-weight:700;font-size:16px;letter-spacing:-.02em}
+.nav{height:36px;border-radius:9px;display:flex;align-items:center;gap:11px;padding:0 10px;color:var(--t2);font-weight:500;flex:none}
+.nav svg{width:18px;height:18px}.nav.on{background:var(--ctl);color:var(--t1);font-weight:600}.nav.on svg{color:var(--butter);stroke-width:2.3}
+.gap{height:12px;flex:none}.grow{flex:1}
+.who{padding:10px 8px 0}.who b{display:block;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who div{display:flex;align-items:center;gap:7px;color:var(--t2);font-size:12px;margin-top:4px;white-space:nowrap}
+.who span{overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:4px;background:var(--good);flex:none}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px 0 20px}
+.top h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.top h1.alt{color:var(--t3)}.top h1+h1{margin-left:4px}.nav,.top h1,.sw{cursor:pointer}
+.top .st{display:flex;align-items:center;gap:7px;color:var(--t2);font-size:13px;min-width:0;overflow:hidden;white-space:nowrap}
+.ib{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--t2);flex:none}.ib svg{width:18px;height:18px}
+.ib.fl{background:var(--ctl);color:var(--t1)}
+.scroll{flex:1;overflow:hidden;padding:0 20px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.long .scroll{overflow:visible}
+.bar{position:absolute;right:6px;top:4px;width:4px;border-radius:2px;background:var(--ctl2)}
+.surf{background:var(--surf);border-radius:12px;padding:14px 16px;flex:none}
+.surf.rows{padding:4px 16px}
+h2{font-size:15px;font-weight:600;letter-spacing:-.01em;flex:none}h2.sec{margin:8px 0 -2px;display:flex;justify-content:space-between;align-items:baseline}
+.sub{color:var(--t2);font-size:13px}.sm{font-size:12px;color:var(--t2)}.sec .sm{font-weight:400}
+.f{display:flex;align-items:center}.sb{justify-content:space-between}
+.btn{height:36px;border-radius:9px;background:var(--ctl);font-weight:600;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:none}
+.btn svg{width:18px;height:18px}.btn.p{background:var(--butter);color:var(--ink)}.btn.big{height:44px;padding:0 20px;border-radius:11px;font-size:15px}
+.btn.d{color:var(--bad)}.btn.s{height:32px;padding:0 12px;font-size:13px}.btn.t{background:none;color:var(--t2);padding:0 6px}
+.row{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0;border-top:1px solid var(--hair)}.row:first-child{border-top:0}
+.row .tx{flex:1;min-width:0}.row b{display:block;font-weight:500}.row .tx span{display:block;color:var(--t2);font-size:12.5px;margin-top:2px}
+.row.off b{color:var(--t1)}.row.lock b,.row.lock .val{color:var(--t2)}
+.row .why{display:flex!important;align-items:center;gap:6px}.why svg{width:14px;height:14px;flex:none}
+.sw{width:40px;height:24px;border-radius:12px;background:var(--ctl);position:relative;flex:none}.sw i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:var(--t3)}
+.sw.on{background:var(--t1)}.sw.on i{left:19px;background:var(--win)}.sw.lk{opacity:.45}
+.seg{display:inline-flex;background:var(--well);border-radius:9px;padding:3px;flex:none}.seg span{height:28px;padding:0 11px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:var(--t2);font-weight:500;white-space:nowrap}
+.seg span.on{background:var(--ctl2);color:var(--t1)}
+.in{height:36px;border-radius:9px;background:var(--well);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--t1);flex:none}.in svg{width:16px;height:16px;color:var(--t3)}.in .ph{color:var(--t3)}
+.in.n{width:92px;justify-content:space-between}.in.n em{font-style:normal;color:var(--t3);font-size:13px}
+.chip{height:32px;border-radius:8px;background:var(--surf);padding:0 11px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--t2);white-space:nowrap;flex:none}.chip.on{background:var(--ctl2);color:var(--t1)}.chip svg{width:14px;height:14px}
+/* the butter stick */
+.stick{position:relative;height:34px;border-radius:9px;background:var(--well);overflow:hidden}
+.stick .fill{position:absolute;left:0;top:0;bottom:0;background:var(--butter);border-radius:9px 3px 3px 9px}
+.stick .fill:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:#E9BC3F;border-radius:0 0 3px 9px}
+.stick .slice{position:absolute;top:0;bottom:0;width:7px;background:#FFE79A;border-radius:3px}
+.stick .slice:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:#F1CD67;border-radius:0 0 3px 3px}
+.stick u{position:absolute;top:0;width:1px;height:10px;background:#A9862A}.stick u.e{background:#4A473F}
+.scale{position:relative;height:16px;margin-top:6px;font-size:12px;color:var(--t3)}.scale span{position:absolute;transform:translateX(-50%)}.scale span:first-child{transform:none}.scale span:last-child{transform:translateX(-100%)}
+.stats{display:grid;grid-template-columns:176fr 186fr 134fr;gap:12px;padding:4px 16px 2px;flex:none}.stats .sm{margin-top:2px;white-space:nowrap}
+.stats .k{color:var(--t2);font-size:13px}.stats .v{font-size:22px;font-weight:700;letter-spacing:-.025em;margin-top:2px;white-space:nowrap}.stats .v small{font-size:13px;font-weight:500;color:var(--t2);letter-spacing:0;margin-left:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
+.pats{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0 10px}.pats i{height:20px;border-radius:5px;background:var(--cream)}.pats i.b{background:var(--butter)}.pats i.o{background:var(--ctl)}
+.key{display:flex;gap:14px;font-size:12px;color:var(--t2)}.key span{display:flex;align-items:center;gap:6px}.key i{width:8px;height:8px;border-radius:3px}
+.ck{display:flex;align-items:center;gap:9px;height:26px;font-size:13px}.ck svg{width:18px;height:18px;color:var(--t2)}.ck span:last-child{margin-left:auto;color:var(--t2);font-size:12px}.ck.no svg{color:var(--t3)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);row-gap:12px}.kv b{display:block;font-size:15px;font-weight:600}.kv span{font-size:12px;color:var(--t2)}
+.part{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--hair);font-size:13px}.part:first-child{border:0}.part b{width:104px;font-weight:500;flex:none}.part span{color:var(--t2)}
+.log{display:grid;grid-template-columns:66px 1fr;row-gap:7px;font-size:13px}.log i{font-style:normal;color:var(--t3);font-size:12px;font-variant-numeric:tabular-nums}
+/* accounts */
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 122px 66px 60px 62px;align-items:center;column-gap:12px}
+.ah{font-size:12px;color:var(--t3);height:32px}.ah>*:nth-child(n+3),.ar>*:nth-child(n+3){text-align:right}
+.ar{height:50px;border-top:1px solid var(--hair);font-size:14px;font-variant-numeric:tabular-nums}
+.an{display:flex;gap:11px;align-items:center;min-width:0}.an b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an div{min-width:0}.an span.sm{display:block;margin-top:1px;white-space:nowrap}
+.mb{height:6px;border-radius:3px;background:var(--well);overflow:hidden;flex:1}.mb i{display:block;height:100%;border-radius:3px;background:var(--butter)}
+.sk{display:flex;align-items:center;gap:8px}.sk span{width:30px;text-align:right}
+/* butters */
+.gh{display:flex;align-items:center;gap:9px;height:32px;flex:none}.gh b{font-weight:600;font-size:14px}.gh .rd{width:10px;height:10px;border-radius:3px}.gh .sm{flex:1}.gh .btn{height:28px}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;flex:none;margin-top:-6px;background:var(--surf);border-radius:12px;padding:6px 16px}
+.bt{height:36px;display:flex;align-items:center;gap:11px;color:var(--t2)}.bt.on{color:var(--t1)}
+.cb{width:20px;height:20px;border-radius:6px;background:var(--ctl2);display:grid;place-items:center}.cb svg{width:14px;height:14px;color:var(--win);stroke-width:3}.on>.cb{background:var(--t1)}
+.pr{color:var(--t2);font-size:13px;margin-left:auto}
+/* pets */
+.pet{display:flex;align-items:center;gap:6px;min-height:56px;border-top:1px solid var(--hair)}.pet:first-child{border:0}.pet .tx{flex:1;min-width:0;padding-right:8px}.pet .tx b{font-weight:500;white-space:nowrap}.pet .tx b em{font-style:normal;font-weight:400;font-size:12px;color:var(--good);margin-left:8px}.pet .tx span{display:block;font-size:12.5px;color:var(--t2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc{height:30px;border-radius:8px;padding:0 10px;font-size:12.5px;font-weight:500;color:var(--t2);background:none;display:grid;place-items:center;white-space:nowrap}.pc.on{background:var(--ctl2);color:var(--t1)}
+.team{display:grid;grid-template-columns:104px 1fr;padding:7px 0;font-size:13px;align-items:baseline}.team b{font-weight:500}.team span{color:var(--t2)}
+.note{display:flex;gap:9px;align-items:center;color:var(--t2);font-size:13px;flex:none}.note svg{width:16px;height:16px;flex:none;color:var(--t3)}
+/* phone */
+.phone .side{width:52px;padding:8px 6px;align-items:center}.phone .brand,.phone .who,.phone .nav span{display:none}
+.phone .nav{width:40px;height:36px;padding:0;justify-content:center}.phone .gap{height:8px}
+.phone .top{height:48px;padding:0 8px 0 14px}.phone .top h1{font-size:18px}.phone .scroll{padding:0 14px 14px;gap:10px}
+.phone .surf{padding:12px 14px}.phone .surf.rows{padding:2px 14px}.phone .row.wide{flex-wrap:wrap;gap:8px}.phone .row.wide .tx{flex-basis:100%}.phone .stats{padding:2px 14px 0}.phone .stats .v{font-size:19px}
+.phone .ag{grid-template-columns:minmax(0,1fr) 104px 62px 62px;column-gap:10px}.phone .ag>*:nth-child(4){display:none}.phone .an{gap:9px}.phone .an span.sm{overflow:hidden;text-overflow:ellipsis}
+/* minimised */
+.fab{width:52px;height:52px;border-radius:16px;background:var(--win);display:grid;place-items:center;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.fab .mark i{height:22px}.fab .mark i:first-child{width:19px;border-radius:5px}.fab .mark i:last-child{width:7px;border-radius:3px}
+.fab .dot{position:absolute;right:-2px;top:-2px;width:14px;height:14px;border-radius:7px;border:3px solid var(--win)}
+.gst{position:absolute;left:26px;top:58px;transform:translateX(-50%);height:26px;border-radius:9px;background:var(--win);color:var(--t2);font-size:12px;font-weight:500;padding:0 9px;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 0 0 1px rgba(0,0,0,.35)}.gst.on{color:var(--t1)}
+.mini{width:380px;height:52px;border-radius:14px;background:var(--win);display:flex;align-items:center;gap:12px;padding:0 10px 0 14px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.toast{position:absolute;left:calc(50% + 88px);transform:translateX(-50%);bottom:16px;height:40px;border-radius:11px;background:var(--ctl2);display:flex;align-items:center;gap:10px;padding:0 14px;font-weight:500;font-size:13px;white-space:nowrap}
+.toast svg{width:18px;height:18px;color:var(--good)}
+</style></head><body><div id="app"></div>
+<script>
+// icons: stand-ins drawn here, keyed by the real BuilderIcons names the script must use
+const P={house:'<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.500A1.5 1.5 0 0 1 4 19z"/>',
+'three-people':'<circle cx="12" cy="8" r="3"/><path d="M6.500 19.500c0-3.500 2.300-5.500 5.500-5.500s5.500 2 5.500 5.500"/><path d="M5.500 6.500a2.300 2.300 0 0 0 0 4.500M2.500 17c0-2 .8-3.300 2.300-4M18.500 6.500a2.300 2.300 0 0 1 0 4.500M21.500 17c0-2-.8-3.300-2.300-4"/>',
+'two-people':'<circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500c0-3.600 2.500-5.700 6-5.700s6 2.100 6 5.700"/><path d="M16 5.600a3 3 0 0 1 0 5.800M18 14.500c1.900.8 3 2.500 3 5"/>',
+'arrow-rotate-right':'<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9"/><path d="M20 4v5h-5"/>',
+'shopping-basket':'<path d="M3.500 10h17l-1.700 8.300a1.800 1.800 0 0 1-1.800 1.500H7a1.800 1.800 0 0 1-1.800-1.500zM8 10l3-6M16 10l-3-6M9.500 13.500v3M14.500 13.500v3"/>',
+heart:'<path d="M12 20s-8-4.700-8-10.500A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.500C20 15.300 12 20 12 20z"/>',
+star:'<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3.200v2.300M12 18.500v2.300M3.200 12h2.300M18.500 12h2.300M5.800 5.800l1.600 1.600M16.600 16.600l1.600 1.600M18.200 5.800l-1.600 1.600M7.400 16.600l-1.600 1.600"/><circle cx="12" cy="12" r="6.500"/>',
+minus:'<path d="M6 12h12"/>',x:'<path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/>',check:'<path d="m5.500 12.500 4.200 4.200L18.500 8"/>',
+'stop-small':'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>','play-small':'<path d="M8.500 6.500v11l9-5.500z" fill="currentColor"/>',
+'magnifying-glass':'<circle cx="11" cy="11" r="6"/><path d="m15.500 15.500 4.500 4.500"/>','chevron-small-down':'<path d="m7 10 5 5 5-5"/>','chevron-small-right':'<path d="m10 7 5 5-5 5"/>',
+'circle-check':'<circle cx="12" cy="12" r="8.500"/><path d="m8.300 12.300 2.500 2.500 4.900-5"/>',circle:'<circle cx="12" cy="12" r="8.500"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+'lock-closed':'<rect x="5" y="10.500" width="14" height="9.500" rx="2.200"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',moon:'<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
+'circle-i':'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.2"/>','arrow-large-right':'<path d="M5 12h14M13 6l6 6-6 6"/>','two-stacked-squares':'<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8.500 4.500H18a2 2 0 0 1 2 2V16"/>'};
+const I=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
+const q=new URLSearchParams(location.search),page=q.get('page')||'home',mode=q.get('mode')||(location.search?'pc':'screen'),long=q.get('long'),stop=q.get('stopped');
+const mark='<span class="mark"><i></i><i></i></span>';
+const sw=(on,l)=>`<span class="sw ${on?'on':''} ${l?'lk':''}"><i></i></span>`;
+const row=(t,s,c,lock)=>`<div class="row ${lock?'lock':''} ${(c||'').split('<span class="').length>5?'wide':''}"><div class="tx"><b>${t}</b>${lock?`<span class="why">${I('lock-closed')}${lock}</span>`:s?`<span>${s}</span>`:''}</div>${c||''}</div>`;
+const seg=(a,i)=>`<span class="seg">${a.map((x,k)=>`<span class="${k==i?'on':''}">${x}</span>`).join('')}</span>`;
+const num=(v,u)=>`<span class="in n">${v}<em>${u}</em></span>`;
+const btn=(t,k='',ic)=>`<span class="btn ${k}">${ic?I(ic):''}${t}</span>`;
+const sec=(t,s='')=>`<h2 class="sec">${t}<span class="sm">${s}</span></h2>`;
+const rows=(...r)=>`<div class="surf rows">${r.join('')}</div>`;
+const stick=(n,cap)=>{let p=Math.min(100,n/cap*100),t='';for(let k=10;k<cap;k+=10){let x=k/cap*100;if(Math.abs(x-p)>1.5)t+=`<u class="${x<p?'':'e'}" style="left:${x}%"></u>`}
+ return `<div class="stick"><div class="fill" style="width:calc(${p}% - 10px)"></div><div class="slice" style="left:calc(${p}% - 8px)"></div>${t}</div><div class="scale">${[0,50,100,150].map(k=>`<span style="left:${k/cap*100}%">${k}</span>`).join('')}</div>`};
+const pats=(b,d,f)=>`<div class="pats">${'<i class="b"></i>'.repeat(b)}${'<i></i>'.repeat(d)}${'<i class="o"></i>'.repeat(f)}</div>`;
+const RC={Common:'#B9BEC9',Rare:'#6AA9FF',Epic:'#B989FF',Legendary:'#FFC94A',Mythic:'#FF6FA5',Celestial:'#93A9FF',Divine:'#FF9B57',Dream:'#E8D58E',Limited:'#FF6B72',New:'#B9BEC9',Exotic:'#5FE0CB',Cosmic:'#A08FFF',Bakery:'#D9A36A','Cat Café':'#E7A7C4'};
+const pg={
+home:['Home',()=>`<div class="surf"><div class="f sb" style="gap:16px"><div style="min-width:0"><div class="f" style="gap:9px;font-size:16px;font-weight:600;letter-spacing:-.01em"><i class="dot" ${stop?'style="background:var(--t3)"':''}></i>${stop?'Stopped':'Pulling the lever for a quest'}</div><div class="sub" style="margin:4px 0 0 17px">${stop?'Nothing is bought, waxed or collected until you start.':'Buying 15 kinds of butter. Next cash pickup in 66 s.'}</div></div>${stop?btn('Start','big p','play-small'):btn('Stop','big','stop-small')}</div>
+ <div class="f sb" style="margin:16px 0 8px;align-items:baseline"><span style="font-weight:500">Fire Noodles in the stack</span><span class="sub"><b style="color:var(--t1);font-weight:600">82</b> of 150</span></div>${stick(82,150)}</div>
+ <div class="stats"><div><div class="k">Income</div><div class="v">$552 Sp<small>a second</small></div><div class="sm">8.8x yesterday</div></div><div><div class="k">Guild Derby</div><div class="v">182<small>points a minute</small></div><div class="sm">132K this week, guild 2nd</div></div><div><div class="k">Cash</div><div class="v">$23.34 No</div><div class="sm">42 of 100 pets</div></div></div>
+ <div class="two"><div class="surf"><div class="f sb"><h2>Wax stations</h2><span class="sm">22 of 24 busy</span></div>${pats(5,17,2)}<div class="key"><span><i style="background:var(--butter)"></i>5 best</span><span><i style="background:var(--cream)"></i>17 Derby</span><span><i style="background:var(--ctl2)"></i>2 free</span></div><div class="sm" style="margin-top:9px">Next one done in 58 min</div></div>
+ <div class="surf"><div class="f sb" style="margin-bottom:7px"><h2>Today</h2><span class="sm">resets in 2 h 27 min</span></div>${[['Guild quests','6 of 6',1],['Event quests','done',1],['Event pass','rank 20',1],['Campfire','in 28 min',0]].map(c=>`<div class="ck ${c[2]?'':'no'}">${I(c[2]?'circle-check':'clock')}<span>${c[0]}</span><span>${c[1]}</span></div>`).join('')}</div></div>
+ ${sec('Since it started')}<div class="surf kv">${[['98','bought'],['98','waxed'],['0','sold'],['12','cash pickups'],['705','rolls'],['1','gifts'],['0','crates opened'],['Nothing','in your hands']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${sec('What each part is doing')}<div class="surf rows">${[['Helping','Helped 265 waxes. Nobody needs help right now.'],['Campfire','Skipped, the Derby comes first.'],['Quests','All done for today.'],['Auto Roll','Stopped.'],['Index','Complete.']].map(x=>`<div class="part"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${sec('Activity')}<div class="surf log">${[['15:32:08',"Helped PremiumCurry's wax at station 17"],['15:32:07','A Snack Run Crate is waiting on your stand'],['15:32:05',"Helped PINKYSAYSG's wax at station 9"],['15:32:05','Waxed Blossom Butter at station 22'],['15:32:03','Bought Blossom Butter']].map(x=>`<i>${x[0]}</i><span>${x[1]}</span>`).join('')}</div>`],
+accounts:['Accounts',()=>{const A=[['o_oFlame3','Main, 2x cash 55 min',162,'168 Oc','24 / 24','13.3K'],['FlamedYou2','15 boosts',73,'2 Oc','22 / 24','11.1K'],['Lightning_God121','23 boosts',91,'574 Sp','23 / 24','11.1K'],['trashgame6o9','This window, 23 boosts',82,'552 Sp','22 / 24','10.9K'],['PINKYSAYSG','Hands full for 6 min',76,'472 Sp','22 / 24','10.1K',1],['Trashgame6o9o','22 boosts',79,'361 Sp','22 / 24','11.4K']];
+ return `<div class="stats" style="padding-top:0"><div><div class="k">Connected</div><div class="v">6 of 6</div></div><div><div class="k">Together</div><div class="v">$172 Oc<small>a second</small></div></div><div><div class="k">Derby this week</div><div class="v">813K<small>points</small></div></div></div>
+ <div class="surf rows"><div class="ag ah"><span style="padding-left:19px">Account</span><span>${ph?'Best of 150':'Best butters of 150'}</span><span>Income /s</span><span>Stations</span><span>Derby /h</span></div>${A.map(a=>`<div class="ag ar"><div class="an"><i class="dot" style="${a[6]?'background:var(--warn)':''}"></i><div><b>${a[0]}</b><span class="sm" style="${a[6]?'color:var(--warn)':''}">${a[1]}</span></div></div><div class="sk"><div class="mb"><i style="width:${Math.min(100,a[2]/1.5)}%"></i></div><span>${a[2]}</span></div><span>${a[3]}</span><span>${a[4]}</span><span>${a[5]}</span></div>`).join('')}</div>
+ <div class="surf rows">${row('Closing the laptop?','Every account finishes what it is doing and saves first.',btn('Get ready','','moon'))}</div>
+ ${sec('Coming up')}<div class="surf rows"><div class="part"><b>In 28 min</b><span>Campfire, with Cotton Candy weather (25% off butters)</span></div><div class="part"><b>In 2 h 27 min</b><span>Daily reset</span></div></div>
+ ${sec('This account','trashgame6o9, alt')}<div class="surf rows">${[['Doing','Collecting Fire Noodles, 17 of 18 Derby stations waxing Legendaries'],['Last 24 h','Income up 8.8 times, 45 more best butters (25 glazed), 1,756 guild XP an hour'],['Derby','132,455 points this week, 751 lever pulls, rolls 60% faster'],['Guild','Dawg [DEE], level 12. Quests 6 of 6. 2,799 Guild Points'],['Butter asks','1 made, 2 answered'],['Gifts','2 given, 0 Limiteds to the main'],['Upgrades','All bought'],['Event pass','Rank 20 reached, 5,670 points']].map(x=>`<div class="part"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${sec('Main account only')}<div class="surf rows">${row('Share best butters','Passes Fire Noodles to accounts that are short of it.',sw(1))}</div>
+ ${sec('Team activity')}<div class="surf log">${[['15:12:46',"Answered PINKYSAYSG's ask for Fire Noodles, 25 Guild Points"],['15:12:46','Gave Fire Noodles to PINKYSAYSG'],['15:07:49','Gave Fire Noodles to FlamedYou2'],['15:07:17','Asked the guild for Fire Noodles']].map(x=>`<i>${x[0]}</i><span>${x[1]}</span>`).join('')}</div>`}],
+farm:['Autofarm',()=>rows(row('Collect cash','Steps on the collector by itself.',`<span class="sub">every</span>${num('120','s')}${sw(1)}`),row('Sell the rest','Butters you did not tick are sold, never waxed.',sw(1)),row('Auto Roll',"Keeps the game's Auto Roll pass running.",sw(0)),row('Event quests','Claims them, and pulls or collects when a quest asks.',sw(1)))+sec('Do it once')+rows(row('Buy the butter on the pad','',btn('Buy','s')),row('What you are holding','Nothing right now',btn('Wax','s')+btn('Sell','s')),row('Crate on your stand','Snack Run Crate',btn('Open','s')),row('Collector spot','Found by itself. To change it, stand on the pad first.',btn('Use where I stand','s')))],
+butters:['Butters',()=>{const G=[['Limited','13 of 13 ticked',['Black Kitten','Christmas Party','Gingerbread Cake','Gingerbread Cookie','Gingerbread House','Keyboard','Nutcracker','Pecan Pie','Pop It','Strawberry Santa','Sugar Plum','Turkey','Witchy Pumpkin'],13,'Untick all'],['New','not in a rarity yet',['Christmas Tree'],1,'Untick all'],['Bakery','0 of 5 ticked',['Strawberry Croissant','Cupcake','Brownie','Pizza','Blueberry Pie'],0,'Tick all'],['Legendary','1 of 6 ticked',['Gummy','Blossom','Tanghulu','Cookie','Spicy','Dubai'],-2,'Tick all']];
+ return rows(row('Fill the Index','Waxes every butter your Index is missing.',sw(1)),row('Best butters',"The top ones, or any that beat your stack.",seg(['Off','Top 1','Top 2','Top 3','Upgrades'],0)))+`<div class="note" style="padding:0 16px">${I('lock-closed')}The team picks butters too, so ticks can change by themselves.</div>`+
+ `<div class="f" style="gap:8px;margin-top:4px"><span class="in" style="flex:1">${I('magnifying-glass')}<span class="ph">Search 97 butters</span></span><span class="chip on">All</span><span class="chip">Ticked 15</span><span class="chip">Any rarity ${I('chevron-small-down')}</span><span class="ib" title="Read the list again" style="margin-left:-4px">${I('arrow-rotate-right')}</span></div>`+
+ G.map(g=>`<div class="gh"><i class="rd" style="background:${RC[g[0]]}"></i><b>${g[0]}</b><span class="sm">${g[1]}</span>${btn(g[4],'t s')}</div><div class="bg">${g[2].map((n,i)=>{const on=g[3]<0?i==1:i<g[3];return `<div class="bt ${on?'on':''}"><span class="cb">${on?I('check'):''}</span>${n}</div>`}).join('')}</div>`).join('')}],
+crates:['Butters',()=>{const C=[['Snack Run Crate','$1.53 Oc','#5FE0CB'],['Sleepover Crate','$30.52 Sp','#A08FFF'],['Cat Café Crate','$610 Sx','#E7A7C4'],['Carnival Crate','$12.21 Sx','#FF9B57'],['Bake Shop Crate','$244 Qi','#D9A36A'],['Night Market Crate','free','#FF6FA5'],['Limited Crate','price unknown','#FF6B72'],['Bakery Crate','$89K','#D9A36A'],['Berry Crate','$1.9K','#6AA9FF'],['Snack Crate','$250','#B9BEC9']];
+ return rows(row('Open the crates you tick','The others stay on your stand.',sw(1)),row('Best crate too',"The game's most expensive one, also when a new one comes out.",sw(0)))+`<div class="f" style="gap:8px;margin-top:4px"><span class="sub grow">20 crates, 0 ticked</span>${btn('Untick all','t s')}<span class="ib">${I('arrow-rotate-right')}</span></div><div class="bg" style="margin-top:-4px;grid-template-columns:1fr">${C.map(c=>`<div class="bt" style="height:40px"><span class="cb"></span><i style="width:10px;height:10px;border-radius:3px;background:${c[2]};margin-right:-2px"></i>${c[0]}<span class="pr">${c[1]}</span></div>`).join('')}</div>`}],
+pets:['Pets',()=>{const p=(n,h,d,a,w,k)=>`<div class="pet"><div class="tx"><b>${n}${h?`<em>${h}</em>`:''}</b><span>${d}</span></div><span class="pc ${a?'on':''}">${a||'Adopt'}</span><span class="pc ${w?'on':''}">Wish</span><span class="pc ${k?'on':''}">Keep</span></div>`;
+ return rows(row('Adopt pets','Watching the pen. 42 of 100 pets.',sw(1)),row('Make wishes','No pet has Wish on.',sw(1)),row('Fuse into Bigs and Huges','Only when no team gets weaker.',sw(0)))+
+ `<div class="surf"><div class="f sb" style="margin-bottom:6px"><h2>Your best teams</h2><span class="sm">You have every pet they need</span></div>${[['Everyday','Huge Eagle, Huge Kitsune, Huge Snail'],['All busy','2 Huge Capybara, Huge Swan'],['Glazing','3 Huge Unicorn'],['Placing wax','2 Huge Goat, Huge Triceratops']].map(t=>`<div class="team"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}<div class="sm" style="margin-top:8px">7 copies fuse into a Big, 7 Bigs into a Huge.</div></div>`+
+ `<div class="f" style="gap:8px;margin-top:4px"><span class="in" style="flex:1">${I('magnifying-glass')}<span class="ph">Search pets</span></span><span class="chip on">All</span><span class="chip">In a team</span><span class="chip">Turned on</span></div>`+
+ [['Exotic',[p('Snail','11 Huge, needs 1','Waxes over an hour dry 20% faster'),p('Triceratops','Huge 1 of 1','20% of waxes start half done, guild too'),p('Eagle','5 Huge, needs 1','Double chance of the rarest butter'),p('Elephant','','Wax dries 20% faster, guild too','Big only',1)]],['Mythic',[p('Unicorn','Huge 3 of 3','5% more chance of a glaze','',0,1),p('Swan','Huge 1 of 1','20% more money, guild too'),p('Kitsune','Huge 1 of 1','2 extra butters per pull')]]].map(g=>`<div class="gh"><i class="rd" style="background:${RC[g[0]]}"></i><b>${g[0]}</b></div><div class="surf rows" style="margin-top:-8px">${g[1].join('')}</div>`).join('')}],
+teams:['Pets',()=>{const pk=v=>`<span class="in" style="width:148px;justify-content:space-between">${v}${I('chevron-small-down')}</span>`;return rows(row('Switch teams by itself','Wearing farm. Next wax done in 58 min.',sw(1)),row('Rebuild teams',"Already the best you can have.",btn('Rebuild now','s')+sw(1)))+sec('Which team when')+rows(row('Everyday','Money and luck, most of the time.',pk('farm')),row('All stations busy','Money and wax speed.',pk('full')),row('Glazing','Worn just before a wax finishes.',`${num('45','s before')}`.replace('n"','n" style="width:118px"')+pk('glaze')),row('Placing wax','Gives new waxes a head start.',pk('wax')))+sec('Your waxes','197 team switches, 0 finished, 0 glazed, 0 fused')+`<div class="surf rows">${[['Station 10','58 min'],['Station 20','1 h 4 min'],['Station 24','1 h 5 min'],['Station 21','1 h 10 min']].map(x=>`<div class="part"><b>${x[0]}</b><span style="color:var(--t1)">Fire Noodles</span><span style="margin-left:auto">3 helps</span><span style="width:76px;text-align:right">${x[1]}</span></div>`).join('')}</div>`}],
+server:['Server',()=>rows(row('Help with waxes',"Finishes other players' waxes in this server.",sw(1)),row('Answer guild calls','When a guildmate asks for help.',sw(1)),row('Buy Guild XP gifts','Spends Guild Points in the guild shop.',sw(0)))+`<div class="note" style="padding:0 16px"><i class="dot" style="background:var(--t3)"></i>Helped 265 waxes. Nobody needs help right now.</div>`+sec('Campfire')+rows(row('Sit at the campfire','50% more cash for each player sitting there.',sw(1)))+`<div class="note" style="padding:0 16px"><i class="dot" style="background:var(--t3)"></i>Skipped right now, the Derby comes first.</div>`+sec('Ghost')+rows(row('Hide your character','Fully: under the ground all the time.',seg(['Off','While helping','Fully'],2).replace('"seg"','"seg" style="opacity:.55"'),'The team keeps you hidden.'))],
+events:['Events',()=>`<div class="surf"><div class="sub">Next admin show</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px">Nothing planned</div><div class="sub">The game has not announced one.</div></div>`+sec('During a show')+rows(row('Catch the butter shower','Ticked butters first, then the rarest.',sw(1)),row('Glaze team for the snap','For the moment every wax finishes at once.',sw(1)))+`<div class="note" style="padding:0 16px"><i class="dot" style="background:var(--t3)"></i>0 caught, 0 missed. No snap coming.</div>`+sec('Boosts right now')+`<div class="surf sub">No admin boost is running.</div>`+sec('Show feed')+`<div class="surf sub">What the show does appears here as it happens.</div>`],
+settings:['Settings',()=>rows(row('Window size','',seg(['Compact','Normal','Large'],1)),row('Start farming when it loads','Start and Stop change this too.',sw(1)),row('Rejoin after a disconnect','','<span class="btn s">Rejoin now</span>'+sw(0,1),'Kept off, it would land in a public server.'),row('Load by itself','The loader is not installed yet.',btn('Install','s')))+
+ sec('Performance','15 fps, 239 MB in use, 768 MB at most')+rows(row('No animations','Stack wobble, rainbows and walking pets.',sw(1)),row('Lite mode','Skips the roll show, fireworks, toppings and labels.',sw(1)),row('Hide bases','Hidden bases also leave memory.',seg(['Off',"Others'",'All'],2)),row("Hide the game's menus",'',sw(1)),row('Turn off 3D','Blanks the world behind this window.',sw(1)),row('Frame rate limit','',seg(['Off','30','15','10'],2).replace('"seg"','"seg" style="opacity:.55"'),'The team keeps this at 15.'),row('Rejoin when memory passes','',num('1600','MB').replace('"in n"','"in n" style="opacity:.55"'),'The team keeps this at 1600.'))+
+ sec('Saved setups')+rows(row('Setup','In use now.',`<span class="in" style="width:190px;justify-content:space-between">acct_trashgame6o9${I('chevron-small-down')}</span>`+btn('Load','s')+btn('Save','s')),row('Load this setup at launch','acct_trashgame6o9',sw(1)))+
+ sec('Your game passes')+rows(...[['VIP','1.5 times the money, 50% more while away','No'],['Auto Roll','Without it the farm never rolls','No'],['Fast Wax','Shorter waxes','No'],['Fuse Pass','Without it 7 copies per fuse','No'],['Pet bag','42 of 100 pets','Standard'],['Pet slots','3 worn','0 of 3 extra']].map(x=>`<div class="part"><b>${x[0]}</b><span style="flex:1">${x[1]}</span><span>${x[2]}</span></div>`))+
+ sec('Shut down')+rows(row('Shut down Churn','Stops the farm and removes this window.',btn('Shut down','d s'))) + `<div class="sm" style="padding:0 16px">Churn v44 for Stack A Butter Squishy. Drag the window by its top edge.</div>`]};
+const nav=[['home','Home','house'],['accounts','Accounts','three-people'],0,['farm','Autofarm','arrow-rotate-right'],['butters','Butters','shopping-basket'],['pets','Pets','heart'],0,['server','Server','two-people'],['events','Events','star'],1,['settings','Settings','gear']];
+const parent={crates:'butters',teams:'pets'}[page]||page;
+const subs={butters:['Butters','Crates',0],crates:['Butters','Crates',1],pets:['Pets','Teams',0],teams:['Pets','Teams',1]}[page];
+const ph=mode=='phone';
+function win(w,h){const [title,body]=pg[page];return `<div class="win ${ph?'phone':''} ${long?'long':''} ${mode=='screen'?'shadow':''}" style="width:${w}px;${long?`min-height:${h}px`:`height:${h}px`}"><div class="side"><div class="brand">${mark}<b>Churn</b></div>${nav.map(n=>n===0?'<div class="gap"></div>':n===1?`<div class="${ph?'gap':'grow'}"></div>`:`<div class="nav ${n[0]==parent?'on':''}">${I(n[2])}<span>${n[1]}</span></div>`).join('')}<div class="who"><b>trashgame6o9</b><div><i class="dot" ${stop?'style="background:var(--t3)"':''}></i><span>${stop?'Stopped':page=='home'?'Farming':'Pulling the lever for…'}</span></div></div></div>
+ <div class="main"><div class="top">${subs?subs.slice(0,2).map((t,i)=>`<h1 class="${i==subs[2]?'':'alt'}">${t}</h1>`).join(''):`<h1>${title}</h1>`}<span class="st grow">${ph&&page!='home'?'<i class="dot"></i>Pulling the lever':''}</span><span class="f"><span class="ib">${I('minus')}</span><span class="ib">${I('x')}</span></span></div><div class="scroll">${body()}${long?'':`<i class="bar" style="height:${page=='home'?290:page=='events'?0:150}px"></i>`}</div></div>${q.get('toast')?`<div class="toast">${I('circle-check')}Saved as acct_trashgame6o9</div>`:''}</div>`}
+const fab=(g)=>`<div style="position:relative"><div class="fab">${mark}<i class="dot"></i></div><div class="gst on">${g}</div></div>`;
+const mini=`<div class="mini">${mark}<div style="flex:1;min-width:0"><div style="font-weight:500;font-size:13px">Pulling the lever for a quest</div><div class="sm">$552 Sp a second, 82 of 150</div></div><span class="ib fl">${I('stop-small')}</span><span class="ib">${I('two-stacked-squares')}</span></div>`;
+const app=document.getElementById('app');
+if(mode=='screen'){document.body.className='game';document.body.style.cssText+='width:1280px;height:811px;position:relative;overflow:hidden';app.innerHTML=`<div style="position:absolute;left:260px;top:120px">${win(760,540)}</div><div style="position:absolute;left:24px;top:330px">${fab('Ghost on')}</div>`}
+else if(mode=='parts'){document.body.className='game';document.body.style.cssText+='width:640px;height:200px;position:relative';app.innerHTML=`<div style="position:absolute;left:32px;top:40px">${fab('Ghost on')}</div><div style="position:absolute;left:150px;top:40px">${mini}</div><div class="mini" style="position:absolute;left:150px;top:112px;width:auto;height:40px;font-size:13px;font-weight:500;padding:0 14px">Still farming. Tap the butter button to open the window.</div>`}
+else app.innerHTML=ph?win(556,344):win(760,540);
+const go=p=>location.search='?page='+p+'&mode='+mode;
+document.querySelectorAll('.nav').forEach((e,i)=>e.onclick=()=>go(nav.filter(n=>n&&n!==1)[i][0]));
+if(subs)document.querySelectorAll('.top h1').forEach((e,i)=>e.onclick=()=>go((parent=='butters'?['butters','crates']:['pets','teams'])[i]));
+document.querySelectorAll('.sw:not(.lk)').forEach(e=>e.onclick=()=>e.classList.toggle('on'));
+</script></body></html>
