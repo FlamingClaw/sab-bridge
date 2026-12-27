@@ -1,0 +1,74 @@
+#1798408014688 FlamedYou2 OK in 0.13s
+=== FlamedYou2	15:46:57
+MEM	647.0	tagsum	1470	PF.mem	643	peak	768.00
+MAXMEM	12-25:767 12-26:768 12-27:708
+WORN	wax	Huge Goat, Huge Goat, Huge Triceratops	teams	4
+STACK	stored=1000 entries=150
+LIMITED	
+DW	11 of 12 stations wax Legendary | 112 waxed, 333 helps | share until Jan 08 19:00
+POOR	10679	TM	0	0	rolls	1298	x11	dice 0, presents opened when out
+LEFT	33 76 135 143 178 223 228 543 623 662 811
+OFFFILE	t=1798351361 by=o_oFlame3	share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+
+#1798408014688 Lightning_God121 OK in 0.13s
+=== Lightning_God121	15:46:57
+MEM	732.2	tagsum	1455	PF.mem	731	peak	768.00
+MAXMEM	12-25:767 12-26:767 12-27:730
+WORN	full	Huge StarWhale, Huge Elephant, Huge PolarBear	teams	4
+STACK	stored=1000 entries=150
+LIMITED	
+DW	10 of 12 stations wax Legendary | 109 waxed, 327 helps | share until Jan 08 19:00
+POOR	10548	TM	0	0	rolls	1304	x11	dice 0, presents opened when out
+LEFT	47 68 76 159 164 181 189 508 515 661
+OFFFILE	t=1798351361 by=o_oFlame3	share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+
+#1798408014688 PINKYSAYSG OK in 0.13s
+=== PINKYSAYSG	15:46:59
+MEM	670.0	tagsum	1937	PF.mem	669	peak	768.00
+MAXMEM	12-25:766 12-26:768 12-27:582
+WORN	farm	Huge Goldfish, Huge StarWhale, Huge PolarBear	teams	4
+STACK	stored=1000 entries=150
+LIMITED	
+DW	10 of 12 stations wax Legendary | 122 waxed, 366 helps | share until Jan 08 19:00
+POOR	9857	TM	0	0	rolls	1199	x11	dice 0, presents opened when out
+LEFT	50 61 76 95 199 252 339 417 563 603
+OFFFILE	t=1798351361 by=o_oFlame3	share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+
+#1798408014688 Trashgame6o9o OK in 0.13s
+=== Trashgame6o9o	15:46:57
+MEM	557.5	tagsum	1408	PF.mem	554	peak	767.99
+MAXMEM	12-25:716 12-26:767 12-27:526
+WORN	farm	Huge StarWhale, Huge Swan, Huge PolarBear	teams	4
+STACK	stored=1000 entries=150
+LIMITED	
+DW	17 of 17 stations wax Legendary | 146 waxed, 437 helps | share until Jan 08 19:00
+POOR	10859	TM	0	0	rolls	1173	x11	dice 0, presents opened when out
+LEFT	18 26 48 60 89 113 130 161 187 193 220 253 294 344 356 693 723
+OFFFILE	t=1798351361 by=o_oFlame3	share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+
+#1798408014688 o_oFlame3 OK in 0.19s
+=== o_oFlame3	15:46:59
+MEM	768.0	tagsum	2162	PF.mem	766	peak	768.00
+MAXMEM	12-25:767 12-26:768 12-27:767
+WORN	farm	Huge Capybara, Huge Eagle, Huge Snail, Huge StarWhale, Huge Capybara, Huge PolarBear	teams	4
+STACK	stored=632 entries=150
+LIMITED	entries:NutcrackerButter=2 entries:PecanPieButter=4 entries:KeyboardButter=1 entries:GingerbreadHouseButter=5 entries:ChristmasTreeButter=7
+DW	12 of 12 stations wax Mythic | 126 waxed, 378 helps | share until Jan 08 19:00
+POOR	12495	TM	5	3	rolls	1272	x11	dice 0, presents opened when out
+LEFT	entries:NutcrackerButter=2 entries:ChristmasTreeButter=7 entries:GingerbreadHouseButter=5 19 entries:PecanPieButter=4 entries:KeyboardButter=1 34 41 78 99 109 119 171 219 267 446 545
+OFFFILE	t=1798351361 by=o_oFlame3	share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+WEATHER	[]
+FILL	162	150	80
+ClansGui	true
+
+#1798408014688 trashgame6o9 OK in 0.13s
+=== trashgame6o9	15:46:57
+MEM	614.2	tagsum	1507	PF.mem	608	peak	768.00
+MAXMEM	12-25:768 12-26:767 12-27:612
+WORN	farm	Huge Eagle, Huge StarWhale, Huge PolarBear	teams	5
+STACK	stored=1000 entries=150
+LIMITED	
+DW	12 of 13 stations wax Legendary | 141 waxed, 420 helps | share until Jan 08 19:00
+POOR	10421	TM	0	0	rolls	1175	x11	dice 0, presents opened when out
+LEFT	9 17 22 39 54 65 96 104 109 176 272 413
+OFFFILE	t=1798351361 by=o_oFlame3	share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
