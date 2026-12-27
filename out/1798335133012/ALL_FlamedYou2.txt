@@ -1,0 +1,19 @@
+#1798335133012 FlamedYou2 OK in 0.00s
+FlamedYou2	pets{74} slots=3 teams{4} arriving{0} maxOwned=80 teamsMax=6 equipped{3} discovered{19}
+   pets on	nil	nil	msg	nil	money	Money=$29.142N
+    	19:16:08 TEAM TRADE with the main: Traded with Dee!
+    	18:27:47 TEAM TRADE with the main: Traded with Dee!
+    	17:21:53 TEAM TRADE with the main: Traded with Dee!
+
+#1798335133012 o_oFlame3 OK in 0.00s
+o_oFlame3	pets{215} slots=6 teams{4} arriving{0} maxOwned=270 teamsMax=6 equipped{6} discovered{38}
+   pets on	nil	nil	msg	nil	money	Money=$3.693Dc
+    	19:17:06 TEAM TRADE with trashgame6o9: got 1, gave 0
+    	19:16:48 TEAM FUSE: 3 Nebula Seahorse -> Big Nebula Seahorse (copies from the team)
+    	19:16:44 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+    	19:16:33 TEAM TRADE with Lightning_God121: got 0, gave 1
+    	19:16:20 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+    	19:16:09 TEAM TRADE with FlamedYou2: got 1, gave 0
+    	19:15:50 TEAM FUSE: 3 Nebula Seahorse -> Big Nebula Seahorse (copies from the team)
+    	19:15:48 TEAM TRADE with Lightning_God121: got 1, gave 0
+    	19:15:23 TEAM TRADE with Lightning_God121: got 0, gave 1
