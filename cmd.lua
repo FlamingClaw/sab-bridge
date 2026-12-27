@@ -1,6 +1,7 @@
---id:1798335066323
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+--id:1798335073172
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local LP=game.Players.LocalPlayer local T,S=getgenv().SAB_TEAM,getgenv().SAB local d=S.PX.data() local I=S.PX.info() local n,tot={},0
+for id,p in pairs(d.pets or d.list or {}) do if type(p)=="table" then tot=tot+1 if (p.name or p.n)=="PolarBear" then local v=tostring(p.variant or p.v or "") n[v]=(n[v] or 0)+1 end end end
+local o={} for k,v in pairs(n) do o[#o+1]="'"..k.."'="..v end
+print(B.me,"pets",tot,"polar",table.concat(o," "),"money",tostring(S.S and S.S.money or LP:GetAttribute("Money") or LP:GetAttribute("Cash")),"inc",tostring(LP:GetAttribute("IncomePerSecond")),"goal",tostring(T.PETGOALS and "yes"))
+if B.me=="o_oFlame3" then local P=I.Pets.PolarBear local q={} for k,v in pairs(P or {}) do if type(v)=="table" then for a,b in pairs(v) do q[#q+1]=k.."."..a.."="..tostring(b) end else q[#q+1]=k.."="..tostring(v) end end print("  ",table.concat(q," ")) end
