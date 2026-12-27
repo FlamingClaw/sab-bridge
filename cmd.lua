@@ -1,6 +1,8 @@
---id:1798409107894
---to:o_oFlame3
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer
-for _,t in ipairs(T.DW_TIERS) do local n=0 for _ in pairs(t.keys) do n=n+1 end print(t.rar,t.secs,n) end
-for _,l in ipairs(T.log) do l=tostring(l) if l:find("DERBY") or l:find("Derby") then print("  ",l:sub(1,190)) end end
-for _,st in ipairs(getgenv().SAB.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" if not n:find("Fire") then local a={} for k,v in pairs(st:GetAttributes()) do a[#a+1]=k.."="..tostring(v):sub(1,30) end print(n,table.concat(a," ")) end end end
+--id:1798409115712
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local St=game:GetService("Stats") local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM local RS=game:GetService("RunService")
+local s,o=0,{} for _,t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do local ok,v=pcall(function() return St:GetMemoryUsageMbForTag(t) end) if ok and v then s=s+v if v>9 then o[#o+1]=t.Name.."="..math.floor(v) end end end
+local hmin,hmax=1e9,0 local t0=os.clock() while os.clock()-t0<20 do task.wait() local h=gcinfo() if h<hmin then hmin=h end if h>hmax then hmax=h end end
+local n=0 for _ in pairs(SAB.PF.unseen) do n=n+1 end
+local function cc(sig) local k=0 for _,c in ipairs(getconnections(sig)) do if c.Enabled~=false then k=k+1 end end return k end
+print(B.me,os.date("!%H:%M:%S",os.time()-21600),"tagSum",math.floor(s),"heap min/max MB",math.floor(hmin/1024),math.floor(hmax/1024),"inst",St.InstanceCount,"PG",#game.Players.LocalPlayer.PlayerGui:GetDescendants(),"RS",#game:GetService("ReplicatedStorage"):GetDescendants(),"ws",#workspace:GetDescendants(),"UI",#SAB.sg:GetDescendants(),"unseen",n,"Render",cc(RS.RenderStepped),"HB",cc(RS.Heartbeat),"errs",#(T.errs or {}),"tops",SAB.S.running,"hangs",tostring(SAB.S.hangs),"reload",tostring(T.fz.reloadAt)) print(" tags",table.concat(o," "))
