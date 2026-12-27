@@ -1,19 +1,29 @@
---id:1798407463653
---to:all
-local G=getgenv() local T,LP,S=G.SAB_TEAM,game.Players.LocalPlayer,G.SAB local RS=game.ReplicatedStorage
-local C,s=S.CFG,S.S
-local up=(os.time()-(T.bornAt or os.time()))/60
-print("=== "..B.me,os.date("%H:%M:%S"),"upmin",("%.1f"):format(up),"run",tostring(s.running),"status",tostring(s.reason),"| rolls",s.rolls,("%.1f/min"):format((s.rolls or 0)/math.max(1,(os.clock()-0)/60)),"bootAgo",math.floor((tick and os.clock() or 0)),"boot",tostring(s.boot))
-local o={} for _,k in ipairs({"bought","placed","collected","sold","gifts","crates","crateFails","placeFails","cashFails","sellFails","uiErrs","capMsg","noSellSpot","config","rejoining"}) do o[#o+1]=k.."="..tostring(s[k]) end print("S",table.concat(o," "),"lastCollectAgo",("%.0f"):format(os.clock()-(s.lastCollect or 0)))
-o={} for _,k in ipairs({"Collect","Every","SellJunk","NoWax","Crates","Rejoin","AutoStart","AutoRoll","AutoFuse","AutoBuild","Teams","TeamNormal","TeamFull","TeamGlaze","TeamWax","Lite","HideHud","NoRender","FpsCap","Calm","HideBases","HideMine","MemLimit","Help","HelpGuild","GuildXpBuy","Campfire","Ghost","GhostHelps","Quests","AutoIndex","Best","BestCrate","Shower","SnapGlaze","PetBuy","PetWish"}) do o[#o+1]=k.."="..tostring(C[k]) end print("CFG",table.concat(o," "))
-local function d(x) local r={} for k,v in pairs(x or {}) do if type(v)~="table" and type(v)~="function" and type(v)~="userdata" and #r<40 then r[#r+1]=tostring(k).."="..tostring(v):sub(1,70) end end table.sort(r) return table.concat(r," ") end
-for _,k in ipairs({"HX","TM","PF","QX","CF","IX","SH","CRATE","PX","CR"}) do print("C."..k,d(S[k]):sub(1,700)) end
-print("ERRS",#(T.errs or {}),tostring(T.errLast),"own",table.concat(T.hl.own or {}," ; "),"beatErr",tostring(T.beat.err),"hlErr",tostring(T.hlErr))
-local NR=G.SAB_NOROBUX or {} print("ROBUX n",tostring(NR.n),"last",tostring(NR.last),"err",tostring(NR.err))
-print("BRIDGE",d(G.SAB_BRIDGE):sub(1,300)) print("RATES",d(T.rates),"tickAgo",("%.1f"):format(os.clock()-(T.tickAt or 0)),tostring(T.stepName))
-local pg=LP.PlayerGui print("GUI MainGui",tostring(pg:FindFirstChild("MainGui") and pg.MainGui.Enabled),"memMB",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"players",#game.Players:GetPlayers(),"privId",tostring(game.PrivateServerId~=""),"rs3d",tostring(C.NoRender))
-local fr={} local n0=0 local c=game:GetService("RunService").Heartbeat:Connect(function() n0=n0+1 end) local r0=s.rolls local t0=os.clock() task.wait(20) c:Disconnect() print("FPS",("%.1f"):format(n0/(os.clock()-t0)),"rolls in 20s",(s.rolls or 0)-(r0 or 0))
-local ws=s.plot.WaxStations local L={} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end L[#L+1]=st.Name..":"..tostring(T.waxName(st)):gsub("Butter","")..(st:GetAttribute("PourLong") and "L" or "-")..h end end table.sort(L) print("ST",table.concat(L," "))
-local ok,lst=pcall(listfiles,"SAB") if ok then local f={} for _,x in ipairs(lst) do f[#f+1]=tostring(x):match("[^/\\]+$") end print("FILES",table.concat(f," "):sub(1,700)) end
-local ok2,h=pcall(readfile,"SAB/stats/"..T.me..".csv") if ok2 then local ls={} for l in h:gmatch("[^\n]+") do ls[#ls+1]=l end print("STATS n",#ls,"|",ls[#ls-100] or "","|",ls[#ls-6] or "","|",ls[#ls-1] or "","|",ls[#ls]) end
-if T.role=="main" then local ok3,h3=pcall(readfile,"SAB/team_health.txt") print(ok3 and h3) end
+--id:1798407524471
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local St=game:GetService("Stats") local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM local S,PF,U,CFG=SAB.S,SAB.PF,SAB.U,SAB.CFG
+local RS=game:GetService("RunService") local LP=game.Players.LocalPlayer local clk=os.clock
+local function tagsum() local s,o=0,{} for _,t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do local ok,v=pcall(function() return St:GetMemoryUsageMbForTag(t) end) if ok and v then s=s+v if v>20 then o[#o+1]=t.Name.."="..math.floor(v) end end end return s,table.concat(o," ") end
+local s,o=tagsum() print(B.me,"t",os.time(),"total",math.floor(St:GetTotalMemoryUsageMb()),"tagSum",math.floor(s),"heap",math.floor(gcinfo()/1024),"inst",St.InstanceCount) print(" tags",o)
+local function src(c) local x="?" pcall(function() x=debug.info(c.Function,"s") end) return tostring(x):match("([^%.]+)$") end
+local function cc(sig) local n,by=0,{} for _,c in ipairs(getconnections(sig)) do if c.Enabled~=false then n=n+1 local k=src(c) by[k]=(by[k] or 0)+1 end end return n,by.StateManager or 0,by.Spring or 0 end
+local a1,a2=cc(RS.RenderStepped) local b1,_,b3=cc(RS.PreRender)
+local where,add={},0
+local W=workspace local cs={}
+cs[1]=W.DescendantAdded:Connect(function(d) add=add+1 if add%7==0 then local p,ch=d,{} while p and p~=W do ch[#ch+1]=p.Name p=p.Parent end local k=table.concat({ch[#ch] or "",ch[#ch-1]==S.plot and "" or (ch[#ch-1]==(S.plot and S.plot.Name) and "MINE" or "other"),ch[#ch-2] or ""},"/") where[k]=(where[k] or 0)+7 end end)
+local P={a=0,b=0,c=0,d=0,n=0} local tR,tS,tP
+cs[2]=RS.PreRender:Connect(function() tR=clk() end) cs[3]=RS.PreSimulation:Connect(function() tS=clk() if tR then P.a=P.a+(tS-tR) P.n=P.n+1 end end)
+cs[4]=RS.PostSimulation:Connect(function() tP=clk() if tS then P.b=P.b+(tP-tS) end end) cs[5]=RS.Heartbeat:Connect(function() if tP then P.c=P.c+(clk()-tP) end end)
+local mem,t0,nx={},clk(),0 local pc,pn=nil,0 local files=0 local hb,hn=0,0
+while clk()-t0<50 do RS.Heartbeat:Wait() local pc2=T.peerCache and T.peerCache.at if pc2~=pc then pc=pc2 pn=pn+1 end hb=hb+St.HeartbeatTimeMs hn=hn+1 if clk()-t0>=nx then nx=nx+1 mem[#mem+1]=math.floor(St:GetTotalMemoryUsageMb()) end end
+for _,c in ipairs(cs) do c:Disconnect() end local el=clk()-t0
+print(" total each s",table.concat(mem," "))
+print((" phases ms: PreRender>PreSim %.2f | PreSim>PostSim %.2f | PostSim>Heartbeat %.2f | hbMs %.2f | peers() reads/min %.0f"):format(P.a/P.n*1000,P.b/P.n*1000,P.c/P.n*1000,hb/hn,pn*60/el))
+local z={} for k,v in pairs(where) do z[#z+1]={k,v} end table.sort(z,function(a,b) return a[2]>b[2] end) local q={} for i=1,8 do if z[i] then q[i]=z[i][1].."="..("%.0f/s"):format(z[i][2]/el) end end print(" wsAdd",("%.0f/s"):format(add/el),table.concat(q," "))
+local e1,e2=cc(RS.RenderStepped) local f1,_,f3=cc(RS.PreRender) print(" RenderStepped",a1.."->"..e1,"StateManager",a2.."->"..e2,"PreRender",b1.."->"..f1,"Spring",b3.."->"..f3)
+-- calibration: does HeartbeatTimeMs include resumed threads?
+local x={} for i=1,8 do task.wait() local t=clk() while clk()-t<0.006 do end RS.Heartbeat:Wait() RS.Heartbeat:Wait() x[#x+1]=("%.1f"):format(St.HeartbeatTimeMs) end print(" calib hbMs after 6ms busy",table.concat(x," "))
+-- how many files a peers() reads
+local ok,fs=pcall(listfiles,"SAB/team") local n,live=0,0 local names={} for _,f in ipairs(ok and fs or {}) do local nm=tostring(f):match("([^/\\]+)%.txt$") if nm and nm~=T.me and not nm:find("^trade_") and not nm:find("^given_") and nm~="owed" and not nm:find("^stall_") and not nm:find("^goislands_") and not nm:find("^gxp_on_") and nm~="econ" and nm~="si_known" then n=n+1 names[#names+1]=nm end end
+local t=clk() for _,nm in ipairs(names) do pcall(readfile,"SAB/team/"..nm..".txt") end print(" peers reads",n,("%.2f ms"):format((clk()-t)*1000),table.concat(names,","):sub(1,700))
+if B.me=="o_oFlame3" or B.me=="PINKYSAYSG" then for i=1,14 do if SAB.logAll[i] then print("  L",tostring(SAB.logAll[i]):sub(1,140)) end end for i=1,8 do if T.log[i] then print("  T",tostring(T.log[i]):sub(1,140)) end end end
+local ok2,br=pcall(listfiles,"SAB/bridge") print(" bridge folders",#(ok2 and br or {}),"SAB/bridge last",tostring(G.SAB_BRIDGE.last),"ran",G.SAB_BRIDGE.ran)
