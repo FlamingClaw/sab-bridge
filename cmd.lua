@@ -1,6 +1,3 @@
---id:1798338913410
---to:FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/18a6a2aad98c2e264b417dd63efaf2df2362f1c8/team.lua"))() end)
-local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+--id:1798339118467
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T,S=getgenv().SAB_TEAM,getgenv().SAB local e=T.role=="main" and T.econ or T.econRead() local w,sh={},{} for k in pairs(e and e.wanted or {}) do w[#w+1]=k end for n,x in pairs(e and e.short or {}) do for a,h in pairs(x) do sh[#sh+1]=n..":"..a..":"..h.H.."/"..h.B end end local on={} for n,x in pairs(S.CFG.Pets) do if x.b or x.w then on[#on+1]=n end end print(B.me,"v"..T.version,"farming:",table.concat(on,","),"| wanted",table.concat(w,","),"| short",table.concat(sh," "),"| wish:",tostring(S.PX.wishMsg):sub(1,60),"| moves",tostring(T.pet.msg)) if T.role=="main" then print("  goal",T.goalText()) end
