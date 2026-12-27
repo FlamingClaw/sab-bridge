@@ -740,3 +740,15 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Facts: a helped Legendary = 43 points (36 + 3 stack + 4 rare); the 600 s minimum uses the base time; main station ~7.7/min, alt ~5; glaze chance per finish on the main 25 of 71; #1 needs ~575-710/min average.
 - Open (asked): regular Polar Bear per alt (+15% wax speed, est. +35/min now, +70 when full; $6B in-game; needs an adopt/keep exception); main to 16 Derby stations once ~80% glazed.
 - Standings 16:58: BXLeir183 590,468; Midnight Meadows 560,084; L0CKED IN 477,537; Dawg 474,927 (~455/min, 265 before the split).
+
+## Dec 26 19:30-20:26 - team v115-v117: Huge Polar Bears, no campfire, guild-wide pets, idle stations lent to Legendaries
+- User 19:30: Polar Bears for the alts, HUGE, fused on the main; alts skip the campfire, the main only if worth it (my call: not - nobody goes while the share runs, T.campSkip). 19:42: any pets needed may be farmed, but ALWAYS the Huge version. 19:44: use guild-wide pets well; priority Derby, while the main gets its best butters and glazes. 19:44: check a bit more often and fix what is wrong.
+- Live: v117, SHA 7ab6bec (20:14). PETGOALS.PolarBear = 1 on every account: 0 -> 6 Huge in ~50 min (wish x5; each pen Bear can be adopted by all six). Copies no longer count against the main's pet room. PETKEEP: Huge Boba, Huge Capybara never auto-sold.
+- T.shortBonus: wax speed counts for the teams worn (12 stations 1.2, 24: 2). Main farm team: Whale, Eagle, 2 Capybara, Bear + Kitsune (finds short) or Snail (stations full).
+- Shared pets: only the best of a kind counts. Givers: Lightning Elephant, PINKYSAYSG Goldfish, Trashgame6o9o Swan; second givers once THEIR stack is full (T.SOCIALFULL): FlamedYou2 Elephant, trashgame6o9 Swan.
+- T.flexExtra (v117): with the faster waxes best butters are found slower (alts ~0.44% of rolls, ~9.5/h) than finished (~11/h): 7 of 14 best stations stood empty on the main, 2-5 on alts. Idle ones wax Legendaries, 2 stay free (main 3; main never above 18). T.findsShort switches Snail <-> luck pets, at most every 15 min. D.base = the file's number, D.n = with the lent ones. Off: SAB_TEAM_FLEX=false.
+- Dead ends: PetSlotEarned ("discover 10 pets") is never granted (all have 20+, false); pet index rows only give cash (main has them).
+- Potions are no longer kept for the campfire while the share runs (used at >= 80% best).
+- Pace 19:48-20:26: Dawg ~900/min, BXLeir183 598, Midnight Meadows 547, L0CKED IN 241. Global 20:25:53: 721,273 / 676,030 / Dawg 620,584 (race 622,978) / 540,163 / 487,709.
+- 18:00 reset went through: wrap 300/300 on all six, guild quests all done.
+- Open: main to 16 Derby stations once ~80% glazed (lending covers part of it).

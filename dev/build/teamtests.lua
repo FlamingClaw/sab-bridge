@@ -134,7 +134,7 @@ function HttpService.JSONEncode() return "{}" end
 PETINFO = { Rarities = { "Common", "Rare", "Epic", "Legendary", "Mythic", "Exotic", "Cosmic" }, Pets = {
   Kangaroo = { rarity = "Rare", price = 22e6 }, Goat = { rarity = "Epic", price = 55e7 }, Capybara = { rarity = "Epic", price = 35e7 },
   BobaAxolotl = { rarity = "Legendary", price = 7e9 }, Unicorn = { rarity = "Mythic", price = 8e10 }, Kitsune = { rarity = "Mythic", price = 16e10 },
-  Parrot = { rarity = "Mythic", price = 14e10 }, Eagle = { rarity = "Exotic", price = 3e14 }, Snail = { rarity = "Exotic", price = 22e13 }, StarWhale = { rarity = "Cosmic", price = 9e17 }, NebulaSeahorse = { rarity = "Cosmic", price = 1e18 } } }
+  Parrot = { rarity = "Mythic", price = 14e10 }, Eagle = { rarity = "Exotic", price = 3e14 }, Snail = { rarity = "Exotic", price = 22e13 }, StarWhale = { rarity = "Cosmic", price = 9e17 }, PolarBear = { rarity = "Legendary", price = 6e9 }, NebulaSeahorse = { rarity = "Cosmic", price = 1e18 } } }
 -- one world per test
 local SI = {
   SushiButter = { rarity = "Dotonbori", price = 1e18, income = 16 },
@@ -918,7 +918,7 @@ S.econ_sells_low_spares = function()
   local W = world({ me = "o_oFlame3",
     myPets = mainPets({ P("k1", "Kangaroo", "Huge"), P("k2", "Kangaroo", "Huge"), P("k3", "Kangaroo", "Huge"), P("k4", "Kangaroo", "Huge"), P("k5", "Kangaroo", "Big"),
       P("g1", "Goat", "Huge"), P("g2", "Goat", "Huge"), P("g3", "Goat", "Big"), P("g4", "Goat", "Big"), P("g5", "Goat", "Big"), P("g6", "Goat", "Big"),
-      P("e1", "Eagle", "Big") }, { { name = "full", pets = { "k1", "g1", "g2" } } }),
+      P("pb", "PolarBear", "Huge"), P("e1", "Eagle", "Big") }, { { name = "full", pets = { "k1", "g1", "g2" } } }),
     goals = { Kangaroo = { [""] = 0, Big = 0, Huge = 1 }, Goat = { [""] = 0, Big = 0, Huge = 2 } }, mainstock = {},
     peers = { { name = "PINKYSAYSG", goal = "Goat:0/0/2", pets = 3, petsJson = petsJ({ { "a1", "Kangaroo" }, { "a2", "Goat", "Huge" }, { "a3", "Goat", "Huge" } }, { { "a2", "a3" } }) } } })
   local e = W.T.econCompute()
@@ -977,7 +977,7 @@ S.econ_low_first = function()
   expect(e.wanted.Kitsune and e.lowFirst, "a Mythic short: it is wanted, low first on")
   local hi = 0 for n in pairs(e.wanted) do if W.T.isHigh and W.T.isHigh(n) then hi = hi + 1 end end
   expect(not e.wanted.Goldfish and not e.wanted.StarWhale and not e.wanted.Eagle, "no Exotic / Cosmic wanted meanwhile")
-  local W2 = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge"), P("e1", "Eagle", "Big") }, { { name = "farm", pets = { "t1" } } }),
+  local W2 = world({ me = "o_oFlame3", myPets = mainPets({ P("t1", "Kitsune", "Huge"), P("pb", "PolarBear", "Huge"), P("e1", "Eagle", "Big") }, { { name = "farm", pets = { "t1" } } }),
     goals = { Kitsune = { [""] = 0, Big = 0, Huge = 1 } }, mainstock = {} })
   local e2 = W2.T.econCompute()
   local wl, sl = {}, {} for n in pairs(e2.wanted) do wl[#wl + 1] = n end for n in pairs(e2.short) do sl[#sl + 1] = n end
@@ -4875,7 +4875,7 @@ end)
 -- v113 (the user, Dec 26 15:18): a fixed share of the stations waxes for Derby points on all six, full stack or not
 S.v113_share = dw(function()
   local cfg = "alt=12 main=6 altfull=18 mainfull=12 until="
-  local function mk(o, c) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD = nil FS["SAB/team_derbyshare.txt"] = (c or cfg) .. (TIME + 36000) W.T.ds.at = -1e9 return W end
+  local function mk(o, c) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD, GENV.SAB_TEAM_FLEX = nil, false FS["SAB/team_derbyshare.txt"] = (c or cfg) .. (TIME + 36000) W.T.ds.at = -1e9 return W end
   local function mt(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.Players.LocalPlayer:GetAttribute("SquishyEquipped")) end
   local short = stackOf(10, "CroissantButter")
   local noRoom = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 0, fill = 20 } }
@@ -4949,7 +4949,7 @@ end)
 
 -- the review of v113: nothing sold, no hands locked
 S.v113_review = dw(function()
-  local function mk(o) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD = nil FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 altfull=18 mainfull=12 until=" .. (TIME + 36000) W.T.ds.at = -1e9 return W end
+  local function mk(o) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD, GENV.SAB_TEAM_FLEX = nil, false FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 altfull=18 mainfull=12 until=" .. (TIME + 36000) W.T.ds.at = -1e9 return W end
   local function mt(W, s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) W.T.mainTick() W.T.derbyWax(W.CFG, W.me:GetAttribute("SquishyEquipped")) end
   local function st(W, k) local C = W.CFG
     local tgt = C.Targets[k] or (C.AutoIndex and W.SAB.IX.need and W.SAB.IX.need[k])
@@ -4980,9 +4980,9 @@ end)
 -- (the review's 8-hour run: 24 best ones at the start; how many wax for points, how many stations stand empty, none sold)
 S.v113_share_sim = dw(function()
   local short = stackOf(10, "CroissantButter")
-  local function run(role, peers, pBest, seed)
+  local function run(role, peers, pBest, seed, flex)
     math.randomseed(seed)
-    local W = dwAlt({ me = role == "main" and "o_oFlame3" or nil, busy = 0, stack = short, peers = peers }) GENV.SAB_TEAM_ALTHOLD = nil
+    local W = dwAlt({ me = role == "main" and "o_oFlame3" or nil, busy = 0, stack = short, peers = peers }) GENV.SAB_TEAM_ALTHOLD = nil if not flex then GENV.SAB_TEAM_FLEX = false end
     FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 until=" .. (TIME + 1e6) W.T.ds.at = -1e9
     local ws, C, T, fin, id = dwStations(W), W.CFG, W.T, {}, 0
     for i = 1, 24 do dwPut(ws, "CroissantButter", "c" .. i) fin[i] = CLOCK + i * 1125 end
@@ -5013,12 +5013,21 @@ S.v113_share_sim = dw(function()
     end
     local want, what = role == "main" and 6 or 12, ("%s, best %.3f%s"):format(role, pBest, (peers[2] and peers[2].free or 0) > 0 and ", an alt with room" or "")
     expect(sold == 0, what .. ": no best one sold (" .. sold .. ")")
+    if flex then return waxed, legT / n, empT / n end
     expect(maxl <= want and legT / n >= want - 1.5, ("%s: %.1f of %d for points, never more (%d)"):format(what, legT / n, want, maxl))
     expect(waxed > 0 and empT / n < (pBest < 0.01 and 20 or 2), ("%s: %d best ones waxed, %.1f stations empty"):format(what, waxed, empT / n))
+    return waxed, legT / n, empT / n
   end
   local nr = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 0, fill = 20 } }
   local ar = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 }, { name = "PINKYSAYSG", free = 3, fill = 20 } }
   for _, p in ipairs({ 0.002, 0.02 }) do run("alt", nr, p, 1) run("alt", ar, p, 1) run("main", { { name = "FlamedYou2", free = 0, fill = 20 } }, p, 1) end
+  -- v117: the same with idle stations lent out: more for points, none of the best ones lost, few stations empty
+  for _, x in ipairs({ { "alt", nr }, { "main", { { name = "FlamedYou2", free = 0, fill = 20 } } } }) do
+    local w0, l0, w1, l1, e1 = 0, 0, 0, 0, 0
+    for seed = 1, 4 do local a, b = run(x[1], x[2], 0.0004, seed) w0, l0 = w0 + a, l0 + b local c, d, e = run(x[1], x[2], 0.0004, seed, true) w1, l1, e1 = w1 + c, l1 + d, e1 + e end
+    expect(l1 > l0 + 4 and w1 >= w0 * 0.85 and e1 / 4 < 5, ("%s lending: %.1f -> %.1f for points, %d -> %d best ones waxed, %.1f empty"):format(x[1], l0 / 4, l1 / 4, w0, w1, e1 / 4))
+    print(("SIM %s lending: %.1f -> %.1f for points, %d -> %d best ones waxed, %.1f empty"):format(x[1], l0 / 4, l1 / 4, w0, w1, e1 / 4))
+  end
 end)
 
 -- v114 (the user, Dec 26 16:13)
@@ -5083,7 +5092,7 @@ S.v114_headstart_not_shared = function()
 end
 local function snailFU() -- the game's numbers (Huge), the shared ones as FU.stats gives them
   local V = { StarWhale = { "rollSpeed", 0.6125 }, Capybara = { "income", 0.35 }, Kitsune = { "luck", 4 }, Eagle = { "newFind", 1.75 },
-    Elephant = { "socialWax", 0.35 }, Swan = { "socialIncome", 0.35 }, Goldfish = { "socialLuck", 4 }, Snail = { "longWax", 0.35 } }
+    Elephant = { "socialWax", 0.35 }, Swan = { "socialIncome", 0.35 }, Goldfish = { "socialLuck", 4 }, Snail = { "longWax", 0.35 }, PolarBear = { "waxSpeed", 0.2625 } }
   local FU = { shared = {} }
   FU.caps = function() return { rollSpeed = 0.4, income = 0.5, luck = 3, newFind = 2, longWax = 0.3, waxSpeed = 0.25 } end
   FU.hcaps = function() return { rollSpeed = 0.5, income = 0.6, luck = 4, newFind = 2.5, longWax = 0.4, waxSpeed = 0.3 } end
@@ -5099,7 +5108,7 @@ local function snailFU() -- the game's numbers (Huge), the shared ones as FU.sta
     end
     return st, soc, hk, cos
   end
-  FU.names = {} for n in pairs(V) do FU.names[#FU.names + 1] = n end table.sort(FU.names)
+  FU.names = {} for n in pairs(V) do if n ~= "PolarBear" then FU.names[#FU.names + 1] = n end end table.sort(FU.names)
   return FU
 end
 local function best3(W, FU) -- the best three, two of a kind at most
@@ -5146,14 +5155,14 @@ S.v114_snail_main = dw(function()
   W.T.derbyHooks()
   local sn = { { name = "Snail", variant = "Huge" } }
   W.T.dw.share, W.T.dw.on = true, true
-  expect(math.abs(FU.score("farm", sn) - 1 - 0.6 * math.log(1.35)) < 1e-9, "the main's farm team: the Snail counts")
+  expect(math.abs(FU.score("farm", sn) - FU.score("farm", {}) - 0.6 * math.log(1.35)) < 1e-9, "the main's farm team: the Snail counts")
   expect(FU.score("glaze", sn) == 1 and FU.score("wax", sn) == 1, "not its glaze and wax teams")
   FU.dreaming = true expect(FU.score("farm", sn) == 1, "not the plan of pets to own") FU.dreaming = nil
   W.T.dw.share = nil expect(FU.score("farm", sn) == 1, "no share: as before")
 end)
 
 S.v114_review = dw(function()
-  local function mk(o) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD = nil FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 altfull=24 mainfull=12 FlamedYou2full=20 until=" .. (TIME + 360000) W.T.ds.at = -1e9 return W end
+  local function mk(o) local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD, GENV.SAB_TEAM_FLEX = nil, false FS["SAB/team_derbyshare.txt"] = "alt=12 main=6 altfull=24 mainfull=12 FlamedYou2full=20 until=" .. (TIME + 360000) W.T.ds.at = -1e9 return W end
   local room = { { name = "o_oFlame3", role = "main", free = 2, fill = 150 } }
   local R = mk({ me = "PINKYSAYSG", busy = 24, peers = room }) R.tasks = { { kind = "rare", goal = 5, progress = 0, desc = "Stack 5 Bakery butters or rarer" } } R.T.clan.at = -1e9
   dwTick(R) dwTick(R, 31) R.T.questSlots()
@@ -5173,6 +5182,123 @@ S.v114_review = dw(function()
   expect(N.T.snailOn(), "3 long waxes: Snail") dwClear(st[1]) CLOCK = CLOCK + 21 expect(N.T.snailOn(), "2: still on") dwClear(st[2]) CLOCK = CLOCK + 21 expect(not N.T.snailOn(), "1: off")
   FS["SAB/team_derbyshare.txt"] = nil
 end)
+
+-- v115 (the user, Dec 26 19:30): a Huge Polar Bear for every alt, fused on the main; no campfire while the share runs
+S.v115_polar_factory = function()
+  expect(world({ me = "PINKYSAYSG" }).T.goalText():find("PolarBear:0/0/1", 1, true), "every alt asks for one Huge")
+  expect(world({ me = "o_oFlame3" }).T.goalText():find("PolarBear:0/0/1", 1, true), "the main too (v116)")
+  local G = "NebulaSeahorse:0/0/0;PolarBear:0/0/1"
+  local cp = {} for i = 1, 4 do cp[i] = { "c" .. i, "PolarBear" } end
+  local W = world({ me = "o_oFlame3", myPets = mainPets({}), peers = { goalAlt(bigAlt("FlamedYou2", 10, cp), G), goalAlt(bigAlt("PINKYSAYSG", 10), G) } })
+  W.T.econ = W.T.econCompute()
+  expect(W.T.econ.wanted.PolarBear, "copies wanted")
+  expect(#(W.T.econ.move.FlamedYou2 or {}) == 4 and not next(W.T.econ.sell), "an alt's copies go to the main, none sold")
+  local l = { P("m0", "PolarBear", "Huge") } for i = 1, 9 do l[i + 1] = P("m" .. i, "PolarBear") end
+  local F = world({ me = "o_oFlame3", myPets = mainPets(l), peers = { goalAlt(bigAlt("FlamedYou2", 10), G) } })
+  F.T.econ = F.T.econCompute()
+  expect(not F.T.econ.wanted.PolarBear and F.T.mainFuse(), "9 on the main: enough, fused")
+  local H = world({ me = "o_oFlame3", myPets = mainPets({ P("h0", "PolarBear", "Huge"), P("h1", "PolarBear", "Huge") }), peers = { goalAlt(bigAlt("FlamedYou2", 10), G), goalAlt(bigAlt("PINKYSAYSG", 10, { { "p1", "PolarBear", "Huge" } }), G) } })
+  H.T.econ = H.T.econCompute()
+  local d = H.T.designate(H.T.inventory(H.myPets), {}) local to for _, x in ipairs(d) do if x.name == "PolarBear" then to = x.alt end end
+  expect(to == "FlamedYou2", "the Huge goes to the alt without one (" .. tostring(to) .. ")")
+  expect(not next(H.T.econ.sell), "and none is sold")
+end
+S.v115_polar_worn = dw(function()
+  local function team(me, n, best, own)
+    local W = dwAlt({ me = me, busy = 0 })
+    for i = 1, best do dwPut(dwStations(W), "CroissantButter", "b" .. i) end
+    W.T.dw.share, W.T.dw.on, W.T.dw.n, W.T.lm.at = true, true, n, -1e9
+    local FU = snailFU() table.insert(FU.names, "PolarBear") table.sort(FU.names)
+    for k, v in pairs({ socialIncome = 0.35, socialWax = 0.35, socialLuck = 4 }) do if k ~= own then FU.shared[k] = v end end
+    return best3(W, FU)
+  end
+  local t = team("FlamedYou2", 12, 12) expect(t:find("PolarBear") and t:find("StarWhale"), "filling: Polar Bear and Star Whale (" .. t .. ")")
+  t = team("FlamedYou2", 24, 0) expect(t:find("PolarBear") and t:find("StarWhale"), "all in: the same (" .. t .. ")")
+  t = team("PINKYSAYSG", 24, 0, "socialLuck") expect(t == "Goldfish+PolarBear+StarWhale", "a giver keeps its shared pet (" .. t .. ")")
+end)
+S.v115_no_campfire = dw(function()
+  local W = dwAlt({ me = "PINKYSAYSG", busy = 24 })
+  expect(W.T.campSkip() == false, "no share: the campfire as ever")
+  FS["SAB/team_derbyshare.txt"] = "alt=12 main=10 altfull=24 mainfull=12 until=" .. (TIME + 36000) W.T.ds.at = -1e9
+  expect(W.T.campSkip() == true, "share on: nobody goes")
+  W.SAB.CF.due = function() return true end W.SAB.CF._origDue = nil
+  GENV.SAB_TEAM_CAMPSKIP = false expect(W.T.campSkip() == false, "off switch") GENV.SAB_TEAM_CAMPSKIP = nil
+  TIME = TIME + 36001 W.T.ds.at = -1e9 expect(W.T.campSkip() == false, "the share over: back to the campfire")
+  -- the potions kept for the fire are used without it
+  local M = dwAlt({ me = "o_oFlame3", busy = 24 }) M.me:SetAttribute("SavedBoosts", "potion:30:2=2") M.T.tierSoon = function() return false end
+  M.T.fill.best, M.T.fill.cap = 147, 150
+  expect(M.T.boostPick(TIME) == nil, "no share, no fire: the potion is kept")
+  FS["SAB/team_derbyshare.txt"] = "alt=12 main=10 until=" .. (TIME + 36000) M.T.ds.at = -1e9
+  local b = M.T.boostPick(TIME) expect(b and b.kind == "potion", "share on and the stack 80% best: used")
+  M.T.fill.best = 50 expect(M.T.boostPick(TIME) == nil, "a poor stack: kept")
+  FS["SAB/team_derbyshare.txt"] = nil
+end)
+
+S.v116_second_givers = dw(function()
+  local function mk(me, full) local W = dwAlt({ me = me, busy = 24 }) W.T.full, W.T.dw.share, W.T.dw.on, W.T.dw.n = full, true, true, 24 return W end
+  expect(mk("FlamedYou2", true).T.socialWant() == "Elephant" and mk("trashgame6o9", true).T.socialWant() == "Swan", "full: second givers")
+  expect(mk("FlamedYou2", false).T.socialWant() == nil, "still filling: its own Snail")
+  expect(mk("Lightning_God121", true).T.socialWant() == "Elephant" and mk("PINKYSAYSG", false).T.socialWant() == "Goldfish", "the first givers as ever")
+  local W = mk("FlamedYou2", true) W.T.dw.share = false expect(W.T.socialWant() == nil, "no share: as before")
+  W = mk("FlamedYou2", true) GENV.SAB_TEAM_SOCIAL2 = false expect(W.T.socialWant() == nil, "off switch") GENV.SAB_TEAM_SOCIAL2 = nil
+  for i = 1, 4 do dwPut(dwStations(W), "CroissantButter", "b" .. i) end W.T.lm.at = -1e9
+  local FU = snailFU() table.insert(FU.names, "PolarBear") table.sort(FU.names) FU.shared = { socialIncome = 0.35, socialWax = 0.35, socialLuck = 4 }
+  local t = best3(W, FU) expect(t == "Elephant+PolarBear+StarWhale", "FlamedYou2 full wears Whale, Bear and Elephant (" .. t .. ")")
+end)
+S.v116_main_team = dw(function()
+  local W = dwAlt({ me = "o_oFlame3", busy = 0 })
+  for i = 1, 12 do dwPut(dwStations(W), "CroissantButter", "b" .. i) end
+  local FU, F2 = W.SAB.FU, snailFU()
+  FU.caps, FU.hcaps, FU.cosmic, FU.stats = F2.caps, F2.hcaps, F2.cosmic, F2.stats
+  F2.shared = { socialIncome = 0.35, socialWax = 0.35, socialLuck = 4 }
+  -- (CHURN's farm score)
+  FU.score = function(role, list) local cap, soc = W.T.capOf(FU, list) return math.log(1 + cap("income")) + 0.7 * math.log((1 + cap("luck") + (soc.socialLuck or 0)) * (1 + cap("newFind")) * (1 + cap("rollSpeed"))) + 0.1 * math.log(1 + cap("waxSpeed") + cap("longWax")) end
+  W.SAB.CF.due = function() end FU._origScore = nil
+  W.T.derbyHooks()
+  W.T.dw.share, W.T.dw.on, W.T.dw.n, W.T.lm.at = true, true, 12, -1e9
+  local function sc(...) local l = {} for _, n in ipairs({ "StarWhale", "Eagle", "Capybara", "Snail", ... }) do l[#l + 1] = { name = n, variant = "Huge" } end return FU.score("farm", l) end
+  local best = sc("Capybara", "PolarBear")
+  expect(best > sc("Capybara", "Kitsune") and best > sc("Kitsune", "PolarBear"), "the Bear for the Kitsune, both income pets stay")
+  W.T.dw.share = false expect(sc("Capybara", "Kitsune") > sc("Capybara", "PolarBear"), "no share: the Kitsune as ever")
+end)
+
+S.v117_flex = dw(function()
+  local short = stackOf(10, "CroissantButter")
+  local function mk(o, nBest, nLeg) o.stack = o.stack or short o.busy = 0
+    local W = dwAlt(o) GENV.SAB_TEAM_ALTHOLD = nil FS["SAB/team_derbyshare.txt"] = "alt=12 main=10 altfull=24 mainfull=12 FlamedYou2full=20 until=" .. (TIME + 360000) W.T.ds.at = -1e9
+    local ws = dwStations(W) for _, x in ipairs(ws:GetChildren()) do dwClear(x) end
+    for i = 1, nBest do dwPut(ws, "CroissantButter", "b" .. i) end for i = 1, nLeg do dwPut(ws, "SpicyButter", "l" .. i) end return W, ws end
+  local noRoom = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 } }
+  local A = mk({ me = "PINKYSAYSG", peers = noRoom }, 7, 12) dwTick(A) dwTick(A, 6)
+  expect(A.T.dw.n == 15 and A.T.fx.idle == 5, "5 idle ones: 3 borrowed (" .. A.T.dw.n .. ", idle " .. A.T.fx.idle .. ")")
+  expect(dwTargets(A) and A.CFG.Targets.croissant and A.CFG.WaxOk.croissant and (A.T.freeStations()) == 2, "2 stay free for the best ones (" .. (A.T.freeStations()) .. ")")
+  dwTick(A, 6) expect(A.T.dw.n == 15 and A.T.dw.base == 12, "the same the next tick, nothing adds up")
+  local B, ws = mk({ me = "PINKYSAYSG", peers = noRoom }, 9, 15) dwTick(B) dwTick(B, 6)
+  expect(B.T.dw.n == 13 and dwNone(B), "best ones came: no new Legendary on borrowed stations (" .. B.T.dw.n .. ")")
+  local n = 0 for _, x in ipairs(ws:GetChildren()) do if n < 3 and tostring(x:GetAttribute("PourId")):sub(1, 1) == "l" then dwClear(x) n = n + 1 end end
+  dwTick(B, 6) expect(B.CFG.WaxOk.croissant and (B.T.freeStations()) == 2, "the ones that finish go back to the best (" .. (B.T.freeStations()) .. ")")
+  local C = mk({ me = "PINKYSAYSG", peers = noRoom }, 12, 12) dwTick(C) dwTick(C, 6) expect(C.T.dw.n == 12, "no idle ones: the plain split")
+  GENV.SAB_TEAM_FLEX = false local D = mk({ me = "PINKYSAYSG", peers = noRoom }, 7, 12) GENV.SAB_TEAM_FLEX = false dwTick(D) dwTick(D, 6) expect(D.T.dw.n == 12, "off switch") GENV.SAB_TEAM_FLEX = nil
+  -- the main: three stay free, never more than 18
+  local M = mk({ me = "o_oFlame3", peers = { { name = "FlamedYou2", free = 0, fill = 20 } } }, 7, 10)
+  for _ = 1, 2 do CLOCK = CLOCK + 6 M.T.mainTick() M.T.derbyWax(M.CFG, nil) end
+  expect(M.T.dw.n == 14 and (M.T.freeStations()) == 3 and M.CFG.WaxOk.croissant, "main 14, 3 free (" .. M.T.dw.n .. "/" .. (M.T.freeStations()) .. ")")
+  local M2 = mk({ me = "o_oFlame3", peers = { { name = "FlamedYou2", free = 0, fill = 20 } } }, 0, 10)
+  for _ = 1, 2 do CLOCK = CLOCK + 6 M2.T.mainTick() M2.T.derbyWax(M2.CFG, nil) end
+  expect(M2.T.dw.n == 18, "main with none waxing: 6 stay for glazes (" .. M2.T.dw.n .. ")")
+  -- pets: luck while finds are short, the Snail again when the stations are full
+  local P, ps = mk({ me = "FlamedYou2", peers = noRoom }, 7, 12) dwTick(P) dwTick(P, 6)
+  expect(P.T.findsShort() and not P.T.snailOn(), "finds short: no Snail")
+  for i = 1, 5 do dwPut(ps, "CroissantButter", "x" .. i) end dwTick(P, 6) expect(P.T.findsShort(), "not flipped at once")
+  dwTick(P, 901) P.T.lm.at = -1e9 expect(not P.T.findsShort() and P.T.snailOn(), "after 15 min with full stations: the Snail")
+  FS["SAB/team_derbyshare.txt"] = nil
+end)
+S.v117_polar_room = function()
+  local l = {} for i = 1, 5 do l[i] = P("p" .. i, "PolarBear") end l[6] = P("e", "Eagle", "Huge")
+  local W = world({ me = "o_oFlame3", myPets = mainPets({}) })
+  local a = W.T.mainRoomOf({ pets = { l[6] } }) local b = W.T.mainRoomOf({ pets = l })
+  expect(a == b, "Polar Bear copies push nothing out of the main (" .. a .. "/" .. b .. ")")
+end
 
 -- run
 local names = {}
