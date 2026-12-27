@@ -1,0 +1,14 @@
+#1798408653630 FlamedYou2 ERROR in 0.00s
+ERROR: cmd1798408653630:6: attempt to call a string value
+loadstring:471
+cmd1798408653630:6
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798408653630 o_oFlame3 ERROR in 0.00s
+ERROR: cmd1798408653630:6: attempt to call a string value
+loadstring:471
+cmd1798408653630:6
+loadstring:471
+loadstring:471 function runCmd
