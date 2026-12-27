@@ -1,4 +1,4 @@
---id:1798335499157
+--id:1798336079632
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local d=S.PX.data() local n={} local w=false local eq={} for _,x in ipairs(d.equipped or {}) do eq[tostring(x)]=true end
 for _,p in ipairs(d.pets or {}) do if p.name=="PolarBear" then local v=p.variant or "" n[v]=(n[v] or 0)+1 if eq[tostring(p.id)] then w=true end end end
