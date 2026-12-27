@@ -1,0 +1,27 @@
+#1798409107894 o_oFlame3 OK in 0.00s
+Legendary	1875	6
+Mythic	3200	7
+Celestial	5400	5
+Divine	9000	5
+Dream	12600	5
+Sugar Rush	16200	5
+Picnic	19800	5
+Night Market	23400	5
+Bakery	27000	5
+Carnival	30600	5
+Cat Cafe	34200	5
+Sleepover	37800	5
+  	15:59:42 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	16:01:18 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+MozzarellaButter	PourFull=true HasSquishy=true PourOwner=471277440 PourId=d0794caedd17 Helpers=8024437793,5507762954,48934044 PourEnd=1798409181.6601903 Unlocked=true PourLong=true
+CottonCandyButter	PourFull=true HasSquishy=true PourOwner=471277440 PourId=a28beed0c1c7 Helpers=720728579,4893404409,550776295 PourEnd=1798409168.333091 Unlocked=true PourLong=true
+MatchaButter	PourFull=true HasSquishy=true PourOwner=471277440 PourId=b331d8d34269 Helpers=8024437793,4893404409,55077629 PourEnd=1798409202.771302 Unlocked=true PourLong=true
+RoyalButter	PourFull=true HasSquishy=true PourOwner=471277440 PourId=1d28ec74a369 Helpers=8027318236,720728579,489340440 PourEnd=1798409195.7713017 Unlocked=true PourLong=true
+MatchaButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=5507762954,8027318236,80244377 PourEnd=1798409598.2117121 PourLong=true PourId=d550670400c0
+IcecreamButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=720728579,8027318236,550776295 PourEnd=1798409140.1827426 PourLong=true PourId=909aff1f0fb2
+MozzarellaButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=8027318236,720728579,802443779 PourEnd=1798409594.1325045 PourLong=true PourId=1797bcf75025
+RoyalButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=5507762954,720728579,802443779 PourEnd=1798409182.671559 PourLong=true PourId=f87b51f2d2fb
+BobaButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=720728579,4893404409,802443779 PourEnd=1798409604.3701282 PourLong=true PourId=8a5374af9d9c
+MochiButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=720728579,8027318236,802443779 PourEnd=1798409285.6231534 PourLong=true PourId=43cf8083d3ff
+IcecreamButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=720728579,8024437793,489340440 PourEnd=1798409627.8083384 PourLong=true PourId=9a5806adbe57
+MochiButter	PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true HasSquishy=true Helpers=720728579,4893404409,802443779 PourEnd=1798409210.7713017 PourLong=true PourId=9ee74cb44790
