@@ -765,3 +765,4 @@ User: "check absolutely all the functionality ... make the looks of it better ..
 - bridge.lua: a 401/404 at the hello no longer ends it.
 - Tests: farm 974, team 1283. Live check: dev/uiview/dump.lua + render.py; dev/probes/ui_function_check.lua, quick_check.lua.
 - Open: relaxed mode until Fri Jan 1 20:00 (asked 15:22, no answer); 10,086 Guild Points wait for level 16 (Luck 3 for 12,000 is allowed now); on update day the main starts no new glaze waxes until the first new butter has waxed.
+- 17:45, the user: "Keep the farm as it is ... go offline and come online sometimes js to do guild quests ... leave the settings as they are. Only thing u should do is check that everything is doing well". No relaxed mode. All six healthy at 17:46 (6/6 guild quests, 5/5 event quests, 0 problems, 31-39 rolls/min). One check a day after the 18:00 reset.
