@@ -1,0 +1,36 @@
+#1798336079632 FlamedYou2 OK in 0.00s
+FlamedYou2	19:48:04	v115	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Snail, Huge StarWhale,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (79/100 pets)	| wish:	running: Polar Bear x5 9m
+    	19:43:51 TEAM TRADE with the main: Traded with Dee!
+    	19:44:16 TEAM TRADE with the main: Traded with Dee!
+    	19:44:40 TEAM TRADE with the main: Traded with Dee!
+    	19:45:05 TEAM TRADE with the main: Traded with Dee!
+
+#1798336079632 Lightning_God121 OK in 0.00s
+Lightning_God121	19:48:04	v115	run	true	polar	1	Big	0	Huge	0	worn	false	| wanted	PolarBear	tick	true	true	|	Huge Goat, Huge Goat, Huge Triceratops	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (88/100 pets)	| wish:	running: Polar Bear x5 9m
+    	19:45:33 TEAM TRADE with the main: Traded with Dee!
+    	19:47:05 TEAM TRADE with the main: Traded with Dee!
+
+#1798336079632 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	19:48:05	v115	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Goldfish, Huge StarWhale,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (68/100 pets)	| wish:	running: Polar Bear x5 9m
+    	19:46:18 TEAM TRADE with the main: Traded with Dee!
+
+#1798336079632 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	19:48:04	v115	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge StarWhale, Huge Swan,  PolarBear	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (74/100 pets)	| wish:	running: Polar Bear x5 9m
+    	19:45:57 TEAM TRADE with the main: Traded with Dee!
+
+#1798336079632 o_oFlame3 OK in 0.00s
+o_oFlame3	19:48:05	v115	run	true	polar	1	Big	2	Huge	0	worn	false	| wanted	PolarBear	tick	true	true	|	Huge Capybara, Huge Eagle, Huge Kitsune, Huge Snail, Huge StarWhale, Huge Capybara	| live	10/10	campSkip	true	err	nil
+   pen:	watching the pen (215/270 pets)	| wish:	running: Polar Bear x5 9m
+    	19:34:53 TEAM BOOST: potion:15:2 used: 2x Cash Potion is on! +15 min
+    	19:43:51 TEAM TRADE with FlamedYou2: got 0, gave 1
+    	19:44:16 TEAM TRADE with FlamedYou2: got 1, gave 0
+    	19:44:40 TEAM TRADE with FlamedYou2: got 0, gave 1
+
+#1798336079632 trashgame6o9 OK in 0.00s
+trashgame6o9	19:48:04	v115	run	true	polar	1	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Snail, Huge StarWhale,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (43/100 pets)	| wish:	running: Polar Bear x5 9m
+    	19:46:39 TEAM TRADE with the main: Traded with Dee!
