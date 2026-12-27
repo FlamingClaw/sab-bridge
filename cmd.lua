@@ -1,5 +1,5 @@
---id:1798413832892
---to:FlamedYou2,Lightning_God121
+--id:1798413879358
+--to:PINKYSAYSG,Trashgame6o9o
 local G = getgenv()
 G.SAB_ALT_BOOT = nil
 local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/ffa6d2ab5685cf87251ca6874f0899cde2689598/"
