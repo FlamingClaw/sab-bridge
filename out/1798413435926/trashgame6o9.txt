@@ -1,0 +1,24 @@
+#1798413435926 trashgame6o9 OK in 0.00s
+FireNoodlesButter derby=false	10
+tier	1
+Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,?,Cat Café,Limited,Night Market,Bakery,Carnival,Sleepover,Snack Run,
+Gourmet Crate	Legendary	0
+Royal Crate	Mythic	0
+Celestial Crate	Celestial	0
+Divine Crate	Divine	0
+Dream Crate	Dream	0
+Sugar Rush Crate	Sugar Rush	0
+Picnic Crate	Picnic	0
+Snack Crate	Common	250
+Snack Crate	Common	250
+Berry Crate	Rare	1900
+Bakery Crate	Epic	89000
+Cat Café Crate	Cat Café	nil
+Limited Crate	Limited	nil
+Night Market Crate	Night Market	0
+Night Market Crate	Night Market	0
+Bake Shop Crate	Bakery	244140625000000000000
+Carnival Crate	Carnival	1.220703125e+22
+Cat Café Crate	Cat Cafe	6.103515625e+23
+Sleepover Crate	Sleepover	3.0517578125e+25
+Snack Run Crate	Snack Run	1.52587890625e+27
