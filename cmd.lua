@@ -1,10 +1,5 @@
---id:1798407618598
---to:all
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local function key(n) return (tostring(n):lower():gsub("butter$",""):gsub("%W","")) end
-local t0,n,blkH,blkP,held,by=os.clock(),0,0,0,0,{} local p0=T.dp.pulls local rolls=0
-local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
-while os.clock()-t0<150 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local pn=T.padName() local w=T.rollWanted() local _,real=T.freeStations()
- if h then held=held+1 end if w then if h then blkH=blkH+1 by["hold "..h.." / pad "..w]=(by["hold "..h.." / pad "..w] or 0)+1 elseif real<=0 then blkP=blkP+1 by["pad "..w]=(by["pad "..w] or 0)+1 end end task.wait(0.25) end c:Disconnect()
-local o={} for k,v in pairs(by) do o[#o+1]=k.." "..math.floor(v/4).."s" end table.sort(o)
-print(B.me,"rolls/min",("%.1f"):format(rolls/2.5),"hands full",math.floor(held/n*100).."%","BLOCKED holding",math.floor(blkH/n*100).."%","blocked empty, no station",math.floor(blkP/n*100).."%","|",table.concat(o,"; "):sub(1,300))
+--id:1798407798093
+--to:PINKYSAYSG,o_oFlame3
+local St=game:GetService("Stats") local t0,L=os.clock(),{} local last=St:GetTotalMemoryUsageMb() local drops={} local fr=0 local worst=0 local c=game:GetService("RunService").Heartbeat:Connect(function(dt) if dt>worst then worst=dt end fr=math.max(fr,dt) end)
+local nx=0 while os.clock()-t0<200 do task.wait(0.5) local m=St:GetTotalMemoryUsageMb() if m<last-80 then drops[#drops+1]=os.date("!%H:%M:%S",os.time()-21600)..(" %d->%d"):format(last,m) end last=m if os.clock()-t0>=nx then nx=nx+10 L[#L+1]=math.floor(m).."/"..math.floor(fr*1000) fr=0 end end c:Disconnect()
+print(B.me,"mem/worst frame ms per 10s",table.concat(L," ")) print(" drops",table.concat(drops," | "))
