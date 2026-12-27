@@ -1,0 +1,23 @@
+#1798409115712 FlamedYou2 OK in 20.24s
+FlamedYou2	16:05:40	tagSum	1480	heap min/max MB	42	61	inst	152628	PG	32280	RS	39003	ws	14041	UI	930	unseen	3513	Render	34	HB	46	errs	0	tops	true	hangs	nil	reload	nil
+ tags	Internal=745 Instances=89 Signals=29 LuaHeap=127 Script=17 BaseParts=141 GraphicsMeshParts=12 GraphicsParticles=15 GraphicsParts=11 GraphicsTexture=116 GraphicsTextureCharacter=29 Sounds=25 Gui=109
+
+#1798409115712 Lightning_God121 OK in 20.23s
+Lightning_God121	16:05:40	tagSum	1579	heap min/max MB	40	58	inst	152376	PG	32229	RS	39027	ws	13820	UI	930	unseen	6579	Render	33	HB	46	errs	0	tops	true	hangs	nil	reload	nil
+ tags	Internal=753 Instances=105 Signals=30 LuaHeap=134 Script=17 BaseParts=191 GraphicsMeshParts=15 GraphicsParticles=15 GraphicsParts=11 GraphicsTexture=120 GraphicsTextureCharacter=29 Sounds=25 Gui=117 Animation=9
+
+#1798409115712 PINKYSAYSG OK in 20.21s
+PINKYSAYSG	16:05:39	tagSum	2122	heap min/max MB	39	62	inst	151780	PG	32200	RS	38482	ws	13835	UI	930	unseen	916	Render	31	HB	45	errs	0	tops	true	hangs	nil	reload	nil
+ tags	Internal=1386 Instances=87 Signals=26 LuaHeap=127 Script=17 BaseParts=145 GraphicsMeshParts=16 GraphicsParticles=15 GraphicsParts=11 GraphicsTexture=106 GraphicsTextureCharacter=29 Sounds=26 Gui=108
+
+#1798409115712 Trashgame6o9o OK in 20.24s
+Trashgame6o9o	16:05:39	tagSum	1416	heap min/max MB	41	58	inst	151760	PG	32211	RS	38465	ws	13812	UI	930	unseen	6083	Render	32	HB	46	errs	0	tops	true	hangs	nil	reload	nil
+ tags	Internal=728 Instances=79 Signals=27 LuaHeap=124 Script=17 BaseParts=118 GraphicsMeshParts=11 GraphicsParticles=15 GraphicsParts=10 GraphicsTexture=111 GraphicsTextureCharacter=29 Sounds=26 Gui=104
+
+#1798409115712 o_oFlame3 OK in 20.28s
+o_oFlame3	16:05:39	tagSum	2466	heap min/max MB	99	125	inst	158542	PG	38733	RS	38467	ws	14043	UI	934	unseen	15426	Render	111	HB	46	errs	0	tops	true	hangs	nil	reload	nil
+ tags	Internal=1564 Instances=113 Signals=31 LuaHeap=134 Script=17 BaseParts=189 GraphicsMeshParts=20 GraphicsParticles=15 GraphicsParts=12 GraphicsTexture=155 GraphicsTextureCharacter=29 Sounds=27 Gui=133 Animation=10
+
+#1798409115712 trashgame6o9 OK in 20.20s
+trashgame6o9	16:05:40	tagSum	1518	heap min/max MB	83	125	inst	154044	PG	33951	RS	38743	ws	14054	UI	2559	unseen	7587	Render	32	HB	46	errs	0	tops	true	hangs	nil	reload	nil
+ tags	Internal=755 Instances=98 Signals=31 LuaHeap=127 Script=17 BaseParts=153 GraphicsMeshParts=11 GraphicsParticles=15 GraphicsParts=10 GraphicsTexture=114 GraphicsTextureCharacter=29 Sounds=26 Gui=114
