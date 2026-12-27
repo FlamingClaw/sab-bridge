@@ -1,32 +1,19 @@
---id:1798407402253
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local St=game:GetService("Stats") local G=getgenv() local SAB,T=G.SAB,G.SAB_TEAM local S,PF,U,CFG=SAB.S,SAB.PF,SAB.U,SAB.CFG
-local RS=game:GetService("RunService") local LP=game.Players.LocalPlayer
-local SECS=45
-local dts,hb,rc,rg,ph={}, {}, {}, {}, {} local alloc,last,gcs=0,collectgarbage("count"),0
-local add,rem,uiT,uiP,pgA,slot=0,0,0,0,0,0
-local cs={}
-cs[#cs+1]=RS.Heartbeat:Connect(function(dt) dts[#dts+1]=dt local h=collectgarbage("count") if h>last then alloc=alloc+(h-last) elseif h<last-2000 then gcs=gcs+1 end last=h
- local function g(k,l) local ok,v=pcall(function() return St[k] end) if ok then l[#l+1]=v end end g("HeartbeatTimeMs",hb) g("RenderCPUFrameTime",rc) g("RenderGPUFrameTime",rg) g("PhysicsStepTimeMs",ph) end)
-cs[#cs+1]=workspace.DescendantAdded:Connect(function() add=add+1 end) cs[#cs+1]=workspace.DescendantRemoving:Connect(function() rem=rem+1 end)
-cs[#cs+1]=LP.PlayerGui.DescendantAdded:Connect(function() pgA=pgA+1 end)
-local by={}
-for _,d in ipairs(SAB.sg:GetDescendants()) do if d:IsA("TextLabel") or d:IsA("TextButton") then cs[#cs+1]=d:GetPropertyChangedSignal("Text"):Connect(function() uiT=uiT+1 for k,v in pairs(U) do if v==d then by[k]=(by[k] or 0)+1 break end end end) end
- if d:IsA("GuiObject") then cs[#cs+1]=d:GetPropertyChangedSignal("BackgroundColor3"):Connect(function() uiP=uiP+1 end) cs[#cs+1]=d:GetPropertyChangedSignal("Visible"):Connect(function() uiP=uiP+1 end) end end
-local h0,m0,t0,r0,p0=gcinfo(),St:GetTotalMemoryUsageMb(),os.clock(),S.rolls,T.dp and T.dp.pulls
-local w={} local lastT={} while os.clock()-t0<SECS do task.wait(1) for _,a in ipairs(T.ACCOUNTS) do local ok,b=pcall(readfile,"SAB/team/"..a..".txt") local t=ok and b:match("^t=(%d+)") if t and t~=lastT[a] then if lastT[a] then w[a]=(w[a] or 0)+1 end lastT[a]=t end end end
-for _,c in ipairs(cs) do c:Disconnect() end
-local el=os.clock()-t0
-local function avg(l) local s,m=0,0 for _,v in ipairs(l) do s=s+v if v>m then m=v end end return ("%.3f(max %.2f)"):format(#l>0 and s/#l or 0,m) end
-local s2={} for _,d in ipairs(dts) do s2[#s2+1]=d end table.sort(s2) local o100,o200=0,0 for _,d in ipairs(dts) do if d>0.1 then o100=o100+1 end if d>0.2 then o200=o200+1 end end
-print(B.me,"secs",math.floor(el),"frames",#dts,("fps %.1f p50 %.1f p95 %.1f p99 %.1f max %.1f ms"):format(#dts/el,s2[#s2//2]*1000,s2[math.floor(#s2*0.95)]*1000,s2[math.floor(#s2*0.99)]*1000,s2[#s2]*1000),">100ms",o100,">200ms",o200)
-print(" hbMs",avg(hb),"phys",avg(ph),"renderCPU s",avg(rc),"renderGPU s",avg(rg))
-print((" heap alloc %.0f KB/s, big GCs %d, heap %d->%d MB, total %d->%d"):format(alloc/el,gcs,h0/1024,gcinfo()/1024,m0,St:GetTotalMemoryUsageMb()))
-print((" ws add/s %.1f rem/s %.1f, PlayerGui add/s %.1f, UI text/min %.0f colour+visible/min %.0f, rolls/min %.0f"):format(add/el,rem/el,pgA/el,uiT*60/el,uiP*60/el,(S.rolls-r0)*60/el))
-local x={} for k,v in pairs(by) do x[#x+1]=k.."="..v end print(" uiBy",table.concat(x," "))
-local y={} for k,v in pairs(w) do y[#y+1]=k.."="..("%.1f/min"):format(v*60/el) end print(" statusWrites",table.concat(y," "))
--- connections by script
-for _,nm in ipairs({"RenderStepped","PreRender","Heartbeat"}) do local by2={} for _,c in ipairs(getconnections(RS[nm])) do if c.Enabled~=false then local src="?" pcall(function() src=debug.info(c.Function,"s") end) src=tostring(src):gsub("^.*%.([^%.]+%.[^%.]+)$","%1"):sub(1,48) by2[src]=(by2[src] or 0)+1 end end local z={} for k,v in pairs(by2) do z[#z+1]={k,v} end table.sort(z,function(a,b) return a[2]>b[2] end) local q={} for i=1,14 do if z[i] then q[i]=z[i][1].."="..z[i][2] end end print(" "..nm,table.concat(q," ")) end
-local function tm(f,m) local t=os.clock() for i=1,m do f() end return ("%.3fms"):format((os.clock()-t)*1000/m) end
-local st=S.plot and S.plot:FindFirstChild("WaxStations")
-print(" time healthText "..tm(function() pcall(T.healthText) end,3),"24 stations 2 attrs "..tm(function() for _,s in ipairs(st:GetChildren()) do local _=s:GetAttribute("HasSquishy"),s:GetAttribute("PourId") end end,20),"farmTab puts "..tm(function() for i=1,20 do local l=U.info local _=l.Text==i end end,20),"scan stack "..tm(function() for _,b in ipairs(S.plot.SquishyStack:GetChildren()) do local _=b.Name,b:GetAttribute("Glazed") end end,3))
+--id:1798407463653
+--to:all
+local G=getgenv() local T,LP,S=G.SAB_TEAM,game.Players.LocalPlayer,G.SAB local RS=game.ReplicatedStorage
+local C,s=S.CFG,S.S
+local up=(os.time()-(T.bornAt or os.time()))/60
+print("=== "..B.me,os.date("%H:%M:%S"),"upmin",("%.1f"):format(up),"run",tostring(s.running),"status",tostring(s.reason),"| rolls",s.rolls,("%.1f/min"):format((s.rolls or 0)/math.max(1,(os.clock()-0)/60)),"bootAgo",math.floor((tick and os.clock() or 0)),"boot",tostring(s.boot))
+local o={} for _,k in ipairs({"bought","placed","collected","sold","gifts","crates","crateFails","placeFails","cashFails","sellFails","uiErrs","capMsg","noSellSpot","config","rejoining"}) do o[#o+1]=k.."="..tostring(s[k]) end print("S",table.concat(o," "),"lastCollectAgo",("%.0f"):format(os.clock()-(s.lastCollect or 0)))
+o={} for _,k in ipairs({"Collect","Every","SellJunk","NoWax","Crates","Rejoin","AutoStart","AutoRoll","AutoFuse","AutoBuild","Teams","TeamNormal","TeamFull","TeamGlaze","TeamWax","Lite","HideHud","NoRender","FpsCap","Calm","HideBases","HideMine","MemLimit","Help","HelpGuild","GuildXpBuy","Campfire","Ghost","GhostHelps","Quests","AutoIndex","Best","BestCrate","Shower","SnapGlaze","PetBuy","PetWish"}) do o[#o+1]=k.."="..tostring(C[k]) end print("CFG",table.concat(o," "))
+local function d(x) local r={} for k,v in pairs(x or {}) do if type(v)~="table" and type(v)~="function" and type(v)~="userdata" and #r<40 then r[#r+1]=tostring(k).."="..tostring(v):sub(1,70) end end table.sort(r) return table.concat(r," ") end
+for _,k in ipairs({"HX","TM","PF","QX","CF","IX","SH","CRATE","PX","CR"}) do print("C."..k,d(S[k]):sub(1,700)) end
+print("ERRS",#(T.errs or {}),tostring(T.errLast),"own",table.concat(T.hl.own or {}," ; "),"beatErr",tostring(T.beat.err),"hlErr",tostring(T.hlErr))
+local NR=G.SAB_NOROBUX or {} print("ROBUX n",tostring(NR.n),"last",tostring(NR.last),"err",tostring(NR.err))
+print("BRIDGE",d(G.SAB_BRIDGE):sub(1,300)) print("RATES",d(T.rates),"tickAgo",("%.1f"):format(os.clock()-(T.tickAt or 0)),tostring(T.stepName))
+local pg=LP.PlayerGui print("GUI MainGui",tostring(pg:FindFirstChild("MainGui") and pg.MainGui.Enabled),"memMB",math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()),"players",#game.Players:GetPlayers(),"privId",tostring(game.PrivateServerId~=""),"rs3d",tostring(C.NoRender))
+local fr={} local n0=0 local c=game:GetService("RunService").Heartbeat:Connect(function() n0=n0+1 end) local r0=s.rolls local t0=os.clock() task.wait(20) c:Disconnect() print("FPS",("%.1f"):format(n0/(os.clock()-t0)),"rolls in 20s",(s.rolls or 0)-(r0 or 0))
+local ws=s.plot.WaxStations local L={} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local h=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do h=h+1 end L[#L+1]=st.Name..":"..tostring(T.waxName(st)):gsub("Butter","")..(st:GetAttribute("PourLong") and "L" or "-")..h end end table.sort(L) print("ST",table.concat(L," "))
+local ok,lst=pcall(listfiles,"SAB") if ok then local f={} for _,x in ipairs(lst) do f[#f+1]=tostring(x):match("[^/\\]+$") end print("FILES",table.concat(f," "):sub(1,700)) end
+local ok2,h=pcall(readfile,"SAB/stats/"..T.me..".csv") if ok2 then local ls={} for l in h:gmatch("[^\n]+") do ls[#ls+1]=l end print("STATS n",#ls,"|",ls[#ls-100] or "","|",ls[#ls-6] or "","|",ls[#ls-1] or "","|",ls[#ls]) end
+if T.role=="main" then local ok3,h3=pcall(readfile,"SAB/team_health.txt") print(ok3 and h3) end
