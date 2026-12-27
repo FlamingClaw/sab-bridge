@@ -1,0 +1,51 @@
+#1798409150750 o_oFlame3 OK in 0.00s
+Legendary	DubaiButter	1875
+Legendary	BlossomButter	1875
+Legendary	CookieButter	1875
+Legendary	SpicyButter	1875
+Legendary	TanghuluButter	1875
+Legendary	GummyButter	1875
+Mythic	BobaButter	3200
+Mythic	IcecreamButter	3200
+Mythic	MochiButter	3200
+Mythic	MozzarellaButter	3200
+Mythic	MatchaButter	3200
+Mythic	CottonCandyButter	3200
+Mythic	RoyalButter	3200
+speed	?
+PetSocialWax	0.35000000000000003
+SuperFastWax	true
+WaxHelpWasOff	false
+PetLongWax	0.35000000000000003
+WaxingCount	24
+WaxStations	24
+PetWaxSpeed	0.2625
+GuildUpWax	0.06
+WaxLongest	39600
+WaxHelpOff	false
+FastWax	true
+
+#1798409150750 trashgame6o9 OK in 0.00s
+Legendary	DubaiButter	1875
+Legendary	BlossomButter	1875
+Legendary	CookieButter	1875
+Legendary	SpicyButter	1875
+Legendary	TanghuluButter	1875
+Legendary	GummyButter	1875
+Mythic	BobaButter	3200
+Mythic	IcecreamButter	3200
+Mythic	MochiButter	3200
+Mythic	MozzarellaButter	3200
+Mythic	MatchaButter	3200
+Mythic	CottonCandyButter	3200
+Mythic	RoyalButter	3200
+speed	?
+PetSocialWax	0.35000000000000003
+WaxHelpWasOff	false
+PetLongWax	0
+WaxingCount	24
+GuildUpWax	0.06
+PetWaxSpeed	0.2625
+WaxStations	24
+WaxLongest	39600
+WaxHelpOff	false
