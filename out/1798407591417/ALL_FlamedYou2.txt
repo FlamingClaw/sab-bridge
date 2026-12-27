@@ -1,0 +1,137 @@
+#1798407591417 FlamedYou2 OK in 0.00s
+=== FlamedYou2	15:39:53
+MEM total	554.6	tagsum	1530	Internal=748 BaseParts=173 LuaHeap=134 GraphicsTexture=116 Gui=108	lua	44	MEMLIMIT	1600
+RAW	AdventReady=0 ChristmasPassReady=0 DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=2 DailyWeeks=3 DiceNextFree=0 DiceTickets=0 ElfJobsReady=false GiftsWrapped=400 GoldenPulls=0 HalloweenReady=0 LimitedRerollReady=false OfflineBoosts=+131% pets · +25% guild OfflineEarnings=0 OfflineSeconds=54196 PetOfflineMult=1 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SnowflakesPrizeClaimed=false ThanksgivingReady=0 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+VISGUI	TeleportGui,AlertGui,TimeSkipGui,AutoRollGui
+TM	0	0	216	T.glazeHere	false
+AUTOEXEC	nil	fpscap	15
+
+#1798407591417 Lightning_God121 OK in 0.00s
+=== Lightning_God121	15:39:54
+MEM total	556.4	tagsum	1496	Internal=750 BaseParts=150 LuaHeap=127 GraphicsTexture=120 Gui=105	lua	43	MEMLIMIT	1600
+RAW	AdventReady=0 ChristmasPassReady=0 DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=7 DailyWeeks=2 DiceNextFree=0 DiceTickets=0 ElfJobsReady=false GiftsWrapped=398 GoldenPulls=0 HalloweenReady=0 LimitedRerollReady=false OfflineBoosts=+131% pets · +25% guild OfflineEarnings=0 OfflineSeconds=54199 PetOfflineMult=1 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SnowflakesPrizeClaimed=false ThanksgivingReady=0 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+VISGUI	TeleportGui,AlertGui,TimeSkipGui
+TM	0	0	206	T.glazeHere	false
+AUTOEXEC	nil	fpscap	15
+
+#1798407591417 PINKYSAYSG OK in 0.00s
+=== PINKYSAYSG	15:39:55
+MEM total	588.3	tagsum	1906	Internal=1136 BaseParts=170 LuaHeap=134 Gui=107 GraphicsTexture=106	lua	43	MEMLIMIT	1600
+RAW	AdventReady=0 ChristmasPassReady=0 DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=1 DailyWeeks=3 DiceNextFree=0 DiceTickets=0 ElfJobsReady=false GiftsWrapped=400 GoldenPulls=0 HalloweenReady=0 LimitedRerollReady=false OfflineBoosts=+131% pets · +25% guild OfflineEarnings=0 OfflineSeconds=16 PetOfflineMult=1 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SnowflakesPrizeClaimed=false ThanksgivingReady=0 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+VISGUI	TeleportGui,AlertGui,TimeSkipGui
+TM	0	0	233	T.glazeHere	false
+AUTOEXEC	nil	fpscap	15
+
+#1798407591417 Trashgame6o9o OK in 0.00s
+=== Trashgame6o9o	15:39:56
+MEM total	516.3	tagsum	1407	Internal=728 LuaHeap=127 BaseParts=119 GraphicsTexture=111 Gui=97	lua	56	MEMLIMIT	1600
+RAW	AdventReady=0 ChristmasPassReady=0 DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=7 DailyWeeks=2 DiceNextFree=0 DiceTickets=0 ElfJobsReady=false GiftsWrapped=399 GoldenPulls=0 HalloweenReady=0 LimitedRerollReady=false OfflineBoosts=+131% pets · +25% guild OfflineEarnings=0 OfflineSeconds=54195 PetOfflineMult=1 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SnowflakesPrizeClaimed=false ThanksgivingReady=0 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+VISGUI	TeleportGui,AlertGui,TimeSkipGui
+TM	0	0	257	T.glazeHere	false
+AUTOEXEC	nil	fpscap	15
+
+#1798407591417 o_oFlame3 OK in 0.26s
+=== o_oFlame3	15:39:55
+MEM total	712.8	tagsum	2066	Internal=1261 GraphicsTexture=149 BaseParts=145 LuaHeap=127 Gui=118	lua	134	MEMLIMIT	1600
+RAW	AdventReady=0 ChristmasPassReady=0 DailyBoostEndsAt=1798410410 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=6 DailyWeeks=4 DiceNextFree=0 DiceTickets=0 ElfJobsReady=false GiftsWrapped=334 GoldenPulls=0 HalloweenReady=0 LimitedRerollReady=false OfflineBoosts=+50% VIP · +25% guild OfflineEarnings=0 OfflineSeconds=43 PetOfflineMult=1 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SnowflakesPrizeClaimed=false ThanksgivingReady=0 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+OPENAT	1798225200
+ADMIN	EndsAt=0 EventId= Kind= NextKind=abuse NextStartsAt=1798678800 Phase=Idle Script= StartsAt=0
+TIER	1	Legendary	1875
+TIER	2	Mythic	3200
+TIER	3	Celestial	5400
+TIER	4	Divine	9000
+dw.tier	2	bad	0
+WS	6	CottonCandyButter	HasSquishy=true Helpers=720728579,4893404409,5507762954 PourEnd=1798407760.649231 PourFull=true PourId=6d0d7a81737e PourLong=true PourOwner=471277440 Unlocked=true
+WS	4	BobaButter	HasSquishy=true Helpers=720728579,5507762954,8027318236 PourEnd=1798408203.799231 PourFull=true PourId=2cbb77fd87ac PourLong=true PourOwner=471277440 Unlocked=true
+WS	5	FireNoodlesButter	HasSquishy=true Helpers=8024437793,4893404409,8027318236 PourEnd=1798408046.6596205 PourFull=true PourId=98fff73a1228 PourLong=true PourOwner=471277440 Unlocked=true
+WS	3	MatchaButter	HasSquishy=true Helpers=5507762954,720728579,8024437793 PourEnd=1798408321.436731 PourFull=true PourId=d3c8effbe0d5 PourLong=true PourOwner=471277440 Unlocked=true
+WS	2	FireNoodlesButter	HasSquishy=true Helpers=4893404409,8027318236,5507762954 PourEnd=1798407869.7614717 PourFull=true PourId=4ae442b76ef9 PourLong=true PourOwner=471277440 Unlocked=true
+WS	7	FireNoodlesButter	HasSquishy=true Helpers=5507762954,4893404409,720728579 OnDeck=true PourEnd=1798408221.5855472 PourFull=true PourId=feb33aca9199 PourLong=true PourOwner=471277440 Unlocked=true
+CLANKEYS	asks:table bank:table bar:number board:table calls:table clan:table createCash:number createCredits:number createRobux:boolean goal:table gs:table gw:table hall:table help:table helpedOnce:boolean history:table inClan:boolean inviteFilters:table invites:table invitesOff:boolean islandsSeen:boolean lastWeek:table loaded:boolean members:table note:table points:number req:table shop:table stats:table tasks:table votes:table week:table weekly:table
+CL.stats	{bestRank=53,total=7.36725498110863e+33,week=7.122683016752293e+33}
+CL.gs	{count=0,inside=false,max=12}
+CL.votes	{cards={10={art=rbxassetid://125276345739641,id=up:glaze,n=0,name=Guild Glaze 4,o=10},1={art=rbxassetid://90529244601029,id=boost:luck,n=3,name=Lucky Pulls boost,o=2},2={art=rbxassetid://115617927841633,id=boost:potion,n=2,name=Mini Cash Potion boost,o=4},3={art=rbxassetid://116561700607683,id=boost:wax,n=1,name=Speedy Wax boost,o=1},4={art=rbxassetid://107815822450104,id=up:members,n=1,name=Member Slot 21,o=5},5={art=rbxassetid://90529244601029,id=up:luck,n=1,name=Guild Luck 3,o=7},6={art=rbxassetid://125276345739641,id=boost:glaze,n=0,name=Golden Touch boost,o=3},7={art=rbxassetid://125059924665258,id=up:vices,n=0,name=Vice Captain Slot 6,o=6},8={art=rbxassetid://116336617092152,id=up:money,n=0,name=Guild Money 4,o=8},9={art=rbxassetid://116561700607683,id=up:wax,n=0,name=Guild Wax 4,o=9}},max=3,mine={},most=3,top=boost:luck}
+CL.goal	{earned=480,nextAt=120,nextPoints=240,reached=4,resetsAt=1798416000,total=88}
+CL.calls	{}
+CL.bank	{bank=0,boosts={},captain=true,captainName=Dee,donors={10={a=2183,c=19,l=50,n=YourSeniorPapi,t=1797134133,u=8300687005,un=YourSeniorPapi},11={a=1000,c=1,l=1000,n=boo,t=1798317706,u=2870211952,un=Dots_sign},12={a=986,c=2,l=533,n=melsz,t=1798405557,u=65976608,un=mishaliu123},13={a=605,c=2,l=52,n=Luisa_l900Doki,t=1798329215,u=8107912985,un=Luisa_l900},14={a=554,c=2,l=132,n=Twilight_Sparkle,t=1798289434,u=10340255705,un=castor_i},15={a=332,c=1,l=332,n=minjay,t=1798396079,u=998418878,un=minjayissleepy},16={a=250,c=1,l=250,n=manha,t=1798313675,u=4045587072,un=manha_mimi},17={a=50,c=1,l=50,n=Nana,t=1798316001,u=8528455430,un=BaNanaNyaaaaa},18={a=50,c=1,l=50,n=daphne,t=1798294891,u=3678487889,un=dinsky00},19={a=3,c=1,l=3,n=ashaa,t=1798350962,u=5203714088,un=AshaBear2015},1={a=6540,c=20,l=3850,n=Spiked,t=1798405637,u=8027318236,un=Trashgame6o9o},2={a=6424,c=19,l=3544,n=PremiumCurry,t=1798406861,u
+CL.hall	{bank={1={art=rbxassetid://90529244601029,id=luck,lv=2,max=5,text=Guild Luck},2={art=rbxassetid://116336617092152,id=money,lv=3,max=5,text=Guild Money},3={art=rbxassetid://116561700607683,id=wax,lv=3,max=5,text=Guild Wax},4={art=rbxassetid://125276345739641,id=glaze,lv=3,max=5,text=Guild Glaze}},best={10={b=FireNoodlesButter,n=Spiked,p=4.8828125e+28,u=8027318236},11={b=FireNoodlesButter,n=Twilight_Sparkle,p=4.8828125e+28,u=10340255705},12={b=FireNoodlesButter,n=minjay,p=4.8828125e+28,u=998418878},13={b=FireNoodlesButter,n=Nana,p=4.8828125e+28,u=3206678102},14={b=FireNoodlesButter,n=daphne,p=4.8828125e+28,u=3678487889},15={b=FireNoodlesButter,n=Axilomary,p=4.8828125e+28,u=720728579},16={b=FireNoodlesButter,n=melsz,p=4.8828125e+28,u=65976608},17={b=MooncakeButter,n=cheeks,p=1.953125e+25,u=3469542638},1={b=FireNoodlesButter,n=PINKYSAYSG,p=4.8828125e+28,u=4893404409},2={b=FireNoodlesButter,n
+CL.week	{ends=1798855200,rest=false}
+CL.req	{act=daily,ips=2e+26}
+CL.tasks	{bonus=true,bonusPoints=75,bonusXp=500,done=6,list={1={desc=Give someone a Cat Cafe butter or rarer,done=true,goal=1,id=giveRare,kind=give,points=75,progress=1,text=Big Heart,xp=500},2={desc=Play for 1 hour 30 minutes,done=true,goal=90,id=play90,kind=minutes,points=90,progress=90,text=Marathon Baker,xp=600},3={desc=Help 2 waxes,done=true,goal=2,id=help3,kind=help,points=38,progress=2,text=Helping Hands,xp=250},4={desc=Add 6 butters to your stack,done=true,goal=6,id=stack25,kind=stack,points=52,progress=6,text=Stack 6 Butters,xp=350},5={desc=Play for 15 minutes with a guild member,done=true,goal=15,id=together30,kind=together,points=52,progress=15,text=Best Buddies,xp=350},6={desc=Buy 5 butters,done=true,goal=5,id=buy20,kind=buy,points=30,progress=5,text=Buy 5 Butters,xp=200}},resetsAt=1798416000}
+CL.lastWeek	{from=1797660000,ids={471277440=cash,4893404409=hearts},mvp={1={id=cash,n=Dee,title=Top Earner,u=471277440,v=2.245800949549837e+32},2={id=time,n=Dee,title=Most Active,u=471277440,v=81270},3={id=points,n=Dee,title=Quest Star,u=471277440,v=400},4={id=hearts,n=PINKYSAYSG,title=Most helpful,u=4893404409,v=930}},rows={10={cash=1.6107333486359638e+25,h=0,hint=false,n=cheeks,p=39,t=1920,u=3469542638},1={cash=2.245800949549837e+32,h=724,hint=false,n=Dee,p=400,t=81270,u=471277440},2={cash=6.6220403953023e+30,h=838,hint=false,n=PremiumCurry,p=400,t=81180,u=5507762954},3={cash=1.9877429978289196e+30,h=905,hint=false,n=trashgame6o9,p=400,t=81180,u=8024437793},4={cash=1.5293116084209124e+30,h=930,hint=false,n=PINKYSAYSG,p=400,t=81240,u=4893404409},5={cash=1.3174858967550678e+30,h=870,hint=false,n=Axilomary,p=400,t=80940,u=720728579},6={cash=7.307621500829349e+29,h=916,hint=false,n=Spiked,p=400,t=8124
+CL.weekly	{band=3,endsAt=1798855200,last={band=3,rank=90,rules=new,week=2972},me=in,next=2,rank=53,rules=new,week=2973}
+CL.invites	{}
+CL.help	{b=Spicy Butter,e=1798407979.0277517,friend=true,here=true,n=PremiumCurry,p=f09dc12a62e7,u=5507762954}
+CL.clan	{butterInvite=true,canInvite=true,color=2,count=17,emblem=9,id=5cd12399d619,joined=1798114129,leader=true,level=12,max=20,myRole=head,name=Dawg,perks={border=4,income=13,luckEvery=1,luckRolls=0,offline=25},setting=anyone,tag=DEE,times1=0,viceBuy=true,xp=264116,xpFrom=260000,xpTo=348000}
+CL.note	{at=1798320193,by=Dee,canEdit=true,has=true,pe=0,pl={},ru={1=quests,2=rest},unread=false,v=1,vb={1=fun}}
+CL.gw	{derby={down=2,endsAt=1798855200,flags={..},heat=true,league=4,leagueName=Honey,mine=141881,mineK={..},over=false,points={..},racers=27,score=851570,standings={..},up=2,win=true},derbyOn=true,info=false,startsAt=1796450400,tip=false,week=2973}
+CL.board	{posted=false,s={}}
+CL.history	{1={from=1797660000,r=90,to=1798264800,w=2972},2={from=1796450400,r=126,to=1797055200,w=2970}}
+CL.asks	{nextAt=1798407595,points=25,rows={}}
+CL.inviteFilters	{}
+CH	15:38:07 HELPED Spiked's wax (station 7)
+CH	15:38:09 HELPED trashgame6o9's wax (station 5)
+CH	15:38:10 HELPED Spiked's wax (station 18)
+CH	15:38:27 HELPED Axilomary's wax (station 15)
+CH	15:38:29 HELPED trashgame6o9's wax (station 6)
+CH	15:38:30 HELPED trashgame6o9's wax (station 9)
+CH	15:38:32 HELPED Spiked's wax (station 6)
+CH	15:38:34 HELPED Axilomary's wax (station 11)
+CH	15:38:49 team: wax - placing a butter
+CH	15:38:49 buy aborted: pad emptied
+CH	15:38:50 team: farm
+CH	15:38:50 auto roll now stops on 8 butters and 1 crates
+CH	15:38:51 HELPED Axilomary's wax (station 18)
+CH	15:38:53 ROLL MozzarellaButter [Mythic] = TARGET
+CH	15:38:54 team: wax - placing a butter
+CH	15:38:56 BOUGHT Mozzarella Butter for $0 via zap
+CH	15:38:58 WAXED Mozzarella Butter #119 at 8 via hold
+CH	15:38:58 team: farm
+CH	15:39:00 ROLL MatchaButter [Mythic] = TARGET
+CH	15:39:01 team: wax - placing a butter
+CH	15:39:04 BOUGHT Matcha Butter for $0 via zap
+CH	15:39:04 ROLL MozzarellaButter [Mythic] = TARGET
+CH	15:39:05 WAXED Matcha Butter #120 at 3 via hold
+CH	15:39:06 team: farm
+CH	15:39:07 team: wax - placing a butter
+CH	15:39:09 ROLL RoyalButter [Mythic] = TARGET
+CH	15:39:09 BOUGHT Mozzarella Butter for $0 via zap
+CH	15:39:11 WAXED Mozzarella Butter #121 at 14 via hold
+CH	15:39:11 auto roll now stops on 1 butters and 1 crates
+CH	15:39:11 team: farm
+CH	15:39:11 HELPED Axilomary's wax (station 17)
+CH	15:39:13 team: glaze - station 1 finishes soon
+CH	15:39:13 HELPED PINKYSAYSG's wax (station 3)
+CH	15:39:15 HELPED Spiked's wax (station 17)
+CH	15:39:16 HELPED Spiked's wax (station 22)
+CH	15:39:18 INDEX: Fire Noodles Butter (Golden) is in your Index now
+CH	15:39:18 help refused for trashgame6o9's wax: This wax has lots of help already!
+CH	15:39:20 HELPED PremiumCurry's wax (station 18)
+CH	15:39:22 GLAZED! Fire Noodles Butter on station 1 finished glazed (78 glazed now: Golden 27, Brûlée 7, Choco 44)
+CH	15:39:23 team: farm
+CH	15:39:37 HELPED Axilomary's wax (station 2)
+CH	15:39:38 HELPED Spiked's wax (station 13)
+CH	15:39:40 HELPED Spiked's wax (station 20)
+CH	15:39:42 HELPED trashgame6o9's wax (station 15)
+CH	15:39:43 Snack Run Crate is waiting on your stand
+CH	15:39:43 OPENED Snack Run Crate -> Tornado Potato Butter (no window)
+CH	15:39:45 HELPED PremiumCurry's wax (station 17)
+CH	15:39:47 SOLD Tornado Potato Butter
+CH	15:39:47 HELPED PremiumCurry's wax (station 19)
+CH	15:39:49 HELPED trashgame6o9's wax (station 18)
+CH	15:39:52 ROLL MochiButter [Mythic] = TARGET
+CH	15:39:52 auto roll now stops on 8 butters and 1 crates
+CH	15:39:53 team: wax - placing a butter
+CH	15:39:55 BOUGHT Mochi Butter for $0 via zap
+TOP	{data={mine=5,nextAt=1798407745,rows={10={c=30,co=1,em=c:87956602945364,id=08548636fda1,k=400000055710500000173941600019,lg=4,lv=19,nm=LA MAISON,rank=10,s=557105,tg=L.M,x=30},11={c=27,co=7,em=c:13822589838,id=d78011a1b3da,k=400000047490900000149273600020,lg=4,lv=20,nm=*Dinastia Burro*,rank=11,s=474909,tg=BURRO,x=30},12={c=15,co=3,em=c:139075603088242,id=5bc107a68a4d,k=400000039385100000089215100015,lg=4,lv=15,nm=Secret Alliance,rank=12,s=393851,tg=101,x=20},13={c=29,co=1,em=c:76611606578813,id=7b54abbe6303,k=400000036684600000224867900019,lg=4,lv=19,nm=Kryptonites,rank=13,s=366846,tg=KTS,x=30},14={c=24,co=2,em=c:90059422127415,id=1003c1ca6fab,k=400000035335100000097594200016,lg=4,lv=16,nm=BUNNY,rank=14,s=353351,tg=BNNY,x=26},15={c=26,co=2,em=c:87125445349891,id=ce43551e2354,k=400000030144900000070339500015,lg=4,lv=15,nm=ButterCreamPuffs,rank=15,s=301449,tg=PUFFS,x=28},16={c=22,co=5,em=c:7530028617,id=3eec86758da7,k=400000028335900000076724200016,lg=4,lv=16,nm=Avocadoughlicious,rank=16,s=283359,tg=AVO,x=22},17={c=21,co=3,em=11,id=622bfd22b5e4,k=400000028324600000115100700015,lg=4,lv=15,nm=Perfect,rank=17,s=283246,tg=1314,x=24},18={c=24,co=4,em=c:6556358229,id=384d510ad4a8,k=400000025619400000070004800015,lg=4,lv=15,nm=Cha 茶,rank=18,s=256194,tg=CHA,x=24},19={c=25,co=6,em=5,id=6d937c843e87,k=400000024297200000057064600019,lg=4,lv=19,nm=Big Back Gang,rank=19,s=242972,tg=BBG,x=25},1={c=29,co=7,em=c:138232818645171,id=bf497f215f1e,k=400000139509100000456955200020,lg=4,lv=20,nm=BXLeir183,rank=1,s=1395091,tg=315,x=29},20={c=22,co=2,em=c:103249344423592,id=475f78efe1f9,k=400000023792700000043279500015,lg=4,lv=15,nm=EXODUS,rank=20,s=237927,tg=EXO,x=22},21={c=26,co=3,em=c:12315276951,id=7e4b7d596f1e,k=400000023191100000043244700016,lg=4,lv=16,nm=Nova's,rank=21,s=231911,tg=NSI,x=
+VISGUI	TeleportGui,AlertGui,TimeSkipGui,ClansGui
+TM	1	1	247	T.glazeHere	nil
+AUTOEXEC	nil	fpscap	15
+
+#1798407591417 trashgame6o9 OK in 0.00s
+=== trashgame6o9	15:39:55
+MEM total	618.7	tagsum	1567	Internal=752 BaseParts=188 LuaHeap=136 GraphicsTexture=114 Gui=113	lua	89	MEMLIMIT	1600
+RAW	AdventReady=0 ChristmasPassReady=0 DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=7 DailyWeeks=2 DiceNextFree=0 DiceTickets=0 ElfJobsReady=false GiftsWrapped=398 GoldenPulls=0 HalloweenReady=0 LimitedRerollReady=false OfflineBoosts=+131% pets · +25% guild OfflineEarnings=0 OfflineSeconds=54195 PetOfflineMult=1 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SnowflakesPrizeClaimed=false ThanksgivingReady=0 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+VISGUI	TeleportGui,AlertGui,TimeSkipGui
+TM	0	0	251	T.glazeHere	false
+AUTOEXEC	nil	fpscap	15
