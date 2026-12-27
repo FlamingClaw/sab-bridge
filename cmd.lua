@@ -1,5 +1,5 @@
---id:1798414230758
---to:o_oFlame3,PINKYSAYSG,trashgame6o9
+--id:1798415163221
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB
 local e,r=T.freeStations() print(B.me,"v"..T.version,"run",tostring(S.S.running),"derby",T.dw.n,"tier",T.dw.tier,"free",tostring(e).."/"..tostring(r),"stack",T.fill.best,"held",tostring(LP:GetAttribute("SquishyEquipped")),"srv",tostring(T.serverKind()))
 for _,l in ipairs(T.log) do l=tostring(l) if l:lower():find("error") or l:find("attempt") then print("   ",l:sub(1,200)) end end
