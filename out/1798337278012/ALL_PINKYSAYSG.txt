@@ -1,0 +1,17 @@
+#1798337278012 FlamedYou2 OK in 0.00s
+FlamedYou2	20:08:03	v116	run	true	n	12	live	11	FN	10	other	nil	free	2/3	held	TanghuluButter	stack	29/39	helps	126	err	nil	passReady	0	bonus	0	snail	true	mem	767
+
+#1798337278012 Lightning_God121 OK in 0.00s
+Lightning_God121	20:08:03	v116	run	true	n	12	live	12	FN	8	other	nil	free	4/4	held	nil	stack	47/55	helps	128	err	nil	passReady	0	bonus	0	snail	true	mem	767
+
+#1798337278012 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	20:08:01	v116	run	true	n	12	live	12	FN	7	other	nil	free	5/5	held	nil	stack	42/49	helps	129	err	nil	passReady	0	bonus	0	snail	true	mem	767
+
+#1798337278012 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	20:08:02	v116	run	true	n	12	live	11	FN	10	other	nil	free	2/3	held	nil	stack	40/50	helps	109	err	nil	passReady	0	bonus	0	snail	true	mem	747
+
+#1798337278012 o_oFlame3 OK in 0.00s
+o_oFlame3	20:08:03	v116	run	false	n	10	live	8	FN	7	other	nil	free	7/9	held	nil	stack	146/153	helps	111	err	nil	passReady	0	bonus	0	snail	true	mem	767
+
+#1798337278012 trashgame6o9 OK in 0.00s
+trashgame6o9	20:08:02	v116	run	true	n	12	live	12	FN	7	other	nil	free	5/5	held	nil	stack	42/49	helps	138	err	nil	passReady	0	bonus	0	snail	true	mem	767
