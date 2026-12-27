@@ -1,8 +1,8 @@
---id:1798407280454
+--id:1798407319159
 --to:o_oFlame3,FlamedYou2
-local G=getgenv() local T,LP,S=G.SAB_TEAM,game.Players.LocalPlayer,G.SAB
-print("=== "..B.me,os.date("%m-%d %H:%M:%S"),"v"..tostring(T and T.version),"srvNow",math.floor(workspace:GetServerTimeNow()),"placeV",game.PlaceVersion,"up",math.floor(os.time()-(T.bornAt or os.time())))
-local a={} for k,v in pairs(LP:GetAttributes()) do local s=tostring(v) if s~="" and s~="false" and s~="0" and #s<90 then a[#a+1]=k.."="..s end end table.sort(a) print("ATTR",table.concat(a," "))
-local function d(x,n) if type(x)~="table" then return tostring(x) end local o={} for k,v in pairs(x) do if type(v)~="table" and type(v)~="function" and type(v)~="userdata" and #o<30 then o[#o+1]=tostring(k).."="..tostring(v):sub(1,n or 80) end end table.sort(o) return table.concat(o," ") end
-for _,k in ipairs({"up","pass","xb","clan","g","dw","ds","dm","fx","rg","tops","feed","home","fill","bp","hu","trip","pet","econ","sold","lim","mem","adv","cas","self","ask","dp","shr","ar","unstick","cc","qs","bankT","pops","pn","gift","elf","wrap","gold","snow","pres","x11","wc","bst","calls","gh","strip","pf","camp","goal","fz","isl","beat","off","hk"}) do if T[k]~=nil then print("T."..k,d(T[k])) end end
-print("T0",d(T,60))
+local G=getgenv() local T,LP,S=G.SAB_TEAM,game.Players.LocalPlayer,G.SAB local RS=game.ReplicatedStorage
+print("=== "..B.me,os.date("%H:%M:%S"),"os.clock",math.floor(os.clock()))
+local function ser(x,dep) if type(x)~="table" then return tostring(x) end if dep<=0 then return "{..}" end local o={} local c=0 for k,v in pairs(x) do c=c+1 if c<=40 then o[#o+1]=tostring(k).."="..ser(v,dep-1) end end table.sort(o) return "{"..table.concat(o,",").."}" end
+local function st(n,dep,cut) local r=RS.Remotes:FindFirstChild(n) local res=table.pack(pcall(function() return r:InvokeServer("state") end)) local o={} for i=2,res.n do o[#o+1]=ser(res[i],dep) end print("STATE "..n,table.concat(o," / "):sub(1,cut)) task.wait(1.2) end
+st("ChristmasPassAction",3,1500) st("AdventAction",3,900) st("WrappingAction",3,700) st("DiceAction",2,700) st("ElfJobsAction",4,900) st("ChristmasAction",2,900)
+print("LOGN",#T.log) local n=0 for i=1,#T.log do local l=tostring(T.log[i]) n=n+#l if n<5200 then print("L",l:sub(1,190)) end end
