@@ -1,5 +1,3 @@
---id:1798347680261
+--id:1798347694477
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local ok,w=pcall(function() return game.ReplicatedStorage.Remotes.WrappingAction:InvokeServer("state") end) local q={} for k,v in pairs(T.clan.left or {}) do q[#q+1]=k.."="..tostring(v) end
-local e=0 local ex={} for _,l in ipairs(T.log) do l=tostring(l) if l:lower():find("error") or l:find("refused") or l:find("gave up") or l:find("stopped:") or l:find("could not") or l:find("sold") then e=e+1 if #ex<4 then ex[#ex+1]=l:sub(1,150) end end end
-print(B.me,"wrap",type(w)=="table" and tostring(w.today).."/"..tostring(w.cap),"GB",tostring(LP:GetAttribute("Snowflakes")),"quests left",table.concat(q," "),"robux",tostring(getgenv().SAB_NOROBUX and getgenv().SAB_NOROBUX.n),"problems",e,table.concat(ex," || "))
+local T,S=getgenv().SAB_TEAM,getgenv().SAB local e=T.role=="main" and T.econ or T.econRead() local w,sh={},{} for k in pairs(e and e.wanted or {}) do w[#w+1]=k end for n,x in pairs(e and e.short or {}) do for a,h in pairs(x) do sh[#sh+1]=n..":"..a..":"..h.H.."/"..h.B end end local on={} for n,x in pairs(S.CFG.Pets) do if x.b or x.w then on[#on+1]=n end end print(B.me,"v"..T.version,"farming:",table.concat(on,","),"| wanted",table.concat(w,","),"| short",table.concat(sh," "),"| wish:",tostring(S.PX.wishMsg):sub(1,60),"| moves",tostring(T.pet.msg)) if T.role=="main" then print("  goal",T.goalText()) end
