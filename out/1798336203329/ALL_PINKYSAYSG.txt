@@ -1,0 +1,42 @@
+#1798336203329 FlamedYou2 OK in 0.00s
+FlamedYou2	disc	20	of	40	slots	3	|	GuildPetGifts=socialIncome|0.35000000000000003|Spiked| PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=243473 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.15 PetWishCredits=0
+   missing	Owl Pony Groundhog Frog Cow Hamster Bunny Turtle Koala GoldenRetriever Cat Bat Peacock Cheetah MoonRabbit Chicken Ostrich Giraffe Llama GuineaPig
+    	1	Unicorn
+    	2	Triceratops
+    	3	Reindeer
+
+#1798336203329 Lightning_God121 OK in 0.00s
+Lightning_God121	disc	20	of	40	slots	3	|	GuildPetGifts=socialIncome|0.35000000000000003|Spiked| PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=243330 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.15 PetWishCredits=0
+   missing	Owl Pony Groundhog Frog Cow Hamster Bunny Turtle Koala GoldenRetriever Cat Bat Peacock Cheetah MoonRabbit Chicken Ostrich Giraffe Llama GuineaPig
+    	1	Unicorn
+    	2	Triceratops
+    	3	Reindeer
+
+#1798336203329 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	disc	20	of	40	slots	3	|	GuildPetGifts=socialIncome|0.35000000000000003|Spiked| PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=244467 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.15 PetWishCredits=0
+   missing	Owl Pony Groundhog Frog Cow Hamster Bunny Turtle Koala GoldenRetriever Cat Bat Peacock Cheetah MoonRabbit Chicken Ostrich Giraffe Llama GuineaPig
+    	1	Unicorn
+    	2	Triceratops
+    	3	Reindeer
+
+#1798336203329 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	disc	20	of	40	slots	3	|	GuildPetGifts=socialLuck|4|PINKYSAYSG|Goldfish
+socialW PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=245596 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.15 PetWishCredits=0
+   missing	Owl Pony Groundhog Frog Cow Hamster Bunny Turtle Koala GoldenRetriever Cat Bat Peacock Cheetah MoonRabbit Chicken Ostrich Giraffe Llama GuineaPig
+    	1	Unicorn
+    	2	Triceratops
+    	3	Reindeer
+
+#1798336203329 o_oFlame3 OK in 0.00s
+o_oFlame3	disc	38	of	40	slots	6	|	GuildPetGifts=socialIncome|0.35000000000000003|Spiked| PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=4 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.6 PetIndexRows=Common,Rare,Epic,Legendary,Mythic,Exotic PetInventory100=true PetInventory50=true PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=359592 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0 PetWishCredits=0
+   missing	Groundhog Cheetah
+    	1	Owl
+    	2	Tiger
+    	3	Reindeer
+
+#1798336203329 trashgame6o9 OK in 0.00s
+trashgame6o9	disc	20	of	40	slots	3	|	GuildPetGifts=socialIncome|0.35000000000000003|Spiked| PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=239456 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.15 PetWishCredits=0
+   missing	Owl Pony Groundhog Frog Cow Hamster Bunny Turtle Koala GoldenRetriever Cat Bat Peacock Cheetah MoonRabbit Chicken Ostrich Giraffe Llama GuineaPig
+    	1	Unicorn
+    	2	Triceratops
+    	3	Reindeer
