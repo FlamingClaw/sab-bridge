@@ -1,7 +1,4 @@
---id:1798335073172
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local LP=game.Players.LocalPlayer local T,S=getgenv().SAB_TEAM,getgenv().SAB local d=S.PX.data() local I=S.PX.info() local n,tot={},0
-for id,p in pairs(d.pets or d.list or {}) do if type(p)=="table" then tot=tot+1 if (p.name or p.n)=="PolarBear" then local v=tostring(p.variant or p.v or "") n[v]=(n[v] or 0)+1 end end end
-local o={} for k,v in pairs(n) do o[#o+1]="'"..k.."'="..v end
-print(B.me,"pets",tot,"polar",table.concat(o," "),"money",tostring(S.S and S.S.money or LP:GetAttribute("Money") or LP:GetAttribute("Cash")),"inc",tostring(LP:GetAttribute("IncomePerSecond")),"goal",tostring(T.PETGOALS and "yes"))
-if B.me=="o_oFlame3" then local P=I.Pets.PolarBear local q={} for k,v in pairs(P or {}) do if type(v)=="table" then for a,b in pairs(v) do q[#q+1]=k.."."..a.."="..tostring(b) end else q[#q+1]=k.."="..tostring(v) end end print("  ",table.concat(q," ")) end
+--id:1798335133012
+--to:o_oFlame3,FlamedYou2
+local T,S=getgenv().SAB_TEAM,getgenv().SAB local d=S.PX.data() local o={} for k,v in pairs(d) do if type(v)~="table" then o[#o+1]=k.."="..tostring(v) else local n=0 for _ in pairs(v) do n=n+1 end o[#o+1]=k.."{"..n.."}" end end print(B.me,table.concat(o," "):sub(1,500)) print("   pets on",tostring(S.CFG.PetAuto),tostring(S.CFG.AutoPets),"msg",tostring(S.PX.msg),"money",tostring(game.Players.LocalPlayer.leaderstats and (function() local q={} for _,x in ipairs(game.Players.LocalPlayer.leaderstats:GetChildren()) do q[#q+1]=x.Name.."="..tostring(x.Value) end return table.concat(q,",") end)())) for i=#T.log,math.max(1,#T.log-400),-1 do local l=tostring(T.log[i]) if l:find("PETS") or l:find("FUSE") or l:find("TRADE") then print("    ",l:sub(1,150)) end end
+local L=S.S.log or S.LOG or {} local c=0 for i=#L,1,-1 do local l=tostring(L[i]) if (l:lower():find("adopt") or l:lower():find("wish")) and c<5 then c=c+1 print("    C",l:sub(1,140)) end end
