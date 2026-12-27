@@ -1,10 +1,6 @@
---id:1798347708652
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local function key(n) return (tostring(n):lower():gsub("butter$",""):gsub("%W","")) end
-local t0,n,blkH,blkP,held,by=os.clock(),0,0,0,0,{} local p0=T.dp.pulls local rolls=0
-local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
-while os.clock()-t0<150 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local pn=T.padName() local w=T.rollWanted() local _,real=T.freeStations()
- if h then held=held+1 end if w then if h then blkH=blkH+1 by["hold "..h.." / pad "..w]=(by["hold "..h.." / pad "..w] or 0)+1 elseif real<=0 then blkP=blkP+1 by["pad "..w]=(by["pad "..w] or 0)+1 end end task.wait(0.25) end c:Disconnect()
-local o={} for k,v in pairs(by) do o[#o+1]=k.." "..math.floor(v/4).."s" end table.sort(o)
-print(B.me,"rolls/min",("%.1f"):format(rolls/2.5),"hands full",math.floor(held/n*100).."%","BLOCKED holding",math.floor(blkH/n*100).."%","blocked empty, no station",math.floor(blkP/n*100).."%","|",table.concat(o,"; "):sub(1,300))
+--id:1798347875961
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
