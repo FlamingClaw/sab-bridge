@@ -1,0 +1,23 @@
+#1798338368136 FlamedYou2 OK in 0.00s
+FlamedYou2	20:26:13	v117	run	true	n	12	live	11	FN	12	other	nil	free	0/1	held	nil	stack	29/41	helps	79	err	nil	passReady	0	bonus	0	snail	true	mem	767
+    	20:22:13 TEAM PETS: sold 1 spare pet(s): 1x Polar Bear
+    	20:22:56 TEAM PETS: sold 1 spare pet(s): 1x Polar Bear
+
+#1798338368136 Lightning_God121 OK in 0.00s
+Lightning_God121	20:26:12	v117	run	true	n	14	live	14	FN	8	other	nil	free	2/2	held	nil	stack	49/57	helps	81	err	nil	passReady	0	bonus	0	snail	false	mem	767
+    	20:22:13 TEAM PETS: sold 1 spare pet(s): 1x Polar Bear
+
+#1798338368136 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	20:26:12	v117	run	true	n	16	live	15	FN	7	other	nil	free	1/2	held	nil	stack	44/50	helps	101	err	nil	passReady	0	bonus	0	snail	false	mem	767
+    	20:21:37 TEAM PETS: sold 1 spare pet(s): 1x Polar Bear
+
+#1798338368136 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	20:26:13	v117	run	true	n	12	live	11	FN	10	other	nil	free	2/3	held	nil	stack	42/52	helps	63	err	nil	passReady	0	bonus	0	snail	false	mem	732
+    	20:22:12 TEAM PETS: sold 1 spare pet(s): 1x Polar Bear
+
+#1798338368136 o_oFlame3 OK in 0.00s
+o_oFlame3	20:26:12	v117	run	true	n	10	live	10	FN	12	other	nil	free	2/2	held	nil	stack	149/161	helps	87	err	nil	passReady	0	bonus	0	snail	false	mem	767
+
+#1798338368136 trashgame6o9 OK in 0.00s
+trashgame6o9	20:26:13	v117	run	true	n	15	live	15	FN	7	other	nil	free	2/2	held	nil	stack	44/51	helps	108	err	nil	passReady	0	bonus	0	snail	false	mem	767
+    	20:22:07 TEAM PETS: sold 1 spare pet(s): 1x Polar Bear
