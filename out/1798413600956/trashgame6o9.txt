@@ -1,0 +1,6 @@
+#1798413600956 trashgame6o9 OK in 1.01s
+0	root vis true pos {0, 260}, {0, 135} size 760, 540
+after X:	root vis false pos {0, 260}, {0, 135} size 760, 540	running	true	alive	true
+  btn	TextButton		1	1	52, 52
+  btn	TextButton	G: FULL	1	0	84, 26
+names	xB	minB	nil	nil	mini
