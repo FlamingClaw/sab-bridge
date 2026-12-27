@@ -1,7 +1,7 @@
 bridge v4 online
 executor: Real
-player: PINKYSAYSG (4893404409)
+player: o_oFlame3 (471277440)
 place: 80959592833753  job: 125eb6b5-f020-45b0-b811-2490a3e645ad
-farm loaded: false
+farm loaded: true
 b64: executor
-time: 1798345944
+time: 1798345947
