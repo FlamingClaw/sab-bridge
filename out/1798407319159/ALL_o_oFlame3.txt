@@ -1,0 +1,77 @@
+#1798407319159 FlamedYou2 OK in 7.93s
+=== FlamedYou2	15:35:23	os.clock	1736
+STATE ChristmasPassAction	{bonus=true,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={10=true,11=true,12=true,13=true,14=true,15=true,16=true,17=true,18=true,19=true,1=true,20=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true,9=true},premium={}},extra={claimed=4,prize={kind=potion,minutes=30,mult=2},progress=140,waiting=0},live=true,pass=false,points=6040,quests={1={claimed=true,done=true,goal=25,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect25,kind=collect,points=110,progress=25,text=Collect your cash 25 times},2={claimed=true,done=true,goal=6,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack6,kind=stack,points=110,progress=6,text=Wax 6 butters},3={claimed=true,done=true,goal=3,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help3,kind=help,points=130,progress=3,text=Help 3 players' wax},4={claimed=true,done=true,goal=25,how=Pull the lever on your plot to roll a new butter.,id=pull25,kind=pull,points=70,progress=25,text=Pull the lever 25 times},5={claimed=true,done=true,goal=1,how=Roll and buy a Rare (or rarer) butter, then wax it on a wax station.,id=rare1,kind=rare,points=90,progress=1,text=Wax a Rare or better butter}},rank=20,resetsAt=1798416000}
+STATE AdventAction	{butter=false,butterReady=false,cake=false,cakeReady=false,credits=0,missed=8,nextAt=1798416000,opened={10=true,11=true,12=true,13=true,14=true,15=true,16=true,1=true,24=true,25=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true},openedCount=17,reachable=false,revealed=true,today=27}
+STATE WrappingAction	{cap=300,day=20814,loaded=true,open=true,rows={10={best=false,count=146,displayName=Mooncake Butter,favorites=0,glaze=,last=false,name=MooncakeButter,rarity=Cat Cafe,snowflakes=8},11={best=false,count=26,displayName=Mooncake Butter,favorites=0,glaze=Golden,last=false,name=MooncakeButter,rarity=Cat Cafe,snowflakes=8},12={best=true,count=1,displayName=Mooncake Butter,favorites=0,glaze=Choco,last=false,name=MooncakeButter,rarity=Cat Cafe,snowflakes=8},13={best=false,count=60,displayName=Panna Cotta Butter,favorites=0,glaze=,last=false,name=PannaCottaButter,rarity=Cat Cafe,snowflakes=8},14={best=true,count=6,displayName=Panna Cotta Butter,favorites=0,glaze=Golden,last=false,name=PannaCottaButter
+STATE DiceAction	{ok=true,state={freeLeft=0,gold={..},laps=4,nextFreeAt=0,open=true,pos=17,tickets=0}}
+STATE ElfJobsAction	true / {daily={jobs={1={desc=Wax 8 butters (no Finish Wax),done=true,goal=8,progress=8,snowflakes=20,title=Wax Shift},2={desc=Wax 3 Rare or better butters (no Finish Wax),done=true,goal=3,progress=3,snowflakes=20,title=Rare Order},3={desc=Pull the lever 25 times,done=true,goal=25,progress=25,snowflakes=20,title=Lever Shift}},last=false,nextAt=1798416000},decor={1=ElfBellGarland,2=ElfStripePillars,3=ToySoldiers},finished=true,floors=4,jobs={1={current=false,desc=Pull the lever 25 times,done=true,goal=25,id=crank,progress=25,snowflakes=15,title=Crank the Toy Machine},2={current=false,desc=Buy 10 butters,done=true,goal=10,id=shelves,progress=10,snowflakes=15,title=Stock Santa's Shelves},3={current=false,desc=Wax 8 butters,done=true,goal=8,id=sleigh,progress=8,snowflakes=20,title=Load the Sleigh},4={current=false,desc=Wax 2 Rare butters or rarer,done=true,goal=2,id=special,progress=2,snowfla
+STATE ChristmasAction	{ok=true,state={bought={..},floorLocked={..},open=true,owned={..},prizeClaimed=false}}
+LOGN	23
+L	15:07:00 TEAM v118: FlamedYou2 as alt
+L	15:07:01 TEAM: wax speed weight in the farm team set to 2
+L	15:07:01 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	15:07:01 TEAM: pets the others share with me: socialWax=0.35000000000000003 (best butters short: luck first)
+L	15:07:01 TEAM: gift reveal blocked (1 game listener(s) off)
+L	15:07:03 TEAM: prompt pop-ups off on this alt (3D is off)
+L	15:07:10 TEAM ASK: asked the guild for FireNoodlesButter
+L	15:07:18 TEAM: the pad was stuck (pad: CheesyPretzelButter) - pulled the lever
+L	15:07:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003 (best butters short: luck first)
+L	15:07:24 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+L	15:07:30 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+L	15:07:36 TEAM GUILD BANK: donation refused: One moment!
+L	15:07:46 TEAM: gave FireNoodlesButter to Lightning_God121 (1 given)
+L	15:07:46 TEAM ASK: answered Axilomary's ask for FireNoodlesButter (+25 Guild Points)
+L	15:07:57 TEAM: could not give FireNoodlesButter to Lightning_God121
+L	15:08:03 TEAM: closed the game's leftover panel AwayButterGui
+L	15:10:19 TEAM: could not give FireNoodlesButter to PINKYSAYSG
+L	15:10:31 TEAM: could not give FireNoodlesButter to PINKYSAYSG
+L	15:10:42 TEAM: could not give FireNoodlesButter to PINKYSAYSG
+L	15:10:42 TEAM ASK: PINKYSAYSG could not take the FireNoodlesButter three times - back to the usual rules
+L	15:17:39 TEAM GUILD BANK: donation refused: One moment!
+L	15:20:07 TEAM: the pad was stuck (pad: CookieButter) - pulled the lever
+L	15:27:41 TEAM GUILD BANK: donated 3544 Guild Points (bank 12000 / 12000 for up:glaze)
+
+#1798407319159 o_oFlame3 OK in 8.13s
+=== o_oFlame3	15:35:22	os.clock	1739
+STATE ChristmasPassAction	{bonus=true,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={10=true,11=true,12=true,13=true,14=true,15=true,16=true,17=true,18=true,19=true,1=true,20=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true,9=true},premium={}},extra={claimed=3,prize={count=1,kind=goldenpull},progress=200,waiting=0},live=true,pass=false,points=5700,quests={1={claimed=true,done=true,goal=10,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect10,kind=collect,points=70,progress=10,text=Collect your cash 10 times},2={claimed=true,done=true,goal=6,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack6,kind=stack,points=110,progress=6,text=Wax 6 butters},3={claimed=true,done=true,goal=1,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help1,kind=help,points=80,progress=1,text=Help someone's wax},4={claimed=true,done=true,goal=2,how=Roll and buy Epic (or rarer) butters, then wax them on wax stations.,id=epic2,kind=rare,points=130,progress=2,text=Wax 2 Epic or better butters},5={claimed=true,done=true,goal=8,how=Pull the lever, then buy the butter it rolls with your cash.,id=buy8,kind=buy,points=70,progress=8,text=Buy 8 butters}},rank=20,resetsAt=1798416000}
+STATE AdventAction	{butter=true,butterReady=false,cake=false,cakeReady=false,credits=0,missed=5,nextAt=1798416000,opened={10=true,11=true,12=true,13=true,14=true,15=true,16=true,17=true,18=true,1=true,24=true,25=true,2=true,3=true,4=true,5=true,6=true,7=true,8=true,9=true},openedCount=20,reachable=true,revealed=true,today=27}
+STATE WrappingAction	{cap=300,day=20814,loaded=true,open=true,rows={10={best=false,count=27,displayName=Mooncake Butter,favorites=0,glaze=Golden,last=false,name=MooncakeButter,rarity=Cat Cafe,snowflakes=8},11={best=false,count=25,displayName=Mooncake Butter,favorites=0,glaze=Choco,last=false,name=MooncakeButter,rarity=Cat Cafe,snowflakes=8},12={best=true,count=8,displayName=Mooncake Butter,favorites=0,glaze=Brûlée,last=false,name=MooncakeButter,rarity=Cat Cafe,snowflakes=8},13={best=true,count=1,displayName=Panna Cotta Butter,favorites=0,glaze=Golden,last=true,name=PannaCottaButter,rarity=Cat Cafe,snowflakes=8},14={best=false,count=31,displayName=Funnel Cake Butter,favorites=0,glaze=Golden,last=false,name=Funn
+STATE DiceAction	{ok=true,state={freeLeft=0,gold={..},laps=6,nextFreeAt=0,open=true,pos=7,tickets=0}}
+STATE ElfJobsAction	true / {daily={jobs={1={desc=Wax 8 butters (no Finish Wax),done=true,goal=8,progress=8,snowflakes=20,title=Wax Shift},2={desc=Wax 3 Rare or better butters (no Finish Wax),done=true,goal=3,progress=3,snowflakes=20,title=Rare Order},3={desc=Pull the lever 25 times,done=true,goal=25,progress=25,snowflakes=20,title=Lever Shift}},last=false,nextAt=1798416000},decor={1=ElfBellGarland,2=ElfStripePillars,3=ToySoldiers},finished=true,floors=4,jobs={1={current=false,desc=Pull the lever 25 times,done=true,goal=25,id=crank,progress=25,snowflakes=15,title=Crank the Toy Machine},2={current=false,desc=Buy 10 butters,done=true,goal=10,id=shelves,progress=10,snowflakes=15,title=Stock Santa's Shelves},3={current=false,desc=Wax 8 butters,done=true,goal=8,id=sleigh,progress=8,snowflakes=20,title=Load the Sleigh},4={current=false,desc=Wax 2 Rare butters or rarer,done=true,goal=2,id=special,progress=2,snowfla
+STATE ChristmasAction	{ok=true,state={bought={..},floorLocked={..},open=true,owned={..},prizeClaimed=false}}
+LOGN	35
+L	15:06:58 TEAM v118: o_oFlame3 as main
+L	15:06:58 TEAM: farming here (24 station(s) free)
+L	15:06:58 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	15:06:58 TEAM: pets the others share with me:  (best butters short: luck first)
+L	15:06:59 TEAM: gift reveal blocked (1 game listener(s) off)
+L	15:07:13 TEAM: pets the others share with me: socialIncome=0.35000000000000003 (best butters short: luck first)
+L	15:07:58 TEAM: cleared 21 old bridge folders / dumps
+L	15:08:52 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+L	15:09:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+L	15:21:34 TEAM: rolling for Lightning_God121 (2 free station(s), $1.9e+31)
+L	15:22:07 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+L	15:22:33 TEAM: bought FireNoodlesButter for FlamedYou2
+L	15:22:34 TEAM: gave FireNoodlesButter to FlamedYou2 (1 given)
+L	15:22:39 TEAM: no alt has room - back to the campfire
+L	15:22:43 TEAM: rolling for Lightning_God121 (2 free station(s), $1.9e+31)
+L	15:23:28 TEAM: no alt has room - back to the campfire
+L	15:23:32 TEAM: rolling for FlamedYou2 (2 free station(s), $5.96e+31)
+L	15:27:50 TEAM: no alt has room - back to the campfire
+L	15:27:54 TEAM: rolling for FlamedYou2 (2 free station(s), $6e+31)
+L	15:27:58 TEAM: no alt has room - back to the campfire
+L	15:28:02 TEAM: rolling for Lightning_God121 (2 free station(s), $1.92e+31)
+L	15:28:36 TEAM GUILD BANK: Guild glaze 3 for 12000 points - bought
+L	15:30:28 TEAM: bought FireNoodlesButter for FlamedYou2
+L	15:30:33 TEAM: could not give FireNoodlesButter to FlamedYou2
+L	15:30:37 TEAM: no alt has room - back to the campfire
+L	15:30:47 TEAM: gave FireNoodlesButter to PINKYSAYSG (2 given)
+L	15:30:55 TEAM: rolling for Lightning_God121 (2 free station(s), $1.93e+31)
+L	15:31:08 TEAM: no alt has room - back to the campfire
+L	15:31:12 TEAM: rolling for FlamedYou2 (2 free station(s), $6.01e+31)
+L	15:31:16 TEAM: no alt has room - back to the campfire
+L	15:31:20 TEAM: rolling for FlamedYou2 (2 free station(s), $6.03e+31)
+L	15:31:46 TEAM: gave FireNoodlesButter to FlamedYou2 (3 given)
+L	15:34:18 TEAM: no alt has room - back to the campfire
+L	15:34:22 TEAM: rolling for FlamedYou2 (2 free station(s), $6.06e+31)
+L	15:35:16 TEAM: Auto Roll was stuck (pad: PistachioButter) - pulled the lever
