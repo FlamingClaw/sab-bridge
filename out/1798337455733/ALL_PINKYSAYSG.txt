@@ -1,0 +1,72 @@
+#1798337455733 FlamedYou2 OK in 0.00s
+FlamedYou2	seen best	3	of	558	trades	0	msg		tr	true	nil
+   	20:08:42 TEAM TRADE with the main: Traded with Dee!
+   	20:08:17 TEAM TRADE with the main: Traded with Dee!
+   	20:07:19 TEAM TRADE with the main: Traded with Dee!
+   	20:06:38 TEAM TRADE with the main: Traded with Dee!
+   	20:00:41 TEAM TRADE with the main: Traded with Dee!
+   	19:59:56 TEAM TRADE with the main: Traded with Dee!
+   	19:59:03 TEAM TRADE with the main: Traded with Dee!
+   	19:58:17 TEAM TRADE with the main: Traded with Dee!
+   	19:53:18 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+   	19:53:10 TEAM: gift reveal blocked (0 game listener(s) off)
+
+#1798337455733 Lightning_God121 OK in 0.00s
+Lightning_God121	seen best	2	of	592	trades	0	msg		tr	false	nil
+   	20:10:53 TEAM TRADE with the main: Traded with Dee!
+   	20:08:04 TEAM TRADE with the main: Traded with Dee!
+   	19:59:44 TEAM TRADE with the main: Traded with Dee!
+   	19:59:24 TEAM: the pad was stuck (pad: RoyalButter) - pulled the lever
+   	19:58:29 TEAM TRADE with the main: Traded with Dee!
+   	19:55:11 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+   	19:55:11 TEAM: gave FireNoodlesButter to o_oFlame3 (1 given)
+   	19:53:49 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+   	19:53:11 TEAM: gift reveal blocked (0 game listener(s) off)
+   	19:53:11 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+
+#1798337455733 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	seen best	1	of	622	trades	0	msg		tr	false	nil
+   	20:08:54 TEAM TRADE with the main: Traded with Dee!
+   	20:07:32 TEAM TRADE with the main: Traded with Dee!
+   	20:07:07 TEAM TRADE with the main: Traded with Dee!
+   	20:00:29 TEAM TRADE with the main: Traded with Dee!
+   	19:58:36 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	19:58:05 TEAM TRADE with the main: Traded with Dee!
+   	19:53:18 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+   	19:53:10 TEAM: gift reveal blocked (0 game listener(s) off)
+   	19:53:10 TEAM: pets the others share with me: socialIncome=0.35000000000000003
+   	19:53:10 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+
+#1798337455733 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	seen best	6	of	587	trades	0	msg		tr	false	nil
+   	20:08:30 TEAM TRADE with the main: Traded with Dee!
+   	20:00:39 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	20:00:17 TEAM TRADE with the main: Traded with Dee!
+   	19:58:50 TEAM TRADE with the main: Traded with Dee!
+   	19:53:11 TEAM: gift reveal blocked (0 game listener(s) off)
+   	19:53:11 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+   	19:53:11 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+   	19:53:11 TEAM v116: Trashgame6o9o as alt
+
+#1798337455733 o_oFlame3 OK in 0.00s
+o_oFlame3	seen best	nil	of	0	trades	24	msg	trading with FlamedYou2 (gets 1, gives 1)	tr	true	ready
+   	20:10:53 TEAM TRADE with Lightning_God121: got 1, gave 0
+   	20:08:57 TEAM FUSE: 3 Polar Bear -> Big Polar Bear (copies from the team)
+   	20:08:54 TEAM TRADE with PINKYSAYSG: got 1, gave 0
+   	20:08:42 TEAM TRADE with FlamedYou2: got 0, gave 1
+   	20:08:30 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+   	20:08:17 TEAM TRADE with FlamedYou2: got 0, gave 1
+   	20:08:04 TEAM TRADE with Lightning_God121: got 1, gave 0
+   	20:07:47 TEAM FUSE: 3 Polar Bear -> Big Polar Bear (copies from the team)
+   	20:07:44 TEAM TRADE with trashgame6o9: got 2, gave 0
+   	20:07:32 TEAM TRADE with PINKYSAYSG: got 2, gave 0
+
+#1798337455733 trashgame6o9 OK in 0.00s
+trashgame6o9	seen best	1	of	607	trades	0	msg		tr	false	nil
+   	20:07:44 TEAM TRADE with the main: Traded with Dee!
+   	19:59:15 TEAM TRADE with the main: Traded with Dee!
+   	19:53:17 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+   	19:53:09 TEAM: gift reveal blocked (0 game listener(s) off)
+   	19:53:09 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+   	19:53:09 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+   	19:53:08 TEAM v116: trashgame6o9 as alt
