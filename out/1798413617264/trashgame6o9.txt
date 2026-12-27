@@ -1,0 +1,16 @@
+#1798413617264 trashgame6o9 OK in 15.94s
+floating button:	root true {0, 260}, {0, 135} 760, 540 mini false
+minus:	root false {0, 260}, {0, 135} 760, 540 mini true
+   mini:	Pulling the lever
+   mini:	$1.1 Oc a second, 99 of 150
+   mini:	stop-small
+   mini:	two-stacked-squares
+open again:	root true {0, 260}, {0, 135} 760, 540 mini false
+fps	15	locks	nil
+locked Rejoin tap:	false	->	false
+No animations tap:	NO ANIMATIONS: OFF
+back:	NO ANIMATIONS: ON
+Large:	root true {0, 260}, {0, 135} 760, 540 mini false	canvas	578, 1270	578, 483
+Compact:	root true {0, 260}, {0, 135} 760, 540 mini false
+Normal:	root true {0, 260}, {0, 135} 760, 540 mini false
+uiErrs	0
