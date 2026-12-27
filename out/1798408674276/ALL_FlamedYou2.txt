@@ -1,0 +1,101 @@
+#1798408674276 FlamedYou2 OK in 0.07s
+Sun 12-27 16:00 campfire + Cotton Candy (25% off Butters)
+Sun 12-27 18:00 daily reset
+Tue 12-29 18:00 Christmas pass quests end
+Wed 12-30 02:00 last claims of the Christmas pass
+Wed 12-30 19:00 admin show + game update: the servers restart, rejoin by hand
+Fri 01-01 20:00 Derby week ends
+Sun 01-03 18:00 Christmas event ends
+Sun 01-03 18:00 the game opens leftover presents
+ReplicatedStorage.AdminAbuseClient 1798678800 Wed 12-30 19:00
+  EventId=
+  NextStartsAt=1798678800
+  Script=
+  Phase=Idle
+  EndsAt=0
+  StartsAt=0
+  Kind=
+  Revision=2
+  NextKind=abuse
+tier 1 bad 0
+  dbdeb24c92b8 long=yes h=3
+  e36338545aa2 long=yes h=3
+  ebcce2afd446 long=yes h=3
+  e825f351d1c5 long=yes h=3
+  8f1728be04e6 long=yes h=3
+  e977be9480b8 long=yes h=3
+  3559e87b4bf0 long=yes h=3
+  9f7b9ee55d77 long=yes h=3
+  dd3cb76349ed long=yes h=3
+  e614c3c37ff5 long=yes h=3
+  ddcbabdbfa2e long=yes h=3
+  b3084ae3c81c long=yes h=3
+  f4ae71dad6c3 long=yes h=3
+
+#1798408674276 PINKYSAYSG OK in 0.08s
+Sun 12-27 16:00 campfire + Cotton Candy (25% off Butters)
+Sun 12-27 18:00 daily reset
+Tue 12-29 18:00 Christmas pass quests end
+Wed 12-30 02:00 last claims of the Christmas pass
+Wed 12-30 19:00 admin show + game update: the servers restart, rejoin by hand
+Fri 01-01 20:00 Derby week ends
+Sun 01-03 18:00 Christmas event ends
+Sun 01-03 18:00 the game opens leftover presents
+ReplicatedStorage.AdminAbuseClient 1798678800 Wed 12-30 19:00
+  EventId=
+  NextStartsAt=1798678800
+  Script=
+  Phase=Idle
+  EndsAt=0
+  StartsAt=0
+  Kind=
+  Revision=2
+  NextKind=abuse
+tier 1 bad 0
+  adb92c380a65 long=yes h=3
+  f4d41a7193f2 long=yes h=3
+  7966a74571ab long=yes h=3
+  f9dec71730e1 long=yes h=3
+  530c964fb95b long=yes h=3
+  68ea92a5d958 long=yes h=3
+  3cb5d0ed1f64 long=yes h=3
+  3e6634c6a464 long=yes h=3
+  c70017d4604b long=yes h=3
+  033869bf9237 long=yes h=3
+  1fca48c4e599 long=yes h=3
+  12b0b4e558de long=yes h=3
+  6dfd59aaa734 long=yes h=3
+
+#1798408674276 o_oFlame3 OK in 0.08s
+Sun 12-27 16:00 campfire + Cotton Candy (25% off Butters)
+Sun 12-27 18:00 daily reset
+Tue 12-29 18:00 Christmas pass quests end
+Wed 12-30 02:00 last claims of the Christmas pass
+Wed 12-30 19:00 admin show + game update: the servers restart, rejoin by hand
+Fri 01-01 20:00 Derby week ends
+Sun 01-03 18:00 Christmas event ends
+Sun 01-03 18:00 the game opens leftover presents
+ReplicatedStorage.AdminAbuseClient 1798678800 Wed 12-30 19:00
+  EventId=
+  NextStartsAt=1798678800
+  Script=
+  Phase=Idle
+  EndsAt=0
+  StartsAt=0
+  Kind=
+  Revision=2
+  NextKind=abuse
+tier 2 bad 0
+  7f6e0294e124 long=yes h=3
+  df98fa471eb5 long=yes h=3
+  be6b5741311f long=yes h=3
+  3a991f13088b long=yes h=3
+  ac603cb4211e long=yes h=3
+  cc47fcddc362 long=yes h=3
+  ee9857490d2d long=yes h=3
+  f302a8ad34af long=yes h=3
+  db512ddc42e3 long=yes h=3
+  581a08d65b85 long=yes h=3
+  36c451a8d264 long=yes h=3
+  7423d08aea5c long=yes h=3
+  64e0c7bd7640 long=yes h=3
