@@ -155,7 +155,7 @@ local function world(o)
   CALLS, PRESSED, FS, PROMPTS, SPAWNED, WAITS = {}, {}, {}, {}, {}, 0
   CLOCK, TIME = 1000, o.time or 1795713000
   for k, v in pairs(o.fs or {}) do FS[k] = v end
-  GENV = { SAB_TEAM_UNFREEZE = false, SAB_TEAM_PEERCACHE = o.peercache == true, SAB_TEAM_GUILDSHOP = true, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_GUILDSAVE = o.guildsave == true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
+  GENV = { SAB_TEAM_PETSTOCK = o.petstop ~= true, SAB_TEAM_UNFREEZE = false, SAB_TEAM_PEERCACHE = o.peercache == true, SAB_TEAM_GUILDSHOP = true, SAB_TEAM_ALTGLAZE_MAINFIRST = o.altglaze ~= true, SAB_TEAM_MAINFEEDFIRST = o.mainown ~= true, SAB_TEAM_ALTHOLD = o.mainown ~= true, SAB_TEAM_GUILDSAVE = o.guildsave == true, SAB_TEAM_BESTONLY = o.best == true, SAB_TEAM_MAINKEEP = o.mainkeep or {}, SAB_TEAM_EXOTIC_FLOW = o.flow,
     SAB_TEAM_LOWFIRST = o.lowfirst, SAB_TEAM_MAINSTOCK = o.mainstock }
   local W = { o = o }
   local game = new("DataModel", "game")
@@ -5298,6 +5298,23 @@ S.v117_polar_room = function()
   local W = world({ me = "o_oFlame3", myPets = mainPets({}) })
   local a = W.T.mainRoomOf({ pets = { l[6] } }) local b = W.T.mainRoomOf({ pets = l })
   expect(a == b, "Polar Bear copies push nothing out of the main (" .. a .. "/" .. b .. ")")
+end
+
+-- v118 (the user, Dec 26 20:31): no pet is farmed any more but what an account's own teams miss
+S.v118_pet_stop = function()
+  local own = { P("s1", "StarWhale", "Huge"), P("n1", "NebulaSeahorse", "Huge"), P("n2", "NebulaSeahorse", "Big"), P("w2", "StarWhale"), P("pb", "PolarBear", "Huge") }
+  local G = "NebulaSeahorse:0/0/1;PolarBear:0/0/1;StarWhale:0/0/1"
+  local all = { { "a1", "NebulaSeahorse", "Huge" }, { "a2", "PolarBear", "Huge" }, { "a3", "StarWhale", "Huge" } }
+  local W = world({ me = "o_oFlame3", petstop = true, mainstock = {}, myPets = mainPets(own), peers = { goalAlt(bigAlt("FlamedYou2", 10, all), G) } })
+  W.T.econ = W.T.econCompute()
+  expect(next(W.T.econ.wanted) == nil, "everybody has its Huges: nothing adopted or wished")
+  local bad = 0 for _, l in pairs(W.T.econ.sell) do bad = bad + #l end
+  expect(bad == 0, "no Cosmic sold, copies and Bigs neither")
+  local W2 = world({ me = "o_oFlame3", petstop = true, mainstock = {}, myPets = mainPets({ own[2], own[5] }), peers = { goalAlt(bigAlt("FlamedYou2", 10, { all[1], all[2] }), G) } })
+  W2.T.econ = W2.T.econCompute()
+  expect(W2.T.econ.wanted.StarWhale and not W2.T.econ.wanted.NebulaSeahorse, "an account without its Huge Star Whale: only that one")
+  local O = world({ me = "o_oFlame3", mainstock = {}, myPets = mainPets(own), peers = { goalAlt(bigAlt("FlamedYou2", 10, all), G) } })
+  O.T.econ = O.T.econCompute() expect(O.T.econ.wanted.StarWhale, "SAB_TEAM_PETSTOCK: the old flow")
 end
 
 -- run

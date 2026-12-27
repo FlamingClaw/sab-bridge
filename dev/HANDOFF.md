@@ -752,3 +752,8 @@ the main ticks them via T.feed.idx); the best stays on the main while it has a f
 - Pace 19:48-20:26: Dawg ~900/min, BXLeir183 598, Midnight Meadows 547, L0CKED IN 241. Global 20:25:53: 721,273 / 676,030 / Dawg 620,584 (race 622,978) / 540,163 / 487,709.
 - 18:00 reset went through: wrap 300/300 on all six, guild quests all done.
 - Open: main to 16 Derby stations once ~80% glazed (lending covers part of it).
+
+## Dec 26 20:31-20:40 - team v118: no pet farming any more
+- User 20:31: "stop farming for any more pets on all accounts now ... Only farm huge pets for what's necessary for our accounts". Replaces the open-ended Cosmic flow of Dec 10. Live: v118, SHA 18a6a2a. A pet is adopted / wished only while an account misses one of its own teams' Huges (econ.wanted from the shortfalls alone); nothing owned is sold for it. Old flow: SAB_TEAM_PETSTOCK = true. Checked: nothing ticked or wished on all six.
+- 20:35: the main's stack is full of Fire Noodles (150/150); it went to 12 Derby / 12 glaze stations by itself.
+- 20:39: BXLeir183 729,585; Midnight Meadows 683,250; Dawg 631,847; L0CKED IN 544,313.
