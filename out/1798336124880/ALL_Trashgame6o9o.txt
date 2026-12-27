@@ -1,0 +1,72 @@
+#1798336124880 FlamedYou2 OK in 0.00s
+FlamedYou2	slots	3	max	100	H.Capybara2 H.Eagle30 H.Elephant24 H.Goat2 H.Goldfish1 H.Kitsune1 H.NebulaSeahorse4 H.Reindeer1 H.Snail7 H.StarWhale1 H.Swan1 H.Triceratops1 H.Unicorn3 r.PolarBear1
+   team	1	farm	Huge StarWhale, Huge Snail,  PolarBear
+   team	2	full	Huge StarWhale, Huge Snail,  PolarBear
+   team	3	glaze	Huge Unicorn, Huge Unicorn, Huge Unicorn
+   team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+   attrs	PetSocialWax=0.35000000000000003 SocialAfk=true PetSlotEarned=false
+     	19:36:34 TEAM PETS: adopt + wish on 1 pet(s), off on 2 (not needed)
+     	19:43:51 TEAM TRADE with the main: Traded with Dee!
+     	19:44:16 TEAM TRADE with the main: Traded with Dee!
+     	19:44:40 TEAM TRADE with the main: Traded with Dee!
+     	19:45:05 TEAM TRADE with the main: Traded with Dee!
+     	19:45:45 TEAM TRADE with the main: Traded with Dee!
+
+#1798336124880 Lightning_God121 OK in 0.00s
+Lightning_God121	slots	3	max	100	H.Capybara2 H.Eagle22 H.Elephant10 H.Goat2 H.Goldfish26 H.Kitsune1 H.NebulaSeahorse5 H.Reindeer1 H.Snail12 H.StarWhale1 H.Swan1 H.Triceratops1 H.Unicorn3 r.PolarBear1
+   team	1	farm	Huge StarWhale, Huge Elephant,  PolarBear
+   team	2	full	Huge StarWhale, Huge Elephant,  PolarBear
+   team	3	glaze	Huge Elephant, Huge Unicorn, Huge Unicorn
+   team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+   attrs	PetSocialWax=0.35000000000000003 SocialAfk=true PetSlotEarned=false
+     	19:36:35 TEAM PETS: adopt + wish on 1 pet(s), off on 2 (not needed)
+     	19:45:33 TEAM TRADE with the main: Traded with Dee!
+     	19:47:05 TEAM TRADE with the main: Traded with Dee!
+
+#1798336124880 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	slots	3	max	100	H.Capybara2 H.Eagle15 H.Goat2 H.Goldfish27 H.Kitsune1 H.NebulaSeahorse9 H.Reindeer1 H.Snail4 H.StarWhale1 H.Swan1 H.Triceratops1 H.Unicorn3 r.PolarBear1
+   team	1	farm	Huge StarWhale, Huge Goldfish,  PolarBear
+   team	2	full	Huge StarWhale, Huge Goldfish,  PolarBear
+   team	3	glaze	Huge Goldfish, Huge Unicorn, Huge Unicorn
+   team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+   attrs	PetSocialWax=0.35000000000000003 SocialAfk=true PetSlotEarned=false
+     	19:36:34 TEAM PETS: adopt + wish on 1 pet(s), off on 2 (not needed)
+     	19:46:18 TEAM TRADE with the main: Traded with Dee!
+
+#1798336124880 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	slots	3	max	100	H.Capybara2 H.Eagle7 H.Elephant14 H.Goat2 H.Goldfish26 H.Kitsune1 H.NebulaSeahorse7 H.Reindeer1 H.Snail7 H.StarWhale1 H.Swan1 H.Triceratops1 H.Unicorn3 r.PolarBear1
+   team	1	farm	Huge StarWhale, Huge Swan,  PolarBear
+   team	2	full	Huge StarWhale, Huge Swan,  PolarBear
+   team	3	glaze	Huge Swan, Huge Unicorn, Huge Unicorn
+   team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+   attrs	PetSocialWax=0.35000000000000003 SocialAfk=true PetSlotEarned=false
+     	19:36:35 TEAM PETS: adopt + wish on 1 pet(s), off on 2 (not needed)
+     	19:45:57 TEAM TRADE with the main: Traded with Dee!
+
+#1798336124880 o_oFlame3 OK in 0.00s
+o_oFlame3	slots	6	max	270	B.NebulaSeahorse3 B.Parrot1 B.PolarBear2 B.StarWhale1 B.Unicorn2 H.Capybara2 H.Eagle1 H.Elephant1 H.Goat2 H.Goldfish2 H.Jellyfish1 H.Kangaroo1 H.Kitsune1 H.NebulaSeahorse1 H.Parrot10 H.Reindeer1 H.Snail21 H.StarWhale63 H.Swan1 H.Tiger1 H.Triceratops63 H.Unicorn30 r.NebulaSeahorse1 r.PolarBear1 r.StarWhale2
+   team	1	farm	Huge Capybara, Huge Eagle, Huge Capybara, Huge Snail, Huge Kitsune, Huge StarWhale
+   team	2	wax	Huge Capybara, Huge Capybara, Huge Snail, Huge Triceratops, Huge Goat, Huge Goat
+   team	3	glaze	Huge Unicorn, Huge Unicorn, Huge Unicorn, Huge Parrot, Huge Unicorn, Huge Parrot
+   team	4	full	Huge Capybara, Huge Capybara, Huge Snail, Huge Kangaroo, Big PolarBear, Huge Eagle
+   attrs	PetSocialWax=0.35000000000000003 SocialAfk=true PetSlotEarned=false
+     	19:36:56 TEAM PETS: adopt + wish on 1 pet(s), off on 2 (not needed)
+     	19:43:51 TEAM TRADE with FlamedYou2: got 0, gave 1
+     	19:44:16 TEAM TRADE with FlamedYou2: got 1, gave 0
+     	19:44:40 TEAM TRADE with FlamedYou2: got 0, gave 1
+     	19:45:05 TEAM TRADE with FlamedYou2: got 0, gave 1
+     	19:45:33 TEAM TRADE with Lightning_God121: got 1, gave 0
+     	19:45:45 TEAM TRADE with FlamedYou2: got 0, gave 1
+     	19:45:57 TEAM TRADE with Trashgame6o9o: got 1, gave 0
+     	19:46:00 TEAM FUSE: 3 Polar Bear -> Big Polar Bear (copies from the team)
+
+#1798336124880 trashgame6o9 OK in 0.00s
+trashgame6o9	slots	3	max	100	H.Capybara2 H.Eagle5 H.Goat2 H.Goldfish1 H.Kitsune1 H.NebulaSeahorse13 H.Reindeer1 H.Snail11 H.StarWhale1 H.Swan1 H.Triceratops1 H.Unicorn3 r.PolarBear1
+   team	1	Taem	Huge StarWhale, Huge Capybara, Huge Capybara
+   team	2	full	Huge StarWhale, Huge Snail,  PolarBear
+   team	3	glaze	Huge Unicorn, Huge Unicorn, Huge Unicorn
+   team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+   team	5	farm	Huge StarWhale, Huge Snail,  PolarBear
+   attrs	PetSocialWax=0.35000000000000003 SocialAfk=true PetSlotEarned=false
+     	19:36:35 TEAM PETS: adopt + wish on 1 pet(s), off on 2 (not needed)
+     	19:46:39 TEAM TRADE with the main: Traded with Dee!
