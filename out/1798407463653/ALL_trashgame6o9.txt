@@ -1,0 +1,167 @@
+#1798407463653 FlamedYou2 OK in 20.07s
+=== FlamedYou2	15:37:47	upmin	30.8	run	true	status	buying Spicy Butter via pad	| rolls	973	31.0/min	bootAgo	1880	boot	1798380419.6765168
+S	bought=97 placed=102 collected=15 sold=0 gifts=4 crates=0 crateFails=0 placeFails=0 cashFails=0 sellFails=0 uiErrs=0 capMsg= noSellSpot=false config=acct_FlamedYou2 rejoining=true	lastCollectAgo	-1798380351
+CFG	Collect=true Every=120 SellJunk=true NoWax=true Crates=true Rejoin=false AutoStart=true AutoRoll=false AutoFuse=false AutoBuild=true Teams=true TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax Lite=true HideHud=true NoRender=true FpsCap=15 Calm=true HideBases=true HideMine=true MemLimit=1600 Help=true HelpGuild=true GuildXpBuy=false Campfire=true Ghost=true GhostHelps=false Quests=true AutoIndex=true Best=0 BestCrate=false Shower=true SnapGlaze=true PetBuy=true PetWish=true
+C.HX	calls=0 fails=0 msg=helped 326 waxes here | none to help right now n=326 nextAt=1798382279.1830223 skipN=346
+C.TM	cur=farm doneN=0 editing=false editingSince=1798382202.04865 finished=0 glazed=0 msg=on: farm -> wax | next wax done in 43:56 (st 1) nextTry=1798382267.5510814 placing=false switches=205 want=wax
+C.PF	DEPTH=11 dropAt=1798382266.607637 dropI=1 dropped=900 extraAt=1798382266.6076477 fps=14.683042210395008 gameLow=true hideI=1 mem=552.6953125 memPeak=767.99609375 muteI=1 noteAt=1798382220.2548025 oldDeco=true sweeping=false
+C.QX	at=1798382195.5148726 claims=0 collectLeft=0 msg=all quests done for today nextAt=0 pullLeft=0 pulls=0
+C.CF	fails=0 lost=0 msg=the Derby comes first: no campfire n=1 nextAt=0 sitAt=1798380421.8933742 wasOn=true
+C.IX	bestCrate=snackruncrate bestCrateName=SnackRunCrate bestCrateTitle=snackruncrate discAt=1798382260.5813584 fails=0 modAt=1798382224.9872925 msg=index: complete nNeed=0 nWax=0 sentAt=-100
+C.SH	got=0 miss=0
+C.CRATE	GIVEUP=600 at=1798382246.7890854 byYou=false heldAt=1798382255.915491 ignoreUntil=0 lastFail=0 on=false openedAt=0 ours=false rolled=SnackRunCrate rolledAt=1798382245.9841244 scanAt=1798382266.5156903 summonFails=0 title=Snack Run Crate told=Snack Run Crate1798381645.787475 waiting=false
+C.PX	buyMsg=watching the pen (91/100 pets) rawD={"pets":[{"growBase":840,"ageSeconds":20820,"name":"Goat","variant":"H uid=5507762954 wishMsg=no pet has WISH ticked wishN=0
+C.CR	at=0 built=0
+ERRS	0	nil	own		beatErr	nil	hlErr	nil
+ROBUX n	0	last		err	nil
+BRIDGE	alive=true etag="6c1f2647c6d1c890851349b51dc31a8b1a8d176d" last=running #1798407463653 lastId=1798407463653 me=FlamedYou2 ran=11 version=4
+RATES	dph=11068 share=1 text=24h: income x9.86, +48 best (+18 glazed), guild XP 1756/h	tickAgo	6.0	wait
+GUI MainGui	false	memMB	553	players	6	privId	false	rs3d	true
+FPS	15.0	rolls in 20s	12
+ST	10:FireNoodlesL3 11:TanghuluL3 12:CookieL3 13:FireNoodlesL3 14:FireNoodlesL3 15:FireNoodlesL3 16:DubaiL3 17:BlossomL3 18:DubaiL3 19:SpicyL3 1:FireNoodlesL3 20:FireNoodlesL3 21:FireNoodlesL3 22:FireNoodlesL3 23:CookieL3 24:FireNoodlesL3 2:FireNoodlesL3 3:TanghuluL3 4:BlossomL3 5:FireNoodlesL3 6:SpicyL2 7:SpicyL3 8:FireNoodlesL3 9:DubaiL3
+FILES	autoload_autofarmcash0.txt autoload_FlamedYou2.txt autoload_GrayHairedFairy.txt autoload_Lightning_God121.txt autoload_o_oFlame3.txt autoload_PINKYSAYSG.txt autoload_SeatOnMyPickle.txt autoload_trashgame6o9.txt autoload_Trashgame6o9o.txt autoload_YourSeniorPapi.txt boot_ref.txt bridge cache configs derbycfg.txt derbyhist_seed.txt going_offline.txt guildbank_Bank.txt islands.txt stats stk_Confirm.lua stk_Detail.lua stk_EditStackHandler.lua stk_Gamepad.lua stk_GlazeTag.lua stk_JoinQueue.lua stk_List.lua stk_LocalScript.lua stk_Modal.lua stk_Paint.lua stk_PanelBlurHandler.lua stk_PanelCover.lua stk_Pantry.lua stk_Prompt.lua stk_RollConfirmHandler.lua stk_SellPicker.lua stk_Sheet.lua stk_Stored.
+STATS n	194	|	1798293326,8.34e+25,167,24699,216924,42,556	|	1798349696,1.571e+27,58,127727,253432,71,734	|	1798406357,1.597e+27,68,133865,264116,75,703	|	1798406959,1.597e+27,70,135510,264116,75,682
+
+#1798407463653 Lightning_God121 OK in 20.07s
+=== Lightning_God121	15:37:47	upmin	30.8	run	true	status	0 free stations (24/24 busy) - waiting for wax	| rolls	995	31.9/min	bootAgo	1868	boot	1798380418.717468
+S	bought=95 placed=96 collected=15 sold=0 gifts=1 crates=0 crateFails=0 placeFails=0 cashFails=0 sellFails=0 uiErrs=0 capMsg= noSellSpot=false config=acct_Lightning_God121 rejoining=true	lastCollectAgo	-1798380363
+CFG	Collect=true Every=120 SellJunk=true NoWax=true Crates=true Rejoin=false AutoStart=true AutoRoll=false AutoFuse=false AutoBuild=true Teams=true TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax Lite=true HideHud=true NoRender=true FpsCap=15 Calm=true HideBases=true HideMine=true MemLimit=1600 Help=true HelpGuild=true GuildXpBuy=false Campfire=true Ghost=true GhostHelps=false Quests=true AutoIndex=true Best=0 BestCrate=false Shower=true SnapGlaze=true PetBuy=true PetWish=true
+C.HX	calls=0 fails=0 msg=helped 334 waxes here n=334 nextAt=1798382266.3069687 skipN=347
+C.TM	cur=full doneN=0 editing=false editingSince=1798382217.7075372 finished=0 glazed=0 msg=on: full | next wax done in 44:29 (st 3) nextTry=1798382260.2769375 placing=false switches=194 want=full
+C.PF	DEPTH=11 dropAt=1798382263.976629 dropI=1 dropped=900 extraAt=1798382263.9766743 fps=15.02480197754906 gameLow=true hideI=1 mem=613.0703125 memPeak=767.99609375 muteI=1 noteAt=1798382219.7142675 oldDeco=true sweeping=false
+C.QX	at=1798382186.774553 claims=0 collectLeft=0 msg=all quests done for today nextAt=0 pullLeft=0 pulls=0
+C.CF	fails=0 lost=0 msg=the Derby comes first: no campfire n=1 nextAt=0 sitAt=1798380420.9493732 wasOn=true
+C.IX	bestCrate=snackruncrate bestCrateName=SnackRunCrate bestCrateTitle=snackruncrate discAt=1798382258.309109 fails=0 modAt=1798382223.6426911 msg=index: complete nNeed=0 nWax=0 sentAt=-100
+C.SH	got=0 miss=0
+C.CRATE	GIVEUP=600 at=1798382244.8451157 byYou=false heldAt=1798382258.9155378 ignoreUntil=0 lastFail=0 on=false openedAt=0 ours=false rolled=SnackRunCrate rolledAt=1798382244.041404 scanAt=1798382264.6465778 summonFails=0 title=Snack Run Crate told=Sleepover Crate1798382003.1772227 waiting=false
+C.PX	buyMsg=watching the pen (88/100 pets) rawD={"pets":[{"growBase":360,"ageSeconds":12690,"name":"Goat","variant":"H uid=720728579 wishMsg=no pet has WISH ticked wishN=0
+C.CR	at=0 built=0
+ERRS	0	nil	own		beatErr	nil	hlErr	nil
+ROBUX n	0	last		err	nil
+BRIDGE	alive=true etag="6c1f2647c6d1c890851349b51dc31a8b1a8d176d" last=running #1798407463653 lastId=1798407463653 me=Lightning_God121 ran=10 version=4
+RATES	dph=11060 share=1 text=24h: income x10.1, +48 best (+25 glazed), guild XP 1756/h	tickAgo	1.5	wait
+GUI MainGui	false	memMB	617	players	6	privId	false	rs3d	true
+FPS	15.0	rolls in 20s	15
+ST	10:FireNoodlesL3 11:SpicyL3 12:SpicyL3 13:TanghuluL3 14:FireNoodlesL3 15:TanghuluL3 16:TanghuluL3 17:DubaiL3 18:BlossomL3 19:FireNoodlesL3 1:FireNoodlesL3 20:FireNoodlesL3 21:FireNoodlesL3 22:FireNoodlesL3 23:SpicyL3 24:FireNoodlesL3 2:BlossomL3 3:FireNoodlesL3 4:SpicyL3 6:FireNoodlesL3 7:CookieL3 8:FireNoodlesL3 9:FireNoodlesL3
+FILES	autoload_autofarmcash0.txt autoload_FlamedYou2.txt autoload_GrayHairedFairy.txt autoload_Lightning_God121.txt autoload_o_oFlame3.txt autoload_PINKYSAYSG.txt autoload_SeatOnMyPickle.txt autoload_trashgame6o9.txt autoload_Trashgame6o9o.txt autoload_YourSeniorPapi.txt boot_ref.txt bridge cache configs derbycfg.txt derbyhist_seed.txt going_offline.txt guildbank_Bank.txt islands.txt stats stk_Confirm.lua stk_Detail.lua stk_EditStackHandler.lua stk_Gamepad.lua stk_GlazeTag.lua stk_JoinQueue.lua stk_List.lua stk_LocalScript.lua stk_Modal.lua stk_Paint.lua stk_PanelBlurHandler.lua stk_PanelCover.lua stk_Pantry.lua stk_Prompt.lua stk_RollConfirmHandler.lua stk_SellPicker.lua stk_Sheet.lua stk_Stored.
+STATS n	193	|	1798293325,2.376e+25,158,23833,216924,34,549	|	1798349694,5.039e+26,79,125489,253432,68,615	|	1798406351,4.593e+26,85,131695,264116,72,730	|	1798406951,6.2e+26,89,133220,264116,72,685
+
+#1798407463653 PINKYSAYSG OK in 20.06s
+=== PINKYSAYSG	15:37:48	upmin	28.5	run	true	status	rolled Blossom Butter [Legendary] - not ticked (sold out)	| rolls	863	29.7/min	bootAgo	1741	boot	1798380554.5877116
+S	bought=111 placed=113 collected=14 sold=0 gifts=2 crates=0 crateFails=0 placeFails=0 cashFails=0 sellFails=0 uiErrs=0 capMsg= noSellSpot=false config=acct_PINKYSAYSG rejoining=true	lastCollectAgo	-1798380516
+CFG	Collect=true Every=120 SellJunk=true NoWax=true Crates=true Rejoin=false AutoStart=true AutoRoll=false AutoFuse=false AutoBuild=true Teams=true TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax Lite=true HideHud=true NoRender=true FpsCap=15 Calm=true HideBases=true HideMine=true MemLimit=1600 Help=true HelpGuild=true GuildXpBuy=false Campfire=true Ghost=true GhostHelps=false Quests=true AutoIndex=true Best=0 BestCrate=false Shower=true SnapGlaze=true PetBuy=true PetWish=true
+C.HX	calls=0 fails=0 msg=helped 279 waxes here | none to help right now n=279 nextAt=1798382281.8223581 skipN=298
+C.TM	cur=farm doneN=0 finished=0 glazed=0 msg=on: farm | next wax done in 49:00 (st 22) nextTry=1798382259.1300795 placing=false switches=227 want=farm
+C.PF	DEPTH=11 dropAt=1798382262.956538 dropI=1 dropped=750 extraAt=1798382262.9565525 fps=15.259672126376145 gameLow=true hideI=1 mem=623.94921875 memPeak=767.99609375 muteI=1 noteAt=1798380554.7294211 oldDeco=true sweeping=false
+C.QX	at=1798382231.7538283 claims=0 collectLeft=0 msg=all quests done for today nextAt=0 pullLeft=0 pulls=0
+C.CF	fails=0 lost=0 msg=the Derby comes first: no campfire n=0 nextAt=0
+C.IX	bestCrate=snackruncrate bestCrateName=SnackRunCrate bestCrateTitle=snackruncrate discAt=1798382240.2896514 fails=0 modAt=1798382239.3557355 msg=index: complete nNeed=0 nWax=0 sentAt=-100
+C.SH	got=0 miss=0
+C.CRATE	GIVEUP=600 at=1798382266.093136 byYou=false heldAt=1798382257.5580997 ignoreUntil=0 lastFail=0 on=false openedAt=0 ours=false rolled=SnackRunCrate rolledAt=1798382265.2217627 scanAt=1798382266.8220286 summonFails=0 title=Snack Run Crate told=Sleepover Crate1798381412.2297232 waiting=false
+C.PX	buyMsg=watching the pen (54/100 pets) rawD={"pets":[{"growBase":390,"ageSeconds":11490,"name":"Goat","variant":"H uid=4893404409 wishMsg=no pet has WISH ticked wishN=0
+C.CR	at=0 built=0
+ERRS	0	nil	own		beatErr	nil	hlErr	nil
+ROBUX n	0	last		err	nil
+BRIDGE	alive=true etag="6c1f2647c6d1c890851349b51dc31a8b1a8d176d" last=running #1798407463653 lastId=1798407463653 me=PINKYSAYSG ran=10 version=4
+RATES	dph=10099 share=1 text=24h: income x5.71, +43 best (+12 glazed), guild XP 1753/h	tickAgo	3.3	wait
+GUI MainGui	false	memMB	624	players	6	privId	false	rs3d	true
+FPS	15.0	rolls in 20s	15
+ST	10:CookieL3 11:SpicyL3 12:FireNoodlesL3 13:CookieL3 14:CookieL3 15:FireNoodlesL3 16:BlossomL3 17:FireNoodlesL3 18:SpicyL3 19:FireNoodlesL3 1:CookieL3 20:FireNoodlesL3 22:FireNoodlesL3 23:FireNoodlesL3 24:FireNoodlesL3 2:FireNoodlesL3 3:BlossomL3 4:CookieL3 5:CookieL3 6:TanghuluL3 7:FireNoodlesL3 8:CookieL3 9:FireNoodlesL3
+FILES	autoload_autofarmcash0.txt autoload_FlamedYou2.txt autoload_GrayHairedFairy.txt autoload_Lightning_God121.txt autoload_o_oFlame3.txt autoload_PINKYSAYSG.txt autoload_SeatOnMyPickle.txt autoload_trashgame6o9.txt autoload_Trashgame6o9o.txt autoload_YourSeniorPapi.txt boot_ref.txt bridge cache configs derbycfg.txt derbyhist_seed.txt going_offline.txt guildbank_Bank.txt islands.txt stats stk_Confirm.lua stk_Detail.lua stk_EditStackHandler.lua stk_Gamepad.lua stk_GlazeTag.lua stk_JoinQueue.lua stk_List.lua stk_LocalScript.lua stk_Modal.lua stk_Paint.lua stk_PanelBlurHandler.lua stk_PanelCover.lua stk_Pantry.lua stk_Prompt.lua stk_RollConfirmHandler.lua stk_SellPicker.lua stk_Sheet.lua stk_Stored.
+STATS n	192	|	1798293326,1.745e+25,165,24176,216924,31,531	|	1798349708,3.984e+26,68,128062,253432,53,683	|	1798406492,5.098e+26,75,133882,264116,56,469	|	1798407098,5.098e+26,76,135485,264116,56,582
+
+#1798407463653 Trashgame6o9o OK in 20.07s
+=== Trashgame6o9o	15:37:47	upmin	30.6	run	true	status	buying Dubai Butter via pad	| rolls	883	28.3/min	bootAgo	1872	boot	1798380429.3998053
+S	bought=117 placed=117 collected=15 sold=0 gifts=1 crates=0 crateFails=0 placeFails=0 cashFails=0 sellFails=0 uiErrs=0 capMsg= noSellSpot=false config=acct_Trashgame6o9o rejoining=true	lastCollectAgo	-1798380368
+CFG	Collect=true Every=120 SellJunk=true NoWax=true Crates=true Rejoin=false AutoStart=true AutoRoll=false AutoFuse=false AutoBuild=true Teams=true TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax Lite=true HideHud=true NoRender=true FpsCap=15 Calm=true HideBases=true HideMine=true MemLimit=1600 Help=true HelpGuild=true GuildXpBuy=false Campfire=true Ghost=true GhostHelps=false Quests=true AutoIndex=true Best=0 BestCrate=false Shower=true SnapGlaze=true PetBuy=true PetWish=true
+C.HX	calls=0 fails=0 msg=helped 338 waxes here n=338 nextAt=1798382264.4980536 skipN=356
+C.TM	cur=wax doneN=0 finished=0 glazed=0 msg=on: wax | next wax done in 57:05 (st 2) nextTry=1798382266.1971495 placing=false switches=236 want=wax
+C.PF	DEPTH=11 dropAt=1798382263.7045228 dropI=1 dropped=900 extraAt=1798382263.704548 fps=15.074183714978773 gameLow=true hideI=1 mem=486.7890625 memPeak=767.98828125 muteI=1 noteAt=1798382229.906097 oldDeco=true sweeping=false
+C.QX	at=1798382198.7630196 claims=0 collectLeft=0 msg=all quests done for today nextAt=0 pullLeft=0 pulls=0
+C.CF	fails=0 lost=0 msg=the Derby comes first: no campfire n=1 nextAt=0 sitAt=1798380430.0540195 wasOn=true
+C.IX	bestCrate=snackruncrate bestCrateName=SnackRunCrate bestCrateTitle=snackruncrate discAt=1798382237.2971191 fails=0 modAt=1798382236.7646046 msg=index: complete nNeed=0 nWax=0 sentAt=-100
+C.SH	got=0 miss=0
+C.CRATE	GIVEUP=600 at=1798382157.634986 byYou=false heldAt=1798382248.9633336 ignoreUntil=0 lastFail=0 on=false openedAt=0 ours=false rolled=SleepoverCrate rolledAt=1798382156.8306806 scanAt=1798382265.4327729 summonFails=0 title=Sleepover Crate told=Sleepover Crate1798381916.5672064 waiting=false
+C.PX	buyMsg=watching the pen (71/100 pets) rawD={"pets":[{"growBase":480,"ageSeconds":11790,"name":"Goat","variant":"H uid=8027318236 wishMsg=no pet has WISH ticked wishN=0
+C.CR	at=0 built=0
+ERRS	0	nil	own		beatErr	nil	hlErr	nil
+ROBUX n	0	last		err	nil
+BRIDGE	alive=true etag="6c1f2647c6d1c890851349b51dc31a8b1a8d176d" last=running #1798407463653 lastId=1798407463653 me=Trashgame6o9o ran=10 version=4
+RATES	dph=11405 share=1 text=24h: income x10.6, +45 best (+22 glazed), guild XP 1756/h	tickAgo	4.0	wait
+GUI MainGui	false	memMB	489	players	6	privId	false	rs3d	true
+FPS	15.0	rolls in 20s	7
+ST	10:CookieL3 11:GummyL3 12:TanghuluL3 13:TanghuluL3 14:DubaiL3 15:CookieL3 16:FireNoodlesL3 17:SpicyL3 19:SpicyL3 1:TanghuluL3 20:GummyL3 21:BlossomL3 22:SpicyL3 2:FireNoodlesL3 3:DubaiL3 4:CookieL3 5:FireNoodlesL3 6:CookieL3 7:BlossomL2 8:CookieL3 9:FireNoodlesL3
+FILES	autoload_autofarmcash0.txt autoload_FlamedYou2.txt autoload_GrayHairedFairy.txt autoload_Lightning_God121.txt autoload_o_oFlame3.txt autoload_PINKYSAYSG.txt autoload_SeatOnMyPickle.txt autoload_trashgame6o9.txt autoload_Trashgame6o9o.txt autoload_YourSeniorPapi.txt boot_ref.txt bridge cache configs derbycfg.txt derbyhist_seed.txt going_offline.txt guildbank_Bank.txt islands.txt stats stk_Confirm.lua stk_Detail.lua stk_EditStackHandler.lua stk_Gamepad.lua stk_GlazeTag.lua stk_JoinQueue.lua stk_List.lua stk_LocalScript.lua stk_Modal.lua stk_Paint.lua stk_PanelBlurHandler.lua stk_PanelCover.lua stk_Pantry.lua stk_Prompt.lua stk_RollConfirmHandler.lua stk_SellPicker.lua stk_Sheet.lua stk_Stored.
+STATS n	192	|	1798293926,8.392e+24,167,25821,216924,26,489	|	1798349721,2.364e+26,74,126127,253432,59,461	|	1798406368,2.891e+26,77,132320,264116,61,378	|	1798406974,2.891e+26,79,134042,264116,61,417
+
+#1798407463653 o_oFlame3 OK in 20.05s
+=== o_oFlame3	15:37:48	upmin	30.8	run	true	status	no result on pad (auto-roll running)	| rolls	964	30.7/min	bootAgo	1885	boot	1798380416.6129048
+S	bought=116 placed=117 collected=3 sold=8 gifts=0 crates=10 crateFails=0 placeFails=0 cashFails=0 sellFails=0 uiErrs=0 capMsg= noSellSpot=false config=acct_o_oFlame3 rejoining=true	lastCollectAgo	-1798380332
+CFG	Collect=true Every=600 SellJunk=true NoWax=true Crates=true Rejoin=false AutoStart=true AutoRoll=true AutoFuse=true AutoBuild=true Teams=true TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax Lite=true HideHud=false NoRender=true FpsCap=15 Calm=true HideBases=true HideMine=true MemLimit=1600 Help=true HelpGuild=false GuildXpBuy=false Campfire=false Ghost=true GhostHelps=false Quests=true AutoIndex=true Best=0 BestCrate=true Shower=true SnapGlaze=true PetBuy=true PetWish=true
+C.HX	calls=0 fails=0 msg=helped 397 waxes here | none to help right now n=397 nextAt=1798382282.626397 skipN=403 waits=1
+C.TM	cur=wax doneN=0 editing=false editingSince=1798381327.7715242 finished=0 glazed=0 msg=on: wax | next wax done in 1:38 (st 1) nextTry=1798382268.7283633 placing=false switches=233 want=farm
+C.PF	DEPTH=11 dropAt=1798382263.768206 dropI=1 dropped=900 extraAt=1798382263.7682223 fps=15.121744156307988 gameLow=true hideI=1 mem=767.9296875 memPeak=768 muteI=1 noteAt=1798382217.4282374 oldDeco=true sweeping=false
+C.QX	at=1798382185.3837688 claims=0 collectLeft=0 msg=all quests done for today nextAt=0 pullLeft=0 pulls=0
+C.CF	fails=0 lost=0 msg=the Derby comes first: no campfire n=0 nextAt=0
+C.IX	bestCrate=snackruncrate bestCrateName=SnackRunCrate bestCrateTitle=snackruncrate discAt=1798382266.0909815 fails=0 modAt=1798382220.8918164 msg=index: complete | crate: Snack Run Crate nNeed=0 nWax=0 sentAt=1798382235.2921107 told=8/1
+C.SH	got=0 miss=0
+C.CRATE	GIVEUP=600 at=1798382261.6978853 byYou=false fails=0 heldAt=1798382266.09316 ignoreUntil=0 lastFail=0 nearFails=0 on=false openedAt=0 ours=false quietUntil=1798382144.6280134 replaying=false rolled=SleepoverCrate rolledAt=1798382260.8285673 scanAt=1798382267.6260943 summonFails=0 title=Sleepover Crate told=Sleepover Crate1798382260.8285673 waiting=false
+C.PX	buyMsg=watching the pen (219/270 pets) rawD={"pets":[{"growBase":128700,"ageSeconds":742680,"name":"Capybara","var uid=471277440 wishMsg=no pet has WISH ticked wishN=0
+C.CR	at=0 built=0
+ERRS	0	nil	own		beatErr	nil	hlErr	nil
+ROBUX n	0	last		err	nil
+BRIDGE	alive=true etag="6c1f2647c6d1c890851349b51dc31a8b1a8d176d" last=running #1798407463653 lastId=1798407463653 me=o_oFlame3 ran=13 version=4
+RATES	dph=13259 share=0.8954128168032514 text=24h: income x4.5, +64 best (-53 glazed), guild XP 1756/h	tickAgo	1.4	wait
+GUI MainGui	true	memMB	768	players	6	privId	false	rs3d	true
+FPS	15.0	rolls in 20s	11
+ST	10:BobaL3 11:FireNoodlesL3 12:IcecreamL3 13:RoyalL3 14:IcecreamL3 15:MochiL3 16:FireNoodlesL3 17:FireNoodlesL3 18:MatchaL3 19:MochiL3 1:FireNoodlesL3 20:RoyalL3 21:FireNoodlesL3 22:FireNoodlesL3 23:FireNoodlesL3 24:FireNoodlesL3 2:FireNoodlesL3 3:MochiL3 4:BobaL3 5:FireNoodlesL3 6:CottonCandyL3 7:FireNoodlesL3 8:MochiL3 9:FireNoodlesL3
+FILES	autoload_autofarmcash0.txt autoload_FlamedYou2.txt autoload_GrayHairedFairy.txt autoload_Lightning_God121.txt autoload_o_oFlame3.txt autoload_PINKYSAYSG.txt autoload_SeatOnMyPickle.txt autoload_trashgame6o9.txt autoload_Trashgame6o9o.txt autoload_YourSeniorPapi.txt boot_ref.txt bridge cache configs derbycfg.txt derbyhist_seed.txt going_offline.txt guildbank_Bank.txt islands.txt stats stk_Confirm.lua stk_Detail.lua stk_EditStackHandler.lua stk_Gamepad.lua stk_GlazeTag.lua stk_JoinQueue.lua stk_List.lua stk_LocalScript.lua stk_Modal.lua stk_Paint.lua stk_PanelBlurHandler.lua stk_PanelCover.lua stk_Pantry.lua stk_Prompt.lua stk_RollConfirmHandler.lua stk_SellPicker.lua stk_Sheet.lua stk_Stored.
+STATS n	196	|	1798293231,2.151e+27,150,22961,216924,134,767	|	1798349684,1.007e+29,162,130711,253432,71,767	|	1798406346,6.706e+28,158,138003,264116,77,767	|	1798406949,9.053e+28,162,139872,264116,77,767
+SAB HEALTH t=1798406744 Sun 15:25 by o_oFlame3 team v118
+6 of 6 connected, 0 problem(s)
+
+account          $/s    best   wax GP   2x Dby/h  FPS   MB
+o_oFlame3      226Oc 162/150 24/24  0 1h01 15.4K   15  664
+FlamedYou2       2Oc  69/150 22/24  0  b15 12.3K   15  497
+Lightning_God  775Sp  88/150 22/24  0  b23 12.9K   15  503
+trashgame6o9   745Sp  81/150 22/24  0  b23   12K   15  459
+PINKYSAYSG     637Sp  75/150 22/24  0  b21 10.7K   15  605
+Trashgame6o9o  361Sp  77/150 22/24  0  b22 12.6K   15  449
+
+o_oFlame3: feeding FlamedYou2 | Derby waxes 12/12 | last 24h: income x3.33, +62 best (-54 glazed), guild XP 1756/h
+FlamedYou2: best only: firenoodles, no campfire | Derby waxes 16/16 | last 24h: income x9.86, +46 best (+18 glazed), guild XP 1757/h
+Lightning_God121: best only: firenoodles, no campfire | Derby waxes 12/14 | last 24h: income x7.47, +46 best (+25 glazed), guild XP 1757/h
+trashgame6o9: best only: firenoodles, no campfire | Derby waxes 19/19 | last 24h: income x8.18, +46 best (+25 glazed), guild XP 1757/h
+PINKYSAYSG: best only: firenoodles, no campfire | Derby waxes 16/17 | last 24h: income x6.57, +42 best (+13 glazed), guild XP 1754/h
+Trashgame6o9o: best only: firenoodles, no campfire | Derby waxes 21/21 | last 24h: income x10.6, +43 best (+22 glazed), guild XP 1757/h
+
+in 35m: campfire + Cotton Candy (25% off Butters)
+in 2h34: daily reset
+in 2d2h: Christmas pass quests end
+in 2d10h: last claims of the Christmas pass
+in 3d3h: admin show + game update: the servers restart, rejoin by hand
+in 5d4h: Derby week ends
+
+#1798407463653 trashgame6o9 OK in 20.06s
+=== trashgame6o9	15:37:46	upmin	30.6	run	true	status	rolled Purin Butter [Celestial] - not ticked (sold out)	| rolls	887	28.4/min	bootAgo	1875	boot	1798380426.6935806
+S	bought=116 placed=116 collected=15 sold=0 gifts=1 crates=0 crateFails=0 placeFails=0 cashFails=0 sellFails=0 uiErrs=0 capMsg= noSellSpot=false config=acct_trashgame6o9 rejoining=true	lastCollectAgo	-1798380367
+CFG	Collect=true Every=120 SellJunk=true NoWax=true Crates=true Rejoin=false AutoStart=true AutoRoll=false AutoFuse=false AutoBuild=true Teams=true TeamNormal=farm TeamFull=full TeamGlaze=glaze TeamWax=wax Lite=true HideHud=true NoRender=true FpsCap=15 Calm=true HideBases=true HideMine=true MemLimit=1600 Help=true HelpGuild=true GuildXpBuy=false Campfire=true Ghost=true GhostHelps=false Quests=true AutoIndex=true Best=0 BestCrate=false Shower=true SnapGlaze=true PetBuy=true PetWish=true
+C.HX	calls=0 fails=1 msg=helped 305 waxes here n=305 nextAt=1798382265.2320077 skipN=322 waits=1
+C.TM	built=true cur=farm doneN=0 editing=false editingSince=1798380437.3801167 finished=0 glazed=0 msg=on: farm | next wax done in 53:18 (st 10) nextTry=1798382219.6622589 placing=false switches=233 want=farm
+C.PF	DEPTH=11 dropAt=1798382261.0395136 dropI=1 dropped=900 extraAt=1798382261.0395353 fps=14.941466354636843 gameLow=true hideI=1 mem=577.71875 memPeak=768 muteI=1 noteAt=1798382227.3637738 oldDeco=true sweeping=false
+C.QX	at=1798382191.9673128 claims=0 collectLeft=0 msg=all quests done for today nextAt=0 pullLeft=0 pulls=0
+C.CF	fails=0 lost=0 msg=the Derby comes first: no campfire n=1 nextAt=0 sitAt=1798380427.5210018 wasOn=true
+C.IX	bestCrate=snackruncrate bestCrateName=SnackRunCrate bestCrateTitle=snackruncrate discAt=1798382241.226862 fails=0 modAt=1798382233.6316087 msg=index: complete nNeed=0 nWax=0 sentAt=-100
+C.SH	got=0 miss=0
+C.CRATE	GIVEUP=600 at=1798382168.5666788 byYou=false heldAt=1798382218.3656578 ignoreUntil=0 lastFail=0 on=false openedAt=0 ours=false rolled=SnackRunCrate rolledAt=1798382167.762199 scanAt=1798382264.961674 summonFails=0 title=Snack Run Crate told=Sleepover Crate1798381803.100951 waiting=false
+C.PX	built=true buyMsg=watching the pen (42/100 pets) liveAt=1798381940.699659 rawD={"pets":[{"growBase":420,"ageSeconds":11640,"name":"Goat","variant":"H uid=8024437793 wishMsg=no pet has WISH ticked wishN=0
+C.CR	at=0 built=0
+ERRS	0	nil	own		beatErr	nil	hlErr	nil
+ROBUX n	0	last		err	nil
+BRIDGE	alive=true etag="6c1f2647c6d1c890851349b51dc31a8b1a8d176d" last=running #1798407463653 lastId=1798407463653 me=trashgame6o9 ran=13 version=4
+RATES	dph=10949 share=0.9293510975319129 text=24h: income x8.83, +45 best (+25 glazed), guild XP 1756/h	tickAgo	0.5	wait
+GUI MainGui	false	memMB	579	players	6	privId	false	rs3d	true
+FPS	15.0	rolls in 20s	13
+ST	10:FireNoodlesL3 11:BlossomL3 12:BlossomL3 13:SpicyL3 14:FireNoodlesL3 15:BlossomL3 16:GummyL3 17:TanghuluL3 18:GummyL3 1:CookieL3 20:FireNoodlesL3 21:FireNoodlesL3 22:TanghuluL3 24:FireNoodlesL3 2:SpicyL3 3:BlossomL3 4:BlossomL3 7:DubaiL3 8:CookieL3 9:BlossomL3
+FILES	autoload_autofarmcash0.txt autoload_FlamedYou2.txt autoload_GrayHairedFairy.txt autoload_Lightning_God121.txt autoload_o_oFlame3.txt autoload_PINKYSAYSG.txt autoload_SeatOnMyPickle.txt autoload_trashgame6o9.txt autoload_Trashgame6o9o.txt autoload_YourSeniorPapi.txt boot_ref.txt bridge cache configs derbycfg.txt derbyhist_seed.txt going_offline.txt guildbank_Bank.txt islands.txt stats stk_Confirm.lua stk_Detail.lua stk_EditStackHandler.lua stk_Gamepad.lua stk_GlazeTag.lua stk_JoinQueue.lua stk_List.lua stk_LocalScript.lua stk_Modal.lua stk_Paint.lua stk_PanelBlurHandler.lua stk_PanelCover.lua stk_Pantry.lua stk_Prompt.lua stk_RollConfirmHandler.lua stk_SellPicker.lua stk_Sheet.lua stk_Stored.
+STATS n	192	|	1798293317,2.411e+25,162,23645,216924,37,497	|	1798349702,6.409e+26,77,124243,253432,67,726	|	1798406364,4.412e+26,79,130275,264116,70,155	|	1798406970,5.956e+26,81,131940,264116,70,425
