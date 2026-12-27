@@ -1,0 +1,109 @@
+#1798407524471 FlamedYou2 OK in 51.14s
+FlamedYou2	t	1798407528	total	551	tagSum	1494	heap	45	inst	151657
+ tags	Internal=742 Instances=87 Signals=29 LuaHeap=130 BaseParts=159 GraphicsTexture=116 GraphicsTextureCharacter=29 Sounds=25 Gui=105
+ total each s	551 556 558 564 566 569 571 574 577 580 582 581 584 586 588 590 593 595 598 600 602 604 605 608 611 623 626 628 629 631 636 637 638 647 648 650 652 653 654 192 240 262 396 411 417 425 431 436 441 453 469
+ phases ms: PreRender>PreSim 62.00 | PreSim>PostSim 0.43 | PostSim>Heartbeat 2.07 | hbMs 2.36 | peers() reads/min 22
+ wsAdd	222/s	Plots/other/RolledSquishy=125/s Plots/MINE/RolledSquishy=35/s Plots/other/WaxStations=12/s PetModels/other/Body=10/s Plots/other/CrateStand=5/s Plots/MINE/CrateStand=4/s Trashgame6o9o/other/Toppings=3/s PetFx/other/BillboardGui=3/s
+ RenderStepped	29->28	StateManager	6->6	PreRender	1->1	Spring	0->0
+ calib hbMs after 6ms busy	2.7 3.0 3.3 3.6 3.8 4.0 4.1 4.2
+ peers reads	10	1.62 ms	advent_hand,autofarmcash0,GrayHairedFairy,Lightning_God121,o_oFlame3,PINKYSAYSG,SeatOnMyPickle,trashgame6o9,Trashgame6o9o,YourSeniorPapi
+ bridge folders	13	SAB/bridge last	running #1798407524471	ran	12
+
+#1798407524471 Lightning_God121 OK in 51.14s
+Lightning_God121	t	1798407528	total	550	tagSum	1462	heap	41	inst	151861
+ tags	Internal=749 Instances=77 Signals=28 LuaHeap=124 BaseParts=133 GraphicsTexture=120 GraphicsTextureCharacter=29 Sounds=25 Gui=101
+ total each s	550 554 557 559 562 564 566 570 572 576 578 580 582 585 587 589 591 594 596 598 599 601 603 606 607 608 610 612 614 615 625 629 631 632 633 634 636 638 640 75 183 249 282 438 445 449 453 456 463 467 483
+ phases ms: PreRender>PreSim 61.73 | PreSim>PostSim 0.45 | PostSim>Heartbeat 2.24 | hbMs 2.59 | peers() reads/min 19
+ wsAdd	225/s	Plots/other/RolledSquishy=136/s Plots/MINE/RolledSquishy=30/s Plots/other/WaxStations=12/s PetModels/other/Body=7/s Plots/MINE/CrateStand=5/s Plots/other/CrateStand=4/s PetFx/other/BillboardGui=4/s Trashgame6o9o/other/Toppings=3/s
+ RenderStepped	25->26	StateManager	6->6	PreRender	1->1	Spring	0->0
+ calib hbMs after 6ms busy	3.3 3.6 3.9 4.0 4.2 4.4 4.6 4.7
+ peers reads	10	1.86 ms	advent_hand,autofarmcash0,FlamedYou2,GrayHairedFairy,o_oFlame3,PINKYSAYSG,SeatOnMyPickle,trashgame6o9,Trashgame6o9o,YourSeniorPapi
+ bridge folders	13	SAB/bridge last	running #1798407524471	ran	11
+
+#1798407524471 PINKYSAYSG OK in 51.13s
+PINKYSAYSG	t	1798407529	total	578	tagSum	1863	heap	44	inst	151641
+ tags	Internal=1123 Instances=83 Signals=25 LuaHeap=130 BaseParts=156 GraphicsTexture=106 GraphicsTextureCharacter=29 Sounds=26 Gui=104
+ total each s	578 580 582 584 586 587 594 596 599 601 602 606 608 609 610 623 625 627 629 630 633 636 639 641 643 645 649 649 663 666 667 669 670 671 682 685 686 688 118 207 226 287 305 316 326 333 451 458 470 488 492
+ phases ms: PreRender>PreSim 62.03 | PreSim>PostSim 0.45 | PostSim>Heartbeat 2.05 | hbMs 2.29 | peers() reads/min 13
+ wsAdd	222/s	Plots/other/RolledSquishy=127/s Plots/MINE/RolledSquishy=38/s Plots/other/WaxStations=12/s Plots/other/CrateStand=10/s PetModels/other/Body=7/s Trashgame6o9o/other/Toppings=3/s PetFx/other/BillboardGui=3/s Plots/MINE/WaxStations=2/s
+ RenderStepped	24->26	StateManager	6->6	PreRender	1->1	Spring	0->0
+ calib hbMs after 6ms busy	2.8 2.9 3.4 3.7 3.9 4.0 4.2 4.3
+ peers reads	10	1.75 ms	advent_hand,autofarmcash0,FlamedYou2,GrayHairedFairy,Lightning_God121,o_oFlame3,SeatOnMyPickle,trashgame6o9,Trashgame6o9o,YourSeniorPapi
+  L	15:35:47 Snack Run Crate is waiting on your stand
+  L	15:35:55 HELPED Dee's wax (station 8)
+  L	15:35:55 ROLL SpicyButter [Legendary] = TARGET
+  L	15:35:56 team: wax - placing a butter
+  L	15:35:59 INDEX: Tanghulu Butter (Golden) is in your Index now
+  L	15:35:59 BOUGHT Spicy Butter for $0 via zap
+  L	15:36:00 WAXED Spicy Butter #108 at 11 via hold
+  L	15:36:00 team: farm
+  L	15:36:01 HELPED Axilomary's wax (station 2)
+  L	15:36:01 ROLL CookieButter [Legendary] = TARGET
+  L	15:36:03 team: wax - placing a butter
+  L	15:36:05 BOUGHT Cookie Butter for $0 via zap
+  L	15:36:06 WAXED Cookie Butter #109 at 13 via hold
+  L	15:36:06 team: farm
+  T	15:09:16 TEAM v118: PINKYSAYSG as alt
+  T	15:09:16 TEAM: wax speed weight in the farm team set to 2
+  T	15:09:16 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  T	15:09:16 TEAM GUILD BANK: donated 3846 Guild Points (bank 8456 / 12000 for up:glaze)
+  T	15:09:16 TEAM: pets the others share with me: socialWax=0.35000000000000003 (best butters short: luck first)
+  T	15:09:17 TEAM: gift reveal blocked (1 game listener(s) off)
+  T	15:09:18 TEAM: prompt pop-ups off on this alt (3D is off)
+  T	15:09:23 TEAM ASK: asked the guild for FireNoodlesButter
+ bridge folders	13	SAB/bridge last	running #1798407524471	ran	11
+
+#1798407524471 Trashgame6o9o OK in 51.07s
+Trashgame6o9o	t	1798407527	total	543	tagSum	1400	heap	59	inst	151698
+ tags	Internal=726 Instances=71 Signals=27 LuaHeap=126 BaseParts=117 GraphicsTexture=111 GraphicsTextureCharacter=29 Sounds=26 Gui=97
+ total each s	544 548 551 556 557 558 559 561 562 563 564 566 566 567 569 570 571 574 576 577 579 580 581 582 583 584 585 586 597 598 598 603 603 604 605 605 606 606 607 686 152 187 244 260 271 279 288 294 301 309 431
+ phases ms: PreRender>PreSim 62.07 | PreSim>PostSim 0.43 | PostSim>Heartbeat 2.05 | hbMs 2.37 | peers() reads/min 13
+ wsAdd	235/s	Plots/other/RolledSquishy=143/s Plots/MINE/RolledSquishy=22/s PetModels/other/Body=17/s Plots/other/CrateStand=10/s Plots/other/WaxStations=10/s Plots/MINE/WaxStations=5/s Trashgame6o9o/other/Toppings=3/s PetFx/other/BillboardGui=3/s
+ RenderStepped	26->26	StateManager	6->6	PreRender	1->1	Spring	0->0
+ calib hbMs after 6ms busy	3.3 3.5 3.6 3.7 4.1 4.1 4.2 4.3
+ peers reads	10	3.01 ms	advent_hand,autofarmcash0,FlamedYou2,GrayHairedFairy,Lightning_God121,o_oFlame3,PINKYSAYSG,SeatOnMyPickle,trashgame6o9,YourSeniorPapi
+ bridge folders	13	SAB/bridge last	running #1798407524471	ran	11
+
+#1798407524471 o_oFlame3 OK in 51.07s
+o_oFlame3	t	1798407527	total	703	tagSum	2011	heap	95	inst	158176
+ tags	Internal=1238 Instances=85 Signals=28 LuaHeap=125 BaseParts=129 GraphicsTexture=149 GraphicsTextureCharacter=29 Sounds=27 Gui=113
+ total each s	703 707 714 719 722 725 728 731 737 742 745 748 750 755 760 759 761 766 767 767 766 766 767 767 767 767 767 766 767 767 767 767 766 767 767 767 767 766 767 767 187 309 451 470 492 504 516 532 547 559 582
+ phases ms: PreRender>PreSim 60.23 | PreSim>PostSim 0.45 | PostSim>Heartbeat 2.55 | hbMs 2.84 | peers() reads/min 19
+ wsAdd	235/s	Plots/other/RolledSquishy=143/s Plots/MINE/RolledSquishy=20/s PetModels/other/Body=18/s Plots/other/WaxStations=12/s Plots/other/CrateStand=10/s Trashgame6o9o/other/Toppings=3/s PetFx/other/BillboardGui=3/s trashgame6o9/other/Toppings=3/s
+ RenderStepped	68->142	StateManager	46->120	PreRender	11->29	Spring	9->27
+ calib hbMs after 6ms busy	3.4 3.6 4.1 4.2 4.4 4.6 4.7 4.8
+ peers reads	10	1.72 ms	advent_hand,autofarmcash0,FlamedYou2,GrayHairedFairy,Lightning_God121,PINKYSAYSG,SeatOnMyPickle,trashgame6o9,Trashgame6o9o,YourSeniorPapi
+  L	15:35:53 TEAM: rolling for trashgame6o9 (2 free station(s), $2.35e+31)
+  L	15:35:54 auto roll now stops on 1 butters and 1 crates
+  L	15:35:54 HELPED PremiumCurry's wax (station 17)
+  L	15:35:56 HELPED PremiumCurry's wax (station 19)
+  L	15:35:58 HELPED trashgame6o9's wax (station 22)
+  L	15:35:59 HELPED Axilomary's wax (station 2)
+  L	15:36:01 HELPED PINKYSAYSG's wax (station 11)
+  L	15:36:18 HELPED Axilomary's wax (station 4)
+  L	15:36:20 HELPED PINKYSAYSG's wax (station 13)
+  L	15:36:21 HELPED Spiked's wax (station 1)
+  L	15:36:23 HELPED trashgame6o9's wax (station 2)
+  L	15:36:25 HELPED Spiked's wax (station 10)
+  L	15:36:26 HELPED PINKYSAYSG's wax (station 16)
+  L	15:36:29 ROLL FireNoodlesButter [Snack Run] = TARGET
+  T	15:06:58 TEAM v118: o_oFlame3 as main
+  T	15:06:58 TEAM: farming here (24 station(s) free)
+  T	15:06:58 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  T	15:06:58 TEAM: pets the others share with me:  (best butters short: luck first)
+  T	15:06:59 TEAM: gift reveal blocked (1 game listener(s) off)
+  T	15:07:13 TEAM: pets the others share with me: socialIncome=0.35000000000000003 (best butters short: luck first)
+  T	15:07:58 TEAM: cleared 21 old bridge folders / dumps
+  T	15:08:52 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+ bridge folders	12	SAB/bridge last	running #1798407524471	ran	14
+
+#1798407524471 trashgame6o9 OK in 51.14s
+trashgame6o9	t	1798407527	total	599	tagSum	1529	heap	111	inst	153504
+ tags	Internal=752 Instances=95 Signals=31 LuaHeap=132 BaseParts=169 GraphicsTexture=114 GraphicsTextureCharacter=29 Sounds=25 Gui=110
+ total each s	599 606 611 616 621 627 630 634 640 644 648 651 654 659 662 666 671 674 677 679 680 683 685 686 688 702 704 706 708 710 712 717 718 720 721 722 723 751 752 753 171 259 281 303 321 439 457 467 479 486 496
+ phases ms: PreRender>PreSim 61.56 | PreSim>PostSim 0.46 | PostSim>Heartbeat 2.35 | hbMs 2.67 | peers() reads/min 17
+ wsAdd	232/s	Plots/other/RolledSquishy=141/s Plots/MINE/RolledSquishy=23/s PetModels/other/Body=14/s Plots/other/WaxStations=12/s Plots/other/CrateStand=10/s Plots/MINE/WaxStations=4/s Trashgame6o9o/other/Toppings=3/s PetFx/other/BillboardGui=3/s
+ RenderStepped	26->27	StateManager	6->6	PreRender	2->2	Spring	0->0
+ calib hbMs after 6ms busy	3.3 3.7 3.9 4.0 4.3 4.3 4.4 4.4
+ peers reads	10	1.73 ms	advent_hand,autofarmcash0,FlamedYou2,GrayHairedFairy,Lightning_God121,o_oFlame3,PINKYSAYSG,SeatOnMyPickle,Trashgame6o9o,YourSeniorPapi
+ bridge folders	13	SAB/bridge last	running #1798407524471	ran	14
