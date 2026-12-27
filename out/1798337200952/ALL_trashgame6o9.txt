@@ -1,0 +1,38 @@
+#1798337200952 FlamedYou2 OK in 0.00s
+FlamedYou2	20:06:45	v116	run	true	polar	2	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Snail, Huge StarWhale,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (87/100 pets)	| wish:	running: Polar Bear x5 10m
+    	19:58:17 TEAM TRADE with the main: Traded with Dee!
+    	19:59:03 TEAM TRADE with the main: Traded with Dee!
+    	19:59:56 TEAM TRADE with the main: Traded with Dee!
+    	20:00:41 TEAM TRADE with the main: Traded with Dee!
+
+#1798337200952 Lightning_God121 OK in 0.00s
+Lightning_God121	20:06:45	v116	run	true	polar	2	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge StarWhale, Huge Elephant,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (89/100 pets)	| wish:	running: Polar Bear x5 10m
+    	19:58:29 TEAM TRADE with the main: Traded with Dee!
+    	19:59:44 TEAM TRADE with the main: Traded with Dee!
+
+#1798337200952 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	20:06:45	v116	run	true	polar	2	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Goldfish, Huge StarWhale,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (65/100 pets)	| wish:	running: Polar Bear x5 10m
+    	19:58:05 TEAM TRADE with the main: Traded with Dee!
+    	20:00:29 TEAM TRADE with the main: Traded with Dee!
+
+#1798337200952 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	20:06:46	v116	run	true	polar	2	Big	0	Huge	0	worn	true	| wanted	PolarBear	tick	true	true	|	Huge StarWhale, Huge Swan,  PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (75/100 pets)	| wish:	running: Polar Bear x5 10m
+    	19:58:50 TEAM TRADE with the main: Traded with Dee!
+    	20:00:17 TEAM TRADE with the main: Traded with Dee!
+
+#1798337200952 o_oFlame3 OK in 0.00s
+o_oFlame3	20:06:45	v116	run	true	polar	0	Big	3	Huge	1	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Capybara, Huge Eagle, Huge Snail, Huge StarWhale, Huge Capybara, Huge PolarBear	| live	7/10	campSkip	true	err	nil
+   pen:	watching the pen (213/270 pets)	| wish:	running: Polar Bear x5 10m
+    	19:52:41 TEAM TRADE with trashgame6o9: got 1, gave 0
+    	19:53:01 TEAM TRADE with FlamedYou2: got 0, gave 1
+    	19:57:35 TEAM FUSE: 3 Polar Bear -> Big Polar Bear (copies from the team)
+    	19:58:06 TEAM TRADE with PINKYSAYSG: got 2, gave 0
+
+#1798337200952 trashgame6o9 OK in 0.00s
+trashgame6o9	20:06:44	v116	run	true	polar	1	Big	0	Huge	1	worn	true	| wanted	PolarBear	tick	true	true	|	Huge Capybara, Huge StarWhale, Huge PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (44/100 pets)	| wish:	running: Polar Bear x5 10m
+    	19:59:15 TEAM TRADE with the main: Traded with Dee!
