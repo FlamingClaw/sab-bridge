@@ -921,6 +921,7 @@ S.econ_sells_low_spares = function()
       P("pb", "PolarBear", "Huge"), P("e1", "Eagle", "Big") }, { { name = "full", pets = { "k1", "g1", "g2" } } }),
     goals = { Kangaroo = { [""] = 0, Big = 0, Huge = 1 }, Goat = { [""] = 0, Big = 0, Huge = 2 } }, mainstock = {},
     peers = { { name = "PINKYSAYSG", goal = "Goat:0/0/2", pets = 3, petsJson = petsJ({ { "a1", "Kangaroo" }, { "a2", "Goat", "Huge" }, { "a3", "Goat", "Huge" } }, { { "a2", "a3" } }) } } })
+  GENV.SAB_TEAM_PETKEEP = false -- (v119 keeps every Huge: the old way here)
   local e = W.T.econCompute()
   W.T.econ = e
   local ms = {} for _, id in ipairs(e.sell["o_oFlame3"] or {}) do ms[id] = true end
@@ -5315,6 +5316,51 @@ S.v118_pet_stop = function()
   expect(W2.T.econ.wanted.StarWhale and not W2.T.econ.wanted.NebulaSeahorse, "an account without its Huge Star Whale: only that one")
   local O = world({ me = "o_oFlame3", mainstock = {}, myPets = mainPets(own), peers = { goalAlt(bigAlt("FlamedYou2", 10, all), G) } })
   O.T.econ = O.T.econCompute() expect(O.T.econ.wanted.StarWhale, "SAB_TEAM_PETSTOCK: the old flow")
+end
+
+-- v119 (Dec 27, the review of everything)
+S.v119_huge_kept = function()
+  OLD_EXOTIC = true GENV.SAB_TEAM_PETKEEP = nil
+  local W = world({ me = "o_oFlame3", myPets = mainPets({ P("k1", "Kangaroo", "Huge"), P("k2", "Kangaroo", "Huge"), P("k3", "Kangaroo", "Huge"), P("k5", "Kangaroo", "Big") }, { { name = "full", pets = { "k1" } } }),
+    goals = { Kangaroo = { [""] = 0, Big = 0, Huge = 1 } }, mainstock = {} })
+  local ms = {} for _, id in ipairs(W.T.econCompute().sell["o_oFlame3"] or {}) do ms[id] = true end
+  expect(not ms.k1 and not ms.k2 and not ms.k3 and ms.k5, "no Huge is sold by itself, a spare Big is")
+end
+S.v119_show_clock = function()
+  local W = world({ me = "o_oFlame3" })
+  local T = W.T
+  local show = 1798678800 -- Wed Dec 30 19:00 Edmonton
+  local at = show
+  local ff = W.RS.FindFirstChild
+  rawset(W.RS, "FindFirstChild", function(self, n, ...) if n == "AdminAbuseClient" then return { GetAttribute = function() return at end } end return ff(self, n, ...) end)
+  T.tierAt = 0
+  expect(T.tierSoon(show - 37 * 3600) == false, "37 h before the show: not yet")
+  expect(T.tierSoon(show - 3600), "an hour before: potions and pulls kept")
+  at = show + 3 * 86400
+  expect(T.tierSoon(show + 3600), "just after it without a new tier: still kept")
+  T.tierAt = show + 600
+  expect(T.tierSoon(show + 3600) == false, "the new tier is in: the waiting is over")
+end
+S.v119_tier_back = dw(function()
+  local W = dwAlt({ me = "PINKYSAYSG" })
+  local D = W.T.dw
+  D.tier, D.tierUp, D.bad = 2, os.clock(), 0
+  W.T.derbyWaxCount() expect(D.tier == 2, "just stepped up: stays")
+  CLOCK = CLOCK + 1801
+  W.T.derbyWaxCount() expect(D.tier == 1, "half an hour later the fast ones are tried again")
+end)
+S.v119_give_claim = function()
+  local W = world({ me = "FlamedYou2" })
+  local f = "SAB/team_giveto_o_oFlame3.txt"
+  FS[f] = nil
+  expect(W.T.giveClaim("o_oFlame3") == true, "nobody else: mine")
+  expect(tostring(FS[f]):find("FlamedYou2", 1, true), "my name stands there")
+  expect(W.T.giveClaim("o_oFlame3") == true, "my own claim does not stop me")
+  FS[f] = "PINKYSAYSG " .. os.time()
+  expect(W.T.giveClaim("o_oFlame3") == false, "another account is on its way")
+  FS[f] = "PINKYSAYSG " .. (os.time() - 30)
+  expect(W.T.giveClaim("o_oFlame3") == true, "an old claim is over")
+  FS[f] = nil
 end
 
 -- run
