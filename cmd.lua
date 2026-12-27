@@ -1,6 +1,8 @@
---id:1798338347178
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+--id:1798338354401
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local d=S.PX.data() local n={} local w=false local eq={} for _,x in ipairs(d.equipped or {}) do eq[tostring(x)]=true end
+for _,p in ipairs(d.pets or {}) do if p.name=="PolarBear" then local v=p.variant or "" n[v]=(n[v] or 0)+1 if eq[tostring(p.id)] then w=true end end end
+local names={} for _,p in ipairs(d.pets or {}) do if eq[tostring(p.id)] then names[#names+1]=(p.variant or "").." "..p.name end end
+local e=T.role=="main" and T.econ or T.econRead() local wt={} for k in pairs(e and e.wanted or {}) do wt[#wt+1]=k end
+local W=S.CFG.Pets.PolarBear or {}
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"run",tostring(S.S.running),"polar",n[""] or 0,"Big",n.Big or 0,"Huge",n.Huge or 0,"worn",tostring(w),"| wanted",table.concat(wt,","),"tick",tostring(W.b),tostring(W.w),"|",table.concat(names,", "),"| live",T.dw.live.."/"..T.dw.n,"campSkip",tostring(T.campSkip()),"err",tostring(T.dw.err)) print("   pen:",tostring(S.PX.buyMsg),"| wish:",tostring(S.PX.wishMsg)) local c=0 for _,l in ipairs(T.log) do l=tostring(l) if (l:find("sold") or l:find("FUSE") or l:find("TRADE") or l:find("rror") or l:find("BOOST")) and c<4 then c=c+1 print("    ",l:sub(1,140)) end end
