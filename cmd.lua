@@ -1,6 +1,14 @@
---id:1798413435926
+--id:1798413530866
 --to:trashgame6o9
-local S,T=getgenv().SAB,getgenv().SAB_TEAM
-local c={} for _,w in ipairs(S.TM.list or {}) do local k=tostring(w.name).." derby="..tostring(T.isDerbyWax(w.name)) c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do print(k,v) end
-print("tier",T.dw.tier) for _,o in ipairs(S.CAT and S.CAT.rarOrder or {}) do io=(io or "")..o.."," end print(io)
-for _,c in ipairs(S.CR and S.CR.list and S.CR.list() or {}) do print(c.title or c.name,c.rar,c.price) end
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/ffa6d2ab5685cf87251ca6874f0899cde2689598/"
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local SAB, T = G.SAB, G.SAB_TEAM
+print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
