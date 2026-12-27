@@ -1,0 +1,25 @@
+#1798342261845 FlamedYou2 OK in 0.00s
+FlamedYou2	21:31:05	v118	run	true	polar	0	Big	0	Huge	1	worn	false	| wanted		tick	nil	nil	|	Huge Goat, Huge Goat, Huge Triceratops	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (91/100 pets)	| wish:	no pet has WISH ticked
+
+#1798342261845 Lightning_God121 OK in 0.00s
+Lightning_God121	21:31:07	v118	run	true	polar	0	Big	0	Huge	1	worn	false	| wanted		tick	nil	nil	|	Huge Goat, Huge Goat, Huge Triceratops	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (88/100 pets)	| wish:	no pet has WISH ticked
+
+#1798342261845 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	21:31:07	v118	run	true	polar	0	Big	0	Huge	1	worn	true	| wanted		tick	nil	nil	|	Huge Goldfish, Huge StarWhale, Huge PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (54/100 pets)	| wish:	no pet has WISH ticked
+
+#1798342261845 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	21:31:05	v118	run	true	polar	0	Big	0	Huge	1	worn	false	| wanted		tick	nil	nil	|	Huge Unicorn, Huge Unicorn, Huge Swan	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (71/100 pets)	| wish:	no pet has WISH ticked
+
+#1798342261845 o_oFlame3 OK in 0.00s
+o_oFlame3	21:31:05	v118	run	true	polar	0	Big	0	Huge	1	worn	true	| wanted		tick	nil	nil	|	Huge Capybara, Huge Eagle, Huge Snail, Huge StarWhale, Huge Capybara, Huge PolarBear	| live	11/12	campSkip	true	err	nil
+   pen:	watching the pen (219/270 pets)	| wish:	no pet has WISH ticked
+    	21:05:17 TEAM BOOST: potion:20:2 used: 2x Cash Potion is on! +20 min
+    	21:25:27 TEAM BOOST: potion:20:2 used: 2x Cash Potion is on! +20 min
+
+#1798342261845 trashgame6o9 OK in 0.00s
+trashgame6o9	21:31:07	v118	run	true	polar	0	Big	0	Huge	1	worn	true	| wanted		tick	nil	nil	|	Huge Capybara, Huge StarWhale, Huge PolarBear	| live	12/12	campSkip	true	err	nil
+   pen:	watching the pen (42/100 pets)	| wish:	no pet has WISH ticked
