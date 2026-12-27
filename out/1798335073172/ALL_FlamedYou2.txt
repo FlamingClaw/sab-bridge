@@ -1,0 +1,18 @@
+#1798335073172 FlamedYou2 OK in 0.00s
+FlamedYou2	pets	74	polar		money	nil	inc	9.868706463317874e+26	goal	yes
+
+#1798335073172 Lightning_God121 OK in 0.00s
+Lightning_God121	pets	88	polar		money	nil	inc	4.119962365722657e+26	goal	yes
+
+#1798335073172 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	pets	67	polar		money	nil	inc	3.31146916809082e+26	goal	yes
+
+#1798335073172 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	pets	73	polar		money	nil	inc	1.4625940292358397e+26	goal	yes
+
+#1798335073172 o_oFlame3 OK in 0.00s
+o_oFlame3	pets	215	polar		money	nil	inc	1.097781643981935e+29	goal	yes
+  	spawnWeight=1 quote=Cools your wax with its big fluffy breath. Brrr-illiant. rarity=Legendary description=Your wax dries 15% faster price=6000000000 boost.value=0.15 boost.kind=waxSpeed height=3.4 displayName=Polar Bear
+
+#1798335073172 trashgame6o9 OK in 0.00s
+trashgame6o9	pets	42	polar		money	nil	inc	4.678850722961427e+26	goal	yes
