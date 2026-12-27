@@ -1,4 +1,4 @@
---id:1798353680650
+--id:1798363833012
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB local e,r=T.freeStations()
 local ws,c=S.S.plot.WaxStations,{} for _,st in ipairs(ws:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=(T.waxName(st) or "?") local k=T.maybeDerbyWax(n) and "Leg" or n:find("FireNoodles") and "FN" or "other" c[k]=(c[k] or 0)+1 end end
