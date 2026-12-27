@@ -1,24 +1,23 @@
-SAB HEALTH t=1798413312 Sun 17:15 by o_oFlame3 team v119
-6 of 6 connected, 1 problem(s)
+SAB HEALTH t=1798413973 Sun 17:26 by o_oFlame3 team v120
+6 of 6 connected, 0 problem(s)
 
-! trashgame6o9: runs team v120, not v119
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3      139Oc 162/150 24/24  0   b0 9.26K   15  767
-FlamedYou2    3.16Oc  85/150 24/24  0  b15 8.28K   15  569
-Lightning_God  873Sp 102/150 22/24  0  b23 8.36K   15  560
-trashgame6o9   843Sp  98/150 22/24  0  b23     -   15  673
-PINKYSAYSG     743Sp  91/150 22/24  0  b21 8.52K   15  615
-Trashgame6o9o  401Sp  93/150 22/24  0  b22 8.31K   15  527
+o_oFlame3      139Oc 161/150 24/24  0   b0 9.34K   15  714
+FlamedYou2    3.16Oc  85/150 24/24  0  b15 8.43K   15  587
+Lightning_God  881Sp 105/150 24/24  0  b23 8.35K   15  565
+trashgame6o9  1.14Oc 100/150 23/24  0  b23 8.53K   15  754
+PINKYSAYSG     743Sp  91/150 22/24  0  b21     -   15  762
+Trashgame6o9o  401Sp  94/150 22/24  0  b22     -   15  530
 
-o_oFlame3: feeding PINKYSAYSG | Derby waxes 11/12 | last 24h: income x1.67, +46 best (-8 glazed), guild XP 1749/h
-FlamedYou2: best only: firenoodles, no campfire | Derby waxes 12/12 | last 24h: income x5.36, +63 best (+20 glazed), guild XP 1749/h
-Lightning_God121: best only: firenoodles, no campfire | Derby waxes 11/12 | last 24h: income x3.98, +60 best (+21 glazed), guild XP 1749/h
-trashgame6o9: best only: firenoodles, no campfire | Derby waxes 12/13
-PINKYSAYSG: best only: firenoodles, no campfire | Derby waxes 12/13 | last 24h: income x3.26, +56 best (+14 glazed), guild XP 1749/h
-Trashgame6o9o: best only: firenoodles, no campfire | Derby waxes 14/15 | last 24h: income x5.67, +58 best (+20 glazed), guild XP 1746/h
+o_oFlame3: feeding PINKYSAYSG | Derby waxes 8/12 | last 24h: income x1.64, +43 best (-6 glazed), guild XP 1745/h
+FlamedYou2: best only: firenoodles, no campfire | Derby waxes 12/12 | last 24h: income x8.32, +63 best (+20 glazed), guild XP 1745/h
+Lightning_God121: best only: firenoodles, no campfire | Derby waxes 10/12 | last 24h: income x4.62, +63 best (+21 glazed), guild XP 1745/h
+trashgame6o9: best only: firenoodles, no campfire | Derby waxes 12/12 | last 24h: income x5.72, +61 best (+23 glazed), guild XP 1750/h
+PINKYSAYSG: best only: firenoodles, no campfire | Derby waxes 13/13
+Trashgame6o9o: best only: firenoodles, no campfire | Derby waxes 14/14
 
-in 45m: campfire + Comet (1.5x Roll Luck)
-in 45m: daily reset
+in 34m: campfire + Comet (1.5x Roll Luck)
+in 34m: daily reset
 in 2d0h: Christmas pass quests end
 in 2d8h: last claims of the Christmas pass
 in 3d1h: admin show + game update: the servers restart, rejoin by hand
