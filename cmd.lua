@@ -1,10 +1,7 @@
---id:1798415207055
+--id:1798417835391
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local function key(n) return (tostring(n):lower():gsub("butter$",""):gsub("%W","")) end
-local t0,n,blkH,blkP,held,by=os.clock(),0,0,0,0,{} local p0=T.dp.pulls local rolls=0
-local c=game:GetService("ReplicatedStorage").Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
-while os.clock()-t0<150 do n=n+1 local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end local pn=T.padName() local w=T.rollWanted() local _,real=T.freeStations()
- if h then held=held+1 end if w then if h then blkH=blkH+1 by["hold "..h.." / pad "..w]=(by["hold "..h.." / pad "..w] or 0)+1 elseif real<=0 then blkP=blkP+1 by["pad "..w]=(by["pad "..w] or 0)+1 end end task.wait(0.25) end c:Disconnect()
-local o={} for k,v in pairs(by) do o[#o+1]=k.." "..math.floor(v/4).."s" end table.sort(o)
-print(B.me,"rolls/min",("%.1f"):format(rolls/2.5),"hands full",math.floor(held/n*100).."%","BLOCKED holding",math.floor(blkH/n*100).."%","blocked empty, no station",math.floor(blkP/n*100).."%","|",table.concat(o,"; "):sub(1,300))
+local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local S=getgenv().SAB
+local e,r=T.freeStations() print(B.me,"v"..T.version,"run",tostring(S.S.running),"derby",T.dw.n,"tier",T.dw.tier,"free",tostring(e).."/"..tostring(r),"stack",T.fill.best,"held",tostring(LP:GetAttribute("SquishyEquipped")),"srv",tostring(T.serverKind()))
+for _,l in ipairs(T.log) do l=tostring(l) if l:lower():find("error") or l:find("attempt") then print("   ",l:sub(1,200)) end end
+if T.role=="main" then local n={} for k in pairs(T.econ.sell or {}) do n[#n+1]=k..":"..#T.econ.sell[k] end print("   sell list",table.concat(n," ")) end
+print("    churn uiErrs",S.S.uiErrs,"locks",tostring(S.U.locks and next(S.U.locks)~=nil),"kit",tostring(S.U.kit),"real MB",math.floor(S.PF.memReal or 0),"fps",math.floor(S.PF.fps or 0),"robux",tostring(S.NR and S.NR.n),"root",tostring(S.U.root.Position),"hidden",tostring(S.S.hidden)) for _,l in ipairs(S.S.logAll or {}) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) if l:find("ERR") or l:find("attempt") then print("  ",l:sub(1,250)) end end
