@@ -1,0 +1,17 @@
+#1798494448375 FlamedYou2 OK in 0.00s
+FlamedYou2	up h	11.7	Internal 895 | Gui 197 | Instances 152 | BaseParts 134 | LuaHeap 130
+
+#1798494448375 Lightning_God121 OK in 0.00s
+Lightning_God121	up h	11.9	Internal 1230 | BaseParts 368 | Instances 353 | Gui 292 | LuaHeap 128
+
+#1798494448375 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	up h	12.0	Internal 1196 | BaseParts 340 | Instances 338 | Gui 291 | LuaHeap 127
+
+#1798494448375 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	up h	12.0	Internal 1210 | Instances 328 | Gui 302 | BaseParts 296 | LuaHeap 135
+
+#1798494448375 o_oFlame3 OK in 0.00s
+o_oFlame3	up h	11.8	Internal 12560 | BaseParts 353 | Instances 351 | Gui 331 | GraphicsTexture 168
+
+#1798494448375 trashgame6o9 OK in 0.00s
+trashgame6o9	up h	11.9	Internal 1239 | BaseParts 350 | Instances 341 | Gui 297 | LuaHeap 127
