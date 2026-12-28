@@ -5465,6 +5465,117 @@ S.zz_v45_stop_save = function() -- a setting tapped after Stop is saved without 
   expect(got[1] == "acct_x" and got[2] and got[3] == nil and W.SAB.CFG.Targets[dk] == true, "the file without " .. tostring(dk) .. ", the farm keeps it")
 end
 
+-- v121 (Dec 28): a cut off or swollen client closes itself, Real opens it again
+local function reW(me, on)
+  local W = world({ me = me or "o_oFlame3" })
+  local T = W.T
+  FS["SAB/team_reopen.txt"] = on == false and "" or "on=1 gb=8"
+  T.rc.cfgAt = -1e9
+  W.txt, W.net, W.closed = nil, true, {}
+  T.cutText = function() return W.txt end
+  T.netOk = function() return W.net end
+  T.realClose = T.closeMe
+  T.closeMe = function(why) W.closed[#W.closed + 1] = why return true end
+  T.offBlock = function() return W.block end
+  T.reopenShow = function() return W.show end
+  T.campFirst = false
+  return W, T
+end
+local CUT = "Disconnected | Lost connection to the game server, please reconnect (Error Code: 277)"
+S.v121_kinds = function()
+  local _, T = reW()
+  expect(T.cutKind(CUT, 0) == "cut", "277 is a lost connection")
+  expect(T.cutKind("Disconnected | This experience has shut down (Error Code: 288)", 0) == "cut", "288 a server shutdown")
+  expect(T.cutKind("Disconnected | Same account launched experience from different device. (Error Code: 273)", 0) == "stay", "opened elsewhere: left alone")
+  expect(T.cutKind("Disconnected | You were kicked: banned for exploiting (Error Code: 267)", 0) == "stay", "a ban: left alone")
+  expect(T.cutKind("Disconnected | You have been kicked by this experience: server restarting (Error Code: 267)", 0) == "cut", "a restart kick comes back")
+  expect(T.cutKind("Teleport Failed (Error Code: 773)", 0) == nil, "a failed teleport is nothing")
+  expect(T.cutKind(nil, 2) == nil and T.cutKind(nil, 3) == "cut", "a silent server after three misses")
+end
+S.v121_off_by_default = function()
+  local W, T = reW(nil, false)
+  W.txt = CUT
+  T.reopenStep() CLOCK = CLOCK + 600 T.reopenStep()
+  expect(#W.closed == 0, "not armed: nothing closes")
+end
+S.v121_cut = function()
+  local W, T = reW()
+  W.txt = CUT
+  T.reopenStep() CLOCK = CLOCK + 50 T.reopenStep()
+  expect(#W.closed == 0, "not in the first minute")
+  W.net = false CLOCK = CLOCK + 15 T.reopenStep()
+  expect(#W.closed == 0, "no internet: it waits")
+  W.net = true T.reopenStep()
+  expect(#W.closed == 1, "then it closes")
+  local W2, T2 = reW("PINKYSAYSG")
+  W2.txt = CUT T2.reopenStep() CLOCK = CLOCK + 100 T2.reopenStep()
+  expect(#W2.closed == 0, "the fifth account waits 80 s longer")
+  CLOCK = CLOCK + 45 T2.reopenStep()
+  expect(#W2.closed == 1, "and closes after that")
+end
+S.v121_limits = function()
+  local W, T = reW()
+  local now = os.time()
+  FS["SAB/team_reopened_o_oFlame3.txt"] = ("closed=%d\nback=%d\nwhy=x\nhist=%d,%d,%d"):format(now - 100, now - 60, now - 3000, now - 2000, now - 100)
+  W.txt = CUT T.reopenStep() CLOCK = CLOCK + 70 T.reopenStep()
+  expect(#W.closed == 0, "three in an hour is the limit")
+  FS["SAB/team_reopened_o_oFlame3.txt"] = nil
+  T.offlineOn = function() return true end
+  T.reopenStep() CLOCK = CLOCK + 70 T.reopenStep()
+  expect(#W.closed == 0, "not while getting ready to be closed by hand")
+end
+S.v121_memory = function()
+  local W, T = reW()
+  local now = os.time()
+  W.SAB.PF = W.SAB.PF or {} W.SAB.PF.memReal = 9 * 1024
+  W.SAB.S.running = true
+  T.loadedAt = CLOCK - 4000
+  T.reopenStep()
+  expect(#W.closed == 0, "reopening was never seen to work: no closing for memory")
+  FS["SAB/team_reopened_trashgame6o9.txt"] = ("closed=%d\nback=%d\nwhy=x\nhist="):format(now - 9000, now - 8950)
+  W.block = "a pet trade is running" T.reopenStep()
+  expect(#W.closed == 0, "not in the middle of something")
+  W.block = nil W.show = true T.reopenStep()
+  expect(#W.closed == 0, "not during a show")
+  W.show = false
+  FS["SAB/team_reopened_FlamedYou2.txt"] = ("closed=%d\nback=\nwhy=x\nhist="):format(now - 60)
+  T.reopenStep()
+  expect(#W.closed == 0, "one at a time, and not when somebody did not come back")
+  FS["SAB/team_reopened_FlamedYou2.txt"] = nil
+  T.reopenStep()
+  expect(#W.closed == 1, "9 GB: it closes")
+  expect(W.SAB.S.running == true, "and farms on when it could not")
+  W.SAB.PF.memReal = 5 * 1024 T.reopenStep()
+  expect(#W.closed == 1, "5 GB is fine")
+end
+S.v121_file = function()
+  local W, T = reW()
+  local shut = 0
+  game._props.Shutdown = function() shut = shut + 1 end
+  T.realClose("disconnected (277)")
+  expect(shut == 1, "the window is closed")
+  expect(T.reopenRead("o_oFlame3").closed == nil and #T.reopenRead("o_oFlame3").hist == 1, "still here afterwards: written down as not closed, but counted")
+  game._props.Shutdown = nil
+  FS["SAB/team_reopened_o_oFlame3.txt"] = ("closed=%d\nback=\nwhy=x\nhist=%d"):format(os.time() - 40, os.time() - 40)
+  expect(T.reopenBack() == true and T.reopenRead("o_oFlame3").back ~= nil, "loaded again: back")
+  expect(T.reopenBack() == false, "said once")
+end
+S.v121_wrong_server = function()
+  local W, T = reW("PINKYSAYSG")
+  T.reopenOn() T.rc.backAt = CLOCK
+  local kind = "public" T.serverKind = function() return kind end
+  W.SAB.CFG.AutoStart, W.SAB.S.running = true, true
+  local PL = W.Players local ff = PL.FindFirstChild
+  local with = false
+  rawset(PL, "FindFirstChild", function(self, n, ...) if n ~= "PINKYSAYSG" then return with or nil end return ff(self, n, ...) end)
+  T.reopenWrong() CLOCK = CLOCK + 100 T.reopenWrong()
+  expect(W.SAB.S.running == true, "the others may still be on their way")
+  CLOCK = CLOCK + 100 T.reopenWrong()
+  expect(W.SAB.S.running == false and W.SAB.CFG.AutoStart == false, "alone among strangers: stopped")
+  with = true T.reopenWrong()
+  expect(W.SAB.S.running == true and W.SAB.CFG.AutoStart == true, "with the others: farming on")
+end
+
 -- run
 local names = {}
 for k in pairs(S) do names[#names + 1] = k end
