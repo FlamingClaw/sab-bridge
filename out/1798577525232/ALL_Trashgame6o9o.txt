@@ -1,0 +1,35 @@
+#1798577525232 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	14:52:09	free	0/1	waxing	23	pulls	0	share	true	dwon	true	dm	false	realMB	2498	rolls	316702
+
+#1798577525232 o_oFlame3 OK in 0.00s
+o_oFlame3	14:52:10	free	1/2	waxing	22	pulls	88	share	true	dwon	true	dm	false	realMB	4632	rolls	431465
+  C	12:23:53	closed o_oFlame3 (pid 16444), asked by the farm: 6.0 GB of memory
+  C	12:24:17	window pid 22124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	12:24:38	window pid 22124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	12:25:39	closed FlamedYou2 (pid 28720), asked by the farm: disconnected
+  C	12:25:59	window pid 18264: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	12:26:20	window pid 18264: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	13:07:08	closed trashgame6o9 (pid 15096), asked by the farm: 6.0 GB of memory
+  C	13:07:18	window pid 27356: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	13:07:59	window pid 27356: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	13:30:05	closed Lightning_God121 (pid 2496), asked by the farm: 6.0 GB of memory
+  C	13:30:15	window pid 27696: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	13:30:36	window pid 26312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	13:30:36	window pid 8316: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	13:30:36	window pid 20408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	13:30:57	window pid 26312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	13:30:57	window pid 8316: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	13:30:57	window pid 27696: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	13:33:54	closed PINKYSAYSG (pid 28192), asked by the farm: 6.0 GB of memory
+  C	13:34:20	window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  C	13:34:20	window pid 20408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  C	13:34:41	window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  P	13:43:15 13:44:06 13:45:13 13:45:31 13:45:40 13:46:23S 13:46:33 13:47:35 13:47:53 13:48:44 13:48:54 13:49:16 13:49:54 13:50:04 13:50:14 13:50:48 13:51:10 13:51:28 13:52:15S 13:52:24 13:52:38 13:53:25 13:53:38 13:53:48 13:53:58 13:54:40
+  P	14:10:28 14:11:35 14:12:09 14:12:19 14:12:33S 14:12:43 14:12:52 14:13:02 14:14:38 14:15:00 14:15:14 14:15:23 14:15:33 14:15:43 14:15:53 14:17:16 14:17:26 14:17:40 14:17:49 14:17:59 14:18:09 14:19:40 14:19:50 14:19:59 14:20:09 14:20:19
+  P	14:20:29 14:20:46 14:21:41 14:21:55 14:22:05 14:22:14 14:22:24 14:22:38 14:22:48 14:23:02 14:23:11 14:27:31 14:37:06 14:37:16 14:37:26 14:38:33S 14:38:59 14:39:13S 14:39:27S 14:39:44 14:39:55 14:40:08 14:41:48 14:42:10 14:42:20
+  N	13:55:50 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  N	14:11:05 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  N	14:45:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+
+#1798577525232 trashgame6o9 OK in 0.00s
+trashgame6o9	14:52:09	free	0/1	waxing	23	pulls	6	share	true	dwon	true	dm	false	realMB	3519	rolls	308866
