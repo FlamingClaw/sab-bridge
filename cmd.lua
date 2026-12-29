@@ -1,34 +1,26 @@
---id:1798563314911
+--id:1798563321999
 --to:o_oFlame3
-local SAB, T = getgenv().SAB, getgenv().SAB_TEAM
 local RS = game:GetService("ReplicatedStorage")
 local SI = require(RS.Modules.SquishyInfo)
-local known = { Common=1, Rare=1, Epic=1, Legendary=1, Mythic=1, Celestial=1, Divine=1, Dream=1, ["Sugar Rush"]=1, Picnic=1, Dotonbori=1, Limited=1 }
-local rc, newr = {}, {}
-local n = 0
+local out = {}
 for name, v in pairs(SI) do
-  if type(v) == "table" then
-    n = n + 1
-    local r = tostring(v.rarity)
-    rc[r] = (rc[r] or 0) + 1
-    if not known[r] then newr[#newr + 1] = name .. "=" .. r end
+  if type(v) == "table" and (v.rarity == "Bakery" or v.rarity == "Night Market" or v.rarity == "Picnic" or v.rarity == "Sugar Rush") then
+    local f = {}
+    for k, x in pairs(v) do if type(x) ~= "table" and type(x) ~= "function" and type(x) ~= "userdata" then f[#f + 1] = k .. "=" .. tostring(x) end end
+    table.sort(f)
+    out[#out + 1] = name .. "{" .. table.concat(f, ",") .. "}"
   end
 end
-local rl = {} for r, c in pairs(rc) do rl[#rl + 1] = r .. ":" .. c end table.sort(rl)
-local lim = {}
-for k in pairs(SAB.IX and SAB.IX.limNames or {}) do lim[#lim + 1] = k end
-for k in pairs(T.LIMITED or {}) do lim[#lim + 1] = "T:" .. k end
-table.sort(lim)
-local cfg = {}
-for _, m in ipairs(RS.Modules:GetDescendants()) do
-  if m:IsA("ModuleScript") and m.Name:match("^%u%a+Config$") then
+table.sort(out)
+local ro = {}
+for _, m in ipairs(RS:GetDescendants()) do
+  if m:IsA("ModuleScript") and (m.Name:lower():find("rarit")) then
     local ok, c = pcall(require, m)
-    if ok and type(c) == "table" and (c.freeButter or c.paidButter) then
-      cfg[#cfg + 1] = m.Name .. "{free=" .. tostring(c.freeButter) .. ",paid=" .. tostring(c.paidButter) .. "}"
+    if ok and type(c) == "table" then
+      local s = {}
+      for k, x in pairs(c) do s[#s + 1] = tostring(k) .. "=" .. (type(x) == "table" and (tostring(x.order or x.Order or x.rank or x[1] or "t")) or tostring(x)) end
+      ro[#ro + 1] = m:GetFullName() .. "[" .. table.concat(s, ","):sub(1, 400) .. "]"
     end
   end
 end
-local limSI = {}
-for name, v in pairs(SI) do if type(v) == "table" and (v.rarity == "Limited" or v.limited) then limSI[#limSI + 1] = name end end
-print(B.me, "| SI count", n, "| rarities", table.concat(rl, " "), "| NEW rarities:", #newr > 0 and table.concat(newr, ","):sub(1, 400) or "none",
-  "| limNames", table.concat(lim, ","), "| cfg", table.concat(cfg, " "), "| SI limited", table.concat(limSI, ","))
+print(table.concat(out, " "):sub(1, 3500), "| RARITY MODULES:", table.concat(ro, " "):sub(1, 1500))
