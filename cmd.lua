@@ -1,14 +1,12 @@
---id:1798524193332
+--id:1798524207651
 --to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local LP=game.Players.LocalPlayer
-local d=S.PX.data() or {} local by={} for _,p in ipairs(d.pets or {}) do by[tostring(p.id)]=p end
-local function nm(p) return p and ((p.variant and p.variant~="" and p.variant.." " or "")..tostring(p.name)) or "?" end
-print("##",B.me,os.date("%H:%M:%S"),"v",T.version,"slots",d.slots,"full",tostring(T.full),"pets",#(d.pets or {}))
-local e={} for _,id in ipairs(d.equipped or {}) do e[#e+1]=nm(by[tostring(id)]) end print(" worn:",table.concat(e,", "))
-local C=getgenv().SAB.CFG or {} 
-for _,t in ipairs(d.teams or {}) do local n={} for _,id in ipairs(t.pets or {}) do n[#n+1]=nm(by[tostring(id)]) end print(" team",t.name,":",table.concat(n,", ")) end
-local own={} for _,p in ipairs(d.pets or {}) do local n=nm(p) own[n]=(own[n] or 0)+1 end local L={} for n,c in pairs(own) do L[#L+1]=n.." x"..c end table.sort(L) print(" own:",table.concat(L,", "))
-local a={} for k,v in pairs(LP:GetAttributes()) do k=tostring(k) if k:find("Pet") or k:find("Wax") or k:find("GuildUp") or k:find("GuildPerk") or k:find("Speed") or k:find("Luck") or k:find("Roll") then a[#a+1]=k.."="..tostring(v):gsub("\n"," ; "):sub(1,160) end end table.sort(a) print(" attr:",table.concat(a," "))
-print(" shr:",T.shr and T.shr.sig, "| snail",tostring(T.lm and T.lm.on),"findsShort",tostring(T.findsShort and T.findsShort()),"dw n",T.dw and tostring(T.dw.n),"base",T.dw and tostring(T.dw.base),T.dw and tostring(T.dw.msg))
-local n=0 for _,st in ipairs(LP:GetAttribute("x") and {} or (function() for _,P in ipairs(workspace.Plots:GetChildren()) do local w=P:FindFirstChild("WaxStations") if w then for _,s in ipairs(w:GetChildren()) do if s:GetAttribute("PourOwner")==LP.UserId then return w:GetChildren() end end end end return {} end)()) do n=n+1 if n<=2 then local x={} for k,v in pairs(st:GetAttributes()) do x[#x+1]=k.."="..tostring(v):sub(1,50) end table.sort(x) print("  st",st.Name,table.concat(x," ")) end end
-print(" now",workspace:GetServerTimeNow())
+local R=getgenv().PETPLAN local Q=getgenv().PETROLL
+print("##",B.me,"run",R.run,"tot",math.floor(R.tot),"n",R.n,"idle avg",("%.2f"):format(R.idle/R.tot),"held",("%.2f"):format((R.held or 0)/R.tot),"sw",R.sw,"pulls",(R.pulls1 or getgenv().SAB_TEAM.dp.pulls)-R.pulls0,"pp",(R.pp1 or game.Players.LocalPlayer:GetAttribute("PetPullCount"))-R.pp0,("gl%.2f gi%.2f gh%.2f gw%.2f"):format(R.gl/R.tot,R.gi/R.tot,R.gh/R.tot,R.gw/R.tot))
+local f={} for k,v in pairs(R.frac) do f[#f+1]={k,v} end table.sort(f,function(a,b) return a[2]>b[2] end) for i=1,math.min(9,#f) do f[i]=f[i][1].."="..("%.3f"):format(f[i][2]/R.tot) end print("F",table.concat(f," ",1,math.min(9,#f)))
+local b={} for k,v in pairs(R.busyhist) do b[#b+1]=k..":"..("%.2f"):format(v/R.tot) end table.sort(b) print("B",table.concat(b," "))
+for _,x in ipairs(R.pl) do print("P",x) end
+for _,x in ipairs(R.fin) do print("E",x) end
+for k,c in pairs(Q.c) do local s={} for r,n in pairs(c) do s[#s+1]=r.."="..n end print("R",k,table.concat(s," ")) end
+print("S",table.concat(R.swt," ; "))
+local dd=getgenv().SAB_TEAM.clan.derby print("score",dd and dd.score,os.date("%H:%M:%S"))
+if not R.run then getgenv().PETPLAN=nil getgenv().PETROLL=nil print("cleaned") end
