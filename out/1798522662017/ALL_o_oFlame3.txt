@@ -1,0 +1,7 @@
+#1798522662017 FlamedYou2 OK in 0.00s
+FlamedYou2	1798522667.407478	DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=20 GuildPetGifts=socialIncome|0.35000000000000003|Spiked|Swan;socialHeadStart|0.3500000 GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 OfflineBoosts=+25% guild PetSocialWax=0.35000000000000003 SocialAfk=true
+derby	2001245	file	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+
+#1798522662017 o_oFlame3 OK in 0.00s
+o_oFlame3	1798522667.027213	DailyBoostEndsAt=0 DailyBoostMult=2 FastWax=true FriendBoost=20 GuildPetGifts=socialIncome|0.35000000000000003|Spiked|Swan;socialWax|0.3500000000000 GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 OfflineBoosts=+50% VIP · +25% guild PetSocialWax=0.35000000000000003 SocialAfk=true SuperFastWax=true
+derby	2000844	file	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
