@@ -1,0 +1,78 @@
+#1798522393084 FlamedYou2 OK in 0.00s
+##	FlamedYou2	display	PremiumCurry	stations	24	stack	true	findsShort	false
+  farm StarWhale+PolarBear+Elephant	alone 2.0114  with gifts 2.1841
+  farm StarWhale+PolarBear+Eagle	alone 1.1618  with gifts 2.0347
+  farm StarWhale+PolarBear+Swan	alone 1.2612  with gifts 1.9841
+  farm StarWhale+PolarBear+Goldfish	alone 1.1338  with gifts 1.9841
+  farm StarWhale+PolarBear+Snail	alone 1.2580  with gifts 2.1309
+  farm StarWhale+PolarBear+Capybara	alone 1.2612  with gifts 2.1341
+  farm StarWhale+Elephant+Eagle	alone 1.5181  with gifts 1.6908
+  seen	socialLuck=4 age 11 ; socialWax=0.35000000000000003 age 55 ; socialIncome=0.35000000000000003 age 11
+
+#1798522393084 Lightning_God121 OK in 0.00s
+##	Lightning_God121	display	Axilomary	stations	24	stack	true	findsShort	false
+  farm StarWhale+PolarBear+Elephant	alone 2.1256  with gifts 2.3660
+  farm StarWhale+PolarBear+Eagle	alone 1.5277  with gifts 2.3684
+  farm StarWhale+PolarBear+Swan	alone 1.4754  with gifts 2.1660
+  farm StarWhale+PolarBear+Goldfish	alone 1.4158  with gifts 2.1660
+  farm StarWhale+PolarBear+Snail	alone 1.3254  with gifts 2.1660
+  farm StarWhale+PolarBear+Capybara	alone 1.4754  with gifts 2.3161
+  farm StarWhale+Elephant+Eagle	alone 1.8617  with gifts 2.1022
+  seen	socialLuck=4 age 11 ; socialWax=0.35000000000000003 age 5 ; socialIncome=0.35000000000000003 age 11
+
+#1798522393084 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	display	PINKYSAYSG	stations	24	stack	true	findsShort	false
+  farm StarWhale+PolarBear+Eagle	alone 1.5277  with gifts 2.2780
+  farm StarWhale+PolarBear+Swan	alone 1.4754  with gifts 2.0756
+  farm StarWhale+PolarBear+Goldfish	alone 1.6158  with gifts 2.3660
+  farm StarWhale+PolarBear+Snail	alone 1.3254  with gifts 2.0756
+  farm StarWhale+PolarBear+Capybara	alone 1.4754  with gifts 2.2257
+  farm StarWhale+Elephant+Eagle	alone 1.6617  with gifts 1.8118
+  seen	socialWax=0.35000000000000003 age 4 ; socialIncome=0.35000000000000003 age 4
+
+#1798522393084 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	display	Spiked	stations	24	stack	true	findsShort	false
+  farm StarWhale+PolarBear+Elephant	alone 1.9256  with gifts 2.0160
+  farm StarWhale+PolarBear+Eagle	alone 1.5277  with gifts 2.2183
+  farm StarWhale+PolarBear+Swan	alone 1.6754  with gifts 2.3660
+  farm StarWhale+PolarBear+Goldfish	alone 1.4158  with gifts 2.0160
+  farm StarWhale+PolarBear+Snail	alone 1.3254  with gifts 2.0160
+  farm StarWhale+PolarBear+Capybara	alone 1.4754  with gifts 2.1660
+  farm StarWhale+Elephant+Eagle	alone 1.6617  with gifts 1.7521
+  seen	socialLuck=4 age 2 ; socialWax=0.35000000000000003 age 2
+
+#1798522393084 o_oFlame3 OK in 0.00s
+##	o_oFlame3	display	Dee	stations	24	stack	nil	findsShort	false
+  	Elephant	socialWax	0.35000000000000003	nil
+  	PolarBear	waxSpeed	0.2625	nil
+  	Swan	socialIncome	0.35000000000000003	nil
+  	Goldfish	socialLuck	4	nil
+  	Triceratops	socialHeadStart	0.35000000000000003	nil
+  	Goat	headStart	0.2625	nil
+  	Eagle	newFind	1.75	nil
+  	Snail	longWax	0.35000000000000003	nil
+  	Capybara	income	0.35000000000000003	nil
+  	Kangaroo	cashGift	26	300
+  	StarWhale	rollSpeed	0.6124999999999999	nil
+  	Unicorn	glaze	0.08750000000000001	nil
+  	Parrot	glazeUp	0.4375	nil
+  	Kitsune	luck	4	nil
+  	BobaAxolotl	socialIncome	0.17500000000000002	nil
+  	NebulaSeahorse	offline	1.3125	nil
+ caps	cashGiftPerMinute=9 cratePulls=4 digPerMinute=30 glaze=0.25 glazeUp=0.5 headStart=0.4 income=0.5 longWax=0.3 luck=3 newFind=2 offline=1 price=0.25 rollSpeed=0.4 waxSpeed=0.25 waxStirPerMinute=30
+ hcaps	cashGiftPerMinute=11 cratePulls=3 digPerMinute=36 glaze=0.3 glazeUp=0.6 headStart=0.5 income=0.6 longWax=0.4 luck=4 newFind=2.5 offline=1.25 price=0.3 rollSpeed=0.5 waxSpeed=0.3 waxStirPerMinute=36
+  player	o_oFlame3	Dee
+  player	FlamedYou2	PremiumCurry
+  player	Lightning_God121	Axilomary
+  player	PINKYSAYSG	PINKYSAYSG
+  player	Trashgame6o9o	Spiked
+  farm PB,Capy,Eagle,Whale,Snail +Elephant	1	alone 3.0081  with gifts 3.4212
+  farm PB,Capy,Eagle,Whale,Snail +Capybara	2	alone 2.6078  with gifts 3.5911
+  farm PB,Capy,Eagle,Whale,Snail +Eagle	1	alone 2.6067  with gifts 3.5900
+  farm PB,Capy,Eagle,Whale,Snail +Kangaroo	1	alone 2.5210  with gifts 3.5043
+  farm PB,Capy,Eagle,Whale,Snail +Kitsune	1	alone 2.5509  with gifts 3.4987
+  farm PB,Capy,Eagle,Whale,Snail +Snail	19	alone 2.4592  with gifts 3.4425
+  farm PB,Capy,Eagle,Whale,Snail +Parrot	10	alone 2.4379  with gifts 3.4212
+  farm PB,Capy,Eagle,Whale,Snail +PolarBear	1	alone 2.4891  with gifts 3.4724
+  farm PB,Capy,Eagle,Whale,Snail +Swan	1	alone 2.7380  with gifts 3.4212
+  seen	socialLuck=4 age 4 ; socialWax=0.35000000000000003 age 13 ; socialIncome=0.35000000000000003 age 4
