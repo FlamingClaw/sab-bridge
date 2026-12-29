@@ -1,0 +1,59 @@
+#1798522223787 FlamedYou2 OK in 0.00s
+##	FlamedYou2	role	alt	full	true	share	true	on	true	n	20	socialWant	Elephant	slots	3	stations	24	snail	true	4
+ cfg N=farm F=full G=glaze W=wax lead	45	HugeFirst	true	AutoBuild	true	Teams	true	FarmSpeed	2
+  team	1	farm	Huge StarWhale, Huge PolarBear, Huge Elephant
+  team	2	full	Huge StarWhale, Huge PolarBear, Huge Elephant
+  team	3	glaze	Huge Elephant, Huge Unicorn, Huge Unicorn
+  team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+ cur	full	want	full	msg	on: full | next wax done in 46:05 (st 8)	build	teams are already the best your pets allow	switches	211	glazed	0	finished	0
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialHeadStart|0.35000000000000003|Spiked|Triceratops
+ counted	socialLuck=4 socialIncome=0.35000000000000003 socialWax=0.35000000000000003	sig	socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+ attr	PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=285002 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":840,"ageS
+
+#1798522223787 Lightning_God121 OK in 0.00s
+##	Lightning_God121	role	alt	full	true	share	true	on	true	n	24	socialWant	Elephant	slots	3	stations	24	snail	false	0
+ cfg N=farm F=full G=glaze W=wax lead	45	HugeFirst	true	AutoBuild	true	Teams	true	FarmSpeed	2
+  team	1	farm	Huge StarWhale, Huge PolarBear, Huge Eagle
+  team	2	full	Huge StarWhale, Huge PolarBear, Huge Eagle
+  team	3	glaze	Huge Elephant, Huge Unicorn, Huge Unicorn
+  team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+ cur	farm	want	farm	msg	on: farm | next wax done - none running	build	teams are already the best your pets allow	switches	263	glazed	0	finished	0
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|PremiumCurry|Elephant ; socialHeadStart|0.35000000000000003|Spiked|Triceratops
+ counted	socialLuck=4 socialIncome=0.35000000000000003 socialWax=0.35000000000000003	sig	socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+ attr	PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=287811 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":360,"ageS
+
+#1798522223787 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	role	alt	full	true	share	true	on	true	n	24	socialWant	Goldfish	slots	3	stations	24	snail	false	0
+ cfg N=farm F=full G=glaze W=wax lead	45	HugeFirst	true	AutoBuild	true	Teams	true	FarmSpeed	2
+  team	1	farm	Huge StarWhale, Huge PolarBear, Huge Goldfish
+  team	2	full	Huge StarWhale, Huge PolarBear, Huge Goldfish
+  team	3	glaze	Huge Goldfish, Huge Unicorn, Huge Unicorn
+  team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+ cur	farm	want	farm	msg	on: farm | next wax done - none running	build	teams are already the best your pets allow	switches	272	glazed	0	finished	0
+ gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialWax|0.35000000000000003|PremiumCurry|Elephant
+ counted	socialIncome=0.35000000000000003 socialWax=0.35000000000000003	sig	socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+ attr	PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=289729 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":390,"ageS
+
+#1798522223787 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	role	alt	full	true	share	true	on	true	n	24	socialWant	Swan	slots	3	stations	24	snail	false	0
+ cfg N=farm F=full G=glaze W=wax lead	45	HugeFirst	true	AutoBuild	true	Teams	true	FarmSpeed	2
+  team	1	farm	Huge StarWhale, Huge PolarBear, Huge Swan
+  team	2	full	Huge StarWhale, Huge PolarBear, Huge Swan
+  team	3	glaze	Huge Swan, Huge Unicorn, Huge Unicorn
+  team	4	wax	Huge Triceratops, Huge Goat, Huge Goat
+ cur	farm	want	farm	msg	on: farm | next wax done - none running	build	teams are already the best your pets allow	switches	69	glazed	0	finished	0
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|PremiumCurry|Elephant
+ counted	socialLuck=4 socialWax=0.35000000000000003	sig	socialLuck=4 socialWax=0.35000000000000003
+ attr	PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=289860 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":480,"ageS
+
+#1798522223787 o_oFlame3 OK in 0.00s
+##	o_oFlame3	role	main	full	nil	share	true	on	true	n	12	socialWant	nil	slots	6	stations	24	snail	true	12
+ cfg N=farm F=full G=glaze W=wax lead	45	HugeFirst	true	AutoBuild	true	Teams	true	FarmSpeed	0.1
+  team	1	farm	Huge PolarBear, Huge Capybara, Huge Eagle, Huge Elephant, Huge StarWhale, Huge Snail
+  team	2	wax	Huge Capybara, Huge Elephant, Huge Snail, Huge Triceratops, Huge Goat, Huge Goat
+  team	3	glaze	Huge Unicorn, Huge Unicorn, Huge Unicorn, Huge Parrot, Huge Unicorn, Huge Parrot
+  team	4	full	Huge PolarBear, Huge Capybara, Huge Elephant, Huge Capybara, Huge Snail, Huge Kangaroo
+ cur	farm	want	farm	msg	on: farm | next wax done in 7:20 (st 17)	build	teams rebuilt 23:22	switches	268	glazed	0	finished	1
+ gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialHeadStart|0.35000000000000003|Spiked|Triceratops
+ counted	socialLuck=4 socialIncome=0.35000000000000003	sig	socialIncome=0.35000000000000003 socialLuck=4
+ attr	PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=0 PetFollow=Away PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.35 PetIndexRows=Common,Rare,Epic,Legendary,Myt PetInventory100=true PetInventory50=true PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=406036 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":128700,"a
