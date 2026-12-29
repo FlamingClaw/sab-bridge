@@ -1,4 +1,4 @@
---id:1798529115229
+--id:1798529429337
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
 local DUR=235
@@ -23,6 +23,7 @@ e("cfg",("Help=%s Every=%s Collect=%s Ghost=%s GH=%s NoWax=%s BuyGap=%s Confirm=
 e("team",("dw n=%s base=%s live=%s tier=%s full=%s fill=%s/%s mode=%s quests=%s"):format(tostring(T.dw.n),tostring(T.dw.base),tostring(T.dw.live),tostring(T.dw.tier),tostring(T.full),tostring(T.fill.best),tostring(T.fill.cap),tostring(T.mode),tostring(T.clan.open)))
 for i,t in ipairs(T.DW_TIERS) do local q={} for k in pairs(t.keys) do q[#q+1]=k end e("tier",i.." secs "..tostring(t.secs).." n"..#q.." "..table.concat(q,","):sub(1,140)) end
 do local q={} for k in pairs(C.Targets) do q[#q+1]=k end table.sort(q) e("tg",#q.." "..table.concat(q,","):sub(1,400)) end
+e("fill",("best %s glazed %s cap %s crateDue %s fps cap %s share main=%s DS=%s keep=%s"):format(tostring(T.fill.best),tostring(T.fill.glazed),tostring(T.fill.cap),tostring(C.Crates),tostring(C.Fps or C.FpsCap),tostring(T.dw.base),tostring(T.DS_MAINGLAZE),tostring(T.FLEXKEEP and T.FLEXKEEP.main)))
 local logN,TL=SS.logN or 0,#T.log local tl=T.log[1] local tlast=T.log[#T.log]
 local own={} local n=0 local gaps,lastS=0,os.clock() local slow=0
 local rolls=0
@@ -39,6 +40,7 @@ while os.clock()-t0<DUR do
  ch("s",(tostring(SS.reason):gsub("[%d%.]+","#")):sub(1,90))
  ch("n",T.stepName) ch("cur",TM.cur) ch("want",TM.want) ch("ed",TM.editing==true)
  ch("gz",TM.glazeFor~=nil and "for" or (TM.glazeSoon() and "tail" or ""))
+ ch("tk",C.Targets.cookie==true) ch("dn",("%s/%s/%s/x%s/i%s"):format(tostring(T.dw.live),tostring(T.dw.n),tostring(T.dw.base),tostring(T.fx.extra),tostring(T.fx.idle))) ch("dw",T.dw.want) ch("ta",("%.1f"):format(T.tickAt or 0)) ch("sh",T.fx.short)
  ch("dp",T.dp.pulls) ch("hu",T.hu.pulls) ch("un",T.unstick.pulls)
  ch("hn",HX.n) ch("hw",HX.waits or 0) ch("hk",HX.skipN)
  ch("pl",SS.placed) ch("bo",SS.bought) ch("bm",SS.buyMiss or 0) ch("pf",SS.placeFails) ch("co",SS.collected)
