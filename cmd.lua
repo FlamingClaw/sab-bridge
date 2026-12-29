@@ -1,5 +1,6 @@
---id:1798562697882
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,LP=getgenv().SAB_TEAM,game.Players.LocalPlayer local ok,w=pcall(function() return game.ReplicatedStorage.Remotes.WrappingAction:InvokeServer("state") end) local q={} for k,v in pairs(T.clan.left or {}) do q[#q+1]=k.."="..tostring(v) end
-local e=0 local ex={} for _,l in ipairs(T.log) do l=tostring(l) if l:lower():find("error") or l:find("refused") or l:find("gave up") or l:find("stopped:") or l:find("could not") or l:find("sold") then e=e+1 if #ex<4 then ex[#ex+1]=l:sub(1,150) end end end
-print(B.me,"wrap",type(w)=="table" and tostring(w.today).."/"..tostring(w.cap),"GB",tostring(LP:GetAttribute("Snowflakes")),"quests left",table.concat(q," "),"robux",tostring(getgenv().SAB_NOROBUX and getgenv().SAB_NOROBUX.n),"problems",e,table.concat(ex," || "))
+--id:1798562762251
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
