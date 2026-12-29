@@ -1,0 +1,21 @@
+#1798521315422 FlamedYou2 OK in 40.40s
+FlamedYou2	21s E0 P1 shared 0.35 | 25s E1 P1 shared 0.35 | 29s E1 P1 shared 0.35 | 33s E1 P1 shared 0.35 | 37s E1 P1 shared 0.35 | 41s E1 P1 shared 0.35 | 45s E0 P0 shared 0.35 | 49s E1 P1 shared 0.35 | 53s E1 P1 shared 0.35 | 57s E0 P0 shared 0.35
+  gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish
+
+#1798521315422 Lightning_God121 OK in 40.40s
+Lightning_God121	19s E0 P1 shared 0.35 | 24s E0 P0 shared 0.35 | 28s E0 P1 shared 0.35 | 32s E0 P1 shared 0.35 | 36s E0 P0 shared 0.35 | 40s E0 P0 shared 0.35 | 44s E0 P1 shared 0.35 | 48s E0 P0 shared 0.35 | 52s E0 P0 shared 0.35 | 56s E0 P1 shared 0.35
+  gifts	socialWax|0.35000000000000003|Dee|Elephant ; socialHeadStart|0.35000000000000003|PINKYSAYSG|Triceratops
+
+#1798521315422 PINKYSAYSG OK in 40.40s
+PINKYSAYSG	19s E0 P1 shared 0.35 | 23s E0 P1 shared 0.35 | 27s E0 P1 shared 0.35 | 31s E0 P0 shared 0.35 | 35s E0 P1 shared 0.35 | 39s E0 P0 shared 0.35 | 43s E0 P1 shared 0.35 | 47s E0 P1 shared 0.35 | 51s E0 P1 shared 0.35 | 55s E0 P0 shared 0.35
+  gifts	socialWax|0.35000000000000003|Dee|Elephant
+
+#1798521315422 Trashgame6o9o OK in 40.47s
+Trashgame6o9o	21s E0 P1 shared 0.35 | 25s E0 P1 shared 0.35 | 29s E0 P1 shared 0.35 | 33s E0 P1 shared 0.35 | 37s E0 P1 shared 0.35 | 41s E0 P1 shared 0.35 | 45s E0 P1 shared 0.35 | 49s E0 P1 shared 0.35 | 53s E0 P1 shared 0.35 | 57s E0 P0 shared 0.35
+  gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|PremiumCurry|Elephant
+
+#1798521315422 o_oFlame3 OK in 40.61s
+in server	o_oFlame3, FlamedYou2, Lightning_God121, PINKYSAYSG, Trashgame6o9o
+1798499920	1798521321
+o_oFlame3	21s E1 P1 shared 0.35 | 25s E1 P1 shared 0.35 | 29s E1 P1 shared 0.35 | 33s E1 P1 shared 0.35 | 37s E1 P0 shared 0.35 | 41s E1 P0 shared 0.35 | 45s E1 P1 shared 0.35 | 49s E1 P1 shared 0.35 | 53s E1 P1 shared 0.35 | 57s E1 P1 shared 0.35
+  gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish
