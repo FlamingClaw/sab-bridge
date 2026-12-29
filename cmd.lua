@@ -1,8 +1,6 @@
---id:1798528009011
+--id:1798528066803
 --to:PINKYSAYSG
--- closes THIS client on purpose, to see whether Real opens it again (send it to ONE alt; the user must know)
 local T = getgenv().SAB_TEAM
-print(B.me, "v" .. T.version, "hands", tostring(T.offBlock()), "server", T.serverKind())
-if T.role == "main" then print("not on the main") return end
-if T.offBlock() then print("busy, send it again") return end
-print("closing in 5 s") task.delay(5, function() T.closeMe("test") end)
+local r = T.reopenRead(T.me)
+print(B.me, "v" .. T.version, "armed", tostring(T.reopenOn()), "limit GB", T.rc.gb, "real GB", ("%.1f"):format(getgenv().SAB.PF.memReal and getgenv().SAB.PF.memReal / 1024 or 0), "server", T.serverKind(), "msg", T.rc.msg)
+print("   closed", r.closed and os.date("%m-%d %H:%M:%S", r.closed), "back after", r.back and r.closed and (r.back - r.closed) .. " s", r.why, "times in the last hour", T.reopenCount(r, os.time()))
