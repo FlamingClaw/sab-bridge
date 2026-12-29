@@ -1,0 +1,30 @@
+#1798527824970 o_oFlame3 OK in 0.00s
+o_oFlame3	v124	pid	14360	closer	true
+  	SAB\closer\alive_14360.txt
+  	SAB\closer\alive_14656.txt
+  	SAB\closer\alive_23760.txt
+  	SAB\closer\alive_25040.txt
+  	SAB\closer\alive_2916.txt
+  	SAB\closer\helper.txt
+  	SAB\closer\log.txt
+  	SAB\closer\look.txt
+helper:
+t=1798527829
+v=1
+
+look:
+pid=2916 acct=Trashgame6o9o age=5943 window=yes udp=1 tcp=9 priv=2345 ws=434 parent=Real.exe state=ok ours=yes alive_age=3
+pid=3080 acct=- age=7442 window=yes udp=0 tcp=8 priv=1166 ws=151 parent=Real.exe state=none ours=yes alive_age=-
+pid=14360 acct=o_oFlame3 age=7451 window=yes udp=7 tcp=9 priv=3829 ws=686 parent=Real.exe state=ok ours=yes alive_age=6
+pid=14656 acct=FlamedYou2 age=7446 window=yes udp=7 tcp=8 priv=2894 ws=356 parent=Real.exe state=ok ours=yes alive_age=1
+pid=23760 acct=Lightning_God121 age=7433 window=yes udp=7 tcp=8 priv=2917 ws=475 parent=Real.exe state=ok ours=yes alive_age=2
+pid=25040 acct=PINKYSAYSG age=7428 window=yes udp=7 tcp=9 priv=2507 ws=456 parent=Real.exe state=ok ours=yes alive_age=2
+
+log:
+t=1798527637 (2026-12-29 07:00:37 UTC) started, version 1
+t=1798527637 (2026-12-29 07:00:37 UTC) window pid 2916: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798527637 (2026-12-29 07:00:37 UTC) window pid 14656: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798527637 (2026-12-29 07:00:37 UTC) window pid 25040: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798527637 (2026-12-29 07:00:37 UTC) window pid 14360: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798527637 (2026-12-29 07:00:37 UTC) window pid 23760: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798527637 (2026-12-29 07:00:37 UTC) window pid 3080: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
