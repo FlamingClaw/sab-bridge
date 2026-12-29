@@ -1,0 +1,42 @@
+#1798523939899 FlamedYou2 OK in 0.13s
+##	FlamedYou2
+  	FireNoodlesButter|Choco	3	5.183472656250001e+25
+  	SpicyButter|Golden	3	1273890.24
+  	FireNoodlesButter|	118	2.5917363281250004e+25
+  	FireNoodlesButter|Golden	26	3.887604492187501e+25
+  sig	socialIncome=0.35000000000000003 socialLuck=4 (I share the Elephant)
+  team	farm	StarWhale,PolarBear,Elephant
+  team	full	StarWhale,PolarBear,Elephant
+  team	glaze	Elephant,Unicorn,Unicorn
+  team	wax	Triceratops,Goat,Goat
+
+#1798523939899 Lightning_God121 OK in 0.13s
+##	Lightning_God121
+  	FireNoodlesButter|Choco	4	1.4809921875000003e+25
+  	FireNoodlesButter|Brûlée	2	1.8512402343750001e+25
+  	FireNoodlesButter|	113	7.404960937500002e+24
+  	FireNoodlesButter|Golden	31	1.110744140625e+25
+  sig	socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  team	farm	StarWhale,PolarBear,Eagle
+  team	full	StarWhale,PolarBear,Eagle
+  team	glaze	Elephant,Unicorn,Unicorn
+  team	wax	Triceratops,Goat,Goat
+
+#1798523939899 o_oFlame3 OK in 0.07s
+##	o_oFlame3
+  	PecanPieButter|Choco	1	2.3156191406249794e+27
+  	NutcrackerButter|	1	2.3156191406249794e+27
+  	ChristmasTreeButter|Golden	1	1.7367143554687257e+27
+  	FireNoodlesButter|Golden	24	6.946857421875e+26
+  	FireNoodlesButter|Brûlée	18	1.1578095703125e+27
+  	FireNoodlesButter|Choco	88	9.262476562500001e+26
+  	KeyboardButter|Choco	1	1.1578095703124985e+28
+  	ChristmasTreeButter|	7	1.1578095703125073e+27
+  	GingerbreadHouseButter|	5	1.1578095703125073e+27
+  	NutcrackerButter|Choco	1	4.631238281249994e+27
+  	PecanPieButter|	3	1.1578095703125073e+27
+  sig	socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  team	farm	PolarBear,Capybara,Eagle,StarWhale,Capybara,Kitsune
+  team	wax	PolarBear,Capybara,Snail,Triceratops,Goat,Goat
+  team	glaze	Unicorn,Unicorn,Unicorn,Parrot,Unicorn,Parrot
+  team	full	PolarBear,Capybara,Eagle,Snail,Capybara,Kangaroo
