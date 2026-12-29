@@ -1,6 +1,8 @@
---id:1798563130964
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+--id:1798563148371
+--to:Trashgame6o9o
+local T,S=getgenv().SAB_TEAM,getgenv().SAB print("rc msg",T.rc.msg,"cutAt",tostring(T.rc.cutAt),"netAt",tostring(T.rc.netAt),"stuck",tostring(T.rc.stuck),"err",tostring(T.rc.err),"clock",os.clock(),"cfgAt",T.rc.cfgAt,"netTry",tostring(T.rc.netTry))
+print("miss",T.fz.miss,"kind",T.cutKind(T.cutText(),T.fz.miss)) print("text",tostring(T.cutText())) print("on",T.reopenOn(),"off",tostring(T.offlineOn()),"stop",tostring(T.userStop()),"halted",tostring(T.rc.halted),"alive",tostring(S.S.alive),"others",tostring(T.othersHere()),"closer",tostring(T.closerOn()))
+print("AutoStart",tostring(S.CFG.AutoStart),"running",tostring(S.S.running)) for k,v in pairs(T.fz) do io=(io or "")..k.."="..tostring(v).." " end print("fz",io)
+local r=T.reopenRead(T.me) print("rec closed",r.closed,"back",r.back,"why",r.why,"hist",table.concat(r.hist,","),"now",os.time())
+local L=T.log for i=math.max(1,#L-22),#L do print("  ",tostring(L[i]):sub(1,170)) end
+local t0=os.clock() print("net",T.netOk(),os.clock()-t0)
