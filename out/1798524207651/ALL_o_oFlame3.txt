@@ -1,0 +1,425 @@
+#1798524207651 FlamedYou2 OK in 0.00s
+##	FlamedYou2	run	true	tot	583	n	2327	idle avg	0.59	held	0.10	sw	120	pulls	311	pp	299	gl0.73 gi0.85 gh0.54 gw0.00
+F	0.26/0.35/0.00/0.60=0.729 0.00/0.00/0.00/0.00=0.179 0.26/0.00/0.00/0.60=0.050 0.00/0.35/0.00/0.00=0.042
+B	0:0.51 1:0.40 2:0.10
+P	3632.7,CookieButter,6,free3.9,w0.00,s0.00,h0,dur884,longtrue,left698,nowdur699,nh0
+P	3656.1,TanghuluButter,9,free9.1,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	3688.5,CookieButter,15,free10.4,w0.00,s0.00,h0,dur884,longtrue,left518,nowdur517,nh0
+P	3712.6,CookieButter,7,free13.5,w0.26,s0.00,h0,dur700,longtrue,left517,nowdur517,nh0
+P	3719.9,CookieButter,24,free11.7,w0.00,s0.00,h0,dur1768,longtrue,left1036,nowdur1036,nh0
+P	3738.6,DubaiButter,2,free6.4,w0.00,s0.00,h0,dur1768,longtrue,left1036,nowdur1036,nh0
+P	3749.1,TanghuluButter,12,free7.7,w0.00,s0.00,h0,dur884,longtrue,left414,nowdur414,nh1
+P	3769.8,CookieButter,13,free13.6,w0.00,s0.00,h0,dur884,longtrue,left698,nowdur699,nh0
+P	3777.2,TanghuluButter,17,free21.9,w0.26,s0.00,h0,dur700,longtrue,left517,nowdur517,nh0
+P	3787.8,SpicyButter,19,free15.7,w0.26,s0.00,h0,dur700,longtrue,left698,nowdur698,nh0
+P	3807.8,CookieButter,10,free8.5,w0.00,s0.00,h0,dur884,longtrue,left698,nowdur698,nh0
+P	3832.4,DubaiButter,16,free22.3,w0.26,s0.00,h0,dur1401,longtrue,left1036,nowdur1036,nh0
+P	3838.4,CookieButter,11,free9.3,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur699,nh0
+P	3845.3,DubaiButter,20,free7.2,w0.00,s0.00,h0,dur885,longtrue,left415,nowdur414,nh1
+P	3872.1,DubaiButter,6,free6.8,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur698,nh0
+P	3896.1,CookieButter,9,free6.9,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	3906.0,TanghuluButter,23,free15.9,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	3934.4,CookieButter,15,free11.3,w0.00,s0.00,h0,dur884,longtrue,left414,nowdur414,nh1
+P	3958.8,CookieButter,7,free11.6,w0.00,s0.00,h0,dur1768,longtrue,left1035,nowdur1036,nh0
+P	3989.7,TanghuluButter,12,free8.5,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	4009.1,BlossomButter,13,free6.9,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur698,nh0
+P	4014.6,BlossomButter,17,free7.5,w0.26,s0.00,h0,dur1400,longtrue,left1036,nowdur1036,nh0
+P	4026.3,TanghuluButter,19,free7.2,w0.00,s0.00,h0,dur885,longtrue,left413,nowdur414,nh1
+P	4048.6,TanghuluButter,10,free9.5,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	4075.2,GummyButter,11,free6.9,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	4081.3,SpicyButter,20,free7.2,w0.00,s0.00,h0,dur885,longtrue,left518,nowdur517,nh0
+P	4107.6,TanghuluButter,6,free6.3,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	4117.6,SpicyButter,21,free15.6,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	4136.4,CookieButter,5,free12.2,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur699,nh0
+P	4142.6,DubaiButter,9,free15.5,w0.26,s0.00,h0,dur700,longtrue,left698,nowdur699,nh0
+P	4153.0,GummyButter,23,free15.9,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	4177.0,DubaiButter,15,free9.9,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur699,nh0
+E	3647.0,DubaiButter,9,-1.0,3
+E	3678.1,SpicyButter,15,-1.0,3
+E	3699.1,SpicyButter,7,-1.0,3
+E	3708.2,TanghuluButter,24,-1.0,3
+E	3732.2,CookieButter,2,-1.0,3
+E	3741.4,SpicyButter,12,-1.0,3
+E	3755.2,BlossomButter,17,-1.0,3
+E	3756.2,SpicyButter,13,-1.0,3
+E	3772.1,BlossomButter,19,-1.0,3
+E	3799.3,TanghuluButter,10,-1.0,3
+E	3810.2,SpicyButter,16,-1.0,3
+E	3829.1,TanghuluButter,11,-1.0,3
+E	3838.1,TanghuluButter,20,-1.0,3
+E	3865.3,CookieButter,6,232.6,3
+E	3889.1,TanghuluButter,9,233.0,3
+E	3890.1,GummyButter,23,-1.0,3
+E	3923.1,CookieButter,15,234.6,3
+E	3947.1,CookieButter,7,234.6,3
+E	3981.2,TanghuluButter,12,232.1,3
+E	4002.1,CookieButter,13,232.4,3
+E	4007.1,TanghuluButter,17,229.9,3
+E	4019.1,SpicyButter,19,231.3,3
+E	4039.1,CookieButter,10,231.2,3
+E	4068.3,CookieButter,11,229.9,3
+E	4074.1,DubaiButter,20,228.8,3
+E	4101.3,DubaiButter,6,229.2,3
+E	4102.1,GummyButter,21,-1.0,3
+E	4124.2,CookieButter,5,-1.0,3
+E	4127.1,CookieButter,9,231.0,3
+E	4137.1,TanghuluButter,23,231.1,3
+E	4167.2,CookieButter,15,232.8,3
+R	L0/7|16	Dream=1 Mythic=10 Snack Run=3 Celestial=3 Divine=3 Legendary=18 Epic=12 Rare=1 Picnic=1
+R	L4/11|16	Night Market=3 Dream=3 Sugar Rush=3 Mythic=98 Snack Run=7 Celestial=28 Divine=17 Legendary=82 Epic=20 Common=2 Picnic=2
+R	L0/11|16	Mythic=21 Legendary=17 Dream=5 Sugar Rush=1 Epic=12 Snack Run=5 Celestial=13 Divine=2
+R	L4/7|16	Dream=1 Common=1 Mythic=22 Celestial=8 Divine=3 Legendary=21 Picnic=1 Epic=14 Sugar Rush=1 Cat Cafe=1 Rare=2
+S	3628.8 0.26/0.35/0.00/0.60 ; 3629.0 0.00/0.35/0.00/0.00 ; 3630.4 0.00/0.00/0.00/0.00 ; 3633.0 0.26/0.00/0.00/0.60 ; 3634.5 0.26/0.35/0.00/0.60 ; 3652.4 0.00/0.35/0.00/0.00 ; 3652.6 0.00/0.00/0.00/0.00 ; 3656.4 0.26/0.00/0.00/0.60 ; 3656.6 0.26/0.35/0.00/0.60 ; 3685.0 0.00/0.35/0.00/0.00 ; 3687.0 0.00/0.00/0.00/0.00 ; 3688.8 0.26/0.00/0.00/0.60 ; 3689.0 0.26/0.35/0.00/0.60 ; 3708.7 0.00/0.35/0.00/0.00 ; 3709.2 0.00/0.00/0.00/0.00 ; 3712.6 0.26/0.00/0.00/0.60 ; 3713.3 0.26/0.35/0.00/0.60 ; 3716.2 0.00/0.35/0.00/0.00 ; 3717.3 0.00/0.00/0.00/0.00 ; 3720.1 0.26/0.00/0.00/0.60 ; 3721.3 0.26/0.35/0.00/0.60 ; 3735.0 0.00/0.35/0.00/0.00 ; 3735.3 0.00/0.00/0.00/0.00 ; 3738.8 0.26/0.00/0.00/0.60 ; 3739.4 0.26/0.35/0.00/0.60 ; 3745.5 0.00/0.35/0.00/0.00 ; 3747.4 0.00/0.00/0.00/0.00 ; 3749.4 0.26/0.35/0.00/0.60 ; 3766.0 0.00/0.35/0.00/0.00 ; 3767.6 0.00/0.00/0.00/0.00 ; 3770.0 0.26/0.00/0.00/0.60 ; 3771.6 0.26/0.35/0.00/0.60 ; 3773.6 0.00/0.00/0.00/0.00 ; 3777.2 0.26/0.00/0.00/0.60 ; 3777.6 0.26/0.35/0.00/0.60 ; 3783.6 0.00/0.35/0.00/0.00 ; 3783.8 0.00/0.00/0.00/0.00 ; 3787.8 0.26/0.00/0.00/0.60 ; 3789.7 0.26/0.35/0.00/0.60 ; 3803.7 0.00/0.35/0.00/0.00 ; 3803.9 0.00/0.00/0.00/0.00 ; 3808.1 0.26/0.00/0.00/0.60 ; 3810.0 0.26/0.35/0.00/0.60 ; 3828.7 0.00/0.35/0.00/0.00 ; 3830.1 0.00/0.00/0.00/0.00 ; 3832.4 0.26/0.00/0.00/0.60 ; 3834.2 0.26/0.35/0.00/0.60 ; 3834.7 0.00/0.35/0.00/0.00 ; 3836.0 0.00/0.00/0.00/0.00 ; 3838.7 0.26/0.00/0.00/0.60 ; 3840.2 0.26/0.35/0.00/0.60 ; 3841.7 0.00/0.35/0.00/0.00 ; 3842.0 0.00/0.00/0.00/0.00 ; 3845.6 0.26/0.00/0.00/0.60 ; 3846.0 0.26/0.35/0.00/0.60 ; 3868.3 0.00/0.00/0.00/0.00 ; 3872.3 0.26/0.00/0.00/0.60 ; 3874.3 0.26/0.35/0.00/0.60 ; 3892.4 0.00/0.00/0.00/0.00 ; 3896.6 0.26/0.35/0.00/0.60 ; 3902.6 0.00/0.00/0.00/0.00 ; 3906.3 0.26/0.00/0.00/0.60 ; 3906.5 0.26/0.35/0.00/0.60 ; 3930.1 0.00/0.35/0.00/0.00 ; 3930.7 0.00/0.00/0.00/0.00 ; 3934.7 0.26/0.00/0.00/0.60 ; 3934.9 0.26/0.35/0.00/0.60 ; 3954.6 0.00/0.35/0.00/0.00 ; 3954.9 0.00/0.00/0.00/0.00 ; 3959.0 0.26/0.35/0.00/0.60 ; 3985.7 0.00/0.35/0.00/0.00 ; 3987.3 0.00/0.00/0.00/0.00 ; 3989.9 0.26/0.00/0.00/0.60 ; 3991.2 0.26/0.35/0.00/0.60 ; 4005.7 0.00/0.35/0.00/0.00 ; 4007.3 0.00/0.00/0.00/0.00 ; 4009.3 0.26/0.00/0.00/0.60 ; 4010.9 0.00/0.00/0.00/0.00 ; 4014.6 0.26/0.00/0.00/0.60 ; 4015.3 0.26/0.35/0.00/0.60 ; 4022.4 0.00/0.35/0.00/0.00 ; 4023.4 0.00/0.00/0.00/0.00 ; 4026.5 0.26/0.00/0.00/0.60 ; 4027.5 0.26/0.35/0.00/0.60 ; 4044.9 0.00/0.35/0.00/0.00 ; 4045.7 0.00/0.00/0.00/0.00 ; 4049.1 0.26/0.00/0.00/0.60 ; 4049.6 0.26/0.35/0.00/0.60 ; 4071.4 0.00/0.35/0.00/0.00 ; 4071.9 0.00/0.00/0.00/0.00 ; 4075.5 0.26/0.00/0.00/0.60 ; 4075.9 0.26/0.35/0.00/0.60 ; 4077.7 0.00/0.35/0.00/0.00 ; 4077.9 0.00/0.00/0.00/0.00 ; 4081.6 0.26/0.00/0.00/0.60 ; 4082.1 0.26/0.35/0.00/0.60 ; 4103.9 0.00/0.35/0.00/0.00 ; 4104.1 0.00/0.00/0.00/0.00 ; 4107.9 0.26/0.00/0.00/0.60 ; 4108.1 0.26/0.35/0.00/0.60 ; 4113.8 0.00/0.35/0.00/0.00 ; 4114.2 0.00/0.00/0.00/0.00 ; 4117.9 0.26/0.00/0.00/0.60 ; 4118.2 0.26/0.35/0.00/0.60 ; 4132.2 0.00/0.35/0.00/0.00 ; 4132.4 0.00/0.00/0.00/0.00 ; 4136.6 0.26/0.00/0.00/0.60 ; 4138.4 0.26/0.35/0.00/0.60 ; 4138.9 0.00/0.35/0.00/0.00 ; 4140.3 0.00/0.00/0.00/0.00 ; 4142.6 0.26/0.00/0.00/0.60 ; 4144.5 0.26/0.35/0.00/0.60 ; 4148.7 0.00/0.35/0.00/0.00 ; 4150.4 0.00/0.00/0.00/0.00 ; 4153.2 0.26/0.00/0.00/0.60 ; 4154.4 0.26/0.35/0.00/0.60 ; 4173.2 0.00/0.35/0.00/0.00 ; 4174.5 0.00/0.00/0.00/0.00 ; 4177.3 0.26/0.00/0.00/0.60 ; 4178.8 0.26/0.35/0.00/0.60
+score	2027071	00:03:32
+
+#1798524207651 Lightning_God121 OK in 0.00s
+##	Lightning_God121	run	true	tot	583	n	2328	idle avg	0.65	held	0.09	sw	126	pulls	329	pp	314	gl0.73 gi0.85 gh0.55 gw0.77
+F	0.26/0.35/0.00/0.60=0.626 0.26/0.00/0.00/0.60=0.157 0.00/0.35/0.00/0.00=0.149 0.00/0.00/0.00/0.00=0.068
+B	0:0.47 1:0.43 2:0.08 3:0.02
+P	3634.8,CookieButter,23,free5.9,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	3647.3,BlossomButter,10,free14.1,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	3668.2,TanghuluButter,15,free11.1,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur516,nh0
+P	3675.6,GummyButter,9,free7.3,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	3712.2,SpicyButter,1,free17.0,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	3718.1,TanghuluButter,3,free8.8,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur698,nh0
+P	3778.5,DubaiButter,12,free10.3,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	3798.3,CookieButter,8,free7.1,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	3812.5,TanghuluButter,5,free9.3,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+P	3835.1,TanghuluButter,24,free10.8,w0.00,s0.35,h0,dur654,longtrue,left698,nowdur698,nh0
+P	3877.7,CookieButter,23,free13.5,w0.00,s0.35,h0,dur655,longtrue,left311,nowdur311,nh2
+P	3889.2,DubaiButter,10,free9.0,w0.26,s0.35,h0,dur519,longtrue,left415,nowdur414,nh1
+P	3908.8,BlossomButter,15,free9.7,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	3924.7,DubaiButter,9,free15.7,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	3951.5,BlossomButter,1,free7.2,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	3958.8,BlossomButter,3,free8.5,w0.00,s0.00,h0,dur1768,longtrue,left954,nowdur954,nh1
+P	3969.5,SpicyButter,18,free22.2,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	3981.9,CookieButter,14,free7.7,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	4017.6,TanghuluButter,12,free7.5,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+P	4044.1,CookieButter,8,free11.9,w0.26,s0.35,h0,dur1037,longtrue,left829,nowdur829,nh2
+P	4050.1,CookieButter,5,free6.1,w0.26,s0.35,h0,dur518,longtrue,left517,nowdur517,nh0
+P	4058.9,SpicyButter,16,free24.8,w0.26,s0.35,h0,dur518,longtrue,left517,nowdur517,nh0
+P	4070.0,CookieButter,20,free32.9,w0.00,s0.35,h0,dur654,longtrue,left311,nowdur311,nh2
+P	4079.5,BlossomButter,24,free13.2,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur699,nh0
+P	4118.7,TanghuluButter,23,free8.6,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	4133.0,TanghuluButter,10,free9.9,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur699,nh0
+P	4139.1,SpicyButter,7,free8.9,w0.00,s0.35,h0,dur655,longtrue,left699,nowdur699,nh0
+P	4153.5,BlossomButter,15,free10.4,w0.00,s0.00,h0,dur884,longtrue,left414,nowdur414,nh1
+P	4166.2,SpicyButter,9,free6.1,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	4176.3,GummyButter,11,free20.1,w0.00,s0.00,h0,dur885,longtrue,left419,nowdur419,nh2
+P	4195.8,DubaiButter,1,free8.7,w0.26,s0.35,h0,dur518,longtrue,left517,nowdur516,nh0
+P	4209.7,BlossomButter,2,free8.5,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+E	3633.2,TanghuluButter,10,-1.0,3
+E	3657.2,CookieButter,15,-1.0,3
+E	3668.2,BlossomButter,9,-1.0,3
+E	3695.2,SpicyButter,1,-1.0,3
+E	3709.3,SpicyButter,3,-1.0,3
+E	3768.2,TanghuluButter,12,-1.0,3
+E	3791.2,TanghuluButter,8,-1.0,3
+E	3803.2,TanghuluButter,5,-1.0,3
+E	3824.3,TanghuluButter,24,-1.0,3
+E	3864.1,CookieButter,23,229.4,3
+E	3880.2,BlossomButter,10,232.9,3
+E	3899.1,TanghuluButter,15,230.9,3
+E	3909.1,GummyButter,9,233.5,3
+E	3944.3,SpicyButter,1,232.1,3
+E	3947.3,SpicyButter,18,-1.0,3
+E	3950.3,TanghuluButter,3,232.2,3
+E	3974.2,BlossomButter,14,-1.0,3
+E	4010.1,DubaiButter,12,231.6,3
+E	4032.1,CookieButter,8,233.8,3
+E	4034.1,SpicyButter,16,-1.0,3
+E	4037.1,CookieButter,20,-1.0,3
+E	4044.1,TanghuluButter,5,231.5,3
+E	4066.3,TanghuluButter,24,231.2,3
+E	4110.1,CookieButter,23,232.4,3
+E	4123.1,DubaiButter,10,233.9,3
+E	4130.2,BlossomButter,7,-1.0,3
+E	4143.1,BlossomButter,15,234.3,3
+E	4156.2,TanghuluButter,11,-1.0,3
+E	4160.1,DubaiButter,9,235.4,3
+E	4187.1,BlossomButter,1,235.6,3
+E	4201.1,TanghuluButter,2,-1.0,3
+E	4203.0,SpicyButter,18,233.6,3
+R	L0/7|16	Legendary=14 Dream=3 Rare=1 Epic=4 Mythic=9 Celestial=2 Divine=1
+R	L4/11|16	Night Market=1 Dream=6 Sugar Rush=4 Mythic=97 Snack Run=11 Celestial=22 Divine=11 Legendary=76 Epic=14 Rare=1
+R	L0/11|16	Night Market=1 Dream=1 Mythic=26 Snack Run=5 Celestial=6 Divine=1 Legendary=22 Bakery=1 Epic=3
+R	L4/7|16	Dream=1 Mythic=17 Snack Run=1 Celestial=2 Divine=2 Legendary=23 Picnic=1 Epic=11 Rare=1
+S	3628.8 0.26/0.35/0.00/0.60 ; 3630.5 0.26/0.00/0.00/0.60 ; 3631.2 0.00/0.00/0.00/0.00 ; 3634.6 0.00/0.35/0.00/0.00 ; 3635.0 0.26/0.35/0.00/0.60 ; 3643.6 0.00/0.35/0.00/0.00 ; 3647.6 0.26/0.35/0.00/0.60 ; 3652.8 0.26/0.00/0.00/0.60 ; 3656.7 0.26/0.35/0.00/0.60 ; 3664.6 0.00/0.35/0.00/0.00 ; 3668.5 0.26/0.35/0.00/0.60 ; 3671.9 0.00/0.35/0.00/0.00 ; 3675.8 0.26/0.35/0.00/0.60 ; 3686.9 0.26/0.00/0.00/0.60 ; 3688.9 0.26/0.35/0.00/0.60 ; 3708.6 0.00/0.35/0.00/0.00 ; 3709.3 0.00/0.00/0.00/0.00 ; 3712.4 0.26/0.00/0.00/0.60 ; 3713.2 0.26/0.35/0.00/0.60 ; 3714.7 0.00/0.35/0.00/0.00 ; 3717.3 0.00/0.00/0.00/0.00 ; 3718.4 0.26/0.00/0.00/0.60 ; 3721.4 0.26/0.35/0.00/0.60 ; 3735.4 0.26/0.00/0.00/0.60 ; 3739.4 0.26/0.35/0.00/0.60 ; 3747.4 0.26/0.00/0.00/0.60 ; 3749.6 0.26/0.35/0.00/0.60 ; 3767.7 0.26/0.00/0.00/0.60 ; 3771.5 0.26/0.35/0.00/0.60 ; 3773.7 0.26/0.00/0.00/0.60 ; 3774.7 0.00/0.00/0.00/0.00 ; 3777.7 0.00/0.35/0.00/0.00 ; 3778.8 0.26/0.35/0.00/0.60 ; 3783.8 0.26/0.00/0.00/0.60 ; 3789.7 0.26/0.35/0.00/0.60 ; 3794.8 0.00/0.35/0.00/0.00 ; 3798.5 0.26/0.35/0.00/0.60 ; 3803.9 0.26/0.00/0.00/0.60 ; 3808.3 0.00/0.00/0.00/0.00 ; 3809.9 0.00/0.35/0.00/0.00 ; 3812.8 0.26/0.35/0.00/0.60 ; 3830.0 0.26/0.00/0.00/0.60 ; 3831.8 0.00/0.00/0.00/0.00 ; 3834.1 0.00/0.35/0.00/0.00 ; 3835.4 0.26/0.35/0.00/0.60 ; 3836.1 0.26/0.00/0.00/0.60 ; 3840.1 0.26/0.35/0.00/0.60 ; 3842.1 0.26/0.00/0.00/0.60 ; 3846.1 0.26/0.35/0.00/0.60 ; 3868.4 0.26/0.00/0.00/0.60 ; 3873.9 0.00/0.00/0.00/0.00 ; 3874.5 0.00/0.35/0.00/0.00 ; 3877.9 0.26/0.35/0.00/0.60 ; 3885.5 0.00/0.35/0.00/0.00 ; 3889.2 0.26/0.35/0.00/0.60 ; 3892.7 0.26/0.00/0.00/0.60 ; 3896.6 0.26/0.35/0.00/0.60 ; 3902.5 0.26/0.00/0.00/0.60 ; 3905.0 0.00/0.00/0.00/0.00 ; 3906.5 0.00/0.35/0.00/0.00 ; 3909.3 0.26/0.35/0.00/0.60 ; 3920.6 0.00/0.35/0.00/0.00 ; 3925.0 0.26/0.35/0.00/0.60 ; 3930.8 0.26/0.00/0.00/0.60 ; 3934.7 0.26/0.35/0.00/0.60 ; 3948.0 0.00/0.35/0.00/0.00 ; 3951.7 0.26/0.35/0.00/0.60 ; 3955.0 0.00/0.00/0.00/0.00 ; 3959.0 0.00/0.35/0.00/0.00 ; 3959.3 0.26/0.35/0.00/0.60 ; 3965.7 0.00/0.35/0.00/0.00 ; 3969.7 0.26/0.35/0.00/0.60 ; 3978.5 0.00/0.35/0.00/0.00 ; 3982.1 0.26/0.35/0.00/0.60 ; 3987.2 0.26/0.00/0.00/0.60 ; 3991.3 0.26/0.35/0.00/0.60 ; 4007.3 0.26/0.00/0.00/0.60 ; 4013.8 0.00/0.00/0.00/0.00 ; 4015.4 0.00/0.35/0.00/0.00 ; 4017.9 0.26/0.35/0.00/0.60 ; 4023.6 0.26/0.00/0.00/0.60 ; 4027.5 0.26/0.35/0.00/0.60 ; 4040.1 0.00/0.35/0.00/0.00 ; 4044.1 0.26/0.35/0.00/0.60 ; 4045.9 0.26/0.00/0.00/0.60 ; 4046.3 0.00/0.00/0.00/0.00 ; 4049.6 0.00/0.35/0.00/0.00 ; 4050.1 0.26/0.35/0.00/0.60 ; 4055.1 0.00/0.35/0.00/0.00 ; 4058.9 0.26/0.35/0.00/0.60 ; 4066.5 0.00/0.35/0.00/0.00 ; 4070.3 0.26/0.35/0.00/0.60 ; 4072.0 0.26/0.00/0.00/0.60 ; 4075.8 0.00/0.00/0.00/0.00 ; 4076.1 0.00/0.35/0.00/0.00 ; 4077.9 0.00/0.00/0.00/0.00 ; 4079.7 0.26/0.00/0.00/0.60 ; 4081.9 0.26/0.35/0.00/0.60 ; 4104.2 0.26/0.00/0.00/0.60 ; 4108.1 0.26/0.35/0.00/0.60 ; 4114.3 0.26/0.00/0.00/0.60 ; 4115.0 0.00/0.00/0.00/0.00 ; 4118.2 0.00/0.35/0.00/0.00 ; 4119.0 0.26/0.35/0.00/0.60 ; 4129.5 0.00/0.35/0.00/0.00 ; 4132.3 0.00/0.00/0.00/0.00 ; 4133.2 0.26/0.00/0.00/0.60 ; 4135.5 0.00/0.00/0.00/0.00 ; 4138.4 0.00/0.35/0.00/0.00 ; 4139.4 0.26/0.35/0.00/0.60 ; 4140.5 0.26/0.00/0.00/0.60 ; 4144.3 0.26/0.35/0.00/0.60 ; 4149.8 0.00/0.35/0.00/0.00 ; 4150.4 0.00/0.00/0.00/0.00 ; 4153.8 0.26/0.00/0.00/0.60 ; 4154.5 0.26/0.35/0.00/0.60 ; 4161.9 0.00/0.35/0.00/0.00 ; 4166.5 0.26/0.35/0.00/0.60 ; 4172.1 0.00/0.35/0.00/0.00 ; 4174.7 0.00/0.00/0.00/0.00 ; 4176.6 0.26/0.00/0.00/0.60 ; 4178.6 0.26/0.35/0.00/0.60 ; 4192.0 0.00/0.35/0.00/0.00 ; 4195.8 0.26/0.35/0.00/0.60 ; 4205.9 0.00/0.35/0.00/0.00 ; 4210.2 0.26/0.35/0.00/0.60
+score	2026921	00:03:32
+
+#1798524207651 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	run	true	tot	581	n	2323	idle avg	0.99	held	0.11	sw	138	pulls	304	pp	287	gl0.00 gi0.85 gh0.50 gw0.77
+F	0.26/0.35/0.00/0.60=0.561 0.00/0.35/0.00/0.00=0.209 0.26/0.00/0.00/0.60=0.177 0.00/0.00/0.00/0.00=0.053
+B	0:0.35 1:0.36 2:0.25 3:0.04 4:0.00
+P	3646.6,CookieButter,11,free9.4,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+P	3661.4,TanghuluButter,21,free11.3,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	3687.0,SpicyButter,6,free9.8,w0.00,s0.00,h0,dur884,longtrue,left558,nowdur558,nh1
+P	3702.4,SpicyButter,20,free14.1,w0.00,s0.35,h0,dur1310,longtrue,left830,nowdur830,nh2
+P	3725.3,DubaiButter,12,free10.0,w0.26,s0.35,h0,dur519,longtrue,left312,nowdur311,nh2
+P	3760.9,BlossomButter,8,free14.7,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	3766.9,CookieButter,16,free19.7,w0.00,s0.35,h0,dur654,longtrue,left698,nowdur698,nh0
+P	3782.3,DubaiButter,22,free8.1,w0.00,s0.35,h0,dur655,longtrue,left560,nowdur559,nh1
+P	3815.9,TanghuluButter,10,free13.7,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur413,nh1
+P	3822.1,TanghuluButter,2,free7.9,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	3833.9,CookieButter,9,free26.7,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	3852.3,SpicyButter,5,free5.1,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	3858.6,BlossomButter,15,free44.5,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	3869.1,SpicyButter,19,free22.9,w0.00,s0.00,h0,dur885,longtrue,left699,nowdur699,nh0
+P	3877.9,DubaiButter,23,free19.8,w0.26,s0.35,h0,dur518,longtrue,left517,nowdur517,nh0
+P	3891.1,CookieButter,14,free7.0,w0.00,s0.35,h0,dur654,longtrue,left558,nowdur557,nh1
+P	3901.4,BlossomButter,11,free19.1,w0.00,s0.35,h0,dur655,longtrue,left699,nowdur698,nh0
+P	3909.6,BlossomButter,7,free7.5,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+P	3917.6,DubaiButter,21,free19.3,w0.26,s0.35,h0,dur518,longtrue,left414,nowdur414,nh1
+P	3933.5,BlossomButter,6,free8.3,w0.00,s0.00,h0,dur1768,longtrue,left1036,nowdur1036,nh0
+P	3975.3,BlossomButter,12,free12.1,w0.26,s0.35,h0,dur519,longtrue,left518,nowdur517,nh0
+P	3994.9,TanghuluButter,13,free7.8,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur413,nh1
+P	4006.5,CookieButter,8,free9.3,w0.26,s0.35,h0,dur519,longtrue,left558,nowdur558,nh1
+P	4013.7,SpicyButter,16,free10.5,w0.00,s0.00,h0,dur1768,longtrue,left1399,nowdur1399,nh0
+P	4030.5,BlossomButter,4,free18.3,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	4037.7,CookieButter,22,free17.6,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	4062.7,SpicyButter,2,free5.5,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	4076.8,CookieButter,10,free24.7,w0.00,s0.35,h0,dur1309,longtrue,left1398,nowdur1398,nh0
+P	4084.0,CookieButter,9,free14.8,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	4095.8,BlossomButter,5,free9.8,w0.26,s0.35,h0,dur518,longtrue,left414,nowdur414,nh1
+P	4112.0,BlossomButter,15,free20.9,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	4118.2,TanghuluButter,19,free13.1,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	4126.3,TanghuluButter,24,free27.3,w0.26,s0.35,h0,dur519,longtrue,left415,nowdur414,nh1
+P	4134.2,SpicyButter,14,free8.1,w0.00,s0.00,h0,dur1769,longtrue,left1400,nowdur1399,nh0
+P	4146.4,DubaiButter,11,free8.2,w0.00,s0.35,h0,dur655,longtrue,left311,nowdur311,nh2
+P	4152.5,CookieButter,7,free5.3,w0.00,s0.00,h0,dur884,longtrue,left558,nowdur559,nh1
+P	4163.1,CookieButter,21,free7.1,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	4169.3,DubaiButter,23,free56.1,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+E	3637.2,SpicyButter,11,-1.0,3
+E	3650.2,DubaiButter,21,-1.0,3
+E	3677.1,CookieButter,6,-1.0,3
+E	3688.2,TanghuluButter,20,-1.0,3
+E	3715.3,TanghuluButter,12,-1.0,3
+E	3746.1,CookieButter,8,-1.0,3
+E	3747.2,GummyButter,16,-1.0,3
+E	3774.1,TanghuluButter,22,-1.0,3
+E	3802.3,TanghuluButter,10,-1.0,3
+E	3807.1,BlossomButter,9,-1.0,3
+E	3814.1,SpicyButter,2,-1.0,3
+E	3814.1,SpicyButter,15,-1.0,3
+E	3846.3,CookieButter,19,-1.0,3
+E	3847.2,SpicyButter,5,-1.0,3
+E	3858.1,TanghuluButter,23,-1.0,3
+E	3882.3,CookieButter,11,235.7,3
+E	3884.1,BlossomButter,14,-1.0,3
+E	3898.3,TanghuluButter,21,236.8,3
+E	3902.1,CookieButter,7,-1.0,3
+E	3925.2,SpicyButter,6,238.2,3
+E	3963.3,DubaiButter,12,238.0,3
+E	3987.1,SpicyButter,13,-1.0,3
+E	3997.1,BlossomButter,8,236.2,3
+E	4003.2,CookieButter,16,236.3,3
+E	4012.2,BlossomButter,4,-1.0,3
+E	4020.1,DubaiButter,22,237.8,3
+E	4052.1,TanghuluButter,10,236.2,3
+E	4057.1,TanghuluButter,2,235.0,3
+E	4069.2,CookieButter,9,235.3,3
+E	4086.0,SpicyButter,5,233.7,3
+E	4091.0,BlossomButter,15,232.4,3
+E	4099.0,TanghuluButter,24,-1.0,3
+E	4105.1,SpicyButter,19,236.0,3
+E	4113.2,DubaiButter,23,235.3,3
+E	4126.0,CookieButter,14,235.0,3
+E	4138.2,BlossomButter,11,236.8,3
+E	4147.2,BlossomButter,7,237.6,3
+E	4156.0,DubaiButter,21,238.4,3
+R	L0/11|16	Night Market=4 Dream=14 Sugar Rush=2 Mythic=155 Snack Run=10 Celestial=47 Divine=27 Legendary=119 Bakery=1 Epic=38 Picnic=2 Rare=7
+R	L0/7|16	Legendary=1 Dream=1 Divine=2
+S	3629.2 0.26/0.35/0.00/0.60 ; 3630.6 0.26/0.00/0.00/0.60 ; 3634.4 0.26/0.35/0.00/0.60 ; 3642.6 0.00/0.35/0.00/0.00 ; 3646.8 0.26/0.35/0.00/0.60 ; 3652.8 0.26/0.00/0.00/0.60 ; 3656.6 0.26/0.35/0.00/0.60 ; 3657.9 0.00/0.35/0.00/0.00 ; 3661.7 0.26/0.35/0.00/0.60 ; 3683.4 0.00/0.35/0.00/0.00 ; 3687.0 0.00/0.00/0.00/0.00 ; 3687.2 0.26/0.00/0.00/0.60 ; 3689.0 0.26/0.35/0.00/0.60 ; 3698.8 0.00/0.35/0.00/0.00 ; 3702.6 0.26/0.35/0.00/0.60 ; 3709.3 0.26/0.00/0.00/0.60 ; 3713.1 0.26/0.35/0.00/0.60 ; 3717.1 0.26/0.00/0.00/0.60 ; 3721.1 0.26/0.35/0.00/0.60 ; 3721.4 0.00/0.35/0.00/0.00 ; 3725.3 0.26/0.35/0.00/0.60 ; 3735.5 0.26/0.00/0.00/0.60 ; 3739.5 0.26/0.35/0.00/0.60 ; 3747.4 0.26/0.00/0.00/0.60 ; 3749.4 0.26/0.35/0.00/0.60 ; 3757.3 0.00/0.35/0.00/0.00 ; 3761.1 0.26/0.35/0.00/0.60 ; 3763.4 0.00/0.35/0.00/0.00 ; 3767.1 0.26/0.35/0.00/0.60 ; 3767.7 0.26/0.00/0.00/0.60 ; 3771.6 0.26/0.35/0.00/0.60 ; 3773.6 0.26/0.00/0.00/0.60 ; 3777.5 0.26/0.35/0.00/0.60 ; 3777.8 0.00/0.35/0.00/0.00 ; 3782.5 0.26/0.35/0.00/0.60 ; 3783.7 0.26/0.00/0.00/0.60 ; 3789.7 0.26/0.35/0.00/0.60 ; 3803.7 0.26/0.00/0.00/0.60 ; 3810.1 0.26/0.35/0.00/0.60 ; 3812.3 0.00/0.35/0.00/0.00 ; 3816.1 0.26/0.35/0.00/0.60 ; 3818.4 0.00/0.35/0.00/0.00 ; 3822.3 0.26/0.35/0.00/0.60 ; 3830.1 0.26/0.00/0.00/0.60 ; 3830.3 0.00/0.00/0.00/0.00 ; 3834.1 0.26/0.35/0.00/0.60 ; 3836.2 0.26/0.00/0.00/0.60 ; 3840.0 0.26/0.35/0.00/0.60 ; 3842.2 0.26/0.00/0.00/0.60 ; 3846.3 0.26/0.35/0.00/0.60 ; 3848.5 0.00/0.35/0.00/0.00 ; 3852.6 0.26/0.35/0.00/0.60 ; 3854.9 0.00/0.35/0.00/0.00 ; 3858.9 0.26/0.35/0.00/0.60 ; 3865.7 0.00/0.35/0.00/0.00 ; 3868.2 0.00/0.00/0.00/0.00 ; 3869.4 0.26/0.00/0.00/0.60 ; 3874.1 0.00/0.00/0.00/0.00 ; 3874.3 0.00/0.35/0.00/0.00 ; 3877.9 0.26/0.35/0.00/0.60 ; 3886.8 0.00/0.35/0.00/0.00 ; 3891.3 0.26/0.35/0.00/0.60 ; 3892.5 0.26/0.00/0.00/0.60 ; 3896.6 0.26/0.35/0.00/0.60 ; 3897.8 0.00/0.35/0.00/0.00 ; 3901.9 0.26/0.35/0.00/0.60 ; 3902.7 0.26/0.00/0.00/0.60 ; 3905.1 0.00/0.00/0.00/0.00 ; 3906.7 0.00/0.35/0.00/0.00 ; 3909.9 0.26/0.35/0.00/0.60 ; 3914.2 0.00/0.35/0.00/0.00 ; 3917.6 0.26/0.35/0.00/0.60 ; 3929.9 0.00/0.35/0.00/0.00 ; 3930.7 0.00/0.00/0.00/0.00 ; 3933.7 0.26/0.00/0.00/0.60 ; 3934.9 0.26/0.35/0.00/0.60 ; 3954.9 0.26/0.00/0.00/0.60 ; 3959.1 0.26/0.35/0.00/0.60 ; 3971.4 0.00/0.35/0.00/0.00 ; 3975.3 0.26/0.35/0.00/0.60 ; 3987.1 0.26/0.00/0.00/0.60 ; 3990.9 0.00/0.00/0.00/0.00 ; 3991.1 0.00/0.35/0.00/0.00 ; 3995.1 0.26/0.35/0.00/0.60 ; 4002.7 0.00/0.35/0.00/0.00 ; 4006.5 0.26/0.35/0.00/0.60 ; 4007.5 0.26/0.00/0.00/0.60 ; 4010.1 0.00/0.00/0.00/0.00 ; 4013.9 0.26/0.00/0.00/0.60 ; 4015.6 0.26/0.35/0.00/0.60 ; 4023.6 0.26/0.00/0.00/0.60 ; 4026.9 0.00/0.00/0.00/0.00 ; 4027.6 0.00/0.35/0.00/0.00 ; 4030.7 0.26/0.35/0.00/0.60 ; 4034.0 0.00/0.35/0.00/0.00 ; 4038.0 0.26/0.35/0.00/0.60 ; 4045.6 0.26/0.00/0.00/0.60 ; 4049.8 0.26/0.35/0.00/0.60 ; 4059.2 0.00/0.35/0.00/0.00 ; 4063.1 0.26/0.35/0.00/0.60 ; 4071.9 0.26/0.00/0.00/0.60 ; 4073.2 0.00/0.00/0.00/0.00 ; 4076.0 0.00/0.35/0.00/0.00 ; 4077.0 0.26/0.35/0.00/0.60 ; 4077.9 0.26/0.00/0.00/0.60 ; 4079.7 0.00/0.00/0.00/0.00 ; 4082.0 0.00/0.35/0.00/0.00 ; 4084.2 0.26/0.35/0.00/0.60 ; 4092.1 0.00/0.35/0.00/0.00 ; 4095.8 0.26/0.35/0.00/0.60 ; 4104.1 0.26/0.00/0.00/0.60 ; 4108.2 0.26/0.35/0.00/0.60 ; 4108.4 0.00/0.35/0.00/0.00 ; 4112.2 0.26/0.35/0.00/0.60 ; 4114.2 0.26/0.00/0.00/0.60 ; 4114.4 0.00/0.00/0.00/0.00 ; 4118.2 0.00/0.35/0.00/0.00 ; 4118.5 0.26/0.35/0.00/0.60 ; 4121.9 0.00/0.35/0.00/0.00 ; 4126.3 0.26/0.35/0.00/0.60 ; 4130.1 0.00/0.35/0.00/0.00 ; 4132.4 0.00/0.00/0.00/0.00 ; 4134.4 0.26/0.00/0.00/0.60 ; 4138.4 0.26/0.35/0.00/0.60 ; 4140.4 0.26/0.00/0.00/0.60 ; 4142.2 0.00/0.00/0.00/0.00 ; 4144.4 0.00/0.35/0.00/0.00 ; 4146.6 0.26/0.35/0.00/0.60 ; 4148.9 0.00/0.35/0.00/0.00 ; 4150.4 0.00/0.00/0.00/0.00 ; 4152.8 0.26/0.00/0.00/0.60 ; 4154.5 0.26/0.35/0.00/0.60 ; 4158.8 0.00/0.35/0.00/0.00 ; 4163.6 0.26/0.35/0.00/0.60 ; 4165.9 0.00/0.35/0.00/0.00 ; 4169.6 0.26/0.35/0.00/0.60 ; 4174.8 0.26/0.00/0.00/0.60 ; 4178.8 0.26/0.35/0.00/0.60
+score	2026966	00:03:31
+
+#1798524207651 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	run	true	tot	583	n	2327	idle avg	0.79	held	0.07	sw	138	pulls	372	pp	360	gl0.73 gi0.00 gh0.63 gw0.77
+F	0.26/0.35/0.00/0.60=0.675 0.26/0.00/0.00/0.60=0.204 0.00/0.35/0.00/0.00=0.098 0.00/0.00/0.00/0.00=0.023
+B	0:0.48 1:0.29 2:0.19 3:0.04
+P	3630.2,BlossomButter,11,free1.3,w0.00,s0.35,h0,dur655,longtrue,left699,nowdur699,nh0
+P	3647.0,GummyButter,13,free4.8,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	3663.5,BlossomButter,17,free12.4,w0.00,s0.35,h0,dur655,longtrue,left311,nowdur311,nh2
+P	3683.3,CookieButter,6,free8.1,w0.26,s0.35,h0,dur519,longtrue,left518,nowdur517,nh0
+P	3687.6,CookieButter,19,free12.5,w0.00,s0.00,h0,dur884,longtrue,left517,nowdur517,nh0
+P	3694.0,CookieButter,14,free3.8,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	3701.6,SpicyButter,23,free18.3,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+P	3738.9,TanghuluButter,2,free7.6,w0.00,s0.00,h1,dur884,longtrue,left517,nowdur517,nh0
+P	3745.6,BlossomButter,1,free3.4,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	3750.8,DubaiButter,18,free19.5,w0.26,s0.35,h0,dur518,longtrue,left517,nowdur517,nh0
+P	3761.0,TanghuluButter,4,free4.7,w0.26,s0.35,h0,dur1037,longtrue,left1035,nowdur1035,nh0
+P	3766.6,BlossomButter,15,free31.3,w0.00,s0.35,h0,dur655,longtrue,left698,nowdur698,nh0
+P	3774.1,CookieButter,21,free23.8,w0.00,s0.00,h0,dur884,longtrue,left699,nowdur698,nh0
+P	3792.4,SpicyButter,8,free11.1,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	3803.9,CookieButter,3,free5.7,w0.26,s0.00,h0,dur700,longtrue,left558,nowdur558,nh1
+P	3869.8,TanghuluButter,11,free9.6,w0.00,s0.00,h0,dur884,longtrue,left698,nowdur699,nh0
+P	3883.4,CookieButter,13,free7.3,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	3901.2,GummyButter,17,free8.1,w0.00,s0.35,h0,dur1310,longtrue,left1399,nowdur1399,nh0
+P	3922.9,BlossomButter,6,free8.7,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	3930.8,BlossomButter,14,free7.7,w0.00,s0.00,h0,dur1768,longtrue,left1399,nowdur1399,nh0
+P	3936.9,DubaiButter,19,free18.8,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	3942.8,CookieButter,23,free10.5,w0.00,s0.35,h0,dur654,longtrue,left517,nowdur517,nh0
+P	3976.9,BlossomButter,2,free8.6,w0.00,s0.35,h1,dur654,longtrue,left414,nowdur414,nh1
+P	3983.1,CookieButter,1,free8.0,w0.00,s0.35,h0,dur655,longtrue,left518,nowdur517,nh0
+P	3995.2,TanghuluButter,16,free30.1,w0.00,s0.35,h0,dur655,longtrue,left415,nowdur414,nh1
+P	3999.7,SpicyButter,18,free20.6,w0.00,s0.35,h0,dur655,longtrue,left414,nowdur414,nh1
+P	4005.8,TanghuluButter,15,free11.7,w0.00,s0.35,h0,dur654,longtrue,left419,nowdur420,nh2
+P	4008.6,CookieButter,21,free7.4,w0.00,s0.00,h1,dur1768,longtrue,left1259,nowdur1259,nh1
+P	4028.7,TanghuluButter,8,free8.5,w0.00,s0.35,h0,dur655,longtrue,left517,nowdur517,nh0
+P	4032.9,DubaiButter,5,free4.7,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	4036.1,CookieButter,3,free4.0,w0.26,s0.35,h0,dur518,longtrue,left414,nowdur414,nh1
+P	4078.3,BlossomButter,20,free12.2,w0.00,s0.00,h0,dur885,longtrue,left559,nowdur559,nh1
+P	4109.0,CookieButter,11,free11.8,w0.00,s0.35,h0,dur1309,longtrue,left1036,nowdur1036,nh0
+P	4118.9,BlossomButter,13,free7.6,w0.26,s0.35,h0,dur1037,longtrue,left1035,nowdur1035,nh0
+P	4125.3,CookieButter,24,free9.0,w0.26,s0.35,h0,dur518,longtrue,left517,nowdur516,nh0
+P	4160.1,TanghuluButter,6,free9.0,w0.00,s0.35,h0,dur654,longtrue,left414,nowdur414,nh1
+P	4177.4,CookieButter,7,free11.3,w0.00,s0.00,h0,dur884,longtrue,left518,nowdur518,nh0
+P	4188.9,SpicyButter,19,free24.7,w0.26,s0.35,h0,dur518,longtrue,left414,nowdur413,nh1
+P	4193.4,SpicyButter,23,free22.3,w0.26,s0.35,h0,dur519,longtrue,left518,nowdur517,nh0
+E	3642.2,SpicyButter,13,-1.0,3
+E	3651.1,TanghuluButter,17,-1.0,3
+E	3675.2,SpicyButter,6,-1.0,3
+E	3675.2,CookieButter,19,-1.0,3
+E	3683.3,CookieButter,23,-1.0,3
+E	3690.2,GummyButter,14,-1.0,3
+E	3731.3,BlossomButter,2,-1.0,3
+E	3731.3,CookieButter,18,-1.0,3
+E	3735.3,CookieButter,15,-1.0,3
+E	3742.2,TanghuluButter,1,-1.0,3
+E	3750.3,SpicyButter,21,-1.0,3
+E	3756.4,CookieButter,4,-1.0,3
+E	3781.3,CookieButter,8,-1.0,3
+E	3798.3,GummyButter,3,-1.0,3
+E	3860.2,BlossomButter,11,230.0,3
+E	3876.1,GummyButter,13,229.1,3
+E	3893.1,BlossomButter,17,229.6,3
+E	3914.2,CookieButter,6,230.9,3
+E	3918.1,CookieButter,19,230.4,3
+E	3923.1,CookieButter,14,229.2,3
+E	3932.3,SpicyButter,23,230.8,3
+E	3965.1,DubaiButter,16,-1.0,3
+E	3968.3,TanghuluButter,2,229.4,3
+E	3975.1,BlossomButter,1,229.6,3
+E	3979.1,DubaiButter,18,228.4,3
+E	3994.1,BlossomButter,15,227.5,3
+E	4001.2,CookieButter,21,227.1,3
+E	4020.1,SpicyButter,8,227.8,3
+E	4028.2,CookieButter,5,-1.0,3
+E	4032.1,CookieButter,3,228.2,3
+E	4066.1,TanghuluButter,20,-1.0,3
+E	4097.2,TanghuluButter,11,227.4,3
+E	4111.3,CookieButter,13,227.8,3
+E	4116.2,BlossomButter,24,-1.0,3
+E	4151.1,BlossomButter,6,228.2,3
+E	4164.2,DubaiButter,19,227.3,3
+E	4166.1,TanghuluButter,7,-1.0,3
+E	4171.1,CookieButter,23,228.3,3
+E	4204.1,BlossomButter,2,227.2,3
+E	4210.2,CookieButter,1,227.1,3
+R	L0/7|16	Epic=7 Legendary=17 Dream=2 Rare=2 Mythic=22 Snack Run=2 Celestial=10 Divine=3
+R	L4/11|16	Night Market=2 Dream=8 Sugar Rush=1 Mythic=109 Snack Run=12 Celestial=31 Divine=18 Carnival=2 Legendary=100 Epic=29 Rare=4
+R	L0/11|16	Dream=2 Sugar Rush=1 Mythic=19 Snack Run=3 Celestial=2 Divine=9 Legendary=38 Epic=7 Picnic=1
+R	L4/7|16	Night Market=1 Sugar Rush=1 Mythic=25 Snack Run=3 Celestial=7 Divine=7 Legendary=20 Epic=15 Rare=6
+S	3628.8 0.26/0.35/0.00/0.60 ; 3629.4 0.00/0.35/0.00/0.00 ; 3630.6 0.26/0.00/0.00/0.60 ; 3634.4 0.26/0.35/0.00/0.60 ; 3646.3 0.00/0.35/0.00/0.00 ; 3647.3 0.26/0.35/0.00/0.60 ; 3652.6 0.26/0.00/0.00/0.60 ; 3656.6 0.26/0.35/0.00/0.60 ; 3661.4 0.00/0.35/0.00/0.00 ; 3664.0 0.26/0.35/0.00/0.60 ; 3680.8 0.00/0.35/0.00/0.00 ; 3683.3 0.26/0.35/0.00/0.60 ; 3685.6 0.00/0.35/0.00/0.00 ; 3687.0 0.00/0.00/0.00/0.00 ; 3687.9 0.26/0.00/0.00/0.60 ; 3688.9 0.26/0.35/0.00/0.60 ; 3693.0 0.00/0.35/0.00/0.00 ; 3694.5 0.26/0.35/0.00/0.60 ; 3699.3 0.00/0.35/0.00/0.00 ; 3701.8 0.26/0.35/0.00/0.60 ; 3709.2 0.26/0.00/0.00/0.60 ; 3713.3 0.26/0.35/0.00/0.60 ; 3717.3 0.26/0.00/0.00/0.60 ; 3721.2 0.26/0.35/0.00/0.60 ; 3735.3 0.26/0.00/0.00/0.60 ; 3738.2 0.00/0.00/0.00/0.00 ; 3739.4 0.26/0.35/0.00/0.60 ; 3744.5 0.00/0.35/0.00/0.00 ; 3745.8 0.26/0.35/0.00/0.60 ; 3747.4 0.26/0.00/0.00/0.60 ; 3748.5 0.00/0.00/0.00/0.00 ; 3749.6 0.00/0.35/0.00/0.00 ; 3750.8 0.26/0.35/0.00/0.60 ; 3758.3 0.00/0.35/0.00/0.00 ; 3761.0 0.26/0.35/0.00/0.60 ; 3764.6 0.00/0.35/0.00/0.00 ; 3766.9 0.26/0.35/0.00/0.60 ; 3767.6 0.26/0.00/0.00/0.60 ; 3771.6 0.26/0.35/0.00/0.60 ; 3772.8 0.00/0.35/0.00/0.00 ; 3773.6 0.00/0.00/0.00/0.00 ; 3774.3 0.26/0.00/0.00/0.60 ; 3777.6 0.26/0.35/0.00/0.60 ; 3783.8 0.26/0.00/0.00/0.60 ; 3789.8 0.26/0.35/0.00/0.60 ; 3791.3 0.00/0.35/0.00/0.00 ; 3792.6 0.26/0.35/0.00/0.60 ; 3801.5 0.00/0.35/0.00/0.00 ; 3803.9 0.26/0.00/0.00/0.60 ; 3809.9 0.26/0.35/0.00/0.60 ; 3830.1 0.26/0.00/0.00/0.60 ; 3834.0 0.26/0.35/0.00/0.60 ; 3836.0 0.26/0.00/0.00/0.60 ; 3840.3 0.26/0.35/0.00/0.60 ; 3842.2 0.26/0.00/0.00/0.60 ; 3846.0 0.26/0.35/0.00/0.60 ; 3867.7 0.00/0.35/0.00/0.00 ; 3868.2 0.00/0.00/0.00/0.00 ; 3870.0 0.26/0.00/0.00/0.60 ; 3874.3 0.26/0.35/0.00/0.60 ; 3882.3 0.00/0.35/0.00/0.00 ; 3883.7 0.26/0.35/0.00/0.60 ; 3892.4 0.26/0.00/0.00/0.60 ; 3896.5 0.26/0.35/0.00/0.60 ; 3898.9 0.00/0.35/0.00/0.00 ; 3901.5 0.26/0.35/0.00/0.60 ; 3902.5 0.26/0.00/0.00/0.60 ; 3906.5 0.26/0.35/0.00/0.60 ; 3921.8 0.00/0.35/0.00/0.00 ; 3923.1 0.26/0.35/0.00/0.60 ; 3928.5 0.00/0.35/0.00/0.00 ; 3930.8 0.00/0.00/0.00/0.00 ; 3931.1 0.26/0.00/0.00/0.60 ; 3934.4 0.00/0.00/0.00/0.00 ; 3934.9 0.00/0.35/0.00/0.00 ; 3937.1 0.26/0.35/0.00/0.60 ; 3941.7 0.00/0.35/0.00/0.00 ; 3943.1 0.26/0.35/0.00/0.60 ; 3955.0 0.26/0.00/0.00/0.60 ; 3959.0 0.26/0.35/0.00/0.60 ; 3976.1 0.00/0.35/0.00/0.00 ; 3977.3 0.26/0.35/0.00/0.60 ; 3982.3 0.00/0.35/0.00/0.00 ; 3983.6 0.26/0.35/0.00/0.60 ; 3987.3 0.26/0.00/0.00/0.60 ; 3991.3 0.26/0.35/0.00/0.60 ; 3994.4 0.00/0.35/0.00/0.00 ; 3995.5 0.26/0.35/0.00/0.60 ; 3997.8 0.00/0.35/0.00/0.00 ; 4000.0 0.26/0.35/0.00/0.60 ; 4004.7 0.00/0.35/0.00/0.00 ; 4006.1 0.26/0.35/0.00/0.60 ; 4007.3 0.26/0.00/0.00/0.60 ; 4007.5 0.00/0.00/0.00/0.00 ; 4008.9 0.26/0.00/0.00/0.60 ; 4015.4 0.26/0.35/0.00/0.60 ; 4023.5 0.26/0.00/0.00/0.60 ; 4027.4 0.00/0.00/0.00/0.00 ; 4027.7 0.00/0.35/0.00/0.00 ; 4028.9 0.26/0.35/0.00/0.60 ; 4031.9 0.00/0.35/0.00/0.00 ; 4033.1 0.26/0.35/0.00/0.60 ; 4034.9 0.00/0.35/0.00/0.00 ; 4036.1 0.26/0.35/0.00/0.60 ; 4045.7 0.26/0.00/0.00/0.60 ; 4049.7 0.26/0.35/0.00/0.60 ; 4072.0 0.26/0.00/0.00/0.60 ; 4076.1 0.26/0.35/0.00/0.60 ; 4077.1 0.00/0.35/0.00/0.00 ; 4078.1 0.00/0.00/0.00/0.00 ; 4078.6 0.26/0.00/0.00/0.60 ; 4081.9 0.26/0.35/0.00/0.60 ; 4104.2 0.26/0.00/0.00/0.60 ; 4106.6 0.00/0.00/0.00/0.00 ; 4108.2 0.00/0.35/0.00/0.00 ; 4109.2 0.26/0.35/0.00/0.60 ; 4114.2 0.26/0.00/0.00/0.60 ; 4116.7 0.00/0.00/0.00/0.00 ; 4118.3 0.00/0.35/0.00/0.00 ; 4118.9 0.26/0.35/0.00/0.60 ; 4124.1 0.00/0.35/0.00/0.00 ; 4125.3 0.26/0.35/0.00/0.60 ; 4132.4 0.26/0.00/0.00/0.60 ; 4138.5 0.26/0.35/0.00/0.60 ; 4140.3 0.26/0.00/0.00/0.60 ; 4144.4 0.26/0.35/0.00/0.60 ; 4150.6 0.26/0.00/0.00/0.60 ; 4154.6 0.26/0.35/0.00/0.60 ; 4158.3 0.00/0.35/0.00/0.00 ; 4160.4 0.26/0.35/0.00/0.60 ; 4174.8 0.26/0.00/0.00/0.60 ; 4176.1 0.00/0.00/0.00/0.00 ; 4177.6 0.26/0.00/0.00/0.60 ; 4178.6 0.26/0.35/0.00/0.60 ; 4186.6 0.00/0.35/0.00/0.00 ; 4188.9 0.26/0.35/0.00/0.60 ; 4191.3 0.00/0.35/0.00/0.00 ; 4193.4 0.26/0.35/0.00/0.60
+score	2026921	00:03:32
+
+#1798524207651 o_oFlame3 OK in 0.00s
+##	o_oFlame3	run	true	tot	581	n	2325	idle avg	4.49	held	0.21	sw	169	pulls	0	pp	231	gl0.73 gi0.85 gh0.44 gw0.77
+F	0.26/0.35/0.00/0.60=0.402 0.26/0.35/0.35/0.00=0.242 0.00/0.35/0.00/0.00=0.128 0.26/0.00/0.00/0.60=0.109 0.26/0.00/0.35/0.00=0.078 0.00/0.00/0.00/0.00=0.042
+B	2:0.00 3:0.30 4:0.32 5:0.18 6:0.08 7:0.06 8:0.03 9:0.03
+P	3631.3,CookieButter,7,free2.5,w0.26,s0.00,h0,dur700,longtrue,left699,nowdur699,nh0
+P	3636.5,BlossomButter,5,free7.6,w0.26,s0.35,h0,dur518,longtrue,left653,nowdur653,nh0
+P	3670.5,SpicyButter,6,free41.7,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur258,nh0
+P	3674.9,SpicyButter,12,free46.0,w0.26,s0.35,h0,dur259,longtrue,left325,nowdur325,nh0
+P	3695.5,SpicyButter,4,free16.4,w0.26,s0.35,h0,dur518,longfalse,left516,nowdur517,nh0
+P	3699.9,BlossomButter,10,free13.9,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur257,nh0
+P	3705.5,CookieButter,11,free76.7,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur258,nh0
+P	3710.9,CookieButter,16,free82.1,w0.26,s0.00,h0,dur350,longtrue,left348,nowdur348,nh0
+P	3729.2,SpicyButter,1,free10.1,w0.26,s0.35,h0,dur260,longfalse,left258,nowdur258,nh0
+P	3734.1,SpicyButter,13,free92.0,w0.26,s0.35,h0,dur519,longtrue,left699,nowdur698,nh0
+P	3739.5,CookieButter,8,free9.4,w0.26,s0.35,h0,dur259,longfalse,left258,nowdur258,nh0
+P	3744.3,SpicyButter,14,free13.2,w0.26,s0.35,h0,dur260,longfalse,left258,nowdur258,nh0
+P	3752.0,TanghuluButter,18,free102.9,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur257,nh0
+P	3766.9,FireNoodlesButter,15,free105.7,w0.00,s0.35,h1,dur13836,longtrue,left18676,nowdur18676,nh0
+P	3798.1,TanghuluButter,2,free10.0,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur257,nh0
+P	3803.0,DubaiButter,6,free8.9,w0.26,s0.35,h0,dur259,longtrue,left348,nowdur348,nh0
+P	3811.0,CookieButter,12,free12.9,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur257,nh0
+P	3829.6,CookieButter,10,free8.3,w0.26,s0.35,h0,dur259,longtrue,left348,nowdur349,nh0
+P	3838.0,CookieButter,11,free10.9,w0.26,s0.00,h0,dur349,longtrue,left278,nowdur278,nh1
+P	3845.2,BlossomButter,16,free14.1,w0.26,s0.00,h0,dur350,longfalse,left206,nowdur206,nh1
+P	3867.3,CookieButter,8,free9.1,w0.26,s0.35,h0,dur260,longtrue,left349,nowdur349,nh0
+P	3876.1,TanghuluButter,14,free12.8,w0.26,s0.35,h0,dur260,longfalse,left258,nowdur258,nh0
+P	3883.6,CookieButter,18,free13.4,w0.26,s0.35,h0,dur259,longfalse,left257,nowdur258,nh0
+P	3912.4,TanghuluButter,1,free9.1,w0.26,s0.35,h0,dur260,longfalse,left258,nowdur258,nh0
+P	3923.2,CottonCandyButter,2,free12.9,w0.26,s0.35,h0,dur443,longtrue,left354,nowdur354,nh1
+P	3928.7,MozzarellaButter,6,free13.5,w0.26,s0.35,h0,dur443,longtrue,left265,nowdur265,nh2
+P	3934.2,RoyalButter,12,free12.1,w0.26,s0.00,h0,dur598,longtrue,left442,nowdur441,nh0
+P	3951.0,IcecreamButter,10,free8.8,w0.26,s0.35,h0,dur443,longtrue,left265,nowdur265,nh2
+P	3964.0,RoyalButter,16,free9.9,w0.26,s0.35,h0,dur443,longtrue,left441,nowdur441,nh0
+P	3984.0,IcecreamButter,8,free5.7,w0.26,s0.35,h0,dur443,longtrue,left265,nowdur265,nh2
+P	3992.4,MatchaButter,14,free7.1,w0.26,s0.35,h0,dur443,longtrue,left266,nowdur266,nh2
+P	4013.0,FireNoodlesButter,11,free10.7,w0.26,s0.00,h0,dur5791,longtrue,left5790,nowdur5789,nh0
+P	4060.4,MozzarellaButter,3,free13.3,w0.26,s0.35,h0,dur443,longtrue,left442,nowdur442,nh0
+P	4066.3,RoyalButter,7,free29.1,w0.26,s0.35,h0,dur443,longtrue,left354,nowdur354,nh1
+P	4077.4,IcecreamButter,5,free36.3,w0.26,s0.35,h0,dur443,longtrue,left478,nowdur478,nh1
+P	4084.6,IcecreamButter,1,free4.3,w0.26,s0.35,h0,dur443,longtrue,left441,nowdur441,nh0
+P	4091.6,MozzarellaButter,18,free41.3,w0.26,s0.35,h0,dur443,longtrue,left265,nowdur265,nh2
+P	4110.6,MochiButter,4,free16.5,w0.26,s0.35,h0,dur885,longtrue,left883,nowdur883,nh0
+P	4124.5,MochiButter,2,free7.5,w0.26,s0.35,h0,dur885,longtrue,left795,nowdur795,nh1
+P	4133.1,MochiButter,6,free10.9,w0.26,s0.00,h0,dur597,longtrue,left358,nowdur358,nh2
+P	4143.0,BobaButter,12,free15.8,w0.26,s0.00,h0,dur598,longtrue,left353,nowdur353,nh1
+P	4152.6,RoyalButter,10,free6.5,w0.26,s0.00,h0,dur598,longtrue,left358,nowdur358,nh2
+P	4166.1,MozzarellaButter,16,free6.9,w0.26,s0.35,h0,dur443,longtrue,left354,nowdur354,nh1
+P	4188.9,MozzarellaButter,8,free8.7,w0.26,s0.35,h0,dur443,longtrue,left441,nowdur441,nh0
+P	4200.2,MochiButter,14,free12.1,w0.26,s0.35,h0,dur442,longtrue,left353,nowdur353,nh1
+P	4204.9,FireNoodlesButter,20,free547.7,w0.26,s0.35,h0,dur4290,longtrue,left3430,nowdur3430,nh1
+P	4208.8,MochiButter,13,free21.7,w0.26,s0.35,h0,dur443,longtrue,left177,nowdur177,nh3
+E	3642.1,MozzarellaButter,13,-1.0,3
+E	3649.1,MochiButter,18,-1.0,3
+E	3657.1,BobaButter,20,-1.0,3
+E	3661.2,FireNoodlesButter,15,-1.0,3
+E	3679.1,MochiButter,4,-1.0,3
+E	3686.1,IcecreamButter,10,-1.0,3
+E	3719.1,FireNoodlesButter,1,-1.0,3
+E	3730.0,CookieButter,8,-1.0,3
+E	3731.1,CookieButter,14,-1.0,3
+E	3765.2,FireNoodlesButter,23,-1.0,3
+E	3788.1,IcecreamButter,2,-1.0,3
+E	3794.1,SpicyButter,6,123.6,3
+E	3798.1,SpicyButter,12,123.3,3
+E	3821.3,BlossomButter,10,121.4,3
+E	3827.1,CookieButter,11,121.6,3
+E	3831.2,CookieButter,16,120.2,3
+E	3858.2,CookieButter,8,118.8,3
+E	3863.3,SpicyButter,14,119.0,3
+E	3870.2,TanghuluButter,18,118.2,3
+E	3903.3,SpicyButter,1,174.0,2
+E	3910.3,TanghuluButter,2,112.2,3
+E	3915.2,DubaiButter,6,112.2,3
+E	3922.2,CookieButter,12,111.2,3
+E	3942.2,CookieButter,10,112.5,3
+E	3954.2,BlossomButter,16,108.9,3
+E	3978.3,CookieButter,8,111.0,3
+E	3985.2,TanghuluButter,14,109.1,3
+E	4002.3,CookieButter,11,164.2,2
+E	4037.1,CookieButter,7,405.8,3
+E	4041.1,BlossomButter,5,404.7,3
+E	4047.1,RoyalButter,3,-1.0,3
+E	4050.3,CookieButter,18,166.7,2
+E	4080.3,TanghuluButter,1,167.9,2
+E	4094.1,SpicyButter,4,398.6,3
+E	4117.1,CottonCandyButter,2,193.9,3
+E	4122.3,MozzarellaButter,6,193.6,3
+E	4127.2,RoyalButter,12,193.0,3
+E	4146.1,IcecreamButter,10,195.1,3
+E	4159.3,RoyalButter,16,195.2,3
+E	4180.1,IcecreamButter,8,196.2,3
+E	4187.1,SpicyButter,13,453.0,2
+E	4188.1,MatchaButter,14,195.8,3
+R	L0/11|16	Picnic=1 Legendary=16 Dream=7 Sugar Rush=1 Mythic=30 Snack Run=2 Celestial=9 Epic=3
+R	L4/15|16	Dream=6 Sugar Rush=3 Mythic=32 Snack Run=4 Celestial=22 Divine=5 Legendary=42 Epic=6 Rare=1
+R	L0/7|16	Legendary=7 Mythic=10 Sugar Rush=1 Epic=7 Snack Run=1 Celestial=3 Rare=2
+R	L4/7|16	Legendary=12 Dream=1 Epic=11 Mythic=12 Snack Run=1 Celestial=4 Rare=2
+R	L0/15|16	Legendary=7 Rare=1 Sugar Rush=1 Epic=1 Mythic=9 Celestial=3 Divine=7
+R	L4/11|16	Night Market=1 Dream=12 Sugar Rush=3 Mythic=59 Snack Run=3 Celestial=16 Rare=2 Legendary=53 Epic=16 Picnic=2 Divine=8
+S	3628.9 0.00/0.35/0.00/0.00 ; 3629.6 0.26/0.35/0.35/0.00 ; 3630.6 0.26/0.00/0.35/0.00 ; 3631.6 0.26/0.00/0.00/0.60 ; 3632.7 0.26/0.00/0.35/0.00 ; 3634.6 0.26/0.35/0.35/0.00 ; 3636.5 0.26/0.35/0.00/0.60 ; 3637.7 0.00/0.35/0.00/0.00 ; 3652.7 0.00/0.00/0.00/0.00 ; 3656.7 0.00/0.35/0.00/0.00 ; 3668.5 0.26/0.35/0.35/0.00 ; 3675.1 0.26/0.35/0.00/0.60 ; 3676.3 0.00/0.35/0.00/0.00 ; 3686.9 0.00/0.00/0.00/0.00 ; 3688.9 0.00/0.35/0.00/0.00 ; 3693.8 0.26/0.35/0.35/0.00 ; 3695.8 0.26/0.35/0.00/0.60 ; 3697.0 0.26/0.35/0.35/0.00 ; 3700.2 0.26/0.35/0.00/0.60 ; 3701.4 0.26/0.35/0.35/0.00 ; 3705.8 0.26/0.35/0.00/0.60 ; 3707.0 0.26/0.35/0.35/0.00 ; 3709.2 0.26/0.00/0.35/0.00 ; 3710.9 0.26/0.00/0.00/0.60 ; 3713.3 0.26/0.35/0.00/0.60 ; 3714.3 0.00/0.35/0.00/0.00 ; 3717.3 0.00/0.00/0.00/0.00 ; 3721.1 0.00/0.35/0.00/0.00 ; 3726.5 0.26/0.35/0.35/0.00 ; 3729.5 0.26/0.35/0.00/0.60 ; 3730.8 0.26/0.35/0.35/0.00 ; 3734.4 0.26/0.35/0.00/0.60 ; 3735.3 0.26/0.00/0.00/0.60 ; 3735.6 0.26/0.00/0.35/0.00 ; 3739.5 0.26/0.35/0.35/0.00 ; 3739.7 0.26/0.35/0.00/0.60 ; 3740.7 0.26/0.35/0.35/0.00 ; 3744.3 0.26/0.35/0.00/0.60 ; 3747.5 0.26/0.00/0.00/0.60 ; 3748.0 0.26/0.00/0.35/0.00 ; 3749.5 0.26/0.35/0.35/0.00 ; 3752.5 0.26/0.35/0.00/0.60 ; 3760.6 0.00/0.35/0.00/0.00 ; 3767.6 0.00/0.00/0.00/0.00 ; 3771.6 0.00/0.35/0.00/0.00 ; 3772.6 0.26/0.35/0.00/0.60 ; 3773.6 0.26/0.00/0.00/0.60 ; 3777.8 0.26/0.35/0.00/0.60 ; 3782.4 0.00/0.35/0.00/0.00 ; 3783.6 0.00/0.00/0.00/0.00 ; 3789.7 0.00/0.35/0.00/0.00 ; 3795.6 0.26/0.35/0.00/0.60 ; 3796.6 0.26/0.35/0.35/0.00 ; 3798.3 0.26/0.35/0.00/0.60 ; 3800.4 0.26/0.35/0.35/0.00 ; 3803.2 0.26/0.35/0.00/0.60 ; 3803.9 0.26/0.00/0.00/0.60 ; 3806.8 0.26/0.00/0.35/0.00 ; 3810.0 0.26/0.35/0.35/0.00 ; 3811.2 0.26/0.35/0.00/0.60 ; 3825.4 0.26/0.35/0.35/0.00 ; 3829.9 0.26/0.00/0.00/0.60 ; 3833.9 0.26/0.00/0.35/0.00 ; 3834.2 0.26/0.35/0.35/0.00 ; 3836.1 0.26/0.00/0.35/0.00 ; 3838.3 0.26/0.00/0.00/0.60 ; 3840.0 0.26/0.35/0.00/0.60 ; 3841.0 0.26/0.35/0.35/0.00 ; 3842.0 0.26/0.00/0.35/0.00 ; 3845.2 0.26/0.00/0.00/0.60 ; 3846.2 0.26/0.35/0.00/0.60 ; 3861.0 0.26/0.35/0.35/0.00 ; 3862.3 0.26/0.35/0.00/0.60 ; 3863.6 0.26/0.35/0.35/0.00 ; 3867.6 0.26/0.35/0.00/0.60 ; 3868.4 0.26/0.00/0.00/0.60 ; 3872.5 0.26/0.00/0.35/0.00 ; 3874.4 0.26/0.35/0.35/0.00 ; 3876.4 0.26/0.35/0.00/0.60 ; 3879.4 0.26/0.35/0.35/0.00 ; 3883.8 0.26/0.35/0.00/0.60 ; 3892.4 0.26/0.00/0.00/0.60 ; 3896.6 0.26/0.35/0.00/0.60 ; 3902.6 0.26/0.00/0.00/0.60 ; 3906.8 0.26/0.35/0.00/0.60 ; 3908.0 0.26/0.35/0.35/0.00 ; 3912.4 0.26/0.35/0.00/0.60 ; 3919.0 0.26/0.35/0.35/0.00 ; 3923.4 0.26/0.35/0.00/0.60 ; 3924.6 0.26/0.35/0.35/0.00 ; 3928.9 0.26/0.35/0.00/0.60 ; 3930.2 0.26/0.35/0.35/0.00 ; 3930.7 0.26/0.00/0.35/0.00 ; 3934.5 0.26/0.00/0.00/0.60 ; 3935.0 0.26/0.35/0.00/0.60 ; 3942.7 0.26/0.35/0.35/0.00 ; 3944.0 0.26/0.35/0.00/0.60 ; 3946.7 0.26/0.35/0.35/0.00 ; 3951.4 0.26/0.35/0.00/0.60 ; 3954.9 0.26/0.35/0.35/0.00 ; 3955.1 0.26/0.00/0.35/0.00 ; 3956.2 0.26/0.00/0.00/0.60 ; 3959.0 0.26/0.35/0.00/0.60 ; 3960.2 0.26/0.35/0.35/0.00 ; 3964.0 0.26/0.35/0.00/0.60 ; 3979.8 0.26/0.35/0.35/0.00 ; 3984.2 0.26/0.35/0.00/0.60 ; 3987.2 0.26/0.00/0.00/0.60 ; 3988.4 0.26/0.00/0.35/0.00 ; 3991.3 0.26/0.35/0.35/0.00 ; 3992.8 0.26/0.35/0.00/0.60 ; 4007.6 0.26/0.00/0.00/0.60 ; 4008.8 0.26/0.00/0.35/0.00 ; 4013.3 0.26/0.00/0.00/0.60 ; 4014.5 0.26/0.00/0.35/0.00 ; 4015.5 0.26/0.35/0.35/0.00 ; 4016.1 0.26/0.35/0.00/0.60 ; 4023.5 0.26/0.00/0.00/0.60 ; 4027.5 0.26/0.35/0.00/0.60 ; 4042.4 0.00/0.35/0.00/0.00 ; 4045.7 0.00/0.00/0.00/0.00 ; 4049.8 0.00/0.35/0.00/0.00 ; 4054.6 0.26/0.35/0.00/0.60 ; 4056.6 0.26/0.35/0.35/0.00 ; 4060.7 0.26/0.35/0.00/0.60 ; 4062.2 0.26/0.35/0.35/0.00 ; 4066.5 0.26/0.35/0.00/0.60 ; 4071.9 0.26/0.00/0.00/0.60 ; 4073.3 0.26/0.00/0.35/0.00 ; 4075.8 0.26/0.35/0.35/0.00 ; 4077.7 0.26/0.35/0.00/0.60 ; 4077.9 0.26/0.00/0.00/0.60 ; 4080.3 0.26/0.00/0.35/0.00 ; 4081.9 0.26/0.35/0.35/0.00 ; 4084.8 0.26/0.35/0.00/0.60 ; 4087.5 0.26/0.35/0.35/0.00 ; 4091.8 0.26/0.35/0.00/0.60 ; 4104.2 0.26/0.00/0.00/0.60 ; 4106.7 0.26/0.00/0.35/0.00 ; 4108.1 0.26/0.35/0.35/0.00 ; 4110.9 0.26/0.35/0.00/0.60 ; 4114.3 0.26/0.00/0.00/0.60 ; 4118.3 0.26/0.35/0.00/0.60 ; 4120.5 0.26/0.35/0.35/0.00 ; 4124.8 0.26/0.35/0.00/0.60 ; 4128.9 0.26/0.35/0.35/0.00 ; 4132.4 0.26/0.00/0.35/0.00 ; 4133.4 0.26/0.00/0.00/0.60 ; 4138.4 0.26/0.35/0.00/0.60 ; 4138.9 0.26/0.35/0.35/0.00 ; 4140.5 0.26/0.00/0.35/0.00 ; 4143.3 0.26/0.00/0.00/0.60 ; 4144.3 0.26/0.35/0.00/0.60 ; 4148.1 0.26/0.35/0.35/0.00 ; 4150.6 0.26/0.00/0.35/0.00 ; 4152.9 0.26/0.00/0.00/0.60 ; 4154.5 0.26/0.35/0.00/0.60 ; 4159.3 0.26/0.35/0.35/0.00 ; 4160.4 0.26/0.35/0.00/0.60 ; 4161.9 0.26/0.35/0.35/0.00 ; 4166.4 0.26/0.35/0.00/0.60 ; 4174.7 0.26/0.00/0.00/0.60 ; 4178.9 0.26/0.35/0.00/0.60 ; 4184.8 0.26/0.35/0.35/0.00 ; 4189.4 0.26/0.35/0.00/0.60 ; 4196.0 0.26/0.35/0.35/0.00 ; 4200.4 0.26/0.35/0.00/0.60 ; 4204.6 0.26/0.35/0.35/0.00 ; 4209.1 0.26/0.35/0.00/0.60
+score	2026747	00:03:31
