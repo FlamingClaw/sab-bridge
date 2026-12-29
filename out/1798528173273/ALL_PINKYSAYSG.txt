@@ -1,0 +1,50 @@
+#1798528173273 FlamedYou2 OK in 0.00s
+FlamedYou2	5/6	rareRar	nil	giveRar	nil
+   left	giveTo	2
+   	Give butters to 3 different players 1/3
+
+#1798528173273 Lightning_God121 OK in 0.00s
+Lightning_God121	5/6	rareRar	Sleepover	giveRar	nil
+   left	rare	2
+   	Stack 2 Sleepover butters or rarer 0/2
+
+#1798528173273 PINKYSAYSG ERROR in 0.00s
+ERROR: cmd1798528173273:3: attempt to index nil with 'clan'
+loadstring:471
+cmd1798528173273:3
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798528173273 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	4/6	rareRar	Cat Cafe	giveRar	Cat Cafe
+   left	giveRare	1
+   left	rare	5
+   	Stack 5 Cat Cafe butters or rarer 0/5
+   	Give someone a Cat Cafe butter or rarer 0/1
+
+#1798528173273 o_oFlame3 OK in 0.00s
+o_oFlame3	5/6	rareRar	nil	giveRar	Cat Cafe
+   left	giveRare	1
+   	Give someone a Cat Cafe butter or rarer 0/1
+Legendary	DubaiButter:1875 TanghuluButter:1875 GummyButter:1875 SpicyButter:1875 CookieButter:1875 BlossomButter:1875
+Mythic	RoyalButter:3200 CottonCandyButter:3200 IcecreamButter:3200 MatchaButter:3200 BobaButter:3200 MozzarellaButter:3200 MochiButter:3200
+Picnic	CinnamonRollButter:19800 StrawberryShortcakeButter:19800 BreakfastButter:19800 ApplePieButter:19800 CantaloupeButter:19800
+Night Market	SoupDumplingButter:23400 StarfruitButter:23400 SushiButter:23400 RamenButter:23400 LycheeButter:23400
+Bakery	CupcakeButter:27000 PizzaButter:27000 BlueberryPieButter:27000 BrownieButter:27000 CroissantButter:27000
+Sleepover	RainbowBeltButter:37800 FruityCerealButter:37800 DinoNuggetButter:37800 FrostedAnimalCookieButter:37800 SmoresButter:37800
+Carnival	ToasterTartButter:30600 DangoButter:30600 FruitJellyButter:30600 CandyAppleButter:30600 FunnelCakeButter:30600
+Cat Cafe	MooncakeButter:34200 PannaCottaButter:34200 GuavaButter:34200 KiwiButter:34200 FruitPopButter:34200
+Snack Run	IceCupButter:39600 CheesyPretzelButter:39600 TornadoPotatoButter:39600 TteokbokkiButter:39600 FireNoodlesButter:39600
+Limited	BlackKittenButter:15 NutcrackerButter:15 TurkeyButter:15 SugarPlumButter:15 StrawberrySantaButter:15 ChristmasTreeButter:15 ChristmasPartyButter:15 GingerbreadHouseButter:15 GingerbreadCakeButter:15 PecanPieButter:15 WitchyPumpkinButter:15 PopItButter:15 KeyboardButter:15 GingerbreadCookieButter:15
+
+#1798528173273 trashgame6o9 OK in 0.00s
+trashgame6o9	2/6	rareRar	Sleepover	giveRar	nil
+   left	give	1
+   left	minutes	27
+   left	together	12
+   left	rare	2
+   	Play for 30 minutes 3/30
+   	Play for 15 minutes with a guild member 3/15
+   	Stack 2 Sleepover butters or rarer 0/2
+   	Hold a butter and Give it to another player 0/1
