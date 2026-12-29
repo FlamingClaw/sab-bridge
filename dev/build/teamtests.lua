@@ -2422,11 +2422,11 @@ S.v96_derby_team_unknown = function()
 end
 S.v96_social = function()
   local B = { { name = "Swan", variant = "Huge" } }
-  expect(world({ me = "Trashgame6o9o" }).T.socialBonus(B) == 0.2, "Trashgame6o9o (money x1) shares the Swan (+35%, the Boba 17.5%)")
+  expect(world({ me = "Trashgame6o9o" }).T.socialBonus(B) == 0.3, "Trashgame6o9o (money x1) shares the Swan (+35%, the Boba 17.5%)")
   expect(world({ me = "Trashgame6o9o" }).T.socialBonus({ { name = "BobaAxolotl", variant = "Huge" } }) == 0, "no longer the Boba")
   expect(world({ me = "FlamedYou2" }).T.socialBonus(B) == 0, "FlamedYou2 (money x7) keeps its Capybara")
-  expect(world({ me = "PINKYSAYSG" }).T.socialBonus({ { name = "Goldfish", variant = "Huge" } }) == 0.2, "PINKYSAYSG the Goldfish")
-  expect(world({ me = "Lightning_God121" }).T.socialBonus({ { name = "Elephant", variant = "Huge" } }) == 0.2, "Lightning the Elephant")
+  expect(world({ me = "PINKYSAYSG" }).T.socialBonus({ { name = "Goldfish", variant = "Huge" } }) == 0.3, "PINKYSAYSG the Goldfish")
+  expect(world({ me = "Lightning_God121" }).T.socialBonus({ { name = "Elephant", variant = "Huge" } }) == 0.3, "Lightning the Elephant")
   expect(world({ me = "o_oFlame3" }).T.socialBonus(B) == 0, "not the main")
 end
 S.zz_gifts = function()
@@ -2462,7 +2462,7 @@ S.zz_giver_keeps_pet = function()
   W.SAB.CF.due = function() end
   W.T.derbyHooks()
   local gf = { { name = "Goldfish", variant = "Huge" } }
-  expect(math.abs(FU.score("glaze", gf) - 0.3) < 1e-9 and FU.score("wax", gf) == 0, "on in the glaze team too, not for the seconds of placing")
+  expect(math.abs(FU.score("glaze", gf) - 0.4) < 1e-9 and FU.score("wax", gf) == 0, "on in the glaze team too, not for the seconds of placing")
   FU.dreaming = true
   expect(FU.score("glaze", gf) == 0.1, "not in the plan of pets to own")
 end
@@ -5061,8 +5061,10 @@ S.v114_share_numbers = dw(function()
   local A = mk({ me = "PINKYSAYSG", busy = 22, stack = short, peers = noRoom }, cfg) dwTick(A) dwTick(A, 6) expect(A.T.dw.n == 12, "filling: 12 (" .. A.T.dw.n .. ")")
   local B = mk({ me = "PINKYSAYSG", busy = 20, peers = noRoom }, cfg) dwTick(B) dwTick(B, 6)
   expect(B.T.dw.n == 24 and dwTargets(B) and not B.CFG.Targets.croissant and not B.CFG.WaxOk.croissant, "full: every station for points (" .. B.T.dw.n .. ")")
-  local B2 = mk({ me = "PINKYSAYSG", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 2, fill = 150 } } }, cfg) dwTick(B2) dwTick(B2, 6)
+  local B2 = mk({ me = "PINKYSAYSG", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 1, fill = 150 } } }, cfg) dwTick(B2) dwTick(B2, 6)
   expect(not B2.CFG.Targets.croissant and not B2.CFG.WaxOk.croissant, "full: none bought for the main either (it finds enough)")
+  local B3 = mk({ me = "PINKYSAYSG", busy = 24, peers = { { name = "o_oFlame3", role = "main", free = 3, fill = 150 } } }, cfg) dwTick(B3) dwTick(B3, 6)
+  expect(B3.CFG.Targets.croissant and not B3.CFG.WaxOk.croissant, "v123: with 2+ of its stations empty one is bought and carried to the main")
   expect(B2.T.askPick() == nil and A.T.askPick ~= nil, "nor asked for")
   B2.me:SetAttribute("SquishyEquipped", "CroissantButter") dwTick(B2, 6)
   expect(B2.CFG.Targets.croissant and not B2.CFG.WaxOk.croissant, "one in hand still goes to the main, never sold")
@@ -5245,6 +5247,33 @@ S.v116_second_givers = dw(function()
   for i = 1, 4 do dwPut(dwStations(W), "CroissantButter", "b" .. i) end W.T.lm.at = -1e9
   local FU = snailFU() table.insert(FU.names, "PolarBear") table.sort(FU.names) FU.shared = { socialIncome = 0.35, socialWax = 0.35, socialLuck = 4 }
   local t = best3(W, FU) expect(t == "Elephant+PolarBear+StarWhale", "FlamedYou2 full wears Whale, Bear and Elephant (" .. t .. ")")
+end)
+S.pet_giver_keeps = dw(function()
+  for _, sn in ipairs({ false, true }) do for _, me in ipairs({ "Lightning_God121", "FlamedYou2" }) do
+    local W = dwAlt({ me = me, busy = 24 }) W.T.full, W.T.dw.share, W.T.dw.on, W.T.dw.n = true, true, true, 24
+    if sn then for i = 1, 4 do dwPut(dwStations(W), "CroissantButter", "b" .. i) end end W.T.lm.at = -1e9
+    local FU = snailFU() table.insert(FU.names, "PolarBear") table.sort(FU.names) FU.shared = { socialIncome = 0.35, socialWax = 0.35, socialLuck = 4 }
+    local t = best3(W, FU) expect(t == "Elephant+PolarBear+StarWhale", me .. " keeps the Elephant while another gives one, snail " .. tostring(sn) .. " (" .. t .. ")")
+  end end
+end)
+S.pet_hidden_gift = function()
+  local W = world({ me = "o_oFlame3" }) W.SAB.FU.value = function() return "socialWax", 0.35 end
+  local g = new("Player", "FlamedYou2", W.Players)
+  g:SetAttribute("PetsData", '{"pets":[{"id":"a","name":"Elephant","variant":"Huge"},{"id":"b","name":"Goat","variant":"Huge"}],"equipped":["b"]}')
+  W.me:SetAttribute("GuildPetGifts", "") CLOCK = CLOCK + 60 W.T.shareTick()
+  expect(W.T.shr.now.socialWax == nil, "the giver does not wear it: not counted")
+  g:SetAttribute("PetsData", '{"pets":[{"id":"a","name":"Elephant","variant":"Huge"}],"equipped":["a"]}') CLOCK = CLOCK + 60
+  expect(W.T.shareTick() and W.T.shr.now.socialWax == 0.35, "worn by a giver, hidden by one's own: counted")
+end
+S.pet_reload_tier = dw(function()
+  local W = dwAlt({ me = "o_oFlame3", busy = 24 }) local T, TM = W.T, W.SAB.TM or {} W.SAB.TM = TM
+  TM._origWaxes, TM._origAllBusy = nil, nil
+  TM.waxes = function() return { { id = "m", name = "BobaButter" }, { id = "c", name = "CroissantButter" } } end
+  TM.allBusy = function() return true end
+  W.SAB.HX = W.SAB.HX or {} W.SAB.HX.list = W.SAB.HX.list or function() return {} end W.SAB.HX._dwT = nil
+  T.derbyWaxHooks() T.dw.share, T.dw.on, T.dw.tier, T.dw.seen, T.dw.ids = true, true, 1, 2, { m = false, c = false }
+  local L = TM.waxes()
+  expect(#L == 1 and L[1].id == "c", "after a reload (tier 1 again) a running Mythic calls for no glaze pets, a best one does (" .. #L .. ")")
 end)
 S.v116_main_team = dw(function()
   local W = dwAlt({ me = "o_oFlame3", busy = 0 })
@@ -5505,12 +5534,12 @@ S.v121_cut = function()
   expect(#W.closed == 0, "not in the first minute")
   W.net = false CLOCK = CLOCK + 15 T.reopenStep()
   expect(#W.closed == 0, "no internet: it waits")
-  W.net = true T.reopenStep()
+  W.net = true CLOCK = CLOCK + 31 T.reopenStep()
   expect(#W.closed == 1, "then it closes")
   local W2, T2 = reW("PINKYSAYSG")
   W2.txt = CUT T2.reopenStep() CLOCK = CLOCK + 100 T2.reopenStep()
-  expect(#W2.closed == 0, "the fifth account waits 80 s longer")
-  CLOCK = CLOCK + 45 T2.reopenStep()
+  expect(#W2.closed == 0, "the fifth account waits 100 s longer")
+  CLOCK = CLOCK + 105 T2.reopenStep()
   expect(#W2.closed == 1, "and closes after that")
 end
 S.v121_limits = function()
@@ -5530,9 +5559,10 @@ S.v121_memory = function()
   W.SAB.PF = W.SAB.PF or {} W.SAB.PF.memReal = 9 * 1024
   W.SAB.S.running = true
   T.loadedAt = CLOCK - 4000
+  T.closerOn = function() return true end
   T.reopenStep()
   expect(#W.closed == 0, "reopening was never seen to work: no closing for memory")
-  FS["SAB/team_reopened_trashgame6o9.txt"] = ("closed=%d\nback=%d\nwhy=x\nhist="):format(now - 9000, now - 8950)
+  FS["SAB/team_reopened_trashgame6o9.txt"] = ("closed=%d\nback=%d\nwhy=x\nhist="):format(now - 5000, now - 4950)
   W.block = "a pet trade is running" T.reopenStep()
   expect(#W.closed == 0, "not in the middle of something")
   W.block = nil W.show = true T.reopenStep()
@@ -5548,14 +5578,38 @@ S.v121_memory = function()
   W.SAB.PF.memReal = 5 * 1024 T.reopenStep()
   expect(#W.closed == 1, "5 GB is fine")
 end
+S.v122_trial = function()
+  local W, T = reW()
+  local now = os.time()
+  W.SAB.PF = W.SAB.PF or {} W.SAB.PF.memReal = 9 * 1024 W.SAB.S.running = true
+  T.loadedAt = CLOCK - 4000 T.closerOn = function() return true end
+  FS["SAB/team_reopened_trashgame6o9.txt"] = ("closed=%d\nback=%d\nwhy=x\nhist="):format(now - 90000, now - 89960)
+  T.reopenStep()
+  expect(#W.closed == 0 and FS["SAB/closer/trial.txt"] ~= nil, "a proof from yesterday does not count: an alt is asked to try first")
+  local keep = FS["SAB/closer/trial.txt"]
+  local W2, T2 = reW("FlamedYou2")
+  FS["SAB/closer/trial.txt"] = keep
+  W2.SAB.PF = W2.SAB.PF or {} W2.SAB.PF.memReal = 1500 W2.SAB.S.running = true
+  T2.loadedAt = CLOCK - 4000 T2.closerOn = function() return true end
+  T2.reopenStep()
+  expect(#W2.closed == 1, "the first alt tries it out")
+end
 S.v121_file = function()
   local W, T = reW()
-  local shut = 0
-  game._props.Shutdown = function() shut = shut + 1 end
+  T.myPid = function() return 4242 end
+  expect(T.realClose("disconnected (277)") == false and FS["SAB/closer/close_4242.txt"] == nil, "the helper is not running: nothing is asked")
+  expect(#T.reopenRead("o_oFlame3").hist == 0, "and not counted")
+  FS["SAB/closer/helper.txt"] = "t=" .. os.time() .. "\nv=1"
+  local asked
+  local wf = GENV.writefile or writefile
+  local wait0 = task.wait
+  task.wait = function(n) if FS["SAB/closer/close_4242.txt"] then asked = FS["SAB/closer/close_4242.txt"] end return wait0(n) end
   T.realClose("disconnected (277)")
-  expect(shut == 1, "the window is closed")
+  task.wait = wait0
+  expect(asked and asked:find("pid=4242", 1, true) and asked:find("acct=o_oFlame3", 1, true), "the helper is asked to end this window")
+  T.aliveWrite("ok")
+  expect(tostring(FS["SAB/closer/alive_4242.txt"]):find("state=ok", 1, true), "and knows which windows are fine")
   expect(T.reopenRead("o_oFlame3").closed == nil and #T.reopenRead("o_oFlame3").hist == 1, "still here afterwards: written down as not closed, but counted")
-  game._props.Shutdown = nil
   FS["SAB/team_reopened_o_oFlame3.txt"] = ("closed=%d\nback=\nwhy=x\nhist=%d"):format(os.time() - 40, os.time() - 40)
   expect(T.reopenBack() == true and T.reopenRead("o_oFlame3").back ~= nil, "loaded again: back")
   expect(T.reopenBack() == false, "said once")
@@ -5575,6 +5629,35 @@ S.v121_wrong_server = function()
   with = true T.reopenWrong()
   expect(W.SAB.S.running == true and W.SAB.CFG.AutoStart == true, "with the others: farming on")
 end
+
+S.v123_main_no_bear = dw(function()
+  local W = dwAlt({ me = "o_oFlame3", busy = 24 }) local T = W.T
+  T.dw.share, T.dw.on = true, true
+  local bear, none = function(k) return k == "waxSpeed" and 0.2625 or 0 end, function() return 0 end
+  local d = T.DW_TIERS[1].secs T.DW_TIERS[1].secs = 1875 * 0.5 -- (the main's passes halve it)
+  expect(T.tooFast(bear) == 1, "with the Polar Bear its Legendaries are too fast to be helped")
+  expect(T.tooFast(none) == 0, "without it they are long enough")
+  T.DW_TIERS[1].secs = 1875
+  expect(T.tooFast(bear) == 0, "an alt keeps its Polar Bear")
+  T.dw.share = false T.DW_TIERS[1].secs = 900
+  expect(T.tooFast(bear) == 0, "no Derby share: no limit")
+  T.DW_TIERS[1].secs = d
+end)
+S.v124_main_teams = dw(function()
+  local W = dwAlt({ me = "o_oFlame3", busy = 24 }) local T = W.T
+  T.dw.share, T.dw.on = true, true
+  local FU = snailFU() W.SAB.FU = FU
+  T.capOf = function(_, list) local w = 0 for _, p in ipairs(list) do if p.name == "PolarBear" then w = 0.2625 end end return function(k) return k == "waxSpeed" and w or 0 end, {} end
+  FU._origScore, FU.score = nil, function() return 10 end
+  W.SAB.HX = W.SAB.HX or {} W.SAB.HX.list = W.SAB.HX.list or function() return {} end
+  T.derbyHooks()
+  local d = T.DW_TIERS[1].secs T.DW_TIERS[1].secs = 1875 * 0.5
+  local bear, goat = { { name = "PolarBear", variant = "Huge" } }, { { name = "Goat", variant = "Huge" } }
+  expect(FU.score("wax", bear) < FU.score("wax", goat) - 100, "the main places its waxes without the Polar Bear")
+  expect(FU.score("farm", bear) < FU.score("farm", goat), "and waits without it")
+  expect(FU.score("glaze", bear) == FU.score("glaze", goat), "the glaze team does not care")
+  T.DW_TIERS[1].secs = d
+end)
 
 -- run
 local names = {}
