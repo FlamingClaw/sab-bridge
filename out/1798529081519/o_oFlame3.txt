@@ -1,0 +1,8 @@
+#1798529081519 o_oFlame3 OK in 0.00s
+es by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798528228 (2026-12-29 07:10:28 UTC) closed PINKYSAYSG (pid 20692), asked by the farm: kicked: server is full
+t=1798528248 (2026-12-29 07:10:48 UTC) window pid 29388: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798528289 (2026-12-29 07:11:29 UTC) window pid 29388: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798528745 (2026-12-29 07:19:05 UTC) closed PINKYSAYSG (pid 29388), asked by the farm: test
+t=1798528755 (2026-12-29 07:19:15 UTC) window pid 28820: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798528796 (2026-12-29 07:19:56 UTC) window pid 28820: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
