@@ -1,6 +1,8 @@
---id:1798528669072
---to:FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/30ecccf9b52d3209afcec04dcd3c202997005022/team.lua"))() end)
+--id:1798528719828
+--to:PINKYSAYSG
+-- closes THIS client on purpose, to see whether Real opens it again (send it to ONE alt; the user must know)
 local T = getgenv().SAB_TEAM
-task.wait(8)
-print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
+print(B.me, "v" .. T.version, "hands", tostring(T.offBlock()), "server", T.serverKind())
+if T.role == "main" then print("not on the main") return end
+if T.offBlock() then print("busy, send it again") return end
+print("closing in 5 s") task.delay(5, function() T.closeMe("test") end)
