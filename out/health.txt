@@ -1,24 +1,24 @@
-SAB HEALTH t=1798543955 Tue 05:32 by o_oFlame3 team v128
+SAB HEALTH t=1798544860 Tue 05:47 by o_oFlame3 team v128
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3      170Oc 162/150 24/24  0   b0 12.7K   15  767
-FlamedYou2    4.51Oc 154/150 24/24  0   b0 9.62K   15  767
-Lightning_God 1.33Oc 150/150 24/24  0   b0 10.9K   15  767
-trashgame6o9  1.34Oc 150/150 24/24  0   b0 11.1K   15  767
-PINKYSAYSG    1.28Oc 150/150 24/24  0   b0 10.2K   15  659
-Trashgame6o9o  669Sp 150/150 24/24  0   b0 10.6K   15  700
+o_oFlame3      171Oc 161/150 23/24  0   b0 12.8K   15  767
+FlamedYou2    4.51Oc 154/150 24/24  0   b0 10.2K   15  767
+Lightning_God 1.33Oc 150/150 24/24  0   b0 11.2K   15  766
+trashgame6o9  1.34Oc 150/150 24/24  0   b0 11.5K   15  765
+PINKYSAYSG    1.28Oc 150/150 24/24  0   b0   11K   15  684
+Trashgame6o9o  669Sp 150/150 24/24  0   b0 11.2K   15  680
 
-o_oFlame3: rolling, all my stations are busy | Derby waxes 12/12 | last 24h: income x1.55, -1 best (+26 glazed), guild XP 1500/h
-FlamedYou2: best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | | last 24h: income x1.77, +25 best (-23 glazed), guild XP 1501/h
-Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.14, +5 best (-15 glazed), guild XP 1504/h
-trashgame6o9: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.18, +12 best (-18 glazed), guild XP 1495/h
-PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.24, +16 best (-23 glazed), guild XP 1495/h
-Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.26, +19 best (-23 glazed), guild XP 1504/h
+o_oFlame3: farming here: rolling for firenoodles (1 of my stations free) | Derby waxes 12/12 | last 24h: income x1.55, +1 best (+26 glazed), guild XP 1500/h
+FlamedYou2: best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | | last 24h: income x1.77, +18 best (-23 glazed), guild XP 1511/h
+Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.14, +1 best (-15 glazed), guild XP 1514/h
+trashgame6o9: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.18, +7 best (-18 glazed), guild XP 1505/h
+PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.24, +15 best (-23 glazed), guild XP 1505/h
+Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.26, +17 best (-23 glazed), guild XP 1514/h
 
-in 28m: campfire + Comet (1.5x Roll Luck)
-in 12h27: Christmas pass quests end
-in 12h27: daily reset
-in 20h27: last claims of the Christmas pass
-in 37h27: admin show + game update: the servers restart, the accounts reopen by themselves
+in 13m: campfire + Comet (1.5x Roll Luck)
+in 12h12: Christmas pass quests end
+in 12h12: daily reset
+in 20h12: last claims of the Christmas pass
+in 37h12: admin show + game update: the servers restart, the accounts reopen by themselves
 in 3d14h: Derby week ends
