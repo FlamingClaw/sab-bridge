@@ -1,30 +1,24 @@
-SAB HEALTH t=1798559520 Tue 09:52 by Trashgame6o9o team v128
-0 of 6 connected, 6 problem(s)
+SAB HEALTH t=1798559522 Tue 09:52 by o_oFlame3 team v128
+5 of 6 connected, 1 problem(s)
 
-! o_oFlame3: in another server than Trashgame6o9o
-! FlamedYou2: in another server than Trashgame6o9o
-! Lightning_God121: in another server than Trashgame6o9o
-! trashgame6o9: in another server than Trashgame6o9o
-! PINKYSAYSG: in another server than Trashgame6o9o
-! Trashgame6o9o: in the server, but its farm has been silent for 3m: rejoin it
+! Trashgame6o9o: not connected (last seen 3m ago)
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
 o_oFlame3      166Oc 162/150 24/24  0   b0 14.7K   15  722
 FlamedYou2    4.37Oc 154/150 24/24  0   b0     -   15  573
 Lightning_God 1.28Oc 150/150 24/24  0   b0 13.3K   15  687
-trashgame6o9  1.28Oc 150/150 24/24  0   b0 13.3K   15  726
+trashgame6o9  1.28Oc 150/150 24/24  0   b0 13.3K   15  767
 PINKYSAYSG    1.23Oc 150/150 24/24  0   b0 13.1K   15  766
-Trashgame6o9o  669Sp 150/150 24/24  0   b0     ?   15  347
+Trashgame6o9o not connected
 
 o_oFlame3: rolling, all my stations are busy | Derby waxes 12/12 | last 24h: income x1.1, +0 best (+4 glazed), guild XP 1482/h
 FlamedYou2: best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire |
 Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1, +0 best (+0 glazed), guild XP 1483/h
 trashgame6o9: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.03, +0 best (-1 glazed), guild XP 1483/h
 PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.08, +0 best (-8 glazed), guild XP 1483/h
-Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1.1, +0 best (-11 glazed), guild XP 1482/h
 
 in 8m: campfire + Cotton Candy (25% off Butters)
-in 8h07: Christmas pass quests end
 in 8h07: daily reset
-in 16h07: last claims of the Christmas pass
 in 33h07: admin show + game update: the servers restart, the accounts reopen by themselves
 in 3d10h: Derby week ends
+in 3d14h: Christmas pass quests end
+in 3d22h: last claims of the Christmas pass
