@@ -1,3 +1,4 @@
---id:1798535599369
+--id:1798535776550
 --to:PINKYSAYSG
-if os.clock()<0 then return end local T=getgenv().SAB_TEAM local t0,last=os.clock(),"" while os.clock()-t0<170 do local L={} for _,w in ipairs(T.qlWaxes()) do if not w.derby and not w.best and w.left<1000 then L[#L+1]=w.name:sub(1,8)..":"..math.floor(w.left/20)*20 end end local x=("slots %d qs %s want %s lane bad %d ids %d | %s | %s"):format(T.qlSlots(),tostring(T.qs.stored),tostring(T.qs.want),T.ql.bad,(function() local n=0 for _ in pairs(T.ql.ids) do n=n+1 end return n end)(),table.concat(L," "),tostring(T.clan.texts[1]):sub(-4)) if x~=last then print(os.date("%M:%S"),x) last=x end task.wait(1) end
+local S,T=getgenv().SAB,getgenv().SAB_TEAM local o={} for k,v in pairs(T.fill) do o[#o+1]=k.."="..tostring(v) end print(B.me,table.concat(o," "):sub(1,400))
+for _,l in ipairs(T.log) do l=tostring(l) if not l:find("DERBY pull") then print("  ",l:sub(1,185)) end end
