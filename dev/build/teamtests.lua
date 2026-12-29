@@ -79,6 +79,7 @@ function listfiles(dir) local t = {} for p in pairs(FS) do if p:sub(1, #dir + 1)
 function readfile(p) if FS[p] == nil then error("no file " .. p) end return FS[p] end
 function writefile(p, b) FS[p] = b end
 function makefolder() end
+function delfile(p) FS[p] = nil end
 function firesignal(sig) PRESSED[#PRESSED + 1] = sig and sig._name or "nil" if sig and sig._c then for _, f in ipairs(sig._c) do f() end end end
 getconnections = nil
 function fireproximityprompt(p) PROMPTS[#PROMPTS + 1] = p._props.Name local f = p._props._on if f then f() end end
@@ -5312,7 +5313,7 @@ S.v117_flex = dw(function()
   -- the main: three stay free, never more than 18
   local M = mk({ me = "o_oFlame3", peers = { { name = "FlamedYou2", free = 0, fill = 20 } } }, 7, 10)
   for _ = 1, 2 do CLOCK = CLOCK + 6 M.T.mainTick() M.T.derbyWax(M.CFG, nil) end
-  expect(M.T.dw.n == 14 and (M.T.freeStations()) == 3 and M.CFG.WaxOk.croissant, "main 14, 3 free (" .. M.T.dw.n .. "/" .. (M.T.freeStations()) .. ")")
+  expect(M.T.dw.n == 16 and (M.T.freeStations()) == 1 and M.CFG.WaxOk.croissant, "main 16, 1 free (" .. M.T.dw.n .. "/" .. (M.T.freeStations()) .. ")")
   local M2 = mk({ me = "o_oFlame3", peers = { { name = "FlamedYou2", free = 0, fill = 20 } } }, 0, 10)
   for _ = 1, 2 do CLOCK = CLOCK + 6 M2.T.mainTick() M2.T.derbyWax(M2.CFG, nil) end
   expect(M2.T.dw.n == 18, "main with none waxing: 6 stay for glazes (" .. M2.T.dw.n .. ")")
@@ -5657,6 +5658,567 @@ S.v124_main_teams = dw(function()
   expect(FU.score("farm", bear) < FU.score("farm", goat), "and waits without it")
   expect(FU.score("glaze", bear) == FU.score("glaze", goat), "the glaze team does not care")
   T.DW_TIERS[1].secs = d
+end)
+
+S.v125_leave_first = function()
+  local W, T = reW("PINKYSAYSG")
+  T.myPid = function() return 77 end T.closerOn = function() return true end T.othersHere = function() return true end
+  local left = 0
+  game._props.Shutdown = function() left = left + 1 end
+  local note, close
+  local wait0 = task.wait
+  task.wait = function(n) note = FS["SAB/closer/leaving_77.txt"] or note close = FS["SAB/closer/close_77.txt"] or close return wait0(n) end
+  T.realClose("9.0 GB of memory")
+  task.wait = wait0
+  expect(left == 1 and note and note:find("pid=77", 1, true), "still in the game: it leaves first and says so")
+  expect(close ~= nil, "when leaving did not work the window is ended directly")
+  left = 0 W.txt = CUT
+  T.realClose("disconnected (277)")
+  expect(left == 0, "already cut off: nothing to leave")
+  game._props.Shutdown = nil
+  FS["SAB/closer/leaving_88.txt"] = ("pid=88\nacct=o_oFlame3\nt=%d\nwhy=9 GB"):format(os.time() - 5)
+  rawset(W, "x", 1)
+  local lf = GENV.listfiles or listfiles
+  T.leaverStep()
+  expect(FS["SAB/closer/close_88.txt"] == nil, "5 s after leaving: the server may still count it")
+  FS["SAB/closer/leaving_88.txt"] = ("pid=88\nacct=o_oFlame3\nt=%d\nwhy=9 GB"):format(os.time() - 15)
+  T.leaverStep()
+  expect(tostring(FS["SAB/closer/close_88.txt"]):find("acct=o_oFlame3", 1, true) and FS["SAB/closer/leaving_88.txt"] == nil, "15 s after: another account asks for its window")
+end
+S.v125_full = function()
+  local W, T = reW("PINKYSAYSG")
+  local FULL = "Disconnected | You have been kicked by this experience or its moderators. Moderation message: | Server is full - Please rejoin | (Error Code: 267)"
+  local k, why = T.cutKind(FULL, 0)
+  expect(k == "cut" and why:find("full", 1, true), "sent away from a full server: again")
+  local now = os.time()
+  FS["SAB/team_reopened_PINKYSAYSG.txt"] = ("closed=%d\nback=%d\nwhy=x\nhist=%d,%d,%d"):format(now - 100, now - 60, now - 300, now - 200, now - 100)
+  W.txt = FULL T.reopenStep() CLOCK = CLOCK + 16 T.reopenStep()
+  expect(#W.closed == 1, "after 15 s, also a fourth time in the hour")
+end
+
+-- (Dec 29, the conflict audit)
+do
+local function on(W) W.T.dw.share, W.T.dw.on, W.T.dw.n, W.T.dw.base = true, true, 24, nil W.T.full = true end
+local function drain(from) for i = from, #SPAWNED do local s = SPAWNED[i] SPAWNED[i] = { f = function() end, a = {} } s.f(table.unpack(s.a)) end end
+S.zz_A_claim_loss_pauses = function()
+  local W = world({ best = true, me = "FlamedYou2", tasks = { q("giveTo3", "giveTo", 3, 0) }, peers = { { name = "PINKYSAYSG", free = 5, fill = 10 } } })
+  W.T.refreshClan()
+  FS["SAB/team_giveto_PINKYSAYSG.txt"] = "Lightning_God121 " .. TIME
+  local n = #SPAWNED + 1
+  W.me:SetAttribute("SquishyEquipped", "CroissantButter")
+  drain(n)
+  print("  A: running after a lost claim =", W.SAB.S.running, "in hand", W.me:GetAttribute("SquishyEquipped"))
+  expect(W.SAB.S.running == true, "A: CHURN runs again after the lost claim")
+end
+-- B: 12 s claim wait against the 8 s "nobody has room" rule
+S.zz_B_claim_vs_stuck = dw(function()
+  local W = dwWorld({ busy = 23, held = "CroissantButter", peers = { { name = "o_oFlame3", role = "main", free = 3, fill = 174 }, { name = "PINKYSAYSG", free = 0, fill = 170 } } })
+  local T = W.T on(W)
+  FS["SAB/team_giveto_o_oFlame3.txt"] = "Lightning_God121 " .. TIME
+  T.heldUnstick()
+  local when
+  local t0 = CLOCK
+  for i = 1, 16 do
+    CLOCK = CLOCK + 1 TIME = TIME + 1 fresh()
+    local _, wax = T.shareBest("CroissantButter")
+    if wax and not when then when = CLOCK - t0 end
+  end
+  print("  B: takes a Derby station of its own after s:", when, "| main had 3 free all the time, wait on it", T.feed.wait.o_oFlame3 - t0)
+  expect(not when, "B: it waits for the main instead of waxing here")
+end)
+-- C: arUnstick compares names, not butters
+S.zz_C_unstick_names = dw(function()
+  local W = dwWorld({ busy = 24, pad = "MangoButter", peers = need })
+  local T = W.T on(W)
+  W.me:SetAttribute("AutoRollOn", true)
+  T.arUnstick()
+  local rolled = W.SAB.S.plot:FindFirstChild("RolledSquishy")
+  rolled._kids = {} new("Model", "MangoButter", rolled) -- (a new roll with the same name)
+  CLOCK = CLOCK + 6
+  local seen
+  local w0 = task.wait
+  task.wait = function(n) if W.SAB.S.running == false and not seen then seen = true rolled._kids = {} new("Model", "PecanPieButter", rolled) end return w0(n) end
+  local did = T.arUnstick()
+  task.wait = w0
+  print("  C: pulled over a fresh butter of the same name:", did, "| pulls", W.pulls, "| on the pad when pulled:", T.padName())
+  expect(not did and W.pulls == 0, "C: a newly rolled butter is not a stuck one")
+end)
+-- D: the main's pause for a Limited is undone in the same tick
+S.zz_D_limpause = function()
+  local W = world({ best = true, me = "o_oFlame3", busy = 24, pad = "MangoButter", peers = { { name = "PINKYSAYSG", free = 0, holding = "PecanPieButter", fill = 150 } } })
+  local T = W.T
+  W.me:SetAttribute("AutoRollOn", true)
+  T.arUnstick() CLOCK = CLOCK + 21
+  FS["SAB/team/PINKYSAYSG.txt"] = FS["SAB/team/PINKYSAYSG.txt"]:gsub("^t=%d+", "t=" .. TIME)
+  T.mainTick()
+  local a = W.SAB.S.running
+  T.arUnstick()
+  print("  D: running after mainTick =", a, "limPause", T.feed.limPause, "| after arUnstick =", W.SAB.S.running)
+  expect(a == false and W.SAB.S.running == false, "D: the hands stay free for the Limited")
+end
+-- E: a close that did not happen counts against the hourly limit
+S.zz_E_failed_close_counts = function()
+  local W, T = reW("o_oFlame3")
+  T.myPid = function() return 77 end T.closerOn = function() return true end
+  T.realClose("9.0 GB of memory", function() return true end)
+  local r = T.reopenRead("o_oFlame3")
+  print("  E: closes counted after one that was called off:", T.reopenCount(r, os.time()), "| retry after s:", 1800 - (CLOCK - T.rc.stuck))
+  expect(T.reopenCount(r, os.time()) == 0, "E: a called-off close is not counted")
+end
+-- F: the lever with full hands does not claim S.busy
+S.zz_F_holdpull_busy = dw(function()
+  local W = dwWorld({ busy = 24, held = "CroissantButter", peers = need })
+  local T = W.T on(W) W.T.clan.inClan = true W.SAB.S.busy = false
+  local during
+  W.leverPrompt._on = function() W.pulls = W.pulls + 1 during = W.SAB.S.busy end
+  local did = T.holdPullStep()
+  print("  F: pulled", did, W.pulls, "| S.busy while pulling:", during)
+  expect(during == true, "F: CHURN knows the character is in use")
+end)
+-- G: a trade walks off while CHURN is in the middle of a job
+S.zz_G_trade_busy = function()
+  local W = world({ me = "o_oFlame3", peers = { { name = "PINKYSAYSG", free = 0 } } })
+  W.SAB.S.busy = true
+  local hrp = W.me.Character:FindFirstChild("HumanoidRootPart")
+  local before, moved = hrp.CFrame, nil
+  local inv = new("RemoteFunction", "TradeRequest", W.rem)
+  local w0 = task.wait
+  local t0 = CLOCK
+  task.wait = function(n) if not moved and hrp.CFrame ~= before then moved = CLOCK - t0 end if CLOCK - t0 > 3 then W.SAB.S.busy = false end return w0(n) end
+  W.T.peerCache = nil
+  local s for _, x in ipairs(W.T.peers()) do if x.name == "PINKYSAYSG" then s = x end end
+  pcall(W.T.runTrade, { alt = s, give = {}, get = { "1" } })
+  task.wait = w0
+  print("  G: character moved after s:", moved, "(CHURN's job ends at 3 s)")
+  expect(moved == nil or moved >= 3, "G: the trade waits for CHURN's job")
+end
+-- H: "One moment!" loses a guild call
+S.zz_H_call_lost = function()
+  local W = world({ me = "PINKYSAYSG" })
+  local n = 0
+  W.clan._invoke = function(a) n = n + 1 if n <= 2 then return { ok = false, reason = "One moment!" } end return { ok = true } end
+  W.T.answerCall({ p = "help", u = 5, n = "x" })
+  print("  H: requests", n, "helped", W.T.calls.helpedAll)
+  expect(W.T.calls.helpedAll == 1, "H: asked again after One moment!")
+end
+-- I: old copy waking in the middle of its tick puts its own hooks back
+S.zz_I_old_hooks = function()
+  local W = world({ me = "PINKYSAYSG" })
+  local T1 = W.T
+  W.SAB.CR = { wanted = function() return true end }
+  local T2 = assert(loadfile(FILE))()
+  T1.crateGate() -- (the rest of the tick the old copy was in)
+  T2.crateGate()
+  W.me.MoneyValue.Value = 0
+  T2.crateOk = function() return false end
+  print("  I: crate wanted without the cash, new copy running:", W.SAB.CR.wanted("BakeShopCrate"))
+  expect(W.SAB.CR.wanted("BakeShopCrate") == false, "I: the new copy's cash check is on")
+end
+
+end
+
+---------------------------------------------------------------- the quest lane (v125q, Dec 29)
+-- the user, Dec 29 01:03: rare quests only if "it only places whatever butter is needed and then keeps farming derby"
+-- here: best = Croissant (Bakery 27000 s) > Onigiri (Night Market 25000) > Sushi, Ramen (Dotonbori 23400) > Apple Pie
+local function ql(f)
+  return dw(function()
+    SI.PizzaButter = nil
+    local D = { SushiButter = 23400, RamenButter = 23400, OnigiriTestButter = 25000, ApplePieButter = 19800, StarfruitButter = 23400, LycheeButter = 23400, SoupDumplingButter = 23400 }
+    for n, s in pairs(D) do SI[n].waxDuration = s end
+    local ok, err = pcall(f)
+    for n in pairs(D) do SI[n].waxDuration = nil end
+    if not ok then error(err, 0) end
+  end)
+end
+local RQ = function(n, p, r, id) return q(id or "rareTop", "rare", n, p or 0, ("Stack %d %s butters or rarer"):format(n, r or "Dotonbori")) end
+local SHARE = "alt=12 main=10 altfull=24 mainfull=12 FlamedYou2full=20 until="
+local function qlAlt(o)
+  o = o or {}
+  o.me = o.me or "PINKYSAYSG"
+  o.peers = o.peers or { { name = "o_oFlame3", role = "main", free = 0, fill = 150 }, { name = "FlamedYou2", free = 0, fill = 150 }, { name = "Lightning_God121", free = 0, fill = 150 } }
+  o.busy = 0
+  local W = dwAlt(o)
+  for k, v in pairs(o.fs or {}) do FS[k] = v end
+  FS["SAB/team_derbyshare.txt"] = SHARE .. (TIME + 900000) W.T.ds.at = -1e9
+  GENV.SAB_TEAM_FLEX, GENV.SAB_TEAM_QUESTLANE_MAX = false, o.max
+  W.SAB.TM.waxes, W.SAB.HX = function() return {} end, { list = function() return {} end } W.T.derbyWaxHooks() -- (the hand is watched)
+  W.tasks = o.tasks or { RQ(2) }
+  W.resets = o.resets or (TIME + 16 * 3600)
+  local old = W.clan._invoke
+  W.clan._invoke = function(a, b) local r = old(a, b) if a == "state" and r.data.tasks then r.data.tasks.resetsAt = W.resets end return r end
+  W.T.clan.at = -1e9
+  if o.role ~= "main" then
+    local ws = dwStations(W)
+    for i = 1, 24 - (o.free or 0) do dwPut(ws, i <= (o.best or 0) and "CroissantButter" or "SpicyButter", "s" .. i):SetAttribute("PourEnd", TIME + (i <= (o.best or 0) and (o.bestLeft or 9000) or 500)) end
+    dwTick(W) dwTick(W, 6)
+  end
+  SPAWNED = {}
+  return W
+end
+local function hand(W, n) W.me:SetAttribute("SquishyEquipped", n) end
+local function status(name, L) FS["SAB/team/" .. name .. ".txt"] = FS["SAB/team/" .. name .. ".txt"] .. "\n" .. L end
+local function freshAll() for f, b in pairs(FS) do if f:find("^SAB/team/[%w_]+%.txt$") and b:find("^t=") then FS[f] = b:gsub("^t=%d+", "t=" .. TIME) end end end
+local function pump(W) local L = SPAWNED SPAWNED = {} for _, x in ipairs(L) do x.f(table.unpack(x.a)) end end
+
+S.lane_need = ql(function()
+  local W = qlAlt() local C, Q = W.CFG, W.T.ql
+  expect(W.T.shareAll() and Q.need == 2, "all in, rare 0/2: two missing (" .. Q.need .. ")")
+  expect(C.Targets.sushi and C.WaxOk.sushi and C.Targets.ramen, "the shortest rarity that counts is ticked and may be waxed")
+  expect(not C.Targets.onigiritest and not C.Targets.applepie and not C.WaxOk.croissant, "not the slower one, not one below, not the best")
+  expect(C.Targets.spicy == nil, "every station busy: no Legendary ticked")
+  expect(dwCount(W, "QUEST LANE") == 1, "said once")
+  -- stations free: Legendaries go on as ever
+  dwClear(dwStations(W):GetChildren()[24]) dwTick(W, 6)
+  expect(C.Targets.spicy and C.WaxOk.spicy and C.Targets.sushi, "a free station: whichever comes first")
+  -- one placed: one missing; two: none, all ticks gone
+  local ws = dwStations(W)
+  hand(W, "SushiButter") expect(C.Targets.sushi and C.WaxOk.sushi, "in hand: kept")
+  dwPut(ws, "SushiButter", "q1", { st = ws:GetChildren()[24] }):SetAttribute("PourEnd", TIME + 9000) hand(W, nil)
+  expect(Q.need == 1 and W.T.qlLive() == 1, "one waxes: one missing (" .. Q.need .. ")")
+  dwClear(ws:GetChildren()[23]) hand(W, "RamenButter") hand(W, nil) -- (the station shows it a moment later)
+  expect(Q.need == 0 and not C.Targets.sushi, "on its way to the station: no third one")
+  dwPut(ws, "RamenButter", "q2", { st = ws:GetChildren()[23] }):SetAttribute("PourEnd", TIME + 9000)
+  dwTick(W, 6) dwTick(W, 60)
+  expect(Q.need == 0 and not C.Targets.sushi and not C.Targets.ramen and not C.WaxOk.sushi, "both wax: nothing more ticked")
+  local cost = 2 * W.T.qlPer("SushiButter")
+  expect(Q.spent == cost and cost > 1500, "both paid for once (" .. Q.spent .. ")")
+  -- a freed station goes back to the Derby
+  dwClear(ws:GetChildren()[5]) dwTick(W, 6) expect(C.Targets.spicy and not C.Targets.sushi, "the others stay on the Derby")
+  expect(W.T.freeStations() == 0 and W.T.dw.n == 24, "no station for a best butter comes out of it")
+  dwPut(ws, "SpicyButter", "n1", { st = ws:GetChildren()[5] }) dwClear(ws:GetChildren()[24]) W.tasks = { RQ(2, 1) } W.T.clan.at = -1e9 dwTick(W, 6)
+  expect(Q.need == 0 and C.Targets.spicy, "after its wax the station waxes Legendaries again")
+end)
+S.lane_best_counts = ql(function()
+  local W = qlAlt({ me = "FlamedYou2", best = 4, tasks = { RQ(5) }, peers = { { name = "o_oFlame3", role = "main", free = 0, fill = 150 }, { name = "PINKYSAYSG", free = 0, fill = 150 } } })
+  expect(W.T.dw.n == 20 and W.T.ql.need == 1, "its 4 best ones count: one missing (" .. W.T.ql.need .. ", " .. W.T.dw.n .. ")")
+  local ws = dwStations(W)
+  dwPut(ws, "SushiButter", "q1", { st = (function() local s = ws:GetChildren()[20] dwClear(s) return s end)() }):SetAttribute("PourEnd", TIME + 9000) dwTick(W, 6)
+  dwClear(ws:GetChildren()[1]) dwTick(W, 6)
+  expect(W.T.freeStations() == 1, "a lane wax takes a Derby place: the best butter keeps its four stations (" .. W.T.freeStations() .. ")")
+  local W2 = qlAlt({ best = 4, bestLeft = 17 * 3600 })
+  expect(W2.T.ql.need == 2, "best ones that end after the reset do not count")
+  local W3 = qlAlt({ tasks = { RQ(2, 0, "Night Market", "a"), RQ(5, 0, "Dotonbori", "b") } })
+  expect(W3.T.ql.need == 5 and W3.CFG.Targets.onigiritest and not W3.CFG.Targets.sushi, "two quests: the rarer one first, it counts for both (" .. W3.T.ql.need .. ")")
+  local W4 = qlAlt({ tasks = { RQ(3, 0, "Legendary") } })
+  expect(W4.T.ql.need == 0, "Legendary or rarer: the Derby butters do it")
+end)
+S.lane_hold_and_roll = ql(function()
+  local W = qlAlt({ pad = "SushiButter" }) local ws = dwStations(W)
+  W.SAB.IX.want = function(k) return W.CFG.Targets[k] == true end
+  expect(W.T.rollWanted() == "SushiButter", "every station busy: not rolled past")
+  local n0 = W.pulls W.T.arUnstick() CLOCK = CLOCK + 5 W.T.arUnstick() expect(W.pulls == n0, "nor by the unstick pull")
+  expect(W.T.padFlow() and W.me:GetAttribute("SquishyEquipped") == "SushiButter" and not W.givenTo, "bought and held, given to nobody")
+  W.T.dp.nextAt = 0 W.T.holdPullStep() expect(W.pulls > n0, "the lever is pulled on with it in hand")
+  for _ = 1, 30 do freshAll() dwTick(W, 6) W.T.heldUnstick() W.T.bestPass() W.T.guildTick() end
+  expect(W.CFG.Targets.sushi and W.me:GetAttribute("SquishyEquipped") == "SushiButter", "3 min in hand: not sold, not passed on")
+  dwClear(ws:GetChildren()[3]) dwTick(W, 6)
+  expect(W.CFG.WaxOk.sushi and W.CFG.Targets.sushi and W.T.holdPullStep() == false, "the first free station is its own")
+  -- without a quest it is rolled past
+  local W2 = qlAlt({ pad = "SushiButter", tasks = {} }) W2.SAB.IX.want = function(k) return W2.CFG.Targets[k] == true end
+  expect(W2.T.rollWanted() == nil and not W2.CFG.Targets.sushi, "no quest: as before")
+end)
+S.lane_hand_unticked = ql(function()
+  local W = qlAlt() local C = W.CFG
+  hand(W, "OnigiriTestButter")
+  expect(C.Targets.onigiritest and C.WaxOk.onigiritest, "a rarer one in hand counts too: ticked at once, not at the next tick")
+  hand(W, "PecanPieButter") expect(not C.WaxOk.pecanpie and not W.T.ql.all.pecanpie, "a Limited never")
+  hand(W, nil) hand(W, "ApplePieButter") expect(not C.Targets.applepie, "one that does not count is sold as ever")
+  -- done meanwhile: let go
+  hand(W, "SushiButter") W.tasks = {} W.T.clan.at = -1e9 dwTick(W, 6)
+  expect(not C.Targets.sushi and W.T.ql.need == 0, "quest done early with one in hand: sold")
+  expect(dwCount(W, "rare quest done") == 1, "said once")
+end)
+S.lane_widen = ql(function()
+  local W = qlAlt() dwTick(W, 890) expect(not W.CFG.Targets.onigiritest, "15 min for the shortest")
+  dwTick(W, 20) expect(W.CFG.Targets.onigiritest and W.CFG.Targets.sushi and not W.T.ql.all.pecanpie and not W.CFG.WaxOk.pecanpie, "then every one that counts, no Limited")
+end)
+S.lane_reset = ql(function()
+  local W = qlAlt({ resets = TIME and 1795713000 + 5 * 3600 }) -- (23400 s x 0.75 + 10 min = 5.04 h)
+  expect(W.T.ql.need == 0 and not W.CFG.Targets.sushi and dwCount(W, "before the reset any more") == 1, "too late: not started, said once")
+  dwTick(W, 6) expect(dwCount(W, "before the reset any more") == 1, "once")
+  -- the reset passes: the old quest is over at once, before the new list is read
+  local V = qlAlt() expect(V.CFG.Targets.sushi, "open")
+  local ws = dwStations(V)
+  dwPut(ws, "SushiButter", "q1", { st = (function() local s = ws:GetChildren()[9] dwClear(s) return s end)() }):SetAttribute("PourEnd", TIME + 57600 + 200) dwTick(V, 6)
+  V.T.ql.bad = 1
+  CLOCK, TIME = CLOCK + 57600, TIME + 57600 V.T.clan.at = CLOCK
+  V.T.altTick() expect(V.T.ql.need == 0 and not V.CFG.Targets.sushi and V.T.qlSlots() == 0, "past the reset with the old list: nothing")
+  V.resets = V.resets + 86400 V.tasks = { RQ(1, 0, "Dotonbori", "new") } V.T.clan.at = -1e9 dwTick(V, 6)
+  expect(V.T.ql.spent == 0 and V.T.ql.bad == 0, "new day: nothing spent")
+  expect(V.T.ql.need == 0 and V.T.qlSlots() == 1, "one that still waxes counts for the new quest, with a place kept for it")
+end)
+S.lane_reload = ql(function()
+  local W = qlAlt() local ws = dwStations(W)
+  dwPut(ws, "SushiButter", "q1", { st = (function() local s = ws:GetChildren()[9] dwClear(s) return s end)() }):SetAttribute("PourEnd", TIME + 9000) dwTick(W, 6)
+  local spent = W.T.ql.spent expect(spent > 0 and W.T.ql.need == 1, "one waxes")
+  local function again(change)
+    if change then change() end
+    W.T.stop() W.T = loadfile(FILE)() GENV.SAB_TEAM_FLEX = false dwTick(W, 6) dwTick(W, 6)
+  end
+  again() expect(W.T.ql.need == 1 and W.T.ql.spent == spent and W.T.qlLive() == 1, "loaded again: one missing, paid once (" .. W.T.ql.need .. ", " .. W.T.ql.spent .. ")")
+  expect(dwCount(W, "take a") == 0, "not announced twice")
+  again(function() ws:GetChildren()[9]:SetAttribute("PourId", "after-rejoin") end)
+  expect(W.T.ql.need == 1 and W.T.ql.spent == spent and W.T.ql.check == nil, "a rejoin gives new station numbers: paid once, no landing seen (" .. W.T.ql.spent .. ")")
+  again(function() FS["SAB/team_quest_PINKYSAYSG.txt"] = nil end)
+  expect(W.T.ql.need == 1 and W.T.qlLive() == 1 and W.T.ql.spent == spent, "even without the file: read back from the station")
+  hand(W, "RamenButter") again() expect(W.CFG.Targets.ramen and W.CFG.WaxOk.ramen, "with one in hand: kept")
+end)
+S.lane_cost = ql(function()
+  local W = qlAlt({ tasks = { RQ(5) } })
+  local per = W.T.qlPer("SushiButter")
+  expect(per == math.floor(23400 * 0.7 * 0.75 / 60 * 8 - 43), "the station's Derby points for the time (" .. per .. ")")
+  expect(5 * per < 8000 and W.T.ql.need == 5 or 5 * per >= 8000 and W.T.ql.need == 0, "the limit decides (" .. 5 * per .. ")")
+  local V = qlAlt({ tasks = { RQ(5) }, max = 3 * per }) dwTick(V, 6)
+  expect(V.T.ql.need == 0 and not V.CFG.Targets.sushi, "five over the limit: none begun")
+  dwTick(V, 610) dwTick(V, 6) expect(dwCount(V, "skipped: about") == 1, "said once, with the numbers")
+  V.tasks = { RQ(5, 0), RQ(2, 0, "Dotonbori", "small") } V.T.clan.at = -1e9 dwTick(V, 6)
+  expect(V.T.ql.need == 2, "a smaller one within it is done (" .. V.T.ql.need .. ")")
+  V.T.ql.spent = 3 * per - 10 dwTick(V, 6) expect(V.T.ql.need == 0, "begun, but the limit is reached: no more")
+  GENV.SAB_TEAM_QUESTLANE_MAX = nil
+  -- the game's own wax time with this account's pets
+  local X = qlAlt({ mods = { GamepassPerks = { getWaxDuration = function(_, n) return SI[n].waxDuration / 1.8 end } }, tasks = { RQ(5) } })
+  expect(X.T.qlPer("SushiButter") == math.floor(23400 / 1.8 * 0.525 / 60 * 8 - 43), "from the game's getWaxDuration")
+  GENV.SAB_TEAM_QUESTLANE = false dwTick(X, 6) expect(X.T.ql.need == 0 and not X.CFG.Targets.sushi and X.T.qlSlots() == 0, "off switch") GENV.SAB_TEAM_QUESTLANE = nil
+end)
+S.lane_did_not_count = ql(function()
+  local W = qlAlt({ tasks = { RQ(5, 0, "Dotonbori", "r5") } }) local st = dwStations(W):GetChildren()[9]
+  GENV.SAB_TEAM_QUESTLANE_MAX = 1e6
+  for i = 1, 2 do
+    dwClear(st) dwPut(dwStations(W), "SushiButter", "q" .. i, { st = st }):SetAttribute("PourEnd", TIME + 100) dwTick(W, 6)
+    dwClear(st) dwPut(dwStations(W), "SpicyButter", "x" .. i, { st = st }) for _ = 1, 30 do dwTick(W, 6) end
+  end
+  expect(W.T.ql.bad == 2 and W.T.ql.need == 0 and dwCount(W, "no more of them until the reset") == 1, "two that did not count: stopped for the day (" .. W.T.ql.bad .. ")")
+  GENV.SAB_TEAM_QUESTLANE_MAX = nil
+end)
+S.lane_slots = ql(function()
+  local st = stackOf(150, "CroissantButter") st.stored = {}
+  st.entries[1].glaze, st.entries[2].glaze = "Golden", "Choco"
+  local W = qlAlt({ stack = st }) local ws, calls = dwStations(W), {}
+  W.rem:FindFirstChild("EditStack")._invoke = function(what, a)
+    if what == "Store" then
+      local e = table.remove(st.entries, a.index) calls[#calls + 1] = "store " .. e.name .. e.glaze
+      if e.name == "CroissantButter" then st.stored[1] = { name = e.name, glaze = "", count = (st.stored[1] and st.stored[1].count or 0) + 1, index = 1 } end
+      return { ok = true }
+    elseif what == "Place" then
+      for _ = 1, a.amount do st.entries[#st.entries + 1] = { name = a.name, glaze = "" } end
+      calls[#calls + 1] = "place " .. a.name .. a.amount st.stored = {} return { ok = true, placedCount = a.amount }
+    end
+    return { state = st }
+  end
+  local s9 = ws:GetChildren()[9]
+  dwClear(s9) dwPut(ws, "SushiButter", "q1", { st = s9 }):SetAttribute("PourEnd", TIME + 3600)
+  local function steps(n) for _ = 1, n do freshAll() dwTick(W, 6) W.T.questSlots() end end
+  steps(20) expect(#calls == 0 and #st.entries == 150, "an hour to go: the stack is untouched (" .. table.concat(calls, ";") .. ")")
+  steps(math.floor((3600 - 120 - 280) / 6))
+  expect(#st.entries == 149 and calls[1] == "store CroissantButter" and #calls == 1, "5 min before it lands: one plain best one makes room (" .. table.concat(calls, ";") .. ")")
+  expect(W.T.full and W.T.shareAll() and W.T.dw.n == 24, "still full, still all in")
+  dwClear(s9) dwPut(ws, "SpicyButter", "z1", { st = s9 }) steps(3)
+  expect(#st.entries == 149, "off its station, not landed yet: the place stays open")
+  st.entries[149 + 1] = { name = "SushiButter", glaze = "" } W.tasks = { RQ(2, 1) } W.T.clan.at = -1e9
+  steps(20)
+  local nb = 0 for _, e in ipairs(st.entries) do if e.name ~= "CroissantButter" then nb = nb + 1 end end
+  expect(#st.entries == 150 and nb == 0, "counted: the stack is all best ones again, income as before (" .. #st.entries .. ", " .. nb .. ")")
+  expect(st.entries[1].glaze == "Golden" and st.entries[2].glaze == "Choco", "glazed ones never moved")
+  -- all glazed: skipped
+  local g = stackOf(150, "CroissantButter") for _, e in ipairs(g.entries) do e.glaze = "Golden" end
+  local V = qlAlt({ stack = g }) expect(V.T.ql.need == 0 and dwCount(V, "is glazed") == 1, "a stack of glazed ones: skipped")
+end)
+S.lane_teams = ql(function()
+  local W = qlAlt() local s9 = dwStations(W):GetChildren()[9]
+  dwClear(s9) dwPut(dwStations(W), "SushiButter", "q1", { st = s9 }):SetAttribute("PourEnd", TIME + 3600) dwTick(W, 6)
+  W.SAB.TM._origWaxes = function() return { { id = "q1", name = "SushiButter" }, { id = "b1", name = "CroissantButter" } } end W.SAB.TM.running = { q1 = 1 }
+  local L = W.SAB.TM.waxes() expect(#L == 1 and L[1].id == "b1" and W.SAB.TM.running.q1 == nil, "no glaze pets for a quest butter")
+  W.T.lm.at = -1e9 expect(W.T.longWaxes() == 0, "nor the Snail")
+  W.T.offTick() expect(not W.CFG.Targets.ramen and not W.CFG.Targets.sushi, "closing the laptop: nothing new is started")
+end)
+local GR = q("giveRare", "give", 1, 0, "Give someone a Dotonbori butter or rarer")
+local G1 = q("give1", "give", 1, 0, "Hold a butter and Give it to another player")
+S.lane_gift_two_quests = ql(function()
+  local W = qlAlt({ tasks = { GR }, pad = "SushiButter" })
+  expect(W.CFG.Targets.sushi and W.CFG.Targets.ramen and not W.CFG.Targets.applepie and not W.CFG.Targets.croissant or not W.CFG.WaxOk.croissant, "give a rare one: picked up when it comes by")
+  status("Lightning_God121", "qwant=ramen,sushi\nrfree=1\ndwroom=0") status("FlamedYou2", "qwant=\nrfree=3\ndwroom=3")
+  dwTick(W, 6) expect(not W.CFG.Targets.onigiritest and W.CFG.Targets.sushi, "only what somebody's quest needs")
+  SPAWNED = {} W.T.padFlow() pump(W)
+  expect(W.givenTo and W.givenTo[1] == "Lightning_God121:SushiButter", "bought and given to the one that needs it (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  expect(dwCount(W, "counts for its rare quest too") == 1 and W.SAB.S.running == true, "both quests, CHURN runs on")
+  freshAll() dwTick(W, 6) expect(not W.CFG.Targets.sushi, "2 min until the next trip: nothing picked up")
+  hand(W, "SushiButter") expect(W.T.qlGiftTo("SushiButter") == nil, "nor given")
+end)
+S.lane_gift_any = ql(function()
+  local W = qlAlt({ tasks = { GR, RQ(1) } })
+  hand(W, "SushiButter") expect(W.T.qlGiftTo("SushiButter") == nil and W.CFG.WaxOk.sushi, "its own quest first when nobody else needs one")
+  local V = qlAlt({ tasks = { GR } })
+  local s = V.T.qlGiftTo("SushiButter") expect(s and s.role == "alt", "nobody needs it: to an alt that sells it (the quest counts)")
+  expect(V.T.qlGiftTo("ApplePieButter") == nil and V.T.qlGiftTo("PecanPieButter") == nil and V.T.qlGiftTo("CroissantButter") == nil, "never a lesser one, a Limited or a best one")
+  hand(V, "SushiButter") V.givenTo = nil V.T.feed.wait = { FlamedYou2 = 1e9, Lightning_God121 = 1e9 } dwTick(V, 6) dwTick(V, 21)
+  expect(not V.CFG.Targets.sushi, "nobody can take it for 20 s: sold, no hand is blocked")
+end)
+S.lane_gift_legendary = ql(function()
+  local W = qlAlt({ tasks = { G1 } })
+  expect(W.T.qlGiftTo("SpicyButter") == nil, "no station free anywhere: placed here as ever")
+  status("FlamedYou2", "rfree=1\ndwroom=1\nqwant=")
+  hand(W, "SpicyButter") pump(W)
+  expect(W.givenTo and W.givenTo[1] == "FlamedYou2:SpicyButter", "a Legendary to an alt that waxes it for the Derby (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  local T3 = q("giveTo3", "giveTo", 3, 1, "Give butters to 3 different players")
+  local V = qlAlt({ tasks = { T3 } }) V.T.g.given.FlamedYou2 = V.T.clan.resetsAt
+  status("FlamedYou2", "rfree=2\ndwroom=2") expect(V.T.qlGiftTo("SpicyButter") == nil, "3 different players: not the same one again")
+  status("Lightning_God121", "rfree=1\ndwroom=1") V.T.peerCache = nil expect((V.T.qlGiftTo("SpicyButter") or {}).name == "Lightning_God121", "the next one")
+  FS["SAB/team_giveto_Lightning_God121.txt"] = "FlamedYou2 " .. TIME hand(V, "SpicyButter") pump(V)
+  expect(not V.givenTo and V.T.ql.trip == 0 and V.SAB.S.running == true, "somebody else is on the way there: no trip, no pause")
+end)
+S.lane_gift_main = ql(function()
+  local room = { { name = "PINKYSAYSG", free = 0, fill = 150 }, { name = "FlamedYou2", free = 0, fill = 150 } }
+  local function mk(o) o.me, o.role, o.peers = "o_oFlame3", "main", room local W = qlAlt(o)
+    W.mt = function(s) CLOCK = CLOCK + (s or 0) TIME = TIME + (s or 0) freshAll() W.T.mainTick() W.T.derbyWax(W.CFG, W.me:GetAttribute("SquishyEquipped")) end W.mt() W.mt(6) return W end
+  local W = mk({ tasks = { GR } })
+  status("PINKYSAYSG", "qwant=sushi\nrfree=0\ndwroom=0") W.mt(4)
+  expect(W.CFG.Targets.sushi and not W.CFG.Targets.ramen and not (W.CFG.WaxOk or {}).sushi and W.CFG.Targets.croissant, "the main picks one up for the alt that needs it, beside its best ones")
+  W.mt(4) expect(W.CFG.Targets.sushi and W.SAB.S.running, "and rolls on")
+  hand(W, "SushiButter") pump(W)
+  expect(W.givenTo and W.givenTo[1] == "PINKYSAYSG:SushiButter" and W.SAB.S.running == true, "handed over at once (" .. tostring(W.givenTo and W.givenTo[1]) .. ")")
+  W.mt(4) expect(not W.CFG.Targets.sushi, "one trip, then back to its own work")
+  -- a glaze about to land comes first; a best butter is never a gift
+  local V = mk({ tasks = { G1, GR } }) status("PINKYSAYSG", "qwant=sushi,croissant\nrfree=2\ndwroom=2") V.T.peerCache = nil
+  V.SAB.TM.glazeSoon = function() return true end hand(V, "SushiButter") pump(V) expect(not V.givenTo, "while its glaze team is on: no trip")
+  V.SAB.TM.glazeSoon = function() return false end V.SAB.TM.waxes = function() return { { id = "b", ends = TIME + 8, name = "CroissantButter" } } end
+  expect(V.T.qlGiftTo("SushiButter") == nil, "nor 8 s before one lands") V.SAB.TM.waxes = nil
+  expect(V.T.qlGiftTo("CroissantButter") == nil, "a best butter stays") expect((V.T.qlGiftTo("SushiButter") or {}).name == "PINKYSAYSG", "calm: goes")
+  hand(V, nil) V.tasks = {} V.T.clan.at = -1e9 V.mt(6) expect(not V.CFG.Targets.sushi and V.T.qlGiftTo("SpicyButter") == nil, "no quest: nothing given")
+end)
+S.lane_gift_main_pad = ql(function()
+  local room = { { name = "PINKYSAYSG", free = 0, fill = 150 } }
+  local W = qlAlt({ me = "o_oFlame3", role = "main", peers = room, tasks = { GR }, pad = "SushiButter" })
+  local ws = dwStations(W) for i = 1, 24 do dwPut(ws, "CroissantButter", "m" .. i):SetAttribute("PourEnd", TIME + 9000) end
+  local function mt() CLOCK, TIME = CLOCK + 4, TIME + 4 freshAll() W.T.mainTick() W.T.derbyWax(W.CFG, W.me:GetAttribute("SquishyEquipped")) end
+  status("PINKYSAYSG", "qwant=sushi\nrfree=1\ndwroom=0") mt() mt()
+  W.T.padFlow() expect(W.givenTo and W.givenTo[1] == "PINKYSAYSG:SushiButter" and W.SAB.S.running == true, "every station of the main busy: off the pad and handed over")
+  -- a best butter of a giver goes to the main's empty station, not to an alt that is short of them
+  local A = qlAlt({ tasks = { G1 }, peers = { { name = "o_oFlame3", role = "main", free = 3, fill = 150 }, { name = "FlamedYou2", free = 4, fill = 20 } } })
+  hand(A, "CroissantButter") pump(A)
+  expect(A.givenTo and A.givenTo[1] == "o_oFlame3:CroissantButter", "a best butter: to the main's empty station (" .. tostring(A.givenTo and A.givenTo[1]) .. ")")
+end)
+S.lane_status = ql(function()
+  local W = qlAlt({ free = 2, tasks = { RQ(1) } }) W.T.writeMe()
+  local b = FS["SAB/team/PINKYSAYSG.txt"]
+  expect(b:find("\nqwant=[^\n]*sushi") and b:find("\nrfree=2") and b:find("\ndwroom=2"), "the others see what is needed")
+  hand(W, "SushiButter") W.T.writeMe() expect(FS["SAB/team/PINKYSAYSG.txt"]:find("\nqwant=\n"), "the last one is in hand: no gift needed")
+end)
+-- a whole day: 24 stations, a roll every 2 s, CHURN's buy and place, the server's stack and quest count
+local function laneDay(on, tasks, secs)
+  math.randomseed(7)
+  local st = stackOf(150, "CroissantButter") st.stored = {}
+  local W = qlAlt({ stack = st, tasks = tasks, resets = 1795713000 + 16 * 3600 }) GENV.SAB_TEAM_QUESTLANE = on
+  local INCOME = { CroissantButter = 48, OnigiriTestButter = 0.5, SushiButter = 0.4, RamenButter = 0.3, SpicyButter = 0 }
+  local ws, rolled = dwStations(W):GetChildren(), W.SAB.S.plot:FindFirstChild("RolledSquishy")
+  local out = { leg = 0, quest = 0, idle = 0, rolls = 0, lost = 0, gifts = 0, low = 0 }
+  W.rem:FindFirstChild("EditStack")._invoke = function(what, a)
+    if what == "Store" then
+      local e = table.remove(st.entries, a.index)
+      local x for _, s in ipairs(st.stored) do if s.name == e.name then x = s end end
+      if x then x.count = x.count + 1 else st.stored[#st.stored + 1] = { name = e.name, glaze = "", count = 1, index = #st.stored + 1 } end
+      return { ok = true }
+    elseif what == "Place" then
+      for _, s in ipairs(st.stored) do if s.name == a.name then s.count = s.count - a.amount end end
+      for i = #st.stored, 1, -1 do if st.stored[i].count <= 0 then table.remove(st.stored, i) end end
+      for i, s in ipairs(st.stored) do s.index = i end
+      for _ = 1, a.amount do st.entries[#st.entries + 1] = { name = a.name, glaze = "" } end
+      return { ok = true, placedCount = a.amount }
+    end
+    return { state = st }
+  end
+  local function land(n)
+    local ok = #st.entries < 150
+    if not ok then
+      local lo for i, e in ipairs(st.entries) do if not lo or INCOME[e.name] < INCOME[st.entries[lo].name] then lo = i end end
+      if INCOME[n] >= INCOME[st.entries[lo].name] then ok = true table.remove(st.entries, lo) end
+    end
+    if ok then st.entries[#st.entries + 1] = { name = n, glaze = "" } end
+    if n ~= "SpicyButter" then if ok then for _, t in ipairs(W.tasks) do t.progress = math.min(t.goal, t.progress + 1) t.done = t.progress >= t.goal end else out.lost = out.lost + 1 end end
+  end
+  local id, landing, D = 100, {}, { SpicyButter = 480, SushiButter = 9000, RamenButter = 9000, OnigiriTestButter = 9600, CroissantButter = 10400 }
+  for i, s in ipairs(ws) do s:SetAttribute("PourEnd", TIME + i * 20) end
+  local nextTick = 0
+  for t = 1, secs do
+    WAITS = 0 CLOCK, TIME = CLOCK + 1, TIME + 1
+    for i = #landing, 1, -1 do if TIME >= landing[i].at then land(landing[i].n) table.remove(landing, i) end end
+    local free
+    for _, s in ipairs(ws) do
+      if s:GetAttribute("HasSquishy") and TIME >= s:GetAttribute("PourEnd") then
+        local n = W.T.waxName(s) landing[#landing + 1] = { at = TIME + 3, n = n }
+        if n == "SpicyButter" then out.leg = out.leg + 1 else out.quest = out.quest + 1 end
+        dwClear(s)
+      end
+      if not s:GetAttribute("HasSquishy") then free = s out.idle = out.idle + 1 end
+    end
+    local h = W.me:GetAttribute("SquishyEquipped")
+    if h then
+      local k = h:lower():gsub("butter$", "")
+      if not W.CFG.Targets[k] then hand(W, nil) out.sold = (out.sold or 0) + 1
+      elseif free and W.CFG.WaxOk[k] then
+        id = id + 1 dwPut(free.Parent or ws[1].Parent, h, "p" .. id, { st = free }):SetAttribute("PourEnd", TIME + D[h]) hand(W, nil)
+      end
+    else
+      local p = rolled:GetChildren()[1] local n = p and p._props.Name
+      if n and W.CFG.Targets[(n:lower():gsub("butter$", ""))] and free then hand(W, n) rolled._kids = {}
+      elseif t >= nextTick - 100 and t % 2 == 0 and not W.T.rollWanted() then
+        local r = math.random() rolled._kids = {} out.rolls = out.rolls + 1
+        new("Model", r < 0.25 and "SpicyButter" or r < 0.27 and "SushiButter" or r < 0.28 and "OnigiriTestButter" or r < 0.285 and "CroissantButter" or "CakeButter", rolled)
+      end
+    end
+    if t % 6 == 0 then freshAll() W.T.altTick() W.T.questSlots() W.T.heldUnstick() W.T.padFlow() end
+    local nb = 0 if t % 60 == 0 then for _, e in ipairs(st.entries) do if e.name ~= "CroissantButter" then nb = nb + 1 end end nb = nb + 150 - #st.entries out.low = out.low + nb end
+  end
+  GENV.SAB_TEAM_QUESTLANE = nil
+  out.stack = 0 for _, e in ipairs(st.entries) do if e.name == "CroissantButter" then out.stack = out.stack + 1 end end
+  out.W = W
+  return out
+end
+S.lane_day = ql(function()
+  local secs = 6 * 3600
+  local a = laneDay(false, { RQ(2) }, secs)
+  local t = { RQ(2) } local b = laneDay(nil, t, secs)
+  print(("  day, lane off: %d Legendaries, idle %d station-s, %d rolls | on: %d Legendaries, %d quest butters, idle %d, %d rolls, lost %d, stack %d, places open %d min"):format(a.leg, a.idle, a.rolls, b.leg, b.quest, b.idle, b.rolls, b.lost, b.stack, b.low))
+  expect(a.quest == 0 and t[1].done and b.quest == 2 and b.lost == 0, "exactly two quest butters, both counted (" .. b.quest .. ", " .. b.lost .. ")")
+  expect(b.stack == 150, "the stack is full of the best again (" .. b.stack .. ")")
+  local lane = 2 * 9000 / 480
+  expect(a.leg - b.leg <= lane * 1.15 + 4, "it costs those two stations and nothing else (" .. a.leg - b.leg .. " Legendaries, " .. lane .. " expected)")
+  expect(b.idle <= a.idle * 1.1 + 60 and b.rolls >= a.rolls * 0.97, "no idle station, no stopped rolls (" .. b.idle .. "/" .. a.idle .. ", " .. b.rolls .. "/" .. a.rolls .. ")")
+  expect(b.low <= 25, "places on the stack open for minutes only (" .. b.low .. ")")
+end)
+
+
+S.v127_unattached = function()
+  local W, T = reW("o_oFlame3")
+  local now = os.time()
+  T.closerOn = function() return true end T.isLead = function() return W.lead ~= false end T.offlineOn = function() return W.off == true end
+  local function look(age, state) FS["SAB/closer/look.txt"] = ("pid=11 acct=o_oFlame3 age=9000 window=yes udp=7 state=ok ours=yes alive_age=3\npid=22 acct=- age=%d window=yes udp=7 tcp=9 state=%s ours=yes alive_age=-\npid=33 acct=- age=9000 window=yes udp=7 state=none ours=no alive_age=-\n"):format(age, state or "none") end
+  FS["SAB/closer/alive_11.txt"] = ("pid=11\nacct=o_oFlame3\nt=%d\nstate=ok"):format(now)
+  local function go() local n = 0 for _ = 1, 4 do CLOCK = CLOCK + 11 n = n + T.unattachedStep() end return n end
+  look(100) expect(go() == 0, "a young window is left alone")
+  look(200) FS["SAB/closer/boot_22.txt"] = ("pid=22\nt=%d"):format(now - 190)
+  expect(go() == 0, "attached and still loading: it gets 5 min")
+  look(400) W.off = true expect(go() == 0, "not while the laptop is being closed") W.off = false
+  W.lead = false expect(go() == 0, "only one account asks") W.lead = true
+  expect(go() == 1 and FS["SAB/closer/close_22.txt"]:find("did not start", 1, true), "5 min without the farm: closed")
+  FS["SAB/closer/close_22.txt"], FS["SAB/closer/boot_22.txt"], T.rc.uaSeen = nil, nil, {}
+  look(200) expect(go() == 1 and FS["SAB/closer/close_22.txt"]:find("did not attach", 1, true), "never attached: closed after 2.5 min")
+  expect(FS["SAB/closer/close_33.txt"] == nil, "a Roblox that Real did not start is never touched")
+  FS["SAB/closer/close_22.txt"], T.rc.uaSeen = nil, {}
+  FS["SAB/closer/unattached.txt"] = ("%d,%d,%d,%d"):format(now, now, now, now)
+  expect(go() == 0, "four in half an hour: waits")
+  FS["SAB/closer/unattached.txt"], T.rc.uaSeen = nil, {}
+  for i, n in ipairs(T.ACCOUNTS) do FS["SAB/closer/alive_" .. (100 + i) .. ".txt"] = ("pid=%d\nacct=%s\nt=%d\nstate=ok"):format(100 + i, n, now) end
+  expect(go() == 0, "all six are here: nothing is closed")
+end
+S.v127_retick = dw(function()
+  local W = dwAlt({ me = "PINKYSAYSG", busy = 23 }) local T = W.T
+  T.dw.share, T.dw.on, T.dw.want, T.dw.n = true, true, true, 24
+  T.derbyWaxLive = function() return 23 end T.qlLive = function() return 0 end T.derbyWaxRoom = function(l) return l < 24 end
+  for k in pairs(T.derbyWaxKeys()) do W.CFG.Targets[k] = nil end
+  expect(T.dwRetick() == true and dwTargets(W), "a station came free: the Legendaries are wanted again at once")
+  for k in pairs(T.derbyWaxKeys()) do W.CFG.Targets[k] = nil end
+  T.derbyWaxLive = function() return 24 end
+  expect(T.dwRetick() == false and not dwTargets(W), "all busy: they stay off")
 end)
 
 -- run

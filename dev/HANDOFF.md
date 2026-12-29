@@ -782,3 +782,12 @@ User: Real's account groups take a private server link and Real relaunches a cli
 - **CHURN v46:** each kind of button remembers its own way (hold/zap), 0.4 s after a far jump: butter in hand 1.62 s -> 0.84 s.
 - **T.shareBest:** full alts bring the main a Fire Noodles when it has 2+ empty stations.
 - Open, his decision: guild quests cannot reach 6/6 while all alts are full (rare = five Cat Cafe waxes per alt cost ~6k Derby points each; gift quests find no receiver); more Derby stations on the main (all 130 Fire Noodles in its stack are glazed already). Untested idea: one permanent Triceratops giver (+30/min).
+
+## Dec 29 01:03-02:00 - reopening ARMED, team v127 (dev e433a85), quest lane
+- CHURN closer runs on the laptop (started 01:00); look.txt: ours=yes and udp=7 for living clients, udp=0 for a hung/kicked one. Armed 01:11 (gb=8). trashgame6o9's Join Error window: closed 01:05:03, farming again ~01:05:35.
+- A window ended while still in the game leaves a ghost in the server (6 places) -> "Server is full - Please rejoin (267)". v125: T.closeMe leaves first (leaving_<pid>.txt + game:Shutdown()), another account asks the helper 12 s later (T.leaverStep). Live: 59 s from closing to farming. altboot watches for the Disconnected box until the farm is up (max 6 an hour).
+- v127 T.unattachedStep (user 01:38: Real sometimes does not attach): the lead account closes a Real window without a farm after 2.5 min (5 min when boot_<pid>.txt shows the boot script ran), max 4 in 30 min. Tested offline only.
+- v126: nine fixes from the conflict audit (/tmp/conflicts): arUnstick compares butters not names, giveClaim loser waits 5 s, limPause respected everywhere, etc.
+- Stall trace: alts never stand still. FLEXKEEP main 3 -> 1, no crates during the share, dwRetick on WaxingCount. NOT done (small or a matter of taste): Confirm 0.35 -> 0.1 s, glaze tail 5 s, no helps while buying, alts collect every 600 s.
+- Quest lane (T.ql*, SAB_TEAM_QUESTLANE=false = off, _MAX = 8000 points per account and day): log lines "TEAM QUEST LANE". Main unknown: does a landing Sleepover / Cat Cafe count (questSlots opens a place 5 min before)? Check progress at the first landings (afternoon Dec 29).
+- User asked for checks at 03:00 and 08:30 Dec 29, none after that.
