@@ -1,3 +1,3 @@
---id:1798535217022
---to:PINKYSAYSG,Lightning_God121,Trashgame6o9o,trashgame6o9
-local T=getgenv().SAB_TEAM local o={} for k,v in pairs(T.qs) do o[#o+1]=k.."="..tostring(v) end print(B.me,"qlSlots",T.qlSlots(),"open",tostring(T.qlOpen()),"slotN",tostring(T.ql.slotN),"clock",math.floor(os.clock()),table.concat(o," ")) for _,w in ipairs(T.qlWaxes()) do if not w.derby and not w.best then print("  ",w.name,math.floor(w.left)) end end print("  rares",#(T.clan.rares or {}),T.clan.texts[1])
+--id:1798535241880
+--to:PINKYSAYSG
+if os.clock()<0 then return end local T=getgenv().SAB_TEAM local t0,last=os.clock(),"" while os.clock()-t0<170 do local L={} for _,w in ipairs(T.qlWaxes()) do if not w.derby and not w.best and w.left<1000 then L[#L+1]=w.name:sub(1,8)..":"..math.floor(w.left/20)*20 end end local x=("slots %d qs %s want %s lane bad %d ids %d | %s | %s"):format(T.qlSlots(),tostring(T.qs.stored),tostring(T.qs.want),T.ql.bad,(function() local n=0 for _ in pairs(T.ql.ids) do n=n+1 end return n end)(),table.concat(L," "),tostring(T.clan.texts[1]):sub(-4)) if x~=last then print(os.date("%M:%S"),x) last=x end task.wait(1) end
