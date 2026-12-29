@@ -1,2 +1,17 @@
+#1798536200483 FlamedYou2 OK in 8.07s
+FlamedYou2	books	0	->	0	waxing	0
+
+#1798536200483 Lightning_God121 OK in 8.06s
+Lightning_God121	books	4473	->	1400	waxing	0
+
+#1798536200483 PINKYSAYSG OK in 8.06s
+PINKYSAYSG	books	68586	->	4200	waxing	2
+
+#1798536200483 Trashgame6o9o OK in 8.07s
+Trashgame6o9o	books	69060	->	7000	waxing	4
+
 #1798536200483 o_oFlame3 OK in 0.00s
 o_oFlame3	reopen limit GB	6
+
+#1798536200483 trashgame6o9 OK in 8.06s
+trashgame6o9	books	9752	->	4200	waxing	2
