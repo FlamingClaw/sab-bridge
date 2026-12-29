@@ -1,3 +1,8 @@
---id:1798527963318
---to:trashgame6o9
-local T=getgenv().SAB_TEAM print(B.me,"pid",getpid(),"up",math.floor(os.clock()-T.loadedAt),"run",tostring(getgenv().SAB.S.running),"srv",T.serverKind()) local r=T.reopenRead(T.me) if r.closed then print("  closed",os.date("%H:%M:%S",r.closed),"back",r.back and os.date("%H:%M:%S",r.back),"after",r.back and r.back-r.closed) end
+--id:1798528009011
+--to:PINKYSAYSG
+-- closes THIS client on purpose, to see whether Real opens it again (send it to ONE alt; the user must know)
+local T = getgenv().SAB_TEAM
+print(B.me, "v" .. T.version, "hands", tostring(T.offBlock()), "server", T.serverKind())
+if T.role == "main" then print("not on the main") return end
+if T.offBlock() then print("busy, send it again") return end
+print("closing in 5 s") task.delay(5, function() T.closeMe("test") end)
