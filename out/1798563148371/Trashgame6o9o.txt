@@ -1,0 +1,33 @@
+#1798563148371 Trashgame6o9o OK in 0.53s
+rc msg		cutAt	nil	netAt	nil	stuck	nil	err	nil	clock	12177.913732100002	cfgAt	12155.9794558	netTry	nil
+miss	42	kind	nil
+text	Teleport Failed | Teleport failed due to an unexpected error. Please try teleporting again.
+(Error Code: 769) | Ok
+on	true	off	false	stop	false	halted	nil	alive	true	others	false	closer	true
+AutoStart	true	running	true
+fz	msg=frozen - needs a manual rejoin (private server) tries=0 lastTry=-1000000000 miss=42 
+rec closed	1798521399	back	1798521918	why	test	hist	1798521399	now	1798563152
+  	10:19:00 TEAM FROZEN? the server did not answer (20 of 3)
+  	10:20:30 TEAM FROZEN? the server did not answer (21 of 3)
+  	10:22:01 TEAM FROZEN? the server did not answer (22 of 3)
+  	10:23:31 TEAM FROZEN? the server did not answer (23 of 3)
+  	10:25:02 TEAM FROZEN? the server did not answer (24 of 3)
+  	10:26:32 TEAM FROZEN? the server did not answer (25 of 3)
+  	10:28:02 TEAM FROZEN? the server did not answer (26 of 3)
+  	10:29:33 TEAM FROZEN? the server did not answer (27 of 3)
+  	10:31:03 TEAM FROZEN? the server did not answer (28 of 3)
+  	10:32:34 TEAM FROZEN? the server did not answer (29 of 3)
+  	10:34:04 TEAM FROZEN? the server did not answer (30 of 3)
+  	10:35:35 TEAM FROZEN? the server did not answer (31 of 3)
+  	10:37:05 TEAM FROZEN? the server did not answer (32 of 3)
+  	10:38:35 TEAM FROZEN? the server did not answer (33 of 3)
+  	10:40:06 TEAM FROZEN? the server did not answer (34 of 3)
+  	10:41:36 TEAM FROZEN? the server did not answer (35 of 3)
+  	10:43:07 TEAM FROZEN? the server did not answer (36 of 3)
+  	10:44:37 TEAM FROZEN? the server did not answer (37 of 3)
+  	10:46:08 TEAM FROZEN? the server did not answer (38 of 3)
+  	10:47:38 TEAM FROZEN? the server did not answer (39 of 3)
+  	10:49:09 TEAM FROZEN? the server did not answer (40 of 3)
+  	10:50:39 TEAM FROZEN? the server did not answer (41 of 3)
+  	10:52:09 TEAM FROZEN? the server did not answer (42 of 3)
+net	true	0.5309479999996256
