@@ -1,6 +1,7 @@
---id:1798524887481
---to:PINKYSAYSG,Lightning_God121
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local L=S.S.logAll or S.logAll or {} local b,p,m=0,0,0 local bh,ph={}, {}
-for _,l in ipairs(L) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) local h=l:match("BOUGHT.* via (%a+)") if h then b=b+1 bh[h]=(bh[h] or 0)+1 end h=l:match("WAXED.* via (%a+)") if h then p=p+1 ph[h]=(ph[h] or 0)+1 end if l:find("did not go through") then m=m+1 end if l:find("UI ERR") or l:find("attempt to") then print("ERR",l:sub(1,200)) end end
-local function j(t) local o={} for k,v in pairs(t) do o[#o+1]=k.."="..v end return table.concat(o,",") end
-print(B.me,"churn",S.VERSION,"team",T.version,"bought",b,j(bh),"placed",p,j(ph),"missed",m,"mem",S.S.zap and j({buy=tostring(S.S.zap.buy),place=tostring(S.S.zap.place)}))
+--id:1798524908640
+--to:PINKYSAYSG,Lightning_God121,Trashgame6o9o,FlamedYou2
+local S=getgenv().SAB local LP=game.Players.LocalPlayer
+-- hands full -> station taken, watched for 150 s
+local t0,sum,n,mx=nil,0,0,0 local W=LP:GetAttribute("WaxingCount") local st=os.clock() local rolls0=LP:GetAttribute("PetPullCount") or 0
+while os.clock()-st<150 do local h=LP:GetAttribute("SquishyEquipped") if h and h~="" then t0=t0 or os.clock() elseif t0 then local d=os.clock()-t0 sum=sum+d n=n+1 mx=math.max(mx,d) t0=nil end task.wait(0.03) end
+print(B.me,"butter in hand: n",n,"avg",string.format("%.2f",n>0 and sum/n or 0),"max",string.format("%.1f",mx),"pulls/min",string.format("%.1f",((LP:GetAttribute("PetPullCount") or 0)-rolls0)/2.5))
