@@ -1,0 +1,25 @@
+#1798535217022 Lightning_God121 OK in 0.00s
+Lightning_God121	qlSlots	0	open	true	slotN	0	clock	14830	want=0 cap=150 stored=0 lookAt=15408.5525852 at=14838.5525853 rank=1
+  	TteokbokkiButter	753
+  rares	1	Stack 2 Sleepover butters or rarer 1/2
+
+#1798535217022 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	qlSlots	0	open	true	slotN	0	clock	6467	want=0 cap=150 stored=0 lookAt=7060.253792000003 at=6490.253792100004 rank=1
+  	TornadoPotatoButter	458
+  	CheesyPretzelButter	1709
+  	CheesyPretzelButter	13621
+  rares	1	Stack 5 Cat Cafe butters or rarer 0/5
+
+#1798535217022 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	qlSlots	0	open	true	slotN	0	clock	13341	want=0 cap=150 stored=0 lookAt=13934.160043199998 at=13364.160043299999 rank=1
+  	PannaCottaButter	2554
+  	CheesyPretzelButter	2788
+  	IceCupButter	11609
+  	IceCupButter	1709
+  rares	1	Stack 5 Cat Cafe butters or rarer 0/5
+
+#1798535217022 trashgame6o9 OK in 0.00s
+trashgame6o9	qlSlots	0	open	true	slotN	0	clock	276	want=0 cap=150 stored=0 lookAt=873.1681462000124 at=303.1681462999986 rank=1
+  	TornadoPotatoButter	14606
+  	CheesyPretzelButter	2304
+  rares	1	Stack 2 Sleepover butters or rarer 0/2
