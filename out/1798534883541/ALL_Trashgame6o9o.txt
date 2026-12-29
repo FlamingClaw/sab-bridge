@@ -1,0 +1,39 @@
+#1798534883541 FlamedYou2 OK in 0.00s
+FlamedYou2	v127	6/6	mode	best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | Derby waxes 6/20
+  	01:48:46 TEAM: gave CookieButter to Lightning_God121 (1 given)
+  	01:48:46 TEAM QUEST LANE: gave CookieButter to Lightning_God121 for my give quest
+  	01:50:47 TEAM: gave SpicyButter to PINKYSAYSG (2 given)
+  	01:50:47 TEAM QUEST LANE: gave SpicyButter to PINKYSAYSG for my give quest
+  	02:22:26 TEAM: gave FireNoodlesButter to o_oFlame3 (3 given)
+  	02:22:26 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+  	02:24:37 TEAM: gave FireNoodlesButter to o_oFlame3 (4 given)
+
+#1798534883541 Lightning_God121 OK in 0.00s
+Lightning_God121	v127	5/6	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 23/24 | quest butters: 1 waxing, 0 to find
+  	01:46:36 TEAM QUEST LANE: "Stack 2 Sleepover butters or rarer 0/2": 2 station(s) take a Sleepover butter when one comes by, all others stay on the Derby. Cost about 2842 Derby points
+
+#1798534883541 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	v127	5/6	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 12/24 | quest butters: 3 waxing, 0 to find
+  	01:48:26 TEAM QUEST LANE: "Stack 5 Cat Cafe butters or rarer 0/5": 5 station(s) take a Cat Cafe butter when one comes by, all others stay on the Derby. Cost about 6410 Derby points
+  	02:07:19 TEAM QUEST LANE: a quest butter landed but did not count
+  	02:52:15 TEAM QUEST LANE: a quest butter landed but did not count
+  	02:52:15 TEAM QUEST LANE: the last two butters did not count - no more of them until the reset
+  	02:55:24 TEAM QUEST LANE: a quest butter landed but did not count
+  	02:58:17 TEAM QUEST LANE: a quest butter landed but did not count
+  	03:00:57 TEAM QUEST LANE: a quest butter landed but did not count
+
+#1798534883541 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	v127	5/6	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 17/24 | quest butters: 1 waxing, 0 to find
+  	01:48:24 TEAM QUEST LANE: "Stack 5 Cat Cafe butters or rarer 0/5": 5 station(s) take a Cat Cafe butter when one comes by, all others stay on the Derby. Cost about 6410 Derby points
+  	02:39:20 TEAM QUEST LANE: holding CheesyPretzelButter for the next free station, rolling on
+  	02:45:48 TEAM QUEST LANE: holding PannaCottaButter for the next free station, rolling on
+  	02:56:26 TEAM QUEST LANE: a quest butter landed but did not count
+  	03:00:04 TEAM QUEST LANE: a quest butter landed but did not count
+  	03:00:04 TEAM QUEST LANE: the last two butters did not count - no more of them until the reset
+
+#1798534883541 o_oFlame3 OK in 0.00s
+o_oFlame3	v127	6/6	mode	farming here: rolling for firenoodles (1 of my stations free) | Derby waxes 10/15
+
+#1798534883541 trashgame6o9 OK in 0.00s
+trashgame6o9	v127	5/6	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 18/24 | quest butters: 2 waxing, 0 to find
+  	01:48:26 TEAM QUEST LANE: "Stack 2 Sleepover butters or rarer 0/2": 2 station(s) take a Sleepover butter when one comes by, all others stay on the Derby. Cost about 2842 Derby points
