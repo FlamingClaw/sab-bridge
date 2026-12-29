@@ -1,0 +1,20 @@
+#1798523803350 FlamedYou2 OK in 0.00s
+FlamedYou2	23:56:47	v122	tier	1	live	19/20	free	0/1	team	wax	placed	30	helps	37	bad	0	PetWaxSpeed	0	LongWax	0	social	0	MEM	1067
+ST	Blossom:849L3 Cookie:88L3 Cookie:903L3 Cookie:489L3 FireNoodles:2293L3 Dubai:1139L3 Cookie:216L3 FireNoodles:2276L3 Tanghulu:125L3 Tanghulu:35L3 Tanghulu:270L3 Cookie:303L3 FireNoodles:2367L3 Cookie:178L3 Spicy:3L3 Tanghulu:663L1 FireNoodles:21274L3 Spicy:327L3 Tanghulu:45L3 Gummy:457L3 Cookie:816L3 Gummy:126L3 Cookie:1110L3
+
+#1798523803350 Lightning_God121 OK in 0.00s
+Lightning_God121	23:56:47	v122	tier	1	live	23/24	free	0/1	team	farm	placed	31	helps	27	bad	0	PetWaxSpeed	0.2625	LongWax	0	social	0	MEM	1090
+ST	Spicy:166L3 Cookie:639L3 Cookie:761L3 Tanghulu:174L3 Tanghulu:475L3 Blossom:392L3 Cookie:272L3 Gummy:121L3 Blossom:87L3 Tanghulu:419L3 Dubai:246L3 Spicy:500L3 Blossom:201L3 Tanghulu:110L3 Spicy:275L3 Dubai:543L3 Spicy:170L3 Cookie:613L3 Cookie:279L3 Tanghulu:620L3 Cookie:600L3 Cookie:69L3 Tanghulu:19L3
+
+#1798523803350 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	23:56:48	v122	tier	1	live	23/24	free	0/2	team	farm	placed	34	helps	31	bad	0	PetWaxSpeed	0.2625	LongWax	0	social	0	MEM	1079
+ST	Dubai:681L3 Spicy:136L3 Blossom:243L3 Spicy:45L3 Spicy:566L3 Spicy:6L3 Cookie:109L3 Blossom:226L3 Cookie:85L3 Dubai:183L3 Spicy:215L3 Blossom:88L3 Spicy:7L3 Cookie:234L3 Dubai:655L3 Spicy:635L3 Cookie:44L3 Spicy:856L3 Tanghulu:104L3 Dubai:252L3 Tanghulu:58L3 Tanghulu:348L3
+
+#1798523803350 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	23:56:47	v122	tier	1	live	24/24	free	0/0	team	full	placed	39	helps	42	bad	0	PetWaxSpeed	0.2625	LongWax	0	social	0	MEM	743
+ST	Blossom:383L3 Spicy:155L3 Spicy:622L3 Cookie:242L3 Blossom:209L3 Cookie:132L3 Tanghulu:926L3 Cookie:273L3 Cookie:556L1 Tanghulu:201L3 Tanghulu:444L3 Spicy:264L3 Cookie:569L3 Blossom:533L3 Blossom:65L3 Cookie:577L3 Gummy:84L3 Cookie:144L3 Blossom:233L3 Dubai:196L3 Blossom:107L3 Dubai:215L3 Cookie:136L3 Tanghulu:322L3
+
+#1798523803350 o_oFlame3 OK in 0.00s
+o_oFlame3	23:56:47	v122	tier	1	live	13/14	free	3/4	team	wax	placed	17	helps	46	bad	0	PetWaxSpeed	0.2625	LongWax	0.35000000000000003	social	0	MEM	1517
+ST	Spicy:120L2 Dubai:205L2 Spicy:360L3 Blossom:296L3 Royal:302L3 Tanghulu:128L3 Cookie:290L3 Cookie:62L3 FireNoodles:1948L3 Blossom:16L3 Cookie:24L3 Spicy:476L2 Spicy:69L3 FireNoodles:8074L3 Cookie:30L3 FireNoodles:1261L3 Tanghulu:77L3 FireNoodles:1530L3 FireNoodles:2012L3 FireNoodles:2027L3
+AT	PourFull=false HasSquishy=true PourOwner=471277440 PourId=1b2276a47c8a Helpers=4893404409,720728579 PourEnd=1798523927.5783858 Unlocked=true PourLong=true
