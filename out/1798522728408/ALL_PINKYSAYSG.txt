@@ -1,0 +1,83 @@
+#1798522728408 FlamedYou2 OK in 300.53s
+FlamedYou2	n	286	rolls/min	29.5	pulls	153	helps given	56	calls	0	free avg	1.03	max	4	none free	39%	FN avg	4.0	min	4	dw	19/20	base	20	tier	1	team	farm
+free/5s	4432223210111100000121100110000000010001232221010012321101
+idle why	want=false=14s hold:Tanghulu=6s hold:Spicy=7s hold:Gummy=3s hold:Cookie=15s hold:Blossom=12s wanted on pad=98s hold:Dubai=11s rolling for one=128s
+held	20	CookieButter=8s BlossomButter=6s SpicyButter=3s TanghuluButter=6s DubaiButter=6s GummyButter=1s
+derby waxes placed	20	long	20	notlong	0	ended	17	with3+	17	less	0	avg s to 3 helps	17.9	of	19	left at place	517,517,517,518,518,518,518,699,699,699,699,700,700,883,884,1399,1399,1399,1399,1768	|	Cookie=6 Blossom=3 Spicy=3 Gummy=1 Dubai=4 Tanghulu=3
+mem	Internal=1064,LuaHeap=122,Instances=72,GraphicsTexture=113,Sounds=26,Gui=98,BaseParts=111,Signals=27	->	Internal=1065,LuaHeap=122,Instances=74,GraphicsTexture=113,Sounds=26,Gui=101,BaseParts=118,Signals=27	lua	62
+t	23:09:08 TEAM: closed the game's leftover panel AwayButterGui
+t	23:10:48 TEAM PRESENTS: opened 1 - $3.168N
+t	23:10:57 TEAM: gave FireNoodlesButter to o_oFlame3 (1 given)
+t	23:10:57 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+t	23:13:58 TEAM: the pad was stuck (pad: RoyalButter) - pulled the lever
+t	23:15:04 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+t	23:15:19 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+t	23:15:40 TEAM: gave FireNoodlesButter to o_oFlame3 (2 given)
+t	23:15:40 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+
+#1798522728408 Lightning_God121 OK in 300.86s
+Lightning_God121	n	285	rolls/min	27.7	pulls	146	helps given	47	calls	0	free avg	1.07	max	3	none free	23%	FN avg	0.0	min	0	dw	23/24	base	24	tier	1	team	wax
+free/5s	232222101101222111010001000010111122222101211111101210011
+idle why	want=false=25s hold:Tanghulu=9s hold:Spicy=15s hold:Gummy=7s hold:Cookie=16s hold:Dubai=4s hold:Blossom=7s wanted on pad=82s rolling for one=140s
+held	23	CookieButter=11s BlossomButter=4s SpicyButter=10s TanghuluButter=6s DubaiButter=2s GummyButter=3s
+derby waxes placed	23	long	23	notlong	0	ended	22	with3+	22	less	0	avg s to 3 helps	12.8	of	23	left at place	517,517,517,517,517,517,517,517,517,517,517,518,518,518,518,654,654,654,698,699,700,884,1036	|	Cookie=6 Blossom=3 Spicy=7 Gummy=2 Dubai=1 Tanghulu=4
+mem	Internal=1084,LuaHeap=129,Instances=75,GraphicsTexture=113,Sounds=27,Gui=100,BaseParts=122,Signals=27	->	Internal=1086,LuaHeap=123,Instances=70,GraphicsTexture=113,Sounds=26,Gui=98,BaseParts=111,Signals=26	lua	47
+t	23:02:11 TEAM: gave FireNoodlesButter to FlamedYou2 (1 given)
+t	23:02:11 TEAM ASK: answered PremiumCurry's ask for FireNoodlesButter (+25 Guild Points)
+t	23:05:18 TEAM: gave FireNoodlesButter to o_oFlame3 (2 given)
+t	23:05:18 TEAM: no free station here - passed FireNoodlesButter to o_oFlame3
+t	23:10:50 TEAM PRESENTS: opened 1 - $958.016Oc
+t	23:16:01 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+t	23:16:10 TEAM BOOST: potion:15:2 used: 2x Cash Potion is on! +15 min
+t	23:30:37 TEAM: the pad was stuck (pad: DubaiButter) - pulled the lever
+t	23:37:06 TEAM: the pad was stuck (pad: PurinButter) - pulled the lever
+
+#1798522728408 PINKYSAYSG OK in 300.33s
+PINKYSAYSG	n	285	rolls/min	29.4	pulls	150	helps given	71	calls	0	free avg	1.15	max	4	none free	31%	FN avg	0.0	min	0	dw	23/24	base	24	tier	1	team	wax
+free/5s	000011210121222333432111000000001012321111110000002222122
+idle why	want=false=16s hold:Tanghulu=22s hold:Dubai=4s wanted on pad=87s hold:Cookie=22s hold:Gummy=4s hold:Blossom=5s hold:Spicy=10s rolling for one=159s
+held	20	CookieButter=10s BlossomButter=3s SpicyButter=5s GummyButter=2s DubaiButter=2s TanghuluButter=11s
+derby waxes placed	20	long	20	notlong	0	ended	21	with3+	21	less	0	avg s to 3 helps	11.8	of	19	left at place	517,517,517,517,517,517,518,518,654,654,654,699,699,699,699,884,1036,1036,1037,1399	|	Cookie=6 Blossom=2 Spicy=4 Gummy=1 Dubai=1 Tanghulu=6
+mem	Internal=1081,LuaHeap=126,Instances=73,GraphicsTexture=111,Sounds=28,Gui=98,BaseParts=117,Signals=27	->	Internal=1079,LuaHeap=127,Instances=74,GraphicsTexture=111,Sounds=27,Gui=101,BaseParts=123,Signals=27	lua	50
+t	23:01:02 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+t	23:01:14 TEAM: claimed a Christmas pass bonus prize (potion)
+t	23:01:33 TEAM: closed the game's leftover panel AwayButterGui
+t	23:11:04 TEAM PRESENTS: opened 1 - Christmas Tree Butter
+t	23:12:09 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+t	23:15:14 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+t	23:16:00 TEAM BOOST: potion:15:2 used: 2x Cash Potion is on! +15 min
+t	23:31:10 TEAM BOOST: potion:30:2 used: 2x Cash Potion is on! +30 min
+t	23:34:22 TEAM: the pad was stuck (pad: IcecreamButter) - pulled the lever
+
+#1798522728408 Trashgame6o9o OK in 300.86s
+Trashgame6o9o	n	286	rolls/min	36.5	pulls	183	helps given	66	calls	0	free avg	0.65	max	3	none free	46%	FN avg	0.0	min	0	dw	23/24	base	24	tier	1	team	full
+free/5s	1110110110000010110010110100010011122321010121100111100001
+idle why	want=false=41s hold:Tanghulu=6s hold:Blossom=2s hold:Gummy=4s hold:Cookie=4s hold:Spicy=4s hold:Dubai=4s wanted on pad=30s rolling for one=90s
+held	13	CookieButter=2s BlossomButter=2s SpicyButter=2s GummyButter=2s DubaiButter=3s TanghuluButter=6s
+derby waxes placed	23	long	23	notlong	0	ended	22	with3+	22	less	0	avg s to 3 helps	17.7	of	23	left at place	336,517,517,517,517,517,518,518,518,654,654,654,654,654,655,698,699,699,883,884,1037,1309,1767	|	Cookie=4 Blossom=2 Spicy=3 Gummy=3 Dubai=5 Tanghulu=6
+mem	Internal=744,LuaHeap=125,Instances=60,GraphicsTexture=106,Sounds=30,Gui=88,BaseParts=103,Signals=22	->	Internal=743,LuaHeap=122,Instances=59,GraphicsTexture=106,Sounds=25,Gui=89,BaseParts=98,Signals=22	lua	44
+t	23:25:18 TEAM v121: Trashgame6o9o as alt
+t	23:25:18 TEAM REOPEN: back after 519 s (test)
+t	23:25:18 TEAM: wax speed weight in the farm team set to 2
+t	23:25:18 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+t	23:25:19 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+t	23:25:19 TEAM: gift reveal blocked (1 game listener(s) off)
+t	23:25:20 TEAM: prompt pop-ups off on this alt (3D is off)
+t	23:27:29 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798522728408 o_oFlame3 OK in 300.60s
+o_oFlame3	n	286	rolls/min	29.1	pulls	0	helps given	76	calls	0	free avg	2.88	max	7	none free	0%	FN avg	9.9	min	9	dw	12/12	base	12	tier	2	team	glaze
+free/5s	2233323322221112211111221222223244445657655555433333334323
+idle why	want=false=284s hold:Mochi=10s hold:Mozzarella=23s hold:Boba=22s wanted on pad=170s hold:Royal=16s hold:Icecream=19s hold:Matcha=44s hold:FireNoodles=10s rolling for one=227s
+held	18	MochiButter=4s BobaButter=5s MozzarellaButter=4s RoyalButter=3s FireNoodlesButter=4s IcecreamButter=4s MatchaButter=14s
+derby waxes placed	16	long	16	notlong	0	ended	15	with3+	15	less	0	avg s to 3 helps	3.5	of	16	left at place	265,354,442,442,442,442,442,442,443,443,443,443,478,597,597,597	|	Mochi=2 Boba=3 Mozzarella=2 *FireNoodles=2 Royal=2 Icecream=3 Matcha=4
+mem	Internal=1515,LuaHeap=132,Instances=98,GraphicsTexture=147,Sounds=58,Gui=115,BaseParts=151,Signals=34	->	Internal=1518,LuaHeap=133,Instances=101,GraphicsTexture=147,Sounds=58,Gui=119,BaseParts=153,Signals=35	lua	128
+t	23:19:55 TEAM HEALTH: trashgame6o9: not connected (last seen 6h01 ago) (+1 more)
+t	23:21:39 TEAM: Auto Roll was stuck (pad: RoyalButter) - pulled the lever
+t	23:22:41 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+t	23:26:57 TEAM HEALTH: trashgame6o9: not connected (last seen 6h08 ago)
+t	23:32:20 TEAM DERBY: trying Legendary butters again
+t	23:32:32 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+t	23:33:37 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+t	23:34:20 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+t	23:41:39 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
