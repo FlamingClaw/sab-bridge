@@ -1,0 +1,27 @@
+#1798521166475 FlamedYou2 OK in 0.00s
+FlamedYou2	slots	3	worn	Eagle, StarWhale, PolarBear
+   own	Elephant x24, PolarBear x1, Snail x9, Swan x1
+   	GuildPetGifts=socialLuck|4|PINKYSAYSG|Goldfish
+socialW GuildUpWax=0.06 PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=284453 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":840,"ageSeconds":30 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=39600 WaxStations=24 WaxingCount=24
+
+#1798521166475 Lightning_God121 OK in 0.00s
+Lightning_God121	slots	3	worn	Eagle, StarWhale, PolarBear
+   own	Elephant x10, PolarBear x1, Snail x12, Swan x1
+   	GuildPetGifts=socialLuck|4|PINKYSAYSG|Goldfish
+socialW GuildUpWax=0.06 PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=287331 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":360,"ageSeconds":28 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=24 WaxingCount=23
+
+#1798521166475 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	slots	3	worn	Goldfish, StarWhale, PolarBear
+   own	PolarBear x1, Snail x4, Swan x1
+   	GuildPetGifts=socialWax|0.35000000000000003|Dee|Elepha GuildUpWax=0.06 PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=289241 PetRollSpeed=0.6 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PetsData={"pets":[{"growBase":390,"ageSeconds":25 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=24 WaxingCount=24
+
+#1798521166475 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	slots	3	worn	Goat, Goat, Triceratops
+   own	Elephant x14, PolarBear x1, Snail x7, Swan x1
+   	GuildPetGifts=socialLuck|4|PINKYSAYSG|Goldfish
+socialW GuildUpWax=0.06 PetCratePulls=9 PetDiscoverSpace=40 PetEquipBought=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Exotic,Cosmic PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=289588 PetRollSpeed=0 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0 PetWishCredits=0 PetsData={"pets":[{"growBase":480,"ageSeconds":24 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=24 WaxingCount=23
+
+#1798521166475 o_oFlame3 OK in 0.00s
+o_oFlame3	slots	6	worn	Elephant
+   own	Elephant x1, PolarBear x1, Snail x19, Swan x1
+   	FastWax=true GuildUpWax=0.06 PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=0 PetFollow=Away PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1 PetIndexRows=Common,Rare,Epic,Legendary,Mythic,Exotic PetInventory100=true PetInventory50=true PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetPullCount=405126 PetRollSpeed=0 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0 PetWishCredits=0 PetsData={"pets":[{"growBase":128700,"ageSeconds" SocialAfk=true SuperFastWax=true WaxHelpOff=false WaxHelpWasOff=false WaxStations=24 WaxingCount=0
