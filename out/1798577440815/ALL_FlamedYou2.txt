@@ -1,0 +1,134 @@
+#1798577440815 FlamedYou2 OK in 0.00s
+@@	FlamedYou2	now	14:50:44	1798577444	v129	pid	8316	up	4805	run	true	srv	private	job	f0b36fa8	closer	true	armed	true	gb	6	memReal	2978.7374534606934	msg	
+R closed	29-12:25:37	back	29-12:26:09	why	disconnected	hist	29-12:25:37
+L	13:30:39 TEAM v129: FlamedYou2 as alt
+L	13:30:39 TEAM: wax speed weight in the farm team set to 2
+log lines	16	matched	2
+
+#1798577440815 Lightning_God121 OK in 0.00s
+@@	Lightning_God121	now	14:50:45	1798577445	v129	pid	27696	up	4804	run	true	srv	private	job	f0b36fa8	closer	true	armed	true	gb	6	memReal	2871.2603187561035	msg	
+R closed	29-13:29:50	back	29-13:30:41	why	6.0 GB of memory	hist	29-13:29:50
+L	13:30:41 TEAM v129: Lightning_God121 as alt
+L	13:30:41 TEAM REOPEN: back after 51 s (6.0 GB of memory)
+log lines	9	matched	2
+
+#1798577440815 PINKYSAYSG OK in 0.00s
+@@	PINKYSAYSG	now	14:50:45	1798577445	v129	pid	5728	up	4568	run	true	srv	private	job	f0b36fa8	closer	true	armed	true	gb	6	memReal	2804.3845710754395	msg	
+R closed	29-13:33:41	back	29-13:34:36	why	6.0 GB of memory	hist	29-01:06:58 29-01:18:49 29-13:33:41
+L	13:34:36 TEAM v129: PINKYSAYSG as alt
+L	13:34:36 TEAM REOPEN: back after 55 s (6.0 GB of memory)
+log lines	8	matched	2
+
+#1798577440815 Trashgame6o9o OK in 0.00s
+@@	Trashgame6o9o	now	14:50:45	1798577445	v129	pid	20408	up	4593	run	true	srv	private	job	f0b36fa8	closer	true	armed	true	gb	6	memReal	2498.9134635925293	msg	
+R closed	29-10:52:52	back	29-10:53:41	why	the server stopped answering (teleport failed)	hist	28-23:16:39 29-10:52:52
+L	13:34:11 TEAM v129: Trashgame6o9o as alt
+L	13:34:12 TEAM: wax speed weight in the farm team set to 2
+log lines	8	matched	2
+
+#1798577440815 o_oFlame3 OK in 0.01s
+@@	o_oFlame3	now	14:50:45	1798577445	v129	pid	26312	up	4806	run	true	srv	private	job	f0b36fa8	closer	true	armed	true	gb	6	memReal	4526.534130096436	msg	
+R closed	29-12:23:40	back	29-12:24:18	why	6.0 GB of memory	hist	29-03:02:11 29-05:15:45 29-07:29:04 29-09:29:39 29-12:23:40
+L	13:43:15 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+L	13:44:06 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+log lines	80	matched	2
+FILES	alive_20408.txt alive_26312.txt alive_27356.txt alive_27696.txt alive_5728.txt alive_8316.txt boot_12720.txt boot_14020.txt boot_15096.txt boot_16444.txt boot_16692.txt boot_18264.txt boot_20408.txt boot_22124.txt boot_22632.txt boot_23236.txt boot_23668.txt boot_23784.txt boot_2
+FILES2	496.txt boot_26312.txt boot_27356.txt boot_27696.txt boot_28192.txt boot_28708.txt boot_28720.txt boot_28984.txt boot_3304.txt boot_5728.txt boot_8084.txt boot_8316.txt early_trashgame6o9.txt helper.txt log.txt look.txt
+== SAB/closer/helper.txt len 17
+  t=1798577441
+  v=1
+== SAB/closer/look.txt len 736
+  pid=5728 acct=PINKYSAYSG age=4565 window=yes udp=7 tcp=9 priv=3967 ws=654 parent=Real.exe state=ok ours=yes alive_age=8
+  pid=8316 acct=FlamedYou2 age=4792 window=yes udp=7 tcp=9 priv=4092 ws=616 parent=Real.exe state=ok ours=yes alive_age=5
+  pid=20408 acct=Trashgame6o9o age=4786 window=yes udp=1 tcp=10 priv=3589 ws=618 parent=Real.exe state=ok ours=yes alive_age=3
+  pid=26312 acct=o_oFlame3 age=4789 window=yes udp=7 tcp=9 priv=6018 ws=768 parent=Real.exe state=ok ours=yes alive_age=4
+  pid=27356 acct=trashgame6o9 age=6172 window=yes udp=7 tcp=9 priv=4920 ws=767 parent=Real.exe state=ok ours=yes alive_age=7
+  pid=27696 acct=Lightning_God121 age=4795 window=yes udp=7 tcp=10 priv=4052 ws=637 parent=Real.exe state=ok ours=yes alive_age=2
+== SAB/closer/log.txt len 10877
+  =parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798550975 (2026-12-29 13:29:35 UTC) window pid 8084: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798550975 (2026-12-29 13:29:35 UTC) window pid 15096: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798550975 (2026-12-29 13:29:35 UTC) window pid 2496: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798550995 (2026-12-29 13:29:55 UTC) window pid 2496: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798550995 (2026-12-29 13:29:55 UTC) window pid 3304: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798550995 (2026-12-29 13:29:55 UTC) window pid 23668: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798551017 (2026-12-29 13:30:17 UTC) window pid 8084: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798551017 (2026-12-29 13:30:17 UTC) window pid 15096: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798551017 (2026-12-29 13:30:17 UTC) window pid 28192: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798551017 (2026-12-29 13:30:17 UTC) window pid 23668: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798558194 (2026-12-29 15:29:54 UTC) closed o_oFlame3 (pid 3304), asked by the farm: 6.0 GB of memory
+  t=1798558212 (2026-12-29 15:30:12 UTC) window pid 23236: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798558233 (2026-12-29 15:30:33 UTC) window pid 23236: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798559386 (2026-12-29 15:49:46 UTC) window pid 16444: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798559386 (2026-12-29 15:49:46 UTC) window pid 28720: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798559406 (2026-12-29 15:50:06 UTC) window pid 16444: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798559406 (2026-12-29 15:50:06 UTC) window pid 28720: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798563174 (2026-12-29 16:52:54 UTC) closed Trashgame6o9o (pid 8084), asked by the farm: the server stopped answering (teleport failed)
+  t=1798563185 (2026-12-29 16:53:05 UTC) window pid 14020: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798563226 (2026-12-29 16:53:46 UTC) window pid 14020: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798568633 (2026-12-29 18:23:53 UTC) closed o_oFlame3 (pid 16444), asked by the farm: 6.0 GB of memory
+  t=1798568657 (2026-12-29 18:24:17 UTC) window pid 22124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798568678 (2026-12-29 18:24:38 UTC) window pid 22124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798568739 (2026-12-29 18:25:39 UTC) closed FlamedYou2 (pid 28720), asked by the farm: disconnected
+  t=1798568759 (2026-12-29 18:25:59 UTC) window pid 18264: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798568780 (2026-12-29 18:26:20 UTC) window pid 18264: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798571228 (2026-12-29 19:07:08 UTC) closed trashgame6o9 (pid 15096), asked by the farm: 6.0 GB of memory
+  t=1798571238 (2026-12-29 19:07:18 UTC) window pid 27356: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798571279 (2026-12-29 19:07:59 UTC) window pid 27356: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798572605 (2026-12-29 19:30:05 UTC) closed Lightning_God121 (pid 2496), asked by the farm: 6.0 GB of memory
+  t=1798572615 (2026-12-29 19:30:15 UTC) window pid 27696: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798572636 (2026-12-29 19:30:36 UTC) window pid 26312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798572636 (2026-12-29 19:30:36 UTC) window pid 8316: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798572636 (2026-12-29 19:30:36 UTC) window pid 20408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798572657 (2026-12-29 19:30:57 UTC) window pid 26312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798572657 (2026-12-29 19:30:57 UTC) window pid 8316: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798572657 (2026-12-29 19:30:57 UTC) window pid 27696: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798572834 (2026-12-29 19:33:54 UTC) closed PINKYSAYSG (pid 28192), asked by the farm: 6.0 GB of memory
+  t=1798572860 (2026-12-29 19:34:20 UTC) window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+  t=1798572860 (2026-12-29 19:34:20 UTC) window pid 20408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+  t=1798572881 (2026-12-29 19:34:41 UTC) window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+== SAB/closer/unattached.txt none
+== SAB/unattached.txt none
+== SAB/team_reopen.txt len 9
+  on=1 gb=6
+== SAB/going_offline.txt len 25
+  t=1798351361 by=o_oFlame3
+F alive_20408.txt: pid=20408 acct=Trashgame6o9o t=1798577435 state=ok 
+F alive_26312.txt: pid=26312 acct=o_oFlame3 t=1798577444 state=ok 
+F alive_27356.txt: pid=27356 acct=trashgame6o9 t=1798577442 state=ok 
+F alive_27696.txt: pid=27696 acct=Lightning_God121 t=1798577436 state=ok 
+F alive_5728.txt: pid=5728 acct=PINKYSAYSG t=1798577441 state=ok 
+F alive_8316.txt: pid=8316 acct=FlamedYou2 t=1798577444 state=ok 
+F boot_12720.txt: pid=12720 t=1798542689 
+F boot_14020.txt: pid=14020 t=1798563194 
+F boot_15096.txt: pid=15096 t=1798559374 
+F boot_16444.txt: pid=16444 t=1798559391 
+F boot_16692.txt: pid=16692 t=1798534957 
+F boot_18264.txt: pid=18264 t=1798568762 
+F boot_20408.txt: pid=20408 t=1798572825 
+F boot_22124.txt: pid=22124 t=1798568655 
+F boot_22632.txt: pid=22632 t=1798542979 
+F boot_23236.txt: pid=23236 t=1798558216 
+F boot_23668.txt: pid=23668 t=1798550993 
+F boot_23784.txt: pid=23784 t=1798534968 
+F boot_2496.txt: pid=2496 t=1798559374 
+F boot_26312.txt: pid=26312 t=1798572636 
+F boot_27356.txt: pid=27356 t=1798571252 
+F boot_27696.txt: pid=27696 t=1798572630 
+F boot_28192.txt: pid=28192 t=1798559373 
+F boot_28708.txt: pid=28708 t=1798542684 
+F boot_28720.txt: pid=28720 t=1798559392 
+F boot_28984.txt: pid=28984 t=1798542722 
+F boot_3304.txt: pid=3304 t=1798550978 
+F boot_5728.txt: pid=5728 t=1798572855 
+F boot_8084.txt: pid=8084 t=1798550987 
+F boot_8316.txt: pid=8316 t=1798572633 
+F early_trashgame6o9.txt: 1798542699
+
+#1798577440815 trashgame6o9 OK in 0.00s
+@@	trashgame6o9	now	14:50:46	1798577446	v129	pid	27356	up	6176	run	true	srv	private	job	f0b36fa8	closer	true	armed	true	gb	6	memReal	3447.181652069092	msg	
+R closed	29-13:06:53	back	29-13:07:49	why	6.0 GB of memory	hist	29-13:06:53
+L	13:07:49 TEAM v129: trashgame6o9 as alt
+L	13:07:49 TEAM REOPEN: back after 56 s (6.0 GB of memory)
+L	13:33:53 TEAM REOPEN: PINKYSAYSG has left the game, its window is closed now
+log lines	16	matched	3
