@@ -1,0 +1,300 @@
+#1798523645909 FlamedYou2 OK in 100.06s
+FlamedYou2	zapFirst	false	rolls/min	31.2	ping	50	fps	15
+1.07 PAD TanghuluButter want
+3.40 TRIG Buy@1(0.2)
+3.53 HAND TanghuluButter
+3.80 TRIG Place Squishy@9(0.0)
+5.07 TRIG Place Squishy@9(0.0)
+5.20 HAND nil
+33.60 PAD CookieButter want
+36.00 TRIG Buy@1(0.2)
+36.07 HAND CookieButter
+36.34 TRIG Place Squishy@15(0.0)
+37.60 TRIG Place Squishy@15(0.0)
+37.73 HAND nil
+57.47 PAD CookieButter want
+59.80 TRIG Buy@1(0.2)
+59.94 HAND CookieButter
+60.27 TRIG Place Squishy@7(0.0)
+61.53 TRIG Place Squishy@7(0.0)
+61.67 HAND nil
+65.00 PAD CookieButter want
+67.35 TRIG Buy@1(0.2)
+67.53 HAND CookieButter
+67.80 TRIG Place Squishy@24(0.0)
+69.00 TRIG Place Squishy@24(0.0)
+69.13 HAND nil
+82.20 PAD DubaiButter want
+86.07 TRIG Buy@1(0.2)
+86.13 HAND DubaiButter
+86.40 TRIG Place Squishy@2(0.0)
+87.67 TRIG Place Squishy@2(0.0)
+87.81 HAND nil
+94.28 PAD TanghuluButter want
+96.60 TRIG Buy@1(0.2)
+96.67 HAND TanghuluButter
+96.93 TRIG Place Squishy@12(0.0)
+98.13 TRIG Place Squishy@12(0.0)
+98.27 HAND nil
+LOG
+L	23:54:14 BOUGHT Tanghulu Butter for $0 via zap
+L	23:54:16 WAXED Tanghulu Butter #194 at 9 via hold
+L	23:54:43 ROLL CookieButter [Legendary] = TARGET
+L	23:54:47 BOUGHT Cookie Butter for $0 via zap
+L	23:54:48 WAXED Cookie Butter #195 at 15 via hold
+L	23:55:07 ROLL CookieButter [Legendary] = TARGET
+L	23:55:11 BOUGHT Cookie Butter for $0 via zap
+L	23:55:12 WAXED Cookie Butter #196 at 7 via hold
+L	23:55:15 ROLL CookieButter [Legendary] = TARGET
+L	23:55:18 BOUGHT Cookie Butter for $0 via zap
+L	23:55:20 WAXED Cookie Butter #197 at 24 via hold
+L	23:55:37 BOUGHT Dubai Butter for $0 via zap
+L	23:55:38 WAXED Dubai Butter #198 at 2 via hold
+L	23:55:47 BOUGHT Tanghulu Butter for $0 via zap
+L	23:55:49 WAXED Tanghulu Butter #199 at 12 via hold
+MEM	23:55:51	1065
+
+#1798523645909 Lightning_God121 OK in 100.06s
+Lightning_God121	zapFirst	false	rolls/min	36.0	ping	47	fps	15
+15.53 PAD TanghuluButter want
+17.86 TRIG Buy@3(0.2)
+17.93 HAND TanghuluButter
+18.20 TRIG Place Squishy@15(0.0)
+19.46 TRIG Place Squishy@15(0.0)
+19.60 HAND nil
+22.93 PAD GummyButter want
+25.27 TRIG Buy@3(0.2)
+25.40 HAND GummyButter
+25.66 TRIG Place Squishy@9(0.0)
+26.87 TRIG Place Squishy@9(0.0)
+27.00 HAND nil
+59.33 PAD SpicyButter want
+61.68 TRIG Buy@3(0.2)
+61.80 HAND SpicyButter
+62.07 TRIG Place Squishy@1(0.0)
+63.28 TRIG Place Squishy@1(0.0)
+63.48 HAND nil
+65.47 PAD TanghuluButter want
+67.87 TRIG Buy@3(0.2)
+68.00 HAND TanghuluButter
+68.27 TRIG Place Squishy@3(0.0)
+69.47 TRIG Place Squishy@3(0.0)
+69.60 HAND nil
+LOG
+L	23:54:23 ROLL TanghuluButter [Legendary] = TARGET
+L	23:54:26 BOUGHT Tanghulu Butter for $0 via zap
+L	23:54:28 WAXED Tanghulu Butter #239 at 15 via hold
+L	23:54:30 ROLL GummyButter [Legendary] = TARGET
+L	23:54:34 BOUGHT Gummy Butter for $0 via zap
+L	23:54:35 WAXED Gummy Butter #240 at 9 via hold
+L	23:55:07 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:10 BOUGHT Spicy Butter for $0 via zap
+L	23:55:12 WAXED Spicy Butter #241 at 1 via hold
+L	23:55:13 ROLL TanghuluButter [Legendary] = TARGET
+L	23:55:16 BOUGHT Tanghulu Butter for $0 via zap
+L	23:55:18 WAXED Tanghulu Butter #242 at 3 via hold
+MEM	23:55:48	1088
+
+#1798523645909 PINKYSAYSG OK in 100.07s
+PINKYSAYSG	zapFirst	false	rolls/min	36.0	ping	54	fps	15
+8.40 PAD TanghuluButter want
+10.73 TRIG Buy@4(0.2)
+10.87 HAND TanghuluButter
+11.13 TRIG Place Squishy@21(0.0)
+12.40 TRIG Place Squishy@21(0.0)
+12.53 HAND nil
+34.00 PAD SpicyButter want
+36.33 TRIG Buy@4(0.2)
+36.40 HAND SpicyButter
+36.67 TRIG Place Squishy@6(0.0)
+37.93 TRIG Place Squishy@6(0.0)
+38.07 HAND nil
+49.40 PAD SpicyButter want
+51.80 TRIG Buy@4(0.2)
+51.94 HAND SpicyButter
+52.20 TRIG Place Squishy@20(0.0)
+53.47 TRIG Place Squishy@20(0.0)
+53.60 HAND nil
+72.40 PAD DubaiButter want
+74.60 TRIG Buy@4(0.2)
+74.73 HAND DubaiButter
+75.00 TRIG Place Squishy@12(0.0)
+76.27 TRIG Place Squishy@12(0.0)
+76.40 HAND nil
+LOG
+L	23:54:16 ROLL TanghuluButter [Legendary] = TARGET
+L	23:54:19 BOUGHT Tanghulu Butter for $0 via zap
+L	23:54:21 WAXED Tanghulu Butter #236 at 21 via hold
+L	23:54:45 BOUGHT Spicy Butter for $0 via zap
+L	23:54:47 WAXED Spicy Butter #237 at 6 via hold
+L	23:54:57 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:01 BOUGHT Spicy Butter for $0 via zap
+L	23:55:02 WAXED Spicy Butter #238 at 20 via hold
+L	23:55:20 ROLL DubaiButter [Legendary] = TARGET
+L	23:55:23 BOUGHT Dubai Butter for $0 via zap
+L	23:55:25 WAXED Dubai Butter #239 at 12 via hold
+MEM	23:55:49	1083
+
+#1798523645909 Trashgame6o9o OK in 100.07s
+Trashgame6o9o	zapFirst	false	rolls/min	35.4	ping	52	fps	15
+10.19 PAD BlossomButter want
+11.00 TRIG Buy@5(0.2)
+11.13 HAND BlossomButter
+11.40 TRIG Place Squishy@17(0.0)
+12.67 TRIG Place Squishy@17(0.0)
+12.80 HAND nil
+29.53 PAD CookieButter want
+30.33 hold+ Buy@5(0.2)
+30.46 TRIG Buy@5(0.2)
+30.60 HAND CookieButter
+30.93 TRIG Place Squishy@6(0.0)
+32.33 TRIG Place Squishy@6(0.0)
+32.46 HAND nil
+34.53 PAD CookieButter want
+35.20 TRIG Buy@5(0.2)
+35.33 HAND CookieButter
+35.60 TRIG Place Squishy@19(0.0)
+36.80 TRIG Place Squishy@19(0.0)
+36.94 HAND nil
+41.73 PAD CookieButter want
+42.54 hold+ Buy@5(0.2)
+42.67 TRIG Buy@5(0.2)
+42.80 HAND CookieButter
+43.13 TRIG Place Squishy@14(0.0)
+43.26 HAND nil
+48.07 PAD SpicyButter want
+48.80 hold+ Buy@5(0.2)
+48.93 TRIG Buy@5(0.2)
+49.06 HAND SpicyButter
+49.41 TRIG Place Squishy@23(0.0)
+50.79 TRIG Place Squishy@23(0.0)
+50.86 HAND nil
+87.06 PAD TanghuluButter want
+87.73 TRIG Buy@5(0.2)
+87.87 HAND TanghuluButter
+88.13 TRIG Place Squishy@2(0.0)
+88.20 HAND nil
+93.40 PAD BlossomButter want
+94.19 TRIG Buy@5(0.2)
+94.34 HAND BlossomButter
+94.66 TRIG Place Squishy@1(0.0)
+94.73 HAND nil
+97.39 PAD DubaiButter want
+98.20 TRIG Buy@5(0.2)
+98.33 HAND DubaiButter
+98.60 TRIG Place Squishy@18(0.0)
+99.80 TRIG Place Squishy@18(0.0)
+99.93 HAND nil
+LOG
+L	23:54:20 ROLL BlossomButter [Legendary] = TARGET
+L	23:54:22 BOUGHT Blossom Butter for $0 via zap
+L	23:54:23 WAXED Blossom Butter #134 at 17 via hold
+L	23:54:39 ROLL CookieButter [Legendary] = TARGET
+L	23:54:41 BOUGHT Cookie Butter for $0 via hold
+L	23:54:43 WAXED Cookie Butter #135 at 6 via zap
+L	23:54:44 ROLL CookieButter [Legendary] = TARGET
+L	23:54:46 BOUGHT Cookie Butter for $0 via zap
+L	23:54:48 WAXED Cookie Butter #136 at 19 via hold
+L	23:54:51 ROLL CookieButter [Legendary] = TARGET
+L	23:54:53 BOUGHT Cookie Butter for $0 via hold
+L	23:54:54 WAXED Cookie Butter #137 at 14 via hold
+L	23:54:58 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:00 BOUGHT Spicy Butter for $0 via hold
+L	23:55:01 WAXED Spicy Butter #138 at 23 via zap
+L	23:55:37 ROLL TanghuluButter [Legendary] = TARGET
+L	23:55:38 BOUGHT Tanghulu Butter for $0 via zap
+L	23:55:39 WAXED Tanghulu Butter #139 at 2 via zap
+L	23:55:43 ROLL BlossomButter [Legendary] = TARGET
+L	23:55:45 BOUGHT Blossom Butter for $0 via zap
+L	23:55:45 WAXED Blossom Butter #140 at 1 via zap
+L	23:55:47 ROLL DubaiButter [Legendary] = TARGET
+L	23:55:49 BOUGHT Dubai Butter for $0 via zap
+L	23:55:51 WAXED Dubai Butter #141 at 18 via hold
+MEM	23:55:51	745
+
+#1798523645909 o_oFlame3 OK in 100.07s
+o_oFlame3	zapFirst	false	rolls/min	10.8	ping	53	fps	15
+3.20 PAD SpicyButter want
+20.47 TRIG Place Squishy@6(0.0)
+21.73 TRIG Place Squishy@6(0.0)
+21.87 HAND nil
+24.60 TRIG Buy@2(0.2)
+24.74 HAND SpicyButter
+25.00 TRIG Place Squishy@12(0.0)
+26.20 TRIG Place Squishy@12(0.0)
+26.33 HAND nil
+27.67 PAD SpicyButter want
+30.20 TRIG Buy@2(0.2)
+30.33 HAND SpicyButter
+36.40 PAD BlossomButter want
+45.61 TRIG Place Squishy@4(0.0)
+46.87 TRIG Place Squishy@4(0.0)
+47.00 HAND nil
+49.67 TRIG Buy@2(0.2)
+49.80 HAND BlossomButter
+50.07 TRIG Place Squishy@10(0.0)
+51.27 TRIG Place Squishy@10(0.0)
+51.40 HAND nil
+52.54 PAD CookieButter want
+55.21 TRIG Buy@2(0.2)
+55.33 HAND CookieButter
+55.60 TRIG Place Squishy@11(0.0)
+56.87 TRIG Place Squishy@11(0.0)
+57.00 HAND nil
+57.87 PAD CookieButter want
+60.61 TRIG Buy@2(0.2)
+60.73 HAND CookieButter
+61.00 TRIG Place Squishy@16(0.0)
+62.21 TRIG Place Squishy@16(0.0)
+62.29 HAND nil
+76.20 PAD SpicyButter want
+78.87 TRIG Buy@2(0.2)
+79.00 HAND SpicyButter
+79.27 TRIG Place Squishy@1(0.0)
+80.53 TRIG Place Squishy@1(0.0)
+80.60 HAND nil
+81.40 PAD SpicyButter want
+84.00 TRIG Buy@2(0.2)
+84.07 HAND SpicyButter
+84.33 TRIG Place Squishy@13(0.0)
+85.54 TRIG Place Squishy@13(0.0)
+85.60 HAND nil
+86.54 PAD CookieButter want
+89.13 TRIG Buy@2(0.2)
+89.27 HAND CookieButter
+89.55 TRIG Place Squishy@8(0.0)
+90.81 TRIG Place Squishy@8(0.0)
+90.93 HAND nil
+91.33 PAD SpicyButter want
+93.88 TRIG Buy@2(0.2)
+94.00 HAND SpicyButter
+94.27 TRIG Place Squishy@14(0.0)
+95.54 TRIG Place Squishy@14(0.0)
+95.67 HAND nil
+99.26 PAD TanghuluButter want
+LOG
+L	23:54:10 ROLL SpicyButter [Legendary] = TARGET
+L	23:54:30 WAXED Spicy Butter #199 at 6 via hold
+L	23:54:33 BOUGHT Spicy Butter for $0 via zap
+L	23:54:34 ROLL SpicyButter [Legendary] = TARGET
+L	23:54:35 WAXED Spicy Butter #200 at 12 via hold
+L	23:54:39 BOUGHT Spicy Butter for $0 via zap
+L	23:54:43 ROLL BlossomButter [Legendary] = TARGET
+L	23:54:55 WAXED Spicy Butter #201 at 4 via hold
+L	23:54:58 BOUGHT Blossom Butter for $0 via zap
+L	23:54:59 ROLL CookieButter [Legendary] = TARGET
+L	23:55:00 WAXED Blossom Butter #202 at 10 via hold
+L	23:55:04 BOUGHT Cookie Butter for $0 via zap
+L	23:55:04 ROLL CookieButter [Legendary] = TARGET
+L	23:55:05 WAXED Cookie Butter #203 at 11 via hold
+L	23:55:09 BOUGHT Cookie Butter for $0 via zap
+L	23:55:11 WAXED Cookie Butter #204 at 16 via hold
+L	23:55:23 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:27 BOUGHT Spicy Butter for $0 via zap
+L	23:55:28 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:29 WAXED Spicy Butter #205 at 1 via hold
+L	23:55:32 BOUGHT Spicy Butter for $0 via zap
+L	23:55:33 ROLL CookieButter [Legendary] = TARGET
+L	23:55:34 WAXED Spicy Butter #206 at 13 via hold
+L	23:55:38 ROLL SpicyButter [Legendary] = TARGET
+MEM	23:55:48	1517
