@@ -1,4 +1,7 @@
---id:1798528173273
---to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,trashgame6o9,Trashgame6o9o
-local T=getgenv().SAB_TEAM local C=T.clan print(B.me,C.done.."/"..C.n,"rareRar",tostring(C.rareRar),"giveRar",tostring(C.giveRar)) for k,v in pairs(C.left) do print("   left",k,v) end for _,t in ipairs(C.texts) do print("   ",t) end
-if T.role=="main" then local SI=require(game.ReplicatedStorage.Modules.SquishyInfo) SI=SI.Squishies or SI local L={} for n,v in pairs(SI) do if type(v)=="table" and v.rarity and v.waxDuration then L[v.rarity]=L[v.rarity] or {} table.insert(L[v.rarity],n..":"..v.waxDuration) end end for _,r in ipairs({"Legendary","Mythic","Picnic","Night Market","Bakery","Sleepover","Carnival","Cat Cafe","Snack Run","Limited"}) do if L[r] then print(r,table.concat(L[r]," ")) end end end
+--id:1798528221391
+--to:o_oFlame3
+if getgenv().SAB_TEAM.role~="main" then return end
+local ok,b=pcall(readfile,"SAB/closer/look.txt") print(b)
+local live={} for _,f in ipairs(listfiles("SAB/closer")) do local pid=tostring(f):match("alive_(%d+)%.txt") if pid then local t=tonumber(readfile(f):match("t=(%d+)") or 0) if os.time()-t<60 then live[pid]=true end end end
+for pid,age,udp in tostring(b):gmatch("pid=(%d+) acct=%S+ age=(%d+) window=%S+ udp=(%S+)") do if not live[pid] and udp=="0" then writefile("SAB/closer/close_"..pid..".txt",("pid=%s\nacct=PINKYSAYSG\nt=%d\nwhy=kicked: server is full\n"):format(pid,os.time())) print("asked to close",pid) end end
+task.wait(8) print(tostring(readfile("SAB/closer/log.txt")):sub(-420))
