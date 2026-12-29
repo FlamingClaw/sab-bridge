@@ -797,3 +797,8 @@ User: Real's account groups take a private server link and Real relaunches a cli
 - trashgame6o9's window died by itself ~03:02 (nothing in the helper's log); Real had it back at once.
 - Quest lane: a station that read empty for a moment in the lag was taken for a landing (68,000 points on the books, lane stopped). v128: gone = 25 s away, no id paid twice, no stack place needed (Tornado Potato landed on a full stack and counted, PINKYSAYSG 1/5; Lightning_God121 done). Books reset by hand on PINKYSAYSG, Trashgame6o9o, trashgame6o9.
 - 03:26:41: Dawg 2,284,288 (3rd), BXLeir183 2,588,627, Midnight Meadows 2,356,730.
+
+## Dec 29 08:30 - morning check: all six fine, no further checks scheduled
+- Night without gaps in the health reports. Main closed itself at 6.0 GB 05:15:59 and 07:29:17 (back after 35 s). trashgame6o9 was sent away (server full) 05:11:39 and retried by altboot. At 07:29, with the main's second closing, ALL six windows were new ones (only the main's is in the helper's log; cause unknown, Real?), all farming again within about a minute, same server.
+- Guild quests 6/6 on five, Trashgame6o9o 5/6 (rare 4/5): the quest lane works.
+- 08:31:30: Dawg 2,683,181 (2nd), BXLeir183 2,774,142, Midnight Meadows 2,538,737. Since 03:26: we 1,309/min, BXLeir183 609/min.
