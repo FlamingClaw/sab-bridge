@@ -1,7 +1,6 @@
---id:1798523782670
---to:o_oFlame3
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-print(B.me,os.date("%H:%M:%S"),"tier",T.dw.tier,"live",T.dw.live,"n",T.dw.n,"base",tostring(T.dw.base),"tierUp ago",T.dw.tierUp and math.floor(os.clock()-T.dw.tierUp),"free",table.concat({T.freeStations()},"/"),"mode",tostring(T.mode):sub(1,120))
-for i,t in ipairs(T.DW_TIERS) do print("tier",i,t.rar,t.secs) end
-for i=1,#S.logAll do print("L",tostring(S.logAll[i]):sub(1,120)) end
-for i=math.max(1,#T.log-12),#T.log do print("t",tostring(T.log[i]):sub(1,170)) end
+--id:1798523803350
+--to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
+local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer local e,r=T.freeStations()
+print(B.me,os.date("%H:%M:%S"),"v"..T.version,"tier",T.dw.tier,"live",T.dw.live.."/"..T.dw.n,"free",e.."/"..r,"team",tostring(S.TM.cur),"placed",T.dw.placed,"helps",T.dw.helped,"bad",T.dw.bad,"PetWaxSpeed",tostring(LP:GetAttribute("PetWaxSpeed")),"LongWax",tostring(LP:GetAttribute("PetLongWax")),"social",tostring(LP:GetAttribute("PetSocialWax")),"MEM",math.floor(game:GetService("Stats"):GetMemoryUsageMbForTag(Enum.DeveloperMemoryTag.Internal)))
+local now=workspace:GetServerTimeNow() local o={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local k=0 for _ in tostring(st:GetAttribute("Helpers") or ""):gmatch("%d+") do k=k+1 end o[#o+1]=(T.waxName(st) or "?"):gsub("Butter$","")..":"..math.floor((st:GetAttribute("PourEnd") or 0)-now)..(st:GetAttribute("PourLong") and "L" or "s")..k end end print("ST",table.concat(o," "))
+if B.me=="o_oFlame3" then local a={} for k,v in pairs(S.S.plot.WaxStations:GetChildren()[1]:GetAttributes()) do a[#a+1]=k.."="..tostring(v) end print("AT",table.concat(a," ")) end
