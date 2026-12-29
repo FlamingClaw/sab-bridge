@@ -1,4 +1,4 @@
---id:1798521535251
+--id:1798521613882
 --to:Trashgame6o9o
 local T = getgenv().SAB_TEAM
 local r = T.reopenRead(T.me)
