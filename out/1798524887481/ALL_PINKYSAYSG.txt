@@ -1,0 +1,5 @@
+#1798524887481 Lightning_God121 OK in 0.00s
+Lightning_God121	churn	nil	team	122	bought	12	zap=12	placed	12	hold=12	missed	0	mem	nil
+
+#1798524887481 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	churn	nil	team	123	bought	12	zap=12	placed	12	hold=12	missed	0	mem	place=false,buy=true
