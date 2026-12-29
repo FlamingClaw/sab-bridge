@@ -1,0 +1,6 @@
+#1798527935997 trashgame6o9 ERROR in 0.00s
+ERROR: cmd1798527935997:3: attempt to index nil with 'loadedAt'
+loadstring:471
+cmd1798527935997:3
+loadstring:471
+loadstring:471 function runCmd
