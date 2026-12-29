@@ -1,0 +1,84 @@
+#1798523850725 o_oFlame3 OK in 60.47s
+##	o_oFlame3	v	122	dw.on	true	share	true	n	14	base	12	why	share until Jan 08 19:00	msg	14 of 14 stations wax Legendary | 21 waxed, 58 helps | share until Jan 08 19:00	seen	43	ids	43	err	nil	dm	false	hook	true	cur	farm	want	farm	finished	28	tier	1	paused	false	mode	farming here: rolling for firenoodles (3 of my stations free) | Derby waxes 14/14
+  	1	SpicyButter	derby	true	id known	true	left	46
+  	6	DubaiButter	derby	true	id known	true	left	58
+  	4	SpicyButter	derby	true	id known	true	left	225
+  	5	BlossomButter	derby	true	id known	true	left	177
+  	3	RoyalButter	derby	false	id known	true	left	182
+  	2	TanghuluButter	derby	true	id known	true	left	53
+  	7	CookieButter	derby	true	id known	true	left	173
+  	8	CookieButter	derby	true	id known	true	left	4
+  	9	FireNoodlesButter	derby	false	id known	true	left	1797
+  	10	CookieButter	derby	true	id known	true	left	83
+  	11	CookieButter	derby	true	id known	true	left	141
+  	12	CookieButter	derby	true	id known	true	left	64
+  	13	SpicyButter	derby	true	id known	true	left	311
+  	14	SpicyButter	derby	true	id known	true	left	9
+  	15	FireNoodlesButter	derby	false	id known	true	left	7593
+  	16	BlossomButter	derby	true	id known	true	left	199
+  	17	FireNoodlesButter	derby	false	id known	true	left	1147
+  	18	TanghuluButter	derby	true	id known	true	left	15
+  	19	FireNoodlesButter	derby	false	id known	true	left	1401
+  	22	FireNoodlesButter	derby	false	id known	true	left	1857
+  	24	FireNoodlesButter	derby	false	id known	true	left	1872
+   stored	DubaiButter|Choco	1
+   stored	DubaiButter|	1
+   stored	IcecreamButter|	1
+   stored	FrostedAnimalCookieButter|Choco	1
+   stored	FunnelCakeButter|Brûlée	1
+   stored	BobaButter|Choco	1
+   stored	CottonCandyButter|	1
+   stored	DinoNuggetButter|Golden	1
+   stored	FunnelCakeButter|Choco	1
+   stored	MooncakeButter|Choco	1
+   stored	PannaCottaButter|Golden	1
+   stored	CookieButter|Choco	1
+   stored	KiwiButter|	1
+   stored	FruitPopButter|	1
+   stored	DinoNuggetButter|	1
+   stored	CookieButter|	1
+   stored	MatchaButter|	1
+   stored	MozzarellaButter|Choco	1
+   stored	MooncakeButter|Brûlée	1
+   stored	MatchaButter|Golden	1
+   stored	GummyButter|	1
+   stored	FruityCerealButter|Choco	1
+   stored	IcecreamButter|Golden	1
+   stored	MochiButter|	1
+   stored	CookieButter|Golden	1
+   stored	RoyalButter|	1
+   stored	CottonCandyButter|Choco	1
+   stored	DubaiButter|Golden	1
+   stored	GuavaButter|	1
+   stored	MooncakeButter|Golden	1
+   stored	SpicyButter|Golden	1
+   stored	MozzarellaButter|Golden	1
+   stored	BobaButter|Golden	1
+   stored	TanghuluButter|Golden	1
+   stored	TanghuluButter|	1
+   stored	RainbowBeltButter|	1
+   stored	IcecreamButter|Choco	1
+   stored	GummyButter|Golden	1
+   stored	MochiButter|Golden	1
+   stored	SmoresButter|	1
+   stored	BlossomButter|Choco	1
+   stored	MatchaButter|Choco	1
+   stored	CottonCandyButter|Golden	1
+   stored	FireNoodlesButter|	1
+   stored	FunnelCakeButter|Golden	1
+   stored	BlossomButter|Brûlée	1
+   stored	RoyalButter|Choco	1
+   stored	RoyalButter|Golden	1
+   stored	BlossomButter|	1
+   stored	SpicyButter|	1
+   stored	FrostedAnimalCookieButter|	1
+   stored	MozzarellaButter|	1
+   stored	BobaButter|	1
+   entry	refund=100000000000 name=KeyboardButter perSecond=1.1578095703124985e+28 id=1 limited=true glaze=Choco
+   60 s:	wax	17
+   60 s:	farm	39.5
+   23:56:00 team: glaze - station 23 finishes soon
+   23:56:11 wax done on station 23: Fire Noodles Butter, no glaze (stack 150/150)
+   23:56:22 team: glaze - station 2 finishes soon
+   23:56:34 wax done on station 2: Icecream Butter, no glaze (stack 150/150)
+   23:57:32 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
