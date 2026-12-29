@@ -1,0 +1,8 @@
+#1798521890892 FlamedYou2 OK in 0.00s
+27	MessageBox(table) SAB_KILL(function) get_executor_name(function) get_executor_version(function) get_pid(function) get_process_identifier(function) getexecutorname(function) getexecutorversion(function) getpid(function) getprocessidentifier(function) identify_executor(function) identifyexecutor(function) is_executor_closure(function) is_executor_function(function) is_executor_thread(function) isexecutorclosure(function) isexecutorfunction(function) isexecutorthread(function) iswindowactive(function) key_click(function) key_press(function) key_release(function) keyclick(function) keypress(function) keyrelease(function) keytap(function) messagebox(function)
+Real 3.5.2
+crypt	lz4compress generatebytes generatekey encrypt lz4 base64 base64_decode crc32 hmac lz4decompress base64decode random base64encode hash decrypt zstddecompress base64_encode zstdcompress
+debug	dumpheap getconstant getproto setmemorycategory profileend profilebegin isvalidlevel traceback getreg getstack getcallstack set_info loadmodule getupvalues getupvalue getmemorycategory resetmemorycategory setupvalue getconstants getinfo dumpcodesize setstack setinfo tracerefs dumprefs validlevel getprotos setconstant getregistry info
+cache	replace iscached invalidate
+WebSocket	connect Connect
+genv	503
