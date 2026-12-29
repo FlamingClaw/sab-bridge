@@ -1,0 +1,39 @@
+#1798522407554 FlamedYou2 OK in 0.00s
+FlamedYou2	23:33:31	v121	run	true	n	20	live	20	free	0/0	held	nil	best	nil	stack	147/151	placed	114	helps	339	err	nil	Blossom=1 Cookie=6 Dubai=2 FireNoodles=4 Gummy=1 Spicy=5 Tanghulu=5
+   	20 of 20 stations wax Legendary | 114 waxed, 339 helps | share until Jan 08 19:00	|	best only: firenoodles (my stack is full of them: 151/150, none waxed here), no campfire | Derby waxes 20/20
+    	23:15:40 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+    	23:15:40 TEAM: gave FireNoodlesButter to o_oFlame3 (2 given)
+    	23:15:19 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+    	23:15:04 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+
+#1798522407554 Lightning_God121 OK in 0.00s
+Lightning_God121	23:33:31	v121	run	true	n	24	live	22	free	0/3	held	CookieButter	best	nil	stack	150/150	placed	143	helps	427	err	nil	Blossom=2 Cookie=6 Dubai=4 Spicy=4 Tanghulu=5
+   	22 of 24 stations wax Legendary | 143 waxed, 427 helps | share until Jan 08 19:00	|	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 22/24
+    	23:30:37 TEAM: the pad was stuck (pad: DubaiButter) - pulled the lever
+    	23:16:10 TEAM BOOST: potion:15:2 used: 2x Cash Potion is on! +15 min
+    	23:16:01 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+    	23:10:50 TEAM PRESENTS: opened 1 - $958.016Oc
+
+#1798522407554 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	23:33:32	v121	run	true	n	24	live	21	free	0/3	held	nil	best	nil	stack	150/150	placed	152	helps	456	err	nil	Blossom=2 Cookie=8 Dubai=3 Gummy=2 Spicy=3 Tanghulu=3
+   	21 of 24 stations wax Legendary | 152 waxed, 456 helps | share until Jan 08 19:00	|	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 21/24
+    	23:31:10 TEAM BOOST: potion:30:2 used: 2x Cash Potion is on! +30 min
+    	23:16:00 TEAM BOOST: potion:15:2 used: 2x Cash Potion is on! +15 min
+    	23:15:14 TEAM DICE: 1 free roll(s) on Santa's board, 0 left
+    	23:12:09 TEAM LIMITED: gave ChristmasTreeButter to the main (o_oFlame3)
+
+#1798522407554 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	23:33:31	v121	run	true	n	24	live	24	free	0/0	held	nil	best	nil	stack	150/150	placed	49	helps	133	err	nil	Blossom=1 Cookie=7 Dubai=2 Gummy=3 Spicy=4 Tanghulu=7
+   	24 of 24 stations wax Legendary | 49 waxed, 133 helps | share until Jan 08 19:00	|	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 24/24
+    	23:27:29 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+    	23:25:20 TEAM: prompt pop-ups off on this alt (3D is off)
+    	23:25:19 TEAM: gift reveal blocked (1 game listener(s) off)
+    	23:25:19 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+
+#1798522407554 o_oFlame3 OK in 0.00s
+o_oFlame3	23:33:32	v121	run	true	n	12	live	11	free	0/0	held	nil	best	nil	stack	150/162	placed	120	helps	354	err	nil	CottonCandy=1 FireNoodles=12 Icecream=2 Matcha=2 Mozzarella=1 Royal=3 Spicy=2 Tanghulu=1
+   	11 of 12 stations wax Legendary | 120 waxed, 354 helps | share until Jan 08 19:00	|	rolling, all my stations are busy | Derby waxes 11/12
+    	23:32:32 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+    	23:32:20 TEAM DERBY: trying Legendary butters again
+    	23:26:57 TEAM HEALTH: trashgame6o9: not connected (last seen 6h08 ago)
+    	23:22:41 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
