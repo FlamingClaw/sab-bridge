@@ -1,0 +1,173 @@
+#1798523500311 FlamedYou2 OK in 0.00s
+FlamedYou2	23:51:44	n	95	best	firenoodles	seenTotal	1487	FN on pad	9	full	true	shareAll	false	findsShort	false	fx idle/extra	0/0	uptime min	51
+taker	nil	nil
+peer	Lightning_God121	alt	free	0	fill	150/150	holding	CookieButter
+peer	o_oFlame3	main	free	1	fill	156/150	holding	
+peer	PINKYSAYSG	alt	free	0	fill	150/150	holding	
+peer	Trashgame6o9o	alt	free	0	fill	150/150	holding	
+KINDS	12x HELPED Dee's wax (station #) ; 11x HELPED Spiked's wax (station #) ; 11x HELPED Axilomary's wax (station #) ; 10x team: wax - placing a butter ; 7x team: full - every station is busy ; 4x BOUGHT Tanghulu Butter for $# via zap ; 4x WAXED Tanghulu Butter ## at # via hold ; 3x ROLL TanghuluButter [Legendary] = TARGET ; 3x team: farm ; 3x ROLL SpicyButter [Legendary] = TARGET ; 2x WAXED Spicy Butter ## at # via hold ; 2x BOUGHT Spicy Butter for $# via zap ; 2x BOUGHT Cookie Butter for $# via zap ; 2x COLLECTED (CollectorPart) +$#.#Oc ; 2x HELPED PINKYSAYSG's wax (station #) ; 2x Snack Run Crate is waiting on your stand ; 2x ROLL CookieButter [Legendary] = TARGET ; 1x ROLL DubaiButter [Legendary] = TARGET ; 1x BOUGHT Gummy Butter for $# via zap ; 1x help refused for Axilomary's wax: This wax has lots of help  ; 1x WAXED Cookie Butter ## at # via hold ; 1x help refused for Dee's wax: This wax has lots of help alread ; 1x WAXED Dubai Butter ## at # via hold ; 1x BOUGHT Fire Noodles Butter for $#.#Oc via zap ; 1x WAXED Cookie Butter ## at # via zap ; 1x WAXED Gummy Butter ## at # via hold ; 1x BOUGHT Dubai Butter for $# via zap ; 1x ROLL FireNoodlesButter [Snack Run] = TARGET ; 1x TEAM: gave FireNoodlesButter to o_oFlame# (# given) ; 1x TEAM: every station busy - bought FireNoodlesButter off the 
+L	23:51:06 HELPED Spiked's wax (station 23)
+L	23:51:09 HELPED Axilomary's wax (station 9)
+L	23:51:11 ROLL TanghuluButter [Legendary] = TARGET
+L	23:51:12 HELPED Dee's wax (station 4)
+L	23:51:12 team: wax - placing a butter
+L	23:51:14 BOUGHT Tanghulu Butter for $0 via zap
+L	23:51:16 WAXED Tanghulu Butter #181 at 24 via hold
+L	23:51:16 team: full - every station is busy
+L	23:51:16 HELPED Dee's wax (station 10)
+L	23:51:19 HELPED Axilomary's wax (station 3)
+L	23:51:22 HELPED Spiked's wax (station 12)
+L	23:51:25 HELPED Dee's wax (station 22)
+L	23:51:27 HELPED Spiked's wax (station 9)
+L	23:51:31 ROLL FireNoodlesButter [Snack Run] = TARGET
+L	23:51:34 BOUGHT Fire Noodles Butter for $48.83Oc via zap
+L	23:51:35 ROLL CookieButter [Legendary] = TARGET
+L	23:51:36 TEAM: gave FireNoodlesButter to o_oFlame3 (3 given)
+L	23:51:36 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+L	23:51:37 team: wax - placing a butter
+L	23:51:38 BOUGHT Cookie Butter for $0 via zap
+L	23:51:38 WAXED Cookie Butter #182 at 2 via zap
+L	23:51:38 team: farm
+L	23:51:44 ROLL SpicyButter [Legendary] = TARGET
+E	23:48:19 help refused for Axilomary's wax: This wax has lots of help already!
+E	23:49:47 help refused for Dee's wax: This wax has lots of help already!
+stats file	nil	dmem	1066
+
+#1798523500311 Lightning_God121 OK in 0.00s
+Lightning_God121	23:51:44	n	88	best	firenoodles	seenTotal	1311	FN on pad	12	full	true	shareAll	true	findsShort	false	fx idle/extra	0/0	uptime min	51
+taker	o_oFlame3	1
+peer	FlamedYou2	alt	free	0	fill	151/150	holding	
+peer	o_oFlame3	main	free	1	fill	156/150	holding	
+peer	PINKYSAYSG	alt	free	0	fill	150/150	holding	
+peer	Trashgame6o9o	alt	free	0	fill	150/150	holding	
+KINDS	12x team: wax - placing a butter ; 11x HELPED Dee's wax (station #) ; 9x team: full - every station is busy ; 6x HELPED PremiumCurry's wax (station #) ; 6x HELPED PINKYSAYSG's wax (station #) ; 5x HELPED Spiked's wax (station #) ; 4x ROLL TanghuluButter [Legendary] = TARGET ; 3x BOUGHT Spicy Butter for $# via zap ; 3x BOUGHT Cookie Butter for $# via zap ; 3x WAXED Cookie Butter ## at # via hold ; 3x BOUGHT Tanghulu Butter for $# via zap ; 3x WAXED Spicy Butter ## at # via hold ; 3x WAXED Tanghulu Butter ## at # via hold ; 3x ROLL SpicyButter [Legendary] = TARGET ; 3x ROLL CookieButter [Legendary] = TARGET ; 2x Snack Run Crate is waiting on your stand ; 2x team: farm ; 1x COLLECTED (CollectorPart) +$#.#Oc ; 1x BOUGHT Blossom Butter for $# via zap ; 1x ROLL DubaiButter [Legendary] = TARGET ; 1x BOUGHT Dubai Butter for $# via zap ; 1x WAXED Blossom Butter ## at # via hold ; 1x WAXED Dubai Butter ## at # via hold ; 1x TEAM: the pad was stuck (pad: TanghuluButter) - pulled the l
+L	23:51:10 ROLL SpicyButter [Legendary] = TARGET
+L	23:51:12 team: wax - placing a butter
+L	23:51:14 BOUGHT Spicy Butter for $0 via zap
+L	23:51:15 WAXED Spicy Butter #228 at 3 via hold
+L	23:51:16 team: full - every station is busy
+L	23:51:16 HELPED Dee's wax (station 10)
+L	23:51:17 Snack Run Crate is waiting on your stand
+L	23:51:19 HELPED Spiked's wax (station 9)
+L	23:51:21 HELPED PremiumCurry's wax (station 24)
+L	23:51:24 HELPED Dee's wax (station 22)
+L	23:51:26 ROLL CookieButter [Legendary] = TARGET
+L	23:51:27 HELPED PremiumCurry's wax (station 15)
+L	23:51:27 team: wax - placing a butter
+L	23:51:29 BOUGHT Cookie Butter for $0 via zap
+L	23:51:31 WAXED Cookie Butter #229 at 22 via hold
+L	23:51:31 team: farm
+L	23:51:37 ROLL CookieButter [Legendary] = TARGET
+L	23:51:38 team: wax - placing a butter
+L	23:51:40 BOUGHT Cookie Butter for $0 via zap
+L	23:51:42 WAXED Cookie Butter #230 at 19 via hold
+L	23:51:42 team: farm
+L	23:51:43 ROLL TanghuluButter [Legendary] = TARGET
+L	23:51:44 team: wax - placing a butter
+stats file	nil	dmem	1088
+
+#1798523500311 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	23:51:44	n	86	best	firenoodles	seenTotal	1361	FN on pad	7	full	true	shareAll	true	findsShort	false	fx idle/extra	0/0	uptime min	51
+taker	o_oFlame3	1
+peer	FlamedYou2	alt	free	0	fill	151/150	holding	
+peer	Lightning_God121	alt	free	0	fill	150/150	holding	CookieButter
+peer	o_oFlame3	main	free	1	fill	156/150	holding	
+peer	Trashgame6o9o	alt	free	0	fill	150/150	holding	
+KINDS	12x HELPED Spiked's wax (station #) ; 10x HELPED Axilomary's wax (station #) ; 10x HELPED Dee's wax (station #) ; 8x team: wax - placing a butter ; 5x team: farm ; 4x team: full - every station is busy ; 4x WAXED Spicy Butter ## at # via hold ; 4x BOUGHT Spicy Butter for $# via zap ; 3x help refused for Dee's wax: This wax has lots of help alread ; 2x Sleepover Crate is waiting on your stand ; 2x ROLL SpicyButter [Legendary] = TARGET ; 2x BOUGHT Cookie Butter for $# via zap ; 2x WAXED Cookie Butter ## at # via hold ; 2x HELPED PremiumCurry's wax (station #) ; 2x ROLL TanghuluButter [Legendary] = TARGET ; 2x BOUGHT Tanghulu Butter for $# via zap ; 2x ROLL CookieButter [Legendary] = TARGET ; 2x WAXED Tanghulu Butter ## at # via hold ; 2x help refused for Axilomary's wax: This wax has lots of help  ; 1x BOUGHT Gummy Butter for $# via zap ; 1x ROLL GummyButter [Legendary] = TARGET ; 1x help refused for PremiumCurry's wax: This wax has lots of he ; 1x Sleepover Crate is not ticked - leaving it to the game ; 1x WAXED Gummy Butter ## at # via hold ; 1x COLLECTED (CollectorPart) +$#.#Oc
+L	23:50:51 BOUGHT Tanghulu Butter for $0 via zap
+L	23:50:53 WAXED Tanghulu Butter #223 at 20 via hold
+L	23:50:53 team: full - every station is busy
+L	23:50:54 help refused for Dee's wax: This wax has lots of help already!
+L	23:50:56 HELPED Spiked's wax (station 19)
+L	23:50:58 ROLL SpicyButter [Legendary] = TARGET
+L	23:50:59 HELPED Axilomary's wax (station 1)
+L	23:51:00 team: wax - placing a butter
+L	23:51:02 BOUGHT Spicy Butter for $0 via zap
+L	23:51:04 WAXED Spicy Butter #224 at 3 via hold
+L	23:51:04 team: full - every station is busy
+L	23:51:04 HELPED Axilomary's wax (station 17)
+L	23:51:07 HELPED Spiked's wax (station 10)
+L	23:51:10 HELPED Spiked's wax (station 23)
+L	23:51:13 HELPED Dee's wax (station 4)
+L	23:51:15 HELPED Spiked's wax (station 9)
+L	23:51:18 HELPED Dee's wax (station 10)
+L	23:51:21 HELPED Axilomary's wax (station 3)
+L	23:51:23 HELPED Dee's wax (station 22)
+L	23:51:26 HELPED Spiked's wax (station 12)
+L	23:51:29 HELPED PremiumCurry's wax (station 24)
+L	23:51:32 HELPED Axilomary's wax (station 22)
+L	23:51:37 Sleepover Crate is waiting on your stand
+E	23:49:26 help refused for Dee's wax: This wax has lots of help already!
+E	23:49:28 help refused for Axilomary's wax: This wax has lots of help already!
+E	23:49:43 help refused for PremiumCurry's wax: This wax has lots of help already!
+E	23:50:06 help refused for Axilomary's wax: This wax has lots of help already!
+E	23:50:27 help refused for Dee's wax: This wax has lots of help already!
+E	23:50:54 help refused for Dee's wax: This wax has lots of help already!
+stats file	nil	dmem	1081
+
+#1798523500311 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	23:51:44	n	81	best	firenoodles	seenTotal	945	FN on pad	4	full	true	shareAll	true	findsShort	false	fx idle/extra	0/0	uptime min	26
+taker	o_oFlame3	1
+peer	FlamedYou2	alt	free	0	fill	151/150	holding	
+peer	Lightning_God121	alt	free	0	fill	150/150	holding	CookieButter
+peer	o_oFlame3	main	free	1	fill	156/150	holding	
+peer	PINKYSAYSG	alt	free	0	fill	150/150	holding	
+KINDS	11x HELPED Dee's wax (station #) ; 10x team: wax - placing a butter ; 6x HELPED Axilomary's wax (station #) ; 6x team: full - every station is busy ; 5x ROLL CookieButter [Legendary] = TARGET ; 5x HELPED PINKYSAYSG's wax (station #) ; 4x HELPED PremiumCurry's wax (station #) ; 4x team: farm ; 3x ROLL BlossomButter [Legendary] = TARGET ; 2x BOUGHT Blossom Butter for $# via zap ; 2x BOUGHT Cookie Butter for $# via hold ; 2x WAXED Cookie Butter ## at # via zap ; 2x BOUGHT Cookie Butter for $# via zap ; 2x WAXED Blossom Butter ## at # via hold ; 2x WAXED Cookie Butter ## at # via hold ; 1x WAXED Spicy Butter ## at # via zap ; 1x ROLL SpicyButter [Legendary] = TARGET ; 1x BOUGHT Gummy Butter for $# via zap ; 1x WAXED Tanghulu Butter ## at # via zap ; 1x WAXED Blossom Butter ## at # via zap ; 1x Snack Run Crate is waiting on your stand ; 1x WAXED Gummy Butter ## at # via zap ; 1x BOUGHT Spicy Butter for $# via zap ; 1x BOUGHT Tanghulu Butter for $# via zap ; 1x BOUGHT Blossom Butter for $# via hold ; 1x Sleepover Crate is waiting on your stand ; 1x ROLL TanghuluButter [Legendary] = TARGET ; 1x INDEX: Dubai Butter (Golden) is in your Index now ; 1x ROLL GummyButter [Legendary] = TARGET ; 1x COLLECTED (CollectorPart) +$#.#Oc
+L	23:51:02 HELPED PremiumCurry's wax (station 15)
+L	23:51:04 HELPED PINKYSAYSG's wax (station 3)
+L	23:51:07 HELPED PremiumCurry's wax (station 7)
+L	23:51:10 HELPED Axilomary's wax (station 17)
+L	23:51:10 ROLL CookieButter [Legendary] = TARGET
+L	23:51:12 team: wax - placing a butter
+L	23:51:12 BOUGHT Cookie Butter for $0 via zap
+L	23:51:13 WAXED Cookie Butter #123 at 9 via zap
+L	23:51:13 team: full - every station is busy
+L	23:51:13 HELPED Dee's wax (station 4)
+L	23:51:15 ROLL CookieButter [Legendary] = TARGET
+L	23:51:16 team: wax - placing a butter
+L	23:51:17 BOUGHT Cookie Butter for $0 via zap
+L	23:51:18 WAXED Cookie Butter #124 at 12 via hold
+L	23:51:19 team: full - every station is busy
+L	23:51:31 COLLECTED (CollectorPart) +$74.09Oc
+L	23:51:33 Snack Run Crate is waiting on your stand
+L	23:51:41 ROLL BlossomButter [Legendary] = TARGET
+L	23:51:43 team: wax - placing a butter
+L	23:51:43 BOUGHT Blossom Butter for $0 via hold
+L	23:51:44 WAXED Blossom Butter #125 at 2 via hold
+L	23:51:44 team: farm
+L	23:51:44 ROLL CookieButter [Legendary] = TARGET
+stats file	nil	dmem	746
+
+#1798523500311 o_oFlame3 OK in 0.00s
+o_oFlame3	23:51:44	n	98	best	firenoodles	seenTotal	0	FN on pad	nil	full	nil	shareAll	false	findsShort	true	fx idle/extra	4/1	uptime min	51
+taker	nil	nil
+peer	FlamedYou2	alt	free	0	fill	151/150	holding	
+peer	Lightning_God121	alt	free	0	fill	150/150	holding	CookieButter
+peer	PINKYSAYSG	alt	free	0	fill	150/150	holding	
+peer	Trashgame6o9o	alt	free	0	fill	150/150	holding	
+KINDS	13x team: farm ; 12x team: wax - placing a butter ; 9x HELPED Spiked's wax (station #) ; 7x HELPED Axilomary's wax (station #) ; 5x HELPED PremiumCurry's wax (station #) ; 4x HELPED PINKYSAYSG's wax (station #) ; 3x WAXED Fire Noodles Butter ## at # via hold ; 3x ROLL IcecreamButter [Mythic] = TARGET ; 3x auto roll now stops on # butters and # crates ; 3x BOUGHT Mochi Butter for $# via zap ; 3x WAXED Mochi Butter ## at # via hold ; 3x BOUGHT Icecream Butter for $# via zap ; 2x ROLL BobaButter [Mythic] = TARGET ; 2x ROLL FireNoodlesButter [Snack Run] = TARGET ; 2x BOUGHT Boba Butter for $# via zap ; 2x wax done on station #: Fire Noodles Butter, no glaze (stack  ; 2x team: glaze - station # finishes soon ; 2x ROLL MochiButter [Mythic] = TARGET ; 2x WAXED Boba Butter ## at # via hold ; 2x WAXED Icecream Butter ## at # via hold ; 2x BOUGHT Fire Noodles Butter for $#.#Oc via zap ; 1x BOUGHT Mozzarella Butter for $# via zap ; 1x OPENED Snack Run Crate -> Ice Cup Butter (no window) ; 1x SOLD Ice Cup Butter ; 1x help refused for Spiked's wax: This wax has lots of help alr ; 1x Snack Run Crate is waiting on your stand ; 1x ROLL MozzarellaButter [Mythic] = TARGET ; 1x WAXED Icecream Butter ## at # via zap ; 1x GIFT from PremiumCurry: FireNoodlesButter - it will not be w ; 1x WAXED Mozzarella Butter ## at # via hold ; 1x INDEX: Fire Noodles Butter (Golden) is in your Index now ; 1x INDEX: Matcha Butter (Choco) is in your Index now ; 1x TEAM: Auto Roll was stuck (stopped) - pulled the l
+L	23:51:10 team: farm
+L	23:51:11 HELPED PremiumCurry's wax (station 7)
+L	23:51:12 team: wax - placing a butter
+L	23:51:14 BOUGHT Icecream Butter for $0 via zap
+L	23:51:15 WAXED Icecream Butter #192 at 10 via hold
+L	23:51:16 team: farm
+L	23:51:16 auto roll now stops on 1 butters and 1 crates
+L	23:51:16 HELPED Axilomary's wax (station 3)
+L	23:51:17 ROLL FireNoodlesButter [Snack Run] = TARGET
+L	23:51:18 HELPED PINKYSAYSG's wax (station 3)
+L	23:51:18 team: wax - placing a butter
+L	23:51:21 BOUGHT Fire Noodles Butter for $48.83Oc via zap
+L	23:51:22 WAXED Fire Noodles Butter #193 at 22 via hold
+L	23:51:22 team: farm
+L	23:51:23 HELPED PremiumCurry's wax (station 24)
+L	23:51:24 HELPED PremiumCurry's wax (station 15)
+L	23:51:26 HELPED Spiked's wax (station 12)
+L	23:51:28 help refused for Spiked's wax: This wax has lots of help already!
+L	23:51:30 HELPED PINKYSAYSG's wax (station 6)
+L	23:51:37 GIFT from PremiumCurry: FireNoodlesButter - it will not be waxed
+L	23:51:37 team: wax - placing a butter
+L	23:51:38 WAXED Fire Noodles Butter #194 at 24 via hold
+L	23:51:38 team: farm
+E	23:51:28 help refused for Spiked's wax: This wax has lots of help already!
+stats file	nil	dmem	1516
