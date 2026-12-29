@@ -1,0 +1,7 @@
+#1798554663472 o_oFlame3 OK in 0.00s
+995 (2026-12-29 13:29:55 UTC) window pid 3304: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798550995 (2026-12-29 13:29:55 UTC) window pid 23668: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798551017 (2026-12-29 13:30:17 UTC) window pid 8084: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798551017 (2026-12-29 13:30:17 UTC) window pid 15096: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798551017 (2026-12-29 13:30:17 UTC) window pid 28192: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798551017 (2026-12-29 13:30:17 UTC) window pid 23668: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
