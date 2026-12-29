@@ -1,0 +1,112 @@
+#1798577548428 FlamedYou2 OK in 0.00s
+@@	FlamedYou2	1798577554	14:52:34	up	4915	memReal	2918.658504486084	unattachedAt	nil
+
+#1798577548428 Lightning_God121 OK in 0.00s
+@@	Lightning_God121	1798577552	14:52:32	up	4911	memReal	2979.8202171325684	unattachedAt	nil
+
+#1798577548428 PINKYSAYSG OK in 0.00s
+@@	PINKYSAYSG	1798577552	14:52:32	up	4676	memReal	2801.4070777893066	unattachedAt	nil
+
+#1798577548428 Trashgame6o9o OK in 0.00s
+@@	Trashgame6o9o	1798577553	14:52:33	up	4701	memReal	2509.371982574463	unattachedAt	nil
+
+#1798577548428 o_oFlame3 OK in 0.00s
+@@	o_oFlame3	1798577552	14:52:32	up	4913	memReal	4671.011569976807	unattachedAt	nil
+pid=5728 acct=PINKYSAYSG age=4687 window=yes udp=7 tcp=8 priv=4022 ws=574 parent=Real.exe state=ok ours=yes alive_age=9
+pid=8316 acct=FlamedYou2 age=4913 window=yes udp=7 tcp=10 priv=4107 ws=529 parent=Real.exe state=ok ours=yes alive_age=6
+pid=20408 acct=Trashgame6o9o age=4907 window=yes udp=1 tcp=10 priv=3620 ws=530 parent=Real.exe state=ok ours=yes alive_age=4
+pid=26312 acct=o_oFlame3 age=4910 window=yes udp=7 tcp=9 priv=6079 ws=701 parent=Real.exe state=ok ours=yes alive_age=5
+pid=27356 acct=trashgame6o9 age=6293 window=yes udp=7 tcp=8 priv=4930 ws=609 parent=Real.exe state=ok ours=yes alive_age=8
+pid=27696 acct=Lightning_God121 age=4916 window=yes udp=7 tcp=8 priv=4089 ws=555 parent=Real.exe state=ok ours=yes alive_age=4
+
+H SAB HEALTH t=1798577472 Tue 14:51 by o_oFlame3 team v129
+H 6 of 6 connected, 0 problem(s)
+H account          $/s    best   wax GP   2x Dby/h  FPS   MB
+H o_oFlame3      174Oc 161/150 23/24  0   b0 16.7K   15  679
+H FlamedYou2     4.6Oc 153/150 24/24  0   b0   14K   15  525
+H Lightning_God 1.33Oc 150/150 24/24  0   b0 13.9K   15  512
+H trashgame6o9  1.34Oc 150/150 24/24  0   b0 13.7K   15  643
+H PINKYSAYSG    1.28Oc 150/150 24/24  0   b0 14.4K   15  521
+H Trashgame6o9o  669Sp 150/150 24/24  0   b0   14K   15  477
+H o_oFlame3: farming here: rolling for firenoodles (1 of my stations free) | Derby waxes 12/12 | last 24h: income x0.917, +1 best (+0 glazed), guild XP 1524/h
+H FlamedYou2: best only: firenoodles (my stack is full of them: 153/150, none waxed here), no campfire | | last 16h: income x1.39, +6 best (+8 glazed), guild XP 1395/h
+H Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1, +0 best (+0 glazed), guild XP 1525/h
+H trashgame6o9: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1, +0 best (+0 glazed), guild XP 1528/h
+H PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1, +0 best (+0 glazed), guild XP 1521/h
+H Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 24h: income x1, +0 best (+0 glazed), guild XP 1521/h
+H in 9m: campfire + Cozy Night (1.5x Roll Luck)
+H in 3h08: daily reset
+H in 28h08: admin show + game update: the servers restart, the accounts reopen by themselves
+H in 3d5h: Derby week ends
+H in 3d9h: Christmas pass quests end
+H in 3d17h: last claims of the Christmas pass
+D	SAB/stats	FlamedYou2.csv
+D	SAB/stats	Lightning_God121.csv
+D	SAB/stats	o_oFlame3.csv
+D	SAB/stats	PINKYSAYSG.csv
+D	SAB/stats	trashgame6o9.csv
+D	SAB/stats	Trashgame6o9o.csv
+D	SAB/team	advent_hand.txt
+D	SAB/team	autofarmcash0.txt
+D	SAB/team	econ.txt
+D	SAB/team	FlamedYou2.txt
+D	SAB/team	given_autofarmcash0.txt
+D	SAB/team	given_FlamedYou2.txt
+D	SAB/team	given_GrayHairedFairy.txt
+D	SAB/team	given_Lightning_God121.txt
+D	SAB/team	given_o_oFlame3.txt
+D	SAB/team	given_PINKYSAYSG.txt
+D	SAB/team	given_SeatOnMyPickle.txt
+D	SAB/team	given_trashgame6o9.txt
+D	SAB/team	given_Trashgame6o9o.txt
+D	SAB/team	given_YourSeniorPapi.txt
+D	SAB/team	goislands_autofarmcash0.txt
+D	SAB/team	goislands_FlamedYou2.txt
+D	SAB/team	goislands_GrayHairedFairy.txt
+D	SAB/team	goislands_Lightning_God121.txt
+D	SAB/team	goislands_o_oFlame3.txt
+D	SAB/team	goislands_PINKYSAYSG.txt
+D	SAB/team	goislands_trashgame6o9.txt
+D	SAB/team	goislands_Trashgame6o9o.txt
+D	SAB/team	goislands_YourSeniorPapi.txt
+D	SAB/team	GrayHairedFairy.txt
+D	SAB/team	gxp_on_autofarmcash0.txt
+D	SAB/team	gxp_on_FlamedYou2.txt
+D	SAB/team	gxp_on_GrayHairedFairy.txt
+D	SAB/team	gxp_on_Lightning_God121.txt
+D	SAB/team	gxp_on_o_oFlame3.txt
+D	SAB/team	gxp_on_PINKYSAYSG.txt
+D	SAB/team	gxp_on_SeatOnMyPickle.txt
+D	SAB/team	gxp_on_trashgame6o9.txt
+D	SAB/team	gxp_on_Trashgame6o9o.txt
+D	SAB/team	gxp_on_YourSeniorPapi.txt
+D	SAB/team	Lightning_God121.txt
+D	SAB/team	owed.txt
+D	SAB/team	o_oFlame3.txt
+D	SAB/team	PINKYSAYSG.txt
+D	SAB/team	SeatOnMyPickle.txt
+D	SAB/team	si_known.txt
+D	SAB/team	stall_o_oFlame3.txt
+D	SAB/team	stall_SeatOnMyPickle.txt
+D	SAB/team	stall_Trashgame6o9o.txt
+D	SAB/team	trade_autofarmcash0.txt
+D	SAB/team	trade_FlamedYou2.txt
+D	SAB/team	trade_GrayHairedFairy.txt
+D	SAB/team	trade_Lightning_God121.txt
+D	SAB/team	trade_PINKYSAYSG.txt
+D	SAB/team	trade_SeatOnMyPickle.txt
+D	SAB/team	trade_trashgame6o9.txt
+D	SAB/team	trade_Trashgame6o9o.txt
+D	SAB/team	trade_YourSeniorPapi.txt
+D	SAB/team	trashgame6o9.txt
+D	SAB/team	Trashgame6o9o.txt
+D	SAB/team	YourSeniorPapi.txt
+D	SAB/bridge	1798577440815
+D	SAB/bridge	1798577462779
+D	SAB/bridge	1798577495575
+D	SAB/bridge	1798577510667
+D	SAB/bridge	1798577525232
+D	SAB/bridge	1798577548428
+
+#1798577548428 trashgame6o9 OK in 0.00s
+@@	trashgame6o9	1798577553	14:52:33	up	6283	memReal	3519.6232948303223	unattachedAt	nil
