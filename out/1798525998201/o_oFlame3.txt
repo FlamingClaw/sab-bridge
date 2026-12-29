@@ -1,0 +1,12 @@
+#1798525998201 o_oFlame3 OK in 0.00s
+tooFast hook	function	share	true	true	secs1	1875
+mult	true	0.5
+val bear	1	none	0
+cur	glaze	want	glaze
+team	farm	Huge Capybara, Huge Eagle, Huge StarWhale, Huge Capybara, Huge Snail, Huge Kangaroo
+team	wax	Huge Capybara, Huge Capybara, Huge Snail, Huge Triceratops, Huge Goat, Huge Goat
+team	glaze	Huge Unicorn, Huge Unicorn, Huge Unicorn, Huge Parrot, Huge Unicorn, Huge Parrot
+team	full	Huge PolarBear, Huge Capybara, Huge Eagle, Huge Snail, Huge Capybara, Huge Kangaroo
+lastBuild ago	-1798494873.1904845	300.6021647453308
+  	00:28:14 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	00:28:14 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
