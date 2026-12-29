@@ -1,7 +1,14 @@
---id:1798524908640
---to:PINKYSAYSG,Lightning_God121,Trashgame6o9o,FlamedYou2
-local S=getgenv().SAB local LP=game.Players.LocalPlayer
--- hands full -> station taken, watched for 150 s
-local t0,sum,n,mx=nil,0,0,0 local W=LP:GetAttribute("WaxingCount") local st=os.clock() local rolls0=LP:GetAttribute("PetPullCount") or 0
-while os.clock()-st<150 do local h=LP:GetAttribute("SquishyEquipped") if h and h~="" then t0=t0 or os.clock() elseif t0 then local d=os.clock()-t0 sum=sum+d n=n+1 mx=math.max(mx,d) t0=nil end task.wait(0.03) end
-print(B.me,"butter in hand: n",n,"avg",string.format("%.2f",n>0 and sum/n or 0),"max",string.format("%.1f",mx),"pulls/min",string.format("%.1f",((LP:GetAttribute("PetPullCount") or 0)-rolls0)/2.5))
+--id:1798525090516
+--to:o_oFlame3
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/43c630bebdad91fa6f5bc8d77896f2f6b98eb001/"
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local SAB, T = G.SAB, G.SAB_TEAM
+print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
