@@ -1,0 +1,139 @@
+#1798577462779 FlamedYou2 OK in 18.26s
+FlamedYou2	14:51:24	v129	alt	run	true	srv	private	job	f0b36fa8	plc	1523	players	6	fps	15.0	PFfps	15	MB	647	realMB	2841	up_min	80
+  mode	best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | Derby waxes 19/20	derby	20	tier	1	free x6/18s	0/0 0/0 0/1 0/2 0/1 0/1	waxing	23	stack	154	/	150	held	CookieButter	fzmiss	0	clan	Dawg [DEE] lv12	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	39.4
+  lastclose	12-29 12:25:37	back	32	disconnected
+  Tlog	16	from	13:30:39	to	14:37:41	logAll	90	from	14:49:01
+  STUCK	
+  why	
+  E	14:49:36 team: full - every station is busy
+  E	14:50:24 team: full - every station is busy
+  E	14:51:06 team: full - every station is busy
+  E	14:51:16 team: full - every station is busy
+  E	13:30:39 TEAM v129: FlamedYou2 as alt
+  L	14:19:18 TEAM: gave FireNoodlesButter to o_oFlame3 (3 given)
+  L	14:19:18 TEAM: no free station here - passed FireNoodlesButter to o_oFlame3
+  L	14:37:41 TEAM: gave FireNoodlesButter to o_oFlame3 (4 given)
+  L	14:37:41 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+
+#1798577462779 Lightning_God121 OK in 18.26s
+Lightning_God121	14:51:25	v129	alt	run	true	srv	private	job	f0b36fa8	plc	1523	players	6	fps	15.0	PFfps	14	MB	671	realMB	2894	up_min	80
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 24/24	derby	24	tier	1	free x6/18s	0/1 0/1 0/0 0/0 0/0 0/0	waxing	23	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv12	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	42.7
+  lastclose	12-29 13:29:50	back	51	6.0 GB of memory
+  Tlog	9	from	13:30:41	to	13:51:25	logAll	81	from	14:48:54
+  STUCK	
+  why	
+  E	14:49:12 team: full - every station is busy
+  E	14:49:28 team: full - every station is busy
+  E	14:49:59 team: full - every station is busy
+  E	14:50:27 team: full - every station is busy
+  E	14:50:32 team: full - every station is busy
+  E	14:50:38 team: full - every station is busy
+  E	14:50:57 team: full - every station is busy
+  E	14:51:12 team: full - every station is busy
+  E	13:30:41 TEAM v129: Lightning_God121 as alt
+  E	13:30:41 TEAM REOPEN: back after 51 s (6.0 GB of memory)
+  L	13:30:41 TEAM: gift reveal blocked (1 game listener(s) off)
+  L	13:30:43 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	13:31:26 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  L	13:51:25 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798577462779 PINKYSAYSG OK in 18.28s
+PINKYSAYSG	14:51:25	v129	alt	run	true	srv	private	job	f0b36fa8	plc	1523	players	6	fps	15.0	PFfps	14	MB	662	realMB	2864	up_min	76
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 24/24	derby	24	tier	1	free x6/18s	0/1 0/1 0/1 0/0 0/0 0/0	waxing	23	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv12	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	32.8
+  lastclose	12-29 13:33:41	back	55	6.0 GB of memory
+  Tlog	8	from	13:34:36	to	13:37:36	logAll	81	from	14:49:07
+  STUCK	
+  why	
+  E	14:49:07 team: full - every station is busy
+  E	14:49:56 team: full - every station is busy
+  E	14:50:10 team: full - every station is busy
+  E	14:50:17 team: full - every station is busy
+  E	14:50:24 team: full - every station is busy
+  E	14:50:31 team: full - every station is busy
+  E	14:51:12 team: full - every station is busy
+  E	14:51:16 team: full - every station is busy
+  E	13:34:36 TEAM v129: PINKYSAYSG as alt
+  E	13:34:36 TEAM REOPEN: back after 55 s (6.0 GB of memory)
+  L	13:34:37 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+  L	13:34:37 TEAM: gift reveal blocked (1 game listener(s) off)
+  L	13:34:38 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	13:37:36 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798577462779 Trashgame6o9o OK in 18.33s
+Trashgame6o9o	14:51:26	v129	alt	run	true	srv	private	job	f0b36fa8	plc	1523	players	6	fps	15.0	PFfps	14	MB	593	realMB	2497	up_min	79
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 21/24	derby	24	tier	1	free x6/18s	0/1 0/3 0/4 0/3 0/4 0/3	waxing	21	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv12	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	29.5
+  lastclose	12-29 10:52:52	back	49	the server stopped answering (teleport failed)
+  Tlog	8	from	13:34:11	to	13:42:25	logAll	82	from	14:48:39
+  STUCK	
+  why	
+  E	14:48:47 team: full - every station is busy
+  E	14:49:00 team: full - every station is busy
+  E	14:49:05 team: full - every station is busy
+  E	14:49:33 team: full - every station is busy
+  E	14:50:02 team: full - every station is busy
+  E	14:50:09 team: full - every station is busy
+  E	14:50:21 team: full - every station is busy
+  E	14:50:53 team: full - every station is busy
+  E	13:34:11 TEAM v129: Trashgame6o9o as alt
+  L	13:34:12 TEAM: gift reveal blocked (1 game listener(s) off)
+  L	13:34:13 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	13:35:15 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  L	13:42:25 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798577462779 o_oFlame3 OK in 18.35s
+o_oFlame3	14:51:25	v129	main	run	true	srv	private	job	f0b36fa8	plc	1523	players	6	fps	15.0	PFfps	15	MB	767	realMB	4527	up_min	79
+  mode	farming here: rolling for firenoodles (1 of my stations free) | Derby waxes 11/12	derby	12	tier	1	free x6/18s	1/1 1/1 1/1 1/1 1/1 1/2	waxing	22	stack	161	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv12	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	88	pulls/min	42.5
+  lastclose	12-29 12:23:40	back	38	6.0 GB of memory
+  Tlog	80	from	13:43:15	to	14:45:24	logAll	150	from	14:47:42
+  STUCK	13h:26 14h:51
+  why	9x pad: BlossomButter; 23x pad: TanghuluButter; 1x pad: GummyButter; 14x pad: SpicyButter; 6x stopped; 17x pad: CookieButter; 7x pad: DubaiButter
+  L	14:41:48 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+  L	14:42:10 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  L	14:42:20 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+  L	14:45:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck fi
+  look:
+pid=5728 acct=PINKYSAYSG age=4626 window=yes udp=7 tcp=9 priv=3972 ws=527 parent=Real.exe state=ok ours=yes alive_age=8
+pid=8316 acct=FlamedYou2 age=4852 window=yes udp=7 tcp=9 priv=4082 ws=552 parent=Real.exe state=ok ours=yes alive_age=5
+pid=20408 acct=Trashgame6o9o age=4847 window=yes udp=1 tcp=10 priv=3606 ws=505 parent=Real.exe state=ok ours=yes alive_age=3
+pid=26312 acct=o_oFlame3 age=4849 window=yes udp=7 tcp=9 priv=6024 ws=648 parent=Real.exe state=ok ours=yes alive_age=4
+pid=27356 acct=trashgame6o9 age=6232 window=yes udp=7 tcp=8 priv=4908 ws=642 parent=Real.exe state=ok ours=yes alive_age=7
+pid=27696 acct=Lightning_God121 age=4856 window=yes udp=7 tcp=8 priv=4056 ws=534 parent=Real.exe state=ok ours=yes alive_age=3
+
+  log:
+ by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798572657 (2026-12-29 19:30:57 UTC) window pid 26312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798572657 (2026-12-29 19:30:57 UTC) window pid 8316: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798572657 (2026-12-29 19:30:57 UTC) window pid 27696: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798572834 (2026-12-29 19:33:54 UTC) closed PINKYSAYSG (pid 28192), asked by the farm: 6.0 GB of memory
+t=1798572860 (2026-12-29 19:34:20 UTC) window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798572860 (2026-12-29 19:34:20 UTC) window pid 20408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798572881 (2026-12-29 19:34:41 UTC) window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+
+
+#1798577462779 trashgame6o9 OK in 18.27s
+trashgame6o9	14:51:26	v129	alt	run	true	srv	private	job	f0b36fa8	plc	1523	players	6	fps	15.0	PFfps	14	MB	739	realMB	3459	up_min	101
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 22/24	derby	24	tier	1	free x6/18s	0/2 0/2 0/2 0/2 0/2 0/2	waxing	22	stack	150	/	150	held	BlossomButter	fzmiss	0	clan	Dawg [DEE] lv12	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	6	pulls/min	32.8
+  lastclose	12-29 13:06:53	back	56	6.0 GB of memory
+  Tlog	16	from	13:07:49	to	13:33:53	logAll	89	from	14:48:33
+  STUCK	13h:6
+  why	1x pad: BlossomButter; 1x pad: DragonfruitButter; 2x pad: PurinButter; 2x pad: MuffinButter
+  E	14:48:38 team: full - every station is busy
+  E	14:49:09 team: full - every station is busy
+  E	14:49:21 team: full - every station is busy
+  E	14:49:26 team: full - every station is busy
+  E	14:49:51 team: full - every station is busy
+  E	14:50:08 team: full - every station is busy
+  E	14:50:37 team: full - every station is busy
+  E	13:07:49 TEAM v129: trashgame6o9 as alt
+  E	13:07:49 TEAM REOPEN: back after 56 s (6.0 GB of memory)
+  E	13:33:53 TEAM REOPEN: PINKYSAYSG has left the game, its window is closed now
+  L	13:27:01 TEAM: the pad was stuck (pad: DragonfruitButter) - pulled the lever
+  L	13:27:15 TEAM: the pad was stuck (pad: MuffinButter) - pulled the lever
+  L	13:27:29 TEAM: the pad was stuck (pad: MuffinButter) - pulled the lever
+  L	13:33:53 TEAM REOPEN: PINKYSAYSG has left the game, its window is closed now
