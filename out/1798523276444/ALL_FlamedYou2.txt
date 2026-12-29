@@ -1,0 +1,51 @@
+#1798523276444 FlamedYou2 OK in 0.00s
+##	FlamedYou2	finished	0	glazed	0	gSeen	nil	doneN	0
+  	1	BlossomButter	Legendary	dur	1875	left	239	End=1798523518 Full=true Id=c06ddde91c18 Long=true Owner=5507762954
+  	6	CookieButter	Legendary	dur	1875	left	98	End=1798523377.3 Full=true Id=7478f96d98ac Long=true Owner=5507762954
+  	4	TanghuluButter	Legendary	dur	1875	left	57	End=1798523336.2 Full=true Id=4d5b14d657f8 Long=true Owner=5507762954
+  	5	SpicyButter	Legendary	dur	1875	left	27	End=1798523306.2 Full=true Id=6a65e41a5e3a Long=true Owner=5507762954
+  	3	FireNoodlesButter	Snack Run	dur	39600	left	1821	End=1798525100.4 Full=true Id=f9ea337e2c10 Long=true Owner=5507762954
+  	2	SpicyButter	Legendary	dur	1875	left	183	End=1798523462.2 Full=true Id=05fc9c366fc3 Long=true Owner=5507762954
+
+#1798523276444 o_oFlame3 OK in 0.00s
+##	o_oFlame3	finished	10	glazed	0	gSeen	134	doneN	10
+  I	MaxOwned	60
+  I	LoveEnabled	false
+  I	WalkSeconds	8
+  I	HugeRecipe	Ladder
+  I	SellShare	0.1
+  I	socialGiver	function
+  I	RenameCash	30000000
+  I	LongWaxSeconds	3600
+  I	AgeFirstSeconds	300
+  I	HeadStartShare	0.5
+  I	NameMaxLength	16
+  I	giftSeconds	function
+  I	capGifts	function
+  I	MaxAge	500
+  I	AgeGrowth	0.5
+  	Snail	value=0.2 kind=longWax	|	nil
+  	Elephant	value=0.2 kind=socialWax	|	nil
+  	PolarBear	value=0.15 kind=waxSpeed	|	nil
+  	1	FireNoodlesButter	Snack Run	dur	39600	left	412	End=1798523691.5 Full=true Id=6891fe2930ab Long=true Owner=471277440
+  	6	MatchaButter	Mythic	dur	3200	left	107	End=1798523386.3 Full=true Id=d526fb6efee4 Long=true Owner=471277440
+  	4	FireNoodlesButter	Snack Run	dur	39600	left	175	End=1798523454.4 Full=true Id=4e308c1bc7a2 Long=true Owner=471277440
+  	5	RoyalButter	Mythic	dur	3200	left	58	End=1798523337.1 Full=true Id=3f0f93f4e900 Long=true Owner=471277440
+  	3	MozzarellaButter	Mythic	dur	3200	left	42	End=1798523321.1 Full=true Id=4def388e5031 Long=true Owner=471277440
+  	2	IcecreamButter	Mythic	dur	3200	left	445	End=1798523724.2 Full=true Id=61363fdd9dde Long=true Owner=471277440
+  	7	RoyalButter	Mythic	dur	3200	left	110	End=1798523389.3 Full=true Id=944d9f225f83 Long=true Owner=471277440
+  	8	IcecreamButter	Mythic	dur	3200	left	38	End=1798523317.1 Full=true Id=0ab7979e8684 Long=true Owner=471277440
+  	9	MatchaButter	Mythic	dur	3200	left	124	End=1798523403.5 Full=true Id=3fddfaabb9e7 Long=true Owner=471277440
+  	10	MozzarellaButter	Mythic	dur	3200	left	154	End=1798523433.9 Full=true Id=2750b89659bc Long=true Owner=471277440
+  	11	BobaButter	Mythic	dur	3200	left	85	End=1798523364.6 Full=true Id=1bfe949aad03 Long=true Owner=471277440
+  	12	IcecreamButter	Mythic	dur	3200	left	77	End=1798523356.1 Full=true Id=c88f4bc7aa4a Long=true Owner=471277440
+  	13	FireNoodlesButter	Snack Run	dur	39600	left	121	End=1798523400.8 Full=true Id=6b739c46b471 Long=true Owner=471277440
+  	14	MozzarellaButter	Mythic	dur	3200	left	50	End=1798523329.1 Full=true Id=666dddc049dc Long=true Owner=471277440
+  	15	FireNoodlesButter	Snack Run	dur	39600	left	357	End=1798523636.3 Full=true Id=d7e2fafb5d5e Long=true Owner=471277440
+  	16	MozzarellaButter	Mythic	dur	3200	left	90	End=1798523369.6 Full=true Id=d523cde87c6a Long=true Owner=471277440
+  	17	FireNoodlesButter	Snack Run	dur	39600	left	1688	End=1798524967.8 Full=true Id=359c3625cf86 Long=true Owner=471277440
+  	18	FireNoodlesButter	Snack Run	dur	39600	left	40	End=1798523319.5 Full=true Id=609af30ead36 Long=true Owner=471277440
+  	19	FireNoodlesButter	Snack Run	dur	39600	left	1943	End=1798525222.3 Full=true Id=2d2b14c404e6 Long=true Owner=471277440
+  	20	MozzarellaButter	Mythic	dur	3200	left	117	End=1798523396.3 Full=true Id=52855872d93c Long=true Owner=471277440
+  	23	FireNoodlesButter	Snack Run	dur	39600	left	459	End=1798523738.4 Full=true Id=2777a64ada91 Long=true Owner=471277440
+   23:46:40 wax done on station 6: Fire Noodles Butter, no glaze (stack 150/150)
