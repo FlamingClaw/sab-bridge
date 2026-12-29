@@ -1,3 +1,6 @@
---id:1798530467714
---to:Lightning_God121
-local T=getgenv().SAB_TEAM print(B.me,"v"..T.version,T.clan.done.."/"..T.clan.n,"mode",tostring(T.mode):sub(1,170)) for _,l in ipairs(T.log) do l=tostring(l) if l:find("QUEST") or l:lower():find("error") or l:find("attempt") or l:find("REOPEN") or l:find("gave") then print("  ",l:sub(1,220)) end end
+--id:1798530484931
+--to:o_oFlame3
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/e433a85225d613dd5f396bdb3284777da82abfda/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
