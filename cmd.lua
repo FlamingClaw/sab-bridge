@@ -1,6 +1,14 @@
---id:1798522450563
+--id:1798522472714
 --to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+local G=getgenv() local S,T=G.SAB,G.SAB_TEAM local LP=game.Players.LocalPlayer local SI=require(game.ReplicatedStorage.Modules.SquishyInfo)
+local R={t0=os.time(),c={},n=0,best=0} G.PETROLL=R
+task.spawn(function() local EV=S.EV local la,seq=EV.at,EV.seq
+ local hist={} 
+ while G.PETROLL==R and os.time()-R.t0<900 do pcall(function()
+  local g=tostring(LP:GetAttribute("GuildPetGifts") or ""):match("socialLuck|([%d%.]+)") g=tonumber(g) or 0
+  hist[#hist+1]=g if #hist>14 then table.remove(hist,1) end
+  if EV.at~=la and EV.name then la=EV.at local i=SI[EV.name] or {} local r=i.rarity or EV.name
+   local k=("L%d/%s"):format(hist[1],tostring(LP:GetAttribute("LuckRange"))) R.c[k]=R.c[k] or {} R.c[k][r]=(R.c[k][r] or 0)+1 R.n=R.n+1 end end)
+  task.wait(0.1) end end)
+local a={} for _,k in ipairs({"PetSocialLuck","PetSocialIncome","PetSocialHeadStart","PetHeadStart","PetNewFind"}) do a[#a+1]=k.."="..tostring(LP:GetAttribute(k)) end
+print("ok",B.me,os.date("%H:%M:%S"),table.concat(a," "))
