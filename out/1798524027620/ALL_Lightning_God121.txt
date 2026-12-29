@@ -1,0 +1,43 @@
+#1798524027620 FlamedYou2 OK in 0.19s
+FlamedYou2	00:00:32	cap	150	entries	150	STACK	FireNoodles/=118 FireNoodles/Choco=3 FireNoodles/Golden=26 Spicy/Golden=3
+STORED	ApplePie/=3 Blossom/=24 Blueberry/=3 BlueberryPie/Choco=1 BlueberryPie/Golden=11 Boba/=7 Breakfast/=4 Breakfast/Golden=1 Brownie/=2 Cake/=2 CakePop/=1 CandyApple/=3 CandyApple/Golden=1 Cantaloupe/=5 Cantaloupe/Choco=1 Cheesecake/=1 Cherry/Golden=1 Chocolate/=1 ChocolateFountain/=2 Churro/=1 CinnamonRoll/=4 CinnamonRoll/Brûlée=1 Cookie/=37 Cookie/Choco=1 CottonCandy/=2 CreamPuff/=1 CremeBrulee/=1 Croissant/=11 Croissant/Golden=2 Cupcake/=1 Dango/=8 DinoNugget/=1 Dragonfruit/=3 Dubai/=17 Dubai/G
+open	rare5	2/5	Stack 5 Cat Cafe butters or rarer
+open	giveTo3	1/3	Give butters to 3 different players
+quests	4/6
+errors	0	
+dw	20/20	tier	1	free	0	placed	43	helps	77	MEM	1066	seenFN	1	total	220
+
+#1798524027620 Lightning_God121 OK in 0.27s
+Lightning_God121	00:00:31	cap	150	entries	150	STACK	FireNoodles/=113 FireNoodles/Brûlée=2 FireNoodles/Choco=4 FireNoodles/Golden=31
+STORED	ApplePie/=2 Blossom/=27 Blossom/Choco=1 Blossom/Golden=2 Blueberry/=3 BlueberryPie/Brûlée=1 BlueberryPie/Golden=5 Boba/=3 Boba/Golden=1 Breakfast/=2 Brownie/=1 Cake/=3 Cake/Golden=1 CakePop/=3 CakePop/Golden=1 CandyApple/=1 Cantaloupe/=4 Cheesecake/=1 Cherry/=1 Chocolate/=2 ChocolateFountain/=1 Churro/=1 CinnamonRoll/=7 Cookie/=57 Cookie/Brûlée=1 Cookie/Golden=2 CottonCandy/=5 CreamPuff/=1 CremeBrulee/=1 Croissant/=2 Croissant/Golden=2 Cupcake/=1 Dango/=2 DinoNugget/Golden=1 Dragonfruit/=1 D
+open	rareTop	0/2	Stack 2 Sleepover butters or rarer
+quests	5/6
+errors	0	
+dw	24/24	tier	1	free	0	placed	42	helps	59	MEM	1088	seenFN	2	total	251
+
+#1798524027620 PINKYSAYSG OK in 0.26s
+PINKYSAYSG	00:00:33	cap	150	entries	150	STACK	FireNoodles/=125 FireNoodles/Choco=6 FireNoodles/Golden=19
+STORED	ApplePie/=3 Blossom/=23 Blossom/Golden=1 Blueberry/=12 BlueberryPie/Golden=8 Boba/=5 Breakfast/=1 Breakfast/Golden=1 Brownie/=1 Cake/=1 CakePop/=3 CandyApple/Golden=1 Cantaloupe/=2 Cheesecake/=1 Cherry/=1 Chocolate/=9 ChocolateFountain/=2 Churro/=2 CinnamonRoll/=4 Cookie/=57 Cookie/Golden=3 CottonCandy/=4 CreamPuff/=1 CremeBrulee/=1 CremeBrulee/Golden=1 Croissant/Golden=1 Cupcake/=1 Dango/=1 DinoNugget/=1 Dragonfruit/=3 Dragonfruit/Golden=1 Dubai/=15 FrostedAnimalCookie/=1 FruitJelly/=1 FruitPop
+open	rare5	0/5	Stack 5 Cat Cafe butters or rarer
+open	play90	60/90	Play for 1 hour 30 minutes
+quests	4/6
+errors	0	
+dw	23/24	tier	1	free	1	placed	51	helps	80	MEM	1083	seenFN	1	total	227
+
+#1798524027620 Trashgame6o9o OK in 0.20s
+Trashgame6o9o	00:00:32	cap	150	entries	150	STACK	FireNoodles/=115 FireNoodles/Brûlée=4 FireNoodles/Choco=4 FireNoodles/Golden=27
+STORED	ApplePie/=2 Blossom/=22 Blueberry/=24 Blueberry/Brûlée=1 Blueberry/Golden=2 BlueberryPie/Choco=1 BlueberryPie/Golden=7 Boba/=5 Boba/Golden=1 Breakfast/=3 Brownie/=1 Cake/=1 CakePop/=26 CakePop/Golden=4 CandyApple/=1 Cantaloupe/=4 Cheesecake/=1 Cherry/=1 Chocolate/=39 Chocolate/Choco=1 Chocolate/Golden=4 ChocolateFountain/=2 Churro/=1 CinnamonRoll/=1 CinnamonRoll/Golden=1 Cookie/=33 Cookie/Golden=1 CottonCandy/=1 CreamPuff/=2 CremeBrulee/=1 Croissant/=4 Croissant/Golden=1 Cupcake/=1 Dango/=3 Dr
+open	rare5	0/5	Stack 5 Cat Cafe butters or rarer
+open	giveRare	0/1	Give someone a Cat Cafe butter or rarer
+quests	4/6
+errors	0	
+dw	23/24	tier	1	free	2	placed	53	helps	85	MEM	745	seenFN	1	total	273
+
+#1798524027620 o_oFlame3 OK in 0.27s
+FILE	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+o_oFlame3	00:00:33	cap	150	entries	150	STACK	ChristmasTree/=7 ChristmasTree/Golden=1 FireNoodles/Brûlée=18 FireNoodles/Choco=88 FireNoodles/Golden=24 GingerbreadHouse/=5 Keyboard/Choco=1 Nutcracker/=1 Nutcracker/Choco=1 PecanPie/=3 PecanPie/Choco=1
+STORED	Blossom/=31 Blossom/Brûlée=1 Blossom/Choco=2 Boba/=53 Boba/Choco=1 Boba/Golden=5 Cookie/=23 Cookie/Choco=1 Cookie/Golden=2 CottonCandy/=21 CottonCandy/Choco=1 CottonCandy/Golden=1 DinoNugget/=1 DinoNugget/Golden=1 Dubai/=19 Dubai/Choco=1 Dubai/Golden=1 FireNoodles/=44 FrostedAnimalCookie/=230 FrostedAnimalCookie/Choco=14 FruitPop/=1 FruityCereal/Choco=1 FunnelCake/Brûlée=7 FunnelCake/Choco=32 FunnelCake/Golden=31 Guava/=1 Gummy/=10 Gummy/Golden=1 Icecream/=63 Icecream/Choco=2 Icecream/Golden
+open	giveRare	0/1	Give someone a Cat Cafe butter or rarer
+quests	5/6
+errors	0	
+dw	13/13	tier	2	free	3	placed	32	helps	91	MEM	1515	seenFN	nil	total	0
