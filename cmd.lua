@@ -1,4 +1,6 @@
---id:1798535776550
---to:PINKYSAYSG
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local o={} for k,v in pairs(T.fill) do o[#o+1]=k.."="..tostring(v) end print(B.me,table.concat(o," "):sub(1,400))
-for _,l in ipairs(T.log) do l=tostring(l) if not l:find("DERBY pull") then print("  ",l:sub(1,185)) end end
+--id:1798536157365
+--to:o_oFlame3
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/FlamingClaw/sab-farm/f25ba8f58cb57cb9641de114b8106ca6c366c8da/team.lua"))() end)
+local T = getgenv().SAB_TEAM
+task.wait(8)
+print(B.me, "team v" .. T.version, T.mode, "| pet auto", tostring(T.pet.auto))
