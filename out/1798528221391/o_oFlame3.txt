@@ -1,0 +1,13 @@
+#1798528221391 o_oFlame3 OK in 8.07s
+pid=2916 acct=Trashgame6o9o age=6309 window=yes udp=1 tcp=10 priv=2376 ws=451 parent=Real.exe state=ok ours=yes alive_age=7
+pid=14360 acct=o_oFlame3 age=7817 window=yes udp=7 tcp=10 priv=4050 ws=762 parent=Real.exe state=ok ours=yes alive_age=0
+pid=14656 acct=FlamedYou2 age=7812 window=yes udp=7 tcp=9 priv=2899 ws=543 parent=Real.exe state=ok ours=yes alive_age=5
+pid=19660 acct=trashgame6o9 age=277 window=yes udp=7 tcp=10 priv=2502 ws=472 parent=Real.exe state=ok ours=yes alive_age=4
+pid=20692 acct=- age=160 window=yes udp=0 tcp=12 priv=1530 ws=326 parent=Real.exe state=none ours=yes alive_age=-
+pid=23760 acct=Lightning_God121 age=7798 window=yes udp=7 tcp=9 priv=2931 ws=491 parent=Real.exe state=ok ours=yes alive_age=6
+
+asked to close	20692
+xe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798528020 (2026-12-29 07:07:00 UTC) closed PINKYSAYSG (pid 25040), asked by the farm: test
+t=1798528045 (2026-12-29 07:07:25 UTC) window pid 20692: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798528228 (2026-12-29 07:10:28 UTC) closed PINKYSAYSG (pid 20692), asked by the farm: kicked: server is full
