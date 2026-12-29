@@ -1,10 +1,12 @@
---id:1798523246468
+--id:1798523261264
 --to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local h=game:GetService("HttpService") local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local v=game:GetService("ReplicatedStorage").Remotes.ClanRequest:InvokeServer("state") local t=v.data.tasks
-print(B.me,os.date("%H:%M:%S"),"done",T.clan.done.."/"..T.clan.n,"best",tostring(T.BEST),"allDone",tostring(t.bonus),"cash",tostring(LP:GetAttribute("Cash") or LP:GetAttribute("Money")))
-for _,x in ipairs(t.list or {}) do print("Q",x.done and "DONE" or "open",tostring(x.id),tostring(x.kind),tostring(x.progress).."/"..tostring(x.goal),tostring(x.desc or x.text)) end
-local a=LP:GetAttributes() local o={} for k,x in pairs(a) do if type(x)~="table" and #tostring(x)<40 then o[#o+1]=k.."="..tostring(x) end end table.sort(o) if B.me=="o_oFlame3" then print("ATTR",table.concat(o," "):sub(1,2500)) end
-print("g",tostring(T.g.msg),"gives",tostring(T.g.gives),"buys",tostring(T.g.buys),"HX",tostring(S.HX.msg),"shared",tostring(T.mode):sub(1,150))
-local L=S.S.logAll or {} for i=1,#L do local l=L[i] l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) if l:lower():find("quest") or l:lower():find("sold") or l:lower():find("sell") or l:find("ERR") or l:lower():find("refused") or l:lower():find("fail") then print("L",l:sub(1,170)) end end
-for i=1,#T.log do local l=tostring(T.log[i]) if l:lower():find("quest") or l:lower():find("guild") or l:lower():find("sold") or l:lower():find("stuck") or l:lower():find("refused") or l:lower():find("error") then print("t",l:sub(1,170)) end end
+local R=getgenv().PETPLAN local Q=getgenv().PETROLL
+print("##",B.me,"run",R.run,"tot",math.floor(R.tot),"n",R.n,"idle avg",("%.2f"):format(R.idle/R.tot),"held",("%.2f"):format((R.held or 0)/R.tot),"sw",R.sw,"pulls",(R.pulls1 or getgenv().SAB_TEAM.dp.pulls)-R.pulls0,"pp",(R.pp1 or game.Players.LocalPlayer:GetAttribute("PetPullCount"))-R.pp0,("gl%.2f gi%.2f gh%.2f gw%.2f"):format(R.gl/R.tot,R.gi/R.tot,R.gh/R.tot,R.gw/R.tot))
+local f={} for k,v in pairs(R.frac) do f[#f+1]={k,v} end table.sort(f,function(a,b) return a[2]>b[2] end) for i=1,math.min(9,#f) do f[i]=f[i][1].."="..("%.3f"):format(f[i][2]/R.tot) end print("F",table.concat(f," ",1,math.min(9,#f)))
+local b={} for k,v in pairs(R.busyhist) do b[#b+1]=k..":"..("%.2f"):format(v/R.tot) end table.sort(b) print("B",table.concat(b," "))
+for _,x in ipairs(R.pl) do print("P",x) end
+for _,x in ipairs(R.fin) do print("E",x) end
+for k,c in pairs(Q.c) do local s={} for r,n in pairs(c) do s[#s+1]=r.."="..n end print("R",k,table.concat(s," ")) end
+print("S",table.concat(R.swt," ; "))
+if B.me=="Trashgame6o9o" or B.me=="o_oFlame3" then for _,x in ipairs(R.spd) do print("V",x) end end
+local dd=getgenv().SAB_TEAM.clan.derby print("score",dd and dd.score,os.date("%H:%M:%S"))
