@@ -1,0 +1,31 @@
+#1798536384353 FlamedYou2 OK in 0.00s
+FlamedYou2	qlSlots	0	open	true	slotN	nil	clock	16011	want=0 cap=150 stored=0 lookAt=16587.59552769999 at=16017.59552779999 rank=1
+  rares	0	nil
+
+#1798536384353 Lightning_God121 OK in 0.00s
+Lightning_God121	qlSlots	0	open	true	slotN	nil	clock	15997	want=0 cap=150 stored=0 lookAt=16574.076452399997 at=16004.076452499998 rank=1
+  rares	0	nil
+
+#1798536384353 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	qlSlots	0	open	true	slotN	nil	clock	7631	want=0 cap=150 stored=0 lookAt=8210.88492550001 at=7640.88492560001 rank=1
+  	CheesyPretzelButter	575
+  	CheesyPretzelButter	12486
+  rares	1	Stack 5 Cat Cafe butters or rarer 1/5
+
+#1798536384353 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	qlSlots	0	open	true	slotN	nil	clock	14506	want=0 cap=150 stored=0 lookAt=15084.626672400002 at=14514.626672600003 rank=1
+  	PannaCottaButter	1421
+  	CheesyPretzelButter	1655
+  	IceCupButter	10476
+  	IceCupButter	575
+  rares	1	Stack 5 Cat Cafe butters or rarer 0/5
+
+#1798536384353 o_oFlame3 OK in 0.00s
+o_oFlame3	qlSlots	0	open	true	slotN	nil	clock	1431	stored=0 at=0 want=0 rank=1
+  rares	0	nil
+
+#1798536384353 trashgame6o9 OK in 0.00s
+trashgame6o9	qlSlots	0	open	true	slotN	nil	clock	1439	want=0 cap=150 stored=0 lookAt=2017.4240164000075 at=1447.4240165000083 rank=1
+  	TornadoPotatoButter	10435
+  	CheesyPretzelButter	691
+  rares	1	Stack 2 Sleepover butters or rarer 0/2
