@@ -1,0 +1,331 @@
+#1798522486992 FlamedYou2 OK in 150.40s
+##	FlamedYou2	samples	282	switches	20	mismatch	0	noWax	80	noIncome	282	noLuck	282	wore Elephant	210	own+gift both	0	editing	false	built	teams are already the best your pets allow	builds	2
+stay	full 0.5s | farm 5.9s | wax 3.7s | farm 13.3s | wax 3.7s | farm 3.7s | wax 3.7s | farm 2.1s | wax 4.3s | full 4.3s | farm 3.2s | wax 3.7s | farm 4.8s | wax 3.7s | farm 3.7s | wax 3.7s | full 12.8s | farm 20.3s | wax 3.7s | farm 2.7s | wax 3.7s | full 18.1s | farm 3.2s | wax 4.3s
+34:52 +0.0 ON full want full [Elepha+PolarB+StarWh]
+34:52 +0.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+34:52 +0.5 ON farm want farm [Elepha+PolarB+StarWh]
+34:53 +1.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+34:58 +5.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+34:58 +6.4 ON wax want wax [Goat+Goat+Tricer]
+35:00 +8.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:02 +10.1 ON farm want farm [Elepha+PolarB+StarWh]
+35:02 +10.1   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG ownE
+35:04 +11.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+35:06 +13.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG ownE
+35:08 +16.0   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/-/- ownE
+35:10 +18.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+35:12 +19.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+35:15 +23.5 ON wax want wax [Goat+Goat+Tricer]
+35:16 +24.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:18 +26.1   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:19 +27.2 ON farm want farm [Elepha+PolarB+StarWh]
+35:20 +28.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+35:22 +29.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+35:23 +30.9 ON wax want wax [Goat+Goat+Tricer]
+35:24 +32.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:26 +34.7 ON farm want farm [Elepha+PolarB+StarWh]
+35:28 +36.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+35:29 +36.8 ON wax want wax [Goat+Goat+Tricer]
+35:30 +37.9   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:33 +41.1 ON full want full [Elepha+PolarB+StarWh]
+35:34 +42.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+35:37 +45.3 ON farm want farm [Elepha+PolarB+StarWh]
+35:38 +46.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+35:40 +48.5 ON wax want wax [Goat+Goat+Tricer]
+35:42 +50.1   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:44 +52.3 ON farm want farm [Elepha+PolarB+StarWh]
+35:46 +54.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+35:49 +57.1 ON wax want wax [Goat+Goat+Tricer]
+35:50 +58.1   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:53 +60.8 ON farm want farm [Elepha+PolarB+StarWh]
+35:54 +62.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+35:56 +64.5 ON wax want wax [Goat+Goat+Tricer]
+35:58 +66.1   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:00 +68.3 ON full want full [Elepha+PolarB+StarWh]
+36:00 +68.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:02 +70.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+36:06 +74.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:10 +78.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+36:13 +81.1 ON farm want farm [Elepha+PolarB+StarWh]
+36:14 +82.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:17 +84.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+36:20 +88.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:28 +96.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+36:33 +100.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:33 +101.3 ON wax want wax [Goat+Goat+Tricer]
+36:35 +102.9   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:37 +105.1 ON farm want farm [Elepha+PolarB+StarWh]
+36:38 +106.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:40 +107.7 ON wax want wax [Goat+Goat+Tricer]
+36:41 +108.8   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:43 +111.5 ON full want full [Elepha+PolarB+StarWh]
+36:44 +112.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:49 +116.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+36:52 +120.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+36:54 +122.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG ownE
+36:57 +124.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+37:01 +129.6 ON farm want farm [Elepha+PolarB+StarWh]
+37:02 +130.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG ownE
+37:05 +132.8 ON wax want wax [Goat+Goat+Tricer]
+37:05 +132.8   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+37:09 +137.1 ON full want full [Elepha+PolarB+StarWh]
+37:11 +139.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG ownE
+37:19 +147.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts -/Spiked/- ownE
+
+#1798522486992 Lightning_God121 OK in 150.40s
+##	Lightning_God121	samples	282	switches	16	mismatch	1	noWax	81	noIncome	282	noLuck	282	wore Elephant	0	own+gift both	0	editing	false	built	teams are already the best your pets allow	builds	1
+stay	full 6.4s | farm 0.5s | wax 3.7s | full 21.9s | farm 9.1s | wax 4.3s | farm 10.7s | wax 3.7s | farm 3.2s | wax 3.7s | farm 2.7s | wax 3.7s | full 7.5s | farm 1.1s | wax 4.8s | full 9.6s | farm 1.6s | wax 3.7s | full 35.2s | farm 8.0s | wax 4.3s
+34:51 +0.0 ON full want full [Eagle+PolarB+StarWh]
+34:51 +0.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+34:54 +2.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+34:58 +6.4 ON farm want farm [Eagle+PolarB+StarWh]
+34:58 +6.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+34:58 +6.9 ON wax want wax [Goat+Goat+Tricer]
+35:00 +8.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:02 +10.7 ON full want full [Eagle+PolarB+StarWh]
+35:02 +10.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:04 +12.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:06 +14.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:08 +16.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:10 +18.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:12 +20.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:16 +24.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:18 +26.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:20 +28.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:22 +30.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:24 +32.5 ON farm want farm [Eagle+PolarB+StarWh]
+35:24 +32.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:28 +36.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:30 +38.4   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:33 +41.6 ON wax want wax [Goat+Goat+Tricer]
+35:34 +42.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:37 +45.9 ON farm want farm [Eagle+PolarB+StarWh]
+35:38 +46.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:42 +50.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:46 +54.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:48 +56.5 ON wax want wax [Goat+Goat+Tricer]
+35:50 +58.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:52 +60.3 ON farm want farm [Eagle+PolarB+StarWh]
+35:54 +62.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:55 +63.5 ON wax want wax [Goat+Goat+Tricer]
+35:58 +66.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:58 +67.2 ON farm want farm [Eagle+PolarB+StarWh]
+36:00 +68.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:01 +69.9 ON wax want wax [Goat+Goat+Tricer]
+36:02 +70.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:05 +73.6 ON full want full [Eagle+PolarB+StarWh]
+36:06 +75.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:10 +78.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:12 +81.1 ON farm want farm [Eagle+PolarB+StarWh]
+36:13 +82.1 ON wax want wax [Goat+Goat+Tricer]
+36:14 +83.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:17 +85.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:18 +86.9 ON full want full [Eagle+PolarB+StarWh]
+36:20 +89.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:28 +96.5 ON farm want farm [Eagle+PolarB+StarWh]
+36:28 +97.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:29 +98.1 ON wax want wax [Goat+Goat+Tricer]
+36:33 +101.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:33 +101.9 ON full want full [Eagle+PolarB+StarWh]
+36:35 +103.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:38 +107.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:41 +109.3   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:44 +113.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:49 +117.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:53 +121.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:54 +123.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:57 +125.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+37:02 +131.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+37:05 +133.3   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+37:08 +137.1 ON farm want farm [Eagle+PolarB+StarWh]
+37:10 +139.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+37:16 +145.1 ON wax want wax [Goat+Goat+Tricer]
+37:19 +147.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+37:21 +149.3 ON full want full [Eagle+PolarB+StarWh]
+
+#1798522486992 PINKYSAYSG OK in 150.40s
+##	PINKYSAYSG	samples	282	switches	25	mismatch	3	noWax	79	noIncome	282	noLuck	282	wore Elephant	0	own+gift both	0	editing	nil	built	teams are already the best your pets allow	builds	0
+stay	farm 3.2s | wax 3.7s | farm 9.1s | wax 4.3s | farm 3.2s | wax 3.7s | farm 2.1s | wax 3.7s | farm 9.1s | wax 3.7s | farm 5.3s | wax 3.7s | farm 7.5s | wax 4.3s | farm 3.7s | wax 4.3s | farm 3.2s | wax 4.3s | full 0.5s | farm 1.6s | wax 3.7s | full 6.9s | farm 2.1s | wax 3.7s | full 4.3s | farm 11.7s | wax 4.3s | full 13.3s | farm 13.9s
+34:50 +0.0 ON farm want farm [Goldfi+PolarB+StarWh]
+34:50 +0.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+34:54 +3.2 ON wax want wax [Goat+Goat+Tricer]
+34:54 +3.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+34:57 +6.9 ON farm want farm [Goldfi+PolarB+StarWh]
+35:00 +9.6   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:02 +11.2   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/-
+35:04 +13.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:06 +15.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:06 +16.0 ON wax want wax [Goat+Goat+Tricer]
+35:10 +19.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:11 +20.3 ON farm want farm [Goldfi+PolarB+StarWh]
+35:14 +23.5 ON wax want wax [Goat+Goat+Tricer]
+35:16 +25.6   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:18 +27.2 ON farm want farm [Goldfi+PolarB+StarWh]
+35:20 +29.3 ON wax want wax [Goat+Goat+Tricer]
+35:20 +29.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:23 +33.1 ON farm want farm [Goldfi+PolarB+StarWh]
+35:24 +33.6   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:28 +37.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:30 +39.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:33 +42.1 ON wax want wax [Goat+Goat+Tricer]
+35:34 +43.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:36 +45.9 ON farm want farm [Goldfi+PolarB+StarWh]
+35:42 +51.2 ON wax want wax [Goat+Goat+Tricer]
+35:42 +51.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:45 +54.9 ON farm want farm [Goldfi+PolarB+StarWh]
+35:46 +55.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:50 +59.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:53 +62.4 ON wax want wax [Goat+Goat+Tricer]
+35:54 +63.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:57 +66.7 ON farm want farm [Goldfi+PolarB+StarWh]
+35:58 +67.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+36:00 +69.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:01 +70.4 ON wax want wax [Goat+Goat+Tricer]
+36:05 +74.7 ON farm want farm [Goldfi+PolarB+StarWh]
+36:08 +77.9 ON wax want wax [Goat+Goat+Tricer]
+36:12 +82.1 ON full want full [Goldfi+PolarB+StarWh]
+36:13 +82.7 ON farm want farm [Goldfi+PolarB+StarWh]
+36:15 +84.3 ON wax want wax [Goat+Goat+Tricer]
+36:18 +88.0 ON full want full [Goldfi+PolarB+StarWh]
+36:25 +94.9 ON farm want farm [Goldfi+PolarB+StarWh]
+36:27 +97.1 ON wax want wax [Goat+Goat+Tricer]
+36:31 +100.8 ON full want full [Goldfi+PolarB+StarWh]
+36:34 +104.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+36:35 +105.1 ON farm want farm [Goldfi+PolarB+StarWh]
+36:39 +108.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:41 +110.4   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+36:44 +114.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:47 +116.8 ON wax want wax [Goat+Goat+Tricer]
+36:51 +121.1 ON full want full [Goldfi+PolarB+StarWh]
+36:55 +124.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+36:57 +126.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+37:03 +132.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+37:05 +134.4 ON farm want farm [Goldfi+PolarB+StarWh]
+37:05 +134.4   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+37:11 +140.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+37:19 +148.3 ON wax want wax [Goat+Goat+Tricer]
+
+#1798522486992 Trashgame6o9o OK in 150.40s
+##	Trashgame6o9o	samples	282	switches	12	mismatch	1	noWax	80	noIncome	282	noLuck	282	wore Elephant	0	own+gift both	0	editing	nil	built	teams are already the best your pets allow	builds	0
+stay	full 3.7s | farm 4.8s | wax 2.1s | full 0.5s | farm 2.7s | wax 2.7s | full 93.9s | farm 4.8s | wax 1.1s | full 1.1s | farm 5.9s | wax 1.1s | full 4.8s | farm 1.6s | wax 2.1s | full 2.7s | farm 2.7s | wax 1.1s | full 7.5s
+34:51 +0.0 ON full want full [PolarB+StarWh+Swan]
+34:51 +0.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+34:54 +2.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+34:55 +3.7 ON farm want farm [PolarB+StarWh+Swan]
+34:58 +6.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+34:59 +8.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:00 +8.5 ON wax want wax [Goat+Goat+Tricer]
+35:02 +10.7 ON full want full [PolarB+StarWh+Swan]
+35:03 +11.2 ON farm want farm [PolarB+StarWh+Swan]
+35:04 +12.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:05 +13.9 ON wax want wax [Goat+Goat+Tricer]
+35:08 +16.5 ON full want full [PolarB+StarWh+Swan]
+35:08 +16.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:12 +20.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:16 +24.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/-
+35:18 +26.1   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:20 +28.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:22 +30.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:24 +32.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:28 +36.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:30 +38.4   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:34 +42.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:38 +46.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:42 +50.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/-
+35:46 +54.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:50 +58.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:54 +62.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:58 +66.7   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+36:00 +68.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:02 +70.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+36:06 +74.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:10 +78.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+36:14 +82.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:16 +84.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+36:20 +89.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:28 +97.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+36:33 +101.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:34 +102.9   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+36:39 +107.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:41 +109.3   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+36:42 +110.4 ON farm want farm [PolarB+StarWh+Swan]
+36:44 +113.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:47 +115.2 ON wax want wax [Goat+Goat+Tricer]
+36:48 +116.3 ON full want full [PolarB+StarWh+Swan]
+36:49 +117.3 ON farm want farm [PolarB+StarWh+Swan]
+36:49 +117.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+36:52 +121.1   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:55 +123.2 ON wax want wax [Goat+Goat+Tricer]
+36:56 +124.3 ON full want full [PolarB+StarWh+Swan]
+37:00 +129.1 ON farm want farm [PolarB+StarWh+Swan]
+37:02 +130.7 ON wax want wax [Goat+Goat+Tricer]
+37:04 +132.8 ON full want full [PolarB+StarWh+Swan]
+37:05 +133.3   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+37:07 +135.5 ON farm want farm [PolarB+StarWh+Swan]
+37:10 +138.1 ON wax want wax [Goat+Goat+Tricer]
+37:11 +139.2 ON full want full [PolarB+StarWh+Swan]
+37:11 +139.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+37:18 +146.7 ON farm want farm [PolarB+StarWh+Swan]
+37:19 +147.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+
+#1798522486992 o_oFlame3 OK in 150.38s
+##	o_oFlame3	samples	282	switches	12	mismatch	1	noWax	80	noIncome	282	noLuck	282	wore Elephant	0	own+gift both	0	editing	false	built	teams rebuilt 23:33	builds	3
+stay	farm 3.7s | wax 4.3s | farm 9.6s | wax 4.3s | farm 6.4s | wax 4.3s | farm 4.3s | wax 4.3s | farm 6.9s | wax 4.3s | farm 3.8s | wax 4.8s
+34:51 +0.0 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+34:51 +0.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+34:54 +2.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+34:55 +3.7 ON wax want wax [Capyba+Goat+Goat+PolarB+Snail+Tricer]
+34:58 +6.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+34:59 +8.0 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+34:59 +8.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:02 +10.6   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/-/PINKYSAYSG
+35:04 +12.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:06 +14.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+35:08 +17.0   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/-
+35:09 +17.6 ON wax want wax [Capyba+Goat+Goat+PolarB+Snail+Tricer]
+35:10 +18.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:12 +20.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:13 +21.8 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+35:16 +25.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:18 +26.6   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:19 +28.2 ON wax want wax [Capyba+Goat+Goat+PolarB+Snail+Tricer]
+35:20 +28.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:22 +30.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:23 +32.5 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+35:24 +33.0   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:28 +36.8 ON wax want wax [Capyba+Goat+Goat+PolarB+Snail+Tricer]
+35:28 +36.8   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:30 +38.9   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:32 +41.1 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+35:34 +43.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:38 +46.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:39 +48.0 ON wax want wax [Capyba+Goat+Goat+PolarB+Snail+Tricer]
+35:42 +51.2   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/-
+35:43 +52.2 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+35:46 +54.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+35:47 +56.0 ON wax want wax [Capyba+Goat+Goat+PolarB+Snail+Tricer]
+35:50 +59.2   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+35:52 +60.8 ON farm want farm [Capyba+Capyba+Eagle+PolarB+Snail+StarWh]
+35:54 +62.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+35:58 +67.2   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:00 +69.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:02 +71.5   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:06 +75.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:10 +79.4   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:14 +83.2   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:16 +85.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:21 +89.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:29 +97.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:32 +101.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:34 +103.5   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:39 +107.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:40 +109.3   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+36:45 +113.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:48 +117.3   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
+36:53 +121.6   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+36:55 +123.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+36:57 +125.9   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+37:03 +131.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/-/PINKYSAYSG
+37:05 +133.9   SHARED wax 0.00 inc 0.00 luck 0.0 gifts -/Spiked/PINKYSAYSG
+37:11 +139.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/PINKYSAYSG
+37:19 +147.7   SHARED wax 0.35 inc 0.00 luck 0.0 gifts PremiumCurry/Spiked/-
