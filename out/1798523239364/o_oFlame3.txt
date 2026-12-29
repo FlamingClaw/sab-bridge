@@ -1,0 +1,15 @@
+#1798523239364 o_oFlame3 OK in 0.26s
+T	1798523243	own	2011374
+P	o_oFlame3	{"u":471277440,"d":368360,"k":{"h":238632,"s":21915,"r":78393,"g":204,"x":29216}}
+P	PINKYSAYSG	{"u":4893404409,"d":328158,"k":{"h":207396,"s":16179,"r":82927,"g":84,"x":21572}}
+P	Trashgame6o9o	{"u":8027318236,"d":325855,"k":{"h":206856,"s":15933,"r":81738,"g":84,"x":21244}}
+P	Lightning_God121	{"u":720728579,"d":324010,"k":{"h":201888,"s":17751,"r":80559,"g":144,"x":23668}}
+P	FlamedYou2	{"u":5507762954,"d":299173,"k":{"h":189648,"s":13164,"r":78701,"g":108,"x":17552}}
+G	1	BXLeir183	2468325
+G	2	Midnight Meadows	2246784
+G	3	L0CKED IN	2159468
+G	4	Dawg	2008635
+G	5	Claws	1870186
+G	6	Sweet Éclair	1378231
+C	[]
+K	stats:table note:table islandsSeen:boolean gs:table tasks:table lastWeek:table weekly:table history:table calls:table shop:table goal:table clan:table bank:table points:number gw:table asks:table loaded:boolean createCash:number invites:table helpedOnce:boolean inClan:boolean votes:table members:table invitesOff:boolean hall:table week:table createCredits:number inviteFilters:table createRobux:boolean board:table req:table bar:number
