@@ -1,0 +1,69 @@
+#1798523760808 o_oFlame3 OK in 0.13s
+##	o_oFlame3	finished	27	glazed	0	gSeen	134	GuildUpGlaze	0.03	bonus now	0.3	up	56	min; SAB since	nil
+  rows	100
+   	28 10:50	best	162	glazed	134
+   	28 11:00	best	162	glazed	134
+   	28 11:10	best	159	glazed	134
+   	28 11:20	best	158	glazed	134
+   	28 11:30	best	161	glazed	134
+   	28 11:40	best	160	glazed	134
+   	28 11:50	best	161	glazed	134
+   	28 12:00	best	160	glazed	134
+   	28 12:10	best	163	glazed	134
+   	28 12:20	best	162	glazed	134
+   	28 12:30	best	162	glazed	134
+   	28 12:40	best	161	glazed	134
+   	28 12:50	best	161	glazed	134
+   	28 13:00	best	162	glazed	134
+   	28 13:10	best	162	glazed	134
+   	28 13:20	best	161	glazed	134
+   	28 13:30	best	162	glazed	134
+   	28 13:40	best	162	glazed	134
+   	28 13:50	best	159	glazed	134
+   	28 14:00	best	159	glazed	134
+   	28 14:10	best	159	glazed	134
+   	28 14:20	best	160	glazed	134
+   	28 14:30	best	162	glazed	134
+   	28 14:40	best	161	glazed	134
+   	28 14:51	best	160	glazed	134
+   	28 15:01	best	160	glazed	134
+   	28 15:11	best	163	glazed	134
+   	28 15:21	best	162	glazed	134
+   	28 15:31	best	163	glazed	134
+   	28 15:41	best	161	glazed	134
+   	28 15:51	best	160	glazed	134
+   	28 16:01	best	161	glazed	134
+   	28 16:11	best	158	glazed	134
+   	28 16:21	best	159	glazed	134
+   	28 16:31	best	161	glazed	134
+   	28 16:41	best	162	glazed	134
+   	28 16:51	best	160	glazed	134
+   	28 17:01	best	158	glazed	134
+   	28 17:11	best	160	glazed	134
+   	28 23:02	best	150	glazed	134
+   	28 23:12	best	155	glazed	134
+   	28 23:22	best	161	glazed	134
+   	28 23:32	best	162	glazed	134
+   	28 23:42	best	159	glazed	134
+   	28 23:52	best	158	glazed	134
+   	28 23:54	best	157	glazed	134
+   stack	PecanPieButter|Choco	1
+   stack	NutcrackerButter|	1
+   stack	ChristmasTreeButter|Golden	1
+   stack	FireNoodlesButter|Golden	25
+   stack	FireNoodlesButter|Brûlée	18
+   stack	FireNoodlesButter|Choco	87
+   stack	KeyboardButter|Choco	1
+   stack	ChristmasTreeButter|	7
+   stack	GingerbreadHouseButter|	5
+   stack	NutcrackerButter|Choco	1
+   stack	PecanPieButter|	3
+   state	pantry#0 stored#53 capacity=150 incomePerSecond=7.348874633789069e+28 entries#150
+   23:53:48 wax done on station 7: Icecream Butter, no glaze (stack 150/150)
+   23:54:08 wax done on station 13: Mozzarella Butter, no glaze (stack 150/150)
+   23:54:15 wax done on station 18: Mochi Butter, no glaze (stack 150/150)
+   23:54:23 wax done on station 20: Boba Butter, no glaze (stack 150/150)
+   23:54:27 wax done on station 15: Fire Noodles Butter, no glaze (stack 150/150)
+   23:54:45 wax done on station 4: Mochi Butter, no glaze (stack 150/150)
+   23:54:52 wax done on station 10: Icecream Butter, no glaze (stack 150/150)
+   23:55:25 wax done on station 1: Fire Noodles Butter, no glaze (stack 150/150)
