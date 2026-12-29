@@ -1,6 +1,7 @@
---id:1798521295707
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
-local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
+--id:1798521315422
+--to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
+local S,T=getgenv().SAB,getgenv().SAB_TEAM local LP=game.Players.LocalPlayer
+if T.role=="main" then local n={} for _,p in ipairs(game.Players:GetPlayers()) do n[#n+1]=p.Name end print("in server",table.concat(n,", ")) local r=T.reopenRead("trashgame6o9") print(tostring(isfile("SAB/team/trashgame6o9.txt") and readfile("SAB/team/trashgame6o9.txt"):match("t=(%d+)")),os.time()) end
+local o={} for i=1,10 do local d=S.PX.data() or {} local set={} for _,id in ipairs(d.equipped or {}) do set[tostring(id)]=true end local e,pb=0,0 for _,p in ipairs(d.pets or {}) do if p.equipped or set[tostring(p.id)] then if p.name=="Elephant" then e=e+1 end if p.name=="PolarBear" then pb=pb+1 end end end
+ o[#o+1]=os.date("%S").."s E"..e.." P"..pb.." shared "..string.format("%.2f",LP:GetAttribute("PetSocialWax") or 0) task.wait(4) end print(B.me,table.concat(o," | "))
+print("  gifts",(tostring(LP:GetAttribute("GuildPetGifts")):gsub("\n"," ; ")))
