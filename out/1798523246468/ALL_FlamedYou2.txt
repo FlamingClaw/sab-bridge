@@ -1,0 +1,68 @@
+#1798523246468 FlamedYou2 OK in 0.06s
+FlamedYou2	23:47:30	done	4/6	best	firenoodles	allDone	false	cash	nil
+Q	DONE	play60	minutes	30/30	Play for 30 minutes
+Q	DONE	together15	together	10/10	Play for 10 minutes with a guild member
+Q	open	rare5	rare	2/5	Stack 5 Cat Cafe butters or rarer
+Q	DONE	buy20	buy	5/5	Buy 5 butters
+Q	DONE	pull50	pull	10/10	Pull the lever 10 times
+Q	open	giveTo3	giveTo	1/3	Give butters to 3 different players
+g	guild give: waiting for a butter to pass on	gives	0	buys	0	HX	helped 568 waxes here | none to help right now	shared	best only: firenoodles (my stack is full of them: 151/150, none waxed here), no campfire | Derby waxes 17/20
+t	23:00:28 TEAM ASK: asked the guild for FireNoodlesButter
+t	23:00:28 TEAM QUEST: 2 FireNoodlesButter moved to storage - 2 slot(s) for the guild's stack quests
+t	23:00:43 TEAM: the pad was stuck (pad: StrawberryDaifukuButter) - pulled the lever
+t	23:00:50 TEAM QUEST: 1 FireNoodlesButter moved to storage - 3 slot(s) for the guild's stack quests
+t	23:00:57 TEAM: the pad was stuck (pad: MozzarellaButter) - pulled the lever
+t	23:01:11 TEAM: the pad was stuck (pad: MozzarellaButter) - pulled the lever
+t	23:04:05 TEAM: the pad was stuck (pad: BobaButter) - pulled the lever
+t	23:13:58 TEAM: the pad was stuck (pad: RoyalButter) - pulled the lever
+
+#1798523246468 Lightning_God121 OK in 0.13s
+Lightning_God121	23:47:30	done	4/6	best	firenoodles	allDone	false	cash	nil
+Q	DONE	help10	help	8/8	Help 8 waxes
+Q	DONE	stack20	stack	20/20	Add 20 butters to your stack
+Q	open	play120	minutes	47/60	Play for 1 hour
+Q	DONE	buy30	buy	30/30	Buy 30 butters
+Q	DONE	pull150	pull	25/25	Pull the lever 25 times
+Q	open	rareTop	rare	0/2	Stack 2 Sleepover butters or rarer
+g	guild quest: the Derby pulls roll for a butter to buy	gives	0	buys	1	HX	helped 554 waxes here | none to help right now	shared	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 23/24
+t	23:02:11 TEAM ASK: answered PremiumCurry's ask for FireNoodlesButter (+25 Guild Points)
+t	23:30:37 TEAM: the pad was stuck (pad: DubaiButter) - pulled the lever
+t	23:37:06 TEAM: the pad was stuck (pad: PurinButter) - pulled the lever
+
+#1798523246468 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	23:47:30	done	4/6	best	firenoodles	allDone	false	cash	nil
+Q	DONE	pull50	pull	10/10	Pull the lever 10 times
+Q	open	rare5	rare	0/5	Stack 5 Cat Cafe butters or rarer
+Q	DONE	stack50	stack	10/10	Add 10 butters to your stack
+Q	DONE	together45	together	30/30	Play for 30 minutes with a guild member
+Q	open	play90	minutes	47/90	Play for 1 hour 30 minutes
+Q	DONE	give1	give	1/1	Hold a butter and Give it to another player
+g	guild give: waiting for a butter to pass on	gives	0	buys	0	HX	helped 593 waxes here | none to help right now	shared	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 23/24
+t	23:34:22 TEAM: the pad was stuck (pad: IcecreamButter) - pulled the lever
+
+#1798523246468 Trashgame6o9o OK in 0.13s
+Trashgame6o9o	23:47:30	done	4/6	best	firenoodles	allDone	false	cash	nil
+Q	open	rare5	rare	0/5	Stack 5 Cat Cafe butters or rarer
+Q	DONE	stack20	stack	20/20	Add 20 butters to your stack
+Q	DONE	pull150	pull	25/25	Pull the lever 25 times
+Q	open	giveRare	give	0/1	Give someone a Cat Cafe butter or rarer
+Q	DONE	together45	together	30/30	Play for 30 minutes with a guild member
+Q	DONE	play60	minutes	30/30	Play for 30 minutes
+g	guild give: waiting for a butter to pass on	gives	0	buys	0	HX	helped 274 waxes here | none to help right now	shared	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 24/24
+
+#1798523246468 o_oFlame3 OK in 0.13s
+o_oFlame3	23:47:30	done	5/6	best	firenoodles	allDone	false	cash	nil
+Q	DONE	buy20	buy	5/5	Buy 5 butters
+Q	DONE	help10	help	8/8	Help 8 waxes
+Q	DONE	rare3	rare	3/3	Stack 3 Cat Cafe butters or rarer
+Q	DONE	pull50	pull	10/10	Pull the lever 10 times
+Q	DONE	together30	together	15/15	Play for 15 minutes with a guild member
+Q	open	giveRare	give	0/1	Give someone a Cat Cafe butter or rarer
+ATTR	AdventDone=false AdventReady=0 AtOwnLever=false AtOwnRoller=true AutoRoll=true AutoRollFree=false AutoRollOn=true AutoRollStop=Snack Run BaseSkin=Legendary BestRarity=Snack Run BoardHideAt=1797171954 BoardHideEver=true BoardHideOn=false BoardPlaceMoney=125 BoardPlaceStackIncome=145 BoardValueMoney=1.8884461645182786e+34 BoardValueStackIncome=4.171752929687504e+28 ChristmasPassRank=20 ChristmasPassReady=0 CmdrAdmin=false DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=FireNoodlesButter DailyClaimable=false DailyDay=1 DailyWeeks=5 DiceNextFree=0 DiceTickets=0 DoubleSpeedOff=false EditStackUnlockAt=5 EditStackUnlocked=true ElfJobsReady=false FastWax=true FinishAllCredits=0 FinishAllProduct=3729574207 FinishCredits=0 FriendBoost=20 FusePass=true GiftsOff=false GiftsWrapped=402 GoldenPulls=0 GraphicsLow=true GraphicsPotato=false GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 HalloweenRank=12 HalloweenReady=0 IncomePerSecond=1.3354247947082534e+29 LimitedRerollReady=false Loaded=true LuckPercent=100 LuckRange=11|16 MoneyMult=50 MoneyMultLevel=7 MusicOn=false NightMode=false OfflineBoosts=+50% VIP · +25% guild OfflineEarnings=0 OfflineSeconds=6 PaidRandomRestricted=false PantryAutoOff=false PantryCount=0 PantrySize=6 PerfPromptDeclinedAt=0 PetCratePulls=9 PetDiscoverSpace=60 PetEquipBought=3 PetExtraRolls=0 PetFollow=Away PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.35 PetInventory100=true PetInventory50=true PetLongWax=0.35000000000000003 PetOfflineMult=1 PetPriceMult=1 PetPullCount=406571 PetRollSpeed=0 PetSlotEarned=false PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 PetWishCredits=0 PlotNumber=2 PresentsBought=0 PresentsFree=0 PresentsGuarantee=10 PresentsReady=0 PresentsToday=0 PresentsVisitBusy=false SeeCrates=true Snowflakes=1710 SnowflakesPrizeClaimed=false SnowflakesTotal=4960 SocialAfk=true StackCapacity=150 StackMode=Tower StackPacks=10 StarterPackBought=false SteadyIncomePerSecond=1.112853995590211e+29 SuperFastWax=true ThanksgivingRank=20 ThanksgivingReady=0 TradeRequestsOff=false UpdateLogNew=true VIP=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=39600 WaxStations=24 WaxingCount=20 WrapClaimed=FasterWax,SnowDay,FreeReindeer WrapReady=
+g		gives	0	buys	0	HX	helped 648 waxes here | none to help right now	shared	farming here: rolling for firenoodles (3 of my stations free) | Derby waxes 12/13
+t	23:05:01 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+t	23:10:43 TEAM: Auto Roll was stuck (pad: IcecreamButter) - pulled the lever
+t	23:11:09 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+t	23:17:15 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+t	23:21:39 TEAM: Auto Roll was stuck (pad: RoyalButter) - pulled the lever
+t	23:34:20 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
