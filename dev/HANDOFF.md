@@ -802,3 +802,8 @@ User: Real's account groups take a private server link and Real relaunches a cli
 - Night without gaps in the health reports. Main closed itself at 6.0 GB 05:15:59 and 07:29:17 (back after 35 s). trashgame6o9 was sent away (server full) 05:11:39 and retried by altboot. At 07:29, with the main's second closing, ALL six windows were new ones (only the main's is in the helper's log; cause unknown, Real?), all farming again within about a minute, same server.
 - Guild quests 6/6 on five, Trashgame6o9o 5/6 (rare 4/5): the quest lane works.
 - 08:31:30: Dawg 2,683,181 (2nd), BXLeir183 2,774,142, Midnight Meadows 2,538,737. Since 03:26: we 1,309/min, BXLeir183 609/min.
+
+## Dec 29 10:44 - check on request, team v129
+- ~09:49 the game went to place version 1523 and the server restarted: five accounts were moved to the new server (job f0b36fa8), their farms loaded by themselves. Trashgame6o9o's teleport failed (box 769) and it stood in the dead old server 09:49 - 10:52, about an hour without points.
+- Why it did not close itself: T.cutKind returned nil on any failed-teleport box before looking at the missed server answers. v129 (sab-farm d0282e9): from 3 misses on it is a "cut" and the normal reopening takes over. Tests 1466/0. Closed by hand with T.closeMe, back in the common server within ~1 min. The v129 path itself is tested offline only.
+- Modules on 1523: StaffWarningConfig is new. Limited list unchanged at 14 names.
