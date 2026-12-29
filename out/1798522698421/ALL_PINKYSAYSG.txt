@@ -1,0 +1,137 @@
+#1798522698421 FlamedYou2 OK in 0.00s
+##	FlamedYou2	plot	nil
+  own	BoardPlaceStackIncome=0 BoardValueStackIncome=1.8570963541666677e+27 DailyBoostMult=2 GuildUpLuck=8 IncomePerSecond=4.224530214843752e+27 LuckPercent=100 LuckRange=11|16 MoneyMult=7 MoneyMultLevel=3 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=3.5204418457031264e+27
+  st	0	
+   23:35:15 team: wax - placing a butter
+   23:35:19 team: farm
+   23:35:22 team: wax - placing a butter
+   23:35:26 team: farm
+   23:35:29 team: wax - placing a butter
+   23:35:32 team: full - every station is busy
+   23:35:40 team: wax - placing a butter
+   23:35:44 team: farm
+   23:35:49 team: wax - placing a butter
+   23:35:53 team: farm
+   23:35:56 team: wax - placing a butter
+   23:36:00 team: full - every station is busy
+   23:36:33 team: wax - placing a butter
+   23:36:37 team: farm
+   23:36:39 team: wax - placing a butter
+   23:36:43 team: full - every station is busy
+   23:37:04 team: wax - placing a butter
+   23:37:09 team: full - every station is busy
+   23:37:59 team: wax - placing a butter
+   23:38:03 team: full - every station is busy
+  tmlist	4	later	0
+
+#1798522698421 Lightning_God121 OK in 0.00s
+##	Lightning_God121	plot	nil
+  own	BoardPlaceStackIncome=0 BoardValueStackIncome=5.615234375000002e+26 DailyBoostMult=2 GuildUpLuck=8 IncomePerSecond=1.2773557617187504e+27 LuckPercent=100 LuckRange=11|16 MoneyMult=2 MoneyMultLevel=1 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=1.0644631347656252e+27
+  st	0	
+   23:35:32 team: wax - placing a butter
+   23:35:37 team: farm
+   23:35:48 team: wax - placing a butter
+   23:35:51 team: farm
+   23:35:54 team: wax - placing a butter
+   23:35:58 team: farm
+   23:36:01 team: wax - placing a butter
+   23:36:05 team: full - every station is busy
+   23:36:13 team: wax - placing a butter
+   23:36:18 team: full - every station is busy
+   23:36:29 team: wax - placing a butter
+   23:36:33 team: full - every station is busy
+   23:37:06 TEAM: the pad was stuck (pad: PurinButter) - pulled the lever
+   23:37:16 team: wax - placing a butter
+   23:37:20 team: full - every station is busy
+   23:37:25 team: wax - placing a butter
+   23:37:29 team: full - every station is busy
+   23:37:41 team: wax - placing a butter
+   23:37:45 team: farm
+   23:37:51 team: wax - placing a butter
+   23:37:55 team: farm
+   23:37:57 team: wax - placing a butter
+   23:38:00 team: farm
+   23:38:07 team: wax - placing a butter
+   23:38:11 team: farm
+  tmlist	0	later	0
+
+#1798522698421 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	plot	nil
+  own	BoardPlaceStackIncome=0 BoardValueStackIncome=5.387369791666667e+26 DailyBoostMult=2 GuildUpLuck=8 IncomePerSecond=2.4510420703125005e+27 LuckPercent=100 LuckRange=11|16 MoneyMult=2 MoneyMultLevel=1 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=1.021267529296875e+27
+  st	0	
+   23:35:45 team: farm
+   23:35:53 team: wax - placing a butter
+   23:35:57 team: farm
+   23:36:01 team: wax - placing a butter
+   23:36:05 team: farm
+   23:36:08 team: wax - placing a butter
+   23:36:12 team: full - every station is busy
+   23:36:14 team: wax - placing a butter
+   23:36:18 team: full - every station is busy
+   23:36:27 team: wax - placing a butter
+   23:36:31 team: full - every station is busy
+   23:36:47 team: wax - placing a butter
+   23:36:51 team: full - every station is busy
+   23:37:18 team: wax - placing a butter
+   23:37:22 team: farm
+   23:37:39 team: wax - placing a butter
+   23:37:42 team: farm
+   23:37:46 team: wax - placing a butter
+   23:37:50 team: farm
+   23:37:54 team: wax - placing a butter
+   23:37:58 team: farm
+   23:38:02 team: wax - placing a butter
+   23:38:06 team: farm
+   23:38:15 team: wax - placing a butter
+   23:38:19 team: full - every station is busy
+  tmlist	0	later	0
+
+#1798522698421 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	plot	nil
+  own	BoardPlaceStackIncome=0 BoardValueStackIncome=2.823893229166668e+26 DailyBoostMult=2 GuildUpLuck=8 IncomePerSecond=1.2847607226562504e+27 LuckPercent=100 LuckRange=11|16 MoneyMult=1 MoneyMultLevel=0 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=5.3531696777343775e+26
+  st	0	
+   23:36:46 team: wax - placing a butter
+   23:36:47 team: full - every station is busy
+   23:36:54 team: wax - placing a butter
+   23:36:55 team: full - every station is busy
+   23:37:02 team: wax - placing a butter
+   23:37:04 team: full - every station is busy
+   23:37:09 team: wax - placing a butter
+   23:37:10 team: full - every station is busy
+   23:37:23 team: wax - placing a butter
+   23:37:25 team: full - every station is busy
+   23:38:00 team: wax - placing a butter
+   23:38:02 team: farm
+   23:38:07 team: wax - placing a butter
+   23:38:09 team: farm
+   23:38:11 team: wax - placing a butter
+   23:38:12 team: farm
+   23:38:17 team: wax - placing a butter
+   23:38:18 team: full - every station is busy
+  tmlist	0	later	0
+
+#1798522698421 o_oFlame3 OK in 0.00s
+##	o_oFlame3	plot	nil
+  P	o_oFlame3	GiftsOff=false(5) GiftsWrapped=402(3) GuildPetGifts=socialIncome|0.350000000(129) PetCratePulls=9(1) PetDiscoverSpace=60(2) PetEquipBought=3(1) PetExtraRolls=0(1) PetFollow=Away(4) PetGlazeBonus=0.3(3) PetGlazeUp=0.6(3) PetIncomeMult=1(1) PetIndexRows=Common,Rare,Epic,Legenda(47) PetInventory100=true(4) PetInventory50=true(4) PetLongWax=0(1) PetOfflineMult=1(1) PetPriceMult=1(1) PetPullCount=406310(6) PetRollSpeed=0(1) PetSlotEarned=false(5) PetSocialWax=0.35000000000000003(19) PetWaxSpeed=0(1) PetWishCredits=0(1) PetsData={"pets":[{"growBase":128(21202) SocialAfk=true(4)
+  P	FlamedYou2	GiftsOff=false(5) GiftsWrapped=475(3) GuildPetGifts=socialIncome|0.350000000(77) PetCratePulls=9(1) PetDiscoverSpace=40(2) PetEquipBought=0(1) PetExtraRolls=0(1) PetGlazeBonus=0(1) PetGlazeUp=0(1) PetIncomeMult=1(1) PetIndexRows=Exotic,Cosmic(13) PetLongWax=0(1) PetOfflineMult=1(1) PetPriceMult=1(1) PetPullCount=285241(6) PetRollSpeed=0.6(3) PetSlotEarned=false(5) PetSocialWax=0.35000000000000003(19) PetWaxSpeed=0.2625(6) PetWishCredits=0(1) PetsData={"pets":[{"growBase":840(9951) SocialAfk=true(4)
+  P	Lightning_God121	GiftsOff=false(5) GiftsWrapped=469(3) GuildPetGifts=socialIncome|0.350000000(129) PetCratePulls=9(1) PetDiscoverSpace=40(2) PetEquipBought=0(1) PetExtraRolls=0(1) PetGlazeBonus=0(1) PetGlazeUp=0(1) PetIncomeMult=1(1) PetIndexRows=Exotic,Cosmic(13) PetLongWax=0(1) PetOfflineMult=1(1) PetPriceMult=1(1) PetPullCount=288038(6) PetRollSpeed=0.6(3) PetSlotEarned=false(5) PetSocialWax=0.35000000000000003(19) PetWaxSpeed=0.2625(6) PetWishCredits=0(1) PetsData={"pets":[{"growBase":360(9659) SocialAfk=true(4)
+  P	PINKYSAYSG	GiftsOff=false(5) GiftsWrapped=471(3) GuildPetGifts=socialIncome|0.350000000(96) PetCratePulls=9(1) PetDiscoverSpace=40(2) PetEquipBought=0(1) PetExtraRolls=0(1) PetGlazeBonus=0(1) PetGlazeUp=0(1) PetIncomeMult=1(1) PetIndexRows=Exotic,Cosmic(13) PetLongWax=0(1) PetOfflineMult=1(1) PetPriceMult=1(1) PetPullCount=289932(6) PetRollSpeed=0.6(3) PetSlotEarned=false(5) PetSocialWax=0.35000000000000003(19) PetWaxSpeed=0.2625(6) PetWishCredits=0(1) PetsData={"pets":[{"growBase":390(6160) SocialAfk=true(4)
+  P	Trashgame6o9o	GiftsOff=false(5) GiftsWrapped=474(3) GuildPetGifts=socialLuck|4|PINKYSAYSG|(84) PetCratePulls=9(1) PetDiscoverSpace=40(2) PetEquipBought=0(1) PetExtraRolls=0(1) PetGlazeBonus=0(1) PetGlazeUp=0(1) PetIncomeMult=1(1) PetIndexRows=Exotic,Cosmic(13) PetLongWax=0(1) PetOfflineMult=1(1) PetPriceMult=1(1) PetPullCount=290154(6) PetRollSpeed=0.6(3) PetSlotEarned=false(5) PetSocialWax=0.35000000000000003(19) PetWaxSpeed=0.2625(6) PetWishCredits=0(1) PetsData={"pets":[{"growBase":480(7962) SocialAfk=true(4)
+  own	BoardPlaceStackIncome=145 BoardValueStackIncome=4.165649414062504e+28 DailyBoostMult=2 GuildUpLuck=8 IncomePerSecond=1.5804100634765642e+29 LuckPercent=100 LuckRange=11|16 MoneyMult=50 MoneyMultLevel=7 PetIncomeMult=1 PetOfflineMult=1 PetPriceMult=1 SteadyIncomePerSecond=1.31700838623047e+29
+  st	0	
+   23:35:08 team: wax - placing a butter
+   23:35:12 team: farm
+   23:35:19 team: wax - placing a butter
+   23:35:23 team: farm
+   23:35:28 team: wax - placing a butter
+   23:35:32 team: farm
+   23:35:39 team: wax - placing a butter
+   23:35:43 team: farm
+   23:35:47 team: wax - placing a butter
+   23:35:51 team: farm
+   23:38:01 team: wax - placing a butter
+   23:38:05 team: farm
+   23:38:12 team: wax - placing a butter
+   23:38:16 team: farm
+   23:38:23 team: glaze - station 17 finishes soon
+  tmlist	12	later	0
