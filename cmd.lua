@@ -1,11 +1,8 @@
---id:1798523500311
+--id:1798523515494
 --to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local L=S.logAll or {} print(B.me,os.date("%H:%M:%S"),"n",#L,"best",tostring(T.BEST),"seenTotal",T.ask.total,"FN on pad",tostring(T.ask.seen.firenoodles),"full",tostring(T.full),"shareAll",tostring(T.shareAll()),"findsShort",tostring(T.fx.short),"fx idle/extra",T.fx.idle.."/"..T.fx.extra,"uptime min",math.floor(workspace.DistributedGameTime/60))
-local t=T.takerFor and T.takerFor(T.BEST) print("taker",t and t.name,t and tostring(t.free))
-for _,p in ipairs(T.peers()) do if p.fresh then print("peer",p.name,p.role,"free",tostring(p.free),"fill",tostring(p.fill).."/"..tostring(p.fcap),"holding",tostring(p.holding)) end end
-local c={} for _,l in ipairs(L) do l=tostring(l) local k=l:gsub("^%d+:%d+:%d+%s*",""):gsub("%d+","#"):sub(1,60) c[k]=(c[k] or 0)+1 end
-local o={} for k,v in pairs(c) do o[#o+1]=v.."x "..k end table.sort(o,function(a,b) return tonumber(a:match("^%d+"))>tonumber(b:match("^%d+")) end) print("KINDS",table.concat(o," ; "):sub(1,1500))
-for i=math.max(1,#L-22),#L do print("L",tostring(L[i]):sub(1,150)) end
-for _,l in ipairs(L) do l=tostring(l) if l:lower():find("err") or l:find("attempt") or l:lower():find("fail") or l:lower():find("refus") then print("E",l:sub(1,180)) end end
-print("stats file",tostring(T.stats and T.stats.path), "dmem",math.floor(game:GetService("Stats"):GetMemoryUsageMbForTag(Enum.DeveloperMemoryTag.Internal)))
+local G=getgenv() local S,T=G.SAB,G.SAB_TEAM local g={} for k,v in pairs(G) do if type(k)=="string" and k:sub(1,3)=="SAB" and type(v)~="table" and type(v)~="function" then g[#g+1]=k.."="..tostring(v):sub(1,30) end end table.sort(g)
+print("##",B.me,os.date("%H:%M:%S"),table.concat(g," "))
+local c={} for k,v in pairs(S.CFG) do if type(v)~="table" then c[#c+1]=k.."="..tostring(v):sub(1,24) end end table.sort(c) print("CFG",table.concat(c," "))
+local n=0 for i=#T.log,1,-1 do local l=tostring(T.log[i]) if l:find("too fast") or l:find("trying Leg") or l:find("share with me") or l:find("rebuilt") then n=n+1 if n<=14 then print("  ",l:sub(1,190)) end end end
+local lg=S.S.log or S.log if type(lg)=="table" then n=0 for i=#lg,1,-1 do local l=tostring(lg[i]) if l:find("rebuilt") then n=n+1 if n<=8 then print("  C",l:sub(1,190)) end end end end
+print("eval",S.FU and S.FU.buildMsg,"ping",("%.0f"):format(game.Players.LocalPlayer:GetNetworkPing()*1000))
