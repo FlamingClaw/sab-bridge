@@ -1,4 +1,14 @@
---id:1798524620371
---to:o_oFlame3
-local T=getgenv().SAB_TEAM print(B.me,"v"..T.version,"pid",T.myPid(),"closer",tostring(T.closerOn()))
-if T.role=="main" then for _,f in ipairs(listfiles("SAB/closer")) do print("  ",f) end for _,n in ipairs({"helper","look","log"}) do local ok,b=pcall(readfile,"SAB/closer/"..n..".txt") if ok then print(n..":\n"..tostring(b):sub(-1800)) end end end
+--id:1798524700215
+--to:PINKYSAYSG
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/43c630bebdad91fa6f5bc8d77896f2f6b98eb001/"
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local SAB, T = G.SAB, G.SAB_TEAM
+print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
