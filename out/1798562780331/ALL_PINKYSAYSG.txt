@@ -1,0 +1,81 @@
+#1798562780331 FlamedYou2 OK in 0.00s
+FlamedYou2	job	f0b36fa8	server h	0.94	now	10:46
+  	09:49:58 TEAM v128: FlamedYou2 as alt
+  	09:49:58 TEAM: wax speed weight in the farm team set to 2
+  	09:49:59 TEAM DERBY: 20 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	09:49:59 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (I share the Elephant)
+  	09:49:59 TEAM: gift reveal blocked (1 game listener(s) off)
+  	09:50:00 TEAM: prompt pop-ups off on this alt (3D is off)
+  	09:50:07 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	09:50:13 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+
+#1798562780331 Lightning_God121 OK in 0.00s
+Lightning_God121	job	f0b36fa8	server h	0.94	now	10:46
+  	09:49:45 TEAM v128: Lightning_God121 as alt
+  	09:49:46 TEAM: wax speed weight in the farm team set to 2
+  	09:49:46 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	09:49:46 TEAM: pets the others share with me: socialLuck=4
+  	09:49:47 TEAM: gift reveal blocked (1 game listener(s) off)
+  	09:49:49 TEAM: prompt pop-ups off on this alt (3D is off)
+  	09:49:55 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+  	09:50:07 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  	09:52:40 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798562780331 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	job	f0b36fa8	server h	0.94	now	10:46
+  	09:49:54 TEAM v128: PINKYSAYSG as alt
+  	09:49:54 TEAM: wax speed weight in the farm team set to 2
+  	09:49:55 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	09:49:55 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+  	09:49:55 TEAM: gift reveal blocked (1 game listener(s) off)
+  	09:49:57 TEAM: prompt pop-ups off on this alt (3D is off)
+  	09:50:03 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798562780331 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	job	f45c9278	server h	3.25	now	10:46
+  	09:29:52 TEAM REOPEN: o_oFlame3 has left the game, its window is closed now
+  	09:49:16 TEAM: CHURN's auto rejoin kept off (private server)
+  	09:49:24 TEAM: the pad was stuck (pad: MochiButter) - pulled the lever
+  	09:50:21 TEAM FROZEN? the server did not answer (1 of 3)
+  	09:51:52 TEAM FROZEN? the server did not answer (2 of 3)
+  	09:53:22 TEAM FROZEN? the server did not answer (3 of 3)
+  	09:53:22 TEAM FROZEN: the server stopped answering - this account needs a manual rejoin to the private server
+  	09:54:52 TEAM FROZEN? the server did not answer (4 of 3)
+  	09:56:23 TEAM FROZEN? the server did not answer (5 of 3)
+  	09:57:53 TEAM FROZEN? the server did not answer (6 of 3)
+  	09:59:24 TEAM FROZEN? the server did not answer (7 of 3)
+
+#1798562780331 o_oFlame3 OK in 0.00s
+o_oFlame3	job	f0b36fa8	server h	0.94	now	10:46
+  	09:49:52 TEAM v128: o_oFlame3 as main
+  	09:49:54 TEAM: farming here (5 station(s) free)
+  	09:49:54 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	09:49:54 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  	09:49:54 TEAM: gift reveal blocked (1 game listener(s) off)
+  	09:49:56 TEAM: no crates while the Derby share runs
+  	09:51:36 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  	09:51:46 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  	09:52:00 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+  	09:52:10 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  	09:53:37 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+  	09:53:51 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+  	09:54:01 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+  	09:54:10 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  	09:54:20 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+  	pid=2496 acct=Lightning_God121 age=11804 window=yes udp=7 tcp=10 priv=3365 ws=594 parent=Real.exe state=ok our
+  	pid=8084 acct=Trashgame6o9o age=11788 window=yes udp=0 tcp=8 priv=5308 ws=349 parent=Real.exe state=ok ours=ye
+  	pid=15096 acct=trashgame6o9 age=11785 window=yes udp=7 tcp=10 priv=3510 ws=664 parent=Real.exe state=ok ours=y
+  	pid=16444 acct=o_oFlame3 age=3383 window=yes udp=7 tcp=10 priv=4242 ws=720 parent=Real.exe state=ok ours=yes a
+  	pid=28192 acct=PINKYSAYSG age=11791 window=yes udp=7 tcp=8 priv=3408 ws=768 parent=Real.exe state=ok ours=yes 
+  	pid=28720 acct=FlamedYou2 age=3380 window=yes udp=7 tcp=10 priv=3236 ws=634 parent=Real.exe state=ok ours=yes 
+
+#1798562780331 trashgame6o9 OK in 0.02s
+trashgame6o9	job	f0b36fa8	server h	0.94	now	10:46
+  	09:49:50 TEAM v128: trashgame6o9 as alt
+  	09:49:50 TEAM: wax speed weight in the farm team set to 2
+  	09:49:50 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+  	09:49:50 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003 (I share the Swan)
+  	09:49:50 TEAM: gift reveal blocked (1 game listener(s) off)
+  	09:49:52 TEAM: prompt pop-ups off on this alt (3D is off)
+  	09:49:59 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  	SAB/closer/early_trashgame6o9.txt	05:11:39
