@@ -1,62 +1,38 @@
---id:1798522728408
+--id:1798523044385
 --to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local SEC=300
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-local St=game:GetService("Stats") local RS=game:GetService("ReplicatedStorage")
-local C=S.CFG
-local function srv() return workspace:GetServerTimeNow() end
-local function mem() local o={} for _,t in ipairs({"Internal","LuaHeap","Instances","GraphicsTexture","Sounds","Gui","BaseParts","Signals"}) do pcall(function() o[#o+1]=t.."="..math.floor(St:GetMemoryUsageMbForTag(Enum.DeveloperMemoryTag[t])) end) end return table.concat(o,",") end
-local function hc(s) local n=0 for _ in tostring(s or ""):gmatch("%d+") do n=n+1 end return n end
-local m0,p0,hx0,hc0,at0=mem(),T.dp.pulls,S.HX.n,S.HX.calls,os.time()
-local rolls,rollN=0,{}
-local c=RS.Remotes.SquishyRollAnimation.OnClientEvent:Connect(function() rolls=rolls+1 end)
-local ids,done={},{} local first=true
-local freeSum,freeMax,free5,n,eff0=0,0,{},0,0
-local idle={} local held={} local heldN,lastH=0,nil local pads={} local stat={}
-local FNmin,FNsum=99,0
-local t0=os.clock() local nf=0
-while os.clock()-t0<SEC do
+-- read only: 1 look every 0.5 s for DUR s; transitions printed, 1 s stats
+local DUR=170
+local S,T=getgenv().SAB,getgenv().SAB_TEAM local LP=game.Players.LocalPlayer local TM,FU,PX=S.TM,S.FU,S.PX
+local WS=workspace local t0=os.clock()
+local sw0=TM.switches local log={} local function L(s) log[#log+1]=string.format("%s +%.1f %s",os.date("%M:%S"),os.clock()-t0,s) end
+local function gifts() local g={} for line in tostring(LP:GetAttribute("GuildPetGifts") or ""):gmatch("[^\n]+") do local k,v,n,p=line:match("^social(%a+)|([%d%.]+)|([^|]*)|(.*)$") if k then g[k]=n end end return g end
+local lastCur,lastWant,lastEq,lastE,lastBad=nil,nil,nil,nil,nil
+local curAt=os.clock() local stay={} local cnt={} local n=0
+local noWax,noLuck,noInc,both,mism,sinceBad=0,0,0,0,0,nil
+local calls0={} local st={} local ws=S.S.plot and S.S.plot:FindFirstChild("WaxStations")
+local function stations() local o={} for _,s in ipairs(ws and ws:GetChildren() or {}) do o[s]=s:GetAttribute("HasSquishy") and s:GetAttribute("PourId") or false end return o end
+local prev=stations()
+while os.clock()-t0<DUR do
  n=n+1
- local eff,real=T.freeStations() freeSum=freeSum+real if real>freeMax then freeMax=real end if real==0 then eff0=eff0+1 end
- if n%5==1 then free5[#free5+1]=real end
- local h=LP:GetAttribute("SquishyEquipped") if h=="" then h=nil end
- local pn=T.padName()
- if h~=lastH then if h then heldN=heldN+1 end lastH=h end
- if h then held[h]=(held[h] or 0)+1 end
- if real>0 then local w
-   if h then w="hold:"..h:gsub("Butter$","") elseif S.S.running~=true then w="stopped" elseif pn and (C.Targets or {})[(pn:lower():gsub("butter$",""):gsub("%W",""))] then w="wanted on pad" elseif T.dw.want~=true then w="want=false" else w="rolling for one" end
-   idle[w]=(idle[w] or 0)+real end
- local fn=0
- for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do
-  if st:GetAttribute("HasSquishy") then
-   local id=tostring(st:GetAttribute("PourId") or "")
-   local nm=T.waxName(st)
-   if nm and nm:find("FireNoodles") then fn=fn+1 end
-   if id~="" and nm then
-    local e=ids[id]
-    if not e then e={n=nm,t=os.clock()-t0,old=first,left0=(st:GetAttribute("PourEnd") or 0)-srv(),leg=T.maybeDerbyWax(nm)} ids[id]=e nf=nf+1 end
-    e.last=os.clock()-t0 e.long=st:GetAttribute("PourLong") local k=hc(st:GetAttribute("Helpers")) if k>(e.h or 0) then e.h=k if k>=3 and not e.full then e.full=os.clock()-t0-e.t end end
-   end
-  end
- end
- FNsum=FNsum+fn if fn<FNmin then FNmin=fn end
- first=false
- task.wait(1)
+ local d=PX.data() or {} local by={} for _,p in ipairs(d.pets or {}) do by[tostring(p.id)]=p end
+ local e={} local hasE=false for _,id in ipairs(d.equipped or {}) do local p=by[tostring(id)] local nm=p and p.name or "?" e[#e+1]=nm:sub(1,6) if nm=="Elephant" then hasE=true end end table.sort(e) local eq=table.concat(e,"+")
+ local cur,want=TM.current(d,TM.want~="" and TM.want or nil),TM.want
+ local sx,li,lu=tonumber(LP:GetAttribute("PetSocialWax")) or 0,tonumber(LP:GetAttribute("PetSocialIncome")) or 0,tonumber(LP:GetAttribute("PetSocialLuck")) or 0
+ local g=gifts()
+ if cur~=lastCur or eq~=lastEq then if lastCur then stay[#stay+1]=string.format("%s %.1fs",lastCur=="" and "-" or lastCur,os.clock()-curAt) end L("ON "..(cur=="" and "(none)" or cur).." want "..tostring(want).." ["..eq.."]"..(TM.editing and " EDITING" or "")..(TM.placing and " placing" or "")) lastCur,lastEq,curAt=cur,eq,os.clock() end
+ if want~=cur then mism=mism+1 end
+ if sx<=0 then noWax=noWax+1 end if li<=0 then noInc=noInc+1 end if lu<=0 then noLuck=noLuck+1 end
+ local gs=(g.Wax or "-").."/"..(g.Income or "-").."/"..(g.Luck or "-") local key=string.format("wax %.2f inc %.2f luck %.1f gifts %s",sx,li,lu,gs)
+ if (sx<=0)~=lastBad then L(sx<=0 and "  WAX BOOST OFF" or "  wax boost on") lastBad=(sx<=0) end if not g.Income and eq:find("Swan")==nil then cnt.noSwan=(cnt.noSwan or 0)+1 end if not g.Luck and eq:find("Goldfi")==nil then cnt.noGold=(cnt.noGold or 0)+1 end if TM.glazeFor or cur=="glaze" then cnt.gl=(cnt.gl or 0)+1 end
+ if hasE then cnt.E=(cnt.E or 0)+1 if g.Wax then both=both+1 end end
+ local nowS=stations()
+ for s,id in pairs(nowS) do if id~=prev[s] then
+   if id then local ev=string.format("  PLACED st %s cur %s hs %s socHS %s socWax %.2f long %s",s.Name,cur,tostring(LP:GetAttribute("PetHeadStart")),tostring(LP:GetAttribute("PetSocialHeadStart")),sx,tostring(s:GetAttribute("PourLong"))) L(ev) else L("  FINISHED st "..s.Name.." cur "..cur.." want "..tostring(want).." glaze "..tostring(LP:GetAttribute("PetGlazeBonus")).." socWax "..string.format("%.2f",sx)) end end end
+ prev=nowS
+ task.wait(0.25)
 end
-c:Disconnect()
-local el=os.clock()-t0
-print(B.me,"n",n,"rolls/min",("%.1f"):format(rolls/el*60),"pulls",T.dp.pulls-p0,"helps given",S.HX.n-hx0,"calls",S.HX.calls-hc0,"free avg",("%.2f"):format(freeSum/n),"max",freeMax,"none free",math.floor(eff0/n*100).."%","FN avg",("%.1f"):format(FNsum/n),"min",FNmin,"dw",T.dw.live.."/"..T.dw.n,"base",tostring(T.dw.base),"tier",T.dw.tier,"team",tostring(S.TM.cur))
-print("free/5s",table.concat(free5,""))
-local o={} for k,v in pairs(idle) do o[#o+1]=k.."="..v.."s" end print("idle why",table.concat(o," ")) o={} for k,v in pairs(held) do o[#o+1]=k.."="..v.."s" end print("held",heldN,table.concat(o," "))
-local leg={new=0,ended=0,h3=0,long=0,short=0,lt3=0,fullT=0,dur={},left={}}
-local names={}
-for id,e in pairs(ids) do local gone=e.last<el-4
- if e.leg then if not e.old then leg.new=leg.new+1 names[e.n]=(names[e.n] or 0)+1 leg.left[#leg.left+1]=math.floor(e.left0) if e.long==true then leg.long=leg.long+1 else leg.short=leg.short+1 end if e.full then leg.fullN=(leg.fullN or 0)+1 leg.fullT=leg.fullT+e.full end if gone then leg.dur[#leg.dur+1]=math.floor(e.last-e.t) end end
-  if gone then leg.ended=leg.ended+1 if (e.h or 0)>=3 then leg.h3=leg.h3+1 else leg.lt3=leg.lt3+1 end end
- elseif not e.old then names["*"..e.n]=(names["*"..e.n] or 0)+1 end end
-table.sort(leg.left) table.sort(leg.dur)
-o={} for k,v in pairs(names) do o[#o+1]=k:gsub("Butter$","").."="..v end
-print("derby waxes placed",leg.new,"long",leg.long,"notlong",leg.short,"ended",leg.ended,"with3+",leg.h3,"less",leg.lt3,"avg s to 3 helps",leg.fullN and ("%.1f"):format(leg.fullT/leg.fullN),"of",tostring(leg.fullN),"left at place",table.concat(leg.left,","),"|",table.concat(o," "))
-print("mem",m0,"->",mem(),"lua",math.floor(gcinfo()/1024))
-local L=S.S.logAll or {} for i=math.max(1,#L-24),#L do local l=L[i] l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) print("L",l:sub(1,140)) end
-for i=math.max(1,#T.log-8),#T.log do print("t",tostring(T.log[i]):sub(1,160)) end
+print("##",B.me,"samples",n,"switches",TM.switches-sw0,"mismatch",mism,"noWax",noWax,"noIncome",noInc,"noLuck",noLuck,"wore Elephant",cnt.E or 0,"own+gift both",both,"editing",TM.editing,"built",FU.buildMsg,"builds",FU.builds,"noSwan",cnt.noSwan or 0,"noGoldfish",cnt.noGold or 0,"glaze",cnt.gl or 0,"finished",TM.finished,"glazed",TM.glazed)
+local pl,fi,plOff,fiOff,plWax=0,0,0,0,0 for _,l in ipairs(log) do if l:find("PLACED") then pl=pl+1 if l:find("socWax 0.00") then plOff=plOff+1 end if l:find("cur wax") then plWax=plWax+1 end elseif l:find("FINISHED") then fi=fi+1 if l:find("socWax 0.00") then fiOff=fiOff+1 end end end print("placed",pl,"with wax team",plWax,"without wax boost",plOff,"finished",fi,"without wax boost",fiOff)
+local nx={} for i,w in ipairs(TM._origWaxes and TM._origWaxes() or {}) do if i<=6 then nx[#nx+1]=w.name:sub(1,14)..":"..math.floor(w.ends-workspace:GetServerTimeNow()).."s"..(w.long and "L" or "") end end print("next",table.concat(nx," ")," unhidden",#(TM.list or {}),TM.list and TM.list[1] and math.floor(TM.list[1].ends-workspace:GetServerTimeNow()))
+print("stay",table.concat(stay," | "))
+for i,l in ipairs(log) do if i<=75 then print(l) end end if #log>75 then print("... "..#log.." lines") end
