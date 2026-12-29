@@ -1,5 +1,4 @@
---id:1798526542892
---to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,Trashgame6o9o
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local C=T.clan
-print(B.me,"guild quests",tostring(C.done).."/"..tostring(C.n),"known",tostring(C.known),"pass rank",tostring(T.pass and T.pass.rank),"next reset",os.date("%H:%M",C.resetsAt or 0),"AutoStart",tostring(S.CFG.AutoStart),"offline-ready",tostring(T.off and T.off.on))
-local n,d=0,0 for _,e in ipairs(S.QX.events or {}) do for _,q in ipairs(type(e.st)=="table" and e.st.quests or {}) do n=n+1 if q.done then d=d+1 end end end print("   event quests",d.."/"..n)
+--id:1798526557589
+--to:o_oFlame3
+local T=getgenv().SAB_TEAM print(B.me,"v"..T.version,"pid",T.myPid(),"closer",tostring(T.closerOn()))
+if T.role=="main" then for _,f in ipairs(listfiles("SAB/closer")) do print("  ",f) end for _,n in ipairs({"helper","look","log"}) do local ok,b=pcall(readfile,"SAB/closer/"..n..".txt") if ok then print(n..":\n"..tostring(b):sub(-1800)) end end end
