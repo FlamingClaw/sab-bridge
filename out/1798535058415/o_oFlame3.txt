@@ -1,0 +1,8 @@
+#1798535058415 o_oFlame3 OK in 0.00s
+n=no folder=version-52ce6b53b208434f
+t=1798528796 (2026-12-29 07:19:56 UTC) window pid 28820: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798534945 (2026-12-29 09:02:25 UTC) closed o_oFlame3 (pid 14360), asked by the farm: 7.1 GB of memory
+t=1798534946 (2026-12-29 09:02:26 UTC) window pid 16692: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798534966 (2026-12-29 09:02:46 UTC) window pid 23784: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798534987 (2026-12-29 09:03:07 UTC) window pid 16692: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798534987 (2026-12-29 09:03:07 UTC) window pid 23784: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
