@@ -1,5 +1,3 @@
---id:1798527897922
---to:o_oFlame3
-if getgenv().SAB_TEAM.role~="main" then return end
-writefile("SAB/closer/close_3080.txt",("pid=3080\nacct=trashgame6o9\nt=%d\nwhy=stuck at Join Error 529 (asked by the user)\n"):format(os.time()))
-task.wait(9) local ok,b=pcall(readfile,"SAB/closer/log.txt") print(tostring(b):sub(-260)) print("request file left:",tostring(isfile("SAB/closer/close_3080.txt")))
+--id:1798527935997
+--to:trashgame6o9
+local T=getgenv().SAB_TEAM print(B.me,"pid",getpid(),"up",math.floor(os.clock()-T.loadedAt),"run",tostring(getgenv().SAB.S.running),"srv",T.serverKind()) local r=T.reopenRead(T.me) if r.closed then print("  closed",os.date("%H:%M:%S",r.closed),"back",r.back and os.date("%H:%M:%S",r.back),"after",r.back and r.back-r.closed) end
