@@ -1,4 +1,3 @@
---id:1798535188501
---to:Lightning_God121,PINKYSAYSG
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local o={} for k,v in pairs(T.fill) do o[#o+1]=k.."="..tostring(v) end print(B.me,table.concat(o," "):sub(1,400))
-for _,l in ipairs(T.log) do l=tostring(l) if not l:find("DERBY pull") then print("  ",l:sub(1,185)) end end
+--id:1798535217022
+--to:PINKYSAYSG,Lightning_God121,Trashgame6o9o,trashgame6o9
+local T=getgenv().SAB_TEAM local o={} for k,v in pairs(T.qs) do o[#o+1]=k.."="..tostring(v) end print(B.me,"qlSlots",T.qlSlots(),"open",tostring(T.qlOpen()),"slotN",tostring(T.ql.slotN),"clock",math.floor(os.clock()),table.concat(o," ")) for _,w in ipairs(T.qlWaxes()) do if not w.derby and not w.best then print("  ",w.name,math.floor(w.left)) end end print("  rares",#(T.clan.rares or {}),T.clan.texts[1])
