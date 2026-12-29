@@ -1,6 +1,4 @@
---id:1798528155653
---to:PINKYSAYSG
-local T = getgenv().SAB_TEAM
-local r = T.reopenRead(T.me)
-print(B.me, "v" .. T.version, "armed", tostring(T.reopenOn()), "limit GB", T.rc.gb, "real GB", ("%.1f"):format(getgenv().SAB.PF.memReal and getgenv().SAB.PF.memReal / 1024 or 0), "server", T.serverKind(), "msg", T.rc.msg)
-print("   closed", r.closed and os.date("%m-%d %H:%M:%S", r.closed), "back after", r.back and r.closed and (r.back - r.closed) .. " s", r.why, "times in the last hour", T.reopenCount(r, os.time()))
+--id:1798528173273
+--to:o_oFlame3,FlamedYou2,Lightning_God121,PINKYSAYSG,trashgame6o9,Trashgame6o9o
+local T=getgenv().SAB_TEAM local C=T.clan print(B.me,C.done.."/"..C.n,"rareRar",tostring(C.rareRar),"giveRar",tostring(C.giveRar)) for k,v in pairs(C.left) do print("   left",k,v) end for _,t in ipairs(C.texts) do print("   ",t) end
+if T.role=="main" then local SI=require(game.ReplicatedStorage.Modules.SquishyInfo) SI=SI.Squishies or SI local L={} for n,v in pairs(SI) do if type(v)=="table" and v.rarity and v.waxDuration then L[v.rarity]=L[v.rarity] or {} table.insert(L[v.rarity],n..":"..v.waxDuration) end end for _,r in ipairs({"Legendary","Mythic","Picnic","Night Market","Bakery","Sleepover","Carnival","Cat Cafe","Snack Run","Limited"}) do if L[r] then print(r,table.concat(L[r]," ")) end end end
