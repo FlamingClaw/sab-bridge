@@ -1,0 +1,126 @@
+#1798523782670 o_oFlame3 OK in 0.00s
+o_oFlame3	23:56:28	tier	1	live	13	n	13	base	12	tierUp ago	nil	free	3/3	mode	farming here: rolling for firenoodles (3 of my stations free) | Derby waxes 13/13
+tier	1	Legendary	1875
+tier	2	Mythic	3200
+tier	3	Celestial	5400
+tier	4	Divine	9000
+tier	5	Dream	12600
+tier	6	Sugar Rush	16200
+tier	7	Picnic	19800
+tier	8	Night Market	23400
+tier	9	Bakery	27000
+tier	10	Carnival	30600
+tier	11	Cat Cafe	34200
+tier	12	Sleepover	37800
+L	23:54:01 HELPED Axilomary's wax (station 4)
+L	23:54:02 Sleepover Crate is waiting on your stand
+L	23:54:03 HELPED Axilomary's wax (station 23)
+L	23:54:05 HELPED Spiked's wax (station 11)
+L	23:54:08 wax done on station 13: Mozzarella Butter, no glaze (stack 150/150)
+L	23:54:10 ROLL SpicyButter [Legendary] = TARGET
+L	23:54:12 INDEX: Mochi Butter (Choco) is in your Index now
+L	23:54:15 wax done on station 18: Mochi Butter, no glaze (stack 150/150)
+L	23:54:20 INDEX: Boba Butter (Choco) is in your Index now
+L	23:54:22 HELPED PremiumCurry's wax (station 9)
+L	23:54:23 auto roll now stops on 7 butters and 1 crates
+L	23:54:23 wax done on station 20: Boba Butter, no glaze (stack 150/150)
+L	23:54:23 HELPED PINKYSAYSG's wax (station 21)
+L	23:54:25 HELPED Spiked's wax (station 17)
+L	23:54:27 wax done on station 15: Fire Noodles Butter, no glaze (stack 150/150)
+L	23:54:28 team: wax - placing a butter
+L	23:54:30 WAXED Spicy Butter #199 at 6 via hold
+L	23:54:33 BOUGHT Spicy Butter for $0 via zap
+L	23:54:34 ROLL SpicyButter [Legendary] = TARGET
+L	23:54:35 WAXED Spicy Butter #200 at 12 via hold
+L	23:54:35 team: farm
+L	23:54:36 team: glaze - station 4 finishes soon
+L	23:54:39 BOUGHT Spicy Butter for $0 via zap
+L	23:54:41 INDEX: Mochi Butter (Brûlée) is in your Index now
+L	23:54:42 HELPED Axilomary's wax (station 9)
+L	23:54:43 ROLL BlossomButter [Legendary] = TARGET
+L	23:54:43 HELPED Axilomary's wax (station 15)
+L	23:54:45 HELPED Spiked's wax (station 6)
+L	23:54:45 wax done on station 4: Mochi Butter, no glaze (stack 150/150)
+L	23:54:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.3500000000000000
+L	23:54:52 wax done on station 10: Icecream Butter, no glaze (stack 150/150)
+L	23:54:54 team: wax - placing a butter
+L	23:54:55 WAXED Spicy Butter #201 at 4 via hold
+L	23:54:56 team: farm
+L	23:54:57 team: wax - placing a butter
+L	23:54:58 BOUGHT Blossom Butter for $0 via zap
+L	23:54:59 ROLL CookieButter [Legendary] = TARGET
+L	23:55:00 WAXED Blossom Butter #202 at 10 via hold
+L	23:55:00 team: farm
+L	23:55:01 team: wax - placing a butter
+L	23:55:04 BOUGHT Cookie Butter for $0 via zap
+L	23:55:04 ROLL CookieButter [Legendary] = TARGET
+L	23:55:05 WAXED Cookie Butter #203 at 11 via hold
+L	23:55:06 team: farm
+L	23:55:06 HELPED PremiumCurry's wax (station 15)
+L	23:55:07 team: wax - placing a butter
+L	23:55:09 BOUGHT Cookie Butter for $0 via zap
+L	23:55:11 WAXED Cookie Butter #204 at 16 via hold
+L	23:55:11 team: farm
+L	23:55:11 HELPED PINKYSAYSG's wax (station 20)
+L	23:55:13 HELPED Spiked's wax (station 23)
+L	23:55:14 team: glaze - station 1 finishes soon
+L	23:55:15 HELPED PremiumCurry's wax (station 7)
+L	23:55:16 HELPED Axilomary's wax (station 1)
+L	23:55:23 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:25 wax done on station 1: Fire Noodles Butter, no glaze (stack 150/150)
+L	23:55:26 team: wax - placing a butter
+L	23:55:27 BOUGHT Spicy Butter for $0 via zap
+L	23:55:28 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:29 WAXED Spicy Butter #205 at 1 via hold
+L	23:55:29 team: farm
+L	23:55:31 team: wax - placing a butter
+L	23:55:32 BOUGHT Spicy Butter for $0 via zap
+L	23:55:33 ROLL CookieButter [Legendary] = TARGET
+L	23:55:34 WAXED Spicy Butter #206 at 13 via hold
+L	23:55:34 team: farm
+L	23:55:35 team: wax - placing a butter
+L	23:55:38 ROLL SpicyButter [Legendary] = TARGET
+L	23:55:38 BOUGHT Cookie Butter for $0 via zap
+L	23:55:39 WAXED Cookie Butter #207 at 8 via hold
+L	23:55:39 team: farm
+L	23:55:41 team: wax - placing a butter
+L	23:55:42 BOUGHT Spicy Butter for $0 via zap
+L	23:55:44 WAXED Spicy Butter #208 at 14 via hold
+L	23:55:44 team: farm
+L	23:55:47 ROLL TanghuluButter [Legendary] = TARGET
+L	23:55:48 team: wax - placing a butter
+L	23:55:50 BOUGHT Tanghulu Butter for $0 via zap
+L	23:55:51 ROLL TanghuluButter [Legendary] = TARGET
+L	23:55:52 WAXED Tanghulu Butter #209 at 18 via hold
+L	23:55:52 team: farm
+L	23:55:52 HELPED PremiumCurry's wax (station 12)
+L	23:55:53 auto roll now stops on 1 butters and 1 crates
+L	23:55:54 HELPED Spiked's wax (station 2)
+L	23:55:56 help refused for Spiked's wax: This wax has lots of help already!
+L	23:56:00 GIFT from PremiumCurry: FireNoodlesButter - it will not be waxed
+L	23:56:00 team: glaze - station 23 finishes soon
+L	23:56:01 Snack Run Crate is waiting on your stand
+L	23:56:05 wax team did not come on in time - placing anyway
+L	23:56:07 WAXED Fire Noodles Butter #210 at 15 via zap
+L	23:56:07 OPENED Snack Run Crate -> Cheesy Pretzel Butter (no window)
+L	23:56:08 INDEX: Fire Noodles Butter (Choco) is in your Index now
+L	23:56:11 SOLD Cheesy Pretzel Butter
+L	23:56:11 wax done on station 23: Fire Noodles Butter, no glaze (stack 150/150)
+L	23:56:12 team: farm
+L	23:56:13 HELPED PremiumCurry's wax (station 13)
+L	23:56:15 HELPED Spiked's wax (station 4)
+L	23:56:16 HELPED Spiked's wax (station 15)
+L	23:56:18 HELPED Spiked's wax (station 21)
+L	23:56:20 HELPED PINKYSAYSG's wax (station 16)
+L	23:56:21 HELPED PINKYSAYSG's wax (station 8)
+L	23:56:22 team: glaze - station 2 finishes soon
+L	23:56:23 HELPED PINKYSAYSG's wax (station 22)
+L	23:56:25 HELPED Axilomary's wax (station 12)
+L	23:56:26 HELPED PremiumCurry's wax (station 17)
+t	23:52:46 TEAM v122: o_oFlame3 as main
+t	23:52:46 TEAM: farming here (3 station(s) free)
+t	23:52:46 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+t	23:52:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+t	23:52:46 TEAM: gift reveal blocked (0 game listener(s) off)
+t	23:52:52 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+t	23:54:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
