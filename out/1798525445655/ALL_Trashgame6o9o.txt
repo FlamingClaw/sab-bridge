@@ -1,0 +1,21 @@
+#1798525445655 FlamedYou2 OK in 40.53s
+FlamedYou2	11s E1 P1 shared 0.35 | 15s E1 P1 shared 0.35 | 19s E1 P1 shared 0.35 | 23s E1 P1 shared 0.35 | 27s E1 P1 shared 0.35 | 31s E1 P1 shared 0.35 | 35s E1 P1 shared 0.35 | 39s E1 P1 shared 0.00 | 43s E1 P1 shared 0.35 | 48s E1 P1 shared 0.35
+  gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant
+
+#1798525445655 Lightning_God121 OK in 40.55s
+Lightning_God121	11s E1 P1 shared 0.35 | 15s E1 P1 shared 0.35 | 19s E1 P1 shared 0.35 | 23s E0 P0 shared 0.35 | 27s E1 P1 shared 0.35 | 31s E1 P1 shared 0.35 | 35s E1 P1 shared 0.35 | 39s E1 P1 shared 0.00 | 43s E1 P1 shared 0.35 | 47s E1 P1 shared 0.35
+  gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialHeadStart|0.35000000000000003|PremiumCurry|Triceratops
+
+#1798525445655 PINKYSAYSG OK in 40.53s
+PINKYSAYSG	11s E0 P1 shared 0.35 | 15s E0 P1 shared 0.35 | 19s E0 P1 shared 0.35 | 23s E0 P1 shared 0.35 | 27s E0 P1 shared 0.35 | 31s E0 P1 shared 0.35 | 36s E0 P1 shared 0.35 | 40s E0 P1 shared 0.00 | 44s E0 P1 shared 0.35 | 48s E0 P1 shared 0.35
+  gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialWax|0.35000000000000003|Axilomary|Elephant ; socialHeadStart|0.35000000000000003|PremiumCurry|Triceratops
+
+#1798525445655 Trashgame6o9o OK in 40.53s
+Trashgame6o9o	10s E0 P1 shared 0.35 | 14s E0 P1 shared 0.35 | 18s E0 P0 shared 0.35 | 22s E0 P1 shared 0.35 | 26s E0 P1 shared 0.35 | 31s E0 P1 shared 0.35 | 35s E0 P1 shared 0.35 | 39s E0 P0 shared 0.35 | 43s E0 P1 shared 0.35 | 47s E0 P1 shared 0.35
+  gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant ; socialHeadStart|0.35000000000000003|PremiumCurry|Triceratops
+
+#1798525445655 o_oFlame3 OK in 40.46s
+in server	o_oFlame3, FlamedYou2, Lightning_God121, PINKYSAYSG, Trashgame6o9o
+1798499920	1798525451
+o_oFlame3	11s E0 P1 shared 0.35 | 15s E0 P1 shared 0.35 | 19s E0 P1 shared 0.35 | 23s E0 P1 shared 0.35 | 27s E0 P1 shared 0.35 | 31s E0 P1 shared 0.35 | 35s E0 P1 shared 0.35 | 39s E0 P1 shared 0.00 | 43s E0 P1 shared 0.35 | 47s E0 P0 shared 0.35
+  gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|Axilomary|Elephant ; socialHeadStart|0.35000000000000003|PremiumCurry|Triceratops
