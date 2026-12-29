@@ -1,9 +1,5 @@
---id:1798522653410
---to:o_oFlame3
-local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local v=R:InvokeServer("state") local d=v.data.gw.derby
-print("T",os.time(),"own",(function() for _,x in ipairs(d.standings) do if x.nm=="Dawg" then return x.s end end end)())
-for _,p in ipairs(d.points or {}) do local n=game.Players:GetPlayerByUserId(tonumber(p.u) or 0) if n then print("P",n.Name,h:JSONEncode(p)) end end
-local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t for i,x in ipairs(D.rows or {}) do if i<=6 then print("G",i,tostring(x.nm),tostring(x.s)) end end end
-print("C",h:JSONEncode(v.data.quests or v.data.q or {}):sub(1,2500))
-local k={} for a,b in pairs(v.data) do k[#k+1]=a..":"..type(b) end print("K",table.concat(k," "))
+--id:1798522662017
+--to:o_oFlame3,FlamedYou2
+local LP=game.Players.LocalPlayer local T=getgenv().SAB_TEAM
+local a={} for k,v in pairs(LP:GetAttributes()) do k=tostring(k) if k:find("Social") or k:find("Head") or k:find("Guild") or k:find("Boost") or k:find("Ends") or k:find("Potion") or k:find("Fast") then a[#a+1]=k.."="..tostring(v):gsub("\n",";"):sub(1,70) end end table.sort(a) print(B.me,workspace:GetServerTimeNow(),table.concat(a," "))
+local dd=T.clan.derby print("derby",dd and dd.score, "file",readfile("SAB/team_derbyshare.txt"))
