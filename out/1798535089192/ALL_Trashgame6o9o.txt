@@ -1,0 +1,20 @@
+#1798535089192 Lightning_God121 OK in 60.47s
+Lightning_God121	cap	150	stack	FireNoodlesButter*=150
+   stored	78	BreakfastButter=1 CupcakeButter=1 ApplePieButter=1 SaltedButter=1 RoyalButter=3 LycheeButter=1 CreamPuffButter=1 OrangeButter=1 PurinButter=1 RainbowBeltButter=1 SoupDumplingButter=1 ChurroButter=1 PeanutButter=1 PeachButter=1 ChocolateButter=1 CakePopButter=2 MooncakeButter=4 PopcornButter=1 Needoh
+   keys	pantry,stored,capacity,incomePerSecond,entries
+  qs stored	0	want	0	lane	1	per	1491	1282	secs	21919.173049380406
+   	04:54	f160e:Tteokb	spent	4473
+
+#1798535089192 PINKYSAYSG OK in 60.40s
+PINKYSAYSG	cap	150	stack	FireNoodlesButter*=150
+   stored	78	BreakfastButter=2 CupcakeButter=1 DubaiButter=1 SaltedButter=1 RoyalButter=2 LycheeButter=1 CherryButter=1 OrangeButter=1 PurinButter=1 RainbowBeltButter=1 SoupDumplingButter=1 ChurroButter=1 PeanutButter=1 PeachButter=1 MochiButter=1 CakePopButter=1 MooncakeButter=3 PopcornButter=1 NeedohButter=1 S
+   keys	pantry,stored,capacity,incomePerSecond,entries
+  qs stored	0	want	0	lane	6	per	1491	1282	secs	21919.173049380406
+   	04:55	3e413:Cheesy 97139:Cheesy fb9d7:Tornad	spent	68586
+
+#1798535089192 Trashgame6o9o OK in 60.40s
+Trashgame6o9o	cap	150	stack	FireNoodlesButter*=150
+   stored	74	BreakfastButter=1 CupcakeButter=1 DubaiButter=1 SaltedButter=2 RoyalButter=2 LycheeButter=3 CherryButter=1 OrangeButter=1 PurinButter=1 SoupDumplingButter=2 ChurroButter=1 PeanutButter=3 PeachButter=1 MochiButter=1 CakePopButter=2 MooncakeButter=1 PopcornButter=1 NeedohButter=2 SugarButter=2 Strawbe
+   keys	pantry,stored,capacity,incomePerSecond,entries
+  qs stored	0	want	0	lane	3	per	1491	1282	secs	21919.173049380406
+   	04:54	04f60:Cheesy 6a7e3:IceCup 83aa3:PannaC e133d:IceCup	spent	69060
