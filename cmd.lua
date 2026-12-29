@@ -1,3 +1,7 @@
---id:1798535058415
---to:o_oFlame3
-if getgenv().SAB_TEAM.role=="main" then print(tostring(readfile("SAB/closer/log.txt")):sub(-900)) end
+--id:1798535089192
+--to:PINKYSAYSG,Trashgame6o9o,Lightning_God121
+local S,T=getgenv().SAB,getgenv().SAB_TEAM local Q=T.ql
+local r=game.ReplicatedStorage.Remotes.EditStack local ok,v=pcall(function() return r:InvokeServer("State") end)
+if ok and type(v)=="table" and v.state then local c,g={},0 for _,e in ipairs(v.state.entries or {}) do local n=tostring(e.name)..(e.glaze and "*" or "") c[n]=(c[n] or 0)+1 end local o={} for k,n in pairs(c) do o[#o+1]=k.."="..n end table.sort(o) print(B.me,"cap",v.state.capacity,"stack",table.concat(o," ")) local s={} for _,e in ipairs(v.state.stored or v.stored or {}) do local n=tostring(type(e)=="table" and e.name or e) s[n]=(s[n] or 0)+1 end o={} for k,n in pairs(s) do o[#o+1]=k.."="..n end print("   stored",#o,table.concat(o," "):sub(1,300)) local kk={} for k in pairs(v.state) do kk[#kk+1]=k end print("   keys",table.concat(kk,",")) end
+print("  qs stored",T.qs.stored,"want",T.qs.want,"lane",Q.bad,"per",T.qlPer("CheesyPretzelButter"),T.qlPer("PannaCottaButter"),"secs",T.qlSecs and T.qlSecs("CheesyPretzelButter"))
+local s0,t0=Q.spent,os.clock() local last="" while os.clock()-t0<60 do local L={} for _,w in ipairs(T.qlWaxes()) do if not w.derby and not w.best then L[#L+1]=w.id:sub(1,5)..":"..w.name:sub(1,6) end end table.sort(L) local x=table.concat(L," ") if x~=last then print("   ",os.date("%M:%S"),x,"spent",math.floor(Q.spent)) last=x end task.wait(0.5) end
