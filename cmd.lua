@@ -1,6 +1,6 @@
---id:1798534922937
+--id:1798535005383
 --to:o_oFlame3
--- closes this client for its memory, the same way T.reopenStep does (hands empty first)
-local T,SAB=getgenv().SAB_TEAM,getgenv().SAB
-print(B.me,"real GB",("%.1f"):format(SAB.PF.memReal/1024),"busy",tostring(T.offBlock()))
-task.spawn(function() for _=1,20 do SAB.S.running=false task.wait(4) if not T.offBlock() then T.closeMe(("%.1f GB of memory"):format(SAB.PF.memReal/1024),T.offBlock) SAB.S.running=true return end SAB.S.running=true task.wait(3) end print("never free") end)
+local T = getgenv().SAB_TEAM
+local r = T.reopenRead(T.me)
+print(B.me, "v" .. T.version, "armed", tostring(T.reopenOn()), "limit GB", T.rc.gb, "real GB", ("%.1f"):format(getgenv().SAB.PF.memReal and getgenv().SAB.PF.memReal / 1024 or 0), "server", T.serverKind(), "msg", T.rc.msg)
+print("   closed", r.closed and os.date("%m-%d %H:%M:%S", r.closed), "back after", r.back and r.closed and (r.back - r.closed) .. " s", r.why, "times in the last hour", T.reopenCount(r, os.time()))
