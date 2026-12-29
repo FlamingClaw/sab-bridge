@@ -5837,7 +5837,7 @@ local function qlAlt(o)
   o.me = o.me or "PINKYSAYSG"
   o.peers = o.peers or { { name = "o_oFlame3", role = "main", free = 0, fill = 150 }, { name = "FlamedYou2", free = 0, fill = 150 }, { name = "Lightning_God121", free = 0, fill = 150 } }
   o.busy = 0
-  local W = dwAlt(o)
+  local W = dwAlt(o) GENV.SAB_TEAM_QLSLOTS = true
   for k, v in pairs(o.fs or {}) do FS[k] = v end
   FS["SAB/team_derbyshare.txt"] = SHARE .. (TIME + 900000) W.T.ds.at = -1e9
   GENV.SAB_TEAM_FLEX, GENV.SAB_TEAM_QUESTLANE_MAX = false, o.max
@@ -5985,7 +5985,7 @@ S.lane_did_not_count = ql(function()
   GENV.SAB_TEAM_QUESTLANE_MAX = 1e6
   for i = 1, 2 do
     dwClear(st) dwPut(dwStations(W), "SushiButter", "q" .. i, { st = st }):SetAttribute("PourEnd", TIME + 100) dwTick(W, 6)
-    dwClear(st) dwPut(dwStations(W), "SpicyButter", "x" .. i, { st = st }) for _ = 1, 30 do dwTick(W, 6) end
+    dwClear(st) dwPut(dwStations(W), "SpicyButter", "x" .. i, { st = st }) for _ = 1, 40 do dwTick(W, 6) end
   end
   expect(W.T.ql.bad == 2 and W.T.ql.need == 0 and dwCount(W, "no more of them until the reset") == 1, "two that did not count: stopped for the day (" .. W.T.ql.bad .. ")")
   GENV.SAB_TEAM_QUESTLANE_MAX = nil
@@ -6219,6 +6219,20 @@ S.v127_retick = dw(function()
   for k in pairs(T.derbyWaxKeys()) do W.CFG.Targets[k] = nil end
   T.derbyWaxLive = function() return 24 end
   expect(T.dwRetick() == false and not dwTargets(W), "all busy: they stay off")
+end)
+
+S.v128_flicker = ql(function()
+  local W = qlAlt({ tasks = { RQ(5, 0, "Dotonbori", "r5") } }) GENV.SAB_TEAM_QLSLOTS = nil
+  local st = dwStations(W):GetChildren()[9]
+  dwClear(st) dwPut(dwStations(W), "SushiButter", "q1", { st = st }):SetAttribute("PourEnd", TIME + 200) dwTick(W, 6) dwTick(W, 6)
+  local spent, need = W.T.ql.spent, W.T.ql.need
+  expect(spent > 0, "one waxes and is paid for (" .. spent .. ")")
+  expect(W.T.qlSlots() == 0, "no place on the stack is needed for it")
+  for _ = 1, 5 do
+    dwClear(st) dwTick(W, 6) expect(W.T.ql.need <= need, "gone for a moment: no other one is taken for it")
+    dwPut(dwStations(W), "SushiButter", "q1", { st = st }):SetAttribute("PourEnd", TIME + 200) dwTick(W, 6)
+  end
+  expect(W.T.ql.spent == spent and W.T.ql.bad == 0, "a station that reads empty for a moment costs nothing and is no landing (" .. W.T.ql.spent .. "/" .. W.T.ql.bad .. ")")
 end)
 
 -- run

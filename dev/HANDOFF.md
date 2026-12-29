@@ -791,3 +791,9 @@ User: Real's account groups take a private server link and Real relaunches a cli
 - Stall trace: alts never stand still. FLEXKEEP main 3 -> 1, no crates during the share, dwRetick on WaxingCount. NOT done (small or a matter of taste): Confirm 0.35 -> 0.1 s, glaze tail 5 s, no helps while buying, alts collect every 600 s.
 - Quest lane (T.ql*, SAB_TEAM_QUESTLANE=false = off, _MAX = 8000 points per account and day): log lines "TEAM QUEST LANE". Main unknown: does a landing Sleepover / Cat Cafe count (questSlots opens a place 5 min before)? Check progress at the first landings (afternoon Dec 29).
 - User asked for checks at 03:00 and 08:30 Dec 29, none after that.
+
+## Dec 29 03:00-03:30 - 3 AM check, team v128 (dev f25ba8f)
+- Laptop short of memory at 03:00: main 7.1 GB, 6 fps, alts 10-14 fps, 11 stations free on FlamedYou2. Main reopened with dev/probes/reopen_now.lua (39 s), everybody back to 14-15 fps. **Reopen limit 8 -> 6 GB** (SAB/team_reopen.txt). Main grows 2-2.5 GB/h, PINKYSAYSG ~1 GB/h ("Internal" tag, cause unknown).
+- trashgame6o9's window died by itself ~03:02 (nothing in the helper's log); Real had it back at once.
+- Quest lane: a station that read empty for a moment in the lag was taken for a landing (68,000 points on the books, lane stopped). v128: gone = 25 s away, no id paid twice, no stack place needed (Tornado Potato landed on a full stack and counted, PINKYSAYSG 1/5; Lightning_God121 done). Books reset by hand on PINKYSAYSG, Trashgame6o9o, trashgame6o9.
+- 03:26:41: Dawg 2,284,288 (3rd), BXLeir183 2,588,627, Midnight Meadows 2,356,730.
