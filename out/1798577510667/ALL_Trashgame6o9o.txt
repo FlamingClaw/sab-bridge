@@ -1,0 +1,167 @@
+#1798577510667 FlamedYou2 OK in 0.00s
+@@	FlamedYou2	1798577515	14:51:55	up	4875	memReal	2859.305477142334	pid	8316
+L	13:30:39 TEAM v129: FlamedYou2 as alt
+L	13:30:39 TEAM: wax speed weight in the farm team set to 2
+L	13:30:39 TEAM DERBY: 20 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	13:30:40 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (I share the Elephant)
+L	13:30:40 TEAM: gift reveal blocked (1 game listener(s) off)
+L	13:30:41 TEAM: prompt pop-ups off on this alt (3D is off)
+L	13:34:35 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+L	13:37:58 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+L	14:07:47 TEAM: gave FireNoodlesButter to o_oFlame3 (1 given)
+
+#1798577510667 Lightning_God121 OK in 0.00s
+@@	Lightning_God121	1798577516	14:51:56	up	4875	memReal	2921.7909507751465	pid	27696
+L	13:30:41 TEAM v129: Lightning_God121 as alt
+L	13:30:41 TEAM REOPEN: back after 51 s (6.0 GB of memory)
+L	13:30:41 TEAM: wax speed weight in the farm team set to 2
+L	13:30:41 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	13:30:41 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+L	13:30:41 TEAM: gift reveal blocked (1 game listener(s) off)
+L	13:30:43 TEAM: prompt pop-ups off on this alt (3D is off)
+L	13:31:26 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+L	13:51:25 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798577510667 PINKYSAYSG OK in 0.00s
+@@	PINKYSAYSG	1798577516	14:51:56	up	4639	memReal	2894.1354637145996	pid	5728
+L	13:34:36 TEAM v129: PINKYSAYSG as alt
+L	13:34:36 TEAM REOPEN: back after 55 s (6.0 GB of memory)
+L	13:34:36 TEAM: wax speed weight in the farm team set to 2
+L	13:34:36 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	13:34:37 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+L	13:34:37 TEAM: gift reveal blocked (1 game listener(s) off)
+L	13:34:38 TEAM: prompt pop-ups off on this alt (3D is off)
+L	13:37:36 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798577510667 Trashgame6o9o OK in 0.00s
+@@	Trashgame6o9o	1798577514	14:51:54	up	4662	memReal	2510.9123878479004	pid	20408
+L	13:34:11 TEAM v129: Trashgame6o9o as alt
+L	13:34:12 TEAM: wax speed weight in the farm team set to 2
+L	13:34:12 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	13:34:12 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+L	13:34:12 TEAM: gift reveal blocked (1 game listener(s) off)
+L	13:34:13 TEAM: prompt pop-ups off on this alt (3D is off)
+L	13:35:15 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+L	13:42:25 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798577510667 o_oFlame3 OK in 0.00s
+@@	o_oFlame3	1798577516	14:51:56	up	4876	memReal	4577.587894439697	pid	26312
+L	13:43:15 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+L	13:44:06 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+L	13:45:13 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+L	13:45:31 TEAM: Auto Roll was stuck (pad: GummyButter) - pulled the lever
+L	13:45:40 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+L	13:46:23 TEAM: Auto Roll was stuck (stopped) - pulled the lever
+L	13:46:33 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+L	13:47:35 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+L	13:47:53 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+pid=5728 acct=PINKYSAYSG age=4626 window=yes udp=7 tcp=9 priv=3972 ws=527 parent=Real.exe state=ok ours=yes alive_age=8
+pid=8316 acct=FlamedYou2 age=4852 window=yes udp=7 tcp=9 priv=4082 ws=552 parent=Real.exe state=ok ours=yes alive_age=5
+pid=20408 acct=Trashgame6o9o age=4847 window=yes udp=1 tcp=10 priv=3606 ws=505 parent=Real.exe state=ok ours=yes alive_age=3
+pid=26312 acct=o_oFlame3 age=4849 window=yes udp=7 tcp=9 priv=6024 ws=648 parent=Real.exe state=ok ours=yes alive_age=4
+pid=27356 acct=trashgame6o9 age=6232 window=yes udp=7 tcp=8 priv=4908 ws=642 parent=Real.exe state=ok ours=yes alive_age=7
+pid=27696 acct=Lightning_God121 age=4856 window=yes udp=7 tcp=8 priv=4056 ws=534 parent=Real.exe state=ok ours=yes alive_age=3
+
+t=1798577512
+v=1
+
+C t=1798527637 (2026-12-29 07:00:37 UTC) started, version 1
+C t=1798527903 (2026-12-29 07:05:03 UTC) closed trashgame6o9 (pid 3080), asked by the farm: stuck at Join Error 529 (asked by the user)
+C t=1798528020 (2026-12-29 07:07:00 UTC) closed PINKYSAYSG (pid 25040), asked by the farm: test
+C t=1798528228 (2026-12-29 07:10:28 UTC) closed PINKYSAYSG (pid 20692), asked by the farm: kicked: server is full
+C t=1798528745 (2026-12-29 07:19:05 UTC) closed PINKYSAYSG (pid 29388), asked by the farm: test
+C t=1798534945 (2026-12-29 09:02:25 UTC) closed o_oFlame3 (pid 14360), asked by the farm: 7.1 GB of memory
+C t=1798542700 (2026-12-29 11:11:40 UTC) closed trashgame6o9 (pid 28708), asked by the farm: sent away before the farm started: Disconnected | You have been kicked by this experience or its moderators. Moderation messa
+C t=1798542959 (2026-12-29 11:15:59 UTC) closed o_oFlame3 (pid 23784), asked by the farm: 6.0 GB of memory
+C t=1798550957 (2026-12-29 13:29:17 UTC) closed o_oFlame3 (pid 22632), asked by the farm: 6.0 GB of memory
+C t=1798558194 (2026-12-29 15:29:54 UTC) closed o_oFlame3 (pid 3304), asked by the farm: 6.0 GB of memory
+C t=1798563174 (2026-12-29 16:52:54 UTC) closed Trashgame6o9o (pid 8084), asked by the farm: the server stopped answering (teleport failed)
+C t=1798568633 (2026-12-29 18:23:53 UTC) closed o_oFlame3 (pid 16444), asked by the farm: 6.0 GB of memory
+C t=1798568739 (2026-12-29 18:25:39 UTC) closed FlamedYou2 (pid 28720), asked by the farm: disconnected
+C t=1798571228 (2026-12-29 19:07:08 UTC) closed trashgame6o9 (pid 15096), asked by the farm: 6.0 GB of memory
+C t=1798572605 (2026-12-29 19:30:05 UTC) closed Lightning_God121 (pid 2496), asked by the farm: 6.0 GB of memory
+C t=1798572834 (2026-12-29 19:33:54 UTC) closed PINKYSAYSG (pid 28192), asked by the farm: 6.0 GB of memory
+S	autoload_autofarmcash0.txt
+S	autoload_FlamedYou2.txt
+S	autoload_GrayHairedFairy.txt
+S	autoload_Lightning_God121.txt
+S	autoload_o_oFlame3.txt
+S	autoload_PINKYSAYSG.txt
+S	autoload_SeatOnMyPickle.txt
+S	autoload_trashgame6o9.txt
+S	autoload_Trashgame6o9o.txt
+S	autoload_YourSeniorPapi.txt
+S	boot_ref.txt
+S	bridge
+S	cache
+S	closer
+S	closer_probe.txt
+S	configs
+S	derbycfg.txt
+S	derbyhist_seed.txt
+S	going_offline.txt
+S	guildbank_Bank.txt
+S	islands.txt
+S	stats
+S	stk_Confirm.lua
+S	stk_Detail.lua
+S	stk_EditStackHandler.lua
+S	stk_Gamepad.lua
+S	stk_GlazeTag.lua
+S	stk_JoinQueue.lua
+S	stk_List.lua
+S	stk_LocalScript.lua
+S	stk_Modal.lua
+S	stk_Paint.lua
+S	stk_PanelBlurHandler.lua
+S	stk_PanelCover.lua
+S	stk_Pantry.lua
+S	stk_Prompt.lua
+S	stk_RollConfirmHandler.lua
+S	stk_SellPicker.lua
+S	stk_Sheet.lua
+S	stk_Stored.lua
+S	stk_TabText.lua
+S	stk_View.lua
+S	team
+S	team_asks
+S	team_derbymax.txt
+S	team_derbyshare.txt
+S	team_giveto_FlamedYou2.txt
+S	team_giveto_Lightning_God121.txt
+S	team_giveto_o_oFlame3.txt
+S	team_giveto_PINKYSAYSG.txt
+S	team_giveto_trashgame6o9.txt
+S	team_giveto_Trashgame6o9o.txt
+S	team_health.txt
+S	team_quest_FlamedYou2.txt
+S	team_quest_Lightning_God121.txt
+S	team_quest_o_oFlame3.txt
+S	team_quest_PINKYSAYSG.txt
+S	team_quest_trashgame6o9.txt
+S	team_quest_Trashgame6o9o.txt
+S	team_reopen.txt
+S	team_reopened_FlamedYou2.txt
+S	team_reopened_Lightning_God121.txt
+S	team_reopened_o_oFlame3.txt
+S	team_reopened_PINKYSAYSG.txt
+S	team_reopened_trashgame6o9.txt
+S	team_reopened_Trashgame6o9o.txt
+S	tier_FlamedYou2.txt
+S	tier_Lightning_God121.txt
+S	tier_o_oFlame3.txt
+S	tier_PINKYSAYSG.txt
+S	tier_trashgame6o9.txt
+S	tier_Trashgame6o9o.txt
+
+#1798577510667 trashgame6o9 OK in 0.00s
+@@	trashgame6o9	1798577514	14:51:54	up	6245	memReal	3489.135524749756	pid	27356
+L	13:07:49 TEAM v129: trashgame6o9 as alt
+L	13:07:49 TEAM REOPEN: back after 56 s (6.0 GB of memory)
+L	13:07:49 TEAM: wax speed weight in the farm team set to 2
+L	13:07:50 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 19:00)
+L	13:07:50 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003 (I share the Swan)
+L	13:07:50 TEAM: gift reveal blocked (1 game listener(s) off)
+L	13:07:51 TEAM: prompt pop-ups off on this alt (3D is off)
+L	13:12:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Swan)
+L	13:23:58 TEAM: the pad was stuck (pad: PurinButter) - pulled the lever
