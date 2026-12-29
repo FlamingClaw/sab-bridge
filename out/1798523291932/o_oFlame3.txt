@@ -1,0 +1,94 @@
+#1798523291932 o_oFlame3 OK in 0.00s
+wishPrice	function	
+isMaxedFor	function	
+boostValue	function	
+FuseNeed	table	
+CappedKinds	table	
+cap	function	
+nextGrow	function	
+isLimited	function	
+MaxOwned	number	60
+LoveEnabled	boolean	false
+WalkSeconds	number	8
+crateBonus	function	
+Wish	table	
+Rigs	table	
+wishMult	function	
+HugeRecipe	string	Ladder
+fuseNeed	function	
+Caps	table	
+DiscoverSpace	table	
+capLine	function	
+HugeRecipes	table	
+SellShare	number	0.1
+socialGiver	function	
+RenameCash	number	30000000
+Variants	table	
+discoverSpaceFor	function	
+hugeLine	function	
+CosmicCaps	table	
+growAge	function	
+nextSpacePass	function	
+equipBought	function	
+activeWish	function	
+spawnOdds	function	
+maxedGroups	function	
+hugeKeys	function	
+LongWaxSeconds	number	3600
+capKey	function	
+Restock	table	
+applyCap	function	
+capText	function	
+canSpawn	function	
+EarnedSlot	table	
+Spawn	table	
+AgeFirstSeconds	number	300
+HeadStartShare	number	0.5
+Order	table	
+describe	function	
+NameMaxLength	number	16
+Rarities	table	
+giftSeconds	function	
+capGifts	function	
+capGroup	function	
+EquipSlots	table	
+rarityRank	function	
+Pets	table	
+StillBones	table	
+Genders	table	
+GrowUp	table	
+DigPerkNames	table	
+ageSecondsFor	function	
+maxOwned	function	
+age	function	
+MaxAge	number	500
+AgeGrowth	number	0.5
+fuseResult	function	
+SpacePasses	table	
+DigPerks	table	
+equippedHugeKeys	function	
+HugeCaps	table	
+maxEquipped	function	
+Slots	table	
+limitedOver	function	
+  	Snail	spawnWeight	0.1
+  	Snail	quote	Slow and steady wins the wax! The longer the wait, the more it helps.
+  	Snail	rarity	Exotic
+  	Snail	description	Waxes of 1 h+ dry 20% faster
+  	Snail	price	220000000000000
+  	Snail	height	2.4
+  	Snail	displayName	Snail
+  	Elephant	spawnWeight	0.1
+  	Elephant	quote	Sprays cool water on your whole guild's wax. Everybody's dries way faster!
+  	Elephant	rarity	Exotic
+  	Elephant	description	Wax dries 20% faster for you and guildmates nearby
+  	Elephant	price	280000000000000
+  	Elephant	height	3
+  	Elephant	displayName	Elephant
+  	Eagle	spawnWeight	0.1
+  	Eagle	quote	Eagle eyes! It spots your rarest butter from way up high.
+  	Eagle	rarity	Exotic
+  	Eagle	description	2x chance of the rarest butter in your highest rarity
+  	Eagle	price	300000000000000
+  	Eagle	height	2.6
+  	Eagle	displayName	Eagle
