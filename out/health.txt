@@ -1,24 +1,24 @@
-SAB HEALTH t=1798525253 Tue 00:20 by o_oFlame3 team v123
+SAB HEALTH t=1798525794 Tue 00:29 by o_oFlame3 team v124
 5 of 6 connected, 1 problem(s)
 
-! trashgame6o9: not connected (last seen 7h02 ago)
+! trashgame6o9: not connected (last seen 7h11 ago)
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3      118Oc 161/150 24/24  0   b0 13.2K   15  767
-FlamedYou2    4.22Oc 151/150 24/24  0   b0     -   15  575
+o_oFlame3      159Oc 159/150 24/24  0   b0     -   15  767
+FlamedYou2    4.32Oc 152/150 22/24  0   b0     -   15  649
 Lightning_God 1.28Oc 150/150 24/24  0   b0     -   15  558
 trashgame6o9  not connected
-PINKYSAYSG    1.23Oc 150/150 24/24  0   b0   12K   15  531
-Trashgame6o9o  642Sp 150/150 24/24  0   b0     -   15  511
+PINKYSAYSG    1.23Oc 150/150 24/24  0   b0     -   15  523
+Trashgame6o9o  642Sp 150/150 24/24  0   b0     -   15  523
 
-o_oFlame3: rolling, all my stations are busy | Derby waxes 9/12 | last 21h: income x1.84, +10 best (+35 glazed), guild XP 1197/h
-FlamedYou2: best only: firenoodles (my stack is full of them: 151/150, none waxed here), no campfire |
+o_oFlame3: rolling, all my stations are busy | Derby waxes 5/12
+FlamedYou2: best only: firenoodles (my stack is full of them: 152/150, glaze-farming them here: the ma
 Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
-PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 21h: income x1.09, +30 best (-36 glazed), guild XP 1204/h
+PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
 Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
 
-in 40m: campfire + Snowfall (1.5x Money)
-in 17h39: Christmas pass quests end
-in 17h39: daily reset
-in 25h39: last claims of the Christmas pass
-in 42h39: admin show + game update: the servers restart, rejoin by hand
+in 31m: campfire + Snowfall (1.5x Money)
+in 17h30: Christmas pass quests end
+in 17h30: daily reset
+in 25h30: last claims of the Christmas pass
+in 42h30: admin show + game update: the servers restart, rejoin by hand
 in 3d19h: Derby week ends
