@@ -1,0 +1,43 @@
+#1798523515494 FlamedYou2 OK in 0.00s
+##	FlamedYou2	23:51:59	SAB_ALT_BOOT=1798520415 SAB_ALT_LOOP=1 SAB_ALT_REF=acc01d87fd2521f55dc65d378c0e49
+CFG	ARrules= ARstop= AutoBuild=true AutoFuse=false AutoIndex=true AutoRoll=false AutoStart=true Best=0 BestCrate=false BuyGap=1.2 Calm=true Campfire=false Collect=true Confirm=0.35 Crates=true DreamAllHuge=true Every=120 FarmSpeed=2 FpsCap=15 Ghost=true GhostHelps=false GlazeLead=45 GuildXpBuy=false Help=true HelpGuild=true HideBases=true HideHud=true HideMine=true HugeFirst=true Lite=true MainAccount=o_oFlame3 MemLimit=1600 NcHook=false NoRender=true NoWax=true PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=false RenderBlack=true SellJunk=true Shower=true SnapGlaze=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+  	23:47:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (I share the Elephant)
+  	23:15:19 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+  	23:01:35 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant) (best butters short: luck first)
+  	23:00:35 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (I share the Elephant) (best butters short: luck first)
+  	23:00:16 TEAM: pets the others share with me: socialLuck=4 (I share the Elephant) (best butters short: luck first)
+eval	teams are already the best your pets allow	ping	25
+
+#1798523515494 Lightning_God121 OK in 0.00s
+##	Lightning_God121	23:51:59	SAB_ALT_BOOT=1798520418 SAB_ALT_LOOP=1 SAB_ALT_REF=acc01d87fd2521f55dc65d378c0e49
+CFG	ARrules= ARstop= AutoBuild=true AutoFuse=false AutoIndex=true AutoRoll=false AutoStart=true Best=0 BestCrate=false BuyGap=1.2 Calm=true Campfire=true Collect=true Confirm=0.35 Crates=true DreamAllHuge=true Every=120 FarmSpeed=2 FpsCap=15 Ghost=true GhostHelps=false GlazeLead=45 GuildXpBuy=false Help=true HelpGuild=true HideBases=true HideHud=true HideMine=true HugeFirst=true Lite=true MainAccount=o_oFlame3 MemLimit=1600 NcHook=false NoRender=true NoWax=true PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=false RenderBlack=true SellJunk=true Shower=true SnapGlaze=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+  	23:01:37 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  	23:00:19 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+eval	teams are already the best your pets allow	ping	24
+
+#1798523515494 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	23:51:59	SAB_ALT_BOOT=1798520438 SAB_ALT_LOOP=1 SAB_ALT_REF=acc01d87fd2521f55dc65d378c0e49
+CFG	ARrules= ARstop= AutoBuild=true AutoFuse=false AutoIndex=true AutoRoll=false AutoStart=true Best=0 BestCrate=false BuyGap=1.2 Calm=true Campfire=true Collect=true Confirm=0.35 Crates=true DreamAllHuge=true Every=120 FarmSpeed=2 FpsCap=15 Ghost=true GhostHelps=false GlazeLead=45 GuildXpBuy=false Help=true HelpGuild=true HideBases=true HideHud=true HideMine=true HugeFirst=true Lite=true MainAccount=o_oFlame3 MemLimit=1600 NcHook=false NoRender=true NoWax=true PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=false RenderBlack=true SellJunk=true Shower=true SnapGlaze=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+  	23:00:39 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+eval	teams are already the best your pets allow	ping	28
+
+#1798523515494 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	23:51:59	SAB_ALT_BOOT=1798521918 SAB_ALT_LOOP=1 SAB_ALT_REF=acc01d87fd2521f55dc65d378c0e49
+CFG	ARrules= ARstop= AutoBuild=true AutoFuse=false AutoIndex=true AutoRoll=false AutoStart=true Best=0 BestCrate=false BuyGap=1.2 Calm=true Campfire=true Collect=true Confirm=0.35 Crates=true DreamAllHuge=true Every=120 FarmSpeed=2 FpsCap=15 Ghost=true GhostHelps=false GlazeLead=45 GuildXpBuy=false Help=true HelpGuild=true HideBases=true HideHud=true HideMine=true HugeFirst=true Lite=true MainAccount=o_oFlame3 MemLimit=1600 NcHook=false NoRender=true NoWax=true PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=false RenderBlack=true SellJunk=true Shower=true SnapGlaze=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+  	23:25:19 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003
+eval	teams are already the best your pets allow	ping	26
+
+#1798523515494 o_oFlame3 OK in 0.00s
+##	o_oFlame3	23:51:59	SAB_ALT_BOOT=1798520409 SAB_ALT_LOOP=1 SAB_ALT_REF=acc01d87fd2521f55dc65d378c0e49
+CFG	ARrules=adv:;butters:FireNoodles ARstop=Snack Run AutoBuild=true AutoFuse=true AutoIndex=true AutoRoll=true AutoStart=true Best=0 BestCrate=true BuyGap=1.2 Calm=true Campfire=false Collect=true Confirm=0.35 Crates=true DreamAllHuge=true Every=600 FarmSpeed=0.1 FpsCap=15 Ghost=true GhostHelps=false GlazeLead=45 GuildXpBuy=false Help=true HelpGuild=false HideBases=true HideHud=false HideMine=true HugeFirst=true Lite=true MainAccount=o_oFlame3 MemLimit=1600 NcHook=false NoRender=true NoWax=true PadDwell=0.7 PetBuy=true PetWish=true PlaceTries=3 Quests=true Rejoin=false RenderBlack=true SellJunk=true Shower=true SnapGlaze=true TeamFull=full TeamGlaze=glaze TeamNormal=farm TeamWax=wax Teams=true
+  	23:41:39 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  	23:33:37 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+  	23:32:32 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  	23:32:20 TEAM DERBY: trying Legendary butters again
+  	23:22:41 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+  	23:15:27 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+  	23:02:16 TEAM DERBY: Legendary butters wax too fast to be helped now - Mythic from here on
+  	23:00:25 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  	23:00:17 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+  	23:00:10 TEAM: pets the others share with me: socialLuck=4 (best butters short: luck first)
+eval	teams rebuilt 23:41	ping	27
