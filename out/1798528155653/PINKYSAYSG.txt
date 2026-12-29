@@ -1,0 +1,6 @@
+#1798528155653 PINKYSAYSG ERROR in 0.00s
+ERROR: cmd1798528155653:4: attempt to index nil with 'reopenRead'
+loadstring:471
+cmd1798528155653:4
+loadstring:471
+loadstring:471 function runCmd
