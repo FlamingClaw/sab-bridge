@@ -1,0 +1,15 @@
+#1798535599369 PINKYSAYSG OK in 170.20s
+13:23	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:80 |  0/5
+13:32	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:60 |  0/5
+13:52	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:40 |  0/5
+14:04	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:60 |  0/5
+14:05	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:40 |  0/5
+14:13	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:20 |  0/5
+14:33	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:0 |  0/5
+14:36	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:20 |  0/5
+14:38	slots 1 qs 0 want 1 lane bad 6 ids 3 | TornadoP:0 |  0/5
+14:54	slots 1 qs 0 want 1 lane bad 6 ids 3 |  |  0/5
+14:59	slots 1 qs 0 want 1 lane bad 6 ids 2 |  |  0/5
+15:12	slots 1 qs 0 want 1 lane bad 6 ids 2 |  |  1/5
+15:54	slots 0 qs 0 want 1 lane bad 6 ids 2 |  |  1/5
+15:56	slots 0 qs 0 want 0 lane bad 6 ids 2 |  |  1/5
