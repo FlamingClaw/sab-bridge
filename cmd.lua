@@ -1,3 +1,3 @@
---id:1798554663472
---to:o_oFlame3
-if getgenv().SAB_TEAM.role=="main" then print(tostring(readfile("SAB/closer/log.txt")):sub(-900)) end
+--id:1798554670679
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T=getgenv().SAB_TEAM print(B.me,"v"..T.version,T.clan.done.."/"..T.clan.n,"mode",tostring(T.mode):sub(1,170)) for _,l in ipairs(T.log) do l=tostring(l) if l:find("QUEST") or l:lower():find("error") or l:find("attempt") or l:find("REOPEN") or l:find("gave") then print("  ",l:sub(1,220)) end end
