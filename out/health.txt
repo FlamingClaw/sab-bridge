@@ -1,24 +1,24 @@
-SAB HEALTH t=1798677921 Wed 18:45 by o_oFlame3 team v129
+SAB HEALTH t=1798678651 Wed 18:57 by o_oFlame3 team v129
 6 of 6 connected, 0 problem(s)
 
 account          $/s    best   wax GP   2x Dby/h  FPS   MB
-o_oFlame3      175Oc 151/150 19/24  0   b1     -   15  685
-FlamedYou2    4.66Oc 150/150 22/24  0   b1     -   15  556
-Lightning_God 1.33Oc 150/150 24/24  0   b1     -   15  551
-trashgame6o9  1.34Oc 150/150 24/24  0   b1     -   15  592
-PINKYSAYSG    1.28Oc 150/150 24/24  0   b0     -   15  585
-Trashgame6o9o  669Sp 150/150 24/24  0   b1     -   15  517
+o_oFlame3      175Oc 155/150 23/24  0   b3 13.9K   15  767
+FlamedYou2    4.67Oc 153/150 23/24  0   b2   12K   15  738
+Lightning_God 1.33Oc 150/150 24/24  0   b3 11.6K   15  746
+trashgame6o9  1.34Oc 150/150 24/24  0   b1 12.2K   15  758
+PINKYSAYSG    1.28Oc 150/150 24/24  0   b0     -   15  728
+Trashgame6o9o  669Sp 150/150 24/24  0   b1     -   15  588
 
-o_oFlame3: guild quest: pulling the lever | Derby waxes 2/18
-FlamedYou2: best only: firenoodles (my stack is full of them: 150/150, glaze-farming them here: the ma
+o_oFlame3: farming here: rolling for firenoodles (1 of my stations free) | Derby waxes 15/17
+FlamedYou2: best only: firenoodles (my stack is full of them: 153/150, glaze-farming them here: the ma
 Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
 trashgame6o9: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
 PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
 Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
 
-in 15m: admin show + game update: the servers restart, the accounts reopen by themselves
-in 15m: campfire + Snowfall (1.5x Money)
-in 23h14: daily reset
+in 3m: admin show + game update: the servers restart, the accounts reopen by themselves
+in 3m: campfire + Snowfall (1.5x Money)
+in 23h02: daily reset
 in 2d1h: Derby week ends
 in 2d5h: Christmas pass quests end
 in 2d13h: last claims of the Christmas pass
