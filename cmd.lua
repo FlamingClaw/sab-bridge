@@ -1,3 +1,8 @@
---id:1798577796225
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-print(B.me,os.date("%H:%M:%S"),"client up min",math.floor(os.clock()/60),"server up min",math.floor(workspace.DistributedGameTime/60),"job",tostring(game.JobId):sub(1,8),"placeV",game.PlaceVersion)
+--id:1798847129766
+--to:o_oFlame3
+local function when(x) return type(x)=="number" and x>1.7e9 and x<2e9 and os.date("!%a %d %b %H:%M:%S UTC",x) or "" end
+local T=getgenv().SAB_TEAM
+local r=game.ReplicatedStorage:FindFirstChild("ClanRequest",true) print("rem",r and r:GetFullName(),"now",os.time())
+local ok,d=pcall(function() return r:InvokeServer("state") end) print("ok",ok,type(d))
+local n=0 local function w(t,p,k) if k>4 then return end for a,b in pairs(t) do if type(b)=="table" then if not tostring(a):find("standings") and not tostring(a):find("points") and not tostring(a):find("member") then w(b,p..tostring(a)..".",k+1) end elseif p:find("gw") or p:find("derby") then n=n+1 if n<110 then print(p..tostring(a),tostring(b):sub(1,90),when(b)) end end end end
+if type(d)=="table" then w(d,"",0) end
