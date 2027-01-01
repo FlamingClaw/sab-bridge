@@ -1,0 +1,7 @@
+#1798847150265 o_oFlame3 OK in 0.00s
+now	1798847154	server	1798847153.959885	place	1524	nyWeek	2966	weekLength	604800	raceEnds	590400	joinCutoff	417600	settleGrace	900
+weekOf now	nil
+2972	start	Sat 19 Dec 06:00 UTC	raceEnd	Sat 26 Dec 02:00 UTC
+2973	start	Sat 26 Dec 06:00 UTC	raceEnd	Sat 02 Jan 02:00 UTC
+2974	start	Sat 02 Jan 06:00 UTC	raceEnd	Sat 09 Jan 02:00 UTC
+2975	start	Sat 09 Jan 06:00 UTC	raceEnd	Sat 16 Jan 02:00 UTC
