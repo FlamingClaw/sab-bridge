@@ -1,0 +1,24 @@
+#1798847129766 o_oFlame3 OK in 0.20s
+rem	ReplicatedStorage.Remotes.ClanRequest	now	1798847134
+ok	true	table
+data.gw.tip	false	
+data.gw.info	false	
+data.gw.derbyOn	true	
+data.gw.startsAt	1796450400	Sat 05 Dec 06:00:00 UTC
+data.gw.derby.heat	true	
+data.gw.derby.win	true	
+data.gw.derby.up	2	
+data.gw.derby.leagueName	Honey	
+data.gw.derby.racers	42	
+data.gw.derby.mine	633305	
+data.gw.derby.endsAt	1798855200	Sat 02 Jan 02:00:00 UTC
+data.gw.derby.league	4	
+data.gw.derby.over	false	
+data.gw.derby.mineK.h	442200	
+data.gw.derby.mineK.s	35256	
+data.gw.derby.mineK.r	108573	
+data.gw.derby.mineK.g	276	
+data.gw.derby.mineK.x	47000	
+data.gw.derby.down	2	
+data.gw.derby.score	3414973	
+data.gw.week	2973	
