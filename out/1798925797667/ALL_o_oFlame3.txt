@@ -1,0 +1,65 @@
+#1798925797667 FlamedYou2 OK in 0.00s
+FlamedYou2	15:36:42	logAll	131	15:30:43 WAXED Dubai Butter #536 at 1 via zap
+FlamedYou2	CH	4
+   	15:32:38 ROLL BananaSplitButter [Diner] = TARGET
+   	15:33:46 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:34:37 ROLL BananaSplitButter [Diner] = TARGET
+   	15:35:43 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+FlamedYou2	TEAM	47
+   	14:22:28 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:24:13 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:26:23 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:32:51 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:37:03 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:41:16 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:50:35 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:55:24 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:01:21 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:06:59 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:15:29 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:19:05 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:22:47 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:25:16 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:28:50 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:33:46 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:35:43 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  H	11:23 3.8e+27 d124297 | 11:33 3.8e+27 d126336 | 11:43 3.8e+27 d128632 | 11:53 3.8e+27 d130812 | 12:03 3.8e+27 d132709 | 12:13 3.8e+27 d134857 | 12:23 3.8e+27 d137244 | 12:33 3.8e+27 d139283 | 12:44 3.8e+27 d141476
+  H	12:49 3.8e+27 d142536 | 12:59 3.8e+27 d144392 | 13:10 7e+27 d146200 | 13:20 1.3e+28 d147568 | 13:30 2e+28 d149629 | 13:40 2e+28 d150892 | 13:50 1.5e+28 d152424 | 14:00 1.5e+28 d154118 | 14:10 2e+28 d155928
+  H	14:20 1.5e+28 d157604 | 14:30 2.3e+28 d159001 | 14:40 2.3e+28 d160545 | 14:50 2.3e+28 d162015 | 15:00 2.4e+28 d163556 | 15:10 2.4e+28 d164961 | 15:20 1.8e+28 d166275 | 15:30 2.4e+28 d167794
+
+#1798925797667 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	15:36:42	logAll	150	15:28:40 HELPED Spiked's wax (station 5)
+PINKYSAYSG	CH	2
+   	15:29:03 ROLL BananaSplitButter [Diner] = TARGET
+   	15:30:07 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+PINKYSAYSG	TEAM	10
+   	13:16:41 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	13:20:08 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	13:33:21 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	13:43:45 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	13:46:26 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	13:49:19 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:11:17 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:18:59 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:26:50 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:30:07 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  H	11:20 1e+27 d124871 | 11:30 1e+27 d127048 | 11:40 1e+27 d129023 | 11:50 1e+27 d131237 | 12:00 1e+27 d133450 | 12:10 1e+27 d135704 | 12:20 1e+27 d138088 | 12:30 1e+27 d140129 | 12:40 1e+27 d142292
+  H	12:50 1e+27 d144042 | 13:00 1e+27 d145808 | 13:10 1e+27 d147539 | 13:20 2.7e+27 d149020 | 13:30 2.7e+27 d150818 | 13:40 2.7e+27 d152197 | 13:50 2.7e+27 d153546 | 14:00 2e+27 d155126 | 14:10 2.7e+27 d157050
+  H	14:20 2.7e+27 d158717 | 14:30 3.4e+27 d160180 | 14:40 3.5e+27 d162018 | 14:50 3.5e+27 d163506 | 15:00 3.5e+27 d164995 | 15:11 3.5e+27 d166281 | 15:21 3.5e+27 d167755 | 15:31 2.6e+27 d169207
+
+#1798925797667 o_oFlame3 OK in 0.00s
+o_oFlame3	15:36:41	logAll	150	15:28:22 BOUGHT Cookie Butter for $0 via zap
+o_oFlame3	CH	2
+   	15:31:15 ROLL BananaSplitButter [Diner] = TARGET
+   	15:32:21 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+o_oFlame3	TEAM	7
+   	13:53:34 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:07:03 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:25:36 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	14:46:27 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:08:45 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:21:22 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+   	15:32:21 TEAM: Auto Roll was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  H	11:24 1.5e+29 d148889 | 11:34 1.5e+29 d151091 | 11:44 1.5e+29 d153811 | 11:54 1.5e+29 d156515 | 12:04 1.1e+29 d159138 | 12:14 1.5e+29 d161443 | 12:24 1.5e+29 d164153 | 12:34 1.5e+29 d166635 | 12:44 1.5e+29 d169221
+  H	12:49 1.5e+29 d170539 | 12:59 1.9e+30 d172472 | 13:09 2e+30 d174588 | 13:20 2.2e+30 d176404 | 13:30 2.3e+30 d178619 | 13:40 2.3e+30 d180155 | 13:50 2.3e+30 d181606 | 14:00 2.3e+30 d183169 | 14:10 2.3e+30 d185119
+  H	14:20 2.3e+30 d186622 | 14:30 2.3e+30 d188375 | 14:40 2.3e+30 d190058 | 14:50 2.3e+30 d191563 | 15:00 2.3e+30 d193001 | 15:10 2.3e+30 d194484 | 15:20 2.3e+30 d196091 | 15:30 2.3e+30 d197541
