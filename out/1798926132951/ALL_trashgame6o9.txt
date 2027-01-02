@@ -1,0 +1,41 @@
+#1798926132951 FlamedYou2 OK in 0.37s
+FlamedYou2	NY	{bonus=false,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={},premium={}},extra={claimed=0,prize={count=1,kind=goldenpull},progress=0,waiting=0},live=false,pass=false,points=0,quests={1={claimed=false,done=false,goal=25,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect25,kind=collect,points=110,progress=0,text=Collect your cash 25 times},2={claimed=false,done=false,goal=6,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack6,kind=stack,points=110,progress=0,text=Wax 6 butters},3={claimed=false,done=false,goal=3,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help3,kind=help,points=130,progress=0,text=Help 3 players' wax},4={claimed=false,done=false,goal=25,how=Pull the le
+week	2974	start	1798869600	raceEnd	1799460000	next	1799474400
+money	$1.276Dc
+coreprompt	CoreGui.SocialContextToast.SocialContextToastGUI.ToastRoot.ToastContainer.Toast.ToastFrame.ToastMessageFrame.ToastTextFrame.ToastTitle:You've joined trashgame6o9 and Dee
+snowHold	true	goldHold	true	tierAt	1798915661	UPDAY	1798308000
+
+#1798926132951 Lightning_God121 OK in 0.29s
+Lightning_God121	NY	{bonus=false,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={},premium={}},extra={claimed=0,prize={count=1,kind=goldenpull},progress=0,waiting=0},live=false,pass=false,points=0,quests={1={claimed=false,done=false,goal=10,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect10,kind=collect,points=70,progress=0,text=Collect your cash 10 times},2={claimed=false,done=false,goal=3,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack3,kind=stack,points=70,progress=0,text=Wax 3 butters},3={claimed=false,done=false,goal=3,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help3,kind=help,points=130,progress=0,text=Help 3 players' wax},4={claimed=false,done=false,goal=8,how=Pull the lever
+week	2974	start	1798869600	raceEnd	1799460000	next	1799474400
+money	$353.551N
+coreprompt	CoreGui.SocialContextToast.SocialContextToastGUI.ToastRoot.ToastContainer.Toast.ToastFrame.ToastMessageFrame.ToastTextFrame.ToastTitle:You've joined Spiked and 3 other friends
+snowHold	true	goldHold	true	tierAt	1798915665	UPDAY	1798308000
+
+#1798926132951 PINKYSAYSG OK in 0.27s
+PINKYSAYSG	NY	{bonus=false,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={},premium={}},extra={claimed=0,prize={count=1,kind=goldenpull},progress=0,waiting=0},live=false,pass=false,points=0,quests={1={claimed=false,done=false,goal=10,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect10,kind=collect,points=70,progress=0,text=Collect your cash 10 times},2={claimed=false,done=false,goal=3,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack3,kind=stack,points=70,progress=0,text=Wax 3 butters},3={claimed=false,done=false,goal=3,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help3,kind=help,points=130,progress=0,text=Help 3 players' wax},4={claimed=false,done=false,goal=2,how=Roll and buy E
+week	2974	start	1798869600	raceEnd	1799460000	next	1799474400
+money	$320.622N
+coreprompt	CoreGui.SocialContextToast.SocialContextToastGUI.ToastRoot.ToastContainer.Toast.ToastFrame.ToastMessageFrame.ToastTextFrame.ToastTitle:You've joined Spiked and 2 other friends
+snowHold	true	goldHold	true	tierAt	1798915678	UPDAY	1798308000
+
+#1798926132951 Trashgame6o9o OK in 0.28s
+Trashgame6o9o	NY	{bonus=false,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={},premium={}},extra={claimed=0,prize={count=1,kind=goldenpull},progress=0,waiting=0},live=false,pass=false,points=0,quests={1={claimed=false,done=false,goal=25,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect25,kind=collect,points=110,progress=0,text=Collect your cash 25 times},2={claimed=false,done=false,goal=6,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack6,kind=stack,points=110,progress=0,text=Wax 6 butters},3={claimed=false,done=false,goal=3,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help3,kind=help,points=130,progress=0,text=Help 3 players' wax},4={claimed=false,done=false,goal=25,how=Pull the le
+week	2974	start	1798869600	raceEnd	1799460000	next	1799474400
+money	$162.355N
+coreprompt	CoreGui.RobloxGui.FocusNavigationCoreScriptsWrapper.Main.DialogContentWrapper.Folder.Dialog.DialogInner.DialogBody.DialogContent.ScrollingFrame.Content.Title.TitleText:Join Team Lychee! | CoreGui.RobloxGui.FocusNavigationCoreScriptsWrapper.Main.DialogContentWrapper.Folder.Dialog.DialogInner.DialogBody.DialogActions.ActionsContainer.1-Join Community.Text:Join Community | CoreGui.SocialContextToast.
+snowHold	true	goldHold	true	tierAt	1798915671	UPDAY	1798308000
+
+#1798926132951 o_oFlame3 OK in 0.30s
+o_oFlame3	NY	{bonus=false,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={},premium={}},extra={claimed=0,prize={count=1,kind=goldenpull},progress=0,waiting=0},live=false,pass=false,points=0,quests={1={claimed=false,done=false,goal=25,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect25,kind=collect,points=110,progress=0,text=Collect your cash 25 times},2={claimed=false,done=false,goal=6,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack6,kind=stack,points=110,progress=0,text=Wax 6 butters},3={claimed=false,done=false,goal=1,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help1,kind=help,points=80,progress=0,text=Help someone's wax},4={claimed=false,done=false,goal=2,how=Roll and buy E
+week	2974	start	1798869600	raceEnd	1799460000	next	1799474400
+money	$78.635Dc
+coreprompt	CoreGui.SocialContextToast.SocialContextToastGUI.ToastRoot.ToastContainer.Toast.ToastFrame.ToastMessageFrame.ToastTextFrame.ToastTitle:You've joined PremiumCurry and Axilomary
+snowHold	true	goldHold	true	tierAt	1798915665	UPDAY	1798308000
+
+#1798926132951 trashgame6o9 OK in 0.21s
+trashgame6o9	NY	{bonus=false,bonusPoints=100,bonusQuests=4,bonusReady=false,claimed={free={},premium={}},extra={claimed=0,prize={count=1,kind=goldenpull},progress=0,waiting=0},live=false,pass=false,points=0,quests={1={claimed=false,done=false,goal=25,how=Your plot's collector fills with cash over time. Walk onto the green Collect pad on your plot to grab it.,id=collect25,kind=collect,points=110,progress=0,text=Collect your cash 25 times},2={claimed=false,done=false,goal=6,how=Put a butter on a wax station on your plot. When its wax finishes drying, it counts here.,id=stack6,kind=stack,points=110,progress=0,text=Wax 6 butters},3={claimed=false,done=false,goal=3,how=Walk up to another player's wax station while their butter is waxing and press Help. It speeds up their wax and counts here.,id=help3,kind=help,points=130,progress=0,text=Help 3 players' wax},4={claimed=false,done=false,goal=25,how=Pull the le
+week	2974	start	1798869600	raceEnd	1799460000	next	1799474400
+money	$390.739N
+coreprompt	CoreGui.RobloxGui.FocusNavigationCoreScriptsWrapper.Main.DialogContentWrapper.Folder.Dialog.DialogInner.DialogBody.DialogContent.ScrollingFrame.Content.Title.TitleText:Join Team Lychee! | CoreGui.RobloxGui.FocusNavigationCoreScriptsWrapper.Main.DialogContentWrapper.Folder.Dialog.DialogInner.DialogBody.DialogActions.ActionsContainer.1-Join Community.Text:Join Community | CoreGui.SocialContextToast.
+snowHold	true	goldHold	true	tierAt	1798915673	UPDAY	1798308000
