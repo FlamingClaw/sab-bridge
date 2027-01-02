@@ -1,11 +1,6 @@
---id:1798882279541
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T=getgenv().SAB_TEAM
-print("##",B.me,os.date("%H:%M:%S"),"memReal",getgenv().SAB.PF.memReal)
-if T.role=="main" then
- for _,a in ipairs({"o_oFlame3","FlamedYou2","Lightning_God121","trashgame6o9","PINKYSAYSG","Trashgame6o9o"}) do
-  local c=readfile("SAB/stats/"..a..".csv") local p,n=nil,0 print("stat",a)
-  for l in c:gmatch("[^\n]+") do local t=tonumber(l:match("^(%d+)")) if t then if p and t>1798560000 and (t-p>660 or t-p<560) then print("  gap",os.date("%m-%d %H:%M:%S",p),os.date("%m-%d %H:%M:%S",t),t-p) end p=t end end
- end
- print(readfile("SAB/closer/look.txt"))
-end
+--id:1798882294278
+--to:o_oFlame3
+local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest local H=game:GetService("HttpService")
+local D=R:InvokeServer("state").data
+for _,k in ipairs({"lastWeek","week","stats","hall","history","tasks","weekly"}) do for a,b in pairs(D[k] or {}) do local ok,j=pcall(function() return type(b)=="table" and H:JSONEncode(b) or tostring(b) end) print(k,tostring(a),tostring(j):sub(1,230)) end end
+for i,m in ipairs(D.members) do local o={} for a,b in pairs(m) do if type(b)~="table" then o[#o+1]=tostring(a).."="..tostring(b):sub(1,24) end end table.sort(o) print("M",i,table.concat(o," "):sub(1,230)) end
