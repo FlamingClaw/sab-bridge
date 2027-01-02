@@ -1,0 +1,54 @@
+#1798894408739 FlamedYou2 OK in 20.40s
+FlamedYou2	t	1798894414	sumMB	1821	Internal=783,Instances=194,Signals=37,LuaHeap=131,Script=17,BaseParts=253,GraphicsTexture=110,GraphicsTextureCharacter=21,Sounds=26,Gui=202
+ conns total/enabled HB	52/45	RS	31/30	ST	7/7	PR	2/1
+ inst	150603	statInst	151747	ModuleScript=43873 Part=19838 MeshPart=9771 UIStroke=8896 TextLabel=8516 Frame=7919 UICorner=7550 WedgePart=7434 UIGradient=5318 Model=4553 Folder=3363 UIAspectRatioConstraint=2224
+ gc	306861	function=37395 userdata=201075 table=68391
+ heapKB	64646	pf	4	52	0.1ms	root	true
+ frames 303 avg 67.5 med 66.4 p95 79.9 p99 93.4 max 384 ms | >80 15 >100 2 >200 1
+ stats	HeartbeatTime=0.0029 HeartbeatTimeMs=2.8945 PhysicsStepTime=0.0012 PhysicsStepTimeMs=1.2269 FrameTime=0.0706 RenderCPUFrameTime=0.0005 RenderGPUFrameTime=0.0003 DataReceiveKbps=148.8849 DataSendKbps=3.8288 ContactsCount=0.0000 MovingPrimitivesCount=220.0000 SceneDrawcallCount=130.0000
+
+#1798894408739 Lightning_God121 OK in 20.39s
+Lightning_God121	t	1798894413	sumMB	1933	Internal=832,Instances=209,Signals=38,LuaHeap=137,Script=17,BaseParts=294,GraphicsTexture=104,GraphicsTextureCharacter=21,Sounds=25,Gui=203
+ conns total/enabled HB	52/45	RS	27/26	ST	7/7	PR	2/1
+ inst	150560	statInst	151704	ModuleScript=43873 Part=19836 MeshPart=9854 UIStroke=8896 TextLabel=8521 Frame=7918 UICorner=7550 WedgePart=7282 UIGradient=5320 Model=4558 Folder=3367 UIAspectRatioConstraint=2221
+ gc	327431	function=1
+ heapKB	61137	pf	2	26	0.0ms	root	true
+ frames 303 avg 67.5 med 66.6 p95 81.3 p99 93.0 max 396 ms | >80 17 >100 2 >200 1
+ stats	HeartbeatTime=0.0022 HeartbeatTimeMs=2.1911 PhysicsStepTime=0.0010 PhysicsStepTimeMs=0.9778 FrameTime=0.0649 RenderCPUFrameTime=0.0004 RenderGPUFrameTime=0.0002 DataReceiveKbps=27.7654 DataSendKbps=3.9078 ContactsCount=0.0000 MovingPrimitivesCount=227.0000 SceneDrawcallCount=180.0000
+
+#1798894408739 PINKYSAYSG OK in 20.41s
+PINKYSAYSG	t	1798894412	sumMB	1914	Internal=818,Instances=207,Signals=38,LuaHeap=139,Script=17,BaseParts=290,GraphicsTexture=107,GraphicsTextureCharacter=21,Sounds=25,Gui=204
+ conns total/enabled HB	52/45	RS	25/24	ST	7/7	PR	2/1
+ inst	150286	statInst	151430	ModuleScript=43873 Part=19779 MeshPart=9775 UIStroke=8899 TextLabel=8525 Frame=7918 UICorner=7552 WedgePart=7282 UIGradient=5320 Model=4561 Folder=3363 UIAspectRatioConstraint=2224
+ gc	303393	function=37240 userdata=199819 table=66334
+ heapKB	61495	pf	3	39	0.0ms	root	true
+ frames 303 avg 67.6 med 66.4 p95 83.7 p99 93.4 max 401 ms | >80 21 >100 2 >200 1
+ stats	HeartbeatTime=0.0030 HeartbeatTimeMs=2.9690 PhysicsStepTime=0.0010 PhysicsStepTimeMs=0.9508 FrameTime=0.0679 RenderCPUFrameTime=0.0009 RenderGPUFrameTime=0.0003 DataReceiveKbps=82.6656 DataSendKbps=2.6053 ContactsCount=0.0000 MovingPrimitivesCount=238.0000 SceneDrawcallCount=99.0000
+
+#1798894408739 Trashgame6o9o OK in 20.41s
+Trashgame6o9o	t	1798894413	sumMB	2157	Internal=949,Instances=176,Signals=36,LuaHeap=353,Script=19,BaseParts=219,GraphicsParticles=15,GraphicsTexture=107,GraphicsTextureCharacter=27,Sounds=25,Gui=192
+ conns total/enabled HB	52/45	RS	27/26	ST	7/7	PR	2/1
+ inst	150391	statInst	151535	ModuleScript=43873 Part=19824 MeshPart=9834 UIStroke=8898 TextLabel=8530 Frame=7915 UICorner=7554 WedgePart=7282 UIGradient=5318 Model=4558 Folder=3367 UIAspectRatioConstraint=2224
+ gc	315966	function=37410 userdata=205083 table=73473
+ heapKB	63125	pf	4	52	0.0ms	root	true
+ frames 302 avg 67.8 med 66.7 p95 78.7 p99 90.7 max 415 ms | >80 14 >100 1 >200 1
+ stats	HeartbeatTime=0.0026 HeartbeatTimeMs=2.5538 PhysicsStepTime=0.0009 PhysicsStepTimeMs=0.9125 FrameTime=0.0685 RenderCPUFrameTime=0.0022 RenderGPUFrameTime=0.0003 DataReceiveKbps=40.0268 DataSendKbps=2.5215 ContactsCount=0.0000 MovingPrimitivesCount=233.0000 SceneDrawcallCount=104.0000
+
+#1798894408739 o_oFlame3 OK in 20.61s
+o_oFlame3	t	1798894412	sumMB	2708	Internal=1203,Instances=190,Signals=46,LuaHeap=457,Script=19,BaseParts=221,GraphicsMeshParts=16,GraphicsParticles=18,GraphicsParts=36,GraphicsTexture=152,GraphicsTextureCharacter=23,Sounds=67,Gui=218,Animation=30
+ conns total/enabled HB	52/45	RS	69/68	ST	7/7	PR	12/11
+ inst	178394	statInst	179538	ModuleScript=43873 Part=36925 MeshPart=11501 TextLabel=10090 UIStroke=9796 Frame=9386 UICorner=8680 WedgePart=7398 UIGradient=5618 Model=4976 Folder=3362 UIAspectRatioConstraint=2724
+ gc	526110	function=54689 userdata=285760 table=185661
+ heapKB	114549	pf	13425	174525	0.6ms	root	true
+ frames 302 avg 68.4 med 66.4 p95 79.6 p99 87.4 max 629 ms | >80 14 >100 2 >200 1
+ stats	HeartbeatTime=0.0034 HeartbeatTimeMs=3.3596 PhysicsStepTime=0.0009 PhysicsStepTimeMs=0.8930 FrameTime=0.0799 RenderCPUFrameTime=0.0013 RenderGPUFrameTime=0.0005 DataReceiveKbps=73.8992 DataSendKbps=2.9030 ContactsCount=0.0000 MovingPrimitivesCount=912.0000 SceneDrawcallCount=176.0000
+  	06:50:42 health: 15 fps, 767 MB (peak 768), really 2.5 GB
+
+#1798894408739 trashgame6o9 OK in 20.47s
+trashgame6o9	t	1798894412	sumMB	1949	Internal=842,Instances=213,Signals=37,LuaHeap=140,Script=17,BaseParts=296,GraphicsTexture=105,GraphicsTextureCharacter=21,Sounds=27,Gui=203
+ conns total/enabled HB	52/45	RS	27/26	ST	7/7	PR	3/2
+ inst	150465	statInst	151609	ModuleScript=43873 Part=19818 MeshPart=9797 UIStroke=8896 TextLabel=8532 Frame=7912 UICorner=7550 WedgePart=7282 UIGradient=5323 Model=4577 Folder=3363 UIAspectRatioConstraint=2225
+ gc	569593	function=68074 userdata=301061 table=200458
+ heapKB	124600	pf	2	26	0.0ms	root	true
+ frames 303 avg 67.8 med 66.3 p95 78.6 p99 97.3 max 464 ms | >80 12 >100 3 >200 1
+ stats	HeartbeatTime=0.0028 HeartbeatTimeMs=2.7615 PhysicsStepTime=0.0009 PhysicsStepTimeMs=0.8805 FrameTime=0.1052 RenderCPUFrameTime=0.0078 RenderGPUFrameTime=0.0001 DataReceiveKbps=89.5824 DataSendKbps=2.3684 ContactsCount=0.0000 MovingPrimitivesCount=444.0000 SceneDrawcallCount=156.0000
