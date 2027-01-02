@@ -1,6 +1,4 @@
---id:1798894990308
---to:o_oFlame3
-local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local t=R:InvokeServer("gw","top") local D=t.data or t local s="" for i,x in ipairs(D.rows or {}) do if i<=8 then s=s..i.."."..tostring(x.nm).."="..tostring(x.s).." " end end print("G",os.date("%H:%M:%S"),os.time(),"nextAt",tostring(D.nextAt),s)
-local v=R:InvokeServer("state") local d=v.data.gw.derby print("LIVE",os.time(),d.score)
-local T=getgenv().SAB_TEAM print("LOADED",os.date("%H:%M:%S",os.time()-math.floor(os.clock()-T.loadedAt)))
+--id:1798895191371
+--to:all
+local r=getgenv().RLM if not r then print(B.me,"none") return end
+print(B.me,"done",tostring(r.done)) for _,x in ipairs(r.out) do print(x) end if r.done then getgenv().RLM=nil end
