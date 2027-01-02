@@ -1,0 +1,67 @@
+#1798925606477 PINKYSAYSG OK in 42.13s
+  0.0	1.5s	PancakeStackButter | cash short: have $322.25No, price ~$infDc
+  1.5	0.1s	PancakeStackButter | cash short: have $322.25No, price unreadable - not buying
+  1.6	7.9s	PancakeStackButter | cash short: have $322.25No, price ~$infDc
+  9.5	0.1s	PancakeStackButter | cash short: have $322.25No, price unreadable - not buying
+  9.7	8.0s	PancakeStackButter | cash short: have $322.25No, price ~$infDc
+ 17.7	0.1s	PancakeStackButter | cash short: have $322.25No, price unreadable - not buying
+ 17.8	7.3s	PancakeStackButter | cash short: have $322.25No, price ~$infDc
+ 25.1	0.4s	PancakeStackButter | [stopped] cash short: have $322.25No, price ~$infDc
+ 25.5	0.7s	? | [stopped] cash short: have $322.25No, price ~$infDc
+ 26.1	0.4s	? | [stopped] no result on pad (auto-roll running)
+ 26.5	1.6s	? | no result on pad (auto-roll running)
+ 28.1	0.4s	? | rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+ 28.5	0.4s	MozzarellaButter | rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+ 28.9	0.4s	? | rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+ 29.3	0.4s	? | target on pad but Buy is off
+ 29.7	0.1s	DubaiButter | target on pad but Buy is off
+ 29.9	0.4s	DubaiButter | confirming Dubai Butter (Xs)
+ 30.3	0.4s	DubaiButter | buying Dubai Butter via pad
+ 30.7	0.2s	? | buying Dubai Butter via pad
+ 30.9	0.9s	? | waxing Dubai Butter (20 free)
+ 31.9	1.3s	? | no result on pad (auto-roll running)
+ 33.2	0.4s	? | rolled Chocolate Fountain Butter [Dream] - not ticked (sold out)
+ 33.6	0.5s	ChocolateFountainButter | rolled Chocolate Fountain Butter [Dream] - not ticked (sold out)
+ 34.1	0.4s	? | rolled Chocolate Fountain Butter [Dream] - not ticked (sold out)
+ 34.5	0.4s	? | target on pad but Buy is off
+ 34.9	0.1s	CookieButter | target on pad but Buy is off
+ 35.1	0.4s	CookieButter | confirming Cookie Butter (Xs)
+ 35.5	0.4s	CookieButter | buying Cookie Butter via pad
+ 35.9	0.1s	? | buying Cookie Butter via pad
+ 36.0	0.8s	? | waxing Cookie Butter (19 free)
+ 36.8	1.3s	? | no result on pad (auto-roll running)
+ 38.1	0.4s	? | target on pad but Buy is off
+ 38.5	0.3s	CookieButter | target on pad but Buy is off
+ 38.8	0.4s	CookieButter | confirming Cookie Butter (Xs)
+ 39.2	0.3s	CookieButter | buying Cookie Butter via pad
+ 39.5	0.3s	? | buying Cookie Butter via pad
+ 39.7	0.8s	? | waxing Cookie Butter (18 free)
+ 40.5	1.3s	? | no result on pad (auto-roll running)
+last	0.3s	? | rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+PROMPT	BuyPrompt	false		Buy
+noCash	1798856135.903841	lastBuy	1798904056.358405
+
+#1798925606477 o_oFlame3 OK in 42.07s
+  0.0	4.1s	PancakeStackButter | cash short: have $76.86Dc, price ~$infDc
+  4.1	0.3s	PancakeStackButter | [stopped] cash short: have $76.86Dc, price ~$infDc
+  4.4	0.8s	? | [stopped] cash short: have $76.86Dc, price ~$infDc
+  5.2	0.3s	? | [stopped] no result on pad (auto-roll running)
+  5.5	0.1s	? | no result on pad (auto-roll running)
+  5.6	0.7s	? | target on pad but Buy is off
+  6.3	0.1s	TanghuluButter | target on pad but Buy is off
+  6.4	0.4s	TanghuluButter | confirming Tanghulu Butter (Xs)
+  6.8	0.3s	TanghuluButter | buying Tanghulu Butter via pad
+  7.1	0.1s	? | buying Tanghulu Butter via pad
+  7.2	0.9s	? | waxing Tanghulu Butter (22 free)
+  8.1	1.8s	? | no result on pad (auto-roll running)
+  9.9	0.1s	PancakeStackButter | no result on pad (auto-roll running)
+ 10.0	0.2s	PancakeStackButter | cash short: have $76.86Dc, price unreadable - not buying
+ 10.2	8.0s	PancakeStackButter | cash short: have $76.86Dc, price ~$infDc
+ 18.2	0.2s	PancakeStackButter | cash short: have $76.86Dc, price unreadable - not buying
+ 18.4	7.8s	PancakeStackButter | cash short: have $76.86Dc, price ~$infDc
+ 26.2	0.1s	PancakeStackButter | cash short: have $76.86Dc, price unreadable - not buying
+ 26.3	7.9s	PancakeStackButter | cash short: have $76.86Dc, price ~$infDc
+ 34.2	0.1s	PancakeStackButter | cash short: have $76.86Dc, price unreadable - not buying
+last	7.7s	PancakeStackButter | cash short: have $76.86Dc, price ~$infDc
+PROMPT	BuyPrompt	true		Buy
+noCash	1798856351.167989	lastBuy	1798904023.1142087
