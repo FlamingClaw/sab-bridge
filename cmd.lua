@@ -1,9 +1,7 @@
---id:1798925787179
---to:trashgame6o9
-local RS=game:GetService("ReplicatedStorage")
-local function dump(t,d,seen) d=d or 0 seen=seen or {} if type(t)~="table" then return tostring(t) end if seen[t] or d>7 then return "{..}" end seen[t]=true local s={} for k,v in pairs(t) do s[#s+1]=tostring(k).."="..(type(v)=="function" and "fn" or dump(v,d+1,seen)) end table.sort(s) return "{"..table.concat(s,",").."}" end
-local o={}
-for _,m in ipairs(RS.Modules:GetChildren()) do if m:IsA("ModuleScript") then local ok,c=pcall(require,m) o[#o+1]="@@@FILE "..m.Name.."\n"..(ok and dump(c) or "ERR "..tostring(c)) end end
-B.post("data",table.concat(o,"\n"))
-local r={} for _,x in ipairs(game:GetDescendants()) do if x:IsA("RemoteEvent") or x:IsA("RemoteFunction") or x:IsA("UnreliableRemoteEvent") then local f=x:GetFullName() if f:find("^ReplicatedStorage") then r[#r+1]=x.ClassName.." "..f end end end table.sort(r)
-B.post("remotes",table.concat(r,"\n")) print("ok",#o,#r)
+--id:1798925797667
+--to:o_oFlame3,FlamedYou2,PINKYSAYSG
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
+local function dumpf(list,tag,pat,n) local o={} for _,l in ipairs(list or {}) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) local hit=false for _,p in ipairs(pat) do if l:find(p) then hit=true end end if hit then o[#o+1]=l end end print(B.me,tag,#o) for i=math.max(1,#o-n),#o do print("   ",o[i]:sub(1,190)) end end
+local lg=S.logAll or {} print(B.me,os.date("%H:%M:%S"),"logAll",#lg,tostring(lg[1]):sub(1,60))
+dumpf(lg,"CH",{"Banana"},14) dumpf(T.log,"TEAM",{"Banana","bananasplit","inish","best butter","stack"},16)
+local h=T.hist and T.hist.list or {} local o={} for i=math.max(1,#h-25),#h do local s=h[i] o[#o+1]=os.date("%H:%M",s.t).." "..("%.2g"):format(s.inc or 0).." d"..tostring(s.dpts) end for i=1,#o,9 do print("  H",table.concat(o," | ",i,math.min(i+8,#o))) end
