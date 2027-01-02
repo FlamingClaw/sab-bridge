@@ -1,0 +1,47 @@
+#1798926293935 FlamedYou2 OK in 0.13s
+FlamedYou2	v	129	srvUp	10382	now	1798926298	jobTime	1798926297
+STORED	ApplePie=3,Blossom*=1,Blossom=52,Blueberry=3,BlueberryPie*=12,Boba=7,Breakfast*=1,Brownie=2,Cake=2,CakePop=1,CandyApple*=1,CandyApple=3,Cantaloupe*=1,Cheesecake=1,Cherry*=1,Chocolate=1,ChocolateFountain=2,Churro=1,CinnamonRoll*=1,Cookie*=2,Cookie=41,CottonCandy=2,CreamPuff=1,CremeBrulee=1,Croissant*=2,Cupcake=1,Dango=8,DinoNugget=1,Dragonfruit=3,Dubai*=3,Dubai=38,FireNoodles=9,FrostedAnimalCookie*=1,FruitJelly=3,FruitPop*=9,FruitPop=58,FruityCereal=1,FunnelCake*=12,FunnelCake=210,Grape=2,Guava*=4,Guava=60,Gummy*=1,Gummy=18,HoneyToast=3,Icecream=6,Kiwi*=4,Kiwi=32,Lychee*=2,Macaron*=1,Macaron=2,Marshmellow=1,Matcha=3,MintChoco=1,Mochi*=1,Mooncake*=27,Mooncake=47,Mozzarella*=1,Muffin=4,Needoh=1,Orange*=1,Orange=2,PannaCotta*=6,PannaCotta=60,Peach=1,Peanut=1,Pistachio=2,Pizza=1,Popcorn=12,Purin=1,RainbowBelt=1,Ramen*=3,Royal=3,Salted=1,Smores=1,SoufflePancake=2,SoupDumpling*=2,SoupDumpling=2
+row	unwaxed=false count=1 name=SaltedButter index=1 limited=false glaze=
+LIMITED here	0	
+free	1	2	best	16	wrap	wrapped the day's 300	money	1.2806108163463748e+33
+INCPER	FireNoodles:nil CherryPie:nil FireNoodles*:nil BananaSplit:nil SmashCheeseburger*:nil PancakeStack*:nil BananaSplit*:nil
+
+#1798926293935 Lightning_God121 OK in 0.16s
+Lightning_God121	v	129	srvUp	10407	now	1798926298	jobTime	1798926298
+STORED	ApplePie=2,Blossom*=3,Blossom=41,Blueberry=3,BlueberryPie*=6,Boba*=1,Boba=3,Breakfast=2,Brownie=1,Cake*=1,Cake=3,CakePop*=1,CakePop=3,CandyApple=1,Cantaloupe=4,Cheesecake=1,Cherry=1,Chocolate=2,ChocolateFountain=1,Churro=1,CinnamonRoll=7,Cookie*=4,Cookie=83,CottonCandy=5,CreamPuff=1,CremeBrulee=1,Croissant*=2,Croissant=2,Cupcake=1,Dango=2,DinoNugget*=1,Dragonfruit=1,Dubai*=4,Dubai=34,FrostedAnimalCookie=1,FruitJelly=2,FruitPop*=6,FruitPop=31,FruityCereal=3,FunnelCake*=12,FunnelCake=190,Grape*=1,Grape=4,Guava*=8,Guava=63,Gummy*=1,Gummy=24,HoneyToast=2,Icecream=5,Kiwi*=4,Kiwi=31,Lychee*=1,Macaron=2,Marshmellow=1,Matcha=1,MintChoco=1,Mochi=7,Mooncake*=25,Mooncake=52,Mozzarella=8,Muffin=4,Needoh=2,Orange=4,PannaCotta*=8,PannaCotta=32,Peach=2,Peanut=4,Pistachio=2,Pizza=1,Popcorn=3,Purin=1,RainbowBelt=1,Ramen*=2,Ramen=11,Royal*=2,Royal=4,Salted=5,Smores=2,SoufflePancake=1,SoupDumpling=1,Spicy*
+row	unwaxed=false count=5 name=SaltedButter index=1 limited=false glaze=
+LIMITED here	0	
+free	2	3	best	11	wrap	wrapped the day's 300	money	3.498667065059519e+32
+INCPER	FireNoodles:nil BananaSplit*:nil FireNoodles*:nil BananaSplit:nil SmashCheeseburger*:nil GrilledCheese*:nil CherryPie*:nil
+
+#1798926293935 PINKYSAYSG OK in 0.13s
+PINKYSAYSG	v	129	srvUp	10397	now	1798926298	jobTime	1798926297
+STORED	ApplePie=3,Blossom*=1,Blossom=49,Blueberry=12,BlueberryPie*=8,Boba=5,Breakfast*=1,Brownie=1,Cake=1,CakePop=3,CandyApple*=1,Cantaloupe=2,Cheesecake=1,Cherry=1,Chocolate=9,ChocolateFountain=2,Churro=2,CinnamonRoll=4,Cookie*=6,Cookie=94,CottonCandy=4,CreamPuff=1,CremeBrulee*=1,Croissant*=1,Cupcake=1,Dango=1,DinoNugget=1,Dragonfruit*=1,Dubai*=1,Dubai=29,FrostedAnimalCookie=1,FruitJelly=1,FruitPop*=4,FruitPop=33,FruityCereal=3,FunnelCake*=15,FunnelCake=168,Grape=2,Guava*=9,Guava=65,Gummy=22,HoneyToast=2,Icecream*=1,Kiwi*=3,Kiwi=42,Lychee*=1,Macaron*=1,Marshmellow=5,Matcha=7,MintChoco=1,Mochi=7,Mooncake*=32,Mooncake=58,Mozzarella*=1,Muffin=4,Needoh=7,Orange=3,PannaCotta*=7,PannaCotta=60,Peach=1,Peanut=10,Pistachio=2,Pizza=1,Popcorn=3,Purin=2,RainbowBelt=2,Ramen*=1,Royal*=1,Salted=12,Smores=2,SoufflePancake=2,SoupDumpling=1,Spicy*=4,Spicy=52,Starfruit*=2,Strawberry=8,StrawberryCrepe*=1,Strawber
+row	unwaxed=false count=12 name=SaltedButter index=1 limited=false glaze=
+LIMITED here	0	
+free	2	4	best	6	wrap	wrapped the day's 300	money	3.1918932696563117e+32
+INCPER	FireNoodles:nil GrilledCheese:nil FireNoodles*:nil CherryPie*:nil BananaSplit:nil SmashCheeseburger*:nil BananaSplit*:nil
+
+#1798926293935 Trashgame6o9o OK in 0.12s
+Trashgame6o9o	v	129	srvUp	10444	now	1798926297	jobTime	1798926297
+STORED	ApplePie=2,Blossom*=3,Blossom=56,Blueberry*=3,Blueberry=3,BlueberryPie*=8,Boba*=1,Breakfast=3,Brownie=1,Cake=1,CakePop*=4,CandyApple=1,Cantaloupe=4,Cheesecake=1,Cherry=1,Chocolate*=5,ChocolateFountain=2,Churro=1,CinnamonRoll*=1,Cookie*=8,Cookie=106,CottonCandy=1,CreamPuff=2,CremeBrulee=1,Croissant*=1,Cupcake=1,Dango=3,Dragonfruit=1,Dubai=38,FireNoodles=3,FrostedAnimalCookie=7,FruitJelly*=1,FruitJelly=1,FruitPop*=9,FruitPop=20,FunnelCake*=7,FunnelCake=202,Grape=1,Guava*=6,Guava=10,Gummy*=1,Gummy=28,HoneyToast=1,Icecream=1,Kiwi*=4,Lychee*=2,Macaron=5,Marshmellow*=3,Marshmellow=10,Matcha=5,MintChoco=1,Mochi=5,Mooncake=138,Mozzarella=5,Muffin=3,Needoh*=2,Needoh=14,Orange=1,PannaCotta*=4,PannaCotta=1,Peach=1,Peanut*=3,Peanut=19,Pistachio=3,Pizza=1,Popcorn=7,Purin=3,Ramen*=3,Royal*=2,Salted*=6,Salted=18,SoufflePancake=2,SoupDumpling*=2,Spicy*=1,Spicy=56,Starfruit*=2,Strawberry*=6,StrawberryCre
+row	unwaxed=false count=18 name=SaltedButter index=1 limited=false glaze=
+LIMITED here	0	
+free	2	4	best	7	wrap	wrapped the day's 300	money	1.6293482055411842e+32
+INCPER	FireNoodles:nil CherryPie:nil GrilledCheese:nil FireNoodles*:nil BananaSplit:nil SmashCheeseburger*:nil PancakeStack:nil BananaSplit*:nil
+
+#1798926293935 o_oFlame3 OK in 0.18s
+o_oFlame3	v	129	srvUp	10404	now	1798926297	jobTime	1798926297
+STORED	Blossom*=3,Blossom=46,Boba*=6,Boba=53,Cookie*=4,Cookie=48,CottonCandy*=2,CottonCandy=21,DinoNugget*=1,DinoNugget=1,Dubai*=3,Dubai=24,FireNoodles*=1,FireNoodles=55,FrostedAnimalCookie*=14,FrostedAnimalCookie=128,FruitPop=1,FruityCereal*=1,FunnelCake*=70,Guava=1,Gummy*=1,Gummy=16,Icecream*=3,Icecream=63,Kiwi=1,Matcha*=2,Matcha=45,Mochi*=2,Mochi=62,Mooncake*=60,Mozzarella*=9,Mozzarella=82,PannaCotta*=1,RainbowBelt=1,Royal*=11,Royal=62,Smores=1,Spicy*=1,Spicy=56,Tanghulu*=2,Tanghulu=36
+row	unwaxed=false count=31 name=FunnelCakeButter index=1 limited=false glaze=Golden
+LIMITED here	22	stack:KeyboardButter,stack:NutcrackerButter,stack:PecanPieButter,stack:NutcrackerButter,stack:ChristmasTreeButter,stack:ChristmasTreeButter,stack:ChristmasTreeButter,stack:ChristmasTreeButter,stack:ChristmasTreeButter,stack:ChristmasTreeButter,stack:ChristmasTreeButter,stack:GingerbreadHouseButter,s
+free	1	1	best	42	wrap	wrapped the day's 300	money	7.869364640977559e+34
+INCPER	GrilledCheese:nil CherryPie:nil GingerbreadHouse:nil ChristmasTree*:nil BananaSplit:nil SmashCheeseburger*:nil Nutcracker*:nil Nutcracker:nil BananaSplit*:nil ChristmasTree:nil PecanPie*:nil ChristmasParty*:nil FireNoodles*:nil Keyboard*:nil PecanPie:nil
+
+#1798926293935 trashgame6o9 OK in 0.15s
+trashgame6o9	v	129	srvUp	10390	now	1798926297	jobTime	1798926297
+STORED	ApplePie=1,Blossom*=4,Blossom=54,Blueberry=1,BlueberryPie*=14,Boba*=1,Breakfast=2,Brownie=1,Cake=7,CakePop*=1,CandyApple=2,Cantaloupe=4,Cheesecake=1,CheesyPretzel=1,Cherry=1,ChocolateFountain=1,Churro=2,CinnamonRoll=4,Cookie*=4,Cookie=93,CottonCandy=2,CreamPuff=2,CremeBrulee=1,Croissant*=3,Cupcake=1,Dango=1,DinoNugget=2,Dragonfruit*=1,Dubai*=3,Dubai=34,FrostedAnimalCookie*=2,FrostedAnimalCookie=3,FruitJelly=1,FruitPop*=9,FruitPop=67,FruityCereal=2,FunnelCake*=12,FunnelCake=139,Grape=5,Guava*=12,Guava=79,Gummy=19,HoneyToast=1,Icecream*=2,Kiwi*=6,Kiwi=21,Lychee=1,Macaron*=1,Marshmellow=1,Matcha=9,MintChoco=2,Mochi=6,Mooncake*=12,Mooncake=83,Mozzarella=2,Muffin*=1,Needoh=3,Orange*=1,PannaCotta*=5,PannaCotta=75,Peach=2,Pistachio=1,Pizza=1,Popcorn*=3,Purin=2,RainbowBelt*=1,Ramen*=2,Royal*=2,Smores*=1,SoufflePancake=1,SoupDumpling*=1,Spicy*=1,Spicy=52,Starfruit=1,Strawberry=2,StrawberryCrepe=1
+row	unwaxed=false count=1 name=BlueberryButter index=1 limited=false glaze=
+LIMITED here	0	
+free	2	5	best	15	wrap	wrapped the day's 300	money	3.928076764717844e+32
+INCPER	FireNoodles:nil GrilledCheese*:nil BananaSplit*:nil FireNoodles*:nil BananaSplit:nil CherryPie*:nil PancakeStack*:nil SmashCheeseburger:nil
