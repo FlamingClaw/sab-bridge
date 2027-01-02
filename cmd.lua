@@ -1,10 +1,14 @@
---id:1798926319480
+--id:1798926406648
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local T,S=getgenv().SAB_TEAM,getgenv().SAB
-local SI=require(RS.Modules.SquishyInfo)
-local f,r=T.freeStations() print(LP.Name,"v",T.version,os.date("!%H:%M:%S"),"free",f,r,"dw",T.dw.live,T.dw.n,T.dw.base,"tier",T.dw.tier,"full",T.full,"best",T.fill.best,"inStack",T.fill.inStack,"inc",LP:GetAttribute("IncomePerSecond"),"hand",LP:GetAttribute("SquishyEquipped"),"reason",S.S.reason,"locks",S.U and S.U.locks and next(S.U.locks)~=nil)
-local c={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local rr=(SI[n] or {}).rarity or "?" if rr~="Legendary" then rr=n end c[rr]=(c[rr] or 0)+1 end end local x={} for k,v in pairs(c) do x[#x+1]=k.."="..v end print("WAX",table.concat(x,","))
-if LP.Name=="o_oFlame3" then local cfg=require(RS.Modules.NewYearPassConfig) local o={} for k,v in pairs(cfg) do if type(v)=="number" or type(v)=="string" or type(v)=="boolean" then o[#o+1]=k.."="..tostring(v) end end print("NY",table.concat(o," ")) local fl={} for k,v in pairs(RS:GetAttributes()) do local s=tostring(k) if s:find("Year") or s:find("Pass") or s:find("Christmas") or s:find("Event") then fl[#fl+1]=s.."="..tostring(v) end end print("FLAGS",table.concat(fl," ")) print("fns",(function() local t={} for k,v in pairs(cfg) do if type(v)=="function" then t[#t+1]=k end end return table.concat(t,",") end)()) pcall(function() print("isLive",cfg.isLive and cfg.isLive()) end) end
-local L=S.logAll or {} local buy,ban=0,{} for _,l in ipairs(L) do l=tostring(l) if l:find("BOUGHT") and not l:find("%$0") then ban[#ban+1]=l:sub(1,90) end if l:find("REFUSED") or l:find("not buying") or l:find("SOLD") or l:find("error") or l:find("Error") then ban[#ban+1]="!"..l:sub(1,140) end end print("BUYS",#ban,table.concat(ban," ; "):sub(1,700))
-for i=math.max(1,#T.log-5),#T.log do print("T",tostring(T.log[i]):sub(1,170)) end
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
+local now=workspace:GetServerTimeNow() local R=getgenv().SP_ROLLS or {cnt={},t0=os.clock(),n=0,hit={}}
+local function g(k) return R.cnt[k] or 0 end
+local leg=0 for _,k in ipairs({"GummyButter","DubaiButter","TanghuluButter","BlossomButter","CookieButter","SpicyButter"}) do leg=leg+g(k) end
+local el=(R.done or os.clock())-R.t0
+print(B.me,os.date("%H:%M:%S"),"rolls",R.n,"sec",math.floor(el),"/min",("%.1f"):format(R.n/el*60),"BAN",g("BananaSplitButter"),"PAN",g("PancakeStackButter"),"SMA",g("SmashCheeseburgerButter"),"GRI",g("GrilledCheeseButter"),"CHE",g("CherryPieButter"),"LEG",leg,"FIRE",g("FireNoodlesButter"),"Srolls",S.S.rolls)
+local o={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do local n=st:GetAttribute("HasSquishy") and T.waxName(st) if n and (n:find("Banana") or n:find("Pancake") or n:find("Grill")) then o[#o+1]=n:sub(1,4)..math.floor((st:GetAttribute("PourEnd") or 0)-now) end end
+local o2={} for _,l in ipairs(S.logAll or {}) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) if l:find("WAXED Banana") or l:find("gave Banana") then o2[#o2+1]=l:sub(1,8) end end
+local W={} for _,a in ipairs({"PetWaxSpeed","PetLongWax","PetSocialWax","PetGlazeBonus","PetExtraRolls"}) do W[#W+1]=a.."="..tostring(LP:GetAttribute(a)) end
+print("  BEST",table.concat(o," "),"waxed at",table.concat(o2," "),"| Dn",T.dw.n,"live",T.dw.live,"free",table.concat({T.freeStations()},"/"),"stk",T.fill.inStack,"mine",tostring(T.clan.derbyMine),table.concat(W," "))
+if T.role=="main" then local r=game.ReplicatedStorage.Remotes.ClanRequest local ok,d=pcall(function() return r:InvokeServer("gw","top") end) local rows=ok and type(d)=="table" and ((d.data and d.data.rows) or d.rows) if rows then for i=1,3 do local x=rows[i] if x then print("  TOP",i,x.nm,x.s) end end end
+ local GP=game.ReplicatedStorage.Modules.PetInfo print("  share",tostring(readfile("SAB/team_derbyshare.txt"))) end
