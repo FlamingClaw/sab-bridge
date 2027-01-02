@@ -1,10 +1,7 @@
---id:1798926215505
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local T,S=getgenv().SAB_TEAM,getgenv().SAB
-local SI=require(RS.Modules.SquishyInfo)
-local f,r=T.freeStations() print(LP.Name,"v",T.version,os.date("!%H:%M:%S"),"free",f,r,"dw",T.dw.live,T.dw.n,T.dw.base,"tier",T.dw.tier,"full",T.full,"best",T.fill.best,"inStack",T.fill.inStack,"inc",LP:GetAttribute("IncomePerSecond"),"hand",LP:GetAttribute("SquishyEquipped"),"reason",S.S.reason,"locks",S.U and S.U.locks and next(S.U.locks)~=nil)
-local c={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local rr=(SI[n] or {}).rarity or "?" if rr~="Legendary" then rr=n end c[rr]=(c[rr] or 0)+1 end end local x={} for k,v in pairs(c) do x[#x+1]=k.."="..v end print("WAX",table.concat(x,","))
-if LP.Name=="o_oFlame3" then local cfg=require(RS.Modules.NewYearPassConfig) local o={} for k,v in pairs(cfg) do if type(v)=="number" or type(v)=="string" or type(v)=="boolean" then o[#o+1]=k.."="..tostring(v) end end print("NY",table.concat(o," ")) local fl={} for k,v in pairs(RS:GetAttributes()) do local s=tostring(k) if s:find("Year") or s:find("Pass") or s:find("Christmas") or s:find("Event") then fl[#fl+1]=s.."="..tostring(v) end end print("FLAGS",table.concat(fl," ")) print("fns",(function() local t={} for k,v in pairs(cfg) do if type(v)=="function" then t[#t+1]=k end end return table.concat(t,",") end)()) pcall(function() print("isLive",cfg.isLive and cfg.isLive()) end) end
-local L=S.logAll or {} local buy,ban=0,{} for _,l in ipairs(L) do l=tostring(l) if l:find("BOUGHT") and not l:find("%$0") then ban[#ban+1]=l:sub(1,90) end if l:find("REFUSED") or l:find("not buying") or l:find("SOLD") or l:find("error") or l:find("Error") then ban[#ban+1]="!"..l:sub(1,140) end end print("BUYS",#ban,table.concat(ban," ; "):sub(1,700))
-for i=math.max(1,#T.log-5),#T.log do print("T",tostring(T.log[i]):sub(1,170)) end
+--id:1798926230513
+--to:all
+local LP=game.Players.LocalPlayer local RS=game:GetService("ReplicatedStorage") local T=getgenv().SAB_TEAM
+local d={} pcall(function() local R=LP:GetAttribute("Discovered") if R then d[1]=tostring(R):sub(1,80) end end)
+local sl={} pcall(function() for _,x in ipairs(workspace.Plots[tostring(LP:GetAttribute("PlotNumber"))].WaxStations:GetChildren()) do local n for k,v in pairs(x:GetAttributes()) do if tostring(v):find("Butter") then n=tostring(v) end end if n then sl[n]=(sl[n] or 0)+1 end end end)
+local o={} for k,v in pairs(sl) do o[#o+1]=k..":"..v end table.sort(o)
+print(B.me,"LuckRange",tostring(LP:GetAttribute("LuckRange")),"tierRank",tostring(T.tierRank),"tierNew",tostring(T.tierNew),"locked",tostring(T.tierLocked()),"soon",tostring(T.tierSoon()),"waxing",table.concat(o,","))
