@@ -1,0 +1,144 @@
+#1798894095762 FlamedYou2 OK in 18.33s
+FlamedYou2	guild quests	6/6	known	true	pass rank	20	next reset	18:00	AutoStart	true	offline-ready	false
+   event quests	0/0
+FlamedYou2	06:48:38	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	15	MB	619	realMB	1804	up_min	268
+  mode	best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | Derby waxes 20/20	derby	20	tier	1	free x6/18s	0/0 0/1 0/1 0/0 0/0 0/0	waxing	24	stack	154	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	36.0
+  lastclose	12-29 12:25:37	back	32	disconnected
+  Tlog	41	from	02:18:49	to	06:39:47	logAll	113	from	06:45:33
+  STUCK	
+  why	
+  E	06:45:38 team: full - every station is busy
+  E	06:45:46 team: full - every station is busy
+  E	06:46:46 team: full - every station is busy
+  E	06:46:52 team: full - every station is busy
+  E	06:46:58 team: full - every station is busy
+  E	06:47:38 team: full - every station is busy
+  E	06:47:42 team: full - every station is busy
+  E	06:47:51 team: full - every station is busy
+  E	06:47:59 team: full - every station is busy
+  E	06:48:06 team: full - every station is busy
+  E	06:48:28 team: full - every station is busy
+  E	02:18:49 TEAM v129: FlamedYou2 as alt
+  L	06:38:50 TEAM: gave FireNoodlesButter to o_oFlame3 (14 given)
+  L	06:38:50 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+  L	06:39:47 TEAM: gave FireNoodlesButter to o_oFlame3 (15 given)
+  L	06:39:47 TEAM: no free station here - passed FireNoodlesButter to o_oFlame3
+
+#1798894095762 Lightning_God121 OK in 18.28s
+Lightning_God121	guild quests	6/6	known	true	pass rank	20	next reset	18:00	AutoStart	true	offline-ready	false
+   event quests	0/0
+Lightning_God121	06:48:37	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	15	MB	641	realMB	1923	up_min	269
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 21/24	derby	24	tier	1	free x6/18s	0/3 0/2 0/1 0/2 0/2 0/3	waxing	21	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	36.1
+  lastclose	12-29 13:29:50	back	51	6.0 GB of memory
+  Tlog	8	from	02:16:12	to	04:09:13	logAll	81	from	06:46:11
+  STUCK	
+  why	
+  E	06:46:14 team: full - every station is busy
+  E	06:46:20 team: full - every station is busy
+  E	06:46:26 team: full - every station is busy
+  E	06:46:33 team: full - every station is busy
+  E	06:47:21 team: full - every station is busy
+  E	06:47:59 team: full - every station is busy
+  E	02:16:12 TEAM v129: Lightning_God121 as alt
+  L	02:16:13 TEAM: gift reveal blocked (1 game listener(s) off)
+  L	02:16:14 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	02:16:33 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  L	04:09:13 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798894095762 PINKYSAYSG OK in 18.33s
+PINKYSAYSG	guild quests	6/6	known	true	pass rank	20	next reset	18:00	AutoStart	true	offline-ready	false
+   event quests	0/0
+PINKYSAYSG	06:48:38	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	15	MB	724	realMB	1898	up_min	269
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 24/24	derby	24	tier	1	free x6/18s	0/1 0/1 0/0 0/0 0/1 0/1	waxing	24	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	32.7
+  lastclose	12-29 13:33:41	back	55	6.0 GB of memory
+  Tlog	10	from	02:16:24	to	03:47:13	logAll	84	from	06:46:45
+  STUCK	
+  why	
+  E	06:47:30 team: full - every station is busy
+  E	06:47:43 team: full - every station is busy
+  E	06:48:04 team: full - every station is busy
+  E	06:48:25 team: full - every station is busy
+  E	06:48:36 team: full - every station is busy
+  E	02:16:24 TEAM v129: PINKYSAYSG as alt
+  L	02:31:42 TEAM QUEST LANE: holding CheesyPretzelButter for the next free station, rolling on
+  L	03:07:34 TEAM QUEST LANE: a quest butter landed but did not count
+  L	03:41:11 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  L	03:47:13 TEAM QUEST LANE: rare quest done - about 2982 Derby points today, the stations go back to the Derby
+
+#1798894095762 Trashgame6o9o OK in 18.19s
+Trashgame6o9o	guild quests	6/6	known	true	pass rank	20	next reset	18:00	AutoStart	true	offline-ready	false
+   event quests	0/0
+Trashgame6o9o	06:48:37	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	15	MB	619	realMB	2128	up_min	265
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 21/24	derby	24	tier	1	free x6/18s	0/4 0/4 0/4 0/4 0/3 0/4	waxing	21	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	36.3
+  lastclose	12-29 10:52:52	back	49	the server stopped answering (teleport failed)
+  Tlog	10	from	02:21:27	to	06:18:20	logAll	84	from	06:46:33
+  STUCK	
+  why	
+  E	06:46:33 team: full - every station is busy
+  E	06:46:49 team: full - every station is busy
+  E	02:21:27 TEAM v129: Trashgame6o9o as alt
+  L	02:51:50 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  L	05:35:24 TEAM: gave FireNoodlesButter to FlamedYou2 (1 given)
+  L	05:35:24 TEAM ASK: answered PremiumCurry's ask for FireNoodlesButter (+25 Guild Points)
+  L	06:18:20 TEAM QUEST LANE: rare quest done - about 1491 Derby points today, the stations go back to the Derby
+
+#1798894095762 o_oFlame3 OK in 18.33s
+o_oFlame3	guild quests	6/6	known	true	pass rank	20	next reset	18:00	AutoStart	true	offline-ready	false
+   event quests	0/0
+o_oFlame3	06:48:38	v129	main	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	14	MB	767	realMB	2688	up_min	264
+  mode	rolling, all my stations are busy | Derby waxes 12/12	derby	12	tier	1	free x6/18s	0/0 0/0 0/0 0/1 0/1 0/1	waxing	24	stack	162	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	301	pulls/min	29.5
+  lastclose	12-29 15:17:28	back	25	the server was still full
+  Tlog	80	from	05:29:48	to	06:48:25	logAll	150	from	06:44:59
+  STUCK	05h:27 06h:49
+  why	12x pad: BlossomButter; 1x pad: FireNoodlesButter; 16x pad: TanghuluButter; 7x pad: GummyButter; 3x stopped; 14x pad: SpicyButter; 18x pad: CookieButter; 5x pad: DubaiButter
+  L	06:46:42 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  L	06:46:52 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  L	06:48:15 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+  L	06:48:25 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+  look:
+pid=7376 acct=FlamedYou2 age=16353 window=yes udp=7 tcp=9 priv=2774 ws=518 parent=Real.exe state=ok ours=yes alive_age=1
+pid=11732 acct=Trashgame6o9o age=16152 window=yes udp=2 tcp=9 priv=3123 ws=490 parent=Real.exe state=ok ours=yes alive_age=2
+pid=11748 acct=o_oFlame3 age=16156 window=yes udp=8 tcp=9 priv=3836 ws=679 parent=Real.exe state=ok ours=yes alive_age=1
+pid=16124 acct=trashgame6o9 age=16356 window=yes udp=7 tcp=9 priv=2893 ws=598 parent=Real.exe state=ok ours=yes alive_age=2
+pid=22776 acct=PINKYSAYSG age=16355 window=yes udp=7 tcp=9 priv=2773 ws=624 parent=Real.exe state=ok ours=yes alive_age=5
+pid=26188 acct=Lightning_God121 age=16354 window=yes udp=7 tcp=8 priv=2792 ws=553 parent=Real.exe state=ok ours=yes alive_age=8
+
+  log:
+en=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877938 (2027-01-02 08:18:58 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798878060 (2027-01-02 08:21:00 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798878101 (2027-01-02 08:21:41 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+
+
+#1798894095762 trashgame6o9 OK in 18.26s
+trashgame6o9	guild quests	6/6	known	true	pass rank	20	next reset	18:00	AutoStart	true	offline-ready	false
+   event quests	0/0
+trashgame6o9	06:48:37	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	14.8	PFfps	13	MB	737	realMB	1937	up_min	269
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 23/24	derby	24	tier	1	free x6/18s	0/0 0/1 0/0 0/0 0/1 0/1	waxing	23	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	29.6
+  lastclose	12-29 13:06:53	back	56	6.0 GB of memory
+  Tlog	13	from	02:16:19	to	04:20:14	logAll	87	from	06:46:39
+  STUCK	
+  why	
+  E	06:46:52 team: full - every station is busy
+  E	06:46:58 team: full - every station is busy
+  E	06:47:01 team: full - every station is busy
+  E	06:47:16 team: full - every station is busy
+  E	06:47:24 team: full - every station is busy
+  E	06:48:08 team: full - every station is busy
+  E	06:48:25 team: full - every station is busy
+  E	06:48:36 team: full - every station is busy
+  E	02:16:19 TEAM v129: trashgame6o9 as alt
+  L	03:08:25 TEAM QUEST LANE: a quest butter landed but did not count
+  L	03:51:37 TEAM QUEST LANE: a quest butter landed but did not count
+  L	03:56:59 TEAM QUEST LANE: a quest butter landed but did not count
+  L	04:20:14 TEAM QUEST LANE: rare quest done - about 7246 Derby points today, the stations go back to the Derby
