@@ -1,0 +1,35 @@
+#1798894155416 FlamedYou2 OK in 0.29s
+FlamedYou2	t	1798894160	pid	7376	upS	16232	distT	16180	sumMB	1835	Internal=784,Instances=198,Signals=37,LuaHeap=134,Script=17,BaseParts=260,GraphicsTexture=110,GraphicsTextureCharacter=21,Sounds=25,Gui=202
+ inst	151468	gameDesc	150324	wsDesc	13634	guiDesc	31639	heapKB	63337	HB	52	RS	31	prim	37486	fps	14.9	ping	26	AR	false	ghost	true	lite	true	calm	true	run	true
+ tables	SAB.PF.unseen=5912 SAB.HX.skip=524 SAB.PF.bb=304 T.dw.ids=295 T.strip.snd=247 SAB.U=241
+ pf	4	52
+
+#1798894155416 Lightning_God121 OK in 0.30s
+Lightning_God121	t	1798894160	pid	26188	upS	16389	distT	16201	sumMB	1918	Internal=832,Instances=207,Signals=38,LuaHeap=135,Script=17,BaseParts=288,GraphicsTexture=104,GraphicsTextureCharacter=21,Sounds=25,Gui=200
+ inst	151511	gameDesc	150367	wsDesc	13651	guiDesc	31638	heapKB	60868	HB	52	RS	27	prim	37524	fps	15	ping	25	AR	false	ghost	true	lite	true	calm	true	run	true
+ tables	SAB.PF.unseen=6816 SAB.PF.bb=320 T.strip.snd=246 SAB.U=241
+ pf	2	26
+
+#1798894155416 PINKYSAYSG OK in 0.28s
+PINKYSAYSG	t	1798894158	pid	22776	upS	16376	distT	16194	sumMB	1842	Internal=817,Instances=192,Signals=36,LuaHeap=135,Script=17,BaseParts=250,GraphicsTexture=107,GraphicsTextureCharacter=21,Sounds=25,Gui=195
+ inst	151289	gameDesc	150145	wsDesc	13526	guiDesc	31623	heapKB	54592	HB	52	RS	23	prim	37424	fps	15	ping	25	AR	false	ghost	true	lite	true	calm	true	run	true
+ tables	SAB.PF.unseen=4733 SAB.HX.skip=510 SAB.PF.bb=268 SAB.U=241 T.strip.snd=241
+ pf	3	39
+
+#1798894155416 Trashgame6o9o OK in 0.30s
+Trashgame6o9o	t	1798894159	pid	11732	upS	16074	distT	15955	sumMB	2134	Internal=948,Instances=172,Signals=36,LuaHeap=350,Script=19,BaseParts=207,GraphicsParticles=15,GraphicsTexture=107,GraphicsTextureCharacter=27,Sounds=24,Gui=189
+ inst	151350	gameDesc	150206	wsDesc	13582	guiDesc	31563	heapKB	63216	HB	52	RS	26	prim	37509	fps	14.8	ping	25	AR	false	ghost	true	lite	true	calm	true	run	true
+ tables	SAB.PF.unseen=2725 SAB.HX.skip=535 SAB.PF.bb=283 SAB.U=241 T.strip.snd=173
+ pf	4	52
+
+#1798894155416 o_oFlame3 OK in 0.43s
+o_oFlame3	t	1798894158	pid	11748	upS	16119	distT	15917	sumMB	2722	Internal=1202,Instances=195,Signals=46,LuaHeap=458,Script=19,BaseParts=230,GraphicsMeshParts=16,GraphicsParticles=18,GraphicsParts=36,GraphicsTexture=153,GraphicsTextureCharacter=23,Sounds=66,Gui=218,Animation=31
+ inst	179525	gameDesc	178381	wsDesc	35320	guiDesc	37792	heapKB	136836	HB	52	RS	68	prim	56624	fps	14.9	ping	24	AR	true	ghost	true	lite	true	calm	true	run	true
+ tables	SAB.PF.unseen=4697 SAB.PF.lit=1346 T.strip.snd=412 SAB.HX.skip=360 T.dw.ids=335 SAB.U=241 SAB.PF.bb=232 SAB.PX.lastD.pets=219 SAB.logAll=150
+ pf	13230	171990
+
+#1798894155416 trashgame6o9 OK in 0.35s
+trashgame6o9	t	1798894158	pid	16124	upS	16381	distT	16190	sumMB	1946	Internal=847,Instances=214,Signals=37,LuaHeap=137,Script=17,BaseParts=292,GraphicsTexture=106,GraphicsTextureCharacter=21,Sounds=27,Gui=201
+ inst	151682	gameDesc	150538	wsDesc	13552	guiDesc	31653	heapKB	99013	HB	52	RS	27	prim	37693	fps	15	ping	25	AR	false	ghost	true	lite	true	calm	true	run	true
+ tables	SAB.PF.unseen=5913 SAB.HX.skip=580 T.strip.snd=309 SAB.PF.bb=301 SAB.U=241
+ pf	2	26
