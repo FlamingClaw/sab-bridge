@@ -1,0 +1,32 @@
+#1798894737379 FlamedYou2 OK in 150.06s
+FlamedYou2	t	1798894890	mem before	1868/788.4/136	after	1795/785.6/128	inst	151544	151992	heapKB	60727
+ frames 2252 avg 66.7 ms, >100: 3, heartbeat script ms avg 2.9 max 4.3, spikes(sec:ms) 
+
+#1798894737379 Lightning_God121 OK in 150.01s
+Lightning_God121	t	1798894892	mem before	1851/830.5/135	after	1906/831.9/134	inst	151590	151471	heapKB	58189
+ frames 2251 avg 66.7 ms, >100: 2, heartbeat script ms avg 2.8 max 4.1, spikes(sec:ms) 
+
+#1798894737379 PINKYSAYSG OK in 150.07s
+PINKYSAYSG	t	1798894891	mem before	1801/817.0/128	after	1892/818.0/135	inst	151469	151889	heapKB	60282
+ frames 2252 avg 66.7 ms, >100: 3, heartbeat script ms avg 2.9 max 4.4, spikes(sec:ms) 
+
+#1798894737379 Trashgame6o9o OK in 150.07s
+Trashgame6o9o	t	1798894891	mem before	2145/947.7/349	after	2152/947.2/352	inst	151416	151520	heapKB	49874
+ frames 2252 avg 66.7 ms, >100: 0, heartbeat script ms avg 2.6 max 3.9, spikes(sec:ms) 
+
+#1798894737379 o_oFlame3 OK in 150.02s
+o_oFlame3	t	1798894890	mem before	2569/1196.8/448	after	2690/1202.6/455	inst	179393	180169	heapKB	125447
+ frames 2251 avg 66.7 ms, >100: 1, heartbeat script ms avg 4.0 max 7.1, spikes(sec:ms) 
+ RS over time	68(46) 67(46) 105(83) 68(46) 71(46) 71(46) 110(83) 107(83) 71(46) 184(157)
+ paused 23% pad busy 45% farm held 1% butters seen 74 pulls 2
+pid=7376 acct=FlamedYou2 age=17081 window=yes udp=7 tcp=9 priv=2825 ws=768 parent=Real.exe state=ok ours=yes alive_age=6
+pid=11732 acct=Trashgame6o9o age=16880 window=yes udp=2 tcp=9 priv=3159 ws=610 parent=Real.exe state=ok ours=yes alive_age=6
+pid=11748 acct=o_oFlame3 age=16884 window=yes udp=8 tcp=12 priv=3887 ws=760 parent=Real.exe state=ok ours=yes alive_age=5
+pid=16124 acct=trashgame6o9 age=17083 window=yes udp=7 tcp=8 priv=2938 ws=620 parent=Real.exe state=ok ours=yes alive_age=6
+pid=22776 acct=PINKYSAYSG age=17082 window=yes udp=7 tcp=10 priv=2808 ws=605 parent=Real.exe state=ok ours=yes alive_age=9
+pid=26188 acct=Lightning_God121 age=17082 window=yes udp=7 tcp=9 priv=2840 ws=677 parent=Real.exe state=ok ours=yes alive_age=1
+
+
+#1798894737379 trashgame6o9 OK in 150.00s
+trashgame6o9	t	1798894892	mem before	1837/840.3/129	after	1934/844.2/136	inst	151639	151589	heapKB	96369
+ frames 2251 avg 66.7 ms, >100: 2, heartbeat script ms avg 2.8 max 4.2, spikes(sec:ms) 
