@@ -1,7 +1,10 @@
---id:1798926186991
---to:all
-local RS=game:GetService("ReplicatedStorage") local T=getgenv().SAB_TEAM
-local function S(t,d) d=d or 0 if type(t)~="table" then return tostring(t) end if d>2 then return ".." end local o={} for k,v in pairs(t) do o[#o+1]=tostring(k).."="..S(v,d+1) end table.sort(o) return "{"..table.concat(o,",").."}" end
-local _,d=pcall(function() return RS.Remotes.DiceAction:InvokeServer("state") end)
-local x="" pcall(function() for _,g in ipairs(game:GetService("CoreGui"):GetDescendants()) do if g:IsA("TextLabel") and g.Text:find("Join Team Lychee") then x="GROUP PROMPT OPEN" end end end)
-print(B.me,x,"saved",tostring(game.Players.LocalPlayer:GetAttribute("SavedBoosts")),"dice",S(d):sub(1,500))
+--id:1798926215505
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
+local T,S=getgenv().SAB_TEAM,getgenv().SAB
+local SI=require(RS.Modules.SquishyInfo)
+local f,r=T.freeStations() print(LP.Name,"v",T.version,os.date("!%H:%M:%S"),"free",f,r,"dw",T.dw.live,T.dw.n,T.dw.base,"tier",T.dw.tier,"full",T.full,"best",T.fill.best,"inStack",T.fill.inStack,"inc",LP:GetAttribute("IncomePerSecond"),"hand",LP:GetAttribute("SquishyEquipped"),"reason",S.S.reason,"locks",S.U and S.U.locks and next(S.U.locks)~=nil)
+local c={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local rr=(SI[n] or {}).rarity or "?" if rr~="Legendary" then rr=n end c[rr]=(c[rr] or 0)+1 end end local x={} for k,v in pairs(c) do x[#x+1]=k.."="..v end print("WAX",table.concat(x,","))
+if LP.Name=="o_oFlame3" then local cfg=require(RS.Modules.NewYearPassConfig) local o={} for k,v in pairs(cfg) do if type(v)=="number" or type(v)=="string" or type(v)=="boolean" then o[#o+1]=k.."="..tostring(v) end end print("NY",table.concat(o," ")) local fl={} for k,v in pairs(RS:GetAttributes()) do local s=tostring(k) if s:find("Year") or s:find("Pass") or s:find("Christmas") or s:find("Event") then fl[#fl+1]=s.."="..tostring(v) end end print("FLAGS",table.concat(fl," ")) print("fns",(function() local t={} for k,v in pairs(cfg) do if type(v)=="function" then t[#t+1]=k end end return table.concat(t,",") end)()) pcall(function() print("isLive",cfg.isLive and cfg.isLive()) end) end
+local L=S.logAll or {} local buy,ban=0,{} for _,l in ipairs(L) do l=tostring(l) if l:find("BOUGHT") and not l:find("%$0") then ban[#ban+1]=l:sub(1,90) end if l:find("REFUSED") or l:find("not buying") or l:find("SOLD") or l:find("error") or l:find("Error") then ban[#ban+1]="!"..l:sub(1,140) end end print("BUYS",#ban,table.concat(ban," ; "):sub(1,700))
+for i=math.max(1,#T.log-5),#T.log do print("T",tostring(T.log[i]):sub(1,170)) end
