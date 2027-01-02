@@ -1,6 +1,14 @@
---id:1798926636352
---to:Trashgame6o9o,trashgame6o9
-local o={} for k,v in pairs(game.Players.LocalPlayer:GetAttributes()) do if tostring(k):find("Pass") or tostring(k):find("Ready") or tostring(k):find("Year") or tostring(k):find("Confetti") then o[#o+1]=k.."="..tostring(v) end end print(table.concat(o," "))
-local X=require(game.ReplicatedStorage.Modules.ChristmasConfig) local function d(t,p,k) for a,b in pairs(t) do if type(b)=="table" and k<3 then d(b,p..tostring(a)..".",k+1) elseif tostring(a):find("price") or tostring(a):find("opens") or tostring(a):find("limit") then print("C",p..tostring(a),tostring(b)) end end end d(X,"",0)
-local pg=game.Players.LocalPlayer.PlayerGui for _,g in ipairs(pg:GetDescendants()) do if g:IsA("TextLabel") and g.Text:find("Lychee") then print("GUI",g:GetFullName(),g.Text:sub(1,80),"vis",tostring(g.Visible)) end end
-for _,g in ipairs(game:GetService("CoreGui"):GetDescendants()) do local ok,t=pcall(function() return g:IsA("TextLabel") and g.Text end) if ok and t and t:find("Lychee") then print("CORE",g:GetFullName(),t:sub(1,80)) end end
+--id:1798927054724
+--to:trashgame6o9
+local G = getgenv()
+G.SAB_ALT_BOOT = nil
+local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/c8d8fb7cad65a69c860f7aadc0ca190605ac2f17/"
+task.spawn(function()
+  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
+  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
+end)
+local t0 = os.clock()
+while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
+task.wait(20)
+local SAB, T = G.SAB, G.SAB_TEAM
+print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
