@@ -1,13 +1,10 @@
---id:1798926293935
+--id:1798926319480
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
 local T,S=getgenv().SAB_TEAM,getgenv().SAB
-print(LP.Name,"v",T.version,"srvUp",math.floor(workspace.DistributedGameTime),"now",os.time(),"jobTime",math.floor(workspace:GetServerTimeNow()))
-local st=RS.Remotes.EditStack:InvokeServer("State",nil).state
-local function sum(l) local c={} for _,e in ipairs(l or {}) do local k=(e.name):gsub("Butter$","")..((e.glaze or "")~="" and "*" or "") c[k]=(c[k] or 0)+(tonumber(e.count) or 1) end local x={} for k,v in pairs(c) do x[#x+1]=k.."="..v end table.sort(x) return table.concat(x,",") end
-print("STORED",sum(st.stored):sub(1,900))
-local e=st.stored[1] or {} local o={} for k,v in pairs(e) do o[#o+1]=k.."="..tostring(v) end print("row",table.concat(o," "))
-local lim={} for _,x in ipairs(st.stored or {}) do if T.LIMITED[(x.name:lower():gsub("butter$",""))] then lim[#lim+1]=x.name end end for _,x in ipairs(st.entries) do if x.limited or T.LIMITED[(x.name:lower():gsub("butter$",""))] then lim[#lim+1]="stack:"..x.name end end
-print("LIMITED here",#lim,table.concat(lim,","):sub(1,300))
-local f,r=T.freeStations() print("free",f,r,"best",T.fill.best,"wrap",T.wrap.msg,"money",T.money())
-local by,sec={},0 for _,x in ipairs(st.entries) do local k=x.name:gsub("Butter$","")..((x.glaze or "")~="" and "*" or "") by[k]=by[k] or tostring(x.income or x.ips or x.inc) end local z={} for k,v in pairs(by) do z[#z+1]=k..":"..v end print("INCPER",table.concat(z," "):sub(1,500))
+local SI=require(RS.Modules.SquishyInfo)
+local f,r=T.freeStations() print(LP.Name,"v",T.version,os.date("!%H:%M:%S"),"free",f,r,"dw",T.dw.live,T.dw.n,T.dw.base,"tier",T.dw.tier,"full",T.full,"best",T.fill.best,"inStack",T.fill.inStack,"inc",LP:GetAttribute("IncomePerSecond"),"hand",LP:GetAttribute("SquishyEquipped"),"reason",S.S.reason,"locks",S.U and S.U.locks and next(S.U.locks)~=nil)
+local c={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) or "?" local rr=(SI[n] or {}).rarity or "?" if rr~="Legendary" then rr=n end c[rr]=(c[rr] or 0)+1 end end local x={} for k,v in pairs(c) do x[#x+1]=k.."="..v end print("WAX",table.concat(x,","))
+if LP.Name=="o_oFlame3" then local cfg=require(RS.Modules.NewYearPassConfig) local o={} for k,v in pairs(cfg) do if type(v)=="number" or type(v)=="string" or type(v)=="boolean" then o[#o+1]=k.."="..tostring(v) end end print("NY",table.concat(o," ")) local fl={} for k,v in pairs(RS:GetAttributes()) do local s=tostring(k) if s:find("Year") or s:find("Pass") or s:find("Christmas") or s:find("Event") then fl[#fl+1]=s.."="..tostring(v) end end print("FLAGS",table.concat(fl," ")) print("fns",(function() local t={} for k,v in pairs(cfg) do if type(v)=="function" then t[#t+1]=k end end return table.concat(t,",") end)()) pcall(function() print("isLive",cfg.isLive and cfg.isLive()) end) end
+local L=S.logAll or {} local buy,ban=0,{} for _,l in ipairs(L) do l=tostring(l) if l:find("BOUGHT") and not l:find("%$0") then ban[#ban+1]=l:sub(1,90) end if l:find("REFUSED") or l:find("not buying") or l:find("SOLD") or l:find("error") or l:find("Error") then ban[#ban+1]="!"..l:sub(1,140) end end print("BUYS",#ban,table.concat(ban," ; "):sub(1,700))
+for i=math.max(1,#T.log-5),#T.log do print("T",tostring(T.log[i]):sub(1,170)) end
