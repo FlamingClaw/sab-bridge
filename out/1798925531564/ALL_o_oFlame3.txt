@@ -1,0 +1,59 @@
+#1798925531564 PINKYSAYSG OK in 15.33s
+PINKYSAYSG	churnlog	5
+   	15:26:10 ROLL PancakeStackButter [Diner] = TARGET
+   	15:27:51 ROLL PancakeStackButter [Diner] = TARGET
+   	15:29:03 ROLL BananaSplitButter [Diner] = TARGET
+   	15:30:21 ROLL PancakeStackButter [Diner] = TARGET
+   	15:31:37 ROLL PancakeStackButter [Diner] = TARGET
+PINKYSAYSG	teamlog	2
+   	12:55:27 TEAM: gave BananaSplitButter to trashgame6o9 (1 given)
+   	12:55:27 TEAM ASK: answered trashgame6o9's ask for BananaSplitButter (+25 Guild Points)
+15:32:16	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:18	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:19	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:21	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:22	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:24	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:25	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:27	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:28	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:30	status	nil	| phase	nil	| pad	PancakeStackButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+
+#1798925531564 o_oFlame3 OK in 15.33s
+o_oFlame3	churnlog	5
+   	15:25:52 ROLL PancakeStackButter [Diner] = TARGET
+   	15:27:04 ROLL PancakeStackButter [Diner] = TARGET
+   	15:29:02 ROLL PancakeStackButter [Diner] = TARGET
+   	15:30:09 ROLL PancakeStackButter [Diner] = TARGET
+   	15:31:15 ROLL BananaSplitButter [Diner] = TARGET
+o_oFlame3	teamlog	0
+15:32:16	status	nil	| phase	nil	| pad	BananaSplitButter	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:18	status	nil	| phase	nil	| pad	BananaSplitButter	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:19	status	nil	| phase	nil	| pad	BananaSplitButter	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:21	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:22	status	nil	| phase	nil	| pad	RoyalButter	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:24	status	nil	| phase	nil	| pad	RoyalButter	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:25	status	nil	| phase	nil	| pad	MozzarellaButter	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:27	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:28	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+15:32:30	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	farming here: rolling for bananasplit (5 of my sta	held	nil
+
+#1798925531564 trashgame6o9 OK in 15.40s
+trashgame6o9	churnlog	0
+trashgame6o9	teamlog	6
+   	12:48:03 TEAM ASK: asked the guild for BananaSplitButter
+   	12:55:37 TEAM: could not give BananaSplitButter to Trashgame6o9o
+   	12:55:45 TEAM: gave BananaSplitButter to Trashgame6o9o (1 given)
+   	12:55:45 TEAM ASK: answered Spiked's ask for BananaSplitButter (+25 Guild Points)
+   	13:39:49 TEAM: gave BananaSplitButter to FlamedYou2 (2 given)
+   	13:39:49 TEAM ASK: answered PremiumCurry's ask for BananaSplitButter (+25 Guild Points)
+15:32:16	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:18	status	nil	| phase	nil	| pad	IcecreamButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:19	status	nil	| phase	nil	| pad	CookieButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:21	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:23	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:24	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:26	status	nil	| phase	nil	| pad	RoyalButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:27	status	nil	| phase	nil	| pad	IcecreamButter	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:29	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	nil
+15:32:30	status	nil	| phase	nil	| pad	nil	| why	nil	| teamPause	nil	limPause	nil	| mode	best only: bananasplit, no campfire | Derby waxes 	held	CookieButter
