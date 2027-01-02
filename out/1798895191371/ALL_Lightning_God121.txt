@@ -1,0 +1,30 @@
+#1798895191371 FlamedYou2 OK in 0.00s
+FlamedYou2	done	true
+FlamedYou2 07:02:03 rolls 37.3/min share-butters 75.0% of rolls best 0 | avg free stations 0.40  time free=0 64% 1-2 36% 3+ 0%
+   next roll after: bought n=14 avg 4.08s | share butter not bought n=112 avg 1.38s | other n=41 avg 1.38s | bought 14 confirm 0.35 dw.n 20
+
+#1798895191371 Lightning_God121 OK in 0.00s
+Lightning_God121	done	true
+Lightning_God121 07:02:04 rolls 36.2/min share-butters 68.1% of rolls best 1 | avg free stations 1.05  time free=0 38% 1-2 52% 3+ 10%
+   next roll after: bought n=20 avg 3.91s | share butter not bought n=91 avg 1.34s | other n=51 avg 1.32s | bought 20 confirm 0.35 dw.n 24
+
+#1798895191371 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	done	true
+PINKYSAYSG 07:02:04 rolls 37.8/min share-butters 70.0% of rolls best 2 | avg free stations 0.57  time free=0 55% 1-2 45% 3+ 0%
+   next roll after: bought n=17 avg 3.64s | share butter not bought n=101 avg 1.36s | other n=51 avg 1.31s | bought 18 confirm 0.35 dw.n 24
+
+#1798895191371 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	done	true
+Trashgame6o9o 07:02:04 rolls 36.0/min share-butters 72.8% of rolls best 1 | avg free stations 1.17  time free=0 36% 1-2 53% 3+ 11%
+   next roll after: bought n=23 avg 3.65s | share butter not bought n=94 avg 1.33s | other n=44 avg 1.36s | bought 23 confirm 0.35 dw.n 24
+
+#1798895191371 o_oFlame3 OK in 0.00s
+o_oFlame3	done	true
+o_oFlame3 07:02:02 rolls 21.8/min share-butters 70.4% of rolls best 0 | avg free stations 0.42  time free=0 62% 1-2 38% 3+ 0%
+   next roll after: bought n=17 avg 5.78s | share butter not bought n=52 avg 2.45s | other n=28 avg 1.43s | bought 17 confirm 0.35 dw.n 12
+   rulesNow()=nil 192s, of it old butters still set 192s | paused 127s of 270 | rule changes 0:  | share stations wanted 12.0 live 11.6
+
+#1798895191371 trashgame6o9 OK in 0.00s
+trashgame6o9	done	true
+trashgame6o9 07:02:02 rolls 35.8/min share-butters 73.3% of rolls best 0 | avg free stations 0.85  time free=0 39% 1-2 59% 3+ 3%
+   next roll after: bought n=19 avg 3.72s | share butter not bought n=98 avg 1.38s | other n=43 avg 1.33s | bought 21 confirm 0.35 dw.n 24
