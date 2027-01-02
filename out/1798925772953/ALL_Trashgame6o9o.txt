@@ -1,0 +1,119 @@
+#1798925772953 FlamedYou2 OK in 0.13s
+FlamedYou2 place 1525 v 129 time 21:36:15 BEST bananasplit Diner tierRank 17 tierAt 1798915661 new true locked false gated nil LuckRange 11|17
+full false role alt mode best only: bananasplit, no campfire | Derby waxes 20/20
+fill best 14 cap 150 inStack 14 entries 150 glazed 55 plain 6
+dw n 20 on true want false share true base 12 msg 20 of 20 stations wax Legendary | 546 waxed, 1596 helps | share until Jan 08 20:00
+sharefile alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+fx true nil
+paused nil newButters pancakestack,fruitycereal,kiwi,bananasplit,tornadopotato,guava,smashcheeseburger,cherrypie,frostedanimalcookie,icecup,smores,grilledcheese,dinonugget,pannacotta,rainbowbelt,fruitpop,firenoodles,tteokbokki,mooncake,cheesypretzel
+clan texts  lane nil
+IXneed 
+targets popit,strawberrysanta,nutcracker,gingerbreadcookie,blackkitten,turkey,sparklercake,sugarplum,gingerbreadcake,pecanpie,witchypumpkin,christmasparty,christmastree,keyboard,bananasplit,gingerbreadhouse,newyearcookie
+waxok bananasplit nowax true autoidx true BestCrate false
+LIM 16 gingerbreadcookie,keyboard,popit,pecanpie,sugarplum,gingerbreadcake,strawberrysanta,gingerbreadhouse,nutcracker,witchypumpkin,christmasparty,christmastree,sparklercake,blackkitten,turkey,newyearcookie
+free 2 2 stations 24 hand nil income nil
+waxing CookieButter=6,BlossomButter=2,FireNoodlesButter=1,SpicyButter=1,GummyButter=2,GrilledCheeseButter=1,TanghuluButter=9
+stack 150 150 BananaSplitButter=6,PancakeStackButter*=1,FireNoodlesButter=88,CherryPieButter=1,FireNoodlesButter*=45,SmashCheeseburgerButter*=1,BananaSplitButter*=8
+statekeys pantry:#0 stored:#101 capacity:150 incomePerSecond:3.017955466461182e+28 entries:#150
+errs nil nil
+stats 2 0
+
+#1798925772953 Lightning_God121 OK in 0.07s
+Lightning_God121 place 1525 v 129 time 21:36:16 BEST bananasplit Diner tierRank 17 tierAt 1798915665 new true locked false gated nil LuckRange 11|17
+full false role alt mode best only: bananasplit, no campfire | Derby waxes 20/21
+fill best 9 cap 150 inStack 9 entries 150 glazed 42 plain 8
+dw n 21 on true want true share true base 12 msg 20 of 21 stations wax Legendary | 650 waxed, 1894 helps | share until Jan 08 20:00
+sharefile alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+fx true nil
+paused nil newButters pancakestack,fruitycereal,kiwi,bananasplit,tornadopotato,guava,smashcheeseburger,cherrypie,frostedanimalcookie,icecup,smores,grilledcheese,dinonugget,pannacotta,rainbowbelt,fruitpop,firenoodles,tteokbokki,mooncake,cheesypretzel
+clan texts  lane nil
+IXneed 
+targets popit,strawberrysanta,tanghulu,blossom,nutcracker,gingerbreadcookie,blackkitten,turkey,gummy,spicy,dubai,sparklercake,sugarplum,gingerbreadcake,cookie,pecanpie,witchypumpkin,christmasparty,christmastree,keyboard,bananasplit,gingerbreadhouse,newyearcookie
+waxok dubai,gummy,bananasplit,tanghulu,spicy,cookie,blossom nowax true autoidx true BestCrate false
+LIM 16 gingerbreadcookie,keyboard,popit,pecanpie,sugarplum,gingerbreadcake,strawberrysanta,gingerbreadhouse,nutcracker,witchypumpkin,christmasparty,christmastree,sparklercake,blackkitten,turkey,newyearcookie
+free 2 3 stations 24 hand SpicyButter income nil
+waxing CookieButter=7,BlossomButter=1,TanghuluButter=4,PancakeStackButter=1,SpicyButter=3,DubaiButter=1,GummyButter=4
+stack 150 150 BananaSplitButter=8,GrilledCheeseButter*=1,FireNoodlesButter=100,CherryPieButter*=1,FireNoodlesButter*=38,BananaSplitButter*=1,SmashCheeseburgerButter*=1
+statekeys pantry:#0 stored:#110 capacity:150 incomePerSecond:5.158885871887208e+27 entries:#150
+errs nil nil
+stats 0 0
+
+#1798925772953 PINKYSAYSG OK in 0.13s
+PINKYSAYSG place 1525 v 129 time 21:36:15 BEST bananasplit Diner tierRank 17 tierAt 1798915678 new true locked false gated nil LuckRange 11|17
+full false role alt mode best only: bananasplit, no campfire | Derby waxes 8/22
+fill best 5 cap 150 inStack 5 entries 150 glazed 31 plain 2
+dw n 22 on true want true share true base 12 msg 8 of 22 stations wax Legendary | 484 waxed, 1404 helps | share until Jan 08 20:00
+sharefile alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+fx true nil
+paused nil newButters pancakestack,fruitycereal,kiwi,bananasplit,tornadopotato,guava,smashcheeseburger,cherrypie,frostedanimalcookie,icecup,smores,grilledcheese,dinonugget,pannacotta,rainbowbelt,fruitpop,firenoodles,tteokbokki,mooncake,cheesypretzel
+clan texts  lane nil
+IXneed pancakestack
+targets popit,bananasplit,tanghulu,blossom,nutcracker,witchypumpkin,spicy,dubai,blackkitten,christmastree,gummy,sparklercake,sugarplum,gingerbreadcake,cookie,strawberrysanta,gingerbreadcookie,christmasparty,turkey,pecanpie,keyboard,gingerbreadhouse,newyearcookie
+waxok dubai,gummy,tanghulu,bananasplit,pancakestack,spicy,cookie,blossom nowax true autoidx true BestCrate false
+LIM 16 gingerbreadcookie,keyboard,popit,pecanpie,sugarplum,gingerbreadcake,strawberrysanta,gingerbreadhouse,nutcracker,witchypumpkin,christmasparty,christmastree,sparklercake,blackkitten,turkey,newyearcookie
+free 2 16 stations 24 hand nil income nil
+waxing CookieButter=3,BlossomButter=1,TanghuluButter=1,DubaiButter=2,GummyButter=1
+stack 150 150 SmashCheeseburgerButter*=1,FireNoodlesButter=116,CherryPieButter*=1,BananaSplitButter=2,FireNoodlesButter*=26,GrilledCheeseButter=1,BananaSplitButter*=3
+statekeys pantry:#0 stored:#95 capacity:150 incomePerSecond:4.3402905807495126e+27 entries:#150
+errs nil nil
+stats 1 0
+
+#1798925772953 Trashgame6o9o OK in 0.13s
+Trashgame6o9o place 1525 v 129 time 21:36:15 BEST bananasplit Diner tierRank 17 tierAt 1798915671 new true locked false gated nil LuckRange 11|17
+full false role alt mode best only: bananasplit, no campfire | Derby waxes 17/22
+fill best 7 cap 150 inStack 7 entries 150 glazed 40 plain 4
+dw n 22 on true want true share true base 12 msg 17 of 22 stations wax Legendary | 662 waxed, 1938 helps | share until Jan 08 20:00
+sharefile alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+fx true nil
+paused nil newButters pancakestack,fruitycereal,kiwi,bananasplit,tornadopotato,guava,smashcheeseburger,cherrypie,frostedanimalcookie,icecup,smores,grilledcheese,dinonugget,pannacotta,rainbowbelt,fruitpop,firenoodles,tteokbokki,mooncake,cheesypretzel
+clan texts  lane nil
+IXneed 
+targets popit,pecanpie,tanghulu,blossom,nutcracker,witchypumpkin,spicy,dubai,blackkitten,christmastree,gummy,sparklercake,sugarplum,gingerbreadcake,cookie,keyboard,gingerbreadcookie,christmasparty,turkey,bananasplit,strawberrysanta,gingerbreadhouse,newyearcookie
+waxok dubai,gummy,bananasplit,tanghulu,spicy,cookie,blossom nowax true autoidx true BestCrate false
+LIM 16 gingerbreadcookie,keyboard,popit,pecanpie,sugarplum,gingerbreadcake,strawberrysanta,gingerbreadhouse,nutcracker,witchypumpkin,christmasparty,christmastree,sparklercake,blackkitten,turkey,newyearcookie
+free 2 7 stations 24 hand nil income nil
+waxing CookieButter=8,BlossomButter=4,SpicyButter=1,TanghuluButter=2,DubaiButter=1,GummyButter=1
+stack 150 150 BananaSplitButter=4,SmashCheeseburgerButter*=1,FireNoodlesButter=103,CherryPieButter=1,PancakeStackButter=1,FireNoodlesButter*=36,GrilledCheeseButter=1,BananaSplitButter*=3
+statekeys pantry:#0 stored:#109 capacity:150 incomePerSecond:2.49361389541626e+27 entries:#150
+errs nil nil
+stats 0 0
+
+#1798925772953 o_oFlame3 OK in 0.13s
+o_oFlame3 place 1525 v 129 time 21:36:17 BEST bananasplit Diner tierRank 17 tierAt 1798915665 new true locked false gated nil LuckRange 15|17
+full nil role main mode farming here: rolling for bananasplit (5 of my stations free) | Derby waxes 2/18
+fill best 40 cap 150 inStack 39 entries 150 glazed 127 plain 4
+dw n 18 on true want true share true base 10 msg 2 of 18 stations wax Legendary | 359 waxed, 1056 helps | share until Jan 08 20:00
+sharefile alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+fx true nil
+paused false newButters pancakestack,fruitycereal,kiwi,bananasplit,tornadopotato,guava,smashcheeseburger,cherrypie,frostedanimalcookie,icecup,smores,grilledcheese,dinonugget,pannacotta,rainbowbelt,fruitpop,firenoodles,tteokbokki,mooncake,cheesypretzel
+clan texts  lane nil
+IXneed pancakestack
+targets popit,keyboard,tanghulu,blossom,nutcracker,witchypumpkin,blackkitten,turkey,gummy,spicy,dubai,sparklercake,sugarplum,gingerbreadcake,cookie,pecanpie,gingerbreadcookie,christmasparty,christmastree,strawberrysanta,bananasplit,gingerbreadhouse,newyearcookie
+waxok dubai,gummy,tanghulu,bananasplit,pancakestack,spicy,cookie,blossom nowax true autoidx true BestCrate true
+LIM 16 gingerbreadcookie,keyboard,popit,pecanpie,sugarplum,gingerbreadcake,strawberrysanta,gingerbreadhouse,nutcracker,witchypumpkin,christmasparty,christmastree,sparklercake,blackkitten,turkey,newyearcookie
+free 5 21 stations 24 hand nil income nil
+waxing BananaSplitButter=1,DubaiButter=1,SpicyButter=1
+stack 150 150 KeyboardButter*=1,NutcrackerButter=1,CherryPieButter=1,BananaSplitButter=4,SmashCheeseburgerButter*=1,GrilledCheeseButter=1,PecanPieButter*=1,PecanPieButter=3,BananaSplitButter*=13,ChristmasPartyButter*=1,ChristmasTreeButter*=1,NutcrackerButter*=1,FireNoodlesButter*=108,GingerbreadHouseButter=6,ChristmasTreeButter=7
+statekeys pantry:#0 stored:#54 capacity:150 incomePerSecond:2.9252179399108966e+30 entries:#150
+errs nil nil
+stats 0 0
+
+#1798925772953 trashgame6o9 OK in 0.14s
+trashgame6o9 place 1525 v 129 time 21:36:15 BEST bananasplit Diner tierRank 17 tierAt 1798915673 new true locked false gated nil LuckRange 11|17
+full false role alt mode best only: bananasplit, no campfire | Derby waxes 12/22
+fill best 14 cap 150 inStack 14 entries 150 glazed 49 plain 5
+dw n 22 on true want true share true base 12 msg 12 of 22 stations wax Legendary | 615 waxed, 1788 helps | share until Jan 08 20:00
+sharefile alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+fx true nil
+paused nil newButters pancakestack,fruitycereal,kiwi,bananasplit,tornadopotato,guava,smashcheeseburger,cherrypie,frostedanimalcookie,icecup,smores,grilledcheese,dinonugget,pannacotta,rainbowbelt,fruitpop,firenoodles,tteokbokki,mooncake,cheesypretzel
+clan texts  lane nil
+IXneed 
+targets popit,keyboard,tanghulu,blossom,nutcracker,gingerbreadcookie,blackkitten,turkey,gummy,dubai,sparklercake,sugarplum,gingerbreadcake,cookie,spicy,bananasplit,witchypumpkin,christmasparty,christmastree,strawberrysanta,pecanpie,gingerbreadhouse,newyearcookie
+waxok dubai,gummy,bananasplit,tanghulu,spicy,cookie,blossom nowax true autoidx true BestCrate false
+LIM 16 gingerbreadcookie,keyboard,popit,pecanpie,sugarplum,gingerbreadcake,strawberrysanta,gingerbreadhouse,nutcracker,witchypumpkin,christmasparty,christmastree,sparklercake,blackkitten,turkey,newyearcookie
+free 2 12 stations 24 hand nil income nil
+waxing CookieButter=4,BlossomButter=1,SpicyButter=4,DubaiButter=1,TanghuluButter=2
+stack 150 150 BananaSplitButter=5,PancakeStackButter*=1,BananaSplitButter*=9,CherryPieButter*=1,GrilledCheeseButter*=1,FireNoodlesButter*=37,SmashCheeseburgerButter=1,FireNoodlesButter=95
+statekeys pantry:#0 stored:#97 capacity:150 incomePerSecond:8.907291904449465e+27 entries:#150
+errs nil nil
+stats 2 0
