@@ -1,12 +1,4 @@
---id:1798894684279
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local O=getgenv().WHO local SAB=getgenv().SAB local S,HX,TM=SAB.S,SAB.HX,SAB.TM local T=getgenv().SAB_TEAM local LP=game.Players.LocalPlayer local HS=game:GetService("HttpService")
-local fin,pl,hs,non,ss,is=0,0,0,0,0,0 local oth={} local sh,sn,nh,nn=0,0,0,0 for p,r in pairs(O.P) do if T.maybeDerbyWax(r.nm) then if r.last<O.dt-2 then fin=fin+1 if #r.h<3 then is=is+1 end end if not r.old then pl=pl+1 if r.left0<800 then hs=hs+1 if r.last<O.dt-2 then sh=sh+r.last-r.t nh=nh+1 end else non=non+1 oth[#oth+1]=math.floor(r.left0) end end end end
-print(B.me,"min",("%.2f"):format(O.dt/60),"done",tostring(O.done),"finished",fin,"under3",is,"placed",pl,"HS",hs,"nonHS",non,table.concat(oth,","),"HSdur",("%.0f/%d"):format(sh/math.max(1,nh),nh),"idle",("%.2f"):format(O.idleS/O.dt))
-local function names(list) local w={} for _,x in ipairs(list or {}) do w[#w+1]=type(x)=="table" and ((x.variant or "").." "..tostring(x.name)) or tostring(x) end return table.concat(w,",") end
-local pd=HS:JSONDecode(LP:GetAttribute("PetsData")) local by={} for _,x in ipairs(pd.pets or {}) do by[tostring(x.id)]=(x.variant or "").." "..x.name end
-local ok,e=pcall(function() for _,t in ipairs(pd.teams or {}) do local w={} for _,i in ipairs(t.pets or t.ids or {}) do w[#w+1]=by[tostring(i)] or "?" end print("team",tostring(t.name),table.concat(w,", ")) end end) if not ok then print(e) end if not pd.teams then local k={} for a in pairs(pd) do k[#k+1]=a end print("keys",table.concat(k,",")) end
-print("gifts",(tostring(LP:GetAttribute("GuildPetGifts")):gsub("\n"," ; ")))
-local late=0 for _,l in ipairs(SAB.S.log or T.log or {}) do if tostring(l):find("did not come on") then late=late+1 end end print("late wax team in log",late,"feed",tostring(T.ds.stuck),"legendaries passed",tostring(T.dw.passed))
-if T.role=="main" then local mm=(O.dt1-O.dt0)/60 local tot={} for u,b in pairs(O.d1) do local a=O.d0[u] or {} local s="" for k,v in pairs(b) do local x=(v-(a[k] or 0))/mm if x~=0 then s=s..k.."="..("%.1f"):format(x).." " tot[k]=(tot[k] or 0)+x end end local p=game.Players:GetPlayerByUserId(tonumber(u) or 0) if s~="" or p then print("PTS",p and p.Name or "(not here)",s) end end print("TOTAL",HS:JSONEncode(tot),"over min",("%.1f"):format(mm)) local n=0 for _ in pairs(O.d1) do n=n+1 end print("names in the derby list",n)
- local ok,v=pcall(function() return game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") end) if ok then local d=v.data print("members",type(d.members)=="table" and #d.members or "?","level",tostring(d.level),"bank",tostring(d.bank)) local function f(x,pre,dep) for k,y in pairs(x) do local kk=tostring(k):lower() if kk:find("upgrade") or kk:find("bank") then print(pre..tostring(k),(type(y)=="table" and HS:JSONEncode(y) or tostring(y)):sub(1,280)) end end end f(d,"",1) if d.gw then f(d.gw,"gw.",1) end end end
+--id:1798894711181
+--to:all
+local r=getgenv().RLM if not r then print(B.me,"none") return end
+print(B.me,"done",tostring(r.done)) for _,x in ipairs(r.out) do print(x) end
