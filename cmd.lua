@@ -1,10 +1,6 @@
---id:1798894351573
+--id:1798894378087
 --to:all
-local T=getgenv().SAB_TEAM
-if T.role=="main" then
- local ok,b=pcall(readfile,"SAB/closer/log.txt") b=tostring(b) print("LOG1\n"..b:sub(1,-6900))
- local function ls(d) local ok,l=pcall(listfiles,d) local o={} for _,f in ipairs(ok and l or {}) do o[#o+1]=f:match("[^/\\]+$") end print(d,#o,table.concat(o," "):sub(1,6000)) end
- ls("SAB")
- print("HISTFN",tostring(T.histTick))
-end
-for _,l in ipairs(T.log) do print("  ",l:sub(1,200)) end
+if B.me~="PINKYSAYSG" and B.me~="trashgame6o9" then local T=getgenv().SAB_TEAM print(B.me) for _,x in ipairs(T.log or {}) do if tostring(x):find("QUEST LANE") then print("  ",tostring(x):sub(1,230)) end end return end
+local T=getgenv().SAB_TEAM print(B.me,"bad",T.ql.bad,"spent",T.ql.spent,"need",T.ql.need,"QLMAX",T.qlMax())
+for _,x in ipairs(T.log or {}) do print("  ",tostring(x):sub(1,250)) end
+for _,q in ipairs(T.clan.rares or {}) do print("  rare",q.id,q.text,"left",q.left,"rank",q.rank) end
