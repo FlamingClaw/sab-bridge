@@ -1,13 +1,9 @@
---id:1798925983474
---to:o_oFlame3,trashgame6o9
+--id:1798925998222
+--to:trashgame6o9
 local RS=game:GetService("ReplicatedStorage")
-local SI=require(RS.Modules.SquishyInfo) local A=require(RS.Modules.AutoRollRules)
-local T=getgenv().SAB_TEAM
-print("tiers",table.concat(A.tiers,",")) local r={} for k,v in pairs(A.renamedTiers or {}) do r[#r+1]=k..">"..v end print("renamed",table.concat(r,","))
-print("RANKS",table.concat(T.RANKS,","))
-local L={} for n,v in pairs(SI) do if type(v)=="table" and (v.rarity=="Diner" or v.rarity=="Snack Run" or v.rarity=="Limited") then L[#L+1]=v.rarity.." "..n.." inc "..tostring(v.income).." it "..tostring(v.incomeType).." price "..tostring(v.price).." wax "..tostring(v.waxDuration).." hid "..tostring(v.hiddenAfter).." tier "..tostring(A.tierOf[n]).." chance "..tostring(v.chance or v.weight) end end
-table.sort(L) print(table.concat(L,"\n"))
-for _,t in ipairs(T.DW_TIERS) do local k={} for x in pairs(t.keys) do k[#k+1]=x end print("DW",t.rar,t.secs,table.concat(k,",")) end
-local W={} for n in pairs(require(RS.Modules.SquishyInfo)[T.BESTNAME]) do W[#W+1]=tostring(n) end print("fields",table.concat(W,","))
-for _,m in ipairs(RS.Modules:GetChildren()) do if m.Name:find("Crate") or m.Name:find("Pass") or m.Name:find("New") or m.Name:find("Season") or m.Name:find("Recipe") or m.Name:find("Countdown") then print("mod",m.Name) end end
-local S=getgenv().SAB local c={} for k,v in pairs(S.CFG.Crates or {}) do c[#c+1]=tostring(k).."="..tostring(v) end print("crates",table.concat(c,","))
+local function dump(t,d,seen) d=d or 0 seen=seen or {} if type(t)~="table" then return tostring(t) end if seen[t] or d>7 then return "{..}" end seen[t]=true local s={} for k,v in pairs(t) do s[#s+1]=tostring(k).."="..(type(v)=="function" and "fn" or dump(v,d+1,seen)) end seen[t]=nil table.sort(s) return "{"..table.concat(s,",").."}" end
+local o={}
+for _,m in ipairs(RS.Modules:GetChildren()) do if m:IsA("ModuleScript") then local ok,c=pcall(require,m) o[#o+1]="@@@FILE "..m.Name.."\n"..(ok and dump(c) or "ERR "..tostring(c)) end end
+B.post("data",table.concat(o,"\n"))
+local r={} for _,x in ipairs(game:GetDescendants()) do if x:IsA("RemoteEvent") or x:IsA("RemoteFunction") or x:IsA("UnreliableRemoteEvent") then local f=x:GetFullName() if f:find("^ReplicatedStorage") then r[#r+1]=x.ClassName.." "..f end end end table.sort(r)
+B.post("remotes",table.concat(r,"\n")) print("ok",#o,#r)
