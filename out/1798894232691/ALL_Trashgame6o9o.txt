@@ -1,0 +1,166 @@
+#1798894232691 FlamedYou2 OK in 0.00s
+FlamedYou2	LOG n	41	first	02:18:49 TEAM v129: FlamedYou2 as alt
+
+#1798894232691 Lightning_God121 OK in 0.00s
+Lightning_God121	LOG n	8	first	02:16:12 TEAM v129: Lightning_God121 as alt
+
+#1798894232691 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	LOG n	10	first	02:16:24 TEAM v129: PINKYSAYSG as alt
+
+#1798894232691 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	LOG n	10	first	02:21:27 TEAM v129: Trashgame6o9o as alt
+
+#1798894232691 o_oFlame3 OK in 0.03s
+o_oFlame3	closed=1798579048 back=1798579073 why=the server was still full hist=1798534931,1798542945,1798550944,1798558179,1798568620,1798579048 pid=7612 
+FlamedYou2	closed=1798568737 back=1798568769 why=disconnected hist=1798568737 pid=28720 
+Lightning_God121	closed=1798572590 back=1798572641 why=6.0 GB of memory hist=1798572590 pid=2496 
+trashgame6o9	closed=1798571213 back=1798571269 why=6.0 GB of memory hist=1798571213 pid=15096 
+PINKYSAYSG	closed=1798572821 back=1798572876 why=6.0 GB of memory hist=1798528018,1798528729,1798572821 pid=28192 
+Trashgame6o9o	closed=1798563172 back=1798563221 why=the server stopped answering (teleport failed) hist=1798521399,1798563172 pid=8084 
+helper:
+t=1798894235
+v=1
+
+look:
+pid=7376 acct=FlamedYou2 age=16474 window=yes udp=7 tcp=9 priv=2782 ws=511 parent=Real.exe state=ok ours=yes alive_age=1
+pid=11732 acct=Trashgame6o9o age=16273 window=yes udp=2 tcp=10 priv=3128 ws=529 parent=Real.exe state=ok ours=yes alive_age=3
+pid=11748 acct=o_oFlame3 age=16277 window=yes udp=8 tcp=10 priv=3847 ws=707 parent=Real.exe state=ok ours=yes alive_age=1
+pid=16124 acct=trashgame6o9 age=16477 window=yes udp=7 tcp=9 priv=2907 ws=598 parent=Real.exe state=ok ours=yes alive_age=2
+pid=22776 acct=PINKYSAYSG age=16476 window=yes udp=7 tcp=11 priv=2787 ws=530 parent=Real.exe state=ok ours=yes alive_age=5
+pid=26188 acct=Lightning_God121 age=16475 window=yes udp=7 tcp=9 priv=2810 ws=547 parent=Real.exe state=ok ours=yes alive_age=8
+
+LOGTAIL
+yes folder=version-52ce6b53b208434f
+t=1798579067 (2026-12-29 21:17:47 UTC) window pid 29048: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798579087 (2026-12-29 21:18:07 UTC) window pid 29048: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798582564 (2026-12-29 22:16:04 UTC) window pid 22188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798582580 (2026-12-29 22:16:20 UTC) closed PINKYSAYSG (pid 22188), asked by the farm: sent away before the farm started: Disconnected | You have been kicked by this experience or its moderators. Moderation messa
+t=1798582606 (2026-12-29 22:16:46 UTC) window pid 26248: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798582626 (2026-12-29 22:17:06 UTC) window pid 26248: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798678465 (2026-12-31 00:54:25 UTC) started, version 1
+t=1798678485 (2026-12-31 00:54:45 UTC) window pid 5408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678485 (2026-12-31 00:54:45 UTC) window pid 15724: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678485 (2026-12-31 00:54:45 UTC) window pid 15536: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 13616: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 15536: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 15724: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 12332: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678527 (2026-12-31 00:55:27 UTC) window pid 12332: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678527 (2026-12-31 00:55:27 UTC) window pid 11124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678527 (2026-12-31 00:55:27 UTC) window pid 5408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678539 (2026-12-31 00:55:39 UTC) closed Trashgame6o9o (pid 11124), asked by the farm: sent away before the farm started: Disconnected | You have been kicked by this experience or its moderators. Moderation messa
+t=1798678549 (2026-12-31 00:55:49 UTC) window pid 13092: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678549 (2026-12-31 00:55:49 UTC) window pid 13616: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678590 (2026-12-31 00:56:30 UTC) window pid 13092: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) started, version 1
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 10460: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 18124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 20120: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 13656: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 25444: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 7672: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877735 (2027-01-02 08:15:35 UTC) started, version 1
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 11312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 24368: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17036: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 13872: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 26552: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17976: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877776 (2027-01-02 08:16:16 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877938 (2027-01-02 08:18:58 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798878060 (2027-01-02 08:21:00 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798878101 (2027-01-02 08:21:41 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+
+alive_11732.txt	51	pid=11732 acct=Trashgame6o9o t=1798894232 state=ok 	4
+alive_11748.txt	47	pid=11748 acct=o_oFlame3 t=1798894233 state=ok 	4
+alive_16124.txt	50	pid=16124 acct=trashgame6o9 t=1798894232 state=ok 	4
+alive_22776.txt	48	pid=22776 acct=PINKYSAYSG t=1798894229 state=ok 	4
+alive_26188.txt	54	pid=26188 acct=Lightning_God121 t=1798894226 state=ok 	4
+alive_7376.txt	47	pid=7376 acct=FlamedYou2 t=1798894233 state=ok 	4
+boot_10460.txt	23	pid=10460 t=1798846386 	2
+boot_11124.txt	23	pid=11124 t=1798678522 	2
+boot_11732.txt	23	pid=11732 t=1798878047 	2
+boot_11748.txt	23	pid=11748 t=1798878025 	2
+boot_12024.txt	23	pid=12024 t=1798875302 	2
+boot_12332.txt	23	pid=12332 t=1798678509 	2
+boot_12720.txt	23	pid=12720 t=1798542689 	2
+boot_13092.txt	23	pid=13092 t=1798678559 	2
+boot_13432.txt	23	pid=13432 t=1798875301 	2
+boot_13616.txt	23	pid=13616 t=1798678512 	2
+boot_13656.txt	23	pid=13656 t=1798846375 	2
+boot_13872.txt	23	pid=13872 t=1798877729 	2
+boot_14020.txt	23	pid=14020 t=1798563194 	2
+boot_15096.txt	23	pid=15096 t=1798559374 	2
+boot_15536.txt	23	pid=15536 t=1798678492 	2
+boot_15724.txt	23	pid=15724 t=1798678488 	2
+boot_16124.txt	23	pid=16124 t=1798877763 	2
+boot_16444.txt	23	pid=16444 t=1798559391 	2
+boot_16692.txt	23	pid=16692 t=1798534957 	2
+boot_17036.txt	23	pid=17036 t=1798877720 	2
+boot_17768.txt	23	pid=17768 t=1798579034 	2
+boot_17976.txt	23	pid=17976 t=1798877735 	2
+boot_18124.txt	23	pid=18124 t=1798846380 	2
+boot_18264.txt	23	pid=18264 t=1798568762 	2
+boot_18280.txt	23	pid=18280 t=1798875279 	2
+boot_19556.txt	23	pid=19556 t=1798705570 	2
+boot_19736.txt	23	pid=19736 t=1798875290 	2
+boot_20120.txt	23	pid=20120 t=1798846388 	2
+boot_20188.txt	23	pid=20188 t=1798677788 	2
+boot_20408.txt	23	pid=20408 t=1798572825 	2
+boot_20848.txt	23	pid=20848 t=1798677792 	2
+boot_22124.txt	23	pid=22124 t=1798568655 	2
+boot_22188.txt	23	pid=22188 t=1798582563 	2
+boot_22632.txt	23	pid=22632 t=1798542979 	2
+boot_22776.txt	23	pid=22776 t=1798877763 	2
+boot_23236.txt	23	pid=23236 t=1798558216 	2
+boot_23664.txt	23	pid=23664 t=1798677805 	2
+boot_23668.txt	23	pid=23668 t=1798550993 	2
+boot_23784.txt	23	pid=23784 t=1798534968 	2
+boot_24368.txt	23	pid=24368 t=1798877715 	2
+boot_24572.txt	23	pid=24572 t=1798579036 	2
+boot_2496.txt	22	pid=2496 t=1798559374 	2
+boot_25444.txt	23	pid=25444 t=1798846368 	2
+boot_26188.txt	23	pid=26188 t=1798877761 	2
+boot_26248.txt	23	pid=26248 t=1798582602 	2
+boot_26268.txt	23	pid=26268 t=1798875295 	2
+boot_26312.txt	23	pid=26312 t=1798572636 	2
+boot_26392.txt	23	pid=26392 t=1798719408 	2
+boot_26948.txt	23	pid=26948 t=1798579031 	2
+boot_27356.txt	23	pid=27356 t=1798571252 	2
+boot_27696.txt	23	pid=27696 t=1798572630 	2
+boot_28192.txt	23	pid=28192 t=1798559373 	2
+boot_2844.txt	22	pid=2844 t=1798875282 	2
+boot_28708.txt	23	pid=28708 t=1798542684 	2
+boot_28720.txt	23	pid=28720 t=1798559392 	2
+boot_28984.txt	23	pid=28984 t=1798542722 	2
+boot_29048.txt	23	pid=29048 t=1798579072 	2
+boot_29180.txt	23	pid=29180 t=1798677802 	2
+boot_3304.txt	22	pid=3304 t=1798550978 	2
+boot_5408.txt	22	pid=5408 t=1798678498 	2
+boot_5728.txt	22	pid=5728 t=1798572855 	2
+boot_7048.txt	22	pid=7048 t=1798677799 	2
+boot_7376.txt	22	pid=7376 t=1798877923 	2
+boot_7612.txt	22	pid=7612 t=1798579025 	2
+boot_7672.txt	22	pid=7672 t=1798846382 	2
+boot_8084.txt	22	pid=8084 t=1798550987 	2
+boot_8316.txt	22	pid=8316 t=1798572633 	2
+boot_8684.txt	22	pid=8684 t=1798704505 	2
+boot_9436.txt	22	pid=9436 t=1798677810 	2
+early_PINKYSAYSG.txt	10	1798582578	0
+early_trashgame6o9.txt	10	1798542699	0
+early_Trashgame6o9o.txt	10	1798678537	0
+helper.txt	17	t=1798894235 v=1 	2
+log.txt	19164	t=1798527637 (2026-12-29 07:00:37 UTC) started, version 1 t=1798527637 (2026-12-29 07:00:37 UTC) window pid 29	1
+look.txt	744	pid=7376 acct=FlamedYou2 age=16474 window=yes udp=7 tcp=9 priv=2782 ws=511 parent=Real.exe state=ok ours=yes a	0
+o_oFlame3	LOG n	80	first	05:38:01 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+
+#1798894232691 trashgame6o9 OK in 0.00s
+trashgame6o9	LOG n	13	first	02:16:19 TEAM v129: trashgame6o9 as alt
