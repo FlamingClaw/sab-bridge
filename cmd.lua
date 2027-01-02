@@ -1,6 +1,8 @@
---id:1798882243445
---to:o_oFlame3
-local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
-local d=R:InvokeServer("state").data.gw.derby local H=game:GetService("HttpService")
-local s="" for i,x in ipairs(d.standings) do if i<=4 or x.nm=="Dawg" then s=s..i.."."..x.nm.."="..x.s.." " end end print("HEAT2",os.time(),s)
-for a,p in pairs(d.points) do print("P",tostring(a),H:JSONEncode(p):sub(1,260)) end
+--id:1798882250484
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local T=getgenv().SAB_TEAM
+print("##",B.me,os.date("%H:%M:%S"),"memReal",getgenv().SAB.PF.memReal,"up",math.floor(os.clock()-T.loadedAt))
+if T.role=="main" then
+ for _,f in ipairs({"SAB/going_offline.txt","SAB/closer/look.txt","SAB/closer/helper.txt","SAB/team_health.txt"}) do local o,c=pcall(readfile,f) print("==",f,o and #c) print(o and tostring(c):sub(-2500) or "none") end
+ for _,d in ipairs({"SAB/stats","SAB/team"}) do for _,f in ipairs(listfiles(d)) do local o,c=pcall(readfile,f) print("f",f,o and #c, o and tostring(c):sub(1,80):gsub("\n"," | ")," ... ",o and tostring(c):sub(-100):gsub("\n"," | ")) end end
+end
