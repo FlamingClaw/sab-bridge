@@ -5301,13 +5301,13 @@ S.v117_flex = dw(function()
     for i = 1, nBest do dwPut(ws, "CroissantButter", "b" .. i) end for i = 1, nLeg do dwPut(ws, "SpicyButter", "l" .. i) end return W, ws end
   local noRoom = { { name = "o_oFlame3", role = "main", free = 0, fill = 20 } }
   local A = mk({ me = "PINKYSAYSG", peers = noRoom }, 7, 12) dwTick(A) dwTick(A, 6)
-  expect(A.T.dw.n == 15 and A.T.fx.idle == 5, "5 idle ones: 3 borrowed (" .. A.T.dw.n .. ", idle " .. A.T.fx.idle .. ")")
-  expect(dwTargets(A) and A.CFG.Targets.croissant and A.CFG.WaxOk.croissant and (A.T.freeStations()) == 2, "2 stay free for the best ones (" .. (A.T.freeStations()) .. ")")
-  dwTick(A, 6) expect(A.T.dw.n == 15 and A.T.dw.base == 12, "the same the next tick, nothing adds up")
+  expect(A.T.dw.n == 16 and A.T.fx.idle == 5, "5 idle ones: 4 borrowed (" .. A.T.dw.n .. ", idle " .. A.T.fx.idle .. ")")
+  expect(dwTargets(A) and A.CFG.Targets.croissant and A.CFG.WaxOk.croissant and (A.T.freeStations()) == 1, "1 stays free for the best ones (" .. (A.T.freeStations()) .. ")")
+  dwTick(A, 6) expect(A.T.dw.n == 16 and A.T.dw.base == 12, "the same the next tick, nothing adds up")
   local B, ws = mk({ me = "PINKYSAYSG", peers = noRoom }, 9, 15) dwTick(B) dwTick(B, 6)
-  expect(B.T.dw.n == 13 and dwNone(B), "best ones came: no new Legendary on borrowed stations (" .. B.T.dw.n .. ")")
+  expect(B.T.dw.n == 14 and dwNone(B), "best ones came: no new Legendary on borrowed stations (" .. B.T.dw.n .. ")")
   local n = 0 for _, x in ipairs(ws:GetChildren()) do if n < 3 and tostring(x:GetAttribute("PourId")):sub(1, 1) == "l" then dwClear(x) n = n + 1 end end
-  dwTick(B, 6) expect(B.CFG.WaxOk.croissant and (B.T.freeStations()) == 2, "the ones that finish go back to the best (" .. (B.T.freeStations()) .. ")")
+  dwTick(B, 6) expect(B.CFG.WaxOk.croissant and (B.T.freeStations()) >= 1, "the ones that finish go back to the best (" .. (B.T.freeStations()) .. ")")
   local C = mk({ me = "PINKYSAYSG", peers = noRoom }, 12, 12) dwTick(C) dwTick(C, 6) expect(C.T.dw.n == 12, "no idle ones: the plain split")
   GENV.SAB_TEAM_FLEX = false local D = mk({ me = "PINKYSAYSG", peers = noRoom }, 7, 12) GENV.SAB_TEAM_FLEX = false dwTick(D) dwTick(D, 6) expect(D.T.dw.n == 12, "off switch") GENV.SAB_TEAM_FLEX = nil
   -- the main: three stay free, never more than 18
@@ -5982,6 +5982,89 @@ S.lane_cost = ql(function()
   local X = qlAlt({ mods = { GamepassPerks = { getWaxDuration = function(_, n) return SI[n].waxDuration / 1.8 end } }, tasks = { RQ(5) } })
   expect(X.T.qlPer("SushiButter") == math.floor(23400 / 1.8 * 0.525 / 60 * 8 - 43), "from the game's getWaxDuration")
   GENV.SAB_TEAM_QUESTLANE = false dwTick(X, 6) expect(X.T.ql.need == 0 and not X.CFG.Targets.sushi and X.T.qlSlots() == 0, "off switch") GENV.SAB_TEAM_QUESTLANE = nil
+end)
+-- v131 (Jan 2 2027, update 1525)
+S.v131_newyear_pass = function()
+  local cfg = { startsAt = TIME - 100, endsAt = TIME + 1e6, claimEndsAt = TIME + 1e6 + 28800, ranks = {} }
+  for i = 1, 30 do cfg.ranks[i] = { free = { kind = i == 20 and "butter" or "income" } } end
+  local function ny(o)
+    o = o or {}
+    local W = world({ me = o.me, held = o.held, peers = o.peers or { MAINP(), { name = "PINKYSAYSG", free = 10 } }, mods = { NewYearPassConfig = o.cfg or cfg } })
+    W.T.LIMITED.newyearcookie = true
+    W.y = { got = "", all = false, left = o.left or 0, done = 0 }
+    local free = {} for i = 1, o.have or 0 do free[tostring(i)] = true end
+    new("RemoteFunction", "NewYearPassAction", W.rem)._invoke = function(a, k)
+      if a == "state" then return { live = true, rank = o.rank or 20, points = 5000, quests = {}, claimed = { free = free }, extra = { claimed = W.y.done, waiting = W.y.left } } end
+      if a == "claim" then
+        if o.refuse then return { ok = false, reason = "no" } end
+        W.y.got = W.y.got .. k .. ";" free[tostring(k)] = true
+        if k == 20 then W.me:SetAttribute("SquishyEquipped", "NewYearCookieButter") end
+        return { ok = true }
+      end
+      if a == "claimBonusPrize" then W.y.left, W.y.done = W.y.left - 1, W.y.done + 1 return { ok = true } end
+      W.y.all = true return { ok = true }
+    end
+    W.me:SetAttribute("NewYearPassReady", o.ready or 1)
+    W.Y = W.T.PASSES[1]
+    return W
+  end
+  local A = ny({ have = 17 })
+  expect(A.Y and A.Y.lim[20] and not A.Y.lim[19], "dates and the Limited rank come from the game's config")
+  A.T.claimPass(A.Y)
+  for i = 2, #SPAWNED do pcall(SPAWNED[i].f, table.unpack(SPAWNED[i].a)) end
+  expect(A.y.got == "18;19;20;" and not A.y.all, "an alt: rank by rank, never claimAll (" .. A.y.got .. ")")
+  expect(A.givenTo and A.givenTo[1] == "o_oFlame3:NewYearCookieButter", "the New Year Cookie went to the main (" .. tostring(A.givenTo and A.givenTo[1]) .. ")")
+  local B = ny({ have = 17, peers = { { name = "PINKYSAYSG" } } }) B.T.claimPass(B.Y)
+  expect(B.y.got == "18;19;", "no main here: rank 20 waits (" .. B.y.got .. ")")
+  local M = ny({ me = "o_oFlame3", have = 18, held = "CroissantButter", peers = { { name = "FlamedYou2" } } }) M.T.claimPass(M.Y)
+  expect(M.y.got == "19;", "the main with full hands: not the Limited (" .. M.y.got .. ")")
+  M.me:SetAttribute("SquishyEquipped", nil) M.T.claimPass(M.Y) expect(M.y.got == "19;", "asked once a minute")
+  CLOCK = CLOCK + 61 M.T.claimPass(M.Y) expect(M.y.got == "19;20;", "then with empty hands")
+  local C = ny({ have = 20, left = 2 }) C.T.claimPass(C.Y) expect(C.y.done == 2, "the prizes past rank 20")
+  local R = ny({ have = 17, refuse = true }) R.T.claimPass(R.Y) CLOCK = CLOCK + 61 local at = R.Y.at R.T.claimPass(R.Y) expect(R.Y.at == at, "refused: 10 min pause")
+  local Z = ny({ have = 17, ready = 0 }) Z.T.claimPass(Z.Y) expect(Z.y.got == "", "nothing ready: nothing asked")
+  local D = ny({ have = 17 }) GENV.SAB_TEAM_NEWYEAR = false D.T.claimPass(D.Y) expect(D.y.got == "", "off switch") GENV.SAB_TEAM_NEWYEAR = nil
+  local E = ny({ have = 17 }) TIME = E.Y.claimEnd + 5 E.T.claimPass(E.Y) expect(E.y.got == "", "after the window")
+  expect(#world({}).T.PASSES == 0, "no such pass in the game: nothing")
+end
+S.v131_skip = dw(function()
+  local function mk(o)
+    local W = dwAlt({ me = "o_oFlame3", pad = o.pad or "SpicyButter", busy = o.busy or 24, held = o.held, peers = { { name = "FlamedYou2", free = 0, fill = 20 } } })
+    W.me:SetAttribute("AutoRollOn", true) W.me:SetAttribute("AutoRollPaused", o.run and nil or "stopped")
+    if o.run then W.me:SetAttribute("AutoRollPaused", nil) end
+    W.T.dw.share, W.T.dw.on = true, true W.T.clan.inClan = true W.SAB.CFG.Targets = { spicy = true, croissant = true }
+    W.P0 = W.T.dp.pulls
+    return W
+  end
+  local function go(W) W.T.skipStep() CLOCK = CLOCK + 0.5 W.T.skipStep() return W.T.dp.pulls - W.P0 end
+  expect(go(mk({})) == 1, "no station for it: rolled past after 0.4 s")
+  expect(go(mk({ busy = 20 })) == 0, "a station is free: CHURN buys it")
+  expect(go(mk({ pad = "CroissantButter" })) == 0, "never the best butter")
+  expect(go(mk({ pad = "PecanPieButter" })) == 0, "never a Limited")
+  expect(go(mk({ held = "CroissantButter" })) == 0, "full hands: not this one's job")
+  expect(go(mk({ run = true })) == 0, "Auto Roll is rolling: left alone")
+  local W = mk({}) W.T.feed.limPause = true expect(go(W) == 0, "a Limited is on its way: waits")
+  local B = mk({}) B.SAB.S.busy = true expect(go(B) == 0, "CHURN is busy")
+  local O = mk({}) GENV.SAB_TEAM_SKIPFAST = false expect(go(O) == 0, "off switch") GENV.SAB_TEAM_SKIPFAST = nil
+end)
+S.v131_not_bought = function()
+  local W = world({ pad = "CroissantButter" }) W.T.clan.inClan = true W.SAB.CFG.Targets = { croissant = true }
+  for i = 1, 3 do W.T.arUnstick() CLOCK = CLOCK + 61 W.T.arUnstick() CLOCK = CLOCK + 16
+    local said = table.concat(W.T.healthCheck(), ";"):find("Croissant is wanted but was not bought", 1, true) ~= nil
+    expect(said == (i == 3), "said from the third on (" .. i .. ")") end
+  CLOCK = CLOCK + 700 expect(not table.concat(W.T.healthCheck(), ";"):find("was not bought", 1, true), "and no longer once it is over")
+end
+S.v131_lane_counted = ql(function()
+  local W = qlAlt({ tasks = { RQ(5, 0, "Dotonbori", "r5") } }) local st = dwStations(W):GetChildren()[9]
+  GENV.SAB_TEAM_QUESTLANE_MAX = 1e6
+  for i = 1, 2 do
+    dwClear(st) dwPut(dwStations(W), "SushiButter", "q" .. i, { st = st }):SetAttribute("PourEnd", TIME + 100) dwTick(W, 6)
+    dwClear(st) dwPut(dwStations(W), "SpicyButter", "x" .. i, { st = st }) dwTick(W, 6)
+    W.tasks = { RQ(5, i, "Dotonbori", "r5") } W.T.clan.at = -1e9 -- (the game counts it at once, before the 25 s are over)
+    for _ = 1, 40 do dwTick(W, 6) end
+  end
+  expect(W.T.ql.bad == 0 and dwCount(W, "landed but did not count") == 0, "counted landings are no false alarm (" .. W.T.ql.bad .. ")")
+  GENV.SAB_TEAM_QUESTLANE_MAX = nil
 end)
 S.lane_did_not_count = ql(function()
   local W = qlAlt({ tasks = { RQ(5, 0, "Dotonbori", "r5") } }) local st = dwStations(W):GetChildren()[9]

@@ -5,6 +5,7 @@ local function p(f,...) local ok,a,b=pcall(f,...) if ok then return tostring(a).
 local fr,t0=0,os.clock() local c=game:GetService("RunService").Heartbeat:Connect(function() fr=fr+1 end) task.wait(6) c:Disconnect()
 local lim={} for _,l in ipairs(T.log) do l=tostring(l) if l:find("FROZEN") or l:find("REOPEN") or l:lower():find("error") or l:find("attempt") or l:find("unattached") or l:find("erver is full") then lim[#lim+1]=l:sub(1,150) end end
 print("ACC",B.me,"v"..tostring(T.version),"run="..tostring(S.S.running),"srv="..p(T.serverKind),"job="..game.JobId:sub(1,8),"place="..game.PlaceVersion,("fps=%.1f"):format(fr/(os.clock()-t0)),"farmMB="..math.floor(S.PF.memReal or 0),"free="..p(T.freeStations),"stack="..tostring(T.fill.best).."/"..tostring(T.fill.cap),"quests="..tostring(T.clan.done).."/"..tostring(T.clan.n),"questreset="..os.date("%H:%M",T.clan.resetsAt or 0),"uiErrs="..tostring(S.S.uiErrs),"robuxBlocked="..tostring(S.NR and S.NR.n),"farmSince="..tostring(T.log[1]):sub(1,8),"mode="..tostring(T.mode):sub(1,50))
+for _,x in ipairs(T.hl and T.hl.own or {}) do print("WARN",B.me,tostring(x):sub(1,150)) end
 for i=math.max(1,#lim-5),#lim do print("LOG",B.me,lim[i]) end
 if T.role=="main" then
   local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest

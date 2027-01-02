@@ -5,7 +5,7 @@
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p dev/daily; A=o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
 [ -f dev/daily/derby.tsv ] || printf 'epoch\tweek\tguild\tpoints\n' > dev/daily/derby.tsv
-o=$(mktemp); for a in 1 2; do bash dev/bridge/br.sh dev/probes/daily_check.lua 75 $A 2>/dev/null | grep -P '^(ACC|LOG|RACE|HEAT|PTS|TOP|CLOSER|GAME)\t' > $o; grep -q '^ACC' $o && break; done
+o=$(mktemp); for a in 1 2; do bash dev/bridge/br.sh dev/probes/daily_check.lua 75 $A 2>/dev/null | grep -P '^(ACC|WARN|LOG|RACE|HEAT|PTS|TOP|CLOSER|GAME)\t' > $o; grep -q '^ACC' $o && break; done
 if ! grep -q '^ACC' $o; then echo "OFFLINE: no account answered"; bash dev/bridge/who.sh | head -6; exit 0; fi
 cat $o; python3 - $o dev/daily/derby.tsv <<'P'
 import sys,time
