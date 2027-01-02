@@ -1,5 +1,6 @@
---id:1798894959469
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local S,T=getgenv().SAB,getgenv().SAB_TEAM
-local f for _,l in ipairs(T.log) do if tostring(l):find("TEAM v%d") then f=l end end
-print(B.me,os.date("%H:%M:%S"),"v"..T.version,"load line",tostring(f):sub(1,60),"upmin",math.floor(time()/60),"job",game.JobId:sub(1,8),"err",tostring(T.errLast),"pulls",tostring(T.unstick.pulls),"nlog",#T.log)
+--id:1798894990308
+--to:o_oFlame3
+local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local t=R:InvokeServer("gw","top") local D=t.data or t local s="" for i,x in ipairs(D.rows or {}) do if i<=8 then s=s..i.."."..tostring(x.nm).."="..tostring(x.s).." " end end print("G",os.date("%H:%M:%S"),os.time(),"nextAt",tostring(D.nextAt),s)
+local v=R:InvokeServer("state") local d=v.data.gw.derby print("LIVE",os.time(),d.score)
+local T=getgenv().SAB_TEAM print("LOADED",os.date("%H:%M:%S",os.time()-math.floor(os.clock()-T.loadedAt)))
