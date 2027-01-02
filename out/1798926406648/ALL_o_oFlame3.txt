@@ -1,0 +1,24 @@
+#1798926406648 FlamedYou2 OK in 0.00s
+FlamedYou2	15:46:51	rolls	229	sec	350	/min	39.2	BAN	2	PAN	0	SMA	0	GRI	20	CHE	0	LEG	53	FIRE	0	Srolls	4899
+  BEST	Gril7609 Bana4187 Bana4474 Bana4267	waxed at	15:44:56	| Dn	17	live	15	free	2/4	stk	14	mine	170812	PetWaxSpeed=0.2625 PetLongWax=0 PetSocialWax=0.35000000000000003 PetGlazeBonus=0 PetExtraRolls=0
+
+#1798926406648 Lightning_God121 OK in 0.00s
+Lightning_God121	15:46:50	rolls	212	sec	349	/min	36.4	BAN	2	PAN	15	SMA	3	GRI	3	CHE	0	LEG	59	FIRE	0	Srolls	5587
+  BEST	Panc6017 Bana4433 Bana4142 Bana4375	waxed at	15:44:11	| Dn	18	live	16	free	2/5	stk	9	mine	175358	PetWaxSpeed=0.2625 PetLongWax=0 PetSocialWax=0.35000000000000003 PetGlazeBonus=0 PetExtraRolls=0
+
+#1798926406648 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	15:46:51	rolls	213	sec	351	/min	36.4	BAN	3	PAN	14	SMA	2	GRI	1	CHE	1	LEG	59	FIRE	0	Srolls	3235
+  BEST	Panc4055 Bana4318 Bana15989 Bana4451	waxed at	15:42:09 15:44:30 15:45:56	| Dn	18	live	17	free	2/2	stk	5	mine	171932	PetWaxSpeed=0.2625 PetLongWax=0 PetSocialWax=0.35000000000000003 PetGlazeBonus=0 PetExtraRolls=0
+
+#1798926406648 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	15:46:52	rolls	210	sec	351	/min	35.8	BAN	0	PAN	1	SMA	2	GRI	0	CHE	2	LEG	63	FIRE	0	Srolls	5413
+  BEST		waxed at		| Dn	22	live	21	free	2/3	stk	7	mine	174748	PetWaxSpeed=0 PetLongWax=0 PetSocialWax=0.35000000000000003 PetGlazeBonus=0 PetExtraRolls=0
+
+#1798926406648 o_oFlame3 OK in 0.14s
+o_oFlame3	15:46:49	rolls	211	sec	349	/min	36.2	BAN	1	PAN	25	SMA	0	GRI	0	CHE	0	LEG	41	FIRE	0	Srolls	2149
+  BEST	Bana772 Panc2284 Bana9537 Bana9766 Bana2776	waxed at	15:44:52	| Dn	18	live	12	free	1/7	stk	39	mine	200926	PetWaxSpeed=0 PetLongWax=0 PetSocialWax=0.35000000000000003 PetGlazeBonus=0 PetExtraRolls=4
+  share	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+
+#1798926406648 trashgame6o9 OK in 0.00s
+trashgame6o9	15:46:51	rolls	219	sec	351	/min	37.4	BAN	0	PAN	3	SMA	0	GRI	3	CHE	0	LEG	72	FIRE	0	Srolls	4372
+  BEST	Bana4206	waxed at		| Dn	21	live	21	free	2/2	stk	14	mine	174942	PetWaxSpeed=0.2625 PetLongWax=0 PetSocialWax=0.35000000000000003 PetGlazeBonus=0 PetExtraRolls=0
