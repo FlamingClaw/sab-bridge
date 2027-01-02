@@ -1,0 +1,66 @@
+#1798926041728 FlamedYou2 OK in 0.01s
+ATTR	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=1.2784852655964816e+33 BoardValueStackIncome=1.2736206054687501e+28 GuildUpMoney=0.06 IncomePerSecond=3.017955466461182e+28 MoneyMult=7 MoneyMultLevel=3 PetIncomeMult=1 SteadyIncomePerSecond=2.4143643731689454e+28
+LS	Money	$1.278Dc
+T.money	1.2784852655964816e+33	price	2.44140625e+30	srv now	1798926046
+ST	1	DubaiButter	HasSquishy=true Helpers=471277440,720728579,8024437793 PourEnd=1798926126.0097835 PourFull=true PourId=9a2245f31c61 PourLong=true PourOwner=5507762954 Unlocked=true
+ST	9	GrilledCheeseButter	HasSquishy=true Helpers=471277440,8024437793,8027318236 OnDeck=true PourEnd=1798934003.0781186 PourFull=true PourId=54d8bd5596ca PourLong=true PourOwner=5507762954 Unlocked=true
+ST	14	BananaSplitButter	HasSquishy=true Helpers=471277440,4893404409,8027318236 OnDeck=true PourEnd=1798930581.6146088 PourFull=true PourId=da07edf80e69 PourLong=true PourOwner=5507762954 Unlocked=true
+PEERS	Lightning_God121:fill=10/150,free=2,takes=bananasplit,want=,hold= ; o_oFlame3:fill=41/150,free=3,takes=,want=,hold= ; PINKYSAYSG:fill=5/150,free=2,takes=bananasplit,want=,hold= ; trashgame6o9:fill=14/150,free=2,takes=bananasplit,want=,hold= ; Trashgame6o9o:fill=7/150,free=2,takes=bananasplit,want=,hold=
+tierSoon	false	goldHold	false
+CLAN	true	true	0	6	6	rareRar	nil	texts	
+ask	asked the guild for BananaSplitButter	pass	20	nil	ql	0
+
+#1798926041728 Lightning_God121 OK in 0.00s
+ATTR	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.535515110645914e+32 BoardValueStackIncome=2.1771240234375003e+27 GuildUpMoney=0.06 IncomePerSecond=5.158885871887208e+27 MoneyMult=2 MoneyMultLevel=1 PetIncomeMult=1 SteadyIncomePerSecond=4.1271086975097666e+27
+LS	Money	$353.551N
+T.money	3.535515110645914e+32	price	2.44140625e+30	srv now	1798926046
+ST	1	PancakeStackButter	HasSquishy=true Helpers=8027318236,5507762954,8024437793 PourEnd=1798932407.2578044 PourFull=true PourId=290bed65ac72 PourLong=true PourOwner=720728579 Unlocked=true
+ST	15	BananaSplitButter	HasSquishy=true Helpers=4893404409,8024437793,471277440 OnDeck=true PourEnd=1798930532.458393 PourFull=true PourId=1ac834e030de PourLong=true PourOwner=720728579 Unlocked=true
+PEERS	FlamedYou2:fill=15/150,free=2,takes=bananasplit,want=,hold= ; o_oFlame3:fill=41/150,free=3,takes=,want=,hold= ; PINKYSAYSG:fill=5/150,free=2,takes=bananasplit,want=,hold= ; trashgame6o9:fill=14/150,free=2,takes=bananasplit,want=,hold= ; Trashgame6o9o:fill=7/150,free=2,takes=bananasplit,want=,hold=
+tierSoon	false	goldHold	false
+CLAN	true	true	0	6	6	rareRar	nil	texts	
+ask	asked the guild for BananaSplitButter	pass	20	nil	ql	0
+
+#1798926041728 PINKYSAYSG OK in 0.00s
+ATTR	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.2306422754187934e+32 BoardValueStackIncome=1.8316650390625004e+27 GuildUpMoney=0.06 IncomePerSecond=4.3402905807495126e+27 MoneyMult=2 MoneyMultLevel=1 PetIncomeMult=1 SteadyIncomePerSecond=3.4722324645996096e+27
+LS	Money	$323.064N
+T.money	3.2306422754187934e+32	price	2.44140625e+30	srv now	1798926046
+ST	1	SpicyButter	HasSquishy=true Helpers=720728579,8027318236,471277440 PourEnd=1798926087.5264678 PourFull=true PourId=746c4622ee3b PourLong=true PourOwner=4893404409 Unlocked=true
+ST	11	PancakeStackButter	HasSquishy=true Helpers=5507762954,8024437793,720728579 OnDeck=true PourEnd=1798930444.89257 PourFull=true PourId=493acbda1879 PourLong=true PourOwner=4893404409 Unlocked=true
+PEERS	FlamedYou2:fill=15/150,free=2,takes=bananasplit,want=,hold= ; Lightning_God121:fill=10/150,free=2,takes=bananasplit,want=,hold= ; o_oFlame3:fill=41/150,free=3,takes=,want=,hold= ; trashgame6o9:fill=14/150,free=2,takes=bananasplit,want=,hold= ; Trashgame6o9o:fill=7/150,free=2,takes=bananasplit,want=,hold=
+tierSoon	false	goldHold	false
+CLAN	true	true	0	6	6	rareRar	nil	texts	
+ask	answered trashgame6o9's ask for BananaSplitButter (+25 Guild Points)	pass	20	nil	ql	0
+
+#1798926041728 Trashgame6o9o OK in 0.00s
+ATTR	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=1.6235574799396065e+32 BoardValueStackIncome=1.0434977213541668e+27 GuildUpMoney=0.06 IncomePerSecond=2.49361389541626e+27 MoneyMult=1 MoneyMultLevel=0 PetIncomeMult=1 SteadyIncomePerSecond=1.994891116333008e+27
+LS	Money	$162.355N
+T.money	1.6235574799396065e+32	price	2.44140625e+30	srv now	1798926046
+ST	1	GummyButter	HasSquishy=true Helpers=4893404409,8024437793,471277440 PourEnd=1798926085.571573 PourFull=true PourId=dd0ec070020d PourLong=true PourOwner=8027318236 Unlocked=true
+PEERS	FlamedYou2:fill=15/150,free=2,takes=bananasplit,want=,hold= ; Lightning_God121:fill=10/150,free=2,takes=bananasplit,want=,hold= ; o_oFlame3:fill=41/150,free=3,takes=,want=,hold= ; PINKYSAYSG:fill=5/150,free=2,takes=bananasplit,want=,hold= ; trashgame6o9:fill=14/150,free=2,takes=bananasplit,want=,hold=
+tierSoon	false	goldHold	false
+CLAN	true	true	0	6	6	rareRar	nil	texts	
+ask	asked the guild for BananaSplitButter	pass	15	nil	ql	0
+
+#1798926041728 o_oFlame3 OK in 0.00s
+ATTR	BoardPlaceMoney=131 BoardPlaceStackIncome=147 BoardValueMoney=7.863768468912544e+34 BoardValueStackIncome=7.401885986328145e+29 GuildUpMoney=0.06 IncomePerSecond=2.9252179399108966e+30 MoneyMult=50 MoneyMultLevel=7 PetIncomeMult=1.6 SteadyIncomePerSecond=2.3401743519287175e+30
+LS	Money	$78.637Dc
+T.money	7.863768468912544e+34	price	2.44140625e+30	srv now	1798926045
+ST	1	BananaSplitButter	HasSquishy=true Helpers=8024437793,8027318236,4893404409 PourEnd=1798927191.458798 PourFull=true PourId=ea97db75e34e PourLong=true PourOwner=471277440 Unlocked=true
+ST	8	PancakeStackButter	HasSquishy=true Helpers=8024437793,4893404409,8027318236 OnDeck=true PourEnd=1798928703.8347309 PourFull=true PourId=00c669f2ef8d PourLong=true PourOwner=471277440 Unlocked=true
+ST	10	BananaSplitButter	HasSquishy=true Helpers=8024437793,720728579,4893404409 OnDeck=true PourEnd=1798935956.6069539 PourFull=true PourId=6237ee5b1a33 PourLong=true PourOwner=471277440 Unlocked=true
+PEERS	FlamedYou2:fill=15/150,free=2,takes=bananasplit,want=,hold= ; Lightning_God121:fill=10/150,free=2,takes=bananasplit,want=,hold= ; PINKYSAYSG:fill=5/150,free=2,takes=bananasplit,want=,hold= ; trashgame6o9:fill=14/150,free=2,takes=bananasplit,want=,hold= ; Trashgame6o9o:fill=7/150,free=2,takes=bananasplit,want=,hold=
+tierSoon	false	goldHold	false
+CLAN	true	true	0	6	6	rareRar	nil	texts	
+ask		pass	20	nil	ql	0
+
+#1798926041728 trashgame6o9 OK in 0.00s
+ATTR	BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.907392053517511e+32 BoardValueStackIncome=3.7274169921875006e+27 GuildUpMoney=0.06 IncomePerSecond=8.907291904449465e+27 MoneyMult=2 MoneyMultLevel=1 PetIncomeMult=1 SteadyIncomePerSecond=7.125833523559572e+27
+LS	Money	$390.739N
+T.money	3.907392053517511e+32	price	2.44140625e+30	srv now	1798926045
+ST	1	GummyButter	HasSquishy=true Helpers=471277440,5507762954 PourEnd=1798926342.4663289 PourFull=false PourId=5ebd1c6f2cc9 PourLong=true PourOwner=8024437793 Unlocked=true
+ST	10	BananaSplitButter	HasSquishy=true Helpers=8027318236,471277440,720728579 OnDeck=true PourEnd=1798930597.7510223 PourFull=true PourId=71cf40fd7157 PourLong=true PourOwner=8024437793 Unlocked=true
+PEERS	FlamedYou2:fill=15/150,free=2,takes=bananasplit,want=,hold= ; Lightning_God121:fill=10/150,free=2,takes=bananasplit,want=,hold= ; o_oFlame3:fill=41/150,free=3,takes=,want=,hold= ; PINKYSAYSG:fill=5/150,free=2,takes=bananasplit,want=,hold= ; Trashgame6o9o:fill=7/150,free=2,takes=bananasplit,want=,hold=
+tierSoon	false	goldHold	false
+CLAN	true	true	0	6	6	rareRar	nil	texts	
+ask	answered PremiumCurry's ask for BananaSplitButter (+25 Guild Points)	pass	15	nil	ql	0
