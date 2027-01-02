@@ -1,27 +1,21 @@
---id:1798925678731
+--id:1798925693340
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local T,S=getgenv().SAB_TEAM,getgenv().SAB
-local o={}
-local function p(...) local t={} for i=1,select("#",...) do t[i]=tostring((select(i,...))) end o[#o+1]=table.concat(t," ") end
-local SI=require(RS.Modules.SquishyInfo)
-p(LP.Name,"place",game.PlaceVersion,"v",T.VERSION or T.version or T.VER,"time",os.date("!%H:%M:%S"),"BEST",T.BEST,T.BESTRAR,"tierRank",T.tierRank,"tierAt",T.tierAt,"new",T.tierNew,"locked",T.tierLocked(),"gated",T.gated,"LuckRange",LP:GetAttribute("LuckRange"))
-p("full",T.full,"role",T.role,"mode",T.mode)
-local F=T.fill p("fill best",F.best,"cap",F.cap,"inStack",F.inStack,"entries",F.entries,"glazed",F.glazed,"plain",F.plain)
-p("dw n",T.dw.n,"on",T.dw.on,"want",T.dw.want,"share",T.dw.share,"base",T.dw.base,"msg",T.dw.msg) 
-p("sharefile",(pcall(readfile,"SAB/team_derbyshare.txt") and readfile("SAB/team_derbyshare.txt")))
-p("fx",T.fx and T.fx.short,T.fx and T.fx.n) p("paused",T.paused,"newButters",(function() local t={} for k in pairs(T.newButters) do t[#t+1]=k end return table.concat(t,",") end)())
-p("clan texts",table.concat(T.clan.texts or {}," | "),"lane",T.ql.msg)
-local need={} for k in pairs(S.IX.need or {}) do need[#need+1]=k end p("IXneed",table.concat(need,","))
-local tg={} for k in pairs(S.CFG.Targets) do tg[#tg+1]=k end p("targets",table.concat(tg,","))
-local w={} for k in pairs(type(S.CFG.WaxOk)=="table" and S.CFG.WaxOk or {}) do w[#w+1]=k end p("waxok",table.concat(w,","),"nowax",S.CFG.NoWax,"autoidx",S.CFG.AutoIndex,"BestCrate",S.CFG.BestCrate)
-local lim={} for k in pairs(T.LIMITED) do lim[#lim+1]=k end p("LIM",#lim,table.concat(lim,","))
-local free,real=T.freeStations() p("free",free,real,"stations",LP:GetAttribute("WaxStations"),"hand",LP:GetAttribute("SquishyEquipped"),"income",LP:GetAttribute("Income") or LP:GetAttribute("MoneyPerSecond"))
-local c={} for _,st in ipairs(S.S.plot.WaxStations:GetChildren()) do if st:GetAttribute("HasSquishy") then local nm="?" for _,d in ipairs(st:GetDescendants()) do if d:IsA("Model") and SI[d.Name] then nm=d.Name break end end c[nm]=(c[nm] or 0)+1 end end
-local x={} for k,v in pairs(c) do x[#x+1]=k.."="..v end p("waxing",table.concat(x,","))
-local ok,v=pcall(function() return RS.Remotes.EditStack:InvokeServer("State",nil) end)
-local st=ok and type(v)=="table" and v.state if st then local c={} for _,e in ipairs(st.entries) do local k=e.name..((e.glaze and e.glaze~="") and "*" or "") c[k]=(c[k] or 0)+1 end local x={} for k,n in pairs(c) do x[#x+1]=k.."="..n end p("stack",#st.entries,st.capacity,table.concat(x,","))
- local ks={} for k,v in pairs(st) do ks[#ks+1]=k..":"..(type(v)=="table" and "#"..#v or tostring(v)) end p("statekeys",table.concat(ks," ")) end
-p("errs",#T.errs,T.errLast)
-p("stats",T.gifts,T.toMain)
-print(table.concat(o,"\n")) return table.concat(o,"\n")
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
+local RS=game:GetService("ReplicatedStorage")
+local main=T.role=="main"
+print(B.me,T.role,os.date("%H:%M:%S"),"ver",T.version,"BEST",T.BEST,"place",game.PlaceVersion)
+if main then
+ local R=require(RS.Modules.SquishyRNG) local s={} for _,k in ipairs(R.Keys) do local v=R.Values[k] s[#s+1]=k..":"..v.weight.."/"..tostring(v.focusWeight).."/"..#v.squishies end print("RNG",table.concat(s," "))
+ local SI=require(RS.Modules.SquishyInfo) local L={} for k,v in pairs(SI) do if type(v)=="table" and v.rarity=="Diner" then L[#L+1]=("%s inc %.3g price %.3g wax %s"):format(k,v.income,v.price,tostring(v.waxDuration)) end end print("DINER",table.concat(L,"; "))
+ local A=require(RS.Modules.AdminShowConfig) local g={} for k,v in pairs(A.Glazes) do g[#g+1]=k.." x"..v.Mult.." "..tostring(v.Chance) end print("GLZ",table.concat(g," ; "))
+ print("SHARE",tostring(readfile("SAB/team_derbyshare.txt")))
+end
+local a={} for k,v in pairs(LP:GetAttributes()) do local l=tostring(k):lower() if l:find("luck") or l:find("roll") or l:find("wax") or l:find("income") or l:find("glaze") or l:find("cash") or l:find("money") or l:find("mult") or l:find("speed") or l:find("perk") or l:find("stack") then a[#a+1]=k.."="..tostring(v):sub(1,24) end end table.sort(a)
+local s=table.concat(a," ") for i=1,#s,270 do print("  AT",s:sub(i,i+269)) end
+local D=T.dw print("  DW n",D.n,"base",D.base,"live",D.live,"tier",D.tier,"helped",D.helped,"on",D.on,"share",D.share,"msg",tostring(D.msg):sub(1,90))
+print("  FX idle",T.fx.idle,"extra",T.fx.extra,"short",T.fx.short,"free",table.concat({T.freeStations()},"/"),"fill",T.fill.inStack,T.fill.cap,"glazed",tostring(T.fill.glazed),"full",tostring(T.full),"upS",math.floor(os.clock()-T.loadedAt),"pulls",T.unstick.pulls)
+local P=S.S.plot local ws=P and P:FindFirstChild("WaxStations") local o={}
+local function lp(st) local b={} for k,v in pairs(st:GetAttributes()) do b[#b+1]=k.."="..tostring(v):sub(1,14) end return table.concat(b,",") end
+local one
+for _,st in ipairs(ws and ws:GetChildren() or {}) do if st:GetAttribute("HasSquishy") then local n=T.waxName(st) o[n or "?"]=(o[n or "?"] or 0)+1 if n and n:find("Banana") then one=one or lp(st) end else o.EMPTY=(o.EMPTY or 0)+1 end end
+local q={} for k,v in pairs(o) do q[#q+1]=k.."x"..v end table.sort(q) print("  ST",table.concat(q," ")) print("  STAT",tostring(one):sub(1,260))
