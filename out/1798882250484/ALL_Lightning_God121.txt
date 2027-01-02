@@ -1,0 +1,117 @@
+#1798882250484 FlamedYou2 OK in 0.00s
+##	FlamedYou2	03:30:54	memReal	1520.5552024841309	up	4325
+
+#1798882250484 Lightning_God121 OK in 0.00s
+##	Lightning_God121	03:30:54	memReal	1539.9118003845215	up	4481
+
+#1798882250484 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	03:30:54	memReal	1584.0710258483887	up	4470
+
+#1798882250484 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	03:30:54	memReal	1851.3343925476074	up	4166
+
+#1798882250484 o_oFlame3 OK in 0.03s
+##	o_oFlame3	03:30:56	memReal	2320.4311332702637	up	4215
+==	SAB/going_offline.txt	25
+t=1798583227 by=o_oFlame3
+==	SAB/closer/look.txt	736
+pid=7376 acct=FlamedYou2 age=4473 window=yes udp=7 tcp=8 priv=2457 ws=386 parent=Real.exe state=ok ours=yes alive_age=1
+pid=11732 acct=Trashgame6o9o age=4272 window=yes udp=2 tcp=9 priv=2806 ws=290 parent=Real.exe state=ok ours=yes alive_age=4
+pid=11748 acct=o_oFlame3 age=4276 window=yes udp=8 tcp=8 priv=3552 ws=358 parent=Real.exe state=ok ours=yes alive_age=1
+pid=16124 acct=trashgame6o9 age=4476 window=yes udp=7 tcp=11 priv=2568 ws=290 parent=Real.exe state=ok ours=yes alive_age=1
+pid=22776 acct=PINKYSAYSG age=4475 window=yes udp=7 tcp=9 priv=2460 ws=304 parent=Real.exe state=ok ours=yes alive_age=5
+pid=26188 acct=Lightning_God121 age=4474 window=yes udp=7 tcp=9 priv=2466 ws=280 parent=Real.exe state=ok ours=yes alive_age=7
+
+==	SAB/closer/helper.txt	17
+t=1798882253
+v=1
+
+==	SAB/team_health.txt	1740
+SAB HEALTH t=1798881787 Sat 03:23 by o_oFlame3 team v129
+6 of 6 connected, 0 problem(s)
+
+account          $/s    best   wax GP   2x Dby/h  FPS   MB
+o_oFlame3      187Oc 162/150 24/24  0   b9 14.8K   15  766
+FlamedYou2    4.68Oc 154/150 24/24  0   b6 12.3K   15  643
+Lightning_God 1.33Oc 150/150 24/24  0   b8 12.8K   15  621
+trashgame6o9  1.34Oc 150/150 24/24  0   b6 12.9K   15  767
+PINKYSAYSG    1.28Oc 150/150 24/24  0   b4 12.8K   15  741
+Trashgame6o9o  671Sp 150/150 24/24  0   b7 12.9K   15  565
+
+o_oFlame3: rolling, all my stations are busy | Derby waxes 10/12 | last 10h: income x1.07, +11 best (-1 glazed), guild XP 3380/h
+FlamedYou2: best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | | last 10h: income x1, +4 best (+0 glazed), guild XP 3341/h
+Lightning_God121: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 10h: income x1, +0 best (+0 glazed), guild XP 3330/h
+trashgame6o9: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 10h: income x1, +0 best (+0 glazed), guild XP 3329/h
+PINKYSAYSG: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 10h: income x1.01, +1 best (+0 glazed), guild XP 3356/h
+Trashgame6o9o: best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | | last 10h: income x1, +0 best (+0 glazed), guild XP 3208/h
+
+in 37m: campfire + Cotton Candy (25% off Butters)
+in 4h36: last claims of the Christmas pass
+in 9h36: admin show + game update: the servers restart, the accounts reopen by themselves
+in 14h36: daily reset
+in 38h36: Christmas event ends
+in 38h36: the game opens leftover presents
+f	SAB\stats\FlamedYou2.csv	19005	1798205663,4.07e+25,133,34597,181043,33,718 | 1798206266,4.07e+25,133,35013,181043	 ... 	99,41,743 | 1798881068,3.747e+27,153,17076,446999,41,739 | 1798881671,3.747e+27,154,19195,448308,41,659 | 
+f	SAB\stats\Lightning_God121.csv	19894	1798205570,1.001e+25,114,33934,181043,33,742 | 1798206173,1.001e+25,115,34421,1810	 ... 	99,38,519 | 1798881511,1.068e+27,150,19337,448304,38,500 | 1798882113,1.068e+27,150,21502,448314,38,504 | 
+f	SAB\stats\o_oFlame3.csv	20437	1798204381,1.494e+27,174,28905,179143,27,499 | 1798204984,1.5e+27,172,29213,180293	 ... 	133,767 | 1798881178,1.495e+29,159,20771,447204,133,766 | 1798881781,1.495e+29,162,23274,448308,133,767 | 
+f	SAB\stats\PINKYSAYSG.csv	19792	1798206474,1.074e+25,122,35606,181043,39,613 | 1798207074,1.074e+25,122,35623,1810	 ... 	99,26,564 | 1798881524,1.024e+27,150,19549,448304,26,676 | 1798882126,1.024e+27,150,21739,448314,26,570 | 
+f	SAB\stats\trashgame6o9.csv	19216	1798206196,1.631e+25,135,34724,181043,24,587 | 1798206461,1.631e+25,135,34789,1810	 ... 	99,37,622 | 1798881520,1.074e+27,150,19604,448304,37,654 | 1798882123,1.074e+27,150,21718,448314,37,608 | 
+f	SAB\stats\Trashgame6o9o.csv	19450	1798206344,5.487e+24,127,35162,181043,25,528 | 1798206946,5.487e+24,127,35200,1810	 ... 	99,36,661 | 1798881225,5.369e+26,150,17369,447204,36,549 | 1798881827,5.369e+26,150,19145,448314,36,590 | 
+f	SAB\team\advent_hand.txt	27	hand GingerbreadHouseButter	 ... 	hand GingerbreadHouseButter
+f	SAB\team\autofarmcash0.txt	778	t=1797171479 | role=alt | job=636bf26c-122d-41c0-9d84-d95c868b4a0a | free=0 | stations=2	 ... 	tMax=70 | petScore=1507 | slots=3 | trading=false | inc=1.2886801025390659e+23 | dpts=31789 | glaze=false | home=1
+f	SAB\team\econ.txt	27	t=1798882222 | wanted= | short=	 ... 	t=1798882222 | wanted= | short=
+f	SAB\team\FlamedYou2.txt	980	t=1798882255 | role=alt | job=6c264c9b-54a9-43c4-82c4-44f7f56f2d1e | free=0 | stations=2	 ... 	x1, +4 best (+0 glazed), guild XP 3341/h | prob= | off= | dw=20 | dwcan=true | dwh=838 | qwant= | rfree=1 | dwroom=1
+f	SAB\team\given_autofarmcash0.txt	220	FlamedYou2=1797206400 | trashgame6o9=1797206400 | YourSeniorPapi=1797206400 | PINKYSAY	 ... 	nMyPickle=1797206400 | Lightning_God121=1797206400 | GrayHairedFairy=1797206400 | Trashgame6o9o=1797206400
+f	SAB\team\given_FlamedYou2.txt	223	Trashgame6o9o=1798416000 | GrayHairedFairy=1797206400 | PINKYSAYSG=1798588800 | o_oFla	 ... 	ghtning_God121=1798588800 | YourSeniorPapi=1797206400 | trashgame6o9=1798934400 | autofarmcash0=1797206400
+f	SAB\team\given_GrayHairedFairy.txt	218	FlamedYou2=1797206400 | trashgame6o9=1797206400 | YourSeniorPapi=1797206400 | PINKYSAY	 ... 	tOnMyPickle=1797206400 | Lightning_God121=1797206400 | Trashgame6o9o=1797206400 | autofarmcash0=1797206400
+f	SAB\team\given_Lightning_God121.txt	217	FlamedYou2=1798761600 | Trashgame6o9o=1798502400 | YourSeniorPapi=1797206400 | PINKYSA	 ... 	eatOnMyPickle=1797206400 | GrayHairedFairy=1797206400 | trashgame6o9=1798848000 | autofarmcash0=1797206400
+f	SAB\team\given_o_oFlame3.txt	224	FlamedYou2=1798761600 | Trashgame6o9o=1798502400 | GrayHairedFairy=1797206400 | PINKYS	 ... 	ghtning_God121=1798761600 | YourSeniorPapi=1797206400 | trashgame6o9=1798502400 | autofarmcash0=1797206400
+f	SAB\team\given_PINKYSAYSG.txt	223	FlamedYou2=1798934400 | trashgame6o9=1798329600 | GrayHairedFairy=1797206400 | o_oFlam	 ... 	htning_God121=1798848000 | YourSeniorPapi=1797206400 | Trashgame6o9o=1798934400 | autofarmcash0=1797206400
+f	SAB\team\given_SeatOnMyPickle.txt	219	FlamedYou2=1797206400 | Trashgame6o9o=1797206400 | GrayHairedFairy=1797206400 | PINKYS	 ... 	ghtning_God121=1797206400 | trashgame6o9=1797206400 | YourSeniorPapi=1797206400 | autofarmcash0=1797206400
+f	SAB\team\given_trashgame6o9.txt	221	FlamedYou2=1798848000 | Trashgame6o9o=1798329600 | YourSeniorPapi=1797206400 | PINKYSA	 ... 	nMyPickle=1797206400 | Lightning_God121=1798502400 | GrayHairedFairy=1797206400 | autofarmcash0=1797206400
+f	SAB\team\given_Trashgame6o9o.txt	220	FlamedYou2=1798848000 | trashgame6o9=1798502400 | GrayHairedFairy=1797206400 | PINKYSA	 ... 	OnMyPickle=1797206400 | Lightning_God121=1798761600 | YourSeniorPapi=1797206400 | autofarmcash0=1797206400
+f	SAB\team\given_YourSeniorPapi.txt	219	FlamedYou2=1797206400 | trashgame6o9=1797206400 | GrayHairedFairy=1797206400 | PINKYSA	 ... 	tOnMyPickle=1797206400 | Lightning_God121=1797206400 | Trashgame6o9o=1797206400 | autofarmcash0=1797206400
+f	SAB\team\goislands_autofarmcash0.txt	0		 ... 	
+f	SAB\team\goislands_FlamedYou2.txt	0		 ... 	
+f	SAB\team\goislands_GrayHairedFairy.txt	0		 ... 	
+f	SAB\team\goislands_Lightning_God121.txt	0		 ... 	
+f	SAB\team\goislands_o_oFlame3.txt	0		 ... 	
+f	SAB\team\goislands_PINKYSAYSG.txt	0		 ... 	
+f	SAB\team\goislands_trashgame6o9.txt	0		 ... 	
+f	SAB\team\goislands_Trashgame6o9o.txt	0		 ... 	
+f	SAB\team\goislands_YourSeniorPapi.txt	0		 ... 	
+f	SAB\team\GrayHairedFairy.txt	728	t=1797171477 | role=alt | job=636bf26c-122d-41c0-9d84-d95c868b4a0a | free=0 | stations=2	 ... 	tMax=70 | petScore=4627 | slots=3 | trading=false | inc=1.2333799438476578e+23 | dpts=28357 | glaze=false | home=1
+f	SAB\team\gxp_on_autofarmcash0.txt	54	GuildXpBuy switched on 2026-12-10 23:05 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 23:05 UTC (team v59)
+f	SAB\team\gxp_on_FlamedYou2.txt	54	GuildXpBuy switched on 2026-12-12 19:17 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-12 19:17 UTC (team v59)
+f	SAB\team\gxp_on_GrayHairedFairy.txt	54	GuildXpBuy switched on 2026-12-10 23:04 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 23:04 UTC (team v59)
+f	SAB\team\gxp_on_Lightning_God121.txt	54	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+f	SAB\team\gxp_on_o_oFlame3.txt	54	GuildXpBuy switched on 2026-12-11 01:10 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-11 01:10 UTC (team v59)
+f	SAB\team\gxp_on_PINKYSAYSG.txt	54	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+f	SAB\team\gxp_on_SeatOnMyPickle.txt	54	GuildXpBuy switched on 2026-12-10 22:58 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 22:58 UTC (team v59)
+f	SAB\team\gxp_on_trashgame6o9.txt	54	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+f	SAB\team\gxp_on_Trashgame6o9o.txt	54	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 10:55 UTC (team v59)
+f	SAB\team\gxp_on_YourSeniorPapi.txt	54	GuildXpBuy switched on 2026-12-10 23:01 UTC (team v59)	 ... 	GuildXpBuy switched on 2026-12-10 23:01 UTC (team v59)
+f	SAB\team\Lightning_God121.txt	982	t=1798882255 | role=alt | job=6c264c9b-54a9-43c4-82c4-44f7f56f2d1e | free=0 | stations=2	 ... 	1, +0 best (+0 glazed), guild XP 3275/h | prob= | off= | dw=24 | dwcan=true | dwh=1021 | qwant= | rfree=1 | dwroom=1
+f	SAB\team\owed.txt	0		 ... 	
+f	SAB\team\o_oFlame3.txt	1076	t=1798882255 | role=main | job=6c264c9b-54a9-43c4-82c4-44f7f56f2d1e | free=0 | stations=	 ... 	7, +11 best (-1 glazed), guild XP 3380/h | prob= | off= | dw=12 | dwcan=true | dwh=834 | qwant= | rfree=0 | dwroom=0
+f	SAB\team\PINKYSAYSG.txt	1022	t=1798882255 | role=alt | job=6c264c9b-54a9-43c4-82c4-44f7f56f2d1e | free=0 | stations=2	 ... 	1, +1 best (+0 glazed), guild XP 3300/h | prob= | off= | dw=24 | dwcan=true | dwh=1039 | qwant= | rfree=1 | dwroom=1
+f	SAB\team\SeatOnMyPickle.txt	780	t=1797171479 | role=alt | job=636bf26c-122d-41c0-9d84-d95c868b4a0a | free=0 | stations=2	 ... 	tMax=70 | petScore=1507 | slots=3 | trading=false | inc=1.1977514648437506e+23 | dpts=26176 | glaze=false | home=2
+f	SAB\team\si_known.txt	1051	ApplePieButter | BlossomButter | BlueberryButter | BlueberryPieButter | BobaButter | Break	 ... 	r | SugarButter | SushiButter | TanghuluButter | TiramisuButter | ToasterTartButter | UbeButter | WatermelonButter
+f	SAB\team\stall_o_oFlame3.txt	35	t=1796977273 | step=T.role | quiet=247 | 	 ... 	t=1796977273 | step=T.role | quiet=247 | 
+f	SAB\team\stall_SeatOnMyPickle.txt	39	t=1797133925 | step=T.wrapTick | quiet=291 | 	 ... 	t=1797133925 | step=T.wrapTick | quiet=291 | 
+f	SAB\team\stall_Trashgame6o9o.txt	37	t=1796979608 | step=bestPass | quiet=288 | 	 ... 	t=1796979608 | step=bestPass | quiet=288 | 
+f	SAB\team\trade_autofarmcash0.txt	0		 ... 	
+f	SAB\team\trade_FlamedYou2.txt	0		 ... 	
+f	SAB\team\trade_GrayHairedFairy.txt	0		 ... 	
+f	SAB\team\trade_Lightning_God121.txt	0		 ... 	
+f	SAB\team\trade_PINKYSAYSG.txt	0		 ... 	
+f	SAB\team\trade_SeatOnMyPickle.txt	0		 ... 	
+f	SAB\team\trade_trashgame6o9.txt	0		 ... 	
+f	SAB\team\trade_Trashgame6o9o.txt	0		 ... 	
+f	SAB\team\trade_YourSeniorPapi.txt	0		 ... 	
+f	SAB\team\trashgame6o9.txt	1018	t=1798882252 | role=alt | job=6c264c9b-54a9-43c4-82c4-44f7f56f2d1e | free=0 | stations=2	 ... 	x1, +0 best (+0 glazed), guild XP 3273/h | prob= | off= | dw=24 | dwcan=true | dwh=914 | qwant= | rfree=1 | dwroom=1
+f	SAB\team\Trashgame6o9o.txt	1016	t=1798882251 | role=alt | job=6c264c9b-54a9-43c4-82c4-44f7f56f2d1e | free=0 | stations=2	 ... 	x1, +0 best (+0 glazed), guild XP 3266/h | prob= | off= | dw=24 | dwcan=true | dwh=942 | qwant= | rfree=1 | dwroom=1
+f	SAB\team\YourSeniorPapi.txt	780	t=1797171478 | role=alt | job=636bf26c-122d-41c0-9d84-d95c868b4a0a | free=0 | stations=2	 ... 	tMax=70 | petScore=1507 | slots=3 | trading=false | inc=1.1613033325195326e+23 | dpts=31060 | glaze=false | home=1
+
+#1798882250484 trashgame6o9 OK in 0.00s
+##	trashgame6o9	03:30:55	memReal	1619.6980094909668	up	4475
