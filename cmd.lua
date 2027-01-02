@@ -1,10 +1,7 @@
---id:1798926435317
---to:o_oFlame3,FlamedYou2,trashgame6o9
-local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer local RS=game:GetService("ReplicatedStorage")
-local R=getgenv().SP_ROLLS print(B.me,os.date("%H:%M:%S"),"hits",table.concat(R.hit," "):sub(1,430))
-local a={} for k,v in pairs(LP:GetAttributes()) do local s=tostring(v) if s:find("Butter") or s:find("Diner") or tostring(k):find("Pick") or tostring(k):find("Daily") or tostring(k):find("Wish") or tostring(k):find("Streak") then a[#a+1]=k.."="..s:sub(1,50) end end table.sort(a) print("  AT",table.concat(a," "):sub(1,460))
-if T.role=="main" then local b={} for k,v in pairs(RS:GetAttributes()) do b[#b+1]=k.."="..tostring(v):sub(1,40) end table.sort(b) local s=table.concat(b," ") for i=1,math.min(#s,1400),280 do print("  RS",s:sub(i,i+279)) end
- local c={} for k,v in pairs(workspace:GetAttributes()) do c[#c+1]=k.."="..tostring(v):sub(1,40) end table.sort(c) print("  WS",table.concat(c," "):sub(1,500))
- local ok,U=pcall(require,RS.Modules.UpdateLog) local function d(t,n) if type(t)~="table" then return tostring(t) end if n>4 then return ".." end local o={} for k,v in pairs(t) do if type(v)~="function" then o[#o+1]=(type(k)=="number" and "" or k.."=")..d(v,n+1) end end return "{"..table.concat(o,";").."}" end
- local s=ok and d(U,0) or "" s=s:gsub("\n"," ") for i=1,math.min(#s,2000),290 do print("  UL",s:sub(i,i+289)) end end
-local lg={} for _,l in ipairs(S.logAll or {}) do l=tostring(l) if l:find("ancake") or l:find("Grilled") then lg[#lg+1]=l:sub(1,120) end end print("  LG",table.concat(lg," | ",math.max(1,#lg-4)):sub(1,480))
+--id:1798926503011
+--to:o_oFlame3
+local S,T=getgenv().SAB,getgenv().SAB_TEAM local r=game.ReplicatedStorage.Remotes.ClanRequest local R=getgenv().SP_ROLLS
+local ok,v=pcall(function() return r:InvokeServer("state") end) local dd=ok and v and v.data and v.data.gw and v.data.gw.derby print(B.me,os.date("%H:%M:%S"),"score",dd and dd.score,"mine",dd and dd.mine)
+local ok2,d=pcall(function() return r:InvokeServer("gw","top") end) local function dump(t,n) if type(t)~="table" then return tostring(t) end if n>4 then return ".." end local o,c={},0 for k,x in pairs(t) do c=c+1 if c<=9 then o[#o+1]=tostring(k).."="..dump(x,n+1) end end return "{"..table.concat(o,",").."}" end
+local function find(t,n) if type(t)~="table" or n>5 then return end if type(t[1])=="table" and t[1].nm and t[1].s then return t end for _,x in pairs(t) do local f=find(x,n+1) if f then return f end end end
+local rows=ok2 and find(d,0) if rows then for i=1,4 do local x=rows[i] if x then print("  TOP",i,x.nm,x.s) end end else print("  TOP?",dump(d,0):sub(1,300)) end
