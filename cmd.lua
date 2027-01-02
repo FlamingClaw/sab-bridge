@@ -1,9 +1,13 @@
---id:1798926101389
---to:o_oFlame3,trashgame6o9
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
-local function dump(v,d,pre,out) if type(v)=="table" then if d<=0 then out[#out+1]=pre.."={..}" return end local ks={} for k in pairs(v) do ks[#ks+1]=k end table.sort(ks,function(a,b) return tostring(a)<tostring(b) end) for _,k in ipairs(ks) do dump(v[k],d-1,pre.."."..tostring(k),out) end elseif type(v)~="function" then out[#out+1]=pre.."="..tostring(v) end end
-for _,n in ipairs({"NewYearPassConfig","ChristmasPassConfig"}) do local c=require(RS.Modules[n]) local o={} dump(c,3,n,o) local s=table.concat(o," ") print(#s,s:sub(1,n=="NewYearPassConfig" and 6000 or 1200)) end
-local r={} for _,x in ipairs(RS.Remotes:GetChildren()) do if x.Name:find("NewYear") or x.Name:find("Pass") or x.Name:find("Christmas") or x.Name:find("Spark") or x.Name:find("Resol") or x.Name:find("Diner") then r[#r+1]=x.Name..":"..x.ClassName end end print("REMOTES",table.concat(r,","))
-local a={} for k,v in pairs(LP:GetAttributes()) do local s=tostring(k) if s:find("NewYear") or s:find("Pass") or s:find("Cane") or s:find("Spark") or s:find("Snow") or s:find("NY") or s:find("Firework") then a[#a+1]=s.."="..tostring(v) end end table.sort(a) print("ATTR",table.concat(a," "):sub(1,1500))
-local T=getgenv().SAB_TEAM local p={} for k,v in pairs(T.pass) do if type(v)~="table" and type(v)~="function" then p[#p+1]=k.."="..tostring(v) end end print("TPASS",table.concat(p," "))
-for _,k in ipairs({"xpass","cp","xmas","np","snow","santa"}) do if type(T[k])=="table" then local q={} for a,b in pairs(T[k]) do if type(b)~="table" and type(b)~="function" then q[#q+1]=a.."="..tostring(b) end end print("T."..k,table.concat(q," "):sub(1,500)) end end
+--id:1798926116252
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
+local RS=game:GetService("ReplicatedStorage") local now=workspace:GetServerTimeNow()
+local h=T.hist and T.hist.list or {} local function at(hh,mm) local best for _,s in ipairs(h) do local t=os.date("*t",s.t) if t.day==2 and t.hour*60+t.min>=hh*60+mm then return s end end end
+local function rate(a,b) if a and b and b.t>a.t then return ("%.0f"):format((b.dpts-a.dpts)/((b.t-a.t)/60)) end return "?" end
+local e=h[#h] print(B.me,os.date("%H:%M:%S"),"D/min 09:30-12:30",rate(at(9,30),at(12,30)),"13:00-15:00",rate(at(13,0),at(15,0)),"15:00-end",rate(at(15,0),e),"15:20-end",rate(at(15,20),e),"end",os.date("%H:%M",e.t),e.dpts,"nowmine",tostring(T.clan.derbyMine))
+local ws=S.S.plot and S.S.plot:FindFirstChild("WaxStations") for _,st in ipairs(ws and ws:GetChildren() or {}) do local n=st:GetAttribute("HasSquishy") and T.waxName(st) if n and (n:find("Banana") or n:find("Pancake") or n:find("Grilled")) then local a={} for k,v in pairs(st:GetAttributes()) do if k~="Helpers" and k~="PourOwner" and k~="PourId" and k~="Unlocked" then a[#a+1]=k.."="..tostring(v) end end print("   ",n,math.floor((st:GetAttribute("PourEnd") or 0)-now),table.concat(a,",")) end end
+local o={} for _,l in ipairs(S.evAll or {}) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) if l:find("Banana") or l:find("Pancake") then o[#o+1]=l:sub(1,110) end end print("  EV",#(S.evAll or {}),#o,table.concat(o," | ",math.max(1,#o-6)):sub(1,480))
+local o2={} for _,l in ipairs(S.logAll or {}) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) if l:find("Banana") or l:find("Pancake") then o2[#o2+1]=l:sub(1,90) end end print("  LG",#o2,table.concat(o2," | ",math.max(1,#o2-5)):sub(1,480))
+local need={} for k in pairs(S.IX and S.IX.need or {}) do need[#need+1]=k end print("  IXneed",table.concat(need,","):sub(1,200),"IXon",tostring(S.IX and S.IX.on),"BestMissDiner",tostring(T.indexMisses("pancakestack")),tostring(T.indexMisses("grilledcheese")))
+local R=getgenv().SP_ROLLS if R then print("  SPR",R.n,math.floor((R.done or os.clock())-R.t0),table.concat(R.hit," "):sub(1,300)) end
+if T.role=="main" then local PI=require(RS.Modules.PetInfo) local function f(n) for k,v in pairs(PI.pets or PI.Pets or PI) do if type(v)=="table" and (v.name==n or k==n) and v.boost then local q={} for a,b in pairs(v.boost) do q[#q+1]=a.."="..tostring(b) end return n.." "..table.concat(q,",") end end return n.."?" end print("  ",f("Triceratops"),f("Eagle"),f("Snail"),f("Swan"),f("Goldfish"),"HugeMult",tostring(PI.HugeMult or PI.hugeMult),"LongWax",tostring(PI.LongWaxSeconds)) end
