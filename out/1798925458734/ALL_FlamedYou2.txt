@@ -1,0 +1,153 @@
+#1798925458734 FlamedYou2 OK in 18.34s
+FlamedYou2	15:31:19	v129	alt	run	true	srv	private	job	8268602f	plc	1525	players	6	fps	14.9	PFfps	14	MB	711	realMB	2383	up_min	159
+  mode	best only: bananasplit, no campfire | Derby waxes 20/20	derby	20	tier	1	free x6/18s	2/2 2/2 2/2 2/2 2/2 2/2	waxing	21	stack	14	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	39	pulls/min	42.5
+  lastclose	12-29 12:25:37	back	32	disconnected
+  Tlog	56	from	12:47:41	to	15:28:50	logAll	129	from	15:26:06
+  STUCK	13h:18 14h:14 15h:7
+  why	39x pad: BananaSplitButter, not bought in 60 s
+  E	15:28:31 help refused for Spiked's wax: This wax has lots of help already!
+  E	15:28:42 help refused for Dee's wax: This wax has lots of help already!
+  E	15:30:12 help refused for Axilomary's wax: This wax has lots of help already!
+  E	12:47:41 TEAM v129: FlamedYou2 as alt
+  E	12:47:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  L	15:22:47 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:25:16 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:28:50 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  butters	104	new:	PancakeStackButter[Pancake Stack Butter/Diner/1.220703125e+26/price 1.220703125e+30] GrilledCheeseButter[Grilled Cheese Butter/Diner/3.0517578125e+25/price 3.0517578125e+29] SparklerCakeButter[Sparkler Cake Butter/Limited/2/price 240000000000] SmashCheeseburgerButter[Smash Cheeseburger Butter/Diner/6.103515625e+25/price 6.103515625e+29] NewYearCookieButter[2027 Cookie Butter/Limited/1/price 225000000000] BananaSplitButter[Banana Split Butter/Diner/2.44140625e+26/price 2.44140625e+30] CherryPieButter[Cherry Pie Butter/Diner/1.52587890625e+25/price 1.52587890625e+29]	BEST	bananasplit	BananaSplitButter	Diner	gated	nil
+  stations waxing	21	models	24	attr	24	Diner:GrilledCheese=1 Legendary:Blossom=3 Legendary:Cookie=5 Legendary:Dubai=5 Legendary:Gummy=1 Legendary:Spicy=1 Legendary:Tanghulu=4 Snack Run:FireNoodles=1
+  cash	Money=$1.263Dc	MoneyValue	1.2632179798260577e+33	inc	3.017955466461182e+28	steady	2.4143643731689454e+28	| derby msg	20 of 20 stations wax Legendary | 532 waxed, 1556 helps | share until Jan 08 20:00	| err	nil
+
+#1798925458734 Lightning_God121 OK in 18.26s
+Lightning_God121	15:31:21	v129	alt	run	true	srv	private	job	8268602f	plc	1525	players	6	fps	15.0	PFfps	15	MB	763	realMB	2335	up_min	160
+  mode	best only: bananasplit, no campfire | Derby waxes 21/21	derby	21	tier	1	free x6/18s	2/2 2/3 2/3 2/2 2/2 2/2	waxing	22	stack	9	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	24	pulls/min	39.4
+  lastclose	12-29 13:29:50	back	51	6.0 GB of memory
+  Tlog	39	from	12:47:45	to	15:25:09	logAll	111	from	15:27:04
+  STUCK	13h:13 14h:7 15h:4
+  why	24x pad: BananaSplitButter, not bought in 60 s
+  E	15:27:15 help refused for PremiumCurry's wax: This wax has lots of help already!
+  E	15:27:49 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	15:28:33 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	12:47:45 TEAM v129: Lightning_God121 as alt
+  E	12:47:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+  E	12:49:04 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  E	13:18:09 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+  L	15:06:55 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:22:16 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:25:09 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  butters	104	new:	PancakeStackButter[Pancake Stack Butter/Diner/1.220703125e+26/price 1.220703125e+30] GrilledCheeseButter[Grilled Cheese Butter/Diner/3.0517578125e+25/price 3.0517578125e+29] SparklerCakeButter[Sparkler Cake Butter/Limited/2/price 240000000000] SmashCheeseburgerButter[Smash Cheeseburger Butter/Diner/6.103515625e+25/price 6.103515625e+29] NewYearCookieButter[2027 Cookie Butter/Limited/1/price 225000000000] BananaSplitButter[Banana Split Butter/Diner/2.44140625e+26/price 2.44140625e+30] CherryPieButter[Cherry Pie Butter/Diner/1.52587890625e+25/price 1.52587890625e+29]	BEST	bananasplit	BananaSplitButter	Diner	gated	nil
+  stations waxing	22	models	24	attr	24	Diner:PancakeStack=1 Legendary:Blossom=2 Legendary:Cookie=8 Legendary:Dubai=2 Legendary:Gummy=2 Legendary:Spicy=2 Legendary:Tanghulu=5
+  cash	Money=$352.965N	MoneyValue	3.529657977268762e+32	inc	5.158885871887208e+27	steady	4.1271086975097666e+27	| derby msg	21 of 21 stations wax Legendary | 634 waxed, 1844 helps | share until Jan 08 20:00	| err	nil
+
+#1798925458734 PINKYSAYSG OK in 18.34s
+PINKYSAYSG	15:31:22	v129	alt	run	true	srv	private	job	8268602f	plc	1525	players	6	fps	15.0	PFfps	15	MB	756	realMB	2302	up_min	160
+  mode	best only: bananasplit, no campfire | Derby waxes 4/22	derby	22	tier	1	free x6/18s	2/18 2/18 2/19 2/19 2/20 2/20	waxing	4	stack	5	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	72	pulls/min	0.0
+  lastclose	12-29 13:33:41	back	55	6.0 GB of memory
+  Tlog	80	from	12:48:11	to	15:30:07	logAll	150	from	15:23:29
+  STUCK	13h:18 14h:32 15h:22
+  why	10x pad: BananaSplitButter, not bought in 60 s; 62x pad: PancakeStackButter, not bought in 60 s
+  E	15:24:47 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	15:28:29 help refused for Dee's wax: This wax has lots of help already!
+  E	15:29:09 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	12:48:11 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003 (best butters short: luck first)
+  L	15:27:19 TEAM: the pad was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  L	15:28:58 TEAM: the pad was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  L	15:30:07 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  butters	104	new:	PancakeStackButter[Pancake Stack Butter/Diner/1.220703125e+26/price 1.220703125e+30] GrilledCheeseButter[Grilled Cheese Butter/Diner/3.0517578125e+25/price 3.0517578125e+29] SparklerCakeButter[Sparkler Cake Butter/Limited/2/price 240000000000] SmashCheeseburgerButter[Smash Cheeseburger Butter/Diner/6.103515625e+25/price 6.103515625e+29] NewYearCookieButter[2027 Cookie Butter/Limited/1/price 225000000000] BananaSplitButter[Banana Split Butter/Diner/2.44140625e+26/price 2.44140625e+30] CherryPieButter[Cherry Pie Butter/Diner/1.52587890625e+25/price 1.52587890625e+29]	BEST	bananasplit	BananaSplitButter	Diner	gated	nil
+  stations waxing	4	models	24	attr	24	Legendary:Blossom=1 Legendary:Cookie=1 Legendary:Gummy=1 Legendary:Spicy=1
+  cash	Money=$321.751N	MoneyValue	3.2175116547673956e+32	inc	4.3402905807495126e+27	steady	3.4722324645996096e+27	| derby msg	4 of 22 stations wax Legendary | 477 waxed, 1383 helps | share until Jan 08 20:00	| err	nil
+
+#1798925458734 Trashgame6o9o OK in 18.27s
+Trashgame6o9o	15:31:21	v129	alt	run	true	srv	private	job	8268602f	plc	1525	players	6	fps	15.0	PFfps	14	MB	710	realMB	2377	up_min	160
+  mode	best only: bananasplit, no campfire | Derby waxes 22/22	derby	22	tier	1	free x6/18s	2/4 2/3 2/2 2/2 2/2 2/2	waxing	22	stack	7	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	26	pulls/min	39.4
+  lastclose	12-29 10:52:52	back	49	the server stopped answering (teleport failed)
+  Tlog	39	from	12:47:51	to	15:26:18	logAll	111	from	15:28:02
+  STUCK	12h:2 13h:9 14h:7 15h:8
+  why	26x pad: BananaSplitButter, not bought in 60 s
+  E	15:28:08 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	15:28:11 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	15:28:38 help refused for Dee's wax: This wax has lots of help already!
+  E	15:29:27 help refused for Axilomary's wax: This wax has lots of help already!
+  E	12:47:51 TEAM v129: Trashgame6o9o as alt
+  E	12:47:52 TEAM: pets the others share with me: socialLuck=4 (best butters short: luck first)
+  E	12:48:04 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  L	15:20:34 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:22:14 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:26:18 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  butters	104	new:	PancakeStackButter[Pancake Stack Butter/Diner/1.220703125e+26/price 1.220703125e+30] GrilledCheeseButter[Grilled Cheese Butter/Diner/3.0517578125e+25/price 3.0517578125e+29] SparklerCakeButter[Sparkler Cake Butter/Limited/2/price 240000000000] SmashCheeseburgerButter[Smash Cheeseburger Butter/Diner/6.103515625e+25/price 6.103515625e+29] NewYearCookieButter[2027 Cookie Butter/Limited/1/price 225000000000] BananaSplitButter[Banana Split Butter/Diner/2.44140625e+26/price 2.44140625e+30] CherryPieButter[Cherry Pie Butter/Diner/1.52587890625e+25/price 1.52587890625e+29]	BEST	bananasplit	BananaSplitButter	Diner	gated	nil
+  stations waxing	22	models	24	attr	24	Legendary:Blossom=4 Legendary:Cookie=10 Legendary:Dubai=6 Legendary:Spicy=1 Legendary:Tanghulu=1
+  cash	Money=$160.9N	MoneyValue	1.6090003161545873e+32	inc	2.49361389541626e+27	steady	1.994891116333008e+27	| derby msg	22 of 22 stations wax Legendary | 643 waxed, 1879 helps | share until Jan 08 20:00	| err	nil
+
+#1798925458734 o_oFlame3 OK in 18.26s
+o_oFlame3	15:31:21	v129	main	run	true	srv	private	job	8268602f	plc	1525	players	6	fps	15.0	PFfps	15	MB	767	realMB	2716	up_min	160
+  mode	farming here: rolling for bananasplit (5 of my stations free) | Derby waxes 1/18	derby	18	tier	1	free x6/18s	5/19 5/20 5/21 5/21 5/22 5/22	waxing	2	stack	40	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	99	pulls/min	3.3
+  lastclose	12-29 15:17:28	back	25	the server was still full
+  Tlog	80	from	13:45:24	to	15:31:14	logAll	150	from	15:24:26
+  STUCK	13h:11 14h:45 15h:23
+  why	7x pad: BananaSplitButter, not bought in 60 s; 72x pad: PancakeStackButter, not bought in 60 s
+  E	15:25:10 help refused for Spiked's wax: This wax has lots of help already!
+  E	15:25:51 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+  E	15:25:57 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+  E	15:26:42 help refused for Axilomary's wax: This wax has lots of help already!
+  E	15:27:18 help refused for Spiked's wax: This wax has lots of help already!
+  E	15:27:47 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+  E	15:28:37 help refused for trashgame6o9's wax: This wax has lots of help already!
+  E	15:31:02 help refused for Axilomary's wax: This wax has lots of help already!
+  L	15:28:10 TEAM: Auto Roll was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  L	15:30:07 TEAM: Auto Roll was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  L	15:31:14 TEAM: Auto Roll was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  look:
+pid=7376 acct=FlamedYou2 age=47710 window=yes udp=7 tcp=8 priv=3491 ws=618 parent=Real.exe state=ok ours=yes alive_age=9
+pid=11732 acct=Trashgame6o9o age=47509 window=yes udp=1 tcp=9 priv=3617 ws=603 parent=Real.exe state=ok ours=yes alive_age=7
+pid=11748 acct=o_oFlame3 age=47512 window=yes udp=7 tcp=10 priv=3991 ws=754 parent=Real.exe state=ok ours=yes alive_age=5
+pid=16124 acct=trashgame6o9 age=47712 window=yes udp=7 tcp=10 priv=3671 ws=672 parent=Real.exe state=ok ours=yes alive_age=6
+pid=22776 acct=PINKYSAYSG age=47711 window=yes udp=7 tcp=10 priv=3509 ws=604 parent=Real.exe state=ok ours=yes alive_age=2
+pid=26188 acct=Lightning_God121 age=47710 window=yes udp=7 tcp=10 priv=3586 ws=660 parent=Real.exe state=ok ours=yes alive_age=5
+
+  log:
+der=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 24368: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17036: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 13872: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 26552: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17976: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877776 (2027-01-02 08:16:16 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877938 (2027-01-02 08:18:58 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798878060 (2027-01-02 08:21:00 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798878101 (2027-01-02 08:21:41 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+
+  butters	104	new:	PancakeStackButter[Pancake Stack Butter/Diner/1.220703125e+26/price 1.220703125e+30] GrilledCheeseButter[Grilled Cheese Butter/Diner/3.0517578125e+25/price 3.0517578125e+29] SparklerCakeButter[Sparkler Cake Butter/Limited/2/price 240000000000] SmashCheeseburgerButter[Smash Cheeseburger Butter/Diner/6.103515625e+25/price 6.103515625e+29] NewYearCookieButter[2027 Cookie Butter/Limited/1/price 225000000000] BananaSplitButter[Banana Split Butter/Diner/2.44140625e+26/price 2.44140625e+30] CherryPieButter[Cherry Pie Butter/Diner/1.52587890625e+25/price 1.52587890625e+29]	BEST	bananasplit	BananaSplitButter	Diner	gated	nil
+  stations waxing	2	models	24	attr	24	Diner:BananaSplit=1 Legendary:Dubai=1
+  cash	Money=$76.8Dc	MoneyValue	7.680060465617916e+34	inc	2.9252179399108966e+30	steady	2.3401743519287175e+30	| derby msg	1 of 18 stations wax Legendary | 357 waxed, 1050 helps | share until Jan 08 20:00	| err	nil
+
+#1798925458734 trashgame6o9 OK in 18.27s
+trashgame6o9	15:31:21	v129	alt	run	true	srv	private	job	8268602f	plc	1525	players	6	fps	14.9	PFfps	15	MB	767	realMB	2394	up_min	160
+  mode	best only: bananasplit, no campfire | Derby waxes 21/22	derby	22	tier	1	free x6/18s	2/2 2/3 2/3 2/2 2/3 2/3	waxing	22	stack	14	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	48	pulls/min	26.3
+  lastclose	12-29 13:06:53	back	56	6.0 GB of memory
+  Tlog	66	from	12:47:53	to	15:26:49	logAll	139	from	15:27:10
+  STUCK	13h:22 14h:17 15h:9
+  why	48x pad: BananaSplitButter, not bought in 60 s
+  E	15:27:16 help refused for Spiked's wax: This wax has lots of help already!
+  E	15:29:53 help refused for PremiumCurry's wax: This wax has lots of help already!
+  E	15:31:02 help refused for PremiumCurry's wax: This wax has lots of help already!
+  E	12:47:53 TEAM v129: trashgame6o9 as alt
+  E	12:47:54 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  L	15:20:34 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:22:13 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  L	15:26:49 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  butters	104	new:	PancakeStackButter[Pancake Stack Butter/Diner/1.220703125e+26/price 1.220703125e+30] GrilledCheeseButter[Grilled Cheese Butter/Diner/3.0517578125e+25/price 3.0517578125e+29] SparklerCakeButter[Sparkler Cake Butter/Limited/2/price 240000000000] SmashCheeseburgerButter[Smash Cheeseburger Butter/Diner/6.103515625e+25/price 6.103515625e+29] NewYearCookieButter[2027 Cookie Butter/Limited/1/price 225000000000] BananaSplitButter[Banana Split Butter/Diner/2.44140625e+26/price 2.44140625e+30] CherryPieButter[Cherry Pie Butter/Diner/1.52587890625e+25/price 1.52587890625e+29]	BEST	bananasplit	BananaSplitButter	Diner	gated	nil
+  stations waxing	22	models	24	attr	24	Legendary:Blossom=3 Legendary:Cookie=5 Legendary:Dubai=4 Legendary:Spicy=3 Legendary:Tanghulu=7
+  cash	Money=$387.954N	MoneyValue	3.8795401065204025e+32	inc	8.907291904449465e+27	steady	7.125833523559572e+27	| derby msg	21 of 22 stations wax Legendary | 595 waxed, 1725 helps | share until Jan 08 20:00	| err	nil
