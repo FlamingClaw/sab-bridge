@@ -1,0 +1,46 @@
+#1798894130957 FlamedYou2 OK in 6.07s
+ACC	FlamedYou2	v129	run=true	srv=private	job=6c264c9b	place=1524	fps=15.0	farmMB=1804	free=0/0	stack=154/150	quests=6/6	questreset=18:00	uiErrs=0	robuxBlocked=nil	farmSince=02:18:49	mode=best only: firenoodles (my stack is full of them: 
+
+#1798894130957 Lightning_God121 OK in 6.05s
+ACC	Lightning_God121	v129	run=true	srv=private	job=6c264c9b	place=1524	fps=15.0	farmMB=1923	free=0/4	stack=150/150	quests=6/6	questreset=18:00	uiErrs=0	robuxBlocked=nil	farmSince=02:16:12	mode=best only: firenoodles (my stack is full of them: 
+
+#1798894130957 PINKYSAYSG OK in 6.07s
+ACC	PINKYSAYSG	v129	run=true	srv=private	job=6c264c9b	place=1524	fps=15.0	farmMB=1915	free=0/1	stack=150/150	quests=6/6	questreset=18:00	uiErrs=0	robuxBlocked=nil	farmSince=02:16:24	mode=best only: firenoodles (my stack is full of them: 
+
+#1798894130957 Trashgame6o9o OK in 6.07s
+ACC	Trashgame6o9o	v129	run=true	srv=private	job=6c264c9b	place=1524	fps=15.0	farmMB=2134	free=0/1	stack=150/150	quests=6/6	questreset=18:00	uiErrs=0	robuxBlocked=nil	farmSince=02:21:27	mode=best only: firenoodles (my stack is full of them: 
+
+#1798894130957 o_oFlame3 OK in 6.26s
+ACC	o_oFlame3	v129	run=true	srv=private	job=6c264c9b	place=1524	fps=15.0	farmMB=2688	free=0/0	stack=162/150	quests=6/6	questreset=18:00	uiErrs=0	robuxBlocked=nil	farmSince=05:29:48	mode=rolling, all my stations are busy | Derby waxes 12
+RACE	league=Golden	over=false	endsAt=1799460000	week=2974	live=403617	now=1798894140
+HEAT	1	Dawg	403617
+HEAT	2	東方PROJECT	23749
+HEAT	3	Vanessi	15966
+PTS	471277440	76021	h59556 r8174 s3555 x4736
+PTS	720728579	64847	g12 h44916 r10637 s3978 x5304
+PTS	4893404409	64735	g12 h44472 r10710 s4089 x5452
+PTS	8024437793	64691	g12 h44808 r10491 s4020 x5360
+PTS	8027318236	64319	g12 h44640 r10553 s3906 x5208
+PTS	5507762954	63008	g12 h44292 r10780 s3396 x4528
+PTS	3154372584	5120	g168 h3420 r1217 s135 x180
+PTS	1604223172	407	h216 r191
+PTS	10340255705	400	g24 h312 r64
+PTS	3678487889	69	r55 s6 x8
+TOP	1	Dawg	399816
+TOP	2	L0CKED IN	246159
+TOP	3	BXLeir183	242764
+TOP	4	Claws	185903
+TOP	5	Midnight Meadows	163357
+TOP	6	Perfect	119627
+CLOSER	log	796 (2027-01-02 08:16:36 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5
+CLOSER	log	t=1798877938 (2027-01-02 08:18:58 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=vers
+CLOSER	log	t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=vers
+CLOSER	log	t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=vers
+CLOSER	log	t=1798878060 (2027-01-02 08:21:00 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=ver
+CLOSER	log	t=1798878101 (2027-01-02 08:21:41 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=ver
+CLOSER	helper	t=1798894139
+CLOSER	helper	v=1
+GAME	butters=97	best=firenoodles
+
+#1798894130957 trashgame6o9 OK in 6.07s
+ACC	trashgame6o9	v129	run=true	srv=private	job=6c264c9b	place=1524	fps=15.0	farmMB=1953	free=0/1	stack=150/150	quests=6/6	questreset=18:00	uiErrs=0	robuxBlocked=nil	farmSince=02:16:19	mode=best only: firenoodles (my stack is full of them: 
