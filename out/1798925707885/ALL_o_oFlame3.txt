@@ -1,0 +1,267 @@
+#1798925707885 PINKYSAYSG OK in 50.20s
+NS	table
+  	1	k
+  	2	M
+  	3	B
+  	4	T
+  	5	Qa
+  	6	Qn
+  	7	Sx
+  	8	Sp
+  	9	Oc
+  	10	N
+  	11	Dc
+  	12	UDc
+  	13	DDc
+  	14	TDc
+  	15	QaDc
+  	16	QnDc
+  	17	SxDc
+  	18	SpDc
+  	19	OcDc
+  	20	NoDc
+  	21	Vg
+  	22	UVg
+  	23	DVg
+  	24	TVg
+  	25	QaVg
+  	26	QnVg
+  	27	SxVg
+  	28	SpVg
+  	29	OcVg
+  	30	NoVg
+  	31	Tg
+  	32	UTg
+  	33	DTg
+  	34	TTg
+  	35	QaTg
+  	36	QnTg
+  	37	SxTg
+  	38	SpTg
+  	39	OcTg
+  	40	NoTg
+  	41	Qag
+  	42	UQag
+  	43	DQag
+  	44	TQag
+  	45	QaQag
+  	46	QnQag
+  	47	SxQag
+  	48	SpQag
+  	49	OcQag
+  	50	NoQag
+  	51	Qng
+  	52	UQng
+  	53	DQng
+  	54	TQng
+  	55	QaQng
+  	56	QnQng
+  	57	SxQng
+  	58	SpQng
+  	59	OcQng
+  	60	NoQng
+  	61	Sxg
+  	62	USxg
+  	63	DSxg
+  	64	TSxg
+  	65	QaSxg
+  	66	QnSxg
+  	67	SxSxg
+  	68	SpSxg
+  	69	OcSxg
+  	70	NoSxg
+  	71	Spg
+  	72	USpg
+  	73	DSpg
+  	74	TSpg
+  	75	QaSpg
+  	76	QnSpg
+  	77	SxSpg
+  	78	SpSpg
+  	79	OcSpg
+  	80	NoSpg
+  	81	Ocg
+  	82	UOcg
+  	83	DOcg
+  	84	TOcg
+  	85	QaOcg
+  	86	QnOcg
+  	87	SxOcg
+  	88	SpOcg
+  	89	OcOcg
+  	90	NoOcg
+  	91	Nog
+  	92	UNog
+  	93	DNog
+  	94	TNog
+  	95	QaNog
+  	96	QnNog
+  	97	SxNog
+  	98	SpNog
+  	99	OcNog
+  	100	NoNog
+  	101	Ce
+  	102	UCe
+PrettyNumber	function
+   	1.53e+29	153Oc
+   	3.05e+29	305Oc
+   	6.1e+29	610Oc
+   	1.22e+30	1.22N
+   	2.44e+30	2.44N
+   	4.88e+28	48.8Oc
+   	7.6e+34	76Dc
+Abbreviate	function
+   	1.53e+29	153Oc
+   	3.05e+29	305Oc
+   	6.1e+29	610Oc
+   	1.22e+30	1.2N
+   	2.44e+30	2.4N
+   	4.88e+28	48.8Oc
+   	7.6e+34	76Dc
+PAD	PancakeStackButter	PriceText	"$1.22N"	
+PAD	PancakeStackButter	TextLabel	"+$122.1Sp"	
+PAD	MacaronButter	PriceText	"$750k"	
+PAD	MacaronButter	TextLabel	"+$3.8k"	
+PAD	PurinButter	PriceText	"$250B"	
+PAD	PurinButter	TextLabel	"+$40M"	
+PAD	CottonCandyButter	PriceText	"$312.5M"	
+PAD	CottonCandyButter	TextLabel	"+$50k"	
+PAD	MozzarellaButter	PriceText	"$5B"	
+PAD	MozzarellaButter	TextLabel	"+$800k"	
+PAD	IcecreamButter	PriceText	"$1.25B"	
+PAD	IcecreamButter	TextLabel	"+$200k"	
+PAD	CookieButter	PriceText	"$50M"	
+PAD	CookieButter	TextLabel	"+$80k"	
+PAD	StrawberryMatchaButter	PriceText	"$62.5B"	
+PAD	StrawberryMatchaButter	TextLabel	"+$10M"	
+PAD	BobaButter	PriceText	"$625M"	
+PAD	BobaButter	TextLabel	"+$100k"	
+PAD	TanghuluButter	PriceText	"$37.5M"	
+PAD	TanghuluButter	TextLabel	"+$60k"	
+PAD	DragonfruitButter	PriceText	"$125B"	
+PAD	DragonfruitButter	TextLabel	"+$20M"	
+
+#1798925707885 o_oFlame3 OK in 50.13s
+NS	table
+  	1	k
+  	2	M
+  	3	B
+  	4	T
+  	5	Qa
+  	6	Qn
+  	7	Sx
+  	8	Sp
+  	9	Oc
+  	10	N
+  	11	Dc
+  	12	UDc
+  	13	DDc
+  	14	TDc
+  	15	QaDc
+  	16	QnDc
+  	17	SxDc
+  	18	SpDc
+  	19	OcDc
+  	20	NoDc
+  	21	Vg
+  	22	UVg
+  	23	DVg
+  	24	TVg
+  	25	QaVg
+  	26	QnVg
+  	27	SxVg
+  	28	SpVg
+  	29	OcVg
+  	30	NoVg
+  	31	Tg
+  	32	UTg
+  	33	DTg
+  	34	TTg
+  	35	QaTg
+  	36	QnTg
+  	37	SxTg
+  	38	SpTg
+  	39	OcTg
+  	40	NoTg
+  	41	Qag
+  	42	UQag
+  	43	DQag
+  	44	TQag
+  	45	QaQag
+  	46	QnQag
+  	47	SxQag
+  	48	SpQag
+  	49	OcQag
+  	50	NoQag
+  	51	Qng
+  	52	UQng
+  	53	DQng
+  	54	TQng
+  	55	QaQng
+  	56	QnQng
+  	57	SxQng
+  	58	SpQng
+  	59	OcQng
+  	60	NoQng
+  	61	Sxg
+  	62	USxg
+  	63	DSxg
+  	64	TSxg
+  	65	QaSxg
+  	66	QnSxg
+  	67	SxSxg
+  	68	SpSxg
+  	69	OcSxg
+  	70	NoSxg
+  	71	Spg
+  	72	USpg
+  	73	DSpg
+  	74	TSpg
+  	75	QaSpg
+  	76	QnSpg
+  	77	SxSpg
+  	78	SpSpg
+  	79	OcSpg
+  	80	NoSpg
+  	81	Ocg
+  	82	UOcg
+  	83	DOcg
+  	84	TOcg
+  	85	QaOcg
+  	86	QnOcg
+  	87	SxOcg
+  	88	SpOcg
+  	89	OcOcg
+  	90	NoOcg
+  	91	Nog
+  	92	UNog
+  	93	DNog
+  	94	TNog
+  	95	QaNog
+  	96	QnNog
+  	97	SxNog
+  	98	SpNog
+  	99	OcNog
+  	100	NoNog
+  	101	Ce
+  	102	UCe
+PrettyNumber	function
+   	1.53e+29	153Oc
+   	3.05e+29	305Oc
+   	6.1e+29	610Oc
+   	1.22e+30	1.22N
+   	2.44e+30	2.44N
+   	4.88e+28	48.8Oc
+   	7.6e+34	76Dc
+Abbreviate	function
+   	1.53e+29	153Oc
+   	3.05e+29	305Oc
+   	6.1e+29	610Oc
+   	1.22e+30	1.2N
+   	2.44e+30	2.4N
+   	4.88e+28	48.8Oc
+   	7.6e+34	76Dc
+PAD	PancakeStackButter	PriceText	"$1.22N"	
+PAD	PancakeStackButter	TextLabel	"+$122.1Sp"	
+PAD	SpicyButter	PriceText	"$100M"	
+PAD	SpicyButter	TextLabel	"+$160k"	
