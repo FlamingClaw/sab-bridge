@@ -1,0 +1,41 @@
+#1798894265827 FlamedYou2 OK in 0.06s
+FlamedYou2	v129	alt	stack	150/153	D.n	20	live	20	placed	1045	helps	3135	tier	1	msg	20 of 20 stations wax Legendary | 1045 waxed, 3135 helps | share until Jan 08 20:00
+PourFull=true PourEnd=1798894272.0299518 PourOwner=5507762954 PourId=8803e17a8dda HasSquishy=true Helpers=8027318236,8024437793,471277440 Unlocked=true PourLong=true
+GuildUpWax=0.06 WaxStations=24 SharedWax=nil FriendBoost=25 RollSpeed=nil	passmult	1	fps	16	calls helpedAll	0	single	0	sent	0
+DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpWax=0.06 OfflineBoosts=+25% guild PetLongWax=0 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 SavedBoosts=potion:15:2=3,potion:30:2=3 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=39600 WaxStations=24 WaxingCou
+nt=23
+
+#1798894265827 Lightning_God121 OK in 0.06s
+Lightning_God121	v129	alt	stack	150/150	D.n	24	live	24	placed	1240	helps	3719	tier	1	msg	24 of 24 stations wax Legendary | 1240 waxed, 3719 helps | share until Jan 08 20:00
+PourFull=true HasSquishy=true PourOwner=720728579 PourId=c78098760713 Helpers=471277440,8024437793,5507762954 PourEnd=1798894421.3445833 Unlocked=true PourLong=true
+GuildUpWax=0.06 WaxStations=24 SharedWax=nil FriendBoost=25 RollSpeed=nil	passmult	1	fps	16	calls helpedAll	0	single	0	sent	0
+DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpWax=0.06 OfflineBoosts=+25% guild PetLongWax=0 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 SavedBoosts=potion:15:2=5,potion:30:2=3 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=24 WaxingCoun
+t=24
+
+#1798894265827 PINKYSAYSG OK in 0.06s
+PINKYSAYSG	v129	alt	stack	150/150	D.n	24	live	24	placed	1280	helps	3831	tier	1	msg	24 of 24 stations wax Legendary | 1280 waxed, 3831 helps | share until Jan 08 20:00
+PourFull=true HasSquishy=true PourOwner=4893404409 PourId=01b999b8efa2 Helpers=5507762954,8027318236,720728579 PourEnd=1798894393.1465635 Unlocked=true PourLong=true
+GuildUpWax=0.06 WaxStations=24 SharedWax=nil FriendBoost=25 RollSpeed=nil	passmult	1	fps	16	calls helpedAll	0	single	0	sent	0
+DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpWax=0.06 OfflineBoosts=+25% guild PetLongWax=0 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 SavedBoosts=potion:15:2=2,potion:30:2=2 SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=24 WaxingCoun
+t=24
+
+#1798894265827 Trashgame6o9o OK in 0.07s
+Trashgame6o9o	v129	alt	stack	150/150	D.n	24	live	24	placed	1217	helps	3651	tier	1	msg	24 of 24 stations wax Legendary | 1217 waxed, 3651 helps | share until Jan 08 20:00
+PourFull=true HasSquishy=true PourOwner=8027318236 PourId=06836c06b3fb Helpers=8024437793,5507762954,471277440 PourEnd=1798894270.5888078 Unlocked=true PourLong=true
+GuildUpWax=0.06 WaxStations=24 SharedWax=nil FriendBoost=25 RollSpeed=nil	passmult	1	fps	15	calls helpedAll	0	single	0	sent	0
+DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpWax=0.06 OfflineBoosts=+25% guild PetLongWax=0 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 SavedBoosts=potion:10:2=1,potion:15:2=3,potion:20:2= SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=
+24 WaxingCount=24
+
+#1798894265827 o_oFlame3 OK in 0.13s
+o_oFlame3	v129	main	stack	150/162	D.n	12	live	11	placed	1023	helps	3068	tier	1	msg	11 of 12 stations wax Legendary | 1023 waxed, 3068 helps | share until Jan 08 20:00
+PourOwner=471277440 OnDeck=true Unlocked=true PourFull=true PourEnd=1798895607.1963143 HasSquishy=true Helpers=4893404409,720728579,5507762954 PourLong=true PourId=39d2c3e64b3c
+GuildUpWax=0.06 WaxStations=24 SharedWax=nil FriendBoost=25 RollSpeed=nil	passmult	0.5	fps	180	calls helpedAll	0	single	0	sent	0
+DailyBoostEndsAt=0 DailyBoostMult=2 FastWax=true FriendBoost=25 GuildUpWax=0.06 OfflineBoosts=+50% VIP · +25% guild PetLongWax=0.35000000000000003 PetSocialWax=0.35000000000000003 PetWaxSpeed=0 SavedBoosts=potion:10:2=1,potion:15:2=4,potion:30:2= SocialAfk=true SuperFastWax=true WaxHelpOf
+f=false WaxHelpWasOff=false WaxLongest=39600 WaxStations=24 WaxingCount=23
+
+#1798894265827 trashgame6o9 OK in 0.07s
+trashgame6o9	v129	alt	stack	150/150	D.n	24	live	20	placed	1246	helps	3729	tier	1	msg	20 of 24 stations wax Legendary | 1246 waxed, 3729 helps | share until Jan 08 20:00
+PourFull=true HasSquishy=true PourOwner=8024437793 PourId=257153f8f515 Helpers=5507762954,8027318236,720728579 PourEnd=1798894405.1465635 Unlocked=true PourLong=true
+GuildUpWax=0.06 WaxStations=24 SharedWax=nil FriendBoost=25 RollSpeed=nil	passmult	1	fps	15	calls helpedAll	0	single	0	sent	0
+DailyBoostEndsAt=0 DailyBoostMult=2 FriendBoost=25 GuildUpWax=0.06 OfflineBoosts=+25% guild PetLongWax=0 PetSocialWax=0.35000000000000003 PetWaxSpeed=0.2625 SavedBoosts=potion:10:2=1,potion:15:2=3,potion:30:2= SocialAfk=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=
+24 WaxingCount=20
