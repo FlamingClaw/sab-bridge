@@ -1,0 +1,118 @@
+#1798925503954 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	15:31:47	held	nil	confirmAttr?
+  at	AutoRollStop	Diner
+  at	PetRollSpeed	0.6
+  at	LimitedRerollReady	false
+  at	AtOwnRoller	false
+  at	AutoRollOn	false
+  at	AutoRollRules	
+  at	AutoRollFree	true
+  at	AutoRoll	false
+  at	BestRarity	Diner
+  at	PetExtraRolls	0
+  A	15:29:26 HELPED Axilomary's wax (station 2)
+  A	15:29:28 HELPED PremiumCurry's wax (station 7)
+  A	15:29:29 HELPED trashgame6o9's wax (station 19)
+  A	15:29:31 HELPED PremiumCurry's wax (station 6)
+  A	15:29:48 HELPED Axilomary's wax (station 5)
+  A	15:29:50 HELPED Axilomary's wax (station 10)
+  A	15:29:51 HELPED PremiumCurry's wax (station 11)
+  A	15:30:07 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+  A	15:30:08 HELPED Axilomary's wax (station 13)
+  A	15:30:09 ROLL CookieButter [Legendary] = TARGET
+  A	15:30:10 team: wax - placing a butter
+  A	15:30:11 BOUGHT Cookie Butter for $0 via zap
+  A	15:30:12 WAXED Cookie Butter #468 at 1 via zap
+  A	15:30:12 team: farm
+  A	15:30:12 HELPED Axilomary's wax (station 19)
+  A	15:30:13 ROLL SpicyButter [Legendary] = TARGET
+  A	15:30:14 team: wax - placing a butter
+  A	15:30:14 BOUGHT Spicy Butter for $0 via zap
+  A	15:30:15 WAXED Spicy Butter #469 at 3 via zap
+  A	15:30:16 team: farm
+  A	15:30:16 HELPED Spiked's wax (station 2)
+  A	15:30:19 HELPED Axilomary's wax (station 22)
+  A	15:30:21 ROLL PancakeStackButter [Diner] = TARGET
+  A	15:30:25 COLLECTED (CollectorPart) +$514.08Oc
+  A	15:30:36 HELPED Spiked's wax (station 4)
+  A	15:30:38 HELPED Spiked's wax (station 12)
+  A	15:30:40 HELPED trashgame6o9's wax (station 8)
+  A	15:30:57 HELPED Axilomary's wax (station 7)
+  A	15:30:59 HELPED Axilomary's wax (station 9)
+  A	15:31:00 HELPED PremiumCurry's wax (station 5)
+  A	15:31:02 HELPED Spiked's wax (station 16)
+  A	15:31:04 HELPED Spiked's wax (station 11)
+  A	15:31:05 HELPED Spiked's wax (station 17)
+  A	15:31:22 HELPED Spiked's wax (station 22)
+  A	15:31:24 HELPED Axilomary's wax (station 11)
+  A	15:31:25 HELPED trashgame6o9's wax (station 5)
+  A	15:31:28 TEAM: the pad was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  A	15:31:29 help refused for PremiumCurry's wax: This wax has lots of help already!
+  A	15:31:30 Diner Crate is waiting on your stand
+  A	15:31:34 ROLL BlossomButter [Legendary] = TARGET
+  A	15:31:36 team: wax - placing a butter
+  A	15:31:36 BOUGHT Blossom Butter for $0 via zap
+  A	15:31:37 WAXED Blossom Butter #470 at 8 via zap
+  A	15:31:37 team: farm
+  A	15:31:37 ROLL PancakeStackButter [Diner] = TARGET
+  A	15:31:46 HELPED Spiked's wax (station 24)
+
+#1798925503954 o_oFlame3 OK in 0.00s
+o_oFlame3	15:31:47	held	nil	confirmAttr?
+  at	AutoRollPaused	Auto Roll stopped: you picked Banana Split Butter!
+  at	AutoRollStop	Diner
+  at	AtOwnRoller	false
+  at	PetRollSpeed	0.6
+  at	LimitedRerollReady	false
+  at	AutoRollRules	adv:;butters:DubaiButter,GummyButter,BlossomButter,TanghuluButter,CookieButter,S
+  at	AutoRollOn	true
+  at	AutoRollFree	false
+  at	AutoRoll	true
+  at	BestRarity	Diner
+  at	PetExtraRolls	4
+  A	15:28:48 BOUGHT Tanghulu Butter for $0 via zap
+  A	15:28:49 WAXED Tanghulu Butter #370 at 9 via zap
+  A	15:28:49 team: farm
+  A	15:28:53 ROLL TanghuluButter [Legendary] = TARGET
+  A	15:28:54 team: wax - placing a butter
+  A	15:28:55 BOUGHT Tanghulu Butter for $0 via zap
+  A	15:28:55 WAXED Tanghulu Butter #371 at 11 via zap
+  A	15:28:56 team: farm
+  A	15:28:56 HELPED trashgame6o9's wax (station 22)
+  A	15:28:58 HELPED Spiked's wax (station 9)
+  A	15:29:02 ROLL PancakeStackButter [Diner] = TARGET
+  A	15:29:14 INDEX: Cookie Butter (Golden) is in your Index now
+  A	15:29:14 HELPED trashgame6o9's wax (station 19)
+  A	15:29:16 HELPED Axilomary's wax (station 2)
+  A	15:29:33 HELPED PremiumCurry's wax (station 6)
+  A	15:29:34 HELPED Axilomary's wax (station 8)
+  A	15:29:51 HELPED PremiumCurry's wax (station 16)
+  A	15:29:53 HELPED PremiumCurry's wax (station 11)
+  A	15:29:55 HELPED Axilomary's wax (station 6)
+  A	15:30:07 TEAM: Auto Roll was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  A	15:30:09 ROLL PancakeStackButter [Diner] = TARGET
+  A	15:30:11 HELPED Axilomary's wax (station 13)
+  A	15:30:13 HELPED Axilomary's wax (station 19)
+  A	15:30:15 HELPED PINKYSAYSG's wax (station 1)
+  A	15:30:17 HELPED PINKYSAYSG's wax (station 3)
+  A	15:30:18 HELPED Spiked's wax (station 2)
+  A	15:30:20 HELPED Axilomary's wax (station 22)
+  A	15:30:37 HELPED Spiked's wax (station 4)
+  A	15:30:39 HELPED Spiked's wax (station 12)
+  A	15:30:40 HELPED trashgame6o9's wax (station 8)
+  A	15:30:57 HELPED Spiked's wax (station 13)
+  A	15:30:59 HELPED Spiked's wax (station 11)
+  A	15:31:00 HELPED Spiked's wax (station 16)
+  A	15:31:02 help refused for Axilomary's wax: This wax has lots of help already!
+  A	15:31:04 HELPED Axilomary's wax (station 9)
+  A	15:31:05 HELPED Spiked's wax (station 17)
+  A	15:31:14 Snack Run Crate is waiting on your stand
+  A	15:31:14 TEAM: Auto Roll was stuck (pad: PancakeStackButter, not bought in 60 s) - pulled the lever
+  A	15:31:14 Snack Run Crate is not ticked - leaving it to the game
+  A	15:31:15 ROLL BananaSplitButter [Diner] = TARGET
+  A	15:31:22 HELPED trashgame6o9's wax (station 14)
+  A	15:31:24 HELPED trashgame6o9's wax (station 5)
+  A	15:31:26 HELPED Axilomary's wax (station 11)
+  A	15:31:27 HELPED PremiumCurry's wax (station 8)
+  A	15:31:44 HELPED trashgame6o9's wax (station 6)
+  A	15:31:46 HELPED trashgame6o9's wax (station 12)
