@@ -1,0 +1,34 @@
+#1798925452188 o_oFlame3 OK in 0.00s
+B	1	BananaSplitButter	Banana Split Butter	Diner	inc 2.44e+26 price 2.44e+30 wax 41400
+B	2	PancakeStackButter	Pancake Stack Butter	Diner	inc 1.22e+26 price 1.22e+30 wax 41400
+B	3	SmashCheeseburgerButter	Smash Cheeseburger Butter	Diner	inc 6.1e+25 price 6.1e+29 wax 41400
+B	4	GrilledCheeseButter	Grilled Cheese Butter	Diner	inc 3.05e+25 price 3.05e+29 wax 41400
+B	5	CherryPieButter	Cherry Pie Butter	Diner	inc 1.53e+25 price 1.53e+29 wax 41400
+B	6	FireNoodlesButter	Fire Noodles Butter	Snack Run	inc 4.88e+24 price 4.88e+28 wax 39600
+B	7	TteokbokkiButter	Tteokbokki Butter	Snack Run	inc 2.44e+24 price 2.44e+28 wax 39600
+B	8	CheesyPretzelButter	Cheesy Pretzel Butter	Snack Run	inc 1.22e+24 price 1.22e+28 wax 39600
+B	9	TornadoPotatoButter	Tornado Potato Butter	Snack Run	inc 6.1e+23 price 6.1e+27 wax 39600
+B	10	IceCupButter	Ice Cup Butter	Snack Run	inc 3.05e+23 price 3.05e+27 wax 39600
+B	11	FrostedAnimalCookieButter	Rainbow Belt Butter	Sleepover	inc 9.77e+22 price 9.77e+26 wax 37800
+B	12	DinoNuggetButter	S'mores Butter	Sleepover	inc 4.88e+22 price 4.88e+26 wax 37800
+B	13	FruityCerealButter	Fruity Cereal Butter	Sleepover	inc 2.44e+22 price 2.44e+26 wax 37800
+B	14	SmoresButter	Frosted Animal Cookie Butter	Sleepover	inc 1.22e+22 price 1.22e+26 wax 37800
+B	15	RainbowBeltButter	Dino Nugget Butter	Sleepover	inc 6.1e+21 price 6.1e+25 wax 37800
+B	16	MooncakeButter	Mooncake Butter	Cat Cafe	inc 1.95e+21 price 1.95e+25 wax 34200
+LIM	SugarPlumButter	5
+LIM	ChristmasPartyButter	5
+LIM	KeyboardButter	5
+LIM	StrawberrySantaButter	2
+LIM	SparklerCakeButter	2
+LIM	NutcrackerButter	2
+LIM	WitchyPumpkinButter	2
+LIM	TurkeyButter	2
+LIM	ChristmasTreeButter	1
+LIM	GingerbreadCookieButter	1
+LIM	PopItButter	1
+LIM	PecanPieButter	1
+LIM	NewYearCookieButter	1
+LIM	GingerbreadCakeButter	1
+LIM	GingerbreadHouseButter	1
+LIM	BlackKittenButter	1
+RANKS	Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Night Market,Bakery,Carnival,Cat Cafe,Sleepover,Snack Run,Diner	BEST	bananasplit	BananaSplitButter	Diner
