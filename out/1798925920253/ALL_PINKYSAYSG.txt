@@ -1,0 +1,106 @@
+#1798925920253 FlamedYou2 OK in 45.05s
+FlamedYou2	15:38:44	teamlog	58	12:40-13:59	17
+   	12:47:41 TEAM v129: FlamedYou2 as alt
+   	12:47:46 TEAM: wax speed weight in the farm team set to 2
+   	12:47:46 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+   	12:47:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+   	12:47:47 TEAM: gift reveal blocked (1 game listener(s) off)
+   	12:47:51 TEAM: prompt pop-ups off on this alt (3D is off)
+   	12:48:53 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	12:55:21 TEAM: gave BananaSplitButter to PINKYSAYSG (1 given)
+   	12:55:21 TEAM ASK: answered PINKYSAYSG's ask for BananaSplitButter (+25 Guild Points)
+   	12:55:41 TEAM: gave BananaSplitButter to Lightning_God121 (2 given)
+   	12:55:41 TEAM ASK: answered Axilomary's ask for BananaSplitButter (+25 Guild Points)
+   	13:06:18 TEAM SNOWFLAKES: free prize claimed (Gingerbread prize: 5 Golden Pulls, 2x Cash Potion for 60 min, +5% Golden glaze on your next 10 waxes, Santa swapped your Elf Bell Garland for 150 Gingerbr
+   	13:07:52 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:09:26 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:10:17 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:15:2=3,potion:30:2=3,potion:60:2=1
+   	13:37:02 TEAM ASK: asked the guild for BananaSplitButter
+   	13:57:35 TEAM CALLS: helped all of troubletrxy's waxes (their call) - Helped 11 butters · 4 already full
+  STK	BananaSplitButter:=6 BananaSplitButter:Golden=5 BananaSplitButter:Matcha=3 CherryPieButter:=1 FireNoodlesButter:=88 FireNoodlesButter:Brûlée=1 FireNoodlesButter:Choco=4 FireNoodlesButter:Golden=40 PancakeStackButter:Golden=1 SmashCheeseburgerButter:Golden=1
+  FILL	at=48153.83646980001 best=14 cap=150 entries=150 glazed=55 inStack=14 plain=6
+  ROLLS	32	42.6/min	BlossomButter=1 BobaButter=2 BreakfastButter=1 CheesecakeButter=1 CookieButter=2 DragonfruitButter=2 GrilledCheeseButter=2 IcecreamButter=1 MatchaButter=2 MintChocoButter=1 MochiButter=3 MozzarellaButter=2 PeachButter=1 RoyalButter=4 SpicyButter=4 StrawberryMatchaButter=1 TanghuluButter=1 WatermelonButter=1
+
+#1798925920253 Lightning_God121 OK in 45.08s
+Lightning_God121	15:38:44	teamlog	39	12:40-13:59	15
+   	12:47:45 TEAM v129: Lightning_God121 as alt
+   	12:47:45 TEAM: wax speed weight in the farm team set to 2
+   	12:47:46 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+   	12:47:46 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+   	12:47:46 TEAM: gift reveal blocked (1 game listener(s) off)
+   	12:47:49 TEAM: prompt pop-ups off on this alt (3D is off)
+   	12:47:50 TEAM ASK: asked the guild for BananaSplitButter
+   	12:49:04 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+   	12:56:07 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	13:06:13 TEAM SNOWFLAKES: free prize claimed (Gingerbread prize: 5 Golden Pulls, 2x Cash Potion for 60 min, +5% Golden glaze on your next 10 waxes, Santa swapped your Elf Bell Garland for 150 Gingerbr
+   	13:07:47 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:09:09 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:15:2=5,potion:30:2=3,potion:60:2=1
+   	13:09:21 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:18:09 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (best butters short: luck first)
+   	13:57:35 TEAM CALLS: helped all of troubletrxy's waxes (their call) - Sent help to 13 butters!
+  STK	BananaSplitButter:=8 BananaSplitButter:Matcha=1 CherryPieButter:Golden=1 FireNoodlesButter:=100 FireNoodlesButter:Brûlée=2 FireNoodlesButter:Choco=4 FireNoodlesButter:Golden=31 FireNoodlesButter:Matcha=1 GrilledCheeseButter:Golden=1 SmashCheeseburgerButter:Golden=1
+  FILL	at=48124.738404 best=9 cap=150 entries=150 glazed=42 inStack=9 plain=8
+  ROLLS	21	28.0/min	BananaSplitButter=1 BlossomButter=2 BobaButter=1 ChocolateFountainButter=1 CookieButter=1 GummyButter=1 MozzarellaButter=2 OrangeButter=1 PancakeStackButter=3 PurinButter=1 SmashCheeseburgerButter=1 SnackRunCrate=1 SpicyButter=3 StrawberryDaifukuButter=1 TanghuluButter=1
+
+#1798925920253 PINKYSAYSG OK in 45.01s
+PINKYSAYSG	15:38:44	teamlog	80	12:40-13:59	4
+   	13:14:11 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:33:22 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:15:2=2,potion:30:2=2,potion:60:2=1
+   	13:33:27 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	13:57:34 TEAM CALLS: helped all of troubletrxy's waxes (their call) - Sent help to 13 butters!
+  STK	BananaSplitButter:=2 BananaSplitButter:Brûlée=1 BananaSplitButter:Golden=2 CherryPieButter:Golden=1 FireNoodlesButter:=116 FireNoodlesButter:Choco=6 FireNoodlesButter:Golden=20 GrilledCheeseButter:=1 SmashCheeseburgerButter:Golden=1
+  FILL	at=48126.8527666 best=5 cap=150 entries=150 glazed=31 inStack=5 plain=2
+  ROLLS	31	41.3/min	BlossomButter=2 BobaButter=1 CheesecakeButter=1 CherryPieButter=2 CookieButter=2 CottonCandyButter=1 DinerCrate=1 DragonfruitButter=3 DubaiButter=1 GrilledCheeseButter=2 HoneyToastButter=1 MochiButter=1 MozzarellaButter=2 PancakeStackButter=4 RoyalButter=2 SpicyButter=3 TanghuluButter=1 WatermelonButter=1
+
+#1798925920253 Trashgame6o9o OK in 45.01s
+Trashgame6o9o	15:38:44	teamlog	40	12:40-13:59	13
+   	12:47:51 TEAM v129: Trashgame6o9o as alt
+   	12:47:52 TEAM: wax speed weight in the farm team set to 2
+   	12:47:52 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+   	12:47:52 TEAM: pets the others share with me: socialLuck=4 (best butters short: luck first)
+   	12:47:52 TEAM: gift reveal blocked (1 game listener(s) off)
+   	12:47:54 TEAM: prompt pop-ups off on this alt (3D is off)
+   	12:47:56 TEAM ASK: asked the guild for BananaSplitButter
+   	12:48:04 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+   	12:57:08 TEAM SNOWFLAKES: free prize claimed (Gingerbread prize: 5 Golden Pulls, 2x Cash Potion for 60 min, +5% Golden glaze on your next 10 waxes, Santa swapped your Elf Bell Garland for 150 Gingerbr
+   	12:58:25 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=1,potion:15:2=3,potion:20:2=1,potion:30:2=2,potion:60:2=1
+   	12:58:30 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	12:58:42 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:57:35 TEAM CALLS: helped all of troubletrxy's waxes (their call) - Sent help to 13 butters!
+  STK	BananaSplitButter:=4 BananaSplitButter:Golden=1 BananaSplitButter:Matcha=2 CherryPieButter:=1 FireNoodlesButter:=103 FireNoodlesButter:Brûlée=4 FireNoodlesButter:Choco=4 FireNoodlesButter:Golden=27 FireNoodlesButter:Matcha=1 GrilledCheeseButter:=1 PancakeStackButter:=
+  STK	1 SmashCheeseburgerButter:Golden=1
+  FILL	at=47946.6933519 best=7 cap=150 entries=150 glazed=40 inStack=7 plain=4
+  ROLLS	31	41.3/min	BlossomButter=2 BobaButter=1 CakeButter=1 CookieButter=2 DragonfruitButter=2 DubaiButter=2 IcecreamButter=1 MatchaButter=1 MochiButter=3 MozzarellaButter=2 MuffinButter=1 OrangeButter=1 PeachButter=1 PurinButter=3 RoyalButter=2 SmashCheeseburgerButter=1 SpicyButter=3 StrawberryShortcakeButter=1 UbeButter=1
+
+#1798925920253 o_oFlame3 OK in 45.06s
+o_oFlame3	15:38:45	teamlog	80	12:40-13:59	1
+   	13:57:28 TEAM CALLS: helped all of troubletrxy's waxes (their call) - Helped 15 butters!
+  STK	BananaSplitButter:=4 BananaSplitButter:Choco=3 BananaSplitButter:Golden=6 BananaSplitButter:Matcha=4 CherryPieButter:=1 ChristmasPartyButter:Choco=1 ChristmasTreeButter:=7 ChristmasTreeButter:Golden=1 FireNoodlesButter:Brûlée=39 FireNoodlesButter:Choco=69 GingerbreadH
+  STK	ouseButter:=6 GrilledCheeseButter:=1 KeyboardButter:Choco=1 NutcrackerButter:=1 NutcrackerButter:Choco=1 PecanPieButter:=3 PecanPieButter:Choco=1 SmashCheeseburgerButter:Golden=1
+  FILL	at=47956.68608429999 best=41 cap=150 entries=150 glazed=127 inStack=39 plain=4
+  ROLLS	26	34.6/min	CookieButter=5 DubaiButter=1 IcecreamButter=1 MatchaButter=1 MochiButter=3 MozzarellaButter=3 MuffinButter=1 PancakeStackButter=4 PistachioButter=1 RoyalButter=1 SoufflePancakeButter=1 SpicyButter=2 StrawberryDaifukuButter=1 StrawberryMatchaButter=1
+
+#1798925920253 trashgame6o9 OK in 45.07s
+trashgame6o9	15:38:45	teamlog	68	12:40-13:59	18
+   	12:47:53 TEAM v129: trashgame6o9 as alt
+   	12:47:54 TEAM: wax speed weight in the farm team set to 2
+   	12:47:54 TEAM DERBY: 12 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+   	12:47:54 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+   	12:47:54 TEAM: gift reveal blocked (1 game listener(s) off)
+   	12:47:57 TEAM: prompt pop-ups off on this alt (3D is off)
+   	12:48:03 TEAM ASK: asked the guild for BananaSplitButter
+   	12:55:37 TEAM: could not give BananaSplitButter to Trashgame6o9o
+   	12:55:45 TEAM: gave BananaSplitButter to Trashgame6o9o (1 given)
+   	12:55:45 TEAM ASK: answered Spiked's ask for BananaSplitButter (+25 Guild Points)
+   	13:06:28 TEAM SNOWFLAKES: free prize claimed (Gingerbread prize: 5 Golden Pulls, 2x Cash Potion for 60 min, +5% Golden glaze on your next 10 waxes, Santa swapped your Elf Bell Garland for 150 Gingerbr
+   	13:08:01 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:09:12 TEAM BOOST: a won boost is in the bag, card closed (1) - potion:10:2=1,potion:15:2=3,potion:30:2=2,potion:60:2=1
+   	13:09:17 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+   	13:09:35 TEAM SNOWFLAKES: bought 5 Golden Pulls for 1700
+   	13:39:49 TEAM: gave BananaSplitButter to FlamedYou2 (2 given)
+   	13:39:49 TEAM ASK: answered PremiumCurry's ask for BananaSplitButter (+25 Guild Points)
+   	13:57:34 TEAM CALLS: helped all of troubletrxy's waxes (their call) - Sent help to 13 butters!
+  STK	BananaSplitButter:=5 BananaSplitButter:Golden=5 BananaSplitButter:Matcha=4 CherryPieButter:Golden=1 FireNoodlesButter:=95 FireNoodlesButter:Brûlée=2 FireNoodlesButter:Choco=7 FireNoodlesButter:Golden=27 FireNoodlesButter:Matcha=1 GrilledCheeseButter:Golden=1 PancakeSt
+  STK	ackButter:Golden=1 SmashCheeseburgerButter:=1
+  FILL	at=48137.92569490001 best=14 cap=150 entries=150 glazed=49 inStack=14 plain=5
+  ROLLS	34	45.3/min	BlossomButter=2 BobaButter=2 CherryPieButter=1 CookieButter=1 CremeBruleeButter=1 DubaiButter=1 GummyButter=1 HoneyToastButter=1 IcecreamButter=1 MatchaButter=1 MintChocoButter=3 MochiButter=1 MozzarellaButter=2 PancakeStackButter=1 PopcornButter=2 PurinButter=1 RoyalButter=2 SoupDumplingButter=1 SpicyButter=3 StrawberryCrepeButter=1 StrawberryDonutButter=1 StrawberryMatchaButter=2 TanghuluButter=
