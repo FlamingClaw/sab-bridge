@@ -1,0 +1,64 @@
+#1798894684279 FlamedYou2 OK in 0.00s
+FlamedYou2	min	6.67	done	true	finished	27	under3	0	placed	27	HS	20	nonHS	7	1309,884,884,1309,1036,883,1309	HSdur	215/12	idle	1.42
+team	farm	Huge StarWhale, Huge PolarBear, Huge Elephant
+team	full	Huge StarWhale, Huge PolarBear, Huge Elephant
+team	glaze	Huge Elephant, Huge Unicorn, Huge Unicorn
+team	wax	Huge Triceratops, Huge Goat, Huge Goat
+gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialHeadStart|0.35000000000000003|Axilomary|Triceratops
+late wax team in log	0	feed	nil	legendaries passed	nil
+
+#1798894684279 Lightning_God121 OK in 0.00s
+Lightning_God121	min	6.67	done	true	finished	36	under3	0	placed	36	HS	30	nonHS	6	884,1767,884,1309,1309,1309	HSdur	216/14	idle	1.11
+team	farm	Huge StarWhale, Huge PolarBear, Huge Elephant
+team	full	Huge StarWhale, Huge PolarBear, Huge Elephant
+team	glaze	Huge Elephant, Huge Unicorn, Huge Unicorn
+team	wax	Huge Triceratops, Huge Goat, Huge Goat
+gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialHeadStart|0.35000000000000003|PINKYSAYSG|Triceratops
+late wax team in log	0	feed	nil	legendaries passed	nil
+
+#1798894684279 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	min	6.67	done	true	finished	33	under3	0	placed	34	HS	28	nonHS	6	1309,1036,1037,1037,1036,1310	HSdur	216/14	idle	0.92
+team	farm	Huge StarWhale, Huge PolarBear, Huge Goldfish
+team	full	Huge StarWhale, Huge PolarBear, Huge Goldfish
+team	glaze	Huge Goldfish, Huge Unicorn, Huge Unicorn
+team	wax	Huge Triceratops, Huge Goat, Huge Goat
+gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialWax|0.35000000000000003|Axilomary|Elephant
+late wax team in log	0	feed	nil	legendaries passed	nil
+
+#1798894684279 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	min	6.66	done	true	finished	29	under3	0	placed	29	HS	26	nonHS	3	1309,1309,1309	HSdur	215/11	idle	0.87
+team	farm	Huge StarWhale, Huge PolarBear, Huge Swan
+team	full	Huge StarWhale, Huge PolarBear, Huge Swan
+team	glaze	Huge Swan, Huge Unicorn, Huge Unicorn
+team	wax	Huge Triceratops, Huge Goat, Huge Goat
+gifts	socialWax|0.35000000000000003|Axilomary|Elephant ; socialHeadStart|0.35000000000000003|PINKYSAYSG|Triceratops
+late wax team in log	0	feed	nil	legendaries passed	nil
+
+#1798894684279 o_oFlame3 OK in 0.12s
+o_oFlame3	min	6.66	done	true	finished	20	under3	0	placed	19	HS	19	nonHS	0		HSdur	134/11	idle	1.07
+team	farm	Huge Capybara, Huge Capybara, Huge Eagle, Huge StarWhale, Huge Kangaroo, Huge Snail
+team	wax	Huge Capybara, Huge Capybara, Huge Snail, Huge Triceratops, Huge Goat, Huge Goat
+team	glaze	Huge Unicorn, Huge Unicorn, Huge Unicorn, Huge Parrot, Huge Unicorn, Huge Parrot
+team	full	Huge Eagle, Huge Capybara, Huge Capybara, Huge Kangaroo, Huge Snail, Huge PolarBear
+gifts	socialIncome|0.35000000000000003|Spiked|Swan ; socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|PremiumCurry|Elephant ; socialHeadStart|0.35000000000000003|Axilomary|Triceratops
+late wax team in log	0	feed	nil	legendaries passed	nil
+PTS	PINKYSAYSG	h=154.7 s=14.8 r=35.1 x=19.8 
+PTS	trashgame6o9	h=154.7 s=12.1 r=34.9 x=16.2 
+PTS	o_oFlame3	h=187.1 x=12.6 s=9.4 r=33.1 
+PTS	FlamedYou2	h=147.5 s=12.1 r=36.0 x=16.2 
+PTS	Trashgame6o9o	h=140.4 s=13.0 r=37.0 x=17.4 
+PTS	Lightning_God121	h=156.5 s=16.2 r=34.3 x=21.6 
+TOTAL	{"x":103.76430204499354,"h":941.0762422462129,"s":77.82322653374514,"r":210.52757235718338}	over min	6.7
+names in the derby list	10
+members	17	level	nil	bank	table: 0x811ca276f47acf8b
+bank	{"log":[{"a":354,"s":205,"u":65976608,"un":"mishaliu123","t":1798802613,"k":"d","n":"melsz"},{"a":856,"s":204,"u":65976608,"un":"mishaliu123","t":1798696432,"k":"d","n":"melsz"},{"a":50,"s":203,"u":3678487889,"un":"dinsky00","t":1798680227,"k":"d","n":"daphne"},{"a":230,"s":202,"
+
+#1798894684279 trashgame6o9 OK in 0.00s
+trashgame6o9	min	6.67	done	true	finished	27	under3	0	placed	31	HS	26	nonHS	5	1037,1309,1309,1309,1309	HSdur	216/11	idle	0.95
+team	Taem	Huge StarWhale, Huge Capybara, Huge Capybara
+team	full	Huge StarWhale, Huge PolarBear, Huge Swan
+team	glaze	Huge Swan, Huge Unicorn, Huge Unicorn
+team	wax	Huge Triceratops, Huge Goat, Huge Goat
+team	farm	Huge StarWhale, Huge PolarBear, Huge Swan
+gifts	socialLuck|4|PINKYSAYSG|Goldfish ; socialWax|0.35000000000000003|PremiumCurry|Elephant ; socialHeadStart|0.35000000000000003|Axilomary|Triceratops
+late wax team in log	0	feed	nil	legendaries passed	nil
