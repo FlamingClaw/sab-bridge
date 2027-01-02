@@ -1,9 +1,13 @@
---id:1798894185487
---to:all
-local T,S,LP=getgenv().SAB_TEAM,getgenv().SAB,game.Players.LocalPlayer
-print(B.me,os.date("%m-%d %H:%M:%S"),"v"..tostring(T.version),"role",T.role,"AR",tostring(LP:GetAttribute("AutoRollOn")),"stop",tostring(LP:GetAttribute("AutoRollStop")),"paused",tostring(LP:GetAttribute("AutoRollPaused")),"rspd",tostring(LP:GetAttribute("PetRollSpeed")),"upulls",T.unstick.pulls,"dp",T.dp.pulls,"hu",T.hu.pulls,"share",tostring(T.dw.share),"on",tostring(T.dw.on),"wax",tostring(LP:GetAttribute("WaxingCount")),"free",T.freeStations(),"full",tostring(T.full),"best",tostring(T.BEST))
-print("  rules",tostring(LP:GetAttribute("AutoRollRules")):sub(1,280))
-local t={} for k,v in pairs(S.CFG.Targets or {}) do if v then t[#t+1]=k end end print("  targets",table.concat(t,","):sub(1,280))
-local c={} local L=T.log or {} local n=0 for _,x in ipairs(L) do local p=tostring(x):match("was stuck %((.-)%)") if p then c[p]=(c[p] or 0)+1 n=n+1 end end
-local o={} for k,v in pairs(c) do o[#o+1]=v.." "..k end table.sort(o,function(a,b) return tonumber(a:match("^%d+"))>tonumber(b:match("^%d+")) end)
-print("  log n",#L,"first",tostring(L[1]):sub(1,60),"last",tostring(L[#L]):sub(1,60)) print("  stuck",n,table.concat(o,"; "):sub(1,280))
+--id:1798894211982
+--to:o_oFlame3
+for _,p in ipairs(game.Players:GetPlayers()) do print("P",p.Name,p.UserId) end
+local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby
+print("NOW",os.date("%H:%M:%S"),os.time())
+local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT racers",d.racers,s)
+local function j(t) local o={} for a,b in pairs(t) do o[#o+1]=tostring(a).."="..(type(b)=="table" and "{"..j(b).."}" or tostring(b)) end table.sort(o) return table.concat(o,",") end
+pcall(function() for k,p in pairs(d.points) do if type(p)=="table" then print("M",k,j(p)) else print("M",k,tostring(p)) end end end)
+local o={} for a,b in pairs(d) do if type(b)~="table" then o[#o+1]=a.."="..tostring(b) end end print("DK",table.concat(o," "))
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} for i,x in ipairs(r) do if i<=10 then print("G",i,tostring(x.nm),tostring(x.s)) end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+print("TOPT",os.date("%H:%M:%S"),os.time())
+if HISTDUMP then local H=getgenv().SAB_DERBYHIST if H then print("HN",#H.list) local step=math.max(1,math.floor(#H.list/45)) for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%step==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,9).."="..b end table.sort(o) print("H",os.date("%H:%M:%S",x.t),x.t,"own",x.own,table.concat(o," ")) end end else print("NOHIST") end end
