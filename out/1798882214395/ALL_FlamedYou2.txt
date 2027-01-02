@@ -1,0 +1,238 @@
+#1798882214395 FlamedYou2 OK in 0.00s
+== tlog	FlamedYou2	18
+02:18:49 TEAM v129: FlamedYou2 as alt
+02:18:50 TEAM: wax speed weight in the farm team set to 2
+02:18:50 TEAM DERBY: 20 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+02:18:50 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 (I share the Elephant)
+02:18:50 TEAM: gift reveal blocked (1 game listener(s) off)
+02:18:51 TEAM: prompt pop-ups off on this alt (3D is off)
+02:19:04 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Elephant)
+02:19:16 TEAM: closed the game's leftover panel AwayButterGui
+02:23:48 TEAM: gave FireNoodlesButter to o_oFlame3 (1 given)
+02:23:48 TEAM: no free station here - passed FireNoodlesButter to o_oFlame3
+02:24:34 TEAM: gave FireNoodlesButter to o_oFlame3 (2 given)
+02:24:34 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+02:29:44 TEAM: gave FireNoodlesButter to o_oFlame3 (3 given)
+02:29:44 TEAM: every station busy - bought FireNoodlesButter off the pad and gave it to o_oFlame3 (rolling on)
+02:30:48 TEAM: gave FireNoodlesButter to o_oFlame3 (4 given)
+02:30:48 TEAM: no free station here - passed FireNoodlesButter to o_oFlame3
+02:49:44 TEAM QUEST LANE: rare quest done - about 0 Derby points today, the stations go back to the Derby
+03:01:12 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798882214395 Lightning_God121 OK in 0.00s
+== tlog	Lightning_God121	7
+02:16:12 TEAM v129: Lightning_God121 as alt
+02:16:13 TEAM: wax speed weight in the farm team set to 2
+02:16:13 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+02:16:13 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4
+02:16:13 TEAM: gift reveal blocked (1 game listener(s) off)
+02:16:14 TEAM: prompt pop-ups off on this alt (3D is off)
+02:16:33 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+
+#1798882214395 PINKYSAYSG OK in 0.00s
+== tlog	PINKYSAYSG	8
+02:16:24 TEAM v129: PINKYSAYSG as alt
+02:16:24 TEAM: wax speed weight in the farm team set to 2
+02:16:24 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+02:16:24 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialWax=0.35000000000000003
+02:16:24 TEAM: gift reveal blocked (1 game listener(s) off)
+02:16:25 TEAM: prompt pop-ups off on this alt (3D is off)
+02:31:42 TEAM QUEST LANE: holding CheesyPretzelButter for the next free station, rolling on
+03:07:34 TEAM QUEST LANE: a quest butter landed but did not count
+
+#1798882214395 Trashgame6o9o OK in 0.00s
+== tlog	Trashgame6o9o	7
+02:21:27 TEAM v129: Trashgame6o9o as alt
+02:21:27 TEAM: wax speed weight in the farm team set to 2
+02:21:27 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+02:21:27 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+02:21:28 TEAM: gift reveal blocked (1 game listener(s) off)
+02:21:29 TEAM: prompt pop-ups off on this alt (3D is off)
+02:51:50 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+
+#1798882214395 o_oFlame3 OK in 0.01s
+now	1798882219
+boot	10460	pid=10460 | t=1798846386 | 
+boot	18124	pid=18124 | t=1798846380 | 
+boot	20120	pid=20120 | t=1798846388 | 
+boot	13656	pid=13656 | t=1798846375 | 
+boot	25444	pid=25444 | t=1798846368 | 
+boot	7672	pid=7672 | t=1798846382 | 
+boot	11312	none
+boot	24368	pid=24368 | t=1798877715 | 
+boot	17036	pid=17036 | t=1798877720 | 
+boot	13872	pid=13872 | t=1798877729 | 
+boot	26552	none
+boot	17976	pid=17976 | t=1798877735 | 
+boot	7376	pid=7376 | t=1798877923 | 
+boot	11732	pid=11732 | t=1798878047 | 
+boot	11748	pid=11748 | t=1798878025 | 
+boot	16124	pid=16124 | t=1798877763 | 
+boot	22776	pid=22776 | t=1798877763 | 
+boot	26188	pid=26188 | t=1798877761 | 
+f	SAB\autoload_autofarmcash0.txt
+f	SAB\autoload_FlamedYou2.txt
+f	SAB\autoload_GrayHairedFairy.txt
+f	SAB\autoload_Lightning_God121.txt
+f	SAB\autoload_o_oFlame3.txt
+f	SAB\autoload_PINKYSAYSG.txt
+f	SAB\autoload_SeatOnMyPickle.txt
+f	SAB\autoload_trashgame6o9.txt
+f	SAB\autoload_Trashgame6o9o.txt
+f	SAB\autoload_YourSeniorPapi.txt
+f	SAB\boot_ref.txt
+f	SAB\bridge
+f	SAB\cache
+f	SAB\closer
+f	SAB\closer_probe.txt
+f	SAB\configs
+f	SAB\derbycfg.txt
+f	SAB\derbyhist_seed.txt
+f	SAB\going_offline.txt
+f	SAB\guildbank_Bank.txt
+f	SAB\islands.txt
+f	SAB\stats
+f	SAB\stk_Confirm.lua
+f	SAB\stk_Detail.lua
+f	SAB\stk_EditStackHandler.lua
+f	SAB\stk_Gamepad.lua
+f	SAB\stk_GlazeTag.lua
+f	SAB\stk_JoinQueue.lua
+f	SAB\stk_List.lua
+f	SAB\stk_LocalScript.lua
+f	SAB\stk_Modal.lua
+f	SAB\stk_Paint.lua
+f	SAB\stk_PanelBlurHandler.lua
+f	SAB\stk_PanelCover.lua
+f	SAB\stk_Pantry.lua
+f	SAB\stk_Prompt.lua
+f	SAB\stk_RollConfirmHandler.lua
+f	SAB\stk_SellPicker.lua
+f	SAB\stk_Sheet.lua
+f	SAB\stk_Stored.lua
+f	SAB\stk_TabText.lua
+f	SAB\stk_View.lua
+f	SAB\team
+f	SAB\team_asks
+f	SAB\team_derbymax.txt
+f	SAB\team_derbyshare.txt
+f	SAB\team_giveto_FlamedYou2.txt
+f	SAB\team_giveto_Lightning_God121.txt
+f	SAB\team_giveto_o_oFlame3.txt
+f	SAB\team_giveto_PINKYSAYSG.txt
+f	SAB\team_giveto_trashgame6o9.txt
+f	SAB\team_giveto_Trashgame6o9o.txt
+f	SAB\team_health.txt
+f	SAB\team_quest_FlamedYou2.txt
+f	SAB\team_quest_Lightning_God121.txt
+f	SAB\team_quest_o_oFlame3.txt
+f	SAB\team_quest_PINKYSAYSG.txt
+f	SAB\team_quest_trashgame6o9.txt
+f	SAB\team_quest_Trashgame6o9o.txt
+f	SAB\team_reopen.txt
+f	SAB\team_reopened_FlamedYou2.txt
+f	SAB\team_reopened_Lightning_God121.txt
+f	SAB\team_reopened_o_oFlame3.txt
+f	SAB\team_reopened_PINKYSAYSG.txt
+f	SAB\team_reopened_trashgame6o9.txt
+f	SAB\team_reopened_Trashgame6o9o.txt
+f	SAB\tier_FlamedYou2.txt
+f	SAB\tier_Lightning_God121.txt
+f	SAB\tier_o_oFlame3.txt
+f	SAB\tier_PINKYSAYSG.txt
+f	SAB\tier_trashgame6o9.txt
+f	SAB\tier_Trashgame6o9o.txt
+== tlog	o_oFlame3	80
+02:39:08 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:40:40 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:40:50 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:40:59 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:41:09 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:41:19 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:42:47 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:43:00 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:43:10 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:43:24 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:44:10 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:45:22 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:45:36 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:45:49 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:45:59 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:46:33 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:47:45 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:47:58 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+02:48:08 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:48:59 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:49:08 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:49:18 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:50:09 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:50:18 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:50:28 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:50:54 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:51:04 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:51:14 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:51:24 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:51:33 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:51:51 TEAM: Auto Roll was stuck (pad: GummyButter) - pulled the lever
+02:52:30 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+02:52:40 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:52:53 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:53:15 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:53:25 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:53:35 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:53:45 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:53:54 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+02:54:04 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:54:46 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:54:56 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:55:06 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:55:15 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+02:55:25 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+02:55:35 TEAM: Auto Roll was stuck (pad: GummyButter) - pulled the lever
+02:55:49 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+02:56:03 TEAM: Auto Roll was stuck (stopped) - pulled the lever
+02:56:13 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:56:34 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:57:09 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+02:57:18 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:57:44 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+02:57:54 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+02:58:04 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+03:00:21 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:05:51 TEAM: Auto Roll was stuck (pad: FireNoodlesButter) - pulled the lever
+03:08:47 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+03:18:23 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+03:18:33 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+03:18:51 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+03:19:08 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:19:18 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:19:44 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:20:43 TEAM: Auto Roll was stuck (stopped) - pulled the lever
+03:21:13 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+03:21:27 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+03:21:41 TEAM: Auto Roll was stuck (pad: BlossomButter) - pulled the lever
+03:22:03 TEAM: Auto Roll was stuck (pad: SpicyButter) - pulled the lever
+03:23:31 TEAM: Auto Roll was stuck (pad: DubaiButter) - pulled the lever
+03:23:40 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+03:23:44 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+03:25:20 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:25:59 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:26:33 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+03:27:48 TEAM: Auto Roll was stuck (pad: GummyButter) - pulled the lever
+03:28:22 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+03:28:36 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+03:28:46 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+03:29:41 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+
+#1798882214395 trashgame6o9 OK in 0.00s
+== tlog	trashgame6o9	10
+02:16:19 TEAM v129: trashgame6o9 as alt
+02:16:19 TEAM: wax speed weight in the farm team set to 2
+02:16:19 TEAM DERBY: 24 of my stations wax Legendary butters for help points now (share until Jan 08 20:00)
+02:16:19 TEAM: pets the others share with me: socialLuck=4 socialWax=0.35000000000000003 (I share the Swan)
+02:16:19 TEAM: gift reveal blocked (1 game listener(s) off)
+02:16:21 TEAM: prompt pop-ups off on this alt (3D is off)
+02:22:42 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (I share the Swan)
+02:38:35 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+02:48:51 TEAM QUEST LANE: holding MooncakeButter for the next free station, rolling on
+03:08:25 TEAM QUEST LANE: a quest butter landed but did not count
