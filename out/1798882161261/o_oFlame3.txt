@@ -1,0 +1,21 @@
+#1798882161261 o_oFlame3 OK in 0.25s
+HEAT	03:29:25	1798882165	racers	8	1.Dawg=134992 2.東方PROJECT=23729 3.Vanessi=15660 4.Những cây hàng chà bá=3776 5.Fryst=918 6.Cupcake Cottage=395 7.swirls=7 8.Babas=6 
+TOP rows	100
+G	1	Dawg	133584	lv	13	
+G	2	L0CKED IN	121434	lv	20	
+G	3	BXLeir183	120859	lv	20	
+G	4	Claws	88482	lv	20	
+G	5	Midnight Meadows	88411	lv	20	
+G	6	SMISKI	59209	lv	20	
+G	7	StackingButters	56665	lv	20	
+G	8	Perfect	56612	lv	16	
+G	9	Rats Corp	52536	lv	20	
+G	10	Secret Alliance	48930	lv	16	
+G	11	REAPERS	48438	lv	18	
+G	12	Sweet Éclair	48323	lv	20	
+topinfo	nextAt=1798882246 mine=1
+H	02:20	own	44812	46a17c=6 77f33e=918 92fcec=7 b24e5b=3765 e22a81=238 e89c8f=2764 f41a29=9194
+H	02:35	own	64674	46a17c=6 77f33e=918 92fcec=7 b24e5b=3765 e22a81=395 e89c8f=3187 f41a29=11445
+H	02:53	own	87099	46a17c=6 77f33e=918 92fcec=7 b24e5b=3765 e22a81=395 e89c8f=10210 f41a29=14582
+H	03:10	own	110382	46a17c=6 77f33e=918 92fcec=7 b24e5b=3776 e22a81=395 e89c8f=20037 f41a29=15660
+H	03:27	own	132645	46a17c=6 77f33e=918 92fcec=7 b24e5b=3776 e22a81=395 e89c8f=23712 f41a29=15660
