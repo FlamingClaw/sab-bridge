@@ -1,0 +1,20 @@
+#1798894904758 FlamedYou2 OK in 0.00s
+FlamedYou2	Huge Goat	2	Huge Triceratops	1	Huge PolarBear	1	pets	91	placed	1087	helps	3261	live	20	/	20
+
+#1798894904758 Lightning_God121 OK in 0.00s
+Lightning_God121	Huge Goat	2	Huge Triceratops	1	Huge PolarBear	1	pets	88	placed	1293	helps	3870	live	21	/	24
+
+#1798894904758 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	Huge Goat	2	Huge Triceratops	1	Huge PolarBear	1	pets	54	placed	1330	helps	3979	live	22	/	24
+
+#1798894904758 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	Huge Goat	2	Huge Triceratops	1	Huge PolarBear	1	pets	71	placed	1264	helps	3789	live	22	/	24
+
+#1798894904758 o_oFlame3 OK in 0.13s
+o_oFlame3	Huge Goat	2	Huge Triceratops	63	Huge PolarBear	1	pets	219	placed	1059	helps	3177	live	11	/	12
+glazed	133	nil
+bank	up={"money":3,"wax":3,"luck":2,"glaze":3} | boosts=[] | donors=[{"a":6540,"c":20,"u":8027318236,"un":"Trashgame6o9o","t":1798405637,"l":3850,"n":"Spiked"},{"a":6424,"c":19,"u":5507762954,"un":"FlamedYou2","t":1798406861,"l" | viceOff=false | captain=true | pending=0 | captainName=Dee | bank=4295 | vice=false
+lvl	nil	13
+
+#1798894904758 trashgame6o9 OK in 0.00s
+trashgame6o9	Huge Goat	2	Huge Triceratops	1	Huge PolarBear	1	pets	42	placed	1294	helps	3876	live	22	/	24
