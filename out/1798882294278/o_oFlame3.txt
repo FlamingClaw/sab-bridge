@@ -1,0 +1,53 @@
+#1798882294278 o_oFlame3 OK in 0.13s
+lastWeek	mvp	[{"title":"Top Earner","id":"cash","u":471277440,"n":"Dee","v":2.8482568483958118e34},{"title":"Most Active","id":"time","u":471277440,"n":"Dee","v":218820},{"title":"Quest Star","id":"points","u":65976608,"n":"melsz","v":716},{"t
+lastWeek	ids	{"65976608":"points","471277440":"cash"}
+lastWeek	rows	[{"p":655,"h":37156,"n":"Dee","u":471277440,"t":218820,"cash":2.8482568483958118e34,"hint":false},{"p":656,"h":29453,"n":"PremiumCurry","u":5507762954,"t":203130,"cash":6.964335521146085e32,"hint":false},{"p":656,"h":29100,"n":"tr
+lastWeek	w	2973
+lastWeek	from	1798264800
+week	rest	false
+week	ends	1799460000
+stats	week	1.1557007100883842e+33
+stats	total	3.201530152189468e+34
+stats	bestRank	60
+hall	floor	4
+hall	nextLevel	15
+hall	mine	FireNoodlesButter
+hall	fromLevel	10
+hall	inHall	0
+hall	bank	[{"max":5,"id":"luck","lv":2,"art":"rbxassetid://90529244601029","text":"Guild Luck"},{"max":5,"id":"money","lv":3,"art":"rbxassetid://116336617092152","text":"Guild Money"},{"max":5,"id":"wax","lv":3,"art":"rbxassetid://116561700
+hall	level	13
+hall	best	[{"u":1060529412,"p":4.8828125e28,"b":"FireNoodlesButter","n":"AAA"},{"u":5792444138,"p":4.8828125e28,"b":"FireNoodlesButter","n":"Jenn"},{"u":65976608,"p":4.8828125e28,"b":"FireNoodlesButter","n":"melsz"},{"u":5507762954,"p":4.88
+hall	mineName	Fire Noodles Butter
+history	1	{"to":1798869600,"from":1798264800,"w":2973,"r":67}
+history	2	{"to":1798264800,"from":1797660000,"w":2972,"r":90}
+history	3	{"to":1797055200,"from":1796450400,"w":2970,"r":126}
+tasks	resetsAt	1798934400
+tasks	bonusPoints	75
+tasks	list	[{"progress":30,"done":true,"xp":600,"desc":"Play for 30 minutes with a guild member","goal":30,"id":"together45","points":90,"kind":"together","text":"Inseparable"},{"progress":90,"done":true,"xp":600,"desc":"Play for 1 hour 30 m
+tasks	done	6
+tasks	bonus	true
+tasks	bonusXp	500
+weekly	endsAt	1799460000
+weekly	me	in
+weekly	last	{"band":3,"rules":"new","week":2973,"rank":67}
+weekly	next	2
+weekly	week	2974
+weekly	rules	new
+weekly	band	3
+weekly	rank	60
+M	1	away=false cash=2.9795609386623724e+34 el=false gq=3 here=true hg=1648 ips=1.868173983764647e+29 me=true n=Dee online=true r=head secs=5880 seen=1798882124 u=471277440 un=o_oFlame3 week=1.0751674961572138e+33
+M	2	away=false cash=7.318768687221907e+32 el=false gq=3 here=true hg=1277 ips=4.684023468017584e+27 me=false n=PremiumCurry online=true r=baker secs=6150 seen=1798882124 u=5507762954 un=FlamedYou2 week=2.8390428322471223e+31
+M	3	away=false cash=5.846051881492584e+25 el=false gq=0 here=false hg=0 ips=6.316974801637502e+22 me=false n=cheeks online=false r=baker secs=0 seen=1798788929 u=3469542638 un=Aureliaharlow week=0
+M	4	away=false cash=1.102496736964214e+32 el=true gq=2 here=true hg=1217 ips=6.71074584960938e+26 me=false n=Spiked online=true r=sprinkle secs=5910 seen=1798882124 u=8027318236 un=Trashgame6o9o week=3.909710357519446e+30
+M	5	away=false cash=2.387474075260426e+32 el=false gq=1 here=true hg=1323 ips=1.3421491699218754e+27 me=false n=trashgame6o9 online=true r=sprinkle secs=6180 seen=1798882124 u=8024437793 un=trashgame6o9 week=8.169304090868938e+30
+M	6	away=false cash=2.3430600674738998e+32 el=false gq=2 here=true hg=1307 ips=1.3344356689453128e+27 me=false n=Axilomary online=true r=sprinkle secs=6180 seen=1798882124 u=720728579 un=Lightning_God121 week=8.107942162133821e+30
+M	7	away=false cash=2.1689667833297853e+32 el=false gq=1 here=true hg=1306 ips=1.2804411621093754e+27 me=false n=PINKYSAYSG online=true r=sprinkle secs=6180 seen=1798882124 u=4893404409 un=PINKYSAYSG week=7.772653450078334e+30
+M	8	away=false cash=1.9229905285989485e+32 el=false gq=0 here=false hg=0 ips=4.513245442708343e+27 me=false n=melsz online=false r=sprinkle secs=0 seen=1798866258 u=65976608 un=mishaliu123 week=0
+M	9	away=false cash=1.8376453438692617e+32 el=false gq=0 here=false hg=0 ips=3.1988086689453125e+27 me=false n=AAA online=false r=sprinkle secs=0 seen=1798778071 u=1060529412 un=PrivateLuxury week=0
+M	10	away=false cash=1.4311405111211226e+32 el=false gq=3 here=false hg=0 ips=4.258327115478516e+27 me=false n=daphne online=false r=sprinkle secs=1740 seen=1798881738 u=3678487889 un=dinsky00 week=1.554428747035777e+31
+M	11	away=false cash=1.03615381123455e+32 el=false gq=0 here=false hg=0 ips=2.1187915136718746e+28 me=false n=minjay online=false r=sprinkle secs=0 seen=1798722837 u=998418878 un=minjayissleepy week=0
+M	12	away=false cash=2.2798238255688145e+31 el=false gq=0 here=false hg=0 ips=3.4527748315429705e+27 me=false n=Whodagose online=false r=sprinkle secs=0 seen=1798859343 u=11755589966 un=Whodagose week=0
+M	13	away=false cash=2.08417896383057e+31 el=false gq=1 here=false hg=0 ips=2.213179199218752e+27 me=false n=jjjj online=false r=sprinkle secs=3570 seen=1798876654 u=3154372584 un=Henacil week=8.638888077740743e+30
+M	14	away=false cash=1.103025427732088e+31 el=false gq=0 here=false hg=0 ips=4.5608071899414165e+27 me=false n=Jenn online=false r=sprinkle secs=0 seen=1798851434 u=5792444138 un=LilJenns week=0
+M	15	away=false cash=9.345868542771725e+30 el=false gq=0 here=false hg=0 ips=1.0645067138671887e+27 me=false n=addisonlovesjesus online=false r=sprinkle secs=0 seen=1798867989 u=2485772477 un=AKL_99 week=0
+M	16	away=false cash=8.062715889341942e+29 el=false gq=0 here=false hg=0 ips=1.2557526326497395e+26 me=false n=Twilight_Sparkle online=false r=sprinkle secs=0 seen=1798838518 u=10340255705 un=castor_i week=0
