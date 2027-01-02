@@ -1,0 +1,210 @@
+#1798882145960 FlamedYou2 OK in 0.00s
+##	FlamedYou2	v129	pid	7376	up	4220	now	1798882150	01-02 03:29:10	closer	true	armed	true	lim	6	msg	
+mem	1472.214412689209	run	true	srv	private
+closed	12-29 12:25:37	back	12-29 12:26:09	why	disconnected
+hist	29 12:25:37
+== tlog	18
+02:19:16 TEAM: closed the game's leftover panel AwayButterGui
+
+#1798882145960 Lightning_God121 OK in 0.00s
+##	Lightning_God121	v129	pid	26188	up	4378	now	1798882151	01-02 03:29:11	closer	true	armed	true	lim	6	msg	
+mem	1651.6783866882324	run	true	srv	private
+closed	12-29 13:29:50	back	12-29 13:30:41	why	6.0 GB of memory
+hist	29 13:29:50
+== tlog	7
+
+#1798882145960 PINKYSAYSG OK in 0.00s
+##	PINKYSAYSG	v129	pid	22776	up	4366	now	1798882150	01-02 03:29:10	closer	true	armed	true	lim	6	msg	
+mem	1531.0026512145996	run	true	srv	private
+closed	12-29 13:33:41	back	12-29 13:34:36	why	6.0 GB of memory
+hist	29 01:06:58, 29 01:18:49, 29 13:33:41
+== tlog	8
+
+#1798882145960 Trashgame6o9o OK in 0.00s
+##	Trashgame6o9o	v129	pid	11732	up	4064	now	1798882152	01-02 03:29:12	closer	true	armed	true	lim	6	msg	
+mem	1850.057704925537	run	true	srv	private
+closed	12-29 10:52:52	back	12-29 10:53:41	why	the server stopped answering (teleport failed)
+hist	28 23:16:39, 29 10:52:52
+== tlog	7
+
+#1798882145960 o_oFlame3 OK in 0.01s
+##	o_oFlame3	v129	pid	11748	up	4110	now	1798882151	01-02 03:29:11	closer	true	armed	true	lim	6	msg	
+mem	2459.9461097717285	run	true	srv	private
+closed	12-29 15:17:28	back	12-29 15:17:53	why	the server was still full
+hist	29 03:02:11, 29 05:15:45, 29 07:29:04, 29 09:29:39, 29 12:23:40, 29 15:17:28
+==	SAB/team_reopen.txt
+on=1 gb=6
+==	SAB/closer/helper.txt
+t=1798882147
+v=1
+
+==	SAB/closer/look.txt
+pid=7376 acct=FlamedYou2 age=4352 window=yes udp=7 tcp=9 priv=2477 ws=315 parent=Real.exe state=ok ours=yes alive_age=1
+pid=11732 acct=Trashgame6o9o age=4151 window=yes udp=2 tcp=11 priv=2801 ws=253 parent=Real.exe state=ok ours=yes alive_age=3
+pid=11748 acct=o_oFlame3 age=4154 window=yes udp=8 tcp=9 priv=3550 ws=478 parent=Real.exe state=ok ours=yes alive_age=1
+pid=16124 acct=trashgame6o9 age=4354 window=yes udp=7 tcp=9 priv=2566 ws=256 parent=Real.exe state=ok ours=yes alive_age=10
+pid=22776 acct=PINKYSAYSG age=4353 window=yes udp=7 tcp=10 priv=2457 ws=253 parent=Real.exe state=ok ours=yes alive_age=5
+pid=26188 acct=Lightning_God121 age=4353 window=yes udp=7 tcp=9 priv=2468 ws=262 parent=Real.exe state=ok ours=yes alive_age=6
+
+== log
+f
+t=1798572657 (2026-12-29 19:30:57 UTC) window pid 27696: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798572834 (2026-12-29 19:33:54 UTC) closed PINKYSAYSG (pid 28192), asked by the farm: 6.0 GB of memory
+t=1798572860 (2026-12-29 19:34:20 UTC) window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798572860 (2026-12-29 19:34:20 UTC) window pid 20408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798572881 (2026-12-29 19:34:41 UTC) window pid 5728: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798579025 (2026-12-29 21:17:05 UTC) window pid 7612: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798579025 (2026-12-29 21:17:05 UTC) window pid 24572: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798579025 (2026-12-29 21:17:05 UTC) window pid 26948: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798579025 (2026-12-29 21:17:05 UTC) window pid 17768: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798579046 (2026-12-29 21:17:26 UTC) window pid 7612: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798579046 (2026-12-29 21:17:26 UTC) window pid 26948: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798579046 (2026-12-29 21:17:26 UTC) window pid 17768: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798579051 (2026-12-29 21:17:31 UTC) closed o_oFlame3 (pid 7612), asked by the farm: the server was still full
+t=1798579067 (2026-12-29 21:17:47 UTC) window pid 24572: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798579067 (2026-12-29 21:17:47 UTC) window pid 29048: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798579087 (2026-12-29 21:18:07 UTC) window pid 29048: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798582564 (2026-12-29 22:16:04 UTC) window pid 22188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798582580 (2026-12-29 22:16:20 UTC) closed PINKYSAYSG (pid 22188), asked by the farm: sent away before the farm started: Disconnected | You have been kicked by this experience or its moderators. Moderation messa
+t=1798582606 (2026-12-29 22:16:46 UTC) window pid 26248: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-52ce6b53b208434f
+t=1798582626 (2026-12-29 22:17:06 UTC) window pid 26248: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-52ce6b53b208434f
+t=1798678465 (2026-12-31 00:54:25 UTC) started, version 1
+t=1798678485 (2026-12-31 00:54:45 UTC) window pid 5408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678485 (2026-12-31 00:54:45 UTC) window pid 15724: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678485 (2026-12-31 00:54:45 UTC) window pid 15536: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 13616: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 15536: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 15724: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678506 (2026-12-31 00:55:06 UTC) window pid 12332: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678527 (2026-12-31 00:55:27 UTC) window pid 12332: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678527 (2026-12-31 00:55:27 UTC) window pid 11124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678527 (2026-12-31 00:55:27 UTC) window pid 5408: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678539 (2026-12-31 00:55:39 UTC) closed Trashgame6o9o (pid 11124), asked by the farm: sent away before the farm started: Disconnected | You have been kicked by this experience or its moderators. Moderation messa
+t=1798678549 (2026-12-31 00:55:49 UTC) window pid 13092: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798678549 (2026-12-31 00:55:49 UTC) window pid 13616: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798678590 (2026-12-31 00:56:30 UTC) window pid 13092: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) started, version 1
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 10460: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 18124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 20120: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 13656: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 25444: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798846421 (2027-01-01 23:33:41 UTC) window pid 7672: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877735 (2027-01-02 08:15:35 UTC) started, version 1
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 11312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 24368: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17036: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 13872: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 26552: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17976: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877776 (2027-01-02 08:16:16 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877938 (2027-01-02 08:18:58 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798878060 (2027-01-02 08:21:00 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798878101 (2027-01-02 08:21:41 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+
+file	SAB\closer\alive_11732.txt
+  	pid=11732 | acct=Trashgame6o9o | t=1798882149 | state=ok | 
+file	SAB\closer\alive_11748.txt
+  	pid=11748 | acct=o_oFlame3 | t=1798882142 | state=ok | 
+file	SAB\closer\alive_16124.txt
+  	pid=16124 | acct=trashgame6o9 | t=1798882142 | state=ok | 
+file	SAB\closer\alive_22776.txt
+  	pid=22776 | acct=PINKYSAYSG | t=1798882148 | state=ok | 
+file	SAB\closer\alive_26188.txt
+  	pid=26188 | acct=Lightning_God121 | t=1798882146 | state=ok | 
+file	SAB\closer\alive_7376.txt
+  	pid=7376 | acct=FlamedYou2 | t=1798882141 | state=ok | 
+file	SAB\closer\boot_10460.txt
+file	SAB\closer\boot_11124.txt
+file	SAB\closer\boot_11732.txt
+file	SAB\closer\boot_11748.txt
+file	SAB\closer\boot_12024.txt
+file	SAB\closer\boot_12332.txt
+file	SAB\closer\boot_12720.txt
+file	SAB\closer\boot_13092.txt
+file	SAB\closer\boot_13432.txt
+file	SAB\closer\boot_13616.txt
+file	SAB\closer\boot_13656.txt
+file	SAB\closer\boot_13872.txt
+file	SAB\closer\boot_14020.txt
+file	SAB\closer\boot_15096.txt
+file	SAB\closer\boot_15536.txt
+file	SAB\closer\boot_15724.txt
+file	SAB\closer\boot_16124.txt
+file	SAB\closer\boot_16444.txt
+file	SAB\closer\boot_16692.txt
+file	SAB\closer\boot_17036.txt
+file	SAB\closer\boot_17768.txt
+file	SAB\closer\boot_17976.txt
+file	SAB\closer\boot_18124.txt
+file	SAB\closer\boot_18264.txt
+file	SAB\closer\boot_18280.txt
+file	SAB\closer\boot_19556.txt
+file	SAB\closer\boot_19736.txt
+file	SAB\closer\boot_20120.txt
+file	SAB\closer\boot_20188.txt
+file	SAB\closer\boot_20408.txt
+file	SAB\closer\boot_20848.txt
+file	SAB\closer\boot_22124.txt
+file	SAB\closer\boot_22188.txt
+file	SAB\closer\boot_22632.txt
+file	SAB\closer\boot_22776.txt
+file	SAB\closer\boot_23236.txt
+file	SAB\closer\boot_23664.txt
+file	SAB\closer\boot_23668.txt
+file	SAB\closer\boot_23784.txt
+file	SAB\closer\boot_24368.txt
+file	SAB\closer\boot_24572.txt
+file	SAB\closer\boot_2496.txt
+file	SAB\closer\boot_25444.txt
+file	SAB\closer\boot_26188.txt
+file	SAB\closer\boot_26248.txt
+file	SAB\closer\boot_26268.txt
+file	SAB\closer\boot_26312.txt
+file	SAB\closer\boot_26392.txt
+file	SAB\closer\boot_26948.txt
+file	SAB\closer\boot_27356.txt
+file	SAB\closer\boot_27696.txt
+file	SAB\closer\boot_28192.txt
+file	SAB\closer\boot_2844.txt
+file	SAB\closer\boot_28708.txt
+file	SAB\closer\boot_28720.txt
+file	SAB\closer\boot_28984.txt
+file	SAB\closer\boot_29048.txt
+file	SAB\closer\boot_29180.txt
+file	SAB\closer\boot_3304.txt
+file	SAB\closer\boot_5408.txt
+file	SAB\closer\boot_5728.txt
+file	SAB\closer\boot_7048.txt
+file	SAB\closer\boot_7376.txt
+file	SAB\closer\boot_7612.txt
+file	SAB\closer\boot_7672.txt
+file	SAB\closer\boot_8084.txt
+file	SAB\closer\boot_8316.txt
+file	SAB\closer\boot_8684.txt
+file	SAB\closer\boot_9436.txt
+file	SAB\closer\early_PINKYSAYSG.txt
+  	1798582578
+file	SAB\closer\early_trashgame6o9.txt
+  	1798542699
+file	SAB\closer\early_Trashgame6o9o.txt
+  	1798678537
+file	SAB\closer\helper.txt
+file	SAB\closer\log.txt
+file	SAB\closer\look.txt
+== tlog	80
+
+#1798882145960 trashgame6o9 OK in 0.00s
+##	trashgame6o9	v129	pid	16124	up	4373	now	1798882152	01-02 03:29:12	closer	true	armed	true	lim	6	msg	
+mem	1564.6603660583496	run	true	srv	private
+closed	12-29 13:06:53	back	12-29 13:07:49	why	6.0 GB of memory
+hist	29 13:06:53
+== tlog	10
