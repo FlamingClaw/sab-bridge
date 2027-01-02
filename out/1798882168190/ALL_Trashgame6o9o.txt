@@ -1,0 +1,131 @@
+#1798882168190 FlamedYou2 OK in 18.40s
+FlamedYou2	03:29:50	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	14	MB	592	realMB	1491	up_min	72
+  mode	best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire | Derby waxes 19/20	derby	20	tier	1	free x6/18s	0/2 0/2 0/1 0/0 0/0 0/1	waxing	23	stack	154	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	29.4
+  lastclose	12-29 12:25:37	back	32	disconnected
+  Tlog	18	from	02:18:49	to	03:01:12	logAll	90	from	03:27:14
+  STUCK	
+  why	
+  E	03:28:18 help refused for PINKYSAYSG's wax: This wax has lots of help already!
+  E	03:29:24 help refused for Spiked's wax: This wax has lots of help already!
+  E	03:29:48 help refused for Dee's wax: This wax has lots of help already!
+  E	02:18:49 TEAM v129: FlamedYou2 as alt
+  L	02:30:48 TEAM: no free station here - passed FireNoodlesButter to o_oFlame3
+  L	02:49:44 TEAM QUEST LANE: rare quest done - about 0 Derby points today, the stations go back to the Derby
+  L	03:01:12 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  butters	97	new:		BEST	firenoodles	FireNoodlesButter	Snack Run	gated	nil
+  stations waxing	23	models	24	attr	24	Legendary:Blossom=1 Legendary:Cookie=7 Legendary:Dubai=2 Legendary:Gummy=2 Legendary:Spicy=3 Legendary:Tanghulu=4 Snack Run:FireNoodles=4
+  cash	Money=$848.094N	MoneyValue	8.480943012607088e+32	inc	4.684023468017584e+27	steady	3.747218774414067e+27	| derby msg	19 of 20 stations wax Legendary | 275 waxed, 823 helps | share until Jan 08 20:00	| err	nil
+
+#1798882168190 Lightning_God121 OK in 18.33s
+Lightning_God121	03:29:51	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	14.9	PFfps	14	MB	641	realMB	1517	up_min	73
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 24/24	derby	24	tier	1	free x6/18s	0/0 0/0 0/1 0/1 0/1 0/0	waxing	24	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	39.3
+  lastclose	12-29 13:29:50	back	51	6.0 GB of memory
+  Tlog	7	from	02:16:12	to	02:16:33	logAll	80	from	03:27:39
+  STUCK	
+  why	
+  E	03:28:03 help refused for Dee's wax: This wax has lots of help already!
+  E	03:29:22 help refused for Dee's wax: This wax has lots of help already!
+  E	03:29:24 help refused for PremiumCurry's wax: This wax has lots of help already!
+  E	03:29:32 help refused for Dee's wax: This wax has lots of help already!
+  E	02:16:12 TEAM v129: Lightning_God121 as alt
+  L	02:16:13 TEAM: gift reveal blocked (1 game listener(s) off)
+  L	02:16:14 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	02:16:33 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003
+  butters	97	new:		BEST	firenoodles	FireNoodlesButter	Snack Run	gated	nil
+  stations waxing	24	models	24	attr	24	Legendary:Blossom=3 Legendary:Cookie=6 Legendary:Gummy=2 Legendary:Spicy=5 Legendary:Tanghulu=8
+  cash	Money=$264.409N	MoneyValue	2.6440941101902038e+32	inc	1.3344356689453128e+27	steady	1.0675485351562504e+27	| derby msg	24 of 24 stations wax Legendary | 339 waxed, 1013 helps | share until Jan 08 20:00	| err	nil
+
+#1798882168190 PINKYSAYSG OK in 18.27s
+PINKYSAYSG	03:29:50	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	14	MB	659	realMB	1549	up_min	73
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 22/24 | quest butters: 1 waxing, 0 to find	derby	24	tier	1	free x6/18s	0/1 0/1 0/0 0/0 0/1 0/1	waxing	23	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	32.9
+  lastclose	12-29 13:33:41	back	55	6.0 GB of memory
+  Tlog	8	from	02:16:24	to	03:07:34	logAll	82	from	03:28:00
+  STUCK	
+  why	
+  E	02:16:24 TEAM v129: PINKYSAYSG as alt
+  L	02:16:25 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	02:31:42 TEAM QUEST LANE: holding CheesyPretzelButter for the next free station, rolling on
+  L	03:07:34 TEAM QUEST LANE: a quest butter landed but did not count
+  butters	97	new:		BEST	firenoodles	FireNoodlesButter	Snack Run	gated	nil
+  stations waxing	23	models	24	attr	24	Legendary:Blossom=3 Legendary:Cookie=7 Legendary:Dubai=2 Legendary:Gummy=1 Legendary:Spicy=3 Legendary:Tanghulu=6 Snack Run:CheesyPretzel=1
+  cash	Money=$247.082N	MoneyValue	2.4708252748666915e+32	inc	1.2804411621093754e+27	steady	1.0243529296875003e+27	| derby msg	22 of 24 stations wax Legendary | 343 waxed, 1023 helps | share until Jan 08 20:00	| err	nil
+
+#1798882168190 Trashgame6o9o OK in 18.34s
+Trashgame6o9o	03:29:49	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	15	MB	549	realMB	1849	up_min	68
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 23/24 | quest butters: 1 waxing, 0 to find	derby	24	tier	1	free x6/18s	0/0 0/0 0/0 0/0 0/0 0/0	waxing	24	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	42.5
+  lastclose	12-29 10:52:52	back	49	the server stopped answering (teleport failed)
+  Tlog	7	from	02:21:27	to	02:51:50	logAll	81	from	03:27:37
+  STUCK	
+  why	
+  E	02:21:27 TEAM v129: Trashgame6o9o as alt
+  L	02:21:28 TEAM: gift reveal blocked (1 game listener(s) off)
+  L	02:21:29 TEAM: prompt pop-ups off on this alt (3D is off)
+  L	02:51:50 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  butters	97	new:		BEST	firenoodles	FireNoodlesButter	Snack Run	gated	nil
+  stations waxing	24	models	24	attr	24	Legendary:Blossom=6 Legendary:Cookie=4 Legendary:Dubai=3 Legendary:Spicy=4 Legendary:Tanghulu=6 Snack Run:Tteokbokki=1
+  cash	Money=$121.229N	MoneyValue	1.2122969646278456e+32	inc	6.71074584960938e+26	steady	5.368596679687503e+26	| derby msg	23 of 24 stations wax Legendary | 310 waxed, 929 helps | share until Jan 08 20:00	| err	nil
+
+#1798882168190 o_oFlame3 OK in 18.33s
+o_oFlame3	03:29:51	v129	main	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	14	MB	767	realMB	2503	up_min	68
+  mode	rolling, all my stations are busy | Derby waxes 12/12	derby	12	tier	1	free x6/18s	0/0 0/0 0/0 0/0 0/1 0/0	waxing	24	stack	162	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	84	pulls/min	16.4
+  lastclose	12-29 15:17:28	back	25	the server was still full
+  Tlog	80	from	02:39:08	to	03:29:41	logAll	150	from	03:25:52
+  STUCK	02h:55 03h:23
+  why	13x pad: BlossomButter; 1x pad: FireNoodlesButter; 13x pad: TanghuluButter; 3x pad: GummyButter; 2x stopped; 13x pad: SpicyButter; 25x pad: CookieButter; 8x pad: DubaiButter
+  E	03:08:47 TEAM: pets the others share with me: socialIncome=0.35000000000000003 socialLuck=4 socialWax=0.35000000000000003 (best butters short: luck first)
+  L	03:28:36 TEAM: Auto Roll was stuck (pad: CookieButter) - pulled the lever
+  L	03:28:46 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+  L	03:29:41 TEAM: Auto Roll was stuck (pad: TanghuluButter) - pulled the lever
+  look:
+pid=7376 acct=FlamedYou2 age=4412 window=yes udp=7 tcp=8 priv=2472 ws=298 parent=Real.exe state=ok ours=yes alive_age=1
+pid=11732 acct=Trashgame6o9o age=4211 window=yes udp=2 tcp=11 priv=2799 ws=287 parent=Real.exe state=ok ours=yes alive_age=3
+pid=11748 acct=o_oFlame3 age=4215 window=yes udp=8 tcp=8 priv=3555 ws=354 parent=Real.exe state=ok ours=yes alive_age=0
+pid=16124 acct=trashgame6o9 age=4415 window=yes udp=7 tcp=9 priv=2561 ws=304 parent=Real.exe state=ok ours=yes alive_age=0
+pid=22776 acct=PINKYSAYSG age=4414 window=yes udp=7 tcp=10 priv=2457 ws=281 parent=Real.exe state=ok ours=yes alive_age=4
+pid=26188 acct=Lightning_God121 age=4413 window=yes udp=7 tcp=9 priv=2483 ws=294 parent=Real.exe state=ok ours=yes alive_age=6
+
+  log:
+der=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 24368: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17036: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 13872: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 26552: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877736 (2027-01-02 08:15:36 UTC) window pid 17976: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877756 (2027-01-02 08:15:56 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877776 (2027-01-02 08:16:16 UTC) window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877796 (2027-01-02 08:16:36 UTC) window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877938 (2027-01-02 08:18:58 UTC) window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798877959 (2027-01-02 08:19:19 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+t=1798878060 (2027-01-02 08:21:00 UTC) window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+t=1798878101 (2027-01-02 08:21:41 UTC) window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=yes folder=version-dad5a61e875c45b3
+
+  butters	97	new:		BEST	firenoodles	FireNoodlesButter	Snack Run	gated	nil
+  stations waxing	24	models	24	attr	24	Legendary:Cookie=5 Legendary:Gummy=3 Legendary:Spicy=1 Legendary:Tanghulu=3 Snack Run:FireNoodles=12
+  cash	Money=$36.47Dc	MoneyValue	3.6470989194183756e+34	inc	1.868173983764647e+29	steady	1.4945391870117173e+29	| derby msg	12 of 12 stations wax Legendary | 273 waxed, 819 helps | share until Jan 08 20:00	| err	nil
+
+#1798882168190 trashgame6o9 OK in 18.33s
+trashgame6o9	03:29:50	v129	alt	run	true	srv	private	job	6c264c9b	plc	1524	players	6	fps	15.0	PFfps	15	MB	691	realMB	1583	up_min	72
+  mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire | Derby waxes 21/24 | quest butters: 3 waxing, 0 to find	derby	24	tier	1	free x6/18s	0/2 0/1 0/1 0/0 0/0 0/0	waxing	24	stack	150	/	150	held	nil	fzmiss	0	clan	Dawg [DEE] lv13	closer	true	reopen	true	
+  errs	0	nil	uiErrs	0	robux	nil	0	leverpulls since load	0	pulls/min	32.7
+  lastclose	12-29 13:06:53	back	56	6.0 GB of memory
+  Tlog	10	from	02:16:19	to	03:08:25	logAll	84	from	03:27:16
+  STUCK	
+  why	
+  E	03:28:36 help refused for Dee's wax: This wax has lots of help already!
+  E	02:16:19 TEAM v129: trashgame6o9 as alt
+  L	02:38:35 TEAM: game menus hidden on this alt (shown again only while a crate waits to be opened)
+  L	02:48:51 TEAM QUEST LANE: holding MooncakeButter for the next free station, rolling on
+  L	03:08:25 TEAM QUEST LANE: a quest butter landed but did not count
+  butters	97	new:		BEST	firenoodles	FireNoodlesButter	Snack Run	gated	nil
+  stations waxing	24	models	24	attr	24	Cat Cafe:Mooncake=1 Legendary:Blossom=3 Legendary:Cookie=8 Legendary:Dubai=3 Legendary:Gummy=1 Legendary:Spicy=1 Legendary:Tanghulu=5 Snack Run:TornadoPotato=1 Snack Run:Tteokbokki=1
+  cash	Money=$270.304N	MoneyValue	2.7030446841190805e+32	inc	1.3421491699218754e+27	steady	1.0737193359375004e+27	| derby msg	21 of 24 stations wax Legendary | 302 waxed, 899 helps | share until Jan 08 20:00	| err	nil
