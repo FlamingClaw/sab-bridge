@@ -1,11 +1,9 @@
---id:1798926070698
---to:all
-local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer local T=getgenv().SAB_TEAM or {}
-local a={} for k,v in pairs(LP:GetAttributes()) do if tostring(k):find("Ready") or tostring(k):find("Pass") or tostring(k):find("Golden") or tostring(k):find("Present") or tostring(k):find("Mystery") or tostring(k):find("Pantry") or tostring(k):find("Dice") or tostring(k):find("Floor") or tostring(k):find("WaxStations") or tostring(k):find("Stack") or tostring(k):find("Snow") or tostring(k):find("Advent") or tostring(k):find("Daily") or tostring(k):find("Roll") or tostring(k):find("Group") then a[#a+1]=k.."="..tostring(v) end end table.sort(a)
-local P=require(RS.Modules.PlotInfo)
-local ny=require(RS.Modules.NewYearPassConfig)
-local NX="?" pcall(function() NX=workspace:GetAttribute("NextStartsAt") or RS:GetAttribute("NextStartsAt") or "nil" for _,x in ipairs(game:GetDescendants()) do if x.Name=="AdminAbuseClient" then NX=tostring(x:GetAttribute("NextStartsAt")).." "..x:GetFullName() break end end end)
-local unk={} local SI=require(RS.Modules.SquishyInfo) for n,v in pairs(SI) do if v.rarity=="Diner" or v.rarity=="Snack Run" then unk[#unk+1]=n..":"..tostring(v.waxDuration) end end
-local gok="?" pcall(function() gok=tostring(LP:IsInGroup(431258109)) end)
-print(B.me,"team",tostring(T.VER or T.version or T.ver),"T",os.time(),"stations",P.waxStationCount,"/",P.totalWaxStationCount,"floor5",tostring(P.isFloor5Live()),"NYlive",tostring(ny.isLive(os.time())),"started",tostring(ny.started and ny.started(os.time())),"nextShow",tostring(NX),"inGroup",gok)
-print("ATTR",table.concat(a," ; "))
+--id:1798926101389
+--to:o_oFlame3,trashgame6o9
+local RS=game:GetService("ReplicatedStorage") local LP=game.Players.LocalPlayer
+local function dump(v,d,pre,out) if type(v)=="table" then if d<=0 then out[#out+1]=pre.."={..}" return end local ks={} for k in pairs(v) do ks[#ks+1]=k end table.sort(ks,function(a,b) return tostring(a)<tostring(b) end) for _,k in ipairs(ks) do dump(v[k],d-1,pre.."."..tostring(k),out) end elseif type(v)~="function" then out[#out+1]=pre.."="..tostring(v) end end
+for _,n in ipairs({"NewYearPassConfig","ChristmasPassConfig"}) do local c=require(RS.Modules[n]) local o={} dump(c,3,n,o) local s=table.concat(o," ") print(#s,s:sub(1,n=="NewYearPassConfig" and 6000 or 1200)) end
+local r={} for _,x in ipairs(RS.Remotes:GetChildren()) do if x.Name:find("NewYear") or x.Name:find("Pass") or x.Name:find("Christmas") or x.Name:find("Spark") or x.Name:find("Resol") or x.Name:find("Diner") then r[#r+1]=x.Name..":"..x.ClassName end end print("REMOTES",table.concat(r,","))
+local a={} for k,v in pairs(LP:GetAttributes()) do local s=tostring(k) if s:find("NewYear") or s:find("Pass") or s:find("Cane") or s:find("Spark") or s:find("Snow") or s:find("NY") or s:find("Firework") then a[#a+1]=s.."="..tostring(v) end end table.sort(a) print("ATTR",table.concat(a," "):sub(1,1500))
+local T=getgenv().SAB_TEAM local p={} for k,v in pairs(T.pass) do if type(v)~="table" and type(v)~="function" then p[#p+1]=k.."="..tostring(v) end end print("TPASS",table.concat(p," "))
+for _,k in ipairs({"xpass","cp","xmas","np","snow","santa"}) do if type(T[k])=="table" then local q={} for a,b in pairs(T[k]) do if type(b)~="table" and type(b)~="function" then q[#q+1]=a.."="..tostring(b) end end print("T."..k,table.concat(q," "):sub(1,500)) end end
