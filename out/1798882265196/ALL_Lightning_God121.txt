@@ -1,0 +1,92 @@
+#1798882265196 FlamedYou2 OK in 0.00s
+Q	FlamedYou2	v129	guild	6/6	resets	1798934400	mode	best only: firenoodles (my stack is full of them: 154/150, none waxed here), no campfire |
+ 	shop	daily	
+ 	shop	list	
+ 	derby	flags	
+ 	derby	standings	
+ 	derby	mineK	g=12 h=15216 r=3567 s=1107 x=1476
+ 	derby	points	
+ 	bank	log	
+ 	bank	up	glaze=3 luck=2 money=3 wax=3
+ 	bank	boosts	
+ 	bank	donors	
+ 	asks	rows	
+  event quests	0/0
+
+#1798882265196 Lightning_God121 OK in 0.00s
+Q	Lightning_God121	v129	guild	6/6	resets	1798934400	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
+ 	shop	daily	
+ 	shop	list	
+ 	asks	rows	
+ 	derby	flags	
+ 	derby	standings	
+ 	derby	mineK	g=12 h=15600 r=3495 s=1323 x=1764
+ 	derby	points	
+ 	bank	log	
+ 	bank	up	glaze=3 luck=2 money=3 wax=3
+ 	bank	boosts	
+ 	bank	donors	
+  event quests	0/0
+
+#1798882265196 PINKYSAYSG OK in 0.00s
+Q	PINKYSAYSG	v129	guild	5/6	resets	1798934400	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
+ 	shop	daily	
+ 	shop	list	
+ 	rares	1	id=rareTop left=1 rank=15 rar=Sleepover text=Stack 2 Sleepover butters or rarer 1/2
+ 	asks	rows	
+ 	derby	flags	
+ 	derby	standings	
+ 	derby	mineK	g=12 h=15516 r=3546 s=1332 x=1776
+ 	derby	points	
+ 	bank	log	
+ 	bank	up	glaze=3 luck=2 money=3 wax=3
+ 	bank	boosts	
+ 	bank	donors	
+  event quests	0/0
+
+#1798882265196 Trashgame6o9o OK in 0.00s
+Q	Trashgame6o9o	v129	guild	5/6	resets	1798934400	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
+ 	shop	daily	
+ 	shop	list	
+ 	rares	1	id=rare1 left=1 rank=15 rar=Sleepover text=Stack a Sleepover butter or rarer 0/1
+ 	bank	log	
+ 	bank	up	glaze=3 luck=2 money=3 wax=3
+ 	bank	boosts	
+ 	bank	donors	
+ 	derby	flags	
+ 	derby	standings	
+ 	derby	mineK	h=14400 r=3367 s=1203 x=1604
+ 	derby	points	
+ 	asks	rows	
+  event quests	0/0
+
+#1798882265196 o_oFlame3 OK in 0.00s
+Q	o_oFlame3	v129	guild	6/6	resets	1798934400	mode	rolling, all my stations are busy | Derby waxes 12/12
+ 	shop	daily	
+ 	shop	list	
+ 	bank	log	
+ 	bank	up	glaze=3 luck=2 money=3 wax=3
+ 	bank	boosts	
+ 	bank	donors	
+ 	derby	flags	
+ 	derby	standings	
+ 	derby	mineK	h=19632 r=2667 s=1215 x=1616
+ 	derby	points	
+ 	asks	rows	
+  event quests	0/0
+
+#1798882265196 trashgame6o9 OK in 0.00s
+Q	trashgame6o9	v129	guild	5/6	resets	1798934400	mode	best only: firenoodles (my stack is full of them: 150/150, none waxed here), no campfire |
+ 	shop	daily	
+ 	shop	list	
+ 	rares	1	id=rare5 left=3 rank=14 rar=Cat Cafe text=Stack 5 Cat Cafe butters or rarer 2/5
+ 	asks	rows	
+ 	derby	flags	
+ 	derby	standings	
+ 	derby	mineK	g=12 h=15720 r=3560 s=1230 x=1640
+ 	derby	points	
+ 	bank	log	
+ 	bank	up	glaze=3 luck=2 money=3 wax=3
+ 	bank	boosts	
+ 	bank	donors	
+  event quests	0/0
