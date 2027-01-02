@@ -1,0 +1,47 @@
+#1798894611625 FlamedYou2 OK in 0.00s
+FlamedYou2	alt	min	5.74	done	nil	samples	1279	leg finished	25	helps at finish	0/0/0/25/0	placed	24	headstart	2	no	22	dur hs	0(0)	dur no	215(10)
+help delay	h1 3.9s h2 7.0s h3 15.5s	left0	518 518 654 654 654 654 654 654 654 654 654 654 654 654 654 654 655 655 655 700 884 1036 1309 1309
+idle stations avg	1.56	gaps n	25	avg	20.7	median	11.7	max	141	rolls/min	35.9	helps given/min	11.8	waits	0	backlog avg	2.71
+ACT	pulling the lever for a quest... 63% ; helping a wax... 9% ; waxing... 5% ; buying... 4% ; -no result on pad (auto-roll  1% ; collecting money... 1% ; -target on pad but Buy is off 1% ; -confirming Cookie Butter (0. 1% ; -rolled Mozzarella Butter [My 1%
+IDLE	pulling the lever for a quest... 58% ; helping a wax... 8% ; buying... 5% ; held CookieButter|waxing... 3% ; held GummyButter|waxing... 2% ; -target on pad but Buy is off 1% ; -confirming Cookie Butter (0. 1%
+worn	Huge StarWhale, Huge Elephant, Huge PolarBear	| wax team	wax	| HS attr	nil	nil
+
+#1798894611625 Lightning_God121 OK in 0.00s
+Lightning_God121	alt	min	5.76	done	nil	samples	1286	leg finished	29	helps at finish	0/0/0/29/0	placed	28	headstart	6	no	22	dur hs	217(3)	dur no	216(5)
+help delay	h1 2.4s h2 4.5s h3 8.4s	left0	517 518 518 518 518 518 654 654 654 654 654 654 654 654 654 654 654 654 654 655 655 655 655 655 699 1309 1309 1767
+idle stations avg	0.94	gaps n	28	avg	11.3	median	10.5	max	30	rolls/min	35.4	helps given/min	12.5	waits	0	backlog avg	2.78
+ACT	pulling the lever for a quest... 61% ; -0 free stations (24/24 busy) 9% ; helping a wax... 9% ; waxing... 6% ; buying... 3% ; -confirming Cookie Butter (0. 1% ; -target on pad but Buy is off 1% ; collecting money... 1% ; -no result on pad (auto-roll  1%
+IDLE	pulling the lever for a quest... 51% ; helping a wax... 9% ; buying... 6% ; held CookieButter|waxing... 4% ; -0 free stations (24/24 busy) 4% ; -confirming Cookie Butter (0. 3% ; held TanghuluButter|waxing... 2%
+worn	Huge StarWhale, Huge Elephant, Huge PolarBear	| wax team	wax	| HS attr	nil	nil
+
+#1798894611625 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	alt	min	5.76	done	nil	samples	1285	leg finished	27	helps at finish	0/0/0/27/0	placed	26	headstart	5	no	21	dur hs	216(1)	dur no	216(7)
+help delay	h1 4.2s h2 8.2s h3 12.6s	left0	518 518 518 518 518 654 654 654 654 654 654 654 654 654 654 654 654 654 654 654 654 655 1036 1036 1037 1310
+idle stations avg	0.76	gaps n	26	avg	8.7	median	7.7	max	20	rolls/min	35.9	helps given/min	12.5	waits	0	backlog avg	2.60
+ACT	pulling the lever for a quest... 63% ; helping a wax... 10% ; -0 free stations (24/24 busy) 8% ; waxing... 5% ; buying... 3% ; collecting money... 1% ; -confirming Cookie Butter (0. 1% ; -confirming Blossom Butter (0 1% ; -target on pad but Buy is off 1%
+IDLE	pulling the lever for a quest... 54% ; helping a wax... 10% ; -0 free stations (24/24 busy) 5% ; buying... 4% ; held CookieButter|waxing... 3% ; held SpicyButter|waxing... 2% ; held TanghuluButter|waxing... 2%
+worn	Huge Goldfish, Huge StarWhale, Huge PolarBear	| wax team	wax	| HS attr	nil	nil
+
+#1798894611625 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	alt	min	5.76	done	nil	samples	1289	leg finished	27	helps at finish	0/0/0/27/0	placed	27	headstart	7	no	20	dur hs	214(3)	dur no	214(6)
+help delay	h1 2.4s h2 5.1s h3 9.6s	left0	518 518 518 518 518 518 518 654 654 654 654 654 654 654 654 654 654 654 654 654 655 655 655 655 1309 1309 1309
+idle stations avg	0.87	gaps n	27	avg	11.2	median	8.9	max	30	rolls/min	36.8	helps given/min	11.1	waits	0	backlog avg	2.79
+ACT	pulling the lever for a quest... 64% ; helping a wax... 8% ; -0 free stations (24/24 busy) 8% ; waxing... 6% ; buying... 3% ; -target on pad but Buy is off 1% ; -no result on pad (auto-roll  1% ; -confirming Cookie Butter (0. 1% ; -confirming Tanghulu Butter ( 1%
+IDLE	pulling the lever for a quest... 49% ; helping a wax... 9% ; buying... 6% ; held SpicyButter|waxing... 4% ; held TanghuluButter|waxing... 3% ; held CookieButter|waxing... 3% ; -target on pad but Buy is off 2%
+worn	Huge StarWhale, Huge Swan, Huge PolarBear	| wax team	wax	| HS attr	nil	nil
+
+#1798894611625 o_oFlame3 OK in 0.00s
+o_oFlame3	main	min	5.76	done	nil	samples	1279	leg finished	16	helps at finish	0/0/0/16/0	placed	17	headstart	15	no	2	dur hs	133(8)	dur no	0(0)
+help delay	h1 2.8s h2 3.7s h3 4.3s	left0	326 327 327 327 327 327 327 327 327 327 327 327 327 327 328 653 654
+idle stations avg	1.04	gaps n	17	avg	11.4	median	8.5	max	57	rolls/min	31.9	helps given/min	15.6	waits	1	backlog avg	2.81
+ACT	-0 free stations (24/24 busy) 25% ; helping a wax... 12% ; -rolled Mozzarella Butter [My 5% ; waxing... 4% ; -no result on pad (auto-roll  3% ; -target on pad but Buy is off 3% ; buying... 3% ; -on pad: Mozzarella Butter [M 2% ; -rolled Cookie Butter [Legend 2%
+IDLE	helping a wax... 12% ; -rolled Mozzarella Butter [My 6% ; -target on pad but Buy is off 6% ; buying... 5% ; -no result on pad (auto-roll  4% ; -0 free stations (24/24 busy) 4% ; -on pad: Mozzarella Butter [M 3%
+worn	Huge Capybara, Huge Kangaroo, Huge Eagle, Huge Snail, Huge StarWhale, Huge Capybara	| wax team	wax	| HS attr	nil	nil
+
+#1798894611625 trashgame6o9 OK in 0.00s
+trashgame6o9	alt	min	5.79	done	nil	samples	1289	leg finished	26	helps at finish	0/0/0/26/0	placed	30	headstart	8	no	22	dur hs	216(3)	dur no	216(7)
+help delay	h1 3.4s h2 5.2s h3 7.6s	left0	518 518 518 518 518 518 518 518 654 654 654 654 654 654 654 654 654 654 654 654 654 654 655 655 655 1037 1309 1309 1309 1309
+idle stations avg	1.09	gaps n	30	avg	12.6	median	9.7	max	48	rolls/min	34.0	helps given/min	12.4	waits	0	backlog avg	2.95
+ACT	pulling the lever for a quest... 60% ; helping a wax... 10% ; -0 free stations (24/24 busy) 7% ; waxing... 6% ; buying... 4% ; -confirming Cookie Butter (0. 1% ; collecting money... 1% ; -target on pad but Buy is off 1% ; -no result on pad (auto-roll  1%
+IDLE	pulling the lever for a quest... 54% ; helping a wax... 8% ; buying... 6% ; held CookieButter|waxing... 3% ; -0 free stations (24/24 busy) 2% ; held BlossomButter|waxing... 2% ; -confirming Cookie Butter (0. 2%
+worn	Huge StarWhale, Huge Swan, Huge PolarBear	| wax team	wax	| HS attr	nil	nil
