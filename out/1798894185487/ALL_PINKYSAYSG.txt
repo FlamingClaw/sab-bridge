@@ -1,0 +1,41 @@
+#1798894185487 FlamedYou2 OK in 0.00s
+FlamedYou2	01-02 06:49:49	v129	role	alt	AR	false	stop	Snack Run	paused	nil	rspd	0	upulls	0	dp	10070	hu	31	share	true	on	true	wax	23	free	0	full	true	best	firenoodles
+  rules	
+  targets	popit,pecanpie,tanghulu,blossom,nutcracker,witchypumpkin,blackkitten,christmastree,gummy,sugarplum,gingerbreadcake,cookie,gingerbreadcookie,spicy,dubai,christmasparty,strawberrysanta,turkey,gingerbreadhouse,keyboard
+  log n	41	first	02:18:49 TEAM v129: FlamedYou2 as alt	last	06:39:47 TEAM: no free station here - passed FireNoodlesButt
+  stuck	0	
+
+#1798894185487 Lightning_God121 OK in 0.00s
+Lightning_God121	01-02 06:49:49	v129	role	alt	AR	false	stop	Snack Run	paused	nil	rspd	0.6	upulls	0	dp	10003	hu	0	share	true	on	true	wax	23	free	0	full	true	best	firenoodles
+  rules	
+  targets	popit,strawberrysanta,tanghulu,blossom,nutcracker,witchypumpkin,blackkitten,christmastree,gummy,spicy,dubai,sugarplum,gingerbreadcake,cookie,pecanpie,gingerbreadcookie,christmasparty,turkey,gingerbreadhouse,keyboard
+  log n	8	first	02:16:12 TEAM v129: Lightning_God121 as alt	last	04:09:13 TEAM: game menus hidden on this alt (shown again on
+  stuck	0	
+
+#1798894185487 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	01-02 06:49:48	v129	role	alt	AR	false	stop	Snack Run	paused	nil	rspd	0.6	upulls	0	dp	10052	hu	9	share	true	on	true	wax	22	free	0	full	true	best	firenoodles
+  rules	
+  targets	popit,pecanpie,tanghulu,blossom,nutcracker,witchypumpkin,blackkitten,turkey,gummy,spicy,dubai,sugarplum,gingerbreadcake,cookie,gingerbreadcookie,christmasparty,strawberrysanta,christmastree,gingerbreadhouse,keyboard
+  log n	10	first	02:16:24 TEAM v129: PINKYSAYSG as alt	last	03:47:13 TEAM QUEST LANE: rare quest done - about 2982 Derby
+  stuck	0	
+
+#1798894185487 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	01-02 06:49:49	v129	role	alt	AR	false	stop	Snack Run	paused	nil	rspd	0.6	upulls	0	dp	9888	hu	1	share	true	on	true	wax	24	free	0	full	true	best	firenoodles
+  rules	
+  targets	popit,pecanpie,nutcracker,gingerbreadcookie,blackkitten,turkey,sugarplum,gingerbreadcake,strawberrysanta,christmastree,christmasparty,witchypumpkin,gingerbreadhouse,keyboard
+  log n	10	first	02:21:27 TEAM v129: Trashgame6o9o as alt	last	06:18:20 TEAM QUEST LANE: rare quest done - about 1491 Derby
+  stuck	0	
+
+#1798894185487 o_oFlame3 OK in 0.00s
+o_oFlame3	01-02 06:49:50	v129	role	main	AR	true	stop	Snack Run	paused	nil	rspd	0.6	upulls	304	dp	0	hu	0	share	true	on	true	wax	24	free	0	full	nil	best	firenoodles
+  rules	adv:;butters:DubaiButter,GummyButter,BlossomButter,TanghuluButter,CookieButter,SpicyButter
+  targets	popit,strawberrysanta,nutcracker,gingerbreadcookie,blackkitten,turkey,sugarplum,gingerbreadcake,pecanpie,christmastree,christmasparty,witchypumpkin,gingerbreadhouse,keyboard
+  log n	80	first	05:36:24 TEAM: Auto Roll was stuck (pad: SpicyButter) - pull	last	06:49:47 TEAM: Auto Roll was stuck (pad: TanghuluButter) - p
+  stuck	75	17 pad: CookieButter; 15 pad: TanghuluButter; 15 pad: SpicyButter; 12 pad: BlossomButter; 7 pad: GummyButter; 5 pad: DubaiButter; 3 stopped; 1 pad: FireNoodlesButter
+
+#1798894185487 trashgame6o9 OK in 0.00s
+trashgame6o9	01-02 06:49:50	v129	role	alt	AR	false	stop	Snack Run	paused	nil	rspd	0.6	upulls	0	dp	9848	hu	3	share	true	on	true	wax	22	free	0	full	true	best	firenoodles
+  rules	
+  targets	popit,strawberrysanta,tanghulu,blossom,nutcracker,gingerbreadcookie,blackkitten,christmastree,gummy,spicy,dubai,sugarplum,gingerbreadcake,cookie,pecanpie,witchypumpkin,christmasparty,turkey,gingerbreadhouse,keyboard
+  log n	13	first	02:16:19 TEAM v129: trashgame6o9 as alt	last	04:20:14 TEAM QUEST LANE: rare quest done - about 7246 Derby
+  stuck	0	
