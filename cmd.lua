@@ -1,6 +1,11 @@
---id:1798882265196
+--id:1798882279541
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local S,T=getgenv().SAB,getgenv().SAB_TEAM local C=T.clan
-print("Q",B.me,"v"..tostring(T.version),"guild",tostring(C.done).."/"..tostring(C.n),"resets",tostring(C.resetsAt),"mode",tostring(T.mode):sub(1,90))
-for a,b in pairs(C) do if type(b)=="table" then for i,q in pairs(b) do if type(q)=="table" then local o={} for k,x in pairs(q) do if type(x)~="table" and type(x)~="function" then o[#o+1]=tostring(k).."="..tostring(x):sub(1,40) end end table.sort(o) print(" ",tostring(a),tostring(i),table.concat(o," "):sub(1,200)) end end end end
-local n,k=0,0 for _,e in ipairs(S.QX and S.QX.events or {}) do for _,q in ipairs(type(e.st)=="table" and e.st.quests or {}) do n=n+1 if q.done then k=k+1 end end end print("  event quests",k.."/"..n)
+local T=getgenv().SAB_TEAM
+print("##",B.me,os.date("%H:%M:%S"),"memReal",getgenv().SAB.PF.memReal)
+if T.role=="main" then
+ for _,a in ipairs({"o_oFlame3","FlamedYou2","Lightning_God121","trashgame6o9","PINKYSAYSG","Trashgame6o9o"}) do
+  local c=readfile("SAB/stats/"..a..".csv") local p,n=nil,0 print("stat",a)
+  for l in c:gmatch("[^\n]+") do local t=tonumber(l:match("^(%d+)")) if t then if p and t>1798560000 and (t-p>660 or t-p<560) then print("  gap",os.date("%m-%d %H:%M:%S",p),os.date("%m-%d %H:%M:%S",t),t-p) end p=t end end
+ end
+ print(readfile("SAB/closer/look.txt"))
+end
