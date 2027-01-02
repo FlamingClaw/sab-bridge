@@ -1,0 +1,53 @@
+#1798926116252 FlamedYou2 OK in 0.00s
+FlamedYou2	15:42:00	D/min 09:30-12:30	218	13:00-15:00	157	15:00-end	146	15:20-end	157	end	15:40	169439	nowmine	169704
+   	GrilledCheeseButter	9955	OnDeck=true,PourFull=true,PourEnd=1798936075.4000134,HasSquishy=true,PourLong=true
+   	BananaSplitButter	5635	OnDeck=true,PourFull=true,HasSquishy=true,PourEnd=1798931755.8023324,PourLong=true
+   	BananaSplitButter	5735	OnDeck=true,PourFull=true,PourEnd=1798931855.9213138,HasSquishy=true,PourLong=true
+  EV	40	0	
+  LG	6	15:39:52 ROLL BananaSplitButter [Diner] = TARGET | 15:39:54 BOUGHT Banana Split Butter for $2.44N via zap | 15:39:55 WAXED Banana Split Butter #563 at 14 via zap | 15:41:14 ROLL BananaSplitButter [Diner] = TARGET | 15:41:16 BOUGHT Banana Split Butter for $2.44N via zap | 15:41:17 WAXED Banana Split Butter #567 at 18 via zap
+  IXneed		IXon	function: 0x096788ac9bcad9fa	BestMissDiner	false	false
+  SPR	38	58	13Ban 29Gri 39Gri 43Gri 50Gri
+
+#1798926116252 Lightning_God121 OK in 0.00s
+Lightning_God121	15:42:00	D/min 09:30-12:30	222	13:00-15:00	162	15:00-end	154	15:20-end	156	end	15:40	174129	nowmine	174367
+   	PancakeStackButter	6289	PourFull=true,PourEnd=1798932409.6912477,HasSquishy=true,PourLong=true
+   	BananaSplitButter	4414	OnDeck=true,PourFull=true,PourEnd=1798930534.8918362,HasSquishy=true,PourLong=true
+  EV	40	6	15:41:34 Roll(PancakeStackButter,Diner) | 15:41:34 Init(PancakeStackButter) | 15:41:54 Roll(PancakeStackButter,Diner) | 15:41:54 Init(PancakeStackButter) | 15:41:58 Roll(PancakeStackButter,Diner) | 15:41:58 Init(PancakeStackButter)
+  LG	3	15:39:00 ROLL BananaSplitButter [Diner] = TARGET | 15:39:02 BOUGHT Banana Split Butter for $2.44N via hold | 15:39:03 WAXED Banana Split Butter #656 at 15 via zap
+  IXneed		IXon	function: 0x8aa1cb8a4b1ce5a5	BestMissDiner	false	false
+  SPR	37	59	11Pan 23Sou 33Pan 41Gri 46Sma 53Pan 57Pan
+
+#1798926116252 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	15:42:00	D/min 09:30-12:30	219	13:00-15:00	159	15:00-end	147	15:20-end	158	end	15:41	170924	nowmine	171249
+   	PancakeStackButter	4330	OnDeck=true,PourFull=true,PourEnd=1798930450.082889,HasSquishy=true,PourLong=true
+  EV	40	2	15:41:59 Roll(PancakeStackButter,Diner) | 15:41:59 Init(PancakeStackButter)
+  LG	0	
+  IXneed		IXon	function: 0x65d6202c2913c988	BestMissDiner	false	false
+  SPR	28	59	58Pan
+
+#1798926116252 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	15:42:00	D/min 09:30-12:30	223	13:00-15:00	166	15:00-end	157	15:20-end	169	end	15:40	173382	nowmine	173658
+  EV	40	4	15:41:25 Roll(PancakeStackButter,Diner) | 15:41:25 Init(PancakeStackButter) | 15:41:28 Roll(SoufflePancakeButter,Divine) | 15:41:28 Init(SoufflePancakeButter)
+  LG	0	
+  IXneed		IXon	function: 0x8ec98cabe129d9d8	BestMissDiner	false	false
+  SPR	31	59	16Sma 25Pan 27Sou
+
+#1798926116252 o_oFlame3 OK in 0.00s
+o_oFlame3	15:41:59	D/min 09:30-12:30	258	13:00-15:00	167	15:00-end	156	15:20-end	157	end	15:40	199245	nowmine	199845
+   	BananaSplitButter	1067	PourFull=true,PourEnd=1798927186.5458348,HasSquishy=true,PourLong=true
+   	PancakeStackButter	2579	OnDeck=true,PourFull=true,PourEnd=1798928698.9217677,HasSquishy=true,PourLong=true
+   	BananaSplitButter	9832	OnDeck=true,PourFull=true,HasSquishy=true,PourEnd=1798935951.6939907,PourLong=true
+   	BananaSplitButter	10061	OnDeck=true,PourFull=true,PourEnd=1798936180.9458418,HasSquishy=true,PourLong=true
+  EV	40	9	15:41:38 Init(PancakeStackButter) | 15:41:43 Roll(PancakeStackButter,Diner) | 15:41:43 Init(PancakeStackButter) | 15:41:55 Roll(PancakeStackButter,Diner) | 15:41:55 Init(PancakeStackButter) | 15:41:58 Roll(SoufflePancakeButter,Divine) | 15:41:58 Init(SoufflePancakeButter)
+  LG	3	15:40:52 ROLL BananaSplitButter [Diner] = TARGET | 15:40:55 BOUGHT Banana Split Butter for $2.44N via zap | 15:40:56 WAXED Banana Split Butter #402 at 21 via zap
+  IXneed		IXon	function: 0x9e6f5d07516144f5	BestMissDiner	false	false
+  SPR	34	59	5Pan 13Pan 27Pan 37Pan 43Pan 55Pan 58Sou
+  	Triceratops value=0.2,kind=socialHeadStart	Eagle value=1,kind=newFind	Snail value=0.2,kind=longWax	Swan value=0.2,kind=socialIncome	Goldfish value=2,kind=socialLuck	HugeMult	nil	LongWax	3600
+
+#1798926116252 trashgame6o9 OK in 0.00s
+trashgame6o9	15:41:59	D/min 09:30-12:30	226	13:00-15:00	158	15:00-end	156	15:20-end	152	end	15:40	173659	nowmine	173877
+   	BananaSplitButter	4483	OnDeck=true,PourFull=true,PourEnd=1798930602.9952464,HasSquishy=true,PourLong=true
+  EV	40	2	15:41:50 Roll(PancakeStackButter,Diner) | 15:41:50 Init(PancakeStackButter)
+  LG	3	15:40:07 ROLL BananaSplitButter [Diner] = TARGET | 15:40:09 BOUGHT Banana Split Butter for $2.44N via zap | 15:40:10 WAXED Banana Split Butter #634 at 10 via zap
+  IXneed		IXon	function: 0x25167bf87a068600	BestMissDiner	false	false
+  SPR	30	59	49Pan
