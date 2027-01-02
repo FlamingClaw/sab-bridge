@@ -1,0 +1,69 @@
+#1798925693340 FlamedYou2 OK in 0.00s
+FlamedYou2	alt	15:34:57	ver	129	BEST	bananasplit	place	1525
+  AT	AtOwnRoller=false AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Diner BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=1.2703437080107576e+33 BoardValueStackIncome=1.2736206054687501e+28 DailyBoostMult=2 DoubleSpeedOff=false Edit
+  AT	StackUnlockAt=5 EditStackUnlocked=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 IncomePerSecond=2.235522567749024e+28 LimitedRerollReady=false LuckPercent=100 LuckRange=11|17 MoneyMult=7 MoneyMultLevel=3 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeU
+  AT	p=0 PetIncomeMult=1 PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetRollSpeed=0.6 PetSocialWax=0 PetWaxSpeed=0.2625 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=1.788418054199219e+28 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=41400 WaxStati
+  AT	ons=24 WaxingCount=21
+  DW n	20	base	12	live	19	tier	1	helped	1586	on	true	share	true	msg	19 of 20 stations wax Legendary | 542 waxed, 1586 helps | share until Jan 08 20:00
+  FX idle	10	extra	8	short	true	free	2/3	fill	14	150	glazed	55	full	false	upS	10038	pulls	40
+  ST	BlossomButterx2 CookieButterx6 DubaiButterx1 EMPTYx3 FireNoodlesButterx1 GrilledCheeseButterx1 GummyButterx2 TanghuluButterx8
+  STAT	nil
+
+#1798925693340 Lightning_God121 OK in 0.00s
+Lightning_God121	alt	15:34:58	ver	129	BEST	bananasplit	place	1525
+  AT	AtOwnRoller=true AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Diner BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.541798555353937e+32 BoardValueStackIncome=2.1771240234375003e+27 DailyBoostMult=2 DoubleSpeedOff=false EditSt
+  AT	ackUnlockAt=5 EditStackUnlocked=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 IncomePerSecond=3.821396942138672e+27 LimitedRerollReady=false LuckPercent=100 LuckRange=11|17 MoneyMult=2 MoneyMultLevel=1 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=
+  AT	0 PetIncomeMult=1 PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetRollSpeed=0.6 PetSocialWax=0 PetWaxSpeed=0.2625 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=3.057117553710938e+27 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=41400 WaxStation
+  AT	s=24 WaxingCount=21
+  DW n	21	base	12	live	19	tier	1	helped	1879	on	true	share	true	msg	19 of 21 stations wax Legendary | 646 waxed, 1879 helps | share until Jan 08 20:00
+  FX idle	11	extra	9	short	true	free	2/3	fill	9	150	glazed	42	full	false	upS	10034	pulls	24
+  ST	CookieButterx8 DubaiButterx1 EMPTYx3 GummyButterx3 PancakeStackButterx1 SpicyButterx4 TanghuluButterx4
+  STAT	nil
+
+#1798925693340 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	alt	15:34:57	ver	129	BEST	bananasplit	place	1525
+  AT	AtOwnRoller=false AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Diner BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.2276293543656317e+32 BoardValueStackIncome=1.8316650390625004e+27 DailyBoostMult=2 DoubleSpeedOff=false Edit
+  AT	StackUnlockAt=5 EditStackUnlocked=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 IncomePerSecond=3.2150300598144535e+27 LimitedRerollReady=false LuckPercent=100 LuckRange=11|17 MoneyMult=2 MoneyMultLevel=1 PetExtraRolls=0 PetGlazeBonus=0 PetGlaze
+  AT	Up=0 PetIncomeMult=1 PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetRollSpeed=0.6 PetSocialWax=0 PetWaxSpeed=0.2625 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=2.5720240478515625e+27 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStat
+  AT	ions=24 WaxingCount=7
+  DW n	22	base	12	live	7	tier	1	helped	1398	on	true	share	true	msg	7 of 22 stations wax Legendary | 482 waxed, 1398 helps | share until Jan 08 20:00
+  FX idle	12	extra	10	short	true	free	2/17	fill	5	150	glazed	31	full	false	upS	10021	pulls	75
+  ST	BlossomButterx2 CookieButterx2 DubaiButterx2 EMPTYx17 GummyButterx1
+  STAT	nil
+
+#1798925693340 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	alt	15:34:57	ver	129	BEST	bananasplit	place	1525
+  AT	AtOwnRoller=true AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Diner BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=1.6148686208551336e+32 BoardValueStackIncome=1.0434977213541668e+27 DailyBoostMult=2 DoubleSpeedOff=false EditS
+  AT	tackUnlockAt=5 EditStackUnlocked=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 IncomePerSecond=1.8471214040120443e+27 LimitedRerollReady=false LuckPercent=100 LuckRange=11|17 MoneyMult=1 MoneyMultLevel=0 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeU
+  AT	p=0 PetIncomeMult=1 PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetRollSpeed=0 PetSocialWax=0 PetWaxSpeed=0 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=1.4776971232096356e+27 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations=24 
+  AT	WaxingCount=21
+  DW n	22	base	12	live	21	tier	1	helped	1925	on	true	share	true	msg	21 of 22 stations wax Legendary | 659 waxed, 1925 helps | share until Jan 08 20:00
+  FX idle	12	extra	10	short	true	free	2/3	fill	7	150	glazed	40	full	false	upS	10027	pulls	26
+  ST	BlossomButterx4 CookieButterx9 DubaiButterx1 EMPTYx3 GummyButterx1 SpicyButterx2 TanghuluButterx4
+  STAT	nil
+
+#1798925693340 o_oFlame3 OK in 0.00s
+o_oFlame3	main	15:34:56	ver	129	BEST	bananasplit	place	1525
+RNG	Common:44/nil/4 Rare:25/nil/5 Epic:15/nil/6 Legendary:10/nil/6 Mythic:5/nil/7 Celestial:1/nil/5 Divine:0.5/nil/5 Dream:0.25/0.417/5 Sugar Rush:0.125/0.363/5 Picnic:0.0625/0.328/5 Night Market:0.03125/0.303/5 Bakery:0.015625/0.286/5 Carnival:0.0078125/0.274/5 Cat Cafe:0.00390625/0.265/5 Sleepover:0.001953125/0.258/5 Snack Run:0.0009765625/0.253/5 Diner:0.00048828125/0.249/5
+DINER	PancakeStackButter inc 1.22e+26 price 1.22e+30 wax 41400; GrilledCheeseButter inc 3.05e+25 price 3.05e+29 wax 41400; SmashCheeseburgerButter inc 6.1e+25 price 6.1e+29 wax 41400; BananaSplitButter inc 2.44e+26 price 2.44e+30 wax 41400; CherryPieButter inc 1.53e+25 price 1.53e+29 wax 41400
+GLZ	Golden x1.5 0.003 ; Brûlée x2.5 0.0002 ; Matcha x1.5 nil ; Choco x2 0.0005
+SHARE	alt=12 main=10 altfull=24 mainfull=12 until=1799460000 FlamedYou2full=20 by=Trashgame6o9o
+  AT	AtOwnRoller=false AutoRoll=true AutoRollFree=false AutoRollOn=true AutoRollPaused=Auto Roll stopped: you p AutoRollRules=adv:;butters:DubaiButter AutoRollStop=Diner BoardPlaceMoney=132 BoardPlaceStackIncome=147 BoardValueMoney=7.686144918932931e+34 BoardValueStackIncome
+  AT	=7.401885986328145e+29 DailyBoostMult=2 DoubleSpeedOff=false EditStackUnlockAt=5 EditStackUnlocked=true FastWax=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 IncomePerSecond=2.9252179399108966e+30 LimitedRerollReady=false LuckPercent=100 LuckRan
+  AT	ge=15|17 MoneyMult=50 MoneyMultLevel=7 PetExtraRolls=4 PetGlazeBonus=0 PetGlazeUp=0 PetIncomeMult=1.6 PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetRollSpeed=0.6 PetSocialWax=0 PetWaxSpeed=0 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=2.34017
+  AT	43519287175e+30 SuperFastWax=true WaxHelpOff=false WaxHelpWasOff=false WaxLongest=41400 WaxStations=24 WaxingCount=3
+  DW n	18	base	10	live	2	tier	1	helped	1053	on	true	share	true	msg	2 of 18 stations wax Legendary | 358 waxed, 1053 helps | share until Jan 08 20:00
+  FX idle	13	extra	8	short	true	free	5/21	fill	39	150	glazed	127	full	nil	upS	10032	pulls	102
+  ST	BananaSplitButterx1 DubaiButterx1 EMPTYx21 TanghuluButterx1
+  STAT	PourFull=true,PourEnd=1798927725.754,PourOwner=471277440,PourId=ea97db75e34e,HasSquishy=true,Helpers=8024437793,802,Unlocked=true,PourLong=true
+
+#1798925693340 trashgame6o9 OK in 0.00s
+trashgame6o9	alt	15:34:57	ver	129	BEST	bananasplit	place	1525
+  AT	AtOwnRoller=false AutoRoll=false AutoRollFree=true AutoRollOn=false AutoRollRules= AutoRollStop=Diner BoardPlaceMoney=0 BoardPlaceStackIncome=0 BoardValueMoney=3.9005712124059085e+32 BoardValueStackIncome=3.7274169921875006e+27 DailyBoostMult=2 DoubleSpeedOff=false Edit
+  AT	StackUnlockAt=5 EditStackUnlocked=true GuildUpGlaze=0.03 GuildUpLuck=8 GuildUpMoney=0.06 GuildUpWax=0.06 IncomePerSecond=6.5979940032959e+27 LimitedRerollReady=false LuckPercent=100 LuckRange=11|17 MoneyMult=2 MoneyMultLevel=1 PetExtraRolls=0 PetGlazeBonus=0 PetGlazeUp=
+  AT	0 PetIncomeMult=1 PetLongWax=0 PetOfflineMult=1 PetPriceMult=1 PetRollSpeed=0.6 PetSocialWax=0 PetWaxSpeed=0.2625 StackCapacity=150 StackMode=Tower StackPacks=10 SteadyIncomePerSecond=5.278395202636719e+27 WaxHelpOff=false WaxHelpWasOff=false WaxLongest=1875 WaxStations
+  AT	=24 WaxingCount=18
+  DW n	22	base	12	live	18	tier	1	helped	1773	on	true	share	true	msg	18 of 22 stations wax Legendary | 609 waxed, 1773 helps | share until Jan 08 20:00
+  FX idle	12	extra	10	short	true	free	2/6	fill	14	150	glazed	49	full	false	upS	10025	pulls	49
+  ST	BlossomButterx1 CookieButterx5 DubaiButterx3 EMPTYx6 GummyButterx1 SpicyButterx5 TanghuluButterx3
+  STAT	nil
