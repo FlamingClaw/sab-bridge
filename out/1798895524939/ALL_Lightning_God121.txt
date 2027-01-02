@@ -1,0 +1,27 @@
+#1798895524939 FlamedYou2 OK in 0.00s
+FlamedYou2	done	true
+FlamedYou2 07:07:31 rolls 145 = 36.2/min bought 16 | Celestial 9%, Divine 3%, Dream 4%, Epic 11%, Legendary 26%, Mythic 37%, Picnic 1%, Rare 2%, Snack Run 3%, Sugar Rush 3%, crate 1%
+
+#1798895524939 Lightning_God121 OK in 0.00s
+Lightning_God121	done	true
+Lightning_God121 07:07:31 rolls 139 = 34.7/min bought 20 | Bakery 1%, Celestial 14%, Divine 4%, Dream 6%, Epic 8%, Legendary 27%, Mythic 27%, Picnic 1%, Rare 2%, Snack Run 6%, Sugar Rush 1%, crate 1%
+
+#1798895524939 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	done	true
+PINKYSAYSG 07:07:31 rolls 148 = 37.0/min bought 18 | Celestial 8%, Divine 9%, Dream 3%, Epic 6%, Legendary 27%, Mythic 38%, Night Market 1%, Picnic 1%, Rare 1%, Snack Run 3%, Sugar Rush 1%, crate 1%
+
+#1798895524939 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	done	true
+Trashgame6o9o 07:07:31 rolls 142 = 35.5/min bought 20 | Celestial 10%, Divine 7%, Dream 3%, Epic 8%, Legendary 30%, Mythic 36%, Picnic 1%, Sleepover 1%, Snack Run 2%, Sugar Rush 1%, crate 1%
+
+#1798895524939 o_oFlame3 OK in 0.00s
+o_oFlame3	done	true
+o_oFlame3 07:07:31 rolls 93 = 23.2/min bought 18 | Celestial 16%, Divine 6%, Dream 3%, Epic 3%, Legendary 25%, Mythic 38%, Picnic 1%, Rare 1%, Snack Run 2%, Sugar Rush 2%, crate 2%
+   pause -> next roll: bought n=18 avg 3.6s max 9.6s total 64s | roll -> pause 1.35s
+   pause -> next roll: not bought, no station n=5 avg 5.9s max 7.6s total 29s | roll -> pause 1.31s
+   unstick pulls 5 in 240s
+   Blossom f2 1.0b; FireNoodles f2 1.1b; Dubai f1 1.0b; Cookie f1 3.1b; Tanghulu f2 1.1b; Cookie f1 0.9b; Spicy f0 5.6; Cookie f0 7.6; Cookie f1 1.9b; Cookie f1 3.2b; Cookie f0 5.3; Cookie f0 6.7b; Tanghulu f0 4.5; Dubai f1 3.8b; 
+
+#1798895524939 trashgame6o9 OK in 0.00s
+trashgame6o9	done	true
+trashgame6o9 07:07:31 rolls 143 = 35.7/min bought 19 | Celestial 16%, Divine 4%, Dream 3%, Epic 8%, Legendary 30%, Mythic 33%, Picnic 1%, Snack Run 1%, Sugar Rush 1%, crate 1%
