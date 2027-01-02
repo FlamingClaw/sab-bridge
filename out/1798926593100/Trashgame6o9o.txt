@@ -1,0 +1,160 @@
+#1798926593100 Trashgame6o9o OK in 0.13s
+NewYearPassAction	RemoteFunction
+true	table	nil
+  	bonus	false
+  	bonusPoints	100
+  	bonusQuests	4
+  	bonusReady	false
+  	claimed.free	{}
+  	claimed.premium	{}
+  	extra.claimed	0
+  	extra.prize.count	1
+  	extra.prize.kind	goldenpull
+  	extra.progress	0
+  	extra.waiting	0
+  	live	false
+  	pass	false
+  	points	0
+  	quests.1.claimed	false
+  	quests.1.done	false
+  	quests.1.goal	25
+  	quests.1.how	Your plot's collector fills with cash over time. Walk onto the green Collect pad
+  	quests.1.id	collect25
+  	quests.1.kind	collect
+  	quests.1.points	110
+  	quests.1.progress	0
+  	quests.1.text	Collect your cash 25 times
+  	quests.2.claimed	false
+  	quests.2.done	false
+  	quests.2.goal	6
+  	quests.2.how	Put a butter on a wax station on your plot. When its wax finishes drying, it cou
+  	quests.2.id	stack6
+  	quests.2.kind	stack
+  	quests.2.points	110
+  	quests.2.progress	0
+  	quests.2.text	Wax 6 butters
+  	quests.3.claimed	false
+  	quests.3.done	false
+  	quests.3.goal	3
+  	quests.3.how	Walk up to another player's wax station while their butter is waxing and press H
+  	quests.3.id	help3
+  	quests.3.kind	help
+  	quests.3.points	130
+  	quests.3.progress	0
+  	quests.3.text	Help 3 players' wax
+  	quests.4.claimed	false
+  	quests.4.done	false
+  	quests.4.goal	25
+  	quests.4.how	Pull the lever on your plot to roll a new butter.
+  	quests.4.id	pull25
+  	quests.4.kind	pull
+  	quests.4.points	70
+  	quests.4.progress	0
+  	quests.4.text	Pull the lever 25 times
+  	quests.5.claimed	false
+  	quests.5.done	false
+  	quests.5.goal	2
+  	quests.5.how	Roll and buy Epic (or rarer) butters, then wax them on wax stations.
+  	quests.5.id	epic2
+  	quests.5.kind	rare
+  	quests.5.points	130
+  	quests.5.progress	0
+  	quests.5.text	Wax 2 Epic or better butters
+  	rank	0
+  	resetsAt	1798934400
+XMAS	RemoteFunction
+  	bonus	true
+  	bonusPoints	100
+  	bonusQuests	4
+  	bonusReady	false
+  	claimed.free.1	true
+  	claimed.free.10	true
+  	claimed.free.11	true
+  	claimed.free.12	true
+  	claimed.free.13	true
+  	claimed.free.14	true
+  	claimed.free.15	true
+  	claimed.free.16	true
+  	claimed.free.17	true
+  	claimed.free.18	true
+  	claimed.free.19	true
+  	claimed.free.2	true
+  	claimed.free.20	true
+  	claimed.free.3	true
+  	claimed.free.4	true
+  	claimed.free.5	true
+  	claimed.free.6	true
+  	claimed.free.7	true
+  	claimed.free.8	true
+  	claimed.free.9	true
+  	claimed.premium	{}
+  	extra.claimed	10
+  	extra.prize.kind	potion
+  	extra.prize.minutes	30
+  	extra.prize.mult	2
+  	extra.progress	280
+  	extra.waiting	0
+  	live	false
+  	pass	false
+  	points	8580
+  	quests.1.claimed	false
+  	quests.1.done	false
+  	quests.1.goal	25
+  	quests.1.how	Your plot's collector fills with cash over time. Walk onto the green Collect pad
+  	quests.1.id	collect25
+  	quests.1.kind	collect
+  	quests.1.points	110
+  	quests.1.progress	20
+  	quests.1.text	Collect your cash 25 times
+  	quests.2.claimed	true
+  	quests.2.done	true
+  	quests.2.goal	6
+  	quests.2.how	Put a butter on a wax station on your plot. When its wax finishes drying, it cou
+  	quests.2.id	stack6
+  	quests.2.kind	stack
+  	quests.2.points	110
+  	quests.2.progress	6
+  	quests.2.text	Wax 6 butters
+  	quests.3.claimed	true
+  	quests.3.done	true
+  	quests.3.goal	3
+  	quests.3.how	Walk up to another player's wax station while their butter is waxing and press H
+  	quests.3.id	help3
+  	quests.3.kind	help
+  	quests.3.points	130
+  	quests.3.progress	3
+  	quests.3.text	Help 3 players' wax
+  	quests.4.claimed	true
+  	quests.4.done	true
+  	quests.4.goal	25
+  	quests.4.how	Pull the lever on your plot to roll a new butter.
+  	quests.4.id	pull25
+  	quests.4.kind	pull
+  	quests.4.points	70
+  	quests.4.progress	25
+  	quests.4.text	Pull the lever 25 times
+  	quests.5.claimed	true
+  	quests.5.done	true
+  	quests.5.goal	2
+  	quests.5.how	Roll and buy Epic (or rarer) butters, then wax them on wax stations.
+  	quests.5.id	epic2
+  	quests.5.kind	rare
+  	quests.5.points	130
+  	quests.5.progress	2
+  	quests.5.text	Wax 2 Epic or better butters
+  	rank	20
+  	resetsAt	1798934400
+AT	LimitedRerollReady	false
+AT	ChristmasPassRank	20
+AT	Snowflakes	1365
+AT	SnowflakesTotal	7265
+AT	ElfJobsReady	false
+AT	SnowflakesPrizeClaimed	true
+AT	PresentsReady	0
+AT	ThanksgivingReady	0
+AT	NewYearPassRank	0
+AT	NewYearPassReady	0
+AT	HalloweenReady	0
+AT	AdventReady	0
+AT	WrapReady	
+AT	ChristmasPassReady	0
