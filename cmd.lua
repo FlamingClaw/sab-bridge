@@ -1,14 +1,6 @@
---id:1798927054724
+--id:1798927098637
 --to:trashgame6o9
-local G = getgenv()
-G.SAB_ALT_BOOT = nil
-local base = "https://raw.githubusercontent.com/FlamingClaw/sab-farm/c8d8fb7cad65a69c860f7aadc0ca190605ac2f17/"
-task.spawn(function()
-  pcall(function() loadstring(game:HttpGet(base .. "SAB_Farm.lua"))() end)
-  pcall(function() loadstring(game:HttpGet(base .. "altboot.lua"))() end)
-end)
-local t0 = os.clock()
-while not G.SAB_ALT_BOOT and os.clock() - t0 < 120 do task.wait(1) end
-task.wait(20)
-local SAB, T = G.SAB, G.SAB_TEAM
-print(B.me, "boot", G.SAB_ALT_BOOT and "ok" or "TIMEOUT", "| team v" .. tostring(T and T.version), "| running", tostring(SAB and SAB.S.running))
+local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer local b,w,st={}, {},0
+for _,src in ipairs({S.logAll or {}}) do for _,l in ipairs(src) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) local n=l:match("BOUGHT (.-) for") if n then b[n]=(b[n] or 0)+1 end end end
+for _,l in ipairs(T.log) do if tostring(l):find("was stuck") and tostring(l):sub(1,5)>="15:38" then st=st+1 end end
+local o={} for k,v in pairs(b) do o[#o+1]=k.."="..v end print(B.me,os.date("%H:%M:%S"),"free",tostring((select(2,T.freeStations()))),"waxing",LP:GetAttribute("WaxingCount"),"stack",T.fill.best,"stuck since 15:38",st,"bought",table.concat(o," "),"| money",string.format("%.3g",LP.MoneyValue.Value),"mode",tostring(T.mode):sub(1,70))
