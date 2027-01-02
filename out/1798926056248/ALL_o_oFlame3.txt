@@ -1,0 +1,41 @@
+#1798926056248 FlamedYou2 OK in 0.00s
+FlamedYou2	15:41:01	wax Banana	22915.49909707952	Legendary	1037.839633019906	FireN	21919.173049380406
+  base leg	1875	price	50000000
+  PX	arriving:table discovered:table equipped:table maxOwned:number pets:table slots:number teams:table teamsMax:number
+  EQ	StarWhale, PolarBear, Eagle
+  money		$1.278Dc	price mult	1
+
+#1798926056248 Lightning_God121 OK in 0.00s
+Lightning_God121	15:41:01	wax Banana	22915.49909707952	Legendary	1037.839633019906	FireN	21919.173049380406
+  base leg	1875	price	50000000
+  PX	arriving:table discovered:table equipped:table maxOwned:number pets:table slots:number teams:table teamsMax:number
+  EQ	StarWhale, PolarBear, Elephant
+  money		$353.551N	price mult	1
+
+#1798926056248 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	15:41:00	wax Banana	22915.49909707952	Legendary	1037.839633019906	FireN	21919.173049380406
+  base leg	1875	price	50000000
+  PX	arriving:table discovered:table equipped:table maxOwned:number pets:table slots:number teams:table teamsMax:number
+  EQ	StarWhale, PolarBear, Goldfish
+  money		$323.064N	price mult	1
+
+#1798926056248 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	15:41:00	wax Banana	22915.49909707952	Legendary	1037.839633019906	FireN	21919.173049380406
+  base leg	1875	price	50000000
+  PX	arriving:table discovered:table equipped:table maxOwned:number pets:table slots:number teams:table teamsMax:number
+  EQ	StarWhale, Swan, PolarBear
+  money		$162.355N	price mult	1
+
+#1798926056248 o_oFlame3 OK in 0.00s
+o_oFlame3	15:41:00	wax Banana	10715.117633356625	Legendary	655.1362683438153	FireN	10249.242953645467
+  base leg	1875	price	50000000
+  PX	arriving:table discovered:table equipped:table maxOwned:number pets:table slots:number teams:table teamsMax:number
+  EQ	Capybara, Capybara, Snail, Triceratops, Goat, Goat
+  money		$78.635Dc	price mult	1
+
+#1798926056248 trashgame6o9 OK in 0.00s
+trashgame6o9	15:41:00	wax Banana	22915.49909707952	Legendary	1037.839633019906	FireN	21919.173049380406
+  base leg	1875	price	50000000
+  PX	arriving:table discovered:table equipped:table maxOwned:number pets:table slots:number teams:table teamsMax:number
+  EQ	StarWhale, PolarBear, Eagle
+  money		$390.739N	price mult	1
