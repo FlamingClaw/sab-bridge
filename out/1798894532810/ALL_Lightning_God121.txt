@@ -1,0 +1,32 @@
+#1798894532810 FlamedYou2 OK in 47.06s
+FlamedYou2	t	1798894536	sumMB	1899	Internal=787.5,Instances=209,Signals=38.8,LuaHeap=139.5,BaseParts=295.3,GraphicsTexture=110.7,Sounds=25.9,Gui=210.1	inst	151473	heapKB	58744	pf	4	52
+ frames 675 avg 66.8 p95 78.1 p99 90.1 max 175 ms big 175@22
+
+#1798894532810 Lightning_God121 OK in 47.07s
+Lightning_God121	t	1798894535	sumMB	1846	Internal=829.1,Instances=193,Signals=37,LuaHeap=129.3,BaseParts=250,GraphicsTexture=104.8,Sounds=26,Gui=195.9	inst	151975	heapKB	50310	pf	2	26
+ frames 675 avg 66.8 p95 77.8 p99 89.7 max 183 ms big 183@23
+
+#1798894532810 PINKYSAYSG OK in 47.14s
+PINKYSAYSG	t	1798894536	sumMB	1836	Internal=815.5,Instances=192.9,Signals=37.1,LuaHeap=130.1,BaseParts=251.2,GraphicsTexture=107.4,Sounds=25.3,Gui=197	inst	151478	heapKB	60637	pf	3	39
+ frames 675 avg 66.9 p95 78.5 p99 89.8 max 150 ms big 148@9 150@22
+
+#1798894532810 Trashgame6o9o OK in 47.09s
+Trashgame6o9o	t	1798894535	sumMB	2130	Internal=948,Instances=174.6,Signals=36,LuaHeap=346.2,BaseParts=203,GraphicsTexture=107.2,GraphicsTextureCharacter=27.8,Sounds=25.3,Gui=192.9	inst	151807	heapKB	59070	pf	4	52
+ frames 675 avg 66.8 p95 76.1 p99 86.7 max 200 ms big 200@23
+
+#1798894532810 o_oFlame3 OK in 47.14s
+o_oFlame3	t	1798894536	sumMB	2604	Internal=1198.4,Instances=169.6,Signals=43.5,LuaHeap=449.4,BaseParts=179.6,GraphicsParts=36.4,GraphicsTexture=153,Sounds=66.6,Gui=207.4	inst	179871	heapKB	93311	pf	13531	175903
+ frames 676 avg 66.8 p95 78.7 p99 89.9 max 163 ms big 163@22
+ unstick pulls	313	rolls	nil	HBms	5.657753944396973
+ RS by script	Snowfall=1 nil=4 NewInputConnections=1 List=1 GiftRevealHandler=1 SquishyHandler=1 Paint=1 AdventHandler=1 Reveal=1 Crates=1 GoldenPullHandler=1 Shower=1 ShopHandler=1 CrateHandler=1 SquishyThrowHandler=2 PlotHandler=1 StateManager=120 TutorialHandler=1 AllCrates=1
+pid=7376 acct=FlamedYou2 age=16778 window=yes udp=7 tcp=10 priv=2815 ws=533 parent=Real.exe state=ok ours=yes alive_age=4
+pid=11732 acct=Trashgame6o9o age=16577 window=yes udp=2 tcp=8 priv=3144 ws=553 parent=Real.exe state=ok ours=yes alive_age=5
+pid=11748 acct=o_oFlame3 age=16581 window=yes udp=8 tcp=9 priv=3870 ws=712 parent=Real.exe state=ok ours=yes alive_age=4
+pid=16124 acct=trashgame6o9 age=16780 window=yes udp=7 tcp=9 priv=2929 ws=604 parent=Real.exe state=ok ours=yes alive_age=5
+pid=22776 acct=PINKYSAYSG age=16779 window=yes udp=7 tcp=9 priv=2808 ws=563 parent=Real.exe state=ok ours=yes alive_age=7
+pid=26188 acct=Lightning_God121 age=16779 window=yes udp=7 tcp=9 priv=2831 ws=552 parent=Real.exe state=ok ours=yes alive_age=10
+
+
+#1798894532810 trashgame6o9 OK in 47.06s
+trashgame6o9	t	1798894535	sumMB	1876	Internal=843.1,Instances=199.9,Signals=36.3,LuaHeap=130.9,BaseParts=256.8,GraphicsTexture=106,Sounds=26.9,Gui=196.1	inst	152007	heapKB	125678	pf	2	26
+ frames 674 avg 66.9 p95 77.3 p99 87.7 max 169 ms big 148@10 169@23
