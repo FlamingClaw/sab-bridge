@@ -1,0 +1,27 @@
+#1798926435317 FlamedYou2 OK in 0.00s
+FlamedYou2	15:47:18	hits	13Ban 29Gri 39Gri 43Gri 50Gri 68Gri 87Che 113Gri 126Sou 142Gri 148Gri 152Gri 154Gri 155Gri 156Gri 203Sou 232Ban 236Gri 256Gri 266Gri 268Gri 283Gri 298Sou 307Gri 322Gri 346Gri
+  AT	AutoRollStop=Diner BestRarity=Diner DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=BananaSplitButter DailyClaimable=false DailyDay=7 DailyWeeks=3 PetWishCredits=0
+  LG	
+
+#1798926435317 o_oFlame3 OK in 0.00s
+o_oFlame3	15:47:18	hits	5Pan 13Pan 27Pan 37Pan 43Pan 55Pan 58Sou 60Pan 83Pan 97Pan 115Pan 128Sou 135Pan 140Pan 161Sou 167Pan 168Pan 190Sou 203Pan 225Pan 229Ban 238Pan 255Pan 273Pan 285Pan 293Pan 302Pan 304Sou 316Pan 317Pan 332Pan 347Sou 367Ban 370Pan 377Pan
+  AT	AutoRollRules=adv:;butters:DubaiButter,GummyButter,BlossomButter AutoRollStop=Diner BestRarity=Diner DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=BananaSplitButter DailyClaimable=false DailyDay=4 DailyWeeks=5 PetWishCredits=0
+  RS	AdminShowAmbience= AdminShowAvatar=false AdminShowAvatarAt=1798916400.4722211 AdminShowCohost=false AdminShowCohostEntrance= AdminShowCohostHidden=false AdminShowCohostRole= AdminShowGiantPet= AdminShowGiantPetAt=1798917410.398779 AdminShowGiantPetLine=x2 roll speed for everyone 
+  RS	AdminShowGiantPetUntil=1798917530 AdminShowMusic=false AdminShowMusicHold= AdminShowMusicMoment= AdminShowSky=false AdminShowWeather= AdminShowWeatherAt=1798923600 AdventDay=33 AdventNextAt=1798934400 AutoRollRememberEnabled=true BuildVersion=12 ChristmasButter=true ChristmasElfD
+  RS	aily=true ChristmasElfJobs=true ChristmasPresents=true ChristmasReveal=3 ChristmasSeasonPass=true ChristmasSnowflakes=true ChristmasWorkshop=true ChristmasWrapping=true CodesActive=true FestiveMap=true FestiveMapAt=1798915628.837309 Floor5Live=false FreeAutoRoll=true FreeAutoRoll
+  RS	Wait=3.375 GiantPresentOpen=true GiftOfflineEnabled=true GuildPresetsEnabled=true GuildServerMode=false LimitedRerollEnabled=true MysteryGiftEnabled=true NewTierHint=true PantryAddAllEnabled=true PotionPauseOffline=true PresentsOpenAt=1798225200 PresentsOpenLoaded=true StackRaise
+  RS	Live=true WeatherCycle=[] WishMaxEnabled=true
+  WS	
+  UL	{{newContent={New Diner butters!;Diner Crate, Retro Diner base skin and decorations!;New pet: Pegasus!;New Year Season Pass starts when Christmas ends!};title=Update 12;picture={name=BananaSplitButter;kind=butter};date=Jan 2;improvements={Keep a butter in your Pantry for later;Station outl
+  UL	ines stay when you move your base;Guild invites always arrive;Bug fixes and improvements};color=1, 0.894118, 0.541176};{newContent={Hot air balloon rides between islands!;Best Guilds shows the top Derby points!};title=Mid-Week Update;picture={name=MatchaButter;kind=butter};date=Dec 30;impr
+  UL	ovements={Matcha, Mochi and Ube stay in your hands when you rejoin;Smoother camera while decorating;Bug fixes and improvements};color=0.666667, 0.839216, 1};{newContent={The Christmas pass stays until Friday night!;Fly to your Guild Island in a hot air balloon!;Campfires on every island ad
+  UL	d up!;Gift 2x Walk Speed to a friend!;Save as many boosts as you want!;Turn into a fairy from Settings!};title=Christmas Patch;picture={name=ChristmasTreeButter;kind=butter};date=Dec 29;improvements={Butters that don't fit go to your Inventory;Guild dots show you where to go;Guild members 
+  UL	are sorted by weekly cash;Sideways on phones, with Auto-Rotate in Settings;Cleaner side buttons on phones;Bug fixes and improvements};color=0.745098, 0.901961, 1};{newContent={New Snack Run butters!;Snack Run Crate, base skin and decorations!;New pet: Swan!;Open your Christmas presents!;Th
+  UL	e whole map is dressed up for Christmas!;Open your bag from anywhere!;Captains pick their guild flag's color!;Pick which guilds can invite you!;Move your base to another Guild Island!;Watch your guild's Village grow on your Islands!;Grass floors and String Lights for your base!;2x Walk Spe
+  UL	ed in the Shop!;The Christmas pass keeps going: Bonus prizes after Tier 20!};title=Christmas Patch;picture={name=FireNoodlesButter;kind=butter};date=Dec 26;improvements={Guild pets boost guildmates on every island;Cheaper Guild upgrades, with stars back if you paid more;Auto Roll stays on 
+  LG	
+
+#1798926435317 trashgame6o9 OK in 0.00s
+trashgame6o9	15:47:18	hits	49Pan 94Gri 106Sou 144Sou 237Sou 286Pan 302Pan 327Gri 348Gri
+  AT	AutoRollStop=Diner BestRarity=Diner DailyBoostEndsAt=0 DailyBoostMult=2 DailyButter=BananaSplitButter DailyClaimable=false DailyDay=5 DailyWeeks=3 IndexRows=Common,Rare,Epic,Legendary,Mythic,Celestial,Divine PetWishCredits=0
+  LG	
