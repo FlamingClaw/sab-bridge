@@ -1,23 +1,6 @@
---id:1798894737379
+--id:1798894904758
 --to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T,SAB=getgenv().SAB_TEAM,getgenv().SAB
-local St=game:GetService("Stats") local RunS=game:GetService("RunService") local LP=game.Players.LocalPlayer
-local function mem() local sum,int,lua=0,0,0 for _,t in ipairs(Enum.DeveloperMemoryTag:GetEnumItems()) do local ok,v=pcall(function() return St:GetMemoryUsageMbForTag(t) end) if ok and v then sum=sum+v if t.Name=="Internal" then int=v elseif t.Name=="LuaHeap" then lua=v end end end return ("%d/%.1f/%.0f"):format(sum,int,lua) end
-local main=T.role=="main"
-local function rs() local n,s=0,0 for _,c in ipairs(getconnections(RunS.RenderStepped)) do n=n+1 local nm pcall(function() nm=tostring(getfenv(c.Function).script) end) if nm=="StateManager" then s=s+1 end end return n.."("..s..")" end
-local m0=mem() local i0=St.InstanceCount
-local L,big,hb,hn,hx={}, {},0,0,0
-local t0,nx=os.clock(),0 local n=0 local sumx=0 local o100=0
-local pa,pad,st,k,rolls,prev,nk=0,0,0,0,0,nil,0 local p0=T.unstick.pulls local P=SAB.S.plot
-while os.clock()-t0<150 do
- local x=RunS.Heartbeat:Wait() n=n+1 sumx=sumx+x local h=St.HeartbeatTimeMs hb=hb+h hn=hn+1 if h>hx then hx=h end
- if x>0.1 then o100=o100+1 end
- if x>0.115 then big[#big+1]=("%d:%.0f"):format((os.time()%1000),x*1000) end
- local c=os.clock()-t0
- if main and c>=nk then nk=c+0.25 k=k+1 if LP:GetAttribute("AutoRollPaused") then pa=pa+1 end local m=P and P:FindFirstChild("RolledSquishy") local it=m and m:GetChildren()[1] if it then pad=pad+1 end if it~=prev and it then rolls=rolls+1 end prev=it if not SAB.S.running then st=st+1 end end
- if main and c>=nx then nx=c+15 L[#L+1]=rs() end
-end
-print(B.me,"t",os.time(),"mem before",m0,"after",mem(),"inst",i0,St.InstanceCount,"heapKB",math.floor(gcinfo()))
-print((" frames %d avg %.1f ms, >100: %d, heartbeat script ms avg %.1f max %.1f, spikes(sec:ms) %s"):format(n,sumx/n*1000,o100,hb/hn,hx,table.concat(big," ")))
-if main then print(" RS over time",table.concat(L," ")) print((" paused %d%% pad busy %d%% farm held %d%% butters seen %d pulls %d"):format(pa/k*100,pad/k*100,st/k*100,rolls,T.unstick.pulls-p0))
- local ok,l=pcall(readfile,"SAB/closer/look.txt") print(l) end
+local LP=game.Players.LocalPlayer local HS=game:GetService("HttpService") getgenv().WHO=nil
+local pd=HS:JSONDecode(LP:GetAttribute("PetsData")) local c={} for _,x in ipairs(pd.pets or {}) do local k=(x.variant or "").." "..x.name c[k]=(c[k] or 0)+1 end
+local T=getgenv().SAB_TEAM print(B.me,"Huge Goat",c["Huge Goat"] or 0,"Huge Triceratops",c["Huge Triceratops"] or 0,"Huge PolarBear",c["Huge PolarBear"] or 0,"pets",#pd.pets,"placed",T.dw.placed,"helps",T.dw.helped,"live",T.dw.live,"/",T.dw.n)
+if T.role=="main" then local f=T.fill print("glazed",tostring(f.glazed),tostring(f.glz)) local v=game.ReplicatedStorage.Remotes.ClanRequest:InvokeServer("state") local b=v.data.bank local o={} for k,x in pairs(b) do if k~="log" then o[#o+1]=k.."="..(type(x)=="table" and HS:JSONEncode(x) or tostring(x)):sub(1,160) end end print("bank",table.concat(o," | ")) print("lvl",tostring(v.data.xp),tostring(v.data.clan and v.data.clan.level)) end
