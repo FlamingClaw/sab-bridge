@@ -1,0 +1,48 @@
+#1798882228882 FlamedYou2 OK in 0.00s
+FlamedYou2	03:30:32	n	14	gaps>15min	01 18:05-02 01:37 ; 02 01:57-02 02:20
+  H	01:37 3.7e+27 d407 | 01:47 3.7e+27 d3064 | 01:57 3.7e+27 d4977 | 02:20 2.8e+27 d6805 | 02:31 3.7e+27 d8973 | 02:41 3.7e+27 d11111 | 02:51 3.7e+27 d13164 | 03:01 3.7e+27 d15190 | 03:11 3.7e+27 d17076
+  H	03:21 3.7e+27 d19195
+  realMB	1520	pulls	0	cap	150	glazed	41	free	0/3
+
+#1798882228882 Lightning_God121 OK in 0.00s
+Lightning_God121	03:30:34	n	15	gaps>15min	01 18:05-02 01:37 ; 02 01:57-02 02:18
+  H	01:37 1.1e+27 d495 | 01:47 1.1e+27 d2849 | 01:57 1.1e+27 d4969 | 02:18 1.1e+27 d6459 | 02:28 1.1e+27 d8593 | 02:38 1.1e+27 d10765 | 02:48 1.1e+27 d12823 | 02:58 1.1e+27 d15018 | 03:08 1.1e+27 d17415
+  H	03:18 1.1e+27 d19337 | 03:28 1.1e+27 d21502
+  realMB	1539	pulls	0	cap	150	glazed	38	free	0/1
+
+#1798882228882 PINKYSAYSG OK in 0.00s
+PINKYSAYSG	03:30:32	n	15	gaps>15min	01 18:06-02 01:37 ; 02 01:57-02 02:18
+  H	01:37 1e+27 d532 | 01:47 1e+27 d2817 | 01:57 1e+27 d5145 | 02:18 7.6e+26 d6655 | 02:28 1e+27 d8915 | 02:38 1e+27 d10941 | 02:48 1e+27 d13070 | 02:58 1e+27 d15141 | 03:08 1e+27 d17335
+  H	03:18 1e+27 d19549 | 03:28 1e+27 d21739
+  realMB	1565	pulls	0	cap	150	glazed	26	free	0/1
+
+#1798882228882 Trashgame6o9o OK in 0.00s
+Trashgame6o9o	03:30:32	n	14	gaps>15min	01 18:05-02 01:37 ; 02 01:57-02 02:23
+  H	01:37 5.4e+26 d467 | 01:47 5.4e+26 d2912 | 01:57 5.4e+26 d4968 | 02:23 5.4e+26 d6606 | 02:33 5.4e+26 d8671 | 02:43 5.4e+26 d10962 | 02:53 5.4e+26 d12993 | 03:03 5.4e+26 d15071 | 03:13 5.4e+26 d17369
+  H	03:23 5.4e+26 d19145
+  realMB	1855	pulls	0	cap	150	glazed	36	free	0/2
+
+#1798882228882 o_oFlame3 OK in 0.00s
+o_oFlame3	03:30:34	n	14	gaps>15min	01 18:05-02 01:36 ; 02 01:56-02 02:22
+  H	01:36 1.4e+29 d463 | 01:46 1.5e+29 d3544 | 01:56 1.5e+29 d6172 | 02:22 1.5e+29 d8418 | 02:32 1.5e+29 d11021 | 02:42 1.5e+29 d13567 | 02:52 1.5e+29 d15858 | 03:02 1.5e+29 d18514 | 03:12 1.5e+29 d20771
+  H	03:23 1.5e+29 d23274
+  realMB	2330	pulls	84	cap	150	glazed	133	free	0/1
+  C	02:15:35	started, version 1
+  C	02:15:36	window pid 11312: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:36	window pid 24368: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:36	window pid 17036: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:36	window pid 13872: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:36	window pid 26552: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:36	window pid 17976: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:56	window pid 16124: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:56	window pid 26188: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:56	window pid 22776: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:15:56	window pid 7376: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:19:19	window pid 11732: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+  C	02:19:19	window pid 11748: ours=yes by=parent parent=Real.exe grandparent=- farm_seen=no folder=version-dad5a61e875c45b3
+
+#1798882228882 trashgame6o9 OK in 0.00s
+trashgame6o9	03:30:33	n	15	gaps>15min	01 18:05-02 01:37 ; 02 01:57-02 02:18
+  H	01:37 1.1e+27 d429 | 01:47 1.1e+27 d2802 | 01:57 1.1e+27 d5085 | 02:18 1.1e+27 d6662 | 02:28 1.1e+27 d8870 | 02:38 1.1e+27 d10945 | 02:48 1.1e+27 d13221 | 02:58 1.1e+27 d15299 | 03:08 1.1e+27 d17418
+  H	03:18 1.1e+27 d19604 | 03:28 1.1e+27 d21718
+  realMB	1602	pulls	0	cap	150	glazed	37	free	0/1
