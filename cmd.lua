@@ -1,15 +1,6 @@
---id:1798882145960
---to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
-local T=getgenv().SAB_TEAM
-print("##",B.me,"v"..tostring(T.version),"pid",T.myPid(),"up",math.floor(os.clock()-T.loadedAt),"now",os.time(),os.date("%m-%d %H:%M:%S"),"closer",tostring(T.closerOn()),"armed",tostring(T.reopenOn()),"lim",tostring(T.rc and T.rc.gb),"msg",tostring(T.rc and T.rc.msg))
-pcall(function() print("mem",getgenv().SAB.PF.memReal,"run",tostring(getgenv().SAB.S.running),"srv",T.serverKind()) end)
-local r=T.reopenRead(T.me)
-print("closed",r.closed and os.date("%m-%d %H:%M:%S",r.closed),"back",r.back and os.date("%m-%d %H:%M:%S",r.back),"why",tostring(r.why))
-local h={} for _,x in ipairs(r.hist or {}) do h[#h+1]=type(x)=="number" and os.date("%d %H:%M:%S",x) or tostring(x) end print("hist",table.concat(h,", "))
-if T.role=="main" then
- for _,f in ipairs({"SAB/team_reopen.txt","SAB/closer/helper.txt","SAB/closer/look.txt"}) do local ok,b=pcall(readfile,f) print("==",f) print(ok and tostring(b) or "unreadable") end
- local ok,b=pcall(readfile,"SAB/closer/log.txt") print("== log") print(ok and tostring(b):sub(-9000) or "unreadable")
- for _,f in ipairs(listfiles("SAB/closer")) do print("file",f) if f:find("early_") or f:find("unattached") or f:find("alive_") or f:find("close_") then local o,c=pcall(readfile,f) print("  ",o and tostring(c):sub(-500):gsub("\n"," | ") or "?") end end
-end
-local n=0 print("== tlog",type(T.log)=="table" and #T.log)
-if type(T.log)=="table" then for i=1,#T.log do local s=tostring(T.log[i]) local l=s:lower() if l:find("reopen") or l:find("clos") or l:find("memory") or l:find("full") or l:find("attach") or l:find("window") or l:find("rejoin") or l:find("loaded") then n=n+1 if n<=40 then print(s:sub(1,220)) end end end end
+--id:1798882161261
+--to:o_oFlame3
+local h=game:GetService("HttpService") local R=game:GetService("ReplicatedStorage").Remotes.ClanRequest
+local v=R:InvokeServer("state") local d=v.data.gw.derby local s="" for i,x in ipairs(d.standings) do s=s..i.."."..x.nm.."="..x.s.." " end print("HEAT",os.date("%H:%M:%S"),os.time(),"racers",d.racers,s)
+local ok,t=pcall(function() return R:InvokeServer("gw","top") end) if ok and type(t)=="table" then local D=t.data or t local r=D.rows or {} print("TOP rows",#r) for i,x in ipairs(r) do if i<=12 or x.me or tostring(x.nm)=="Dawg" then print("G",i,tostring(x.nm),tostring(x.s),"lv",tostring(x.lv),x.me and "ME" or "") end end local k={} for a,b in pairs(D) do if type(b)~="table" then k[#k+1]=a.."="..tostring(b) end end print("topinfo",table.concat(k," ")) else print("top err",tostring(t)) end
+local H=getgenv().SAB_DERBYHIST if H then for i,x in ipairs(H.list) do if i==1 or i==#H.list or i%8==0 then local o={} for a,b in pairs(x.oth) do o[#o+1]=tostring(a):sub(1,6).."="..b end table.sort(o) print("H",os.date("%H:%M",x.t),"own",x.own,table.concat(o," ")) end end end
