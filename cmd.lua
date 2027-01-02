@@ -1,7 +1,5 @@
---id:1798925797667
---to:o_oFlame3,FlamedYou2,PINKYSAYSG
-local S,T,LP=getgenv().SAB,getgenv().SAB_TEAM,game.Players.LocalPlayer
-local function dumpf(list,tag,pat,n) local o={} for _,l in ipairs(list or {}) do l=tostring(type(l)=="table" and (l.text or l[2] or l[1]) or l) local hit=false for _,p in ipairs(pat) do if l:find(p) then hit=true end end if hit then o[#o+1]=l end end print(B.me,tag,#o) for i=math.max(1,#o-n),#o do print("   ",o[i]:sub(1,190)) end end
-local lg=S.logAll or {} print(B.me,os.date("%H:%M:%S"),"logAll",#lg,tostring(lg[1]):sub(1,60))
-dumpf(lg,"CH",{"Banana"},14) dumpf(T.log,"TEAM",{"Banana","bananasplit","inish","best butter","stack"},16)
-local h=T.hist and T.hist.list or {} local o={} for i=math.max(1,#h-25),#h do local s=h[i] o[#o+1]=os.date("%H:%M",s.t).." "..("%.2g"):format(s.inc or 0).." d"..tostring(s.dpts) end for i=1,#o,9 do print("  H",table.concat(o," | ",i,math.min(i+8,#o))) end
+--id:1798925812076
+--to:o_oFlame3,FlamedYou2,Lightning_God121,trashgame6o9,PINKYSAYSG,Trashgame6o9o
+local n,f=0,0 for _,t in ipairs(getgc(true)) do if type(t)=="table" and rawget(t,2)=="K" and rawget(t,10)=="Oc" and rawget(t,12)=="Dc" then f=f+1 if rawget(t,11)=="No" then t[11]="N" n=n+1 end end end
+print(B.me,os.date("%H:%M:%S"),"tables",f,"patched",n) local S=getgenv().SAB S.S.noCashUntil=0
+task.wait(25) print(B.me,"reason",tostring(S.S.reason):sub(1,120)) local A=S.logAll for i=math.max(1,#A-25),#A do local l=tostring(type(A[i])=="table" and (A[i].text or A[i][2] or A[i][1]) or A[i]) if l:find("Banana") or l:find("Pancake") or l:find("stuck") then print("  ",l:sub(1,120)) end end
