@@ -1,0 +1,108 @@
+#1798925983474 o_oFlame3 ERROR in 0.00s
+tiers	Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Night Market,Bakery,Carnival,Cat Cafe,Sleepover,Snack Run,Diner
+renamed	Dotonbori>Night Market
+RANKS	Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Night Market,Bakery,Carnival,Cat Cafe,Sleepover,Snack Run,Diner
+Diner BananaSplitButter inc 2.44140625e+26 it nil price 2.44140625e+30 wax 41400 hid nil tier Diner chance nil
+Diner CherryPieButter inc 1.52587890625e+25 it nil price 1.52587890625e+29 wax 41400 hid nil tier Diner chance nil
+Diner GrilledCheeseButter inc 3.0517578125e+25 it nil price 3.0517578125e+29 wax 41400 hid nil tier Diner chance nil
+Diner PancakeStackButter inc 1.220703125e+26 it nil price 1.220703125e+30 wax 41400 hid nil tier Diner chance nil
+Diner SmashCheeseburgerButter inc 6.103515625e+25 it nil price 6.103515625e+29 wax 41400 hid nil tier Diner chance nil
+Limited BlackKittenButter inc 1 it MultBest price 700000000000 wax 15 hid 1794787200 tier nil chance nil
+Limited ChristmasPartyButter inc 5 it MultBest price 350000000000 wax 15 hid 1799020800 tier nil chance nil
+Limited ChristmasTreeButter inc 1 it MultBest price 225000000000 wax 15 hid 1798869600 tier nil chance nil
+Limited GingerbreadCakeButter inc 1 it MultBest price 250000000000 wax 15 hid 0 tier nil chance nil
+Limited GingerbreadCookieButter inc 1 it MultBest price 300000000000 wax 15 hid 0 tier nil chance nil
+Limited GingerbreadHouseButter inc 1 it MultBest price 230000000000 wax 15 hid 1799020800 tier nil chance nil
+Limited KeyboardButter inc 5 it MultBest price 1000000000000 wax 15 hid nil tier nil chance nil
+Limited NewYearCookieButter inc 1 it MultBest price 225000000000 wax 15 hid 1800230400 tier nil chance nil
+Limited NutcrackerButter inc 2 it MultBest price 240000000000 wax 15 hid 1799020800 tier nil chance nil
+Limited PecanPieButter inc 1 it MultBest price 500000000000 wax 15 hid 1796342400 tier nil chance nil
+Limited PopItButter inc 1 it MultBest price 900000000000 wax 15 hid nil tier nil chance nil
+Limited SparklerCakeButter inc 2 it MultBest price 240000000000 wax 15 hid 1800230400 tier nil chance nil
+Limited StrawberrySantaButter inc 2 it MultBest price 400000000000 wax 15 hid 0 tier nil chance nil
+Limited SugarPlumButter inc 5 it MultBest price 350000000000 wax 15 hid 0 tier nil chance nil
+Limited TurkeyButter inc 2 it MultBest price 600000000000 wax 15 hid 1796342400 tier nil chance nil
+Limited WitchyPumpkinButter inc 2 it MultBest price 800000000000 wax 15 hid 1794787200 tier nil chance nil
+Snack Run CheesyPretzelButter inc 1.2207031250000002e+24 it nil price 1.220703125e+28 wax 39600 hid nil tier Snack Run chance nil
+Snack Run FireNoodlesButter inc 4.882812500000001e+24 it nil price 4.8828125e+28 wax 39600 hid nil tier Snack Run chance nil
+Snack Run IceCupButter inc 3.0517578125000005e+23 it nil price 3.0517578125e+27 wax 39600 hid nil tier Snack Run chance nil
+Snack Run TornadoPotatoButter inc 6.103515625000001e+23 it nil price 6.103515625e+27 wax 39600 hid nil tier Snack Run chance nil
+Snack Run TteokbokkiButter inc 2.4414062500000004e+24 it nil price 2.44140625e+28 wax 39600 hid nil tier Snack Run chance nil
+DW	Legendary	1875	dubai,blossom,cookie,spicy,tanghulu,gummy
+DW	Mythic	3200	boba,icecream,mochi,mozzarella,matcha,cottoncandy,royal
+DW	Celestial	5400	watermelon,purin,strawberrymatcha,ube,dragonfruit
+DW	Divine	9000	soufflepancake,peach,strawberrydaifuku,pistachio,mintchoco
+DW	Dream	12600	honeytoast,chocolatefountain,churro,strawberrydonut,cremebrulee
+DW	Sugar Rush	16200	cheesecake,tiramisu,strawberrycrepe,cherry,creampuff
+DW	Picnic	19800	breakfast,applepie,cantaloupe,cinnamonroll,strawberryshortcake
+DW	Night Market	23400	sushi,starfruit,ramen,soupdumpling,lychee
+DW	Bakery	27000	croissant,cupcake,pizza,blueberrypie,brownie
+DW	Carnival	30600	candyapple,toastertart,funnelcake,dango,fruitjelly
+DW	Cat Cafe	34200	kiwi,fruitpop,mooncake,guava,pannacotta
+DW	Sleepover	37800	smores,fruitycereal,rainbowbelt,dinonugget,frostedanimalcookie
+DW	Snack Run	39600	tteokbokki,cheesypretzel,tornadopotato,icecup,firenoodles
+fields	rarity,income,price,name,waxDuration,displayName
+mod	CrateInfo
+mod	SeasonPass
+mod	ChristmasPassConfig
+mod	NewYearPassConfig
+ERROR: cmd1798925983474:13: invalid argument #1 to 'pairs' (table expected, got boolean)
+loadstring:471
+cmd1798925983474:13
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798925983474 trashgame6o9 ERROR in 0.00s
+tiers	Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Night Market,Bakery,Carnival,Cat Cafe,Sleepover,Snack Run,Diner
+renamed	Dotonbori>Night Market
+RANKS	Common,Rare,Epic,Legendary,Mythic,Celestial,Divine,Dream,Sugar Rush,Picnic,Night Market,Bakery,Carnival,Cat Cafe,Sleepover,Snack Run,Diner
+Diner BananaSplitButter inc 2.44140625e+26 it nil price 2.44140625e+30 wax 41400 hid nil tier Diner chance nil
+Diner CherryPieButter inc 1.52587890625e+25 it nil price 1.52587890625e+29 wax 41400 hid nil tier Diner chance nil
+Diner GrilledCheeseButter inc 3.0517578125e+25 it nil price 3.0517578125e+29 wax 41400 hid nil tier Diner chance nil
+Diner PancakeStackButter inc 1.220703125e+26 it nil price 1.220703125e+30 wax 41400 hid nil tier Diner chance nil
+Diner SmashCheeseburgerButter inc 6.103515625e+25 it nil price 6.103515625e+29 wax 41400 hid nil tier Diner chance nil
+Limited BlackKittenButter inc 1 it MultBest price 700000000000 wax 15 hid 1794787200 tier nil chance nil
+Limited ChristmasPartyButter inc 5 it MultBest price 350000000000 wax 15 hid 1799020800 tier nil chance nil
+Limited ChristmasTreeButter inc 1 it MultBest price 225000000000 wax 15 hid 1798869600 tier nil chance nil
+Limited GingerbreadCakeButter inc 1 it MultBest price 250000000000 wax 15 hid 0 tier nil chance nil
+Limited GingerbreadCookieButter inc 1 it MultBest price 300000000000 wax 15 hid 0 tier nil chance nil
+Limited GingerbreadHouseButter inc 1 it MultBest price 230000000000 wax 15 hid 1799020800 tier nil chance nil
+Limited KeyboardButter inc 5 it MultBest price 1000000000000 wax 15 hid nil tier nil chance nil
+Limited NewYearCookieButter inc 1 it MultBest price 225000000000 wax 15 hid 1800230400 tier nil chance nil
+Limited NutcrackerButter inc 2 it MultBest price 240000000000 wax 15 hid 1799020800 tier nil chance nil
+Limited PecanPieButter inc 1 it MultBest price 500000000000 wax 15 hid 1796342400 tier nil chance nil
+Limited PopItButter inc 1 it MultBest price 900000000000 wax 15 hid nil tier nil chance nil
+Limited SparklerCakeButter inc 2 it MultBest price 240000000000 wax 15 hid 1800230400 tier nil chance nil
+Limited StrawberrySantaButter inc 2 it MultBest price 400000000000 wax 15 hid 0 tier nil chance nil
+Limited SugarPlumButter inc 5 it MultBest price 350000000000 wax 15 hid 0 tier nil chance nil
+Limited TurkeyButter inc 2 it MultBest price 600000000000 wax 15 hid 1796342400 tier nil chance nil
+Limited WitchyPumpkinButter inc 2 it MultBest price 800000000000 wax 15 hid 1794787200 tier nil chance nil
+Snack Run CheesyPretzelButter inc 1.2207031250000002e+24 it nil price 1.220703125e+28 wax 39600 hid nil tier Snack Run chance nil
+Snack Run FireNoodlesButter inc 4.882812500000001e+24 it nil price 4.8828125e+28 wax 39600 hid nil tier Snack Run chance nil
+Snack Run IceCupButter inc 3.0517578125000005e+23 it nil price 3.0517578125e+27 wax 39600 hid nil tier Snack Run chance nil
+Snack Run TornadoPotatoButter inc 6.103515625000001e+23 it nil price 6.103515625e+27 wax 39600 hid nil tier Snack Run chance nil
+Snack Run TteokbokkiButter inc 2.4414062500000004e+24 it nil price 2.44140625e+28 wax 39600 hid nil tier Snack Run chance nil
+DW	Legendary	1875	dubai,blossom,cookie,spicy,tanghulu,gummy
+DW	Mythic	3200	boba,icecream,mochi,mozzarella,matcha,cottoncandy,royal
+DW	Celestial	5400	watermelon,purin,strawberrymatcha,ube,dragonfruit
+DW	Divine	9000	soufflepancake,peach,strawberrydaifuku,pistachio,mintchoco
+DW	Dream	12600	honeytoast,chocolatefountain,churro,strawberrydonut,cremebrulee
+DW	Sugar Rush	16200	cheesecake,tiramisu,strawberrycrepe,cherry,creampuff
+DW	Picnic	19800	breakfast,applepie,cantaloupe,cinnamonroll,strawberryshortcake
+DW	Night Market	23400	sushi,starfruit,ramen,soupdumpling,lychee
+DW	Bakery	27000	croissant,cupcake,pizza,blueberrypie,brownie
+DW	Carnival	30600	candyapple,toastertart,funnelcake,dango,fruitjelly
+DW	Cat Cafe	34200	kiwi,fruitpop,mooncake,guava,pannacotta
+DW	Sleepover	37800	smores,fruitycereal,rainbowbelt,dinonugget,frostedanimalcookie
+DW	Snack Run	39600	tteokbokki,cheesypretzel,tornadopotato,icecup,firenoodles
+fields	rarity,income,price,name,waxDuration,displayName
+mod	CrateInfo
+mod	SeasonPass
+mod	ChristmasPassConfig
+mod	NewYearPassConfig
+ERROR: cmd1798925983474:13: invalid argument #1 to 'pairs' (table expected, got boolean)
+loadstring:471
+cmd1798925983474:13
+loadstring:471
+loadstring:471 function runCmd
