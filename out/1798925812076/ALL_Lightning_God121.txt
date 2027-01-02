@@ -1,0 +1,27 @@
+#1798925812076 FlamedYou2 OK in 25.07s
+FlamedYou2	15:36:54	tables	2	patched	2
+FlamedYou2	reason	rolled Icecream Butter [Mythic] - not ticked (sold out)
+
+#1798925812076 Lightning_God121 OK in 25.07s
+Lightning_God121	15:36:54	tables	2	patched	2
+Lightning_God121	reason	rolled Mozzarella Butter [Mythic] - not ticked (sold out)
+
+#1798925812076 PINKYSAYSG OK in 25.06s
+PINKYSAYSG	15:36:55	tables	2	patched	2
+PINKYSAYSG	reason	target on pad but Buy is off
+
+#1798925812076 Trashgame6o9o OK in 25.07s
+Trashgame6o9o	15:36:54	tables	2	patched	2
+Trashgame6o9o	reason	waxing Spicy Butter (9 free)
+  	15:36:44 TEAM: the pad was stuck (pad: BananaSplitButter, not bought in 60 s) - pulled the lever
+
+#1798925812076 o_oFlame3 OK in 25.13s
+o_oFlame3	15:36:56	tables	2	patched	2
+o_oFlame3	reason	on pad: Mozzarella Butter [Mythic] - not ticked
+  	15:37:14 ROLL BananaSplitButter [Diner] = TARGET
+  	15:37:16 BOUGHT Banana Split Butter for $2.44N via zap
+  	15:37:17 WAXED Banana Split Butter #377 at 10 via zap
+
+#1798925812076 trashgame6o9 OK in 25.13s
+trashgame6o9	15:36:56	tables	2	patched	2
+trashgame6o9	reason	no result on pad (auto-roll running)
