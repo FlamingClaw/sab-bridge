@@ -1,0 +1,26 @@
+#1798894945941 o_oFlame3 OK in 0.26s
+NOW	07:02:29	1798894949
+HEAT racers	10	1.Dawg=421866 2.東方PROJECT=23749 3.Vanessi=16113 4.Những cây hàng chà bá=5169 5.Cupcake Cottage=1042 6.Fryst=918 7.swirls=474 8.Babas=88 
+M	1	d=79435,k={h=62244,r=8571,s=3696,x=4924},u=471277440
+M	2	d=67964,k={g=12,h=47076,r=11097,s=4191,x=5588},u=720728579
+M	3	d=67672,k={g=12,h=46464,r=11186,s=4290,x=5720},u=4893404409
+M	4	d=67613,k={g=12,h=46824,r=10963,s=4206,x=5608},u=8024437793
+M	5	d=67232,k={g=12,h=46644,r=11049,s=4083,x=5444},u=8027318236
+M	6	d=65920,k={g=12,h=46356,r=11271,s=3549,x=4732},u=5507762954
+M	7	d=5120,k={g=168,h=3420,r=1217,s=135,x=180},u=3154372584
+M	8	d=441,k={h=216,r=225},u=1604223172
+M	9	d=400,k={g=24,h=312,r=64},u=10340255705
+M	10	d=69,k={r=55,s=6,x=8},u=3678487889
+DK	heat=true win=true up=2 leagueName=Golden racers=10 mine=79435 endsAt=1799460000 league=5 over=false down=2 score=421866
+G	1	Dawg	418848
+G	2	BXLeir183	255849
+G	3	L0CKED IN	253646
+G	4	Claws	193949
+G	5	Midnight Meadows	169679
+G	6	Perfect	125488
+G	7	SMISKI	121717
+G	8	StackingButters	121648
+G	9	lufu	120268
+G	10	KIMCHI JR	116159
+topinfo	nextAt=1798895073 mine=1
+TOPT	07:02:30	1798894950
