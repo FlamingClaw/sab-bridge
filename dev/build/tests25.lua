@@ -288,6 +288,28 @@ S.buy_price_unreadable = function() -- a price it cannot read counts as too dear
     expect(W.refused == 0 and #W.bought == 0, "an unreadable price is not bought (" .. #W.bought .. ")")
 end
 
+S.buy_price_nonillion = function() -- v47: the game writes 1e30 as N (Diner tier), older texts No; both are read
+    for _, txt in ipairs({ "$2.44N", "$2.44No", "$2.44n" }) do
+        for _, c in ipairs({ 1e30, 3e32 }) do
+            local W, SAB = setup({ cash = c, price = 2.44e30, priceText = txt })
+            W.putOnPad("ApplePieButter")
+            start(SAB)
+            sim(30)
+            expect(#W.bought == (c > 2.44e30 and 1 or 0) and W.refused == 0, txt .. " with " .. c .. ": bought " .. #W.bought)
+        end
+    end
+end
+S.buy_price_from_table = function() -- v47: an unreadable text falls back on the game's table, with ten times the money in hand
+    for _, c in ipairs({ 5e16, 6e17 }) do
+        local W, SAB = setup({ cash = c, price = 4.6875e16, priceText = "$46.9Zz" })
+        SAB.IX.si = { ApplePieButter = { price = 4.6875e16, rarity = "Picnic", income = 1 } }
+        W.putOnPad("ApplePieButter")
+        start(SAB)
+        sim(30)
+        expect(#W.bought == (c > 4.6875e17 and 1 or 0) and W.refused == 0, "table price with " .. c .. ": bought " .. #W.bought)
+    end
+end
+
 S.nowax = function() -- NoWax: a bought target stays in hand, the own stations stay empty
     local W, SAB = setup({})
     SAB.CFG.NoWax = true
