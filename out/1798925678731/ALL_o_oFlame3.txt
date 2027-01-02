@@ -1,0 +1,46 @@
+#1798925678731 FlamedYou2 ERROR in 0.07s
+ERROR: cmd1798925678731:25: attempt to get length of a nil value
+loadstring:471
+cmd1798925678731:25
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798925678731 Lightning_God121 ERROR in 0.13s
+ERROR: cmd1798925678731:25: attempt to get length of a nil value
+loadstring:471
+cmd1798925678731:25
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798925678731 PINKYSAYSG ERROR in 0.13s
+ERROR: cmd1798925678731:25: attempt to get length of a nil value
+loadstring:471
+cmd1798925678731:25
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798925678731 Trashgame6o9o ERROR in 0.13s
+ERROR: cmd1798925678731:25: attempt to get length of a nil value
+loadstring:471
+cmd1798925678731:25
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798925678731 o_oFlame3 ERROR in 0.13s
+ERROR: cmd1798925678731:25: attempt to get length of a nil value
+loadstring:471
+cmd1798925678731:25
+loadstring:471
+loadstring:471 function runCmd
+
+
+#1798925678731 trashgame6o9 ERROR in 0.07s
+ERROR: cmd1798925678731:25: attempt to get length of a nil value
+loadstring:471
+cmd1798925678731:25
+loadstring:471
+loadstring:471 function runCmd
