@@ -1,0 +1,87 @@
+#1798926636352 Trashgame6o9o OK in 0.17s
+LimitedRerollReady=false ChristmasPassRank=20 ElfJobsReady=false PresentsReady=0 ThanksgivingReady=0 NewYearPassRank=0 NewYearPassReady=0 HalloweenReady=0 AdventReady=0 WrapReady= ChristmasPassReady=0
+C	rows.1.opensAt	0
+C	rows.2.opensAt	1797638400
+C	rows.3.opensAt	1798243200
+C	byId.CashChest.opensAt	1798243200
+C	byId.CashChest.price	700
+C	byId.Potion30.opensAt	0
+C	byId.Potion30.price	250
+C	byId.CashSack.opensAt	0
+C	byId.CashSack.price	300
+C	byId.TwinkleLights.opensAt	0
+C	byId.TwinkleLights.limit	1
+C	byId.TwinkleLights.price	1500
+C	byId.GoldenPull3.opensAt	1797638400
+C	byId.GoldenPull3.price	1100
+C	byId.GoldenPull1.opensAt	0
+C	byId.GoldenPull1.price	400
+C	byId.GoldenPull5.opensAt	1798243200
+C	byId.GoldenPull5.price	1700
+C	byId.Potion60.opensAt	1797638400
+C	byId.Potion60.price	450
+C	byId.CocoaMugs.opensAt	1798243200
+C	byId.CocoaMugs.limit	1
+C	byId.CocoaMugs.price	2200
+C	byId.Glaze8.opensAt	1797638400
+C	byId.Glaze8.price	350
+C	byId.GingerbreadFence.opensAt	1797638400
+C	byId.GingerbreadFence.limit	1
+C	byId.GingerbreadFence.price	1800
+C	byId.KnitPillars.opensAt	1798243200
+C	byId.KnitPillars.limit	1
+C	byId.KnitPillars.price	2500
+C	byId.SnowyPines.opensAt	1797638400
+C	byId.SnowyPines.limit	1
+C	byId.SnowyPines.price	2000
+C	byId.Glaze3.opensAt	0
+C	byId.Glaze3.price	150
+C	byId.Snowmen.opensAt	0
+C	byId.Snowmen.limit	1
+C	byId.Snowmen.price	1200
+GUI	Players.Trashgame6o9o.PlayerGui.MainGui.SquishyIndexGui.ScrollingFrame.LycheeButter.NameLabel	Lychee Butter	vis	true
+CORE	CoreGui.RobloxGui.FocusNavigationCoreScriptsWrapper.Main.DialogContentWrapper.Folder.Dialog.DialogInner.DialogBody.DialogContent.ScrollingFrame.Content.Title.TitleText	Join Team Lychee!
+
+#1798926636352 trashgame6o9 OK in 0.20s
+LimitedRerollReady=false ChristmasPassRank=20 ElfJobsReady=false PresentsReady=0 ThanksgivingReady=0 NewYearPassRank=0 NewYearPassReady=0 HalloweenReady=0 AdventReady=0 WrapReady= ChristmasPassReady=0
+C	rows.1.opensAt	0
+C	rows.2.opensAt	1797638400
+C	rows.3.opensAt	1798243200
+C	byId.CashChest.opensAt	1798243200
+C	byId.CashChest.price	700
+C	byId.Potion30.opensAt	0
+C	byId.Potion30.price	250
+C	byId.CashSack.opensAt	0
+C	byId.CashSack.price	300
+C	byId.TwinkleLights.opensAt	0
+C	byId.TwinkleLights.limit	1
+C	byId.TwinkleLights.price	1500
+C	byId.GoldenPull3.opensAt	1797638400
+C	byId.GoldenPull3.price	1100
+C	byId.GoldenPull1.opensAt	0
+C	byId.GoldenPull1.price	400
+C	byId.GoldenPull5.opensAt	1798243200
+C	byId.GoldenPull5.price	1700
+C	byId.Potion60.opensAt	1797638400
+C	byId.Potion60.price	450
+C	byId.CocoaMugs.opensAt	1798243200
+C	byId.CocoaMugs.limit	1
+C	byId.CocoaMugs.price	2200
+C	byId.Glaze8.opensAt	1797638400
+C	byId.Glaze8.price	350
+C	byId.GingerbreadFence.opensAt	1797638400
+C	byId.GingerbreadFence.limit	1
+C	byId.GingerbreadFence.price	1800
+C	byId.KnitPillars.opensAt	1798243200
+C	byId.KnitPillars.limit	1
+C	byId.KnitPillars.price	2500
+C	byId.SnowyPines.opensAt	1797638400
+C	byId.SnowyPines.limit	1
+C	byId.SnowyPines.price	2000
+C	byId.Glaze3.opensAt	0
+C	byId.Glaze3.price	150
+C	byId.Snowmen.opensAt	0
+C	byId.Snowmen.limit	1
+C	byId.Snowmen.price	1200
+GUI	Players.trashgame6o9.PlayerGui.MainGui.SquishyIndexGui.ScrollingFrame.LycheeButter.NameLabel	Lychee Butter	vis	true
+CORE	CoreGui.RobloxGui.FocusNavigationCoreScriptsWrapper.Main.DialogContentWrapper.Folder.Dialog.DialogInner.DialogBody.DialogContent.ScrollingFrame.Content.Title.TitleText	Join Team Lychee!
